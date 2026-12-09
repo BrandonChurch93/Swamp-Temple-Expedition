@@ -1,0 +1,91 @@
+take38-FILM-PAIR.txt: the film pair of the seated frame (the lead's word of 2:28 PM MT, Dec 9, in note n3539: in place of the film pair of gate.test asked in lead-0213, where the hole is empty). Measured by code; no still opened by eye, none marked, cropped or scaled.
+before = main d59e13445d1216aa1b5800fc38fbd07d3ba035ed; after = baf0b0e1099f5e1c4ab9cebd297f42ab08b06500 (agent/scenes-far-disc-take38). One machine: boot id 24f3c2bd-0a01-43c5-979e-33ad150bf1c4, 4 cores. Each side: the scratch tree detached at that head, `npm run build`, no source, config or test changed.
+tools: sha256 = hashlib over the file's bytes; pixelSha256 = the still tool's own record; differing px = numpy, any of the four channels unequal; a difference = the largest absolute channel difference of a px (0..255).
+THE VIEW: frame 951 of `disc/take-gate-disc.page.json` (the proof branch), the disc fitted in the door's hole, the door shut; the film tier; the same command line as the rough pair but the tier.
+
+PLAIN PAIR, film tier
+  before: out/work/rows/main-d59e13445/disc-frame-film/disc-frame951.film.png  1003435 B  1280x720  tier film, diagnostic None, seed 1936
+     sha256 bbf55822895f1720fbc6dd7b52b23737c696b2af031b238793d4c837160dfd7f (the file's own bytes hash to the same)
+     pixelSha256 dc9d5564c25dc362fe146865520a77173926ecdb9a90f8a5894e75ae885e6ea0 [the still tool's record]
+     record: code.commit d59e13445d1216aa1b5800fc38fbd07d3ba035ed, code.commitDirty False; the tree drawn: d59e13445d1216aa1b5800fc38fbd07d3ba035ed 320f7b4e1f56ebc7c423680e25cd8142b633da1f [commit tree]
+     drawn: kind "frame", index 951, tick 1902, take "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", width 1280, height 720, format "1280x720", tier "film", samples 16, diagnostic null, seed 1936, preset "gate", drawCalls 10720, triangles 111899954
+     take: {"id": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "preset": "gate", "presetBuilt": true, "presetLacks": null, "seed": 1936, "inputs": 1779, "inputsHandled": 1779, "frames": 952, "standIn": true, "scene": "world"}
+     command: npm run still -- --scene world --take /home/user/workspace/ste/out/work/disc/take-gate-disc.page.json --frame 951 --tier film --out out/work/rows-scratch/disc-frame951.film.png
+     start: 2:41:26 PM MT
+     free before: 1973 MB (df -m)
+     end: 2:48:02 PM MT
+     seconds by the clock (date +%s): 396
+     exit code: 0
+     cut for the disk: 0
+     least free while drawing: 1968 MB (df -m, read every 2 s)
+  after: out/work/rows/disc-after-baf0b0e10/disc-frame-film/disc-frame951.film.png  1019215 B  1280x720  tier film, diagnostic None, seed 1936
+     sha256 c196af1a8475dae312f8dca1b34b9aaf7d117a297b1c480d441e96da8f6df8ce (the file's own bytes hash to the same)
+     pixelSha256 afd852401921d9b8fbf26995a243b85afe401210487c1fb5a0246393ee6d5867 [the still tool's record]
+     record: code.commit baf0b0e1099f5e1c4ab9cebd297f42ab08b06500, code.commitDirty False; the tree drawn: baf0b0e1099f5e1c4ab9cebd297f42ab08b06500 60c7f4951af3fce0c399deeb5927231b3a5d0254 [commit tree]
+     drawn: kind "frame", index 951, tick 1902, take "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", width 1280, height 720, format "1280x720", tier "film", samples 16, diagnostic null, seed 1936, preset "gate", drawCalls 10737, triangles 112745262
+     take: {"id": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "preset": "gate", "presetBuilt": true, "presetLacks": null, "seed": 1936, "inputs": 1779, "inputsHandled": 1779, "frames": 952, "standIn": true, "scene": "world"}
+     command: npm run still -- --scene world --take /home/user/workspace/ste/out/work/disc/take-gate-disc.page.json --frame 951 --tier film --out out/work/rows-scratch/disc-frame951.film.png
+     start: 2:33:56 PM MT
+     free before: 1975 MB (df -m)
+     end: 2:40:35 PM MT
+     seconds by the clock (date +%s): 399
+     exit code: 0
+     cut for the disk: 0
+     least free while drawing: 1969 MB (df -m, read every 2 s)
+
+IDS PAIR, film tier (the build's own ids draw, `--diagnostic ids`)
+  before: out/work/rows/main-d59e13445/disc-frame-film/disc-frame951.film.ids.png  16899 B  1280x720  tier film, diagnostic ids, seed 1936
+     sha256 e73024d32bd046d425c0e3e42c12b4b82c1541afa115c2a2e7ef69508a87c39e (the file's own bytes hash to the same)
+     pixelSha256 fd0f3a581f4132569365f01116a31770c60e225c77690526fc78df4a4b1e9d54 [the still tool's record]
+     record: code.commit d59e13445d1216aa1b5800fc38fbd07d3ba035ed, code.commitDirty False; the tree drawn: d59e13445d1216aa1b5800fc38fbd07d3ba035ed 320f7b4e1f56ebc7c423680e25cd8142b633da1f [commit tree]
+     drawn: kind "frame", index 951, tick 1902, take "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", width 1280, height 720, format "1280x720", tier "film", samples 1, diagnostic "ids", seed 1936, preset "gate", drawCalls 380, triangles 3360295
+     take: {"id": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "preset": "gate", "presetBuilt": true, "presetLacks": null, "seed": 1936, "inputs": 1779, "inputsHandled": 1779, "frames": 952, "standIn": true, "scene": "world"}
+     command: npm run still -- --scene world --take /home/user/workspace/ste/out/work/disc/take-gate-disc.page.json --frame 951 --tier film --diagnostic ids --out out/work/rows-scratch/disc-frame951.film.ids.png
+     start: 2:48:02 PM MT
+     free before: 1973 MB (df -m)
+     end: 2:48:13 PM MT
+     seconds by the clock (date +%s): 11
+     exit code: 0
+     cut for the disk: 0
+     least free while drawing: 1971 MB (df -m, read every 2 s)
+  after: out/work/rows/disc-after-baf0b0e10/disc-frame-film/disc-frame951.film.ids.png  16487 B  1280x720  tier film, diagnostic ids, seed 1936
+     sha256 e723cebbd26a22c588549854f693e7ceeca3fe2e2dccd3d60c56aeb425ed993b (the file's own bytes hash to the same)
+     pixelSha256 03bc1a0c7533635843ea761d001fa4c73e3a228f33f00fb0dbfd1636cb10a4eb [the still tool's record]
+     record: code.commit baf0b0e1099f5e1c4ab9cebd297f42ab08b06500, code.commitDirty False; the tree drawn: baf0b0e1099f5e1c4ab9cebd297f42ab08b06500 60c7f4951af3fce0c399deeb5927231b3a5d0254 [commit tree]
+     drawn: kind "frame", index 951, tick 1902, take "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", width 1280, height 720, format "1280x720", tier "film", samples 1, diagnostic "ids", seed 1936, preset "gate", drawCalls 380, triangles 3410115
+     take: {"id": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "preset": "gate", "presetBuilt": true, "presetLacks": null, "seed": 1936, "inputs": 1779, "inputsHandled": 1779, "frames": 952, "standIn": true, "scene": "world"}
+     command: npm run still -- --scene world --take /home/user/workspace/ste/out/work/disc/take-gate-disc.page.json --frame 951 --tier film --diagnostic ids --out out/work/rows-scratch/disc-frame951.film.ids.png
+     start: 2:40:35 PM MT
+     free before: 1974 MB (df -m)
+     end: 2:40:43 PM MT
+     seconds by the clock (date +%s): 8
+     exit code: 0
+     cut for the disk: 0
+     least free while drawing: 1972 MB (df -m, read every 2 s)
+
+THE DISC'S BOX, from the film ids pair: 24180 px differ of 921600; box x 528..717, y 360..549
+PLAIN PAIR: 24693 px differ of 921600; their box: x 527..718, y 360..549
+  inside the disc's box: 24686 px differ (largest difference 107)
+  outside the disc's box: 7 px differ; largest difference outside 43; their own box x 527..718, y 449..453
+  by the ids' own px (finer than the box): on px whose id changes 24180 differ; on px whose id does not change 513 differ, largest difference there 68
+  outside, px by difference: 9: 2, 20: 1, 28: 1, 35: 1, 42: 1, 43: 1
+  outside, within 1 px of the box's edge: 7 px
+  outside, within 2 px of the box's edge: 7 px
+  outside, within 4 px of the box's edge: 7 px
+  outside, within 8 px of the box's edge: 7 px
+  outside, within 16 px of the box's edge: 7 px
+  outside, within 32 px of the box's edge: 7 px
+  outside, within 64 px of the box's edge: 7 px
+  outside, within 128 px of the box's edge: 7 px
+  outside, within 256 px of the box's edge: 7 px
+  outside, farthest from the box's edge: 1 px; mean difference outside 26.57; brighter after 0, darker after 7
+  outside, by side of the box: left 2, right 5, above 0, below 0 (a px may count on two sides)
+  outside, the after ids still's colours under the differing px (count, RGBA): [(7, (129, 163, 166, 255))]
+  the 513 differing px whose id does not change: within 1 px of a px whose id changes: 507
+  the 513 differing px whose id does not change: within 2 px of a px whose id changes: 513
+  the 513 differing px whose id does not change: within 3 px of a px whose id changes: 513
+  the 513 differing px whose id does not change: within 4 px of a px whose id changes: 513
+  farther than 4 px from every px whose id changes: 0
+  of those within 1 px: largest difference 68; brighter after 62, darker after 445
+  the px outside the box, each (x, y, difference): (718, 449, 20), (718, 450, 28), (718, 451, 43), (527, 452, 9), (718, 452, 42), (527, 453, 9), (718, 453, 35)
+  the samples a px: plain 16, ids 1 [the records]
