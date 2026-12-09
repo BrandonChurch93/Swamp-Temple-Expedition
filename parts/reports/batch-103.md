@@ -186,3 +186,12 @@ I stood: six commands, each a read by git at `9cc2a3ad` or `17a6d9df`, and one r
 All the saved notes were then read whole, the newest first, from 7:15:27 PM MT. Nothing was laid, pushed,
 mailed or run on the tree in that time, and nothing done before the reading stands against a note. The
 slip is the order. Named to the deputy by mail at 7:17 PM MT.
+
+## After the lines: main merged
+
+Written 8:11 PM MT, Dec 8, 2026, from the clock. `main` had moved to `b279374b`
+(`b279374ba769929b5112de0abf25bcfd1d0ad1b0`): against `71194540` `kit/CLOCK.json` and `kit/PROGRESS.md`
+alone (MEASURED by `git diff --stat`). It is merged into this branch (`47d97b70`, by `git merge` alone). On
+that merge the kit's readers ran: 15 files of 15, 267 tests of 267, and `npx tsc --noEmit -p .` exit 0
+(8:11 PM MT). The five lines above stand on `a3784173`; over it this branch holds this report and the
+kit's two files from `main`, nothing else.
