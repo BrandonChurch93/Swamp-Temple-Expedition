@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:48 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:58 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -34,6 +34,15 @@ creatures_builder to the lead. Written 3:48 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 3:58 AM MT, Dec 9: the four on the merged head ended; one test stopped by an ended browser, run again alone now
+
+- The four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` (the take's branch with main `1ae62470a4108e88a644ba32346c424128668f49` merged in), alone, 2:51:09 AM to 3:56:46 AM MT, MEASURED from the run's own files: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; `npm run determinism` exit 0; `npm test` exit 1, printed: "Test Files  1 failed | 252 passed (253)"; "Tests  1 failed | 2745 passed | 1 expected fail | 2 skipped (2749)"; "Duration  3867.39s".
+- The one test: `tests/tools/seq.test.mjs`, the blockout trial. Its printed cause: "seq: page.evaluate: Target page, context or browser has been closed". That is an ended browser: by the lead's note n2780 no red and no green. The file is the tools'; I change nothing in it.
+- By that note: room made with nothing running, the sizes read first: the build folder (336 MB) and the packed models' cache (229 MB), both made again by the build. Free after: 2,049 MB, MEASURED. Then the file run again alone. My first such run counts for nothing: with the build folder cleared its page tests were skipped; my mistake in the order. It runs again now, the build first (begun 3:57:48 AM MT).
+- Nothing is drawn yet. The proof (step 3 of the deputy's note n3409) follows that run, one draw at a time.
+- Main has not moved since entry 548.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 3:48 AM MT, Dec 9: the four still run on the merged head
 
 - The four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` (the take's branch with main `1ae62470a4108e88a644ba32346c424128668f49` merged in) run alone since 2:51:09 AM MT: tsc 0 and build 0, the tests under way (read from the run's own status file at 3:48 AM MT; the tests' own process is alive). No result yet. Free on my disk at 3:48 AM MT: 1,436 MB, MEASURED; nothing is cleared beside the running four.
