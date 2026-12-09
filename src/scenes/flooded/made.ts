@@ -8,10 +8,13 @@
 // file stands in the layout's own frame, so it is drawn with no turn, moved by what the state has moved its thing
 // from the layout's place: the far door by its travel as it sinks, every thing by the metres the temple is down.
 // No point and no solid of the layout moves; what stops the walker is the layout's box as before.
+// The floors that the walk joins where the layout lists none (../logrun/blockout.ts, `joinsOf`) are no things of
+// the layout: each is read here by its own box, as the walk makes it that day, and is drawn as its made file the
+// same way, moved by what the state has moved its stand-in.
 import { NO_TURN, type BuiltModel, type DrawList, type StandIn } from '../../core/draw.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, type UnitBuild } from '../area.ts';
-import { poseOf, shapeOf, thingsOf, type Thing } from '../logrun/blockout.ts';
+import { joinsOf, joinStandIn, poseOf, shapeOf, thingsOf, type Thing } from '../logrun/blockout.ts';
 import table from '../../../public/models/flooded/models.json';
 import rows from './parts.json';
 
@@ -40,6 +43,12 @@ type MadeBuild = UnitBuild & { models: string; files?: Record<string, string> };
 /** The thing of the layout a part is, or nothing. */
 const thingOf = (sources: WalkSources, part: string): Thing | undefined => thingsOf(sources, UNIT).find((t) => t.part === part);
 
+/** The grey stand-in of a floor that the walk joins where the layout lists none, at the floor's own place, or nothing where the part is no such floor. */
+export const joinedOf = (sources: WalkSources, part: string): StandIn | undefined => {
+  const join = joinsOf(sources, UNIT).find((j) => j.part === part);
+  return join && joinStandIn(UNIT, join);
+};
+
 /**
  * The made shape of one part as the page draws it, moved by `by` from where the bake built it, or nothing where no
  * made file is handed in for the part. A tier that the config names a smaller set for takes the file of the same
@@ -55,13 +64,13 @@ export function builtOf(sources: WalkSources, part: string, by: readonly number[
 
 /**
  * A drawing with each stand-in of a thing that a made file is handed in for drawn as that file, moved by what
- * the stand-in is moved from the layout's place. Every other thing is drawn as it was.
+ * the stand-in is moved from the layout's place (a joined floor: from the walk's place for it). Every other thing is drawn as it was.
  */
 export function withMade(sources: WalkSources, list: DrawList): DrawList {
   return list.map((t) => {
     if (t.is !== 'standin') return t;
     const thing = thingOf(sources, t.part);
-    const at = thing ? poseOf(thing.solid).p : undefined;
+    const at = thing ? poseOf(thing.solid).p : joinedOf(sources, t.part)?.pose.p;
     return (at && builtOf(sources, t.part, [t.pose.p[0] - at[0], t.pose.p[1] - at[1], t.pose.p[2] - at[2]])) || t;
   });
 }
@@ -74,7 +83,10 @@ export function greyOf(sources: WalkSources, list: DrawList): DrawList {
   return list.flatMap((t) => {
     if (t.is !== 'model' || t.unit !== UNIT) return [t];
     const thing = thingOf(sources, t.part);
-    if (!thing) return [];
+    if (!thing) {
+      const joined = joinedOf(sources, t.part);
+      return joined ? [{ ...joined, pose: { p: [joined.pose.p[0] + t.pose.p[0], joined.pose.p[1] + t.pose.p[1], joined.pose.p[2] + t.pose.p[2]], q: joined.pose.q } }] : [];
+    }
     const grey: StandIn = { is: 'standin', part: thing.part, unit: thing.unit, standIn: true, shape: shapeOf(thing.solid), pose: poseOf(thing.solid, t.pose.p) };
     return [grey];
   });
@@ -93,7 +105,7 @@ export function madeFaults(sources: WalkSources, drawn: DrawList): string[] {
     const [t] = mine;
     const want = builtOf(sources, row.part)!;
     if (t.is !== 'model' || t.standIn !== false) { faults.push(`${row.part}: it is not drawn as its made file`); continue; }
-    if (!thingOf(sources, row.part)) faults.push(`${row.part}: it is no thing of the layout`);
+    if (!thingOf(sources, row.part) && !joinedOf(sources, row.part)) faults.push(`${row.part}: it is no thing of the layout and no floor the walk joins`);
     if (t.unit !== UNIT) faults.push(`${row.part}: its unit is ${t.unit}, not ${UNIT}`);
     if (t.file !== want.file || JSON.stringify(t.files ?? {}) !== JSON.stringify(want.files)) faults.push(`${row.part}: it is not drawn from the file the table names`);
     if (t.pose.q.some((v, k) => v !== NO_TURN[k])) faults.push(`${row.part}: it is drawn turned`);

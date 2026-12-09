@@ -126,6 +126,36 @@
    "sha256": "b24b60a970b75784369ff7eecd75d5ede4e4a0d9417de8de531c554cfc9f949f"
   },
   {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-1",
+   "file": "floor-joined-where-the-layout-lists-none-1.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 138,
+   "bytes": 9340,
+   "sha256": "97794eff209eb2f7b60b4e810b88e9ebd5270c9c4ca1f88f0d29b86109de7cc2"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-2",
+   "file": "floor-joined-where-the-layout-lists-none-2.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 90,
+   "bytes": 7120,
+   "sha256": "776109e3d4c65cc1d98b009b6258e3b1522af988dcf598815f07d1000dcbb875"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+   "file": "floor-joined-where-the-layout-lists-none-3.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 90,
+   "bytes": 7124,
+   "sha256": "c41627f1773ba8aa9dda1089dc5d73c2342bdaa0e7a1e42067448bfae128af23"
+  },
+  {
    "part": "flooded.floor-of-the-deep-pool-far-part",
    "file": "floor-of-the-deep-pool-far-part.glb",
    "materials": [
@@ -554,7 +584,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 82206,
+ "triangles": 82524,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -770,7 +800,8 @@
    "algae": {
     "pointsUnderWater": 5228,
     "pointsRaised": 1079
-   }
+   },
+   "joins": 3
   }
  }
 }

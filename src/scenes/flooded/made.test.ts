@@ -1,6 +1,7 @@
 // The made shapes of the flooded room: each thing that a made file is handed in for is drawn once as that file,
 // where the state has its thing, both sets lie beside their tables byte for byte, the table is the one the config
-// names, and each row of parts.json that hands a file in reads built by script. Each check fails on a broken copy.
+// names, and each row of parts.json that hands a file in reads built by script. A floor that the walk joins where
+// the layout lists none is held to the walk's own box for it. Each check fails on a broken copy.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
@@ -8,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
-import { thingsOf } from '../logrun/blockout.ts';
+import { joinsOf, thingsOf } from '../logrun/blockout.ts';
 import { drawing } from './draw.ts';
 import { bake, builtOf, greyOf, handedIn, handedInBy, madeFaults, withMade } from './made.ts';
 import { mechanism, sinkersOf, system, UNIT, type FloodedSlot } from './system.ts';
@@ -58,6 +59,14 @@ function readGlb(path: string): { materials: string[]; min: number[]; max: numbe
   const posed = (doc.nodes ?? []).some((n) => ['translation', 'rotation', 'scale', 'matrix'].some((k) => k in n));
   return { materials: (doc.materials ?? []).map((m) => m.name), min: of(Math.min, 'min'), max: of(Math.max, 'max'), posed, points };
 }
+
+/** The box a made file is held to: its thing's box of the layout, or, for a floor that the walk joins where the layout lists none, the walk's own box for it that day. */
+const boxOfPart = (part: string): { centre: readonly number[]; size?: readonly number[] } | undefined => {
+  const thing = thingsOf(sources, UNIT).find((t) => t.part === part);
+  if (thing) return thing.solid;
+  const join = joinsOf(sources, UNIT).find((j) => j.part === part);
+  return join?.shape.kind === 'box' ? join.shape : undefined;
+};
 
 /** How far a made file stands out of a box of the layout, in metres: 0 where it lies inside it. */
 const outOf = (glb: { min: number[]; max: number[] }, solid: { centre: readonly number[]; size?: readonly number[] }): number => {
@@ -132,7 +141,7 @@ describe('the made shapes of the flooded room', () => {
   });
   it('holds every file of both sets in its own thing\'s box of the layout, with no pose, wearing only surfaces the look holds', () => {
     const things = thingsOf(sources, UNIT);
-    const faults = (proudM: number, known: readonly string[], boxOf = (part: string) => things.find((t) => t.part === part)?.solid, leavesM: Record<string, number> = build.leavesM ?? {}): { faults: string[]; most: number } => {
+    const faults = (proudM: number, known: readonly string[], boxOf = boxOfPart, leavesM: Record<string, number> = build.leavesM ?? {}): { faults: string[]; most: number } => {
       const out: string[] = [];
       let most = 0;
       // A thing the config names (`leavesM`) is held to its own allowance, and every other thing to `proudM`.
@@ -162,7 +171,7 @@ describe('the made shapes of the flooded room', () => {
     // The broken copies of the allowance: one that names no thing of the layout; one of nothing for a thing whose file
     // stands out of its box, which `proudM` would let pass.
     expect(faults(build.proudM, surfaces, undefined, { ...build.leavesM, [`${UNIT}.no-such-thing`]: 1 }).faults).toEqual([`leavesM names ${UNIT}.no-such-thing, which is no thing of the layout`]);
-    const proudest = bake.parts.filter((row) => !(row.part in (build.leavesM ?? {}))).map((row) => ({ part: row.part, proud: outOf(readGlb(`${folder}/${row.file}`), things.find((t) => t.part === row.part)!.solid) })).sort((p, q) => q.proud - p.proud)[0];
+    const proudest = bake.parts.filter((row) => !(row.part in (build.leavesM ?? {}))).map((row) => ({ part: row.part, proud: outOf(readGlb(`${folder}/${row.file}`), boxOfPart(row.part)!) })).sort((p, q) => q.proud - p.proud)[0];
     expect(proudest.proud).toBeGreaterThan(0);
     expect(faults(build.proudM, surfaces, undefined, { ...build.leavesM, [proudest.part]: 0 }).faults.some((f) => f.includes('out of its thing\'s box'))).toBe(true);
     expect(Object.keys(build.leavesM ?? {}).length).toBeGreaterThan(0);
@@ -216,6 +225,47 @@ describe('the made shapes of the flooded room', () => {
     expect(faults(build.leavesOverEyeM + 1, clearM).faults).not.toEqual([]);
     const fromM = Math.max(build.leavesOverEyeM, held.lowestM - layout.eye_height_m + 0.01);
     expect(faults(fromM, clearM, Math.max(...Object.values(build.leavesM ?? {}))).faults).not.toEqual([]);
+  });
+  it('holds each floor that the walk joins where the layout lists none to the walk\'s own box for it, in both sets: its file stands in that box and fills it, it is drawn once as that file, and a floor that the walk has moved is caught', () => {
+    const joins = joinsOf(sources, UNIT);
+    expect(joins.length).toBeGreaterThan(0);
+    const faults = (boxOf: (part: string) => { centre: readonly number[]; size?: readonly number[] } | undefined): string[] => {
+      const out: string[] = [];
+      for (const path of [tablePath, ...Object.values(build.files ?? {})]) {
+        const dir = path.slice(0, path.lastIndexOf('/'));
+        const rows = (JSON.parse(readFileSync(resolve(ROOT, path), 'utf8')) as typeof bake).parts;
+        for (const join of joins) {
+          const row = rows.find((r) => r.part === join.part);
+          const box = boxOf(join.part);
+          if (!row || !box) { out.push(`${dir}: no made file or no box for ${join.part}`); continue; }
+          const glb = readGlb(`${dir}/${row.file}`);
+          const size = box.size ?? [0, 0, 0];
+          const short = Math.max(...[0, 1, 2].flatMap((a) => [glb.min[a] - (box.centre[a] - size[a] / 2), box.centre[a] + size[a] / 2 - glb.max[a]]));
+          if (outOf(glb, box) > build.proudM) out.push(`${dir}/${row.file}: it stands out of the walk's floor: the bake has to run again`);
+          if (short > build.proudM) out.push(`${dir}/${row.file}: it does not fill the walk's floor: the bake has to run again`);
+        }
+      }
+      return out;
+    };
+    expect(faults(boxOfPart)).toEqual([]);
+    // Each is drawn once, as its made file where the walk has its floor, and the grey reading of the checks gives its stand-in back there.
+    const list = drawing.draw(undefined, 0, world);
+    for (const join of joins) {
+      const mine = list.filter((t) => 'part' in t && t.part === join.part);
+      expect(mine.length, join.part).toBe(1);
+      expect(mine[0].is, join.part).toBe('model');
+      const grey = standInsOf(greyOf(sources, list)).filter((s) => s.part === join.part);
+      expect(grey.length, join.part).toBe(1);
+      expect(grey[0].pose.p, join.part).toEqual(join.shape.kind === 'box' ? join.shape.centre : undefined);
+    }
+    // The broken copies: a floor that the walk has moved along the way by twice the allowance, and one that it has made longer by as much at each end.
+    const moved = (by: number, longer: number) => (part: string) => {
+      const box = boxOfPart(part)!;
+      return { centre: [box.centre[0], box.centre[1], box.centre[2] + by], size: [box.size![0], box.size![1], box.size![2] + longer] };
+    };
+    expect(faults(moved(2 * build.proudM, 0)).some((f) => f.includes('stands out'))).toBe(true);
+    expect(faults(moved(0, 4 * build.proudM)).some((f) => f.includes('does not fill'))).toBe(true);
+    expect(faults(() => undefined).length).toBe(joins.length * (1 + Object.keys(build.files ?? {}).length));
   });
   it('keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught', () => {
     const builtFaults = (rows: typeof file.parts): string[] => rows.flatMap((row) => {

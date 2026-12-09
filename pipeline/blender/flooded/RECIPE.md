@@ -12,7 +12,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 
 ### The parts and their rows
 
-`src/scenes/flooded/parts.json` holds 57 rows. 53 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 31 of `walk_builder`'s takes 1 to 54, which read `stand-in`: a row's word changes on the lead's word only. 4 are drawn grey.
+`src/scenes/flooded/parts.json` holds 57 rows. 56 name a made file, which the page draws: 22 of `scenes_far_builder` (they read built by its script) and 34 of `walk_builder`'s takes 1 to 55, which read `stand-in`: a row's word changes on the lead's word only. 1 is drawn grey.
 
 | Row | Made file (full set) | Triangles |
 |---|---|---|
@@ -21,6 +21,9 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Carved head on the back wall, right (ring) | `carved-head-on-the-back-wall-right-ring.glb` | 59,756 |
 | Carved head on the right wall, far (ring half in the water) | `carved-head-on-the-right-wall-far-ring-half-in-the-water.glb` | 39,652 |
 | Carved head on the right wall, near (no ring) | `carved-head-on-the-right-wall-near-no-ring.glb` | 139,848 |
+| Floor joined where the layout lists none, 1 | `floor-joined-where-the-layout-lists-none-1.glb` | 448 |
+| Floor joined where the layout lists none, 2 | `floor-joined-where-the-layout-lists-none-2.glb` | 180 |
+| Floor joined where the layout lists none, 3 | `floor-joined-where-the-layout-lists-none-3.glb` | 168 |
 | Floor of the deep pool, far part | `floor-of-the-deep-pool-far-part.glb` | 13,884 |
 | Floor of the deep pool, main part | `floor-of-the-deep-pool-main-part.glb` | 41,310 |
 | Kerb along the back ledge | `kerb-along-the-back-ledge.glb` | 3,336 |
@@ -48,7 +51,7 @@ Written Dec 5, 2026, 12:04 AM MT, by `walk_builder`, by the lead's note n2700 (D
 | Wading ledge: in front of the back wall | `wading-ledge-in-front-of-the-back-wall.glb` | 1,342 |
 | Wading ledge: landing at the foot of the stair | `wading-ledge-landing-at-the-foot-of-the-stair.glb` | 910 |
 
-Drawn grey: Water of the flooded room; Floor joined where the layout lists none, 1; Floor joined where the layout lists none, 2; Floor joined where the layout lists none, 3.
+Drawn grey: Water of the flooded room.
 
 The back wall's three carved heads are built from take 41 (the lead's own mail of 7:05 AM MT, Dec 7, 2026, corrected 7:08 AM MT: the three heads only, each inside its box). The back wall's ray is not made: that step stays stopped until the lead's word (n2650, n2700 point 4, n2880 point 4). The two heads on the right wall are built from take 2 (n2880, point 4).
 
@@ -776,4 +779,16 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - Named, MEASURED: six more files came out of this bake with other bytes than take 52's though no number of theirs changed; in the five that were read, one to four tangents stand off take 52's by 0.0001 and nothing else differs (the right wall: 4 of 30,432 points; the left wall beyond the doorway, the back wall's middle head and the toppled head: 2 points each; the far head of the right wall: 1; the back wall's right head: its bytes differed, its points were not counted before take 52's bytes were put back). None of the six is handed in: take 52's bytes stay for them. Not taken here: the walls' faces (ask 22), the back wall's heads (asks 17 and 20), the roots at the left edge, the near head's smooth skin.
 - 53 files. The full set 809,042 triangles and 34,943,544 bytes, the smaller set 82,206 triangles and 4,531,688 bytes. 2 files new or changed, 51 the same bytes as take 52 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1557 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`; the far head of the right wall 0.191 m below its box, under the room's water alone and no nearer the walker's way than its box's own face (the third entry of `leavesM`, on trial). The back wall's middle and right head stand 0.0001 m out of their boxes at most: inside them; the left head's roots stand 0.122 m over its box at the wall (`proudM` 0.15), the head itself inside it. The silt and its weed stand 0.142 m over the pool's floors' boxes at most (`proudM` 0.15); the boulder 0.0000 m and the pool's ring head 0.0000 m out of theirs. The toppled head with its roots and weed stands 0.0021 m out of its box at most.
 - Every row of these takes stays `stand-in` and names its made files.
+
+## Take 55 of `walk_builder` (Dec 8, 2026, 9:27 PM MT)
+
+- branch `agent/walk-rooms-bake`, commit `9a328e5a`; the same command as above, in that branch's tree.
+- Why: `parts/PARTS.json` held three parts of this room as grey stand-ins with no made file, `Floor joined where the layout lists none, 1` to `3` (the deputy's note n3306, the lead's words in it: `building parts that PARTS still records as stand-ins`). They are no solids of `world/layout.json`: the walk lays them where the layout's way crosses ground of the room that no floor of the layout lies under (`src/scenes/logrun/blockout.ts`, `joinsOf`), as wide as the doorway, at the height of the floor before.
+- Where each lies, MEASURED from `world/layout.json` and the walk by code: 1 is the sill of the way in, x -0.6 to 0.6, y -2.5 to 0, z -28.673 to -27.995, between the hall's `Floor slabs` (top 0, ending at z -28.0) and `Step down 1` (top -0.2, from z -28.6): its top and the 0.2 m of its face over the first step are open to the eye. 2 lies between `Step down 10` (top -2.0) and the landing at the foot of the stair (top -2.2), y -2.5 to -2.0, z -31.918 to -31.527, under the room's water. 3 lies under the far door, y -2.5 to -2.2, z -39.6 to -38.886: the door stands on it and, sunk, stands in it, so no eye of the route sees it.
+- How it is built (`things.joins`; its `note` says the same): one worn stone each, of the room's floor (`stone.floor`, the surface `wet-wall-block-stone`), inside the floor's own box; top and four sides made, the under side not. The boxes stand in `shapes.json` as rows, the walk's own numbers on main `59ce76b4`, read by a probe and not typed by hand; `src/scenes/flooded/made.test.ts` holds each made file to the box the walk makes that day, so a floor that the walk moves fails there until the bake has run again.
+- How it is drawn: `src/scenes/flooded/made.ts` reads a joined floor by the walk's box for it (`joinedOf`), draws its made file where its stand-in stood, moved as the state moves the stand-in, and gives the stand-in back to the checks that every folder shares. What the walker stands on is the walk's floor as before: no floor, no solid and no way changed.
+- Named, MEASURED: six files came out of this bake with other bytes than the branch's though no number of theirs changed (the back wall's middle and right heads, the near head of the right wall, the left wall's near part, the right wall, the toppled head): in each, one to four tangents stand off by 0.0001 or 0.0002 and nothing else differs. None of the six is handed in: the branch's bytes and rows stay for them, and the tables are the branch's with the three new rows laid in.
+- Not seen on the page: no still was drawn of this take (the deputy's note n3306: `A draw that has not started when my line comes does not start.`). How the sill reads beside the hall's paving and the first step is UNKNOWN until a still is allowed; by the numbers it is one stone 1.2 m wide and 0.68 m long, where the room's floor stones are cut 0.45 to 1.0 m (`stone.floor`).
+- 56 files. The full set 809,838 triangles and 34,987,784 bytes, the smaller set 82,524 triangles and 4,555,272 bytes. 3 files new or changed, 47 the same bytes as take 54 (MEASURED). The three joined floors' files stand 0.0033 m out of the walk's boxes for them at most and reach to within 0.0061 m of every face of them. The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1557 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`; the far head of the right wall 0.191 m below its box, under the room's water alone and no nearer the walker's way than its box's own face (the third entry of `leavesM`, on trial). The back wall's middle and right head stand 0.0001 m out of their boxes at most: inside them; the left head's roots stand 0.122 m over its box at the wall (`proudM` 0.15), the head itself inside it. The silt and its weed stand 0.142 m over the pool's floors' boxes at most (`proudM` 0.15); the boulder 0.0000 m and the pool's ring head 0.0000 m out of theirs. The toppled head with its roots and weed stands 0.0021 m out of its box at most.
+- Every row of this take stays `stand-in` and names its made file.
 
