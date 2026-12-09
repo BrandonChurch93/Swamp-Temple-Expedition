@@ -19,6 +19,9 @@ import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastSt
 import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../walk/contract.ts';
 import { bake as stoneBake, stoneOf } from './stone.ts';
 import { pieces as vinePieces, vinesOf } from './vines.ts';
+import { PUBLIC_DIR } from '../../core/public-dir.ts';
+import { discBuilt } from './draw.ts';
+import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../build/page-cut.ts';
 import { UNIT, closedShareAt, discRows, doorState, gapPoint, insideM, isThrough, rollTicks, shutRows, slamTicks, socketShape, system, type GateBuild, type GateSlot } from './system.ts';
 
 const slotOf = (state: WorldState) => state.slots[UNIT] as GateSlot;
@@ -110,7 +113,7 @@ describe('the gate', () => {
       if (files.length && wordWaits.has(row.id)) {
         // The thing in pieces (the vines over the door) and the front's dressing (the roots and the moss over the tiers): its made files are laid and drawn, and its row's word waits for the lead's look
         // (the lead's note n2630 of Dec 4, 2026, 8:10 PM MT, point 1): it reads a stand-in, names the files the page draws, and names no script.
-        // (The stone disc in the door's seat is a piece drawn under the door's part and stays a stand-in: the whole thing is what has no stand-in.)
+        // (The stone disc in the door's seat is the hands' built file under the hands' own part, ./draw.ts, discBuilt: it is no piece of the door's part; the whole thing is what has no stand-in.)
         expect(wholeStandIns.has(row.id), `${row.id} is a model and a stand-in`).toBe(false);
         expect(files.filter((f) => !row.madeOf.files.includes(f)), row.id).toEqual([]);
         expect(Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade)), row.id).not.toContain(row.state);
@@ -128,7 +131,27 @@ describe('the gate', () => {
         expect(row.madeOf.script, row.id).toBeUndefined();
       }
     }
-    expect([...new Set([...models.map((m) => m.part), ...standIns])].filter((part) => !ids.includes(part))).toEqual([]);
+    // The stone disc in the door's seat is the hands' thing, drawn from the hands' built file under the hands' own part id (./draw.ts, discBuilt): its row stands in the hands' list of parts, not in this folder's.
+    // It is the disc and no other thing of the hands (the lead's word of Dec 9, 2026, 12:23 AM MT, point 1 c): its id among the hands' things is written here once; the unit and the file are the config's.
+    const DISC = 'disc';
+    const named = json<{ tools: { parts: { handsUnit: string } }; hands: { build: { toolModels: Record<string, string> } } }>('config', 'showcase.json');
+    const lent = discBuilt(sources);
+    expect(lent).not.toBeNull();
+    expect(json<{ parts: { id: string }[] }>('src', lent!.unit, partsOf.file).parts.map((p) => p.id)).toContain(lent!.part);
+    expect(lent).toEqual({ part: `${named.tools.parts.handsUnit}.${DISC}`, unit: named.tools.parts.handsUnit, file: `${PUBLIC_DIR}/${named.hands.build.toolModels[DISC]}` });
+    expect(models.filter((m) => m.part === lent!.part).every((m) => m.unit === lent!.unit && m.standIn === false && m.file === lent!.file && existsSync(resolve(ROOT, m.file)))).toBe(true);
+    // And no stand-in is drawn under the lent part at any state (point 1 a).
+    expect(standIns.has(lent!.part)).toBe(false);
+    expect([...new Set([...models.map((m) => m.part), ...standIns])].filter((part) => part !== lent!.part && !ids.includes(part))).toEqual([]);
+  });
+
+  // The page carries the config cut to the keys the folders list (src/build/page-cut.ts), and the cases above read the whole config: a disc found in the whole config alone is no disc on the page (the lead's word of Dec 9, 2026, 1:32 AM MT).
+  const named = json<unknown>('config', 'showcase.json');
+  it('hands the built disc back from the config as the page carries it (cut to the keys the folders list)', async () => {
+    const cut = cutToPaths(named, pathsForFolders(await gatherConfigPaths(ROOT)));
+    const onPage = discBuilt({ ...sources, config: cut as never });
+    expect(onPage).not.toBeNull();
+    expect(onPage).toEqual(discBuilt(sources));
   });
 
   it('holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut', () => {
@@ -194,8 +217,12 @@ describe('the gate', () => {
       expect(solid[0].solid, stateId).toBe(true);
       expect(solid[0].shape.centre, stateId).toEqual(centre);
       expect({ ...solid[0].shape, centre: door.centre }, stateId).toEqual(shapeOf(door));
-      // The disc: in the door once it is fitted, and it goes with the door.
-      const disc = things.filter((t) => t.piece === 'disc');
+      // The disc: in the door once it is fitted, and it goes with the door: the hands' built file under the hands' own part (./draw.ts, discBuilt), and no grey cylinder of it under the door's part.
+      // It is found by its part or by its file (the lead's word of Dec 9, 2026, 12:23 AM MT, point 1 b), and each thing found is held to the part, the unit, the file and to being no stand-in.
+      const lent = discBuilt(sources)!;
+      const disc = drawn(UNIT, state).flatMap((t) => (t.is !== 'words' && (t.part === lent.part || (t.is === 'model' && t.file === lent.file)) ? [t] : []));
+      expect(things.filter((t) => t.piece === 'disc').length, stateId).toBe(0);
+      for (const found of disc) expect(found, stateId).toMatchObject({ is: 'model', part: lent.part, unit: lent.unit, standIn: false, file: lent.file });
       expect(disc.length, stateId).toBe(wanted === 'none' ? 0 : 1);
       if (disc.length) expect([disc[0].pose.p[0], disc[0].pose.p[1]], stateId).toEqual([centre[0], centre[1]]);
       // What a hand can do at the socket: fit it where the fit leads from, turn it where the turn leads from, and
