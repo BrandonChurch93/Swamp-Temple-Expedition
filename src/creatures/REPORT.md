@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:53 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:02 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:02 PM MT, Dec 8: the joints' trial is laid in my working tree, not committed; its check runs; slip 330
+
+- The trial of entry 488 ended (its still at 7:54:54 PM MT). MEASURED between the thirty-seventh take's still and the trial's, the same four views at the preview tier, tick 520: points that moved 3,640 (the scratch camera set back), 8,405 (from the eyes), 11,439 (three quarters), 21,006 (behind and above); the mean of the moved points rose from 17.8 to 29.9, from 15.3 to 27.8, from 16.4 to 29.0 and from 10.1 to 22.6 of 255: the near-black joints are lighter. I opened both pairs beside picture S08 and two close cuts at about 7:55 PM MT, unmarked, and took it as a gain; what is seen goes into my report after I have opened them again, not from memory.
+- The bake branch holds it as the thirty-eighth take: `71785dba067c50fbb24e643e56f29ae1fadac198` (the script's `tube()` and one key of `proportions.json`, `tone.jointSkinFold`, with its note). Baked again at that commit: the same bytes (MEASURED by sha256).
+- At 7:59 PM MT the take was laid in my working tree, NOT committed: seven files (the two bodies, their record, the model's and the parts' tables, the recipe, the row). Its check runs now, alone: tsc 0 and the six near files green so far; the whole take's test and the performer's whole test have not ended. It is committed only if the whole take's sum stays 8f4c7ef821cc38fe7988f6bc8a8f2499a6dab544ce9503d62f11c8a6a2039935 over 41,080 ticks, as the four on `3a970a86` printed it; then its own four, alone.
+- SLIP 330, mine (about 7:58 to 8:01 PM MT): after one more cut of my memory I went on before the reread of my saved brief: eight commands: reads of two scratch scripts and of the last lay's record; the lay's script written; a read of the take's line in two logs; the lay itself in my working tree, uncommitted; the start of its check and a line in my notes; the start of the wait; a read of my last report's fill script; one poll. No picture opened or made, no commit, no push, no mail, nothing deleted, nothing pushed that moves the take. The reread is done whole now, beside the running check, as reads of text alone.
+- Free room on my machine: 1470 MB, read with this entry; under 2 GB.
+- Main has not moved since entry 488.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:53 PM MT, Dec 8: a scratch trial on the joints' dark band runs; slip 329
 
 - In scratch alone (the bake branch's tree, nothing committed, nothing laid): a trial that keeps a leg joint's darker skin to the inside of the bend and gives the rest of the joint's ring the limb's own tone, with every hair as the thirty-seventh take has it. Its bake ended at 7:47 PM MT (MEASURED from its record: the film tier's file 9,634,952 bytes with 35,112 hairs, the thinner one 3,970,192 bytes with 14,601 hairs; the same counts and sizes as the thirty-seventh take). Its still at the preview tier beside picture S08 is being drawn now; I have not opened it yet, so nothing is SEEN.
