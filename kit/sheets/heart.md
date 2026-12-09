@@ -181,6 +181,10 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("he
 
 ## Materials
 
+`kit/02-SUBJECT.md`, Materials, line 210:
+
+> - Stone (10): Wet wall block stone; Ripple-ring carved stone; Causeway paving; Mossy kerb stone; Causeway head stone, pitted with lichen; Wall-head stone, wet with green streaks; Round door stone; Stone disc; Sunken mossy stone; Idol stone, mottled green
+
 `kit/02-SUBJECT.md`, Materials, line 211:
 
 > - Wood, bark and roots (8): Swamp trunk bark; Dock and boardwalk wood; Boat wood; Spiked log: bark, cut end and spikes; Pale root bark of the temple tree; Hanging root curtain; Bark of the heart tree; Cracked grey root bark
@@ -189,7 +193,19 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("he
 
 > The picture and the crop that show each material best are in `world/inventory.json`.
 
+## What the walker can do
+
+`kit/02-SUBJECT.md`, What the walker can do, line 238:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Cuts the roots away from the idol and takes it | The machete, then a hand | The flood starts |
+
 ## How danger works
+
+`kit/02-SUBJECT.md`, How danger works, line 261:
+
+> - Most danger is the place answering what the walker did (the outline). Taking the idol starts the flood.
 
 `kit/02-SUBJECT.md`, How danger works, line 269:
 
@@ -208,6 +224,18 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("he
 `kit/02-SUBJECT.md`, How danger works, line 306:
 
 > - His set-back point is that of the room furthest toward the way out that he has come into. A room counts as come into when he passes its point going out (the line through the point, across the way): it is set as he passes that room's point going out, and it never moves back. At the start of the escape the room is the first one, the heart. Where he stands when he is caught does not change it: a walker who turns back through a doorway and is caught behind it is set back to the point of the room he turned back from. So in the escape the obstacle of the general rule is the room of his set-back point, wherever the water catches him (the manager's call, Dec 2, 2026).
+
+## The pick-up messages
+
+`kit/02-SUBJECT.md`, The pick-up messages, line 332:
+
+> - A thing the walker needs later is treated the same way once it is taken (`messages.neededLater`): "Pick up the stone disc." "Pick up the idol." Neither has a start message. While the walker cuts within reach of a stone disc he has set down, its dropped words wait: the count of `messages.dropSeconds` starts when the cutting ends.
+
+## The app
+
+`kit/02-SUBJECT.md`, Moving and hands, line 366:
+
+> - The hands (`hands`): the machete in the main hand, the lantern in the other. The lantern rides on the belt hook and the machete in the sheath on the hip. The stone disc and the idol have no place to ride: the disc is carried in two hands, the idol in a hand. Which hand holds which is in `hands`.
 
 ## The units
 
@@ -278,6 +306,10 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("he
 `kit/02-SUBJECT.md`, Points the pictures do not settle, line 443:
 
 > 1. True sizes: every size is read off a picture against an assumed reference (a plank, a log, a wall course, a skull); no picture holds an object of measured size; where two references disagree (the flooded room, the heart) both figures are given.
+
+`kit/02-SUBJECT.md`, Points the pictures do not settle, line 452:
+
+> 10. The idol's size on the tree (0.3 m STATED; 0.45 m if the altar is 0.7 m high) and its final form, which was open with Brandon.
 
 `kit/02-SUBJECT.md`, Points the pictures do not settle, line 455:
 
