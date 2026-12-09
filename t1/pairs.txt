@@ -61,6 +61,7 @@ ROW escape.test, film still
      build: npm run build (in the scratch tree, at that head)
      whole and in order: yes
   PAIR escape.test film: DIFFERS: 26598 px differ of 4161600 [numpy]; box x 628..1168, y 554..1529 (px, from the top left); pixel hashes unequal; the two records' machine, graphics, browser and versions: the same (machine.freeMemoryGb left out: it moves from draw to draw)
+  THE LEAD'S MEASURE AND RULING (his, not far's; STATED to far by the deputy's note n3455; the PAIR line above stays far's own count): escape.test, film: by the lead's measure against the scratch ids stills of creatures, 26,598 px differ, 21,535 on the animal, 523 in its 2 px ring, 4,540 off, guard 0; all 4,540 lie on the one ids colour 177,127,78 below the animal in its own columns, each grew brighter (mean 1.07); the row passes by the lead's written exception of 9:23 AM MT (the animal's own change showing in the water below it; the mirror is not called proven; the rule of lead-0815 keeps its numbers).
 
 ROW escape.test, ids still (the build's own ids draw, `--diagnostic ids`)
   A: t1/A/escape.test.ids.png  120299 B  2720x1530  tier film (1 samples), diagnostic ids
