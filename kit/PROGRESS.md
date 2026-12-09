@@ -301,17 +301,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 8, 2026, 3:08 PM MT, for the lead's next status (files in `out/work/share/s2521/`): three pairs, each beside its picture, unmarked, 1874 by 525: the flooded room's water, scratch trial 2 (Picture 09) and the heart's take 66, a trial (Picture 12), neither of them main's state; the explorer camp on batch 100 (Picture 11).
 - Dec 8, 2026, 4:04 PM MT, for the lead's next status (files in `out/work/share/s2621/`): Escape, the idol from the walker's eye and the under-water view, each on batch 101 beside Pictures 13, 12b and 10; opened by the deputy: flat curtains, thin strings, even haze.
 - Dec 8, 2026, 4:48 PM MT, for the lead's next status (files in `out/work/share/s2721/`): the idol in profile from a trial camera beside Picture 12b; the side room's walls trial beside Picture 11; the escape's block trial beside Picture 13.
+- Dec 8, 2026, 5:47 PM MT, for the lead's next status (files in `out/work/share/s2821/`): the landing at film tier on batch 102's tree beside Picture 01; the causeway's falls, third trial, beside Picture 04; the side room's walls, take 2, a trial, beside Picture 11.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 4:48 PM MT. 1 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 65.8 of 72.0 hours used, 6.2 left (running).
+- Clock tick, Dec 8, 2026, 5:46 PM MT. 22 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 66.8 of 72.0 hours used, 5.2 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 99.7 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 94.0).
+- Build time so far, measured only (build work has no hour cap): 100.7 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 95.0).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -1005,7 +1006,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1703 MB free (MEASURED Dec 8, 5:25 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1679 MB free (MEASURED Dec 8, 5:46 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2801,6 +2802,7 @@ none
 - Dec 8, 2026, 4:48 PM MT: Hourly package; the idol in profile, the side room's walls and the escape's falling block opened as trials; the under-water diagnostic drawn on scratch. Clock ticked 4:48 PM. Package: `out/work/share/s2721/`.
 - Dec 8, 2026, 5:24 PM MT: compaction, the four-hundred-and-seventy-third; picture check pass, 26 of 26 (5:24 PM). late, the twenty-fourth: three mails to the lead, a note, two saved mails and a scratch removal went first.
 - Dec 8, 2026, 5:25 PM MT: the deputy removed its own unit run's test output from the scratch copy (`out/work/trial/out/work/test-site`): 1,005 MB freed (addendum 004, rule 10). Scratch branches: `scratch/trial132` `857752e9`, `scratch/trial4` `0b862fcb`. Clock ticked 5:25 PM.
+- Dec 8, 2026, 5:47 PM MT: Hourly package; the landing at film tier on batch 102's tree, the falls' third trial and the side room's walls take 2 opened, unmarked. Clock ticked 5:46 PM. Package: `out/work/share/s2821/`.
 
 ## From planning (Dec 1, 2026)
 
