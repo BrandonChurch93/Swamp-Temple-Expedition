@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:12 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:29 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:29 PM MT, Dec 8: the four run on (second run)
+
+- The four run on, alone, on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (their second run, begun 8:26:02 PM MT): tsc 0, build 0, the tests running; at 9:29:28 PM MT their log held 695 lines with a pass mark, no failure line and no line of a full disk. They have not ended; the head is not offered before they end green.
+- Free room on my machine: 1516 MB, read with this entry; the least I read in this run so far stays 845 MB.
+- The mail the deputy's note n3306 asks by 9:50 PM MT is not sent yet. If the four still run at 9:40 PM MT I read `parts/PARTS.json` then, beside them, as one light read of text, and say so.
+- Main moved to `dc8fbbcb8e20ace6672539a894653e61a8448125` since entry 494, by `kit/CLOCK.json` and `kit/PROGRESS.md` alone (MEASURED by git: the clock's tick of 9:24 PM MT, the quality clock at 70.4 of 72.0 hours). No code, no config and no model came with it: it is merged with this entry and moves nothing of mine.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 9:12 PM MT, Dec 8: the four run on (second run)
 
 - The four run on, alone, on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (their second run, begun 8:26:02 PM MT): tsc 0, build 0, the tests running; at 9:12:31 PM MT their log held 688 lines with a pass mark, no failure line and no line of a full disk. They have not ended; the head is not offered before they end green.
