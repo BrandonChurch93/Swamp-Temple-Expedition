@@ -3280,6 +3280,29 @@ def build_torrents():
                 for q in P: nearest = min(nearest, off_way(q[0], q[2]))
                 F = [faced(P, [i * S + q, i * S + (q + 1) % S, (i + 1) * S + (q + 1) % S, (i + 1) * S + q], Vector(P[i * S + q]) + Vector(P[i * S + (q + 1) % S]) - 2 * rings[i][0]) for i in range(steps) for q in range(S)]
                 lay(foam, P, F, UV, [fm] * len(P), 1.0); facts['splashes'] = facts.get('splashes', 0) + 1
+        CH = K.get('churn')   # take 50 (the deputy's note n3228 of Dec 8, 2026, the lead's ruling of 6:07 PM in it: "Churn is far's model (a churned bulk a third as high as the fall, thrown lobes with gaps, foam on the crests alone)"): where the shapes give it (churn), `count` lobes of water are thrown up where each fall strikes: each a rough round tongue on its own arc (as high as a share high01 of the fall, lower toward the two ends of the foot line; outMps along the floor within fanDeg of the way into the hall, a share back01 of them toward the wall; flight01 of its whole flight), flattened (flat01), blunt at its tip, its skin swollen in lumps (rough01), torn where its gout is thin (cut01: no face there, a gap); it wears the torrent's own surface, and the foam's mark lies only where a lobe stands high in its own arc (crestFrom of its height) and on its lumps' heads; numbers from a seed of its own, so that no other draw moves; without the key nothing here, the bytes as before
+        if CH:
+            cr = rng_for('torrents-churn:' + E['wall']); S = max(4, CH['sides'] // coarse); steps = max(3, CH['steps'] // coarse); fall_m = y0 - floor
+            for j in range(CH['count']):
+                u = cr.uniform(-1, 1); mdl = lerp(CH['edge01'], 1.0, max(0.0, 1 - abs(u) ** CH['edgePower'])); hgt = fall_m * lerp(CH['high01'][0], CH['high01'][1], cr.uniform(0, 1) ** CH['highPower']) * mdl
+                vy = math.sqrt(2 * g * hgt); a = math.radians(cr.uniform(-CH['fanDeg'], CH['fanDeg'])); vo = cr.uniform(*CH['outMps']) * (-1 if cr.random() < CH['back01'] else 1); r0 = cr.uniform(*CH['radiusM']) * mdl ** 0.5; share = cr.uniform(*CH['flight01']); sd = cr.uniform(0, 100)
+                p0 = Vector((foot_x + d * cr.uniform(*CH['alongM']), floor, z0 + u * foot_half * CH['spread01'])); vel = Vector((d * vo * math.cos(a), vy, vo * math.sin(a))); tj = 2 * vy / g * share; rings, tot, GQ = [], 0.0, []
+                for i in range(steps + 1):
+                    sq = i / steps; tau = tj * sq; c = p0 + vel * tau + Vector((0, -0.5 * g * tau * tau, 0)); t = (vel + Vector((0, -g * tau, 0))).normalized()
+                    gq = max(CH['least01'], 1 - CH['deep01'] * min(1.0, max(0.0, 0.5 + CH['gain'] * noise.noise(Vector((sq * CH['along'] + sd * 1.7, sd, 31.0)))))); GQ.append(gq)
+                    r = r0 * lerp(CH['base01'], 1.0, min(1.0, sq / CH['swellBy'])) * max(CH['tip01'], math.sqrt(max(0.0, 1 - sq ** CH['tipPower']))) * gq
+                    e1 = t.cross(Vector((0, 1, 0))); e1 = e1.normalized() if e1.length > 1e-6 else Vector((0, 0, 1)); e2 = t.cross(e1)   # e1 runs along the floor's plane: the tongue is wide across its flight and flat01 as thick
+                    if rings: tot += (c - rings[-1][0]).length
+                    ring, tin = [], []
+                    for q in range(S):
+                        dv = e1 * math.cos(2 * math.pi * q / S) + e2 * (math.sin(2 * math.pi * q / S) * CH['flat01']); nz = noise.noise((c + dv * r0) * CH['roughScale'] + Vector((sd, 0, 0))); p = c + dv * (r * (1 + CH['rough01'] * nz))
+                        p.x = face + d * max(CH['clearM'], (p.x - face) * d); p.x = mid - d * max(K['wayClearM'], (mid - p.x) * d); p.y = max(floor, p.y)   # no point behind the wall's face, none nearer the way than the torrents may come, none under the floor
+                        ring.append(p); tin.append(min(1.0, max(0.0, lerp(CH['tint01'][0], CH['tint01'][1], min(1.0, max(0.0, ((p.y - floor) / hgt - CH['crestFrom']) / (1 - CH['crestFrom'])))) + CH['lumpTint'] * max(0.0, nz))))
+                    rings.append((c, ring, tot, tin, t))
+                P = [tuple(q) for _, ring, _, _, _ in rings for q in ring]; UV = [(q / S, tot / K['tileM']) for _, ring, tot, _, _ in rings for q in range(S)]
+                for q in P: nearest = min(nearest, off_way(q[0], q[2]))
+                F = [faced(P, [i * S + q, i * S + (q + 1) % S, (i + 1) * S + (q + 1) % S, (i + 1) * S + q], Vector(P[i * S + q]) + Vector(P[i * S + (q + 1) % S]) - 2 * rings[i][0]) for i in range(steps) for q in range(S) if max(GQ[i], GQ[i + 1]) > CH['cut01']]
+                lay(water, P, F, UV, [wm] * len(P), [x for _, _, _, tin, _ in rings for x in tin], [tuple(t) for _, _, _, _, t in rings for q in range(S)], [(ring[q][2], tot) for _, ring, tot, _, _ in rings for q in range(S)]); facts['churn'] = facts.get('churn', 0) + 1
         facts['each'].append({'wall': E['wall'], 'through': E.get('through'), 'into': d, 'atZ': round(z0, 3), 'fromY': [round(y_lo, 3), round(y_hi, 3)], 'widthM': round(w0, 3), 'outMps': round(v, 3), 'fallS': round(T, 3), 'footX': round(foot_x, 3), 'footHalfM': round(foot_half, 3)})
     TOPY = K.get('topYM')   # take 30 (the deputy's note n3086 of Dec 8, 2026: the torrents' top at 3.000 m or under, in both sets): where the shapes give it, no point of the torrents stands higher over the hall's floor than atM less underM: a point higher than kneeM under that is brought down smoothly toward it (never cut flat), and the bake stops if one is left over it; without the key the bytes as before
     if TOPY:
