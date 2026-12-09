@@ -1011,7 +1011,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1524 MB free (MEASURED Dec 8, 10:25 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1858 MB free (MEASURED Dec 8, 11:32 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -1063,7 +1063,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `0d13687f` on `main` |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Note n3125: the far air | `57ce1677` on `main` |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3124: the plinths' rings | `ac871c93` on `main` |
-| `look_a_photoreal_artist` | Dec 8, 2026, 2:32 PM MT | 120 min | none | Note n3153: the room's depth under water, the side room's light | at work |
+| `look_a_photoreal_artist` | Dec 8, 2026, 2:32 PM MT | 120 min | none | Note n3153 | waits: quality work is stopped |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2833,6 +2833,10 @@ none
 - Dec 8, 2026, 10:25 PM MT: Quality record: 70.92 hours counted. Uncounted: 1.1 hours at the 6:15 AM tick of Dec 8, and the minutes from the 9:56 PM tick to the 10:04 PM stop. The check counted them: 72.0 of 72.0 reached.
 - Dec 8, 2026, 10:42 PM MT: compaction, the four-hundred-and-eighty-first; picture check pass, 26 of 26 (10:41 PM). late, the thirty-fifth: a poll, a script, a saved mail, two notes to builders and a proof draw went first; no picture opened.
 - Dec 8, 2026, 10:42 PM MT: Fault 35: 10:38 PM MT, the deputy's: the 481st reading came after a poll, a script, a saved mail, two notes to builders and a proof draw. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 11:25 PM MT: Listed in kit/FAULTS.md on the lead's order (11:20 PM MT): sideroom-1, open: the side passage's roof stands lower than an upright walker's eyes at the stair's head; the preset's eye is inside it. Live walk's eye UNKNOWN; mend drafted only.
+- Dec 8, 2026, 11:29 PM MT: compaction, the four-hundred-and-eighty-second; picture check pass, 26 of 26 (11:29 PM). late, the thirty-sixth: a log line, a commit and push of kit/FAULTS.md, a mail to the lead and a note to walk went first; no picture opened.
+- Dec 8, 2026, 11:29 PM MT: Fault 36: 11:25 PM MT, the deputy's: the 482nd reading came after a log line, a commit and push of kit/FAULTS.md, a mail to the lead and a note to walk. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 11:32 PM MT: Removed to make room, on the lead's word (11:28 PM MT): the deputy's scratch copy out/work/trial, 384 MB; its stills and notes moved to out/work/stills/from-trial first. Free: 1,499 MB before, 1858 MB after. A logged command lays it again.
 
 ## From planning (Dec 1, 2026)
 
