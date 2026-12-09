@@ -585,8 +585,9 @@ def things():
 
     K = T.get('joins')
     if K:   # take 55: the floors the walk joins where the layout lists none (`joinsOf`): one worn stone of the floor each, inside the floor's own box as the row gives it
+        out = K.get('sidesOutM', 0.0)   # take 56: the stone is laid this much wider on either side across the way (x: the doorway's width), so that its worn side edges stand outside the walk's box and nowhere inside it (the lead's ruling of 12:23 AM MT, Dec 9, 2026, point 3b: with the block standing inside the stand-in's at its left edge, 578 more dark px showed beside the sill at frame 177 of the proof pair); without the key the stone is the same bytes as take 55's
         for row in K['rows']:
-            lo, hi = box_of(row)
+            lo, hi = box_of(row); lo, hi = (lo[0] - out, lo[1], lo[2]), (hi[0] + out, hi[1], hi[2])
             block(shape(f"{UNIT}.{slug(row['name'])}", slug(K.get('material', ST['floor']['material']))), lo, hi, rng_for(row['name']), seen=((1, 1),) + SIDES, unseen=((1, -1),), of={**ST['floor'], **K.get('of', {})})
         facts['joins'] = len(K['rows'])
     return facts
