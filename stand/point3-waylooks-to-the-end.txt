@@ -1,0 +1,9 @@
+== stand dc4eed2c0
+footing  31233-31295 ( 62) flooded.open (-2.31,-2.2,-36.85)
+footing  32372-32438 ( 66) heart.chamber (0.14,-1,-42.67)
+== kept (main b902d90cd + 14019dd2 = 9d001f73f)
+footing  31132-31195 ( 63) flooded.open (-2.3,-2.2,-36.88)
+footing  32299-32357 ( 58) heart.chamber (0.14,-1,-42.73)
+== hold alone c34927f34
+footing  31181-31233 ( 52) flooded.open (-1.91,-2.2,-37.14)
+footing  32249-32304 ( 55) heart.chamber (0.1,-1,-42.6)

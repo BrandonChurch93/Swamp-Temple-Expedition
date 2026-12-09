@@ -1,0 +1,21 @@
+hold: 10 legs and stands; stand: 10
+   +0 (so far    +0) ends 0.000 m apart | hold leg   28270-28491 ( 222) flooded.open     from (-2.61,-2.20,-36.85) to (-4.70,-1.00,-36.70) way 3.25 m; head turn 92..95, tilt -8..-7; sunk at 0 ticks, most 0.000; run 0
+                                     | stand leg   28270-28491 ( 222) flooded.open     from (-2.61,-2.20,-36.85) to (-4.70,-1.00,-36.70) way 3.25 m; head turn 92..95, tilt -8..-7; sunk at 0 ticks, most 0.000; run 0
+   +0 (so far    +0) ends 0.000 m apart | hold stand 28492-28681 ( 190) sideroom.cell    from (-4.70,-1.00,-36.70) to (-4.70,-1.00,-36.70) way 0.00 m; head turn 92..93, tilt -28..-7; sunk at 0 ticks, most 0.000; run 0
+                                     | stand stand 28492-28681 ( 190) sideroom.cell    from (-4.70,-1.00,-36.70) to (-4.70,-1.00,-36.70) way 0.00 m; head turn 92..93, tilt -28..-7; sunk at 0 ticks, most 0.000; run 0
+ +104 (so far  +104) ends 0.721 m apart | hold leg   28682-28749 (  68) sideroom.cell    from (-4.70,-1.00,-36.70) to (-5.21,-0.84,-36.79) way 0.66 m; head turn 81..93, tilt -28..-7; sunk at 0 ticks, most 0.000; run 0
+                                     | stand leg   28682-28853 ( 172) sideroom.cell    from (-4.70,-1.00,-36.70) to (-5.80,-1.00,-36.41) way 1.18 m; head turn -45..93, tilt -42..-28; sunk at 0 ticks, most 0.000; run 0
+   +0 (so far  +104) ends 0.721 m apart | hold stand 28750-30792 (2043) sideroom.cell    from (-5.21,-0.84,-36.79) to (-5.21,-0.84,-36.79) way 0.00 m; head turn 50..119, tilt -42..13; sunk at 1584 ticks, most 0.354; run 0
+                                     | stand stand 28854-30896 (2043) sideroom.cell    from (-5.80,-1.00,-36.41) to (-5.80,-1.00,-36.41) way 0.00 m; head turn -89..37, tilt -42..13; sunk at 0 ticks, most 0.000; run 0
+  +14 (so far  +118) ends 0.016 m apart | hold leg   30793-31604 ( 812) sideroom.read    from (-5.21,-0.84,-36.79) to (-0.05,-1.40,-40.49) way 9.50 m; head turn -91..50, tilt -26..2; sunk at 19 ticks, most 0.354; run 0
+                                     | stand leg   30897-31722 ( 826) sideroom.read    from (-5.80,-1.00,-36.41) to (-0.07,-1.40,-40.49) way 9.99 m; head turn -88..-3, tilt -25..4; sunk at 15 ticks, most 0.021; run 0
+   +0 (so far  +118) ends 0.016 m apart | hold stand 31605-31836 ( 232) heart.chamber    from (-0.05,-1.40,-40.49) to (-0.05,-1.40,-40.49) way 0.00 m; head turn -2..1, tilt -6..-0; sunk at 0 ticks, most 0.000; run 0
+                                     | stand stand 31723-31954 ( 232) heart.chamber    from (-0.07,-1.40,-40.49) to (-0.07,-1.40,-40.49) way 0.00 m; head turn -3..0, tilt -7..-1; sunk at 0 ticks, most 0.000; run 0
+   +0 (so far  +118) ends 0.000 m apart | hold leg   31837-31945 ( 109) heart.chamber    from (-0.05,-1.40,-40.49) to (0.00,-1.00,-41.60) way 1.49 m; head turn -3..0, tilt -7..-1; sunk at 0 ticks, most 0.000; run 0
+                                     | stand leg   31955-32063 ( 109) heart.chamber    from (-0.07,-1.40,-40.49) to (0.00,-1.00,-41.60) way 1.49 m; head turn -4..-0, tilt -7..-1; sunk at 0 ticks, most 0.000; run 0
+   +0 (so far  +118) ends 0.000 m apart | hold stand 31946-32171 ( 226) heart.chamber    from (0.00,-1.00,-41.60) to (0.00,-1.00,-41.60) way 0.00 m; head turn -2..2, tilt -7..42; sunk at 0 ticks, most 0.000; run 0
+                                     | stand stand 32064-32289 ( 226) heart.chamber    from (0.00,-1.00,-41.60) to (0.00,-1.00,-41.60) way 0.00 m; head turn -2..2, tilt -7..42; sunk at 0 ticks, most 0.000; run 0
+   +4 (so far  +122) ends 0.000 m apart | hold leg   32172-32531 ( 360) heart.chamber    from (0.00,-1.00,-41.60) to (-0.10,-1.00,-46.00) way 4.54 m; head turn -9..11, tilt -29..42; sunk at 0 ticks, most 0.000; run 0
+                                     | stand leg   32290-32653 ( 364) heart.chamber    from (0.00,-1.00,-41.60) to (-0.10,-1.00,-46.00) way 4.54 m; head turn -8..10, tilt -25..42; sunk at 0 ticks, most 0.000; run 0
+ -122 (so far    +0) ends 0.000 m apart | hold stand 32532-32700 ( 169) heart.freed      from (-0.10,-1.00,-46.00) to (-0.10,-1.00,-46.00) way 0.00 m; head turn -1..2, tilt -24..-6; sunk at 0 ticks, most 0.000; run 0
+                                     | stand stand 32654-32700 (  47) heart.freed      from (-0.10,-1.00,-46.00) to (-0.10,-1.00,-46.00) way 0.00 m; head turn 1..3, tilt -24..-20; sunk at 0 ticks, most 0.000; run 0

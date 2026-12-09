@@ -1,0 +1,18 @@
+ways: 4.448 m in 372 ticks, 4.447 m in 360 ticks; pieces of 0.1 m
+at  0.10 m:   22 ticks (32235, heart.chamber, (0.01,-1.00,-41.70), 0.55 m/s, sunk 0.000, headIn 1.650) |   22 ticks (32193, heart.chamber, (0.01,-1.00,-41.70), 0.55 m/s, sunk 0.000, headIn 1.648) | +0
+at  1.10 m:   84 ticks (32297, heart.chamber, (0.13,-1.00,-42.70), 1.04 m/s, sunk 0.000, headIn 1.669) |   85 ticks (32256, heart.chamber, (0.12,-1.00,-42.70), 0.91 m/s, sunk 0.000, headIn 1.663) | +1
+at  1.30 m:   96 ticks (32309, heart.chamber, (0.16,-1.00,-42.89), 0.96 m/s, sunk 0.000, headIn 1.656) |   98 ticks (32269, heart.chamber, (0.14,-1.00,-42.90), 0.91 m/s, sunk 0.000, headIn 1.654) | +2
+at  1.60 m:  115 ticks (32328, heart.chamber, (0.20,-1.00,-43.19), 0.89 m/s, sunk 0.000, headIn 1.662) |  118 ticks (32289, heart.chamber, (0.19,-1.00,-43.20), 0.86 m/s, sunk 0.000, headIn 1.662) | +3
+at  1.90 m:  146 ticks (32359, heart.chamber, (0.24,-1.00,-43.49), 0.53 m/s, sunk 0.000, headIn 1.657) |  147 ticks (32318, heart.chamber, (0.23,-1.00,-43.49), 0.60 m/s, sunk 0.000, headIn 1.659) | +1
+at  2.00 m:  157 ticks (32370, heart.chamber, (0.25,-1.00,-43.59), 0.53 m/s, sunk 0.000, headIn 1.652) |  157 ticks (32328, heart.chamber, (0.24,-1.00,-43.59), 0.60 m/s, sunk 0.000, headIn 1.655) | +0
+at  2.10 m:  169 ticks (32382, heart.chamber, (0.26,-1.00,-43.69), 0.52 m/s, sunk 0.000, headIn 1.650) |  167 ticks (32338, heart.chamber, (0.26,-1.00,-43.69), 0.59 m/s, sunk 0.000, headIn 1.653) | -2
+at  2.20 m:  180 ticks (32393, heart.chamber, (0.25,-1.00,-43.79), 0.52 m/s, sunk 0.000, headIn 1.651) |  177 ticks (32348, heart.chamber, (0.25,-1.00,-43.78), 0.58 m/s, sunk 0.000, headIn 1.655) | -3
+at  2.30 m:  192 ticks (32405, heart.chamber, (0.24,-1.00,-43.89), 0.52 m/s, sunk 0.000, headIn 1.653) |  188 ticks (32359, heart.chamber, (0.24,-1.00,-43.89), 0.58 m/s, sunk 0.000, headIn 1.658) | -4
+at  2.40 m:  203 ticks (32416, heart.chamber, (0.22,-1.00,-43.99), 0.67 m/s, sunk 0.000, headIn 1.657) |  197 ticks (32368, heart.chamber, (0.22,-1.00,-43.99), 0.76 m/s, sunk 0.000, headIn 1.662) | -6
+at  2.60 m:  217 ticks (32430, heart.chamber, (0.19,-1.00,-44.19), 0.96 m/s, sunk 0.000, headIn 1.654) |  210 ticks (32381, heart.chamber, (0.19,-1.00,-44.18), 1.08 m/s, sunk 0.000, headIn 1.659) | -7
+at  2.80 m:  229 ticks (32442, heart.chamber, (0.17,-1.00,-44.38), 0.97 m/s, sunk 0.000, headIn 1.646) |  221 ticks (32392, heart.chamber, (0.15,-1.00,-44.38), 1.09 m/s, sunk 0.000, headIn 1.649) | -8
+at  3.00 m:  242 ticks (32455, heart.chamber, (0.14,-0.94,-44.59), 0.96 m/s, sunk 0.000, headIn 1.656) |  232 ticks (32403, heart.chamber, (0.12,-0.94,-44.58), 1.07 m/s, sunk 0.000, headIn 1.659) | -10
+at  3.20 m:  254 ticks (32467, heart.chamber, (0.11,-0.94,-44.78), 0.98 m/s, sunk 0.000, headIn 1.661) |  243 ticks (32414, heart.chamber, (0.09,-0.94,-44.77), 1.09 m/s, sunk 0.000, headIn 1.663) | -11
+at  3.40 m:  266 ticks (32479, heart.altar, (0.08,-0.94,-44.97), 1.01 m/s, sunk 0.000, headIn 1.650) |  254 ticks (32425, heart.altar, (0.06,-0.94,-44.97), 1.07 m/s, sunk 0.000, headIn 1.649) | -12
+at  4.10 m:  307 ticks (32520, heart.freed, (-0.05,-1.00,-45.66), 0.89 m/s, sunk 0.000, headIn 1.653) |  296 ticks (32467, heart.freed, (-0.05,-1.00,-45.67), 0.87 m/s, sunk 0.000, headIn 1.648) | -11
+at  4.20 m:  315 ticks (32528, heart.freed, (-0.07,-1.00,-45.76), 0.69 m/s, sunk 0.000, headIn 1.652) |  303 ticks (32474, heart.freed, (-0.07,-1.00,-45.76), 0.69 m/s, sunk 0.000, headIn 1.647) | -12

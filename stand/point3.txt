@@ -1,0 +1,49 @@
+POINT 3 OF n3404 (the lead, 2:09 AM MT, Dec 9): where the ticks go. Written 2:45 AM MT, Dec 9, 2026, by perform_builder.
+All MEASURED by code on this machine, no draw: every tick of each take between ticks 28270 and 32700, raw
+(tickrun.mjs), cut into legs and stands (legsrun.mjs), and the performer's own record of the looks he begins on
+the way (Performer.wayLooks.log, waylog.mjs).
+Three takes: KEPT = main b902d90cd with the batch in hand 14019dd2 (scratch 9d001f73f; 41,080 ticks, sum fb3ab02a...;
+main's own kept file holds 30401a0d...: 14019dd2 moves the sum by itself); HOLD = walk's hold alone under the same
+performer (c34927f34; 41,030 ticks); STAND = the stand's head dc4eed2c0 (41,152 ticks, sum addb6572...).
+
+A. The hold alone against the kept take (-2 at flooded.open, -41 at heart.chamber, -54 at heart.altar)
+1. A WAIT, -17: at the reading's end the kept take's feet go one tick (30793) and then wait 16 ticks (30794 to
+   30809) while his head goes down for the roof (the performer's own rule, roofTick: "His feet wait for his head");
+   with the hold the walk has laid his head lower already (sunk 0.354 m), the rule finds his eyes under the roof and
+   he goes at once. THE HOLD ITSELF. (point3-wait-kept-hold.txt)
+2. THE FIRST STEPS, +15: with the hold he goes those first ticks at 0.16 m/s while his head still goes down; the
+   kept take stands them out and is at speed sooner. THE HOLD ITSELF. Together -2: flooded.open begins at 31089
+   against 31091. (point3-way-to-heart-kept-hold.txt: +15 by 0.6 m of the way, his own leg's ticks)
+3. A LOOK ON THE WAY, -39: NOT THE HOLD ITSELF. In the flooded room he looks once at his footing as he wades. Kept:
+   the look begins at tick 31132 at (-2.30, -36.88) and lasts 63 ticks; he wades 0.56 m/s before it, 0.46 in it, 0.51
+   after it. Hold: it begins at tick 31181 at (-1.91, -37.14) and lasts 52 ticks; 0.56 before, 0.48 in it, 0.59 after.
+   Over the same 3.5 m of water (way 3.0 m to 6.5 m of the leg) the kept take needs 39 ticks more. The sunk amount
+   is 0 at every one of these ticks in both takes. (point3-waylooks.txt, point3-flooded-look-kept-hold.txt)
+4. A LOOK ON THE WAY, -12: NOT THE HOLD ITSELF. On the leg to the altar (4.54 m in both) he looks once at his
+   footing: kept 32299 to 32357 (58 ticks), 85 ticks into the leg; hold 32249 to 32304 (55 ticks), 77 ticks into
+   it; the leg 372 ticks against 360. (point3-way-to-altar-kept-hold.txt)
+   The stands between (232 and 226 ticks) are the same count in both takes.
+
+B. The stand against the hold alone (+104 at sideroom.read, +103 at flooded.open, +117 at heart.chamber, +121 to +123 after)
+1. THE WAY IN, +104: THE STAND. From the steps' top (tick 28682 in both) 68 ticks over 0.66 m become 172 ticks
+   over 1.18 m: he goes round the lying lantern and the jamb to the cell's floor and turns to face across the slab.
+   The stand itself: 2,043 ticks in both; the reading's still ticks 1,917 in both.
+2. THE WAY OUT, +14 to the heart's first stop (812 ticks over 9.50 m become 826 over 9.99 m): the way is 0.49 m
+   longer (THE STAND), and the look at his footing in the flooded room falls elsewhere again: 31233 to 31295
+   (62 ticks) at (-2.31, -36.85), where the hold alone has 31181 to 31233 (52 ticks) at (-1.91, -37.14). NOT THE
+   STAND ALONE: the look on the way. (point3-way-to-heart-hold-stand.txt)
+3. THE LEG TO THE ALTAR, +4 (360 become 364): the look at his footing 32372 to 32438 (66 ticks) against 32249 to
+   32304 (55). NOT THE STAND: the look on the way. (point3-way-to-altar-hold-stand.txt)
+
+C. THE CAUSE that is neither the hold nor the stand (src/perform/whole.ts, looksOnTheWay; on main since the lead's
+   rulings n2135 and n2150, untouched by the stand): on a walk he looks at things on the way; when each look falls
+   due is counted in ticks from the walk's begin and from the look before; how long it lasts, how fast he goes in it
+   and how fast after it ("a little slower or faster after each look") are drawn from the seed's stream, and a look
+   that falls due where it cannot be made draws its number and is let go. So a leg that begins 2 ticks sooner or at
+   another place has its looks at other places, of other lengths, with another pace after: the ticks after it are not
+   one constant. From tick 28270 to each take's end his record holds two such looks in each take, the two above
+   (point3-waylooks-to-the-end.txt). After heart.altar the shift moves by 1 to 3 ticks more through the escape
+   (he runs there; no look on the way is recorded): UNKNOWN which rule, not measured.
+
+D. By the lead's word ("if it is anything else, stop and tell me") I STOP here: nothing is offered, no draw is made,
+   no four is run on the stand's head, until the lead's word.
