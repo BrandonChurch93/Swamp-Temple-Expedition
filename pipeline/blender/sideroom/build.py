@@ -348,7 +348,14 @@ def things():
     bone = stained(shape(part(s), slug(K['bone'])), K.get('boneStain')); cloth = stained(shape(part(s), slug(K['cloth'])), K.get('clothStain')); dist = lambda a, b: math.sqrt(sum((b[i] - a[i]) ** 2 for i in range(3))); way = lambda a, b: unit(tuple(b[i] - a[i] for i in range(3)))
     def knob(c, r): lathe(bone, (c[0], c[1] - r, c[2]), (0.0, 1.0, 0.0), [(r * (1 - math.cos(math.pi * k / 4)), r * math.sin(math.pi * k / 4)) for k in range(5)], n, smooth=True)   # a joint's round end
     part_way_ = lambda a, b, f: tuple(a[i] + (b[i] - a[i]) * f for i in range(3))
-    def limb(a, b, r): tube(bone, [a, b], r, n); knob(a, r * K['knobTimes']); knob(b, r * K['knobTimes'])
+    def limb(a, b, r):
+        EN = None if rough else K.get('ends')   # `ends` (the near builder's take 2 of the skeleton, S11; the lead's ruling of 5:11 PM MT, Dec 8, 2026: `shaped bone ends`): a long bone is no rod with a ball at each end: its shaft is thinnest in the middle and widens into a head at each end, and each head ends in two small rounds side by side
+        if not EN: tube(bone, [a, b], r, n); knob(a, r * K['knobTimes']); knob(b, r * K['knobTimes']); return
+        ln = dist(a, b); d = way(a, b); e = EN['long01'] * ln; R_ = r * EN['times']; u = frame(d)[0]
+        half = [(0.0, R_ * 0.6), (e * 0.3, R_ * 0.93), (e * 0.6, R_), (e, R_ * 0.8), (e * 1.7, r)]
+        lathe(bone, a, d, half + [(ln * 0.5, r * EN['waist01'])] + [(ln - t_, r_) for t_, r_ in reversed(half)], n, smooth=True)
+        for c in (a, b):
+            for sg in (-1, 1): knob(tuple(c[i] + sg * u[i] * R_ * EN['lobeApart01'] for i in range(3)), R_ * EN['lobe01'])
     def pair(a, b):   # the two bones of a forearm or a shin, side by side
         d = way(a, b); u, w = frame(d); off = tuple(u[i] * K['twoBoneApartM'] for i in range(3))
         limb(tuple(a[i] - off[i] for i in range(3)), tuple(b[i] - off[i] for i in range(3)), K['boneM']); tube(bone, [tuple(a[i] + off[i] for i in range(3)), tuple(b[i] + off[i] for i in range(3))], K['thinBoneM'], n)
