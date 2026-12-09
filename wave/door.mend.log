@@ -1,0 +1,12 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/door.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 4468[2mms[22m[39m
+     [33m[2m✓[22m[39m is walked from the far end of the log run through the last gap: the door rolls shut after the walker, the gate reports him through once, the door slams, and the escape reports nothing of it [33m 2336[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a gate that does not step its door, so that nobody reports the walker through [33m 2129[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 22:52:50
+[2m   Duration [22m 5.92s[2m (transform 668ms, setup 0ms, import 1.28s, tests 4.47s, environment 0ms)[22m
+

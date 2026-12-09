@@ -1,0 +1,14 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/escape/torrents-top.test.ts[2m > [22m[2mthe torrents through the side walls of the hall, their top[2m > [22m[2mstand no higher over the hall's floor than the layout's words have the water burst in, in the full set and in every smaller one; a point one millimetre over it is caught
+[22m[39mtorrents-through-the-side-walls-of-the-hall.glb, the full set, MEASURED from the file: top 2.993 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.993 m (570 points in the wall's face); the right lip from 2.483 to 2.992 m (573 points)
+torrents-through-the-side-walls-of-the-hall.glb, the rough set, MEASURED from the file: top 2.992 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.992 m (297 points in the wall's face); the right lip from 2.483 to 2.992 m (308 points)
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/torrents-top.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 164[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 22:53:02
+[2m   Duration [22m 1.37s[2m (transform 588ms, setup 0ms, import 1.04s, tests 164ms, environment 0ms)[22m
+

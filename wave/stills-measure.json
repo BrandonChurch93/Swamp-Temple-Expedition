@@ -1,0 +1,268 @@
+{
+ "wave": "escape.the-wave",
+ "colourWave255": [
+  204.0,
+  150.8,
+  78.0
+ ],
+ "markStandIn": [
+  1.0,
+  0.12,
+  0.55
+ ],
+ "namesRead": 347,
+ "namesWhoseColourComesWithin6StepsOfAShareOfTheWaves": [
+  [
+   "flooded.entry-wall-left-of-the-stair-mouth",
+   2.06
+  ]
+ ],
+ "sets": {
+  "the take played (the set that counts)": {
+   "files": {
+    "plain": {
+     "file": "out/work/wave/stills/wave-take-frame20198.plain.png",
+     "bytes": 1598624,
+     "sha256": "365efdb9e312b044176496e7cc34b054dc06af294532e5f8c60a7b0e7c6db012",
+     "pixelSha256": "1ec372e531cffca733361fba12e6ad53c10202e755e6790bf8a8133e9c562d7e",
+     "size": [
+      1280,
+      720
+     ],
+     "tier": "rough",
+     "diagnostic": null,
+     "commit": "5febb70dd8d7027c6d13836fc1ed65af6237b03e",
+     "commitDirty": false,
+     "tick": 40396,
+     "inputsHandled": 41152
+    },
+    "ids": {
+     "file": "out/work/wave/stills/wave-take-frame20198.ids.png",
+     "bytes": 40034,
+     "sha256": "4ea9f9daa7ab1ca4ca7ba604dfe368a92fb6b59659ff9bb84303945aeffec78d",
+     "pixelSha256": "3e1b419609408210960a84b32a5c9312bce9bfbe9d7762013569c82dba580367",
+     "size": [
+      1280,
+      720
+     ],
+     "tier": "rough",
+     "diagnostic": "ids",
+     "commit": "5febb70dd8d7027c6d13836fc1ed65af6237b03e",
+     "commitDirty": false,
+     "tick": 40396,
+     "inputsHandled": 41152
+    },
+    "standins": {
+     "file": "out/work/wave/stills/wave-take-frame20198.standins.png",
+     "bytes": 10228,
+     "sha256": "64a7add81d8edc31ded5a225eb4b7dea826bb0bca9433869e45c9dba7f39f448",
+     "pixelSha256": "8d24fb0b259fbf268e8301808d62abfef661f2ae157fd2fd5460e0e94f47fd15",
+     "size": [
+      1280,
+      720
+     ],
+     "tier": "rough",
+     "diagnostic": "standins",
+     "commit": "5febb70dd8d7027c6d13836fc1ed65af6237b03e",
+     "commitDirty": false,
+     "tick": 40396,
+     "inputsHandled": 41152
+    }
+   },
+   "take": {
+    "id": "3edf579243db69751a40d6746c543b6a2825a06c381770adfae12de9b0f24a77",
+    "preset": "start",
+    "presetBuilt": true,
+    "presetLacks": null,
+    "seed": 1936,
+    "inputs": 41152,
+    "inputsHandled": 41152,
+    "frames": 20577,
+    "standIn": true,
+    "scene": "world"
+   },
+   "drawn": {
+    "kind": "frame",
+    "index": 20198,
+    "tick": 40396,
+    "seconds": 673.2666666666667,
+    "tier": "rough",
+    "samples": 1,
+    "standIn": true
+   },
+   "lookLeftOut": [
+    {
+     "file": "models/escape/made/rough/",
+     "why": "no unit names a table of models for this folder"
+    }
+   ],
+   "things": {
+    "standInPieces": 29,
+    "standInParts": 18,
+    "builtModels": 321,
+    "builtParts": 318,
+    "builtLeftOut": 0
+   },
+   "waveNamedAmongTheRecordsStandIns": false,
+   "standInPartsOfTheEscapeInTheRecord": [],
+   "ids": {
+    "px": 921600,
+    "wavePx": 48328,
+    "waveBox_x0y0x1y1": [
+     0,
+     518,
+     1127,
+     603
+    ],
+    "largestRestAgainstTheWavesColour": 0.169,
+    "coloursOnTheMask (count, RGB), the five most": [
+     [
+      48328,
+      [
+       204,
+       151,
+       78
+      ]
+     ]
+    ],
+    "against flooded.entry-wall-left-of-the-stair-mouth": {
+     "pxNearerTheWave": 48328,
+     "pxNearerThatName": 0,
+     "pxEqual": 0,
+     "thatNamesColour255": [
+      237.0,
+      172.5,
+      92.2
+     ]
+    }
+   },
+   "standins": {
+    "markPxInTheFrame": 118507,
+    "markBox_x0y0x1y1": [
+     0,
+     495,
+     1125,
+     719
+    ],
+    "markPxOnTheWavesPx": 0,
+    "greyPxOnTheWavesPx (r, g, b within 1 step)": 48328,
+    "neitherGreyNorMarkOnTheWavesPx": 0,
+    "coloursOnTheWavesPx (count, RGB), the five most": [
+     [
+      48328,
+      [
+       77,
+       77,
+       77
+      ]
+     ]
+    ]
+   }
+  },
+  "drawn in error (the take NOT played; counts for nothing)": {
+   "files": {
+    "plain": {
+     "file": "out/work/wave/stills/wave-frame40397.plain.png",
+     "bytes": 1503514,
+     "sha256": "acb36f1dc6f39ef3d7e4d8e63664a65df9b910d0d7c4e0ea163dd24182a860bb",
+     "pixelSha256": "a35a39ab3ad1a3a0ed5b54ab8da8519f51338304af728765887180cb54972b3d",
+     "size": [
+      1280,
+      720
+     ],
+     "tier": "rough",
+     "diagnostic": null,
+     "commit": "5febb70dd8d7027c6d13836fc1ed65af6237b03e",
+     "commitDirty": false,
+     "tick": 80794,
+     "inputsHandled": 0
+    },
+    "ids": {
+     "file": "out/work/wave/stills/wave-frame40397.ids.png",
+     "bytes": 46774,
+     "sha256": "85fc560528f5a8b4dbc60e85b3d3e7915d515b4d510ce22aff12cb8456eeb765",
+     "pixelSha256": "d8d3d91877b1a040467cbcab5a77a17ac4880079f1f2ff1f3708471633355377",
+     "size": [
+      1280,
+      720
+     ],
+     "tier": "rough",
+     "diagnostic": "ids",
+     "commit": "5febb70dd8d7027c6d13836fc1ed65af6237b03e",
+     "commitDirty": false,
+     "tick": 80794,
+     "inputsHandled": 0
+    },
+    "standins": {
+     "file": "out/work/wave/stills/wave-frame40397.standins.png",
+     "bytes": 9743,
+     "sha256": "32643b640f868864888eea99e2be957d1735cc1d755ef4c4219995865162ac40",
+     "pixelSha256": "6c05987aa72282b4ea35b86de9491621470bc33ba9b03bb9fe05ccf02a5c8780",
+     "size": [
+      1280,
+      720
+     ],
+     "tier": "rough",
+     "diagnostic": "standins",
+     "commit": "5febb70dd8d7027c6d13836fc1ed65af6237b03e",
+     "commitDirty": false,
+     "tick": 80794,
+     "inputsHandled": 0
+    }
+   },
+   "take": {
+    "id": "b379be34a0a3bfecf3c270fda10b7963893fdbbc002fc8f07ec0f8b067b57c8e",
+    "preset": "start",
+    "presetBuilt": true,
+    "presetLacks": null,
+    "seed": 1936,
+    "inputs": 0,
+    "inputsHandled": 0,
+    "frames": null,
+    "standIn": true,
+    "scene": "world"
+   },
+   "drawn": {
+    "kind": "frame",
+    "index": 40397,
+    "tick": 80794,
+    "seconds": 1346.5666666666666,
+    "tier": "rough",
+    "samples": 1,
+    "standIn": true
+   },
+   "lookLeftOut": [
+    {
+     "file": "models/escape/made/rough/",
+     "why": "no unit names a table of models for this folder"
+    }
+   ],
+   "things": {
+    "standInPieces": 16,
+    "standInParts": 16,
+    "builtModels": 324,
+    "builtParts": 319,
+    "builtLeftOut": 0
+   },
+   "waveNamedAmongTheRecordsStandIns": false,
+   "standInPartsOfTheEscapeInTheRecord": [],
+   "ids": {
+    "px": 921600,
+    "wavePx": 0,
+    "waveBox_x0y0x1y1": null
+   },
+   "standins": {
+    "markPxInTheFrame": 154745,
+    "markBox_x0y0x1y1": [
+     0,
+     394,
+     1279,
+     719
+    ],
+    "markPxOnTheWavesPx": 0,
+    "greyPxOnTheWavesPx (r, g, b within 1 step)": 0,
+    "neitherGreyNorMarkOnTheWavesPx": 0
+   }
+  }
+ }
+}

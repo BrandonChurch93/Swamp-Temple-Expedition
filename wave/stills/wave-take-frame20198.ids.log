@@ -1,0 +1,19 @@
+still wave-take-frame20198.ids, head 5febb70dd8d7027c6d13836fc1ed65af6237b03e
+build: npm run build (in the scratch tree, at that head)
+command: npm run still -- --scene world --take out/work/takes/whole.page.json --frame 20198 --tier rough --diagnostic ids --out out/work/wave-stills/wave-take-frame20198.ids.png
+start: 4:04:07 PM MT
+free before: 1542 MB (df -m)
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --take out/work/takes/whole.page.json --frame 20198 --tier rough --diagnostic ids --out out/work/wave-stills/wave-take-frame20198.ids.png
+
+still: out/work/wave-stills/wave-take-frame20198.ids.png
+  the world, the walker at the preset start, which the page says is built; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1280x720, tier rough (1 sample), diagnostic ids, 9.23 s to draw, 2.96 s to load
+  sha256 4ea9f9daa7ab1ca4ca7ba604dfe368a92fb6b59659ff9bb84303945aeffec78d
+  STAND-IN in part: the list the picture is drawn from names 321 built models of 318 parts, and 29 stand-in pieces of 18 parts drawn grey beside them, which stand in for what is not built yet.
+end: 4:04:41 PM MT
+seconds by the clock (date +%s): 34
+exit code: 0
+cut for the disk: 0
+least free while drawing: 1541 MB (df -m, read every 2 s)

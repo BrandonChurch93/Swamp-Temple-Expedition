@@ -1,0 +1,10 @@
+run start 4:02:25 PM MT; free before: 1546 MB (df -m)
+head 5febb70dd8d7027c6d13836fc1ed65af6237b03e tree 51c16143f0d2d201043e4a5f1df630fc3f44e264
+the take was written by wave-stills.sh (npm run perform -- --take whole, rc 0)
+take out/work/takes/whole.page.json: 22386682 B, sha256 5634556eb8c5318bedd0fa4d6c60a0eba900b41454032b5e0adcee67769e79e4, frames 20577
+still wave-take-frame20198.plain: start 4:02:26 PM MT, end 4:04:07 PM MT, 101 s, rc 0, cut 0, least free 1540 MB; kept 1598624 B
+still wave-take-frame20198.ids: start 4:04:07 PM MT, end 4:04:41 PM MT, 34 s, rc 0, cut 0, least free 1541 MB; kept 40034 B
+still wave-take-frame20198.standins: start 4:04:41 PM MT, end 4:05:16 PM MT, 35 s, rc 0, cut 0, least free 1541 MB; kept 10228 B
+tracked files changed after: 0
+run end 4:05:16 PM MT, 171 s; free after: 1542 MB
+stills-done

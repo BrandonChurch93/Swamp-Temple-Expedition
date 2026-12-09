@@ -1,0 +1,46 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/escape/made.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 831[2mms[22m[39m
+     [32m✓[39m reads the table the config names (`units.escape.build.stone.models`), and a table read from another place is caught[32m 3[2mms[22m[39m
+     [32m✓[39m names for every row a binary glTF 2 beside the table, its bytes and its hash the table's, under the hosted size, wearing only surfaces the look holds; and a changed byte is caught[32m 32[2mms[22m[39m
+     [32m✓[39m lays every file in its own thing's box of the layout, no farther out of it and no shorter of it than the config lets a stone stand proud; a file moved, one that does not fill its box, or one under the id of no thing is caught[32m 116[2mms[22m[39m
+[31m     [31m×[31m is drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof's hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in[39m[32m 7[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table's and inside the area it names, off the walker's way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught [33m 669[2mms[22m[39m
+     [32m✓[39m names in each smaller set the same things under the same file names, each a file beside its table and no heavier than the full set's; a set that lacks a thing is caught[32m 1[2mms[22m[39m
+[31m     [31m×[31m hands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught[39m[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/escape/made.test.ts[2m > [22mthe made things of the escape[2m > [22mis drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof's hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in
+[31m[1mAssertionError[22m: expected 3 to be 4 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 4[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m src/scenes/escape/made.test.ts:[2m197:29[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/escape/made.test.ts[2m > [22mthe made things of the escape[2m > [22mhands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught
+[31m[1mAssertionError[22m: escape.the-wave: expected undefined to be defined[39m
+[36m [2m❯[22m src/scenes/escape/made.test.ts:[2m298:23[22m[39m
+    [90m296|[39m     [35mconst[39m wave [33m=[39m waves[[34m0[39m][33m;[39m
+    [90m297|[39m     [35mconst[39m row [33m=[39m handedIn[33m.[39m[34mfind[39m((r) [33m=>[39m r[33m.[39mpart [33m===[39m wave)[33m;[39m
+    [90m298|[39m     [34mexpect[39m(row[33m,[39m wave)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m   |[39m                       [31m^[39m
+    [90m299|[39m     expect(existsSync(resolve(ROOT, dirname(stone.models), row!.file))…
+    [90m300|[39m     for (const [tier, path] of Object.entries(stone.files)) expect(exi…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 22:42:19
+[2m   Duration [22m 2.68s[2m (transform 1.02s, setup 0ms, import 1.66s, tests 831ms, environment 0ms)[22m
+

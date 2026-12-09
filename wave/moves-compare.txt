@@ -1,0 +1,6 @@
+moves-compare.txt: the made files' moves of the escape's drawing (drawing.draw), before the mend (agent/scenes-far-wave 012f3446b) and after it (5febb70dd), compared by code. One line of the two lists: state, the blocks' and the temple's stage, the boat's metre, the part, the move's place, the move's turn.
+lines: before 2585, after 2585; states 15, stages 5, boat places 11
+escape.falling-blocks-in-the-hall: 825 lines; equal text before and after: 825; differing: 0
+escape.flat-boat-waiting: 825 lines; equal text before and after: 825; differing: 0
+escape.the-wave: 110 lines; equal text before and after: 0; differing: 110; before minus after, every differing line: [(0, 0.625, 0)] (the turn equal)
+escape.torrents-through-the-side-walls-of-the-hall: 825 lines; equal text before and after: 825; differing: 0
