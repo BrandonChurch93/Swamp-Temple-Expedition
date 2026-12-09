@@ -1,0 +1,4 @@
+path in my scratch	bytes	git blob id (git hash-object)	pushed commit (full id)	path there	goes or kept
+out/work/heart-stone/crown17/giant-tree-of-the-heart-crown.glb	3424260	52792f305e3d55af19f377a99173f4b66e117729	23256994646f030b2c0bb4a28cb2688bc6451285	public/models/heart/giant-tree-of-the-heart-crown.glb	goes
+out/work/heart-stone/crown17/low-boughs-of-the-giant-tree-with-their-leaves.glb	2683692	f4905f185d7f00148a7a9313acfef18d83876d6a	23256994646f030b2c0bb4a28cb2688bc6451285	public/models/heart/low-boughs-of-the-giant-tree-with-their-leaves.glb	goes
+out/work/heart-stone/crown17/models.json	2716	daa72596eccbe076e75db2f2dd37186acf873af7	23256994646f030b2c0bb4a28cb2688bc6451285	public/models/heart/models.json	goes

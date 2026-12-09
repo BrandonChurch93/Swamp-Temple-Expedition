@@ -1,0 +1,173 @@
+the four's scripts (package.json at 788cabe4c):
+12:    "build": "vite build",
+13:    "test": "vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs",
+16:    "determinism": "node tools/determinism.mjs",
+== at 788cabe4c (788cabe4c):
+files that name one of the four folders (pattern (roots/models[0-9]|roots/geo[0-9]|roots/ring-order|gate-stone|heart-stone|escape-stone)):
+ASSETS.md:1
+pipeline/blender/roots/RECIPE.md:1
+src/scenes/gate/REPORT-stone.md:55
+of them outside .md:
+(end)
+files outside .md that name out/work: 74; the folder after out/work/ in them, counted:
+56 out/work/bake; 16 out/work/stills; 13 out/work/perform; 11 out/work/creatures; 10 out/work/walk; 8 out/work/flat.py; 7 out/work/seq; 5 out/work/determinism; 5 out/work/compare; 5 out/work/caps; 4 out/work/tests; 4 out/work/look; 3 out/work/testscene; 3 out/work/takes; 3 out/work/hands; 3 out/work/budget; 3 out/work/animatic; 3 out/work/.; 2 out/work/x; 2 out/work/world; 2 out/work/sheets; 2 out/work/probe; 2 out/work/packs; 2 out/work/measure; 2 out/work/looks; 2 out/work/crops; 1 out/work/test-sample-page; 1 out/work/test-pictures; 1 out/work/test-page; 1 out/work/sound; 1 out/work/packs-keys; 1 out/work/looks.csv.; 1 out/work/looks.csv; 1 out/work/look-page; 1 out/work/judged; 1 out/work/gates; 1 out/work/cut; 1 out/work/audiomap-env; 1 out/work/audiomap; 
+lines outside .md with out/work and no folder after it (a path built in code):
+pipeline/blender/causeway/sample/head.json:3167:   "note": "Starting number. The upright head that bears the flat disc and the fringe, Dec 5, 2026, 3:49 PM MT (the lead's note n3043 of Dec 5, 2026, as
+pipeline/sound/lib/service.mjs:21:const WORK = () => rootPath('out', 'work', 'sound', 'calls');
+pipeline/sound/sound.mjs:337:  const dir = rootPath('out', 'work', 'sound');
+pipeline/sound/sound.mjs:370:    const measured = await measureFormats({ config, cues, workDir: rootPath('out', 'work', 'sound', 'format'), launch: () => launchBrowser() });
+src/build/notices.test.ts:7:const ROOT = resolve(__dirname, '..', '..', 'out', 'work', 'test-notices', 'repo');
+src/creatures/show.mjs:42:  const file = rootPath('out', 'work', 'creatures', `${name}-tick-${drawn.record.tick}.png`);
+src/hands/show.mjs:31:  const file = rootPath('out', 'work', 'hands', `${flags.preset}-tick-${drawn.record.tick}${ahead ? '-ahead' : ''}.png`);
+src/walk/play-node.ts:15:export const REPORT_FOLDER = ['out', 'work', 'walk'] as const;
+tests/core/capture-lib.test.mjs:60:  const dir = rootPath('out', 'work', 'test-serve');
+tests/core/capture-lib.test.mjs:78:    await expect(serveDist({ dir: rootPath('out', 'work', 'no-such-folder') })).rejects.toThrow(/npm run build/);
+tests/core/config-paths.test.ts:18:  const root = resolve(ROOT, 'out', 'work', 'tmp', 'config-paths', name);
+tests/core/page.test.mjs:198:const dirs = { shipped: rootPath('out', 'work', 'test-page', 'dist'), light: rootPath('out', 'work', 'test-page', 'dist-light') };
+tests/core/page.test.mjs:288:const BUILT = rootPath('out', 'work', 'test-page', 'built.json');
+tests/core/site.test.mjs:13:const dir = rootPath('out', 'work', 'test-site', 'dist');
+tests/core/site.test.mjs:112:    const out = rootPath('out', 'work', 'test-site', 'decoder-dist');
+tests/core/site.test.mjs:342:  const working = rootPath('out', 'work', 'test-site', 'working-dist');
+tests/hands/emulator.test.mjs:47:const dir = rootPath('out', 'work', 'test-hands-emulator', 'dist');
+tests/hands/emulator.test.mjs:48:const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
+tests/hands/page.test.mjs:33:const dir = rootPath('out', 'work', 'test-hands', 'dist');
+tests/hands/reading.test.mjs:47:const dir = rootPath('out', 'work', 'test-hands-reading', 'dist');
+tests/hands/reading.test.mjs:48:const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
+tests/tools/animatic-label.test.mjs:24:  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/animatic-label.test.mjs:25:  root = mkdtempSync(rootPath('out', 'work', 'tests', 'label-'));
+tests/tools/animatic-page.test.mjs:23:  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/animatic-page.test.mjs:24:  root = mkdtempSync(rootPath('out', 'work', 'tests', 'page-'));
+tests/tools/audiomap.test.mjs:34:beforeAll(() => { mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true }); root = mkdtempSync(rootPath('out', 'work', 'tests', 'audiomap-')); });
+tests/tools/budget.test.mjs:68:  const scratch = rootPath('out', 'work', 'test-budget-door');
+tests/tools/determinism.test.mjs:16:const scratch = rootPath('out', 'work', 'scratch', 'determinism-test');
+tests/tools/determinism.test.mjs:18:const folderOf = (name) => rootPath('out', 'work', 'determinism', name);
+tests/tools/determinism.test.mjs:19:const plain = rootPath('out', 'work', 'determinism', 'determinism.json');
+tests/tools/kept-take.test.mjs:15:const scratch = rootPath('out', 'work', 'scratch', 'kept-take-test');
+tests/tools/kept-take.test.mjs:17:const runFolder = rootPath('out', 'work', 'determinism', runName);
+tests/tools/look.test.mjs:24:  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/look.test.mjs:25:  root = mkdtempSync(rootPath('out', 'work', 'tests', 'look-'));
+tests/tools/preset.test.mjs:15:const scratch = rootPath('out', 'work', 'scratch', 'preset-test');
+tests/tools/record.test.mjs:23:    mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/record.test.mjs:24:    root = mkdtempSync(rootPath('out', 'work', 'tests', 'record-'));
+tests/tools/record.test.mjs:37:    mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/record.test.mjs:38:    root = mkdtempSync(rootPath('out', 'work', 'tests', 'record-'));
+tests/tools/seq.test.mjs:382:  const scratch = rootPath('out', 'work', 'scratch', 'seq-test');
+(end)
+absolute paths of this machine outside .md and planning/:
+(end)
+== at 774970edd (774970edd):
+files that name one of the four folders (pattern (roots/models[0-9]|roots/geo[0-9]|roots/ring-order|gate-stone|heart-stone|escape-stone)):
+ASSETS.md:1
+pipeline/blender/roots/RECIPE.md:1
+src/scenes/gate/REPORT-stone.md:65
+of them outside .md:
+(end)
+files outside .md that name out/work: 74; the folder after out/work/ in them, counted:
+56 out/work/bake; 16 out/work/stills; 13 out/work/perform; 11 out/work/creatures; 10 out/work/walk; 8 out/work/flat.py; 7 out/work/seq; 5 out/work/determinism; 5 out/work/compare; 5 out/work/caps; 4 out/work/tests; 4 out/work/look; 3 out/work/testscene; 3 out/work/takes; 3 out/work/hands; 3 out/work/budget; 3 out/work/animatic; 3 out/work/.; 2 out/work/x; 2 out/work/world; 2 out/work/sheets; 2 out/work/probe; 2 out/work/packs; 2 out/work/measure; 2 out/work/looks; 2 out/work/crops; 1 out/work/test-sample-page; 1 out/work/test-pictures; 1 out/work/test-page; 1 out/work/sound; 1 out/work/packs-keys; 1 out/work/looks.csv.; 1 out/work/looks.csv; 1 out/work/look-page; 1 out/work/judged; 1 out/work/gates; 1 out/work/cut; 1 out/work/audiomap-env; 1 out/work/audiomap; 
+lines outside .md with out/work and no folder after it (a path built in code):
+pipeline/blender/causeway/sample/head.json:3167:   "note": "Starting number. The upright head that bears the flat disc and the fringe, Dec 5, 2026, 3:49 PM MT (the lead's note n3043 of Dec 5, 2026, as
+pipeline/sound/lib/service.mjs:21:const WORK = () => rootPath('out', 'work', 'sound', 'calls');
+pipeline/sound/sound.mjs:337:  const dir = rootPath('out', 'work', 'sound');
+pipeline/sound/sound.mjs:370:    const measured = await measureFormats({ config, cues, workDir: rootPath('out', 'work', 'sound', 'format'), launch: () => launchBrowser() });
+src/build/notices.test.ts:7:const ROOT = resolve(__dirname, '..', '..', 'out', 'work', 'test-notices', 'repo');
+src/creatures/show.mjs:42:  const file = rootPath('out', 'work', 'creatures', `${name}-tick-${drawn.record.tick}.png`);
+src/hands/show.mjs:31:  const file = rootPath('out', 'work', 'hands', `${flags.preset}-tick-${drawn.record.tick}${ahead ? '-ahead' : ''}.png`);
+src/walk/play-node.ts:15:export const REPORT_FOLDER = ['out', 'work', 'walk'] as const;
+tests/core/capture-lib.test.mjs:60:  const dir = rootPath('out', 'work', 'test-serve');
+tests/core/capture-lib.test.mjs:78:    await expect(serveDist({ dir: rootPath('out', 'work', 'no-such-folder') })).rejects.toThrow(/npm run build/);
+tests/core/config-paths.test.ts:18:  const root = resolve(ROOT, 'out', 'work', 'tmp', 'config-paths', name);
+tests/core/page.test.mjs:198:const dirs = { shipped: rootPath('out', 'work', 'test-page', 'dist'), light: rootPath('out', 'work', 'test-page', 'dist-light') };
+tests/core/page.test.mjs:288:const BUILT = rootPath('out', 'work', 'test-page', 'built.json');
+tests/core/site.test.mjs:13:const dir = rootPath('out', 'work', 'test-site', 'dist');
+tests/core/site.test.mjs:112:    const out = rootPath('out', 'work', 'test-site', 'decoder-dist');
+tests/core/site.test.mjs:342:  const working = rootPath('out', 'work', 'test-site', 'working-dist');
+tests/hands/emulator.test.mjs:47:const dir = rootPath('out', 'work', 'test-hands-emulator', 'dist');
+tests/hands/emulator.test.mjs:48:const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
+tests/hands/page.test.mjs:33:const dir = rootPath('out', 'work', 'test-hands', 'dist');
+tests/hands/reading.test.mjs:47:const dir = rootPath('out', 'work', 'test-hands-reading', 'dist');
+tests/hands/reading.test.mjs:48:const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
+tests/tools/animatic-label.test.mjs:24:  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/animatic-label.test.mjs:25:  root = mkdtempSync(rootPath('out', 'work', 'tests', 'label-'));
+tests/tools/animatic-page.test.mjs:23:  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/animatic-page.test.mjs:24:  root = mkdtempSync(rootPath('out', 'work', 'tests', 'page-'));
+tests/tools/audiomap.test.mjs:34:beforeAll(() => { mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true }); root = mkdtempSync(rootPath('out', 'work', 'tests', 'audiomap-')); });
+tests/tools/budget.test.mjs:68:  const scratch = rootPath('out', 'work', 'test-budget-door');
+tests/tools/determinism.test.mjs:16:const scratch = rootPath('out', 'work', 'scratch', 'determinism-test');
+tests/tools/determinism.test.mjs:18:const folderOf = (name) => rootPath('out', 'work', 'determinism', name);
+tests/tools/determinism.test.mjs:19:const plain = rootPath('out', 'work', 'determinism', 'determinism.json');
+tests/tools/kept-take.test.mjs:15:const scratch = rootPath('out', 'work', 'scratch', 'kept-take-test');
+tests/tools/kept-take.test.mjs:17:const runFolder = rootPath('out', 'work', 'determinism', runName);
+tests/tools/look.test.mjs:24:  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/look.test.mjs:25:  root = mkdtempSync(rootPath('out', 'work', 'tests', 'look-'));
+tests/tools/preset.test.mjs:15:const scratch = rootPath('out', 'work', 'scratch', 'preset-test');
+tests/tools/record.test.mjs:23:    mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/record.test.mjs:24:    root = mkdtempSync(rootPath('out', 'work', 'tests', 'record-'));
+tests/tools/record.test.mjs:37:    mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/record.test.mjs:38:    root = mkdtempSync(rootPath('out', 'work', 'tests', 'record-'));
+tests/tools/seq.test.mjs:382:  const scratch = rootPath('out', 'work', 'scratch', 'seq-test');
+(end)
+absolute paths of this machine outside .md and planning/:
+(end)
+== at origin/main (232569946):
+files that name one of the four folders (pattern (roots/models[0-9]|roots/geo[0-9]|roots/ring-order|gate-stone|heart-stone|escape-stone)):
+ASSETS.md:1
+pipeline/blender/roots/RECIPE.md:1
+src/scenes/gate/REPORT-stone.md:55
+of them outside .md:
+(end)
+files outside .md that name out/work: 74; the folder after out/work/ in them, counted:
+56 out/work/bake; 16 out/work/stills; 13 out/work/perform; 11 out/work/creatures; 10 out/work/walk; 8 out/work/flat.py; 7 out/work/seq; 5 out/work/determinism; 5 out/work/compare; 5 out/work/caps; 4 out/work/tests; 4 out/work/look; 3 out/work/testscene; 3 out/work/takes; 3 out/work/hands; 3 out/work/budget; 3 out/work/animatic; 3 out/work/.; 2 out/work/x; 2 out/work/world; 2 out/work/sheets; 2 out/work/probe; 2 out/work/packs; 2 out/work/measure; 2 out/work/looks; 2 out/work/crops; 1 out/work/test-sample-page; 1 out/work/test-pictures; 1 out/work/test-page; 1 out/work/sound; 1 out/work/packs-keys; 1 out/work/looks.csv.; 1 out/work/looks.csv; 1 out/work/look-page; 1 out/work/judged; 1 out/work/gates; 1 out/work/cut; 1 out/work/audiomap-env; 1 out/work/audiomap; 
+lines outside .md with out/work and no folder after it (a path built in code):
+pipeline/blender/causeway/sample/head.json:3167:   "note": "Starting number. The upright head that bears the flat disc and the fringe, Dec 5, 2026, 3:49 PM MT (the lead's note n3043 of Dec 5, 2026, as
+pipeline/sound/lib/service.mjs:21:const WORK = () => rootPath('out', 'work', 'sound', 'calls');
+pipeline/sound/sound.mjs:337:  const dir = rootPath('out', 'work', 'sound');
+pipeline/sound/sound.mjs:370:    const measured = await measureFormats({ config, cues, workDir: rootPath('out', 'work', 'sound', 'format'), launch: () => launchBrowser() });
+src/build/notices.test.ts:7:const ROOT = resolve(__dirname, '..', '..', 'out', 'work', 'test-notices', 'repo');
+src/creatures/show.mjs:42:  const file = rootPath('out', 'work', 'creatures', `${name}-tick-${drawn.record.tick}.png`);
+src/hands/show.mjs:31:  const file = rootPath('out', 'work', 'hands', `${flags.preset}-tick-${drawn.record.tick}${ahead ? '-ahead' : ''}.png`);
+src/walk/play-node.ts:15:export const REPORT_FOLDER = ['out', 'work', 'walk'] as const;
+tests/core/capture-lib.test.mjs:60:  const dir = rootPath('out', 'work', 'test-serve');
+tests/core/capture-lib.test.mjs:78:    await expect(serveDist({ dir: rootPath('out', 'work', 'no-such-folder') })).rejects.toThrow(/npm run build/);
+tests/core/config-paths.test.ts:18:  const root = resolve(ROOT, 'out', 'work', 'tmp', 'config-paths', name);
+tests/core/page.test.mjs:198:const dirs = { shipped: rootPath('out', 'work', 'test-page', 'dist'), light: rootPath('out', 'work', 'test-page', 'dist-light') };
+tests/core/page.test.mjs:288:const BUILT = rootPath('out', 'work', 'test-page', 'built.json');
+tests/core/site.test.mjs:13:const dir = rootPath('out', 'work', 'test-site', 'dist');
+tests/core/site.test.mjs:112:    const out = rootPath('out', 'work', 'test-site', 'decoder-dist');
+tests/core/site.test.mjs:342:  const working = rootPath('out', 'work', 'test-site', 'working-dist');
+tests/hands/emulator.test.mjs:47:const dir = rootPath('out', 'work', 'test-hands-emulator', 'dist');
+tests/hands/emulator.test.mjs:48:const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
+tests/hands/page.test.mjs:33:const dir = rootPath('out', 'work', 'test-hands', 'dist');
+tests/hands/reading.test.mjs:47:const dir = rootPath('out', 'work', 'test-hands-reading', 'dist');
+tests/hands/reading.test.mjs:48:const out = (name) => rootPath('out', 'work', 'hands', 'reading', name);
+tests/tools/animatic-label.test.mjs:24:  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/animatic-label.test.mjs:25:  root = mkdtempSync(rootPath('out', 'work', 'tests', 'label-'));
+tests/tools/animatic-page.test.mjs:23:  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/animatic-page.test.mjs:24:  root = mkdtempSync(rootPath('out', 'work', 'tests', 'page-'));
+tests/tools/audiomap.test.mjs:34:beforeAll(() => { mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true }); root = mkdtempSync(rootPath('out', 'work', 'tests', 'audiomap-')); });
+tests/tools/budget.test.mjs:68:  const scratch = rootPath('out', 'work', 'test-budget-door');
+tests/tools/determinism.test.mjs:16:const scratch = rootPath('out', 'work', 'scratch', 'determinism-test');
+tests/tools/determinism.test.mjs:18:const folderOf = (name) => rootPath('out', 'work', 'determinism', name);
+tests/tools/determinism.test.mjs:19:const plain = rootPath('out', 'work', 'determinism', 'determinism.json');
+tests/tools/kept-take.test.mjs:15:const scratch = rootPath('out', 'work', 'scratch', 'kept-take-test');
+tests/tools/kept-take.test.mjs:17:const runFolder = rootPath('out', 'work', 'determinism', runName);
+tests/tools/look.test.mjs:24:  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/look.test.mjs:25:  root = mkdtempSync(rootPath('out', 'work', 'tests', 'look-'));
+tests/tools/preset.test.mjs:15:const scratch = rootPath('out', 'work', 'scratch', 'preset-test');
+tests/tools/record.test.mjs:23:    mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/record.test.mjs:24:    root = mkdtempSync(rootPath('out', 'work', 'tests', 'record-'));
+tests/tools/record.test.mjs:37:    mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
+tests/tools/record.test.mjs:38:    root = mkdtempSync(rootPath('out', 'work', 'tests', 'record-'));
+tests/tools/seq.test.mjs:382:  const scratch = rootPath('out', 'work', 'scratch', 'seq-test');
+(end)
+absolute paths of this machine outside .md and planning/:
+(end)
+== config/showcase.json at 788cabe4c, values under out/work:
+"compare": "out/work/compare" "crops": "out/work/crops" "envDir": "out/work/audiomap-env" "file": "out/work/judged/JUDGED.md" "folder": "out/work/animatic" "folder": "out/work/probe" "folder": "out/work/seq" "measure": "out/work/measure" "outDir": "out/work/audiomap" "packKeys": "out/work/packs-keys" "packs": "out/work/packs" "sheets": "out/work/sheets" "takesFolder": "out/work/takes" "walkReports": "out/work/walk" 
+== the scratch tree out/work/wt-far2 (where the four runs): its own out/:
+keep
+look
+work
+symlinks in it (depth 4):
+out/work/wt-far2/node_modules
+== processes with an open file under the four folders:
+0
