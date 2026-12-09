@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:52 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:56 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -48,6 +48,15 @@ creatures_builder to the lead. Written 5:52 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 5:56 AM MT, Dec 9: `npm test` whole goes on; slip 385
+
+- By the deputy's note n3415: `npm test` whole, once, alone, runs since 5:24:55 AM MT on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, nothing drawing beside it. It has not ended. Its raw output is written to a file as it runs; in it, at this entry, the words of an ended browser stand 0 times (MEASURED by a count).
+- My own machine, sampled every 10 s beside the run (MEASURED): at 5:56:11 AM MT 5,126 MB of memory available of 7,957 MB and 496 MB of disk free; the least so far 4,123 MB of memory and 367 MB of disk. Before the run: 7,020 MB and 1,219 MB. The disk is narrow: the run writes whole builds of the page into scratch as it goes. Nothing is removed beside the run.
+- That head is NOT GREEN YET (the lead's word in n3415): I name it green nowhere before that whole run has ended with 0 and the lead has read its raw output.
+- Slip 385, said here as my brief asks: after a cut of my memory at about 5:52 AM MT I went on before the reread of my brief: ten commands: entry 562 of this report pushed (report text alone); two lines of my notes; three scratch lists of my report branch's report appended for slip 384, and its scratch script mended twice (the limit of the deputy's note n3419, and main's new head) and run twice, the first run stopped by its own check; a read of that script and a read of the changed lines of the text it made; THAT REPORT COPIED, COMMITTED AND PUSHED to `agent/creatures-report` at 5:54 AM MT (`a494f7cbde0bc08d34cf0a84a37dcbe4f09e180f`; it names slips 377 to 384 and not this one); reads of my scratch runner and of the test's status file; one poll of the wait beside the test, and a new wait started. No mail, no picture opened or made, no draw or run started or stopped, nothing deleted. The reread was then done whole, beside the test. Entry 562 stands as written; the report's changed lines were read before it went and its checks by code passed, and its next writing names this slip. Thirty-two slips (354 to 385) since the report `c6e459e1`; the reread did not hold sixty-eight times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 562.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 5:52 AM MT, Dec 9: `npm test` whole goes on; slip 384
 
 - By the deputy's note n3415: `npm test` whole, once, alone, runs since 5:24:55 AM MT on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, nothing drawing beside it. It has not ended. Its raw output is written to a file as it runs; in it, at this entry, the words of an ended browser stand 0 times (MEASURED by a count).
