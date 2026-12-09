@@ -284,11 +284,14 @@ describe('the built way down off the broken end', () => {
   });
 
   it('lets the top of each thing the layout sinks break the water, its sides under it, dark at the waterline and not all the way down, and a copy left on the bed, raised a hand or marked dark to its foot is found', () => {
-    const area = areaOf(sources, UNIT) as unknown as { water_level_y: number; solids: { name: string; centre: number[]; size?: number[] }[] };
+    const area = areaOf(sources, UNIT) as unknown as { water_level_y: number; solids: { name: string; kind: string; centre: number[]; size?: number[] }[] };
     const water = area.water_level_y;
     // The things of the table whose solid of the layout lies whole under the water: the bake draws them raised, the solid stays.
+    // The bed is no such thing (the deputy's note n3311, Dec 8, 2026, 10:06 PM MT: the crossing's bed as a built file): it is the
+    // floor they sank to, a kind the unit's `floors` name, and it lies where the layout has it; the test below this one holds it there.
+    const floors = buildOf(sources, UNIT).kinds.floors;
     const sunk = things.flatMap((thing) => area.solids
-      .filter((solid) => partOf(UNIT, solid.name) === thing.part && solid.size !== undefined && solid.centre[1] + solid.size[1] / 2 < water)
+      .filter((solid) => partOf(UNIT, solid.name) === thing.part && !floors.includes(solid.kind) && solid.size !== undefined && solid.centre[1] + solid.size[1] / 2 < water)
       .map((solid) => ({ thing, top: solid.centre[1] + (solid.size as number[])[1] / 2 })));
     expect(sunk.length).toBeGreaterThan(0);
     for (const { thing, top } of sunk) {
@@ -299,6 +302,51 @@ describe('the built way down off the broken end', () => {
       expect(waterlineFaults(points.map((p) => ({ ...p, y: p.y - (high - top) })), water), `${thing.file}: the copy left on the bed`).not.toEqual([]);
       expect(waterlineFaults(points.map((p) => ({ ...p, y: p.y + OVER_WATER_M[1] })), water), `${thing.file}: the copy raised`).not.toEqual([]);
       expect(waterlineFaults(points.map((p) => (p.y < water ? { ...p, open: 0 } : p)), water), `${thing.file}: the copy dark to its foot`).not.toEqual([]);
+    }
+  });
+
+  it('lays the built bed where the layout has its floor: over the whole of the floor\'s box and nowhere beside it, its rim at the box\'s top, no point of it under the box or out of the water, and a copy raised, sunk, shrunk or shifted is found', () => {
+    // The deputy's note n3311 (Dec 8, 2026, 10:06 PM MT): the crossing's bed as a built file. The walk's floor stays the layout's
+    // box; the file is what is drawn of it: uneven within the box's plan, with mounds at the feet of the trunks, all of it under the water.
+    const area = areaOf(sources, UNIT) as unknown as { water_level_y: number; solids: { name: string; kind: string; centre: number[]; size?: number[] }[] };
+    const water = area.water_level_y;
+    const floors = buildOf(sources, UNIT).kinds.floors;
+    const beds = things.flatMap((thing) => area.solids
+      .filter((solid) => partOf(UNIT, solid.name) === thing.part && floors.includes(solid.kind) && solid.size !== undefined)
+      .map((solid) => ({ thing, centre: solid.centre, size: solid.size as number[] })));
+    expect(beds.length).toBe(1);
+    const SLACK = 1e-3;
+    const bedFaults = (tris: Float32Array, centre: number[], size: number[]): string[] => {
+      const out: string[] = [];
+      const lo = [0, 1, 2].map((i) => centre[i] - size[i] / 2); const hi = [0, 1, 2].map((i) => centre[i] + size[i] / 2);
+      const min = [Infinity, Infinity, Infinity]; const max = [-Infinity, -Infinity, -Infinity];
+      let rimOff = 0; let dry = 0;
+      for (let i = 0; i < tris.length; i += 3) {
+        const p = [tris[i], tris[i + 1], tris[i + 2]];
+        for (const k of [0, 1, 2]) { min[k] = Math.min(min[k], p[k]); max[k] = Math.max(max[k], p[k]); }
+        const onRim = [0, 2].some((k) => Math.abs(p[k] - lo[k]) < SLACK || Math.abs(p[k] - hi[k]) < SLACK);
+        if (onRim && Math.abs(p[1] - hi[1]) > SLACK) rimOff += 1;
+        if (p[1] >= water) dry += 1;
+      }
+      if (tris.length === 0) out.push('it has no triangle');
+      for (const k of [0, 2]) if (Math.abs(min[k] - lo[k]) > SLACK || Math.abs(max[k] - hi[k]) > SLACK) out.push(`along ${'xyz'[k]} it runs from ${min[k].toFixed(3)} to ${max[k].toFixed(3)}, and the floor's box from ${lo[k]} to ${hi[k]}`);
+      if (rimOff) out.push(`${rimOff} corners of its rim do not lie at the top of the floor's box`);
+      if (min[1] < lo[1] - SLACK) out.push(`its lowest point lies ${(lo[1] - min[1]).toFixed(3)} m under the floor's box`);
+      if (dry) out.push(`${dry} corners of it lie at the water's height or over it`);
+      return out;
+    };
+    for (const { thing, centre, size } of beds) {
+      const tris = trianglesOf(readGlb(resolve(ROOT, thing.file)));
+      expect(bedFaults(tris, centre, size), thing.file).toEqual([]);
+      // The broken copies: the bed raised by the water's depth over it, sunk by the box's height, shrunk about the box's middle, shifted along the way.
+      const moved = (f: (p: number[]) => number[]): Float32Array => { const out = new Float32Array(tris.length); for (let i = 0; i < tris.length; i += 3) out.set(f([tris[i], tris[i + 1], tris[i + 2]]), i); return out; };
+      const depth = water - (centre[1] + size[1] / 2);
+      expect(depth).toBeGreaterThan(0);
+      expect(bedFaults(moved((p) => [p[0], p[1] + depth, p[2]]), centre, size), `${thing.file}: the copy raised`).not.toEqual([]);
+      expect(bedFaults(moved((p) => [p[0], p[1] - size[1], p[2]]), centre, size), `${thing.file}: the copy sunk`).not.toEqual([]);
+      expect(bedFaults(moved((p) => [centre[0] + (p[0] - centre[0]) * 0.9, p[1], p[2]]), centre, size), `${thing.file}: the copy shrunk`).not.toEqual([]);
+      expect(bedFaults(moved((p) => [p[0], p[1], p[2] + size[1]]), centre, size), `${thing.file}: the copy shifted`).not.toEqual([]);
+      expect(bedFaults(new Float32Array(0), centre, size), `${thing.file}: the copy with no triangle`).not.toEqual([]);
     }
   });
 
