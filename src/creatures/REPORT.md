@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:22 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:25 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -24,6 +24,14 @@ creatures_builder to the lead. Written 2:22 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 2:25 AM MT, Dec 9: slip 368 (entry 538 and my report went before the reread); my report is pushed
+
+- Slip 368 (about 2:22 AM to 2:25 AM MT, Dec 9, nothing running): after a cut of my memory fourteen commands went before the reread of my brief, though my own summary said the reread comes first. They were: a read by git of what main brought; entry 538 written, committed and pushed with the merge of main (report text alone); reads of my report's scratch scripts and their mends; a scratch script that makes the batch's text say how my four ended (its copy for a mail renewed, not mailed); and my report committed and pushed on `agent/creatures-report` (`37c02f6b1b75ab825a117785408a670198dbff56`, report text alone, 2:24 AM MT). No mail, no picture opened or made, no draw, nothing deleted, nothing started or stopped. The reread was done whole after it. The reread has not held fifty-one times since 4:25 PM MT, Dec 8; the cause is the same each time: I act on my summary's list of next steps before I read. That report names slips up to 367; this one is said in the next.
+- What entry 538 and that report say I have read again against the logs after the reread: they stand (the four on `91b67a5e5c452ac5b68edc38543800f69fa6e1e5` green, alone, an early warning only; main at `4f8cdde05ef3`, its record alone).
+- No newer line of the lead has reached me; the deputy's newest is n3391. Nothing is drawn and main is not merged into `agent/creatures-take38` before the deputy's word with main's head.
+- Main has not moved since entry 538.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 2:22 AM MT, Dec 9: my four on the revert's head ended GREEN, alone (an early warning only); room made; main moved by its record alone
 
 - My four on `91b67a5e5c452ac5b68edc38543800f69fa6e1e5` (the batch's branch `agent/creatures-take38`: the thirty-eighth take with the flood's change undone; main not merged in yet), alone on the machine, 1:14:51 AM to 2:21:38 AM MT, Dec 9 (MEASURED): tsc 0; build 0; "Test Files  253 passed (253)"; "Tests  2746 passed | 1 expected fail | 2 skipped (2749)"; "Duration  3938.06s"; determinism 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81. No line of a full disk in the logs. By the deputy's note n3385 they are an early warning only and count for nothing at the landing, where the four run on this head with main merged in; they ended before main's head came, so nothing was stopped.
