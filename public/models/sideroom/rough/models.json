@@ -33,9 +33,9 @@
     "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 5054,
-   "bytes": 298640,
-   "sha256": "799643e2ce08d62b9fb96a9260699a0f24a8d3a9d93c4c312a9863dd3257ba5f"
+   "triangles": 4934,
+   "bytes": 293064,
+   "sha256": "9009b9d6930455c9acef44b0355c770677941320cc9ef991ef30acf3ce81eff1"
   },
   {
    "part": "sideroom.cell-floor",
@@ -75,9 +75,9 @@
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 4767,
-   "bytes": 312584,
-   "sha256": "775386393ee4db39e2fc76903c3ada6303b892bb1958a7852acb3c386ce68dfd"
+   "triangles": 4624,
+   "bytes": 305724,
+   "sha256": "6d033148488b60830f56d5a7726e11b47c5e953e57d070403eb706dae7eae04b"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -87,7 +87,7 @@
    ],
    "triangles": 2499,
    "bytes": 160144,
-   "sha256": "95dcbae901b2e70f68403e2efb87cc9f45e1a3cb0d7727a42db165c101855bc1"
+   "sha256": "abb0f2298985fbb56dae314b7956f7af42b9ab4b45c88d1fe9fe7e7082826475"
   },
   {
    "part": "sideroom.jamb-left-of-the-camera",
@@ -97,7 +97,7 @@
    ],
    "triangles": 1120,
    "bytes": 66224,
-   "sha256": "6a03931128e9608e2d63e8d8161724822d659b42c6551aa2cd924c51696df141"
+   "sha256": "6081a5459a9ea3dc42224e764e2d618da87e2fa50d55e62231b4e92f2167051f"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -105,9 +105,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 5976,
-   "bytes": 327700,
-   "sha256": "d292f6eac216a5ca15e2411379768cdeecec365116cfe06f13533a3f24840851"
+   "triangles": 5956,
+   "bytes": 326796,
+   "sha256": "10ee6075c52ca753fb4a8429a4fc7e148dd7798c4c96c409c5659afb85e62296"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -129,7 +129,7 @@
    ],
    "triangles": 1214,
    "bytes": 64108,
-   "sha256": "7fa526537828d2f80fdf52b25c1c9ecd1919c7bdf1a76178933d3ab10eb9c04e"
+   "sha256": "e7968fb62d8040bf3dea07d6245a5a80be9d6fb88c07b19faa81cbf12b5def7c"
   },
   {
    "part": "sideroom.rusted-lantern-on-its-side",
@@ -267,7 +267,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 60128,
+ "triangles": 59845,
  "dressing": [],
  "stone": {
   "solids": 19,

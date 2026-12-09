@@ -33,9 +33,9 @@
     "bracket-fungus",
     "wet-wall-block-stone"
    ],
-   "triangles": 30432,
-   "bytes": 1390244,
-   "sha256": "0c5e2d4e1dc7951e13602da3301953f55722696d56aa4afec1e9697a1525870f"
+   "triangles": 28656,
+   "bytes": 1317664,
+   "sha256": "d1874074cb9b5501486d4c7dcfbb362e34c5d481777c4f9b7432000dee14a248"
   },
   {
    "part": "sideroom.cell-floor",
@@ -75,9 +75,9 @@
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 47547,
-   "bytes": 3676736,
-   "sha256": "680beffa71797eef6089fa5fee7fd516b1d3962372c31ab01285ccd37a45d7e2"
+   "triangles": 45936,
+   "bytes": 3611084,
+   "sha256": "8f150aad59fd5911475ffd2c771a3899fe85b1d6cb5b54b30b4568754b0d0165"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -85,9 +85,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 8107,
-   "bytes": 417840,
-   "sha256": "a1d4270f4c81cc2974fff4e9e7004a385b77ab9ed7f73dda10e519fc5f231c51"
+   "triangles": 7861,
+   "bytes": 407184,
+   "sha256": "39ee1ecb16e890e5227dce758f505ba0d093799b9f8487ad2c6ae722abaefa8e"
   },
   {
    "part": "sideroom.jamb-left-of-the-camera",
@@ -95,9 +95,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 10012,
-   "bytes": 426496,
-   "sha256": "ae23e1182a946b9fb4be5b0698d4a2d0e7c7527c072b1249ccc8bae7937e59a5"
+   "triangles": 9476,
+   "bytes": 405640,
+   "sha256": "c074b2b7ed8f0bf206d67aa66f0f57993a51b78befa90c4e5e25e737001a1421"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
@@ -105,9 +105,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 60844,
-   "bytes": 2517472,
-   "sha256": "f2c1d6f622a57894274d0caf42dd2e61fcaf1dd1d9f28cd4d100e9bde615b353"
+   "triangles": 58672,
+   "bytes": 2433940,
+   "sha256": "fe1480d31fd99639806384bd12815c4c0c10f3f66057914c73377ea055cf6e37"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -129,7 +129,7 @@
    ],
    "triangles": 19950,
    "bytes": 814264,
-   "sha256": "6f969afaa3eb8519c264cb9afb653e360c1e74516fad4e9826bdc49fabc16c6a"
+   "sha256": "662101fe9bbda86fb56a85d51c0575cb5e3ca021d570d368c9f35b5c0a85af93"
   },
   {
    "part": "sideroom.rusted-lantern-on-its-side",
@@ -267,7 +267,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 485079,
+ "triangles": 478738,
  "dressing": [],
  "stone": {
   "solids": 19,
