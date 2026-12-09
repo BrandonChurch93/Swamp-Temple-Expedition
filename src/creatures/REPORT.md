@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:44 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:58 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:58 PM MT, Dec 8: the film still of the thirty-eighth take runs on
+
+- What runs: the one film still of the thirty-eighth take named in entry 497 (the fight, tick 520, two views, each to stand beside picture 08, unmarked), since 9:40:46 PM MT; its status line at this entry: "build=0 9:40:51 PM". Beside it nothing but the wait, the text of my next report and this push. No picture has been opened since entry 496.
+- The deputy's line that the check is out (its note n3306) has not reached me at this entry. Once it has come no new draw, trial or polish take starts.
+- The head I offer stands: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`, its four green alone (entry 496). The report branch's rewrite with that line follows before 10:55 PM MT.
+- Free room at this entry: 1556 MB.
+- Main moved once since entry 497, read before the merge: `26f096a49af4ccc7decd8a7863c28d3e290d83fe`, `kit/CLOCK.json` and `kit/PROGRESS.md` alone (8 lines each): a tick of the clock. The record has the quality clock at 70.9 of 72.0 hours used at 9:56 PM MT, 1.1 left; the deputy's note n3306 has it end about 9:54 PM MT. Both lines are named here and not settled by me; I go by the deputy's own line that the check is out, which has not come. No code, no config, no model.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 9:44 PM MT, Dec 8: a film still of the thirty-eighth take runs; slip 334 said
 
 - A slip of mine (334), said plainly: at about 9:40 PM MT, Dec 8, my memory was cut, nothing running, and I went on before the reread of my saved brief. Seven commands went before it: a clock read with a listing of my scratch scripts and a search of my notes; a read of my still's scratch script; the sizes and sums of the bake's two files, the free room, the start of the film still named below and a line in my notes; the start of the wait on it; two reads of my last report's text; the fill script of my next report written into scratch, not run. No picture opened, no commit, no push, no mail, nothing deleted, no code read or changed. The reread was then done whole, beside the still, as reads of text alone.
