@@ -2859,6 +2859,8 @@ none
 - Dec 9, 2026, 8:31 AM MT: Fault 43: 8:30 AM MT, the deputy's: the 489th reading came after one poll of the running command that lists /tmp. Mend: none new; the rule stands as written.
 - Dec 9, 2026, 8:33 AM MT: Removed to make room, on the lead's word (7:59 AM MT): four model copies (in git) and a take's json in /tmp, 52 MB; the npm cache. Free: 1,649 MB before, 1,795 MB after.
 - Dec 9, 2026, 9:32 AM MT: Turn 1 on `main`, the lead's word (9:32 AM MT): the creatures' take 38, `4b2fbc469`, by fast-forward, eight files, the spider's; eight film pairs pass his measure, `roots.walker` and `escape.test` by written exception (lead-0900, lead-0923).
+- Dec 9, 2026, 9:36 AM MT: compaction, the four-hundred-and-ninetieth; picture check pass, 26 of 26 (9:36 AM). late, the forty-fourth: a poll, turn 1's kit commit and push, two mails to the lead and a note to far went first; no picture opened.
+- Dec 9, 2026, 9:36 AM MT: Fault 44: 9:34 to 9:36 AM MT, the deputy's: the 490th reading came after turn 1's kit commit and push (label 489), mails and a note. The push stands: its tree was the tested one. Mend: none new.
 
 ## From planning (Dec 1, 2026)
 
