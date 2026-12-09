@@ -31,6 +31,10 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("fl
 
 > Inside: a corridor where spiked logs swing across on ropes; a long hall hung with roots, with murals behind them and one giant spider in the webs at its far end; a flooded room where stone heads hold rings to pull, one of them under the surface among fish and sunken statues; a small side room with the last explorer's bones and journal; and at the heart a chamber open to the sky, where a giant tree has grown through the altar and holds a jade idol in its roots. Taking the idol floods the temple. The walker runs back out through the same rooms as they fill and fall, gets through the round door as it rolls shut, reaches the boat, and looks back as the temple sinks.
 
+`kit/02-SUBJECT.md`, The world and subject, line 36:
+
+> - Dec 1, 2026, 3:23 PM MT, on the alligator and the water: "I think it'd be cool if you saw like a big alligator swimming by you also would think it would be cool on the part where you're like in the water if the character does wanna put their head under the water there is stuff down there it's not just plain maybe a little fish is swimming around or something."
+
 ## The route
 
 `kit/02-SUBJECT.md`, The route, line 47:
@@ -197,9 +201,51 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("fl
 
 ## Materials
 
+`kit/02-SUBJECT.md`, Materials, line 210:
+
+> - Stone (10): Wet wall block stone; Ripple-ring carved stone; Causeway paving; Mossy kerb stone; Causeway head stone, pitted with lichen; Wall-head stone, wet with green streaks; Round door stone; Stone disc; Sunken mossy stone; Idol stone, mottled green
+
+`kit/02-SUBJECT.md`, Materials, line 213:
+
+> - Water and silt (5): Black swamp water; Brown shallow water; Brown flood water; Dusk surf and foam; Silt floor
+
+`kit/02-SUBJECT.md`, Materials, line 214:
+
+> - Metal (4): Green bronze ring; Rusted tin; Lantern: tin and glass; Machete steel
+
+`kit/02-SUBJECT.md`, Materials, line 215:
+
+> - Gold (1): Gold coins
+
 `kit/02-SUBJECT.md`, Materials, line 220:
 
 > The picture and the crop that show each material best are in `world/inventory.json`.
+
+## What the walker can do
+
+`kit/02-SUBJECT.md`, What the walker can do, line 233:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Wades | The walker's own steps | Ring ripples spread, duckweed and leaves part and drift, things brush past under the water |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 235:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Pulls the stone heads' rings | A hand | Pulled in the order the murals showed, they open the far door |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 236:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Puts the head under the water | The head | The view changes to green murk lit from above, with small fish, sunken statues and glints of gold |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 240:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Comes near small life | Nothing | Frogs jump, bats burst out, the snake moves off, fish scatter from the hand |
 
 ## How danger works
 
@@ -228,6 +274,12 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("fl
 `kit/02-SUBJECT.md`, The pick-up messages, line 328:
 
 > - A thing that cannot be reached comes back at its `returnsTo` after `messages.returnSeconds`, with no message, so nobody is stuck (`messages.items`, `messages.neededLater`). It gets no dropped words, and words already showing for it go at once. A thing cannot be reached when it rests where the walker's hand cannot get to it from the floor he is allowed on. The known places (`messages.unreachable`): in the deep pool of the flooded room past its kerb, in the water beside the boardwalk or the causeway away from the path, behind a shut door, under the water of the escape. They are the known ones, not the whole rule (the manager's call, Dec 2, 2026). The crossing is not such a place: it is waist-deep, and a tool dropped there is within reach (the manager's call, Dec 1, 2026).
+
+## The app
+
+`kit/02-SUBJECT.md`, Moving and hands, line 365:
+
+> - At a desktop: the mouse looks, the keys walk, and the mouse and keys work the two hands (`kit/05-ARCHITECTURE.md`, Modes). One key lowers the head, so that the head can go under the water without a headset (the planner's call, Dec 1, 2026).
 
 ## The units
 
