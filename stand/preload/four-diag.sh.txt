@@ -1,0 +1,24 @@
+#!/bin/bash
+# The four ONCE with memory and free disk read every 5 s (n3462, point 3). SCRATCH; no tracked file is edited.
+#   SWITCH=preload|none bash four-diag.sh <head> <main> <name of the run>
+set -u
+H=$1; B=$2; N=$3
+P=/home/user/workspace/ste/out/work/perform; G=$P/gates/$N; mkdir -p "$G/pw"
+C=/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup | head -1)
+now() { TZ=America/Boise date +%H:%M:%S; }
+sample() {
+  local ps; ps=$(ps -eo rss,comm | awk '/chrome|headless/{n++; s+=$1; if ($1>m) m=$1} END{printf "%d procs %d MB rss, largest %d MB", n, s/1024, m/1024}')
+  echo "$(now) avail $(awk '/MemAvailable/{printf "%d", $2/1024}' /proc/meminfo) MB, free $(awk '/MemFree/{printf "%d", $2/1024}' /proc/meminfo) MB, group $(( $(cat $C/memory.current) / 1048576 )) MB, $(grep '^oom_kill ' $C/memory.events), disk $(df -m $P | tail -1 | awk '{print $4}') MB, browser: $ps"
+}
+F=$(df -m $P | tail -1 | awk '{print $4}')
+echo "FOUR-DIAG $N START $(now) head $H with $B, switch ${SWITCH:-none}, free disk $F MB"
+[ "$F" -ge 600 ] || { echo "UNDER 600 MB FREE: $F: not started"; exit 2; }
+touch "$G/running"
+( while [ -e "$G/running" ]; do L=$(sample); echo "$L" >> "$G/memory-5s.txt"; D=$(echo "$L" | sed 's/.*disk \([0-9]*\) MB.*/\1/'); [ "$D" -lt 300 ] && touch "$G/UNDER300"; sleep 5; done ) &
+t0=$(date +%s)
+WORKERS=1 SWITCH=${SWITCH:-none} PWDIR="$G/pw" bash $P/probe/batchd-sw.sh "$H" "$B" > "$G/four.log" 2>&1
+X=$?
+rm -f "$G/running"; wait
+echo "FOUR-DIAG $N EXIT $X $(now) $(( $(date +%s) - t0 )) s"
+echo "least disk: $(sed 's/.*disk \([0-9]*\) MB.*/\1/' "$G/memory-5s.txt" | sort -n | head -1) MB; least avail: $(awk -F'[ ,]+' '{print $3}' "$G/memory-5s.txt" | sort -n | head -1) MB; lines $(wc -l < "$G/memory-5s.txt")"
+echo "driver files: $(ls "$G/pw" 2>/dev/null | wc -l); launched: $(cat "$G"/pw/*.log 2>/dev/null | grep -a -c '<launched>'); exit lines: $(cat "$G"/pw/*.log 2>/dev/null | grep -a -c 'process did exit'); of them exitCode=0 signal=null: $(cat "$G"/pw/*.log 2>/dev/null | grep -a -c 'process did exit: exitCode=0, signal=null')"

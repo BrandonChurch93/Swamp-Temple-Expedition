@@ -1,0 +1,11 @@
+// SCRATCH, never tracked (the deputy's notes n3462 point 3c and n3463 point 3a). Loaded before every node process
+// and thread of the four by NODE_OPTIONS=--require. It does one thing: where the driver's own switch is on as
+// DEBUG=pw:browser and PW_EXIT_DIR names a folder under out/work/, it names the driver's own DEBUG_FILE there with
+// a name no two processes or threads share (pid, thread, start time). The driver opens that file anew in every
+// process, so one name for all would be written over. It patches nothing, prints nothing and changes no exit code.
+const dir = process.env.PW_EXIT_DIR;
+if (dir && process.env.DEBUG === 'pw:browser') {
+  let thread = 0;
+  try { thread = require('node:worker_threads').threadId; } catch { /* no threads: 0 */ }
+  process.env.DEBUG_FILE = `${dir}/pw-${process.pid}-${thread}-${Date.now()}.log`;
+}

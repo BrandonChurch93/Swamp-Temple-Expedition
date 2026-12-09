@@ -1,0 +1,46 @@
+THE PRELOAD'S PROOF (n3463, point 3b). Not for the record, no draw. Written 10:40 AM MT, Dec 9, 2026 (the clock).
+RESULT: proof ONE passes; proof TWO FAILS. By point 3e: NO preload; the four runs with no switch, memory and
+free disk read every 5 s alone, without asking again. Proof three was not run (there is no preload to prove).
+
+The preload (stand/preload/pwfile.cjs.txt): where DEBUG is pw:browser and PW_EXIT_DIR names a folder, it names
+the driver's DEBUG_FILE as <folder>/pw-<pid>-<thread>-<start time>.log. It patches nothing and prints nothing.
+The launch (stand/preload/emptylaunch.mjs.txt): the tools' own launchBrowser and openPage (tools/lib/browser.mjs,
+imported, not changed), about:blank, one call, close. With the word "kill": a call that never answers, then the
+browser's process killed by the script itself (SIGKILL) after 0.5 s; the script ends in its catch with
+process.exit(1), as tools/still.mjs does.
+
+ONE (10:40:01 to 10:40:03 MT), MEASURED: plain and under the preload: exit 0 and 0; standard output the same
+  66 bytes ("empty page: the call answered 2; browser shell build 1255; closed"); error output empty in both
+  (cmp: equal). The file under the preload: 34 lines, among them "<launching> ...", "<launched> pid=12884",
+  "<gracefully close start>", "<process did exit: exitCode=0, signal=null>", "<gracefully close end>". PASS.
+TWO (10:40:03 to 10:40:04 MT), MEASURED: exit 1; error output one line: "emptylaunch: page.evaluate: Target page,
+  context or browser has been closed" (the same words as try1 and as the four's one failure). The file holds
+  "<launched> pid=13032" and ends with "<kill>" at 17:40:04.754 UTC. It holds NO "<process did exit ...>" line:
+  no code, no signal. FAIL.
+  Why, by reading the order of the lines (STATED): the waiting call fails the moment the driver's line to the
+  browser closes; the tool then ends at once; the driver hears of the browser's exit only after that, so the
+  exit line is never made. It is not lost on its way to the file. So for a tool that ends at once on that error,
+  no form of the driver's switch writes the browser's exit code and signal; a tool would have to wait for it.
+  (The first run of proof one failed by a fault of my own script, "page.goto is not a function"; its files are
+  kept on my machine under gates/preload-proof/first-try-script-fault/ and are no part of the proof.)
+
+3c, BY READING (git grep on af18176df, tests, tools, src, pipeline, the two config files), for the record though
+no preload is used:
+  NODE_OPTIONS: set by no test and no tool (0 lines). DEBUG: read by no test and no tool (0 lines).
+  A process started with an environment of its own: four places, each a copy of the whole environment with named
+  changes; none drops or sets NODE_OPTIONS, DEBUG or PW_EXIT_DIR:
+    tests/sound/buy.test.mjs:257   plus HTTPS_PROXY and https_proxy (http://127.0.0.1:9), less the handle's variable
+    tests/sound/buy.test.mjs:684   the handle's variable made empty
+    tests/tools/sound-scratch.test.mjs:21  less VITEST*, VITE_*, TEST, NODE_ENV; plus TMPDIR, NO_COLOR (a test run of its own)
+    tools/gate.mjs:33              plus NO_COLOR, FORCE_COLOR
+
+THE KERNEL'S LOG, read 10:40 MT: 1,045 lines; 5 lines of a killed process, the newest of Dec 6, 22:25 MT; no
+  line of a fault of a process (exception-trace is on: 1). None today.
+
+DISK (point 4), MEASURED: the most my last four wrote, by its own figures (stand/free-four-23670d067.txt, 50
+  readings): 3,631 MB free at its most, 1,201 MB at its least = 2,430 MB. The start line: 2,430 + 600 = 3,030 MB.
+  df now: 3,505 MB. At or over the line.
+
+THE FOUR, as it will run: head af18176df30efd7de58ae9c9becc23ec70b2e906, alone, one worker, NO switch, by
+  stand/preload/four-diag.sh.txt and batchd-sw.sh.txt with SWITCH=none (scratch; my earlier batchd.sh plus the
+  5 s reader); git status shown before and after; tests/hands/reading.test.mjs left out, as in every four of mine.

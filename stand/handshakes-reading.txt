@@ -18,8 +18,9 @@ WHERE THEY WENT: NO LOG SAYS. The lines name no host, no address and no port. ne
 WHAT THE OTHER LOGS HOLD (MEASURED by grep over every log of mine under out/work/perform/gates and the proof's files)
   "handshake failed" stands in try1's log and in no other file (the two other hits are my own copy of try1's
   inner log and my reading's text).
-  The four's one failure (stand/four-23670d067-1.log, the seq test's trial): its "Browser logs:" hold 27 dbus
-  lines and 8 others; 0 handshake lines.
+  The four's one failure (stand/four-23670d067-1.log, the seq test's trial): the part of the print with its
+  "Browser logs:" holds 27 dbus lines and 8 other lines (the failure's words and the launch lines); 0 handshake
+  lines in the whole print.
   The diagnostic draw (driver's switch on, the browser's whole output written): 0 handshake lines; and every
   request the page made went to http://127.0.0.1 (3,352 lines name that host; 0 name an https address). So in
   that draw the page asked for nothing over a secured line, and the browser itself tried none that failed.

@@ -1,0 +1,42 @@
+#!/bin/bash
+# SCRATCH copy of batchd.sh with the driver's switch (n3462). Scratch tree (my head $1 with $2 merged in), never pushed; then the four.
+# The deputy's note n3055 of Dec 7, 2026: my newest head with the creatures' fa981a99.
+H=$1; B=$2
+W=/home/user/workspace/ste/out/work/perform/wt
+R=/home/user/workspace/ste
+cd $W || exit 1
+git checkout -q -- . 2>/dev/null
+git checkout -q --detach $H || exit 1
+AN="$(git -C $R log -1 --format=%an 4c970e2)"; AE="$(git -C $R log -1 --format=%ae 4c970e2)"
+git -c user.name="$AN" -c user.email="$AE" merge -q --no-ff $B -m "Scratch: my head $H with $B merged in; never pushed
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>" 2>&1 | tail -3
+echo "MERGE-EXIT-${PIPESTATUS[0]} head $(git rev-parse HEAD)"
+echo "BATCHC START $(TZ=America/Boise date +%H:%M:%S) on $(git rev-parse HEAD) (my head $H, with $B)"
+git status --short | grep -v node_modules | head
+git diff --stat $H -- src/perform | tail -1; echo "DIFF-TO-MY-HEAD-IN-src/perform-END"
+npm ci --no-audit --no-fund 2>&1 | tail -2; echo NPM-CI-EXIT-${PIPESTATUS[0]}
+npx tsc --noEmit -p . && echo TSC-OK
+npm run build 2>&1 | tail -2; echo BUILD-EXIT-${PIPESTATUS[0]}
+npm run perform -- --take whole 2>&1 | tail -3; echo PRE-PERFORM-EXIT-${PIPESTATUS[0]}
+S=$(sha256sum out/work/takes/whole.take.json | cut -c1-8); echo TAKE-$S
+mkdir -p out/work/perform/scratch
+[ "$PREP" = 1 ] && { echo PREP-DONE; exit 0; }
+# n3462, point 3c: the driver's own switch in its smallest form, from here on (the lines, determinism, the take).
+# SWITCH=preload: DEBUG=pw:browser, each process writing its own DEBUG_FILE under $PW_EXIT_DIR (probe/pwfile.cjs).
+# SWITCH=none: no switch.
+if [ "${SWITCH:-none}" = preload ]; then
+  export DEBUG=pw:browser PW_EXIT_DIR="$PWDIR" NODE_OPTIONS="--require=/home/user/workspace/ste/out/work/perform/probe/pwfile.cjs"
+fi
+echo "GATE33 START $(TZ=America/Boise date +%H:%M:%S) on $(git rev-parse HEAD) (vitest with ${WORKERS:-2} worker(s))"
+echo "SWITCH: DEBUG=$DEBUG NODE_OPTIONS=$NODE_OPTIONS PW_EXIT_DIR=$PW_EXIT_DIR"
+npx vitest run --exclude tests/hands/reading.test.mjs --maxWorkers=${WORKERS:-2}
+echo TEST-EXIT-$?
+echo "TEST END $(TZ=America/Boise date +%H:%M:%S)"
+npm run determinism
+echo DETERMINISM-EXIT-$?
+npm run perform -- --take whole
+echo PERFORM-EXIT-$?
+sha256sum out/work/takes/whole.take.json out/work/takes/whole.inputs.json
+echo ALL-DONE
+echo "GATE33 END $(TZ=America/Boise date +%H:%M:%S)"
