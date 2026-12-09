@@ -1,0 +1,29 @@
+Take 161: the moss of the two high limbs at the upper right of gate.test, each tress wide at its top and thin at its foot.
+Take 161 is KEPT. Dec 8, 2026, Mountain Time, every time from the clock or from a status file. These words written
+after the clock read 18:26:24.
+
+Why: beside the gate's picture (Picture 05) take 160's tresses drew as narrow upright strokes of one width with a blunt
+foot; the picture's moss hangs from the bough in a full head and thins into the fog.
+
+What is made (shapes.json, highLimbs, as written at 57035a98 on this branch; build.py, high_limbs; join_moss.py): each
+tress of the high limbs is 1.7 times as wide at its top and narrows to 0.12 of its width at its foot. The same 124
+tresses on the same two limbs; the new tresses are joined to the moss as it lies, not narrowed, so no tress that lay
+before changes.
+
+The run (take158.sh t161: 18:15:22 to 18:15:31 by its status file): both bakes 0; the bake without the new limbs writes
+the thin limbs of 597691ae byte for byte; the new limbs change no file but the thin limbs and the moss; the narrowing
+step writes the moss of 597691ae byte for byte; the new tresses wear only the pieces of the sheet the old moss wears.
+Laid as a trial (take158_lay.sh t161 k274, 18:15:41 to 18:17:10): the thin limbs' file is the one that lay (the same
+bytes); the moss's file has the same count and size as take 160's (71,952 triangles, 5,901,688 B) and other bytes.
+parts 0, tsc 0, the small run 34 files / 211 tests passed, build 0.
+
+Seen (one frame of gate.test at the film tier, still k275, ended 18:24:51, beside Picture 05 and beside take 160's
+frame, unmarked): each tress now hangs as a beard, full at the limb and running out to a point, where take 160's
+were strips with a square foot. Plainly nearer the picture's moss in shape. Kept.
+
+Still reads wrong, plainly: the tresses are hard-edged grey-brown blades with dark streaks, where the picture's moss
+is soft, feathery, pale and lit from behind; they hang apart, each alone, where the picture's hang in veils; the limb
+that carries them draws paler than the fog; the trunk draws near black (the light and the fog are the look's).
+
+Pairs beside these words: gate-test-S05-and-take-161-film.jpg (Picture 05 left, the frame right),
+gate-upper-right-S05-take-160-and-take-161-film.jpg (Picture 05, take 160, take 161).
