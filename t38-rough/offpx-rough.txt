@@ -1,0 +1,15 @@
+roots.walker off px 58 | distance to the animal px (straight) least 3.0 most 10.8; (in px steps) least 3 most 9; counts by steps {3: 13, 4: 11, 5: 11, 6: 12, 7: 7, 8: 3, 9: 1}
+   largest channel difference of those px: least 1 most 15 mean 6.7; of all differing px: most 19 mean 7.2
+   ids colours there before: [((169, 242, 247), 58)] | after: [((169, 242, 247), 58)] | same id colour before and after at 58 of 58
+   animal px: before 16273, after 16273; in both 16273; only before 0; only after 0
+   with 3 px of edge allowed: off 45;   with 4 px of edge allowed: off 34;   with 6 px of edge allowed: off 11;   with 8 px of edge allowed: off 1;   with 12 px of edge allowed: off 0;
+roots.test off px 12 | distance to the animal px (straight) least 3.0 most 4.5; (in px steps) least 3 most 4; counts by steps {3: 9, 4: 3}
+   largest channel difference of those px: least 4 most 11 mean 6.7; of all differing px: most 19 mean 6.7
+   ids colours there before: [((169, 242, 247), 12)] | after: [((169, 242, 247), 12)] | same id colour before and after at 12 of 12
+   animal px: before 8036, after 8036; in both 8036; only before 0; only after 0
+   with 3 px of edge allowed: off 3;   with 4 px of edge allowed: off 0;   with 6 px of edge allowed: off 0;   with 8 px of edge allowed: off 0;   with 12 px of edge allowed: off 0;
+logrun.test off px 4 | distance to the animal px (straight) least 3.0 most 4.0; (in px steps) least 3 most 3; counts by steps {3: 4}
+   largest channel difference of those px: least 2 most 7 mean 5.0; of all differing px: most 26 mean 4.6
+   ids colours there before: [((169, 242, 247), 4)] | after: [((169, 242, 247), 4)] | same id colour before and after at 4 of 4
+   animal px: before 3386, after 3386; in both 3386; only before 0; only after 0
+   with 3 px of edge allowed: off 0;   with 4 px of edge allowed: off 0;   with 6 px of edge allowed: off 0;   with 8 px of edge allowed: off 0;   with 12 px of edge allowed: off 0;

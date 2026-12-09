@@ -1,0 +1,4 @@
+roots.walker	2720x1530	differing px 1312	on the animal or within 2 px 1254	off it 58	box of those off it x 1409..1418 y 89..120	animal px in the ids stills 16273 (spider.body as written [176, 218, 242]: 16273 px)
+roots.test	2720x1530	differing px 579	on the animal or within 2 px 567	off it 12	box of those off it x 1393..1396 y 508..511	animal px in the ids stills 8036 (spider.body as written [176, 218, 242]: 8036 px)
+logrun.test	2720x1530	differing px 305	on the animal or within 2 px 301	off it 4	box of those off it x 1255..1257 y 526..529	animal px in the ids stills 3386 (spider.body as written [176, 218, 242]: 3386 px)
+gate.test	2720x1530	differing px 0	on the animal or within 2 px 0	off it 0		animal px in the ids stills 0 (NO ID COLOUR FOUND)
