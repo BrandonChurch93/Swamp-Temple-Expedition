@@ -2852,6 +2852,7 @@ none
 - Dec 9, 2026, 2:48 AM MT: Listed in kit/FAULTS.md on the lead's order (1:50 AM MT): gate-1, open: the disc fitted in the door is drawn as the flagged stand-in, 24,118 px on one frame. Not graded; far's mend awaits proof.
 - Dec 9, 2026, 5:45 AM MT: compaction, the four-hundred-and-eighty-seventh; picture check pass, 26 of 26 (5:45 AM). late, the forty-first: report reads, the state list's file and a mail to the lead went first; no picture opened.
 - Dec 9, 2026, 5:45 AM MT: Fault 41: 5:35 to 5:40 AM MT, the deputy's: the 487th reading came after report reads by git, the state list's file, a mail to the lead and two files of notes. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 7:03 AM MT: Removed to make room, on the lead's word (7:02 AM MT): sixteen copied proof stills under out/work/in/d1414/creatures-0650/, 54 MB; the same bytes lie on agent/creatures-proof-take38. Free: 1,700 MB before, 1,754 MB after. git archive lays them again.
 
 ## From planning (Dec 1, 2026)
 
