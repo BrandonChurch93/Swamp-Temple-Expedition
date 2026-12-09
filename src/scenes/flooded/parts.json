@@ -324,150 +324,200 @@
       "id": "flooded.wading-ledge-along-the-right-wall",
       "name": "Wading ledge: along the right wall",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/wading-ledge-along-the-right-wall.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.wading-ledge-in-front-of-the-back-wall",
       "name": "Wading ledge: in front of the back wall",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/wading-ledge-in-front-of-the-back-wall.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway",
       "name": "Wading ledge: back ledge widened at the left end to the side doorway",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.floor-of-the-deep-pool-main-part",
       "name": "Floor of the deep pool, main part",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/floor-of-the-deep-pool-main-part.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.floor-of-the-deep-pool-far-part",
       "name": "Floor of the deep pool, far part",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/floor-of-the-deep-pool-far-part.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.kerb-along-the-landing",
       "name": "Kerb along the landing",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/kerb-along-the-landing.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.kerb-along-the-right-ledge",
       "name": "Kerb along the right ledge",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/kerb-along-the-right-ledge.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.kerb-along-the-back-ledge",
       "name": "Kerb along the back ledge",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/kerb-along-the-back-ledge.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.kerb-along-the-widened-left-end-side",
       "name": "Kerb along the widened left end, side",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/kerb-along-the-widened-left-end-side.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.kerb-along-the-widened-left-end-front",
       "name": "Kerb along the widened left end, front",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/kerb-along-the-widened-left-end-front.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
@@ -800,15 +850,20 @@
       "id": "flooded.ring-head-under-the-surface-in-the-pool",
       "name": "Ring head under the surface, in the pool",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/ring-head-under-the-surface-in-the-pool.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "309039df",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
@@ -875,30 +930,40 @@
       "id": "flooded.ring-under-the-surface",
       "name": "Ring under the surface",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/ring-under-the-surface.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
       "id": "flooded.sunken-head-toppled-wrapped-in-roots",
       "name": "Sunken head, toppled, wrapped in roots",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/sunken-head-toppled-wrapped-in-roots.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "9f177531",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
@@ -920,15 +985,20 @@
       "id": "flooded.sunken-boulder-or-broken-piece",
       "name": "Sunken boulder or broken piece",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/sunken-boulder-or-broken-piece.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "eea254fa",
+          "path": "pipeline/blender/flooded/build.py"
+        }
       }
     },
     {
