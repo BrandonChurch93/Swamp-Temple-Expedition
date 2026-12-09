@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:00 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:06 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:06 AM MT, Dec 9: the deputy's note n3338 has come; the feelers' draw stopped; slip 347 said
+
+- The deputy's note n3338 (its stamp 12:02 AM MT, Dec 9) passes on a rule it names as the lead's own of 12:00 AM MT: what was made after 10:07 PM MT, Dec 8, and changes a drawn frame does not land, save a stand-in becoming its built part or a listed fault's mend on the lead's word. By it the thirty-ninth take (`7fd761cc064ebb47eb0f478b40fb3ec949d404b1`, the feelers) is not for the batch and stays on this branch, and the draw of the feelers is not made.
+- I had started that draw at 12:02:46 AM MT (one build, stills at two ticks of a hold), before the note was read. I stopped it at 12:03:38 AM MT. MEASURED after: no process of it left; no picture written by it (0); the tree as it was (0 files differ). Its build made the page's build folder anew (336 MB, made again by a command). The feelers' work in a hold stays unseen by my eye.
+- SLIP 347, said plainly: the draw was started after a cut of my memory (about 12:01 AM MT, Dec 9, nothing running) and BEFORE the reread of my saved brief, though the first line of my own summary said the reread comes first. Six commands: a scratch probe test written into the tree, run alone and removed; a scratch script for the stills; the draw's start with a line in my notes; the wait on it; the deputy's note saved and the draw stopped; its still and browser ended. No picture opened or made, no commit, no push, no mail, nothing deleted. The reread was done whole after them, nothing running.
+- What I offer now, by the note: the thirty-eighth take. MEASURED by git: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` is the head its four ran green on, alone (entry 496). From it to `8e3ca3a0a35960811bd071772d9b69b3f571eee4`, the last head before the thirty-ninth take, this file and main's own kit text alone change. The five lines the deputy asks for (the head, its files, the judged views it changes, the rows named) go to it by mail once the judged views are measured by code, with no draw.
+- Two lines that read against each other, named (rule 8): n3311, "MAY START NOW ... only a draw of the part you are building: ... creatures: the spider's legs, then its fangs; the creatures' motion", and n3338, "the draw of the feelers you name as next is NOT made: look rounds and trial draws are stopped until Brandon answers". I go by the newer: no draw.
+- Free at this entry: 1512 MB. Nothing runs.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 12:00 AM MT, Dec 9: the report of the limit pushed; slip 346 said; one line of entry 514 set right
 
 - The report of this limit was pushed on `agent/creatures-report` at 11:57:01 PM MT, Dec 8, `c96d65d7f5997f8b9f716ecd3e4d589d1124dad6` (report text alone; the three pictures stand as they were), and one mail of under 150 words went to the deputy at 11:57 PM MT with its path, the thirty-ninth take by file path, the four's result and the two rows named.
