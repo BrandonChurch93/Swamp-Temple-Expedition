@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:29 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:38 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:38 PM MT, Dec 8: the report for the limit of 6:55 PM is out; the four still run
+
+- My report for the limit of 6:55 PM MT is on `agent/creatures-report` since 6:32 PM MT (`d4c32964d1115d03f4f6394f63c86dead5d4bbb0`; `report.md` alone). Its ten texts, first written from carried words (slip 325, entry 480), were checked after the reread against my state file, the test's own numbers, my saved mail to the deputy and the stills' status file; three were mended (why the first still of main's spider frame was void; the scratch probe's second number; what batch 102 brought into my folders), and the lines on the pictures were set back to the three I wrote after opening them at 4:24 PM MT. Its three pictures are those of my last report, unchanged and not opened again: beside the running four I open and make no picture. Its `FOR THE BATCH:` line stays at `22845f6271d461d49694abd94e6b55b45d1b1033`, which main holds since batch 102, and names `3a970a8678226e1e2aaaa39f445beff5d700861b` as not offered until its four end green.
+- SLIP 326 (mine): after a cut of my memory (about 6:32 PM MT, Dec 8) I went on before the reread of my saved brief, though my own first line said the reread comes first: five commands: the commit and the push of the report that lay staged (the report branch's `d4c32964d1115d03f4f6394f63c86dead5d4bbb0`), a line in my state file, the start of the wait on the four, this entry's text, and one poll of that wait. No picture was opened or made, no mail was sent, no code was read or changed, nothing was deleted, nothing that moves the take was touched. The reread is done whole now, beside the running four, as reads of text alone. The report pushed at 6:32 PM MT names slips 318 to 325; slip 326 is named in my next report.
+- THE FOUR STILL RUN, alone, on `3a970a8678226e1e2aaaa39f445beff5d700861b` (begun 6:24:32 PM MT, Dec 8): tsc 0 and the build 0 are printed; the tests are under way.
+- Main has not moved since entry 477.
+- This entry's commit is report text alone over the four's head; it does not move the performer's whole take.
 ## 6:29 PM MT, Dec 8: slip 325; the four still run
 
 - SLIP 325, mine (about 6:26 PM to 6:28 PM MT, Dec 8, the four running): after a cut of my memory I took TWO steps before the reread of my saved brief, though the cut's own summary says the reread comes first. Both were report text alone: I wrote the ten texts of my next report (for the limit of 6:55 PM MT) and its fill script into my scratch folder, from words carried over the cut, with two clock reads, two reads of the four's status file and two reads of my report branch's scratch tree. No picture was seen or made, no mail sent, nothing committed or pushed, nothing deleted, no code read or changed, nothing started or stopped. The reread is done whole now, as reads of text alone, beside the running four. What it costs: those ten texts are unchecked; every number in them, and every word on a slip, a still or a picture, is checked against my state file and my logs before the report goes out.
