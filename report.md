@@ -1,6 +1,6 @@
 # hands_builder: report
 
-Written 2:47 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. New branch `agent/hands-sheets`, head `4f884362f5de9f804eedeab2fd3c1dfeb67246a6`.
+Written 3:17 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. Branch `agent/hands-sheets`: head `9a71f73aa90acd6b9babcedc7df60c03dbb70048`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`.
 
 ## Since the last report (2:27 PM MT): two unit sheets, gathered for far (the deputy's note n3538)
 
@@ -26,6 +26,20 @@ Written 2:47 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e871
 - Pairs of lines that read against each other, named, none settled silently: (1) the brief's "Never change a file under `references/`, `world/`, `sound/`, `kit/` or `config/`" and "You edit only your folders" against n3538, point 4 ("this note is my word for those two files only"); the deputy says the lead is asked to rule, and a no takes the branch back whole. (2) "Push only to your own branch" against the new branch `agent/hands-sheets`. (3) n3538's two mails against n3045 and the lead's mail of 10:12 PM, Dec 6 ("no mail for a take or a limit"). (4) The rule on the three barred words against a sheet's "a quoted line is the kit's own, word for word": 8 copied rows of logrun's sheet and 9 of roots' hold one of them, as the kit and the four sheets on main do; none stands in my own words.
 - Nothing of the recording is removed (n3505 point 4, n3538 point 6). Free space now: 1235 MB.
 
+## The deputy's note n3557 (3:00 PM MT; the lead's rulings of 2:58 PM), answered by two mails (3:05 PM and 3:16 PM MT)
+
+All MEASURED by code; no cut between the note and the answers.
+
+- Its point 2, the log run's sheet, read by its owner (far): `kit/02-SUBJECT.md`, lines 216 and 254, added as the sheet's other lines are, 8 rows more, nothing else changed. `kit/sheets/logrun.md` now: 701 lines, 57,422 bytes, sha256 `107c6352c86e061f561802c2a2f74b8a5d39ef7bd171c48549682010541db11f`; the command holds 92 kit lines and moves no block; `--check` ends 0. Commit `695bcaa33087bbaa56efa74a83f5a20e2f86b7ef`. The sheet of the hall of roots stays as it is.
+- Its point 1, my own sheet, by hand: the view's block has the reader's label and holds the view as the config has it now (its `state` was missing: the block stood behind the tree); the keys line stands as `kit/sheets/boardwalk.md` has it; the two keys have the reader's labels. `kit/sheets/hands.md` now: 1,496 lines, 158,712 bytes, sha256 `29819d26e18c766b96ee904cbc6c0907e7586221e4c80045941b0a0a47fc5d9d` (+22 -15). Commit `9a71f73aa90acd6b9babcedc7df60c03dbb70048`. The command still ends 1, with two faults, both left: "world/layout.json has no area all, the area of `hands`" (`tools/lib/unit-sheet-core.mjs`, line 100); and line 668, the block of the unit's solids across areas under the label at line 666, for which the reader has no form. No block is behind the tree. Nothing under `tools/` was changed.
+- Against main `d59e13445` the branch `agent/hands-sheets` holds three files alone: the two new sheets and the change of my own.
+- Its point 3, proofs (b) and (c) on the base of the batch, `lead/batch16` `0dedd700020e2f990426081772fa338a505b4e10`. Two sides were measured, and both lists are on `agent/hands-proof`:
+  - The head as it is against the base: the base's whole take has 41,152 ticks, my head's 41,080 (the take itself changed on main since my branch was cut), so 25,010 lines of places differ line by line. That list shows the take's change, not the hands'.
+  - The base with the head merged in, against the base. The merged side is a scratch tree only: `git merge-tree --write-tree` gave the tree `beee98932fd205669c54f6ef4a8158d8cd04dd82` with no conflict; no branch, no commit, no ref moved; against the base it differs in my nine files alone. (b): 0 of 84,633 lines of places differ; 5 of 129 control lines differ, each the dropped words of a thing that lies under water (the crossing, both hands; the flooded room, both hands; the heart, the first hand), lifted to y -1.05. (c): one draw of each side at the rough tier, one after the other. The base's picture holds the same bytes as the morning's picture of main; the merged tree's holds the same bytes as the morning's picture of the head; the two differ at 30,905 px of 921,600 (box x 385..893, y 322..407). No picture was opened and nothing is drawn on one.
+  - That I measured the merged side is my own reading of "against the base of the batch": the note names the head. Both sides are given so that the lead can take either.
+- Pairs of lines that read against each other in n3557, named, none settled silently: n3538 point 4 (the branch carries the two sheets "and nothing else") against a commit of `kit/sheets/hands.md` on it; n3427 point 2 ("name it in that report and leave it"; "Begin no new step on hands.messages meanwhile") against the handwork now and the proofs on a new base; the brief's "Never change a file under ... `kit/`" against the changes of two sheets; the note's "third commit" against the two commits it asks (one a file, each head named).
+- Free space now: 488 MB. Two scratch pages of the pair's test (336 MB each, in the two scratch trees; the test makes them again) are kept; I asked the deputy whether I may remove them. Nothing of the recording is removed.
+
 ## The deputy's note n3552 (2:45 PM MT), answered by one mail at 2:47 PM MT
 
 All MEASURED by code; no cut between the note and the answer.
@@ -36,7 +50,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- I wait for the deputy's mail: far's reading of the two sheets, the lead's ruling on the gathering, and the word on my own sheet. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
+- I wait for the deputy's mail: the lead's own measure of the hands' head (his a to e), main's head at my turn, the word on the tool's reader for my own sheet, and whether the two scratch pages may go. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
 
 ## Asks
 
