@@ -1564,7 +1564,7 @@ def way_vines(s, part, rng):
     """Thick vines that close a way of another unit (the lead's note n2630, Dec 4, 2026, 8:10 PM MT, point 1: the causeway's thick vines out of their grey slab). A FIRST
     TAKE, WHOLE ONLY: stems of three girths that hang from the top of the layout's solid down to its foot, each wandering across and in depth and thinning to its foot,
     the thick ones with a strand wound round them, made as the boardwalk curtain's stems are (woody) and wearing their skin; every middle line is held inside the solid,
-    which is where the layout has them. No cut file yet: the three cuts of the boardwalk curtain (its nodes, its stubs and its fallen lengths) are not made here.
+    which is where the layout has them. The cut piece (wayVines.cutOpen, Dec 9, 2026): at this function's end, at rest; the boardwalk curtain's nodes are not made here.
     Take 80: the heavy stems sweep across from the two sides and the lesser ones hang from them (shapes.json, wayVines.sweeps and its note)."""
     V = SH['wayVines']; sh = shape(part, V['material']); c, ax, az = frame_of(s); w, h, d = s['size']; up = Vector((0, 1, 0)); top = c.y + h / 2; made = {}
     def held(p, r):
@@ -1578,6 +1578,11 @@ def way_vines(s, part, rng):
         return p.lerp(held(p, r), (lambda v: v * v * (3 - 2 * v))(1 - (p.y - top) / e)) if e and p.y < top + e else p
     # The stems' own skin over the curtain's (take 85: read deeper by the look along their whole length, so darker; the colour itself is the look's).
     stem_skin = {'skinOf': V['stemSkin']} if V.get('stemSkin') else {}
+    # Every stem as it is made, in the order it is made, for the cut piece at this function's end: its middle line, its radii, what woody was told of it and,
+    # of a stem that hangs from another, the line it hangs from and where. line_of: which stem each of `lines` is.
+    made_stems = []; line_of = []
+    def woody_(vsh, pts_, rad_, st_, ends_):
+        woody(vsh, pts_, rad_, st_, ends_); made_stems.append({'pts': pts_, 'rad': rad_, 'st': st_, 'hung': None})
     # Take 80 (the pair of take 78 beside S04: a straight, even row that begins at a level top in mid air, light between its stems) and the lead's note n2690
     # (Dec 4, 2026, 9:38 PM MT, points 1 to 3: the stems may rise over the top of the layout's solid; they hang from something, drawn only; curves and uneven spacing):
     # a LIMB of the tree the shapes name reaches from its trunk out over the way, over the frame of the unit's test view; the heavy stems come down from it in curves,
@@ -1595,7 +1600,7 @@ def way_vines(s, part, rng):
             t = j / Li['cuts']; p = start.lerp(x_end, t); q = smooth(min(1.0, t / Li['turnsInBy']))
             p = p + az * ((c - start).dot(az) * (q - t)); p.y = y0 + (y1 - y0) * q - Li['droopM'] * t * t + Li['wanderM'] * math.sin(math.pi * t) * nz(k, t * Li['bends'], 0.7)
             pts.append(p); rad.append(Li['radiusM'][0] + (Li['radiusM'][1] - Li['radiusM'][0]) * t)
-        woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Li['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0, **({'skinOf': Li['skinOf']} if Li.get('skinOf') else {})}, None)
+        woody_(sh, pts, rad, {'key': key, 'bark': True, 'segs': Li['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0, **({'skinOf': Li['skinOf']} if Li.get('skinOf') else {})}, None)
         limb = dense(pts, rad); made['limb'] = 1; ups.append((key, pts, rad))
         for f_ in Li.get('forks') or []:
             # Take 81 (the lead's note n2720, Dec 4, 2026, 10:06 PM MT, point 2: a grown limb, thick at the trunk, tapering, bent, forked, mossed, its end lost in
@@ -1604,7 +1609,7 @@ def way_vines(s, part, rng):
             for q_ in range(f_['cuts'] + 1):
                 t = q_ / f_['cuts']; p = pts[j0] + dir_ * (f_['lengthM'] * t * f_['along']) + az * (f_['asideM'] * smooth(t)) + up * (f_['riseM'] * t ** 1.4) + ax * (f_['wanderM'] * math.sin(math.pi * t) * nz(kk, t * 2, 0.4))
                 fp.append(p); fr.append(rad[j0] * f_['girth'] * (1 - 0.75 * t))
-            woody(sh, fp, fr, {'key': kf, 'bark': True, 'segs': Li['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0, **({'skinOf': Li['skinOf']} if Li.get('skinOf') else {})}, None)
+            woody_(sh, fp, fr, {'key': kf, 'bark': True, 'segs': Li['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0, **({'skinOf': Li['skinOf']} if Li.get('skinOf') else {})}, None)
             ups.append((kf, fp, fr)); made['fork'] = made.get('fork', 0) + 1
         print('WAY VINES LIMB', json.dumps({'tree': Li['tree'], 'fromY': round(pts[0].y, 3), 'overWayY': [round(min(p_.y for p_ in pts if abs((p_ - c).dot(ax)) <= w / 2), 3), round(max(p_.y for p_ in pts if abs((p_ - c).dot(ax)) <= w / 2), 3)], 'lengthM': round(sum((pts[i_ + 1] - pts[i_]).length for i_ in range(len(pts) - 1)), 2), 'solidTopY': top}))
     def on_limb(x):
@@ -1627,8 +1632,8 @@ def way_vines(s, part, rng):
             t = j / n; rr = r0 * (1 - (1 - Sw['tipOfBase']) * t); env = math.sin(math.pi * t)
             p = c + ax * (xs + (xe - xs) * smooth(t) + math.sin(math.pi * t ** Sw.get('bowAt', 1.0)) * bow + env * Sw['wanderM'] * nz(k, t * Sw['bends'], 0.3)) + az * (zs + (z1 - zs) * smooth(t) + V['depthWanderM'] * env * nz(1.9, t * Sw['bends'], k)); p.y = ys - (ys - (top - h)) * t ** fall
             pts.append(eased(p, rr * (1 + 2 * twin) + V['skinM'])); rad.append(rr)
-        woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sw['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM']), **stem_skin}, None)
-        lines.append(dense(pts, rad)); made['sweep'] = made.get('sweep', 0) + 1; ups.append((key, pts, rad))
+        woody_(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sw['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM']), **stem_skin}, None)
+        lines.append(dense(pts, rad)); line_of.append(len(made_stems) - 1); made['sweep'] = made.get('sweep', 0) + 1; ups.append((key, pts, rad))
     Sg = V.get('swags') if Li else None
     for i in range(Sg['count'] if Sg else 0):
         # Take 81 (the pair of take 80 beside S04: near-straight leaning stems; the picture's hang in long loose bows): a long loose bow, both its ends on the limb,
@@ -1639,9 +1644,9 @@ def way_vines(s, part, rng):
             t = j / n; p = A.lerp(B, t); env = 4 * t * (1 - t)
             p = p + az * ((zb - (p - c).dot(az)) * env) + ax * (Sg['wanderM'] * env * nz(k, t * Sg['bends'], 0.3)); p.y = A.y + (B.y - A.y) * t - sag * env
             pts.append(eased(p, r0 + V['skinM'])); rad.append(r0)
-        woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sg['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0, **stem_skin}, None)
-        lines.append(dense(pts, rad)); made['swag'] = made.get('swag', 0) + 1; ups.append((key, pts, rad))
-    if Li: lines.append(limb)
+        woody_(sh, pts, rad, {'key': key, 'bark': True, 'segs': Sg['segs'], 'twin': 0.0, 'twinAt': 0.0, 'twinTurnsPerM': 1.0, **stem_skin}, None)
+        lines.append(dense(pts, rad)); line_of.append(len(made_stems) - 1); made['swag'] = made.get('swag', 0) + 1; ups.append((key, pts, rad))
+    if Li: lines.append(limb); line_of.append(0)
     for cls in V['classes']:
         for i in range(cls['count']):
             key = f"{part}:way-vine:{cls['name']}:{i}"; r = rng_for(key); r0 = r.uniform(*cls['radiusM']); k = r.random() * 40
@@ -1649,18 +1654,18 @@ def way_vines(s, part, rng):
             x = (r.uniform(-0.5, 0.5) if cls.get('uneven') else (i + r.uniform(0.15, 0.85)) / cls['count'] - 0.5) * w; z0 = r.uniform(-1, 1) * d / 2; lean = r.uniform(-1, 1) * cls['leanM']; y0 = top; hung = None; pts, rad = [], []
             if lines and cls.get('hangs'):
                 # From under the sweep that passes over its place: one of those that do, by its own stream; never from one that is as low as hangMinM over the paving there.
-                for pts_, rad_ in lines:
+                for li_, (pts_, rad_) in enumerate(lines):
                     j_ = min(range(2, len(pts_) - 2), key=lambda q: abs((pts_[q] - c).dot(ax) - x)); score = abs((pts_[j_] - c).dot(ax) - x) + r.random() * V['hangPickM']
                     if pts_[j_].y - (top - h) < V['hangMinM']: score += 1e3
-                    if hung is None or score < hung[0]: hung = (score, pts_[j_], rad_[j_])
+                    if hung is None or score < hung[0]: hung = (score, pts_[j_], rad_[j_], li_, j_)
                 a = hung[1] - up * (hung[2] * V['hangsUnder']); x = (a - c).dot(ax); z0 = (a - c).dot(az); y0 = a.y
             n = max(6, min(V.get('cutsAtMost', 10 ** 6), round(V['cuts'] * (y0 - (top - h)) / h)))
             for j in range(n + 1):
                 t = j / n; rr = r0 * (1 - (1 - cls['tipOfBase']) * t); env = min(1.0, 3 * t) if hung else 1.0
                 p = c + ax * (x + env * (lean * t + cls['wanderM'] * nz(k, t * cls['bends'], 0.3))) + az * (z0 + env * V['depthWanderM'] * nz(1.9, t * cls['bends'], k)); p.y = y0 - (y0 - (top - h)) * t
                 pts.append(eased(p, rr * (1 + 2 * twin) + V['skinM'])); rad.append(rr)
-            woody(sh, pts, rad, {'key': key, 'bark': True, 'segs': cls['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM']), **stem_skin}, None)
-            made[cls['name']] = made.get(cls['name'], 0) + 1
+            woody_(sh, pts, rad, {'key': key, 'bark': True, 'segs': cls['segs'], 'twin': twin, 'twinAt': r.uniform(0, 6.28), 'twinTurnsPerM': r.uniform(*V['twinTurnsPerM']), **stem_skin}, None)
+            made[cls['name']] = made.get(cls['name'], 0) + 1; made_stems[-1]['hung'] = hung
     Lv = V.get('leaves') if Li else None
     if Lv:
         # Take 81 (the lead's note n2720, point 2: "the leaves, not a 10 m limb. Carry the stems up into leaves over the way: a mass of leaves that also closes the top
@@ -1724,6 +1729,91 @@ def way_vines(s, part, rng):
                 leaves(lsh, spts, [0.0] * 11, {'leafy': Sl['leafy'], 'sprigScale': Sl['sprigScale'], 'key': f"{part}:way-vine:shell:{i}:{q}"}, keep=keep)
         for key_, pts_, rad_ in ups: leaves(lsh, pts_, rad_, {'leafy': Lv['stemLeafy'], 'sprigScale': Lv['stemSprigScale'], 'key': key_}, keep=keep)
         print('WAY VINES LEAVES', json.dumps({'masses': made.get('leafMass', 0), 'lowestOverPavingM': round(low - (top - h), 3), 'highestOverPavingM': round(hi_ - (top - h), 3), 'solidTopOverPavingM': h, 'sprigTriangles': len(lsh.f), 'massTriangles': len(csh.f)}))
+    Co = V.get('cutOpen')
+    if Co:
+        # THE CUT PIECE, AT REST (the lead's word of Dec 9, 2026, 2:05 PM MT; the deputy's notes n3517 and n3520): a file of its own beside the whole one, ONE take.
+        # kit/02-SUBJECT.md, line 97: "Cut through with machete swings; cut pieces fall and float"; line 63: "in the picture vines hang at both sides and do not
+        # close it" (S04). The same stems from the same streams: the limb, its forks, the leaves (all of them over the solid's top) and every stem that hangs clear
+        # of the way stand as in the whole piece. A stem is cut where its middle line passes through the opening: nearer than halfM (and up to halfMoreM more,
+        # each stem its own) across from the way's middle line, and lower than a height of its own out of cutOverPavingM over the paving. What still hangs from
+        # the limb, or from a stem at a place that still hangs, stays, its end torn and of the curtain's cut wood. Everything else of the stem lies on the paving
+        # in lengths out of lengthM, each laid flat near where it hung (within spreadM across of it, its middle no farther than withinHalfM from the way's middle
+        # line and up to alongM before or behind the vines, no point of it farther than edgeHalfM across: the kerbs), turned its own way and bent by up to
+        # turnRad from end to end, at the place out of `tries` that lies farthest from the lengths laid before it. A length is the stem's own: its girth, its
+        # strand, and the skin it wore at that place along the stem. NOTHING MOVES: no node, no chip, no fall (the lead rules on a fall after this form).
+        # The cut piece draws from streams of its own and is made after the whole piece is whole, so the whole piece is made as before.
+        cut = f'{part}#cut'; bsh = shape(cut, V['material']); ends = shape(cut, SH['curtain']['cutEndMaterial']); paving = top - h; laid = []; kept = {}
+        tally = {'whole': 0, 'stubs': 0, 'lengths': 0, 'lyingM': 0.0, 'shortestM': 1e9, 'longestM': 0.0}
+        for mat_, shp_ in list(PARTS[part].items()):
+            if mat_ == V['material']: continue
+            t_ = shape(cut, mat_); t_.v, t_.f, t_.uv, t_.col = list(shp_.v), list(shp_.f), list(shp_.uv), list(shp_.col)
+        torn_at = lambda m_, q_: m_['rad'][q_] * torn_of(m_['rad'][q_], m_['st'].get('fibres'))
+        def lay(m_, a_, b_, r_):
+            """One length of a stem, from its point a_ to its point b_, laid on the paving."""
+            pts_, rad_, st_ = m_['pts'], m_['rad'], m_['st']; n_ = len(pts_) - 1; seg = [(pts_[q_ + 1] - pts_[q_]).length for q_ in range(n_)]; long_ = sum(seg[a_:b_])
+            mid = sum((pts_[q_] - c).dot(ax) for q_ in range(a_, b_ + 1)) / (b_ - a_ + 1); mid = max(-Co['withinHalfM'], min(Co['withinHalfM'], mid))
+            def flat_of(x0, z0, th, turn):
+                out = [(0.0, 0.0)]; run_ = 0.0
+                for q_ in range(a_, b_):
+                    ang = th + turn * ((run_ + seg[q_] / 2) / long_ - 0.5); out.append((out[-1][0] + math.cos(ang) * seg[q_], out[-1][1] + math.sin(ang) * seg[q_])); run_ += seg[q_]
+                mx = sum(o_[0] for o_ in out) / len(out); mz = sum(o_[1] for o_ in out) / len(out)
+                return [(o_[0] - mx + x0, o_[1] - mz + z0) for o_ in out]
+            best = None
+            for _try in range(Co['tries']):
+                flat = flat_of(max(-Co['withinHalfM'], min(Co['withinHalfM'], mid + r_.uniform(-1, 1) * Co['spreadM'])), r_.uniform(-1, 1) * Co['alongM'], r_.uniform(0, 2 * math.pi), r_.uniform(-1, 1) * Co['turnRad'])
+                if max(abs(o_[0]) for o_ in flat) > Co['edgeHalfM']: continue
+                score = min((math.hypot(o_[0] - g_[0], o_[1] - g_[1]) for o_ in flat for g_ in laid), default=1e9)
+                if best is None or score > best[0]: best = (score, flat)
+            flat = best[1] if best else flat_of(mid, 0.0, math.pi / 2, 0.0)  # no room found at any turn: along the way, under where it hung
+            unit2 = lambda u_, v_: (lambda l_: ((u_ / l_, v_ / l_) if l_ > 1e-9 else (0.0, 1.0)))(math.hypot(u_, v_))
+            d0 = unit2(flat[1][0] - flat[0][0], flat[1][1] - flat[0][1]); d1 = unit2(flat[-1][0] - flat[-2][0], flat[-1][1] - flat[-2][1]); at = [None] * (n_ + 1)
+            for q_ in range(a_, b_ + 1): at[q_] = flat[q_ - a_]
+            for q_ in range(a_ - 1, -1, -1): at[q_] = (at[q_ + 1][0] - d0[0] * seg[q_], at[q_ + 1][1] - d0[1] * seg[q_])
+            for q_ in range(b_ + 1, n_ + 1): at[q_] = (at[q_ - 1][0] + d1[0] * seg[q_ - 1], at[q_ - 1][1] + d1[1] * seg[q_ - 1])
+            # The whole stem's line laid out flat, of which woody makes this length alone: so the length wears what the stem wore at that place along it.
+            line = []
+            for q_ in range(n_ + 1):
+                p_ = c + ax * at[q_][0] + az * at[q_][1]; p_.y = paving + rad_[q_] * (1 + 2 * st_['twin']) + Co['overPavingM']; line.append(p_)
+            woody(bsh, line, rad_, st_, ends, torn=(torn_at(m_, b_) if b_ < n_ else 0.0), torn_start=torn_at(m_, a_), only=(a_, b_))
+            laid.extend(flat); tally['lengths'] += 1; tally['lyingM'] += long_; tally['shortestM'] = min(tally['shortestM'], long_); tally['longestM'] = max(tally['longestM'], long_)
+        for i_, m_ in enumerate(made_stems):
+            pts_, rad_, st_ = m_['pts'], m_['rad'], m_['st']; n_ = len(pts_) - 1; key_ = st_['key']
+            if ':way-vine:limb' in key_:
+                woody(bsh, pts_, rad_, st_, None); kept[i_] = [(0, n_)]; tally['whole'] += 1; continue  # the limb and its forks: over the way, whole
+            r_ = rng_for(f"{key_}:cut"); half_ = Co['halfM'] + r_.uniform(0.0, Co['halfMoreM']); high_ = paving + r_.uniform(*Co['cutOverPavingM'])
+            inside = [abs((p_ - c).dot(ax)) < half_ and p_.y < high_ for p_ in pts_]; hung_ = m_['hung']; runs = []
+            # Does its head still hang? On the limb: yes. From another stem: where that stem still hangs at the place (the line between its rings is cut by 5).
+            head = True if hung_ is None else any(a_ <= hung_[4] / 5 <= b_ for a_, b_ in kept.get(line_of[hung_[3]], []))
+            if head and not inside[0]:
+                b_ = 0
+                while b_ < n_ and not inside[b_ + 1]: b_ += 1
+                if b_ >= 1: runs.append((0, b_))
+            if ':way-vine:swag:' in key_ and not inside[n_] and not (runs and runs[0][1] == n_):
+                a_ = n_  # a swag's other end hangs from the limb too
+                while a_ > 0 and not inside[a_ - 1]: a_ -= 1
+                if a_ <= n_ - 1: runs.append((a_, n_))
+            kept[i_] = runs
+            if runs == [(0, n_)]:
+                woody(bsh, pts_, rad_, st_, None); tally['whole'] += 1; continue  # clear of the opening: as in the whole piece
+            for a_, b_ in runs:
+                woody(bsh, pts_, rad_, st_, ends, torn=(torn_at(m_, b_) if b_ < n_ else 0.0), torn_start=(torn_at(m_, a_) if a_ > 0 else 0.0), only=(a_, b_)); tally['stubs'] += 1
+            gone = []; at_ = 0
+            for a_, b_ in runs:
+                if a_ > at_: gone.append((at_, a_))
+                at_ = b_
+            if at_ < n_: gone.append((at_, n_))
+            seg = [(pts_[q_ + 1] - pts_[q_]).length for q_ in range(n_)]
+            for a_, b_ in gone:
+                j_ = a_
+                while j_ < b_:
+                    want = r_.uniform(*Co['lengthM']); e_ = j_ + 1
+                    while e_ < b_ and sum(seg[j_:e_]) < want: e_ += 1
+                    if sum(seg[e_:b_]) < Co['lengthM'][0]: e_ = b_  # what would be left is too short for a length of its own: it stays on this one
+                    lay(m_, j_, e_, r_); j_ = e_
+        low = min(v_[1] for v_ in bsh.v) - paving; box = sum(1 for i_, m_ in enumerate(made_stems) for a_, b_ in kept[i_] for p_ in m_['pts'][a_:b_ + 1] if abs((p_ - c).dot(ax)) < Co['halfM'] and p_.y < paving + Co['cutOverPavingM'][0])
+        print('WAY VINES CUT', json.dumps({'part': cut, 'stemsWhole': tally['whole'], 'stubs': tally['stubs'], 'lyingLengths': tally['lengths'], 'lyingM': round(tally['lyingM'], 2), 'shortestM': round(tally['shortestM'], 3), 'longestM': round(tally['longestM'], 3),
+              'lowestBarkOverPavingM': round(low, 4), 'pointsOfHangingStemsInTheOpening': box, 'farthestAcrossM': round(max((abs(o_[0]) for o_ in laid), default=0.0), 3), 'farthestAlongM': round(max((abs(o_[1]) for o_ in laid), default=0.0), 3),
+              'barkTriangles': len(bsh.f), 'endTriangles': len(ends.f), 'materials': sorted(PARTS[cut])}))
     print('WAY VINES', json.dumps({'part': part, 'stems': made, 'wideM': w, 'highM': h, 'deepM': d}))
 
 def lift_into_sight(part):
