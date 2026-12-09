@@ -1,0 +1,15 @@
+start 00:12:10 e944d9920862e375356bd9408ca5b93b64d92648
+build 0 00:12:28
+oom-before 4
+test-others 0 01:00:20
+oom-after-others 4
+test-page 0 01:18:01
+oom-after-page 4
+tsc 0 01:18:03
+determinism 0 01:18:57
+four-done 01:18:57 e944d9920862e375356bd9408ca5b93b64d92648 status: 0 changed
+perform 0 01:19:51
+walk 0 01:20:18
+take 0 01:20:19
+world 0 01:37:00
+done 01:37:00 e944d9920862e375356bd9408ca5b93b64d92648 status: 0 changed

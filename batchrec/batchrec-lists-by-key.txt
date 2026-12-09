@@ -1,0 +1,4 @@
+flooded: rows 57 -> 57; added []; removed []; order same True; top keys changed []; rows changed by key {'state': 27, 'madeOf': 27}; under madeOf {'by': 27, 'script': 27}; state moves {('stand-in', 'built'): 27}; rows whose madeOf.files differ: 0
+sideroom: rows 26 -> 26; added []; removed []; order same True; top keys changed []; rows changed by key {'state': 22, 'madeOf': 22}; under madeOf {'by': 22, 'script': 22}; state moves {('stand-in', 'built'): 22}; rows whose madeOf.files differ: 0
+gate: rows 31 -> 31; added []; removed []; order same True; top keys changed []; rows changed by key {'state': 5, 'madeOf': 5}; under madeOf {'by': 5, 'script': 5}; state moves {('stand-in', 'built'): 5}; rows whose madeOf.files differ: 0
+heart: rows 46 -> 46; added []; removed []; order same True; top keys changed []; rows changed by key {'state': 5, 'madeOf': 5}; under madeOf {'by': 5, 'script': 5}; state moves {('stand-in', 'built'): 5}; rows whose madeOf.files differ: 0
