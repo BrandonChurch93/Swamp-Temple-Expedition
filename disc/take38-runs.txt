@@ -1,0 +1,6 @@
+The disc's tests, red and green (n3455 pt 4). Machine boot id 24f3c2bd-0a01-43c5-979e-33ad150bf1c4, 4 cores. Tree: out/work/wt-far2 at 788cabe4ccb376f4e4fb0e293ecdeacb3c6c3770 (agent/scenes-far-disc-take38).
+command (both runs, from the tree's root): npx vitest run src/scenes/gate/gate.test.ts
+RED: src/scenes/gate/draw.ts replaced by 4b2fbc469's (git show 4b2fbc469f1cef03ea0678442d8e67584f61f4f4:src/scenes/gate/draw.ts; blob a673461d47371ccaa5b6d7b7e7886f309877524d); every other file as 788cabe4ccb376f4e4fb0e293ecdeacb3c6c3770 has it. start 9:32:38 AM MT, Dec 9, free 853 MB
+  rc 1; end 9:32:47 AM MT, Dec 9, free 853 MB; raw: take38-red-4b2fbc469-draw.txt
+GREEN: the tree as 788cabe4ccb376f4e4fb0e293ecdeacb3c6c3770 has it (draw.ts blob 198c383303ba2275542d92fd3ef25c4b0760ba0f). start 9:32:48 AM MT, Dec 9, free 853 MB
+  rc 0; end 9:32:55 AM MT, Dec 9, free 853 MB; raw: take38-green-788cabe4c.txt

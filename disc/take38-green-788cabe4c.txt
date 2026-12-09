@@ -1,0 +1,15 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 4417[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit [33m 324[2mms[22m[39m
+     [33m[2m✓[22m[39m poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it [33m 762[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut [33m 1766[2mms[22m[39m
+     [33m[2m✓[22m[39m has the vines whole before the cut and cut from it on, at every state the route stands in [33m 316[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the same frame from the same tick [33m 345[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 16:32:49
+[2m   Duration [22m 6.35s[2m (transform 670ms, setup 0ms, import 1.76s, tests 4.42s, environment 0ms)[22m
+

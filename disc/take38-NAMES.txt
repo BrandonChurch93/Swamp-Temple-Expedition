@@ -1,0 +1,15 @@
+git diff --name-only 4b2fbc469 788cabe4ccb376f4e4fb0e293ecdeacb3c6c3770 (agent/scenes-far-disc-take38; read 9:39 AM MT, Dec 9):
+src/scenes/gate/draw.ts
+src/scenes/gate/gate.test.ts
+src/scenes/gate/models.test.ts
+src/scenes/gate/stone.test.ts
+
+git diff --numstat 4b2fbc469 788cabe4ccb376f4e4fb0e293ecdeacb3c6c3770:
+43	5	src/scenes/gate/draw.ts
+63	4	src/scenes/gate/gate.test.ts
+4	1	src/scenes/gate/models.test.ts
+1	1	src/scenes/gate/stone.test.ts
+
+the merge: 788cabe4ccb376f4e4fb0e293ecdeacb3c6c3770 parents 043b157446af198a488ecf932aa807013d2ad1d1 4b2fbc469f1cef03ea0678442d8e67584f61f4f4
+origin/agent/creatures-take38, read now (and by take38.sh at the merge): 4b2fbc469f1cef03ea0678442d8e67584f61f4f4
+agent/scenes-far-disc stays: 043b157446af198a488ecf932aa807013d2ad1d1
