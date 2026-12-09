@@ -1,0 +1,98 @@
+OFFER: the three checks 4.5, 4.6 and 4.8 read from records under out/keep (n3593 (b); the lead's ruling of 4:16 PM,
+point 2). tools_builder, Dec 9, 2026.
+Branch agent/tools-gate-phase4, ONE NEW commit over fd75017061a2e4856e9b22d72d1b56c5c3bd23eb. The head is in the mail and
+in the report. Labels: MEASURED, STATED, UNKNOWN, FORECAST.
+
+FILES (three; nothing outside my label; nothing under world/, sound/, references/, kit/, config/)
+  tools/lib/gate-core.mjs            +244 lines, all between the comparisons' check and the list `phase4`, and three new
+                                     lines in that list. No line of Phases 0 to 3 and none of the five checks of
+                                     fd750170 is changed (git diff -U0: hunks at 1170 and 1416 to 1419 only).
+  tools/gate.mjs                     the gate's context gains `codeHashes` (the hashes of tools/ and src/ as they stand,
+                                     by tools/lib/record.mjs readCodeHashes); one import word.
+  tests/tools/gate-phase4.test.mjs   24 tests before, 45 now.
+
+THE RULE AS BUILT (the lead: "nothing under out/work is a record. A record lies under out/keep, put there by the keep
+command, held by git, with the hashes of what it was made from; the check holds them to the head, else it reads not there")
+A record counts only where ALL of this holds:
+  a. git holds, under out/keep/, a keep record (`<file>.record.json`, tool `keep`) AND the file it names;
+  b. the file's sha256 is the record's;
+  c. what it was made from is what the head holds (below, by kind);
+  d. it was not made on a tree with changes that no commit holds;
+  e. it is of no stand-in.
+NOT THERE (the gate's exit is then never 0): no such record; a record of another head (c, d); a stand-in (e); a kind of
+list still missing. FAIL: a record that is wrong whatever the head: another sha256 than its record names, a kept file git
+does not hold under out/keep/, a still of another state, tier or size than its view names, a working still, a still that
+does not say whether a stand-in stood, a list the walk tool itself gave FAIL, a report whose own set-backs or counts
+speak against the tool's verdict, an unknown kind.
+
+4.5 "a walker's still for every low view in `views`"
+  READS: the views that stand at the place of a low view (`place.ofView`): today roots.walker (of roots.test),
+  spider.walker (of spider.test), escape.walker (of escape.test). For each: one still of `npm run still`, kept by
+  `npm run keep` under out/keep/, committed; the still's own record lies inside the keep record.
+  HELD TO THE HEAD: the sha256 of config/showcase.json, world/layout.json and world/inventory.json in the still's record
+  against the files as they stand; the hash of tools/ in it against the head's; src and public by git (no change between
+  the commit it was made on and HEAD: the record carries no hash of them); made on a clean tree.
+  HELD TO ITS VIEW: the preset and tick of views.<id>.state, view.ofState true, the view's tier, the size of its format
+  (formats.sceneStill, 2720 by 1530), drawn.standIn false.
+  NOT THERE: no kept still of a view; a still of another head; made on a tree with changes; git gives no answer; a
+  stand-in stood in the world. One good still of a view is enough beside older or wrong ones.
+  crossing.walker is NOT among them: its place is a stop of the path (place.pathStop), it stands at no low view.
+
+4.6 "the escape test of step 2 recorded with its numbers"   and   4.8 "the log lists green again on the built `logrun`"
+  READ: the walk tool's reports (format walk-report/1) kept by `npm run keep` under out/keep/ and committed, which carry
+  a block naming the list, as a report of --set-backs carries `setBackList`: name, verdict (PASS or FAIL), why,
+  inputsSha256.
+  HELD TO THE HEAD: the hashes of tools/ and src/ in the report's record against the head's; config/showcase.json and the
+  world's two files by git since the commit it was made on; made on a clean tree; `standIn` empty (not the test world).
+  4.6, block `escapeList` { walker: stops | turns back | keeps moving | doorway | round door, room: the number of the
+  room's cause in danger.causes (unit `escape`: four rooms today) }. Wanted, by kit/05 and kit/08: in each room the
+  three walkers; a list for each doorway between two rooms (rooms less one, each another doorway); at least two lists at
+  the round door. Held against the report's own set-backs: a walker who stops, turns back or turns back through a doorway
+  must be set back by that room's cause; one who keeps moving, or is at the round door, by none. Its numbers in the
+  evidence: rooms, lists by kind, set-backs in all, the longest list's minutes.
+  4.8, block `logList` { run: untouched | hit }. Wanted: at least five untouched (touches 0, no set-back) and one hit
+  that a cause of the unit `logrun` set back.
+  NOT THERE: the walk command missing; no kept report with the block; a kind of list missing (named); a report of another
+  head; a stand-in world.
+
+MY CALLS, each one line to change if the lead rules otherwise
+1. THE WALK TOOL WRITES NO SUCH BLOCK TODAY (run-walk.mjs has --inputs, --test-list, --test-world, --set-backs; nothing
+   on origin's walk branches that I found). `escapeList` and `logList` are MY PROPOSAL, modelled on `setBackList`, for the
+   lead's ruling and for walk's builder through the deputy. Until the tool writes them, 4.6 and 4.8 read not there.
+2. "five starts in a row" rests on the tool: the check counts five lists with verdict PASS and no touch; that the
+   starts follow each other in the logs' run is the list's own matter.
+3. tools/ is held too: after any merge under tools/, every kept still and report reads not there until it is made
+   again. That is the rule as written ("the hashes of what it was made from"); say if src alone is meant.
+4. out/keep is a constant in the code (KEPT_RECORDS): a config entry is not mine to add.
+5. A kept file ending .report.json of another format is passed over, not failed: other tools' reports may lie there.
+ASKED: do 4.7 (the walk's route and set-back lists: read from out/work/walk/, as Phase 2 reads them) and 4.4 (the
+comparison images: kept and committed, but not held to the head) move under the same rule? I changed neither.
+
+TEST LINES OF fd750170 THAT MOVE (my own, not yet merged; changed by the ruling)
+  lines 5 to 7     the head comment (three lines had no check: no longer so)
+  lines 41, 42     CHECKED now names all eight lines; UNCHECKED is empty
+  lines 107, 108   repo(): three new options (head, since, diff); its base now holds the kept stills and both tests' lists
+  line 137         the title: "has a check for each of its eight lines ..." (was: "... none for the three it does not")
+  line 143         REMOVED: `for (const line of UNCHECKED) expect(lineOf(repo(), line).status).toBe(NOT_THERE)`: the ruling
+                   gives the three a check; that they read not there without records is now held by three new tests
+  line 146         the title: "reads the eight lines as met ..." (was: "... the five ... three lines have no check")
+  Kept as it was: `expect(runGate(repo(), 4).pass).toBe(false)`; beside it now: the eight gate lines all read met and a
+  machine check does not (the made-up repo holds none of what those read).
+No expect of the five checks of fd750170, and none of Phases 1 to 3, is changed.
+
+TESTS (MEASURED, sparse tree out/work/gate-wt)
+- RED: the new test file against the core of fd750170: 23 failed of 45 (gate5/red.txt).
+- GREEN: 45 of 45, rc 0 (gate5/green.txt).
+- BROKEN COPIES: 65 changes, each made alone in the core and put back: every one red, rc 1 (gate5/mutations.txt). One was
+  run alone after the others (its text stood twice in the file). They ran before three expects were added to one test
+  (the whole-gate test); the green and red runs above are of the file as committed.
+- tsc --noEmit rc 0. tests/tools one file at a time (gate5/checks.txt): 28 files rc 0; seven rc 1 with the SAME failing
+  tests by name as the base in a sparse tree (gate5/reds-against-base.txt): audiomap 3, cut 7, gate-phase1 3,
+  gate-phase2 2, judged 4, parts 1, sound-scratch 2.
+- THE REAL LINES (gate5/real-lines.txt, each check alone on the sparse tree, no test run): 4.5 not there (3 of 3 views:
+  no still kept); 4.6 and 4.8 not there (no report of the walk kept under out/keep/); 4.1 to 4.4 and 4.7 as before.
+
+WHAT WAS NOT RUN
+`npm run gate` itself (it runs the build and the tests), Phases 1 to 3 before and after by the command (the deputy's
+term for fd750170; here by the diff alone: no line of theirs changed), a whole tree, npm test as a whole, any build, page
+or draw. Nothing was kept under out/keep and nothing committed there by me. REMOVALS: none.

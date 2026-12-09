@@ -1,0 +1,423 @@
+RED: the new tests/tools/gate-phase4.test.mjs against tools/lib/gate-core.mjs as fd750170 has it; 4:51:30 PM MT
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/gate-wt
+
+ ❯ |others| tests/tools/gate-phase4.test.mjs (45 tests | 23 failed) 579ms
+     × has a check for each of its eight lines: five whose record the kit places, three whose record the lead placed under out/keep 29ms
+     × reads the eight lines as met when every record is there, whole and of the head 6ms
+     × reads none of the three as met from a record that lies under out/work, however whole it is 11ms
+     × passes no line by silence: on a repo that holds none of the records no line reads as met 2ms
+     ✓ reads on the real repo without a check that breaks 12ms
+     ✓ passes with one sheet a unit, each with the sections the kit names, and names the count 4ms
+     ✓ waits for the sheet of any one unit that is not there, and names its file: no unit is passed over 62ms
+     ✓ fails on a sheet that lacks a section the kit names, on one that is not committed, and on one left behind by an addendum 15ms
+     ✓ passes where no row of the register reads as a stand-in, and names the rows and the units 4ms
+     ✓ waits for a part that still reads as a stand-in, in any one unit, and names the unit and the part 54ms
+     ✓ fails where the register is missing, cannot be read, or lists no part of a unit 9ms
+     ✓ counts a row ended by an addendum apart, and names a row that carries a mark without failing it 13ms
+     ✓ passes where the register is as the folders' lists stand and git holds the files of every built row 4ms
+     ✓ fails where a list was changed after the register was written, where a built row's file is not in git, and where git gives no answer 14ms
+     ✓ fails where a part of the register stands in no folder's list 4ms
+     ✓ passes with one kept, committed comparison image a picture: a view's still beside its picture, or a compare still beside a further one 4ms
+     ✓ waits for the comparison image of any one picture that has none, and names it: no picture is passed over 102ms
+     ✓ holds a picture of keysPending as it holds a key 17ms
+     ✓ fails on a comparison of a stand-in, on one that does not say, on a file that is not committed or not the one its record names, and on another picture than keys has 39ms
+     ✓ holds a view's still to the state its view names, as Phase 3 does, and a compare still of no view to no state 24ms
+     ✓ takes one good comparison of a picture where another of the same picture is wrong 4ms
+     ✓ passes with the report of the whole route and one list for every cause, the tests green 4ms
+     ✓ waits for the command, for the reports, and for reports played on the rooms of the site 20ms
+     ✓ fails where the route ends in another state, where a cause has no list, and where the walk's own tests are red 20ms
+     ✓ holds the three walker's views of the kit, each named by the low view it stands at 0ms
+     × passes with one still of each, kept under out/keep and committed, and names each 5ms
+     × waits for the still of any one view that has none kept and committed, and names the view: no view is passed over 4ms
+     × waits where a still was made from another config, layout, inventory, tools, code or models than the head's, or on a tree with changes 4ms
+     × waits for a still that was drawn while a stand-in stood in the world 5ms
+     × fails on a still of the head that is not what its view names, or not the file its records name 4ms
+     × takes one good still of a view where another of the same view is wrong or old 4ms
+     × fails where no view stands at the place of another, or where one stands at the place of no view 7ms
+     × waits for the command and for the kept reports: none kept, none with the block of this test 1ms
+     × waits where a report was played by other tools, code, config or layout than the head's, on a tree with changes, or on a stand-in world 6ms
+     × fails on a list that did not hold by the tool's own verdict, on a block that says too little, and on a file that is not the kept one 7ms
+     × waits for the command and for the kept reports: none kept, none with the block of this test 1ms
+     × waits where a report was played by other tools, code, config or layout than the head's, on a tree with changes, or on a stand-in world 5ms
+     × fails on a list that did not hold by the tool's own verdict, on a block that says too little, and on a file that is not the kept one 5ms
+     ✓ reads the rooms of the escape from danger.causes: four here, each with its three walkers, three doorways, the round door 0ms
+     × passes with the whole set and gives its numbers 7ms
+     × waits for any one list that is missing and names it: no room and no walker is passed over 7ms
+     × fails where the report's own set-backs speak against the tool's verdict: a walker who stops and is never caught, a moving walker who is caught 6ms
+     × passes with five lists that pass untouched and one that is hit, and gives the counts 6ms
+     × waits for the fifth untouched list and for the list that is hit 7ms
+     × fails where the report's own counts speak against the tool's verdict 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the gate of Phase 4 > has a check for each of its eight lines: five whose record the kit places, three whose record the lead placed under out/keep
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "a walker's still for every low view in `views`",
++   "the escape test of step 2 recorded with its numbers",
++   "the log lists green again on the built `logrun`",
++ ]
+
+ ❯ tests/tools/gate-phase4.test.mjs:207:31
+    205|     expect(new Set(CHECKED).size).toBe(8);
+    206|     const unwritten = (ctx) => gateRows(ctx).filter((r) => /no check i…
+    207|     expect(unwritten(repo())).toEqual(UNCHECKED);
+       |                               ^
+    208|     expect(unwritten(repo({ whole: false }))).toEqual(UNCHECKED);
+    209|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the gate of Phase 4 > reads the eight lines as met when every record is there, whole and of the head
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "not there: a walker's still for every low view in `: no check is written for this line yet, so it is not counted as met",
++   "not there: the escape test of step 2 recorded with : no check is written for this line yet, so it is not counted as met",
++   "not there: the log lists green again on the built `: no check is written for this line yet, so it is not counted as met",
++ ]
+
+ ❯ tests/tools/gate-phase4.test.mjs:213:171
+    211|   it('reads the eight lines as met when every record is there, whole a…
+    212|     const got = gateRows(repo());
+    213|     expect(got.filter((r) => CHECKED.includes(r.line)).map((r) => `${r…
+       |                                                                                                                                                                           ^
+    214|     expect(got).toHaveLength(gate.lines.length);
+    215|     expect(got.filter((r) => r.status === NOT_THERE).map((r) => r.line…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the gate of Phase 4 > reads none of the three as met from a record that lies under out/work, however whole it is
+AssertionError: expected { …(3) } to match object { status: 'not there', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringMatching /waits for .* under out\/keep\//,
++   "evidence": "no check is written for this line yet, so it is not counted as met",
+    "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:230:105
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the gate of Phase 4 > passes no line by silence: on a repo that holds none of the records no line reads as met
+AssertionError: expected 'no check is written for this line yet…' to match /waits for/
+
+- Expected:
+/waits for/
+
++ Received:
+"no check is written for this line yet, so it is not counted as met"
+
+ ❯ tests/tools/gate-phase4.test.mjs:237:111
+    235|     expect(got.filter((r) => r.status === PASS).map((r) => r.line)).to…
+    236|     expect(got.some((r) => /the check itself broke/.test(r.evidence)))…
+    237|     for (const r of got.filter((x) => x.status === NOT_THERE && CHECKE…
+       |                                                                                                               ^
+    238|   });
+    239|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a walker's still for every low view in views > passes with one still of each, kept under out/keep and committed, and names each
+AssertionError: expected 'not there' to be 'pass' // Object.is equality
+
+Expected: "pass"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:441:24
+    439|   it('passes with one still of each, kept under out/keep and committed…
+    440|     const got = line();
+    441|     expect(got.status).toBe(PASS);
+       |                        ^
+    442|     expect(got.evidence).toMatch(new RegExp(`^${walkers.length} walker…
+    443|     for (const id of walkers) expect(got.evidence).toContain(`${id} of…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a walker's still for every low view in views > waits for the still of any one view that has none kept and committed, and names the view: no view is passed over
+AssertionError: expected 'no check is written for this line yet…' to match /^waits for the walker's still of…/keep\
+
+- Expected:
+/^waits for the walker's still of 1 of the 3 low views, kept under out\/keep\/.*roots\.walker \(of roots\.test\): no still of it is kept/
+
++ Received:
+"no check is written for this line yet, so it is not counted as met"
+
+ ❯ tests/tools/gate-phase4.test.mjs:450:30
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a walker's still for every low view in views > waits where a still was made from another config, layout, inventory, tools, code or models than the head's, or on a tree with changes
+AssertionError: expected 'no check is written for this line yet…' to match /…/showcase\.json is not as it was when it was made
+
+- Expected:
+/config\/showcase\.json is not as it was when it was made/
+
++ Received:
+"no check is written for this line yet, so it is not counted as met"
+
+ ❯ waits tests/tools/gate-phase4.test.mjs:456:94
+    454|   });
+    455|   it('waits where a still was made from another config, layout, invent…
+    456|     const waits = (got, words) => { expect(got.status).toBe(NOT_THERE)…
+       |                                                                                              ^
+    457|     waits(withStill({ code: { config: 'another' } }), /config\/showcas…
+    458|     waits(withStill({ code: { layout: 'another' } }), new RegExp(`${LA…
+ ❯ tests/tools/gate-phase4.test.mjs:457:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a walker's still for every low view in views > waits for a still that was drawn while a stand-in stood in the world
+AssertionError: expected { …(3) } to match object { status: 'not there', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringMatching /was drawn while a stand-in stood in the world, by its own record/,
++   "evidence": "no check is written for this line yet, so it is not counted as met",
+    "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:472:42
+    470|   });
+    471|   it('waits for a still that was drawn while a stand-in stood in the w…
+    472|     expect(withStill({ standIn: true })).toMatchObject({ status: NOT_T…
+       |                                          ^
+    473|   });
+    474|   it('fails on a still of the head that is not what its view names, or…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a walker's still for every low view in views > fails on a still of the head that is not what its view names, or not the file its records name
+AssertionError: expected 'not there' to be 'fail' // Object.is equality
+
+Expected: "fail"
+Received: "not there"
+
+ ❯ fails tests/tools/gate-phase4.test.mjs:475:56
+
+ ❯ tests/tools/gate-phase4.test.mjs:477:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a walker's still for every low view in views > takes one good still of a view where another of the same view is wrong or old
+AssertionError: expected 'not there' to be 'pass' // Object.is equality
+
+Expected: "pass"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:489:43
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a walker's still for every low view in views > fails where no view stands at the place of another, or where one stands at the place of no view
+AssertionError: expected { …(3) } to match object { status: 'fail', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringMatching /no view in `views` stands at the place of another/,
+-   "status": "fail",
++   "evidence": "no check is written for this line yet, so it is not counted as met",
++   "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:496:35
+    494|     const cfg = structuredClone(config);
+    495|     for (const id of walkers) delete cfg.views[id].place.ofView;
+    496|     expect(line({ config: cfg })).toMatchObject({ status: FAIL, eviden…
+       |                                   ^
+    497|     const lost = structuredClone(config);
+    498|     lost.views[one].place.ofView = 'no.such.view';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the escape test of step 2 recorded with its numbers: the walk tool's kept reports > waits for the command and for the kept reports: none kept, none with the block of this test
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the log lists green again on the built logrun: the walk tool's kept reports > waits for the command and for the kept reports: none kept, none with the block of this test
+AssertionError: expected 'no check is written for this line yet…' to match /waits for npm run walk on this branch/
+
+- Expected:
+/waits for npm run walk on this branch/
+
++ Received:
+"no check is written for this line yet, so it is not counted as met"
+
+ ❯ waits tests/tools/gate-phase4.test.mjs:514:94
+    512|     const withLists = (lists, options = {}) => lineOf(inPlaceOf(of.fil…
+    513|     const withOne = (change, options) => withLists(changed(of.lists(),…
+    514|     const waits = (got, words) => { expect(got.status).toBe(NOT_THERE)…
+       |                                                                                              ^
+    515|     const fails = (got, words) => { expect(got.status).toBe(FAIL); exp…
+    516|
+ ❯ tests/tools/gate-phase4.test.mjs:518:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the escape test of step 2 recorded with its numbers: the walk tool's kept reports > waits where a report was played by other tools, code, config or layout than the head's, on a tree with changes, or on a stand-in world
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the log lists green again on the built logrun: the walk tool's kept reports > waits where a report was played by other tools, code, config or layout than the head's, on a tree with changes, or on a stand-in world
+AssertionError: expected 'no check is written for this line yet…' to match /too…/ is not as it was when it was made
+
+- Expected:
+/tools\/ is not as it was when it was made/
+
++ Received:
+"no check is written for this line yet, so it is not counted as met"
+
+ ❯ waits tests/tools/gate-phase4.test.mjs:514:94
+    512|     const withLists = (lists, options = {}) => lineOf(inPlaceOf(of.fil…
+    513|     const withOne = (change, options) => withLists(changed(of.lists(),…
+    514|     const waits = (got, words) => { expect(got.status).toBe(NOT_THERE)…
+       |                                                                                              ^
+    515|     const fails = (got, words) => { expect(got.status).toBe(FAIL); exp…
+    516|
+ ❯ tests/tools/gate-phase4.test.mjs:524:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the escape test of step 2 recorded with its numbers: the walk tool's kept reports > fails on a list that did not hold by the tool's own verdict, on a block that says too little, and on a file that is not the kept one
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the log lists green again on the built logrun: the walk tool's kept reports > fails on a list that did not hold by the tool's own verdict, on a block that says too little, and on a file that is not the kept one
+AssertionError: expected 'not there' to be 'fail' // Object.is equality
+
+Expected: "fail"
+Received: "not there"
+
+ ❯ fails tests/tools/gate-phase4.test.mjs:515:56
+    513|     const withOne = (change, options) => withLists(changed(of.lists(),…
+    514|     const waits = (got, words) => { expect(got.status).toBe(NOT_THERE)…
+    515|     const fails = (got, words) => { expect(got.status).toBe(FAIL); exp…
+       |                                                        ^
+    516|
+    517|     it('waits for the command and for the kept reports: none kept, non…
+ ❯ tests/tools/gate-phase4.test.mjs:534:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the escape test of step 2 recorded with its numbers > passes with the whole set and gives its numbers
+AssertionError: expected 'not there' to be 'pass' // Object.is equality
+
+Expected: "pass"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:560:24
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the escape test of step 2 recorded with its numbers > waits for any one list that is missing and names it: no room and no walker is passed over
+AssertionError: expected 'no check is written for this line yet…' to contain 'no list of the walker who stops in th…'
+
+Expected: "no list of the walker who stops in the rising water in the escape: the hear"
+Received: "no check is written for this line yet, so it is not counted as met"
+
+ ❯ tests/tools/gate-phase4.test.mjs:568:30
+    566|         const got = change(`escape-${i}-${word}`, null);
+    567|         expect(got.status).toBe(NOT_THERE);
+    568|         expect(got.evidence).toContain(`no list of the walker who ${wa…
+       |                              ^
+    569|       }
+    570|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the escape test of step 2 recorded with its numbers > fails where the report's own set-backs speak against the tool's verdict: a walker who stops and is never caught, a moving walker who is caught
+AssertionError: expected 'not there' to be 'fail' // Object.is equality
+
+Expected: "fail"
+Received: "not there"
+
+ ❯ fails tests/tools/gate-phase4.test.mjs:577:56
+    575|   });
+    576|   it('fails where the report\'s own set-backs speak against the tool\'…
+    577|     const fails = (got, words) => { expect(got.status).toBe(FAIL); exp…
+       |                                                        ^
+    578|     fails(change(`escape-${room}-stops`, { setBacks: [] }), /the walke…
+    579|     fails(change(`escape-${room}-stops`, { setBacks: [rooms[1]] }), /t…
+ ❯ tests/tools/gate-phase4.test.mjs:578:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the log lists green again on the built logrun > passes with five lists that pass untouched and one that is hit, and gives the counts
+AssertionError: expected 'not there' to be 'pass' // Object.is equality
+
+Expected: "pass"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:595:24
+    593|   it('passes with five lists that pass untouched and one that is hit, …
+    594|     const got = line(logLists());
+    595|     expect(got.status).toBe(PASS);
+       |                        ^
+    596|     expect(got.evidence).toMatch(/^the log lists: 5 pass the three log…
+    597|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the log lists green again on the built logrun > waits for the fifth untouched list and for the list that is hit
+AssertionError: expected { …(3) } to match object { status: 'not there', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringMatching /4 of at least 5 lists that pass the three logs untouched/,
++   "evidence": "no check is written for this line yet, so it is not counted as met",
+    "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:599:42
+    597|   });
+    598|   it('waits for the fifth untouched list and for the list that is hit'…
+    599|     expect(change('logs-start-4', null)).toMatchObject({ status: NOT_T…
+       |                                          ^
+    600|     expect(change('logs-hit', null)).toMatchObject({ status: NOT_THERE…
+    601|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/23]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the log lists green again on the built logrun > fails where the report's own counts speak against the tool's verdict
+AssertionError: expected 'not there' to be 'fail' // Object.is equality
+
+Expected: "fail"
+Received: "not there"
+
+ ❯ fails tests/tools/gate-phase4.test.mjs:603:56
+    601|   });
+    602|   it('fails where the report\'s own counts speak against the tool\'s v…
+    603|     const fails = (got, words) => { expect(got.status).toBe(FAIL); exp…
+       |                                                        ^
+    604|     fails(change('logs-start-2', { touches: 1 }), /logs-start-2: a lis…
+    605|     fails(change('logs-start-2', { setBacks: [logCause] }), /a list th…
+ ❯ tests/tools/gate-phase4.test.mjs:604:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/23]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  23 failed | 22 passed (45)
+   Start at  23:51:30
+   Duration  1.02s (transform 175ms, setup 0ms, import 229ms, tests 579ms, environment 0ms)
+
+rc 1

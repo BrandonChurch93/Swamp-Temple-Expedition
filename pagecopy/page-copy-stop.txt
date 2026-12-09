@@ -1,0 +1,48 @@
+THE PAGE COPY (n3593: "one run after the gate checks, an encode of the Dec 2 pictures, no render, named by the tool's
+mark with number 02, put up nowhere. Say your free MB before that run."): THE RUN IS NOT MADE. I STOPPED BEFORE IT.
+tools_builder, Dec 9, 2026, 4:58 PM MT by the clock. Nothing was written but this text; nothing removed; no tree made.
+
+WHY (MEASURED, 4:57 PM)
+ Free: 1,585 MB (df). The line: under 600 MB begin no run that writes (n3571). Room for a run: 985 MB.
+ npm run animatic -- --number 02 --page keeps the cut's 4,920 frames once without loss beside the cut while the cut is
+ made (tools/lib/animatic-page.mjs line 100: libx264, -preset ultrafast, -qp 0) and drops that file when the copy is
+ made. Its size, measured without writing a file (150 frames from three places of the cut of Dec 3 that lies here,
+ encoded the same way into a pipe and counted):
+   from   5 s: 54,402,091 bytes, 362,680 a frame, the whole 4,920: about 1,701 MB
+   from  60 s: 58,299,190 bytes, 388,661 a frame, the whole: about 1,823 MB
+   from 120 s: 35,630,445 bytes, 237,536 a frame, the whole: about 1,114 MB
+ FORECAST from these: 1,100 to 1,800 MB, and rather more than less (the frames measured are the cut's, already
+ smoothed by its encode; the tool keeps them before that). That is over the room of 985 MB in every case; a new sparse
+ tree with the 27 pictures would take 185 MB more (git ls-tree: 182.6 MB of files, references/approved 180.6 MB).
+ The tool has no flag for another place for the kept file. The lead's leave of 3:25 PM (the parts and the joined file)
+ would give 97 MB at most (du of out/work/join): not enough, so nothing is removed.
+ A SECOND REASON: in the main clone the tool itself removes the copy of an earlier run before it writes (tools/animatic.mjs
+ line 144) and writes over the cut and its record (ffmpeg -y). Those three files of Dec 3 lie in out/work/animatic/;
+ "Remove nothing" (n3571) and "Clear nothing further without a new mail of mine" (lead0306) stand.
+
+WHAT LIES HERE ALREADY (MEASURED now; made Dec 3, 2026, 10:21 AM MT by the same command, by its record)
+ out/work/animatic/Swamp Temple Expedition - Preview 02 - Rough Cut - 1280x720 - Page Copy.mp4
+   10,441,097 bytes (limit 10,485,760 = repo.hostedFileMaxMb 10), sha256
+   b965eb603254cc5e053810d7939599449d228808f2aae7edbcb3f30e248a18f0 (the file now = its record)
+   ffprobe now: h264, 1280 by 720, yuv420p, bt709, tv, 30/1, 4,920 frames by count_frames, 164.000 s. Quality 30
+   (tried 30; 29.25, 29.5, 29.75 over the limit). Named by the tool's mark "Page Copy", number 02.
+ beside it the cut: 12,794,803 bytes, sha256 a4de32be4969994889e9eb7da2275544e22b98dc0a94434056215f7b5bf23fca, and
+ the record (framesSha256 b490b3915ad1d690da04cccf2e10d91b7618a35f6c76b949fc81cb1cede28806; commit fb4d8420903d,
+ tree unchanged).
+ IS IT WHAT A RUN TODAY WOULD GIVE? Compared by git, the commit of that run (fb4d842) against lead/batch16 0dedd700:
+   the same blob: tools/animatic.mjs, tools/lib/animatic-page.mjs, animatic-core.mjs, animatic-run.mjs,
+   animatic-worker.mjs, cut-core.mjs, cut-run.mjs, record.mjs; cut/CUTLIST.json (sha256 53b40a23... = the record's);
+   the tree references/approved (27 pictures, tree 251321c55e, the same at d73226b5c, the cut list's commit of Dec 2 MT);
+   the same by hash of the block: config film.roughCut, tools.animatic, export.files.previewRoughCut, formats.preview,
+   messages; repo.hostedFileMaxMb 10. ffmpeg: 8.0.1-3ubuntu2 then and now.
+   DIFFERS: tools/lib/config.mjs alone (4 lines added, 1 removed: the reader).
+ So, FORECAST and not MEASURED: a run today gives these same bytes. It is the copy of MY cut of Dec 3, not of the
+ lead's file of Dec 2 (14,087,033 bytes, sha256 a9d6dbc3...): whether the lead's record of Dec 2 carries the frames' sum
+ b490b391... is UNKNOWN here.
+
+THREE WAYS, for the lead's word (I take none by myself)
+ 1. Take the copy of Dec 3 as the page copy number 02: nothing is run. I send it attached with its record on your word.
+ 2. The one run on a machine with about 2,600 MB free or more (1,800 kept, 185 the tree, 600 the line): the command is
+    npm run animatic -- --number 02 --page, about 12 minutes by the file times of Dec 3.
+ 3. A change to the tool so that the kept file is smaller or lies elsewhere: a tool change, with tests, on the lead's
+    word; no forecast before I measure a slower preset.

@@ -1,0 +1,115 @@
+FOR THE LEAD: the gate lines of Phases 5 to 7, each line's place under the rule of 4:16 PM (n3593, point 2:
+"nothing under out/work is a record. A record lies under out/keep, put there by the keep command, held by git, with the
+hashes of what it was made from; the check holds them to the head, else it reads not there").
+tools_builder, Dec 9, 2026. A PROPOSAL: nothing here is built. The lines are read by gateOf from kit/08-BUILD-ORDER.md at
+lead/batch16 0dedd700 (MEASURED: 6, 7 and 4 lines). Where I did not read the kit's words on a line, it says UNKNOWN.
+
+FOUR KINDS OF PLACE, so that each line below is one word and a reason
+ K  THE KIT PLACES IT in a text file that git holds outside out/ (audio/, CREDITS.md, kit/PROGRESS.md). The rule's first
+    half holds as it stands (held by git, not under out/work). Such a text is not made by a tool run, so it has no
+    hashes of what it was made from: the check reads it at the head and holds it against what it names.
+ R  THE GATE RUNS IT ITSELF at the head (as it runs the build and the tests today). No record is needed: what is read is
+    of the head by itself.
+ P  A KEPT RECORD UNDER out/keep, by npm run keep, held by git, held to the head: as 4.5, 4.6 and 4.8 are built
+    (02a0b5aac): the tools' and the code's hashes, the config and the world's files; a stand-in or another head reads
+    not there; a wrong record fails.
+ F  A KEPT RECORD OF A FILE THAT MAY NOT LIE IN THE PUBLIC REPO (a video with sound, a sampler, a file over
+    repo.maxFileMb 50): the keep record as text under out/keep (or deliver/), with the file's bytes and sha256 and what
+    the tool measured; git holds the record, not the file. The check holds the record; where the file lies on the
+    machine it is hashed and measured again; where it does not, the line says so. RULING OWED for each such line: is
+    the record alone enough for the gate, or must the file lie where the gate runs?
+
+PHASE 5, Sound
+5.1 every file of rows 1 to 5 of `elevenlabs.order` is kept, or is logged as waiting with its cost, or as not bought
+    with its reason
+    K. STATED by kit/12-SOUND.md, 10: "The public repo keeps text only: `audio/records/`, `audio/LEDGER.csv`, the rows
+    of `ASSETS.md`, and the pack index"; the files lie in the private repo at audio/private/. READS: for each cue of
+    rows 1 to 5 one record under audio/records/ that names a kept file with its sha256, or a logged line "waiting" with
+    a cost, or "not bought" with a reason. NOT THERE: a cue with none of the three. Where audio/private/ is cloned the
+    file's sha256 is held too; where it is not, the evidence says "the file was not read here". UNKNOWN: the exact form
+    of a record under audio/records/ and where "waiting" and "not bought" are logged (sound's builder's files; I read
+    them before I build).
+5.2 the checks of kit/12-SOUND.md, 6. Checks that need no ears, recorded for each
+    K, in the same records. READS: in each kept file's record the measured figures of section 6 (length against the
+    row's seconds, clipping, peak, silence for a `shot`, the join for a `loop`, the blind description or `not run`),
+    each held against `elevenlabs.checks` by the gate again, not by the record's own yes. NOT THERE: a kept file whose
+    record lacks a figure. FAIL: a figure outside its number. Held to the head: the numbers of `elevenlabs.checks` are
+    read at the head, so a changed number is judged anew with no new run.
+5.3 `audio/LEDGER.csv` adds up
+    K. READS audio/LEDGER.csv at the head: every kept file of 5.1 has a row, the rows sum to the total, the total is at
+    or under `elevenlabs.cap`. FAIL where it does not add up. No record of a run: it is arithmetic on a held file.
+5.4 `CREDITS.md` carries the sound lines
+    K. READS CREDITS.md at the head. UNKNOWN: which lines the kit asks (I read kit/12 and kit/06 for them first).
+5.5 the samplers of row 6 sent
+    F. STATED by kit/12, 10: samplers "are never committed to the public repo and never published at an address. They
+    reach Brandon as attachments in the chat." So no file under out/keep. PROPOSED: one text record a sampler under
+    audio/records/ (bytes, sha256, the cues in it, when it was sent), and the sending said in kit/PROGRESS.md. RULING
+    OWED: that a line of text is the record of "sent".
+5.6 or, where rows still wait: one line under Open items in kit/PROGRESS.md
+    K. READS kit/PROGRESS.md at the head, as Phase 3's review line reads it: the line names the rows owed, the samplers
+    of row 6 and what they wait for; Review stop 2's line under Status reads `not reached` where row 1 has not ended.
+    This line and 5.1 to 5.5 are two ways through the gate: the check gives one result for the pair.
+
+PHASE 6, The whole piece and the film preview
+6.1 tests, `determinism`, `hostcheck` and the parts check green
+    R for the tests and the parts check (the gate runs both today). `determinism` writes to out/work/determinism/ (kit/05)
+    and draws: P, its report kept under out/keep and held to the head, unless the lead wants the gate to run it (a
+    draw of minutes on every gate). `hostcheck`: R if it needs no page that is not built by the gate's own build;
+    else P. UNKNOWN: what hostcheck writes and whether it needs the built dist/.
+6.2 `npm run walk` ends in the last state from inputs
+    P: the walk tool's kept report of the whole route, as 4.6 and 4.8. Today the check of 4.7 reads out/work/walk/, as
+    Phase 2 does: my question on 4.7 in the offer of 02a0b5aac covers this line too.
+6.3 the length of the performer's whole play recorded beside `walk.minPlayMinutes`
+    P: the kept report of the whole take (npm run perform -- --take whole, or the walk's report of it: take.minutes),
+    with the take file's sha256, held to the head. The line is met when the number is recorded beside
+    walk.minPlayMinutes (10), whatever it is: "a short play does not hold this gate". UNKNOWN: which tool's report
+    the kit means; src/perform/REPORT.md names 646.47 s today, a text in git with no hashes.
+6.4 the whole-film preview is at most `film.maxSeconds` long by ffprobe, and its frame count equals its length times
+    `film.fps`
+    F. READS the keep record of the preview under out/keep: bytes, sha256, the commit and the cut list it was cut
+    from, and ffprobe's count and length as the film tool wrote them; the gate holds count = length x film.fps and
+    length at most 180, and runs ffprobe again where the file lies. RULING OWED: may the preview file itself lie in the
+    public repo (it carries sound mixed into the picture, which kit/12 allows; its size against repo.maxFileMb)?
+6.5 freeze logged
+    K. STATED by kit/08, Phase 6, step 4: "the freeze is logged with that commit". PROPOSED: one line in
+    kit/PROGRESS.md that names the frozen commit; the check holds that git knows the commit, that it is the head or
+    behind it, and that it is the commit the preview's record of 6.4 names. RULING OWED: the line's place and words.
+6.6 the `REVIEW` block of stop 3 delivered, naming the frozen commit
+    K. As Phase 3's review line (reviewLine): kit/PROGRESS.md, and the block names the commit of 6.5.
+6.7 the world opens from the deployed address signed out
+    F in kind: nothing of the head can prove an address. PROPOSED: a kept record under out/keep of one signed-out
+    opening (the address, the time, the commit the page names, what was read), made by a tool and not by hand; the
+    check holds that the page's commit is the frozen one. RULING OWED: which tool opens it, and whether the gate may
+    open the address itself at each run (then R, and no record).
+
+PHASE 7, Quality finish and delivery
+7.1 each unit's final number and state from the frozen build
+    P. PROPOSED: for each unit of `units` one kept judged record under out/keep, made on the frozen commit of 6.5 (its
+    record's commit is that commit), with the sha256 of each still it was judged from. Today tools.judged writes
+    out/work/judged/JUDGED.md and a list in kit/PROGRESS.md: under the rule the first is no record. UNKNOWN: whether
+    the kit means the list in kit/PROGRESS.md (then K).
+7.2 gauntlet evidence
+    P. One kept record under out/keep for each item of kit/09-QA-GAUNTLET.md, held to the frozen commit. UNKNOWN: the
+    items and the form of each one's evidence: I read kit/09 and bring the list of items before I build. RULING OWED on
+    that list.
+7.3 files delivered with measured sizes
+    F. `deliver` is one of the keep command's folders (tools.keep.folders: out, cut, deliver). PROPOSED: each
+    delivered file has its keep record under deliver/, held by git, with bytes and sha256 and what it was made from;
+    the gate measures the file again where it lies. RULING OWED: the rule names out/keep; does deliver/ stand beside it
+    for delivered files?
+7.4 signed-out check done for the live address and the review page
+    As 6.7, twice: one record an address.
+
+WHAT I ASK THE LEAD TO RULE (ten points)
+ 1. Kind K: a text the kit places in git outside out/ counts as it stands (5.1 to 5.4, 5.6, 6.5, 6.6).
+ 2. Kind F: for a file that may not lie in the public repo, is the kept text record enough (5.5, 6.4, 7.3)?
+ 3. 5.5: what is the record of "sent".
+ 4. 6.1: determinism by a kept report, or run by the gate.
+ 5. 6.3: which tool's report holds the length of the whole play.
+ 6. 6.4: may the preview file lie in the repo.
+ 7. 6.5: the freeze line's place and words.
+ 8. 6.7, 7.4: which tool opens an address signed out, and record or run.
+ 9. 7.1, 7.2: the judged records and the gauntlet's list of items.
+10. 7.3: deliver/ beside out/keep.
+FORECAST, after the rulings: Phase 5 2 hours, Phase 6 2 hours, Phase 7 1.5 hours, in the sparse tree, tests on made-up
+repos as Phases 1 to 4, each check with its broken copies.

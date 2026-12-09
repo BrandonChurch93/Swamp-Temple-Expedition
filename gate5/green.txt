@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/gate-wt
+
+ ✓ |others| tests/tools/gate-phase4.test.mjs (45 tests) 1237ms
+
+ Test Files  1 passed (1)
+      Tests  45 passed (45)
+   Start at  23:51:18
+   Duration  1.62s (transform 156ms, setup 0ms, import 208ms, tests 1.24s, environment 0ms)
+
