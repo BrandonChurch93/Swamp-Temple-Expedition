@@ -36,7 +36,7 @@ const partsFile = json<{ unit: string; parts: PartsRow[] }>('src', 'scenes', UNI
 const door = thingOf(sources, UNIT, 'door');
 const part = partOf(UNIT, door.name);
 /** The parts whose made files are drawn while their row's word waits for the lead's look: the thing in pieces (./vines.ts), the front's dressing in the stone's table (./stone.ts), and the round door (the lead's note n2940 of Dec 5, 2026, 6:01 AM MT, point 3: built on a stone that main holds, its own row swapped in later). */
-const wordWaits = new Set([...vinePieces.map((row) => row.part), ...stoneBake.dressing.map((d) => d.part), part]);
+const wordWaits = new Set([part]);
 const travel = door.travel as number[];
 const { fit, turn, letGo } = discRows(world);
 const socket = socketShape(sources).centre;
