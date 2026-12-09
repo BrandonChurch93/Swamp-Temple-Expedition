@@ -1,0 +1,31 @@
+PERFORM: THE FOUR ON THE TRAIN'S HEAD (the deputy's note n3547; the lead's word of 2:34 PM MT, Dec 9). Written 4:23 PM MT, Dec 9, 2026 (the clock). MEASURED.
+Head: lead/batch16 0dedd700020e2f990426081772fa338a505b4e10 (tree 3e981ddf02e4251978317e14136f21235d9de422), fetched and the hash checked by git;
+main d59e13445d1216aa1b5800fc38fbd07d3ba035ed is its ancestor; six files differ from main (kit/FAULTS.md, parts/PARTS.json, src/scenes/gate/draw.ts,
+gate.test.ts, models.test.ts, stone.test.ts). Checked out detached in my one scratch worktree; no merge, no commit, no tracked file edited, nothing pushed to it.
+git status of the tree: 0 lines before the run, after every step and at the end.
+One run, alone on the machine, 14:58:53 to 16:22:16 MT (outer.out; the script: train-four.sh.txt). It would have stopped at the first red: FIRST RED: none.
+
+step          rc  began     ended     raw log
+npm ci         0  14:58:53  14:59:00  npm-ci.log
+build          0  14:59:00  14:59:11  build.log        (npm run build)
+tsc            0  14:59:11  14:59:14  tsc.log          (npx tsc --noEmit -p .; it printed nothing)
+the take       0  14:59:14  15:00:10  pre-take.log     (npm run perform -- --take whole; written under out/work/ only; as in every four of mine)
+                  sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322 (the same as on af18176df and as the kept take's figure)
+npm test       0  15:00:10  16:21:09  test.log         (npm test -- --exclude tests/hands/reading.test.mjs --maxWorkers=1)
+determinism    0  16:21:09  16:22:04  determinism.log  (npm run determinism)
+kept-take      0  16:22:04  16:22:06  kept-take.log    (npx vitest run tests/tools/kept-take.test.mjs --maxWorkers=1, alone)
+parts check    0  16:22:07  16:22:13  parts-check.log  (npm run parts -- --check)
+
+The test log's lines (colour codes taken off):
+  Test Files  253 passed (253)
+  Tests  2763 passed | 1 expected fail | 2 skipped (2766)
+  Duration 4857.54s
+Lines beginning FAIL or with the cross: 0. Lines holding the cross anywhere: 0. Lines holding "has been closed": 0.
+tests/hands/reading.test.mjs is LEFT OUT of the whole test, as in every four of mine, so 253 files and not 254; the deputy's n3573 (3:28 PM MT):
+"The test stays left out of your four"; another machine runs it alone on 0dedd7000 (STATED).
+The determinism line: determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order
+The kept-take test alone:  Test Files 1 passed (1); Tests 10 passed (10);
+The parts check's last line: parts: 31 stand-in, 314 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+
+The watch (memory-5s.txt, read every 5 s): least free disk 2463 MB; least free memory 4501 MB; the group's kill counter: oom_kill 5 at the start, oom_kill 5 at the end (no memory kill by the kernel in this run).
+The disk: 1,144 MB before the removal the lead allowed (his own mail of 2:56 PM MT), 3,489 MB after (clear-list-2.txt); 3,488 MB at the start of the run and 3,488 MB at its end.

@@ -1,0 +1,21 @@
+
+> swamp-temple-expedition@0.0.0 parts
+> node tools/parts.mjs --check
+
+pass  landing: 22 part(s) from src/scenes/landing/parts.json
+pass  boardwalk: 19 part(s) from src/scenes/boardwalk/parts.json
+pass  crossing: 17 part(s) from src/scenes/crossing/parts.json
+pass  causeway: 31 part(s) from src/scenes/causeway/parts.json
+pass  gate: 31 part(s) from src/scenes/gate/parts.json
+pass  logrun: 21 part(s) from src/scenes/logrun/parts.json
+pass  roots: 56 part(s) from src/scenes/roots/parts.json
+pass  flooded: 57 part(s) from src/scenes/flooded/parts.json
+pass  sideroom: 26 part(s) from src/scenes/sideroom/parts.json
+pass  heart: 46 part(s) from src/scenes/heart/parts.json
+pass  escape: 6 part(s) from src/scenes/escape/parts.json
+pass  alligator: 2 part(s) from src/creatures/alligator/parts.json
+pass  spider: 3 part(s) from src/creatures/spider/parts.json
+pass  hands: 10 part(s) from src/hands/parts.json
+pass  `ended` roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-left-wall: ended by rule 7 of kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md at 1dac84b, which lies behind the head; its id stands in none of the 389 tracked files under src but its own list; no solid of the 11 areas of the layout carries its name; "Webs across the far end" and "Left wall" of area 6 leave 0.000 m open between them (along x their faces meet) (world/layout.json); the record read: out/look/hall-of-roots-roots.test-film-2720x1530-on-e3d298a9.png.record.json, a still of the view roots.test, drawn in the state the view names, made 2026-12-05T01:00:27.764Z: it holds 223 stand-ins and the part is not among them; it was drawn at e3d298a9cb283de1c7a892f361c9ac516b4fcc54, which holds the commit 1dac84b
+pass  `ended` roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-right-wall-lower: ended by rule 7 of kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md at 1dac84b, which lies behind the head; its id stands in none of the 389 tracked files under src but its own list; no solid of the 11 areas of the layout carries its name; "Webs across the far end" and "Right wall, lower" of area 6 leave 0.000 m open between them (along x their faces meet) (world/layout.json); the record read: out/look/hall-of-roots-roots.test-film-2720x1530-on-e3d298a9.png.record.json, a still of the view roots.test, drawn in the state the view names, made 2026-12-05T01:00:27.764Z: it holds 223 stand-ins and the part is not among them; it was drawn at e3d298a9cb283de1c7a892f361c9ac516b4fcc54, which holds the commit 1dac84b
+parts: 31 stand-in, 314 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.

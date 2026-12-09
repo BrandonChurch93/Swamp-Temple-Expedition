@@ -1,0 +1,38 @@
+PERFORM: THE LIST BEFORE THE REMOVAL OF MY LAST FOUR'S TEST SCRATCH (the lead's own mail of 2:56 PM MT, Dec 9, points 1 to 3). Written 2:57 PM MT, Dec 9, 2026 (the clock). MEASURED.
+Nothing is removed as this is written. Free now by df: 1144 MB. No test and no draw runs (pgrep of vitest, the browser, vite, still: 0 processes); files held open under the four folders (/proc/*/fd): 0.
+The four folders, in my own scratch worktree only (/home/user/workspace/ste/out/work/perform/wt/out/work/), made by my four on af18176df (10:44 AM to 12:06 PM MT, Dec 9):
+
+folder                         MB    files  last change (MT)
+test-site                    1004     2071  Dec 09 11:01
+test-page                     670     1403  Dec 09 11:37
+test-hands                    336      692  Dec 09 11:46
+test-hands-emulator           336      692  Dec 09 11:54
+
+Their own folders one deep, with MB:
+     336  wt/out/work/test-hands
+     336  wt/out/work/test-hands-emulator
+     336  wt/out/work/test-hands-emulator/dist
+     336  wt/out/work/test-hands/dist
+     670  wt/out/work/test-page
+     336  wt/out/work/test-page/dist
+     334  wt/out/work/test-page/dist-light
+    1004  wt/out/work/test-site
+     333  wt/out/work/test-site/decoder-dist
+     336  wt/out/work/test-site/dist
+     336  wt/out/work/test-site/working-dist
+
+Files of other kinds than a built page (no .js .css .html .map .glb .ktx2 .bin .wasm .json .png .jpg .webp .ogg .mp3 .txt .hdr .exr .woff2), count: 2
+A take, a kept still, a report or a record of a draw among them (names holding take, still, report, sideroom-tick0, .take.json): 4
+Named by path in a register row, a fault row or a mail: none found. Read by code: kit/ and parts/ of main d59e13445d name no path under out/work/perform/wt (0 lines); my saved mails, notes, proof files and report name no file inside the four (0 lines).
+Read further before the removal: the 2 files of another kind are test-page/dist/takes/core-test.take.json.gz and core-test-cut.take.json.gz;
+the 4 names holding "take" are those two and core-test.take.json, core-test-packed.take.json beside them. They are the test's own short
+takes, written by tests/core/page.test.mjs into its own build at each run (the only tracked file that names core-test); no line of kit/
+or parts/ and no saved mail or note names them. They are not a kept take (the kept take is tools/kept-take.json; mine lies under
+wt/out/work/takes/, which stays). So none of the four folders is left standing for such a file.
+The file kinds in the four: 3,962 .glb, 665 .png, 172 .json, 42 .js, 7 .txt, 7 .html, 2 .gz, 1 .wasm (4,858 files).
+
+THE REMOVAL (point 2): rm -rf -- test-site test-page test-hands test-hands-emulator, run inside /home/user/workspace/ste/out/work/perform/wt/out/work/,
+14:57:52 to 14:57:53 MT, exit 0. Those four folders only; no git clean, no prune, no stash touched, nothing outside the worktree.
+FREE BY df (point 3): before 1144 MB; after 3489 MB.
+What still stands under wt/out/work/: determinism hands judged pair-sideroom-1 perform probe scratch seedcount-entry.ts seq sound t.json takes test-notices tests tmp walk 
+git status of the worktree after: 0 lines (clean); its head d59e13445d1216aa1b5800fc38fbd07d3ba035ed.
