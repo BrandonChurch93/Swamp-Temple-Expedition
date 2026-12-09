@@ -4,7 +4,7 @@
 // says it is done. Where the performer cannot yet play an act, the take ends there and says so: nothing is skipped.
 import type { HandName, Shape, Vec3 } from '../walk/contract.ts';
 import { floorAt, movingOf, slotOf } from '../walk/state.ts';
-import { facing, gapTo, headingOf, inside, turned, turnedBy } from '../walk/geometry.ts';
+import { bottomOf, facing, gapTo, headingOf, inside, topOf, turned, turnedBy } from '../walk/geometry.ts';
 import { actsFrom, HAND_VERBS, startWalk, step } from '../walk/step.ts';
 import type { ActRow, Input, Walker } from '../walk/types.ts';
 import { logRunOf, logShape, swingAt } from '../walk/logline.ts';
@@ -565,7 +565,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { actedAt?: number[]; wary?: number; aside?: number; unpassed?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; kept?: { hand: HandName; from: number; until: number | null; was: number; at: Vec3 } | null; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true; shown?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { backBy?: [number, number][]; actedAt?: number[]; wary?: number; aside?: number; unpassed?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; kept?: { hand: HandName; from: number; until: number | null; was: number; at: Vec3 } | null; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true; shown?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -1544,7 +1544,7 @@ function ridesOn(p: Performer): void {
 }
 
 /** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
-interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input; ahead?: readonly Input[]; opened?: string; stays?: boolean; still?: boolean; bared?: Shape }
+interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input; ahead?: readonly Input[]; opened?: string; stays?: boolean; still?: boolean; bared?: Shape; reads?: boolean }
 
 const [STOW, HOLD] = HAND_VERBS;
 
@@ -1651,6 +1651,7 @@ function onward(p: Performer, r: Route, done: () => boolean, run: boolean, secon
       // The stop of the point he has come to is stood out before he goes on; the time of it is not the way's.
       const stoodFrom = p.state.tick;
       standOut(p, r, r.next - 1, run);
+      backOut(p, r, run);
       end += p.state.tick - stoodFrom;
       if (done()) break;
       r.goal = r.points[r.next];
@@ -1689,6 +1690,7 @@ function unpassedOf(p: Performer, r: Route): number {
 function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): void {
   // The stop of the point he has come to, or was coming to, is stood out before he goes on.
   standOut(p, r, r.next - 1, run);
+  backOut(p, r, run);
   // A point he was still walking to, where a picture's look on the climb ahead asks for the way's own line (`unpassedOf`).
   let unpassed = unpassedOf(p, r);
   const from = p.state.walker.table.at;
@@ -2810,6 +2812,120 @@ function headUnder(p: Performer, y: number): void {
   p.until(() => p.state.walker.head.p[1] < surface, 4);
 }
 
+/**
+ * How far outside the plan of a roof that stands lower than his standing eyes he stands where he stays over a
+ * thing that lies low and reads it, in metres. The lead's ruling of Dec 9, 2026, 1:17 AM MT (the deputy's note
+ * n3386, point 3): "the reading's stand at least 0.60 m west of the roof's edge (x -5.80 or further)"; "He stands
+ * further in. A man does not read with his head in a lintel's line". The config has no key for it (named in the
+ * report).
+ */
+export const READ_STAND_CLEAR_M = 0.6;
+
+/** The stand-off of a hand's grip: he comes to a thing his hand closes on until his feet are this far from it, in metres (`withGrip`). */
+const GRIP_GAP_M = 0.42;
+
+/** The least and the most of a shape along x (`k` 0) or z (`k` 2), seen from above; a box that stands turned by its whole breadth. */
+function spanOf(s: Shape, k: 0 | 2): [number, number] {
+  const half = s.kind === 'round' ? s.radiusM : s.turnYDeg === 0 ? s.size[k] / 2 : Math.hypot(s.size[0], s.size[2]) / 2;
+  return [s.centre[k] - half, s.centre[k] + half];
+}
+
+/**
+ * Where he stands to read a thing that lies low on a raised floor by the edge of a low roof (the lead's rulings of
+ * Dec 9, 2026, 1:17 AM and 1:32 AM MT; the deputy's notes n3386 and n3389: "Perform's stand: its pick, the cell
+ * floor beside the slab at (-5.80, -1.00, -36.40), facing across the slab"). The journal lies on the raised slab
+ * of the side room's cell, and the slab's end stands under the edge of the passage's roof, 1.5 m over the cell's
+ * floor: he read it from the slab's end, his feet 0.007 m outside the roof's plan, where the walk lays a standing
+ * head lower (the fault sideroom-1 of kit/FAULTS.md; src/walk/state.ts, `sunkOf`; MEASURED Dec 9, 2026, 1:31 AM
+ * MT: his head laid lower by up to 0.354 m at 1,584 ticks of his stand there).
+ *
+ * All of it is read from the walk's ground, by code, and no place is written here:
+ * - the roof: a ceiling of the ground that stands square, lower than his standing eyes with the room the eye
+ *   needs under it (engine.cameraNearM, as the walk reads it), whose plan the near side of the thing lies outside
+ *   of, nearer than this clear way and the grip's stand-off together, straight out from one edge of it;
+ * - the raised floor: the highest square floor of the ground under the thing's middle that stands over the floor
+ *   he comes on by more than a step's rise (performer.build.stepRiseM);
+ * - the stand: `READ_STAND_CLEAR_M` out from that edge of the roof, on the floor he comes on, beside the raised
+ *   floor on the side nearer to his feet, in the middle of what the nearest solid that stands there leaves free
+ *   beside it (the doorway's jamb, 0.31 m from the slab's side; the solids asked are those that stand within half
+ *   a body's width of his way from the roof's edge to the stand), no further from the thing than the grip's
+ *   stand-off, and half a body's width (walk.bodyWidthM) or more from every solid, as the walk keeps him;
+ * - `by`, his way to it: beside the raised floor the walk lets his feet no nearer to that solid than half a body's
+ *   width, so the line he comes in on is the middle of what is left of the free breadth for his feet (0.11 m: he
+ *   passes 0.055 m beside the slab's side, and does not step up on its corner and down again). On that line: first
+ *   the place half a body's width before the raised floor's end, on the roof's side; then the place abreast the
+ *   solid's far end, from where his feet are free to go over to the stand. He leaves by the same places (`backOut`).
+ * Null where the ground has no such roof, raised floor or free breadth: then he comes to the thing as to any other.
+ */
+export function readStand(p: Performer, shape: Shape): { by: [number, number][]; at: [number, number] } | null {
+  const cfg = p.world.sources.config as unknown as { engine: { cameraNearM: number }; walk: { eyeHeightM: number; bodyWidthM: number } };
+  const feet = p.feet;
+  const eyes = feet[1] + cfg.walk.eyeHeightM;
+  const half = cfg.walk.bodyWidthM / 2;
+  const square = (s: Shape): s is Extract<Shape, { kind: 'box' }> => s.kind === 'box' && s.turnYDeg === 0;
+  const near = pointIn(p, shape, 0);
+  const out = (s: Shape): number => gapTo(s, near[0], near[2]);
+  const roof = p.roofs().filter(square)
+    .filter((s) => bottomOf(s) > feet[1] && eyes - bottomOf(s) + cfg.engine.cameraNearM > 0 && out(s) > 0 && out(s) < READ_STAND_CLEAR_M + GRIP_GAP_M)
+    .sort((a, b) => out(a) - out(b))[0];
+  if (roof === undefined) return null;
+  // Straight out from one edge of the roof's plan: along x or along z.
+  const [rx, rz] = [spanOf(roof, 0), spanOf(roof, 2)];
+  const d = [near[0] - Math.min(rx[1], Math.max(rx[0], near[0])), near[2] - Math.min(rz[1], Math.max(rz[0], near[2]))];
+  if ((d[0] === 0) === (d[1] === 0)) return null;
+  const a: 0 | 2 = d[0] !== 0 ? 0 : 2;
+  const b: 0 | 2 = a === 0 ? 2 : 0;
+  const away = Math.sign(a === 0 ? d[0] : d[1]);
+  const edge = near[a] - (a === 0 ? d[0] : d[1]);
+  const raised = p.world.ground.floors.map((f) => f.shape).filter(square)
+    .filter((s) => inside(s, shape.centre[0], shape.centre[2]) && topOf(s) > feet[1] + p.n.stepRiseM && topOf(s) < eyes)
+    .sort((x, y) => topOf(y) - topOf(x))[0];
+  if (raised === undefined) return null;
+  // The side of the raised floor nearer to his feet, and what the nearest solid beyond it leaves free.
+  const [low, high] = spanOf(raised, b);
+  const side = Math.abs(feet[b] - high) <= Math.abs(feet[b] - low) ? high : low;
+  const beyond = side === high ? 1 : -1;
+  // He comes to rest within performer.build.arriveWithinM of where he is sent: he is sent that much further out.
+  const stand = edge + away * (READ_STAND_CLEAR_M + p.n.arriveWithinM);
+  const [from, to] = [Math.min(edge, stand) - half, Math.max(edge, stand) + half];
+  const stands = p.world.ground.solids.map((solid) => solid.shape).filter((s) => topOf(s) > feet[1] + p.n.stepRiseM && bottomOf(s) < eyes);
+  let free = Infinity;
+  let farEnd = stand;
+  for (const s of stands) {
+    const along = spanOf(s, a);
+    if (along[1] <= from || along[0] >= to) continue;
+    const across = spanOf(s, b);
+    if (beyond * ((beyond > 0 ? across[1] : across[0]) - side) <= 0) continue;
+    const leaves = beyond * ((beyond > 0 ? across[0] : across[1]) - side);
+    if (leaves < free) { free = leaves; farEnd = away < 0 ? along[0] : along[1]; }
+  }
+  if (!(free > half) || free === Infinity) return null;
+  const line = side + (beyond * free) / 2;
+  const wayLine = side + (beyond * (free - half)) / 2;
+  const end = away < 0 ? spanOf(raised, a)[1] : spanOf(raised, a)[0];
+  const place = (along: number, across: number): [number, number] => (a === 0 ? [along, across] : [across, along]);
+  const at = place(stand, line);
+  const floor = floorAt(p.world.ground, at[0], at[1]);
+  if (floor === null || Math.abs(floor - feet[1]) > p.n.stepRiseM || !(gapTo(shape, at[0], at[1]) > 0) || gapTo(shape, at[0], at[1]) > GRIP_GAP_M) return null;
+  if (stands.some((s) => gapTo(s, at[0], at[1]) < half - p.n.arriveWithinM) || away * (stand - farEnd) <= 0) return null;
+  return { by: [place(end, wayLine), place(farEnd, wayLine)], at };
+}
+
+/**
+ * From a stand beside a raised floor that he took to read (`readStand`) he leaves by the places he came to it by,
+ * the last first, along the same line, and walks on from the first of them: so that his feet go past the end of
+ * the raised floor and not over its corner (the lead's ruling of Dec 9, 2026, 1:32 AM MT, the deputy's note
+ * n3389, proof (g): "his feet clear of the lying lantern, the left jamb and the slab's edge on the way in, at the
+ * stand and on the way out").
+ */
+function backOut(p: Performer, r: Route, run: boolean): void {
+  const by = r.backBy;
+  if (by === undefined) return;
+  r.backBy = undefined;
+  p.walk([...by].reverse(), { stop: false, onLine: true, run });
+  p.until(() => !p.walking, p.n.wayOnSeconds);
+}
+
 function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   const p = c.p;
   const r = c.r;
@@ -2819,13 +2935,24 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   // Along the way where a point of it lies nearer to the thing than he stands.
   let best = -1;
   for (let i = r.next; i < Math.min(r.points.length, r.next + 4); i += 1) if (gap(r.points[i]) < gap(p.feet) && (best < 0 || gap(r.points[i]) < gap(r.points[best]))) best = i;
-  if (best >= 0 && gap(p.feet) > 0.45) {
+  // Where he stays over the thing and reads it by the edge of a low roof he stands clear of that roof, beside the
+  // raised floor it lies on (`readStand`; n3386, n3389): he comes there along the line beside the raised floor,
+  // his eyes on the thing, and the way's points up to the nearest to the thing are behind him, as below.
+  const stand = c.reads === true ? readStand(p, found.shape) : null;
+  if (stand !== null) {
+    if (best >= 0) r.next = best + 1;
+    r.backBy = stand.by;
+    p.gaze = pointIn(p, found.shape, 0);
+    p.walk([...stand.by, stand.at], { stop: true, onLine: true, share: 0.5 });
+    p.arrive(60);
+    halt(p);
+  } else if (best >= 0 && gap(p.feet) > 0.45) {
     p.walk(r.points.slice(r.next, best + 1), { share: 0.7 });
     r.next = best + 1;
     p.until(() => !p.walking || gap(p.feet) <= 0.5, 60);
     halt(p);
   }
-  approach(p, found.shape, 0.42, done);
+  approach(p, found.shape, GRIP_GAP_M, done);
   const hand = freeHand(c);
   const at = pointIn(p, found.shape, 0.1);
   // A head that is under the water as he comes (the act before put it there) stays under until the grip is done.
@@ -3928,6 +4055,7 @@ export function wholeRoute(p: Performer): Told {
       const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
       const reads = seen !== undefined && (row?.needs?.inHand ?? []).length === 0 && pointIn(p, seen, 0.1)[1] - p.feet[1] < p.n.bendBelowM;
       if (reads && right !== undefined && c.r.low === null) c.r.low = { hand: right, from: p.state.tick, until: null };
+      c.reads = reads;
       c.r.hands = act.thing !== undefined;
       play(c, act, done, act.verb === 'run', after !== undefined && after.thing === undefined);
       // A change that an act of the hands sets off and that takes its time (the far door's sinking) is watched to its end before he goes on.

@@ -22,6 +22,7 @@ import { gapPoint, shutRows } from '../scenes/gate/system.ts';
 import { reachAt } from '../scenes/reach.ts';
 import type { Pose, Vec3, WorldState } from '../walk/contract.ts';
 import { bottomOf, inside, topOf, turnedBy } from '../walk/geometry.ts';
+import { gapTo } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
 import { movingOf } from '../walk/state.ts';
 import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
@@ -33,6 +34,7 @@ import { perform, type Performed } from './take.ts';
 import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, fightLookFaults, fightStandFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, pitchOf, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch, viewOf } from './view.ts';
 import { stayFaults, stayWatch } from './stay.ts';
 import { backShotsOf, CLOSE_SHARE_MOST, middleOf, owedLater, stopNearM, type LaterRow } from './whole.ts';
+import { READ_STAND_CLEAR_M } from './whole.ts';
 import { restedOn, stillThings, type Thing } from './route.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -1493,6 +1495,76 @@ function besideFaults(rows: typeof lowLooks, lets: readonly number[]): string[] 
   return out;
 }
 const beside = besideWatch();
+
+/**
+ * The low roofs and where he stands (the lead's rulings of Dec 9, 2026, 1:17 AM and 1:32 AM MT; the deputy's notes
+ * n3386 and n3389): at every tick at which his feet stand still, the amount by which the walk lays his head lower
+ * for a roof (WalkerPart.sunkM), how far outside the plan of the nearest roof that stands lower than his standing
+ * eyes there his feet stand, the top of the floor under them, and whether the table went to another state there.
+ * All of it from the walk's ground and the state, by code.
+ */
+function lowRoofWatch(of: typeof world) {
+  type Row = { tick: number; at: string; sunkM: number; outM: number; roof: string; floorOverM: number; moved: boolean };
+  const rows: Row[] = [];
+  const cfg = of.sources.config as unknown as { engine: { cameraNearM: number }; walk: { eyeHeightM: number } };
+  return {
+    rows,
+    see(was: WorldState, _inputs: unknown, state: WorldState): void {
+      const w = state.walker;
+      if (was.walker.feet[0] !== w.feet[0] || was.walker.feet[1] !== w.feet[1] || was.walker.feet[2] !== w.feet[2]) return;
+      const eyes = w.feet[1] + cfg.walk.eyeHeightM;
+      let [outM, roof] = [Infinity, ''];
+      for (const c of of.ground.ceilings ?? []) {
+        const under = bottomOf(c.shape);
+        if (!(under > w.feet[1]) || !(eyes - under + cfg.engine.cameraNearM > 0)) continue;
+        const out = gapTo(c.shape, w.feet[0], w.feet[2]);
+        if (out < outM) [outM, roof] = [out, c.id];
+      }
+      // The lowest floor of the ground that lies under his feet's place: over it by more than a step's rise he stands on a raised one.
+      const tops = of.ground.floors.filter((f) => inside(f.shape, w.feet[0], w.feet[2])).map((f) => topOf(f.shape));
+      const floorOverM = tops.length === 0 ? 0 : w.feet[1] - Math.min(...tops);
+      rows.push({ tick: state.tick, at: w.table.at, sunkM: w.sunkM ?? 0, outM, roof, floorOverM, moved: was.walker.table.at !== w.table.at });
+    },
+  };
+}
+/** The ticks on end of `rows` (`lowRoofWatch`), each run with its rows. */
+function lowRoofRuns<Row extends { tick: number }>(rows: readonly Row[]): Row[][] {
+  const runs: Row[][] = [];
+  for (const row of rows) {
+    const last = runs[runs.length - 1];
+    if (last !== undefined && last[last.length - 1].tick === row.tick - 1) last.push(row);
+    else runs.push([row]);
+  }
+  return runs;
+}
+/**
+ * What is wrong with where he stands by the low roofs (`lowRoofWatch`):
+ * - a tick at which his feet stand still and the walk lays his head lower for a roof: he stands with his head in
+ *   a roof's line (the lead: "A man does not read with his head in a lintel's line");
+ * - a stand of his feet through which the table goes to another state (an act done standing: the reading), by the
+ *   edge of a roof lower than his standing eyes: outside its plan by less than `READ_STAND_CLEAR_M` ("the reading's
+ *   stand at least 0.60 m west of the roof's edge"), or on a floor raised over the floor of the place by more than
+ *   a step's rise ("the cell floor beside the slab").
+ */
+function lowRoofFaults(rows: ReturnType<typeof lowRoofWatch>['rows']): string[] {
+  const faults: string[] = [];
+  const sunk = rows.filter((row) => row.sunkM > 0);
+  if (sunk.length > 0) {
+    const most = sunk.reduce((a, b) => (b.sunkM > a.sunkM ? b : a));
+    faults.push(`his feet stand still and the walk lays his head lower for a roof at ${sunk.length} ticks, ${sunk[0].tick} to ${sunk[sunk.length - 1].tick}, by ${most.sunkM.toFixed(3)} m at the most (tick ${most.tick}, \`${most.at}\`): he stands with his head in a roof's line`);
+  }
+  for (const run of lowRoofRuns(rows)) {
+    if (!run.some((row) => row.moved)) continue;
+    const least = run.reduce((a, b) => (b.outM < a.outM ? b : a));
+    if (!(least.outM > 0) || least.outM === Infinity) continue;
+    const said = `the stand of ticks ${run[0].tick} to ${run[run.length - 1].tick} (${run.length}), through which the table goes to \`${run[run.length - 1].at}\`, by the edge of \`${least.roof}\``;
+    if (least.outM < READ_STAND_CLEAR_M) faults.push(`${said}: his feet stand ${least.outM.toFixed(3)} m outside the roof's plan, less than ${READ_STAND_CLEAR_M} m`);
+    const high = run.reduce((a, b) => (b.floorOverM > a.floorOverM ? b : a));
+    if (least.outM < READ_STAND_CLEAR_M + n.passWithinM && high.floorOverM > n.stepRiseM) faults.push(`${said}: his feet stand ${high.floorOverM.toFixed(3)} m over the floor of the place, on a raised floor, ${least.outM.toFixed(3)} m outside the roof's plan`);
+  }
+  return faults;
+}
+const lowRoofs = lowRoofWatch(world);
 const WATER_AT_FOOT = 'the water at the foot of a climb down';
 const THING_TAKEN = 'the thing he takes last on his way in';
 const downLow = downLowWatch(world);
@@ -2216,6 +2288,7 @@ beforeAll(() => {
     { const row = pictured.looks[pictured.looks.length - 1]; if (row !== undefined && row.tick === state.tick && !bentDown(row)) lowSee(state, `from the picture's place in \`${row.unit}\``, true); }
     afterCutSee(state);
     beside.see(was, inputs, state);
+    lowRoofs.see(was, inputs, state);
     aheadSee(was, state);
     passSee(was, state);
     downSee(was, state);
@@ -3418,6 +3491,33 @@ describe('the first whole take', () => {
     const faults = besideFaults(watch.rows, watch.lets);
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes('as he stands and the hand at his left puts away what it holds') && line.includes('it does not rest low beside the putting away'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('where he stands still the walk lays his head lower for no roof, and the stand he reads from by the edge of a low roof is the floor of the place, clear of the roof by the least the lead ruled (n3386, n3389)', () => {
+    const stands = lowRoofRuns(lowRoofs.rows).filter((run) => run.some((row) => row.moved) && run.some((row) => row.outM > 0 && row.outM < READ_STAND_CLEAR_M + n.passWithinM));
+    console.info(`the whole take: his feet stand still at ${lowRoofs.rows.length} ticks, at ${lowRoofs.rows.filter((row) => row.sunkM > 0).length} of them with his head laid lower for a roof; stands through which the table goes on, by the edge of a roof lower than his standing eyes: ${stands.map((run) => `ticks ${run[0].tick} to ${run[run.length - 1].tick} (${run.length}), to \`${run[run.length - 1].at}\`, ${Math.min(...run.map((row) => row.outM)).toFixed(3)} m outside \`${run[0].roof}\`, ${Math.max(...run.map((row) => row.floorOverM)).toFixed(3)} m over the floor of the place`).join('; ') || 'none'} (the least ruled: ${READ_STAND_CLEAR_M} m)`);
+    expect(stands.length).toBeGreaterThan(0);
+    expect(lowRoofFaults(lowRoofs.rows)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer who knows of no roof reads from the end of the raised floor, under the edge of the low roof, and is named twice: the walk lays his standing head lower, and his stand is not clear of the roof', () => {
+    class Enough extends Error {}
+    const watch = lowRoofWatch(world);
+    const least = Math.round(n.lookSeconds[0] / world.tickSeconds);
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        // Until he has stood a least look's time with his head laid lower, after the stand through which the table went on.
+        const row = watch.rows[watch.rows.length - 1];
+        if (row !== undefined && row.tick === state.tick && row.sunkM > 0 && watch.rows.some((r) => r.moved && r.outM < READ_STAND_CLEAR_M) && watch.rows.filter((r) => r.sunkM > 0).length >= least) throw new Enough();
+      }, (performer) => { performer.roofs = () => []; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = lowRoofFaults(watch.rows);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('the walk lays his head lower for a roof') && line.includes("he stands with his head in a roof's line"))).toBe(true);
+    expect(faults.some((line) => line.includes("outside the roof's plan, less than"))).toBe(true);
   }, NO_CLOCK);
 
   it('a broken copy fails: a performer who does not know of the alligators keeps his look where it was as the two make off, and is named: the nearer of the two never stands in the middle third of his view', () => {

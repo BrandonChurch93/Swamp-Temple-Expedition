@@ -280,6 +280,15 @@ export class Performer {
     return (this.state.slots[ALLIGATOR] as AlligatorSlot | undefined)?.animals ?? [];
   }
 
+  /**
+   * The roofs of the walk's ground as he knows them: the shapes of the layout's ceilings, each as the unit that
+   * hands the layout's solids in gives it; none where the ground has none. Where he stands and reads by the edge
+   * of a low one he stands clear of it (`readStand` of whole.ts).
+   */
+  roofs(): Shape[] {
+    return (this.world.ground.ceilings ?? []).map((c) => c.shape);
+  }
+
   /** The surface of open water at a place: water that no floor lies over; null where there is none. */
   openWaterAt(x: number, z: number): number | null {
     const waters = [...this.world.ground.waters, ...this.moving().flatMap((m) => m.moving.waters)];
