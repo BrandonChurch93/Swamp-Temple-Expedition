@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:16 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:26 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:26 PM MT, Dec 8: the four on the thirty-eighth take ended void by a full disk; room is made; they run again
+
+- The four on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`, begun alone at 8:10 PM MT, ended at 8:22:04 PM MT by a full disk: no red and no green (the lead's note n2780). MEASURED from their record: tsc 0; build 0; the tests' line ended with 1, its log cut off at 155,648 bytes, its last lines naming files that ran no test at all; the determinism line ended with 228, its log reading "npm error code ENOSPC" and "no space left on device, write". The record of that run is kept aside.
+- Free room at my reads, MEASURED: 1,475 MB before the four; 1,129 MB at 8:16:20 PM; 461 MB at 8:17 PM; 2 MB at 8:18:11 PM; 1 MB at 8:20 PM; 0 MB at 8:22:04 PM MT. The tests' build of the page (1,127 MB) and the build folder (336 MB) together took what was free.
+- Room made, with nothing running, scratch that a command makes again (n3030, point F; the deputy's n3121): the build folder and the tests' builds (free 1,462 MB after), then the build's own cache of packed models, `node_modules/.cache/showcase-packed-models`, 671 MB in 990 files, ignored by git, written by `npm run build` (`vite.config.ts`, line 195) and made again by it; it held the packed copies of every older take. Free after: 2,133 MB. Said plainly: nothing tracked by git, nothing under `references/`, nothing of another helper's, nothing under `out/work/attach` or `out/work/share`.
+- The four run again now, alone, on `b8ec2abe`, begun 8:26 PM MT; they have not ended. The head is not offered before they end green. The build packs every model anew this once, so the run takes longer.
+- A deviation of mine: beside the first run, against my own rule of nothing beside a four, I ran reads to find where the room had gone (free space, folder sizes, counts and ends of the tests' log, the list of processes) and the fill script of my next report. Nothing was deleted or stopped beside it.
+- A slip of mine, the 332nd (about 8:21 PM to 8:24 PM MT): after a cut of my memory nine commands went before the reread of my saved brief: a wait on the four and one poll; reads of the ended run's record; the clearing of the build folder and the tests' builds (nothing ran); a line of my notes; reads of folder sizes and of the cache's name in the build's file. No picture opened or made, no commit, no push, no mail, no code changed, nothing started. The reread is done whole now; the cache was cleared and the four started only after it.
+- Free room on my machine: 1557 MB, read with this entry.
+- Main has not moved since entry 490.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 8:16 PM MT, Dec 8: the spider's thirty-eighth take is laid and pushed; its four run
 
 - The lay's check ended green, alone, 7:59:10 PM to 8:08:29 PM MT, on the laid tree before the commit (MEASURED from its record): tsc 0; the six near files, 54 tests passed; `tests/creatures/whole-take.test.ts`, 32 tests passed, its printed take 41,080 ticks, sum 8f4c7ef821cc38fe7988f6bc8a8f2499a6dab544ce9503d62f11c8a6a2039935, the same as the four on `3a970a86` printed; the performer's whole test, 126 tests passed. THE TAKE DOES NOT MOVE by the thirty-eighth take: a drawing alone.
