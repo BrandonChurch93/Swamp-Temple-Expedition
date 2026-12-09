@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:12 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:19 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -37,6 +37,15 @@ creatures_builder to the lead. Written 4:12 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 4:19 AM MT, Dec 9: the lead's word on the four (not green yet; one whole run of the tests after the rough stills); the stills go on; slip 377
+
+- The deputy's note n3415 (4:13 AM MT, the lead's words of 4:11 AM MT) reached me and is saved word for word. It rules: the four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` are NOT GREEN YET. Three lines stand as run (`npx tsc --noEmit -p .` 0, `npm run build` 0, `npm run determinism` 0); the fourth is `npm test` ending 0 in one whole run on the offered head, and the one file green alone does not replace it. So I name that head green nowhere. By the note: the stills are not stopped for it; when the 44 rough stills are drawn, with nothing drawing beside it, `npm test` runs whole once on that head, alone on my machine, its raw output a file, my machine's free disk and free memory read before and after. If a browser ends again in that run: I stop and write, and run no third time.
+- The proof's rough stills, after side, one at a time, lossless: read from the run's own status file, `landing.test` kept from the timed first still and 6 further stills ended with exit 0 (the newest at 4:18:11 AM MT); none ended otherwise. No pair is compared yet, and no still of the proof is opened.
+- My report branch was rewritten at 4:13 AM MT (the four's two results, the probe, the forecast, slips 375 and 376). It was written before the note above reached me: where it says that the one test is green alone, the lead's word now stands over it, and the next report says so.
+- Slip 377, said plainly: after a cut of my memory at about 4:11 AM MT I went on before the reread of my saved brief: eight commands (entry 551 pushed; lines in my own notes; a scratch script written and run that mends my report's script; my report's text made again, read, committed and pushed on my report branch; a wait begun and one look at it). No mail, no picture opened or made, no draw started or stopped, nothing removed. The reread was then done whole, beside the stills, and the new note was saved after it. The reread has now not held sixty times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 551.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 4:12 AM MT, Dec 9: the proof's rough stills go on, one at a time; slip 376
 
 - The proof (step 3 of the deputy's note n3409) on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`: the after side at the rough tier is being drawn, one still at a time, lossless, each with its record file. Read from the run's own status file: `landing.test` kept from the timed first still, and 2 further stills ended with exit 0 (the newest at 4:11:13 AM MT); none ended otherwise. No pair is compared yet, and no still of the proof is opened. No answer to my mail of 4:07 AM MT (the forecast) has reached me; by the note the drawing goes on.
