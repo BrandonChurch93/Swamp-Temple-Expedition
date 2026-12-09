@@ -44,3 +44,7 @@ git worktree list, after:
 The path is gone (test -e: no). Free MB (df -m, the clone's disk): before 1,263; after 2,828 (read at 8:30:08 AM MT); now 2,828.
 The branch that held 0734dc49: agent/tools-pairs, local 0734dc492cb45c5a4f12331bb68992be4b2499c9; on GitHub (git ls-remote) 0734dc492cb45c5a4f12331bb68992be4b2499c9: still at 0734dc49.
 Nothing else was removed: no rm, no git clean, no prune, no other path. out/work/pairs/wt (the scratch worktree of the draws) and out/work/pairs/t1 stand as they stood.
+
+MENDS, written 8:32:38 AM MT, Dec 9, 2026 (from the clock).
+1. A time: the words '8:29 AM MT' above for the push of 2dc6b69d were not read from the clock. MEASURED is only: after the guard's end (8:29:30 AM MT) and before the command (8:30:07 AM MT).
+2. A cut of my memory came between the guard file's commit and that push. The saved notes were not read again before the command (my thirtieth slip; in report.md), and the guard's letters 2a to 2c were not run again after the cut: 2d alone (lsof +D, nothing listed) right before the command. At most 37 s lay between the guard's end and the command; nothing of mine ran between. The figures above stand as measured.
