@@ -2831,6 +2831,8 @@ none
 - Dec 8, 2026, 10:20 PM MT: The lead's word, 10:18 PM MT: the QUALITY CHECK reached Brandon at 10:07 PM MT, at 4 of 10, the 72.0 hours used up. The Quality check line reads waiting; quality work is stopped; no clock tick since 9:56 PM.
 - Dec 8, 2026, 10:25 PM MT: The lead's order, 10:24 PM MT: one clock run, --start --quality off --check waiting. No time added (MEASURED: 70.9201 before and after); the quality clock rests, its check reads waiting. Ticks go on at each status.
 - Dec 8, 2026, 10:25 PM MT: Quality record: 70.92 hours counted. Uncounted: 1.1 hours at the 6:15 AM tick of Dec 8, and the minutes from the 9:56 PM tick to the 10:04 PM stop. The check counted them: 72.0 of 72.0 reached.
+- Dec 8, 2026, 10:42 PM MT: compaction, the four-hundred-and-eighty-first; picture check pass, 26 of 26 (10:41 PM). late, the thirty-fifth: a poll, a script, a saved mail, two notes to builders and a proof draw went first; no picture opened.
+- Dec 8, 2026, 10:42 PM MT: Fault 35: 10:38 PM MT, the deputy's: the 481st reading came after a poll, a script, a saved mail, two notes to builders and a proof draw. Mend: none new; the rule stands as written.
 
 ## From planning (Dec 1, 2026)
 
