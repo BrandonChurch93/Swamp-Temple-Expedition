@@ -202,7 +202,7 @@ describe('the made stone of the gate', () => {
       const files = new Set(models.map((m) => m.file));
       expect(modelsOf(list).filter((m) => files.has(m.file) && m.part !== doorPart), state).toEqual(models.filter((m) => m.part !== doorPart));
       expect(modelsOf(list).filter((m) => m.part === doorPart), state).toEqual(carriedBy(models, doorPart, doorOffset(at.slots[UNIT] as GateSlot, world)));
-      // No grey stand-in of the whole thing beside its file (the stone disc in the door's seat is a piece under the door's part, and stays a stand-in: it is not this folder's to make).
+      // No grey stand-in of the whole thing beside its file (the stone disc in the door's seat is the hands' built file under the hands' own part, ./draw.ts: it is not this folder's to make).
       expect(standInsOf(list).filter((s) => s.piece === undefined && models.some((m) => m.part === s.part)).map((s) => s.part), state).toEqual([]);
     }
     for (const m of models) {
