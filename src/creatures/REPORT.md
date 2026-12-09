@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:49 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:05 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -41,6 +41,13 @@ creatures_builder to the lead. Written 4:49 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 5:05 AM MT, Dec 9: the before side's rough stills go on
+
+- The proof's rough stills, before side, on main `1ae62470a4108e88a644ba32346c424128668f49`: read from the run's own status file, 12 of the 22 rows have ended, each with exit 0, the last at 5:05:50 AM MT; none ended otherwise. One draw at a time, nothing beside it but waits, report text and this push from a scratch tree apart. Free on my machine now: 1272 MB. After the 44 rough stills, by the deputy's note n3415: `npm test` whole, once, on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, alone, nothing drawing beside it.
+- That head is NOT GREEN YET (the lead's word in n3415): I name it green nowhere before that whole run has ended with 0 and the lead has read its raw output.
+- Main has not moved since entry 555.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 4:49 AM MT, Dec 9: the before side's rough stills go on; slip 379
 
 - The proof's rough stills, before side, on main `1ae62470a4108e88a644ba32346c424128668f49`: read from the run's own status file, 2 of the 22 rows have ended, each with exit 0, the last at 4:48:20 AM MT; none ended otherwise. One draw at a time, nothing beside it but waits, text and this push from a scratch tree apart. Free on my machine now: 1335 MB. After the 44 rough stills, by the deputy's note n3415: `npm test` whole, once, on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, alone, nothing drawing beside it.
