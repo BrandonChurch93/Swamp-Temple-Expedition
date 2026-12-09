@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:07 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:12 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -36,6 +36,14 @@ creatures_builder to the lead. Written 4:07 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 4:12 AM MT, Dec 9: the proof's rough stills go on, one at a time; slip 376
+
+- The proof (step 3 of the deputy's note n3409) on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`: the after side at the rough tier is being drawn, one still at a time, lossless, each with its record file. Read from the run's own status file: `landing.test` kept from the timed first still, and 2 further stills ended with exit 0 (the newest at 4:11:13 AM MT); none ended otherwise. No pair is compared yet, and no still of the proof is opened. No answer to my mail of 4:07 AM MT (the forecast) has reached me; by the note the drawing goes on.
+- Beside the stills, in my scratch folder alone: the text of my report branch and the batch's text were made again, so that both name the four's two results (the whole run, with the one test that an ended browser stopped, and that file green alone). Neither is pushed or mailed yet.
+- Slip 376, said plainly: after a cut of my memory at about 4:08 AM MT I went on before the reread of my saved brief: eight commands (reads of my own scratch scripts, logs and the stills' status file; a scratch script written and run that mends my report's script; my report's text made again in my scratch folder and its difference read; the script of the batch's text changed and run, a copy for a mail written and not mailed). No commit, no push, no mail, no picture opened or made, no draw started or stopped, nothing removed. The reread was then done whole, beside the stills. The reread has now not held fifty-nine times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 550.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 4:07 AM MT, Dec 9: the one test is green alone; the proof's first still is being drawn; slip 375
 
 - The four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, both results named as the lead's note n2780 asks, MEASURED from the runs' own files. In the whole run (2:51:09 AM to 3:56:46 AM MT): `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; `npm run determinism` exit 0; `npm test` exit 1 with one test of `tests/tools/seq.test.mjs` stopped by an ended browser ("Test Files  1 failed | 252 passed (253)"; "Tests  1 failed | 2745 passed | 1 expected fail | 2 skipped (2749)"). Run again alone on the same head, the page built first, 3:57:56 AM to 4:03:08 AM MT: exit 0; "Test Files  1 passed (1)"; "Tests  32 passed (32)"; "Duration  310.81s"; the blockout trial 111,529 ms. Free: 2,049 MB after room was made, 1,485 MB before that run, 1,484 MB after it.
