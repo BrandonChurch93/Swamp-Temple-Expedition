@@ -1,12 +1,22 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:28 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:32 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
 
 
 
+
+## 12:32 AM MT, Dec 9: slip 352; the deputy's note n3358; a wrong line of entry 521 and of the batch's text corrected
+
+- Slip 352 (about 12:26 AM to 12:29 AM MT, Dec 9, nothing running): after a cut of my memory I went on before the reread: nine commands: four of reads (git reads of `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`, the logs of its four, my own report's text); the batch's report text written and patched; its mail sent to the deputy with the text's copy; a line in my notes; entry 521 written and pushed. No picture opened or made, no draw, nothing deleted, nothing started. The reread was done whole after it, nothing running. Checked after it: every distance and count of views in that text holds against my probe's output, read then.
+- A WRONG LINE, found by the deputy (note n3358, 12:30 AM MT), true by my own git reads after it: entry 521 and the text named `3a970a8678226e1e2aaaa39f445beff5d700861b` as batch 103's head. It is a commit of my own branch (report entry 478). MEASURED by git: neither it nor the flood's commit `4cb20be27e656e039f8d234922b47461d9346a55` is in the tools' batch 103 (`origin/agent/tools-batch103`, `e944d9920862e375356bd9408ca5b93b64d92648`) or on main. The name was a carried word that I did not check before writing it.
+- So, in the place of entry 521's lines: over batch 103, as over main, the line to `b8ec2abe` carries all 13 files (the flood's five, the take's seven, report text). FOUR judged views change with it: `spider.test` and `spider.walker` by the take, `escape.test` and `escape.walker` by the flood's commit. In the row `spider.body` the tools' write of the record would carry the script's commit and the sums of six of the seven files that lie in the tree (all but `skin.ts`), over main and over batch 103 alike. No row changes its state; `parts/PARTS.json` is not touched by my head.
+- The corrected text went to the deputy as a copy (12:32 AM MT), the three corrected places named, one of them beyond the two the note asked for and said so. The same wrong name stands in `report.md` on the report branch (`7153d3482c6ffd2443e057de9c6ea517915f4854`); it is mended at the next rewrite.
+- Free at this entry: 2065 MB. Nothing runs.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 12:28 AM MT, Dec 9: the deputy's note n3351; the batch's report text for the line to b8ec2abe, on paper
 
 - The deputy's note n3351 (stamp 12:25 AM MT, Dec 9) gives the lead's word of 12:23 AM MT as its own words have it: my line to `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` may land as a batch of its own, third in the order of landings, laid by the tools; the thirty-ninth take stays out. STATED by the deputy; I have not read that word in main's record. Asked of me now, on paper only, no draw: the batch's report text.
