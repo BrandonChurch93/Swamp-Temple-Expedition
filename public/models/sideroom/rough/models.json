@@ -260,14 +260,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 5512,
-   "bytes": 361052,
-   "sha256": "25481f6df431c3a8f1b4a303a2e090d6048439173ffeee7b76812d15d4477527"
+   "triangles": 5404,
+   "bytes": 358424,
+   "sha256": "4220389e45af433d09525dbfa0ee0028a4e86ad7c476e0015321507147474d48"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 58577,
+ "triangles": 58469,
  "dressing": [],
  "stone": {
   "solids": 19,

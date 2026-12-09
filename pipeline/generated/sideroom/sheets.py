@@ -57,8 +57,9 @@ def cloth(folder):
     twill = np.cos(2 * math.pi * (x + y) / 4.0)        # the drill's slanted rib, 64 ribs across the sheet
     thread = np.cos(2 * math.pi * x / 2.0) * 0.5 + np.cos(2 * math.pi * y * 43 / SIZE) * 0.5   # threads both ways
     grit = rng.uniform(-1.0, 1.0, (SIZE, SIZE))        # dust, point by point
-    tone = 1.0 + 0.13 * broad + 0.1 * mid + 0.13 * small + 0.022 * twill + 0.02 * thread + 0.11 * grit   # the rib and the threads faint (at 0.06 and 0.03 the cloth drew as a coarse net in the still k270)
-    tone = tone * (1.0 - 0.35 * np.clip(broad * mid - 0.25, 0.0, 1.0) / 0.75)   # a few darker patches where both fall together
+    # Take 3 (the lead's word of 6:15 PM MT, Dec 8, 2026: `the cloth's folds as form with less mottling`): the stains, the mottle and the wear fainter (0.13, 0.1, 0.13 before), the darker patches too (0.35 before); the weave and the dust stay.
+    tone = 1.0 + 0.07 * broad + 0.04 * mid + 0.06 * small + 0.022 * twill + 0.02 * thread + 0.11 * grit   # the rib and the threads faint (at 0.06 and 0.03 the cloth drew as a coarse net in the still k270)
+    tone = tone * (1.0 - 0.15 * np.clip(broad * mid - 0.25, 0.0, 1.0) / 0.75)   # a few darker patches where both fall together
     warm = 0.03 * waves(rng, 1, 4, 8)                  # a stain is a little browner, clean cloth a little greener
     save(np.stack([CLOTH[0] * tone * (1.0 + warm), CLOTH[1] * tone, CLOTH[2] * tone * (1.0 - warm)], axis=-1), 'khaki-cloth-grey-olive.colour.png', folder)
 
