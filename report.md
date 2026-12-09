@@ -1,6 +1,6 @@
 # hands_builder: report
 
-Written 2:41 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. New branch `agent/hands-sheets`, head `4f884362f5de9f804eedeab2fd3c1dfeb67246a6`.
+Written 2:47 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. New branch `agent/hands-sheets`, head `4f884362f5de9f804eedeab2fd3c1dfeb67246a6`.
 
 ## Since the last report (2:27 PM MT): two unit sheets, gathered for far (the deputy's note n3538)
 
@@ -26,9 +26,17 @@ Written 2:41 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e871
 - Pairs of lines that read against each other, named, none settled silently: (1) the brief's "Never change a file under `references/`, `world/`, `sound/`, `kit/` or `config/`" and "You edit only your folders" against n3538, point 4 ("this note is my word for those two files only"); the deputy says the lead is asked to rule, and a no takes the branch back whole. (2) "Push only to your own branch" against the new branch `agent/hands-sheets`. (3) n3538's two mails against n3045 and the lead's mail of 10:12 PM, Dec 6 ("no mail for a take or a limit"). (4) The rule on the three barred words against a sheet's "a quoted line is the kit's own, word for word": 8 copied rows of logrun's sheet and 9 of roots' hold one of them, as the kit and the four sheets on main do; none stands in my own words.
 - Nothing of the recording is removed (n3505 point 4, n3538 point 6). Free space now: 1235 MB.
 
+## The deputy's note n3552 (2:45 PM MT), answered by one mail at 2:47 PM MT
+
+All MEASURED by code; no cut between the note and the answer.
+
+- Its point 1: `agent/hands` has not moved (local and origin `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`); the note says the branch does not ride today's train. On `agent/hands-proof` `d6d23baf78b7b8988d002f6848a0494a07ac8381` all 14 sha256 lines agree with their files, read by git. (a) and (d) stand for that head. (b) and (c) stand for that head against main `e50a7ae63c7da3646157ad0aaa69f54bf5734137`, which is 79 commits behind today's main `d59e13445`: 23 files differ, none under `src/hands` or `tests/hands`, but `config/showcase.json`, `src/walk`, `src/perform` and `tools/kept-take.json` are among them. Whether the two lists and the pair read the same on today's main is UNKNOWN; it is not measured.
+- Its point 2, my own sheet: `npm run sheet -- --unit hands` ends 1 with 8 faults and writes nothing; `kit/sheets/hands.md` is unchanged (1,489 lines). The command alone does not make it whole. It needs both: a change to the tool (`tools/lib/unit-sheet-core.mjs`, line 100, faults when the unit's area is no area of the layout: the hands' area is "all"; the alligator's "1, 2, 2a, 9" meets the same line) and handwork (the labels of the blocks at lines 575, 597 and 611 into the forms the reader knows; the block at line 661 has no form the reader knows). As the note orders, I said which and stopped: no third commit, nothing under `tools/` touched. Time given: the handwork 20 minutes from the deputy's word; `--check` 0 only after the lead's word on the tool.
+- Pairs of lines that read against each other in n3552, named, none settled silently: n3538 point 4 (the branch "carries kit/sheets/logrun.md and kit/sheets/roots.md and nothing else") against a third commit on it; n3427 point 2 (a fault "name it in that report and leave it") against "do it now"; the brief's "Never change a file under ... `kit/`" against a change of my own unit's sheet. None of the three came to a step, since the command did not make the sheet whole.
+
 ## What comes next
 
-- I wait for the deputy's mail: far's reading of the two sheets, and the lead's ruling on the gathering. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
+- I wait for the deputy's mail: far's reading of the two sheets, the lead's ruling on the gathering, and the word on my own sheet. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
 
 ## Asks
 
