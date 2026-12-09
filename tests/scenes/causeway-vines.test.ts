@@ -11,12 +11,13 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildOf, partOf, thingOf, type UnitBuild } from '../../src/scenes/area.ts';
-import { builtModels, modelsFolder, PIECES, type ModelRow, type ModelTable } from '../../src/scenes/boardwalk/models.ts';
+import { builtModels, modelsFolder, PIECES, type FallRow, type ModelRow, type ModelTable, type NodeRow } from '../../src/scenes/boardwalk/models.ts';
+import { poseOfNode } from '../../src/scenes/boardwalk/moves.ts';
 import { UNIT as BOARDWALK } from '../../src/scenes/boardwalk/system.ts';
 import { UNIT } from '../../src/scenes/causeway/system.ts';
 import { CUT } from '../../src/scenes/cut.ts';
-import { ROOT, sources } from './checks.ts';
-import { readGlb, trianglesOf } from './glb.ts';
+import { fallTicks, ROOT, sources, world } from './checks.ts';
+import { pointsOf, readGlb, trianglesOf } from './glb.ts';
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
 const config = json<{ repo: { hostedFileMaxMb: number }; views: Record<string, unknown>; walk: { eyeHeightM: number; bodyWidthM: number } }>('config', 'showcase.json');
@@ -150,6 +151,35 @@ const OUT_SHARE = 0.25; const OPEN_SHARE = 0.1; const RISE_SHARE = 0.25;
 const LIE_SHARE = 0.1;
 const wholeRow = (): ModelRow => table.parts.find((row) => row.piece === undefined) as ModelRow;
 const cutRow = (): ModelRow => table.parts.find((row) => row.piece === PIECES.cut) as ModelRow;
+/** A point turned by a turn (x, y, z, w), and the turn back. */
+function turnedBy(q: readonly number[], v: readonly number[]): number[] {
+  const [x, y, z, w] = q; const [a, b, c] = v; const tx = 2 * (y * c - z * b); const ty = 2 * (z * a - x * c); const tz = 2 * (x * b - y * a);
+  return [a + w * tx + (y * tz - z * ty), b + w * ty + (z * tx - x * tz), c + w * tz + (x * ty - y * tx)];
+}
+const turnBack = (q: readonly number[]): number[] => [-q[0], -q[1], -q[2], q[3]];
+
+/**
+ * The points of a row's file as they stand. A file with no node: as the file has them. A file of nodes: every node of the row where `poseOf` has it, or,
+ * with none given, at the rest the file itself holds (placed and turned as its nodes say).
+ */
+function placedPoints(row: ModelRow, poseOf?: (node: NodeRow) => { p: readonly number[]; q: readonly number[] }): Float32Array {
+  const glb = readGlb(resolve(ROOT, modelsFolder(tablePath), row.file));
+  if (row.nodes === undefined || row.nodes.length === 0) return trianglesOf(glb);
+  const out: number[] = [];
+  for (const node of row.nodes) {
+    const pose = poseOf?.(node);
+    for (const at of pointsOf(glb, node.node)) {
+      if (pose === undefined) { out.push(...at); continue; }
+      // Out of the file's rest into the node's own frame, then to where the pose has it.
+      const own = turnedBy(turnBack(node.at.q), at.map((v, i) => v - node.at.p[i]));
+      out.push(...turnedBy(pose.q, own).map((v, i) => v + pose.p[i]));
+    }
+  }
+  return new Float32Array(out);
+}
+/** The lowest point of some points over the floor under the layout's solid. */
+const lowestOver = (points: Float32Array, floor: number): number => { let low = Infinity; for (let i = 1; i < points.length; i += 3) low = Math.min(low, points[i]); return low - floor; };
+
 // The working view: how near to the vines and how far from them its walker stands, and how far over the solid's top he looks at most, as shares of the solid's height.
 const VIEW_NEAR = 0.4; const VIEW_FAR = 1.0; const VIEW_UP = 0.6;
 
@@ -227,8 +257,8 @@ describe('the causeway\'s thick vines, standing whole', () => {
 describe('the causeway\'s thick vines, cut', () => {
   it('leave the walker\'s way open, hang at both sides of it from what the whole vines hang from, and have what was cut lying on the floor', () => {
     const size = vines.size as number[]; const half = config.walk.bodyWidthM / 2; const eye = config.walk.eyeHeightM;
-    const read = (row: ModelRow): Float32Array => trianglesOf(readGlb(resolve(ROOT, modelsFolder(tablePath), row.file)));
-    const points = read(cutRow()); const whole = read(wholeRow());
+    // The cut file is a file of nodes: its points are read at the rest the file itself holds.
+    const points = placedPoints(cutRow()); const whole = placedPoints(wholeRow());
     const faults = (of: Float32Array, solid: typeof vines = vines): string[] => cutFaults(of, solid, size, half, eye, LIE_SHARE, OUT_SHARE);
     expect(faults(points)).toEqual([]);
     // As wide as the whole vines stand, still inside the layout's solid in depth where they hang, and risen over its top to the same height.
@@ -246,5 +276,58 @@ describe('the causeway\'s thick vines, cut', () => {
     expect(faults(points, moved(1, size[1] * 2 * LIE_SHARE))).not.toEqual([]);
     expect(faults(points, moved(1, -size[2]))).not.toEqual([]);
     expect(faults(points, moved(0, size[0] / 2))).not.toEqual([]);
+  });
+
+  it('fall by the table (kit/02-SUBJECT.md, line 97: the cut pieces fall): every cut length is a node of the cut file that hangs, at the tick of the cut, where it hung in the whole vines, drops on its lowest point, never under the floor, and comes to rest where the file has it; what still hangs does not move', () => {
+    const row = cutRow(); const nodes = row.nodes ?? []; const size = vines.size as number[]; const floor = vines.centre[1] - size[1] / 2; const slack = size[2] * OUT_SHARE;
+    const glb = readGlb(resolve(ROOT, modelsFolder(tablePath), row.file));
+    // The file's own nodes are the table's, each at the rest its row says.
+    const held = (glb.json.nodes ?? []).filter((n) => (n.children ?? []).length > 0);
+    expect(held.map((n) => n.name).sort()).toEqual(nodes.map((n) => n.node).sort());
+    for (const node of nodes) {
+      const of = held.find((n) => n.name === node.node)!; const q = of.rotation ?? [0, 0, 0, 1];
+      (of.translation ?? [0, 0, 0]).forEach((v, i) => expect(v, node.node).toBeCloseTo(node.at.p[i], 3));
+      expect(Math.abs(q.reduce((sum, v, i) => sum + v * node.at.q[i], 0)), node.node).toBeCloseTo(1, 4);
+    }
+    // One node does not move: what still hangs. Every other is a length that falls.
+    const falls = nodes.filter((n) => n.moves !== undefined);
+    expect(nodes.length - falls.length).toBe(1);
+    expect(falls.length).toBeGreaterThan(0);
+    for (const node of falls) {
+      expect(node.moves!.kind, node.node).toBe('fall');
+      const m = node.moves as FallRow;
+      expect(m.startShare, node.node).toBeGreaterThanOrEqual(0); expect(m.startShare, node.node).toBeLessThan(1);
+      expect(m.dropShare, node.node).toBeGreaterThan(0); expect(m.dropShare, node.node).toBeLessThan(1);
+      // It drops on its lowest point, straight down, onto the floor or to where it stood on it.
+      expect(m.from[1], node.node).toBeGreaterThanOrEqual(m.drop[1]); expect(m.drop[1], node.node).toBeGreaterThanOrEqual(floor);
+      expect([m.drop[0], m.drop[2]], node.node).toEqual([m.from[0], m.from[2]]);
+      expect(poseOfNode(node, 1), node.node).toEqual({ p: node.at.p, q: node.at.q });
+    }
+    // The fall begins with the tick after the cut: one length at least waits less than one tick of the fall's time.
+    expect(Math.min(...falls.map((n) => n.moves!.startShare))).toBeLessThan(1 / fallTicks(world, UNIT));
+    // At the tick of the cut every length hangs where it hung: up to the top of the layout's solid (over it the limb reaches far to its tree) the cut file's
+    // points stand inside the reach of the whole vines, and close the way again.
+    const at = (share: number): Float32Array => placedPoints(row, (node) => poseOfNode(node, share));
+    const whole = placedPoints(wholeRow()); const was = reachOf(whole, vines, size[1] / 2); const hung = at(0); const now = reachOf(hung, vines, size[1] / 2);
+    for (const k of [0, 1, 2]) { expect(now.min[k]).toBeGreaterThanOrEqual(was.min[k] - slack); expect(now.max[k]).toBeLessThanOrEqual(was.max[k] + slack); }
+    const way = (points: Float32Array): string[] => cutFaults(points, vines, size, config.walk.bodyWidthM / 2, config.walk.eyeHeightM, LIE_SHARE, OUT_SHARE).filter((f) => f.endsWith('in the walker\'s way'));
+    expect(way(hung)).not.toEqual([]);
+    // At the end of the fall's time they stand as the file has them, and the way is open.
+    const rest = placedPoints(row); const ended = at(1);
+    expect(ended.length).toBe(rest.length);
+    let far = 0; for (let i = 0; i < rest.length; i += 1) far = Math.max(far, Math.abs(rest[i] - ended[i]));
+    expect(far).toBeLessThan(1e-3);
+    expect(way(ended)).toEqual([]);
+    // On the way down nothing goes under the floor by more than a lump of skin, and nothing is thrown past the edges of the solid across the way.
+    for (const share of [0.1, 0.25, 0.4, 0.55, 0.7, 0.85]) {
+      const points = at(share); const reach = reachOf(points, vines, -size[1] / 2 + size[1] * LIE_SHARE);
+      expect(lowestOver(points, floor), `share ${share}`).toBeGreaterThanOrEqual(-slack);
+      expect(reach.min[0], `share ${share}`).toBeGreaterThanOrEqual(-size[0] / 2); expect(reach.max[0], `share ${share}`).toBeLessThanOrEqual(size[0] / 2);
+    }
+    // Each broken copy is found: the lengths hung a solid's width aside (they did not hang there), and the lengths hung under the floor.
+    const aside = placedPoints(row, (node) => { const pose = poseOfNode(node, 0); return node.moves === undefined ? pose : { p: [pose.p[0] + size[0], pose.p[1], pose.p[2]], q: pose.q }; });
+    expect(reachOf(aside, vines, size[1] / 2).max[0]).toBeGreaterThan(was.max[0] + slack);
+    const sunk = placedPoints(row, (node) => { const pose = poseOfNode(node, 0.5); return node.moves === undefined ? pose : { p: [pose.p[0], pose.p[1] - size[1] * LIE_SHARE, pose.p[2]], q: pose.q }; });
+    expect(lowestOver(sunk, floor)).toBeLessThan(-slack);
   });
 });

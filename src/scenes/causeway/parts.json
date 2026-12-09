@@ -683,7 +683,7 @@
         ],
         "script": {
           "branch": "agent/scenes-near-bake",
-          "commit": "9487d4e0",
+          "commit": "d416d581",
           "path": "pipeline/blender/boardwalk/build.py"
         }
       }

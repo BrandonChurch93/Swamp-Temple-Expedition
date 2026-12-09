@@ -10,12 +10,18 @@
 // (`units.causeway.build.vinesModels`) says which files there are, by its own names. Here each row of that table is
 // drawn at the state its piece names (a row with no piece, or the whole piece, while the vines are whole; the cut
 // piece from the cut on), and where the table has no row for a state, the grey pieces of the slot stand as before.
+// From the cut until the fall's time is over (the slot's `fallenTicks`), the cut file is drawn node by node, each
+// node where the table's row has it at that share of the fall (../boardwalk/moves.ts): the cut lengths fall by the
+// ticks of the slot and come to rest where the file has them (the lead's ruling of Dec 9, 2026, 2:28 PM MT; these
+// lines are scenes_near_builder's, by leave of hero_builder, the deputy's note n3545).
 // Nothing here knows where a stem or a leaf lies: that is the file's.
 import type { BuiltModel, DrawThing, FolderDrawing } from '../../core/draw.ts';
+import type { World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
 import { buildOf, type UnitBuild } from '../area.ts';
-import { builtModels, PIECES, type ModelTable } from '../boardwalk/models.ts';
+import { builtModels, fallingModels, PIECES, type ModelTable } from '../boardwalk/models.ts';
+import { fallTicks, type CutSlot } from '../cut.ts';
 import { cutStandIns, stillStandIns } from '../standins.ts';
 import { builtHeads } from './sample/head.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
@@ -26,11 +32,24 @@ export function builtVines(sources: WalkSources, cut: boolean): BuiltModel[] {
   return all.filter((model) => (cut ? model.piece === PIECES.cut : model.piece !== PIECES.cut));
 }
 
+/**
+ * The thick vines as the slot has them. While they are whole, and from the tick at which the fall's time is over,
+ * the files of that state as they are. Between them (from the cut on, while the slot's `fallenTicks` is under the
+ * fall's ticks) the cut file node by node, each at that share of the fall's time: at the tick of the cut every
+ * length hangs where it hung in the whole vines. Read from the slot alone, never from a clock: the same on every run.
+ */
+export function vinesAt(vines: CutSlot, world: World): BuiltModel[] {
+  const standing = builtVines(world.sources, vines.cut);
+  const total = fallTicks(world, UNIT);
+  if (!vines.cut || vines.fallenTicks >= total) return standing;
+  return fallingModels(standing, vinesTable as ModelTable, vines.fallenTicks / total);
+}
+
 export const drawing: FolderDrawing<CausewaySlot> = {
   slot: UNIT,
   draw: (slot, _tick, world): DrawThing[] => {
     const heads = builtHeads(world.sources);
-    const vines = builtVines(world.sources, slot.vines.cut);
+    const vines = vinesAt(slot.vines, world);
     const built = new Set([...heads, ...vines].map((model) => model.part));
     return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads];
   },
