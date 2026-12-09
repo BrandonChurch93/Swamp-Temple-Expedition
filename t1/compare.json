@@ -1,0 +1,1589 @@
+{
+ "film": {
+  "size": [
+   2720,
+   1530
+  ],
+  "pixels": 4161600,
+  "differingPx": 1704,
+  "box": {
+   "x0": 1300,
+   "x1": 1541,
+   "y0": 88,
+   "y1": 289
+  },
+  "largestChannelDifference": 16
+ },
+ "ids": {
+  "size": [
+   2720,
+   1530
+  ],
+  "pixels": 4161600,
+  "differingPx": 0,
+  "box": null,
+  "largestChannelDifference": 0
+ },
+ "idsDistinctColours": {
+  "before": 50,
+  "after": 50
+ },
+ "animalParts": [
+  "spider.body",
+  "spider.fangs",
+  "spider.legs"
+ ],
+ "seeThroughModels": [
+  "roots.veil-of-web-hole-in-the-roof-above-the-webs",
+  "roots.web-sheets-on-the-left-wall",
+  "roots.webs-across-the-far-end",
+  "sideroom.cell-wall-left-of-the-camera",
+  "sideroom.rusted-lantern-on-its-side",
+  "sideroom.skeleton-sitting-against-the-back-wall"
+ ],
+ "animalPx": {
+  "before": 14248,
+  "after": 14248
+ },
+ "filmDiffering": {
+  "onTheAnimal": 1438,
+  "offTheAnimal": 266,
+  "offTheAnimalBox": {
+   "x0": 1302,
+   "x1": 1541,
+   "y0": 88,
+   "y1": 287
+  },
+  "offTheAnimalByPartInBeforeIds": [
+   {
+    "part": "roots.veil-of-web-hole-in-the-roof-above-the-webs",
+    "px": 165,
+    "box": {
+     "x0": 1391,
+     "x1": 1451,
+     "y0": 88,
+     "y1": 122
+    },
+    "seeThroughModel": true,
+    "animal": false,
+    "read": "exact",
+    "largestChannelDifference": 9,
+    "withinPxOfTheAnimal": {
+     "1": 59,
+     "2": 88,
+     "4": 124,
+     "8": 164
+    },
+    "fartherThan2PxByDistance": 93,
+    "fartherThan4PxByDistance": 63,
+    "farthestDistancePx": 11.4,
+    "largestChannelDifferenceFartherThan2Px": 9,
+    "withAStepOver4Of255": 61
+   },
+   {
+    "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+    "px": 84,
+    "box": {
+     "x0": 1302,
+     "x1": 1538,
+     "y0": 92,
+     "y1": 287
+    },
+    "seeThroughModel": false,
+    "animal": false,
+    "read": "exact",
+    "largestChannelDifference": 8,
+    "withinPxOfTheAnimal": {
+     "1": 75,
+     "2": 75,
+     "4": 77,
+     "8": 84
+    },
+    "fartherThan2PxByDistance": 9,
+    "fartherThan4PxByDistance": 7,
+    "farthestDistancePx": 9.22,
+    "largestChannelDifferenceFartherThan2Px": 2,
+    "withAStepOver4Of255": 2
+   },
+   {
+    "part": "roots.hanging-roots-thin-across-the-hall",
+    "px": 16,
+    "box": {
+     "x0": 1433,
+     "x1": 1541,
+     "y0": 115,
+     "y1": 236
+    },
+    "seeThroughModel": false,
+    "animal": false,
+    "read": "exact",
+    "largestChannelDifference": 5,
+    "withinPxOfTheAnimal": {
+     "1": 10,
+     "2": 12,
+     "4": 15,
+     "8": 16
+    },
+    "fartherThan2PxByDistance": 5,
+    "fartherThan4PxByDistance": 2,
+    "farthestDistancePx": 5.1,
+    "largestChannelDifferenceFartherThan2Px": 2,
+    "withAStepOver4Of255": 1
+   },
+   {
+    "part": "roots.far-wall-above-the-way-on",
+    "px": 1,
+    "box": {
+     "x0": 1303,
+     "x1": 1303,
+     "y0": 231,
+     "y1": 231
+    },
+    "seeThroughModel": false,
+    "animal": false,
+    "read": "exact",
+    "largestChannelDifference": 1,
+    "withinPxOfTheAnimal": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "fartherThan2PxByDistance": 0,
+    "fartherThan4PxByDistance": 0,
+    "farthestDistancePx": 1.0,
+    "largestChannelDifferenceFartherThan2Px": null,
+    "withAStepOver4Of255": 0
+   }
+  ],
+  "offTheAnimalByPartInAfterIds": [
+   {
+    "part": "roots.veil-of-web-hole-in-the-roof-above-the-webs",
+    "px": 165,
+    "box": {
+     "x0": 1391,
+     "x1": 1451,
+     "y0": 88,
+     "y1": 122
+    },
+    "seeThroughModel": true,
+    "animal": false,
+    "read": "exact",
+    "largestChannelDifference": 9,
+    "withinPxOfTheAnimal": {
+     "1": 59,
+     "2": 88,
+     "4": 124,
+     "8": 164
+    },
+    "fartherThan2PxByDistance": 93,
+    "fartherThan4PxByDistance": 63,
+    "farthestDistancePx": 11.4,
+    "largestChannelDifferenceFartherThan2Px": 9,
+    "withAStepOver4Of255": 61
+   },
+   {
+    "part": "roots.roots-hanging-from-the-vault-before-the-webs",
+    "px": 84,
+    "box": {
+     "x0": 1302,
+     "x1": 1538,
+     "y0": 92,
+     "y1": 287
+    },
+    "seeThroughModel": false,
+    "animal": false,
+    "read": "exact",
+    "largestChannelDifference": 8,
+    "withinPxOfTheAnimal": {
+     "1": 75,
+     "2": 75,
+     "4": 77,
+     "8": 84
+    },
+    "fartherThan2PxByDistance": 9,
+    "fartherThan4PxByDistance": 7,
+    "farthestDistancePx": 9.22,
+    "largestChannelDifferenceFartherThan2Px": 2,
+    "withAStepOver4Of255": 2
+   },
+   {
+    "part": "roots.hanging-roots-thin-across-the-hall",
+    "px": 16,
+    "box": {
+     "x0": 1433,
+     "x1": 1541,
+     "y0": 115,
+     "y1": 236
+    },
+    "seeThroughModel": false,
+    "animal": false,
+    "read": "exact",
+    "largestChannelDifference": 5,
+    "withinPxOfTheAnimal": {
+     "1": 10,
+     "2": 12,
+     "4": 15,
+     "8": 16
+    },
+    "fartherThan2PxByDistance": 5,
+    "fartherThan4PxByDistance": 2,
+    "farthestDistancePx": 5.1,
+    "largestChannelDifferenceFartherThan2Px": 2,
+    "withAStepOver4Of255": 1
+   },
+   {
+    "part": "roots.far-wall-above-the-way-on",
+    "px": 1,
+    "box": {
+     "x0": 1303,
+     "x1": 1303,
+     "y0": 231,
+     "y1": 231
+    },
+    "seeThroughModel": false,
+    "animal": false,
+    "read": "exact",
+    "largestChannelDifference": 1,
+    "withinPxOfTheAnimal": {
+     "1": 1,
+     "2": 1,
+     "4": 1,
+     "8": 1
+    },
+    "fartherThan2PxByDistance": 0,
+    "fartherThan4PxByDistance": 0,
+    "farthestDistancePx": 1.0,
+    "largestChannelDifferenceFartherThan2Px": null,
+    "withAStepOver4Of255": 0
+   }
+  ],
+  "offTheAnimalDistinctColours": [
+   4,
+   4
+  ],
+  "offTheAnimalFartherThan2PxByDistance": {
+   "px": 107,
+   "box": {
+    "x0": 1407,
+    "x1": 1434,
+    "y0": 88,
+    "y1": 120
+   },
+   "farthestDistancePx": 11.4,
+   "largestChannelDifference": 9,
+   "withAStepOver4Of255": 28,
+   "in100OfTheRowsDifferingPx": 6.279,
+   "fartherThan4Px": {
+    "px": 72,
+    "box": {
+     "x0": 1408,
+     "x1": 1434,
+     "y0": 88,
+     "y1": 120
+    },
+    "largestChannelDifference": 9
+   }
+  },
+  "offTheAnimalLargestChannelDifference": 9,
+  "offTheAnimalWithinPxOfTheAnimal": {
+   "1": 145,
+   "2": 176,
+   "4": 217,
+   "8": 265
+  },
+  "offTheAnimalFartherThan8Px": {
+   "px": 1,
+   "box": {
+    "x0": 1418,
+    "x1": 1418,
+    "y0": 89,
+    "y1": 89
+   }
+  },
+  "offTheAnimalOnASeeThroughModelInBothIds": 165
+ },
+ "idsDiffering": {
+  "onTheAnimal": 0,
+  "offTheAnimal": 0,
+  "offTheAnimalBox": null,
+  "offTheAnimalByPartInBeforeIds": [],
+  "offTheAnimalByPartInAfterIds": [],
+  "offTheAnimalDistinctColours": [
+   0,
+   0
+  ],
+  "offTheAnimalFartherThan2PxByDistance": {
+   "px": 0,
+   "box": null,
+   "farthestDistancePx": null,
+   "largestChannelDifference": null,
+   "withAStepOver4Of255": 0,
+   "in100OfTheRowsDifferingPx": null,
+   "fartherThan4Px": {
+    "px": 0,
+    "box": null,
+    "largestChannelDifference": null
+   }
+  },
+  "offTheAnimalLargestChannelDifference": 0,
+  "offTheAnimalWithinPxOfTheAnimal": {
+   "1": 0,
+   "2": 0,
+   "4": 0,
+   "8": 0
+  },
+  "offTheAnimalFartherThan8Px": {
+   "px": 0,
+   "box": null
+  },
+  "offTheAnimalOnASeeThroughModelInBothIds": 0
+ },
+ "idsColours": {
+  "before": [
+   {
+    "colour": [
+     164,
+     119,
+     193
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.floor-slabs"
+    ],
+    "px": 633508
+   },
+   {
+    "colour": [
+     243,
+     201,
+     177
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.strands-down-the-left-wall"
+    ],
+    "px": 394222
+   },
+   {
+    "colour": [
+     142,
+     208,
+     154
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-that-grip-the-stones-of-the-right-wall"
+    ],
+    "px": 346188
+   },
+   {
+    "colour": [
+     245,
+     239,
+     241
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.right-wall-lower"
+    ],
+    "px": 334702
+   },
+   {
+    "colour": [
+     215,
+     196,
+     218
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.square-pier-right-2"
+    ],
+    "px": 328775
+   },
+   {
+    "colour": [
+     150,
+     251,
+     121
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.square-pier-left-2"
+    ],
+    "px": 299295
+   },
+   {
+    "colour": [
+     121,
+     165,
+     188
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.left-wall"
+    ],
+    "px": 274020
+   },
+   {
+    "colour": [
+     164,
+     240,
+     107
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-hanging-from-the-vault-before-the-webs"
+    ],
+    "px": 239476
+   },
+   {
+    "colour": [
+     209,
+     124,
+     174
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.webs-across-the-far-end"
+    ],
+    "px": 230138
+   },
+   {
+    "colour": [
+     110,
+     116,
+     155
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.web-sheets-on-the-left-wall"
+    ],
+    "px": 120360
+   },
+   {
+    "colour": [
+     105,
+     152,
+     155
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.strands-twisting-into-one-trunk-at-the-pier"
+    ],
+    "px": 119045
+   },
+   {
+    "colour": [
+     93,
+     176,
+     252
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-from-the-vault-to-the-floor-before-the-webs-right"
+    ],
+    "px": 113255
+   },
+   {
+    "colour": [
+     227,
+     222,
+     144
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-from-the-vault-to-the-floor-before-the-webs-left"
+    ],
+    "px": 105422
+   },
+   {
+    "colour": [
+     163,
+     146,
+     123
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets"
+    ],
+    "px": 91302
+   },
+   {
+    "colour": [
+     79,
+     199,
+     141
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.hanging-roots-thin-across-the-hall"
+    ],
+    "px": 91190
+   },
+   {
+    "colour": [
+     243,
+     169,
+     80
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.root-mass-down-the-left-wall-at-the-far-end"
+    ],
+    "px": 61356
+   },
+   {
+    "colour": [
+     145,
+     139,
+     113
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-1-left"
+    ],
+    "px": 56494
+   },
+   {
+    "colour": [
+     155,
+     91,
+     139
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-1-right"
+    ],
+    "px": 46958
+   },
+   {
+    "colour": [
+     232,
+     250,
+     121
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.square-pier-left-3"
+    ],
+    "px": 45240
+   },
+   {
+    "colour": [
+     133,
+     198,
+     218
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.square-pier-right-3"
+    ],
+    "px": 38791
+   },
+   {
+    "colour": [
+     236,
+     103,
+     246
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.root-mass-down-the-right-wall-at-the-far-end"
+    ],
+    "px": 33931
+   },
+   {
+    "colour": [
+     70,
+     87,
+     191
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.clinging-roots-on-the-left-wall"
+    ],
+    "px": 26626
+   },
+   {
+    "colour": [
+     108,
+     199,
+     112
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.loose-strands-before-the-pier"
+    ],
+    "px": 24119
+   },
+   {
+    "colour": [
+     200,
+     226,
+     106
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.far-wall-above-the-way-on"
+    ],
+    "px": 16072
+   },
+   {
+    "colour": [
+     176,
+     218,
+     242
+    ],
+    "how": "exact",
+    "parts": [
+     "spider.body"
+    ],
+    "px": 14248
+   },
+   {
+    "colour": [
+     141,
+     158,
+     207
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-2-left"
+    ],
+    "px": 12176
+   },
+   {
+    "colour": [
+     82,
+     143,
+     70
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-2-right"
+    ],
+    "px": 10786
+   },
+   {
+    "colour": [
+     0,
+     0,
+     0
+    ],
+    "how": "no part",
+    "parts": [],
+    "grey": [],
+    "px": 9945
+   },
+   {
+    "colour": [
+     186,
+     198,
+     203
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-3-right"
+    ],
+    "px": 9205
+   },
+   {
+    "colour": [
+     157,
+     254,
+     154
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-through-near-hole-in-the-roof"
+    ],
+    "px": 8648
+   },
+   {
+    "colour": [
+     183,
+     82,
+     95
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.far-wall-right-of-the-way-on"
+    ],
+    "px": 6099
+   },
+   {
+    "colour": [
+     229,
+     255,
+     143
+    ],
+    "how": "exact",
+    "parts": [
+     "hands.machete"
+    ],
+    "px": 4205
+   },
+   {
+    "colour": [
+     169,
+     242,
+     247
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.veil-of-web-hole-in-the-roof-above-the-webs"
+    ],
+    "px": 4190
+   },
+   {
+    "colour": [
+     188,
+     131,
+     191
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.far-wall-left-of-the-way-on"
+    ],
+    "px": 1741
+   },
+   {
+    "colour": [
+     152,
+     189,
+     142
+    ],
+    "how": "by proportion",
+    "parts": [
+     "flooded.floor-joined-where-the-layout-lists-none-1",
+     "heart.step-up-to-the-heart-1"
+    ],
+    "grey": [
+     0.856,
+     0.967
+    ],
+    "px": 1523
+   },
+   {
+    "colour": [
+     90,
+     120,
+     199
+    ],
+    "how": "by proportion",
+    "parts": [
+     "flooded.water-of-the-flooded-room"
+    ],
+    "grey": [
+     0.859
+    ],
+    "px": 1414
+   },
+   {
+    "colour": [
+     142,
+     119,
+     167
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.stair-side-wall-left"
+    ],
+    "px": 1406
+   },
+   {
+    "colour": [
+     122,
+     158,
+     166
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-3-left"
+    ],
+    "px": 1325
+   },
+   {
+    "colour": [
+     104,
+     129,
+     97
+    ],
+    "how": "by proportion",
+    "parts": [
+     "flooded.floor-joined-where-the-layout-lists-none-1",
+     "heart.step-up-to-the-heart-1"
+    ],
+    "grey": [
+     0.585,
+     0.661
+    ],
+    "px": 897
+   },
+   {
+    "colour": [
+     204,
+     249,
+     179
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.back-wall-left-of-the-far-door"
+    ],
+    "px": 838
+   },
+   {
+    "colour": [
+     222,
+     232,
+     107
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.far-door-the-block-that-carries-the-middle-head"
+    ],
+    "px": 694
+   },
+   {
+    "colour": [
+     158,
+     226,
+     145
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.stair-side-wall-right"
+    ],
+    "px": 454
+   },
+   {
+    "colour": [
+     107,
+     97,
+     103
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-through-hole-in-the-roof-above-the-webs"
+    ],
+    "px": 415
+   },
+   {
+    "colour": [
+     133,
+     64,
+     64
+    ],
+    "how": "exact",
+    "parts": [
+     "sideroom.side-passage-wall-north"
+    ],
+    "px": 311
+   },
+   {
+    "colour": [
+     118,
+     154,
+     104
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.broken-left-jamb-way-on-behind-the-webs"
+    ],
+    "px": 288
+   },
+   {
+    "colour": [
+     140,
+     130,
+     67
+    ],
+    "how": "exact",
+    "parts": [
+     "heart.giant-tree-of-the-heart-crown"
+    ],
+    "px": 181
+   },
+   {
+    "colour": [
+     237,
+     172,
+     92
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.entry-wall-left-of-the-stair-mouth"
+    ],
+    "px": 62
+   },
+   {
+    "colour": [
+     160,
+     118,
+     229
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.broken-edge-hole-in-the-roof-above-the-webs"
+    ],
+    "px": 36
+   },
+   {
+    "colour": [
+     125,
+     218,
+     185
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.back-wall-right-of-the-far-door"
+    ],
+    "px": 15
+   },
+   {
+    "colour": [
+     93,
+     110,
+     107
+    ],
+    "how": "exact",
+    "parts": [
+     "heart.passage-wall-right"
+    ],
+    "px": 13
+   }
+  ],
+  "after": [
+   {
+    "colour": [
+     164,
+     119,
+     193
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.floor-slabs"
+    ],
+    "px": 633508
+   },
+   {
+    "colour": [
+     243,
+     201,
+     177
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.strands-down-the-left-wall"
+    ],
+    "px": 394222
+   },
+   {
+    "colour": [
+     142,
+     208,
+     154
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-that-grip-the-stones-of-the-right-wall"
+    ],
+    "px": 346188
+   },
+   {
+    "colour": [
+     245,
+     239,
+     241
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.right-wall-lower"
+    ],
+    "px": 334702
+   },
+   {
+    "colour": [
+     215,
+     196,
+     218
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.square-pier-right-2"
+    ],
+    "px": 328775
+   },
+   {
+    "colour": [
+     150,
+     251,
+     121
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.square-pier-left-2"
+    ],
+    "px": 299295
+   },
+   {
+    "colour": [
+     121,
+     165,
+     188
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.left-wall"
+    ],
+    "px": 274020
+   },
+   {
+    "colour": [
+     164,
+     240,
+     107
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-hanging-from-the-vault-before-the-webs"
+    ],
+    "px": 239476
+   },
+   {
+    "colour": [
+     209,
+     124,
+     174
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.webs-across-the-far-end"
+    ],
+    "px": 230138
+   },
+   {
+    "colour": [
+     110,
+     116,
+     155
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.web-sheets-on-the-left-wall"
+    ],
+    "px": 120360
+   },
+   {
+    "colour": [
+     105,
+     152,
+     155
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.strands-twisting-into-one-trunk-at-the-pier"
+    ],
+    "px": 119045
+   },
+   {
+    "colour": [
+     93,
+     176,
+     252
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-from-the-vault-to-the-floor-before-the-webs-right"
+    ],
+    "px": 113255
+   },
+   {
+    "colour": [
+     227,
+     222,
+     144
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-from-the-vault-to-the-floor-before-the-webs-left"
+    ],
+    "px": 105422
+   },
+   {
+    "colour": [
+     163,
+     146,
+     123
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-that-grip-the-stones-of-the-left-wall-beyond-the-web-sheets"
+    ],
+    "px": 91302
+   },
+   {
+    "colour": [
+     79,
+     199,
+     141
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.hanging-roots-thin-across-the-hall"
+    ],
+    "px": 91190
+   },
+   {
+    "colour": [
+     243,
+     169,
+     80
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.root-mass-down-the-left-wall-at-the-far-end"
+    ],
+    "px": 61356
+   },
+   {
+    "colour": [
+     145,
+     139,
+     113
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-1-left"
+    ],
+    "px": 56494
+   },
+   {
+    "colour": [
+     155,
+     91,
+     139
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-1-right"
+    ],
+    "px": 46958
+   },
+   {
+    "colour": [
+     232,
+     250,
+     121
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.square-pier-left-3"
+    ],
+    "px": 45240
+   },
+   {
+    "colour": [
+     133,
+     198,
+     218
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.square-pier-right-3"
+    ],
+    "px": 38791
+   },
+   {
+    "colour": [
+     236,
+     103,
+     246
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.root-mass-down-the-right-wall-at-the-far-end"
+    ],
+    "px": 33931
+   },
+   {
+    "colour": [
+     70,
+     87,
+     191
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.clinging-roots-on-the-left-wall"
+    ],
+    "px": 26626
+   },
+   {
+    "colour": [
+     108,
+     199,
+     112
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.loose-strands-before-the-pier"
+    ],
+    "px": 24119
+   },
+   {
+    "colour": [
+     200,
+     226,
+     106
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.far-wall-above-the-way-on"
+    ],
+    "px": 16072
+   },
+   {
+    "colour": [
+     176,
+     218,
+     242
+    ],
+    "how": "exact",
+    "parts": [
+     "spider.body"
+    ],
+    "px": 14248
+   },
+   {
+    "colour": [
+     141,
+     158,
+     207
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-2-left"
+    ],
+    "px": 12176
+   },
+   {
+    "colour": [
+     82,
+     143,
+     70
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-2-right"
+    ],
+    "px": 10786
+   },
+   {
+    "colour": [
+     0,
+     0,
+     0
+    ],
+    "how": "no part",
+    "parts": [],
+    "grey": [],
+    "px": 9945
+   },
+   {
+    "colour": [
+     186,
+     198,
+     203
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-3-right"
+    ],
+    "px": 9205
+   },
+   {
+    "colour": [
+     157,
+     254,
+     154
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-through-near-hole-in-the-roof"
+    ],
+    "px": 8648
+   },
+   {
+    "colour": [
+     183,
+     82,
+     95
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.far-wall-right-of-the-way-on"
+    ],
+    "px": 6099
+   },
+   {
+    "colour": [
+     229,
+     255,
+     143
+    ],
+    "how": "exact",
+    "parts": [
+     "hands.machete"
+    ],
+    "px": 4205
+   },
+   {
+    "colour": [
+     169,
+     242,
+     247
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.veil-of-web-hole-in-the-roof-above-the-webs"
+    ],
+    "px": 4190
+   },
+   {
+    "colour": [
+     188,
+     131,
+     191
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.far-wall-left-of-the-way-on"
+    ],
+    "px": 1741
+   },
+   {
+    "colour": [
+     152,
+     189,
+     142
+    ],
+    "how": "by proportion",
+    "parts": [
+     "flooded.floor-joined-where-the-layout-lists-none-1",
+     "heart.step-up-to-the-heart-1"
+    ],
+    "grey": [
+     0.856,
+     0.967
+    ],
+    "px": 1523
+   },
+   {
+    "colour": [
+     90,
+     120,
+     199
+    ],
+    "how": "by proportion",
+    "parts": [
+     "flooded.water-of-the-flooded-room"
+    ],
+    "grey": [
+     0.859
+    ],
+    "px": 1414
+   },
+   {
+    "colour": [
+     142,
+     119,
+     167
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.stair-side-wall-left"
+    ],
+    "px": 1406
+   },
+   {
+    "colour": [
+     122,
+     158,
+     166
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.stepped-vault-course-3-left"
+    ],
+    "px": 1325
+   },
+   {
+    "colour": [
+     104,
+     129,
+     97
+    ],
+    "how": "by proportion",
+    "parts": [
+     "flooded.floor-joined-where-the-layout-lists-none-1",
+     "heart.step-up-to-the-heart-1"
+    ],
+    "grey": [
+     0.585,
+     0.661
+    ],
+    "px": 897
+   },
+   {
+    "colour": [
+     204,
+     249,
+     179
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.back-wall-left-of-the-far-door"
+    ],
+    "px": 838
+   },
+   {
+    "colour": [
+     222,
+     232,
+     107
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.far-door-the-block-that-carries-the-middle-head"
+    ],
+    "px": 694
+   },
+   {
+    "colour": [
+     158,
+     226,
+     145
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.stair-side-wall-right"
+    ],
+    "px": 454
+   },
+   {
+    "colour": [
+     107,
+     97,
+     103
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.roots-through-hole-in-the-roof-above-the-webs"
+    ],
+    "px": 415
+   },
+   {
+    "colour": [
+     133,
+     64,
+     64
+    ],
+    "how": "exact",
+    "parts": [
+     "sideroom.side-passage-wall-north"
+    ],
+    "px": 311
+   },
+   {
+    "colour": [
+     118,
+     154,
+     104
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.broken-left-jamb-way-on-behind-the-webs"
+    ],
+    "px": 288
+   },
+   {
+    "colour": [
+     140,
+     130,
+     67
+    ],
+    "how": "exact",
+    "parts": [
+     "heart.giant-tree-of-the-heart-crown"
+    ],
+    "px": 181
+   },
+   {
+    "colour": [
+     237,
+     172,
+     92
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.entry-wall-left-of-the-stair-mouth"
+    ],
+    "px": 62
+   },
+   {
+    "colour": [
+     160,
+     118,
+     229
+    ],
+    "how": "exact",
+    "parts": [
+     "roots.broken-edge-hole-in-the-roof-above-the-webs"
+    ],
+    "px": 36
+   },
+   {
+    "colour": [
+     125,
+     218,
+     185
+    ],
+    "how": "exact",
+    "parts": [
+     "flooded.back-wall-right-of-the-far-door"
+    ],
+    "px": 15
+   },
+   {
+    "colour": [
+     93,
+     110,
+     107
+    ],
+    "how": "exact",
+    "parts": [
+     "heart.passage-wall-right"
+    ],
+    "px": 13
+   }
+  ]
+ },
+ "animalPxByRead": {
+  "before": {
+   "exact": 14248,
+   "by proportion": 0
+  },
+  "after": {
+   "exact": 14248,
+   "by proportion": 0
+  }
+ },
+ "sha256": {
+  "t1A/out/work/stills/view-roots.walker-film-2720x1530.png": "d08026e2b0cf8f12dfea246c342f13f52df4d950a76bc622586fa64bc6309827",
+  "t1B/out/work/stills/view-roots.walker-film-2720x1530.png": "64ba69e25d0c45979919aaac08ce78931e1e6367f63e9c819237768f3fcb2b5d",
+  "t1A/out/work/stills/view-roots.walker-ids-film-2720x1530.png": "f8077ae6c490f5a3a25833e0ea0d7efddd22e8e9f95499b59d74794ad48b763c",
+  "t1B/out/work/stills/view-roots.walker-ids-film-2720x1530.png": "f8077ae6c490f5a3a25833e0ea0d7efddd22e8e9f95499b59d74794ad48b763c"
+ },
+ "pixelSha256ByCode": "not made here: each still's pixel hash is its record's own pixelSha256"
+}

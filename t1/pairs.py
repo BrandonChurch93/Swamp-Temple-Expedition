@@ -5,7 +5,7 @@ sh = lambda c: subprocess.check_output(c, shell=True, text=True).strip()
 now = sh("TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d, %Y'")
 TB = open(R + "treeB.txt").read().strip() if os.path.exists(R + "treeB.txt") else ""
 HEADS = {"A": "1ae62470a4108e88a644ba32346c424128668f49", "B": "84ccf40d59186aaaf8ff218db1478d13c3b7ee64"}
-WHAT = {"A": "BEFORE, main", "B": "AFTER, the creatures' head (origin/agent/creatures-take38)"}
+WHAT = {"A": "BEFORE, main", "B": "AFTER, the creatures' head that note n3434 names (it names it as origin/agent/creatures-take38; see the notes at the end)"}
 out = ["t1/pairs.txt: the proof draw of note n3434 (the deputy, Dec 9, 2026), one judged row, `roots.walker`, by hero_second_builder on its own machine.",
        "Written " + now + " (the clock, `TZ=America/Boise date`) by the scratch script `pairs.py` that lies beside this file. This branch is never merged anywhere and is never a base. Nothing is offered and nothing is judged here.",
        "Machine: " + sh("nproc") + " cores (`nproc`), boot id " + sh("cat /proc/sys/kernel/random/boot_id") + " (`/proc/sys/kernel/random/boot_id`).",
@@ -47,14 +47,23 @@ out.append("== The pairs, differing px by code ==")
 C = R + "compare.json"
 if os.path.exists(C):
     c = json.load(open(C))
+    out.append("- Tool: the scratch script `compare.py` beside this file (PIL reads each PNG's px, numpy counts; a px differs when any of its four channels differs). A px is ON THE ANIMAL when the BEFORE ids still or the AFTER ids still shows a part of the unit `spider` there (%s), else OFF it. A px's part is read from its colour in an ids still, as the head of `compare.py` says. See-through models (a part whose row in a `models.json` names a material with clear01 over 0 in config/look.json), read by code from both trees: %s." % (", ".join(c["animalParts"]), ", ".join(c["seeThroughModels"])))
+    out.append("- The animal's px in the ids stills: before %d, after %d (read exact: %d and %d; by proportion: %d and %d)." % (c["animalPx"]["before"], c["animalPx"]["after"], c["animalPxByRead"]["before"]["exact"], c["animalPxByRead"]["after"]["exact"], c["animalPxByRead"]["before"]["by proportion"], c["animalPxByRead"]["after"]["by proportion"]))
     for k in ("film", "ids"):
         p = c[k]; dd = c[k + "Differing"]
-        out.append("- The %s pair: %d of %d px differ (%d by %d; box %s; largest difference of a channel %d of 255). Of them %d lie on the animal (a px that shows a part of the unit `spider` in the BEFORE ids still or in the AFTER ids still) and %d off it%s." % (k, p["differingPx"], p["pixels"], p["size"][0], p["size"][1], json.dumps(p["box"]), p["largestChannelDifference"], dd["onTheAnimal"], dd["offTheAnimal"], "" if not dd["offTheAnimal"] else " (box %s)" % json.dumps(dd["offTheAnimalBox"])))
-        for side, key in (("BEFORE", "offTheAnimalByPartInBeforeIds"), ("AFTER", "offTheAnimalByPartInAfterIds")):
-            for r in dd[key]:
-                out.append("    off the animal, by the part the %s ids still shows there: %s: %d px, box %s; a see-through model: %s" % (side, r["part"], r["px"], json.dumps(r["box"]), "yes" if r["seeThroughModel"] else "no"))
-    out.append("- The animal's px in the ids stills: before %d, after %d. The animal's parts: %s. See-through models (a material with clear01 over 0 in config/look.json): %s." % (c["animalPx"]["before"], c["animalPx"]["after"], ", ".join(c["animalParts"]), ", ".join(c["seeThroughModels"])))
-    out.append("- The whole print of `compare.py` is `compare.json`.")
+        out.append("- THE %s PAIR: %s. %d of %d px differ (%d by %d; box %s; largest difference of a channel %d of 255). ON the animal %d px; OFF the animal %d px%s." % (k.upper(), "DIFFERS" if p["differingPx"] else "DOES NOT DIFFER", p["differingPx"], p["pixels"], p["size"][0], p["size"][1], json.dumps(p["box"]), p["largestChannelDifference"], dd["onTheAnimal"], dd["offTheAnimal"], (", box %s, largest difference of a channel %d of 255" % (json.dumps(dd["offTheAnimalBox"]), dd["offTheAnimalLargestChannelDifference"])) if dd["offTheAnimal"] else ""))
+        if dd["offTheAnimal"]:
+            w = dd["offTheAnimalWithinPxOfTheAnimal"]; f = dd["offTheAnimalFartherThan8Px"]
+            out.append("    of the px off the animal: within 1 px of a px of the animal %d, within 2 px %d, within 4 px %d, within 8 px %d; farther than 8 px %d%s." % (w["1"], w["2"], w["4"], w["8"], f["px"], (", box " + json.dumps(f["box"])) if f["px"] else ""))
+            b2 = dd["offTheAnimalFartherThan2PxByDistance"]; b4 = b2["fartherThan4Px"]
+            out.append("    for note n3445, by distance to the nearest px of the animal AS MY OWN NORMAL IDS STILLS SHOW IT (not the lead's mask, which I do not hold): farther than 2 px: %d px%s; farther than 4 px: %d px%s." % (b2["px"], (", box %s, farthest %s px, largest step %d of 255, %d of them with a step over 4, %s in 100 of the pair's differing px" % (json.dumps(b2["box"]), b2["farthestDistancePx"], b2["largestChannelDifference"], b2["withAStepOver4Of255"], b2["in100OfTheRowsDifferingPx"])) if b2["px"] else "", b4["px"], (", box %s, largest step %d of 255" % (json.dumps(b4["box"]), b4["largestChannelDifference"])) if b4["px"] else ""))
+            for side, key in (("BEFORE", "offTheAnimalByPartInBeforeIds"), ("AFTER", "offTheAnimalByPartInAfterIds")):
+                rows = dd[key]; clear = sum(r["px"] for r in rows if r["seeThroughModel"]); other = sum(r["px"] for r in rows if not r["seeThroughModel"])
+                out.append("    off the animal, by what the %s ids still shows there: on a see-through model's id colour %d px; on any other colour %d px (%d colours in all%s):" % (side, clear, other, dd["offTheAnimalDistinctColours"][0 if side == "BEFORE" else 1], "; the 40 with the most px are listed" if dd["offTheAnimalDistinctColours"][0 if side == "BEFORE" else 1] > 40 else ""))
+                for r in rows:
+                    w = r["withinPxOfTheAnimal"]
+                    out.append("      %s: %d px, box %s, largest difference of a channel %d (%d px with one over 4); read %s; a see-through model: %s; within 1 px of the animal %d, 2 px %d, 4 px %d, 8 px %d; by distance farther than 2 px %d, than 4 px %d, the farthest %s px%s" % (r["part"], r["px"], json.dumps(r["box"]), r["largestChannelDifference"], r["withAStepOver4Of255"], r["read"], "YES" if r["seeThroughModel"] else "NO", w["1"], w["2"], w["4"], w["8"], r["fartherThan2PxByDistance"], r["fartherThan4PxByDistance"], r["farthestDistancePx"], (", the largest step among those farther than 2 px %d" % r["largestChannelDifferenceFartherThan2Px"]) if r["fartherThan2PxByDistance"] else ""))
+    out.append("- The whole print of `compare.py` is `compare.json` beside this file (every colour of each ids still with its px and its reading among it).")
 else:
     out.append("- Not counted as this is written: the AFTER half is not drawn yet.")
 out += [""] + [l.rstrip("\n") for l in open(R + "notes.txt")] if os.path.exists(R + "notes.txt") else out.append("") or []
