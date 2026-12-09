@@ -1,0 +1,9 @@
+the journal by the layout: centre -5.91,-0.82,-36.93 size 0.45,0.05,0.35; performer.build.armReachM 0.62
+the table goes to sideroom.read at tick 28980 and leaves it at tick 31192
+WORDS from tick 28680 (sideroom.cell): []
+AT feet -5.804,-1.000,-36.414: ticks 28980 to 30896 (1917); the journal's middle 0.527 m from the middle of his body seen from above, its plan 0.341 m from it
+  bent down (eyes under 1.3 m over his feet): 330 ticks (28980 to 29309); eyes to the journal's middle 1.122 to 1.236 m; 62.018 to 64.782 deg under straight ahead; 14.110 to 22.452 deg off the line of his look; at its middle tick 29145: 1.174 m, 63.4 deg under, 15.3 deg off, eyes -5.804,0.230,-36.414
+  upright: 1587 ticks (29310 to 30896); eyes to the journal's middle 1.254 to 1.565 m; 65.181 to 70.343 deg under straight ahead; 24.073 to 95.608 deg off the line of his look; at its middle tick 30103: 1.558 m, 70.2 deg under, 28.8 deg off, eyes -5.804,0.646,-36.414
+  hand main: least to the journal's box 0.169 m at tick 29305 (hand -5.563,-0.716,-36.670, 0.351 m from the middle of his body from above); least seen from above 0.000 m at tick 30161 (hand's height -0.250)
+  hand other: least to the journal's box 0.077 m at tick 29232 (hand -6.001,-0.722,-36.730, 0.372 m from the middle of his body from above); least seen from above 0.000 m at tick 29316 (hand's height -0.542)
+in sideroom.read: 2212 ticks, 1917 with his feet still

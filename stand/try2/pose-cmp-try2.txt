@@ -1,0 +1,20 @@
+the stand's take (033862ff2) against the second try (the tree as committed below):
+ticks: 41152 against 41152
+ticks whose pose differs (of the first 41152, tick for tick): 557; first 28855, last 29431
+  in sideroom.cell (the first take's state): 125 ticks, 28855 to 28979
+  in sideroom.read (the first take's state): 432 ticks, 28980 to 29431
+  runs of ticks on end: 5: 28855-29406, 29408-29408, 29410-29411, 29415-29415, 29431-29431
+largest change of the height of his eyes: 0.000000 m at tick 1 (landing.boat): 0.550000 against 0.550000
+over the differing ticks: mean change 0.000000 m; ticks with a change over 0.001 m: 0
+
+the first try (1452d7bd4) against the second try:
+ticks: 41152 against 41152
+ticks whose pose differs (of the first 41152, tick for tick): 479; first 28855, last 29336
+  in sideroom.cell (the first take's state): 125 ticks, 28855 to 28979
+  in sideroom.read (the first take's state): 354 ticks, 28980 to 29336
+  runs of ticks on end: 2: 28855-29332, 29336-29336
+largest change of the height of his eyes: 0.000000 m at tick 1 (landing.boat): 0.550000 against 0.550000
+over the differing ticks: mean change 0.000000 m; ticks with a change over 0.001 m: 0
+
+where the side room begins in the stand's take (the first tick of its first state):
+  tick 28275 (sideroom.cell)

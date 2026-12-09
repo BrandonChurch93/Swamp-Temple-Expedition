@@ -1,0 +1,7 @@
+tree /home/user/workspace/ste; the take 41152 ticks
+the skeleton's middle (-7.1, -0.57, -36.06): the visit is ticks 28275 to 31191 (2917); inside his frame at 479, in 1 unbroken runs; the longest 479 ticks (28275 to 28753); with his feet still 190 of them
+  sideroom.cell: ticks 28275 to 28979 (705); inside at 479; the longest run 479 (28275 to 28753)
+  sideroom.read: ticks 28980 to 31191 (2212); inside at 0; the longest run 0
+the runs: 28275-28753
+his head tilted further down than performer.build.headMaxPitchDeg (42): at 459 ticks of the take: 28855-29313 (sideroom.cell, sideroom.read; to -49.50)
+outside the side room the furthest down his head tilts: -42.000000 at tick 8374

@@ -1,0 +1,67 @@
+n3414, points 2 to 4: the second try. Written 4:15 AM MT, Dec 9, 2026, by perform. By code, no draw. All MEASURED unless
+marked. Raw beside this file (stand/try2/ on the proof branch).
+
+THE SECOND TRY: commit 23670d067874814c165de5d7ed53dde2e09021d7 on agent/perform-stand (over the first try
+  1452d7bd4), pushed 4:13 AM MT, NOT OFFERED.
+  src/perform/whole.ts: READ_HAND_NEARER_M = 0.06 (metres; a named constant, the lead's word of n3414 cited): how far
+  back toward his body the hand that carries the tool rests while his look is asked lower; lowerLook() asks the lower
+  look and the nearer hand together and takes both back together (as he rises from his first look, and after the
+  reading). src/perform/performer.ts: the field nearer, laid on a hand's rest against the facing his hands hang by;
+  the hand comes there and back as a hand settles (performer.build.handSettleSeconds).
+  Three files, plus 75 minus 4 (whole.test.ts plus 45 minus 0). No test changed, loosened or left out. No file under
+  config/, world/, tools/, kit/ changed; headMaxPitchDeg stays 42, readCarryLowerM stays 0.6.
+  Why nearer and not lower or turned: lower lifts the hand at his left over it by as much (the same test's other
+  half) and brings the hanging blade's tip to the floor (0.036 m over his feet at the least as it is); nearer moves
+  neither. How 0.06 was found (nearer-forecast.tsv, nearfore.mjs; 3:48 AM MT, by the frame's geometry on the first
+  try's take, nothing performed anew): 0.020 m back takes all 72 points out at every tick (the most is needed at tick
+  29169; by lowering alone 0.045 m at tick 29166); three times that was taken, then performed once.
+
+POINT 2: THE TOOL OUT OF HIS FRAME
+  From the start of his bend (tick 28854) to the end of the reading (tick 30751), 1,898 ticks: the tool in the hand
+  at his right is in his frame at 0 (the first try: 279). The test of n2930, point 3 (1) and (2), is green as it
+  stood (try2-tests-1.log). Over all 2,043 ticks he stands there (28854 to 30896): 0 (tool-frame-try2.txt).
+
+POINT 3, SAID AGAIN ON THE SECOND TRY
+  (h) by code (h-frame-try2.txt): bent down 330 ticks (28980 to 29309), the middle tick 29145 by its event; his
+      head's tilt -49.50 to -46.02 (mean -49.46); the journal's middle inside his frame at 330 of 330; mean share of
+      the 63 points 0.972 (kept 0.873); its middle's y mean -0.578 (kept -0.578). The same as the first try.
+  The take's count of ticks: 41,152, unmoved. Sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700
+      (the first try 964aa733..., the stand before the tries addb6572...).
+  The first differing tick against the stand's take (033862ff2), tick for tick (pose-cmp-try2.txt): 28855, in
+      sideroom.cell; the last 29431; 557 ticks differ (125 in sideroom.cell, 432 in sideroom.read). The side room
+      begins at tick 28275 in that take: no tick differs before it. Against the first try: 479 ticks, 28855 to 29336.
+      The height of his eyes differs at no tick.
+  (b), (g): bg-trace-try2.txt (ticks 28680 to 31300, every tick: feet, eyes, the amount his head is laid lower, the
+      way he faces) is the same bytes as the stand's and the first try's (sha256 f659f545...): 2,043 still ticks at
+      the stand, laid lower by 0, 0.604 m outside the roof's plan (b-roofnear-try2.txt, the same); the least
+      distances of his feet as in bcfgh-by-code.txt.
+  (c): the reading's still ticks 1,917, not fewer; no words show; bent down, eyes to the journal's middle 1.122 to
+      1.236 m, 62.0 to 64.8 deg under straight ahead, 14.1 to 22.5 deg off the line of his look (cf-read-try2.txt;
+      as the first try).
+  (f): the journal's middle 0.527 m from the middle of his body (reach 0.62); the furthest a hand goes 0.398 m; the
+      hand that reaches, least to the journal's box 0.077 m at tick 29232: all as before. The tool's hand rests
+      0.319 m from the middle of his body where it rested 0.365 (tick 28980), its least to the journal's box 0.169 m
+      (0.146 before) (cf-read-try2.txt, cf-reach-try2.txt).
+  The left hand's half of the same test: the hand at his left stands 0.092 m over the hand at his right at the most
+      (0.092 in the first try; a hand's length is 0.18 m): green.
+  THE ONE ADDED TEST (src/perform/whole.test.ts): "tilts his head further down than performer.build.headMaxPitchDeg
+      nowhere but over a thing he reads", with its broken copy. On the take: his head is lower than 42 at 459 ticks,
+      28855 to 29313, by up to 49.50, all between the start of his bend (28854) and the reading's end (30751);
+      outside it 42.0000 at the most. Red once on a broken copy of the code (the lower look asked from the take's
+      start: 80 ticks in landing.dock named; try2-broken-1.log, 4:01 to 4:02 AM MT), then restored.
+  Every test of the folder: 157 of 157 green (the 155 and the two new; try2-tests-1.log, 4:03 to 4:13 AM MT);
+      tsc 0 (4:13 AM MT).
+
+POINT 4: THE SKELETON'S MIDDLE OVER THE WHOLE VISIT (visit-kept.txt, visit-try2.txt, visitrun.mjs)
+  The visit: every tick at which the table stands in a state of the side room, from the first tick of sideroom.cell
+  to the last of sideroom.read. The layout's "Skeleton sitting against the back wall", middle (-7.1, -0.57, -36.06).
+                    the visit                    inside his frame   runs   the longest run            feet still
+  kept (9d001f73f)  28275 to 31090 (2,816)       1,912              5      1,183 (28275 to 29457)     1,627
+  the second try    28275 to 31191 (2,917)         479              1        479 (28275 to 28753)       190
+  By state: kept sideroom.cell 601 of 601, sideroom.read 1,311 of 2,215; the try sideroom.cell 479 of 705,
+  sideroom.read 0 of 2,212. From the stand it is in his frame as he comes into the cell and stops to look about
+  (190 ticks with his feet still), and at no tick once he has turned to the stand. Not 0, so no stop by point 4.
+
+The first try's times by the clock, and the slip (point 6): its measures ran 3:15 to 3:35 AM MT and it was committed
+at 3:35 AM MT; its commit message says "3:16 to 3:37 AM MT", written from memory (slip 39). The message stays as
+pushed.

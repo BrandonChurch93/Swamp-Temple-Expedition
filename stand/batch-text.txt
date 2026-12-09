@@ -1,22 +1,38 @@
-THE STAND'S BATCH TEXT (n3404, point 5; n3396), as it would be offered. NOT OFFERED: written 2:47 AM MT, Dec 9, 2026.
+THE STAND'S BATCH TEXT (n3404, point 5; n3396; n3411; n3414), as it would be offered. NOT OFFERED: written 4:15 AM MT,
+Dec 9, 2026 (the first writing: 2:47 AM MT).
 
-Perform's part of the roof's batch: branch agent/perform-stand, head dc4eed2c085d9c9a0c438928536815dfb0512df5
+Perform's part of the roof's batch: branch agent/perform-stand, head 23670d067874814c165de5d7ed53dde2e09021d7
 (walk's hold 98d46760e + perform's batch in hand 14019dd2 + the stand e235976c6 + the breath counted at a close look
-ff6e8ec32 + main 4f8cdde05 merged).
+ff6e8ec32 + main 1ae62470a merged (033862ff2) + the lower look 1452d7bd4 + the nearer hand 23670d067).
 What it does: he reads the journal from the cell's floor beside the slab, feet at (-5.804, -1.000, -36.414), 0.604 m
 outside the low roof's plan, facing across the slab (the lead's rulings n3386 point 3 and n3389); the reading's looks
-and its 1,917 still ticks as before. And: where he bends close to a thing a picture was taken close to, his breath
-(performer.build.breathM) is counted, so the idol's share of his frame stays under 0.42 (ask AG).
-Files: src/perform/whole.ts (+140 -7), src/perform/performer.ts (+9), src/perform/whole.test.ts (+100 -0).
+and its 1,917 still ticks as before.
+ff6e8ec32 (ask AG, kept by the lead in n3411): where he bends close to a thing a picture was taken close to, his
+breath (performer.build.breathM) is counted, so the idol's share of his frame stays under 0.42.
+1452d7bd4 (the first try of n3413, kept by the lead in n3414): bent down over the journal from that stand his look
+goes 7.5 degrees lower than performer.build.headMaxPitchDeg (READ_LOOK_LOWER_DEG, a named constant of src/perform;
+the config's key stays 42), so the journal stands in his frame where it stood in the kept take. Its measures ran
+3:15 to 3:35 AM MT and it was committed at 3:35 AM MT by the clock; its commit message says "3:16 to 3:37 AM MT",
+written from memory (slip 39 in the report); the message stays as pushed.
+23670d067 (the second try of n3414): while the lower look is asked the hand that carries the tool rests 0.06 m
+nearer his body (READ_HAND_NEARER_M), so that the whole tool stays out of his frame (n2930, point 3 (1)).
+From the side room on the take is drawn anew by the seed and is no shifted copy of the kept take: every tick named
+after tick 28682 is found by its event, never by adding a number.
+Files: src/perform/whole.ts (+179 -8), src/perform/performer.ts (+22 -2), src/perform/whole.test.ts (+145 -0).
 Tests added to src/perform/whole.test.ts, none changed:
 - "where he stands still the walk lays his head lower for no roof, and the stand he reads from by the edge of a low
   roof is the floor of the place, clear of the roof by the least the lead ruled (n3386, n3389)"
 - "a broken copy fails: a performer who knows of no roof reads from the end of the raised floor, under the edge of
   the low roof, and is named twice: the walk lays his standing head lower, and his stand is not clear of the roof"
+- "tilts his head further down than performer.build.headMaxPitchDeg nowhere but over a thing he reads" (n3414,
+  point 3), with its broken copy ("a performer whose lower look is asked where he reads nothing ...").
 Judged views (the 22 rows of views in config/showcase.json): named may-change: sideroom.test (by the lead's word in
 n3396: the preset's head and hands stand 0.2 m lower with the hold). The other 21: none.
-The take: 41,152 ticks, sum addb6572ddb49b1e89525111ed0a0238ed5c72fe3e09fcb18c714d0f7ba381c5 (kept on main: 41,080).
+The take: 41,152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700 (kept on main: 41,080).
 The kept take's line reads DIFFERS on this head until tools/kept-take.json is written by its own tool in its own
 commit in the roof's batch.
+The stand's cost, accepted for now by the lead (n3414, point 4; Brandon's to undo): the skeleton's middle is in his
+frame at 479 of the visit's 2,917 ticks (kept: 1,912 of 2,816), and at no tick while he reads.
 Rows this part would change, named and not changed (n3311): none of parts/PARTS.json; kit/FAULTS.md, the row of
 sideroom-1 (the reading under the roof's edge).
+Not yet done on this head: the proofs' draws (a) to (h) by rule C, and the four.
