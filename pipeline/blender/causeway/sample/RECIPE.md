@@ -571,3 +571,22 @@ python3 pipeline/blender/causeway/sample/join_records.py <the three records of t
 ```
 
 A second bake does not give the same bytes, as for the sample head; the table holds each file's sha256. Baked anew Dec 5, 2026, 9:39 to 9:49 PM MT, all 17 at the tier `rough` (11 to 49 s a thing, 477 s in all) and the paved way at `preview` and `film` as well (80 s and 63 s), on the machine of hero_second_builder, by the clock of that machine, in their third form with the hidden stone plain in the field, a field of up to 30,000,000 cells and the treads' share of the high moss at 0.05; before that 9:02 to 9:08 PM MT, 16 of them (all but the paved way), in their third form with the hidden stone still carved, 8,000,000 cells and a share of 0.2, with the scripts at `123f2cf17af2e17fc148697f781fbfedce74798b` (13 to 26 s a thing, 354 s in all); in their second form 8:06 to 8:13 PM MT of the same day, with the scripts at `cbe06a4ac104842dfe0022725242d8f4510224a2` (20 to 26 s a thing, 383 s in all); first baked Dec 4, 2026, 5:36 PM MT, with the scripts at `8feb160d488555fe414dcccc29d9ff60794d3da6`; no file of that first bake is left.
+
+## The bed beside the causeway
+
+The deputy's notes n3308 (Dec 8, 2026) and n3311 (Dec 8, 2026, 10:06 PM MT): "hero: the bed beside the causeway" is built in the place of its stand-in. The layout has the thing `Bed beside the causeway` as a thing of a floor kind that the config's `build.noFloor` names: drawn, as the bottom that is seen through the water, and never walked. `pipeline/blender/causeway/sample/bed.py` makes it on this branch, without Blender (it imports no `bpy`), from the data's `bed` (`head.json`), the config's seed and `world/layout.json`. Which thing is a bed is read, never named: a thing of the unit's area of a floor kind whose top lies under the lowest water's top and whose plan a water covers.
+
+What it makes: one file for every tier. A sheet of silt over the whole plan of the layout's box (18 m by 16 m, 0.2 m tall), a point every 0.25 m, wearing `silt-floor` (9,224 triangles, 4,761 points), with the box's four sides under it. The sheet swells and falls under the box's top by 0.12 m at most and never stands over it; it lies exactly at the box's top nearer than 0.1 m to each of the 7 things that stand in the water on it, to each of the 2 places where the scene lays a fallen head off its box, and along the box's four sides, and is free to fall from 0.8 m on: nothing that is built on the height the layout gives the bed hangs over a hollow. 14 broken stones lie sunk into the silt in the open water, wearing `fallen-causeway-head-stone-pale-with-lichen` (168 triangles, 336 points), each 0.01 m or more under the box's top. No sheet of its own (the look's made grain). The table holds it under `beds`; the scene sets it at the foot of its own box (`src/scenes/causeway/sample/head.ts`, `bed`), after the plinths and before the fallen heads.
+
+| File | What it is | Bytes | sha256 |
+|---|---|---|---|
+| `public/models/causeway/bed-beside-the-causeway.bed.glb` | the bed under the water beside the paved way: silt and broken stone, for every tier | 262568 | `745128a26b58e010c774c22340a7e5adc6cabe71326197b23fca0dbe21728eb6` |
+
+```
+python3 pipeline/blender/causeway/sample/bed.py out/work/records
+python3 pipeline/blender/causeway/sample/join_records.py <the records above> out/work/records/mound.*.model.json out/work/records/bed.*.model.json
+```
+
+A second run gives the same bytes (MEASURED twice, Dec 8, 2026, 10:08 PM MT). With the records of the table as it stood and no record of a bed, the join writes the table as it stood (MEASURED by git, the same minute). Held by `src/scenes/causeway/sample/bed.test.ts` (`bedFaults` of `checks.ts`): the bed in its box, the silt over the whole plan, flat beside what stands on it, under the water; each guard fails on a broken copy.
+
+The register (`src/scenes/causeway/parts.json`, row `causeway.bed-beside-the-causeway`) still records the part as a stand-in: the deputy's note n3311 has "Change no row of parts/PARTS.json and nothing in kit/FAULTS.md for now". `src/scenes/causeway/causeway.test.ts`, line 69, asks of every drawn model that its row reads as made by script, and is red for this part alone until the row may move. The two lines read against each other; the note is the later and holds.

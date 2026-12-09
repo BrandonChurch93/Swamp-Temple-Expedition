@@ -1,0 +1,145 @@
+// The bed under the water beside the paved way (the deputy's notes n3308 and n3311, Dec 8, 2026: "the bed beside
+// the causeway" is built in the place of its stand-in). The layout has it as a thing of a floor kind that the
+// config names as no floor: "drawn, as the bottom that is seen through the water", never walked. `bed.py` makes
+// its one file, a sheet of silt with a few broken stones, and the table names it under `beds`; `head.ts` sets
+// it at the foot of its own box. Held here: the table against the layout and the config; the file against its
+// record and the data's numbers; the thing to draw against its box, the things that stand in the water on it
+// and the laid heads; and the drawing, which holds the model once and no stand-in of its part. Each guard is
+// shown to fail on a broken copy.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { standInsOf } from '../../../core/draw.ts';
+import { makeState } from '../../../walk/state.ts';
+import type { LayoutSolid } from '../../../walk/sources.ts';
+import { drawn, ROOT, SEED, sources, world } from '../../../../tests/scenes/checks.ts';
+import { areaOf, partOf, solidOf } from '../../area.ts';
+import { standInOf } from '../../standins.ts';
+import { UNIT } from '../system.ts';
+import { bedFaults, readGlb, writeGlb, type BedLimits } from './checks.ts';
+import { bed, bedRecord, bedSolids, builtHeads, fallenHeadSolids, fallenPose, filesFaults, headTable, plinthSolids, tierNames } from './head.ts';
+
+const TIERS = tierNames(sources);
+const data = JSON.parse(readFileSync(join(ROOT, 'pipeline', 'blender', UNIT, 'sample', 'head.json'), 'utf8')) as { numbers: Record<string, { v: unknown }>; materials: { fallenStone: string; moundSilt: string } };
+const BED = data.numbers.bed.v as { gridM: number; dipMostM: number; nearM: number; farM: number; stones: number; stoneUnderTopM: number; ending: string };
+const area = areaOf(sources, UNIT);
+const build = (sources.config.units as unknown as Record<string, { build: { noFloor?: string[]; kinds: { floors: string[]; waters: string[] } } }>)[UNIT].build;
+const hosted = (sources.config.repo as { hostedFileMaxMb: number }).hostedFileMaxMb;
+const names = Object.keys(headTable.beds ?? {});
+const has = (faults: string[], pattern: RegExp): boolean => faults.some((f) => pattern.test(f));
+const sha = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex');
+const bytesOf = (file: string): Uint8Array => new Uint8Array(readFileSync(join(ROOT, file)));
+const sized = area.solids.filter((s) => s.size !== undefined);
+const top = (s: LayoutSolid): number => s.centre[1] + (s.size?.[1] ?? 0) / 2;
+const foot = (s: LayoutSolid): number => s.centre[1] - (s.size?.[1] ?? 0) / 2;
+/** Half a box's plan along the layout's x and z, a turned box by the bounds of its turned plan. */
+const plan = (s: LayoutSolid): [number, number] => {
+  const t = ((s.turn_y_deg ?? 0) * Math.PI) / 180;
+  const [c, si] = [Math.abs(Math.cos(t)), Math.abs(Math.sin(t))];
+  return [((s.size?.[0] ?? 0) / 2) * c + ((s.size?.[2] ?? 0) / 2) * si, ((s.size?.[0] ?? 0) / 2) * si + ((s.size?.[2] ?? 0) / 2) * c];
+};
+const over = (a: LayoutSolid, b: LayoutSolid): boolean => Math.abs(a.centre[0] - b.centre[0]) < plan(a)[0] + plan(b)[0] && Math.abs(a.centre[2] - b.centre[2]) < plan(a)[1] + plan(b)[1];
+const waters = sized.filter((s) => build.kinds.waters.includes(s.kind));
+const WATER = Math.min(...waters.map(top));
+/** The beds of the area as the layout and the config have them: a thing of a floor kind whose top lies under the lowest water's top and whose plan a water covers. */
+const due = sized.filter((s) => build.kinds.floors.includes(s.kind) && top(s) < WATER && waters.some((w) => over(s, w)));
+/** The things that stand in the water on a bed: their plan over its plan, their top over its top, their foot not over the water's top. */
+const standsOn = (s: LayoutSolid): LayoutSolid[] => sized.filter((o) => o !== s && !waters.includes(o) && over(s, o) && top(o) > top(s) && foot(o) <= WATER);
+const WAY = area.path.reduce((sum, point) => sum + point.p[0], 0) / area.path.length;
+/** Where the scene lays the fallen heads that stand on a bed, off the middle of their boxes (`fallenPose`), each with half the diagonal of its box's plan as its reach. */
+const laidOn = (s: LayoutSolid): BedLimits['laid'] => fallenHeadSolids(sources).filter((o) => standsOn(s).some((x) => x.name === o.name)).map((o) => {
+  const pose = fallenPose(o.centre[0] < WAY ? -1 : 1);
+  return { name: `${o.name} (as laid)`, at: [o.centre[0] + pose.outXM, o.centre[2] + pose.outZM] as const, reachM: Math.hypot((o.size?.[0] ?? 0) / 2, (o.size?.[2] ?? 0) / 2) };
+});
+const limitsOf = (s: LayoutSolid): BedLimits => ({ water: WATER, dipMostM: BED.dipMostM, nearM: BED.nearM, stoneUnderTopM: BED.stoneUnderTopM, materials: [data.materials.moundSilt, data.materials.fallenStone], stands: standsOn(s), laid: laidOn(s) });
+
+describe('the bed under the water beside the paved way', () => {
+  it('stands in the table for every bed of the layout and for no other thing: a thing of a floor kind under the water that the config names as no floor', () => {
+    expect(names.length).toBeGreaterThan(0);
+    expect(names).toEqual(due.map((s) => s.name));
+    expect(bedSolids(sources).map((s) => s.name)).toEqual(names);
+    for (const name of names) expect(build.noFloor ?? [], name).toContain(name);
+    expect(() => bedRecord('no such bed')).toThrow(/no record of the bed/);
+  });
+
+  it('has its one file as its record has it, with the data\'s numbers and the box\'s own sizes; a cut file is told', () => {
+    for (const name of names) {
+      const solid = solidOf(area, name);
+      const record = bedRecord(name);
+      const bytes = bytesOf(record.file);
+      expect(record.layoutSolid, name).toBe(name);
+      expect(record.file.endsWith(`.${BED.ending}`), name).toBe(true);
+      expect(bytes.length, name).toBe(record.bytes);
+      expect(sha(bytes), name).toBe(record.sha256);
+      expect(sha(bytes.slice(0, bytes.length - 4)), name).not.toBe(record.sha256);
+      expect(bytes.length / (1024 * 1024), name).toBeLessThan(hosted);
+      expect(record.bed.tallM, name).toBe(solid.size?.[1]);
+      expect(record.bed.halfM, name).toEqual([(solid.size?.[0] ?? 0) / 2, (solid.size?.[2] ?? 0) / 2]);
+      expect([record.bed.dipMostM, record.bed.nearM, record.bed.farM, record.bed.stones, record.bed.stoneUnderTopM], name).toEqual([BED.dipMostM, BED.nearM, BED.farM, BED.stones, BED.stoneUnderTopM]);
+      expect(record.bed.flatBeside, name).toBe(standsOn(solid).length);
+      expect(record.bed.flatUnder, name).toBe(laidOn(solid).length);
+      const glb = readGlb(bytes);
+      expect((glb.json.meshes ?? []).map((mesh) => ({ material: glb.json.materials?.[mesh.primitives[0].material ?? -1]?.name, triangles: (glb.json.accessors?.[mesh.primitives[0].indices ?? -1]?.count ?? 0) / 3, points: glb.json.accessors?.[mesh.primitives[0].attributes.POSITION]?.count })), name).toEqual(record.meshes);
+      // a point every gridM or nearer: the sheet alone has that many
+      expect(record.meshes[0].points, name).toBeGreaterThanOrEqual((Math.ceil((solid.size?.[0] ?? 0) / BED.gridM) + 1) * (Math.ceil((solid.size?.[2] ?? 0) / BED.gridM) + 1));
+    }
+  });
+
+  it('is set at the foot of its own box, never scaled, its one file at every tier; the silt covers the whole plan under the box\'s top, lies at the top beside what stands in the water on it and under the laid heads, and the whole lies under the water; each broken copy is told', () => {
+    for (const name of names) {
+      const solid = solidOf(area, name);
+      const record = bedRecord(name);
+      const bytes = bytesOf(record.file);
+      const part = partOf(UNIT, name);
+      const lim = limitsOf(solid);
+      expect(lim.stands.length, name).toBeGreaterThan(0);
+      const thing = bed(sources, name);
+      expect(thing.pose.p, name).toEqual([solid.centre[0], foot(solid), solid.centre[2]]);
+      expect(filesFaults(thing, sources), name).toEqual([]);
+      expect(new Set(Object.values(thing.files ?? {})), name).toEqual(new Set([record.file]));
+      for (const t of TIERS) expect(bed(sources, name, t).file, `${name} ${t}`).toBe(record.file);
+      const faults = (of = thing, limits = lim, from = bytes): string[] => bedFaults(of, from, solid, UNIT, part, record.file, limits);
+      expect(faults(), name).toEqual([]);
+      const p = thing.pose.p;
+      const moved = (by: readonly number[]) => ({ ...thing, pose: { ...thing.pose, p: [p[0] + by[0], p[1] + by[1], p[2] + by[2]] as [number, number, number] } });
+      expect(has(faults(moved([0, 0.05, 0])), /stand out of its box/), name).toBe(true);
+      expect(has(faults(moved([0, -0.05, 0])), /does not reach the top of its box/), name).toBe(true);
+      expect(has(faults(moved([0.5, 0, 0])), /does not reach the four sides/), name).toBe(true);
+      expect(has(faults({ ...thing, pose: { p, q: [Math.sin(0.1), 0, 0, Math.cos(0.1)] } }), /does not lie flat/), name).toBe(true);
+      expect(has(faults({ ...thing, pose: { p, q: [0, 0, 0, 2] } }), /would scale the model/), name).toBe(true);
+      expect(has(faults({ ...thing, piece: 'a piece' }), /not the whole of its own part/), name).toBe(true);
+      expect(has(faults({ ...thing, file: `${record.file}.other` }), /does not name the file of its record/), name).toBe(true);
+      expect(has(faults(thing, { ...lim, materials: [lim.materials[1], lim.materials[1]] }), /should hold the silt and the broken stone/), name).toBe(true);
+      expect(has(faults(thing, { ...lim, dipMostM: BED.dipMostM / 4 }), /fall further under the box's top/), name).toBe(true);
+      expect(has(faults(thing, { ...lim, nearM: BED.farM + 1 }), /falls away beside/), name).toBe(true);
+      expect(has(faults(thing, { ...lim, stoneUnderTopM: solid.size?.[1] ?? 0 }), /a broken stone stands nearer the box's top/), name).toBe(true);
+      expect(has(faults(thing, { ...lim, water: top(solid) }), /does not lie under the water/), name).toBe(true);
+      // a copy of the file that lacks the sheet's first two faces: a hole in the bed
+      const glb = readGlb(bytes);
+      const faces = glb.json.accessors?.[glb.json.meshes?.[0].primitives[0].indices ?? -1];
+      expect(faces, name).toBeDefined();
+      if (faces) {
+        faces.byteOffset = (faces.byteOffset ?? 0) + 6 * 2;
+        faces.count -= 6;
+      }
+      expect(has(faults(thing, lim, writeGlb(glb)), /does not cover the plan of its box once/), name).toBe(true);
+      expect(has(faults(thing, lim, bytes.slice(0, 8)), /./), name).toBe(true);
+    }
+  });
+
+  it('is drawn once, as its model, after the plinths and before the fallen heads, and no stand-in of its part is drawn with it', () => {
+    const heads = builtHeads(sources);
+    const parts = names.map((name) => partOf(UNIT, name));
+    const after = 1 + (Object.keys(headTable.others ?? {}).length) + plinthSolids(sources).length;
+    expect(heads.slice(after, after + names.length).map((h) => h.part)).toEqual(parts);
+    const list = drawn(UNIT, makeState(world, SEED, UNIT));
+    for (const name of names) {
+      const part = partOf(UNIT, name);
+      expect(list.filter((t) => t.is === 'model' && t.part === part), name).toEqual([bed(sources, name)]);
+      expect(standInsOf(list).filter((s) => s.part === part), name).toEqual([]);
+      // the layout's own stand-in of the thing bears the same part: drawn beside the model it would be found
+      expect(standInOf(UNIT, solidOf(area, name)).part, name).toBe(part);
+    }
+  });
+});
