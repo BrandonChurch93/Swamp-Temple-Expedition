@@ -26,7 +26,7 @@ from PIL import Image
 SIZE = 256
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'public', 'models', 'sideroom')
 CLOTH = (0.43, 0.465, 0.415)   # sRGB, 0 to 1: grey olive, about as bright as the look's khaki, its red and blue all but level (a first sheet, 0.455, 0.47, 0.385, still drew yellow under the room's warm light: the still k270)
-BONE = (0.6, 0.555, 0.475)     # sRGB, 0 to 1: grey tan; the look's ivory is 0.74, 0.69, 0.58
+BONE = (0.6, 0.57, 0.505)      # sRGB, 0 to 1: grey tan; the look's ivory is 0.74, 0.69, 0.58 (a first sheet, 0.6, 0.555, 0.475 with stronger stains, drew orange and spotted on the skull: the still k272)
 
 
 def waves(rng, lo, hi, count):
@@ -71,7 +71,7 @@ def bone(folder):
     grit = rng.uniform(0.0, 1.0, (SIZE, SIZE))
     pits = (grit > 0.93).astype(float)                 # pores, a point each
     crack = (np.abs(np.sin(math.pi * (x * 9.0 / SIZE * 2.0 + 0.35 * small))) < 0.035).astype(float)   # thin cracks along the shaft, wavering
-    tone = (1.0 + 0.16 * broad + 0.16 * small + 0.06 * (grit - 0.5)) * (1.0 - 0.38 * pits) * (1.0 - 0.3 * crack)
+    tone = (1.0 + 0.11 * broad + 0.07 * small + 0.06 * (grit - 0.5)) * (1.0 - 0.38 * pits) * (1.0 - 0.3 * crack)
     stain = np.clip(0.5 - 0.5 * broad - 0.35 * small, 0.0, 1.0)   # where it is darker it is browner
     save(np.stack([BONE[0] * tone * (1.0 + 0.05 * stain), BONE[1] * tone * (1.0 - 0.03 * stain), BONE[2] * tone * (1.0 - 0.1 * stain)], axis=-1), 'bone-old-stained.colour.png', folder)
 
