@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:01 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:19 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -50,6 +50,14 @@ creatures_builder to the lead. Written 6:01 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 6:19 AM MT, Dec 9: `npm test` whole goes on
+
+- By the deputy's note n3415: `npm test` whole, once, alone, runs since 5:24:55 AM MT on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, nothing drawing beside it. It has not ended. Its raw output is written to a file as it runs; in it, at this entry, the words of an ended browser stand 0 times (MEASURED by a count).
+- My own machine, sampled every 10 s beside the run (MEASURED): at 6:19:06 AM MT 4,752 MB of memory available of 7,957 MB and 1,168 MB of disk free; the least so far 3,885 MB of memory and 367 MB of disk. Before the run: 7,020 MB and 1,219 MB. The disk is narrow: the run writes whole builds of the page into scratch as it goes. Nothing is removed beside the run.
+- That head is NOT GREEN YET (the lead's word in n3415): I name it green nowhere before that whole run has ended with 0 and the lead has read its raw output.
+- Main has not moved since entry 564.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 6:01 AM MT, Dec 9: `npm test` whole goes on; slip 386
 
 - By the deputy's note n3415: `npm test` whole, once, alone, runs since 5:24:55 AM MT on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, nothing drawing beside it. It has not ended. Its raw output is written to a file as it runs; in it, at this entry, the words of an ended browser stand 0 times (MEASURED by a count).
