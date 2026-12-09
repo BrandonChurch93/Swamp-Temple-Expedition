@@ -3404,7 +3404,8 @@ def build_wave():
     def foam(x, t):
         crest = math.exp(-((t - tb - FO['crestAt01']) / FO['crestWide01']) ** 2); foot = max(0.0, (t - FO['footFrom01']) / (1 - FO['footFrom01'])) ** 1.5
         back = FO['back01'] * max(0.0, w_s(x)) * (t / tb if t < tb else 0.0)
-        return max(0.0, min(1.0, (crest * FO['crest01'] + foot * FO['foot01']) * lerp(1 - FO['patch01'], 1.0, 0.5 + 0.5 * w_p(x + 5.1 * t)) + back))
+        whole = FO.get('front01', 0.0) * max(0.0, min(1.0, (t - tb) / 0.05 + 0.5))                                                           # the whole front, from just behind the crest down to the foot
+        return max(0.0, min(1.0, max(crest * FO['crest01'] + foot * FO['foot01'], whole) * lerp(1 - FO['patch01'], 1.0, 0.5 + 0.5 * w_p(x + 5.1 * t)) + back))
     def faced(sh, idx, toward):
         a, b, c = (Vector(sh.v[i]) for i in idx[:3]); return list(idx) if (b - a).cross(c - a).dot(Vector(toward)) >= 0 else list(reversed(idx))
     base = len(water.v); col = lambda i, j: base + i * (nv + 1) + j; tops, fronts = [], []
@@ -3426,12 +3427,17 @@ def build_wave():
     lumps = {}                                                                                                                                # lumps of foam, standing on the skin along a line of it (the foot, the crest)
     for where, G in K.get('lumps', {}).items():
         r = rng_for('wave:lumps:' + where); n = max(1, int((hi[0] - lo[0]) / G['everyM'])); rings, around = max(4, G['rings'] // coarse), max(6, G['around'] // coarse)
+        scattered = isinstance(G['around01'], list); lean = G.get('lean01', 0.0)                                                              # scattered: a field of lumps of unlike size over a stretch of the way round, anywhere along the front, running into one another; else one line of them
         for k in range(n):
-            x = lo[0] + (k + r.uniform(0.15, 0.85)) * (hi[0] - lo[0]) / n; c = Vector(at(x, min(1.0, G['around01'] + r.uniform(-1, 1) * G['spread01']))); rad = r.uniform(*G['radiusM']); sx = r.uniform(*G['stretchX']); hy = r.uniform(*G['high01'])
+            if scattered: x = r.uniform(lo[0], hi[0]); t = r.uniform(*G['around01']); rad = lerp(G['radiusM'][0], G['radiusM'][1], r.random() ** G.get('smallPower', 1.0))
+            else: x = lo[0] + (k + r.uniform(0.15, 0.85)) * (hi[0] - lo[0]) / n; t = min(1.0, G['around01'] + r.uniform(-1, 1) * G['spread01']); rad = r.uniform(*G['radiusM'])
+            c = Vector(at(x, t)); sx = r.uniform(*G['stretchX']); hy = r.uniform(*G['high01'])
             c.y += rad * hy * G['lift01']; c.z += fw * rad * G['out01']; ph = [r.uniform(0, math.tau) for _ in range(3)]; tint = r.uniform(*G['tint01']); b0 = len(water.v)
+            if scattered:                                                                                                                     # a scattered lump keeps whole inside the thing's box: set down and back, never cut flat at the box's side
+                reach = 1 + 1.5 * G['rough01']; deep = rad * (1 + abs(lean) * hy) * reach; c.y = min(c.y, hi[1] + room - rad * hy * reach); c.z = min(c.z, hi[2] + room - deep) if fw > 0 else max(c.z, lo[2] - room + deep)
             def put_lump(th, fi):
                 bump = 1 + G['rough01'] * (math.sin(3 * fi + ph[0]) * math.sin(2 * th + ph[1]) + 0.5 * math.sin(5 * fi + ph[2]) * math.sin(3 * th))
-                p = (c.x + rad * sx * bump * math.sin(th) * math.cos(fi), c.y + rad * hy * bump * math.cos(th), c.z + rad * bump * math.sin(th) * math.sin(fi))
+                p = (c.x + rad * sx * bump * math.sin(th) * math.cos(fi), c.y + rad * hy * bump * math.cos(th), c.z + rad * bump * math.sin(th) * math.sin(fi) + fw * lean * rad * hy * bump * math.cos(th))   # lean: its top thrown forward
                 p = (min(hi[0], max(lo[0], p[0])), min(hi[1] + room, max(y0, p[1])), min(hi[2] + room, max(lo[2] - room, p[2])))
                 water.add([p], [], [((p[0] - lo[0]) / tile, (p[1] - y0 + p[2] - lo[2]) / tile)], [mask]); water.tint.append(max(0.0, min(1.0, tint + G['tintUp'] * math.cos(th)))); water.along.append((1.0, 0.0, 0.0)); water.flow.append((p[1] - y0, p[0] - lo[0]))
             put_lump(0.0, 0.0)
