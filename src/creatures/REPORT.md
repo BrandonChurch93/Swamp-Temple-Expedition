@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:08 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:25 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:25 PM MT, Dec 8: the four still run on the head that holds the flood's change
+
+- THE FOUR STILL RUN, alone, on `3a970a8678226e1e2aaaa39f445beff5d700861b` (begun 6:24:32 PM MT, Dec 8): tsc 0 and the build 0 are printed; the tests are under way. Beside them I run only the wait, this text and my state file's lines; no picture is opened or made and no code is read.
+- Free room on my machine: 1201 MB, read with this entry's clock; under 2 GB. I clear nothing beside a running four.
+- Owed to the deputy by its note n3260: one line by mail on the causeway's water, from git reads alone, when the four have ended.
+- Main has not moved since entry 482.
+- This entry's commit is report text alone over the four's head; it does not move the performer's whole take.
 ## 7:08 PM MT, Dec 8: the four still run on the head that holds the flood's change
 
 - THE FOUR STILL RUN, alone, on `3a970a8678226e1e2aaaa39f445beff5d700861b` (begun 6:24:32 PM MT, Dec 8): tsc 0 and the build 0 are printed; the tests are under way. Beside them I run only the wait, this text and my state file's lines; no picture is opened or made and no code is read.
