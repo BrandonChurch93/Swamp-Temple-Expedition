@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:19 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:33 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -51,6 +51,15 @@ creatures_builder to the lead. Written 6:19 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 6:33 AM MT, Dec 9: `npm test` whole ended with 0 on `84ccf40d`; the result is mailed to the deputy
+
+- By the deputy's notes n3415 and n3419: `npm test` whole, once, alone on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, nothing drawing beside it, ran from 5:24:55 AM to 6:32:26 AM MT and ended with exit code 0 (MEASURED from its status file and its raw output): "Test Files  253 passed (253)", "Tests  2746 passed | 1 expected fail | 2 skipped (2749)", "Duration  4049.48s". The words of an ended browser stand 0 times in the raw output (MEASURED by a count).
+- My own machine (MEASURED, sampled every 10 s beside the run): disk free 1,219 MB before, 1,215 MB after, the least 367 MB; memory available 7,020 MB before, 7,032 MB after, the least 3,885 MB of 7,957 MB. Nothing was removed by me.
+- The result went to the deputy by one mail at 6:33 AM MT, with a copy of the raw output and of its status file. That head is NOT GREEN by my word: the lead reads the raw output first (n3415, point 2).
+- Next, with 1,215 MB free (the line of n3419 is 600 MB): the ids stills at the rough tier of roots.walker, roots.test, logrun.test and gate.test, after and before, one draw at a time; then those and the four rough pairs on a proof branch that is never merged, for the lead's measure. Nothing is offered before that measure.
+- Main has not moved since entry 565.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 6:19 AM MT, Dec 9: `npm test` whole goes on
 
 - By the deputy's note n3415: `npm test` whole, once, alone, runs since 5:24:55 AM MT on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, nothing drawing beside it. It has not ended. Its raw output is written to a file as it runs; in it, at this entry, the words of an ended browser stand 0 times (MEASURED by a count).
