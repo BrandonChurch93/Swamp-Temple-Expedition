@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:50 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:53 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:53 PM MT, Dec 8: the four run on `7fd761cc`; slip 343
+
+- The four run alone on `7fd761cc064ebb47eb0f478b40fb3ec949d404b1` (the thirty-ninth take: the feelers work in a hold) since 10:49:37 PM. MEASURED so far from their own record: `npx tsc --noEmit -p .` 0, `npm run build` 0; the tests are under way. Not green and not red yet. The head I offer stands until they end: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (entry 496).
+- Slip 343, said plainly: after a cut of my memory (about 10:50 PM) I went on before the reread that my brief puts first: six commands, the four running beside them: two reads of my last report's text; entry 507 written and pushed (report text alone; what it says holds); a line in my notes; reads of my own texts of this evening; the fill script of the next report written in scratch, not run. No picture was opened or made, no code was read, no mail went out, nothing was deleted, started or stopped. The reread is done whole since, as reads of text alone, before this push. Slips since the report of 10:04 PM: eight (336 to 343).
+- Free room at this entry: 1509 MB (under 2 GB; beside the four I clear nothing).
+- Main has not moved since entry 506.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 10:50 PM MT, Dec 8: the feelers: the take is drawing alone (MEASURED), laid and pushed as `7fd761cc`; its four run
 
 - MEASURED by the lay's check, alone on the laid tree, 10:38:38 PM to 10:48:00 PM: `npx tsc --noEmit -p .` 0; the six near files, 55 tests passed; `tests/creatures/whole-take.test.ts`, 1 file, 32 tests passed; `src/perform/whole.test.ts`, 1 file, 126 tests passed. The performer's whole take as the check prints it: 41,080 ticks, sum `8f4c7ef821cc38fe7988f6bc8a8f2499a6dab544ce9503d62f11c8a6a2039935`, the same as on the tree before the lay (the check of the thirty-eighth take's lay). So the thirty-ninth take is a drawing alone: it does not move the performer's whole take.
