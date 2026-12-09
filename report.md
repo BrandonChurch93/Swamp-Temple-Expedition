@@ -1,6 +1,6 @@
 # perform_builder: report
 
-Time: 7:56 PM MT, Dec 8, 2026 (from the clock). The report of the limit of 6:55 PM MT (note n3045, point 1; the deputy's notes n3048, n3062), of n3187's limit of 6:51 PM MT, of n3220's of 7:45 PM MT and of n3226's of 8:00 PM MT. Since the report of 4:20 PM MT: n3178 answered by mail for `main` (4:41 PM MT); n3220 answered by mail at 6:02 PM MT (the pair from the trial camera on batch 102's tree with the far builder's `e63d9c61`, my three numbers; p3; the section below, point 10); **n3226 answered by mail at 6:10 PM MT** (the idol's own still on batch 102's tree as it stands is the same bytes as `main`'s of 4:41 PM MT: no new pair; point 11); mend 8 built, tested and pushed; **mend 9 built, tested and pushed on `main` with batch 102** (its section below, p1 and p2); **the whole four green on it, 6:36 PM to 7:55 PM MT: offered for the batch.** MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
+Time: 8:26 PM MT, Dec 8, 2026 (from the clock). The report of the limit of 8:55 PM MT (note n3045, point 1; the deputy's notes n3048, n3062); n3289's limit is 10:02 PM MT and n3295's 10:17 PM MT, both answered. Since the report of 7:56 PM MT: the head `14019dd2` called green to the deputy (7:57 PM MT); **n3289 answered by mail at 8:10 PM MT** (the list of the views named by a tick at or after tick 24,809, on paper; its section below); **n3295 answered by mail at 8:21 PM MT** (the proof for the batch that carries `14019dd2`, on paper: its commands and the two views I propose that cannot move; its section below); **mend 10 measured, built in my tree and pictured, not committed and not offered** (the pier before the murals at his looks from where he cut the roots, the hall of roots; its section below, p1 to p3). By n3289 (STATED) `14019dd2` is NOT in batch 103: it rides a batch of its own after batch 103, creatures and walk. Nothing of the tick-named views of the proof is drawn (n3289, n3295); the only frames drawn since are my own scratch frames of the murals' looks, ticks 16,600 to 18,450, preview tier (my reading of n3289: "Then go on with the look along the murals on your own branch"; if that reading is wrong, one word and I draw none). MEASURED where a number stands and a print is kept; STATED where another's word is given; UNKNOWN said so.
 
 ## Head
 
@@ -8,6 +8,7 @@ Time: 7:56 PM MT, Dec 8, 2026 (from the clock). The report of the limit of 6:55 
 
 ## Green or red, and by which lines
 
+- **Mend 10 (in my tree, not committed): not tested yet.** Two trial takes ran to their end (exit 0; 41,052 ticks, `da4ad10a`); no line of a test has run on it. The head `14019dd2` is untouched by it.
 - **GREEN on the head offered for the batch: the whole four on `b66b90c4`** (mend 9 over mend 8, on `main` with batch 102, `71194540`), alone, one worker, 6:36 PM to 7:55 PM MT (MEASURED, `gates/four-b66b90c4-green-1955.log`): build 0; `tsc` clean; the take before the lines 0; `npx vitest run` without `tests/hands/reading.test.mjs` (left out as ruled): **252 of 252 files, 2,749 passed, 1 expected fail, 2 skipped**; determinism 0; the take whole, 41,080 ticks, `4d69e795`. After it `main` (`b279374b`: `kit/CLOCK.json`, `kit/PROGRESS.md` only) was merged: the head `14019dd2`; no line ran again on those two text files. Before this one no four had run to its end since mend 7's: I stopped two on `55c28efb` (4:04 PM and 4:30 PM MT), one on `82fc1b17` (5:50 PM MT) and one on `8869c9bf` (6:03 PM MT) for the idol's stills of n3167, n3178, n3187, n3220 and n3226, which want the machine alone; stopped by a signal, so no red and no green.
 - **GREEN before it on the head's source: this folder's lines**, alone, 6:19 to 6:30 PM MT, on the merge with batch 102 and mend 9 over it (MEASURED, `gates/vtf-m9.log`): build 0; `tsc` clean; the take whole, 41,080 ticks, `4d69e795`; `src/perform` 2 of 2 files, **153 of 153**. Before it on mend 8's source: 151 of 151 (`gates/vtf-m8.log`, 4:52 to 5:02 PM MT); on `55c28efb`: 149 of 149 (`gates/vt-merge-55c28efb.log`, 3:49 to 3:58 PM MT).
 - **GREEN before it, on `main` since batch 102: the whole four on `0d13687f`** (mend 7 `25cb936c`, the bend, mend 6, and `main` with batch 99), alone, one worker, 1:06 PM to 2:25 PM MT (MEASURED, `gates/four-0d13687f-green-1426.log`): build 0; `tsc` clean; the take before the lines 0; `npx vitest run` without `tests/hands/reading.test.mjs` (left out as ruled): **252 of 252 files, 2,743 passed, 1 expected fail, 2 skipped**; determinism 0; the take whole, 41,080 ticks, `1854c0d3`.
@@ -23,6 +24,15 @@ Time: 7:56 PM MT, Dec 8, 2026 (from the clock). The report of the limit of 6:55 
 - Before mend 8 (`55c28efb`): 41,080 ticks (684.67 s; it was 41,026 on `5356f122` and `4386f4c2`), sha256 `1854c0d3` (MEASURED 12:51 PM to 1:00 PM MT, `gates/vt-m7b.log`, 149 of 149). It is the same as the take before (`3efd926b`) up to input index 34,052; the first that differs is index 34,053, his hand after the blade is put away at the idol (MEASURED, `gates/firstdiff-1302.log`). Every held look of pictures 01 to 12b lies before it. It is 54 ticks longer: the reach from his belt to the idol is longer than the one from the hand's rest, and one reach fewer is drawn from that hand's own stream, which moves what follows by a few ticks. One low line each with the new count went to the walk's and the hands' builders at about 1:03 PM MT.
 - The first input that moves his feet: index 1,006; the first that turns him: 71; the first grip: 1,765 (measured on earlier takes; all before the first index that differs).
 - The fight: nothing changed (the deputy's words of 7:19 PM and 11:16 PM MT, Dec 7). This folder's tests of the fight hold on the head.
+
+## Mend 10, in my tree, not committed, not offered: the pier before the murals at his looks from where he cut the roots (p1, p2, p3)
+
+- **The fault, mine** (SEEN 8:11 PM MT in the frames of ticks 16,600 and 16,950 of the head's take, p1 left and p2 left; MEASURED from `world/layout.json` and by `gazerun.mjs`, `gates/gaze-m10-before.log`): in the hall of roots he cuts the hanging roots from over the murals, his feet at [0.99, 0, -14.58], and stays there with two looks at what the cut laid bare (set at ticks 16,495 and 16,855). The pier "Square pier, right 1" stands 0.3 m out from the wall before the murals' near end, 1.5 m from his eyes. His first look went to the murals' middle and the pier filled the right 28 % of his frame; his second went 0.5 m further along and the pier filled the right 18 %. The code read only the lines from his eyes to the place and to a body's width of the face either side of it (`faceSeen`); the pier stood beside every one of them.
+- **The mend** (`src/perform/whole.ts`: `frameClear`, `FACE_MID`; nothing under `world/`, no key, the place he stands unchanged): a place of a face is open to a look only where nothing of the still world stands before the face's plane within the middle two thirds of his frame's width (six lines from his eyes, read every twentieth of a metre). And the places open to a look reach as far along the face as the strip he looks at lies within it (one body's width from its end; the code held them two body's widths from it, against its own comment). From where he cut, the places open are now 0.85 to 1.2 m beyond the murals' middle; his two looks go to 1.02 m and 0.85 m beyond it (MEASURED on the trial take, `gates/m10-print2.log`).
+- **SEEN after** (p1 right, p2 right; preview tier, the trial take `da4ad10a`): the pier fills the right 8 % at tick 16,600 and the right 12 % at tick 16,950; the panel with the rings stands right of the middle and the hall opens at the left. From the stop at the murals themselves (his feet at [0.80, 0, -16.0], the lantern raised) the places open were clear already and are the same set.
+- **The take with it** (MEASURED 8:20 PM MT on the trial take): **41,052 ticks, 28 fewer** (his turns to the new places are shorter), sha256 `da4ad10a`; the same as the head's take up to input index 16,494, **the first that moves is 16,495**. Every tick after the hall shifts with it. That is why it is kept apart from `14019dd2`.
+- **Not done yet:** its test and the broken copy, this folder's lines, the four. Nothing of it is committed or pushed; a debug line stands in the tree and goes before the commit.
+- **What is still wrong there, plainly** (p3, the frame after beside Picture 07). Mine: at his first look after the cut the raised lantern and his hand fill the lower left quarter of the frame (the raise at a first look stands by n2610, point 2; I leave it and name it); the blade's tip stands at the lower edge, right of the middle (n3030 allows a tip); his two looks from there show nearly the same piece of the wall, 0.17 m apart, and the wall still stands at a slant, since he stands where he cut. Not mine: the stone is flat grey with hard seams where Picture 07 has warm mossed courses; one hard pale beam where the picture has broad warm rays and dust; the hanging roots are thin orange strings where the picture has a mass of thick lit roots.
 
 ## Mend 9: the hand at his left stays low, empty, while he looks down at the idol (p1, p2)
 
@@ -66,7 +76,7 @@ Time: 7:56 PM MT, Dec 8, 2026 (from the clock). The report of the limit of 6:55 
 
 ## What I mend next, seen on the head's take
 
-- **The pier's edge at the look along the murals** (the hall of roots, `roots.murals`; pictures 07, 08 and 13 are judged there, the look drawn at tick 17,360 has a pier's edge at its right): measured first on the head's take beside Picture 07, then mended if it is mine. (The report pushed at 6:37 PM MT named the flooded room and Picture 09 here: wrong, mine; the murals stand in the hall.)
+- **Mend 10's test, its broken copy, this folder's lines and the four** (the section above); then it is committed on `agent/perform` as a head of its own, not offered until `14019dd2` has ridden.
 - After it: the lantern over the disc-and-crescent panel at the act (ask R). And the runs of an empty hand in his frame that the measure still finds (`gates/left-m9-after.log`: 31 runs on the head's take; none in a step of the break; the one left at the idol is the hand at his right reaching for it): the walking runs in the flooded room's open water (ticks 27,810 to 28,109 and 31,151 to 31,219, the hand at his left above the lowest tenth at 38 to 58 ticks each, under a least look) and the two hands at mid height on the open causeway (ticks 10,036 to 10,171) are read beside their pictures before I call any a fault; UNKNOWN until then.
 
 ## Carried from the last reports, unchanged
@@ -75,6 +85,95 @@ Time: 7:56 PM MT, Dec 8, 2026 (from the clock). The report of the limit of 6:55 
 - The take's end: a near trunk across the crown (shown in the reports of 10:49 AM to 12:16 PM MT; ask Z, not mine).
 - The alligator's turn at the crossing: no frame of mine proves it (ask T, (a)). Picture 06, the log run, is off my list (asks N, L, V). The roots across the idol (ask X) and the pale bars before the gate (ask Y) are named, not mine.
 
+## The views named by a tick of the performer's take, at or after tick 24,809 (n3289)
+
+perform_builder, 8:09 PM MT, Dec 8, 2026. Paper only: nothing was drawn for this list. Two lists of inputs were compared and stepped through the world by code; tracked text was read by a pattern. Head `14019dd2` (`agent/perform`), its take `4d69e795`, 41,080 ticks; batch 102's take `1854c0d3`, 41,080 ticks.
+
+### 1. What mends 8 and 9 move, MEASURED
+
+- **The inputs** (`diffranges.py`, `gates/diffranges-1854c0d3-4d69e795.txt`; index = the tick whose state the input makes, less one): the head, the grips, the move and the turn are the same at all 41,080 indexes. Only the hands' places differ: the hand at his right at 163 indexes (24,809 to 24,969; 24,971; 24,996), the hand at his left at 585 (24,876 to 24,942; 24,944; 24,947: mend 8; 33,994 to 34,509: mend 9).
+- **The world's state** (`replaydiff.mjs`, `gates/replaydiff-1854c0d3-4d69e795.txt`: both lists stepped side by side through `stepState`, the walker's part and each of the fifteen slots compared at every tick): the two states differ at these ticks and at no other:
+  - mend 8, ticks **24,810 to 24,998**: the walker's part (24,810 to 24,997) and the slot `hands` (to 24,998); the slot `spider` (24,811 to 24,998; it reads the hands; the animal is in the hall, not in this room); the slot `waters` (24,838 to 24,957; why, I have not traced: UNKNOWN; I take it for the lowered hand and blade at the water of the stair's foot).
+  - mend 9, ticks **33,995 to 34,510**: the walker's part and the slot `hands` alone.
+  - At every other tick, before, between and after, every part of the state is the same. Where he stands, where he looks, what he holds, what every thing of the world does: the same at every tick of the take.
+- **So: a view from the take can move only if its tick lies in 24,810 to 24,998 or in 33,995 to 34,510** (as a frame of `npm run still --take … --frame N`: N from 12,405 to 12,499, or from 16,998 to 17,255). STATED, not measured: that the page draws a tick from the state of that tick alone; I drew nothing.
+
+### 2. The views at or after tick 24,809
+
+Named as his look at a picture, from his eyes, in my report (`report.md` on `agent/perform-report`, `9cfc8dd8`, the section "Every picture's look beside its picture"):
+
+| view | tick | file and line | can mend 8 or 9 move what it shows |
+|---|---|---|---|
+| 09, the flooded room, the look at the stair's foot | held 24,804 to 24,876; drawn at 24,840 | `report.md` line 149 | **YES, mend 8.** The blade's tip leaves the lower edge right of the middle (that is the mend); the slot `waters` differs at ticks 24,838 to 24,957. Nothing else. |
+| 10, under the water | rests from 25,109, 71 ticks; drawn at 25,140 | line 150 | no |
+| 11, the camp | 28,542 to 28,681; drawn at 28,610 | line 151 | no |
+| 12, the heart, the first look | 31,682 to 31,880; drawn at 31,780 | line 152 | no |
+| 12b, his bent looks at the idol | 32,715 to 33,920; drawn at 33,300 (the frame of my command for n3144, frame 16,650) | line 152 | no (it ends 75 ticks before mend 9's first) |
+| 12b, his look before he takes the idol | 34,100 | line 152 | **YES, mend 9.** The finger tips of the hand at his left leave the lower left corner (that is the mend). Nothing else. |
+| 13, the escape inside | no tick named on today's take | line 153 | no (the escape lies after tick 34,510) |
+| 14, the escape outside | 41,000, named on the take of 41,026 ticks; the same moment lies 54 ticks later since mend 7 | line 153 | no |
+
+Named in the config (notes; the views themselves are made from a preset with no inputs, not from the take):
+
+| view | tick | file and line | can move |
+|---|---|---|---|
+| `views.escape.walker`, its note: "the escape begins at tick 32413" | 32,413 of an older take | `config/showcase.json` line 1224 | no: the view is the preset `escape` at tick 900; the take is not read |
+| the escape's two alligators "from the walker's eyes at tick 38120" (`creatures.alligator.build.escapeDrawnDownMNote`) | 38,120 of an older take (38,788 ticks long); where that glance lies on today's take I have not measured (UNKNOWN); it is made from the boat, and the take stands in `escape.boat` at tick 40,400 (MEASURED), far after 34,510 | `config/showcase.json` line 2279 | no |
+
+Named in a test: `src/scenes/escape/sinking.test.ts` line 231, a comment ("the world's page refused the take at ticks 38,160 and 38,520", an older take): no view is drawn by it; no.
+
+Named in comments of my own source, as frames seen when a fault was found (no test of mine decides by a written tick; each measures its ticks from the take): `src/perform/whole.ts` lines 530, 1048, 1851, 2628, 3435, 3507; `whole.test.ts` lines 1292, 1296, 1297, 1402, 1403, 1418, 2687; `perform.test.ts` line 308; `route.ts` line 123. Of these the frames at 24,810 (line 2628: mend 8's own) and at 34,031, 34,090 and 34,100 (mends 7 and 9) lie in the two runs; the others (29,180; 33,300; 33,905; 33,940) do not.
+
+Named in reports and logs, as history (older takes' ticks; no file draws from them): by the pattern, 455 lines in 31 tracked files name a tick or frame of 24,809 or more (`gates/ticklist-rows.txt`; the pattern takes some counts of other things for ticks). The most: `src/perform/REPORT.md` 231, `kit/PROGRESS.md` 41, `src/creatures/REPORT.md` 38, `src/hands/REPORT.md` 33, `src/core/REPORT.md` 31, `src/scenes/gate/REPORT-stone.md` 13, the look's record 8, `parts/reports/` 21. The views among them that are named again and again: the alligator at the escape's glance, tick 38,120 (creatures, look, hands; the config's line above), and the escape's two stills at ticks 38,160 and 38,520 (creatures, `kit/PROGRESS.md` lines 708 and 1910). Both lie in the escape: no.
+
+### 3. The views before tick 24,809, in one count
+
+**Nine**: eight in my report's table (01 at 800; 02 at 4,380; 03 at 5,220 and its second look at 5,609 to 5,668; 05 at 10,330; 06 at 14,351 to 14,509; 07, 08 and 13 in the hall at 17,360; 09 on the stair at 24,560) and one in the config (`views.roots.murals`, its note: tick 18,650). None can move: inputs and state are the same at every tick up to 24,809. By the pattern, 675 lines of tracked text name a tick under 24,809.
+
+### 4. What I do not know, and one file of the tools
+
+- UNKNOWN to me: the review's own list of stills (it lies in the lead's clone). If one of them is drawn from the take, section 1's two runs answer it.
+- `tools/kept-take.json` holds batch 102's take (41,080 ticks, sum `30401a0d…`). With `14019dd2` the count stays 41,080 and the sum moves: the batch that carries it writes that file anew (the tools' file; I touch none of it).
+## The proof for the batch that carries `14019dd2`, on paper (n3295)
+
+Written 8:20 PM MT, Dec 8, 2026. Nothing is drawn: these are the commands for the day the lead gives his word.
+
+**The two heads.** A = `origin/main` `b279374b` (batch 102 and the kit's two files; its take `1854c0d3`, 41,080 ticks). B = `agent/perform` `14019dd2` (the same tree but `src/perform/whole.ts` and `src/perform/whole.test.ts`: mends 8 and 9; its take `4d69e795`, 41,080 ticks). MEASURED by `git diff --stat origin/main 14019dd2`: those two files alone differ. When the batch is built on a later main, A is that main and B is the batch's tree; the ticks hold as long as nothing before them moves the take (the first line each head prints must show 41,080 ticks, and for A the sum of `tools/kept-take.json`).
+
+**Each head, once** (a scratch tree off every branch, no file of mine; `<H>` is the head, `<h>` is `A` or `B`):
+
+```
+git worktree add --detach out/work/proof-<h> <H> && cd out/work/proof-<h> && npm ci && npm run build && npm run perform -- --take whole && sha256sum out/work/takes/whole.take.json && node -e "const fs=require('fs');fs.writeFileSync('out/work/t.json',JSON.stringify(JSON.parse(fs.readFileSync('out/work/takes/whole.take.json','utf8')).take))"
+```
+
+**Each draw** (a frame is its tick halved; film tier, 1280 by 720, about 6 minutes each on four cores, MEASURED on the idol's stills; run alone):
+
+```
+npm run still -- --scene world --take out/work/t.json --frame <N> --tier film --width 1280 --height 720 --out out/work/<h>-<N>.png && sha256sum out/work/<h>-<N>.png
+```
+
+| | view | tick | `<N>` | on A and on B |
+|---|---|---|---|---|
+| (a) 1 | 09, the flooded room, his look at the stair's foot | 24,840 | 12420 | may differ: on B the blade's tip is gone from the lower edge right of the middle (mend 8); the slot `waters` differs at this tick |
+| (a) 2 | 12b, his look before he takes the idol | 34,100 | 17050 | may differ: on B the finger tips of the hand at his left are gone from the lower left corner (mend 9) |
+| (b) 1, proposed | 05, the gate | 10,330 | 5165 | the same pixels |
+| (b) 2, proposed | 14, the escape outside, from the boat | 41,000 | 20500 | the same pixels |
+
+Why these two for (b): each is his look at an approved picture (05 and 14), one 14,479 ticks before mend 8's first tick and one 6,490 ticks after mend 9's last; the gate also lies before the hall of roots, where my next mend (10, not offered) moves the take; the escape outside has the most that moves in a frame (water, the boat, the temple's fall), so it is the harder of the views to hold.
+
+**The measure of each pair of draws** (by code, nothing drawn on a picture):
+
+```
+python3 -c "import sys;from PIL import Image,ImageChops as C;a=Image.open(sys.argv[1]).convert('RGB');b=Image.open(sys.argv[2]).convert('RGB');d=C.difference(a,b);n=sum(1 for p in d.getdata() if p!=(0,0,0));print('pixels that differ',n,'of',a.size[0]*a.size[1],'in the box',d.getbbox())" out/work/proof-A/out/work/A-<N>.png out/work/proof-B/out/work/B-<N>.png
+```
+
+For (b) it must print `pixels that differ 0 … in the box None`, and the two sha256 sums are the same. For (a) it prints how many pixels differ and the box they lie in (for 24,840 I expect the lower edge right of the middle and the water of the stair's foot; for 34,100 the lower left corner); each (a) draw then goes beside its picture, 1874 by 525, unmarked, with the three numbers (the whole, the dark share, red less blue) of both.
+
+**What I do not know.** UNKNOWN: whether the page draws one frame twice to the same bytes at the film tier (I have never drawn one frame twice on one head). If a (b) pair differs, the same frame drawn a second time on A tells the draw's own noise from a move; I recommend that third draw only then. STATED, not measured: that the page draws a tick from the state of that tick alone.
+
+**After.** `git worktree remove --force out/work/proof-A; git worktree remove --force out/work/proof-B; git worktree prune`. Eight draws and two builds: about 60 minutes, alone.
+
+**One thing the lead should know before the batch is built.** My next mend (10, the murals' look in the hall of roots; in my tree, not committed, not offered) moves the take from tick 16,495 and makes it 28 ticks shorter (41,052; MEASURED on a trial take, 8:20 PM MT): with it every tick-named view after the hall shifts. It is kept apart from `14019dd2`: the head I offer stays `14019dd2`, whose proof is the one above. My recommendation: `14019dd2` rides first with this proof; mend 10 follows as a head of its own, with its own list.
 ## The idol from Picture 12b's own camera (the deputy's note n3167 of 3:59 PM MT, Dec 8; limit 5:59 PM MT)
 
 The lead's word in it: "the picture's own camera is allowed" for the idol. Points 1 and 2 are done, 4:05 to 4:18 PM MT, and mailed at 4:18 PM MT. Nothing of it is committed or pushed. Nothing of the stopped set was touched (`inside.shaft*ByFire`, `inside.openSkyByArea.8`, `lightGroups.openings`, `inside.lowMistTimesByArea.6`, any new key).
@@ -193,18 +292,26 @@ The ticks at which he holds each look are MEASURED on that take (`gates/hold-063
 37. 6:37 and 6:38 PM MT: the report pushed (`97cc1e2c`), and again with one correction (`8c000ae2`: the murals stand in the hall of roots, not in the flooded room).
 38. 7:55 PM MT: the whole four ended green on `b66b90c4` (252 of 252 files, 2,749 passed); its print kept; `main` (`b279374b`, the kit's clock and progress only) merged and pushed 7:56 PM MT (`14019dd2`); the head offered on the line below; one short mail to the deputy.
 
+39. 7:57 PM MT: one short mail to the deputy: the head `14019dd2` is ready (the four green on `b66b90c4`, `main` merged after it).
+40. 7:58 to 8:07 PM MT: his looks at the murals in the hall of roots measured on the head's take (`gazerun.mjs`, `gates/gaze-m10-before.log`, `gates/gaze-m10-before2.log`); five frames drawn at the preview tier (ticks 16,600; 16,950; 17,900; 18,200; 18,450), paired and opened, unmarked.
+41. 8:02 PM MT: n3289 saved word for word (`NOTE-2002.md`). 8:03 to 8:10 PM MT: the list it asks, on paper: the two lists of inputs compared (`diffranges.py`) and stepped side by side through the world (`replaydiff.mjs`), tracked text read by a pattern (`ticklist.py`); mailed 8:10 PM MT with the copied file. Its text is the section "The views named by a tick" below.
+42. About 8:12 PM MT: memory cut; slip 32 (four reads before the notes; in the slips below). Notes read whole 8:13 PM MT.
+43. 8:13 to 8:20 PM MT: mend 10 written in my tree (`frameClear`); two trial takes (`gates/m10-print1.log`, `gates/m10-print2.log`); the take's count and first tick that moves measured.
+44. 8:17 PM MT: n3295 saved word for word (`NOTE-2017.md`). The proof's commands written on paper and mailed 8:21 PM MT with the copied file (`report/proof.md`; its text is the section below). Nothing drawn for it.
+45. 8:21 to 8:26 PM MT: two frames of the trial take drawn at the preview tier (ticks 16,600 and 16,950), paired with the head's frames and with Picture 07, opened, unmarked (p1 to p3).
+
 ## Pictures (unmarked)
 
-- `p1.jpg` (1874 by 525, unmarked, preview tier; mend 9. Both halves the frame of tick 34,100 at the idol, the roots cut, as he puts the blade away, his look down on the idol. Left: the take before, `fcf5444b`. Right: the head's take, `4d69e795`). **Worst fault left, mine: none that I can see in the right half; in the left the finger tips of the hand at his left lie in the lower left corner, in the right they are gone. Not mine, in both: the roots across the idol are flat grey speckled straps and thin orange speckled strands.**
-- `p2.jpg` (1874 by 525, unmarked, preview tier. Left: the head's take, tick 34,100, as in p1 right. Right: Picture 12b). **Worst fault, not mine: the roots across the idol are flat grey speckled straps and thin orange speckled strands on a smooth olive trunk (stand-in pieces by the still's own print), where 12b has one thick pale cracked mossed root over a seated figure, dark bark behind, a shaft and a wall with rings; the idol reads as a small pale ball behind the straps. Mine: at this tick his look stands square before the trunk with the idol small in the middle, where 12b stands close at the idol's side (the trial camera of n3187 shows that side).**
-- `p3.jpg` (carried from the report of 6:03 PM MT, where it was p1; 1874 by 525, unmarked, film tier, 1280 by 720; for n3220. Left: batch 102's tree, `b9205df3`, with the far builder's `e63d9c61` laid over it in a scratch copy, the preset `heart` at tick 0, from the trial camera in profile at [-0.6153, 0.2761, -46.9], 0.516 m from the idol's middle. Right: Picture 12b). Judged on form, stone and roots only. **Worst fault, not mine: the one thick root across the idol is nearly black and in flat facets, with no bark, crack or moss; 12b's is pale grey, round, cracked and mossed, and the frame as a whole is darker than the bar (65.3 where 76 to 87 is asked). Then: the idol is a large smooth head over a short curl, where 12b has a seated figure with its knees drawn up; the trunk is one smooth olive mass without bark.**
+- `p1.jpg` (1874 by 525, unmarked, preview tier; mend 10, not committed. Both halves the frame of tick 16,600 in the hall of roots, his first look at the murals after he cut the roots from over them, the lantern raised. Left: the head's take, `4d69e795`. Right: the trial take with mend 10, `da4ad10a`). **Worst fault left, mine: the raised lantern and his hand fill the lower left quarter of the frame in both halves (the raise stands by n2610, point 2). In the left the pier fills the right 28 % of the frame; in the right it is a strip at the right edge and the panel with the rings stands free.**
+- `p2.jpg` (1874 by 525, unmarked, preview tier; mend 10. Both halves the frame of tick 16,950, his second look from the same place. Left: the head's take. Right: the trial take). **Worst fault left, mine: the wall stands at a slant and the look shows nearly the same piece of it as his first; the blade's tip stands at the lower edge right of the middle. In the left the pier fills the right 18 %; in the right about 12 %. Not mine: one hard pale beam across the hanging roots.**
+- `p3.jpg` (1874 by 525, unmarked, preview tier. Left: the trial take with mend 10, tick 16,600, as in p1 right. Right: Picture 07, the hall of roots). **Worst fault, not mine: flat grey stone with hard seams, thin orange strings for roots and one hard pale beam, where Picture 07 has warm mossed courses, a mass of thick lit roots and broad warm rays with dust; the picture looks down the hall, the murals small at its right, and his look here stands close to the wall. Mine: the lantern over the lower left quarter.**
 
 ## What comes next
 
-1. **Now:** the head `14019dd2` is offered on the `FOR THE BATCH` line and called green to the deputy (7:57 PM MT). Next the look along the murals in the hall of roots, measured on the head's take, alone.
+1. **Now:** mend 10 (the pier before the murals; in my tree): its test with a broken copy, this folder's lines, then committed and pushed on `agent/perform` as a head of its own and the four on it. It is NOT offered: `14019dd2` stays the head on the `FOR THE BATCH` line until it has ridden (n3289: a batch of its own after batch 103, creatures and walk). One low line with the new count of ticks (41,052 on the trial take) goes to the walk's and the hands' builders when it is committed.
 2. The idol's pairs: every pair asked so far is with the deputy (n3167, n3178, n3220, n3226). If another take is to be drawn from the trial camera, I draw it at once in a scratch copy as before (the four is stopped for it); the camera stays as it is (n3187). The far builder has the entry, the line and the command to draw its own takes from it (STATED by far: the deputy's n3234).
 3. n3167: the view's entry rides a batch only on the lead's word; by n3187 a move of the layout's 12b camera would be a world change, a draft addendum for the lead's word: I draft none unasked. Point 4, the escape's block trial with the engine's builder: I wait for its two answers (n3164 did not come to me; UNKNOWN to me what it asks).
-4. Then the next worst fault of my part beside its picture: the pier's edge at the look along the murals (the hall of roots, Picture 07; the report pushed at 6:37 PM MT said the flooded room, wrongly). After it: the lantern over the disc-and-crescent panel at the act (ask R); the runs of an empty hand in his frame that are left, each read beside its picture first.
+4. The proof for the batch that carries `14019dd2` (n3295): on paper, in its section; I draw nothing of it until the deputy's word. Then the next worst fault of my part beside its picture: the lantern over the disc-and-crescent panel at the act (ask R); the runs of an empty hand in his frame that are left, each read beside its picture first.
 5. Nothing more at the bend (n3118). Asks O, P, Q, R, T, U, V, W, X, Y, Z, AA stand with my recommendations; I go by (a) in each until a word comes.
 
 ## Asks, one line each, with my recommendation (n3045, point 2: I go by my recommendation, on my branch, where it can be taken back)
@@ -237,7 +344,7 @@ The ticks at which he holds each look are MEASURED on that take (`gates/hold-063
 - Z (not mine, named; new). The take's last 5.5 seconds show a near trunk and no crown: from about tick 40,700 to the end (41,032) the layout's "Near trunk right of the break" stands across the line from his eye to the top of the tree (MEASURED from the layout by code, `gates/last-0910.log`, `gates/end-0916.log`: a cylinder 2.8 m wide at the water, centre x 4.7, z 38.0; the boat goes from the last stop at x 2.3, z 38.0 toward x 8.3, z 58.0, and so behind that trunk as seen from the temple; at tick 41,028 the trunk stands from -0.24 to 0.08 of his half frame, the tree's top at 0.00; by 0.4 of that width, which the layout's note gives the trunk above its buttress, it is across from about 40,830). The line is clear for 3.3 of the stop's 6 seconds only (40,500 to about 40,700). Seen in this report's picture of tick 41,000. (a) an addendum bends the boat's last line so that it stays left of that trunk (straight on from the stop, at x 2.3, would do), and the film ends on the crown as SP12 says; (b) the trunk is moved; (c) it stays. I recommend (a). Where he looks is mine and mends nothing here: the trunk is between. The idol is in his hand at that look and out of his frame, as `world/inventory.json` has it ("In the walker's hand at the last look back (outline). Not in frame."): nothing changed.
 - AA (mine; new). Two things at the bend at the idol. (1) The config has no key for the most share of his frame's height a thing may fill at a close look; the 0.42 of n3099 stands once in `src/perform/whole.ts` (`CLOSE_SHARE_MOST`, the note cited beside it). (a) a key in the config, for instance under `performer.build`, and I read it by code; (b) it stays in my code. I recommend (a); until then (b). (2) I read 0.42 as the share at his look resting on the idol (MEASURED 0.419 to 0.420). At his looks about him from the same bent place the flat frame draws the idol up to 0.432 where it stands a third of the half width aside (before the bend: 0.340 against 0.332). (a) as built; (b) the bend comes down until no tick with the idol in frame is past 0.42: about 0.408 resting. I recommend (a): his eye stands in one place, no step is nearer.
 
-FOR THE BATCH: 14019dd2 (the whole four green on `b66b90c4`, 6:36 PM to 7:55 PM MT, on `main` with batch 102; `14019dd2` is that head with `main` at `b279374b` merged after the four: two text files of the kit, `kit/CLOCK.json` and `kit/PROGRESS.md`, nothing else). Over batch 102 it brings mend 8 (`03261806`: the hand at his right rests low while he stands and the other puts a thing away; the blade's tip no longer stands up into his look at the stair's foot in the flooded room) and mend 9 (`b66b90c4`: the hand at his left stays low, empty, while he looks down at the idol and puts the blade away; its finger tips no longer lie in the lower left corner). Files of `src/perform/` alone. The take: 41,080 ticks (the same count), `4d69e795`; the first tick that moves against batch 102's take `1854c0d3` is 24,809. Called green to the deputy by mail at 7:57 PM MT.
+FOR THE BATCH: 14019dd2 (the whole four green on `b66b90c4`, 6:36 PM to 7:55 PM MT, on `main` with batch 102; `14019dd2` is that head with `main` at `b279374b` merged after the four: two text files of the kit, `kit/CLOCK.json` and `kit/PROGRESS.md`, nothing else). Over batch 102 it brings mend 8 (`03261806`: the hand at his right rests low while he stands and the other puts a thing away; the blade's tip no longer stands up into his look at the stair's foot in the flooded room) and mend 9 (`b66b90c4`: the hand at his left stays low, empty, while he looks down at the idol and puts the blade away; its finger tips no longer lie in the lower left corner). Files of `src/perform/` alone. The take: 41,080 ticks (the same count), `4d69e795`; the first tick that moves against batch 102's take `1854c0d3` is 24,809. Called green to the deputy by mail at 7:57 PM MT. By n3289 (STATED, the lead's ruling of 8:00 PM MT) it is NOT in batch 103: it rides a batch of its own after batch 103, creatures and walk, with every tick-named view after tick 24,809 drawn again; the list of those views and the proof's commands are in this report (n3289, n3295), nothing of them drawn. Mend 10 (not committed) is NOT part of this offer: it moves the take from tick 16,495 and shortens it by 28 ticks.
 
 ## Open points, carried
 
@@ -323,6 +430,8 @@ FOR THE BATCH: 14019dd2 (the whole four green on `b66b90c4`, 6:36 PM to 7:55 PM 
 
 A time written without the clock: the mail to the far builder (its view entry and camera line, DATA) names itself "6:21 PM MT"; the clock stood at 6:19 PM when it went out.
 
+32. Dec 08, about 8:12 PM MT (clock 20:13 at the read): after a cut of memory four commands went out (rows of `world/layout.json` read by jq, lines of `src/perform/whole.ts` read by sed and rg, for the murals' look) before the saved notes were read again. Read whole at 8:13 PM. Nothing was written to git or to any file in between; no note was missed.
+
 ## Disk
 
-- Free 4530 MB.
+- Free 4499 MB.
