@@ -791,12 +791,13 @@ describe('a sample of a room that holds water', () => {
     expect(look.water.roomSiltSun01).toBeLessThan(0.6);
     expect(look.water.roomSiltSun01).toBeGreaterThan(look.water.deepSun01);
     // The silt's colour: an amber brown (red over green over blue), lighter than the swamp's black water in each
-    // number, and dark still: it gives back under a tenth of the light on it.
+    // number, and dark still: it gives back under a fifth of the light on it.
+    // The bound moved from a tenth with the silt 0.19/0.135/0.08 (the lead's word, 2:56 PM MT, Dec 8), measured in the water's window of the flooded room's view: mean 54.3 against the picture's 70.1 (before: 50.3), dark share 50.1% against 20.3% (before: 54.9%).
     const silt = look.water.roomSiltColour;
     expect(silt[0]).toBeGreaterThan(silt[1]);
     expect(silt[1]).toBeGreaterThan(silt[2]);
     for (let k = 0; k < 3; k += 1) expect(silt[k]).toBeGreaterThan(look.water.deepColour[k]);
-    expect(Math.max(...silt)).toBeLessThan(0.1);
+    expect(Math.max(...silt)).toBeLessThan(0.2);
     expect(silt[2] / silt[0]).toBeGreaterThan(0.25);
     expect((u.uSee.value as THREE.Vector4).z).toBeCloseTo(room.waterY - room.bedY, 9);
     expect((u.uResolution.value as THREE.Vector2).toArray()).toEqual([64, 36]);
