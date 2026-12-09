@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:48 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:54 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:54 PM MT, Dec 8: slip 321 said; the fallen spider and the flood, begun by reading
+
+- SLIP 321 (MEASURED from my own state file): after a cut of my memory at about 5:50 PM I ran nine commands before the reread of my brief and notes. All nine were reads of text for the step named below: the walk's types, timing and table; my own slot's type and my tests; the config and the layout, read by code; one clock read. No picture was viewed or made, no mail sent, no commit, no push, nothing deleted, no file edited, nothing that moves the take. The reread was then done whole, with nothing running.
+- The scratch draw of the hall's light (entry 473) is handed over: two mails to the deputy at about 5:49 PM, before its limit of 5:59 PM, with the six pairs as copies (MEASURED from my copies of the mails). One key moved in scratch alone, `inside.bounceTimesByArea.6.times` 3.0 to 4.0; the bar is not met and I recommended against the step: it lifts the shadows only.
+- Begun: the deputy's note n3183 (4:51 PM) passes on a ruling it names as the lead's own of 4:48 PM: the fallen spider lies where it fell from the fight until the flood, and from the tick the escape's water begins to rise it is not drawn; it goes while the hall is out of his sight; the change is made in my own state code with a test.
+- TWO LINES READ AGAINST EACH OTHER here, and I name both (rule 8 of my brief). The lead's note n2170, point 2: "It lies there still on the way out (kit/02-SUBJECT.md, line 41: "what the walker did to it still done")". The ruling as n3183 gives it: "From the tick the escape's water begins to rise it is not drawn: the flood has taken it." I take the newer word, as the deputy orders it. MEASURED at 5:54 PM: main's record at `2927407a0a90f5899a8cf2f5f4300f1a13981ba4` does not hold the ruling of 4:48 PM, so until I read it there it is STATED by the deputy, and I say so wherever I offer the head.
+- So far reads alone, no edit. MEASURED by reading: the drawing is handed the spider's own slot and nothing else, so the change lies in the slot; the walk's table gives the state the table stands in at each tick. UNKNOWN yet, and measured before anything is pushed: the tick of the performer's whole take at which the body stops being drawn, where he stands then, and whether the take's sum moves. If it moves the take, it stays unpushed until the lead's own word is in the record (the notes n3043 and n3044).
+- Main has not moved since entry 473.
+- The four have not run on this tip. The offered head stays `22845f6271d461d49694abd94e6b55b45d1b1033`, green by its four alone (entry 464).
+- This entry's commit is report text alone. It does not move the performer's whole take.
 ## 5:48 PM MT, Dec 8: slip 320 said; the scratch draw's six frames are drawn
 
 - SLIP 320 (MEASURED from my own state file): after a cut of my memory at about 5:36 PM I ran four commands before the reread of my brief and notes: a read of what main brought to its record; one line added to entry 472 and its push with the merge of main (`48cc34d49b70b93f98f8722245f2da9a91dafeaa`, report text and main's record and clock alone); a wait loop; one poll. No picture was viewed or made, no mail sent, nothing deleted, no code changed, nothing that moves the take. The reread was then done whole, as reads of text alone, beside the running still.
