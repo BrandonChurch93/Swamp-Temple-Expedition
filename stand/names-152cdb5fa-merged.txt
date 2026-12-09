@@ -1,0 +1,5 @@
+names, git diff --name-only 152cdb5fa862ab80a114d5c4135bad07a1dc1ca1 af18176df30efd7de58ae9c9becc23ec70b2e906  (written 10:26 AM MT, Dec 9; main by my own fetch: 23256994646f030b2c0bb4a28cb2688bc6451285)
+kit/PROGRESS.md
+git diff --stat:
+ kit/PROGRESS.md | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)

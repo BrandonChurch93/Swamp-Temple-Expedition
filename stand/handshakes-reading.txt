@@ -1,0 +1,35 @@
+THE FAILED HANDSHAKES IN TRY1 (n3462, point 7). By reading alone, no run. Written 10:29 AM MT, Dec 9, 2026 (the clock).
+
+MEASURED, from stand/B38/film-logrun.test.try1.log (the browser's own lines, printed by the driver under
+"Browser logs:" because the call failed; stamps UTC, MT + 7 h; the browser was launched 16:31:38.9):
+  62 lines "ERROR:net/socket/ssl_client_socket_impl.cc:946] handshake failed; returned -1, SSL error code 1,
+  net_error -100", every one from the same process and thread of the browser (21448:21482).
+  By second (count): 16:31:44 (12), :46 (6), :48 (6), :51 (6), :55 (4), :56 (2), 16:32:02 (2), :03 (4), :12 (4),
+  :13 (2), :27 (4), :29 (2), :49 (2), :50 (2), :53 (2), 16:33:22 (2). So: from 5 s after launch, in bunches, the
+  gaps growing from 2 s to 29 s; the last pair, 16:33:22.5, is the last line the browser wrote before it closed
+  (the tool ended 16:33:28).
+  The other lines of that log: the launch line, "<launched> pid=21413", and 27 dbus lines of 16:31:38 to :39,
+  which every run has.
+
+WHERE THEY WENT: NO LOG SAYS. The lines name no host, no address and no port. net_error -100 is the browser's
+  number for a connection closed by the far side; that is the number's meaning in its source, STATED, not a
+  finding about this run.
+
+WHAT THE OTHER LOGS HOLD (MEASURED by grep over every log of mine under out/work/perform/gates and the proof's files)
+  "handshake failed" stands in try1's log and in no other file (the two other hits are my own copy of try1's
+  inner log and my reading's text).
+  The four's one failure (stand/four-23670d067-1.log, the seq test's trial): its "Browser logs:" hold 27 dbus
+  lines and 8 others; 0 handshake lines.
+  The diagnostic draw (driver's switch on, the browser's whole output written): 0 handshake lines; and every
+  request the page made went to http://127.0.0.1 (3,352 lines name that host; 0 name an https address). So in
+  that draw the page asked for nothing over a secured line, and the browser itself tried none that failed.
+  A draw that ends well without the switch prints none of the browser's lines, so whether such lines stood in
+  today's other whole draws is UNKNOWN.
+
+WHAT FOLLOWS, AND WHAT DOES NOT
+  The page's own requests are to this machine alone (diagnostic); so in try1 either the browser itself (not the
+  page) tried those connections, or the page did something it did not do in the diagnostic: which, UNKNOWN.
+  Whether the handshakes have anything to do with the browser's end: UNKNOWN. They stand in the one draw that
+  died and in none of the two other logs that hold a browser's lines.
+  If the four runs with the switch on, the browser's lines of every launch are kept, and I say whether such
+  lines show there, in which test and at which second.
