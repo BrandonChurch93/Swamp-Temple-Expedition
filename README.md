@@ -75,7 +75,7 @@ A set of address parameters, never shown on the page. They can be joined with `&
 | `tier` | The quality tier: `rough` (1 sample a pixel, the default), `preview` (4) or `film` (16). | `?tier=preview` |
 | `seed` | The seed of everything random, a whole number from 0 to 4294967295. Without it the seed is the config's, 1936. | `?seed=7` |
 | `preset` | Where the walk starts: `start`, the name of a unit (`boardwalk`, `gate`, `heart` and the others in `config/showcase.json`), `boardwalk.before`, `boardwalk.after` or `escape.start`. The record of a drawn take says whether the place behind its preset is built (`presetBuilt`). | `?preset=boardwalk` |
-| `view` | A diagnostic view in place of the clean picture. The page knows twelve names: `standins`, `ids`, `albedo`, `normals`, `depth`, `texels`, `light`, `fires`, `water`, `colliders`, `path`, `messages`. Which of them the scene in front has built, the page's `info()` says. | `?view=depth` |
+| `view` | A diagnostic view in place of the clean picture. The page knows these names (`DIAGNOSTICS` in `src/capture/interface.ts`): `standins`, `ids`, `albedo`, `normals`, `depth`, `texels`, `light`, `fires`, `water`, `colliders`, `path`, `messages`. Which of them the scene in front has built, the page's `info()` says. | `?view=depth` |
 | `stats` | A line of numbers at the foot of the page. | `?stats=1` |
 
 Other words the address takes (`src/capture/interface.ts`): `scene` (`world` or `testscene`), `device` (`desktop` or `headset`), `turn` (`snap` or `smooth`, how the stick of a headset's controller turns the walker), `take` (above), `part` with `look=1` (the look of one part, for `npm run look`), and `words=off` (in `capture` only: the picture without the floating words).
@@ -146,4 +146,4 @@ The numbers measured so far, each with where it was measured, are in `QUEST.md`.
 
 ## Credits
 
-`CREDITS.md` holds the credits. No outside file is in the repo (`ASSETS.md`, Outside files). The scripts of the built site hold code of five packages (read on a site built from `main` at `23256994`), and the build writes their notices into the site as `THIRD-PARTY-NOTICES.txt`: `three` (MIT), `opentype.js` (MIT), `rolldown` (MIT), `vite` (MIT) and the font `@fontsource/literata` (OFL-1.1).
+`CREDITS.md` holds the credits. No outside file is in the repo (`ASSETS.md`, Outside files). The scripts of the built site hold code of these packages (read on a site built from `main` at `23256994`), and the build writes their notices into the site as `THIRD-PARTY-NOTICES.txt`: `three` (MIT), `opentype.js` (MIT), `rolldown` (MIT), `vite` (MIT) and the font `@fontsource/literata` (OFL-1.1).

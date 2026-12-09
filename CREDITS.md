@@ -12,7 +12,7 @@ None. `ASSETS.md`, Outside files, reads "none yet": no model, picture, sound or 
 
 The build writes the name, the version, the licence field and the whole licence text of each package into the site as `THIRD-PARTY-NOTICES.txt` (`src/build/notices.ts`). Read from that file on a site built from `main` at `23256994`, Dec 9, 2026 (the sign of copyright is written here as "(c)"):
 
-| Package | Version | Licence | Copyright line |
+| Package | Version (as `package-lock.json` holds it) | Licence | Copyright line |
 | --- | --- | --- | --- |
 | `three` (published as `super-three`) | 0.185.0 | MIT | Copyright (c) 2010-2026 three.js authors |
 | `opentype.js` | 2.0.0 | MIT | Copyright (c) 2020 Frederik De Bleser |
@@ -28,9 +28,9 @@ As `ASSETS.md`, Terms of the tools, gives them:
 
 - `@iwsdk/core` 1.1.0 (MIT): installed, and no code of it is in the built site.
 - `typescript` 7.0.2 (Apache-2.0), `vitest` 4.1.12 (MIT), `playwright-core` 1.65.1 (Apache-2.0): build and test time only.
-- Chromium, Playwright build 1255 (the BSD licence with three clauses): the browser the build draws with.
-- Blender 4.5.17 LTS (GPL): makes the models by script; the program never ships.
-- `ffmpeg` and `ffprobe` 8.0.1 (GPL): encode and read video; the programs never ship.
+- Chromium, in the build of Playwright's that `ASSETS.md` names (the BSD licence with three clauses): the browser the build draws with.
+- Blender, in the version `ASSETS.md` pins (GPL): makes the models by script; the program never ships.
+- `ffmpeg` and `ffprobe`, in the version `ASSETS.md` gives (GPL): encode and read video; the programs never ship.
 - `iwer` 2.9.2, the headset emulator of the tests: test time only. `ASSETS.md` says the registry gives MIT (STATED there, not read by this file's writer) and that its row is owed.
 - `meshoptimizer` 1.1.1 stands under `devDependencies` in `package.json`. Its licence: UNKNOWN here, `ASSETS.md` does not name it.
 
@@ -43,7 +43,7 @@ As `ASSETS.md`, Terms of the tools, gives them:
 ## Sounds
 
 - No sound file is in this repo (`README.md`, Where the sound files live).
-- `audio/LEDGER.csv` records 69 calls to ElevenLabs (its first row is of Dec 3, 2026, 1:23 AM MT, its last of Dec 3, 2026, 2:31 PM MT), with 1,937 credits charged in all: 63 with the model `eleven_text_to_sound_v3`, 3 with `eleven_text_to_sound_v2`, 3 with `eleven_v4`. `audio/records/` holds 65 text records of cue rows and `prompts.json`; they are words, not sound.
+- `audio/LEDGER.csv` records the calls to ElevenLabs, a row for each: `time_mt` gives its time, `model` the model called, `charged_credits` what it cost, and `running_total` of the last row the credits charged in all. This file holds none of those numbers, since the ledger grows. `audio/records/` holds a text record for each cue row worked on, and `prompts.json`; they are words, not sound.
 - `ASSETS.md`, Sounds, reads "none yet". Which sounds are kept for the world, and so owe a row there and a line here, is not settled in this file.
 
 ## Music
