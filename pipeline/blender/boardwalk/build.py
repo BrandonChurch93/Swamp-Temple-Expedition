@@ -1757,7 +1757,7 @@ def way_vines(s, part, rng):
         kerb_out = max(abs((Vector(t_['centre']) - c).dot(ax)) + t_['size'][0] / 2 for t_ in kerbs); kerb_top = max(t_['centre'][1] + t_['size'][1] / 2 for t_ in kerbs)
         # Where a wing stands, in the solid's frame: from how far across, and between which places along the way.
         wing_at = [((Vector(t_['centre']) - c).dot(ax), t_['size'][0] / 2, (Vector(t_['centre']) - c).dot(az), t_['size'][2] / 2) for t_ in wings]
-        tally = {'whole': 0, 'stubs': 0, 'lengths': 0, 'onWater': 0, 'lyingM': 0.0, 'shortestM': 1e9, 'longestM': 0.0, 'highestRestM': 0.0}
+        tally = {'whole': 0, 'stubs': 0, 'lengths': 0, 'onWater': 0, 'lyingM': 0.0, 'shortestM': 1e9, 'longestM': 0.0, 'highestRestM': 0.0, 'lowestDownM': 1e9}
         for mat_, shp_ in list(PARTS[part].items()):
             if mat_ == V['material']: continue
             t_ = shape(still, mat_); t_.v, t_.f, t_.uv, t_.col = list(shp_.v), list(shp_.f), list(shp_.uv), list(shp_.col)
@@ -1771,17 +1771,31 @@ def way_vines(s, part, rng):
             local = [p_ - foot for p_ in pts_[a_:b_ + 1]]; lr = [rad_[q_] * (1 + 2 * st_['twin']) for q_ in range(a_, b_ + 1)]; girth = max(lr)
             chord = pts_[hi_end] - foot; long_ = sum((pts_[q_ + 1] - pts_[q_]).length for q_ in range(a_, b_))
             mid = sum((p_ - c).dot(ax) for p_ in pts_[a_:b_ + 1]) / len(local); side = 1.0 if mid >= 0 else -1.0
+            def short(q_):
+                s_ = q_.copy()
+                if s_.w < 0: s_.negate()
+                return s_
+            def down(q_, lo_):
+                """The lowest its skin comes over the paving on its way from standing on its lower end to its rest, as the page turns it
+                (src/scenes/boardwalk/moves.ts, poseOfNode: the place by s(2 - s), the turn by s * s of its angle, the short way round). A length for the water: 0."""
+                if wet_: return 0.0
+                axis_, angle_ = short(q_).to_axis_angle(); y0 = min(foot.y, paving + lr[fi]); y1 = paving + Co['overPavingM'] - lo_
+                return min(y0 + (y1 - y0) * t_ * (2 - t_) + min((Quaternion(axis_, angle_ * t_ * t_) @ p_).y - g_ for p_, g_ in zip(local, lr)) for t_ in (u_ / 12 for u_ in range(13))) - paving
             def turned(th, x0, z0):
                 """Laid along the heading th with its middle at x0 across and z0 along: the turn (rolled about the heading until it lies as flat as it can),
                 how low its skin reaches under its lower end, and where its points lie across and along."""
-                h_ = ax * math.cos(th) + az * math.sin(th); align = chord.normalized().rotation_difference(h_); best_ = None
+                h_ = ax * math.cos(th) + az * math.sin(th); align = chord.normalized().rotation_difference(h_); rolls = []
                 for j_ in range(24):
                     q_ = Quaternion(h_, 2 * math.pi * j_ / 24) @ align; ys = [(q_ @ p_).y for p_ in local]
-                    lo_ = min(y_ - g_ for y_, g_ in zip(ys, lr)); hi_ = max(y_ + g_ for y_, g_ in zip(ys, lr))
-                    if best_ is None or hi_ - lo_ < best_[0]: best_ = (hi_ - lo_, q_, lo_)
+                    lo_ = min(y_ - g_ for y_, g_ in zip(ys, lr)); hi_ = max(y_ + g_ for y_, g_ in zip(ys, lr)); rolls.append((hi_ - lo_, q_, lo_))
+                # Take 166 (take 165: a length went up to 0.216 m under the paving while it toppled, found by tests/scenes/causeway-vines.test.ts): a bowed
+                # length lies flat two ways round, and the longer way round swings it through the paving. Of the rolls at which it lies as flat as the flattest
+                # (to flatWithinM), the one on whose way down its skin stays highest over the paving, then the one with the least turn.
+                least = min(o_[0] for o_ in rolls); near_ = [(o_, down(o_[1], o_[2])) for o_ in rolls if o_[0] <= least + Co['flatWithinM']]
+                best_, dip_ = min(near_, key=lambda o_: (-round(min(0.0, o_[1]), 3), short(o_[0][1]).angle))
                 _, q_, lo_ = best_; flat = [((q_ @ p_).dot(ax), (q_ @ p_).dot(az)) for p_ in local]
                 mx = sum(o_[0] for o_ in flat) / len(flat); mz = sum(o_[1] for o_ in flat) / len(flat)
-                return q_, lo_, [(o_[0] - mx + x0, o_[1] - mz + z0) for o_ in flat], best_[0]
+                return q_, lo_, [(o_[0] - mx + x0, o_[1] - mz + z0) for o_ in flat], best_[0], dip_
             def fits(flat):
                 if not wet_: return max(abs(o_[0]) for o_ in flat) <= Co['edgeHalfM']
                 if min(side * o_[0] for o_ in flat) - girth < kerb_out + Ow['clearM']: return False
@@ -1796,7 +1810,7 @@ def way_vines(s, part, rng):
                 if best is None or score > best[0]: best = (score, got)
             if best is None and wet_: return False  # no room on the water for it: it lies on the paving like the others
             # No room found at any turn: along the way, under where it hung.
-            q_, lo_, flat, tall = best[1] if best else turned(math.pi / 2, max(-Co['withinHalfM'], min(Co['withinHalfM'], mid)), 0.0)
+            q_, lo_, flat, tall, dip_ = best[1] if best else turned(math.pi / 2, max(-Co['withinHalfM'], min(Co['withinHalfM'], mid)), 0.0)
             base = (water - Ow['sunkOfRadius'] * girth) if wet_ else (paving + Co['overPavingM'])
             rest = c + ax * flat[fi][0] + az * flat[fi][1]; rest.y = base - lo_
             if wet_:
@@ -1807,7 +1821,7 @@ def way_vines(s, part, rng):
             NODES[own] = {'node': f'length-{k_:02d}', 'pivot': foot, 'p': rest, 'q': q_,
                           'moves': {'kind': 'fall', 'startShare': round(r_.uniform(*Co['startShare']), 3), 'dropShare': round(share, 3), 'from': [round(v_, 4) for v_ in foot], 'drop': [round(v_, 4) for v_ in drop]}}
             laid.extend(flat); tally['lengths'] += 1; tally['onWater'] += 1 if wet_ else 0; tally['lyingM'] += long_; tally['shortestM'] = min(tally['shortestM'], long_); tally['longestM'] = max(tally['longestM'], long_)
-            if not wet_: tally['highestRestM'] = max(tally['highestRestM'], tall + Co['overPavingM'])
+            if not wet_: tally['highestRestM'] = max(tally['highestRestM'], tall + Co['overPavingM']); tally['lowestDownM'] = min(tally['lowestDownM'], dip_)
             print('WAY VINES LIES', f'length-{k_:02d}', 'on the water' if wet_ else 'on the paving', 'lengthM', round(long_, 2), 'girthM', round(2 * girth, 3), 'hungAcrossM', round(mid, 2), 'footFromM', round(foot.y - paving, 2), 'restAcrossM', [round(min(o_[0] for o_ in flat), 2), round(max(o_[0] for o_ in flat), 2)], 'restAlongM', [round(min(o_[1] for o_ in flat), 2), round(max(o_[1] for o_ in flat), 2)])
             return True
         for i_, m_ in enumerate(made_stems):
@@ -1851,7 +1865,7 @@ def way_vines(s, part, rng):
             if not (k_ in wet and lay(k_, m_, a_, b_, True)): lay(k_, m_, a_, b_, False)
         box = sum(1 for i_, m_ in enumerate(made_stems) for a_, b_ in kept[i_] for p_ in m_['pts'][a_:b_ + 1] if abs((p_ - c).dot(ax)) < Co['halfM'] and p_.y < paving + Co['cutOverPavingM'][0])
         print('WAY VINES CUT', json.dumps({'part': cut, 'stemsWhole': tally['whole'], 'stubs': tally['stubs'], 'lengths': tally['lengths'], 'onTheWater': tally['onWater'], 'lyingM': round(tally['lyingM'], 2), 'shortestM': round(tally['shortestM'], 3), 'longestM': round(tally['longestM'], 3),
-              'highestSkinOfALyingLengthOverPavingM': round(tally['highestRestM'], 3), 'pointsOfHangingStemsInTheOpening': box, 'kerbOuterFaceM': round(kerb_out, 3), 'kerbTopY': round(kerb_top, 3), 'waterY': water, 'fallSeconds': fall_s,
+              'highestSkinOfALyingLengthOverPavingM': round(tally['highestRestM'], 3), 'lowestSkinOfALengthOnItsWayDownOverPavingM': round(tally['lowestDownM'], 4), 'pointsOfHangingStemsInTheOpening': box, 'kerbOuterFaceM': round(kerb_out, 3), 'kerbTopY': round(kerb_top, 3), 'waterY': water, 'fallSeconds': fall_s,
               'nodes': 1 + tally['lengths'], 'stillBarkTriangles': len(bsh.f), 'stillEndTriangles': len(ends.f)}))
     print('WAY VINES', json.dumps({'part': part, 'stems': made, 'wideM': w, 'highM': h, 'deepM': d}))
 
