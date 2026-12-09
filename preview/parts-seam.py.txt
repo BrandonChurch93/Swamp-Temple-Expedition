@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Every part of every sweep against the frame AS DRAWN (n3516 point 5). By code only; no picture is opened on a screen
+or written: the seam PNG (the drawn frame of the range's first tick) is read as numbers.
+usage: python3 parts-seam.py <join script> <parts folder> <seam folder> <out text>
+A part's frame is read at full size 960x540, as BT.601 and as BT.709, range tv, exact rounding (the deputy's reading:
+setparams=colorspace=..:range=tv,scale=flags=accurate_rnd+full_chroma_int,format=rgb24); the figure is the signed mean
+of (part minus PNG) over all pixels, R G B, of 255. 'the script reads it as' is the join script's own matrix(p).
+For an s2 part two frames are read: its frame 0 and the first frame of the second half of its first group (frame hb/2):
+the frame the join takes as sweep 2's first picture."""
+import sys, os, re, glob, json, subprocess, numpy as np
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import joinlib as L
+js, d, seam, outp = sys.argv[1:5]
+ns = L.load(js); R = ns['R']; matrix = ns['matrix']; nframes = ns['nframes']
+lines = []
+def say(x):
+    print(x, flush=True); lines.append(x)
+def tags(p):
+    j = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_space,color_range,color_primaries,color_transfer', '-of', 'json', p]))['streams'][0]
+    return 'space %s, range %s, primaries %s, transfer %s' % tuple(j.get(k, 'none') for k in ('color_space', 'color_range', 'color_primaries', 'color_transfer'))
+def dec(p, cs, n):
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', p, '-vf', "select='eq(n\\,%d)',setparams=colorspace=%s:range=tv,scale=flags=accurate_rnd+full_chroma_int,format=rgb24" % (n, cs), '-vsync', '0', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
+    return np.frombuffer(raw, np.uint8).reshape(540, 960, 3).astype(np.float64)
+def f3(x): return '%+.2f %+.2f %+.2f' % tuple(x)
+say('EVERY PART AGAINST THE FRAME AS DRAWN: part minus the seam PNG of the range\'s first tick, signed mean R G B of 255, full size; the rule: the reading the join script uses must be within 0.5 in every channel')
+bad = []; t = 0
+for name, frames in R:
+    tick = 2 * t; t += frames; drawn = frames // 8
+    pn = glob.glob(os.path.join(seam, '*-%s-tick%06d.png' % (name, tick)))
+    if len(pn) != 1: say(f'{name}: NO SEAM PNG for tick {tick} in {seam}'); continue
+    png = np.asarray(Image.open(pn[0]).convert('RGB')).astype(np.float64)
+    a = os.path.join(d, name + '-s1.mp4'); b = os.path.join(d, name + '-s2.mp4')
+    if not (os.path.exists(a) and os.path.exists(b)): say(f'{name}: PART NOT HERE YET'); continue
+    first1 = None
+    for sweep, p in ((1, a), (2, b)):
+        m = matrix(p); hold = nframes(p) // drawn
+        for fn in ([0] if sweep == 1 else [0, hold // 2]):
+            x601 = dec(p, 'smpte170m', fn); x709 = dec(p, 'bt709', fn); used = x709 if m == 'bt709' else x601
+            dv = (used - png).reshape(-1, 3).mean(0); ok = bool(np.abs(dv).max() <= 0.5)
+            mad = np.abs(used - png).mean()
+            if sweep == 1: first1 = used; when = f'frame 0 = the drawn frame of tick {tick}, THE PNG\'S OWN TICK'
+            elif fn == 0:
+                same = np.abs(used - first1).mean()
+                when = (f'frame 0; this part holds BOTH sweeps: its frame 0 is sweep 1\'s picture of tick {tick}, THE PNG\'S OWN TICK (to the s1 part\'s frame 0: signed {f3((used - first1).reshape(-1, 3).mean(0))}, mean absolute {same:.2f}); the join does not take this frame, it tells the part\'s colour' if same < mad + 1.0 and hold >= 4 and same < 3.0 else
+                        f'frame 0; to the s1 part\'s frame 0: signed {f3((used - first1).reshape(-1, 3).mean(0))}, mean absolute {same:.2f}: NOT sweep 1\'s picture: a later tick than the PNG')
+            else: when = f'frame {fn} = SWEEP 2\'S FIRST PICTURE, the one the join takes: tick {tick + 8}, 8 TICKS LATER THAN THE PNG (no PNG of its own tick exists: the figure holds the walker\'s movement over 8 ticks too; to the s1 part\'s frame 0: signed {f3((used - first1).reshape(-1, 3).mean(0))})'
+            judged = not (sweep == 2 and fn != 0)
+            say(f'{name} sweep {sweep} ({os.path.basename(p)}; tags: {tags(p)}); {when}: as 601 {f3((x601 - png).reshape(-1, 3).mean(0))}; as 709 {f3((x709 - png).reshape(-1, 3).mean(0))}; THE SCRIPT READS IT AS {"709" if m == "bt709" else "601"}: {f3(dv)}; mean absolute {mad:.2f}; ' + (('WITHIN 0.5' if ok else 'BEYOND 0.5') if judged else ('within 0.5' if ok else 'beyond 0.5 (8 ticks later: not judged by this line; see the frame 0 line)')))
+            if judged and not ok: bad.append(f'{name} sweep {sweep}')
+say('PARTS BEYOND 0.5 in the script\'s reading, at the PNG\'s own tick: ' + (', '.join(bad) if bad else 'none'))
+open(outp, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')

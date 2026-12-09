@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""The ORDER measured on every range, every slot against ALL the wanted pictures of its range (n3514). By code only:
+no picture is opened or written; every frame is read as 96x54 RGB numbers by the matrix the join script reads it by.
+usage A (the real joined file, every range):
+  python3 join-order.py <join script> <parts folder> <joined mp4> <out text> [--keep r6=<keep folder>] [--only rK]
+usage B (ONE range through the join script's own chain, before any join; the wanted pictures from keep files):
+  python3 join-order.py <join script> --chain rK <s1 part> <s2 part> <keep folder> <out text> [--grey]
+A SLOT is one drawn frame's place: 4 video frames, 8 ticks. Slot s of a range shows tick (range's first tick + 8 s);
+even slots are sweep 1's drawn frames, odd slots sweep 2's. The joined file's slot is read at its second video frame.
+WANTED pictures of a range, in tick order: from keep files where given (one video frame a drawn frame: s1-r*.mp4,
+s2-r*.mp4), else from the two parts: sweep 1's drawn frame j = r<k>-s1.mp4 file frame ha*j+1, sweep 2's = r<k>-s2.mp4
+file frame hb*j+hb/2+1 (inside sweep 2's frame for both shapes of an s2 part). Differences: mean absolute, of 255,
+over R, G, B (with --grey: over one grey number a pixel, 0.2126 R + 0.7152 G + 0.0722 B).
+SIDE (a second measure for a slot whose nearest picture is not its own): with A = its own wanted picture and B = the
+nearest one, the shown frame's place on the line from B to A, by least squares over all numbers:
+sum((shown - (A+B)/2) * (A-B)) / sum((A-B)^2): +0.50 = it is A, -0.50 = it is B, about 0 = the encode kept nothing of
+what tells A from B. FULL SIZE: the same two measures at 960x540 for those slots, from the parts' own frames."""
+import sys, os, glob, subprocess, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import joinlib as L
+A = sys.argv; js = A[1]
+ns = L.load(js); R0 = ns['R']; matrix = ns['matrix']; nframes = ns['nframes']; chain = ns['chain']
+lines = []
+def say(x):
+    print(x, flush=True); lines.append(x)
+GREY = '--grey' in A
+def prep(x):
+    if not GREY: return x
+    return np.rint(x.astype(np.float32) @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)).astype(np.uint8)[..., None]
+def keepframes(keep):
+    t1 = np.concatenate([L.read(p, matrix(p)) for p in sorted(glob.glob(f'{keep}/s1-r*.mp4'))])
+    t2 = np.concatenate([L.read(p, matrix(p)) for p in sorted(glob.glob(f'{keep}/s2-r*.mp4'))])
+    n = min(len(t1), len(t2)); T = np.empty((2 * n,) + t1.shape[1:], dtype=np.uint8); T[0::2] = t1[:n]; T[1::2] = t2[:n]
+    return T, [f'{keep}/s{1 + s % 2}-r*.mp4 keep frame {s // 2}' for s in range(2 * n)]
+def partframes(a, b, drawn):
+    x = L.read(a, matrix(a)); y = L.read(b, matrix(b)); ha = len(x) // drawn; hb = len(y) // drawn
+    T = np.empty((2 * drawn,) + x.shape[1:], dtype=np.uint8); src = [None] * (2 * drawn)
+    for j in range(drawn):
+        fa = ha * j + min(1, ha - 1); fb = hb * j + hb // 2 + (1 if hb >= 4 else 0)
+        T[2 * j] = x[fa]; src[2 * j] = f'{os.path.basename(a)} frame {fa}'
+        T[2 * j + 1] = y[fb]; src[2 * j + 1] = f'{os.path.basename(b)} frame {fb}'
+    return T, src
+def full(p, m, n):
+    """one frame at full size as RGB numbers"""
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-vf', f"select='eq(n\\,{n})',setparams=colorspace={m}:range=tv,scale=flags=accurate_rnd+full_chroma_int,format=rgb24", '-vsync', '0', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.uint8).astype(np.int16)
+def order(name, O, T, src, tick0, what_o, what_t):
+    """O: one frame a slot, shown; T: the wanted pictures of the range, in tick order"""
+    O = prep(O); T = prep(T); n = min(len(O), len(T)); Ti = T[:n].astype(np.int16).reshape(n, -1)
+    step = np.abs(Ti[1:] - Ti[:-1]).mean(axis=1); med = float(np.median(step))
+    right = tie = wrong = 0; odd = []; own = np.empty(n)
+    for s in range(n):
+        dist = np.abs(Ti - O[s].astype(np.int16).reshape(-1)).mean(axis=1); b = int(dist.argmin()); own[s] = dist[s]
+        if b == s: right += 1; continue
+        if dist[s] - dist[b] < 0.05: tie += 1; kind = 'within 0.05'
+        else: wrong += 1; kind = 'ANOTHER NEARER BY MORE'
+        D = (Ti[s] - Ti[b]).astype(np.float64); E = O[s].astype(np.float64).reshape(-1) - (Ti[s] + Ti[b]) / 2.0
+        share = float((E * D).sum() / max((D * D).sum(), 1e-9))
+        odd.append((s, b, float(dist[s]), float(dist[b]), float(np.abs(Ti[s] - Ti[b]).mean()), kind, share))
+    say(f'{name} (ticks {tick0} to {tick0 + 8 * n}; shown: {what_o}; wanted pictures: {what_t}): slots {n}; nearest is the wanted one {right}; wanted within 0.05 of the nearest {tie}; another nearer by more {wrong}; median step between neighbouring wanted pictures {med:.3f}; a slot to its own wanted picture: median {float(np.median(own)):.3f}, most {float(own.max()):.3f} (slot {int(own.argmax())}, tick {tick0 + 8 * int(own.argmax())})')
+    for s, b, ds, db, dm, kind, share in odd:
+        word = ('ITS OWN PICTURE by the side measure; NEIGHBOURS TOO ALIKE for the first measure' if share > 0.1 else 'NEIGHBOURS TOO ALIKE: the encode kept too little of their difference to tell' if share >= -0.1 else 'THE OTHER PICTURE BY THE SIDE MEASURE TOO: TO BE LOOKED AT')
+        say(f'  {name} slot {s}, tick {tick0 + 8 * s} ({kind}): nearest to the picture of slot {b}, tick {tick0 + 8 * b} ({src[b]}); difference to its own picture {ds:.3f}, to that one {db:.3f}; those two wanted pictures between themselves {dm:.3f} ({100 * dm / med:.0f}% of the range\'s median step {med:.3f}); SIDE {share:+.2f}; by code: {word}')
+    return right, tie, wrong, odd
+if A[2] == '--chain':
+    name, a, b, keep, outp = A[3], A[4], A[5], A[6], A[7]
+    frames = dict(R0)[name]; tick0 = 2 * sum(f for nm, f in R0[:[nm for nm, _ in R0].index(name)])
+    drawn = frames // 8; ha = nframes(a) // drawn; hb = nframes(b) // drawn; ma = matrix(a); mb = matrix(b)
+    c = chain(0, 0, 1, ha, hb, ma, mb, frames)
+    o = L.small(['-i', a, '-i', b, '-filter_complex', c + ';[v0]' + L.tail('bt709') + '[o]', '-map', '[o]'], 'bt709')
+    T, src = keepframes(keep)
+    say(f'ONE RANGE THROUGH THE CHAIN of {js} (no join): {name}, parts {a} and {b}; output frames {len(o)} of {frames}' + ('; GREY numbers' if GREY else '; R, G, B'))
+    order(name, o[1::4], T, src, tick0, 'the chain\'s output, second frame of each slot', 'the keep files in ' + keep)
+else:
+    d, joined, outp = A[2], A[3], A[4]
+    keeps = dict(x.split('=', 1) for x in A[A.index('--keep') + 1:A.index('--keep') + 2]) if '--keep' in A else {}
+    R = [r for r in R0 if r[0] == A[A.index('--only') + 1]] if '--only' in A else R0
+    o = L.read(joined, 'bt709'); total = sum(f for _, f in R)
+    say(f'THE ORDER ON THE JOINED FILE {joined}: {len(o)} frames read, wanted {total}; every slot of a range against ALL the wanted pictures of that range; the joined file read as BT.709, each part by the matrix the join reads it by')
+    g = 0; tot = [0, 0, 0]; look = []
+    for name, frames in R:
+        tick0 = 2 * sum(f for nm, f in R0[:[nm for nm, _ in R0].index(name)]); drawn = frames // 8
+        O = o[g + 1:g + frames:4]
+        a = os.path.join(d, name + '-s1.mp4'); b = os.path.join(d, name + '-s2.mp4')
+        T, src = partframes(a, b, drawn)
+        r = order(name, O, T, src, tick0, f'joined frames {g} to {g + frames - 1}', 'the two parts ' + name + '-s1.mp4, ' + name + '-s2.mp4')
+        for i in range(3): tot[i] += r[i]
+        look += [(name, g, tick0, s, x[1], src) for x in r[3][:40] for s in [x[0]]]
+        if len(r[3]) > 40: say(f'  ({name}: {len(r[3])} such slots; the full-size measure below is made for the first 40)')
+        if name in keeps:
+            Tk, srck = keepframes(keeps[name])
+            order(name + ' AGAINST THE KEEP FILES', O, Tk, srck, tick0, f'joined frames {g} to {g + frames - 1}', 'the keep files in ' + keeps[name])
+        g += frames
+    say(f'ALL RANGES: slots {sum(tot)}; nearest is the wanted one {tot[0]}; wanted within 0.05 of the nearest {tot[1]}; another nearer by more {tot[2]}')
+    for name, g, tick0, s, bb, src in look:   # the same two measures at full size 960x540, for every slot named above
+        f = full(joined, 'bt709', g + 4 * s + 1).astype(np.float64); P = []
+        for t in (s, bb):
+            pn, fn = src[t].split(' frame '); pp = os.path.join(d, pn); P.append(full(pp, matrix(pp), int(fn)).astype(np.float64))
+        D = P[0] - P[1]; share = float(((f - (P[0] + P[1]) / 2) * D).sum() / max((D * D).sum(), 1e-9))
+        say(f'  FULL SIZE, {name} slot {s}, tick {tick0 + 8 * s}: joined frame {g + 4 * s + 1} to its own picture {np.abs(f - P[0]).mean():.3f}, to the picture of tick {tick0 + 8 * bb} {np.abs(f - P[1]).mean():.3f}; the two pictures between themselves {np.abs(D).mean():.3f}; SIDE {share:+.2f}')
+open(outp, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
