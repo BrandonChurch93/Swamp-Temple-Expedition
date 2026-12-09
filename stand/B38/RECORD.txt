@@ -1,0 +1,18 @@
+B38, the after half of logrun.test's film pair over turn 1. Written 10:25 AM MT, Dec 9, 2026 (the clock).
+
+Plainly: stand/B38/film-logrun.test.png is THE SECOND DRAW of this still on this head, made with the driver's
+switch on (DEBUG=pw:browser,pw:protocol,pw:api,pw:error), after try1's browser closed. The cause of that closing
+is NOT KNOWN. It was drawn as the one diagnostic draw of n3459, not for the record; the lead let it stand as the
+after half by n3462, point 2, on his own hash of it from GitHub being A38's. No third draw of this still is made.
+
+  head     152cdb5fa862ab80a114d5c4135bad07a1dc1ca1 (agent/perform-stand-take38, tree ac544a892), no tracked file changed
+  command  npm run still -- --scene world --view logrun.test --tier film --width 2480 --height 1395 --out out/work/probe/film-logrun.test.png
+  try1     begun 09:31:38, FAILED 09:33:28 after 110 s, exit 1: "still: page.evaluate: Target page, context or browser
+           has been closed". No still. Its log stays beside this file: stand/B38/film-logrun.test.try1.log.
+  second   begun 09:49:18, ended 10:12:25, 1,387 s, exit 0; the browser's own exit code 0; 1378.77 s to draw, 2.17 s to
+           load, 16 samples (stand/B38/film-logrun.test.log; stand/diag/). Least free memory 4,998 MB, least free
+           disk 3,515 MB (stand/diag/memory-5s.txt).
+  the file stand/B38/film-logrun.test.png, 4,097,408 bytes, untouched (a copy of the tool's own output), sha256
+           50b78b48004c4ffe9d4c78509f851671f6645ce4c9420cf95b5a8fa749c67fc9; its record film-logrun.test.json.
+  A38      stand/A38/film-logrun.test.png (before, on 4b2fbc469): the same sha256 (MEASURED by sha256sum on my machine).
+           The same bytes are the same pixels; no pixel hash was computed anew for B38.

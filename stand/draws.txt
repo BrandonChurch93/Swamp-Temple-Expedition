@@ -88,3 +88,9 @@ the two tries. One machine, one draw at a time; every draw's exit 0, no draw tri
    No second try was made: written to the deputy first (n3453, e). The line my script printed for this draw
    carries A38's sha256: it read the file left in the scratch tree by the before draw; that copy was moved out of
    stand/B38 at once and is no record of B38.
+2f. (10:25 AM MT, Dec 9) B38 now has a still: the SECOND draw on 152cdb5fa, made with the driver's switch on as the one
+   diagnostic draw of n3459 (09:49:18 to 10:12:25, exit 0), after try1's browser closed, cause not known. By n3462,
+   point 2, it may stand as the after half if the lead's own hash of it from GitHub is A38's. File sha256
+   50b78b48004c4ffe9d4c78509f851671f6645ce4c9420cf95b5a8fa749c67fc9, the same as A38's: 0 px differ (the same bytes).
+   Least free disk 3,515 MB, least free memory 4,998 MB (stand/diag/memory-5s.txt). Record: stand/B38/RECORD.txt.
+   try1's log stays: stand/B38/film-logrun.test.try1.log. No third draw of this still.
