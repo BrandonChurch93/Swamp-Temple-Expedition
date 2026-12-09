@@ -21,5 +21,5 @@ READING "while the four runs (first reading)" at Dec 09 10:52:15 MT (17:52:15 UT
   REMARK on the first reading (by the lines above; the kernel log's stamps are in the machine's zone, UTC; MT is 7 hours less):
     the five kills are of Dec 5 09:42, Dec 5 19:14, Dec 5 21:01, Dec 6 03:23 and Dec 6 22:25 MT, each a chrome process of 2.7 to 3.0 GB.
     The kernel log's newest line stands 329,068 s after the start of Dec 3 10:00:46 UTC, that is Dec 6 22:25 MT: it holds no line of any kind since.
-    So no kill is counted today: not at the four's one failure (Dec 9, 08:28 to 08:40 MT), not at try1 (Dec 9, 09:31 to 09:33 MT).
+    So no kill is counted today: not in the four that had the one failure (Dec 9, 07:15 to 08:40 MT), not at try1 (Dec 9, 09:31 to 09:33 MT).
     memory.events' "oom" reads 0 beside "oom_kill" 5; memory.peak is the most since the group was made, its time not known.
