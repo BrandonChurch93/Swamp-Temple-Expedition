@@ -20,15 +20,20 @@
       "id": "sideroom.side-passage-step-up-2",
       "name": "Side passage step up 2",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/side-passage-step-up-2.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
@@ -65,30 +70,40 @@
       "id": "sideroom.side-passage-step-up-5",
       "name": "Side passage step up 5",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/side-passage-step-up-5.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
       "id": "sideroom.side-passage-step-up-6",
       "name": "Side passage step up 6",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/side-passage-step-up-6.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
@@ -170,15 +185,20 @@
       "id": "sideroom.side-passage-roof",
       "name": "Side passage roof",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/side-passage-roof.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
@@ -257,15 +277,20 @@
       "id": "sideroom.cell-wall-right-of-the-camera",
       "name": "Cell wall, right of the camera",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/cell-wall-right-of-the-camera.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
@@ -312,30 +337,40 @@
       "id": "sideroom.cell-roof-main",
       "name": "Cell roof, main",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/cell-roof-main.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
       "id": "sideroom.cell-roof-edge",
       "name": "Cell roof, edge",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/cell-roof-edge.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
