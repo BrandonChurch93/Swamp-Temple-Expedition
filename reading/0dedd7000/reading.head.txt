@@ -1,0 +1,8 @@
+head: 0dedd700020e2f990426081772fa338a505b4e10
+branch: agent/scenes-far-wave
+status --short:
+?? node_modules
+tracked files changed: 0
+command: npx vitest run tests/hands/reading.test.mjs
+start: Wed Dec  9 22:29:25 UTC 2026 | 3:29:25 PM MT | 1796855365
+free before: 1951 MB (df -m)
