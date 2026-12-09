@@ -113,6 +113,31 @@ export function walkTakeOf(file, { format, name = 'the file' }) {
   return { take, entries: file.areas.map((e) => ({ unit: e.unit, tick: e.tick })), list: typeof file.list === 'string' ? file.list : null };
 }
 
+/**
+ * Whether a file handed to `--take` is the file the walk and the performer write (`npm run walk`, `npm run perform`):
+ * it holds its take under `take`, beside its format and its areas. A take itself holds none of the three.
+ */
+export function holdsWalkTake(file) {
+  return Boolean(file) && typeof file === 'object' && !Array.isArray(file) && ['format', 'take', 'areas'].some((key) => file[key] !== undefined);
+}
+
+/**
+ * What `--take <file>` hands to the page. The file is a take itself ({ preset, seed, inputs, frames }) or the file the
+ * walk and the performer write, which holds the take under `take`. That file was handed to the page whole: every field
+ * of a take may be left out, so nothing was refused, and the page played a take of no inputs and of no stated length
+ * (kit/PROGRESS.md, Open items: "`npm run seq -- --take` reads no inputs from the performer's take file"). It is read
+ * here as `--walk` reads it, held to the walk's own format name and refused in words where it is not as the walk writes
+ * it. A take itself passes as it is, for takeFaults to read.
+ *   format   the walk's name for its take file; asked for only where the file holds its take under `take`
+ * Returns { take, walk }: `walk` is what walkTakeOf read ({ take, entries, list }), and null for a take itself.
+ */
+export function takeGiven(file, { format = null, name = 'the file' } = {}) {
+  if (!holdsWalkTake(file)) return { take: file, walk: null };
+  if (typeof format !== 'string' || !format) throw new Error(`${name} holds its take under \`take\`, as the walk and the performer write it, and the walk on this branch names no format for that file (src/walk/play.ts has no TAKE_FORMAT)`);
+  const walk = walkTakeOf(file, { format, name });
+  return { take: walk.take, walk };
+}
+
 /** The name the walk gives its take file, from the walk's own module; null where the walk on this branch names none yet. */
 export function takeFormatOf(walkModule) {
   const name = walkModule?.TAKE_FORMAT;
