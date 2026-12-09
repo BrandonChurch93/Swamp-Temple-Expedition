@@ -2,6 +2,18 @@
 
 Written Dec 4, 2026, 10:51 AM MT (clock). The lead reads here what its step rests on (the lead's note n2441, point 3). Newest landing first.
 
+## agent/scenes-near-logrun: the high limbs' moss full at the limb and thin at its foot (take 161) (on down my list after the deputy's note n3071)
+
+Written Dec 8, 2026, 6:27 PM MT (clock). The head before it, `ec7b61ab` (take 160 with main's batch 101), is green by its four (3:10:21 to 4:21:39 PM MT, Dec 8). Before this section's commit, on its tree (MEASURED): `npm run parts` 0; `npx tsc --noEmit -p .` 0; the small run 0 (34 files, 211 tests passed: the gate's, the boardwalk's, the landing's, the log run's and the crossing's folders, `tests/scenes`, `tests/parts`, `tests/tools/gate.test.mjs`); `npm run build` 0. The four have not run on the head this section is laid on when it is written.
+
+- What changes: `public/models/gate/hanging-moss.glb` (the same triangles and bytes, so its row in `public/models/gate/models.json` stands as it is), `parts/PARTS.json` by `npm run parts`, one line of `ASSETS.md`. No line of the page's code changes. No file of the log run changes. No file of the boardwalk, the crossing or the landing changes. No new part.
+- Why: beside `S05` each tress of take 160 drew as a narrow upright stroke of one width with a blunt foot, where `S05`'s moss hangs full at the bough and thins into the fog.
+- What is laid: the same 124 tresses on the same two limbs of my fog trunk at the upper right of `gate.test`; each is 1.7 times as wide at its top and narrows to 0.12 of its width at its foot.
+- MEASURED: hanging moss 71,952 -> 71,952 triangles, 5,901,688 -> 5,901,688 bytes; the thin limbs' file unchanged, byte for byte (the runner's checks).
+- SEEN, unmarked: one frame of `gate.test` at the film tier beside `S05` and beside take 160's frame. Each tress now hangs as a beard, full at the limb and running out to a point, where take 160's were strips with a square foot. Plainly nearer `S05`'s moss in shape. KEPT.
+- Still reads wrong, plainly: the tresses are hard-edged grey-brown blades with dark streaks, where `S05`'s moss is soft, feathery, pale and lit from behind; they hang apart, each alone, where `S05`'s hang in veils; the limb that carries them draws paler than the fog; the trunk draws near black against the pale fog (the light and fog are the look's). Not drawn for this take: `boardwalk.look`, `crossing.test`, `landing.test` (no file of theirs changes).
+- The pairs and the words: `pipeline/blender/gate/looks/gate-high-limbs-take-161.txt` with `gate-test-S05-and-take-161-film.jpg` and `gate-upper-right-S05-take-160-and-take-161-film.jpg` at `d2a8e53e2eb7a8858ba21d058b6be1cf1028bf3b` on `agent/scenes-near-bake`.
+
 ## agent/scenes-near-logrun: limbs with hung moss high at the gate's upper right (take 160) (on down my list after the deputy's note n3071)
 
 Written Dec 8, 2026, 3:08 PM MT (clock). The head before it, `597691ae` (take 157 on main `84938bf6`), is green by its four (1:15:57 to 2:27:31 PM MT, Dec 8). Before this section's commit, on its tree (MEASURED): `npm run parts` 0; `npx tsc --noEmit -p .` 0; the small run (34 files, 211 tests) passed; `npm run build` 0 (2:55 to 2:57 PM MT, on the trial as it is laid here). The four have not run on the head this section is laid on when it is written.
