@@ -311,12 +311,12 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 8:57 PM MT. 1 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 69.9 of 72.0 hours used, 2.1 left (running).
+- Clock tick, Dec 8, 2026, 9:24 PM MT. 27 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 70.4 of 72.0 hours used, 1.6 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 103.9 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 98.2).
+- Build time so far, measured only (build work has no hour cap): 104.3 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 98.6).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -1010,7 +1010,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1550 MB free (MEASURED Dec 8, 8:57 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1540 MB free (MEASURED Dec 8, 9:24 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
