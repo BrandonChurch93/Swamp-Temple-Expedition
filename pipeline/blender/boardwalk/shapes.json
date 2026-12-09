@@ -546,7 +546,8 @@
   "file": "landing-bed-under-the-landing.glb",
   "moss01": 1,
   "alsoNote": "Take 162 (Dec 8, 2026; the deputy's note n3311): also: the other beds the step is run on, each with its unit and its file; the same moss01. The crossing's bed lies under the same water and the same low sun as the landing's, so it carries the same mask from its first built pass.",
-  "also": [{"unit": "crossing", "file": "crossing-bed-under-the-crossing.glb"}]
+  "deepNote": "Take 162, third pass (Dec 8, 2026): deep01 in a row of also: the blue of COLOR_0 (open skin; 0 says the skin lies deep) set to 1 - deep01 for every point of that bed under the water line. Why: after the mounds were lowered the crossing's bed still showed red-orange where the low sun reaches it (crossing.test, film tier: 1,996 points by one rule; 0 before the bed); the look draws a deep skin darker by its own number (read, not changed). The landing's bed names no deep01 and keeps its blue.",
+  "also": [{"unit": "crossing", "file": "crossing-bed-under-the-crossing.glb", "deep01": 1}]
  },
  "render": {
   "masks": {

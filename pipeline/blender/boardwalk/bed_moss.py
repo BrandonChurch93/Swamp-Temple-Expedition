@@ -54,6 +54,10 @@ def main(src, dst, tree):
             low = P[:, 1] < water; full = int(round(float(STEP['moss01']) * 65535))
             moved += int((C[low, 0] != full).sum()); under += int(low.sum()); points += len(P)
             C[low, 0] = full
+            # Take 162, third pass (Dec 8, 2026): a bed of bedMoss.also that names deep01 also gets the blue of COLOR_0 (open skin) set to
+            # 1 - deep01 under the water line: the bed lies deep. A bed that names no deep01 (the landing's) keeps its blue.
+            if 'deep01' in bed:
+                C[low, 2] = int(round((1 - float(bed['deep01'])) * 65535))
             b[co:co + 8 * ca['count']] = C.astype('<u2').tobytes()
     open(dst, 'wb').write(bytes(b))
     print('bed moss:', os.path.basename(src), 'water line y', water, '| points', points, '| under the water line', under, '| moss mask moved on', moved,
