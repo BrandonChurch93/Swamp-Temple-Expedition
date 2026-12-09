@@ -1,6 +1,6 @@
 # engine_builder: report
 
-Time: 12:47 AM MT, Dec 9 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
+Time: 11:54 AM MT, Dec 9 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
 
 FOR THE BATCH: none (the lead's ruling of 4:29 PM MT, Dec 8, n3180, word for word: "not for batch 102, and not for any batch as it stands". The head agent/core-state 0816e7f54a89c9f5c5751a9d468d20f96a4a053d holds the rim rule of the gathering, 5dc82cd2; the five were green whole on 6f074d22, 3:03 to 4:26 PM MT, Dec 8, and over that the head holds words and the kit's files alone, with no five run; it is NOT offered. The rim work is parked until the lead's five conditions stand together on the newest batch; nothing else of mine stands over a244f4fc, which main holds)
 
@@ -43,6 +43,97 @@ FOR THE BATCH: none (the lead's ruling of 4:29 PM MT, Dec 8, n3180, word for wor
 - The five before it, alone on 79950490 (the look point of alligator.test and the mend of the frames kept whole; main d14fd403, batch 84), 9:12 to 10:15 AM MT, MEASURED: green whole: tests 249 files, 2664 passed, 1 expected fail, 2 skipped, 2610.05 s; determinism PASS; perform 0; walk 0; world determinism PASS in 1018 s.
 - The hash that the world determinism prints, old and new (n2930): on 79950490 bb4d5d7cb053436758c735f31f4a3ce76a9ef57a9e607acbd741270f7d44b316, the one the gate printed on batch 84; on 9c6c0033 3f30bd6c0ac0b2c8e191789575dcaf3f245c179c99deaf4f077956cb1ae028e3, the one the gate printed on batch 85 (parts/reports/batch-85.md, line 87), which lacks 3221dad1, 9e9d9457 and d2f4abf1: the hash moved with main, by no commit of mine. MEASURED.
 - Memory in the tests of the run on 9c6c0033, by the sampler every 2 s (ask L), MEASURED: three graphics processes at once at the most, 3,833 MB together (the largest 1,358 MB), all browser processes 8,491 MB in 35, 55 MB left at the least at 10:56 AM MT, and one kill by the kernel two minutes later. On 79950490 it was 76 MB at the least and no kill.
+
+## n3469: the preview recording of the whole walk; I am the second machine: the timing (written 11:54 AM MT, Dec 9)
+
+- Machine, MEASURED: boot 5:14 PM MT, Dec 2 (btime 1796256880 of /proc/stat); `oom_kill 3` (/proc/vmstat), the same 3 before and after every run here; 4 cores; 7,957 MB of memory; disk 2,177 MB free at 11:30 AM, 1,822 MB at 11:53 AM (the scratch tree's site and the take lie there now). No GPU: the browser draws in software.
+- Tree, MEASURED: the scratch tree out/work/wt-trial, a worktree of my clone, detached at main 23256994646f030b2c0bb4a28cb2688bc6451285; built there (8.0 s); the page was let through the door of the head.
+- The take, MEASURED: `npm run perform -- --take whole` there (55 s). out/work/takes/whole.take.json sha256 1854c0d37aa3353102fa277a00ea7298be9e5a48a4f02e86ddca725c7aff60dc; whole.inputs.json sha256 bc1d8ed0be0bd91b646130970ce9749ef01ff8af42e2a0d0d2e4adee871dcc26.
+- TWO LINES THAT READ AGAINST EACH OTHER: the note says 38,788 ticks, 646.47 s (by src/perform/REPORT.md); the take this tree writes is 41,080 ticks, 684.67 s (11.41 min), 20,541 frames at 30 a second, 77 of 77 acts (the tool's own lines). I use what the tree writes: at 15 a second that is 10,271 frames, at 30 a second 20,541.
+- The first ticks of the take's own list: landing 0, boardwalk 2913, crossing 5365, causeway 8605, gate 11217, logrun 14095, roots 16018, flooded 24766, sideroom 28275, heart 31530, escape 34204.
+- The frames timed: the heart, from frame index 15766 (tick 31532, the first tick on the step of 15 a second at or after 31530), every second frame index, so every fourth tick.
+- How the tool gives the step, by reading (src/capture/interface.ts 858 to 866, tools/seq.mjs): `npm run seq` asks the page for frame n; the page runs the state through EVERY tick up to tick 2n by the take's inputs, draws nothing between, then draws that one frame at the time n/30 s. The scratch flag --step 2 asks for every second n. So a file encoded at 15 a second plays the take in its own time. The hands-at-the-head rule was asked at every drawn frame and held.
+- SECONDS A FRAME, MEASURED, rough tier, the heart, nothing beside it on the machine:
+  - 1280 by 720: 19.6 s a frame (12 frames, gaps of 19 to 21 s by the files' own times). I stopped it there: 200 frames would have taken 67 minutes, past your hour for the first mail. About 63 s apart from it to open the page, load the take and run to tick 31532.
+  - 960 by 540: 10.86 s a frame (30 frames, gaps 9 to 12 s). About 60 s to open, load and run to the tick.
+  - 640 by 360 (not asked; added to see whether the time goes with the pixels): 5.78 s a frame (11 frames after the first).
+  - So NOT 200 frames: 12, 30 and 12. The gaps are even, so the figure stands; said plainly as it is not what the note asked.
+- A walk through the whole take, MEASURED (960 by 540, rough, 21 frames at even steps of 2,054 ticks; each figure holds the run of the ticks between and, where a unit is entered, its loading): landing 4.4; boardwalk 12.7; crossing 10.0 and 4.2; causeway 5.1; gate 12.7; logrun 11.0; roots 13.9, 5.8, 17.6, 11.0, 24.0; flooded 8.8; sideroom 4.5 and 8.5; heart 11.4; escape 39.0 (with its loading), 18.5, 9.1, 9.1. Mean of the 20 after the first frame: 12.1 s. So the heart is NOT the heaviest: the roots (up to 24 s) and the escape (18.5 s) are heavier to draw; the heart is near the mean.
+- A WHOLE RECORDING ON THIS MACHINE ALONE, at 15 a second (10,271 frames), by arithmetic on the heart's figure (the walk's mean is about a tenth over it): rough 1280 by 720: 56 hours; rough 960 by 540: 31 hours; rough 640 by 360: 16.5 hours. NOTHING OF POINT 4 FITS 6:30 PM on this machine, and no split over two or three machines of this speed mends it. The preview tier draws 4 samples where rough draws 1 (config tiers), so it will be slower still; tools has that figure.
+- What would fit, for the lead to choose (arithmetic, UNKNOWN until timed): 640 by 360 rough at 5 a second (every 12th tick; 3,424 frames) is 5.5 hours of one machine, 2.8 hours on two; 480 by 270 rough at 15 a second about 8 hours of machine time (not timed).
+- Disk in a recording, MEASURED: a frame of 960 by 540 is about 0.73 MB as PNG; a run of 500 frames holds about 365 MB until it is encoded.
+- TWO LINES AGAINST EACH OTHER, the disk: `work.freeDiskGb` is 10 and the tool refuses a run of frames under it; the lead's point 3 says stop under 600 MB. The scratch flag --need-disk-gb 0.6 puts the lead's figure in the place of the config's for this recording.
+- Stand-ins a viewer will see: the page said "the take was drawn on the stand-in scene (world)"; the record's own list by unit is owed with the recording.
+- The scratch change, in the scratch tree alone, never committed (tools/seq.mjs; no file under src/, world/ or config/ changed):
+
+```diff
+diff --git a/tools/seq.mjs b/tools/seq.mjs
+index b89ea1708..04970c1d7 100644
+--- a/tools/seq.mjs
++++ b/tools/seq.mjs
+(hunk at line 73 of the file; the hunk mark of git is written out in words, as this report holds no at-sign)
+   const { flags } = readFlags();
+   const config = readConfig();
+   const settings = seqSettings(config);
++  // SCRATCH, never committed (the deputy's note n3469: the preview recording of the whole walk): the size of a run, the
++  // step between two drawn frames, and the lead's disk figure for this recording in the place of work.freeDiskGb.
++  if (flags.width !== undefined) settings.width = Number(flags.width);
++  if (flags.height !== undefined) settings.height = Number(flags.height);
++  const step = flags.step !== undefined ? Number(flags.step) : 1;
++  if (!Number.isInteger(step) || step < 1) throw new Error('--step is a whole number of frames, 1 or more');
++  if (flags['need-disk-gb'] !== undefined) config.work.freeDiskGb = Number(flags['need-disk-gb']);
+   const tier = typeof flags.tier === 'string' ? flags.tier : settings.tier;
+   if (typeof config.tiers[tier] !== 'object') throw new Error(`--tier ${tier} is not a tier of tiers`);
+   if (flags.blockout && tier !== settings.tier) throw new Error(`the preview of the blockout walk is drawn at the ${settings.tier} tier (tools.seq.tier)`);
+(hunk at line 122 of the file; the hunk mark of git is written out in words, as this report holds no at-sign)
+     plan = motionPlan({ settings, entries: read.entries, takeFrames: take.frames });
+     runs = plan.runs;
+   } else {
+-    take = typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
++    if (typeof flags.walk === 'string') await readWalk();
++    else take = typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
+     const from = flags.from !== undefined ? Number(flags.from) : 0;
+     const count = flags.seconds !== undefined ? Math.round(Number(flags.seconds) * settings.fps) : Number(flags.count);
+     if (flags.count === undefined && flags.seconds === undefined) throw new Error('give --count <frames> or --seconds <s>. Example: npm run seq -- --from 0 --count 60');
+-    runs = [{ unit: null, ...runOf({ from, count, takeFrames: take.frames ?? null }) }];
++    runs = [{ unit: null, ...runOf({ from, count: (count - 1) * step + 1, takeFrames: take.frames ?? null }) }];
+   }
+   const faults = takeFaults(take);
+   if (faults.length) throw new Error(`the take is not one the frame interface reads: ${faults.join('; ')}`);
+(hunk at line 175 of the file; the hunk mark of git is written out in words, as this report holds no at-sign)
+     }
+     let place = 0;
+     for (const run of runs) {
+-      for (let index = run.from; index < run.from + run.count; index += 1) {
++      for (let index = run.from; index < run.from + run.count; index += step) {
++        const t0 = Date.now();
+         const drawn = await drawFrame(session, index);
+         // The hands are read again at this frame's tick, before the frame is written.
+         await mayKeep(session, loaded, index, { given });
+(hunk at line 189 of the file; the hunk mark of git is written out in words, as this report holds no at-sign)
+           row.page = { tick: state.tick ?? null, inputsHeld: state.inputsRun ?? null, scene: state.scene ?? null, tableAt: state.walker?.table?.at ?? null };
+           if (state.tick !== index * settings.ticksPerFrame) throw new Error(`frame ${index} of the take is tick ${index * settings.ticksPerFrame}; the page stands at tick ${state.tick}`);
+         }
++        row.wallMs = Date.now() - t0;
+         frames.push(row);
+         drawSeconds += drawn.seconds; place += 1;
+       }
+     }
+-    record = recordOf(session, { tool: 'seq', drawnBy: readToolState(), tier, width: settings.width, height: settings.height, fps: settings.fps });
++    record = recordOf(session, { tool: 'seq', drawnBy: readToolState(), tier, width: settings.width, height: settings.height, fps: settings.fps / step });
+   } catch (error) {
+     // A take that was refused, by the page or at the door, leaves no folder of frames behind it, not even an empty one.
+     // A take that brings a hand to the head at a later frame leaves none of the frames written before it.
+(hunk at line 203 of the file; the hunk mark of git is written out in words, as this report holds no at-sign)
+ 
+   const out = {
+     ...record, take: loaded, takeFile: typeof flags.take === 'string' ? flags.take : walkFile ? flags.walk : null,
+-    standInTake: !flags.take && !walkFile, worldAsked: inWorld ? { address: query } : null, walk: walkFile ? { list: walkList, address: query, world, notEntered: plan.notEntered } : null,
++    standInTake: !flags.take && !walkFile, worldAsked: inWorld ? { address: query } : null, walk: walkFile ? { list: walkList, address: query, world, notEntered: plan?.notEntered ?? null } : null,
+     check: check ? 'the first frame of each area the take enters was drawn and read back; no frame and no preview was written' : null,
+     disk: { neededGb: disk.need, freeGb: disk.free, figure: disk.handed ? 'handed in by --free-disk-gb, in the place of the machine\'s own' : 'the machine\'s own, read before the run' },
+     runs, framesSeenTwice: plan && !check ? plan.shared : null, shorterParts: plan && !check ? plan.short ?? [] : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
+```
 
 ## n3362 (12:45 AM MT, Dec 9): waiting for walk's head (written 12:47 AM MT, Dec 9)
 
@@ -664,4 +755,4 @@ p1 and p3 stand as in the report before this one; p2 is new in this report. No g
 - No push of the work branch between 12:01 and 1:31 PM MT (90 minutes, over the 20 of the rule), said plainly as a lapse: the first mend was written and green in its unit tests by 12:54 PM MT and I held it back to measure it on the page first (the survey ran in the scratch tree, not in mine); it should have gone out then with its measure owed.
 - No push of the work branch between 2:57 and 3:33 PM MT (36 minutes, over the 20 of the rule) and between 3:34 and 4:12 PM MT (38 minutes): the stills and then the survey ran in the scratch tree, one heavy job at a time, and there was nothing new to push until their records were written.
 - Pushes of the work branch since the report of 12:25 PM MT, Dec 8: at 3:02 PM MT, Dec 8 (6f074d22: the rim rule as mended, its pinning test, the record, main merged twice). Between 12:21 PM and 3:02 PM MT there was no push of the work branch (over the 20 minutes of the rule): the ways to mend the air's share were drawn and measured in scratch one after another and nothing was committed until the lead's three conditions stood together. Then at 4:47 PM MT, Dec 8 (52e53eba and at once ac874d1d: the record of the five, the ruling and the trial, main merged), at 5:01 PM MT, Dec 8 (8466a0d3: the record of n3185, main merged), at 5:29 PM MT, Dec 8 (a40fc421: the record of n3197, main merged), at 5:49 PM MT, Dec 8 (dd26d494: the record of n3216, main 2927407a merged), at 6:06 PM MT, Dec 8 (cf31d7f6: the record of n3223, src/core/REPORT.md alone), at 6:26 PM MT, Dec 8 (301b0250: main 71194540 merged, which holds batch 102; tsc 0) and at 8:12 PM MT, Dec 8 (e4b3de57: main b279374b merged, two files of the kit; tsc 0). Between 6:26 and 8:12 PM MT there was no push of the work branch: nothing was committed, the work was on paper and the trial waits for 9:16 PM. Between 3:02 and 4:47 PM MT there was no push of the work branch: the five ran on the head from 3:03 to 4:26 PM and nothing is edited in a tree while a five runs in it. Then at 8:12 PM MT, Dec 8 (e4b3de57: main b279374b merged) and at 9:56 PM MT, Dec 8 (1fda5d2d: the record of n3232, n3242, n3246, n3306 and the trial, src/core/REPORT.md alone; b7fede04: main 26f096a4 merged, tsc 0). Between 8:12 and 9:56 PM MT there was no push of the work branch: nothing was committed, and the trial ran in scratch from 9:16 to 9:52 PM. Then at 11:43 PM MT, Dec 8 (e0b3c733: the record of the five on b7fede04; 815465ef: main 6bb9734b merged, tsc 0). Between 9:56 and 11:43 PM MT there was no push of the work branch: the five ran on the head from 10:07 to 11:29 PM and nothing is edited in a tree while a five runs in it.
-- Disk, MEASURED: 1746 to 1756 MB free while a trial's own built site stood in the scratch tree (under the 2 GB of the rule; the site goes at each trial's end); 1956 MB at 3:03 PM MT, Dec 8, under the 2 GB: frames of dropped trials and old scratch were removed (about 100 MB; a trial or git makes them again), 2051 MB before the five began; 2177 MB at 12:47 AM MT, Dec 9. 1,483 MB at 5:47 PM MT, Dec 8 while the scratch tree's site stood for the seven looks on batch 102 (336 MB; removed at 5:50 PM when the looks had ended; a build makes it again). Shortly before 6:35 PM MT, Dec 8 I removed the old scratch tree out/work/wt-b12 (838 MB; its branch stays, and git worktree add makes it again), so that 1,500 MB stay free beside the site of the trial of n3246: 2,617 MB free after it. While the trial ran (9:16 to 9:52 PM MT, Dec 8) the least was 2,239 MB free by its own log lines; its site is removed again.
+- Disk, MEASURED: 1746 to 1756 MB free while a trial's own built site stood in the scratch tree (under the 2 GB of the rule; the site goes at each trial's end); 1956 MB at 3:03 PM MT, Dec 8, under the 2 GB: frames of dropped trials and old scratch were removed (about 100 MB; a trial or git makes them again), 2051 MB before the five began; 1573 MB at 11:54 AM MT, Dec 9. 1,483 MB at 5:47 PM MT, Dec 8 while the scratch tree's site stood for the seven looks on batch 102 (336 MB; removed at 5:50 PM when the looks had ended; a build makes it again). Shortly before 6:35 PM MT, Dec 8 I removed the old scratch tree out/work/wt-b12 (838 MB; its branch stays, and git worktree add makes it again), so that 1,500 MB stay free beside the site of the trial of n3246: 2,617 MB free after it. While the trial ran (9:16 to 9:52 PM MT, Dec 8) the least was 2,239 MB free by its own log lines; its site is removed again.
