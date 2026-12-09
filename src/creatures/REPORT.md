@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:24 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:29 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:29 PM MT, Dec 8: slip 325; the four still run
+
+- SLIP 325, mine (about 6:26 PM to 6:28 PM MT, Dec 8, the four running): after a cut of my memory I took TWO steps before the reread of my saved brief, though the cut's own summary says the reread comes first. Both were report text alone: I wrote the ten texts of my next report (for the limit of 6:55 PM MT) and its fill script into my scratch folder, from words carried over the cut, with two clock reads, two reads of the four's status file and two reads of my report branch's scratch tree. No picture was seen or made, no mail sent, nothing committed or pushed, nothing deleted, no code read or changed, nothing started or stopped. The reread is done whole now, as reads of text alone, beside the running four. What it costs: those ten texts are unchecked; every number in them, and every word on a slip, a still or a picture, is checked against my state file and my logs before the report goes out.
+- THE FOUR STILL RUN, alone, on `3a970a8678226e1e2aaaa39f445beff5d700861b` (begun 6:24:32 PM MT, Dec 8): tsc 0 and the build 0 are printed; the tests are under way. Beside them: the wait, text, and pushes of report text from a scratch tree apart from theirs.
+- Main has not moved since entry 477.
+- This entry's commit is report text alone over the four's head; it does not move the performer's whole take.
 ## 6:24 PM MT, Dec 8: the flood takes the fallen spider, measured again on batch 102; the four run
 
 - MEASURED again on my tip with batch 102 in it (`dd9ed6cb6032c7a2a2c127e7d959491a21ca7d5a`; `tests/creatures/whole-take.test.ts` alone, 6:17:50 PM to 6:22:57 PM MT, Dec 8: 32 tests passed, 305.76 s), over the performer's whole take as batch 102 has it, 41,080 ticks: the body lies fallen from tick 23,618; the flood begins at tick 34,204, the first tick the table stands in `escape.altar`, and the body is taken at that same tick (on the take before batch 102: 34,173). He stands then at x -0.10, z -46.00, his feet at y -1.00 and his eyes at y 0.65: 18.00 m from the hall's bounds seen from above. Of the body's 25 places asked none stands in his frame and a straight line from his eyes reaches none: each is cut by the solid the layout names "Back wall, above the far door". His first tick back inside the hall's bounds is tick 36,011, in `escape.roots`, at x 0.04, z -27.99 (before batch 102: 35,956). The test reads every tick from the take itself and names none.
