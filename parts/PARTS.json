@@ -3962,7 +3962,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4005,7 +4005,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4036,7 +4036,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -4064,7 +4064,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -4104,7 +4104,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4147,7 +4147,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4190,7 +4190,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4233,7 +4233,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4276,7 +4276,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4319,7 +4319,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4362,7 +4362,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4405,7 +4405,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4448,7 +4448,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4491,7 +4491,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4534,7 +4534,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4577,7 +4577,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4616,7 +4616,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4664,7 +4664,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/vines.ts",
@@ -4710,7 +4710,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4755,7 +4755,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4800,7 +4800,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4845,7 +4845,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4890,7 +4890,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": {
@@ -4929,7 +4929,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4972,7 +4972,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -5015,7 +5015,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -5051,7 +5051,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -5087,7 +5087,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -5123,7 +5123,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -5159,7 +5159,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -5195,7 +5195,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -13791,7 +13791,7 @@
             "by": "script",
             "script": {
               "branch": "agent/creatures-bake",
-              "commit": "1f6a8532a16d5a6e81350af3699a8e776fa5f107",
+              "commit": "71785dba067c50fbb24e643e56f29ae1fadac198",
               "path": "pipeline/blender/spider/build.py"
             },
             "planned": null,
@@ -13812,19 +13812,19 @@
             },
             {
               "path": "src/creatures/spider/body.json",
-              "sha256": "9cc2fc59be968843a87c0e4d1c4000a97eff719c293ed7320b6b9bca4ff35de2"
+              "sha256": "81e2f5248658245ae4ab6b8b9290a1b5f6ddfa3e27d10b64fede1de91f22a7ef"
             },
             {
               "path": "src/creatures/spider/model.json",
-              "sha256": "89d615f303cd4be6a6e32b2222e1bf2bb6f8d4d01bd588805d1ac1f8064c8135"
+              "sha256": "5bd0f5c210345dd7c4afd79cfdfee54522be7a0916c06ec81a2213b614728fce"
             },
             {
               "path": "public/models/spider/spider.glb",
-              "sha256": "8f621bbaa025d2e999567c2625c63a24b50c7a403562cd608726eb43569e6e67"
+              "sha256": "d29f2e552d1e5cda066d31d79934a85d9ef4d9e9fba03d3aec12dc4a21fc277b"
             },
             {
               "path": "public/models/spider/spider.rough.glb",
-              "sha256": "c38c976fa4f3d9473f885190dc3a4d72f94d2674a9af35372c76b7d56b56541a"
+              "sha256": "8a2b981200080f37cfe0c33d378df93b8beed23ebb09395545d33092c02ec3c6"
             }
           ],
           "standInSha256": {
