@@ -43,3 +43,41 @@ ROW gate.test, ids still (the build's own ids draw, `--diagnostic ids`)
      whole and in order: yes
   PAIR gate.test ids: the same px for px: 0 px differ of 4161600 [numpy]; pixel hashes equal; the two records' machine, graphics, browser and versions: the same (machine.freeMemoryGb left out: it moves from draw to draw)
 
+ROW escape.test, film still
+  A: t1/A/escape.test.png  5263922 B  2720x1530  tier film (16 samples), diagnostic None
+     file sha256 e1dc4730687679b7e99d3a012f1d51c8f40a25a10145d02bc9405ee8c00da2f1 (the record's sha256: the same)
+     pixel hash  e8827d74d0700f87be1eb8b4ba63b70bcff22ba42d55b3d282dbada7ec1ee022 [PIL]; the record's pixelSha256 1a2355759ee7354995e8bd19d72bf1047260ecc9e6b4a52118925ac5edcbebc9 [the still tool]
+     record: code.commit 1ae62470a4108e88a644ba32346c424128668f49, code.commitDirty False, drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49, drawnBy.changed False; the tree's head 1ae62470a4108e88a644ba32346c424128668f49: the same
+     drawn 7:08:19 AM MT to 7:54:55 AM MT, 2796 s by the clock (2784.896 s to draw by the record); exit code 0; cut for the disk 0; free before 984 MB, least free while drawing 978 MB
+     command: npm run still -- --scene world --view escape.test --tier film --out out/work/pairs-t1/A/escape.test.png
+     build: npm run build (in the scratch tree, at that head)
+     whole and in order: yes
+  B: t1/B/escape.test.png  5256912 B  2720x1530  tier film (16 samples), diagnostic None
+     file sha256 6da7ca6545e33f08d4e3c3ca782f7c1add54fa962b670a942f2c848b5f8d2767 (the record's sha256: the same)
+     pixel hash  a676d1496ad2f05197e5bf67154f82dff33185323cec50dace3092009525ff9a [PIL]; the record's pixelSha256 dd830367ceecec4280c87dcd26674b34187c2b9ffa9ce502b2ab975001735362 [the still tool]
+     record: code.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, code.commitDirty False, drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, drawnBy.changed False; the tree's head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64: the same
+     drawn 8:21:57 AM MT to 9:07:37 AM MT, 2740 s by the clock (2731.371 s to draw by the record); exit code 0; cut for the disk 0; free before 963 MB, least free while drawing 958 MB
+     command: npm run still -- --scene world --view escape.test --tier film --out out/work/pairs-t1/B/escape.test.png
+     build: npm run build (in the scratch tree, at that head)
+     whole and in order: yes
+  PAIR escape.test film: DIFFERS: 26598 px differ of 4161600 [numpy]; box x 628..1168, y 554..1529 (px, from the top left); pixel hashes unequal; the two records' machine, graphics, browser and versions: the same (machine.freeMemoryGb left out: it moves from draw to draw)
+
+ROW escape.test, ids still (the build's own ids draw, `--diagnostic ids`)
+  A: t1/A/escape.test.ids.png  120299 B  2720x1530  tier film (1 samples), diagnostic ids
+     file sha256 bfccccd3a635d285f5c93e04cff86a7e763931b82c9f5cd1154656c7b080c261 (the record's sha256: the same)
+     pixel hash  741c4fe5068fad9e01194f8c4cbd81f79071ea46306da38d7e57eeb8ea8d623d [PIL]; the record's pixelSha256 fbb3dbf8a41af551c745cb386de0be443b81858848ab447afe60a8a7414ae8ed [the still tool]
+     record: code.commit 1ae62470a4108e88a644ba32346c424128668f49, code.commitDirty False, drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49, drawnBy.changed False; the tree's head 1ae62470a4108e88a644ba32346c424128668f49: the same
+     drawn 7:55:36 AM MT to 7:55:46 AM MT, 10 s by the clock (3.509 s to draw by the record); exit code 0; cut for the disk 0; free before 979 MB, least free while drawing 977 MB
+     command: npm run still -- --scene world --view escape.test --tier film --diagnostic ids --out out/work/pairs-t1/A/escape.test.ids.png
+     build: npm run build (in the scratch tree, at that head); the build of the film still stands (not built again)
+     whole and in order: yes
+  B: t1/B/escape.test.ids.png  120299 B  2720x1530  tier film (1 samples), diagnostic ids
+     file sha256 bfccccd3a635d285f5c93e04cff86a7e763931b82c9f5cd1154656c7b080c261 (the record's sha256: the same)
+     pixel hash  741c4fe5068fad9e01194f8c4cbd81f79071ea46306da38d7e57eeb8ea8d623d [PIL]; the record's pixelSha256 fbb3dbf8a41af551c745cb386de0be443b81858848ab447afe60a8a7414ae8ed [the still tool]
+     record: code.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, code.commitDirty False, drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, drawnBy.changed False; the tree's head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64: the same
+     drawn 9:07:47 AM MT to 9:07:55 AM MT, 8 s by the clock (3.679 s to draw by the record); exit code 0; cut for the disk 0; free before 959 MB, least free while drawing 957 MB
+     command: npm run still -- --scene world --view escape.test --tier film --diagnostic ids --out out/work/pairs-t1/B/escape.test.ids.png
+     build: npm run build (in the scratch tree, at that head); the build of the film still stands (not built again)
+     whole and in order: yes
+  PAIR escape.test ids: the same px for px: 0 px differ of 4161600 [numpy]; pixel hashes equal; the two records' machine, graphics, browser and versions: the same (machine.freeMemoryGb left out: it moves from draw to draw)
+

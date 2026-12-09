@@ -1,0 +1,19 @@
+row escape.test, side A, head 1ae62470a4108e88a644ba32346c424128668f49
+build: npm run build (in the scratch tree, at that head)
+command: npm run still -- --scene world --view escape.test --tier film --out out/work/pairs-t1/A/escape.test.png
+start: 7:08:19 AM MT
+free before: 984 MB (df -m)
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view escape.test --tier film --out out/work/pairs-t1/A/escape.test.png
+
+still: out/work/pairs-t1/A/escape.test.png
+  the world, the view escape.test in the state it names: the preset escape at tick 900; from the camera of S13 in area 9; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 2784.90 s to draw, 5.48 s to load
+  sha256 e1dc4730687679b7e99d3a012f1d51c8f40a25a10145d02bc9405ee8c00da2f1
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+end: 7:54:55 AM MT
+seconds by the clock (date +%s): 2796
+exit code: 0
+cut for the disk: 0
+least free while drawing: 978 MB (df -m, read every 5 s)
