@@ -1,0 +1,103 @@
+THE SHEET READER, ONE OFFER (n3553 E; the lead's ruling of 2:58 PM MT, Dec 9, 2026). tools_builder, written 3:21 PM MT, Dec 9.
+
+WHERE IT LIES
+  Branch agent/tools-sheet-reader, one commit deaf6f8d94bf2094e2fa8a1658d38f155491d871 over lead/batch16
+  0dedd700020e2f990426081772fa338a505b4e10 (ancestor check read; pushed to my own branch only; ls-remote read after).
+  Two files: tools/lib/unit-sheet-core.mjs (+34 -2), tests/tools/unit-sheet.test.mjs (+108 -2). No file under kit/,
+  config/, world/, references/, sound/. No sheet is changed: the builders' sheets were read from their branches, none merged.
+  PART 1 is that commit (sheet-reader-part1.diff). PART 2 is NOT on the branch: a diff text only
+  (sheet-reader-part2.diff, against part 1), because the kit has no words for it. It waits for the lead's ruling.
+
+PART 1: THE THREE FORMS AND THE KIT'S WORDS BESIDE EACH (the same words stand in the head of the reader)
+  1. A creature's block: the label "`config/showcase.json`, `creatures.<id>` (without `build`" and the config's entry
+     without build, read only in the sheet of the unit the creature names as its unit.
+     kit/05-ARCHITECTURE.md, The config, line 97: "| `creatures` | Each creature: its unit, what it does, hits to fall,
+     what it never does |". Folders, line 50: "A unit that is a creature (`alligator`, `spider`) has its folder in
+     `src/creatures/<id>/`." Folders, line 55, of a sheet: "It gathers what the kit says of that one unit".
+     SAID PLAINLY: kit/00-README.md, Working protocol, point 5 (line 60) lists what a sheet holds ("the unit's rows of
+     `kit/02-SUBJECT.md`, its views, its keys and pending pictures, its settled points, and its area in
+     `world/layout.json`") and does not name the config's creatures entry. The words above are the nearest the kit has.
+  2. A unit whose area is a list: kit/02-SUBJECT.md, The units, line 397, the row of alligator, Area: "1, 2, 2a, 9".
+     Read as npm run world reads it (tools/lib/world-core.mjs, unitAreaIds). Every area of the list is demanded of
+     the layout: a missing one is the fault "<layout> has no area <id>, an area of `<unit>`".
+  3. A unit whose area is all: kit/02-SUBJECT.md, The units, line 399, the row of hands, Area: "all". No one area is demanded.
+
+WHERE THE KIT HAS NONE: THE OFFER STOPS HERE FOR THE LEAD'S RULING (PART 2)
+  What a sheet copies of the layout for a unit of forms 2 and 3 the kit does not say beyond "its area in
+  `world/layout.json`" (kit/00-README.md, Working protocol, point 5).
+  a. alligator.md (4bb1b8556) copies, under "Area 1:", "Area 2:", "Area 2a:", "Area 9:", a PART of each area, by its own
+     sentence: "Of each area: its id, its name, its bounds, its water, and each of its solids that carries the unit's
+     name, whole. The rest of each area is its place's and stands in the layout."
+  b. hands.md (9a71f73aa) copies, under the label "`config/showcase.json`, `units.hands.area`: `"all"`. The unit has no
+     area of its own. The solids ... with the area of each:", SINGLE SOLIDS, one a row, each with an added "area" key.
+  No line of the kit allows either form. With part 1 alone both stay faults by name (alligator 4, hands 1).
+  PART 2, as I would read them if the lead rules yes: each such block is held to the layout IN WHAT IT NAMES: every
+  key the block holds is the area's; every named thing it holds is the area's thing of that name, whole; a key or a
+  name the layout has not is a fault. LIMIT, said plainly: what the block SHOULD name and does not (a solid laid
+  later that carries the unit's name, a key left out) this reader cannot know. Two other rulings are possible and I
+  did not build them: (i) such a unit's sheet copies each of its areas whole, in the form of a one-area sheet (the
+  two sheets written again by their owners; hands' would hold eleven areas); (ii) the rule of each sentence is
+  made the reader's (alligator: solids whose NAME holds the unit's id: MEASURED, that gives exactly its four blocks'
+  solids today; its fixed keys id, name, bounds, water, water_level_y, bed_y, water_note would be a list in the tool).
+
+NOTHING DEMANDED BEFORE IS DROPPED (parts 1 and 2)
+  A unit of one area: "<layout> has no area <id>, the area of `<unit>`" as before (the old test line stands unmoved).
+  Every view of the unit, every key and pending picture, every held key the unit no longer names, every kit line at
+  its number, every block no label claims: as before, also in a sheet of the new forms (tested for both).
+  "The area:" and the list blocks in a sheet of a unit with a list or all: named as blocks not read (tested).
+
+RC OF ALL FOURTEEN SHEETS (--check, nothing written; config, layout and kit of batch16 0dedd700; sheets from the
+heads of n3565, read by git show: hero-sheets d12f64e21be4b4820314ba1d312914afb39401db, walk-sheets
+73f86e3bcc5ff8ddb34aa3144a61593cadf4d575, hands-sheets 9a71f73aa90acd6b9babcedc7df60c03dbb70048, creatures-sheets
+4bb1b8556a871caacad97d030f54d74f9a14f40d; none moved: ls-remote 3:16 PM MT). MEASURED.
+                 BEFORE (0dedd700)      AFTER PART 1 (deaf6f8d)   AFTER PARTS 1 AND 2 (not on the branch)
+  landing        rc 0                   rc 0                      rc 0
+  boardwalk      rc 0                   rc 0                      rc 0
+  crossing       rc 0                   rc 0                      rc 0
+  causeway       rc 0                   rc 0                      rc 0
+  gate           rc 0                   rc 0                      rc 0
+  logrun         rc 0                   rc 0                      rc 0
+  roots          rc 0                   rc 0                      rc 0
+  flooded        rc 0                   rc 0                      rc 0
+  sideroom       rc 0                   rc 0                      rc 0
+  heart          rc 0                   rc 0                      rc 0
+  escape         rc 0                   rc 0                      rc 0
+  alligator      rc 1, 6 faults         rc 1, 4 faults            rc 0
+  spider         rc 1, 1 fault          rc 0                      rc 0
+  hands          rc 1, 2 faults         rc 1, 1 fault             rc 1, 0 faults, 1 block BEHIND
+  rc 0           11 of 14               12 of 14                  13 of 14
+  The whole prints: rc-before.txt, rc-after-part1.txt, rc-after-both.txt.
+  HANDS UNDER PART 2 is a true finding, not a reader fault: its row of "Stone disc in the shallows by the steps"
+  (hands.md line 670) holds centre [1.3,-1.53,23], size [0.85,0.12,0.85] and a note with "Size UNKNOWN"; world/layout.json
+  at its own head 9a71f73aa (the same bytes as batch16's) holds centre [1.3, -1.54, 23.0], size [0.4, 0.1, 0.4] and
+  "Size RULED". npm run sheet -- --unit hands would write that row again; I wrote nothing (the sheet is hands').
+
+TESTS (tests/tools/unit-sheet.test.mjs; run from the sparse tree with the clone's vitest 4.1.12)
+  Before: 9 tests green. Part 1: 15 green. Parts 1 and 2: 17 green.
+  PART 1, EVERY TEST LINE THAT MOVES (line numbers of batch16's file):
+    line 6, the import: unitAreas added to the names.
+    line 177, a comment over the look sample's sheet: "a sheet of another form (a creature's, the hands') is named as
+      not read" now reads "a sheet that copies a part of an area or single solids (the alligator's, the hands') ...".
+    No expect of the nine old tests is changed. 106 lines added after line 173 (new lines 174 to 279): one describe, six tests:
+      reads the ids of a unit's area as the config writes them;
+      reads the block of the creature that names the unit, and writes it again as the config has it, without build;
+      names a creature's block that is another unit's creature, or no creature of the config;
+      takes a unit whose area is a list of areas, and demands every area of the list;
+      takes a unit whose area is all, and demands no one area;
+      still fails a sheet of these forms that lacks what is demanded, and passes no block by silence
+        (a view without a block, a pending picture without a block, a kit line off its number, the one-area blocks,
+        an "Area <id>:" block, a solids block: each a fault, for the list and for all; the one-area fault as before).
+  PART 2, EVERY TEST LINE THAT MOVES (line numbers of part 1's file):
+    line 6, the import: tight added.
+    lines 268 to 272 (in "still fails ..."): an "Area 3:" block is now read in a list unit's sheet and still a fault in
+      an all unit's; a solids block is read in an all unit's sheet and still a fault in a list unit's.
+    72 lines added (new lines 278 to 349): two tests, each form read, written again as the layout has it, and its faults.
+  DO THE TESTS BITE: MEASURED by seven changes to the reader, each put back after (the tree holds deaf6f8d's bytes, cmp):
+    the old reader: 5 of the 6 new tests fail; a creature's unit not asked: 1 fails; a list's areas not demanded:
+    1 fails; build copied: 1 fails; (part 2) a key kept as the sheet has it: 1 fails; a named thing kept as the
+    sheet has it: 1 fails; a solid's row kept as the sheet has it: 1 fails.
+  NOT RUN: the whole npm test and npm run gate (the tree is sparse: tools/, tests/tools/, kit/, config/,
+  world/layout.json; no src/). No other file imports the reader but tools/lib/unit-sheet-run.mjs (rg, MEASURED).
+
+WHAT I ASK
+  The lead reads sheet-reader-part1.diff before it rides. On part 2: yes as built, one of (i) or (ii), or no.
