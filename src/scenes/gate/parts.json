@@ -327,76 +327,101 @@
       "id": "gate.leafy-vines-and-hanging-roots-over-the-door",
       "name": "Leafy vines and hanging roots over the door",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/gate/stone/leafy-vines-and-hanging-roots-over-the-door.whole.glb",
           "public/models/gate/stone/leafy-vines-and-hanging-roots-over-the-door.cut.glb",
           "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
           "src/scenes/gate/vines.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "945ffa34",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.roots-and-moss-over-the-tiers-of-the-temple-front",
       "name": "Roots and moss over the tiers of the temple front",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/gate/stone/roots-and-moss-over-the-tiers-of-the-temple-front.glb",
           "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
           "src/scenes/gate/stone.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "1295467f",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.stone-in-the-corners-of-the-round-door-opening",
       "name": "Stone in the corners of the round door opening",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/gate/stone/stone-in-the-corners-of-the-round-door-opening.glb",
           "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
           "src/scenes/gate/stone.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "6c29baad",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.ferns-on-the-steps-of-the-temple-front",
       "name": "Ferns on the steps of the temple front",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/gate/stone/ferns-on-the-steps-of-the-temple-front.glb",
           "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
           "src/scenes/gate/stone.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "9c389b32",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
       "id": "gate.leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front",
       "name": "Leafy vines and thin roots that hang over the left of the temple front",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/gate/stone/leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front.glb",
           "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
           "src/scenes/gate/stone.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "06404fb3",
+          "path": "pipeline/blender/gate/stone.py"
+        }
       }
     },
     {
