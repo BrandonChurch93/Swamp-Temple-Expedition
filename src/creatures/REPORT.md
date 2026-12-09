@@ -1,9 +1,22 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:03 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:09 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:09 PM MT, Dec 8: the deputy's note n3311 has come; the spider's legs are next; slip 336
+
+- Slip 336, mine, the same fault as before: at about 10:05 PM MT my memory was cut, and seven commands went before the reread of my saved brief, with nothing running. All seven were reads of text and code: two stretches of the tools' register code (`tools/lib/parts-core.mjs`), a search of my folder and its tests for the rows' names, `src/creatures/spider/draw.ts` whole, parts of two of my tests, the kit's method section on the creatures, the drawing contract's built model, the head of `src/creatures/spider/skin.ts`, the keys of `body.json` and of the register's settings in the config by code; and two reads of the clock. No picture, no commit, no push, no mail; nothing written, deleted, started or changed. The reread was then done whole, before any other step. Slips so far: 336.
+- The deputy's note n3311 reached me at 10:06 PM MT (saved word for word outside the repo). It passes on a word it names as the lead's of 10:04 PM MT: the quality hours are used up, and the order its note n3306 quoted is in force from that note. For my folder it names: the spider's legs, then its fangs; the creatures' motion. No look round, trial draw or polish take starts on a built part. Nothing reaches main; no row of `parts/PARTS.json` is changed for now, and my report names the row my part would change.
+- The report branch was pushed at 10:04:24 PM MT (`f0405bc3ebd301b3a6ddfe2767950a936522dc01`) for the 10:55 PM MT limit, its `FOR THE BATCH:` line on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`.
+- MEASURED by reads, nothing run. `src/creatures/spider/parts.json` holds three rows: `spider.body` reads as built by script; `spider.legs` and `spider.fangs` read as stand-ins, their files `draw.ts` and `rig.ts`. The drawing hands one thing a tick, the built file under the part `spider.body`: one skin over 28 bones (the body, the hind body, two fangs, eight legs of three bones each). The grey boxes that go by the names of the legs and the fangs are what the fight's tests measure by; they are not drawn.
+- MEASURED by reads of the tools' code (read only, not mine to change): a row reads as built only when the part is made by the method the kit plans for it; a built row made by a script names the script's branch, commit and path; its files are tracked by git; the sums of its stand-in files are kept when it stops being a stand-in, and the parts check passes only when they have changed since.
+- Next, by reads first: the gate's check of a built row and the register's own test; then what of the legs is not yet made as the kit plans it, named in this report before anything is built. One draw at a time, and only of the part being built. Nothing that moves the performer's whole take is pushed.
+- Two lines that read against each other, named (rule 8): the lead's notes n2450, point 3 ("The rows spider.fangs and spider.legs are not touched before that") and n2483, point 5 ("Build nothing on them before that word."), against the deputy's notes n3306 and n3311, which pass on the lead's newer word that the legs and then the fangs are built now. I go by the newer word, on my branch alone, where it can be taken back; the rows of the register stay as they are until the lead's word.
+- The head I offer stands: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`, its four green alone (entry 496).
+- Free room at this entry: 1892 MB (under 2 GB; nothing cleared since entry 499).
+- Main has not moved since entry 499.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 10:03 PM MT, Dec 8: the film still of the thirty-eighth take ended and seen; slip 335
 
 - Slip 335, mine, the same fault as before: at about 9:59 PM MT my memory was cut, and six commands went before the reread of my saved brief, with nothing running: the sizes of the still's files, a named fetch, my working tree brought to the pushed tip, the build folder and the tests' builds cleared (scratch that a command makes again); the two film pairs opened beside picture 08, unmarked; the knee's close cut opened; what I saw written into my notes; `parts/PARTS.json` read by code, twice; my next report's words written into scratch. No commit, no push, no mail, no code read or changed, nothing started. The reread was done whole at 10:02 PM MT, nothing running. Slips now: 335.
