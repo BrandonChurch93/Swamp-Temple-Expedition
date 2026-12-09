@@ -170,11 +170,12 @@ describe('the made shapes of the side room', () => {
     expect(file.unit).toBe(UNIT);
     expect(rowFaults(file.parts)).toEqual([]);
     expect(handedIn.length).toBe(bake.parts.length);
-    const first = file.parts.findIndex((row) => handedIn.some((r) => r.part === row.id));
+    const first = file.parts.findIndex((row) => row.state === waits && handedIn.some((r) => r.part === row.id));
     const withFirst = (change: (row: Row) => Row): Row[] => file.parts.map((row, i) => (i === first ? change(JSON.parse(JSON.stringify(row))) : row));
     expect(rowFaults(withFirst((row) => ({ ...row, state: built })))).not.toEqual([]);
     expect(rowFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, files: row.madeOf.files.filter((f) => f !== tablePath) } })))).not.toEqual([]);
     expect(rowFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, script: {} } })))).not.toEqual([]);
+    expect(rowFaults(file.parts.map((row, i, all) => (i === all.findIndex((x) => x.state === built && handedIn.some((r) => r.part === x.id)) ? { ...row, madeOf: { ...row.madeOf, script: {} } } : row)))).not.toEqual([]);
     const grey = file.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id));
     expect(rowFaults(file.parts.map((row, i) => (i === grey ? { ...row, state: built } : row)))).not.toEqual([]);
   });

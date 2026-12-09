@@ -11,7 +11,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 2 (the sound test, from Phase 2; holds every further paid ElevenLabs call, except the remakes his notes on the test ask for): not reached
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
-- Quality check: not reached
+- Quality check: waiting
 - Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active. The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2`; read again in Phase 0 at commit `7921650`: five files the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E); `HOUSE-RULES.md` copied again from commit `3b39dff`.
@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: 102 on `main`; 103 is laid next.
+- Open step: batches: 103 and the record batch on `main`; the creatures' take next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -304,17 +304,20 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 8, 2026, 5:47 PM MT, for the lead's next status (files in `out/work/share/s2821/`): the landing at film tier on batch 102's tree beside Picture 01; the causeway's falls, third trial, beside Picture 04; the side room's walls, take 2, a trial, beside Picture 11.
 - Dec 8, 2026, 6:50 PM MT, for the lead's next status (files in `out/work/share/s2921/`): the causeway at film tier on main beside Picture 04; the gate at film tier on main beside Picture 05; the boardwalk at exposure 1.5, a trial, beside Picture 02.
 - Dec 8, 2026, 7:34 PM MT, for the lead's next status (files in `out/work/share/s3021/`): Hall of Roots, Spider and Flooded Room, each drawn on main at film tier beside its picture (07, 08, 09), unmarked, 1874x525.
+- Dec 8, 2026, 8:28 PM MT, for the lead's next status (files in `out/work/share/s3121/`): Side Room, Heart, Escape Inside and Under the Water, each drawn on main at film tier beside its picture (11, 12, 13, 10), unmarked, 1874x525.
+- Dec 8, 2026, 8:57 PM MT, for the lead's next status (files in `out/work/share/s3221/`): the alligator and the hands, each beside its pictures, drawn from main as it stands (two pairs); the fourteen pairs of the quality check lie in `out/work/share/qc72/`.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 7:33 PM MT. 9 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 68.5 of 72.0 hours used, 3.5 left (running).
+- Clock tick, Dec 8, 2026, 10:25 PM MT. No time added: the start of a task.
+- Quality clock: 70.9 of 72.0 hours used, 1.1 left (resting).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 102.5 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 96.8).
+- Quality check: waiting.
+- Build time so far, measured only (build work has no hour cap): 104.8 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 99.2).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -1008,7 +1011,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1598 MB free (MEASURED Dec 8, 7:34 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1858 MB free (MEASURED Dec 8, 11:32 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -1051,7 +1054,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `a244f4fc` on `main` |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3132: the wall's trial | `fa1e8c4e` on `main` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 103 | batch 102 `b9205df3` on `main` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | The records | the record batch `e13d5b16` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `597691ae` on `main` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3127: falls, heart, gate | `5a15fa94` on `main` |
@@ -1060,7 +1063,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `0d13687f` on `main` |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Note n3125: the far air | `57ce1677` on `main` |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3124: the plinths' rings | `ac871c93` on `main` |
-| `look_a_photoreal_artist` | Dec 8, 2026, 2:32 PM MT | 120 min | none | Note n3153: the room's depth under water, the side room's light | at work |
+| `look_a_photoreal_artist` | Dec 8, 2026, 2:32 PM MT | 120 min | none | Note n3153 | waits: quality work is stopped |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
@@ -2811,6 +2814,42 @@ none
 - Dec 8, 2026, 6:50 PM MT: Hourly package; eight of fourteen review stills drawn; boardwalk exposure 1.5 opened as a trial. Scratch heads: `scratch/trial132` `94f0d35a`, `scratch/trial4` `17a6d9df`, `scratch/escape-block` `a40771a3`. Clock ticked 6:49 PM. Package: `out/work/share/s2921/`.
 - Dec 8, 2026, 7:33 PM MT: compaction, the four-hundred-and-seventy-sixth; picture check pass, 26 of 26 (7:33 PM). late, the twenty-eighth: a note, a mail to the lead and a package draft went first; no picture opened.
 - Dec 8, 2026, 7:34 PM MT: Hourly package; eleven of fourteen review stills drawn; the lead's 7:27 PM rulings passed to four builders. Scratch heads as at 6:50 PM. Clock ticked 7:33 PM. Package: `out/work/share/s3021/`.
+- Dec 8, 2026, 8:12 PM MT: compaction, the four-hundred-and-seventy-seventh; picture check pass, 26 of 26 (8:12 PM). late, the thirtieth: three notes, two mails to the lead and log lines went first; no picture opened.
+- Dec 8, 2026, 8:28 PM MT: Fault 27: 6:49 PM MT, the deputy's: the 475th reading came after two mails, a note and an opened trial pair. Mend: the reading is the first call after a cut.
+- Dec 8, 2026, 8:28 PM MT: Fault 28: 7:27 PM MT, the deputy's: the 476th reading came after a note, a mail and a package draft. Mend: the same, restated by the lead.
+- Dec 8, 2026, 8:28 PM MT: Fault 29: 7:20 PM MT, found by the look's builder: the key `exposure.easeSeconds` is read and used by no code. Mend: left untouched; a blend by place gets its own key after the review.
+- Dec 8, 2026, 8:28 PM MT: Fault 30: 8:06 PM MT, the deputy's: the 477th reading came after three notes and two mails to the lead. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 8:28 PM MT: Fault 31: 8:10 PM MT, `tools_builder`'s: after a memory cut it merged, committed and pushed to its branch before its reading. Mend, its own: hooks in its clone refuse those without a reading inside 45 minutes.
+- Dec 8, 2026, 8:28 PM MT: Hourly package; all fourteen review stills drawn, each beside its picture with the deputy's line of what is wrong; faults 27 to 31 entered above. Clock ticked 8:27 PM. Package: `out/work/share/s3121/`.
+- Dec 8, 2026, 8:36 PM MT: compaction, the four-hundred-and-seventy-eighth; picture check pass, 26 of 26 (8:36 PM). late, the thirty-second: a saved mail, two mails to the lead and the review index went first; no picture opened.
+- Dec 8, 2026, 8:37 PM MT: Fault 32: 8:30 PM MT, the deputy's: the 478th reading came after a saved mail, two mails to the lead and the review index. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 8:56 PM MT: compaction, the four-hundred-and-seventy-ninth; picture check pass, 26 of 26 (8:56 PM). late, the thirty-third: a note to ten builders went first; no picture opened.
+- Dec 8, 2026, 8:57 PM MT: Fault 33: 8:50 PM MT, the deputy's: the 479th reading came after a note to ten builders. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 8:57 PM MT: Hourly package; alligator and hands drawn, so all fourteen units have a pair for the quality check; fault 33 entered above. Clock ticked 8:57 PM. Package: `out/work/share/s3221/`.
+- Dec 8, 2026, 10:20 PM MT: compaction, the four-hundred-and-eightieth; picture check pass, 26 of 26 (10:05 PM). late, the thirty-fourth: a notes file, a mail to the lead and a saved mail went first; no picture opened.
+- Dec 8, 2026, 10:20 PM MT: Fault 34: 9:57 PM MT, the deputy's: the 480th reading came after a notes file, a mail to the lead and a saved mail. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 10:20 PM MT: The lead's word, 10:18 PM MT: the QUALITY CHECK reached Brandon at 10:07 PM MT, at 4 of 10, the 72.0 hours used up. The Quality check line reads waiting; quality work is stopped; no clock tick since 9:56 PM.
+- Dec 8, 2026, 10:25 PM MT: The lead's order, 10:24 PM MT: one clock run, --start --quality off --check waiting. No time added (MEASURED: 70.9201 before and after); the quality clock rests, its check reads waiting. Ticks go on at each status.
+- Dec 8, 2026, 10:25 PM MT: Quality record: 70.92 hours counted. Uncounted: 1.1 hours at the 6:15 AM tick of Dec 8, and the minutes from the 9:56 PM tick to the 10:04 PM stop. The check counted them: 72.0 of 72.0 reached.
+- Dec 8, 2026, 10:42 PM MT: compaction, the four-hundred-and-eighty-first; picture check pass, 26 of 26 (10:41 PM). late, the thirty-fifth: a poll, a script, a saved mail, two notes to builders and a proof draw went first; no picture opened.
+- Dec 8, 2026, 10:42 PM MT: Fault 35: 10:38 PM MT, the deputy's: the 481st reading came after a poll, a script, a saved mail, two notes to builders and a proof draw. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 11:25 PM MT: Listed in kit/FAULTS.md on the lead's order (11:20 PM MT): sideroom-1, open: the side passage's roof stands lower than an upright walker's eyes at the stair's head; the preset's eye is inside it. Live walk's eye UNKNOWN; mend drafted only.
+- Dec 8, 2026, 11:29 PM MT: compaction, the four-hundred-and-eighty-second; picture check pass, 26 of 26 (11:29 PM). late, the thirty-sixth: a log line, a commit and push of kit/FAULTS.md, a mail to the lead and a note to walk went first; no picture opened.
+- Dec 8, 2026, 11:29 PM MT: Fault 36: 11:25 PM MT, the deputy's: the 482nd reading came after a log line, a commit and push of kit/FAULTS.md, a mail to the lead and a note to walk. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 11:32 PM MT: Removed to make room, on the lead's word (11:28 PM MT): the deputy's scratch copy out/work/trial, 384 MB; its stills and notes moved to out/work/stills/from-trial first. Free: 1,499 MB before, 1858 MB after. A logged command lays it again.
+- Dec 8, 2026, 11:36 PM MT: kit/FAULTS.md, sideroom-1, added on the lead's word: the live walk carries him upright under the side passage's roof (two code places read; walk's probe STATED, 37 of 37 ticks over its face). Open; not graded; the lead's reading: severe.
+- Dec 9, 2026, 1:21 AM MT: compaction, the four-hundred-and-eighty-third; reading never made, picture check not run before the next cut. late, the thirty-seventh; no picture opened.
+- Dec 9, 2026, 1:21 AM MT: Fault 37: 12:11 to 12:58 AM MT, the deputy's: the 483rd reading was never made; mails and notes went on until the next cut. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 1:21 AM MT: compaction, the four-hundred-and-eighty-fourth; picture check pass, 26 of 26 (1:02 AM). late, the thirty-eighth: notes and a mail went first; no picture opened.
+- Dec 9, 2026, 1:21 AM MT: Fault 38: 12:58 AM MT, the deputy's: the 484th reading came after a file read, two notes to builders, a mail to the lead, a saved mail and a fetch. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 1:21 AM MT: Batch 103 on `main`, the lead's word: tools' `e944d992`, 22 files (the hands' idol, the gate's take 160, the flooded room's takes 53, 54); the four green on that tree.
+- Dec 9, 2026, 1:23 AM MT: Listed in kit/FAULTS.md on the lead's order (12:23 and 12:43 AM MT): flooded-1, open: no part stands beside the stair's sill; 32,261 px with no part on one frame of main. Not graded; no mend now.
+- Dec 9, 2026, 1:36 AM MT: compaction, the four-hundred-and-eighty-fifth; picture check pass, 26 of 26 (1:35 AM). late, the thirty-ninth: file reads, a notes line and a draw script that did not start went first; no picture opened.
+- Dec 9, 2026, 1:36 AM MT: Fault 39: 1:33 AM MT, the deputy's: the 485th reading came after six file reads, a notes line and a draw script that failed at its start. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 2:14 AM MT: compaction, the four-hundred-and-eighty-sixth; picture check pass, 26 of 26 (2:14 AM). late, the fortieth: a mail to the lead and a note to far went first; no picture opened.
+- Dec 9, 2026, 2:14 AM MT: Fault 40: 2:09 AM MT, the deputy's: the 486th reading came after a mail to the lead, a note to far and two log entries. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 2:48 AM MT: The record batch on `main`, the lead's word (1:50 AM MT): tools' `e13d5b16b`, 8 files; the register reads 31 stand-in, 314 built, 2 ended of 347 (`npm run parts -- --check`); four green on its tree (tools, 2:44 AM MT).
+- Dec 9, 2026, 2:48 AM MT: Listed in kit/FAULTS.md on the lead's order (1:50 AM MT): gate-1, open: the disc fitted in the door is drawn as the flagged stand-in, 24,118 px on one frame. Not graded; far's mend awaits proof.
 
 ## From planning (Dec 1, 2026)
 
