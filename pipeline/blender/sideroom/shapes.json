@@ -3064,20 +3064,20 @@
      "jitter01": 0.3,
      "sheetM": 0.16,
      "perClump": [
-      5,
-      10
+      8,
+      14
      ],
      "spreadM": [
-      0.04,
-      0.03
+      0.035,
+      0.025
      ],
      "rM": [
-      0.006,
-      0.014
+      0.004,
+      0.009
      ],
      "stretch": [
       1.0,
-      2.0
+      1.6
      ],
      "thickM": [
       0.003,
@@ -3149,7 +3149,7 @@
        0.35
       ]
      ],
-     "clumps": 24,
+     "clumps": 20,
      "lowPow": 1.0,
      "seed": 15,
      "material": "Fern",
@@ -3160,26 +3160,26 @@
      "rimOpen01": 0.75,
      "rough01": 0.15,
      "tone": [
-      1.4,
-      2.2
+      1.1,
+      1.7
      ],
      "jitter01": 0.3,
      "sheetM": 0.16,
      "perClump": [
-      5,
-      10
+      8,
+      16
      ],
      "spreadM": [
-      0.04,
-      0.03
+      0.035,
+      0.025
      ],
      "rM": [
-      0.006,
-      0.014
+      0.003,
+      0.008
      ],
      "stretch": [
       1.0,
-      2.0
+      1.6
      ],
      "thickM": [
       0.003,
@@ -3251,7 +3251,7 @@
        0.3
       ]
      ],
-     "clumps": 14,
+     "clumps": 12,
      "lowPow": 1.0,
      "seed": 17,
      "material": "Fern",
@@ -3262,26 +3262,26 @@
      "rimOpen01": 0.75,
      "rough01": 0.15,
      "tone": [
-      1.4,
-      2.2
+      1.1,
+      1.7
      ],
      "jitter01": 0.3,
      "sheetM": 0.16,
      "perClump": [
-      5,
-      10
+      8,
+      16
      ],
      "spreadM": [
-      0.04,
-      0.03
+      0.035,
+      0.025
      ],
      "rM": [
-      0.006,
-      0.014
+      0.003,
+      0.008
      ],
      "stretch": [
       1.0,
-      2.0
+      1.6
      ],
      "thickM": [
       0.003,
@@ -3619,8 +3619,8 @@
      "rimOpen01": 0.75,
      "rough01": 0.15,
      "tone": [
-      1.5,
-      2.4
+      1.1,
+      1.7
      ],
      "jitter01": 0.3,
      "sheetM": 0.16,
@@ -3676,20 +3676,20 @@
      "jitter01": 0.3,
      "sheetM": 0.16,
      "perClump": [
-      5,
-      10
+      8,
+      14
      ],
      "spreadM": [
-      0.04,
-      0.03
+      0.035,
+      0.025
      ],
      "rM": [
-      0.006,
-      0.014
+      0.004,
+      0.009
      ],
      "stretch": [
       1.0,
-      2.0
+      1.6
      ],
      "thickM": [
       0.003,
@@ -3697,7 +3697,7 @@
      ]
     }
    ],
-   "nearWallsMossNote": "The near builder's take of Dec 8, 2026 (the deputy's notes n3284, point 2, and n3286; the lead's eyes on main's still beside S11: `walls of large smooth blocks with dark joints, no moss, no cobwebs`): `moss`, rows of low ragged cushions in clumps on one face of a solid each, built into that solid's own file as the fungi and the webs are (no thing is added to the layout, no solid moves). A row names the solid (`on`), the face (`axis` 0, 1 or 2 and `side` 1 for the face at the box's high end, -1 at its low end), the two ranges on that face in the layout's metres (`span`: on a wall first along it, then up; on a top first x, then z), how many clumps (`clumps`) of how many cushions each (`perClump`), how far a clump spreads each way (`spreadM`), a cushion's half width (`rM`), how much longer it lies along the face's first way (`stretch`), how far its top stands before the face (`thickM`), how far its rim lies inside the stone (`sinkM`), how dark its rim is by the look's blue mask (`rimOpen01`), the maker's tone of each cushion (`tone`), how many metres one turn of the colour sheet covers (`sheetM`), how the clumps crowd toward the range's low end (`lowPow`), the points round a cushion and its rings (`around`, `rings`; the rough set: `roughAround`, one ring, and the share `rough01` of the cushions). They wear the look's row `fern` as it is, for its matt green alone (the look's own moss colour of the masks is near black and does not read in this room; no key of the look is touched), with a colour sheet drawn by code beside the files. On the floor and the slab no cushion lies nearer than 0.3 m to the walker's middle line (z -36.7; the lead's note n2700). The webs in the same take: the two at the left wall drawn plainer (`thread01` 0.31 to 0.5, `strandM` 0.00143 to 0.0022; the haze between of 32 rings of 0.0013 for 100 of 0.001, which also makes the file lighter), and one more low on the back wall between the legs and the fungi. Take 2 of the moss (the same evening, after the still k282 beside S11: take 1's cushions, 0.012 to 0.03 m thick under the look's row `vine-leaf`, drew as bright bunches of leaves, on the lit wall at the left most of all): thin dark films (`thickM` 0.008 to 0.016, longer along the courses) and many small flecks (one ring of five points each) in the place of the cushions; the look's row `fern` (matt, less light through it) in the place of `vine-leaf`; `jitter01` 0.12; a darker, greyer sheet; none on the passage's north wall, and on the left jamb only at its foot, as S11 has it. The webs: `thread01` of the two at the left wall 0.5 to 0.7; the back wall's web with a haze of 10 rings for 24 (lighter). Take 3 of the moss (after the still k283 beside S11: take 2's films and flecks drew near black, as spots and no green): paler (`tone` 0.75 to 1.15 and 0.75 to 1.3, a paler sheet), the rims less dark (`rimOpen01` 0.3 to 0.75), the films smaller (`rM` 0.02 to 0.05), more flecks on the back wall and the left wall (44 and 20 clumps for 30 and 14). Take 4 (the same evening): by my measure of take 3's still the fine grain is shortest where the frame is darkest (the right half), so the flecks of the right jamb, the passage's south wall and a new row on the back wall's right half are more and paler (tone 1.4 to 2.4, the same sheet); the left jamb's flecks reach higher; the passage's north wall gets flecks at its foot; every fleck row is less even in tone (jitter01 0.3). As first baked the folder stood 69,666 B over main's 26,080,860 B, so every fleck has 4 points around (5 before) and every film 6 (8 or 10 before): no heavier files (the deputy's notes n3212 and n3245)."
+   "nearWallsMossNote": "The near builder's take of Dec 8, 2026 (the deputy's notes n3284, point 2, and n3286; the lead's eyes on main's still beside S11: `walls of large smooth blocks with dark joints, no moss, no cobwebs`): `moss`, rows of low ragged cushions in clumps on one face of a solid each, built into that solid's own file as the fungi and the webs are (no thing is added to the layout, no solid moves). A row names the solid (`on`), the face (`axis` 0, 1 or 2 and `side` 1 for the face at the box's high end, -1 at its low end), the two ranges on that face in the layout's metres (`span`: on a wall first along it, then up; on a top first x, then z), how many clumps (`clumps`) of how many cushions each (`perClump`), how far a clump spreads each way (`spreadM`), a cushion's half width (`rM`), how much longer it lies along the face's first way (`stretch`), how far its top stands before the face (`thickM`), how far its rim lies inside the stone (`sinkM`), how dark its rim is by the look's blue mask (`rimOpen01`), the maker's tone of each cushion (`tone`), how many metres one turn of the colour sheet covers (`sheetM`), how the clumps crowd toward the range's low end (`lowPow`), the points round a cushion and its rings (`around`, `rings`; the rough set: `roughAround`, one ring, and the share `rough01` of the cushions). They wear the look's row `fern` as it is, for its matt green alone (the look's own moss colour of the masks is near black and does not read in this room; no key of the look is touched), with a colour sheet drawn by code beside the files. On the floor and the slab no cushion lies nearer than 0.3 m to the walker's middle line (z -36.7; the lead's note n2700). The webs in the same take: the two at the left wall drawn plainer (`thread01` 0.31 to 0.5, `strandM` 0.00143 to 0.0022; the haze between of 32 rings of 0.0013 for 100 of 0.001, which also makes the file lighter), and one more low on the back wall between the legs and the fungi. Take 2 of the moss (the same evening, after the still k282 beside S11: take 1's cushions, 0.012 to 0.03 m thick under the look's row `vine-leaf`, drew as bright bunches of leaves, on the lit wall at the left most of all): thin dark films (`thickM` 0.008 to 0.016, longer along the courses) and many small flecks (one ring of five points each) in the place of the cushions; the look's row `fern` (matt, less light through it) in the place of `vine-leaf`; `jitter01` 0.12; a darker, greyer sheet; none on the passage's north wall, and on the left jamb only at its foot, as S11 has it. The webs: `thread01` of the two at the left wall 0.5 to 0.7; the back wall's web with a haze of 10 rings for 24 (lighter). Take 3 of the moss (after the still k283 beside S11: take 2's films and flecks drew near black, as spots and no green): paler (`tone` 0.75 to 1.15 and 0.75 to 1.3, a paler sheet), the rims less dark (`rimOpen01` 0.3 to 0.75), the films smaller (`rM` 0.02 to 0.05), more flecks on the back wall and the left wall (44 and 20 clumps for 30 and 14). Take 4 (the same evening): by my measure of take 3's still the fine grain is shortest where the frame is darkest (the right half), so the flecks of the right jamb, the passage's south wall and a new row on the back wall's right half are more and paler (tone 1.4 to 2.4, the same sheet); the left jamb's flecks reach higher; the passage's north wall gets flecks at its foot; every fleck row is less even in tone (jitter01 0.3). As first baked the folder stood 69,666 B over main's 26,080,860 B, so every fleck has 4 points around (5 before) and every film 6 (8 or 10 before): no heavier files (the deputy's notes n3212 and n3245). Take 5: take 4's still read 3.57 by my code (take 3: 3.35) but its pale flecks on the walls nearest the eye stood as yellow-green leaves the size of a hand, which S11 does not have; so the flecks of the two jambs and of the passage's two walls are a third as large (rM 0.003 to 0.009), closer together and more per clump, and the pale rows are less pale (tone 1.1 to 1.7)."
   }
  },
  "fullTier": "film",
