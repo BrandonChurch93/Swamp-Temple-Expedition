@@ -1105,8 +1105,11 @@ function picturedWatch(of: typeof world) {
   const under: { tick: number; unit: string; eye: Vec3; feetY: number }[] = [];
   const came: Record<string, string> = {};
   const tiltDeg: number | undefined = n.headMaxPitchDeg;
+  // Every tick of the whole take at which his head is tilted down as far as it tilts but one degree, or further: the tick, the state and the tilt in degrees.
+  const tilts: { tick: number; at: string; downDeg: number }[] = [];
   return {
     places, looks, reads, under, carried,
+    tilts,
     /** The hand at his right (src/capture/hand-side.ts). */
     right: (MAIN_HAND_SIDE === 'right' ? 'main' : 'other') as 'main' | 'other',
     /** The hand at his left. */
@@ -1115,6 +1118,8 @@ function picturedWatch(of: typeof world) {
       const w = state.walker;
       const unit = w.table.at.split('.')[0];
       const place = places.find((one) => one.unit === unit);
+      const tilted = (-Math.asin(Math.max(-1, Math.min(1, -2 * (w.head.q[1] * w.head.q[2] - w.head.q[3] * w.head.q[0])))) * 180) / Math.PI;
+      if (typeof tiltDeg === 'number' && tilted >= tiltDeg - 1) tilts.push({ tick: state.tick, at: w.table.at, downDeg: tilted });
       if (place === undefined) return;
       if (came[unit] === undefined) came[unit] = w.table.at;
       if (place.blocks.some((block) => {
@@ -1861,6 +1866,26 @@ function carriedFaults(places: typeof pictured.places, reads: typeof pictured.re
     if (up.length > 0) out.push(`in \`${place.unit}\` the hand at his left stands more than a hand's length over the hand at his right at ${up.length} of the ${span.length} ticks from the start of his bend to the end of the reading, first at tick ${up[0].tick}: it does not stay down while he reads`);
   }
   return out;
+}
+
+/**
+ * What the most his head tilts holds against him, one line for each run of ticks on end (the lead's word of Dec 9,
+ * 2026, 3:43 AM MT; the deputy's note n3414, point 3: "outside the side room's bend and reading, his head never
+ * tilts further down than headMaxPitchDeg"): his look goes lower than performer.build.headMaxPitchDeg only between
+ * the start of his bend and the end of the reading of a place he reads in (`readSpan`; src/perform/whole.ts,
+ * `READ_LOOK_LOWER_DEG`). The numbers of the take are rounded (performer.build.roundTo): four parts of that
+ * rounding, as an angle, are no fault.
+ */
+function tiltFaults(tilts: typeof pictured.tilts, spans: { from: number; to: number }[]): string[] {
+  const slack = ((4 / n.roundTo) * 180) / Math.PI;
+  const over = tilts.filter((row) => row.downDeg > n.headMaxPitchDeg + slack && !spans.some((span) => row.tick >= span.from && row.tick <= span.to));
+  const runs: (typeof over)[] = [];
+  for (const row of over) { const last = runs[runs.length - 1]; if (last !== undefined && last[last.length - 1].tick === row.tick - 1) last.push(row); else runs.push([row]); }
+  return runs.map((run) => `from tick ${run[0].tick} to tick ${run[run.length - 1].tick} (${run.length} ticks, in \`${run[0].at}\`) his head tilts down by up to ${run.reduce((most, row) => Math.max(most, row.downDeg), 0).toFixed(2)} degrees, further than performer.build.headMaxPitchDeg (${n.headMaxPitchDeg}), outside the bend and the reading of a place he reads in`);
+}
+/** The ticks from the start of his bend to the end of the reading, for each place he reads in (`readSpan`). */
+function readSpans(): { from: number; to: number }[] {
+  return pictured.places.map((place) => readSpan(place, pictured.reads, pictured.carried)).filter((span) => span.length > 0).map((span) => ({ from: span[0].tick, to: span[span.length - 1].tick }));
 }
 
 /**
@@ -2747,6 +2772,26 @@ describe('the first whole take', () => {
     console.info(`the whole take, broken: ${whole.join('; ')}; ${left.join('; ')}`);
     expect(whole.some((line) => line.includes('it is not out of the frame'))).toBe(true);
     expect(left.some((line) => line.includes('it does not stay down while he reads'))).toBe(true);
+  });
+
+  it('tilts his head further down than performer.build.headMaxPitchDeg nowhere but over a thing he reads (the lead\'s word of Dec 9, 2026, 3:43 AM MT; the deputy\'s note n3414, point 3): at every tick of the whole take outside the ticks from the start of his bend to the end of the reading of a place he reads in, his head is tilted down by no more than that key, but for the rounding of the take\'s numbers', () => {
+    const spans = readSpans();
+    const lower = pictured.tilts.filter((row) => row.downDeg > n.headMaxPitchDeg + ((4 / n.roundTo) * 180) / Math.PI);
+    const most = pictured.tilts.reduce((far, row) => (spans.some((span) => row.tick >= span.from && row.tick <= span.to) ? far : Math.max(far, row.downDeg)), 0);
+    console.log(`the whole take: his head is tilted further down than performer.build.headMaxPitchDeg (${n.headMaxPitchDeg}) at ${lower.length} ticks${lower.length > 0 ? ` (tick ${lower[0].tick} to tick ${lower[lower.length - 1].tick}, by up to ${lower.reduce((far, row) => Math.max(far, row.downDeg), 0).toFixed(2)} degrees)` : ''}; he reads from tick ${spans.map((span) => `${span.from} to tick ${span.to}`).join(', and from tick ')}; outside it his head tilts down by ${most.toFixed(4)} degrees at the most`);
+    expect(spans.length).toBeGreaterThan(0);
+    expect(tiltFaults(pictured.tilts, spans)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer whose lower look is asked where he reads nothing, the same tilts with no reading to hold them, is named for every run of them; and one whose head is tilted a tenth of a degree past performer.build.headMaxPitchDeg at one tick before he comes to the place he reads in is named for that tick', () => {
+    const spans = readSpans();
+    const nowhere = tiltFaults(pictured.tilts, []);
+    const before = Math.min(...spans.map((span) => span.from)) - 1;
+    const once = tiltFaults([{ tick: before, at: 'before the reading', downDeg: n.headMaxPitchDeg + 0.1 }, ...pictured.tilts], spans);
+    console.info(`the whole take, broken: ${nowhere.join('; ')}; ${once.join('; ')}`);
+    expect(pictured.tilts.some((row) => row.downDeg > n.headMaxPitchDeg + 1)).toBe(true);
+    expect(nowhere.some((line) => line.includes('outside the bend and the reading'))).toBe(true);
+    expect(once).toEqual([`from tick ${before} to tick ${before} (1 ticks, in \`before the reading\`) his head tilts down by up to ${(n.headMaxPitchDeg + 0.1).toFixed(2)} degrees, further than performer.build.headMaxPitchDeg (${n.headMaxPitchDeg}), outside the bend and the reading of a place he reads in`]);
   });
 
   it('looks at what waits over the webs from the side, then steps back to the line of the way and cuts there (the lead\'s note n2930, point 3 (3)): before the webs strain he stands a body\'s width or more aside of the line with the spider\'s body in his frame, for a shortest look at the least; and at the tick they strain his feet stand within half a body\'s width of the line', () => {

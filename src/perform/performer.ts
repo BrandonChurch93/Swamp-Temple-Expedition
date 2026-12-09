@@ -119,6 +119,12 @@ export class Performer {
    * down over a thing he reads (src/perform/whole.ts, `READ_LOOK_LOWER_DEG`), nothing elsewhere.
    */
   lowerLookDeg = 0;
+  /**
+   * How far back toward his body each hand's rest lies, against the facing his hands hang by, in metres: asked for
+   * the hand that carries the tool, with `lowerLookDeg` and taken back with it (src/perform/whole.ts,
+   * `READ_HAND_NEARER_M`), nothing elsewhere. The hand comes there and back as a hand settles.
+   */
+  nearer: Record<HandName, number> = { main: 0, other: 0 };
   private way: [number, number][] = [];
   /** Where the leg he walks began: the place he set off from, or the point of the way he passed last. */
   private legFrom: [number, number] = [0, 0];
@@ -474,7 +480,7 @@ export class Performer {
     // One arm swings with one foot, the other with the other: half a step apart, and each a little off by its drift.
     const swing = this.n.armSwingM * amount * Math.sin(Math.PI * this.stepPhase + (side > 0 ? 0 : Math.PI) + h.drift[3](t));
     const [fx, fz] = turned(0, -1, this.headYaw / 2);
-    const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] - Math.max(this.lowered[hand], this.wary[hand], this.n.carryLowerM * glide(this.carryLow)) + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
+    const at: Vec3 = [rest[0] - fx * this.nearer[hand] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] - Math.max(this.lowered[hand], this.wary[hand], this.n.carryLowerM * glide(this.carryLow)) + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] - fz * this.nearer[hand] + this.n.idleHandM * h.drift[2](t) + fz * swing];
     const share = this.raised[hand];
     if (share > 0) {
       // Raised: the place stands in the frame of his look, so the thing in the hand stays where it is in his view as he looks about.

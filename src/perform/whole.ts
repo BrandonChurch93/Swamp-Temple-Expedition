@@ -2835,6 +2835,26 @@ export const READ_STAND_CLEAR_M = 0.6;
  */
 export const READ_LOOK_LOWER_DEG = 7.5;
 
+/**
+ * How far back toward his body the hand that carries the tool rests while his look is asked lower
+ * (`READ_LOOK_LOWER_DEG`), in metres: asked with the lower look and taken back with it (`lowerLook`). The lead's word
+ * of Dec 9, 2026, 3:43 AM MT (the deputy's note n3414, point 2): "while the lower look is asked, take the tool's hand
+ * lower, nearer or turned (perform's choice, a named constant of its own, asked and taken back with the lower look)
+ * until 0 of the 72 points stand in his frame at every tick from his bend to the reading's end". Nearer is taken:
+ * lower would lift the hand at his left over it by as much (the same test's other half) and bring the hanging blade
+ * toward the floor. With his look 7.5 degrees lower a tip of the tool stood at his frame's lower edge at 279 ticks
+ * (up to y -0.95). MEASURED Dec 9, 2026, 3:48 AM MT, by the frame's geometry on that take: 0.020 m back takes every
+ * point out at every one of those ticks; three times that is taken, for the drift of a hand at rest
+ * (performer.build.idleHandM). The config has no key for it (named in the report).
+ */
+export const READ_HAND_NEARER_M = 0.06;
+
+/** His look is asked lower over the thing he reads, or no longer: with it the hand that carries the tool rests nearer his body (n3413, n3414). */
+function lowerLook(p: Performer, on: boolean): void {
+  p.lowerLookDeg = on ? READ_LOOK_LOWER_DEG : 0;
+  for (const hand of HAND_NAMES) p.nearer[hand] = on && hand !== p.leftHand ? READ_HAND_NEARER_M : 0;
+}
+
 /** The stand-off of a hand's grip: he comes to a thing his hand closes on until his feet are this far from it, in metres (`withGrip`). */
 const GRIP_GAP_M = 0.42;
 
@@ -2975,7 +2995,7 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   p.duckM = Math.max(p.duckM, under);
   // Bent down over the thing he reads from that stand his look goes further down (`READ_LOOK_LOWER_DEG`; n3413),
   // until he rises from it at the end of his first look of the stay (`stay`).
-  if (stand !== null) p.lowerLookDeg = READ_LOOK_LOWER_DEG;
+  if (stand !== null) lowerLook(p, true);
   headUnder(p, at[1]);
   // With his eyes under the water his look stays on the thing itself through the pull, not on the point his hand
   // closes on (the lead's note n2440, point 2, fault 5): the middle between where the thing lay as he came and
@@ -3662,7 +3682,7 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
       // his head lowered his hands stand higher in his view, so the hand at his right rests low (`viewFirst`).
       if (close !== null && nearby !== undefined) { at = [nearby.centre[0], nearby.centre[1], nearby.centre[2]]; p.duckM = closeLowerM(p, nearby, at, close.eyeY); if (rightHand !== undefined) askLow(p, c.r, rightHand); }
       lookAt(p, at, times);
-      if (i === 0) { lanternDown(p, c.r); if (close === null) p.duckM = 0; p.lowerLookDeg = 0; }
+      if (i === 0) { lanternDown(p, c.r); if (close === null) p.duckM = 0; lowerLook(p, false); }
     }
     else {
       const [least, most] = p.n.lookSeconds;
@@ -4090,7 +4110,7 @@ export function wholeRoute(p: Performer): Told {
       const waits = opensFor(p, acts.slice(n + 1));
       if (waits !== null) c.opened = waits;
       else if (linger !== undefined) stay(c, linger.looks, lingers.times, seen, reads);
-      p.lowerLookDeg = 0;
+      lowerLook(p, false);
       if (c.r.low !== null && c.r.low.until === null && !goesAwayNext(c)) c.r.low.until = p.state.tick;
       c.r.hands = false;
     } catch (fault) {
