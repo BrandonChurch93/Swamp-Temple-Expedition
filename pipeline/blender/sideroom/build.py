@@ -1027,7 +1027,7 @@ def things():
                     for j in range(na):
                         a = 2 * math.pi * j / na; rr = rj[j] * f * pr.uniform(0.9, 1.1)
                         V.append(at(rr * st * math.cos(a), rr * math.sin(a), top * (1.0 - f * f) * pr.uniform(0.6, 1.3) - K['sinkM'] * f ** 3))   # the rim lies inside the stone, so that no edge stands free of an uneven face
-                        C.append((0.0, 0.0, 1.0 - (1.0 - K['rimOpen01']) * f * f)); TT.append(tone0 * pr.uniform(0.7, 1.3) * (1.0 - 0.3 * f))
+                        C.append((0.0, 0.0, 1.0 - (1.0 - K['rimOpen01']) * f * f)); TT.append(tone0 * (1.0 + K.get('jitter01', 0.3) * pr.uniform(-1.0, 1.0)) * (1.0 - 0.3 * f))   # `jitter01`: how unlike in tone the points of one cushion are (take 2 of the moss: 0.12, since 0.3 drew each cushion as a bunch of leaves)
                 UV = [(q[ua] / SM + uo, q[va] / SM + vo) for q in V]
                 F = [[0, 1 + j, 1 + (j + 1) % na] for j in range(na)]
                 for i in range(1, nr):
