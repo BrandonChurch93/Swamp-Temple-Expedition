@@ -188,6 +188,10 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("es
 |---|---|---|---|
 | Idol | Area 8: held in the roots of the tree above the altar. | Thing D; scenes 12, 12b | Taken after the roots are cut; taking it starts the flood. Carried to the end ("the idol in your hand"). Its form is kept as `S12b` shows it (`world.openArt`). |
 
+`kit/02-SUBJECT.md`, Things the walker holds or picks up, line 153:
+
+> Cells changed to apply a settled point, each marked "Settled" inside the cell: row Stone disc, "What it is for" (SP3); row Journal, "What it is for" (SP9). Cells changed to apply a later ruling of the manager, each marked "Ruled" inside the cell: row Stone disc, "What it is for". Every other cell is the World Inventory's.
+
 ## Light by area
 
 `kit/02-SUBJECT.md`, Light by area, line 173:
