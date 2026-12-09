@@ -1,5 +1,21 @@
 # creatures_builder: report
 
+Written 7:52 AM MT, Dec 9, 2026 (clock), on the deputy's notes n3436 (7:35 AM MT) and n3438 (7:41 AM MT; its limit 9:40 AM MT). The part "Newest" holds; below it stands my report of 7:33 AM MT, kept whole. Where a line below reads against "Newest" (it says I wait, that no mask is drawn, that neither way is begun), "Newest" holds.
+
+## Newest
+
+- THE LEAD CHOSE THE PROOF BY A DRAW (his ruling of 7:33 AM MT, point 4, and his word of 7:40 AM MT): in the ids view alone, every model that carries a see-through surface in the judged draw is away; as a patch file only, on the two trees of the rough proofs; six rough stills, then sixteen at the film tier.
+- DONE, MEASURED: on `agent/creatures-proof-take38` (never merged), head `18c03303b3c1171ac831a3a8e5362d4e5431b701`: `t38-rough/mask/` (commit `dda58275e7a74a93135f5d972857fd9f9a82afac`: the patch `ids-clear-away.patch`, `away.txt`, six rough scratch ids stills with records and logs, `raw.txt`, `status.txt`, `sha256.txt`, `measure.txt`, `README.md`) and `t38-rough/mask/film/` (the sixteen film stills with records and logs, `raw.txt`, `status.txt`, `sha256.txt`, `away-film.txt`, `README.md`). Every draw exit 0, one at a time: rough 6.1 to 6.7 s each, film 7.2 to 8.3 s each, command start to end. Least free disk in any draw: 1147 MB.
+- THE PATCH touches three files of the page for the ids view alone, is committed to no branch of code, and came off both trees: after each run both stood at their heads with a clean status (the raw output). MEASURED now: my work tree stands at `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, 0 changed files; the remote `agent/creatures-take38` stands at `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`. The take's head has not moved.
+- THE MODELS PUT AWAY, by the page's own list: 7; 5 of them carry a MIXED set of surfaces and are hidden whole, as the ruling words it. Named in `away.txt` and `README.md`, with a finer change (hide a mixed model's see-through meshes alone) that is NOT done: the lead decides. UNKNOWN from these stills: whether a piece of the `leaf-litter` of `roots.webs-across-the-far-end` stands between the veil and the animal at a differing px.
+- MY MEASURE AT THE ROUGH TIER (tool `t38-rough/mask/scripts/proof-mask.py`; the lead's own measure decides): guard: 0 px changed among those that bear no put-away model's colour. Test: 0 of the differing px lie farther than 2 px from the animal in the scratch still, before and after alike; all 1312, 579 and 305 lie on the animal's own colour there. At the film tier I measured no guard and no test: I hold no film pairs (n3425).
+- A FAULT OF MINE, told: my first run for the film tier drew nothing (my script used one name for two things; the still tool was never started). Mended and run again; the first try's raw output lies beside the others.
+- TWO MAILS to the deputy, as its notes order: 7:46 AM MT (the six) and 7:51 AM MT (the sixteen).
+- NOW I WAIT for the lead's measure and word, passed on by the deputy. The merge and the four stay held (B); nothing is mended, cleared or offered.
+- Heads, MEASURED by `git ls-remote` at this report: `agent/creatures` `4edb6093f832baad690dc33a2532ff601ad6f546` (entry 581 of `src/creatures/REPORT.md`; main `79637c42deff80ec7625cf361587b04b35779a96` is in: yes); proof `18c03303b3c1171ac831a3a8e5362d4e5431b701`. Free disk 1147 MB.
+
+## My report of 7:33 AM MT, kept whole
+
 Written 7:33 AM MT, Dec 9, 2026 (clock), on the deputy's note n3435 (7:26 AM MT, Dec 9; its limit 9:26 AM MT), with its notes n3428 (7:03 AM MT), n3426, n3425 and n3422 read, and on the lead's note n3045. This text is short on purpose. The long text of my report of 5:53 AM MT (the batch's report text as corrected, my asks then open, every slip before 385 one by one) stands unchanged in this branch's history at commit `a494f7cbde0bc08d34cf0a84a37dcbe4f09e180f`, file `report.md`; where it reads against this text, this text holds.
 
 ## Read first
