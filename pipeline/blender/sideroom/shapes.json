@@ -1518,47 +1518,47 @@
       [
        100,
        -0.42,
-       0.66,
+       0.57,
        0.08,
-       0.06,
+       0.09,
        1
       ],
       [
        97,
        -0.62,
-       0.655,
+       0.565,
        0.12,
-       0.06,
+       0.09,
        1
       ],
       [
        93,
        -0.85,
-       0.65,
+       0.56,
        0.15,
-       0.06,
+       0.085,
        1
       ],
       [
        88,
        -1.08,
-       0.66,
+       0.57,
        0.17,
-       0.06,
+       0.075,
        0.6
       ],
       [
        70,
        -1.22,
-       0.74,
+       0.62,
        0.17,
-       0.055,
+       0.06,
        0
       ],
       [
        48,
        -1.28,
-       0.84,
+       0.76,
        0.18,
        0.055,
        0
@@ -1851,7 +1851,7 @@
       "M": 0.012,
       "alongM": 0.08,
       "acrossM": 0.35,
-      "sharp": 2.0,
+      "sharp": 3.5,
       "dark01": 0.65,
       "easeCells": 3,
       "seed": 2
@@ -1932,12 +1932,12 @@
      "even": 2,
      "even01": 0.5,
      "crumple": {
-      "M": 0.011,
-      "alongM": 0.05,
-      "acrossM": 0.22,
-      "sharp": 2.2,
+      "M": 0.014,
+      "alongM": 0.07,
+      "acrossM": 0.4,
+      "sharp": 4.0,
       "in01": 0.35,
-      "dark01": 0.6,
+      "dark01": 0.5,
       "easeRows": 4,
       "seed": 4
      }
@@ -2014,7 +2014,7 @@
    },
    "nearSkeletonTake1Note": "The near builder's first take of the skeleton (Dec 8, 2026; the deputy's note n3163 for the lead, item 2: `the skeleton (cloth and skull)`; the page's still of `sideroom.test` on main beside S11, held near, unmarked: `the skull is a smooth olive-brown ball of the cloth's own colour, where S11's is a pale yellowed ivory mottled brown, plainly paler than the jacket; his cloth is one lumpy mottled felt, where S11's is a dull olive with creases`). The maker's tone alone; no point moves. The bones: with `from01` 0.42 and `edge01` 0.12 more than half of every bone lay wholly inside a stain, at 0.4 x 0.3 = 0.12 of the look's bone, so that the bone drew as dark as the cloth. Now `base` 0.6, `dark` 0.4, and the stains begin later, fade in more slowly and are finer (`from01` 0.5, `edge01` 0.25, `scaleM` 0.03 m): pale bone with a finer brown mottle. The cloth: a fold's bottom and a sewn edge darker (`fold01` 0.6 to 0.75), the fine run of stains a little stronger (`fine.dark` 0.95 to 0.88). Take 60 had: boneStain {base 0.4, dark 0.3, scaleM 0.045, from01 0.42, edge01 0.12}, clothStain.fold01 0.6, clothStain.fine.dark 0.95. Its second step, the same take (after its first still beside S11: `the bones read as bone now; the skull stays a round doll's head with small round eyes and a small nose hole, where S11's has wide sockets, a tall nose hole, strong cheekbones over sunken cheeks; the cloth stays darker than S11's`): the skull's field, numbers alone: `eyeWide` [0.24, 0.25] to [0.26, 0.27], `eye01` 0.25 to 0.3, `noseWide` [0.13, 0.2] to [0.14, 0.24], `nose01` 0.25 to 0.3, `cheek01` 0.2 to 0.26, `temple01` 0.16 to 0.22, `hollow01` 0.24 to 0.32; the cloth a little paler, `clothStain.base` 0.52 to 0.62 (take 49 darkened it against `one flat glowing ochre`; it stays under that). No key new to the bake's code.",
    "clothStain": {
-    "base": 0.72,
+    "base": 0.9,
     "dark": 0.93,
     "scaleM": 0.3,
     "from01": 0.55,
