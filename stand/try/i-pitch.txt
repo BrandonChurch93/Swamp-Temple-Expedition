@@ -1,0 +1,39 @@
+n3413, point 3 (i): the bent-down look's pitch and its limit. Written 3:19 AM MT, Dec 9, 2026, by perform. By code and by reading, no draw.
+
+THE NUMBER
+  name   performer.build.headMaxPitchDeg  (config/showcase.json, line 2364)
+  value  42
+  its note (the config's own words): "How far the head tilts up or down from the flat, in degrees. The build's
+         starting number, set in Phase 2 (addendum 005, rule 23), free to tune."
+
+DOES THE BENT-DOWN LOOK STAND AT IT?  MEASURED: yes, in both takes.
+  kept take (9d001f73f): bent down 334 ticks (28876 to 29209): head's tilt -42.00 to -41.85 deg, at 42 down at 333 of 334.
+  the stand (033862ff2): bent down 330 ticks (28980 to 29309): head's tilt -42.00 to -41.95 deg, at 42 down at 330 of 330.
+  His look is given a point of the journal that lies 54 to 65 deg under straight ahead; the head stops at 42.
+
+WHAT IT GUARDS (by reading, STATED; file and line on 033862ff2)
+  src/perform/performer.ts:655  the head's tilt at every tick of the take, up and down alike (the clamp).
+  src/perform/route.ts:38-46    bendToSee: how far he bends so that his look can rest on a point (with duckM).
+  src/perform/route.ts:188      thingsToSee: which things of a place his look can reach.
+  src/perform/view.ts:235-242   whether a thing over him is 'under' his view or 'lost'.
+  src/perform/whole.ts:2327-34  how near he must come for a high thing to stand in his view with his head raised.
+  MEASURED: before the side room (ticks 0 to 28274) his head stands at 42 down at 1,442 ticks. A change of the
+  config's key would move the take before the side room.
+
+WHO SET IT
+  MEASURED by git: the key came with commit a9374fefb (Dec 3, 2026, "The performer: npm run perform, the landing
+  clip take, and its checks at every tick"), perform's own, as a starting number of the build under addendum 005,
+  rule 23 ("A number the build needs and the config does not hold goes into the config as a key of its own, with a
+  note that it is the build's starting number").
+  The lead's mail of 6:46 AM MT, Dec 3, 2026 (saved as NOTE-0646.md), point 3, names it as perform's: "at frame 468 his head is down 42
+  degrees, your limit".
+  In my saved notes and in kit/ (searched by code for the key's name and for 42 deg) NO ruling of the lead's sets
+  it. So by point 3 (ii) the one try was made.
+
+HOW THE TRY LOWERS THE LOOK (STATED plainly, since the lead wrote "by the number that sets it")
+  The config's key is not changed: config/ is no file of mine (the standing rule: "tell me and work around it"),
+  and the key holds for every look of the take (1,442 ticks at it before the side room).
+  The try is a named constant of src/perform/whole.ts, READ_LOOK_LOWER_DEG = 7.5: how much further down than
+  headMaxPitchDeg his head may tilt, asked only while he is bent down over the thing he reads from the stand
+  clear of a low roof, and taken back as he rises from it. If the lead meant the config's key itself, that is
+  another try and is not begun.

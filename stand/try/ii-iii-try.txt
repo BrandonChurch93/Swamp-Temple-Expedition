@@ -1,0 +1,77 @@
+n3413, point 3 (ii) and (iii): the one try. Written 3:27 AM MT, Dec 9, 2026, by perform. By code, no draw. All MEASURED
+unless marked. Raw beside this file: hiii-frame-kept.txt, hiii-frame-try.txt, hiii-frame-stand-before-try.txt,
+forecast.txt, bg-trace-try.txt, b-roofnear-try.txt, cf-read-try.txt, cf-reach-try.txt; the tool tryframe.mjs.
+
+THE TRY
+  src/perform/whole.ts: READ_LOOK_LOWER_DEG = 7.5 (a named constant, the lead's word of n3413 cited): how much
+  further down than performer.build.headMaxPitchDeg (42, unchanged) his head may tilt while he is bent down over the
+  thing he reads from the stand clear of a low roof; asked as he bends to it, taken back as he rises from it.
+  src/perform/performer.ts: the field lowerLookDeg (0 everywhere else) added to the head's lower limit.
+  Two files, plus 25 minus 2. No file under config/, world/, tools/, kit/ changed. No test added or changed yet.
+  How 7.5 was found: by the frame's geometry on the stand's take (forecast.txt, nothing performed anew): 7.0 deg
+  give mean y -0.599 and share 0.859 (under 0.873); 7.2: -0.590, 0.910; 7.4: -0.580, 0.971; 7.5: -0.576, 0.974;
+  8.0: -0.553, 0.985. The least half degree that reaches -0.58 was taken, then performed once.
+
+THE THREE LINES (as lines 40 to 42 of bcfgh-by-code.txt), bent down = eyes under 1.3 m over his feet
+                        ticks              head's tilt          middle inside   mean share   middle's y (mean)
+  kept (9d001f73f)      334 (28876-29209)  -42.00 to -41.85     334 of 334      0.873        -0.89 to -0.54 (-0.578)
+  stand before the try  330 (28980-29309)  -42.00 to -41.95     314 of 330      0.564        -1.13 to -0.92 (-0.938)
+  the try               330 (28980-29309)  -49.50 to -46.02     330 of 330      0.972        -0.92 to -0.56 (-0.578)
+  The bent-down middle tick, found by its event (the middle of the still ticks at the stand with his eyes under
+  1.3 m, in sideroom.read): kept 29043, the try 29145.
+  The middle's x (mean): kept 0.170, the try -0.146.
+  Upright (1,587 ticks, 29310 to 30896): the journal's share 0 in the try as before the try; his head passes
+  from 49.5 to 42 as he rises (at 42 down or lower at 546 upright ticks, 542 before the try; lowest -45.43).
+
+PITCH BEFORE AND AFTER: 42.0 deg down before (the config's limit, at every bent-down tick); 49.5 deg down after
+  (mean 49.46; 46.0 at the first ticks while the head still comes down to it).
+
+THE TAKE'S COUNT OF TICKS: does not move. 41,152 before the try and with it. The sum moves:
+  before the try addb6572ddb49b1e89525111ed0a0238ed5c72fe3e09fcb18c714d0f7ba381c5
+  the try        964aa7339cb4750934419745ecfcf9bad83a4e7320be32f752673d2db4546168
+  The reading's still ticks: 1,917 (28980 to 30896), as before the try.
+
+(b), (c), (f), (g) AGAIN ON THE TRY
+  (b), (g): bg-trace-try.txt is the same bytes as bg-trace-stand.txt, every line of ticks 28680 to 31300 (his
+       feet, eyes, the amount his head is laid lower, the way he faces): 2,043 still ticks at the stand, laid
+       lower by 0, his head 0.604 m outside the roof's plan; the 15 ticks laid lower as he walks out and the
+       least distances of his feet (lantern 0.213 m; left jamb 0.233 / 0.345 / 0.244; slab's side 0.047 / 0.146
+       / 0.035 m, in / at / out) stand as in bcfgh-by-code.txt.
+  (c): the reading's ticks at the stand 1,917, not fewer; no words show; bent down, eyes to the journal's middle
+       1.122 to 1.236 m, 62.0 to 64.8 deg under straight ahead (as before the try), now 14.1 to 22.5 deg off the
+       line of his look (21.2 to 26.2 before the try; kept 14.1 to 21.3).
+  (f): the journal's middle 0.527 m from the middle of his body from above (reach 0.62); the furthest a hand
+       goes 0.398 m; the least of a hand to the journal's box 0.077 m. As before the try.
+
+(iii) THE SKELETON'S MIDDLE AND THE PLACE OF HIS OWN FEET, bent down, kept against try
+  The layout's "Skeleton sitting against the back wall": middle (-7.1, -0.57, -36.06).
+                        skeleton's middle inside his frame        the place of his feet inside
+  kept                  334 of 334 (x -0.57 to -0.37, y 0.64 to 0.96)   0 of 334 (y -2.83)
+  stand before the try    0 of 330                                      0 of 330 (y -2.82)
+  the try                 0 of 330 (far off to his side)                0 of 330 (y -2.45 to -2.17)
+  HIS FEET: outside in the kept take, outside in the try: they do not come inside (the lower edge is y -1).
+  THE SKELETON: in the kept take its middle stood in the upper left of his frame at every bent-down tick; from
+  the stand it is in his frame at no bent-down tick, before the try and with it. The cause is the stand, not the
+  tilt: in the kept take he stood at the slab's east end and faced west along it (rig yaw 91.4 at tick 29043), the
+  skeleton beyond the journal; at the stand ruled in n3389 he faces across the slab (rig yaw -9.2 at tick 29145,
+  the way of lesser z) and the skeleton sits a quarter turn to his side.
+  No tilt of the head brings it back. This is named here for the lead's ruling; nothing was changed for it.
+
+ADDED 3:35 AM MT: THE TRY'S COMMIT AND WHAT IS RED WITH IT
+  Commit 1452d7bd49a1e7b9dbb04e94193e38b1013c904f on agent/perform-stand (pushed, NOT OFFERED), over 033862ff2.
+  (Its message names its measures "3:16 to 3:37 AM MT": written from memory, a slip; by the clock 3:15 to 3:35 AM.)
+  tsc: 0. This folder's tests (gates/try-tests-1.log, 3:22 to 3:33 AM MT, alone): 154 of 155 pass, 1 RED:
+    src/perform/whole.test.ts, "takes the whole tool he carries out of his frame while he reads, and keeps the
+    hand at his left down (the lead's note n2930, point 3 (1) and (2))": "in sideroom the tool in the hand at his
+    right stands in his frame at 279 of the 1898 ticks from the start of his bend (tick 28854) to the end of the
+    reading (tick 30751), first at tick 28867: it is not out of the frame". Before the try: 0 ticks.
+  MEASURED (tool-frame-try.txt, the same 72 points of the tool as the test's): 6 ticks in sideroom.cell (28867 to
+  28872; 1 point, y -0.99) and 273 ticks in sideroom.read (29030 to 29302; 1 to 7 of 72 points; it reaches up to
+  y -0.95, x 0.31 to 0.44; -1 is the lower edge): a tip of the blade at the lower edge, right of the middle.
+  With his head lower his hands stand higher in his view; the hand is 0.26 to 0.35 m over his feet there.
+  UNKNOWN, not tried (it would be a second try): whether the hand can go low or near enough to take the tip out.
+
+SO, BY THE DEPUTY'S THREE STOPS: the try reaches 0.873 (0.972); the middle is inside at every bent-down tick; his
+feet's place does not come inside. But the try is red by one test that guards a ruling of the lead's (n2930), and
+the skeleton's middle is out of his frame from the stand with or without the try. I stopped and wrote; no second
+try; nothing drawn.

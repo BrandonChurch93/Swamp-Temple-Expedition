@@ -1,0 +1,15 @@
+tree /home/user/workspace/ste; as performed
+performer.build.headMaxPitchDeg 42; before the side room (ticks 0 to 28274): 1442 ticks with his head within 0.05 deg of 42 down, lowest tilt -42.00 deg
+the reading's stand: feet -5.804,-1.000,-36.414, ticks 28980 to 30896 (1917); the skeleton's middle by the layout -7.1,-0.57,-36.06
+bent down (eyes under 1.3 m over his feet): 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -42.00 to -41.95 deg (mean -42.00); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 314 of 330 ticks; mean share of the 63 points inside 0.564; its middle's y -1.13 to -0.92 (mean -0.938), x mean -0.152
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -2.82 to -2.82; ahead of his eyes at 330)
+upright: 1587 ticks (29310 to 30896), middle tick 30103
+  head's tilt -42.00 to 12.60 deg (mean -22.28); within 0.05 deg of 42 down or lower at 542 ticks
+  the journal: its middle inside the frame at 0 of 1587 ticks; mean share of the 63 points inside 0.000; its middle's y -72686.55 to Infinity (mean Infinity), x mean Infinity
+  the skeleton's middle inside the frame at 0 of 1587 ticks; the place of his own feet inside at 0 of 1587 ticks (its y -18138.40 to Infinity; ahead of his eyes at 1297)
+the whole stand: 1917 ticks (28980 to 30896), middle tick 29938
+  head's tilt -42.00 to 12.60 deg (mean -25.67); within 0.05 deg of 42 down or lower at 872 ticks
+  the journal: its middle inside the frame at 314 of 1917 ticks; mean share of the 63 points inside 0.097; its middle's y -72686.55 to Infinity (mean Infinity), x mean Infinity
+  the skeleton's middle inside the frame at 0 of 1917 ticks; the place of his own feet inside at 0 of 1917 ticks (its y -18138.40 to Infinity; ahead of his eyes at 1627)

@@ -1,0 +1,49 @@
+FORECAST on this take, the head 5 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -47.00 to -46.95 deg (mean -47.00); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 0.841; its middle's y -0.88 to -0.68 (mean -0.694), x mean -0.148
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -2.37 to -2.37; ahead of his eyes at 330)
+FORECAST on this take, the head 6 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -48.00 to -47.95 deg (mean -48.00); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 0.856; its middle's y -0.83 to -0.63 (mean -0.646), x mean -0.147
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -2.29 to -2.29; ahead of his eyes at 330)
+FORECAST on this take, the head 7 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -49.00 to -48.95 deg (mean -49.00); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 0.859; its middle's y -0.78 to -0.58 (mean -0.599), x mean -0.146
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -2.21 to -2.21; ahead of his eyes at 330)
+FORECAST on this take, the head 8 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -50.00 to -49.95 deg (mean -50.00); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 0.985; its middle's y -0.73 to -0.54 (mean -0.553), x mean -0.146
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -2.13 to -2.13; ahead of his eyes at 330)
+FORECAST on this take, the head 9 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -51.00 to -50.95 deg (mean -51.00); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 0.999; its middle's y -0.68 to -0.49 (mean -0.506), x mean -0.145
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -2.06 to -2.06; ahead of his eyes at 330)
+FORECAST on this take, the head 10 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -52.00 to -51.95 deg (mean -52.00); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 0.999; its middle's y -0.64 to -0.45 (mean -0.460), x mean -0.145
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -1.99 to -1.98; ahead of his eyes at 330)
+FORECAST on this take, the head 11 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -53.00 to -52.95 deg (mean -53.00); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 1.000; its middle's y -0.59 to -0.40 (mean -0.415), x mean -0.144
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -1.92 to -1.91; ahead of his eyes at 330)
+--
+FORECAST on this take, the head 7.2 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -49.20 to -49.15 deg (mean -49.20); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 0.910; its middle's y -0.77 to -0.57 (mean -0.590), x mean -0.146
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -2.20 to -2.19; ahead of his eyes at 330)
+FORECAST on this take, the head 7.4 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -49.40 to -49.35 deg (mean -49.40); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 0.971; its middle's y -0.76 to -0.57 (mean -0.580), x mean -0.146
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -2.18 to -2.18; ahead of his eyes at 330)
+FORECAST on this take, the head 7.5 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -49.50 to -49.45 deg (mean -49.50); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 0.974; its middle's y -0.76 to -0.56 (mean -0.576), x mean -0.146
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -2.17 to -2.17; ahead of his eyes at 330)
+FORECAST on this take, the head 7.6 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -49.60 to -49.55 deg (mean -49.60); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 0.977; its middle's y -0.75 to -0.56 (mean -0.571), x mean -0.146
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -2.16 to -2.16; ahead of his eyes at 330)
+FORECAST on this take, the head 7.8 deg further down, bent down: 330 ticks (28980 to 29309), middle tick 29145
+  head's tilt -49.80 to -49.75 deg (mean -49.80); within 0.05 deg of 42 down or lower at 330 ticks
+  the journal: its middle inside the frame at 330 of 330 ticks; mean share of the 63 points inside 0.981; its middle's y -0.74 to -0.55 (mean -0.562), x mean -0.146
+  the skeleton's middle inside the frame at 0 of 330 ticks; the place of his own feet inside at 0 of 330 ticks (its y -2.15 to -2.15; ahead of his eyes at 330)

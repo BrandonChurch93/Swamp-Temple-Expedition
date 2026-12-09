@@ -1,0 +1,15 @@
+tree /home/user/workspace/ste/out/work/perform/wt; as performed
+performer.build.headMaxPitchDeg 42; before the side room (ticks 0 to 28274): 1442 ticks with his head within 0.05 deg of 42 down, lowest tilt -42.00 deg
+the reading's stand: feet -5.207,-0.845,-36.787, ticks 28876 to 30792 (1917); the skeleton's middle by the layout -7.1,-0.57,-36.06
+bent down (eyes under 1.3 m over his feet): 334 ticks (28876 to 29209), middle tick 29043
+  head's tilt -42.00 to -41.85 deg (mean -42.00); within 0.05 deg of 42 down or lower at 333 ticks
+  the journal: its middle inside the frame at 334 of 334 ticks; mean share of the 63 points inside 0.873; its middle's y -0.89 to -0.54 (mean -0.578), x mean 0.170
+  the skeleton's middle inside the frame at 334 of 334 ticks (ahead of his eyes at 334; its x -0.57 to -0.37, y 0.64 to 0.96); the place of his own feet inside at 0 of 334 ticks (its y -2.83 to -2.82; ahead of his eyes at 334)
+upright: 1583 ticks (29210 to 30792), middle tick 30001
+  head's tilt -42.00 to 13.08 deg (mean -24.19); within 0.05 deg of 42 down or lower at 550 ticks
+  the journal: its middle inside the frame at 2 of 1583 ticks; mean share of the 63 points inside 0.144; its middle's y -16.42 to -0.92 (mean -3.806), x mean -0.003
+  the skeleton's middle inside the frame at 977 of 1583 ticks (ahead of his eyes at 1583; its x -3.56 to 0.18, y -5.71 to 0.61); the place of his own feet inside at 0 of 1583 ticks (its y -4818.48 to Infinity; ahead of his eyes at 1287)
+the whole stand: 1917 ticks (28876 to 30792), middle tick 29834
+  head's tilt -42.00 to 13.08 deg (mean -27.29); within 0.05 deg of 42 down or lower at 883 ticks
+  the journal: its middle inside the frame at 336 of 1917 ticks; mean share of the 63 points inside 0.271; its middle's y -16.42 to -0.54 (mean -3.243), x mean 0.027
+  the skeleton's middle inside the frame at 1311 of 1917 ticks (ahead of his eyes at 1917; its x -3.56 to 0.18, y -5.71 to 0.96); the place of his own feet inside at 0 of 1917 ticks (its y -4818.48 to Infinity; ahead of his eyes at 1621)
