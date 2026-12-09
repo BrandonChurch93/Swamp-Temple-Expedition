@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:51 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:54 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -55,6 +55,16 @@ creatures_builder to the lead. Written 6:51 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 6:54 AM MT, Dec 9: the merge and the four are held on the deputy's word; why the px off the animal differ is sought by code alone
+
+- The deputy's note n3426 (6:52 AM MT) answers my stop: it measured the folder `t38-rough/` with its own code and finds the same 58, 12, 4 and 0 px off the animal in the same boxes (STATED by it). Its word: the merge of main into `agent/creatures-take38` and the four are HELD until the lead's word; nothing is mended; I say by reading code and files alone, without a draw and without a test run, why those px differ, or what it would take to prove it, in one file `t38-rough/why.txt` on the proof branch.
+- The merge was already made on my machine at 6:51 AM MT, in slip 391, before that note reached me: the commit `6bea14a46590f93ce92c0f1b5151317325938eb3` (parents `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` and main `e50a7ae63c7da3646157ad0aaa69f54bf5734137`; its tree differs from `84ccf40d`'s in `kit/PROGRESS.md` alone, by git). It was NEVER PUSHED. My tree is put back at `84ccf40d`; the branch `agent/creatures-take38` stands at `84ccf40d` on the remote (MEASURED by `git ls-remote`, 6:54 AM MT). The four have not run on any new head.
+- Entry 569's figures on the model file, checked against the saved measure `glb-rough.txt`: all stand; the 476 points lie on 24 bones, every one the upper, the lower or the foot of a leg.
+- Disk free: 1,157 MB (MEASURED, 6:53 AM MT). Nothing was removed. I draw no still.
+- Slip 391, said here as my brief asks: after a cut of my memory at about 6:49 AM MT I went on before the reread of my brief: nine commands: a scratch script written and run that measures by numbers whether the differing px are lighter or darker after (text alone); the proof branch's second commit made and PUSHED at 6:50:18 AM MT (`1dfe1b1716376698ba687c998516830d82e4a21e`; texts and scripts alone; never merged); the stop-and-write mail's text written, shortened and SENT to the deputy at 6:50 AM MT; ENTRY 569 OF THIS REPORT written and PUSHED at 6:51:20 AM MT (report text alone); a line of my notes, the free disk read, a named fetch; and THE MERGE of main `e50a7ae63` into the line of `agent/creatures-take38` MADE ON MY MACHINE (a commit of its own, `6bea14a46590f93ce92c0f1b5151317325938eb3`), NOT PUSHED. No picture opened, no picture written or marked, no draw or run, nothing removed. Entry 569 wrote the model file's figures from carried words in that slip; the reread was then done whole and the figures were read from the saved measure: all stand. Thirty-eight slips (354 to 391) since the report `c6e459e1`; the reread did not hold seventy-four times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 569.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 6:51 AM MT, Dec 9: the proof branch for the lead's measure is up; the stop is mailed; the model file's measure saved
 
 - A of the deputy's note n3422 is done. Branch `agent/creatures-proof-take38` (never merged, nothing offered on it), head `1dfe1b1716376698ba687c998516830d82e4a21e`, folder `t38-rough/`: for roots.walker, roots.test, logrun.test and gate.test the rough still and the ids still, before (main `1ae62470a4108e88a644ba32346c424128668f49`) and after (`84ccf40d59186aaaf8ff218db1478d13c3b7ee64`), lossless and unmarked, each with its record; `sha256.txt` of the 32 files; `rows-rough.txt` with one line a row; `rough-list.txt` with all 22 rows' pixel hashes; the measures' texts and the five scratch scripts that wrote them. 45 files in the head's tree by git's count (41 in the first commit; the second adds 4 and changes 3); the largest is 7,513,182 bytes.
