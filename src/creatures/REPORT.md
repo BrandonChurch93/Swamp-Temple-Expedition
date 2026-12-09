@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:36 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:48 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:48 PM MT, Dec 8: slip 320 said; the scratch draw's six frames are drawn
+
+- SLIP 320 (MEASURED from my own state file): after a cut of my memory at about 5:36 PM I ran four commands before the reread of my brief and notes: a read of what main brought to its record; one line added to entry 472 and its push with the merge of main (`48cc34d49b70b93f98f8722245f2da9a91dafeaa`, report text and main's record and clock alone); a wait loop; one poll. No picture was viewed or made, no mail sent, nothing deleted, no code changed, nothing that moves the take. The reread was then done whole, as reads of text alone, beside the running still.
+- MEASURED, film tier, 1,360 by 765, the scratch copy alone (`inside.bounceTimesByArea.6.times` 3.0 to 4.0, nothing committed), by my own measure: the step's `escape.test` has mean 85.7, dark 15.2%, bright 2.4%, white 0.00%. Main's: 76.7, 21.2%, 1.2%, 0.00%. Picture 13: 84.8, 23.9%, 5.7%, 0.20%. The mean comes onto the picture's (8.1 under to 0.9 over); the dark share moves FARTHER from it (2.7 points under to 8.7 points under); the bright share comes a little nearer. The correlation of values 0.358 to 0.351, the overlap of the histograms 0.837 to 0.858.
+- All six frames are drawn (the spider's frame, `roots.test`, `escape.test`; main and the step). My working tree is back on my branch, clean, the scratch change of the look's file thrown away. Free space was under 2 GB: the built page (336 MB, made again by the build) was cleared; 1,633 MB free after.
+- SEEN, the six pairs opened unmarked, each frame beside its picture: the step makes walls and floor a little paler all over and brings no new bright part; in the escape the two torrents grow paler. In all three the picture's dark mossy stone, its webs and its broad warm rays are what is missing, and the step gives none of them. Plainly: by the thrown-back light alone the mean reaches the picture's, but by lifting the shadows; the bright share needs what the stopped keys hold.
+- Main moved once since entry 472, to `2927407a0a90f5899a8cf2f5f4300f1a13981ba4`: its record and its clock file alone (read before the merge); it is merged into this push and moves nothing of mine.
+- The four have not run on this tip. The offered head stays `22845f6271d461d49694abd94e6b55b45d1b1033`, green by its four alone (entry 464).
+- This entry's commit is report text alone. It does not move the performer's whole take.
 ## 5:36 PM MT, Dec 8: the scratch draw: the step's `roots.test` measured
 
 - MEASURED, film tier, 1,360 by 765, the scratch copy alone (`inside.bounceTimesByArea.6.times` 3.0 to 4.0 on main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace`, nothing committed), by my own measure: `roots.test` has mean 79.4, dark 18.1%, bright 2.2%, white 0.00%. Main's: 72.2, 25.3%, 1.8%, 0.00%. Picture 07: 83.2, 21.4%, 5.7%, 0.41%.
