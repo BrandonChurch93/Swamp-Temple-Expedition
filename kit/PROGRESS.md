@@ -2819,6 +2819,8 @@ none
 - Dec 8, 2026, 8:28 PM MT: Fault 30: 8:06 PM MT, the deputy's: the 477th reading came after three notes and two mails to the lead. Mend: none new; the rule stands as written.
 - Dec 8, 2026, 8:28 PM MT: Fault 31: 8:10 PM MT, `tools_builder`'s: after a memory cut it merged, committed and pushed to its branch before its reading. Mend, its own: hooks in its clone refuse those without a reading inside 45 minutes.
 - Dec 8, 2026, 8:28 PM MT: Hourly package; all fourteen review stills drawn, each beside its picture with the deputy's line of what is wrong; faults 27 to 31 entered above. Clock ticked 8:27 PM. Package: `out/work/share/s3121/`.
+- Dec 8, 2026, 8:36 PM MT: compaction, the four-hundred-and-seventy-eighth; picture check pass, 26 of 26 (8:36 PM). late, the thirty-second: a saved mail, two mails to the lead and the review index went first; no picture opened.
+- Dec 8, 2026, 8:37 PM MT: Fault 32: 8:30 PM MT, the deputy's: the 478th reading came after a saved mail, two mails to the lead and the review index. Mend: none new; the rule stands as written.
 
 ## From planning (Dec 1, 2026)
 
