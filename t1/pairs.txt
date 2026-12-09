@@ -1,0 +1,119 @@
+t1/pairs.txt: the film pair of the judged row spider.test, a proof draw under rule C for turn 1 (the creatures' take), with its two normal ids stills at the film tier, before and after, by notes n3424, n3429 and n3439 of the deputy, Dec 9, 2026.
+Drawn by tools_builder on its own machine, both stills on that one machine, one draw at a time, nothing else running beside a draw. This branch is a proof branch: never merged, never a base; no source, config or test changed; nothing offered, nothing judged.
+
+TREES: BEFORE (t1/A) main 1ae62470a4108e88a644ba32346c424128668f49; AFTER (t1/B) the creatures' head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 (origin/agent/creatures-take38).
+WHERE DRAWN: one scratch worktree under out/work/ (git-ignored), detached at A, then at B; tracked files unchanged at each head (git status --porcelain --untracked-files=no printed nothing; each log's first line); node_modules was a symlink to the clone's own node_modules (untracked, of the same package-lock); the site was built from each head first (npm run build), since the still tool draws dist/ only where it was built from the tree's head.
+COMMAND, the same for both film stills (in each log): npm run still -- --scene world --view spider.test --tier film
+COMMAND, the same for both ids stills (in each ids log): npm run still -- --scene world --view spider.test --tier film --diagnostic ids
+
+BEFORE (t1/A/view-spider.test-film-2720x1530.png, 5227007 bytes by os.path.getsize; record t1/A/view-spider.test-film-2720x1530.json; log t1/A/spider.test.log)
+  file sha256 (sha256sum): 3b5388197b067fecf87b3ce03e6e724137ea9297c8846804a4cbc70c4665789c
+  file sha256 (the record, tools/still.mjs): 3b5388197b067fecf87b3ce03e6e724137ea9297c8846804a4cbc70c4665789c
+  pixel hash (the record's pixelSha256, tools/still.mjs): f2faefda57ed38b1fa15635332d745b05eaa50afc4ed484e38453ad90257aeaf
+  pixel hash over R,G,B (out/work/b34/pxdiff.mjs, a scratch reader): f2faefda57ed38b1fa15635332d745b05eaa50afc4ed484e38453ad90257aeaf
+  record: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49 (the tree's head: yes), drawnBy.changed False; 2720x1530, tier film, diagnostic None, seed 1936; 2088.542 s to draw, 6.682 s to load (the record); made 2026-12-09T14:21:06.118Z (the record, UTC)
+  record: what: one view of the world, in the state the view names; state: preset roots.rears at tick 60
+  runner (date, df): A build-start 6:45:52 AM
+  runner (date, df): A build exit 0 6:46:05 AM
+  runner (date, df): A still-start try 1 6:46:05 AM
+  runner (date, df): A still try 1 exit 0 end 7:21:09 AM seconds 2104 least-free 3028 MB (df)
+  runner (date, df): A copied spider.test.log view-spider.test-film-2720x1530.json view-spider.test-film-2720x1530.png 
+  runner (date, df): A done rc 0 7:21:09 AM
+
+AFTER (t1/B/view-spider.test-film-2720x1530.png, 5221409 bytes by os.path.getsize; record t1/B/view-spider.test-film-2720x1530.json; log t1/B/spider.test.log)
+  file sha256 (sha256sum): 149b342cd24c9c2e09992faeded708b216452c70bbdb9f4aec00f51a87e3ee78
+  file sha256 (the record, tools/still.mjs): 149b342cd24c9c2e09992faeded708b216452c70bbdb9f4aec00f51a87e3ee78
+  pixel hash (the record's pixelSha256, tools/still.mjs): fe00ff18be4435a377eb4577430d9bed350d4dd269d816907fc6b5355f7024f1
+  pixel hash over R,G,B (out/work/b34/pxdiff.mjs, a scratch reader): fe00ff18be4435a377eb4577430d9bed350d4dd269d816907fc6b5355f7024f1
+  record: drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 (the tree's head: yes), drawnBy.changed False; 2720x1530, tier film, diagnostic None, seed 1936; 2056.544 s to draw, 10.587 s to load (the record); made 2026-12-09T14:56:04.254Z (the record, UTC)
+  record: what: one view of the world, in the state the view names; state: preset roots.rears at tick 60
+  runner (date, df): B build-start 7:21:10 AM
+  runner (date, df): B build exit 0 7:21:32 AM
+  runner (date, df): B still-start try 1 7:21:32 AM
+  runner (date, df): B still try 1 exit 0 end 7:56:05 AM seconds 2073 least-free 3019 MB (df)
+  runner (date, df): B copied spider.test.log view-spider.test-film-2720x1530.json view-spider.test-film-2720x1530.png 
+  runner (date, df): B done rc 0 7:56:05 AM
+
+THE TWO RECORDS, key by key (for the lead's check: the same machine, graphics, browser and versions):
+  machine: the same text in both records (json compared by code): {"cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz", "cpus": 4, "host": "space-sandbox", "memoryGb": 8.3, "node": "v20.20.2", "platform": "linux 6.1.155"}
+  graphics: the same text in both records (json compared by code): {"extensionsRefused": ["WEBGL_clip_cull_distance", "OES_texture_float_linear", "WEBGL_multisampled_render_to_texture", "WEBGL_render_shared_exponent", "OCULUS_multiview"], "extensionsUsed": ["EXT_color_buffer_float", "EXT_color_buffer_half_float"], "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)", "vendor": "Google Inc. (Google)", "version"
+  browser: the same text in both records (json compared by code): {"build": 1255, "kind": "shell", "version": "159.0.8154.6"}
+  versions: the same text in both records (json compared by code): {"app": "0.0.0", "three": "0.185.0", "typescript": "7.0.2", "vite": "8.4.1"}
+  machine.freeMemoryGb (left out of the comparison above: it is the free memory at the draw, not the machine): A 5.5, B 5.5
+  code (the page's own, written by the build): A {"commit": "1ae62470a4108e88a644ba32346c424128668f49", "commitDirty": false, "config": "7dabc9b87f16a97cbba9c5dd50ac4942b53064baacc842e82889f117a16a9d77", "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80", "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961"}; B {"commit": "84ccf40d59186aaaf8ff218db1478d13c3b7ee64", "commitDirty": false, "config": "7dabc9b87f16a97cbba9c5dd50ac4942b53064baacc842e82889f117a16a9d77", "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80", "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961"}
+  code.tools / drawnBy.tools: A {"files": 73, "sha256": "fd77ca2fad171c1e9badd0801675419a88c1f1eef974a41edd5773d3d8c005ad"}; B {"files": 73, "sha256": "fd77ca2fad171c1e9badd0801675419a88c1f1eef974a41edd5773d3d8c005ad"}
+
+THE PAIR, px read by code (out/work/b34/pxdiff.mjs: decodes both PNGs with tools/lib/png.mjs, compares R,G,B px by px; no still was opened as a picture):
+  differing px: 19413 of 4161600 (2720x1530)
+  box of the differing px (left, top, right, bottom, inclusive, px from the top left): {"left": 774, "top": 32, "right": 1998, "bottom": 1143}
+  the row DIFFERS
+
+THE TWO NORMAL IDS STILLS AT THE FILM TIER (n3439): the same view, the same tree, the same size, the same machine as the film still of its half; drawn by the build's own ids draw, after the film stills had ended, never beside a running draw; lossless, unmarked.
+  ORDER AND BUILDS: the AFTER ids still was drawn first, while the AFTER tree's build stood from its film still. The BEFORE tree's build was gone by then (one scratch worktree, built at A, then at B): the worktree was set back to 1ae62470a, the site was BUILT AGAIN from that head (npm run build; in t1/A/spider.test.ids.log), and the BEFORE ids still was drawn from that second build.
+BEFORE ids (t1/A/view-spider.test-ids-film-2720x1530.png, 131317 bytes by os.path.getsize; record t1/A/view-spider.test-ids-film-2720x1530.json; log t1/A/spider.test.ids.log)
+  file sha256 (sha256sum): a1ff875ac2ca2a3af2e48dfcbdf9f8a5b51eba6434011466f185a09427f0ed8f
+  file sha256 (the record, tools/still.mjs): a1ff875ac2ca2a3af2e48dfcbdf9f8a5b51eba6434011466f185a09427f0ed8f
+  pixel hash (the record's pixelSha256, tools/still.mjs): d586bcbaee785a9c09648bc5108761d65c67fdc529b8e0b428adb6662bf3235b
+  record: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49 (the tree's head: yes), drawnBy.changed False; 2720x1530, tier film, diagnostic ids, seed 1936; 3.699 s to draw, 5.105 s to load (the record); made 2026-12-09T14:56:52.657Z (the record, UTC)
+  machine: the same text as its film still's record (json compared by code)
+  graphics: the same text as its film still's record (json compared by code)
+  browser: the same text as its film still's record (json compared by code)
+  versions: the same text as its film still's record (json compared by code)
+  machine.freeMemoryGb (left out of the comparison): 5.4
+  runner (date, df): A ids build-start (the tree's build was gone: built again) 7:56:24 AM
+  runner (date, df): A ids build exit 0 7:56:41 AM
+  runner (date, df): A ids-still-start try 1 7:56:41 AM
+  runner (date, df): A ids-still try 1 exit 0 end 7:56:53 AM seconds 12 least-free 3013 MB (df)
+  runner (date, df): A ids copied spider.test.ids.log spider.test.log view-spider.test-film-2720x1530.json view-spider.test-film-2720x1530.png view-spider.test-ids-film-2720x1530.json view-spider.test-ids-film-2720x1530.png 
+  runner (date, df): A ids done rc 0 7:56:53 AM
+
+AFTER ids (t1/B/view-spider.test-ids-film-2720x1530.png, 131317 bytes by os.path.getsize; record t1/B/view-spider.test-ids-film-2720x1530.json; log t1/B/spider.test.ids.log)
+  file sha256 (sha256sum): a1ff875ac2ca2a3af2e48dfcbdf9f8a5b51eba6434011466f185a09427f0ed8f
+  file sha256 (the record, tools/still.mjs): a1ff875ac2ca2a3af2e48dfcbdf9f8a5b51eba6434011466f185a09427f0ed8f
+  pixel hash (the record's pixelSha256, tools/still.mjs): d586bcbaee785a9c09648bc5108761d65c67fdc529b8e0b428adb6662bf3235b
+  record: drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 (the tree's head: yes), drawnBy.changed False; 2720x1530, tier film, diagnostic ids, seed 1936; 3.66 s to draw, 7.492 s to load (the record); made 2026-12-09T14:56:22.822Z (the record, UTC)
+  machine: the same text as its film still's record (json compared by code)
+  graphics: the same text as its film still's record (json compared by code)
+  browser: the same text as its film still's record (json compared by code)
+  versions: the same text as its film still's record (json compared by code)
+  machine.freeMemoryGb (left out of the comparison): 5.5
+  runner (date, df): B ids-still-start try 1 7:56:08 AM
+  runner (date, df): B ids-still try 1 exit 0 end 7:56:23 AM seconds 15 least-free 3013 MB (df)
+  runner (date, df): B ids copied spider.test.ids.log spider.test.log view-spider.test-film-2720x1530.json view-spider.test-film-2720x1530.png view-spider.test-ids-film-2720x1530.json view-spider.test-ids-film-2720x1530.png 
+  runner (date, df): B ids done rc 0 7:56:23 AM
+
+THE TWO IDS STILLS, px read by code (out/work/b34/pxdiff.mjs, as above; a figure only, nothing judged):
+  differing px: 0 of 4161600 (2720x1530)
+  box of the differing px (left, top, right, bottom, inclusive, px from the top left): null
+  pixel hash over R,G,B (pxdiff.mjs): A d586bcbaee785a9c09648bc5108761d65c67fdc529b8e0b428adb6662bf3235b; B d586bcbaee785a9c09648bc5108761d65c67fdc529b8e0b428adb6662bf3235b
+
+TIMES AND DISK, the runner's whole log (clock: TZ=America/Boise date, Mountain Time, Dec 9, 2026; seconds: date +%s end minus start; free disk: df -BM --output=avail, read every 5 s during a film draw and every 2 s during an ids draw, least figure kept):
+  start 6:45:52 AM free 3369 MB
+  A build-start 6:45:52 AM
+  A build exit 0 6:46:05 AM
+  A still-start try 1 6:46:05 AM
+  A still try 1 exit 0 end 7:21:09 AM seconds 2104 least-free 3028 MB (df)
+  A copied spider.test.log view-spider.test-film-2720x1530.json view-spider.test-film-2720x1530.png 
+  A done rc 0 7:21:09 AM
+  B build-start 7:21:10 AM
+  B build exit 0 7:21:32 AM
+  B still-start try 1 7:21:32 AM
+  B still try 1 exit 0 end 7:56:05 AM seconds 2073 least-free 3019 MB (df)
+  B copied spider.test.log view-spider.test-film-2720x1530.json view-spider.test-film-2720x1530.png 
+  B done rc 0 7:56:05 AM
+  all-done 7:56:05 AM free 3015 MB
+  ids-start 7:56:08 AM free 3015 MB
+  B ids-still-start try 1 7:56:08 AM
+  B ids-still try 1 exit 0 end 7:56:23 AM seconds 15 least-free 3013 MB (df)
+  B ids copied spider.test.ids.log spider.test.log view-spider.test-film-2720x1530.json view-spider.test-film-2720x1530.png view-spider.test-ids-film-2720x1530.json view-spider.test-ids-film-2720x1530.png 
+  B ids done rc 0 7:56:23 AM
+  A ids build-start (the tree's build was gone: built again) 7:56:24 AM
+  A ids build exit 0 7:56:41 AM
+  A ids-still-start try 1 7:56:41 AM
+  A ids-still try 1 exit 0 end 7:56:53 AM seconds 12 least-free 3013 MB (df)
+  A ids copied spider.test.ids.log spider.test.log view-spider.test-film-2720x1530.json view-spider.test-film-2720x1530.png view-spider.test-ids-film-2720x1530.json view-spider.test-ids-film-2720x1530.png 
+  A ids done rc 0 7:56:53 AM
+  ids-all-done 7:56:53 AM free 3014 MB
+  Free disk before anything: 4,924 MB (df, 6:43 AM MT). Nothing was cleared.
+
+Each draw was tried once and ended with exit 0 unless a line above says otherwise. No still of a cut run is here.

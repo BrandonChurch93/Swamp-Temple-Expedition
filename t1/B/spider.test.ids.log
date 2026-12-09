@@ -1,0 +1,14 @@
+the build of this tree stands from its film still (dist/ built from this head; the tool refuses a site not of the head)
+row spider.test ids, tree B: head by git 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 (asked: 84ccf40d59186aaaf8ff218db1478d13c3b7ee64); tracked changes by git status --porcelain --untracked-files=no: []
+free disk before the draw: 3015 MB (df) at 7:56:08 AM MT
+command (try 1): npm run still -- --scene world --view spider.test --tier film --diagnostic ids
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view spider.test --tier film --diagnostic ids
+
+still: out/work/stills/view-spider.test-ids-film-2720x1530.png
+  the world, the view spider.test in the state it names: the preset roots.rears at tick 60; from the camera of S08 in area 6; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (1 sample), diagnostic ids, 3.66 s to draw, 7.49 s to load
+  sha256 a1ff875ac2ca2a3af2e48dfcbdf9f8a5b51eba6434011466f185a09427f0ed8f
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+exit 0; start-to-end 15 s by date; least free disk during the draw 3013 MB (df, read every 2 s)

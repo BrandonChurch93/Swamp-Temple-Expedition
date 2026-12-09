@@ -1,0 +1,45 @@
+row spider.test, tree A: head by git 1ae62470a4108e88a644ba32346c424128668f49; tracked changes by git status --porcelain --untracked-files=no: []
+free disk before the build: 3369 MB (df) at 6:45:52 AM MT
+command: npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 193 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 564 in the site, 540 written smaller (564 out of the store): 408158536 bytes before, 238932692 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.03 kB │ gzip:   0.88 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-B9MksQd3.js                        7.85 kB │ gzip:   3.55 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-ChVoVsnJ.js                   46.33 kB │ gzip:  17.39 kB
+dist/assets/walked-CmuXSOrB.js                     211.80 kB │ gzip:  67.54 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-BdFbEhhF.js  1,400.10 kB │ gzip: 211.49 kB
+dist/assets/world-DMKeiuXI.js                    1,433.36 kB │ gzip: 379.76 kB
+
+✓ built in 10.71s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 9.9s of the 10.7s build (93%).
+
+  total  %build  calls   avg   max  callback
+   6.1s     57%      1  6.1s  6.1s  plugin showcase-packed-models · writeBundle
+   2.5s     23%      1  2.5s  2.5s  plugin vite:prepare-out-dir · renderStart
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+free disk before the draw: 3033 MB (df) at 6:46:05 AM MT
+command (try 1): npm run still -- --scene world --view spider.test --tier film
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view spider.test --tier film
+
+still: out/work/stills/view-spider.test-film-2720x1530.png
+  the world, the view spider.test in the state it names: the preset roots.rears at tick 60; from the camera of S08 in area 6; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 2088.54 s to draw, 6.68 s to load
+  sha256 3b5388197b067fecf87b3ce03e6e724137ea9297c8846804a4cbc70c4665789c
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+exit 0; start-to-end 2104 s by date; least free disk during the draw 3028 MB (df, read every 5 s)
