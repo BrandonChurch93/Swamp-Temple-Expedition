@@ -1,0 +1,30 @@
+PERFORM: THE PAIR FOR FAULT sideroom-1 (n3500 B). STOPPED AT POINT 2. Written 1:10 PM MT, Dec 9, 2026 (the clock). MEASURED unless marked.
+Nothing is drawn, nothing is cleared, no tree is made. I made the fix; I do not judge the pair and do not close the fault.
+
+Free space by df: 1,159 MB. The note's line to begin: 1,500 MB.
+Main on GitHub by my fetch: d59e13445d1216aa1b5800fc38fbd07d3ba035ed (n3502 says the same). The before: 232569946.
+The two differ in 15 files; neither package.json nor package-lock.json is among them.
+
+A second worktree of 232569946 would need about 2,430 MB:
+  tracked files, summed from git ls-tree -r -l    1,548 MB (3,142 files)
+  node_modules, as in my scratch worktree           549 MB
+  dist, as built in my scratch worktree             336 MB
+With the 600 MB free before a draw: about 3,030 MB; short by about 1,870 MB.
+
+What stands on the disk (du -sm):
+  out/work/perform/wt (worktree, shares objects, af18176df, clean): node_modules 549, dist 336, out 2,554
+  out/work/perform/wt/out/work, the scratch of my four on af18176df (10:44 AM to 12:06 PM):
+    test-site 1,004 (last change 11:01), test-page 670 (11:37), test-hands 336 (11:46), test-hands-emulator 336 (11:54): 2,346 MB
+    no process of vitest, the browser, the page's server, still or seq is alive; no file under them is held open
+  the main clone: node_modules 1,034, dist 336
+
+Two ways, asked of the deputy at 1:08 PM:
+  1. The lead's word to clear those four folders (2,346 MB); then free is about 3,505 MB and the second tree fits with about 1,075 MB left.
+  2. No new tree and nothing cleared: both stills drawn in the one scratch worktree in turn (checkout 232569946, build, draw the
+     before; checkout d59e13445d, build, draw the after). Net 0 MB; free stays about 1,159 MB, over the 600 MB before each draw.
+  My recommendation: 2.
+
+The command line for both (the tree alone differs), from tools/still.mjs as it stands:
+  npm run still -- --scene world --preset sideroom --tier rough --width 1280 --height 720 --out out/work/<folder>/<name>.png
+  A still of a preset is the walker at that preset at tick 0; --tick goes only with --view.
+Tier: the tier of the fault's proof still of Dec 8 is UNKNOWN to me, so rough, as the note says.
