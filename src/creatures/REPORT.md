@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:05 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:11 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -42,6 +42,14 @@ creatures_builder to the lead. Written 5:05 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 5:11 AM MT, Dec 9: the before side's rough stills go on; slip 380
+
+- The proof's rough stills, before side, on main `1ae62470a4108e88a644ba32346c424128668f49`: read from the run's own status file, 15 of the 22 rows have ended, each with exit 0, the last at 5:09:55 AM MT; none ended otherwise. One draw at a time, nothing beside it but waits, report text and this push from a scratch tree apart. Free on my machine now: 1256 MB. After the 44 rough stills, by the deputy's note n3415: `npm test` whole, once, on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, alone, nothing drawing beside it.
+- That head is NOT GREEN YET (the lead's word in n3415): I name it green nowhere before that whole run has ended with 0 and the lead has read its raw output.
+- Slip 380, said here as my brief asks: after a cut of my memory at about 5:05 AM MT I went on before the reread of my brief: three commands (entry 556 of this report, its count and time read anew from the stills' status file, pushed; one line in my own notes; one poll of the wait beside the stills). No mail, no picture opened or made, no draw started or stopped, nothing deleted. The reread was then done whole, beside the stills. Twenty-seven slips (354 to 380) since the report `c6e459e1`; the reread did not hold sixty-three times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 556.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 5:05 AM MT, Dec 9: the before side's rough stills go on
 
 - The proof's rough stills, before side, on main `1ae62470a4108e88a644ba32346c424128668f49`: read from the run's own status file, 12 of the 22 rows have ended, each with exit 0, the last at 5:05:50 AM MT; none ended otherwise. One draw at a time, nothing beside it but waits, report text and this push from a scratch tree apart. Free on my machine now: 1272 MB. After the 44 rough stills, by the deputy's note n3415: `npm test` whole, once, on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, alone, nothing drawing beside it.
