@@ -11,7 +11,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 2 (the sound test, from Phase 2; holds every further paid ElevenLabs call, except the remakes his notes on the test ask for): not reached
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
-- Quality check: waiting
+- Quality check: answered
 - Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active. The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2`; read again in Phase 0 at commit `7921650`: five files the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E); `HOUSE-RULES.md` copied again from commit `3b39dff`.
@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: 103, the record batch, the creatures' take 38 on `main`; the roof's hold, far's disc or perform's next.
+- Open step: batches: 103, the record batch, the creatures' take 38, the roof's hold on `main`; far's disc or perform's batch next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -311,12 +311,12 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 10:25 PM MT. No time added: the start of a task.
+- Clock tick, Dec 9, 2026, 12:34 PM MT. No time added: a gap of 849 minutes, longer than a working task leaves (120 minutes).
 - Quality clock: 70.9 of 72.0 hours used, 1.1 left (resting).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Quality check: waiting.
+- Quality check: answered.
 - Build time so far, measured only (build work has no hour cap): 104.8 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 99.2).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
@@ -848,6 +848,8 @@ none
 - Dec 5, 2026, 9:24 AM MT: The disk: Brandon is asked whether the planning days' folders (about 3.7 GB) may leave the lead's machine; until his word none is touched (addendum 004, rule 10). Until then the heavy test builds of a batch's check go to the machine's memory disk.
 - Dec 5, 2026, 6:27 PM MT: Builders return at each limit on a never-merged `-report` branch (`report.md`, three pictures at most) and mail only when wholly blocked; the tools read those reports for batches (note n3045). A mail costs the lead most of its working memory.
 - Dec 6, 2026, 4:21 AM MT: Addendum 016, the lead's: the stone disc in `world/layout.json` is 0.40 m across and 0.10 m thick, as ruled in note n2620; it holds from the merge of batch 55, whose layout lands unedited; `settled` and `world.stillOpenNote` name it there. Brandon's word overturns it.
+- Dec 9, 2026, 11:19 AM MT: Brandon, in this chat, whole, as the lead's mail of 11:28 AM MT gives it: "Everything's coming along pretty well I think at this point I'm kind of ready to see a brand new low resolution video of the whole experience even if we haven't made the person influent yet. I just wanna get an idea of the environment start to finish. is that something you could work on putting together and have for me ready tonight? That doesn't mean you have to stop working on anything else as long as it doesn't get in the way." The lead's reading (11:28 and 11:54 AM MT): it lifts one thing, a preview recording of the whole walk, at the rough tier, the walk alone, stand-ins named, no score. The final film stays unrendered, and nothing else of the stop list is lifted.
+- Dec 9, 2026, 12:10 PM MT: Brandon, in Partner's chat (house rule 23; https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1), whole, as the lead's mail of 12:22 PM MT gives it: "For both chats, I think it's fine to move past the quality for now to move on to further phases. I do wanna note though that we're probably going to come back and do another quality round before the final render but I think we have enough of the world built out in both projects to finish the build and then come back and make everything look better if that contradicts anything doesn't make sense from a building perspective and they flag it please let me know here otherwise they're welcome to continue building out the rest of the game and then come back to do quality once everything's pretty much done" The lead's reading: the quality check of Dec 8, 10:07 PM MT is answered, move on for now. It is not rule 26 whole: he names a further quality round before the final render, so no unit gets `Accepted by Brandon`. He named no hours: the quality clock stays stopped and quality stays off. Sound stays held by his words of Dec 3. No final render; the build is not marked complete. The check was set by `npm run clock -- --check answered`, 12:34 PM MT.
 
 ## Calls by the manager
 
@@ -983,6 +985,8 @@ Later calls:
 - Dec 7, 2026, 8:02 AM MT, in this chat: "I’ll go with your recommendation". Applied: it answers the status's first-line question (keep the helper that does the lead's hands-on work, or stop it). The lead had stated no recommendation in words; it reads his words as keep and tells him so. Nothing widens: no stop is lifted by them.
 - Dec 8, 2026, 1:11 AM MT, Partner's mail to the lead (house rule 23), quoting house rule 22: "The build keeps working on whatever is not blocked." Partner's reading, his to undo. Applied: the look's helper works on; the room's water colour stays aside.
 - Dec 8, 2026, 1:55 PM MT, in this chat: "I'll go with your recommendations on everything that is open. Please continue working until you are finished." Applied: the lead's reading, the layout's line under Status; the helper stays; one status an hour.
+- Dec 9, 2026, 11:19 AM MT, in this chat (whole: Decisions): "I'm kind of ready to see a brand new low resolution video of the whole experience even if we haven't made the person influent yet." Applied: the lead's reading: a preview recording of the whole walk, stand-ins named; no final film.
+- Dec 9, 2026, 12:10 PM MT, in Partner's chat, house rule 23 (whole: Decisions): "I think it's fine to move past the quality for now to move on to further phases." "we're probably going to come back and do another quality round before the final render" Applied: the lead's reading: the quality check is answered; no unit accepted, no hours, sound held, no final render.
 
 ## Blocked turns
 
@@ -1009,22 +1013,23 @@ none
 
 ## Open items
 
-- The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
+- The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1858 MB free (MEASURED Dec 8, 11:32 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1706 MB free (MEASURED Dec 9, 12:32 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
-- The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
-- A headset: the entry runs through the page's own renderer, each eye through the look and grade, on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
-- `@iwsdk/core` is installed and no code of it is in the built site: five packages on its notices file (MEASURED Dec 3, 6:05 AM MT); the repo's text says so on `main`.
-- KTX2: no tool that writes it is installed and the kit names none. Textures and baked maps are PNG or WebP (`kit/06-ASSETS.md`, line 142), and each entry of `ASSETS.md` says so.
-- The live loop draws every display frame at full window size (STATED by `engine_builder`). In software it plays a take at about 0.58 of real time (MEASURED by it). On a graphics card: UNKNOWN; the build has none.
+- The words in the world: how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
+- A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
+- `@iwsdk/core` is installed and no code of it is in the built site (MEASURED Dec 3, 6:05 AM MT).
+- KTX2: no tool that writes it is installed. Textures and baked maps are PNG or WebP (`kit/06-ASSETS.md`, line 142).
+- The live loop plays a take at about 0.58 of real time in software (MEASURED by `engine_builder`). On a graphics card: UNKNOWN; the build has none.
 - `npm run audiomap` is on `main`; on real music it is UNKNOWN (no file exists). The pictures `S11`, `T-B`, `T-G`, `T-H` and `T-I` are on no shot, and shot `m4.1` is drawn from `T-J` against its words.
 - The rough cut is not on the working review page: 14,087,033 bytes against `repo.hostedFileMaxMb` 10. A smaller copy from the same frames goes up at the gate of Phase 2.
 - The sound test: 1,937 of 3,000 credits charged (MEASURED, the ledger on `main`). Row 1's 60 takes (the sound repo's `c8d73c4`) are test material, none approved; three loops fail one machine check.
 - M19 is held until Brandon's answer to the sound test (addendum 007, Part C). The build's own words are in line on `main`.
 - The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06.
-- Which places on `main` are still stand-ins (MEASURED Dec 8, 8:31 AM MT, batch 97, by the stills' own lists): 16 parts: the waters of eight units, two beds, the flooded room's three joined floors. The rest: 319 models.
+- Stand-ins on `main` (the register, MEASURED Dec 9): 31 rows of 347: 15 waters, two beds, the round door, ten of the flooded and side rooms, the spider's fangs and legs, the hands' messages.
+- Fault, open: `npm run seq -- --take` reads no inputs from the performer's take file; the mend is owed.
 - The trunk the sixth pass moved (addendum 008): whether its shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then the lead's call.
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand.
@@ -2861,6 +2866,13 @@ none
 - Dec 9, 2026, 9:32 AM MT: Turn 1 on `main`, the lead's word (9:32 AM MT): the creatures' take 38, `4b2fbc469`, by fast-forward, eight files, the spider's; eight film pairs pass his measure, `roots.walker` and `escape.test` by written exception (lead-0900, lead-0923).
 - Dec 9, 2026, 9:36 AM MT: compaction, the four-hundred-and-ninetieth; picture check pass, 26 of 26 (9:36 AM). late, the forty-fourth: a poll, turn 1's kit commit and push, two mails to the lead and a note to far went first; no picture opened.
 - Dec 9, 2026, 9:36 AM MT: Fault 44: 9:34 to 9:36 AM MT, the deputy's: the 490th reading came after turn 1's kit commit and push (label 489), mails and a note. The push stands: its tree was the tested one. Mend: none new.
+- Dec 9, 2026, 11:53 AM MT: compaction, the four-hundred-and-ninety-first; picture check pass, 26 of 26 (11:53 AM). late, the forty-fifth: two notes and a mail went first; no picture opened.
+- Dec 9, 2026, 11:53 AM MT: Fault 45: 11:48 to 11:50 AM MT, the deputy's: the 491st reading came after two notes and a mail. Mend: none new.
+- Dec 9, 2026, 12:26 PM MT: compaction, the four-hundred-and-ninety-second; picture check pass, 26 of 26 (12:26 PM). late, the forty-sixth: four notes and two mails went first; no picture opened.
+- Dec 9, 2026, 12:26 PM MT: Fault 46: 12:22 to 12:25 PM MT, the deputy's: the 492nd reading came after four notes, two mails and kit reads. Mend: none new.
+- Dec 9, 2026, 12:35 PM MT: The roof's hold on `main`, the lead's word (12:28 PM MT): merge `e422f0960` of `af18176df`, 12 files, the tested tree; the kept take, `7248ed31b`: 41,152 ticks. `sideroom-1` stays open.
+- Dec 9, 2026, 12:35 PM MT: Brandon's words of 11:19 AM and 12:10 PM MT entered (Notes; whole under Decisions). Quality check: answered, by the clock's own option, 12:34 PM MT; no time added; task 33.
+- Dec 9, 2026, 12:35 PM MT: Noted (the lead, 11:54 AM MT): `src/perform/REPORT.md`, line 16, holds an old 38,788 ticks; `npm run seq` reads no performer's take (Open items).
 
 ## From planning (Dec 1, 2026)
 
