@@ -2843,6 +2843,7 @@ none
 - Dec 9, 2026, 1:21 AM MT: compaction, the four-hundred-and-eighty-fourth; picture check pass, 26 of 26 (1:02 AM). late, the thirty-eighth: notes and a mail went first; no picture opened.
 - Dec 9, 2026, 1:21 AM MT: Fault 38: 12:58 AM MT, the deputy's: the 484th reading came after a file read, two notes to builders, a mail to the lead, a saved mail and a fetch. Mend: none new; the rule stands as written.
 - Dec 9, 2026, 1:21 AM MT: Batch 103 on `main`, the lead's word: tools' `e944d992`, 22 files (the hands' idol, the gate's take 160, the flooded room's takes 53, 54); the four green on that tree.
+- Dec 9, 2026, 1:23 AM MT: Listed in kit/FAULTS.md on the lead's order (12:23 and 12:43 AM MT): flooded-1, open: no part stands beside the stair's sill; 32,261 px with no part on one frame of main. Not graded; no mend now.
 
 ## From planning (Dec 1, 2026)
 
