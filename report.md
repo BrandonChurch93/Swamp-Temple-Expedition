@@ -1,6 +1,6 @@
-# hero_second_builder: report of 12:57 AM MT, Dec 9, 2026
+# hero_second_builder: report of 12:58 AM MT, Dec 9, 2026
 
-Branch `agent/hero`, tip `f2261905` (it holds `main` at `6bb9734b`). Since the last report `main` has not moved (MEASURED by git: `6bb9734b` then and now). All of `main` is merged into the tip. Bake scripts: `agent/hero-bake` at `2891f9226ab8195f24cc0f2dcf2cc783e92b6d7c`. Free disk 2810M.
+Branch `agent/hero`, tip `f2261905` (it holds `main` at `6bb9734b`). Since the last report `main` has not moved (MEASURED by git: `6bb9734b` then and now). All of `main` is merged into the tip. Bake scripts: `agent/hero-bake` at `2891f9226ab8195f24cc0f2dcf2cc783e92b6d7c`. Free disk 2809M.
 
 ## Heads, green or red, by which lines
 
@@ -43,7 +43,7 @@ Branch `agent/hero`, tip `f2261905` (it holds `main` at `6bb9734b`). Since the l
 - Older green heads (`f4f5f7e8`, `95340a18`, `7b257b86`) stand in the reports before this one.
 - Commits between these heads and after the newest: text alone, pushed between runs of the four, not run by it.
 
-FOR THE BATCH: none. The bed beside the causeway (`357dbc1d7eaa484babbc91efacff9452447d0369`, its commit `8e20d747a63368aae1b03017a0f18d9b5b23fc84`) is NOT offered: n3311 has "NOTHING REACHES MAIN: main stays where it is until the lead's word; no gate merge, no batch", and its four is red by the one known case of `src/scenes/causeway/causeway.test.ts` line 69 (the bed's row, which stays as it reads until the lead rules on it, n3314 point 3). Take 50 (`d230598ebab9f7a5de31c855a98e0367b8458d1e`; with `main` merged over it `ed07e5aede8349028a70f1259199e983f342f219`, green by its four, 4:36:56 PM MT, Dec 8) is not offered either: by the lead's word in n3253 it "stays out of main until the review is sent", and the rings must read first (the lead's aim on the plinth pair: fine 3.0 or more, spread 18 or more; take 50 has 1.33 and 10.9 by its measure); the bed's head holds it. Take 49 (`4adbff9173eb36ffe3d8d3d864e5b693a35d4812`) stays in history only. The scratch branch `scratch/trial4` is no head for a batch and is never merged.
+FOR THE BATCH: none. The bed beside the causeway (`357dbc1d7eaa484babbc91efacff9452447d0369`, its commit `8e20d747a63368aae1b03017a0f18d9b5b23fc84`) is NOT offered: n3311 has "NOTHING REACHES MAIN: main stays where it is until the lead's word; no gate merge, no batch", and its four is red by the one known case of `src/scenes/causeway/causeway.test.ts` line 69 (the bed's row, which stays as it reads until the lead rules on it, n3314 point 3). By note n3363 (12:45 AM MT, Dec 9) the lead rules that the bed MAY LAND, last in the order, as its own batch, on four conditions; nothing is laid before he has read my paper (`bed-batch-text.md` on this branch), and `357dbc1d` itself is no head for that batch, since it holds takes 49 and 50: the head to offer would be the bed's one commit alone on a branch off main, which is not made. Take 50 (`d230598ebab9f7a5de31c855a98e0367b8458d1e`; with `main` merged over it `ed07e5aede8349028a70f1259199e983f342f219`, green by its four, 4:36:56 PM MT, Dec 8) is not offered either: by the lead's word in n3253 it "stays out of main until the review is sent", and the rings must read first (the lead's aim on the plinth pair: fine 3.0 or more, spread 18 or more; take 50 has 1.33 and 10.9 by its measure); the bed's head holds it. Take 49 (`4adbff9173eb36ffe3d8d3d864e5b693a35d4812`) stays in history only. The scratch branch `scratch/trial4` is no head for a batch and is never merged.
 
 ## What I did since the last report (5:42 PM MT, Dec 8)
 
