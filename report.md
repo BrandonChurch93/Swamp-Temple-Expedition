@@ -1,6 +1,6 @@
 # hands_builder: report
 
-Written 4:05 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. Branch `agent/hands-sheets`: head `69871f692556cc7d49ae49ae12e8d184c03fd782`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`.
+Written 4:19 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`.
 
 ## Since the last report (2:27 PM MT): two unit sheets, gathered for far (the deputy's note n3538)
 
@@ -25,6 +25,28 @@ Written 4:05 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e871
 - On main, `npm run sheet -- --unit <unit> --check` ends 1 for each of the four sheets that exist (MEASURED on `d59e13445`): `boardwalk` is behind the tree in one block (`views["alligator.test"]`); `spider` (line 287, a block under "Area 6:" that the reader does not know); `alligator` (line 457, a block under "Area 9:"); `hands` (`keys.T-B` is a picture of `hands` and the sheet holds no block of it). The last is my own unit's sheet: a fault I would mend, named here and left (n3427).
 - Pairs of lines that read against each other, named, none settled silently: (1) the brief's "Never change a file under `references/`, `world/`, `sound/`, `kit/` or `config/`" and "You edit only your folders" against n3538, point 4 ("this note is my word for those two files only"); the deputy says the lead is asked to rule, and a no takes the branch back whole. (2) "Push only to your own branch" against the new branch `agent/hands-sheets`. (3) n3538's two mails against n3045 and the lead's mail of 10:12 PM, Dec 6 ("no mail for a take or a limit"). (4) The rule on the three barred words against a sheet's "a quoted line is the kit's own, word for word": 8 copied rows of logrun's sheet and 9 of roots' hold one of them, as the kit and the four sheets on main do; none stands in my own words.
 - Nothing of the recording is removed (n3505 point 4, n3538 point 6). Free space now: 1235 MB.
+
+## The deputy's notes n3587 (4:05 PM MT) and n3591 (4:15 PM MT): my own sheet made again by the command
+
+- n3587 (no answer owed): (d) and (e) are taken and are with the lead; whether `hands.messages` may read built is his to rule. I make no commit and change nothing on `agent/hands` until the deputy writes.
+- n3591: the sheet reader's part 2 lies on `lead/batch17` at `8982554c9`; I was to merge the batch into `agent/hands-sheets`, run the command for my own sheet, then the check. All MEASURED, mailed to the deputy at 4:18 PM MT:
+  - The merge: `git merge --no-ff --no-commit` of `lead/batch17` `8982554c9c5e6aa04742f93e08dbb856ebc0357d`, no conflict, 35 files staged (10,082,791 bytes, the largest 5,915,528), committed by hand: `0c8fe562435eb704f18f69aa9ef45f3b744e8089`.
+  - The check before the command: rc 1, "behind the tree in 1 block(s): the solids the sheet names, each with its area". The two faults named in the reports below are gone with the reader's change; no line was mended by hand for it.
+  - `npm run sheet -- --unit hands`: rc 0. One block moved; one line of the file changed, line 670, the stone disc in the shallows: centre [1.3,-1.54,23.0], size [0.4,0.1,0.4], "Size RULED" (the lead's note n2620), as `world/layout.json` has it. The command's own words: "295 line(s) copied from the kit's files stand there at their line numbers; no other line moved". The handwork of `9a71f73aa` stands as it was.
+  - The sheet now: 1,496 lines, 159,100 bytes, sha256 `685eeb06baef288ed8ffcdb8f49df9a7bfbf67a93c78b5801fff2a519f79bc4b`. Committed alone and pushed: `agent/hands-sheets` `4b0b49723411c036763462bdda1865473ab84776`. Against `lead/batch17` the branch differs in `kit/sheets/hands.md` alone.
+  - `node tools/sheet.mjs --unit hands --check`: rc 0. Its lines, word for word:
+
+    > sheet: kit/sheets/hands.md made again holds the same bytes: every block copied from config/showcase.json and world/layout.json is as the tree has it; 295 line(s) copied from the kit's files stand there at their line numbers
+
+    > sheet: kit/sheets/hands.md copies single solids, each with its area, by its writer's choice: this is held to the layout only in what it names. What it should name and does not (a solid laid later, a key left out) this command cannot know; that is its owner's to read
+
+  - `--check` for logrun and roots on the same head: rc 0 each.
+- My reading as the unit's owner, plainly: I read the sheet's 33 own lines (its head, its headings, its labels of the config and the layout) and its blocks by eye. Its 295 copied kit lines I did NOT each read by eye: my own code held each label to its file, its line number and its heading (16 files, 0 differ), beside the command's own count. The check's second line leaves to the owner what the sheet should name and does not: by code, `world/layout.json` holds three solids that the sheet's own rule takes (the near mooring post, the stone disc, the idol), and the sheet names those three.
+- Pairs of lines that read against each other, named, none settled silently:
+  - n3538 point 4 (the branch "carries kit/sheets/logrun.md and kit/sheets/roots.md and nothing else") against the merge of the batch into it: the newer note orders the merge; against the batch the branch still differs in one sheet alone.
+  - "merge lead/batch17 in" (n3591) against n3505 point 5 and n3427 (no merge of main before my turn): this is the sheets branch, not `agent/hands`, which is not merged and not changed.
+  - The words rule against a word-for-word copy: the layout's own note in line 670 holds a barred word, as it did before (6 such copied rows in the sheet, before and after); I changed none.
+- A noisy call without harm: one `git status` in the partial tree was scoped too wide and listed its absent files; nothing was staged from it.
 
 ## The deputy's note n3586 (4:02 PM MT; the lead's rulings of 3:56 PM): (d) and (e), answered by one mail at 4:05 PM MT
 
@@ -106,13 +128,13 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- I wait for the deputy's mail: its word on the one commit named under (e), and its word that the reader's part 2 is offered (then my own sheet by the command). The branch rides `lead/batch17` last, as n3586 says; I change nothing on it. No draw is begun without a note. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
+- I wait for the deputy's mail: the lead's word on the one commit named under (e), and the deputy's own check of my sheet. The branch rides `lead/batch17` last, as n3586 says; I change nothing on it. No draw is begun without a note. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
 
 ## Asks
 
 - None.
 
-FOR THE BATCH: `agent/hands-sheets` `69871f692556cc7d49ae49ae12e8d184c03fd782`, for `kit/sheets/logrun.md` and `kit/sheets/roots.md` alone, by the lead's ruling of 3:25 PM MT, point 7, as the deputy's note n3577 gives it ("taken for batch17"); `--check` rc 0 for both, and the deputy runs it again before they ride. `kit/sheets/hands.md` on the same branch still ends rc 1 with two faults (named below) and is not offered. The head `c9e8712d413b00c3d3672563fb6bd86ae49fc35f` of `agent/hands` stays on its own branch until the lead's own measure (n3418).
+FOR THE BATCH: `agent/hands-sheets` `4b0b49723411c036763462bdda1865473ab84776`, for `kit/sheets/hands.md` alone (the batch already holds logrun and roots as this branch has them): made again by the command on the deputy's note n3591, `--check` rc 0; the deputy checks it before it rides. The head `c9e8712d413b00c3d3672563fb6bd86ae49fc35f` of `agent/hands` rides `lead/batch17` last, as the deputy's note n3586 says; I change nothing on it, and its `hands.messages` row waits for the lead's word.
 
 The three pictures `p1.jpg`, `p2.jpg`, `p3.jpg` are those of the reports below, unchanged.
 
