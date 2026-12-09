@@ -1,0 +1,193 @@
+BEFORE the removal: prints taken 12:12:20 PM MT, Dec 9 on walk's machine, main clone /home/user/workspace/Swamp-Temple-Expedition
+--- df -m /
+/dev/root          25189 24918         0 100% /
+--- pack folder: size in bytes, name (ls -la, sorted by name)
+9080 pack-0eab0d77ca9cea83fbc4c8770b696dd949c09301.idx
+1196 pack-0eab0d77ca9cea83fbc4c8770b696dd949c09301.mtimes
+495103 pack-0eab0d77ca9cea83fbc4c8770b696dd949c09301.pack
+1196 pack-0eab0d77ca9cea83fbc4c8770b696dd949c09301.rev
+8800 pack-222fe7410b985f85ba5b343284a9a7aa1c93f658.idx
+20526105 pack-222fe7410b985f85ba5b343284a9a7aa1c93f658.pack
+1156 pack-222fe7410b985f85ba5b343284a9a7aa1c93f658.rev
+7428 pack-2acc30deb1296c2d5cd720b19e9c5a86edbfbe8e.idx
+2183132 pack-2acc30deb1296c2d5cd720b19e9c5a86edbfbe8e.pack
+960 pack-2acc30deb1296c2d5cd720b19e9c5a86edbfbe8e.rev
+10116 pack-2b6ab0da5c6fc2adc0b3901e7ed5ab240ecc9cc5.idx
+27250674 pack-2b6ab0da5c6fc2adc0b3901e7ed5ab240ecc9cc5.pack
+1344 pack-2b6ab0da5c6fc2adc0b3901e7ed5ab240ecc9cc5.rev
+5356 pack-2dd2c40d68bc2c374042754e0e1dc49a12d2662a.idx
+7550308 pack-2dd2c40d68bc2c374042754e0e1dc49a12d2662a.pack
+664 pack-2dd2c40d68bc2c374042754e0e1dc49a12d2662a.rev
+15212 pack-317850d6c5f409c4014c035153085823c8313b0e.idx
+56240829 pack-317850d6c5f409c4014c035153085823c8313b0e.pack
+2072 pack-317850d6c5f409c4014c035153085823c8313b0e.rev
+6420 pack-32227b1c29cdfd4d4dce615ece8ee076920d084b.idx
+13081330 pack-32227b1c29cdfd4d4dce615ece8ee076920d084b.pack
+816 pack-32227b1c29cdfd4d4dce615ece8ee076920d084b.rev
+17004 pack-32d938a4ec2dec30094e24383ac5d6e57030d10e.idx
+35104679 pack-32d938a4ec2dec30094e24383ac5d6e57030d10e.pack
+2328 pack-32d938a4ec2dec30094e24383ac5d6e57030d10e.rev
+15912 pack-32e8a4e2c09715eb4fb323f952926eba1e0f80c4.idx
+18670359 pack-32e8a4e2c09715eb4fb323f952926eba1e0f80c4.pack
+2172 pack-32e8a4e2c09715eb4fb323f952926eba1e0f80c4.rev
+1903560 pack-3fc38c6423bc4c8e9a68d58e7265da05cc0fda96.idx
+3413349209 pack-3fc38c6423bc4c8e9a68d58e7265da05cc0fda96.pack
+235572 pack-3fc38c6423bc4c8e9a68d58e7265da05cc0fda96.rev
+15968 pack-41d25309c516d5c975fea87a84abf997586c924a.idx
+64560126 pack-41d25309c516d5c975fea87a84abf997586c924a.pack
+2180 pack-41d25309c516d5c975fea87a84abf997586c924a.rev
+5300 pack-467464c2020c62d9a74715e13b3eacb6a63f06b1.idx
+8098875 pack-467464c2020c62d9a74715e13b3eacb6a63f06b1.pack
+656 pack-467464c2020c62d9a74715e13b3eacb6a63f06b1.rev
+10928 pack-4ecab82f92cc4a543664dbe0dca68fd028e95e98.idx
+8652349 pack-4ecab82f92cc4a543664dbe0dca68fd028e95e98.pack
+1460 pack-4ecab82f92cc4a543664dbe0dca68fd028e95e98.rev
+13000 pack-540268f56f03f378ca5cdef6476681ff9ec3f1a3.idx
+10326208 pack-540268f56f03f378ca5cdef6476681ff9ec3f1a3.pack
+1756 pack-540268f56f03f378ca5cdef6476681ff9ec3f1a3.rev
+5580 pack-58b5f335b975ee78cb4d0b3bb2430a744ba43669.idx
+34521820 pack-58b5f335b975ee78cb4d0b3bb2430a744ba43669.pack
+696 pack-58b5f335b975ee78cb4d0b3bb2430a744ba43669.rev
+12356 pack-591ee20c2d579aad89f56e5e37c56db93c7eaf0c.idx
+5394723 pack-591ee20c2d579aad89f56e5e37c56db93c7eaf0c.pack
+1664 pack-591ee20c2d579aad89f56e5e37c56db93c7eaf0c.rev
+8548 pack-5b91e5b2613a94c273fed5d9b6b2c1d012c21bb5.idx
+13294915 pack-5b91e5b2613a94c273fed5d9b6b2c1d012c21bb5.pack
+1120 pack-5b91e5b2613a94c273fed5d9b6b2c1d012c21bb5.rev
+5580 pack-5c5a8959e7913c81e4bae27d01cacc157ac4d445.idx
+21969411 pack-5c5a8959e7913c81e4bae27d01cacc157ac4d445.pack
+696 pack-5c5a8959e7913c81e4bae27d01cacc157ac4d445.rev
+13392 pack-677b675470a40a4d204db17d4201d13936fd6d08.idx
+52663663 pack-677b675470a40a4d204db17d4201d13936fd6d08.pack
+1812 pack-677b675470a40a4d204db17d4201d13936fd6d08.rev
+10116 pack-6a2b01af64da2cd0d5cec7f5f1489f1dbd9ca355.idx
+7410146 pack-6a2b01af64da2cd0d5cec7f5f1489f1dbd9ca355.pack
+1344 pack-6a2b01af64da2cd0d5cec7f5f1489f1dbd9ca355.rev
+19104 pack-6d6cf569ea55a3b49a9bc63285fa95af196a5492.idx
+142724575 pack-6d6cf569ea55a3b49a9bc63285fa95af196a5492.pack
+2628 pack-6d6cf569ea55a3b49a9bc63285fa95af196a5492.rev
+8072 pack-758cdfeb9c6768f4052e9c58d8f4c0c4e76104d4.idx
+19900764 pack-758cdfeb9c6768f4052e9c58d8f4c0c4e76104d4.pack
+1052 pack-758cdfeb9c6768f4052e9c58d8f4c0c4e76104d4.rev
+9948 pack-75d66333ff67ad9b5058797223970ad7d73be514.idx
+45658918 pack-75d66333ff67ad9b5058797223970ad7d73be514.pack
+1320 pack-75d66333ff67ad9b5058797223970ad7d73be514.rev
+16668 pack-7ff000b5f477197343d9dfc2ad2f8d62e5e234cb.idx
+49526970 pack-7ff000b5f477197343d9dfc2ad2f8d62e5e234cb.pack
+2280 pack-7ff000b5f477197343d9dfc2ad2f8d62e5e234cb.rev
+13420 pack-8077dcce0082bcefcb2addc8e2f328e9c7bacf19.idx
+21778203 pack-8077dcce0082bcefcb2addc8e2f328e9c7bacf19.pack
+1816 pack-8077dcce0082bcefcb2addc8e2f328e9c7bacf19.rev
+7708 pack-8528a49cb10bedf2fd6c1e1a891d50d2d74f1bb4.idx
+34921703 pack-8528a49cb10bedf2fd6c1e1a891d50d2d74f1bb4.pack
+1000 pack-8528a49cb10bedf2fd6c1e1a891d50d2d74f1bb4.rev
+19384 pack-8eafb59545c11a35456b7459046f3b16f1b730da.idx
+26430171 pack-8eafb59545c11a35456b7459046f3b16f1b730da.pack
+2668 pack-8eafb59545c11a35456b7459046f3b16f1b730da.rev
+15184 pack-90e47cc0153fa09d0c33771378c2e33160b72a4e.idx
+51587953 pack-90e47cc0153fa09d0c33771378c2e33160b72a4e.pack
+2068 pack-90e47cc0153fa09d0c33771378c2e33160b72a4e.rev
+13392 pack-935d1da1ad0b53e140ff97abffc8b2b8a6fed7f6.idx
+23526607 pack-935d1da1ad0b53e140ff97abffc8b2b8a6fed7f6.pack
+1812 pack-935d1da1ad0b53e140ff97abffc8b2b8a6fed7f6.rev
+17648 pack-95001f3c176c67cb401a6a60eb3c578a37c29092.idx
+20868560 pack-95001f3c176c67cb401a6a60eb3c578a37c29092.pack
+2420 pack-95001f3c176c67cb401a6a60eb3c578a37c29092.rev
+6980 pack-9e97fb8d70ed35b65600fa71a3a48319c3ee54d6.idx
+24503773 pack-9e97fb8d70ed35b65600fa71a3a48319c3ee54d6.pack
+896 pack-9e97fb8d70ed35b65600fa71a3a48319c3ee54d6.rev
+5076 pack-9f5c7ed84e3904f6d2b6e1e9bbb53411b9bf01a1.idx
+2290198 pack-9f5c7ed84e3904f6d2b6e1e9bbb53411b9bf01a1.pack
+624 pack-9f5c7ed84e3904f6d2b6e1e9bbb53411b9bf01a1.rev
+7344 pack-9fbdbc6da7283fa7f37287f5698ebd9d8062ba16.idx
+6201217 pack-9fbdbc6da7283fa7f37287f5698ebd9d8062ba16.pack
+948 pack-9fbdbc6da7283fa7f37287f5698ebd9d8062ba16.rev
+6952 pack-a15ca6bb13fbb3552dbbee9854010d13811b427b.idx
+9658039 pack-a15ca6bb13fbb3552dbbee9854010d13811b427b.pack
+892 pack-a15ca6bb13fbb3552dbbee9854010d13811b427b.rev
+7596 pack-a6cbd8f5c39a13cc9a035e9376a553c9bed6ee23.idx
+4565128 pack-a6cbd8f5c39a13cc9a035e9376a553c9bed6ee23.pack
+984 pack-a6cbd8f5c39a13cc9a035e9376a553c9bed6ee23.rev
+6252 pack-abca94cd4787993586edd4f317d7bf6af314b0c9.idx
+4263508 pack-abca94cd4787993586edd4f317d7bf6af314b0c9.pack
+792 pack-abca94cd4787993586edd4f317d7bf6af314b0c9.rev
+31452 pack-aef4422924dbccc3a9e9ed77f21fce29211d3f3f.idx
+54160704 pack-aef4422924dbccc3a9e9ed77f21fce29211d3f3f.pack
+4392 pack-aef4422924dbccc3a9e9ed77f21fce29211d3f3f.rev
+16276 pack-b1684ca92b41ee4efdc5a71225d693799d427d85.idx
+15428703 pack-b1684ca92b41ee4efdc5a71225d693799d427d85.pack
+2224 pack-b1684ca92b41ee4efdc5a71225d693799d427d85.rev
+9248 pack-bca59f3e5f066a29cff464a1ddd0630c4cf32fa4.idx
+24686216 pack-bca59f3e5f066a29cff464a1ddd0630c4cf32fa4.pack
+1220 pack-bca59f3e5f066a29cff464a1ddd0630c4cf32fa4.rev
+12160 pack-bf1f96b0fa50b681e53569c20bbbc19c7f09748f.idx
+11242622 pack-bf1f96b0fa50b681e53569c20bbbc19c7f09748f.pack
+1636 pack-bf1f96b0fa50b681e53569c20bbbc19c7f09748f.rev
+6308 pack-c51a2bbe57f1d14b6e5405ca7a55895ca5774ae1.idx
+9269553 pack-c51a2bbe57f1d14b6e5405ca7a55895ca5774ae1.pack
+800 pack-c51a2bbe57f1d14b6e5405ca7a55895ca5774ae1.rev
+20028 pack-c66f928717edf380cb02131c718475040cd3236c.idx
+63343398 pack-c66f928717edf380cb02131c718475040cd3236c.pack
+2760 pack-c66f928717edf380cb02131c718475040cd3236c.rev
+5188 pack-c9e0bacc0f6c84dcade16b9f7199e837a800b883.idx
+4534618 pack-c9e0bacc0f6c84dcade16b9f7199e837a800b883.pack
+640 pack-c9e0bacc0f6c84dcade16b9f7199e837a800b883.rev
+5944 pack-cd9ee695990be13a994e5582376338938a5dd5d1.idx
+3297636 pack-cd9ee695990be13a994e5582376338938a5dd5d1.pack
+748 pack-cd9ee695990be13a994e5582376338938a5dd5d1.rev
+7568 pack-ce47f89188d6ee59341daa74ce13248035cf1fb0.idx
+7219733 pack-ce47f89188d6ee59341daa74ce13248035cf1fb0.pack
+980 pack-ce47f89188d6ee59341daa74ce13248035cf1fb0.rev
+9024 pack-d24da24c42c76b7f9a937120e2ba8a9051c962b9.idx
+28856952 pack-d24da24c42c76b7f9a937120e2ba8a9051c962b9.pack
+1188 pack-d24da24c42c76b7f9a937120e2ba8a9051c962b9.rev
+10424 pack-d76fe2f8e8f4bbf518f4ec257527670dd9e1e902.idx
+27451338 pack-d76fe2f8e8f4bbf518f4ec257527670dd9e1e902.pack
+1388 pack-d76fe2f8e8f4bbf518f4ec257527670dd9e1e902.rev
+8240 pack-f8db16f594a05b32bb5d26aa43e48ff3fd437623.idx
+50601929 pack-f8db16f594a05b32bb5d26aa43e48ff3fd437623.pack
+1076 pack-f8db16f594a05b32bb5d26aa43e48ff3fd437623.rev
+14764 pack-f914c09f5a9f6d4a7109215268c1afc72a674063.idx
+19720587 pack-f914c09f5a9f6d4a7109215268c1afc72a674063.pack
+2008 pack-f914c09f5a9f6d4a7109215268c1afc72a674063.rev
+12160 pack-fa558ca7f78919233a27c3bf750ab0ee5881a7ae.idx
+13975668 pack-fa558ca7f78919233a27c3bf750ab0ee5881a7ae.pack
+1636 pack-fa558ca7f78919233a27c3bf750ab0ee5881a7ae.rev
+5776 pack-fc190a8db8f2bc186b02f40c62c7880fbfb15ea0.idx
+3718497 pack-fc190a8db8f2bc186b02f40c62c7880fbfb15ea0.pack
+724 pack-fc190a8db8f2bc186b02f40c62c7880fbfb15ea0.rev
+1300672512 tmp_pack_pkI29S
+--- counts
+files ending in .pack: 51
+files ending in .idx: 51
+all files in the folder: 155
+--- branch head
+HEAD: 30618e2b938ace5a4c4c034172e6aaf63fc69e2e (agent/walk-rooms)
+--- .git/gc.pid
+ls: cannot access '.git/gc.pid': No such file or directory
+--- .git/gc.log
+ls: cannot access '.git/gc.log': No such file or directory
+--- processes whose command names git (ps -eo pid,etimes,args)
+(three lines left out of this copy: this print's own shell and its two telemetry writers for `git rev-parse`, whose command lines are long and are no git processes; the second print below lists by command name)
+--- whole process list, user processes (ps -eo pid,user,etimes,comm --ppid 2 --deselect)
+  PID USER     ELAPSED COMMAND
+--- open handles on the file
+(end of lsof)
+--- the file
+-r--r--r-- 1 user user 1300672512 2026-12-09 18:59:23.299844950 +0000 .git/objects/pack/tmp_pack_pkI29S
+--- (second print, 12:12:30 PM MT) processes whose command NAME begins with git (ps -eo pid,etimes,comm):
+(end; an empty list means none. The three lines above under 'command names git' are this print's own shell and its two telemetry writers for git rev-parse, not git processes.)
+--- whole process list without the kernel's threads (ps -eo pid,ppid,user,etimes,comm):
+  PID  PPID USER     ELAPSED COMMAND
+    1     0 root      573830 systemd
+  312     1 root      573829 spaced-svc
+  319     1 root      573829 spaced-svc
+  478     1 root      572707 falcond
+  480   478 root      572707 falcon-sensor-b
+19372     1 user      363986 asi_exec
+27406   319 user        1324 spaced-fsworker
+30893   319 user           0 asi_exec
+30897 19372 user           0 asi_exec
+30901 30897 user           0 bash
+30908 30901 user           0 ps
+30909 30901 user           0 awk
