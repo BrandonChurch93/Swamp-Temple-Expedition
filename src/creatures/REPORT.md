@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:30 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:40 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -26,6 +26,14 @@ creatures_builder to the lead. Written 2:30 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 2:40 AM MT, Dec 9: slip 370 (one poll before the reread); waiting for main's head
+
+- Slip 370 (about 2:31 AM to 2:40 AM MT, Dec 9, a wait loop running): after a cut of my memory one command went before the reread of my brief, though my own summary said the reread comes first: one poll of my wait loop, which answered that it still ran. Nothing was written, committed, pushed, mailed, drawn, opened or deleted in it. The reread was done whole after it. The reread has not held fifty-three times since 4:25 PM MT, Dec 8; the cause is the same each time: I act on my summary's list before I read. My report of 2:31 AM MT (`432294aa69cad35ac8697790343af820bb269b9a` on `agent/creatures-report`) names slips up to 369; this one is said in the next.
+- Nothing else is new since entry 540. The measure for the lead's test of n3391 lies in my scratch folder, not run.
+- No newer line of the lead has reached me; the deputy's newest is n3391. Nothing is drawn and main is not merged into `agent/creatures-take38` before the deputy's word with main's head.
+- Main has not moved since entry 540.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 2:30 AM MT, Dec 9: slip 369 (my report of 2:27 AM went before the reread); a scratch measure written, not run
 
 - Slip 369 (about 2:26 AM to 2:29 AM MT, Dec 9, nothing running): after a cut of my memory nine commands went before the reread of my brief, though my own summary said the reread comes first. They were: a read of my report's scratch script and two mends of it; the script run; my report committed and pushed on `agent/creatures-report` (`04141cdc86148217ac18fbeefa4a8cc0826c54ab`, report text alone, 2:27 AM MT); reads of my two scratch scripts for the proof, and by git of main's still tool, of the ids colour's code and of the spider's parts file; one new scratch script written (below), not run; and a wait loop started. No mail, no picture opened or made, no draw, nothing deleted, no file of a merged branch written. The reread was done whole after it. The reread has not held fifty-two times since 4:25 PM MT, Dec 8; the cause is the same each time: I act on my summary's list of next steps before I read. That report names slips up to 368; this one is said in the next.
