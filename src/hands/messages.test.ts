@@ -6,18 +6,19 @@ import type { Words } from '../core/draw.ts';
 import { lineWidth } from '../core/letters.ts';
 import { wordsFont } from '../core/words-font.ts';
 import { handResting, lookOf, turnOf, HAND_RESTING_PATHS, type HandRestingKeys } from '../capture/hand-rest.ts';
-import type { Pose, Vec3 } from '../walk/contract.ts';
+import type { Pose, System, Vec3, Water, World } from '../walk/contract.ts';
 import { headingOf } from '../walk/geometry.ts';
 import type { ToolRow } from '../walk/types.ts';
 import { wordsPlace } from '../walk/words.ts';
 import { drawing } from './draw.ts';
 import { HAND_NAMES, buildOf, fadeTicksOf, letterHeightOf, type HandName } from './numbers.ts';
 import { hangRiseM } from './built.ts';
-import { apart, foundPose, gripPoint, kindOf, sizeOf, solidOf, topOfThing } from './places.ts';
+import { apart, foundPose, gripPoint, kindOf, sizeOf, solidOf, topOfThing, topOverThing, waterOver } from './places.ts';
 import { lineLengthM, linePoints, linesApart, nearestOn, shutSolid, shutWay, takeAt, takeWords, wordsMade, wordsMadeTimes, wordsOf, type FarWords, type Message } from './messages.ts';
 import type { LayoutSolid } from '../walk/sources.ts';
 import { before, foundRound, insideSolid, readPlace } from './sight.ts';
 import { Walk, sources, ticksUntil, withLetterHeight } from './testing.ts';
+import { systems } from './systems.ts';
 import { stepState, stillInputs } from '../walk/state.ts';
 
 const items = sources.config.messages.items as readonly { thing: string; take: string; dropped: string; leftBehind: string }[];
@@ -434,6 +435,53 @@ describe('the words for a thing that was let go', () => {
     expect(message(w, id).showing).toBe(false);
     w.wait(1);
     expect(message(w, id).showing).toBe(true);
+  });
+
+  it('stand above the water where the thing lies under it, and above the thing where the water stands lower than it', () => {
+    // A water of the test's own about the place where the thing comes to lie: its surface is set from the thing's top
+    // and the floor, as the same walk finds them with no water. The water of the crossing is not seen through and the
+    // engine hides a letter behind what stands more than an arm before it: a line left under the surface shows to nobody.
+    const wideM = sources.config.messages.dropFarM * 2;
+    const pool = (id: string, at: Vec3, surface: number): Water => ({ id, shape: { kind: 'box', centre: [at[0], surface - wideM / 2, at[2]], size: [wideM, wideM, wideM], turnYDeg: 0 } });
+    const inWater = (surfaceOf: (top: number, floor: number) => number) => {
+      const dry = dock(new Walk());
+      const tool = carried(dry)[0];
+      letDown(dry, 'main', tool.id);
+      const lay = dry.hands.things[tool.id].pose as Pose;
+      const surface = surfaceOf(topOfThing(dry.world, tool, lay), dry.state.walker.feet[1]);
+      const water: System = { name: 'test water', ground: () => ({ floors: [], solids: [], waters: [pool('test water', lay.p, surface)], places: [] }), make: () => ({}), step: (slot) => slot };
+      const w = dock(new Walk({ hands: [water, ...systems] }));
+      letDown(w, 'main', tool.id);
+      w.wait(ticksUntil(w.world, w.world.table.numbers.dropSeconds));
+      const lies = w.hands.things[tool.id].pose as Pose;
+      return { w, tool, lies, top: topOfThing(w.world, tool, lies), surface: waterOver(w.world, lies.p[0], lies.p[2]) as number, wanted: surface, line: message(w, `${tool.id}.dropped`) };
+    };
+    const aboveM = buildOf(new Walk().world).wordsAboveM;
+
+    // Under the water: the line stands hands.build.wordsAboveM over the surface, straight over the thing.
+    const under = inWater((top) => top + sources.config.walk.eyeHeightM / 4);
+    expect(under.w.table.tools[under.tool.id]).toBe('down');
+    expect(under.surface).toBeCloseTo(under.wanted, 9);
+    expect(under.surface).toBeGreaterThan(under.top + aboveM);
+    expect(under.line.showing).toBe(true);
+    expect(under.line.floats).toBe('above');
+    expect(topOverThing(under.w.world, under.tool, under.lies)).toBe(under.surface);
+    expect(under.line.at).toEqual([under.lies.p[0], under.surface + aboveM, under.lies.p[2]]);
+    expect((under.line.at as Vec3)[1]).toBeGreaterThan(under.surface);
+
+    // Water that stands lower than the thing's top: the line stands over the thing, as on a dry floor.
+    const over = inWater((top, floor) => (top + floor) / 2);
+    expect(over.w.table.tools[over.tool.id]).toBe('down');
+    expect(over.surface).toBeLessThan(over.top);
+    expect(over.line.showing).toBe(true);
+    expect(topOverThing(over.w.world, over.tool, over.lies)).toBe(over.top);
+    expect(over.line.at).toEqual([over.lies.p[0], over.top + aboveM, over.lies.p[2]]);
+
+    // Of two waters at one place the higher surface counts; beside them there is none.
+    const two = { ground: { waters: [pool('low', [0, 0, 0], under.wanted), pool('high', [0, 0, 0], under.wanted + aboveM)] } } as unknown as World;
+    expect(waterOver(two, 0, 0)).toBeCloseTo(under.wanted + aboveM, 9);
+    expect(waterOver(two, wideM, 0)).toBeNull();
+    expect(waterOver({ ground: { waters: [] } } as unknown as World, 0, 0)).toBeNull();
   });
 
   it('show once more at reading distance for a walker who went past messages.dropFarM, stand still in the world, go, and do not come again', () => {
