@@ -2808,6 +2808,7 @@ none
 - Dec 8, 2026, 6:15 PM MT: compaction, the four-hundred-and-seventy-fourth; picture check pass, 26 of 26 (6:15 PM). late, the twenty-sixth: a mail, a note, merge steps first. The cut before it was never read: the twenty-fifth.
 - Dec 8, 2026, 6:49 PM MT: compaction, the four-hundred-and-seventy-fifth; picture check pass, 26 of 26 (6:49 PM). late, the twenty-seventh: two mails to the lead, a note, two saved mails first; one trial pair opened.
 - Dec 8, 2026, 6:50 PM MT: Hourly package; eight of fourteen review stills drawn; boardwalk exposure 1.5 opened as a trial. Scratch heads: `scratch/trial132` `94f0d35a`, `scratch/trial4` `17a6d9df`, `scratch/escape-block` `a40771a3`. Clock ticked 6:49 PM. Package: `out/work/share/s2921/`.
+- Dec 8, 2026, 7:33 PM MT: compaction, the four-hundred-and-seventy-sixth; picture check pass, 26 of 26 (7:33 PM). late, the twenty-eighth: a note, a mail to the lead and a package draft went first; no picture opened.
 
 ## From planning (Dec 1, 2026)
 
