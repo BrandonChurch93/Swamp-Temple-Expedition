@@ -42,4 +42,4 @@ that stands in front of it is counted; no px counted, nothing drawn):
   middle at y -1.13 to -0.92 (mean -0.94): the journal lies at the lower edge of his frame, a third less of it inside.
   upright: kept: none of the 63 inside at 847 of 1,583 ticks (mean share 0.144); stand: none inside at 1,582 of 1,587.
   Why, by the numbers above: the stand is 0.19 m nearer to the journal seen from above, so it lies 4 to 8 deg further under him,
-  and his look goes no further down than it did.
+  (MEASURED). Whether his look's own pitch stands at a limit there: UNKNOWN, not read.
