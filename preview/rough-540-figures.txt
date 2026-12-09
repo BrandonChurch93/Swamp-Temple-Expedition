@@ -1,0 +1,6 @@
+prev-time-rough-540: tier rough, 960x540, step 2, frames 20 (take frames 15765 to 15803)
+  open the page: 5.03 s; hand it the take: 19.474 s; wall: 282.547 s; drawSeconds 252.97
+  first frame (the run from tick 0 to tick 31530 + its drawing): 35.637 s; so the run to the first tick is about 24.1 s
+  frames 1 to 19, the page's seconds each (steps + drawing + pixels read back): median 11.57, mean 11.44, least 10.55, most 12.18
+  frame to frame by the clock (with the PNG written and the hands read): median 11.73, mean 11.60, least 10.69, most 12.35
+  PNG bytes: mean 742128, sum 14842570
