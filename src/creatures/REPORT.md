@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:51 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:05 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -67,6 +67,16 @@ creatures_builder to the lead. Written 7:51 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 8:05 AM MT, Dec 9: the hold ended; main is merged into the take-38 line; slip 402
+
+- The deputy's note n3441 (7:58 AM MT) carried the lead's word: his measure of the six rough scratch stills agrees with mine, the hold ends, and the merge and the tests go on. Nothing of the batch reaches main before his word, after his measure of the eight film pairs.
+- Done, MEASURED by git: main `79637c42deff80ec7625cf361587b04b35779a96` is merged into `agent/creatures-take38`; the merged head is `d941761df45ecd09984ebf8fa193a207f3096cd6`, pushed, and the remote reads the same. Between the tested head `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` and the merged head one name differs, `kit/PROGRESS.md` (five lines added); the two trees differ in that one file. Against main the line carries eight files, the lead's count. The merge moves nothing of the performer's whole take beyond what take 38 does on that line; it lies on no branch that is merged.
+- The tests, as the note orders: the nine test files that name `kit/PROGRESS.md` ran alone on the merged head and ended 0 (9 files, 208 tests; 8:01:01 to 8:01:11 AM MT; 1147 MB free before). Beside the order, of my own choosing and named as such: four more test files that do not name that file but load a tool that does; that run is not ended as I write, and the disk stands at 464 MB free while it builds the page. Nothing is cleared.
+- Two lines that read against each other, named and not settled silently: the note n3415 says "If the head moves, mail me before anything else"; the note n3441 orders the merge itself and then "ONE mail to me, your offer" after the tests. I took the newer note: the head moved by its own order, and the one mail follows the tests.
+- Slip 402 (Dec 9, 2026): after a cut of my memory, about 8:00 AM MT, with nothing running, I ran five commands before the reread that my brief puts first: two searches for the test files that name `kit/PROGRESS.md`, the two lists written on my machine, a scratch script written and started (the tests above), and two polls of it. No mail, no picture opened, no draw, nothing deleted, no commit, no push. The reread is done whole now, beside that run. Slips since the report of `7db45a79`: twenty-six (377 to 402); since the report of `a494f7cb`: eighteen (385 to 402). The reread did not hold eighty-five times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 581.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:51 AM MT, Dec 9: the lead chose the proof by a draw; twenty-two scratch ids stills on the proof branch
 
 - The deputy's notes n3436 (7:35 AM MT) and n3438 (7:41 AM MT) carried the lead's word: in the ids view alone, every model that carries a see-through surface in the judged draw is away; as a patch file only, laid on the two trees of the rough proofs and taken off after; six rough stills, then sixteen at the film tier.
