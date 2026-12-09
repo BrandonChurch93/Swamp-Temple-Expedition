@@ -1,0 +1,111 @@
+[
+ {
+  "copy": "B0",
+  "what": "discBuilt hands back nothing (so the flagged cylinder under the door's part is drawn again)",
+  "red": [
+   "src/scenes/gate/gate.test.ts:138",
+   "src/scenes/gate/gate.test.ts:189",
+   "src/scenes/gate/gate.test.ts:213",
+   "src/scenes/gate/models.test.ts:112"
+  ],
+  "tests": "3 \u23af\u23af\u23af\u23af\u23af\u23af\u23af"
+ },
+ {
+  "copy": "B1",
+  "what": "discBuilt names another of the hands' things: the lantern (its file, its part id)",
+  "red": [
+   "src/scenes/gate/gate.test.ts:140"
+  ],
+  "tests": "1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af"
+ },
+ {
+  "copy": "B6",
+  "what": "discBuilt names a part id that is no row of the hands' list",
+  "red": [
+   "src/scenes/gate/gate.test.ts:139"
+  ],
+  "tests": "1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af"
+ },
+ {
+  "copy": "B4",
+  "what": "the disc's model is drawn under the gate's unit",
+  "red": [
+   "src/scenes/gate/gate.test.ts:141",
+   "src/scenes/gate/gate.test.ts:189",
+   "src/scenes/gate/gate.test.ts:215"
+  ],
+  "tests": "2 \u23af\u23af\u23af\u23af\u23af\u23af\u23af"
+ },
+ {
+  "copy": "B3",
+  "what": "a flagged stand-in is drawn under the lent part beside the model",
+  "red": [
+   "src/scenes/gate/gate.test.ts:143",
+   "src/scenes/gate/gate.test.ts:189",
+   "src/scenes/gate/gate.test.ts:215"
+  ],
+  "tests": "2 \u23af\u23af\u23af\u23af\u23af\u23af\u23af"
+ },
+ {
+  "copy": "B2",
+  "what": "the old flagged cylinder under the door's part is drawn beside the model",
+  "red": [
+   "src/scenes/gate/gate.test.ts:189",
+   "src/scenes/gate/gate.test.ts:214"
+  ],
+  "tests": "1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af"
+ },
+ {
+  "copy": "B5",
+  "what": "a second model with the disc's file is drawn under the door's part",
+  "red": [
+   "src/scenes/gate/gate.test.ts:117",
+   "src/scenes/gate/gate.test.ts:189",
+   "src/scenes/gate/gate.test.ts:203",
+   "src/scenes/gate/stone.test.ts:204",
+   "src/scenes/gate/stone.test.ts:244"
+  ],
+  "tests": "4 \u23af\u23af\u23af\u23af\u23af\u23af\u23af"
+ },
+ {
+  "copy": "B7",
+  "what": "one more model, of another file, is drawn under a part id that is no row of the gate's list",
+  "red": [
+   "src/scenes/gate/gate.test.ts:144",
+   "src/scenes/gate/models.test.ts:112"
+  ],
+  "tests": "2 \u23af\u23af\u23af\u23af\u23af\u23af\u23af"
+ },
+ {
+  "copy": "HEAD (restored)",
+  "what": "the file as committed",
+  "red": [],
+  "tests": "33 passed (33)"
+ },
+ {
+  "copy": "B5b",
+  "what": "a second model with the disc's file is drawn under the gate's part gate.water-round-the-forecourt-left",
+  "red": [
+   "src/scenes/gate/gate.test.ts:121",
+   "src/scenes/gate/gate.test.ts:189",
+   "src/scenes/gate/gate.test.ts:215"
+  ],
+  "tests": "2 failed | 31 passed (33)"
+ },
+ {
+  "copy": "B5c",
+  "what": "a second model with the disc's file is drawn under the gate's part gate.door-lintel",
+  "red": [
+   "src/scenes/gate/gate.test.ts:123",
+   "src/scenes/gate/gate.test.ts:189",
+   "src/scenes/gate/gate.test.ts:215"
+  ],
+  "tests": "2 failed | 31 passed (33)"
+ },
+ {
+  "copy": "HEAD (restored, second time)",
+  "what": "the file as committed",
+  "red": [],
+  "tests": "33 passed (33)"
+ }
+]

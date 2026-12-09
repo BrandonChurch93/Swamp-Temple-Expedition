@@ -1,0 +1,82 @@
+{
+ "markStandIn": [
+  1.0,
+  0.12,
+  0.55
+ ],
+ "handsDisc": "hands.disc",
+ "colourHandsDisc255": [
+  216.8,
+  144.8,
+  177.8
+ ],
+ "door": "gate.round-stone-door",
+ "colourDoor255": [
+  129.0,
+  163.5,
+  166.5
+ ],
+ "size": [
+  [
+   1280,
+   720
+  ],
+  [
+   1280,
+   720
+  ],
+  [
+   1280,
+   720
+  ],
+  [
+   1280,
+   720
+  ],
+  [
+   1280,
+   720
+  ],
+  [
+   1280,
+   720
+  ]
+ ],
+ "standins": {
+  "flaggedPxMain": 24118,
+  "flaggedPxFar": 0,
+  "pxDiffer": 24118,
+  "boxOfDiffer_x0y0x1y1": [
+   528,
+   360,
+   717,
+   549
+  ],
+  "flaggedInDifferMain": 24118,
+  "flaggedInDifferFar": 0,
+  "flaggedOutsideDifferMain": 0,
+  "flaggedOutsideDifferFar": 0,
+  "flaggedInBoxMain": 24118,
+  "flaggedInBoxFar": 0
+ },
+ "ids": {
+  "handsDiscPxMain": 0,
+  "handsDiscPxFar": 23252,
+  "doorPxMain": 663259,
+  "doorPxFar": 640007,
+  "pxDiffer": 24180,
+  "handsDiscInDifferFar": 23252,
+  "idsDifferInsideStandinsDiffer": 24118
+ },
+ "judged": {
+  "pxDiffer": 0,
+  "shaMain": "a0da8de09c44dd684b933b0be019c165e5ee96c748d7a9e9dfaf49db899d9b67",
+  "shaFar": "a0da8de09c44dd684b933b0be019c165e5ee96c748d7a9e9dfaf49db899d9b67"
+ },
+ "sha256": {
+  "standins-gate-disc-main.png": "5ed700d6f3ba81d8437e5e25254e8b9c6e0b2e5cbe2c2e8878acd7b0c0169821",
+  "ids-gate-disc-main.png": "e73024d32bd046d425c0e3e42c12b4b82c1541afa115c2a2e7ef69508a87c39e",
+  "standins-gate-disc-far.png": "68b805a9cc4ff5564f364f11d091647fd91221122da9be013b0c2189bc89f360",
+  "ids-gate-disc-far.png": "e723cebbd26a22c588549854f693e7ceeca3fe2e2dccd3d60c56aeb425ed993b"
+ }
+}

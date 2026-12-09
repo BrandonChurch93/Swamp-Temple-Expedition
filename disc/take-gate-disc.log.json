@@ -1,0 +1,233 @@
+[
+ {
+  "at": "preset",
+  "tick": 0,
+  "table": "gate.vines",
+  "tools": {
+   "machete": "rides",
+   "lantern": "rides",
+   "disc": "hand",
+   "idol": "found"
+  },
+  "feet": [
+   0,
+   0,
+   1.2
+  ],
+  "slot": {
+   "vines": {
+    "cut": false,
+    "swings": 0,
+    "swinging": false,
+    "fallenTicks": 0
+   },
+   "disc": "none",
+   "turnedDeg": 0,
+   "handsDeg": null,
+   "turning": false,
+   "rolledTicks": 0,
+   "closing": "no",
+   "closedShare": 0,
+   "slamTicks": 0
+  }
+ },
+ {
+  "at": "fitted",
+  "tick": 1774,
+  "table": "gate.fitted",
+  "feet": [
+   0.1352058868158221,
+   0,
+   0.5310374389091707
+  ],
+  "slot": {
+   "vines": {
+    "cut": true,
+    "swings": 4,
+    "swinging": false,
+    "fallenTicks": 72,
+    "passes": [
+     {
+      "tick": 330,
+      "across": 0.8916
+     },
+     {
+      "tick": 382,
+      "across": 0.77704
+     },
+     {
+      "tick": 427,
+      "across": 0.82582
+     },
+     {
+      "tick": 486,
+      "across": 0.88707
+     }
+    ]
+   },
+   "disc": "fitted",
+   "turnedDeg": 0,
+   "handsDeg": null,
+   "turning": false,
+   "rolledTicks": 0,
+   "closing": "no",
+   "closedShare": 0,
+   "slamTicks": 0
+  }
+ },
+ {
+  "at": "performer ended",
+  "inputs": 1776,
+  "performerTick": 1776,
+  "playedTick": 1776,
+  "slot": {
+   "vines": {
+    "cut": true,
+    "swings": 4,
+    "swinging": false,
+    "fallenTicks": 72,
+    "passes": [
+     {
+      "tick": 330,
+      "across": 0.8916
+     },
+     {
+      "tick": 382,
+      "across": 0.77704
+     },
+     {
+      "tick": 427,
+      "across": 0.82582
+     },
+     {
+      "tick": 486,
+      "across": 0.88707
+     }
+    ]
+   },
+   "disc": "fitted",
+   "turnedDeg": 0,
+   "handsDeg": null,
+   "turning": false,
+   "rolledTicks": 0,
+   "closing": "no",
+   "closedShare": 0,
+   "slamTicks": 0
+  },
+  "told": null
+ },
+ {
+  "at": "stepped back",
+  "tick": 1862,
+  "feet": [
+   0.39810372570396585,
+   0,
+   1.9366635365282843
+  ],
+  "yaw": 10.593780000000002,
+  "slot": {
+   "vines": {
+    "cut": true,
+    "swings": 4,
+    "swinging": false,
+    "fallenTicks": 72,
+    "passes": [
+     {
+      "tick": 330,
+      "across": 0.8916
+     },
+     {
+      "tick": 382,
+      "across": 0.77704
+     },
+     {
+      "tick": 427,
+      "across": 0.82582
+     },
+     {
+      "tick": 486,
+      "across": 0.88707
+     }
+    ]
+   },
+   "disc": "fitted",
+   "turnedDeg": 0,
+   "handsDeg": null,
+   "turning": false,
+   "rolledTicks": 0,
+   "closing": "no",
+   "closedShare": 0,
+   "slamTicks": 0
+  }
+ },
+ {
+  "at": "end",
+  "tick": 1902,
+  "ticks": 1902,
+  "frames": 952,
+  "lastFrame": 951,
+  "ticksAFrame": 2,
+  "feet": [
+   0.39810372570396585,
+   0,
+   1.9366635365282843
+  ],
+  "yaw": 10.593780000000002,
+  "table": "gate.fitted",
+  "tools": {
+   "machete": "rides",
+   "lantern": "rides",
+   "disc": "done",
+   "idol": "found"
+  },
+  "slot": {
+   "vines": {
+    "cut": true,
+    "swings": 4,
+    "swinging": false,
+    "fallenTicks": 72,
+    "passes": [
+     {
+      "tick": 330,
+      "across": 0.8916
+     },
+     {
+      "tick": 382,
+      "across": 0.77704
+     },
+     {
+      "tick": 427,
+      "across": 0.82582
+     },
+     {
+      "tick": 486,
+      "across": 0.88707
+     }
+    ]
+   },
+   "disc": "fitted",
+   "turnedDeg": 0,
+   "handsDeg": null,
+   "turning": false,
+   "rolledTicks": 0,
+   "closing": "no",
+   "closedShare": 0,
+   "slamTicks": 0
+  },
+  "sameAsStepped": true,
+  "stood": [
+   {
+    "tick": 0,
+    "at": "gate.vines"
+   },
+   {
+    "tick": 486,
+    "at": "gate.socket"
+   },
+   {
+    "tick": 1774,
+    "at": "gate.fitted"
+   }
+  ]
+ }
+]
