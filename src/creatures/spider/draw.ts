@@ -51,8 +51,6 @@ export function lighterFiles(world: World): Record<string, string> {
 export const drawing: FolderDrawing<SpiderSlot> = {
   slot: SPIDER,
   draw(slot, tick, world): DrawList {
-    // The flood has taken the fallen body: nothing of it is drawn (./system.ts).
-    if (slot.taken) return [];
     const n = spiderNumbers(world);
     const skin = spiderSkin(spiderPose(slot, tick, world), n, body, world);
     const model: BuiltModel = { is: 'model', part: SPIDER_PART, unit: n.unit, standIn: false, file: modelFile(world), files: lighterFiles(world), pose: skin.pose, bones: skin.bones };
