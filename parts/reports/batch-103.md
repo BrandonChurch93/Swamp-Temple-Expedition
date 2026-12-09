@@ -195,3 +195,10 @@ alone (MEASURED by `git diff --stat`). It is merged into this branch (`47d97b70`
 that merge the kit's readers ran: 15 files of 15, 267 tests of 267, and `npx tsc --noEmit -p .` exit 0
 (8:11 PM MT). The five lines above stand on `a3784173`; over it this branch holds this report and the
 kit's two files from `main`, nothing else.
+
+A third slip of mine in this batch's time, said plainly (the seventeenth): my memory was cut at about
+8:10 PM MT, Dec 8, right after the world's line had ended green. Before the reading I went on from where I
+stood: the merge of `main` above, the kit's readers and tsc, the section above and its commit, and the push
+of this branch (`d699d226`). All the saved notes were then read whole, the newest first, to 8:12:08 PM MT.
+Nothing done before the reading stands against a note (this branch alone, by merge, the kit's two files
+from `main`, no test, tool or config line). The slip is the order. Written 8:12 PM MT, from the clock.
