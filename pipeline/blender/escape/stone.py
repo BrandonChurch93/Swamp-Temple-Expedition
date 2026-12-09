@@ -1,11 +1,11 @@
 # Builds what the escape has made by script: the block that falls from the roof of the hall of roots, laid as stone,
-# and the flat boat, made of boards (`boards` in stone-shapes.json),
+# the flat boat, made of boards (`boards` in stone-shapes.json), and the wave (`wave` in stone-shapes.json),
 # from world/layout.json and config/showcase.json, as binary glTF
 # (kit/03-METHOD.md, The places and Hero things: by Blender script; kit/06-ASSETS.md, Built assets: the script is the recipe).
 #   blender -b --python pipeline/blender/escape/stone.py -- --out <folder>
 # It is the hall of roots' script (pipeline/blender/roots/build.py), run for this unit with this folder's
 # stone-shapes.json: one way of laying stone for every room of the temple. Lives only on the bake branch.
-# The wave, the rising water and the swamp over the temple are not made here.
+# The rising water and the swamp over the temple are not made here.
 import os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

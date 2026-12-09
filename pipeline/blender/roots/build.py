@@ -3376,6 +3376,91 @@ def build_great_stone():
         bs.add(P, tmp.f, tmp.uv, tmp.col); facts['blocks'].append({'at': E['at'], 'reachM': round(reach, 3), 'nearestToTheWayM': round(min(abs(p[0]) for p in P), 3)})
     DRESSING.append({'part': part, 'name': K['name'], 'at': K['before'], 'area': str(K['area']), 'clearOf': K['clearOf'], 'onTheWay': K['onTheWay']})
     return facts
+def build_wave():
+    """The wave (world/layout.json, the escape's solid that the shapes name: "1 to 1.5 m high, across the whole width"; S14 has it as a rolling front of brown water,
+    pale foam along its crest and at its foot, with dark shapes in it that the layout rules to be logs and wreckage): one thing of the layout, made inside its box where
+    the layout has it; the page moves the file by the layout's travel as the boat goes and draws none of it before the boat leaves the flight. Its body is one skin across
+    the whole width: a back that rises from the swamp's height to the crest and a steep front that leans out over its own foot. The crest's height, how far it lies behind
+    the front, the foot's line and the lean all wander across the width, drawn from the seed, and the crest is torn. Foam is marked on the points (`_TINT`) along the crest,
+    down the upper front and where the foot boils; the streaks run along the flow (`_ALONG`, `_FLOW`). The logs and the wreckage lie half in its body. The foot stands a
+    little under the swamp's height, so that no edge shows at the water. The same wave in every set, cut coarser in a smaller one."""
+    K = SH['wave']; s = next(x for x in AREA['solids'] if x['name'] == K['name']); lo, hi = box_of(s); part = f'{UNIT}.{slug(K["name"])}'
+    water = shape(part, slug(K['material'])); coarse = 2 if TIER.get('folder') else 1; nx, nv = K['acrossSteps'] // coarse, K['aroundSteps'] // coarse
+    W, H = hi[2] - lo[2], hi[1] - lo[1]; y0 = lo[1] - K['sunkM']; tb = K['backShare01']; fw = 1 if s['travel'][2] >= 0 else -1; front = hi[2] if fw > 0 else lo[2]
+    FO, mask, tile = K['foam'], tuple(K['masks']), K['tileM']
+    def wander(name):
+        w = K['wander'][name]; r = rng_for('wave:' + name); terms = [(r.uniform(*w['lengthM']), r.uniform(0, math.tau), 1.0 / (i + 1)) for i in range(w['terms'])]
+        tot = sum(t[2] for t in terms); return lambda x: sum(a * math.sin(math.tau * x / L + ph) for L, ph, a in terms) / tot
+    def between(pair, w): return lerp(pair[0], pair[1], 0.5 + 0.5 * w)
+    w_h, w_c, w_f, w_o, w_lip, w_r, w_p, w_s = (wander(n) for n in ('height', 'crest', 'foot', 'lean', 'lip', 'ripple', 'patch', 'streak'))
+    def at(x, t):
+        e = min(1.0, max(0.0, min(x - lo[0], hi[0] - x) / K['endM'])); e = lerp(K['end01'], 1.0, 0.5 - 0.5 * math.cos(math.pi * e))    # the two ends: lower
+        Hx = H * between(K['height01'], w_h(x)) * e; dc = W * between(K['crestBehind01'], w_c(x)); df = W * between(K['footBehind01'], w_f(x)); over = between(K['leanM'], w_o(x)) * e
+        if t <= tb: q = t / tb; d = lerp(W, dc, q); y = y0 + (Hx + K['sunkM']) * (0.5 - 0.5 * math.cos(math.pi * q))
+        else: q = (t - tb) / (1 - tb); d = dc + (df - dc) * (1 - (1 - q) ** 2) - over * math.sin(math.pi * q) ** 1.2; y = y0 + (Hx + K['sunkM']) * max(0.0, math.cos(q * math.pi / 2)) ** K['frontPower']
+        y += K['lipM'] * e * max(0.0, w_lip(x)) * math.exp(-((t - tb) / K['lipWide01']) ** 2)                                               # the torn crest
+        y += K['rippleM'] * w_r(x + 7.3 * t) * math.sin(math.pi * t)                                                                          # a fine swell on the skin, none at the two feet
+        return (x, min(y, hi[1] + K['proudM']), front - fw * max(d, -K['proudM']))
+    def foam(x, t):
+        crest = math.exp(-((t - tb - FO['crestAt01']) / FO['crestWide01']) ** 2); foot = max(0.0, (t - FO['footFrom01']) / (1 - FO['footFrom01'])) ** 1.5
+        back = FO['back01'] * max(0.0, w_s(x)) * (t / tb if t < tb else 0.0)
+        return max(0.0, min(1.0, (crest * FO['crest01'] + foot * FO['foot01']) * lerp(1 - FO['patch01'], 1.0, 0.5 + 0.5 * w_p(x + 5.1 * t)) + back))
+    def faced(sh, idx, toward):
+        a, b, c = (Vector(sh.v[i]) for i in idx[:3]); return list(idx) if (b - a).cross(c - a).dot(Vector(toward)) >= 0 else list(reversed(idx))
+    base = len(water.v); col = lambda i, j: base + i * (nv + 1) + j; tops, fronts = [], []
+    for i in range(nx + 1):
+        x = lerp(lo[0], hi[0], i / nx); P = [at(x, j / nv) for j in range(nv + 1)]; arc = [0.0]
+        for j in range(nv): arc.append(arc[-1] + (Vector(P[j + 1]) - Vector(P[j])).length)
+        for j in range(nv + 1):
+            a, b = Vector(P[max(0, j - 1)]), Vector(P[min(nv, j + 1)]); al = (b - a).normalized()
+            water.add([P[j]], [], [((x - lo[0]) / tile, arc[j] / tile)], [mask]); water.tint.append(foam(x, j / nv)); water.along.append((al.x, al.y, al.z)); water.flow.append((x - lo[0], arc[j]))
+        tops.append(max(p[1] for p in P)); fronts.append(max(fw * p[2] for p in P) * fw)
+    for i in range(nx):
+        for j in range(nv):
+            q = [col(i, j), col(i, j + 1), col(i + 1, j + 1), col(i + 1, j)]; water.f.append(q if fw > 0 else list(reversed(q)))
+    for i, out in ((0, -1), (nx, 1)):                                                                                                         # the two ends closed, with points of their own
+        x = lerp(lo[0], hi[0], i / nx); ring = [water.v[col(i, j)] for j in range(nv + 1)]; b0 = len(water.v); mid = (x, y0, (ring[0][2] + ring[-1][2]) / 2)
+        for j, p in enumerate([mid] + ring):
+            water.add([p], [], [((p[2] - lo[2]) / tile, (p[1] - y0) / tile)], [mask]); water.tint.append(0.0 if j == 0 else water.tint[col(i, j - 1)]); water.along.append((0.0, 0.0, float(fw))); water.flow.append((x - lo[0], 0.0))
+        for j in range(nv): water.f.append(faced(water, [b0, b0 + 1 + j, b0 + 2 + j], (out, 0, 0)))
+    wreck = {'logs': 0, 'planks': 0}
+    for n, L in enumerate(K['wreckage']):
+        sh = shape(part, slug(L['material'])); r = rng_for(f'wave:wreck:{n}'); c = Vector(at(lerp(lo[0], hi[0], L['across01']), L['around01'])); c.y -= L['sunkM']
+        yaw, tilt = math.radians(L['turnDeg']), math.radians(L['tiltDeg']); ax = Vector((math.cos(yaw) * math.cos(tilt), math.sin(tilt), math.sin(yaw) * math.cos(tilt))).normalized()
+        u = ax.cross(Vector((0, 1, 0))).normalized(); v = u.cross(ax).normalized(); ln = L['lengthM']; start = len(sh.v)
+        def put(p, uv):
+            sh.add([(p.x, p.y, p.z)], [], [uv], [OPEN]); sh.along.append((ax.x, ax.y, ax.z)); return len(sh.v) - 1
+        if L['kind'] == 'log':
+            sides, rings = max(7, 14 // coarse), max(3, 8 // coarse); r0, r1 = L['radiusM']; knob = [1 + 0.1 * r.uniform(-1, 1) for _ in range(sides)]; grid = []
+            for k in range(rings + 1):
+                g = k / rings; rad = lerp(r0, r1, g); bend = 0.04 * math.sin(math.pi * g) * ln / 3; row = []
+                for m in range(sides + 1):
+                    a = math.tau * m / sides; p = c + ax * ((g - 0.5) * ln) + v * bend + (u * math.cos(a) + v * math.sin(a)) * (rad * knob[m % sides])
+                    row.append(put(p, (m / sides * math.tau * r0 / tile, g * ln / tile)))
+                grid.append(row)
+            for k in range(rings):
+                for m in range(sides):
+                    q = [grid[k][m], grid[k][m + 1], grid[k + 1][m + 1], grid[k + 1][m]]; mid = sum((Vector(sh.v[i]) for i in q), Vector()) / 4
+                    sh.f.append(faced(sh, q, mid - (c + ax * ((k + 0.5) / rings - 0.5) * ln)))
+            for k, out in ((0, -1), (rings, 1)):                                                                                              # the cut ends, with points of their own
+                g = k / rings; cen = put(c + ax * ((g - 0.5) * ln) + v * (0.04 * math.sin(math.pi * g) * ln / 3), (0.5, 0.5)); rim = [put(Vector(sh.v[grid[k][m]]), (0.5 + 0.5 * math.cos(math.tau * m / sides), 0.5 + 0.5 * math.sin(math.tau * m / sides))) for m in range(sides + 1)]
+                for m in range(sides): sh.f.append(faced(sh, [cen, rim[m], rim[m + 1]], ax * out))
+            wreck['logs'] += 1
+        else:
+            hw, ht = L['widthM'] / 2, L['thickM'] / 2; split = r.uniform(0.25, 0.75)
+            for nrm, a1, a2, h1, h2, hn in ((v, ax, u, ln / 2, hw, ht), (-v, ax, u, ln / 2, hw, ht), (u, ax, v, ln / 2, ht, hw), (-u, ax, v, ln / 2, ht, hw), (ax, u, v, hw, ht, ln / 2), (-ax, u, v, hw, ht, ln / 2)):
+                q = [put(c + nrm * hn + a1 * (sa * h1) + a2 * (sb * h2), ((sa * h1 + split) / tile, (sb * h2 + split) / tile)) for sa, sb in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+                sh.f.append(faced(sh, q, nrm))
+            wreck['planks'] += 1
+        mine = range(start, len(sh.v)); top = max(sh.v[i][1] for i in mine); z0, z1 = min(sh.v[i][2] for i in mine), max(sh.v[i][2] for i in mine); room = K['proudM'] - 0.01   # a piece that would stand out of the thing's box is set back into it, whole
+        dy = min(0.0, hi[1] + room - top); dz = min(0.0, hi[2] + room - z1) if z1 > hi[2] + room else max(0.0, lo[2] - room - z0)
+        for i in mine: sh.v[i] = (sh.v[i][0], sh.v[i][1] + dy, sh.v[i][2] + dz)
+        for p in sh.v[start:]:
+            if any(p[a] < lo[a] - K['proudM'] - 1e-6 or p[a] > hi[a] + K['proudM'] + 1e-6 for a in range(3)): raise SystemExit(f'the wave: the wreckage {n} leaves the box at {[round(q, 3) for q in p]}')
+    V = [p for shp in PARTS[part].values() for p in shp.v]
+    return {'across': nx, 'around': nv, 'box': {'min': [round(v, 3) for v in lo], 'max': [round(v, 3) for v in hi]}, 'min': [round(min(p[a] for p in V), 3) for a in range(3)], 'max': [round(max(p[a] for p in V), 3) for a in range(3)],
+            'crestYM': [round(min(tops), 3), round(max(tops), 3)], 'frontZM': [round(min(fronts), 3), round(max(fronts), 3)], 'foamShare01': round(sum(1 for t in water.tint if t > 0.5) / len(water.tint), 3), **wreck}
+
 def build_set(tier):
     """One set of the unit's models (kit/06-ASSETS.md, Built assets: two sets from one source; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT):
     the same things in the same places, drawn from the same seeds; a set differs only in how its shapes are cut."""
@@ -3408,6 +3493,7 @@ def build_set(tier):
     if 'greatStone' in SH: facts = {**facts, 'greatStone': build_great_stone()}; print('GREAT STONE', tier, json.dumps(facts['greatStone']))
     if 'mushrooms' in SH: facts = {**facts, 'mushrooms': build_mushrooms()}; print('MUSHROOMS', tier, json.dumps(facts['mushrooms']))
     if 'boards' in SH: facts = {**facts, 'boards': build_boards()}; print('BOARDS', tier, json.dumps(facts['boards']))
+    if 'wave' in SH: facts = {**facts, 'wave': build_wave()}; print('WAVE', tier, json.dumps(facts['wave']))
     objects, mats = to_blender()
     if flag('out'):
         where = TIER.get('folder'); out = os.path.join(flag('out'), where) if where else flag('out')
