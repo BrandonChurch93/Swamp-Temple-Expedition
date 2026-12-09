@@ -1,0 +1,1112 @@
+[
+ {
+  "id": "landing.boat",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "landing.dock",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "landing.run",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "boardwalk.curtain",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "boardwalk.cut",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "boardwalk.end",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "crossing.climb",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "crossing.water",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "crossing.shallows",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "causeway.flight",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "causeway.vines",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "causeway.open",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "gate.vines",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "54601f86b3919d1a"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "gate.socket",
+  "disc": "none",
+  "turnedDeg": 0,
+  "same": true,
+  "before": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "128e5dc27b0d84da"
+  },
+  "after": {
+   "things": 31,
+   "flagged": 2,
+   "sha": "128e5dc27b0d84da"
+  },
+  "differs": [],
+  "was": []
+ },
+ {
+  "id": "gate.fitted",
+  "disc": "fitted",
+  "turnedDeg": 0,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "59d9b91e655c76f9"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "f8259bd12c0265bd"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[0,1.45,0],\"q\":[0.7071067811865476,0,0,0.7071067811865476]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[0,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "gate.open",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "logrun.sill",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "logrun.cut1",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "logrun.logs1",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "logrun.past",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "roots.curtains",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "roots.murals",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "roots.thin",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "roots.webs",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "roots.cutWebs",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "roots.rears",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "roots.opening",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "roots.fallen",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "roots.far",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "flooded.foot",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "flooded.under",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "flooded.under1",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "flooded.catch1",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "flooded.catch2",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "flooded.catch3",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "flooded.open",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "sideroom.cell",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "sideroom.read",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "heart.chamber",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "heart.altar",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "heart.freed",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.altar",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.heart",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.farDoor",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.flooded",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.stairTop",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.roots",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.hallDoor",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "16b3804b05d24a03"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "13db6ea3fc6811e3"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[2.9,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.logrun",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "f354be7cbe5d9792"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "19dade3d9328761e"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[0.30000000000000004,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[0.30000000000000004,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.forecourt",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "59d9b91e655c76f9"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "491ac4497624633d"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[0,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[0,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.flight",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "59d9b91e655c76f9"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "491ac4497624633d"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[0,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[0,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.boat",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "59d9b91e655c76f9"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "491ac4497624633d"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[0,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[0,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ },
+ {
+  "id": "escape.away",
+  "disc": "home",
+  "turnedDeg": 90,
+  "same": false,
+  "before": {
+   "things": 32,
+   "flagged": 3,
+   "sha": "59d9b91e655c76f9"
+  },
+  "after": {
+   "things": 32,
+   "flagged": 2,
+   "sha": "491ac4497624633d"
+  },
+  "differs": [
+   "{\"is\":\"model\",\"part\":\"hands.disc\",\"unit\":\"hands\",\"standIn\":false,\"file\":\"public/models/hands/disc.glb\",\"pose\":{\"p\":[0,1.45,0],\"q\":[0.5000000000000001,0.5,0.5,0.5000000000000001]}}"
+  ],
+  "was": [
+   "{\"is\":\"standin\",\"part\":\"gate.round-stone-door\",\"unit\":\"gate\",\"standIn\":true,\"piece\":\"disc\",\"shape\":{\"kind\":\"cylinder\",\"size\":[0.4,0.4,0.1],\"axis\":\"z\"},\"pose\":{\"p\":[0,1.45,0],\"q\":[0,0,0,1]}}"
+  ]
+ }
+]
