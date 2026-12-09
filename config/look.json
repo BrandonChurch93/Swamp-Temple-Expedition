@@ -5549,6 +5549,70 @@
           1
         ],
         "secondTintNote": "The build's starting number, set by the quality team on Dec 3, 2026, while the first frames were measured against LOOK; it is tuned by measuring, and every change is logged. What the surface's own colour is multiplied by, red, green and blue, where the mesh's own tint (the file's `_TINT`, one number a point) is 1; between 0 and 1 the tint is laid by its share, and 1, 1, 1 leaves the surface as it is (no mesh of this surface has a tint, or its second colour is not set yet). LOG 11:52 AM MT, Dec 5, 2026: this row is laid for the gate's roots (the lead's note n3030 of Dec 5, 2026, 11:45 AM MT, point 4 (a): the gate beside S05) with the number of pale-root-bark-of-the-temple-tree, [1, 1, 1], unmoved."
+      },
+      "clear-falling-water": {
+        "note": "Clear falling water: the thin white wisps over each riser of the causeway's falls, with the dark wet treads between (Picture 04). A second row of torrent-water's own kind with its own values: data only, no code names it; the flow and the foam come from the maker's own marks in its files (_FLOW, _TINT). Allowed by the lead's rulings of 5:18 PM and 6:10 PM MT, Dec 8, 2026 (the deputy's notes n3206, n3218, n3230); a trial row on the scratch branch scratch/trial4, which is never merged. The torrent's row does not change.",
+        "colour": [
+          0.1,
+          0.115,
+          0.11
+        ],
+        "colourNote": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The dark wet tread seen through clear water: a cool near-black grey, no mud in it (the torrent's brown is the escape's).",
+        "darkColour": [
+          0.05,
+          0.06,
+          0.055
+        ],
+        "darkColourNote": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The colour in the furrows of the flow: the same cool grey, half as light, so that no brown veins run down the falls.",
+        "roughness01": 0.3,
+        "roughness01Note": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. Clear running water is glossier than the muddy torrent (0.45).",
+        "grainM": [
+          1.5,
+          0.03
+        ],
+        "grainMNote": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. Streaks along the flow as the torrent's, 1.5 m long, but 0.03 m across: thin strands, not ropes.",
+        "furrow01": 0.7,
+        "furrow01Note": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. How much of the surface the dark between the strands takes: more than the torrent's 0.55, for the dark treads between the wisps.",
+        "reliefM": 0.012,
+        "reliefMNote": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The strands stand 12 mm proud at most: a thin sheet over stone, where the torrent's heave is 30 mm.",
+        "seamM": 0,
+        "seamMNote": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): 0.",
+        "moss01": 0,
+        "moss01Note": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): 0.",
+        "lichen01": 0,
+        "lichen01Note": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): 0.",
+        "metal01": 0,
+        "metal01Note": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): 0.",
+        "glow": 0,
+        "glowNote": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): 0.",
+        "sheetTint": [
+          1,
+          1,
+          1
+        ],
+        "sheetTintNote": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): [1, 1, 1].",
+        "through01": 0,
+        "through01Note": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): 0.",
+        "carried01": 0,
+        "carried01Note": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): 0.",
+        "mossMaskTimes": 0,
+        "mossMaskTimesNote": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): 0.",
+        "rim01": 0.5,
+        "rim01Note": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The wisps' edges take the low sun's rim where they are seen against it (the falls stand outdoors, toward the sun).",
+        "clear01": 0.4,
+        "clear01Note": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. How much of what stands behind shows through: the stone of the riser through clear water. The wisps thin by the same share; if they read too faint, 0.",
+        "lichenSizeTimes": 1,
+        "lichenSizeTimesNote": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): 1.",
+        "lichenMore": 0,
+        "lichenMoreNote": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): 0.",
+        "wetGloss01": 1,
+        "wetGloss01Note": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. The same as the torrent's row (surfaces.byName.torrent-water): 1.",
+        "secondTint": [
+          7.8,
+          7.0,
+          7.3
+        ],
+        "secondTintNote": "The build's starting number, set by the quality team at 6:17 PM MT, Dec 8, 2026, on paper from Picture 04's falls (thin white wisps over each riser, dark wet treads between), before any frame of a built fall was measured beside it; it is tuned by measuring, and every change is logged. Where the maker's files mark a point with _TINT 1 the dark grey turns to the white of the wisps (the colour times these three: about 0.78, 0.8, 0.8); between 0 and 1 it is mixed."
       }
     },
     "mossMask01": 0.5,
