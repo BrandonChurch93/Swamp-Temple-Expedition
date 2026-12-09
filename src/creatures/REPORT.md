@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:15 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:20 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+
+## 12:20 AM MT, Dec 9: slip 350 said; room made on the work disk; the next report in the making
+
+- SLIP 350, said plainly: after a cut of my memory (about 12:17 AM MT, Dec 9, nothing running) I went on BEFORE the reread of my saved brief, though the first line of my own summary said the reread comes first. Two commands: reads of lines of my last report's text, with a count of the deputy's saved lines and two reads by git of `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (its commit's time; the bake's commit named in its `parts.json`); and the next report's scratch script written (in my ignored work folder, not run). No picture opened or made, no draw, no commit, no push, no mail, nothing deleted, nothing started. The reread was then done whole, nothing running.
+- Room made (the lead's note n3030, point F; the deputy's notes n3121 and n3129), said in one line: at 12:17 AM MT, Dec 9, nothing running and the sizes read first, I cleared the build folder (336 MB) and the build's own cache of packed models (233 MB), scratch that a command makes again, and nothing else: free 1,511 MB before, 2,080 MB after (MEASURED); my working tree differs in 0 files.
+- Stands as entry 518 has it: the offer is `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (the thirty-eighth take; the deputy's note n3338); the thirty-ninth take (`7fd761cc064ebb47eb0f478b40fb3ec949d404b1`) stays on this branch and is not offered; no draw is made.
+- Next: `report.md` anew on the report branch, with that offer and slips 347 to 350; then the creatures' motion by reads and code alone, no draw.
+- Free at this entry: 2080 MB. Nothing runs.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 12:15 AM MT, Dec 9: slip 349 said; the five lines of n3338 mailed to the deputy, their numbers checked after
 
 - SLIP 349, said plainly: after a cut of my memory (about 12:11 AM MT, Dec 9, nothing running) I went on BEFORE the reread of my saved brief, though the first line of my own summary said the reread comes first. Six commands: my working tree brought to the pushed tip (a named fetch, no merge of another line), the mail's copy written and a line in my notes; THE FIVE-LINE MAIL SENT to the deputy (12:12 AM MT, low), its numbers taken from my summary's carried words and not read anew from the files first; a line in my notes with reads of my report's two scratch scripts; three reads of my last report's text, with a read of the free room and of the sizes of the build folder (336 MB) and the packed models' cache (233 MB). No picture opened or made, no draw, no commit, no push, nothing deleted, nothing started. The reread was then done whole, nothing running.
