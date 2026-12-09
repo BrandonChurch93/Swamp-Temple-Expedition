@@ -1,0 +1,103 @@
+take38-PAIR.txt: the one pair the lead's word of 2:09 PM MT, Dec 9 asks for (note n3521), with the rough ids pair that bounds the disc (note n3525). Measured by code; no still opened by eye, none marked, cropped or scaled.
+before = main d59e13445d1216aa1b5800fc38fbd07d3ba035ed; after = baf0b0e1099f5e1c4ab9cebd297f42ab08b06500 (agent/scenes-far-disc-take38). One machine: boot id 24f3c2bd-0a01-43c5-979e-33ad150bf1c4, 4 cores. Each side: the scratch tree detached at that head, `npm run build`, no source, config or test changed.
+tools: sha256 = hashlib over the file's bytes; pixelSha256 = the still tool's own record; differing px = numpy, any of the four channels unequal; a difference = the largest absolute channel difference of a px (0..255).
+
+THE VIEW: the last frame (951) of the scratch take of the disc's proof (preset gate, seed 1936, 1,779 inputs, 952 frames; `disc/take-gate-disc.page.json` on the proof branch): the disc fitted in the door's hole, the door shut. Why this view: no judged row has the disc in the door (the gate's row is the preset at tick 0, the hole empty: its pair below is the same bytes).
+
+PLAIN PAIR (the pair for the reviewer)
+  before: out/work/rows/main-d59e13445/disc-frame/disc-frame951.png  1056902 B  1280x720  tier rough, diagnostic None, seed 1936
+     sha256 841bc3a8fb5178e50a87038210c2a5790a9c0613406fa86c34df21f80046bf40 (the file's own bytes hash to the same)
+     pixelSha256 97e8157ea972986d3d196eefabf7a9adf0b6e629202c195769f1f5863f14518a [the still tool's record]
+     record: code.commit d59e13445d1216aa1b5800fc38fbd07d3ba035ed, code.commitDirty False; the tree drawn: d59e13445d1216aa1b5800fc38fbd07d3ba035ed 320f7b4e1f56ebc7c423680e25cd8142b633da1f [commit tree]
+     drawn: {"kind": "frame", "index": 951, "tick": 1902, "take": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "seconds": 31.7, "width": 1280, "height": 720, "format": "1280x720", "tier": "rough", "samples": 1, "diagnostic": null, "seed": 1936, "preset": "gate", "scene": "world", "standIn": true, "drawCalls": 1465, "triangles": 4919329, "modelsLeftOut": [], "lookLeftOut": [{"file": "mod
+     take: {"id": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "preset": "gate", "presetBuilt": true, "presetLacks": null, "seed": 1936, "inputs": 1779, "inputsHandled": 1779, "frames": 952, "standIn": true, "scene": "world"}
+     view: null
+     command: npm run still -- --scene world --take /home/user/workspace/ste/out/work/disc/take-gate-disc.page.json --frame 951 --tier rough --out out/work/rows-scratch/disc-frame951.png
+     start: 2:21:09 PM MT
+     end: 2:22:22 PM MT
+     seconds by the clock (date +%s): 73
+     exit code: 0
+     cut for the disk: 0
+     least free while drawing: 1977 MB (df -m, read every 2 s)
+  after: out/work/rows/disc-after-baf0b0e10/disc-frame/disc-frame951.png  1076031 B  1280x720  tier rough, diagnostic None, seed 1936
+     sha256 e4b9c5a66bcce7c6a7d1e805074c9b387e0d604aef295d02532d38aeef83e6f7 (the file's own bytes hash to the same)
+     pixelSha256 da3f7b2a34b8668414fdf77fa85d8af3c5dd6ef9059599e839cb42cbcb2307a8 [the still tool's record]
+     record: code.commit baf0b0e1099f5e1c4ab9cebd297f42ab08b06500, code.commitDirty False; the tree drawn: baf0b0e1099f5e1c4ab9cebd297f42ab08b06500 60c7f4951af3fce0c399deeb5927231b3a5d0254 [commit tree]
+     drawn: {"kind": "frame", "index": 951, "tick": 1902, "take": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "seconds": 31.7, "width": 1280, "height": 720, "format": "1280x720", "tier": "rough", "samples": 1, "diagnostic": null, "seed": 1936, "preset": "gate", "scene": "world", "standIn": true, "drawCalls": 1467, "triangles": 5018777, "modelsLeftOut": [], "lookLeftOut": [{"file": "mod
+     take: {"id": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "preset": "gate", "presetBuilt": true, "presetLacks": null, "seed": 1936, "inputs": 1779, "inputsHandled": 1779, "frames": 952, "standIn": true, "scene": "world"}
+     view: null
+     command: npm run still -- --scene world --take /home/user/workspace/ste/out/work/disc/take-gate-disc.page.json --frame 951 --tier rough --out out/work/rows-scratch/disc-frame951.png
+     start: 2:19:01 PM MT
+     end: 2:20:18 PM MT
+     seconds by the clock (date +%s): 77
+     exit code: 0
+     cut for the disk: 0
+     least free while drawing: 1978 MB (df -m, read every 2 s)
+IDS PAIR (the build's own ids draw, `--diagnostic ids`)
+  before: out/work/rows/main-d59e13445/disc-frame/disc-frame951.ids.png  16869 B  1280x720  tier rough, diagnostic ids, seed 1936
+     sha256 b66cab48e1b76763c93af15a450778418c6688ca2d67a7b7c6fcabba397bb42e (the file's own bytes hash to the same)
+     pixelSha256 b7676c4f519a19763cd6749e799f6dd48ca69546a19565a2457acda3de8f2105 [the still tool's record]
+     record: code.commit d59e13445d1216aa1b5800fc38fbd07d3ba035ed, code.commitDirty False; the tree drawn: d59e13445d1216aa1b5800fc38fbd07d3ba035ed 320f7b4e1f56ebc7c423680e25cd8142b633da1f [commit tree]
+     drawn: {"kind": "frame", "index": 951, "tick": 1902, "take": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "seconds": 31.7, "width": 1280, "height": 720, "format": "1280x720", "tier": "rough", "samples": 1, "diagnostic": "ids", "seed": 1936, "preset": "gate", "scene": "world", "standIn": true, "drawCalls": 380, "triangles": 1191184, "modelsLeftOut": [], "lookLeftOut": [{"file": "mod
+     take: {"id": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "preset": "gate", "presetBuilt": true, "presetLacks": null, "seed": 1936, "inputs": 1779, "inputsHandled": 1779, "frames": 952, "standIn": true, "scene": "world"}
+     view: null
+     command: npm run still -- --scene world --take /home/user/workspace/ste/out/work/disc/take-gate-disc.page.json --frame 951 --tier rough --diagnostic ids --out out/work/rows-scratch/disc-frame951.ids.png
+     start: 2:22:22 PM MT
+     end: 2:22:30 PM MT
+     seconds by the clock (date +%s): 8
+     exit code: 0
+     cut for the disk: 0
+     least free while drawing: 1976 MB (df -m, read every 2 s)
+  after: out/work/rows/disc-after-baf0b0e10/disc-frame/disc-frame951.ids.png  16453 B  1280x720  tier rough, diagnostic ids, seed 1936
+     sha256 a76f8ecff31d00f1a3fa4fa1d8c66183dac13b24e08c05cd37844c6b47aa83c3 (the file's own bytes hash to the same)
+     pixelSha256 fafe23472c87f8beeeb37765e12059d74c0a8ecaaf5114dcb202c06e45d1bd3f [the still tool's record]
+     record: code.commit baf0b0e1099f5e1c4ab9cebd297f42ab08b06500, code.commitDirty False; the tree drawn: baf0b0e1099f5e1c4ab9cebd297f42ab08b06500 60c7f4951af3fce0c399deeb5927231b3a5d0254 [commit tree]
+     drawn: {"kind": "frame", "index": 951, "tick": 1902, "take": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "seconds": 31.7, "width": 1280, "height": 720, "format": "1280x720", "tier": "rough", "samples": 1, "diagnostic": "ids", "seed": 1936, "preset": "gate", "scene": "world", "standIn": true, "drawCalls": 380, "triangles": 1241004, "modelsLeftOut": [], "lookLeftOut": [{"file": "mod
+     take: {"id": "5407d42d41cfee03e07cb0d6e58ab6f84820189f9f3ef07a579ecd771150170a", "preset": "gate", "presetBuilt": true, "presetLacks": null, "seed": 1936, "inputs": 1779, "inputsHandled": 1779, "frames": 952, "standIn": true, "scene": "world"}
+     view: null
+     command: npm run still -- --scene world --take /home/user/workspace/ste/out/work/disc/take-gate-disc.page.json --frame 951 --tier rough --diagnostic ids --out out/work/rows-scratch/disc-frame951.ids.png
+     start: 2:20:18 PM MT
+     end: 2:20:26 PM MT
+     seconds by the clock (date +%s): 8
+     exit code: 0
+     cut for the disk: 0
+     least free while drawing: 1977 MB (df -m, read every 2 s)
+
+IDS PAIR: 24180 px differ of 921600; their box: x 528..717, y 360..549 (the px whose id changes: where the disc is drawn; this box bounds the disc)
+PLAIN PAIR: 24180 px differ of 921600; their box: x 528..717, y 360..549
+  inside the disc's box: 24180 px differ (largest difference 111)
+  outside the disc's box: 0 px differ; largest difference outside 0
+  by the ids' own px (finer than the box): on px whose id changes 24180 differ; on px whose id does not change 0 differ, largest difference there 0
+  ids before, the colours on the px whose id changes (count, RGBA): [(23396, (76, 96, 98, 255)), (147, (97, 122, 125, 255)), (140, (104, 132, 135, 255)), (135, (87, 110, 112, 255))]
+  ids after, the colours on the px whose id changes (count, RGBA): [(23252, (217, 145, 178, 255)), (928, (129, 163, 166, 255))]
+
+ALSO FINISHED: the judged row gate.test at the rough tier, before and after (its named state: preset gate, tick 0, the hole empty)
+  before: out/work/rows/main-d59e13445/rough/gate.test.png  6783603 B  2720x1530  tier rough, diagnostic None, seed 1936
+     sha256 148398414a2300797458df43c0193b6b1c659f920f351dcf4f9b691846f62878 (the file's own bytes hash to the same)
+     pixelSha256 eeb627577e4ae26b3879de8187d26ece2d0bbf7dd0ec67d2705b2c52598f5f10 [the still tool's record]
+     record: code.commit d59e13445d1216aa1b5800fc38fbd07d3ba035ed, code.commitDirty False; the tree drawn: d59e13445d1216aa1b5800fc38fbd07d3ba035ed 320f7b4e1f56ebc7c423680e25cd8142b633da1f [commit tree]
+     drawn: {"kind": "still", "view": "gate.test", "tick": 0, "standIn": true, "standsInFor": null, "camera": {"key": "S05", "area": "4", "p": [-0.08, 1.07, 12.5], "lookAt": [-0.076, 1.43, 7.513], "vfovDeg": 29.16}, "state": {"preset": "gate", "tick": 0}, "tickAsked": null, "ofState": true, "note": "From the camera of S05 in area 4 of the layout. The world in the state the view names: the preset \"gate\" with
+     take: null
+     view: {"id": "gate.test", "state": {"preset": "gate", "tick": 0}, "camera": {"key": "S05", "area": "4"}, "note": "From the camera of S05 in area 4 of the layout. The world in the state the view names: the preset \"gate\" with the config's seed and no inputs, at tick 0.", "tick": 0, "tickAsked": null, "ofS
+     command: npm run still -- --scene world --view gate.test --tier rough --out out/work/rows-scratch/gate.test.png
+     start: 2:11:04 PM MT
+     end: 2:13:08 PM MT
+     seconds by the clock (date +%s): 124
+     exit code: 0
+     cut for the disk: 0
+     least free while drawing: 1980 MB (df -m, read every 2 s)
+  after: out/work/rows/disc-after-baf0b0e10/rough/gate.test.png  6783603 B  2720x1530  tier rough, diagnostic None, seed 1936
+     sha256 148398414a2300797458df43c0193b6b1c659f920f351dcf4f9b691846f62878 (the file's own bytes hash to the same)
+     pixelSha256 eeb627577e4ae26b3879de8187d26ece2d0bbf7dd0ec67d2705b2c52598f5f10 [the still tool's record]
+     record: code.commit baf0b0e1099f5e1c4ab9cebd297f42ab08b06500, code.commitDirty False; the tree drawn: baf0b0e1099f5e1c4ab9cebd297f42ab08b06500 60c7f4951af3fce0c399deeb5927231b3a5d0254 [commit tree]
+     drawn: {"kind": "still", "view": "gate.test", "tick": 0, "standIn": true, "standsInFor": null, "camera": {"key": "S05", "area": "4", "p": [-0.08, 1.07, 12.5], "lookAt": [-0.076, 1.43, 7.513], "vfovDeg": 29.16}, "state": {"preset": "gate", "tick": 0}, "tickAsked": null, "ofState": true, "note": "From the camera of S05 in area 4 of the layout. The world in the state the view names: the preset \"gate\" with
+     take: null
+     view: {"id": "gate.test", "state": {"preset": "gate", "tick": 0}, "camera": {"key": "S05", "area": "4"}, "note": "From the camera of S05 in area 4 of the layout. The world in the state the view names: the preset \"gate\" with the config's seed and no inputs, at tick 0.", "tick": 0, "tickAsked": null, "ofS
+     command: npm run still -- --scene world --view gate.test --tier rough --out out/work/rows-scratch/gate.test.png
+     start: 2:14:33 PM MT
+     end: 2:16:53 PM MT
+     seconds by the clock (date +%s): 140
+     exit code: 0
+     cut for the disk: 0
+     least free while drawing: 1974 MB (df -m, read every 2 s)
+  PAIR gate.test rough: 0 px differ of 4161600; sha256 equal: True; pixelSha256 equal: True

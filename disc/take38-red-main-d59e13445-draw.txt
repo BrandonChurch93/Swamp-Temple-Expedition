@@ -1,0 +1,72 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts [2m([22m[2m15 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[33m 3320[2mms[22m[39m
+     [32m✓[39m draws every thing of its area of the layout at its size and place, as a stand-in under its part id or, where a model is built for it, as that model and no stand-in beside it; and with them the built dressing, which stands for none of them[32m 24[2mms[22m[39m
+[31m     [31m×[31m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit[39m[33m 317[2mms[22m[39m
+[31m     [31m×[31m hands the built disc back from the config as the page carries it (cut to the keys the folders list)[39m[32m 15[2mms[22m[39m
+[31m     [31m×[31m poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it[39m[32m 1[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut [33m 1789[2mms[22m[39m
+     [32m✓[39m has the vines whole before the cut and cut from it on, at every state the route stands in[32m 285[2mms[22m[39m
+     [32m✓[39m hands over nothing to do at the socket while the walker is on the way back for the disc[32m 25[2mms[22m[39m
+[31m     [31m×[31m has the disc, the socket and the door as the table says, at every state the route stands in[39m[32m 3[2mms[22m[39m
+     [32m✓[39m cuts the vines by the swings of the hand that holds the machete, and reports the cut once[32m 9[2mms[22m[39m
+     [32m✓[39m fits the disc when the hands that hold it let go of it at the socket, and reports the fit once and no act of the hands[32m 6[2mms[22m[39m
+     [32m✓[39m turns the disc home with both hands, reports the turn once, and rolls the door aside by the ticks of the slot[32m 151[2mms[22m[39m
+     [32m✓[39m says once, at the socket and with its cue, that hands which turned the disc some way let go of it before it locks, and at no other letting go[32m 23[2mms[22m[39m
+     [32m✓[39m rolls the door shut after the walker in the escape: by where he is, to its last gap and never back[32m 108[2mms[22m[39m
+     [32m✓[39m lets the walker through the last gap, reports him through once, and slams the door shut behind him for good[32m 261[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the same frame from the same tick [32m 300[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts[2m > [22mthe gate[2m > [22mlists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit
+[31m[1mTypeError[22m: discBuilt is not a function[39m
+[36m [2m❯[22m src/scenes/gate/gate.test.ts:[2m141:18[22m[39m
+    [90m139|[39m     [35mconst[39m [33mDISC[39m [33m=[39m [32m'disc'[39m[33m;[39m
+    [90m140|[39m     const named = json<{ tools: { parts: { handsUnit: string } }; hand…
+    [90m141|[39m     [35mconst[39m lent [33m=[39m [34mdiscBuilt[39m(sources)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m142|[39m     [34mexpect[39m(lent)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m143|[39m     expect(json<{ parts: { id: string }[] }>('src', lent!.unit, partsO…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts[2m > [22mthe gate[2m > [22mhands the built disc back from the config as the page carries it (cut to the keys the folders list)
+[31m[1mTypeError[22m: discBuilt is not a function[39m
+[36m [2m❯[22m src/scenes/gate/gate.test.ts:[2m155:20[22m[39m
+    [90m153|[39m   it('hands the built disc back from the config as the page carries it…
+    [90m154|[39m     const cut = cutToPaths(named, pathsForFolders(await gatherConfigPa…
+    [90m155|[39m     [35mconst[39m onPage [33m=[39m [34mdiscBuilt[39m({ [33m...[39msources[33m,[39m config[33m:[39m cut [35mas[39m never })[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m156|[39m     [34mexpect[39m(onPage)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m157|[39m     [34mexpect[39m(onPage)[33m.[39m[34mtoEqual[39m([34mdiscBuilt[39m(sources))[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts[2m > [22mthe gate[2m > [22mposes the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it
+[31m[1mTypeError[22m: discBuilt is not a function[39m
+[36m [2m❯[22m src/scenes/gate/gate.test.ts:[2m163:18[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts[2m > [22mthe gate[2m > [22mhas the disc, the socket and the door as the table says, at every state the route stands in
+[31m[1mTypeError[22m: discBuilt is not a function[39m
+[36m [2m❯[22m src/scenes/gate/gate.test.ts:[2m254:20[22m[39m
+    [90m252|[39m       // The disc: in the door once it is fitted, and it goes with the…
+    [90m253|[39m       // It is found by its part or by its file (the lead's word of De…
+    [90m254|[39m       [35mconst[39m lent [33m=[39m [34mdiscBuilt[39m(sources)[33m![39m[33m;[39m
+    [90m   |[39m                    [31m^[39m
+    [90m255|[39m       const disc = drawn(UNIT, state).flatMap((t) => (t.is !== 'words'…
+    [90m256|[39m       expect(things.filter((t) => t.piece === 'disc').length, stateId)…
+[90m [2m❯[22m src/scenes/gate/gate.test.ts:[2m231:9[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m11 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 21:23:11
+[2m   Duration [22m 5.12s[2m (transform 705ms, setup 0ms, import 1.61s, tests 3.32s, environment 0ms)[22m
+

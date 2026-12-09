@@ -1,0 +1,19 @@
+still disc-frame951.ids, main-d59e13445, head d59e13445d1216aa1b5800fc38fbd07d3ba035ed
+build: npm run build (in the scratch tree, at that head)
+command: npm run still -- --scene world --take /home/user/workspace/ste/out/work/disc/take-gate-disc.page.json --frame 951 --tier rough --diagnostic ids --out out/work/rows-scratch/disc-frame951.ids.png
+start: 2:22:22 PM MT
+free before: 1977 MB (df -m)
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --take /home/user/workspace/ste/out/work/disc/take-gate-disc.page.json --frame 951 --tier rough --diagnostic ids --out out/work/rows-scratch/disc-frame951.ids.png
+
+still: out/work/rows-scratch/disc-frame951.ids.png
+  the world, the walker at the preset gate, which the page says is built; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1280x720, tier rough (1 sample), diagnostic ids, 1.61 s to draw, 2.04 s to load
+  sha256 b66cab48e1b76763c93af15a450778418c6688ca2d67a7b7c6fcabba397bb42e
+  STAND-IN in part: the list the picture is drawn from names 322 built models of 317 parts, and 25 stand-in pieces of 18 parts drawn grey beside them, which stand in for what is not built yet.
+end: 2:22:30 PM MT
+seconds by the clock (date +%s): 8
+exit code: 0
+cut for the disk: 0
+least free while drawing: 1976 MB (df -m, read every 2 s)
