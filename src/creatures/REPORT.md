@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:08 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:22 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -23,6 +23,14 @@ creatures_builder to the lead. Written 2:08 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 2:22 AM MT, Dec 9: my four on the revert's head ended GREEN, alone (an early warning only); room made; main moved by its record alone
+
+- My four on `91b67a5e5c452ac5b68edc38543800f69fa6e1e5` (the batch's branch `agent/creatures-take38`: the thirty-eighth take with the flood's change undone; main not merged in yet), alone on the machine, 1:14:51 AM to 2:21:38 AM MT, Dec 9 (MEASURED): tsc 0; build 0; "Test Files  253 passed (253)"; "Tests  2746 passed | 1 expected fail | 2 skipped (2749)"; "Duration  3938.06s"; determinism 0, "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81. No line of a full disk in the logs. By the deputy's note n3385 they are an early warning only and count for nothing at the landing, where the four run on this head with main merged in; they ended before main's head came, so nothing was stopped.
+- Free on the work disk: 2,062 MB before them, 773 MB the least I read while they ran, 1,491 MB after. Under 2 GB with nothing running (n3030, point F): I cleared scratch that a command makes again, sizes read first: the build folder (336 MB) and the packed models' cache (229 MB); the tests' own folders held nothing. Free now: 2055 MB. Nothing else was removed.
+- No newer line of the lead has reached me; the deputy's newest is n3391. Nothing is drawn and main is not merged into `agent/creatures-take38` before the deputy's word with main's head.
+- Main moved since entry 537, to `4f8cdde05ef3`: two lines added to `kit/PROGRESS.md` alone (MEASURED by git; a record of the deputy's own reading; no file of my folders); merged with this entry. Main's record still reads "batches: 103 on `main`; the record batch next.": it is not yet the head the deputy sends.
+- This entry's commit is report text alone, with the merge of main; it does not move the performer's whole take.
 ## 2:08 AM MT, Dec 9: the four run on; nothing new
 
 - My four on `91b67a5e5c452ac5b68edc38543800f69fa6e1e5`, alone, an early warning only (n3385), begun 1:14:51 AM MT. So far, from their status file: build=0 (the tests run). Free on the work disk: 2,062 MB before them, 1445 MB now, 773 MB the least I read; under 2 GB; I clear nothing beside a running four. If the disk fills, that run is no red and no green.
