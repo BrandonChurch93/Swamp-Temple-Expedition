@@ -1,11 +1,24 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:25 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:28 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
 
 
+
+## 12:28 AM MT, Dec 9: the deputy's note n3351; the batch's report text for the line to b8ec2abe, on paper
+
+- The deputy's note n3351 (stamp 12:25 AM MT, Dec 9) gives the lead's word of 12:23 AM MT as its own words have it: my line to `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` may land as a batch of its own, third in the order of landings, laid by the tools; the thirty-ninth take stays out. STATED by the deputy; I have not read that word in main's record. Asked of me now, on paper only, no draw: the batch's report text.
+- Done, by git and by code alone (12:26 AM to 12:28 AM MT, nothing running, no draw): the text is written and mailed to the deputy as a copy (12:28 AM MT). What it says, MEASURED:
+  - Over main's merge base (`b279374ba769929b5112de0abf25bcfd1d0ad1b0`) the head carries 13 files; five are the flood's commit `4cb20be27e656e039f8d234922b47461d9346a55` (6:15:38 PM MT, Dec 8), which batch 103's head holds already; the thirty-eighth take's seven (8:09:01 PM MT, Dec 8) and report text lie over that head. The two outside the label of my folders: `ASSETS.md` and `pipeline/blender/spider/RECIPE.md`.
+  - Judged views: `spider.test` and `spider.walker` change by the take; `escape.test` and `escape.walker` change by the flood's commit (the fallen body is not drawn there), with batch 103 where it lands first; `roots.test`, `roots.walker`, `logrun.test` and `gate.test` hold the animal 11.91 m to 39.64 m off, UNKNOWN, not drawn.
+  - Rows, by git: one line of `src/creatures/spider/parts.json` changes, the commit of the bake's script inside the row `spider.body`; my head does not touch `parts/PARTS.json`; no row changes its state, none is added or removed. The tools' write of the record would carry that commit and the changed files' sums in that one row (six of seven over main, four over batch 103's head).
+  - `tests/creatures/spider-flood-take.part.ts`: 19 expects, no skip; `tests/creatures/whole-take.test.ts` gains two lines; no file imports `bpy`.
+- Next: that text into `report.md` at the next rewrite; then the give-way of a leg on a hit, by code and its own test alone, no draw.
+- Free at this entry: 2079 MB. Nothing runs.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 12:25 AM MT, Dec 9: slip 351 said; the report is on the report branch; the creatures' motion by reads alone
 
 - SLIP 351, said plainly: after a cut of my memory (about 12:22 AM MT, Dec 9, nothing running) I went on BEFORE the reread of my saved brief, though the first line of my own summary said the reread comes first. Eleven commands: two reads by code of the record of parts with two reads by git of my own `parts.json` (at `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` and at batch 103's head); the finished report text copied, committed and pushed on the report branch (12:22 AM MT, report text alone); one line of my own state; and seven reads of my own rig's and skin's code, of the kit's method (The creatures) and of the tests that read the rig's pose. No picture opened or made, no draw, no commit or push on this branch, no mail, nothing deleted, nothing started. The reread was then done whole, nothing running. The report on the report branch names four slips (347 to 350); slip 351 came in its pushing and stands in the next one.
