@@ -1,0 +1,15 @@
+before A38 film: 3564 MB 09:07:20
+09:09:11 3558 MB disk, 5154 MB memory free
+09:10:52 3558 MB disk, 5160 MB memory free
+09:12:32 3558 MB disk, 5164 MB memory free
+09:14:12 3558 MB disk, 5161 MB memory free
+09:16:00 3558 MB disk, 5161 MB memory free
+09:17:40 3558 MB disk, 5160 MB memory free
+09:19:21 3558 MB disk, 5179 MB memory free
+09:21:01 3558 MB disk, 5175 MB memory free
+09:22:47 3558 MB disk, 5175 MB memory free
+09:24:27 3558 MB disk, 5178 MB memory free
+09:26:07 3558 MB disk, 5174 MB memory free
+09:27:47 3558 MB disk, 5181 MB memory free
+09:29:33 3558 MB disk, 5180 MB memory free
+09:30:22 3560 MB disk, 7176 MB memory free

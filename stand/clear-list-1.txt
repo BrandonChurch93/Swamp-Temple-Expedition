@@ -14,3 +14,4 @@ out/work/perform/wt/out/work/test-page                        670  0.86 (last 08
 out/work/perform/wt/out/work/test-site                       1004  1.48 (last 07:33 MT)   the four on 23670d067, tests/core/site.test.mjs
 
 Sum: 2345 MB.
+CLEARED 09:04:17 to 09:04:18 MT Dec 9 (the clock): the five folders of the list above and nothing else. Free before 1222 MB, after 3566 MB (df).

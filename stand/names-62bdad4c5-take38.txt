@@ -1,0 +1,8 @@
+ASSETS.md
+pipeline/blender/spider/RECIPE.md
+public/models/spider/spider.glb
+public/models/spider/spider.rough.glb
+src/creatures/REPORT.md
+src/creatures/spider/body.json
+src/creatures/spider/model.json
+src/creatures/spider/parts.json

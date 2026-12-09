@@ -1,0 +1,2 @@
+take: out/work/takes/whole.take.json: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700
+kept take: DIFFERS: the performer's whole take in out/work/takes/whole.take.json is not the one tools/kept-take.json keeps

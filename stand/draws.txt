@@ -71,3 +71,20 @@ the two tries. One machine, one draw at a time; every draw's exit 0, no draw tri
 
 4. Not a draw: (a), (b), (c), (f), (g) and (h)'s other two lines by code are in stand/try2/second-try.txt; (d) is 1
    and 2 above; (e) is redone by event after the draws (stand/e-ticks.txt).
+
+2e. logrun.test at the film tier AGAIN, over turn 1 (n3453, c). Written 9:34 AM MT, Dec 9 (the clock). MEASURED.
+   Before (A38): the creatures' take 38, head 4b2fbc469f1cef03ea0678442d8e67584f61f4f4 (tree 23d70cf20), built in my
+   scratch tree 09:06:08 to 09:07:12 (its whole take 41,080 ticks, sum 30401a0d..., THE SAME as the kept take).
+   Drawn 09:07:20 to 09:30:22, 1,382 s, exit 0: stand/A38/film-logrun.test.png with its record and log,
+   file sha256 50b78b48004c4ffe9d4c78509f851671f6645ce4c9420cf95b5a8fa749c67fc9, pixel hash
+   7b1db039597abb7517c48a53bed06068a50428839734d0d6ee0d4ab0efeb89c8; 2480x1395, 16 samples.
+   Least free disk 3,558 MB, memory 5,154 MB or more (14 readings, stand/free-A38-film-logrun.txt).
+   After (B38): agent/perform-stand-take38, head 152cdb5fa862ab80a114d5c4135bad07a1dc1ca1 (tree ac544a892), built
+   09:30:30 to 09:31:32 (its whole take 41,152 ticks, sum 620e0983..., the same count and sum as on 23670d067).
+   Draw begun 09:31:38: FAILED at 09:33:28 after 110 s, exit 1: "still: page.evaluate: Target page, context or
+   browser has been closed" (stand/B38/film-logrun.test.try1.log; stand/draw-B38-film-logrun.log). NO still of B38
+   exists. Free disk 3,554 MB and memory 5,333 MB at its end (stand/free-B38-film-logrun.txt); the kernel's log
+   holds no killed process since Dec 6. Cause UNKNOWN. The same words as the one failure of the four on 23670d067.
+   No second try was made: written to the deputy first (n3453, e). The line my script printed for this draw
+   carries A38's sha256: it read the file left in the scratch tree by the before draw; that copy was moved out of
+   stand/B38 at once and is no record of B38.
