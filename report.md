@@ -10,6 +10,7 @@ Since the whole report of 9:04 PM MT, Dec 8, my memory was cut three times by my
 - ROOM MADE FOR IT (a four needs 5,000 MB free; 3,530 MB were free; MEASURED after: 5,313 MB free at 10:58 PM MT, 7,188 MB of memory free). Removed, each made again by a command, nothing of it only on my machine: (1) the worktree `ste-set2`: a checkout of main at batch 58 (`41629f6f88b817da0961c6acb6f5a79ecd8ea9b5`, in main's history), no branch, nothing of its own in it (untracked: the link to node_modules and one empty file); (2) the scratch bake folders `gate-limb-t158`, `-t159`, `-t160` under `out/work/near/bake/` (takes 158 to 160 of the gate's hung moss; take 161's folder is kept); (3) the scratch bake folders `sideroom-n1` to `sideroom-n6`, A and B (the first six bakes of the side room's takes; n7 to n22 are kept). The laid files of all those takes stand in their commits on my pushed branches.
 - If a line of the four is red only because the register's row is not changed (n3311 forbids the change), I say so and change nothing.
 - 11:16 PM MT (clock read 23:16:00): the four still runs, alone: `npm run build` 0 (MEASURED from its status file); the tests are under way. Nothing else was begun; nothing else runs.
+- 11:33 PM MT (clock read 23:33:15): the four still runs, alone; its tests are still under way (the status file holds the build's line alone so far). Nothing else was begun.
 
 ## Added 10:56 PM MT, Dec 8 (clock read 22:56:57)
 
