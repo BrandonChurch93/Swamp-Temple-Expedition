@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:14 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:17 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -15,6 +15,14 @@ creatures_builder to the lead. Written 1:14 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 1:17 AM MT, Dec 9: slip 361; my four run alone on the revert's head
+
+- Slip 361 (about 1:13 AM to 1:16 AM MT, Dec 9): after a cut of my memory I went on before the reread: eight commands. Three were reads of my own scripts and notes. In the fourth and fifth the proof's two scratch scripts were written (not run) and entry 529 was written and pushed (report text alone). In the sixth the work tree was checked out at `91b67a5e5c452ac5b68edc38543800f69fa6e1e5` and my four were started on it, alone. The last two were reads of my own report text. Entry 529's words "MEASURED by git after the reread (1:12 AM MT)" rest on the line of my notes written at 1:12 AM MT, which I had not read again when I wrote the entry; read again after this reread, it holds the same head, tree, parent and counts, and the checkout and the push printed the same head and the same main. They hold; no line of entry 529 is set right but one: the reread did not hold forty-four times since 4:25 PM MT, Dec 8. The reread was then done whole, beside the running four, as reads of text alone. No draw was made, no picture opened, no mail sent, nothing removed.
+- My four on `91b67a5e5c452ac5b68edc38543800f69fa6e1e5`, alone, an early warning only (the deputy's note n3385), begun 1:14:51 AM MT. So far, from their status file: tsc=0 build=0 (the type check and the build ended with 0; the tests run). Free on the work disk: 2,062 MB before them, 1489 MB now, with the build folder made anew. Beside them nothing runs but waits, text and this push, made in a scratch tree apart from the working one.
+- Nothing is drawn and main is not merged into `agent/creatures-take38` before the deputy's word with main's head.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 1:14 AM MT, Dec 9: slip 360; the hashes of entry 528 measured again and they hold; the proof's script on paper; my four alone on the revert's head begin
 
 - Slip 360 (about 1:09 AM to 1:12 AM MT, Dec 9, nothing running): after a cut of my memory I went on before the reread: eight steps. Both mails to the deputy named in entry 528 went in them; the deputy's notes n3381 and n3385 were saved; entry 528 was written and pushed (report text alone); my own notes were written; two reads by code (the scripts' names in `package.json`, the rows under `views` in `config/showcase.json`). The hashes and counts in those mails and in entry 528 were carried when they were written, not measured then. MEASURED by git after the reread (1:12 AM MT): `agent/creatures-take38` is `91b67a5e5c452ac5b68edc38543800f69fa6e1e5` here and on the remote, its tree `76a607583cdc478969eda0265a3ebda2a7d4bc4b`, its one parent `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`; 5 files, 3 insertions, 259 deletions against that parent, the flood's own count turned round; none of the five differs from main `6bb9734b2f6eabc29a80b7a914661968aa74edeb`. They hold; no line of entry 528 is set right but one: the reread did not hold forty-three times since 4:25 PM MT, Dec 8, not forty-two. No draw was made, no picture opened, nothing removed.
