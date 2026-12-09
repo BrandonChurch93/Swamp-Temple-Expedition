@@ -83,7 +83,7 @@
    ],
    "triangles": 1562,
    "bytes": 67476,
-   "sha256": "d2de8a1689d45db7f9009cccc9b7ef36c867e5c75a96083ac6222b983de69828"
+   "sha256": "85138a874cd8e6936e44445f6759d1e6c1e68ac27686e730106d2449d8d6c320"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
@@ -284,7 +284,7 @@
    ],
    "triangles": 1154,
    "bytes": 53748,
-   "sha256": "f5dca3cebe699629c72ebfe9bc76e8f64e09d08f1cf515b090d47ffe044f879a"
+   "sha256": "d06c9d19085df19f8d5f096d3ca2ca54bc240d5d8e329cd885e3f2dbf7b9af80"
   },
   {
    "part": "flooded.ring-right-wall-far-head-half-in-the-water",
