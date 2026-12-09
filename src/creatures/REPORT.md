@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:55 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:12 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:12 PM MT, Dec 8: the four run on (second run)
+
+- The four run on, alone, on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (their second run, begun 8:26:02 PM MT): tsc 0, build 0, the tests running; at 9:12:31 PM MT their log held 688 lines with a pass mark, no failure line and no line of a full disk. They have not ended; the head is not offered before they end green.
+- Free room on my machine: 1183 MB, read with this entry. The least I read in this run so far: 845 MB (8:51 to 8:56 PM MT, while the tests held their own build of the page); it stood at 1,519 MB again at 9:04 PM MT.
+- With the push of entry 493 a notice came that background processes of that command were stopped. MEASURED after it: the tests' log grew on and gained pass marks (605 at 8:55 PM MT, 684 at 9:04 PM MT), so the four were not stopped by it.
+- The mail the deputy's note n3306 asks by 9:50 PM MT is not sent yet: `parts/PARTS.json` is read when the four have ended.
+- Main moved to `59ce76b414f1f96aebcae6ccbacce4b940dfc9b7` since entry 493, by `kit/CLOCK.json` and `kit/PROGRESS.md` alone (MEASURED by git: the clock's tick of 8:57 PM MT; the hourly package's lines; fault 33 of the record, not of my folder). No code, no config and no model came with it: it is merged with this entry and moves nothing of mine.
+- Two lines that read against each other, named, not settled by me: main's record of 8:57 PM MT has the quality clock at 69.9 of 72.0 hours, 2.1 left; the deputy's note n3306 has it end about 9:54 PM MT. I go by the deputy's own line that the check is out, when it comes.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 8:55 PM MT, Dec 8: the four run on (second run); the deputy's note n3306 is saved
 
 - The four run on, alone, on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (their second run, begun 8:26:02 PM MT): tsc 0, build 0, the tests running; at 8:55:43 PM MT their log held 605 lines with a pass mark, no failure line and no line of a full disk. They have not ended; the head is not offered before they end green.
