@@ -1744,9 +1744,9 @@ def way_vines(s, part, rng):
         # shares of the fall's time, its start out of startShare) and topples to its rest: lying as flat as it can (it is stiff: it keeps the bow it hung
         # in) on the paving, near where it hung (within spreadM across of it, its middle no farther than withinHalfM from the way's middle line and up to
         # alongM before or behind the vines, no point of it farther than edgeHalfM across: the kerbs), turned its own way, at the place out of `tries` that
-        # lies farthest from the lengths laid before it. onWater: the `count` lengths that hung farthest from the middle line (of those that hung
-        # fromOverPavingM over the paving or higher and are no longer than lengthAtMostM) go over the kerb of their side and end on the water beside the
-        # deck, half sunk (sunkOfRadius), where the layout has water: clear of the kerbs and of the wings of the head platforms.
+        # lies farthest from the lengths laid before it. onWater (take 168; before it a count, 0 in the takes laid): the lengths the stroke of the cut meets
+        # in the take go where the tip's speed carries them: over the kerb of the side the tip flies to and onto the water beside the deck, half sunk
+        # (sunkOfRadius), where the layout has water (clear of the kerbs and of the wings of the head platforms), or, stopped by the paving, along it.
         # The cut piece draws from streams of its own and is made after the whole piece is whole, so the whole piece is made as before.
         unit_ = part.split('.', 1)[0]; cut = f'{part}#cut'; still = f'{cut}@still'; NODES[still] = {'node': 'still', 'pivot': Vector((0, 0, 0)), 'p': Vector((0, 0, 0)), 'q': Quaternion()}
         bsh = shape(still, V['material']); ends = shape(still, SH['curtain']['cutEndMaterial']); paving = top - h; laid = []; kept = {}; pieces = []
@@ -1762,8 +1762,9 @@ def way_vines(s, part, rng):
             if mat_ == V['material']: continue
             t_ = shape(still, mat_); t_.v, t_.f, t_.uv, t_.col = list(shp_.v), list(shp_.f), list(shp_.uv), list(shp_.col)
         torn_at = lambda m_, q_: m_['rad'][q_] * torn_of(m_['rad'][q_], m_['st'].get('fibres'))
-        def lay(k_, m_, a_, b_, wet_):
-            """One length of a stem, from its point a_ to its point b_: a node made where it hung, with its rest and its fall."""
+        def lay(k_, m_, a_, b_, met_):
+            """One length of a stem, from its point a_ to its point b_: a node made where it hung, with its rest and its fall. met_: None, or the tick at which
+            the stroke of the cut met it and the tip's speed across the way then (take 168)."""
             pts_, rad_, st_ = m_['pts'], m_['rad'], m_['st']; n_ = len(pts_) - 1; own = f'{cut}@length-{k_:02d}'; r_ = rng_for(f"{st_['key']}:cut:lay:{a_}:{b_}")
             nsh = shape(own, V['material']); nends = shape(own, SH['curtain']['cutEndMaterial'])
             woody(nsh, pts_, rad_, st_, nends, torn=(torn_at(m_, b_) if b_ < n_ else 0.0), torn_start=torn_at(m_, a_), only=(a_, b_))
@@ -1774,6 +1775,16 @@ def way_vines(s, part, rng):
             local = [p_ - foot for p_ in pts_[a_:b_ + 1]]; lr = [rad_[q_] * (1 + 2 * st_['twin']) for q_ in range(a_, b_ + 1)]; girth = max(lr)
             chord = pts_[hi_end] - pts_[lo_end]; long_ = sum((pts_[q_ + 1] - pts_[q_]).length for q_ in range(a_, b_))
             mid = sum((p_ - c).dot(ax) for p_ in pts_[a_:b_ + 1]) / len(local); side = 1.0 if mid >= 0 else -1.0
+            # Take 168: a length the stroke of the cut met leaves with the tip's speed across the way and falls by the curtain's gravity. It is over the kerb of
+            # the side it flies to if its lowest point, when that passes the kerb's outer face (its own girth and clearM beyond it), is still higher than the
+            # kerb's top by its girth and clearM; then it comes down on the water where that speed carries its middle until its lowest point is at the water's
+            # level. Otherwise the paving stops it, as far across as the speed carries it until its lowest point is on the paving (never past withinHalfM).
+            wet_ = False; mid_c = mid; over = None; midz = sum((p_ - c).dot(az) for p_ in pts_[a_:b_ + 1]) / len(local); grav = Mv['gravityMps2']
+            if met_ is not None and abs(met_[1]) > 1e-6:
+                vx = met_[1]; fly = 1.0 if vx > 0 else -1.0; t_k = (kerb_out + girth + Ow['clearM'] - fly * (foot - c).dot(ax)) / abs(vx); y_k = foot.y - grav * t_k * t_k / 2
+                if y_k >= kerb_top + girth + Ow['clearM']:
+                    wet_ = True; side = fly; over = (t_k, y_k, mid + vx * math.sqrt(2 * max(0.0, foot.y - water) / grav))
+                else: mid_c = mid + vx * math.sqrt(2 * max(0.0, foot.y - paving) / grav)
             def short(q_):
                 s_ = q_.copy()
                 if s_.w < 0: s_.negate()
@@ -1806,26 +1817,40 @@ def way_vines(s, part, rng):
                 return not any(abs(o_[0] - wx) < wh + girth + Ow['clearM'] and abs(o_[1] - wz) < wd + girth + Ow['clearM'] for o_ in flat for wx, wh, wz, wd in wing_at)
             best = None
             for _try in range(Co['tries'] * (4 if wet_ else 1)):
-                if wet_: got = turned(math.pi / 2 + r_.uniform(-1, 1) * Ow['turnRad'], side * (kerb_out + r_.uniform(*Ow['offKerbM'])), r_.uniform(*Ow['alongM']))
-                else: got = turned(r_.uniform(0, 2 * math.pi), max(-Co['withinHalfM'], min(Co['withinHalfM'], mid + r_.uniform(-1, 1) * Co['spreadM'])), r_.uniform(-1, 1) * Co['alongM'])
+                # On the water: where the throw carries its middle, across; along, where it hung; turned its own way.
+                if wet_: got = turned(r_.uniform(0, 2 * math.pi), over[2], midz)
+                else: got = turned(r_.uniform(0, 2 * math.pi), max(-Co['withinHalfM'], min(Co['withinHalfM'], mid_c + r_.uniform(-1, 1) * Co['spreadM'])), r_.uniform(-1, 1) * Co['alongM'])
                 if not fits(got[2]): continue
                 score = min((math.hypot(o_[0] - g_[0], o_[1] - g_[1]) for o_ in got[2] for g_ in laid), default=1e9)
                 if best is None or score > best[0]: best = (score, got)
-            if best is None and wet_: return False  # no room on the water for it: it lies on the paving like the others
+            if best is None and wet_:
+                # No room on the water where the throw ends (a wing of a head platform stands there, at every turn tried): said in the log, and it lies on the
+                # paving, as far across as the kerb lets it.
+                print('WAY VINES NO ROOM ON THE WATER', f'length-{k_:02d}', 'thrownToAcrossM', round(over[2], 2), 'alongM', round(midz, 2))
+                wet_ = False; mid_c = fly * Co['withinHalfM']; side = 1.0 if mid >= 0 else -1.0
+                for _try in range(Co['tries']):
+                    got = turned(r_.uniform(0, 2 * math.pi), max(-Co['withinHalfM'], min(Co['withinHalfM'], mid_c + r_.uniform(-1, 1) * Co['spreadM'])), r_.uniform(-1, 1) * Co['alongM'])
+                    if not fits(got[2]): continue
+                    score = min((math.hypot(o_[0] - g_[0], o_[1] - g_[1]) for o_ in got[2] for g_ in laid), default=1e9)
+                    if best is None or score > best[0]: best = (score, got)
             # No room found at any turn: along the way, under where it hung.
-            q_, lo_, flat, tall, dip_ = best[1] if best else turned(math.pi / 2, max(-Co['withinHalfM'], min(Co['withinHalfM'], mid)), 0.0)
+            q_, lo_, flat, tall, dip_ = best[1] if best else turned(math.pi / 2, max(-Co['withinHalfM'], min(Co['withinHalfM'], mid_c)), 0.0)
             base = (water - Ow['sunkOfRadius'] * girth) if wet_ else (paving + Co['overPavingM'])
             rest = c + ax * flat[fi][0] + az * flat[fi][1]; rest.y = base - lo_
             if wet_:
-                # Over the kerb of its side, then down to the water.
-                drop = c + ax * (side * (kerb_out + girth + Ow['clearM'])) + az * (((foot - c).dot(az) + (rest - c).dot(az)) / 2); drop.y = kerb_top + girth + Ow['clearM']
+                # Over the kerb of its side, where the throw has its lowest point when that passes the kerb's outer face, then down to the water.
+                drop = foot + ax * (side * (kerb_out + girth + Ow['clearM']) - (foot - c).dot(ax)); drop.y = over[1]
             else: drop = Vector((foot.x, min(foot.y, paving + lr[fi]), foot.z))
-            share = max(Mv['dropShare'][0], min(Mv['dropShare'][1], math.sqrt(2 * max(0.0, foot.y - drop.y) / Mv['gravityMps2']) / fall_s))
+            share = max(Mv['dropShare'][0], min(Mv['dropShare'][1], (over[0] if wet_ else math.sqrt(2 * max(0.0, foot.y - drop.y) / Mv['gravityMps2'])) / fall_s))
+            # A length the stroke met begins to fall at the tick the stroke met it; every other, at a share of its own out of startShare, as before.
+            starts = round(r_.uniform(*Co['startShare']), 3)
+            if met_ is not None: starts = round(max(0, met_[0] - Bl['cutTick']) / (fall_s * Bl['tickHz']), 3)
             NODES[own] = {'node': f'length-{k_:02d}', 'pivot': foot, 'p': rest, 'q': q_,
-                          'moves': {'kind': 'fall', 'startShare': round(r_.uniform(*Co['startShare']), 3), 'dropShare': round(share, 3), 'from': [round(v_, 4) for v_ in foot], 'drop': [round(v_, 4) for v_ in drop]}}
+                          'moves': {'kind': 'fall', 'startShare': starts, 'dropShare': round(share, 3), 'from': [round(v_, 4) for v_ in foot], 'drop': [round(v_, 4) for v_ in drop]}}
             laid.extend(flat); tally['lengths'] += 1; tally['onWater'] += 1 if wet_ else 0; tally['lyingM'] += long_; tally['shortestM'] = min(tally['shortestM'], long_); tally['longestM'] = max(tally['longestM'], long_)
             if not wet_: tally['highestRestM'] = max(tally['highestRestM'], tall + Co['overPavingM']); tally['lowestDownM'] = min(tally['lowestDownM'], dip_)
-            print('WAY VINES LIES', f'length-{k_:02d}', 'on the water' if wet_ else 'on the paving', 'lengthM', round(long_, 2), 'girthM', round(2 * girth, 3), 'hungAcrossM', round(mid, 2), 'footFromM', round(foot.y - paving, 2), 'restAcrossM', [round(min(o_[0] for o_ in flat), 2), round(max(o_[0] for o_ in flat), 2)], 'restAlongM', [round(min(o_[1] for o_ in flat), 2), round(max(o_[1] for o_ in flat), 2)])
+            print('WAY VINES LIES', f'length-{k_:02d}', 'on the water' if wet_ else 'on the paving', 'lengthM', round(long_, 2), 'girthM', round(2 * girth, 3), 'hungAcrossM', round(mid, 2), 'footFromM', round(foot.y - paving, 2), 'restAcrossM', [round(min(o_[0] for o_ in flat), 2), round(max(o_[0] for o_ in flat), 2)], 'restAlongM', [round(min(o_[1] for o_ in flat), 2), round(max(o_[1] for o_ in flat), 2)],
+                  'metAtTick', met_[0] if met_ is not None else None, 'tipAcrossMps', round(met_[1], 2) if met_ is not None else None, 'lowestSkinY', round(rest.y + lo_, 4), 'lowestSkinOverWaterM', round(rest.y + lo_ - water, 4), 'highestSkinOverWaterM', round(rest.y + lo_ + tall - water, 4))
             return True
         for i_, m_ in enumerate(made_stems):
             pts_, rad_, st_ = m_['pts'], m_['rad'], m_['st']; n_ = len(pts_) - 1; key_ = st_['key']
@@ -1861,11 +1886,33 @@ def way_vines(s, part, rng):
                     while e_ < b_ and sum(seg[j_:e_]) < want: e_ += 1
                     if sum(seg[e_:b_]) < Co['lengthM'][0]: e_ = b_  # what would be left is too short for a length of its own: it stays on this one
                     pieces.append((m_, j_, e_)); j_ = e_
-        across_of = lambda pc: sum((p_ - c).dot(ax) for p_ in pc[0]['pts'][pc[1]:pc[2] + 1]) / (pc[2] - pc[1] + 1)
-        may_wet = [i_ for i_, pc in enumerate(pieces) if min(pc[0]['pts'][pc[1]].y, pc[0]['pts'][pc[2]].y) - paving >= Ow['fromOverPavingM'] and sum((pc[0]['pts'][q_ + 1] - pc[0]['pts'][q_]).length for q_ in range(pc[1], pc[2])) <= Ow['lengthAtMostM']]
-        wet = sorted(may_wet, key=lambda i_: -abs(across_of(pieces[i_])))[:Ow['count']]
-        for k_, (m_, a_, b_) in enumerate(pieces):
-            if not (k_ in wet and lay(k_, m_, a_, b_, True)): lay(k_, m_, a_, b_, False)
+        # Take 168 (the deputy's note n3584, Dec 9, 2026, 4:02 PM MT, piece 2: "Which lengths lie over the kerbs follows from the cut and from the tip of the carried
+        # tool in the take; none is picked to reach a count"). No count: the take's own stroke says it. onWater.blade names a file beside this one, written by
+        # way_vines_blade.mjs from the performer's whole take: the swings the unit's cut counted (the slot's passes) and, tick by tick, the blade's two ends in
+        # the hands' slot. The lengths begin to fall at the tick of the cut, so the stroke under way at that tick (the last counted) is the one that sends them.
+        # The cut's own rule reads a swing in the vines' plane (src/scenes/cut.ts, acrossOf: across the vines; their depth is not asked), and so does this one:
+        # seen along the way (across, height), a length is met at the first tick of that stroke at which the tip's path comes within the length's own skin
+        # of its middle line, and it leaves with the tip's speed across the way at that tick (the tip's own speed: nothing slower is measured; STATED).
+        # What that does to it is in lay(): over the kerb and onto the water, or stopped by the paving. A length the stroke does not meet lies as before.
+        Bl = json.load(open(os.path.join(HERE, Ow['blade']), encoding='utf8'))
+        if Bl['unit'] != unit_ or not Bl['strokes'] or Bl['strokes'][-1]['countedAtTick'] != Bl['cutTick']: raise SystemExit(f"{unit_}: {Ow['blade']} is not of this unit's cut")
+        stroke = Bl['strokes'][-1]['ticks']; plane = lambda v_: ((Vector(v_) - c).dot(ax), v_[1])
+        def pt_seg(p_, s0, s1):
+            dx, dy = s1[0] - s0[0], s1[1] - s0[1]; l2 = dx * dx + dy * dy; t_ = 0.0 if l2 < 1e-12 else max(0.0, min(1.0, ((p_[0] - s0[0]) * dx + (p_[1] - s0[1]) * dy) / l2))
+            return math.hypot(p_[0] - s0[0] - t_ * dx, p_[1] - s0[1] - t_ * dy)
+        def seg_seg(s0, s1, u0, u1):
+            turn = lambda o_, p_, q_: (p_[0] - o_[0]) * (q_[1] - o_[1]) - (p_[1] - o_[1]) * (q_[0] - o_[0])
+            if turn(s0, s1, u0) * turn(s0, s1, u1) < 0 and turn(u0, u1, s0) * turn(u0, u1, s1) < 0: return 0.0
+            return min(pt_seg(s0, u0, u1), pt_seg(s1, u0, u1), pt_seg(u0, s0, s1), pt_seg(u1, s0, s1))
+        def met_by(m_, a_, b_):
+            pts_, rad_, st_ = m_['pts'], m_['rad'], m_['st']
+            for u_ in range(len(stroke) - 1):
+                t0, t1 = plane(stroke[u_]['tip']), plane(stroke[u_ + 1]['tip'])
+                if any(seg_seg(t0, t1, plane(pts_[q_]), plane(pts_[q_ + 1])) <= max(rad_[q_], rad_[q_ + 1]) * (1 + 2 * st_['twin']) for q_ in range(a_, b_)):
+                    return stroke[u_ + 1]['tick'], (t1[0] - t0[0]) * Bl['tickHz']
+            return None
+        for k_, (m_, a_, b_) in enumerate(pieces): lay(k_, m_, a_, b_, met_by(m_, a_, b_))
+        print('WAY VINES STROKE', json.dumps({'take': Bl['take'], 'cutTick': Bl['cutTick'], 'strokeTicks': [stroke[0]['tick'], stroke[-1]['tick']], 'tipAcrossM': [round(plane(stroke[0]['tip'])[0], 3), round(plane(stroke[-1]['tip'])[0], 3)], 'tipHeightOverPavingM': [round(stroke[0]['tip'][1] - paving, 3), round(stroke[-1]['tip'][1] - paving, 3)]}))
         box = sum(1 for i_, m_ in enumerate(made_stems) for a_, b_ in kept[i_] for p_ in m_['pts'][a_:b_ + 1] if abs((p_ - c).dot(ax)) < Co['halfM'] and p_.y < paving + Co['cutOverPavingM'][0])
         print('WAY VINES CUT', json.dumps({'part': cut, 'stemsWhole': tally['whole'], 'stubs': tally['stubs'], 'lengths': tally['lengths'], 'onTheWater': tally['onWater'], 'lyingM': round(tally['lyingM'], 2), 'shortestM': round(tally['shortestM'], 3), 'longestM': round(tally['longestM'], 3),
               'highestSkinOfALyingLengthOverPavingM': round(tally['highestRestM'], 3), 'lowestSkinOfALengthOnItsWayDownOverPavingM': round(tally['lowestDownM'], 4), 'pointsOfHangingStemsInTheOpening': box, 'kerbOuterFaceM': round(kerb_out, 3), 'kerbTopY': round(kerb_top, 3), 'waterY': water, 'fallSeconds': fall_s,
