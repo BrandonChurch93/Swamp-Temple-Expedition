@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:42 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:55 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:55 PM MT, Dec 8: the four run on (second run); the deputy's note n3306 is saved
+
+- The four run on, alone, on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (their second run, begun 8:26:02 PM MT): tsc 0, build 0, the tests running; at 8:55:43 PM MT their log held 605 lines with a pass mark, no failure line and no line of a full disk. They have not ended; the head is not offered before they end green.
+- Free room on my machine: 845 MB, read with this entry (2,133 MB before the run; 1,557 MB after its build; the tests' own build of the page takes the rest).
+- The deputy's note n3306 (8:50 PM MT) is saved word for word. It passes on an order it names as the lead's for the end of the quality clock (about 9:54 PM MT): from its line that the check is out, no new look round, trial draw or polish take starts; a take in hand is finished, reported and left on its branch; building what `parts/PARTS.json` records as stand-ins and the creatures' motion go on. My take in hand is the thirty-eighth (laid and pushed at `b8ec2abe`, drawing alone, the take MEASURED unmoved); its four are what runs now. No draw of mine runs or waits to start beside them.
+- The note asks one mail by 9:50 PM MT (the take in hand, the parts of my folder recorded as stand-ins, my free room). I read `parts/PARTS.json` when the four have ended, not beside them, and mail the deputy then.
+- Main has not moved since entry 492.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 8:42 PM MT, Dec 8: the report for the 8:55 PM limit is on the report branch; the four run on (second run)
 
 - The report branch holds the report for the limit of 8:55 PM MT: `643be59785faa02d817a69d257ea05f884257cbe`, pushed 8:29 PM MT (`report.md` and three unmarked pictures of the thirty-eighth take: from a scratch camera set back and from the walker's eyes, each beside picture 08, and one standing knee close, the thirty-seventh take beside the thirty-eighth). Its `FOR THE BATCH:` line stays the green head `3a970a8678226e1e2aaaa39f445beff5d700861b`. It names the void run, the cache I cleared, slips 328 to 332 and my deviation beside the first run.
