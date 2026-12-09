@@ -1,0 +1,70 @@
+OFFER: the mend of 'npm run seq -- --take' (n3571 point 1). tools_builder, 3:36 PM MT, Dec 9.
+
+HEAD    agent/tools-seq-take ad6851902deac03ee2d27cf88e37019d0a65c8e3, one commit over lead/batch16
+        0dedd700020e2f990426081772fa338a505b4e10 (ls-remote read 0dedd700 for batch16 at 3:35 PM). Pushed to my own branch only.
+FILES   tools/seq.mjs                  +13 -3   (the --take branch; the head's usage lines; the import line)
+        tools/lib/seq-core.mjs         +25      (two new functions: holdsWalkTake, takeGiven)
+        tests/tools/seq-take.test.mjs  +136     (NEW; nine tests; no page opened, nothing drawn)
+        All three are in the tools label. No file outside it. kit/PROGRESS.md line 1032 ("Fault, open: ... the mend is
+        owed.") is not mine to change: it stays for its owner.
+
+THE FAULT (MEASURED by reading batch16): tools/seq.mjs line 125 handed the whole JSON file to the page as the take. The
+file the performer and the walk write is { format, list, take: { preset, seed, inputs, frames }, areas }; every field of a
+take may be left out (takeFaults), so nothing was refused: the page got no inputs, and the run was not held to the take's
+length (runOf got no count of frames).
+THE MEND: a file that holds format, take or areas is read as --walk reads it (walkTakeOf): held to the walk's own format
+name (TAKE_FORMAT of src/walk/play.ts), refused in words where it is another file or not as the walk writes it; its take
+is handed on; one line names what was read. A take itself ({ preset, seed, inputs, frames }) is read as before.
+
+THE TEST LINES (tests/tools/seq-take.test.mjs; a new file, so NO OLD LINE IS CHANGED OR MOVED, no old expect touched):
+  lines 25-31    holdsWalkTake tells the walk's file from a take itself
+  lines 33-42    takeGiven gives the take under 'take' (the same object, 3 inputs, 10 frames), not the file
+  lines 44-51    a take itself passes as it is; no format asked
+  lines 53-60    refused in words: another format, no format, no areas, inputs out of order, no inputs, a walk with no format name
+  lines 79-89    the command: the performer's file is read; the line names preset, seed, 3 inputs, 10 frames
+  lines 91-100   the command: a run past the performer's take's last frame is refused ("the take holds 10 frames")
+  lines 102-114  the command: another format refused in words; inputs out of order refused
+  lines 116-127  the command: a take itself as before (GREEN before and after, by design: it holds what stood)
+  lines 129-135  the tool's text: takeGiven once, before takeFaults; the old line gone
+RED on the tool as it stands (the mend taken out by git apply -R, the test file in place): 8 failed, 1 passed (red.txt).
+GREEN after: 9 passed (green.txt). Six changes to the mend, each made red, each put back (mutations.txt, below).
+
+THE REAL FILE, nothing drawn:
+file: out/work/takes/whole.take.json sha256 1854c0d37aa3353102fa277a00ea7298be9e5a48a4f02e86ddca725c7aff60dc
+$ node tools/seq.mjs --scene world --take <file> --from 0 --count 1 --tier rough --name test-real-take --free-disk-gb 9.5
+seq: read out/work/takes/whole.take.json (walk-take/1), the take under `take`: preset start, seed 1936, 41080 inputs, 20541 frames.
+seq: Free disk is 9.5 GB and a render needs 10 GB (work.freeDiskGb). Nothing was drawn. The figure was handed in by --free-disk-gb.
+$ ... --from 20541 --count 1 (one frame past the take's last)
+seq: read out/work/takes/whole.take.json (walk-take/1), the take under `take`: preset start, seed 1936, 41080 inputs, 20541 frames.
+seq: the run ends at frame 20541; the take holds 20541 frames
+
+CHECKS, in the sparse tree out/work/seq-wt (28 MB; it holds the tree but references/, planning/, out/, and of public/ and
+pipeline/ only the text files: no picture, no model, no dist/):
+  tsc --noEmit: rc 0 (tsc 7.0.2; 466 files; it reads no .mjs, so none of the three files of the mend).
+  tests/tools, one file at a time (checks.txt): 35 files; 28 green, 7 red; 502 tests passed, 22 failed, 12 skipped.
+  The 7 red files (audiomap 3, cut 7, gate-phase1 3, gate-phase2 2, judged 4, parts 1, sound-scratch 2): THE SAME failing
+  tests with the mend taken out, in the same tree (base-reds.txt, below): the tree's lack, not the mend. Cause read in part
+  only: judged names references/approved/ pictures; sound-scratch names node_modules/vite inside the tree; the others UNKNOWN.
+  tests/tools/seq.test.mjs (the old file, unchanged): 28 passed, 4 skipped (its page tests: no dist/).
+
+NOT RUN: npm test as a whole; any test outside tests/tools; the page tests (no dist/ in this tree: 12 skipped); npm run
+build; npm run gate; npm run seq to a page; any draw; any film render. The mend was not tried on a page: what the page
+plays from the take it is handed is as before (the --walk path hands it the same object).
+
+mutations.txt:
+M1 the tool hands the file on, not its take (take = file) -> Tests 2 failed | 7 passed (9)
+M2 the reader takes every file for a take itself (holdsWalkTake false) -> Tests 5 failed | 4 passed (9)
+M3 the walk's file is not held to its format (file.take handed on unread) -> Tests 2 failed | 7 passed (9)
+M4 a branch whose walk names no format is not refused -> Tests 1 failed | 8 passed (9)
+M5 the line that names the inputs read is dropped -> Tests 1 failed | 8 passed (9)
+M6 a take itself is read as a walk's file (holdsWalkTake true) -> Tests 3 failed | 6 passed (9)
+
+base-reds.txt:
+THE SEVEN RED FILES ON THE TOOL AS IT STANDS (the mend taken out; the same sparse tree), 3:34:57 PM MT
+tests/tools/audiomap.test.mjs: rc 1; Tests 3 failed | 14 passed | 2 skipped (19); failing: ee35e8c5 / with the mend: ee35e8c5
+tests/tools/cut.test.mjs: rc 1; Tests 7 failed | 23 passed (30); failing: bc4b2339 / with the mend: bc4b2339
+tests/tools/gate-phase1.test.mjs: rc 1; Tests 3 failed | 9 passed (12); failing: 1fe93738 / with the mend: 1fe93738
+tests/tools/gate-phase2.test.mjs: rc 1; Tests 2 failed | 33 passed (35); failing: 8894697a / with the mend: 8894697a
+tests/tools/judged.test.mjs: rc 1; Tests 4 failed | 14 passed (18); failing: c34508dc / with the mend: c34508dc
+tests/tools/parts.test.mjs: rc 1; Tests 1 failed | 34 passed (35); failing: f7eb5225 / with the mend: f7eb5225
+tests/tools/sound-scratch.test.mjs: rc 1; Tests 2 failed | 1 passed (3); failing: 3af511d3 / with the mend: 3af511d3

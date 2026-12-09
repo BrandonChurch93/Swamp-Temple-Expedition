@@ -1,0 +1,219 @@
+diff --git a/tests/tools/seq-take.test.mjs b/tests/tools/seq-take.test.mjs
+new file mode 100644
+index 000000000..7225aef31
+--- /dev/null
++++ b/tests/tools/seq-take.test.mjs
+@@ -0,0 +1,136 @@
++// `npm run seq -- --take <file>` and the file the walk and the performer write (kit/PROGRESS.md, Open items: "`npm run seq
++// -- --take` reads no inputs from the performer's take file"). That file holds its take under `take`, beside its format
++// and its areas; it was handed to the page whole, and since every field of a take may be left out nothing was refused: the
++// page played a take of no inputs and of no stated length. No page is opened here and nothing is drawn: each command is
++// refused in words, or by the disk rule with a figure handed in, before a folder is made.
++import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { spawnSync } from 'node:child_process';
++import { join } from 'node:path';
++import { afterAll, describe, expect, it } from 'vitest';
++import { readConfig, rootPath } from '../../tools/lib/config.mjs';
++import { START_PRESET } from '../../src/capture/presets.ts';
++import * as core from '../../tools/lib/seq-core.mjs';
++
++const config = readConfig();
++const areas = core.routeAreas(config);
++const input = (tick) => ({ tick, head: { p: [0, 1.65, 0], q: [0, 0, 0, 1] }, move: { forward: 1, right: 0, run: false }, turnDeg: 0 });
++const takeOf = (over = {}) => ({ preset: START_PRESET, seed: config.seed, inputs: [input(0), input(5), input(40)], frames: 10, ...over });
++// As the walk and the performer write it: { format, list, take, areas: [{ unit, tick }] }.
++const fileOf = (format, over = {}) => ({ record: { tool: 'perform' }, format, list: 'made by tests/tools/seq-take.test.mjs', take: takeOf(), areas: [{ unit: areas[0].unit, tick: 0 }, { unit: areas[1].unit, tick: 12 }], ...over });
++
++describe('what --take hands to the page', () => {
++  // A made-up name: the reader holds none of its own, the caller hands in the walk's.
++  const format = 'made-up-take/7';
++
++  it('tells the file the walk and the performer write from a take itself', () => {
++    expect(core.holdsWalkTake(fileOf(format))).toBe(true);
++    expect(core.holdsWalkTake({ take: takeOf() })).toBe(true);
++    expect(core.holdsWalkTake({ format })).toBe(true);
++    expect(core.holdsWalkTake({ areas: [] })).toBe(true);
++    for (const bare of [takeOf(), {}, { inputs: [] }, null, undefined, [], 'take', 3]) expect(core.holdsWalkTake(bare)).toBe(false);
++  });
++
++  it('is the take under `take` of that file, with every input of it, and not the file', () => {
++    const made = fileOf(format);
++    const given = core.takeGiven(made, { format, name: 'whole.take.json' });
++    expect(given.take).toBe(made.take);
++    expect(given.take.inputs).toHaveLength(3);
++    expect(given.take.frames).toBe(10);
++    expect(given.walk.entries).toEqual(made.areas);
++    expect(given.walk.list).toBe(made.list);
++    expect(core.takeFaults(given.take)).toEqual([]);
++  });
++
++  it('is a take itself as it is, and no format is asked for it', () => {
++    const bare = takeOf();
++    expect(core.takeGiven(bare)).toEqual({ take: bare, walk: null });
++    expect(core.takeGiven(bare).take).toBe(bare);
++    expect(core.takeGiven({}, { format: null })).toEqual({ take: {}, walk: null });
++    // What is no take at all passes on, and the frame interface's reading refuses it as before.
++    expect(core.takeFaults(core.takeGiven(null).take).length).toBe(1);
++  });
++
++  it('refuses in words a file of another format, one the walk would not write, and a branch whose walk names no format', () => {
++    expect(() => core.takeGiven(fileOf('walk-report/9'), { format, name: 'a.report.json' })).toThrow(`a.report.json is not the file this tool reads: its format is "walk-report/9", and the take the walk writes beside its report is "${format}"`);
++    expect(() => core.takeGiven({ take: takeOf() }, { format, name: 'a.json' })).toThrow(/it names no format/);
++    expect(() => core.takeGiven(fileOf(format, { areas: undefined }), { format, name: 'a.take.json' })).toThrow(/is not as the walk writes it: areas is a list/);
++    expect(() => core.takeGiven(fileOf(format, { take: takeOf({ inputs: [input(4), input(3)] }) }), { format })).toThrow(/before the one ahead/);
++    expect(() => core.takeGiven(fileOf(format, { take: takeOf({ inputs: [] }) }), { format })).toThrow(/the take holds no inputs/);
++    for (const none of [null, undefined, '']) expect(() => core.takeGiven(fileOf(format), { format: none, name: 'whole.take.json' })).toThrow(/whole\.take\.json holds its take under `take`.*the walk on this branch names no format/);
++  });
++});
++
++describe('npm run seq -- --take <file>, the command; no page is opened', () => {
++  const scratch = rootPath('out', 'work', 'scratch', 'seq-take-test');
++  afterAll(() => rmSync(scratch, { recursive: true, force: true }));
++  const need = config.work.freeDiskGb;
++  // A figure under the number: a run that nothing refuses in words stops at the disk rule, before a folder is made.
++  const shortDisk = ['--free-disk-gb', String(need - 0.5)];
++  const diskRefusal = new RegExp(`Free disk is ${(need - 0.5).toFixed(1)} GB and a render needs ${need} GB`);
++  const seq = (name, flags) => spawnSync(process.execPath, [rootPath('tools', 'seq.mjs'), ...flags, '--tier', config.tools.seq.tier, '--name', name, ...shortDisk], { cwd: rootPath(), encoding: 'utf8' });
++  const written = (name, made) => {
++    mkdirSync(scratch, { recursive: true });
++    const file = join(scratch, name);
++    writeFileSync(file, `${JSON.stringify(made)}\n`);
++    return file;
++  };
++  const noFolder = (name) => expect(existsSync(rootPath(config.tools.seq.folder, name))).toBe(false);
++
++  it('reads the take of the performer\'s file: its preset, its seed, the count of its inputs and of its frames are named', async () => {
++    const { TAKE_FORMAT } = await import('../../src/walk/play.ts');
++    const file = written('performer.take.json', fileOf(TAKE_FORMAT));
++    const name = 'test-take-of-the-performer';
++    const run = seq(name, ['--take', file, '--from', '0', '--count', '1']);
++    expect(run.stdout).toContain(`seq: read ${file} (${TAKE_FORMAT}), the take under \`take\`: preset ${START_PRESET}, seed ${config.seed}, 3 inputs, 10 frames.`);
++    // Nothing of it is refused in words: the run comes to the disk rule and stops there.
++    expect(run.status).not.toBe(0);
++    expect(run.stderr).toMatch(diskRefusal);
++    noFolder(name);
++  });
++
++  it('holds a run to the length of the performer\'s take: a run past its last frame is refused in words', async () => {
++    const { TAKE_FORMAT } = await import('../../src/walk/play.ts');
++    const file = written('performer-short.take.json', fileOf(TAKE_FORMAT));
++    const name = 'test-take-of-the-performer-past-its-end';
++    const run = seq(name, ['--take', file, '--from', '20', '--count', '5']);
++    expect(run.status).not.toBe(0);
++    expect(run.stderr).toMatch(/the run ends at frame 24; the take holds 10 frames/);
++    expect(run.stderr).not.toMatch(diskRefusal);
++    noFolder(name);
++  });
++
++  it('refuses in words a file of another format, and a performer\'s file whose take the frame interface would not read', async () => {
++    const { TAKE_FORMAT, REPORT_FORMAT } = await import('../../src/walk/play.ts');
++    const report = seq('test-take-of-another-format', ['--take', written('performer.report.json', fileOf(REPORT_FORMAT)), '--from', '0', '--count', '1']);
++    expect(report.status).not.toBe(0);
++    expect(report.stderr).toContain(`is not the file this tool reads: its format is "${REPORT_FORMAT}", and the take the walk writes beside its report is "${TAKE_FORMAT}"`);
++    expect(report.stderr).not.toMatch(diskRefusal);
++    noFolder('test-take-of-another-format');
++    const unordered = seq('test-take-out-of-order', ['--take', written('unordered.take.json', fileOf(TAKE_FORMAT, { take: takeOf({ inputs: [input(0), input(9), input(3)] }) })), '--from', '0', '--count', '1']);
++    expect(unordered.status).not.toBe(0);
++    expect(unordered.stderr).toMatch(/before the one ahead/);
++    expect(unordered.stderr).not.toMatch(diskRefusal);
++    noFolder('test-take-out-of-order');
++  });
++
++  it('reads a take itself as before: held to its own length, its faults named, and no line of a walk\'s file printed', () => {
++    const file = written('bare.json', takeOf());
++    const past = seq('test-bare-take-past-its-end', ['--take', file, '--from', '20', '--count', '5']);
++    expect(past.status).not.toBe(0);
++    expect(past.stderr).toMatch(/the run ends at frame 24; the take holds 10 frames/);
++    const within = seq('test-bare-take', ['--take', file, '--from', '0', '--count', '1']);
++    expect(within.stdout).not.toMatch(/seq: read /);
++    expect(within.stderr).toMatch(diskRefusal);
++    const faulty = seq('test-bare-take-out-of-order', ['--take', written('bare-unordered.json', takeOf({ inputs: [input(4), input(3)] })), '--from', '0', '--count', '1']);
++    expect(faulty.stderr).toMatch(/the take is not one the frame interface reads: .*before the one ahead/);
++    for (const name of ['test-bare-take-past-its-end', 'test-bare-take', 'test-bare-take-out-of-order']) noFolder(name);
++  });
++
++  it('stands in the command once: the file of --take is read through takeGiven, and what it gives is read by takeFaults after it', () => {
++    const tool = readFileSync(rootPath('tools', 'seq.mjs'), 'utf8');
++    expect(tool.match(/takeGiven\(/g)).toHaveLength(1);
++    expect(tool.indexOf('takeGiven(')).toBeGreaterThan(-1);
++    expect(tool.indexOf('takeGiven(')).toBeLessThan(tool.indexOf('const faults = takeFaults(take);'));
++    expect(tool).not.toMatch(/take = typeof flags\.take === 'string' \? JSON\.parse/);
++  });
++});
+diff --git a/tools/lib/seq-core.mjs b/tools/lib/seq-core.mjs
+index 80b911f91..61818d83e 100644
+--- a/tools/lib/seq-core.mjs
++++ b/tools/lib/seq-core.mjs
+@@ -113,6 +113,31 @@ export function walkTakeOf(file, { format, name = 'the file' }) {
+   return { take, entries: file.areas.map((e) => ({ unit: e.unit, tick: e.tick })), list: typeof file.list === 'string' ? file.list : null };
+ }
+ 
++/**
++ * Whether a file handed to `--take` is the file the walk and the performer write (`npm run walk`, `npm run perform`):
++ * it holds its take under `take`, beside its format and its areas. A take itself holds none of the three.
++ */
++export function holdsWalkTake(file) {
++  return Boolean(file) && typeof file === 'object' && !Array.isArray(file) && ['format', 'take', 'areas'].some((key) => file[key] !== undefined);
++}
++
++/**
++ * What `--take <file>` hands to the page. The file is a take itself ({ preset, seed, inputs, frames }) or the file the
++ * walk and the performer write, which holds the take under `take`. That file was handed to the page whole: every field
++ * of a take may be left out, so nothing was refused, and the page played a take of no inputs and of no stated length
++ * (kit/PROGRESS.md, Open items: "`npm run seq -- --take` reads no inputs from the performer's take file"). It is read
++ * here as `--walk` reads it, held to the walk's own format name and refused in words where it is not as the walk writes
++ * it. A take itself passes as it is, for takeFaults to read.
++ *   format   the walk's name for its take file; asked for only where the file holds its take under `take`
++ * Returns { take, walk }: `walk` is what walkTakeOf read ({ take, entries, list }), and null for a take itself.
++ */
++export function takeGiven(file, { format = null, name = 'the file' } = {}) {
++  if (!holdsWalkTake(file)) return { take: file, walk: null };
++  if (typeof format !== 'string' || !format) throw new Error(`${name} holds its take under \`take\`, as the walk and the performer write it, and the walk on this branch names no format for that file (src/walk/play.ts has no TAKE_FORMAT)`);
++  const walk = walkTakeOf(file, { format, name });
++  return { take: walk.take, walk };
++}
++
+ /** The name the walk gives its take file, from the walk's own module; null where the walk on this branch names none yet. */
+ export function takeFormatOf(walkModule) {
+   const name = walkModule?.TAKE_FORMAT;
+diff --git a/tools/seq.mjs b/tools/seq.mjs
+index b89ea1708..4759140fc 100644
+--- a/tools/seq.mjs
++++ b/tools/seq.mjs
+@@ -1,7 +1,9 @@
+ // npm run seq: draws a run of frames of a take to PNGs in out/work/seq/, with its record.
+ //
+ //   npm run seq -- --from 0 --count 60                    frames 0 to 59 of the take (the stand-in take until takes exist)
+-//   npm run seq -- --take <file> --from 300 --seconds 4   a take: { preset, seed, inputs: [{ tick, ... }], frames }
++//   npm run seq -- --take <file> --from 300 --seconds 4   a take: { preset, seed, inputs: [{ tick, ... }], frames }, or the file
++//                                                         `npm run perform` and `npm run walk` write, which holds that take under
++//                                                         `take`: it is read as --walk reads it, held to the walk's format name
+ //   --tier rough|preview|film    --name <folder under out/work/seq/>
+ //   npm run seq -- --scene world --take <file> --from 0 --count 60   the same run where the page draws the world: the take is
+ //                                                         played through the walk's state, and the run is refused where the page
+@@ -55,7 +57,7 @@ import { measureFilm } from './lib/animatic-page.mjs';
+ import { previewName } from './lib/cut-core.mjs';
+ import { readToolState, sha256OfFile } from './lib/record.mjs';
+ import { ofHead } from './lib/site-head.mjs';
+-import { blockoutPlan, diskFigure, encodeArgs, frameName, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
++import { blockoutPlan, diskFigure, encodeArgs, frameName, holdsWalkTake, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, takeGiven, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
+ 
+ // The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
+ const WORLD = WORLD_ADDRESS;
+@@ -122,7 +124,15 @@ async function main() {
+     plan = motionPlan({ settings, entries: read.entries, takeFrames: take.frames });
+     runs = plan.runs;
+   } else {
+-    take = typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
++    if (typeof flags.take === 'string') {
++      // The take itself, or the file the walk and the performer write, which holds the take under `take`. That file was handed
++      // to the page whole, and none of its inputs was read (kit/PROGRESS.md, Open items); it is read as --walk reads it.
++      const file = JSON.parse(readFileSync(resolve(flags.take), 'utf8'));
++      const format = holdsWalkTake(file) ? await walkTakeFormat() : null;
++      const given = takeGiven(file, { format, name: flags.take });
++      take = given.take;
++      if (given.walk) console.log(`seq: read ${flags.take} (${format}), the take under \`take\`: preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} inputs, ${take.frames} frames.`);
++    } else take = standInTake(config);
+     const from = flags.from !== undefined ? Number(flags.from) : 0;
+     const count = flags.seconds !== undefined ? Math.round(Number(flags.seconds) * settings.fps) : Number(flags.count);
+     if (flags.count === undefined && flags.seconds === undefined) throw new Error('give --count <frames> or --seconds <s>. Example: npm run seq -- --from 0 --count 60');

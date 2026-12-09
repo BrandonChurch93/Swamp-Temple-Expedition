@@ -1,0 +1,8 @@
+THE SEVEN RED FILES ON THE TOOL AS IT STANDS (the mend taken out; the same sparse tree), 3:34:57 PM MT
+tests/tools/audiomap.test.mjs: rc 1; Tests 3 failed | 14 passed | 2 skipped (19); failing: ee35e8c5 / with the mend: ee35e8c5
+tests/tools/cut.test.mjs: rc 1; Tests 7 failed | 23 passed (30); failing: bc4b2339 / with the mend: bc4b2339
+tests/tools/gate-phase1.test.mjs: rc 1; Tests 3 failed | 9 passed (12); failing: 1fe93738 / with the mend: 1fe93738
+tests/tools/gate-phase2.test.mjs: rc 1; Tests 2 failed | 33 passed (35); failing: 8894697a / with the mend: 8894697a
+tests/tools/judged.test.mjs: rc 1; Tests 4 failed | 14 passed (18); failing: c34508dc / with the mend: c34508dc
+tests/tools/parts.test.mjs: rc 1; Tests 1 failed | 34 passed (35); failing: f7eb5225 / with the mend: f7eb5225
+tests/tools/sound-scratch.test.mjs: rc 1; Tests 2 failed | 1 passed (3); failing: 3af511d3 / with the mend: 3af511d3

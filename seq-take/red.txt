@@ -1,0 +1,30 @@
+RED: tests/tools/seq-take.test.mjs on the tool AS IT STANDS at lead/batch16 0dedd700 (tools/seq.mjs and tools/lib/seq-core.mjs unchanged: git status below), 3:30:33 PM MT
+?? tests/tools/seq-take.test.mjs
+     × tells the file the walk and the performer write from a take itself 11ms
+     × is the take under `take` of that file, with every input of it, and not the file 1ms
+     × is a take itself as it is, and no format is asked for it 0ms
+     × refuses in words a file of another format, one the walk would not write, and a branch whose walk names no format 11ms
+     × reads the take of the performer's file: its preset, its seed, the count of its inputs and of its frames are named 879ms
+     × holds a run to the length of the performer's take: a run past its last frame is refused in words 573ms
+     × refuses in words a file of another format, and a performer's file whose take the frame interface would not read 573ms
+     ✓ reads a take itself as before: held to its own length, its faults named, and no line of a walk's file printed  1706ms
+     × stands in the command once: the file of --take is read through takeGiven, and what it gives is read by takeFaults after it 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |others| tests/tools/seq-take.test.mjs > what --take hands to the page > tells the file the walk and the performer write from a take itself
+TypeError: holdsWalkTake is not a function
+ FAIL  |others| tests/tools/seq-take.test.mjs > what --take hands to the page > is the take under `take` of that file, with every input of it, and not the file
+TypeError: takeGiven is not a function
+ FAIL  |others| tests/tools/seq-take.test.mjs > what --take hands to the page > is a take itself as it is, and no format is asked for it
+TypeError: takeGiven is not a function
+ FAIL  |others| tests/tools/seq-take.test.mjs > what --take hands to the page > refuses in words a file of another format, one the walk would not write, and a branch whose walk names no format
+AssertionError: expected [Function] to throw error including 'a.report.json is not the file this to…' but got '__vite_ssr_import_6__.takeGiven is no…'
+ FAIL  |others| tests/tools/seq-take.test.mjs > npm run seq -- --take <file>, the command; no page is opened > reads the take of the performer's file: its preset, its seed, the count of its inputs and of its frames are named
+AssertionError: expected '' to contain 'seq: read /home/user/workspace/Swamp-…'
+ FAIL  |others| tests/tools/seq-take.test.mjs > npm run seq -- --take <file>, the command; no page is opened > holds a run to the length of the performer's take: a run past its last frame is refused in words
+AssertionError: expected 'seq: Free disk is 9.5 GB and a render…' to match /the run ends at frame 24; the take ho…/
+ FAIL  |others| tests/tools/seq-take.test.mjs > npm run seq -- --take <file>, the command; no page is opened > refuses in words a file of another format, and a performer's file whose take the frame interface would not read
+AssertionError: expected 'seq: Free disk is 9.5 GB and a render…' to contain 'is not the file this tool reads: its …'
+ FAIL  |others| tests/tools/seq-take.test.mjs > npm run seq -- --take <file>, the command; no page is opened > stands in the command once: the file of --take is read through takeGiven, and what it gives is read by takeFaults after it
+AssertionError: Target cannot be null or undefined.
+ Test Files  1 failed (1)
+      Tests  8 failed | 1 passed (9)

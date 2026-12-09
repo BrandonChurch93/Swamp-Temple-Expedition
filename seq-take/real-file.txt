@@ -1,0 +1,8 @@
+THE REAL FILE through the mended tool (agent/tools-seq-take ad685190), 3:36:11 PM MT; nothing drawn: a disk figure under work.freeDiskGb is handed in at the test tier
+file: out/work/takes/whole.take.json sha256 1854c0d37aa3353102fa277a00ea7298be9e5a48a4f02e86ddca725c7aff60dc
+$ node tools/seq.mjs --scene world --take <file> --from 0 --count 1 --tier rough --name test-real-take --free-disk-gb 9.5
+seq: read out/work/takes/whole.take.json (walk-take/1), the take under `take`: preset start, seed 1936, 41080 inputs, 20541 frames.
+seq: Free disk is 9.5 GB and a render needs 10 GB (work.freeDiskGb). Nothing was drawn. The figure was handed in by --free-disk-gb.
+$ ... --from 20541 --count 1 (one frame past the take's last)
+seq: read out/work/takes/whole.take.json (walk-take/1), the take under `take`: preset start, seed 1936, 41080 inputs, 20541 frames.
+seq: the run ends at frame 20541; the take holds 20541 frames

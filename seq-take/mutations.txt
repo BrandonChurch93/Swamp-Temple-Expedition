@@ -1,0 +1,6 @@
+M1 the tool hands the file on, not its take (take = file) -> Tests 2 failed | 7 passed (9)
+M2 the reader takes every file for a take itself (holdsWalkTake false) -> Tests 5 failed | 4 passed (9)
+M3 the walk's file is not held to its format (file.take handed on unread) -> Tests 2 failed | 7 passed (9)
+M4 a branch whose walk names no format is not refused -> Tests 1 failed | 8 passed (9)
+M5 the line that names the inputs read is dropped -> Tests 1 failed | 8 passed (9)
+M6 a take itself is read as a walk's file (holdsWalkTake true) -> Tests 3 failed | 6 passed (9)
