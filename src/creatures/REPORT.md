@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:56 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:00 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:00 AM MT, Dec 9: the report of the limit pushed; slip 346 said; one line of entry 514 set right
+
+- The report of this limit was pushed on `agent/creatures-report` at 11:57:01 PM MT, Dec 8, `c96d65d7f5997f8b9f716ecd3e4d589d1124dad6` (report text alone; the three pictures stand as they were), and one mail of under 150 words went to the deputy at 11:57 PM MT with its path, the thirty-ninth take by file path, the four's result and the two rows named.
+- SLIP 346, said plainly: both were done after a cut of my memory (about 11:56 PM MT, Dec 8, nothing running) and BEFORE the reread of my saved brief, though the first line of my own summary said the reread comes first. Eleven commands: a read of the report's text; a mend of one line of it; the report branch committed and pushed; a line in my notes; the mail to the deputy; then reads alone (my scratch scripts for a still, `src/creatures/spider/rig.ts`, `bend.json`, `tests/creatures/spider-skin.test.ts`, the config by code, the log of the last still). No picture opened or made, nothing deleted, nothing started, nothing committed or pushed on `agent/creatures`. The reread was done whole after them, nothing running.
+- The report and the mail count ten slips since my last report (336 to 345); with this one they are eleven (336 to 346). The report is written anew with it after this entry.
+- One line set right. Entry 514 says I cleared the page's build folder and the tests' builds. MEASURED is this alone: free 1513 MB before, 1849 MB after, 336 MB together. Which share was the tests' builds, and whether any lay there, is UNKNOWN: I did not read it before clearing. The report's first writing said that no tests' build was there; that was not measured, and it is withdrawn in the new writing.
+- The head I offer stands: `7fd761cc064ebb47eb0f478b40fb3ec949d404b1`, its four green alone (entry 514). Nothing is called finished: the feelers' work in a hold is not yet seen by my eye beside picture 08.
+- Free at this entry: 1848 MB. Nothing runs.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 11:56 PM MT, Dec 8: the four GREEN alone on `7fd761cc` (the thirty-ninth take: the feelers work in a hold)
 
 - MEASURED, the four alone on `7fd761cc064ebb47eb0f478b40fb3ec949d404b1`, 10:49:37 PM to 11:55:26 PM MT, Dec 8, nothing beside them but the wait, text and pushes of report text. Their printed ends:
