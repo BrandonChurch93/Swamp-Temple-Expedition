@@ -4,6 +4,18 @@
 // kit file is held to that file at its line number, and a line that no longer stands there is a fault by name: the kit's files are not
 // rewritten, so such a line is never mended here. Nothing else of the sheet moves. A block the reader does not know is a fault too, so that
 // no stale line stays by silence. Pure: the caller hands in the texts and gets the new text and what moved.
+//
+// Three forms beside the first ones (the lead's ruling of Dec 9, 2026, 2:58 PM MT, point E), each with the words of the kit that allow it:
+// - A creature's block: `creatures.<id>` of the config without `build`, in the sheet of the unit that creature names as its `unit`.
+//   `kit/05-ARCHITECTURE.md`, The config: "| `creatures` | Each creature: its unit, what it does, hits to fall, what it never does |";
+//   Folders: "A unit that is a creature (`alligator`, `spider`) has its folder in `src/creatures/<id>/`.", and of a sheet: "It gathers
+//   what the kit says of that one unit". `kit/00-README.md`, Working protocol, point 5, lists what a sheet holds and does not name this entry.
+// - A unit whose `area` is a list of areas: `kit/02-SUBJECT.md`, The units, the row of `alligator`, Area: "1, 2, 2a, 9". Every area of the
+//   list is demanded of the layout. `npm run world` reads the list the same way (`tools/lib/world-core.mjs`, unitAreaIds).
+// - A unit whose `area` is `all`: `kit/02-SUBJECT.md`, The units, the row of `hands`, Area: "all". No one area is demanded of the layout.
+// WHAT a sheet copies of the layout for such a unit, the kit does not say beyond "its area in `world/layout.json`" (`kit/00-README.md`,
+// Working protocol, point 5). A part of an area under "Area <id>:", or single solids each with its area, is its writer's choice: no line
+// of the kit allows it. This reader does not read such a block: it stays a fault by name, as any block it does not know.
 
 /** A number as its file writes it (`1.0` stays `1.0`): the sheet copies numbers, it does not round them. */
 export class Raw {
@@ -79,6 +91,13 @@ export function overLines(v, depth = 0) {
   return JSON.stringify(v);
 }
 
+/** The area ids a unit of the config names: "2a" is one, "1, 2, 2a, 9" is four, `all` is every area of the layout (as `tools/lib/world-core.mjs`, unitAreaIds, reads them). */
+export function unitAreas(own, lay) {
+  const text = String(plain(own.area) ?? '').trim();
+  if (text === 'all') return (lay.areas ?? []).map((a) => String(plain(a.id)));
+  return text.split(',').map((s) => s.trim()).filter(Boolean);
+}
+
 /** The lists of an area that the sheet writes apart, one thing a line, in the sheet's order. */
 export const AREA_LISTS = ['solids', 'openings', 'doors', 'path', 'fires', 'cameras', 'obstacles'];
 
@@ -96,8 +115,14 @@ export function sheetAgain({ sheet, unit, config, layout, paths, readFile }) {
   const faults = []; const moved = []; let held = 0;
   const own = cfg.units?.[unit];
   if (!own) return { text: sheet, moved, faults: [`units has no unit \`${unit}\``], held };
-  const area = (lay.areas ?? []).find((a) => String(plain(a.id)) === String(plain(own.area))) ?? null;
-  if (!area) faults.push(`${paths.layout} has no area ${plain(own.area)}, the area of \`${unit}\``);
+  // The unit's area: one area of the layout, a list of them, or `all`. One area is demanded as before; of a list, every one; of `all`, none.
+  const areaOf = (id) => (lay.areas ?? []).find((a) => String(plain(a.id)) === id) ?? null;
+  const all = String(plain(own.area) ?? '').trim() === 'all';
+  const ids = unitAreas(own, lay);
+  const many = all || ids.length > 1;
+  const area = many ? null : areaOf(String(plain(own.area)));
+  if (!many && !area) faults.push(`${paths.layout} has no area ${plain(own.area)}, the area of \`${unit}\``);
+  if (many && !all) for (const id of ids) if (!areaOf(id)) faults.push(`${paths.layout} has no area ${id}, an area of \`${unit}\``);
   const rows = sheet.split('\n');
   const out = [];
   const C = esc(paths.config); const L = esc(paths.layout);
@@ -124,6 +149,13 @@ export function sheetAgain({ sheet, unit, config, layout, paths, readFile }) {
     if (new RegExp(`^\`${C}\`, \`units\\.${esc(unit)}\` \\(without \`build\``).test(row)) {
       const { build, ...rest } = own; void build;
       at = put(row, at, lines(rest), `units.${unit}`);
+    } else if ((m = new RegExp(`^\`${C}\`, \`creatures\\.([^\`\\s]+)\` \\(without \`build\``).exec(row))) {
+      // A creature's block: the config's entry without `build`, only in the sheet of the unit the creature names.
+      const creature = cfg.creatures?.[m[1]];
+      if (!creature || typeof creature !== 'object' || Array.isArray(creature) || creature instanceof Raw) { faults.push(`line ${at + 1}: creatures has no creature ${m[1]}`); out.push(row); at += 1; } else if (plain(creature.unit) !== unit) { faults.push(`line ${at + 1}: creatures.${m[1]} is a creature of the unit \`${plain(creature.unit)}\`, not of \`${unit}\``); out.push(row); at += 1; } else {
+        const { build, ...rest } = creature; void build;
+        at = put(row, at, lines(rest), `creatures.${m[1]}`);
+      }
     } else if ((m = /^`views\["([^"]+)"\]`:$/.exec(row))) {
       heldViews.add(m[1]);
       if (cfg.views?.[m[1]] === undefined) { faults.push(`line ${at + 1}: views has no view "${m[1]}"`); out.push(row); at += 1; } else at = put(row, at, lines(cfg.views[m[1]]), `views["${m[1]}"]`);
