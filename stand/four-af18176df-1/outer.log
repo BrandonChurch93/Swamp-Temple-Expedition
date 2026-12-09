@@ -1,0 +1,10 @@
+BEFORE THE FOUR 10:44:33: wt head af18176df30efd7de58ae9c9becc23ec70b2e906; git status --porcelain lines: 0; main worktree lines: 0
+HEAD detached at af18176df
+nothing to commit, working tree clean
+FOUR-DIAG four-af18176df-1 START 10:44:33 head af18176df30efd7de58ae9c9becc23ec70b2e906 with 23256994646f030b2c0bb4a28cb2688bc6451285, switch none, free disk 3505 MB
+FOUR-DIAG four-af18176df-1 EXIT 0 12:06:08 4895 s
+least disk: 1112 MB; least avail: 4457 MB; lines 969
+driver files: 0; launched: 0; exit lines: 0; of them exitCode=0 signal=null: 0
+AFTER THE FOUR 12:06:08: wt head af18176df30efd7de58ae9c9becc23ec70b2e906; git status --porcelain lines: 0
+HEAD detached at af18176df
+nothing to commit, working tree clean

@@ -1,0 +1,51 @@
+THE FOUR, ONCE, ON THE HEAD THAT WOULD LAND (n3462 point 3; n3463 3e: under (b), no switch, no preload; n3466 point 5).
+Written 12:08 PM MT, Dec 9, 2026 (the clock). MEASURED from the print unless it says STATED. Nothing here is called mended.
+
+HEAD: af18176df30efd7de58ae9c9becc23ec70b2e906 (branch agent/perform-stand-take38; parents 152cdb5fa and main 232569946).
+RAN: 10:44:33 to 12:06:08 MT, 4,895 s, alone on the machine, one worker, exit 0. Scratch tree out/work/perform/wt.
+FILES (this folder, stand/four-af18176df-1/): four.log (the print, raw), memory-5s.txt (969 readings, one every 5 s),
+  outer.log (git status before and after, the start and end lines). The scripts: stand/preload/four-diag.sh.txt and
+  batchd-sw.sh.txt, run with SWITCH=none (the print's line 17: DEBUG, NODE_OPTIONS and PW_EXIT_DIR empty).
+
+GIT STATUS of the tree: clean before (10:44:33, 0 lines) and after (12:06:08, 0 lines), head unmoved (outer.log).
+
+EACH COMMAND, its exit code and counts (four.log):
+  the merge of main into the head: exit 0, a no-op (line 1: the head reads af18176df)
+  npm ci: exit 0
+  1. npx tsc --noEmit -p . : clean (TSC-OK, line 7)
+  2. npm run build: exit 0 (line 10)
+     (the take before the lines: exit 0; its file's sha256 begins 8c73f1fa, line 15)
+  3. npx vitest run --exclude tests/hands/reading.test.mjs --maxWorkers=1, 10:45:46 to 12:04:14: exit 0
+       Test Files  253 passed (253)
+       Tests       2761 passed | 1 expected fail | 2 skipped (2764)
+       failed: 0 files, 0 tests. Duration 4707.75 s.
+       tests/tools/seq.test.mjs (the file whose one line failed on 23670d067): 32 tests, passed, 290 s.
+       tests/hands/reading.test.mjs is left out, as in every four of mine.
+  4. npm run determinism: exit 0; "PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a
+       run and out of order" (line 1333)
+  and the take whole (npm run perform -- --take whole): exit 0; 41,152 ticks; sha256 of the take's file
+       8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322, the same before the lines and after them,
+       and the same as in the four on 23670d067 (stand/four-23670d067-1.log).
+
+LINES HOLDING "has been closed", over the whole output (four.log and outer.log): 0.
+No browser closed by the print. With no switch the driver wrote no line of its own: the exit code and signal of each
+browser are not on paper (the lead's point 3 of 10:47 AM).
+
+THE WATCH (memory-5s.txt; its "avail" is MemAvailable of /proc/meminfo, its "disk" is df of out/work):
+  least free memory: 4,457 MB at 11:40:11 (that line: group 7,236 MB, browser 11 processes, 2,968 MB, the largest 1,512 MB)
+  the group's memory at its most: 7,297 MB, of a limit of 7,829 MB (the cache of files counts in it)
+  least free disk: 1,112 MB, first at 11:56:12; at the start 3,505 MB; so the run wrote 2,393 MB at its most.
+  Free at its end 1,164 MB. Never under 300 MB. Nothing is cleared.
+  oom_kill reads 5 in every one of the 969 lines.
+
+THE KILL COUNTERS (stand/kill-counters.txt; readings at 10:52:15 and at 12:06:32 MT), in the lead's words of 10:56 AM:
+  5 on the counter (the group's memory.events and /proc/vmstat), 5 dated lines in the kernel's log, the newest on
+  Dec 6 (22:25 MT); the same at the start, through the run and at the end. So no memory kill by the kernel fell in
+  this four, and today's two closed browsers were not memory kills by the kernel. Nothing more is found. The log's
+  want of segfault and trap lines is a hint, not a proof. The peak (7,420 MB) has no date and says nothing of today.
+  The cause of the two closed browsers stays UNKNOWN.
+  The machine's boot time: btime 1796292046 of /proc/stat = Dec 3, 2026, 03:00:46 MT (10:00:46 UTC).
+
+WHAT THIS PRINT IS: whole by n3462 point 4 (every test passed, no browser closed), on the lead's terms: it counts
+only if the hold lands next, and it lands on the lead's word alone after his own check of the head and the pair.
+The side room's low roof stays an open fault until its fix lands.
