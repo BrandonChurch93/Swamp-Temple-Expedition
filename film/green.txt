@@ -1,0 +1,18 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/film-wt
+
+ ✓ |others| tests/tools/film.test.mjs (60 tests) 11969ms
+       ✓ draws nothing again where nothing changed, and gives the same film  510ms
+       ✓ draws only the chunk whose take changed  647ms
+       ✓ draws again a chunk whose file is no longer the one its record names, and one whose record is gone  802ms
+       ✓ draws every chunk again on another commit of the code that draws  996ms
+       ✓ is caught where the chunks were joined in another order  1761ms
+       ✓ adds the sound and still copies the picture  1294ms
+       ✓ draws in no more lanes at once than the render processes of one machine  2013ms
+     ✓ gives no film and writes no record of one where the joined file is not as its chunks are  1406ms
+
+ Test Files  1 passed (1)
+      Tests  60 passed (60)
+   Start at  23:35:47
+   Duration  12.32s (transform 126ms, setup 0ms, import 175ms, tests 11.97s, environment 0ms)
+

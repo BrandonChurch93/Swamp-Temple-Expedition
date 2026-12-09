@@ -1,0 +1,7 @@
+audiomap: base 051f91294f80 film 051f91294f80; FAIL lines 3
+cut: base a22d81780c06 film a22d81780c06; FAIL lines 7
+gate-phase1: base f674d79444db film f674d79444db; FAIL lines 3
+gate-phase2: base 7925eacdca77 film 7925eacdca77; FAIL lines 2
+judged: base d7be49ce0389 film d7be49ce0389; FAIL lines 4
+parts: base 474215d2af16 film 474215d2af16; FAIL lines 1
+sound-scratch: base 5a06ecd354d8 film 5a06ecd354d8; FAIL lines 2

@@ -1,0 +1,9 @@
+exact s01: 6 frames proven; worst frame 2 R 0.51; frame 0 R G B +0.36 +0.05 +0.02; pass false; tags bt709 bt709 bt709 tv
+exact s02: 4 frames proven; worst frame 2 R 0.51; frame 0 R G B +0.34 +0.05 +0.00; pass false; tags bt709 bt709 bt709 tv
+exact s03: 8 frames proven; worst frame 2 R 0.51; frame 0 R G B +0.32 +0.03 +0.02; pass false; tags bt709 bt709 bt709 tv
+roughcut-filter s01: 6 frames proven; worst frame 4 B -0.66; frame 0 R G B +0.10 +0.15 -0.26; pass false; tags bt709 bt709 bt709 tv
+roughcut-filter s02: 4 frames proven; worst frame 1 B -0.44; frame 0 R G B +0.08 +0.16 -0.27; pass true; tags bt709 bt709 bt709 tv
+roughcut-filter s03: 8 frames proven; worst frame 6 B -0.65; frame 0 R G B +0.05 +0.14 -0.26; pass false; tags bt709 bt709 bt709 tv
+as601 s01: 6 frames proven; worst frame 2 B -3.17; frame 0 R G B +2.36 -2.68 -3.03; pass false; tags bt709 bt709 bt709 tv
+as601 s02: 4 frames proven; worst frame 3 B -3.19; frame 0 R G B +2.38 -2.66 -3.01; pass false; tags bt709 bt709 bt709 tv
+as601 s03: 8 frames proven; worst frame 3 B -3.20; frame 0 R G B +2.40 -2.65 -3.02; pass false; tags bt709 bt709 bt709 tv

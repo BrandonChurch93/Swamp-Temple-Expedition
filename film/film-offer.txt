@@ -1,0 +1,90 @@
+OFFER: the film core and its tests (n3578 point 2; n3593 (c)). tools_builder, Dec 9, 2026.
+Branch agent/tools-film, ONE commit over lead/batch16 0dedd700020e2f990426081772fa338a505b4e10. The head is in the mail and
+in the report (it is not known while this text is written). Labels: MEASURED, STATED, UNKNOWN, FORECAST.
+
+FILES (three, all NEW; nothing else changed; no file outside my label; nothing under world/, sound/, references/, kit/, config/)
+  tools/lib/film-core.mjs     22,759 bytes   what the film works out: settings, shots, chunks and keys, reuse, lanes, the
+                                             words for ffmpeg, the stream's faults, the proof of colour, records. Plain
+                                             functions on data: it draws nothing, reads no disk, starts no program.
+  tools/lib/film-run.mjs      12,243 bytes   ffmpeg's and the disk's side: one chunk from frames to a proven file, the
+                                             join, the proof of the joined film against its chunks, runFilm.
+  tests/tools/film.test.mjs   37,832 bytes   60 tests. Every frame is made by code (96 by 54, colours that rise down the
+                                             frame); no page is opened, no real chunk, no render.
+NOT WRITTEN, by the rulings: tools/film.mjs (the command's entry), the line in package.json, the block in the config.
+NO OLD TEST LINE MOVES: all three files are new; no expect of another test is touched.
+
+THE TWO TEXTS FOR THE DEPUTY'S HAND AT THE MERGE (n3593 (c)); neither is in the commit
+1. package.json, scripts:    "film": "node tools/film.mjs"
+   (tools/film.mjs does not exist yet: the line names a file I write only on the lead's word; until then the line would
+   fail. Say whether I write it now, reading the block below, to be run on no page.)
+2. config/showcase.json, under `tools`, beside `animatic`: a PROPOSAL, each number the lead's to name:
+   "film": {
+     "folder": "out/work/film",
+     "proof": { "maxMeanDifference": 0.5, "everyFrames": 30 },
+     "encoder": { "threads": 4, "aqMode": 3, "preset": "slow",
+                  "filter": "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p" },
+     "quality": <the lead's number for the tier film; none is proposed: no real chunk was encoded>,
+     "sound": { "encoder": <the lead's>, "bitrate": <the lead's> },
+     "note": "..."
+   }
+   What the block does NOT repeat, because the config has it: fps (film.fps, 30), the lanes (work.renderProcessesPerMachine,
+   2), the disk rule (work.freeDiskGb, 10), the file's words and its four colour tags (tools.animatic.file: libx264, h264,
+   yuv420p, bt709 bt709 bt709 tv, the plain words, +faststart), the tier (tiers.film).
+   maxMeanDifference 0.5 is the lead's (lead-0157; "The 0.5 stays for later files."). everyFrames 30 is MY proposal (one
+   proven frame a second, and always the first and the last of a chunk): no measure stands behind it. threads, aqMode and
+   preset are film.roughCut.encoder's. The filter is the rough cut's with the exact rounding added (finding 2).
+   UNKNOWN, asked: the film's width and height. film.finalResolution reads "4K only" in words; `formats` names preview,
+   sceneStill and window, no size for the film. The core takes width and height as numbers; say where they are read.
+
+WHAT IT DOES (kit/05-ARCHITECTURE.md, The helper commands; Recording and rendering)
+- Chunks cut at shot boundaries: one chunk a shot of cut/CUTLIST.json's byFrame.shots; a gap, a frame shown twice, a
+  wrong count or a name used twice is refused and named.
+- The key: the kit's four (take, tier, size, commit) plus, MY CALL, the first frame of the take, the count of frames
+  and the encode's settings (so a moved shot or another encode is drawn again). The folder, the lanes, the disk rule and
+  the proof's step are not in the key.
+- Reuse: a chunk stands only where its key is its record's, its file is there with the record's sha256, and its proof
+  passed. The render log names the chunks reused and the chunks drawn, and why each is drawn.
+- Lanes: never more than the render processes of one machine.
+- Disk: read before the first chunk and between chunks; under the rule nothing is drawn.
+- ONE MATRIX (the lead, 2:58 PM): every chunk by the same words; the filter brings every frame to the one matrix and
+  range; the four colour tags are written into every chunk; a filter that names another matrix or range than the tags
+  is refused before a frame is drawn. The join copies the picture (no word of an encode); the sound is added there.
+- Proof: a chunk against its drawn frames (the first, the last, every so-many-th), signed mean of R, G, B, beyond the
+  limit in any proven frame on either side: no record, frames kept, never joined. The joined film against its chunks,
+  frame by frame at the same step: beyond the limit, or another count of frames: no film is given, no record of one.
+- Frames are deleted once their chunk is encoded AND proven (kit/05: "deletes frames once their chunk is encoded"):
+  the code deletes that chunk's own frame-NNNNNN.png files, and its folder where it is then empty; nothing else.
+- `draw` and `join` are handed in: runFilm opens no page. A test hands it a draw that makes small frames by code.
+
+FINDINGS (MEASURED, ffmpeg 8.0.1, six bands of colour, 96 by 54; film4/measure.txt, measure2.txt, measure.mjs)
+1. -color_primaries and -color_trc, given only as words after the encoder, are NOT written into the file: the encoder
+   takes them from the frame. So the tags are set on the frames (setparams, made from file.colour) and all four are read
+   back by ffprobe from every chunk and from the film.
+2. swscale's plain rounding darkens: brought to BT.709 and read back plainly: -0.96 -1.19 -1.10 of 255; both with exact
+   rounding: +0.34 +0.18 +0.06. The rough cut's filter, without the flags, read worst -0.53 here: over the 0.5. So the
+   film's filter names flags=accurate_rnd+full_chroma_int, and a file is read back with them.
+3. THE LIMIT OF THE PROOF: the signed mean of a whole frame is small where a frame's colours balance each other, whatever
+   the matrix: six balanced bands brought to BT.601 and tagged BT.709 read +0.18 -0.26 +0.33, inside 0.5. The same holds
+   for chunks joined in another order where their means are alike. The tests' frames lean one way and are caught; the
+   world's frames lean too (the preview's r6 was caught at -1.15), but not every picture must. ASKED: is a further measure
+   wanted (for example the mean absolute difference beside the signed one, with its own limit)? I add none unasked.
+4. Flat colours alone hold their rounding (+0.51 red on a flat frame): the tests' frames rise down the frame.
+
+TESTS (MEASURED, sparse tree out/work/film-wt; it lacks out/, src/ in part and the models: the seven reds below are of that)
+- RED first: film4/red.txt: with the two libs moved aside the file fails whole ("Cannot find module"). It was made when
+  the file held 59 tests; the 60th came after.
+- GREEN: tests/tools/film.test.mjs 60 of 60, rc 0 (film4/green.txt), 13 s.
+- BROKEN COPIES: 41 changes, each made alone in film-core.mjs or film-run.mjs and put back: every one red, rc 1
+  (film4/mutations.txt). Among them: a key part left out (six), a changed key reused, a file other than the record's
+  reused, as many lanes as chunks, the tags not set on the frames, the join encoding again, a tag not written passing,
+  the limit not held, only one side held, the sign dropped, the last frame not proven, no frame proven passing, the file
+  read back by another matrix, plain rounding, a failed proof still getting its record, the frames not deleted, the
+  disk not read, chunks in another order, a film whose proof fails still given.
+- tsc --noEmit rc 0. tests/tools one file at a time (film4/checks.txt): 29 files rc 0; seven rc 1 with the base's own
+  counts and the SAME failing tests by name as lead/batch16 in a sparse tree (film4/reds-against-base.txt): audiomap 3,
+  cut 7, gate-phase1 3, gate-phase2 2, judged 4, parts 1, sound-scratch 2 (green in the whole tree by the deputy, n3583).
+
+WHAT WAS NOT RUN
+No build, no page, no draw of the world, no real chunk, no film render, no join of real files, npm test as a whole, no
+run in a whole tree. A real run is refused on my machine in any case: work.freeDiskGb is 10 and I hold about 1.6 GB.
+REMOVALS: none by me. The tests remove only their own temp folders made in that run (the repo's convention).

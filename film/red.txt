@@ -1,0 +1,20 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/film-wt
+
+ ❯ |others| tests/tools/film.test.mjs (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/film.test.mjs [ tests/tools/film.test.mjs ]
+Error: Cannot find module '../../tools/lib/film-core.mjs' imported from /home/user/workspace/Swamp-Temple-Expedition/out/work/film-wt/tests/tools/film.test.mjs
+ ❯ tests/tools/film.test.mjs:12:1
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  23:25:23
+   Duration  266ms (transform 62ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
