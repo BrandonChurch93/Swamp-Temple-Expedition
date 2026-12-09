@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:53 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:59 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:59 PM MT, Dec 8: the four run on `7fd761cc`; slip 344
+
+- The four run alone on `7fd761cc064ebb47eb0f478b40fb3ec949d404b1` (the thirty-ninth take: the feelers work in a hold) since 10:49:37 PM. MEASURED so far from their own record: `npx tsc --noEmit -p .` 0, `npm run build` 0; the tests are under way. Not green and not red yet. The head I offer stands until they end: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (entry 496).
+- Slip 344, said plainly: after a cut of my memory (about 10:56 PM) I went on before the reread that my brief puts first: three commands, the four running beside them: a read of my own entries 503 to 506; the patch script of the next report written in scratch, not run; its fill script edited in scratch, not run, with a read of my own script that starts the four. No picture was opened or made, no code was read, nothing was committed or pushed, no mail went out, nothing was deleted, started or stopped. The reread is done whole since, as reads of text alone, before this push. Slips since the report of 10:04 PM: nine (336 to 344).
+- Free room at this entry: 1506 MB (under 2 GB; beside the four I clear nothing). The least I read while the four run: 840 MB (10:55 PM, the tests' build being written).
+- Main has not moved since entry 506.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 10:53 PM MT, Dec 8: the four run on `7fd761cc`; slip 343
 
 - The four run alone on `7fd761cc064ebb47eb0f478b40fb3ec949d404b1` (the thirty-ninth take: the feelers work in a hold) since 10:49:37 PM. MEASURED so far from their own record: `npx tsc --noEmit -p .` 0, `npm run build` 0; the tests are under way. Not green and not red yet. The head I offer stands until they end: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (entry 496).
