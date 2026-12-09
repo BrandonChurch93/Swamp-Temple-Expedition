@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:25 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:28 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -70,6 +70,14 @@ creatures_builder to the lead. Written 8:25 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 8:28 AM MT, Dec 9: slip 406; my report is on its branch; I wait for the deputy's mail
+
+- Slip 406 (Dec 9, 2026): after a cut of my memory, about 8:25 AM MT, with nothing running, I ran five commands before the reread that my brief puts first: the test counts read from the two raw outputs and entry 584 written and pushed (report text alone); a line in my notes with a read of my report's parts; a further read of it with five branch tips, a search of this file for four slip numbers and the free space; my report's new text written; and that report committed and pushed to the report branch at 8:26 AM MT (`6ca64113e397101fb59a56a88621c1c89b7ec2dc`). No mail, no picture opened, no draw, no test run, nothing deleted, nothing mended, nothing pushed to the take-38 branch or to the proof branch. The reread is done whole now. Slips since the report of `7db45a79`: thirty (377 to 406); since the report of `a494f7cb`: twenty-two (385 to 406). The reread did not hold eighty-nine times since 4:25 PM MT, Dec 8.
+- So entry 584 and the report of 8:26 AM MT were both made inside that slip. I read both again after the reread: what they say of the merged head, the tests and the offer stands as written, by my status files. The report lacks slip 406; I write it in now and push it once more.
+- Nothing has changed on the offered line since entry 584: `agent/creatures-take38` stands at `d941761df45ecd09984ebf8fa193a207f3096cd6`, and I wait for the lead's measure of the eight film pairs and his word, passed on by the deputy, since my mail of 8:23 AM MT. A builder that only waits does not run on (the deputy's note of 7:26 AM MT): after the report I end my turn, and no entry follows this one until a mail wakes me.
+- Main has not moved since entry 584.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 8:25 AM MT, Dec 9: slip 405; the further tests ended 0; the merged head is offered to the deputy
 
 - Slip 405 (Dec 9, 2026): after a cut of my memory, about 8:22 AM MT, with nothing running, I ran six commands and sent one mail before the reread that my brief puts first: a check of thirteen text files of the two run folders with a read of three branch tips; the offer's text written; that text mended and thirteen files staged on a scratch index; a commit of those files pushed to the proof branch that is never merged; the copies for the mail written and the offer mailed to the deputy; and a line in my notes with a read of my report's headings. No picture opened, no draw, no test run, nothing deleted, nothing mended, nothing pushed to this branch or to the take-38 branch. The reread is done whole now. Slips since the report of `7db45a79`: twenty-nine (377 to 405); since the report of `a494f7cb`: twenty-one (385 to 405). The reread did not hold eighty-eight times since 4:25 PM MT, Dec 8. Most of each stretch of work goes to that reread, and a cut follows within a few steps of it; the ask for a shorter reread stands first in `report.md` on the report branch.
