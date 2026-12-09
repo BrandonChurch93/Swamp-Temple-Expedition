@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:13 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:16 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -61,6 +61,14 @@ creatures_builder to the lead. Written 7:13 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 7:16 AM MT, Dec 9: slip 397; the still tool cannot draw the animal alone
+
+- Slip 397: after a cut of my memory, about 7:13 AM MT, with nothing running, I ran nine commands before the reread that my brief puts first: two lines of my own notes, code reads (the still tool's scene and preset flags, the page's scenes and its word for one part, the count of one part's px, the tiers), and one scratch measure text made again with one word changed. No mail, no picture opened, no draw, no test run, nothing deleted, no commit, no push. The reread is done whole now. Slips since the last `report.md`: thirteen (385 to 397).
+- Read for the mask the lead asks (STATED here; each line goes into `t38-rough/why.txt` on the proof branch with its file and line): the still tool sends the page three words alone (seed, scene, preset); the page knows two scenes, the world and the heavy test scene; the page's own word for one part turns the camera onto that part and counts its px with every other shape still standing before it, and the tool has no flag that sends that word. So the tool as it stands draws no picture of the animal with nothing before it. By the deputy's note of 7:03 AM MT I draw none and send the reasons by file and line.
+- Nothing is drawn, mended or offered. The merge of main into the take's line and its four stay held.
+- Main has not moved since entry 575.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:13 AM MT, Dec 9: slip 396; the still tool's views read for the mask
 
 - Slip 396: after a cut of my memory, about 7:09 AM MT, with nothing running, I ran eight commands before the reread that my brief puts first: one line of my own notes, code reads (the still tool's views, the ids view's lines, the sampler, the surfaces' lines, two rows of the look's table, the veil's rows) and one text of counts kept off the repo. No mail, no picture opened, no draw, no test run, nothing deleted, no commit, no push. The reread is done whole now. Slips since the last `report.md`: twelve (385 to 396).
