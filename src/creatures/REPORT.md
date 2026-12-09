@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:58 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:07 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -35,6 +35,15 @@ creatures_builder to the lead. Written 3:58 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 4:07 AM MT, Dec 9: the one test is green alone; the proof's first still is being drawn; slip 375
+
+- The four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, both results named as the lead's note n2780 asks, MEASURED from the runs' own files. In the whole run (2:51:09 AM to 3:56:46 AM MT): `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; `npm run determinism` exit 0; `npm test` exit 1 with one test of `tests/tools/seq.test.mjs` stopped by an ended browser ("Test Files  1 failed | 252 passed (253)"; "Tests  1 failed | 2745 passed | 1 expected fail | 2 skipped (2749)"). Run again alone on the same head, the page built first, 3:57:56 AM to 4:03:08 AM MT: exit 0; "Test Files  1 passed (1)"; "Tests  32 passed (32)"; "Duration  310.81s"; the blockout trial 111,529 ms. Free: 2,049 MB after room was made, 1,485 MB before that run, 1,484 MB after it.
+- The probe on the merged tree, no draw, raw output kept as a file: the spider stands in the frame before every still solid in eight views alone: `gate.test`, `logrun.test`, `roots.test`, `roots.walker`, `escape.test`, `escape.walker`, `spider.test`, `spider.walker`. Those are the eight rows the batch's text names.
+- The proof (step 3 of the deputy's note n3409) began 4:04 AM MT. The first still at the rough tier (`landing.test`, after, 2,720 by 1,530) took 116 s, MEASURED. FORECAST for the 44 rough stills: 85 minutes, over the 60 the note names; so the number went to the deputy by mail at 4:07 AM MT, as the note orders, and the drawing goes on, one still at a time, each run under 120 minutes: the after side first, since the build stands on that head. The film and ids stills of the eight named rows are not yet timed.
+- Slip 375, said plainly: after a cut of my memory at about 3:57 AM MT I went on before the reread of my saved brief: five commands (the alone run's output read; a scratch script written and the build with the alone run started; entry 549 written and pushed; a wait begun; one poll of it). No mail, no picture opened or made, no draw, nothing removed. The reread was then done whole, beside the alone run. The reread has now not held fifty-eight times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 549.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 3:58 AM MT, Dec 9: the four on the merged head ended; one test stopped by an ended browser, run again alone now
 
 - The four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` (the take's branch with main `1ae62470a4108e88a644ba32346c424128668f49` merged in), alone, 2:51:09 AM to 3:56:46 AM MT, MEASURED from the run's own files: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0; `npm run determinism` exit 0; `npm test` exit 1, printed: "Test Files  1 failed | 252 passed (253)"; "Tests  1 failed | 2745 passed | 1 expected fail | 2 skipped (2749)"; "Duration  3867.39s".
