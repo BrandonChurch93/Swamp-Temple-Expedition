@@ -5,7 +5,7 @@
 // A stand-in is grey and plain (kit/03-METHOD.md): nothing here says how a thing looks.
 import { HANDS as HANDS_UNIT, handShape, handsOf, handsWith, lanternShape, swingShape, type HandsSlot } from '../../hands/shapes.ts';
 import { NO_TURN, turnAboutY, type DrawList, type PlanPoint, type Pose, type StandIn, type StandInShape } from '../../core/draw.ts';
-import type { Floor, Ground, GroundKind, HandName, Place, Shape, Solid, TickContext, Vec3, Water, World } from '../../walk/contract.ts';
+import type { Ceiling, Floor, Ground, GroundKind, HandName, Place, Shape, Solid, TickContext, Vec3, Water, World } from '../../walk/contract.ts';
 import { bottomOf, gapTo, inside, topOf, turned } from '../../walk/geometry.ts';
 import type { LayoutArea, LayoutSolid, WalkSources } from '../../walk/sources.ts';
 import { actsFrom, placeOf, startWalk, step as stepTable } from '../../walk/step.ts';
@@ -308,7 +308,8 @@ const withKind = (unit: string, floor: Floor): Floor => { const ground = groundK
  * The ground of a unit as the layout gives it: its floors (floors, steps, platforms), its solids (walls, pillars,
  * statues, plinths, rocks, trees, things that stand), its waters, the boxes the layout keeps the walker out of,
  * and the joined floors. What moves is left out: its system hands it over at every tick. Roots, webs and roofs
- * stop nobody.
+ * stop nobody. The roofs (the layout's ceilings that stand still) go into a list of their own, each once, which
+ * the moving never reads (src/walk/contract.ts, Ground.ceilings); a unit that has none leaves the list out.
  */
 export function groundOf(sources: WalkSources, unit: string, places: Place[]): Ground {
   const area = areaOf(sources, unit);
@@ -316,7 +317,8 @@ export function groundOf(sources: WalkSources, unit: string, places: Place[]): G
   const solids: Solid[] = things.filter((t) => SOLID_KINDS.includes(t.solid.kind)).map((t) => ({ id: t.name, shape: walkShape(t.solid) }));
   for (const keep of area.walk_keep_out ?? []) solids.push({ id: keep.name, shape: boxBetween(keep.min, keep.max) });
   const waters: Water[] = things.filter((t) => t.solid.kind === WATER_KIND).map((t) => ({ id: t.name, shape: walkShape(t.solid) }));
-  return { floors: [...floorsOf(area), ...joinsOf(sources, unit).map((j) => ({ id: j.id, shape: j.shape }))].map((floor) => withKind(unit, floor)), solids, waters, places };
+  const ceilings: Ceiling[] = things.filter((t) => t.solid.kind === KIND.ceiling).map((t) => ({ id: t.name, shape: walkShape(t.solid) }));
+  return { floors: [...floorsOf(area), ...joinsOf(sources, unit).map((j) => ({ id: j.id, shape: j.shape }))].map((floor) => withKind(unit, floor)), solids, waters, places, ...(ceilings.length > 0 ? { ceilings } : {}) };
 }
 
 /** Every stand-in of a unit: each thing as the layout has it, but for those `over` gives another list for (none: it is gone). */

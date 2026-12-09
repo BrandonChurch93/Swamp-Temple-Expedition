@@ -13,6 +13,7 @@ import { pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
 import { stoneOf } from './stone.ts';
 import { vinesOf } from './vines.ts';
 import { UNIT } from './system.ts';
+import { discBuilt } from './draw.ts';
 
 interface Solid { name: string; kind: string; centre: number[]; size?: number[]; travel?: number[] }
 interface Camera { picture: string; picture_size: number[]; p: number[]; look_at: number[]; vfov_deg: number }
@@ -106,7 +107,9 @@ describe('the built dressing of the gate', () => {
     const modelsOf = (list: DrawList): BuiltModel[] => list.filter((t): t is BuiltModel => t.is === 'model' && !stone.has(t.file));
     const states = wayStates();
     expect(states.length).toBeGreaterThan(1);
-    for (const state of states) expect(modelsOf(drawn(UNIT, stateIn(UNIT, state))), state).toEqual(things);
+    // And the stone disc in the door's seat, the hands' built file (./draw.ts, discBuilt; `gate.test.ts` holds its count, its place and its file at every state), is none of the dressing either.
+    const lent = discBuilt(sources)!;
+    for (const state of states) expect(modelsOf(drawn(UNIT, stateIn(UNIT, state))).filter((model) => model.file !== lent.file), state).toEqual(things);
   });
 
   it('puts on every mesh a material name of kit/02-SUBJECT.md, Materials, in lower case with hyphens, or the one name the kit lacks, and gives each sheet the table names', () => {
