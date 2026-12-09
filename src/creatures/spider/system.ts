@@ -118,7 +118,25 @@ function stepBody(slot: SpiderSlot, ctx: TickContext, n: SpiderNumbers): { body:
   return { body: { p, yawDeg: slot.body.yawDeg + turn }, cameM };
 }
 
+/**
+ * The flood takes the body that lies fallen (the lead's ruling of Dec 8, 2026, 4:48 PM MT, as the deputy's note
+ * n3183 passes it on): it lies where it fell until the table comes to the first state of the area whose water rises
+ * in the hall, and from that tick on the slot says so and the body is not drawn. Time only goes forward: once
+ * taken it stays taken, in a set-back of the way out too.
+ */
+function flooded(slot: SpiderSlot, world: World, at: string): SpiderSlot {
+  if (slot.taken || slot.action !== 'fallen') return slot;
+  const flood = spiderNumbers(world).states.flood;
+  if (flood === null) return slot;
+  return routeIndex(world, at) >= routeIndex(world, flood) ? { ...slot, taken: true } : slot;
+}
+
 function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
+  return flooded(stepOwn(slot, ctx), ctx.world, ctx.table().at);
+}
+
+/** The spider's own tick: its body, its feet and what it does next. */
+function stepOwn(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
   const { world, tick } = ctx;
   const n = spiderNumbers(world);
   const at = ctx.table().at;
@@ -245,7 +263,7 @@ function make(world: World, at: string): SpiderSlot {
   const atFight = { p: n.fight, yawDeg: headingTo(n.fight, n.walkerFight, n.upHallDeg) };
   if (at === n.states.rears) return standing(world, 'rear', 0, atFight, n.travelM);
   if (at === n.states.opening) return standing(world, 'standOff', 0, atFight, n.travelM);
-  return standing(world, 'fallen', 0, atFight, n.travelM);
+  return flooded(standing(world, 'fallen', 0, atFight, n.travelM), world, at);
 }
 
 /** The spider's system. Its body stops nobody on the blockout: no shape is handed to the walk for it. */
