@@ -1,0 +1,12 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3469[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit [33m 374[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut [33m 1656[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 08:37:03
+[2m   Duration [22m 4.84s[2m (transform 630ms, setup 0ms, import 1.20s, tests 3.47s, environment 0ms)[22m
+
