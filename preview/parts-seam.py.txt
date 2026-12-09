@@ -41,12 +41,23 @@ for name, frames in R:
             mad = np.abs(used - png).mean()
             if sweep == 1: first1 = used; when = f'frame 0 = the drawn frame of tick {tick}, THE PNG\'S OWN TICK'
             elif fn == 0:
-                same = np.abs(used - first1).mean()
-                when = (f'frame 0; this part holds BOTH sweeps: its frame 0 is sweep 1\'s picture of tick {tick}, THE PNG\'S OWN TICK (to the s1 part\'s frame 0: signed {f3((used - first1).reshape(-1, 3).mean(0))}, mean absolute {same:.2f}); the join does not take this frame, it tells the part\'s colour' if same < mad + 1.0 and hold >= 4 and same < 3.0 else
+                same = np.abs(used - first1).mean(); x4 = dec(p, 'bt709' if m == 'bt709' else 'smpte170m', hold // 2); same4 = np.abs(x4 - first1).mean(); held = np.abs(x4 - used).mean()
+                when = (f'frame 0; this part holds BOTH sweeps: its frame 0 is sweep 1\'s picture of tick {tick}, THE PNG\'S OWN TICK (to the s1 part\'s frame 0: signed {f3((used - first1).reshape(-1, 3).mean(0))}, mean absolute {same:.2f}, where this part\'s frame {hold // 2} is {same4:.2f} from it); the join does not take this frame, it tells the part\'s colour' if hold >= 4 and same < same4 and held > 0 else
                         f'frame 0; to the s1 part\'s frame 0: signed {f3((used - first1).reshape(-1, 3).mean(0))}, mean absolute {same:.2f}: NOT sweep 1\'s picture: a later tick than the PNG')
             else: when = f'frame {fn} = SWEEP 2\'S FIRST PICTURE, the one the join takes: tick {tick + 8}, 8 TICKS LATER THAN THE PNG (no PNG of its own tick exists: the figure holds the walker\'s movement over 8 ticks too; to the s1 part\'s frame 0: signed {f3((used - first1).reshape(-1, 3).mean(0))})'
             judged = not (sweep == 2 and fn != 0)
             say(f'{name} sweep {sweep} ({os.path.basename(p)}; tags: {tags(p)}); {when}: as 601 {f3((x601 - png).reshape(-1, 3).mean(0))}; as 709 {f3((x709 - png).reshape(-1, 3).mean(0))}; THE SCRIPT READS IT AS {"709" if m == "bt709" else "601"}: {f3(dv)}; mean absolute {mad:.2f}; ' + (('WITHIN 0.5' if ok else 'BEYOND 0.5') if judged else ('within 0.5' if ok else 'beyond 0.5 (8 ticks later: not judged by this line; see the frame 0 line)')))
             if judged and not ok: bad.append(f'{name} sweep {sweep}')
-say('PARTS BEYOND 0.5 in the script\'s reading, at the PNG\'s own tick: ' + (', '.join(bad) if bad else 'none'))
+    # n3518 point 3: over the whole s2 part, the pair (sweep 1's picture, sweep 2's picture after it) that differs least
+    m = matrix(b); hb = nframes(b) // drawn; cs = 'bt709' if m == 'bt709' else 'smpte170m'
+    sm = L.read(b, m).astype(np.int16); pair = np.array([np.abs(sm[hb * j + hb // 2] - sm[hb * j]).mean() for j in range(drawn)])
+    best = None
+    for j in np.argsort(pair)[:5]:
+        x1 = dec(b, cs, hb * int(j)); x2 = dec(b, cs, hb * int(j) + hb // 2); md = np.abs(x2 - x1).mean()
+        if best is None or md < best[1]: best = (int(j), md, (x2 - x1).reshape(-1, 3).mean(0), float(pair[j]))
+    j, md, sg, smd = best; still = md < 1.5; over = bool(np.abs(sg).max() > 0.5)
+    say(f'{name} sweep 2 against sweep 1 WHERE THE TWO DIFFER LEAST (all {drawn} pairs of {os.path.basename(b)}: sweep 1\'s picture and sweep 2\'s picture after it; the five least by 96x54 numbers measured at full size, the least of them given): frames {hb * j} and {hb * j + hb // 2}, ticks {tick + 16 * j} and {tick + 16 * j + 8}: mean absolute {md:.2f} at full size ({smd:.2f} at 96x54; the median pair of the range {float(np.median(pair)):.2f} at 96x54); signed R G B, sweep 2\'s minus sweep 1\'s: {f3(sg)}; ' + ('HE STANDS THERE (under 1.5): ' + ('A SIGNED FIGURE PASSES 0.5: STOP' if over else 'the same colour, within 0.5') if still else 'NOWHERE IN THIS RANGE do two neighbours differ by under 1.5: he moves throughout; the signed figure holds movement and is not judged'))
+    if still and over: bad.append(f'{name} sweep 2 against sweep 1 where he stands')
+    del sm
+say('PARTS BEYOND 0.5 in the script\'s reading, at the PNG\'s own tick, or sweep 2 against sweep 1 where he stands: ' + (', '.join(bad) if bad else 'none'))
 open(outp, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')

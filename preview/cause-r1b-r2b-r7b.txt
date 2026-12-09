@@ -1,0 +1,7 @@
+WHERE THE DIFFERENCE ARISES (signed mean R G B of 255, full size, the --proof's own sampled frames): A = the chain's output before the encoder (BT.709 numbers) minus the part (read by the matrix the join reads it by); B = the joined file minus the chain's output; A + B = the joined file minus the part
+r1b sweep 1 (14 frames; the part read as smpte170m): A, the chain before the encoder minus the part: +0.28 -0.03 -0.14; B, the joined file minus the chain: +0.33 +0.08 +0.38; joined minus part: +0.61 +0.05 +0.23
+r1b sweep 2 (13 frames; the part read as smpte170m): A, the chain before the encoder minus the part: +0.26 -0.04 -0.13; B, the joined file minus the chain: +0.28 +0.06 +0.35; joined minus part: +0.55 +0.02 +0.22
+r2b sweep 1 (12 frames; the part read as smpte170m): A, the chain before the encoder minus the part: +0.23 -0.05 -0.21; B, the joined file minus the chain: +0.30 +0.11 +0.40; joined minus part: +0.53 +0.06 +0.19
+r2b sweep 2 (12 frames; the part read as smpte170m): A, the chain before the encoder minus the part: +0.17 -0.03 -0.22; B, the joined file minus the chain: +0.18 +0.05 +0.34; joined minus part: +0.35 +0.02 +0.12
+r7b sweep 1 (15 frames; the part read as smpte170m): A, the chain before the encoder minus the part: +0.24 -0.05 -0.09; B, the joined file minus the chain: +0.16 +0.03 +0.34; joined minus part: +0.41 -0.01 +0.25
+r7b sweep 2 (14 frames; the part read as smpte170m): A, the chain before the encoder minus the part: +0.22 -0.03 -0.07; B, the joined file minus the chain: +0.18 +0.03 +0.32; joined minus part: +0.40 -0.00 +0.24

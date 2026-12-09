@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""The joined file against the frame AS DRAWN (n3550 point 2). By code only; the seam PNG is read as numbers.
+usage: python3 join-png.py <join script> <parts folder> <seam folder> <joined mp4> <out text>
+1. For every range, at its FIRST tick (the only tick a seam PNG exists for): signed mean R G B of 255, full size, of
+   the s1 part's frame 0 minus the PNG (the part read by the join's matrix), of the joined file's frames off .. off+3
+   minus the PNG (the joined file read as BT.709), and of the joined frame minus the part's frame.
+2. For r1b and r2b, at three places of the range (its start, middle and end; four slots in a row at each, both sweeps):
+   the joined frame minus the part's frame of the same slot (no PNG exists for those ticks)."""
+import sys, os, glob, subprocess, numpy as np
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import joinlib as L
+js, d, seam, joined, outp = sys.argv[1:6]
+ns = L.load(js); R = ns['R']; matrix = ns['matrix']
+def dec(p, cs, n):
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error'] + (['-ss', '%.4f' % (n / 30 - 0.012)] if n else []) + ['-i', p, '-vf', 'setparams=colorspace=%s:range=tv,scale=flags=accurate_rnd+full_chroma_int,format=rgb24' % cs, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
+    return np.frombuffer(raw, np.uint8).reshape(540, 960, 3).astype(np.float64)
+lines = []
+def say(x):
+    print(x, flush=True); lines.append(x)
+def f3(x): return '%+.2f %+.2f %+.2f' % tuple(x.reshape(-1, 3).mean(0))
+say('1. EVERY RANGE AT ITS FIRST TICK, against the seam PNG (the frame as drawn); signed mean R G B of 255, full size')
+off = 0
+for name, fr in R:
+    tick = 2 * off; pn = glob.glob(os.path.join(seam, '*-%s-tick%06d.png' % (name, tick)))
+    png = np.asarray(Image.open(pn[0]).convert('RGB')).astype(np.float64)
+    a = os.path.join(d, name + '-s1.mp4'); m = matrix(a); P = dec(a, m, 0)
+    J = [dec(joined, 'bt709', off + i) for i in range(4)]
+    say(f'{name} tick {tick} ({os.path.basename(pn[0])}): the s1 part\'s frame 0 (read as {m}) minus the PNG: {f3(P - png)}; THE JOINED FILE minus the PNG: frame {off}: {f3(J[0] - png)}, {off + 1}: {f3(J[1] - png)}, {off + 2}: {f3(J[2] - png)}, {off + 3}: {f3(J[3] - png)}; the joined frame {off + 1} minus the part\'s frame: {f3(J[1] - P)}; mean absolute, joined {off + 1} to the PNG: {np.abs(J[1] - png).mean():.2f}')
+    off += fr
+say('2. r1b AND r2b AT THREE PLACES OF THE RANGE (start, middle, end; four slots in a row, both sweeps); no PNG exists for these ticks: the joined frame minus the part\'s frame of the same slot, signed mean R G B')
+off = 0
+for name, fr in R:
+    if name in ('r1b', 'r2b'):
+        a = os.path.join(d, name + '-s1.mp4'); b = os.path.join(d, name + '-s2.mp4'); ma, mb = matrix(a), matrix(b); S = fr // 4
+        for label, s0 in (('start', 2), ('middle', S // 2 - 2), ('end', S - 6)):
+            for s in range(s0, s0 + 4):
+                j = s // 2; p, m, fn = (a, ma, 8 * j + 1) if s % 2 == 0 else (b, mb, 8 * j + 5)
+                Jf = dec(joined, 'bt709', off + 4 * s + 1); Pf = dec(p, m, fn)
+                say(f'{name} {label}: tick {2 * off + 8 * s} (sweep {1 + s % 2}; joined frame {off + 4 * s + 1}; {os.path.basename(p)} frame {fn}): joined minus part {f3(Jf - Pf)}; mean absolute {np.abs(Jf - Pf).mean():.2f}')
+    off += fr
+open(outp, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')

@@ -1,0 +1,20 @@
+r1 drawn a sweep 400 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 63e6df4e56940615 s2 4cee1d12db7d5868
+  frames 3200 of 3200 ; groups by length [(4, 800)]
+r1b drawn a sweep 108 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 35bd85a3e6773aad s2 64c67e09e543fc91
+  frames 864 of 864 ; groups by length [(4, 216)]
+r2 drawn a sweep 360 ; hold in s1 8 , in s2 8 ; matrix read: s1 bt709 , s2 bt709 ; sha256 s1 43b4f647235a89b3 s2 dbbee57ff71ba435
+  frames 2880 of 2880 ; groups by length [(4, 720)]
+r2b drawn a sweep 96 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 83d5bc464282e75b s2 94064e07afdcb81d
+  frames 768 of 768 ; groups by length [(4, 192)]
+r3 drawn a sweep 341 ; hold in s1 8 , in s2 8 ; matrix read: s1 bt709 , s2 bt709 ; sha256 s1 7660735faf7c3f32 s2 78e92ce75983c4dd
+  frames 2728 of 2728 ; groups by length [(4, 682)]
+r4 drawn a sweep 248 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 4f37894e65e60941 s2 ff2262cea84ffdce
+  frames 1984 of 1984 ; groups by length [(4, 496)]
+r5 drawn a sweep 431 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 ab3127a6797a8b7f s2 469fb847a0c9b732
+  frames 3448 of 3448 ; groups by length [(4, 862)]
+r6 drawn a sweep 269 ; hold in s1 8 , in s2 8 ; matrix read: s1 bt709 , s2 bt709 ; sha256 s1 dde599f6d9a4c17e s2 5f589b6d1fabfbc9
+  frames 2152 of 2152 ; groups by length [(4, 538)]
+r7 drawn a sweep 200 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 256ab54afd0fce41 s2 9b3b7bf5f07fef9a
+  frames 1600 of 1600 ; groups by length [(4, 400)]
+r7b drawn a sweep 115 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 556541ceb2172fe8 s2 6fc8ddbd6efe1e11
+  frames 920 of 920 ; groups by length [(4, 230)]

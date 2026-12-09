@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Why red runs high in the ranges read as 601: the join script's 601-to-709 step measured in its own numbers (Y, Cb, Cr).
+By code. For sampled frames (the --proof's: sweep 1's s1 part frame 64m) the part's raw Y, Cb, Cr plane means are taken,
+the exact 601-to-709 conversion of those means is computed in decimals (it is linear, so the mean of the converted
+planes is the conversion of the means), and set against the plane means the script's chain gives before the encoder.
+usage: python3 join-why.py <join script> <parts folder> <out text> rK [rK ...]"""
+import sys, os, subprocess, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import joinlib as L
+js, d, outp = sys.argv[1:4]; names = sys.argv[4:]
+ns = L.load(js); R = ns['R']; matrix = ns['matrix']; chain = ns['chain']; nframes = ns['nframes']
+W, H = 960, 540; FS = W * H * 3 // 2
+def planes(args):
+    raw = subprocess.run(['ffmpeg', '-v', 'error'] + args + ['-vsync', '0', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-'], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.uint8).reshape(-1, FS).astype(np.float64)
+    return np.array([a[:, :W * H].mean(), a[:, W * H:W * H * 5 // 4].mean(), a[:, W * H * 5 // 4:].mean()]), len(a), a
+def M(kr, kb):   # R G B (0..1) to Y (219), Cb, Cr (224)
+    kg = 1 - kr - kb
+    return np.array([[219 * kr, 219 * kg, 219 * kb], [-112 * kr / (1 - kb), -112 * kg / (1 - kb), 112], [112, -112 * kg / (1 - kr), -112 * kb / (1 - kr)]])
+M601, M709 = M(0.299, 0.114), M(0.2126, 0.0722); C = M709 @ np.linalg.inv(M601); TORGB = 255 * np.linalg.inv(M709)
+lines = []
+def say(x):
+    print(x, flush=True); lines.append(x)
+def f3(x): return '%+.3f %+.3f %+.3f' % tuple(x)
+say('THE 601-TO-709 STEP IN ITS OWN NUMBERS (plane means over the sampled frames; Y, Cb, Cr of 255): what the script\'s chain gives before the encoder, minus the exact conversion of the part\'s numbers in decimals; and what that difference is worth in R, G, B')
+for name in names:
+    i = [n for n, _ in R].index(name); fr = R[i][1]; drawn = fr // 8
+    a = os.path.join(d, name + '-s1.mp4'); b = os.path.join(d, name + '-s2.mp4'); ma, mb = matrix(a), matrix(b)
+    c = chain(0, 0, 1, nframes(a) // drawn, nframes(b) // drawn, ma, mb, fr)
+    p, n1, pa = planes(['-i', a, '-vf', "select='eq(mod(n\\,64)\\,0)'"])
+    o, n2, oa = planes(['-i', a, '-i', b, '-filter_complex', c + ";[v0]select='eq(mod(n\\,64)\\,1)'[o]", '-map', '[o]'])
+    exact = C @ (p - np.array([16, 128, 128])) + np.array([16, 128, 128]); dif = o - exact
+    lo = [float((pa[:, :W * H] <= 16).mean() * 100), float((oa[:, :W * H] <= 16).mean() * 100)]
+    say(f'{name} sweep 1 ({n1} frames; the part read as {ma}): the part\'s plane means Y Cb Cr {p[0]:.3f} {p[1]:.3f} {p[2]:.3f}; exact conversion {exact[0]:.3f} {exact[1]:.3f} {exact[2]:.3f}; the chain gives {o[0]:.3f} {o[1]:.3f} {o[2]:.3f}; THE CHAIN MINUS EXACT: Y Cb Cr {f3(dif)}; worth in R G B: {f3(TORGB @ dif)}; luma numbers at or under 16 (black): {lo[0]:.2f}% of the part, {lo[1]:.2f}% of the chain\'s output')
+open(outp, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')

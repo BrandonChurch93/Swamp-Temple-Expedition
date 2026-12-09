@@ -1,0 +1,22 @@
+r1 drawn a sweep 400 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 63e6df4e56940615 s2 4cee1d12db7d5868
+r1b drawn a sweep 108 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 35bd85a3e6773aad s2 64c67e09e543fc91
+r2 drawn a sweep 360 ; hold in s1 8 , in s2 8 ; matrix read: s1 bt709 , s2 bt709 ; sha256 s1 43b4f647235a89b3 s2 dbbee57ff71ba435
+r2b drawn a sweep 96 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 83d5bc464282e75b s2 94064e07afdcb81d
+r3 drawn a sweep 341 ; hold in s1 8 , in s2 8 ; matrix read: s1 bt709 , s2 bt709 ; sha256 s1 7660735faf7c3f32 s2 78e92ce75983c4dd
+r4 drawn a sweep 248 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 4f37894e65e60941 s2 ff2262cea84ffdce
+r5 drawn a sweep 431 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 ab3127a6797a8b7f s2 469fb847a0c9b732
+r6 drawn a sweep 269 ; hold in s1 8 , in s2 8 ; matrix read: s1 bt709 , s2 bt709 ; sha256 s1 dde599f6d9a4c17e s2 5f589b6d1fabfbc9
+r7 drawn a sweep 200 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 256ab54afd0fce41 s2 9b3b7bf5f07fef9a
+r7b drawn a sweep 115 ; hold in s1 8 , in s2 8 ; matrix read: s1 smpte170m , s2 smpte170m ; sha256 s1 556541ceb2172fe8 s2 6fc8ddbd6efe1e11
+PROOF OF COLOUR: signed mean difference of 255, the joined file minus its part, R G B; the part read by the matrix the join read it by; both to RGB with exact rounding
+  r1   sweep 1 ( 50 frames, matrix smpte170m): +0.45 +0.06 +0.34 | sweep 2 ( 50 frames, matrix smpte170m): +0.45 +0.06 +0.34 | both: +0.45 +0.06 +0.34
+  r1b  sweep 1 ( 14 frames, matrix smpte170m): +0.61 +0.05 +0.23 | sweep 2 ( 13 frames, matrix smpte170m): +0.55 +0.02 +0.22 | both: +0.58 +0.04 +0.23
+  r2   sweep 1 ( 45 frames, matrix bt709): +0.23 +0.04 +0.35 | sweep 2 ( 45 frames, matrix bt709): +0.24 +0.03 +0.31 | both: +0.23 +0.04 +0.33
+  r2b  sweep 1 ( 12 frames, matrix smpte170m): +0.53 +0.06 +0.19 | sweep 2 ( 12 frames, matrix smpte170m): +0.35 +0.02 +0.12 | both: +0.44 +0.04 +0.15
+  r3   sweep 1 ( 43 frames, matrix bt709): +0.14 +0.03 +0.32 | sweep 2 ( 43 frames, matrix bt709): +0.16 +0.02 +0.32 | both: +0.15 +0.03 +0.32
+  r4   sweep 1 ( 31 frames, matrix smpte170m): +0.47 -0.03 +0.19 | sweep 2 ( 31 frames, matrix smpte170m): +0.46 -0.06 +0.16 | both: +0.46 -0.05 +0.18
+  r5   sweep 1 ( 54 frames, matrix smpte170m): +0.34 +0.03 +0.19 | sweep 2 ( 54 frames, matrix smpte170m): +0.32 +0.03 +0.17 | both: +0.33 +0.03 +0.18
+  r6   sweep 1 ( 34 frames, matrix bt709): +0.10 +0.00 +0.34 | sweep 2 ( 34 frames, matrix bt709): +0.09 -0.01 +0.31 | both: +0.09 -0.01 +0.32
+  r7   sweep 1 ( 25 frames, matrix smpte170m): +0.32 +0.07 +0.17 | sweep 2 ( 25 frames, matrix smpte170m): +0.28 +0.04 +0.23 | both: +0.30 +0.06 +0.20
+  r7b  sweep 1 ( 15 frames, matrix smpte170m): +0.41 -0.01 +0.25 | sweep 2 ( 14 frames, matrix smpte170m): +0.40 -0.00 +0.24 | both: +0.40 -0.01 +0.25
+color_range=tv color_space=bt709 color_transfer=iec61966-2-1 color_primaries=bt709 

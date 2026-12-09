@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""n3550 point 2, two more measures, by code only (no join, no draw).
+usage: python3 join-png3.py <join script> <parts folder> <joined mp4> <out text>
+3. At the three places of n3507 (ticks 1184-1224 in r1, 19520-19560 in r3, 40000-40040 in r7b): the joined frame
+   minus the part's frame of the same slot, signed mean R G B of 255, full size (no seam PNG exists for these ticks).
+4. The encode's own step in its own numbers: plane means Y Cb Cr of the joined file minus those of the script's chain
+   before the encoder, over the proof's sampled frames of sweep 1 (range frame 64m+1), and its worth in R G B."""
+import sys, os, subprocess, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import joinlib as L
+js, d, joined, outp = sys.argv[1:5]
+ns = L.load(js); R = ns['R']; matrix = ns['matrix']; chain = ns['chain']; nframes = ns['nframes']
+W, H = 960, 540; FS = W * H * 3 // 2
+def dec(p, cs, n):
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error'] + (['-ss', '%.4f' % (n / 30 - 0.012)] if n else []) + ['-i', p, '-vf', 'setparams=colorspace=%s:range=tv,scale=flags=accurate_rnd+full_chroma_int,format=rgb24' % cs, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
+    return np.frombuffer(raw, np.uint8).reshape(540, 960, 3).astype(np.float64)
+def planes(args):
+    raw = subprocess.run(['ffmpeg', '-v', 'error'] + args + ['-vsync', '0', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-'], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.uint8).reshape(-1, FS).astype(np.float64)
+    return np.array([a[:, :W * H].mean(), a[:, W * H:W * H * 5 // 4].mean(), a[:, W * H * 5 // 4:].mean()]), len(a)
+kr, kb = 0.2126, 0.0722; kg = 1 - kr - kb
+M709 = np.array([[219 * kr, 219 * kg, 219 * kb], [-112 * kr / (1 - kb), -112 * kg / (1 - kb), 112], [112, -112 * kg / (1 - kr), -112 * kb / (1 - kr)]]); TORGB = 255 * np.linalg.inv(M709)
+lines = []
+def say(x):
+    print(x, flush=True); lines.append(x)
+def f3(x): return '%+.2f %+.2f %+.2f' % tuple(x.reshape(-1, 3).mean(0))
+offs = {}; o = 0
+for name, fr in R:
+    offs[name] = (o, fr); o += fr
+say('3. THE THREE PLACES OF n3507 (r1, r3, r7b; no seam PNG exists for these ticks): the joined frame minus the part\'s frame of the same slot, signed mean R G B of 255, full size')
+for name, t0 in (('r1', 1184), ('r3', 19520), ('r7b', 40000)):
+    off, fr = offs[name]; a = os.path.join(d, name + '-s1.mp4'); b = os.path.join(d, name + '-s2.mp4'); ma, mb = matrix(a), matrix(b)
+    for tick in range(t0, t0 + 48, 8):
+        s = (tick - 2 * off) // 8; j = s // 2; p, m, fn = (a, ma, 8 * j + 1) if s % 2 == 0 else (b, mb, 8 * j + 5)
+        Jf = dec(joined, 'bt709', off + 4 * s + 1); Pf = dec(p, m, fn)
+        say(f'{name} tick {tick} (sweep {1 + s % 2}; joined frame {off + 4 * s + 1}; {os.path.basename(p)} frame {fn}, read as {m}): joined minus part {f3(Jf - Pf)}; mean absolute {np.abs(Jf - Pf).mean():.2f}')
+say('4. THE ENCODE\'S OWN STEP IN ITS OWN NUMBERS (plane means over the sampled frames of sweep 1, range frame 64m+1): the joined file minus the script\'s chain before the encoder, Y Cb Cr of 255, and its worth in R G B')
+for name in sys.argv[5:]:
+    off, fr = offs[name]; drawn = fr // 8; i = [n for n, _ in R].index(name)
+    a = os.path.join(d, name + '-s1.mp4'); b = os.path.join(d, name + '-s2.mp4'); ma, mb = matrix(a), matrix(b)
+    c = chain(0, 0, 1, nframes(a) // drawn, nframes(b) // drawn, ma, mb, fr)
+    ch, n2 = planes(['-i', a, '-i', b, '-filter_complex', c + ";[v0]select='eq(mod(n\\,64)\\,1)'[o]", '-map', '[o]'])
+    jo, n3 = planes((['-ss', '%.4f' % (off / 30 - 0.012)] if off else []) + ['-i', joined, '-vf', "select='eq(mod(n\\,64)\\,1)'", '-frames:v', str(n2)])
+    dif = jo - ch
+    say(f'{name} (parts read as {ma}; {n2} and {n3} frames): the chain Y Cb Cr {ch[0]:.3f} {ch[1]:.3f} {ch[2]:.3f}; the joined file {jo[0]:.3f} {jo[1]:.3f} {jo[2]:.3f}; JOINED MINUS CHAIN: Y Cb Cr %+.3f %+.3f %+.3f; worth in R G B: %+.3f %+.3f %+.3f' % (tuple(dif) + tuple(TORGB @ dif)))
+open(outp, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
