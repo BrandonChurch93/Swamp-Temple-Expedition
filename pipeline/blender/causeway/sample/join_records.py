@@ -22,6 +22,7 @@ stones = {}  # the stone floors and walls (sculpt_head.py --stone), by their nam
 plinths = {}  # the plinths the heads stand on (sculpt_head.py --plinth), by their names in the layout: a record a tier, each the stone alone
 fallen = {}  # the fallen heads, by their names in the layout: a record a tier, each the stone alone
 mounds = {}  # the mounds under the fallen heads of the unit before this one (mound.py), by the heads' names in the layout: one record each, one file for every tier
+beds = {}  # the beds under the unit's water (bed.py), by their names in the layout: one record each, one file for every tier
 before = {}  # the fallen heads of the unit before this one on the route (variants.py, before), by their names in the layout: a record a tier
 with open(os.path.join(ROOT, "world", "layout.json")) as f:
     here = [s["name"] for a in json.load(f)["areas"] if a.get("unit") == unit for s in a["solids"]]  # the things of this unit's own area
@@ -35,6 +36,16 @@ for path in sys.argv[1:]:
             if len(f.read()) != r["bytes"]:
                 raise SystemExit("the file of the record is not the one that lies in the repo: " + r["file"])
         mounds[r["layoutSolid"]] = r
+        continue
+    if r.get("bed"):
+        if r["layoutSolid"] in beds:
+            raise SystemExit("two records of the bed " + r["layoutSolid"])
+        if r["layoutSolid"] not in here:
+            raise SystemExit("a bed that is no thing of this unit's area: " + r["layoutSolid"])
+        with open(os.path.join(ROOT, r["file"]), "rb") as f:
+            if len(f.read()) != r["bytes"]:
+                raise SystemExit("the file of the record is not the one that lies in the repo: " + r["file"])
+        beds[r["layoutSolid"]] = r
         continue
     into = tiers if r["layoutSolid"] == sample else ((fallen if r["layoutSolid"] in here else before) if r.get("lying") else plinths if r.get("plinth") else stones if r.get("stone") else others).setdefault(r["layoutSolid"], {})
     if r["tier"] in into:
@@ -89,6 +100,9 @@ if plinths:
 if stones:
     table["stones"] = {name: {"tiers": {t: made[t] for t in names}} for name, made in stones.items()}
     table["stonesNote"] = "The stone floors and walls of the unit that have a built form (a step, the paved way, a kerb, a side wall, a wing of the platform), by their names in world/layout.json: for each, the record of the file drawn at each tier of the config. Each is slabs and courses of cut stone inside the layout's own box of the thing (the record's stone: its width, height and depth in metres), the stone alone, by stone.py on the bake branch; the scene sets it at that box's foot. The walker's floor is the layout's, never this mesh. Where a record's own tier is lighter than the tier it stands under, that tier draws the lighter file."
+if beds:
+    table["beds"] = {name: beds[name] for name in here if name in beds}
+    table["bedsNote"] = "The beds under the unit's water that have a built form, by their names in world/layout.json: one record each, written by bed.py, its one file drawn at every tier. A bed is the bottom that is seen through the water (the config's noFloor: drawn, never walked). The record's bed says how thick the layout's box is (tallM) and how far its plan reaches along x and z (halfM), by how much at most the sheet of silt falls under the box's top (dipMostM) and never rises over it, within which distances of a thing that stands in the water on it the sheet lies at the box's top and is free to fall (nearM, farM), beside how many such things (flatBeside) and under how many places where the scene lays a fallen head off its box (flatUnder), and how many broken stones lie in the open water, each how far at least under the box's top (stones, stoneUnderTopM). In the file's own axes y is up and the middle of the box's foot lies at the origin; src/scenes/causeway/sample/head.ts sets it there (bed). Metres."
 out = os.path.join(ROOT, C["units"][unit]["build"]["models"])
 with open(out, "w") as f:
     json.dump(table, f, indent=1)

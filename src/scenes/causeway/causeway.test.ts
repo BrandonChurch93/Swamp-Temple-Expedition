@@ -13,7 +13,7 @@ import { standInOf } from '../standins.ts';
 import { makeState } from '../../walk/state.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
-import { builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, plinthSolids, sampleHeadSolid, stoneSolids } from './sample/head.ts';
+import { bedSolids, builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, plinthSolids, sampleHeadSolid, stoneSolids } from './sample/head.ts';
 import { builtVines } from './draw.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
 
@@ -29,7 +29,7 @@ describe('the causeway', () => {
     const list = drawn(UNIT, makeState(world, SEED, UNIT));
     const models = list.filter((thing): thing is BuiltModel => thing.is === 'model');
     const heads = builtHeads(sources);
-    const solids = [sampleHeadSolid(sources), ...otherHeadSolids(sources), ...plinthSolids(sources), ...fallenHeadSolids(sources), ...stoneSolids(sources)];
+    const solids = [sampleHeadSolid(sources), ...otherHeadSolids(sources), ...plinthSolids(sources), ...bedSolids(sources), ...fallenHeadSolids(sources), ...stoneSolids(sources)];
     // The built models are the heads as hero_builder's folder hands them in with no tier named (the sample head, and
     // the other upright heads as variants of it, the plinths under them and the fallen heads: the lead's note n2500, Dec 4, 2026, points 2 and 3): the drawer takes the
     // file of the page's tier from each one's list.
