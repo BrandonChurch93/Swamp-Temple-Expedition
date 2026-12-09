@@ -9,6 +9,8 @@ A proof branch. It is never merged anywhere and nothing on it is offered.
 - `rows-rough.txt`: ONE LINE A ROW: the count of differing px, their box, the id colour they lie on, the count off the animal with 2 px of edge allowed, and why.
 - `rough-list.txt`: all 22 rows at the rough tier, the pixel hash before and after, the count of differing px and their box.
 - `onanimal-rough.txt`, `offpx-rough.txt`: the two measures behind `rows-rough.txt`.
-- `scripts/`: the three scratch scripts that wrote those texts. They read the PNG's px as numbers and write text alone; none writes or marks a picture.
+- `glb-rough.txt`: what differs between the two `public/models/spider/spider.rough.glb` (git blobs `00ddef9027bd1f8ee6c70c4107ec27a8cf6ac109` before, `25f4637f7c651ecbeca5676d064ba5f85cbfc1b8` after): `_TONE` alone, in 476 of 64,783 points.
+- `offsign-rough.txt`: every differing px is lighter after, on the animal and off it.
+- `scripts/`: the five scratch scripts that wrote those texts. They read the PNG's px as numbers and write text alone; none writes or marks a picture.
 
 STOP AND WRITE, by the lead's own test: in three rows some differing px lie off the animal's id colour with 2 px of edge allowed: roots.walker 58, roots.test 12, logrun.test 4. Their boxes stand in `rows-rough.txt`. Nothing is mended for them; the lead rules.

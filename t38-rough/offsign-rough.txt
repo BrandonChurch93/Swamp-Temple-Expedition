@@ -1,0 +1,6 @@
+roots.walker, differing px on the animal or within 2 px: 1254; lighter after 1254, darker after 0, same sum 0; mean before 100.4, 95.0, 88.5; mean after 107.6, 101.1, 93.5; largest change of a channel 19
+roots.walker, differing px off the animal: 58; lighter after 58, darker after 0, same sum 0; mean before 121.2, 116.1, 108.6; mean after 127.9, 121.8, 113.5; largest change of a channel 15
+roots.test, differing px on the animal or within 2 px: 567; lighter after 567, darker after 0, same sum 0; mean before 114.3, 108.2, 100.4; mean after 121.0, 114.0, 105.2; largest change of a channel 19
+roots.test, differing px off the animal: 12; lighter after 12, darker after 0, same sum 0; mean before 130.5, 124.8, 116.3; mean after 137.2, 130.8, 121.6; largest change of a channel 11
+logrun.test, differing px on the animal or within 2 px: 301; lighter after 301, darker after 0, same sum 0; mean before 150.2, 139.4, 119.3; mean after 154.5, 143.5, 123.3; largest change of a channel 26
+logrun.test, differing px off the animal: 4; lighter after 4, darker after 0, same sum 0; mean before 172.5, 163.5, 146.2; mean after 177.5, 168.0, 150.8; largest change of a channel 7
