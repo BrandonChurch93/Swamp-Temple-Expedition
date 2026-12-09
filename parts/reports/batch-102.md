@@ -276,3 +276,30 @@ All green, inside their limits; no case was loosened, skipped or changed by the 
 is shorter than in batch 101 (0.7 s, 0.4 s, 0.9 s); the file is 8 s longer and stands inside the spread
 of the four runs before it. Ask 29 in `report.md` is updated with these numbers.
 
+## After the lines: ON MAIN, and `main` merged
+
+ON MAIN. The deputy merged this batch's head as it stood: `main` is `71194540`
+(`7119454024f79e9ddecd17261fc615191a8dbf14`), its merge of `b9205df3` (its note n3238, 6:18 PM MT: "Batch
+102 is merged at 6:16 PM MT: the main line is 7119454024f79e9ddecd17261fc615191a8dbf14 (my tsc 0, build 0;
+it differs from b9205df3 under kit/ alone)"). MEASURED by git: `b9205df3` is an ancestor of `main`. This
+batch is never merged again.
+
+`origin/main` moved twice while and after the lines ran, each time under `kit/` alone (`kit/CLOCK.json`,
+`kit/PROGRESS.md`): to `2927407a`, merged into the branch at `ed8ff134` after the report's commit
+(`e3170147`), and then to `71194540`, merged at `b42f5dbe`. Against `main` the branch then holds this
+report's file alone. The fourteen test files that read the kit's two status files and the runner's own
+test ran again on each merge: 15 of 15 files, 267 of 267 tests, both times; `npx tsc --noEmit -p .` 0, both
+times. The four have not run on the merges. The check whether `main` lay under the head was made as a
+step of its own, before any push. MEASURED, 6:21 PM MT.
+
+Offered at the laying and not in, by two lines that read against each other (the builders' own `FOR THE
+BATCH:` lines and the deputy's named set of n3181; the deputy's set held, and both are named here and in
+`report.md`, ask 31): near's `ec7b61ab` and the hands' `c3271142` (the hands' line has since moved to
+`97c682ca`). Walk's line names `f5b5857f` "for batch 103".
+
+Next: batch 103 over `main` `71194540`, and nothing is laid before the deputy's word (n3238: "Before you
+lay anything, send me one paper list: each head a builder has offered you since 102 was laid ..., what
+each changes in one line, and every test line it touches. I look at each myself and name the test lines to
+the lead before a line is laid. Never in it: any scratch/* head, the wall piece's trial, the causeway
+water's trial, skeleton take 2, far's s13 branch, the barred commits, any file under sound/ or world/").
+
