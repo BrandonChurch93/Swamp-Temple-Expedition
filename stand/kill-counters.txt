@@ -1,0 +1,25 @@
+READING "while the four runs (first reading)" at Dec 09 10:52:15 MT (17:52:15 UTC); machine up since 2026-12-03 10:00:46 (its own zone: UTC)
+  /sys/fs/cgroup/space.slice/space-workloads.service/workloads/memory.events: low 0 high 0 max 0 oom 0 oom_kill 5 oom_group_kill 0 
+  /sys/fs/cgroup/space.slice/space-workloads.service/workloads/memory.events.local: low 0 high 0 max 0 oom 0 oom_kill 5 oom_group_kill 0 
+  /sys/fs/cgroup/space.slice/space-workloads.service/workloads/memory.peak: 7420 MB
+  /sys/fs/cgroup/space.slice/space-workloads.service/workloads/memory.max: 8209612800
+  /sys/fs/cgroup/space.slice/space-workloads.service/memory.events: low 0 high 0 max 0 oom 0 oom_kill 5 oom_group_kill 0 
+  /sys/fs/cgroup/space.slice/space-workloads.service/memory.events.local: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+  /sys/fs/cgroup/space.slice/space-workloads.service/memory.peak: 7422 MB
+  /sys/fs/cgroup/space.slice/space-workloads.service/memory.max: max
+  /sys/fs/cgroup/space.slice/memory.events: low 0 high 0 max 0 oom 0 oom_kill 5 oom_group_kill 0 
+  /sys/fs/cgroup/space.slice/memory.events.local: low 0 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 
+  /sys/fs/cgroup/space.slice/memory.peak: 7423 MB
+  /sys/fs/cgroup/space.slice/memory.max: 8209612800
+  /proc/vmstat: oom_kill 5
+  kernel log: 1045 lines; newest line at [329068.237715]  s; lines holding 'Killed process': 5; 'oom-kill:' 5; 'segfault' or 'trap' 0
+    [Sat Dec  5 16:42:44 2026] Out of memory: Killed process 2486 (chrome) anon-rss 2717136 kB
+    [Sun Dec  6 02:14:04 2026] Out of memory: Killed process 5710 (chrome) anon-rss 2897860 kB
+    [Sun Dec  6 04:00:59 2026] Out of memory: Killed process 29980 (chrome) anon-rss 2875948 kB
+    [Sun Dec  6 10:23:32 2026] Out of memory: Killed process 19926 (chrome) anon-rss 3023140 kB
+    [Mon Dec  7 05:25:13 2026] Out of memory: Killed process 9090 (chrome) anon-rss 2984140 kB
+  REMARK on the first reading (by the lines above; the kernel log's stamps are in the machine's zone, UTC; MT is 7 hours less):
+    the five kills are of Dec 5 09:42, Dec 5 19:14, Dec 5 21:01, Dec 6 03:23 and Dec 6 22:25 MT, each a chrome process of 2.7 to 3.0 GB.
+    The kernel log's newest line stands 329,068 s after the start of Dec 3 10:00:46 UTC, that is Dec 6 22:25 MT: it holds no line of any kind since.
+    So no kill is counted today: not at the four's one failure (Dec 9, 08:28 to 08:40 MT), not at try1 (Dec 9, 09:31 to 09:33 MT).
+    memory.events' "oom" reads 0 beside "oom_kill" 5; memory.peak is the most since the group was made, its time not known.
