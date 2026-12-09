@@ -1,9 +1,22 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:53 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:56 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:56 PM MT, Dec 8: the four GREEN alone on `7fd761cc` (the thirty-ninth take: the feelers work in a hold)
+
+- MEASURED, the four alone on `7fd761cc064ebb47eb0f478b40fb3ec949d404b1`, 10:49:37 PM to 11:55:26 PM MT, Dec 8, nothing beside them but the wait, text and pushes of report text. Their printed ends:
+  - `npx tsc --noEmit -p .`: 0.
+  - `npm run build`: 0.
+  - `npm test`: 0, ended 11:54:31 PM: "Test Files  253 passed (253)"; "Tests  2756 passed | 1 expected fail | 2 skipped (2759)"; "Duration  3887.14s".
+  - `npm run determinism`: 0, ended 11:55:26 PM: "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order"; take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`.
+- No line of a full disk in their logs. The least free room I read while they ran: 796 MB (11:12 PM).
+- The head I offer from now: `7fd761cc064ebb47eb0f478b40fb3ec949d404b1`. It holds `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` whole and main up to `64b6230d209a91cdfb4eccb19a87cbae223584ba`. It does not move the performer's whole take: MEASURED by the lay's check before its push (41,080 ticks, the sum the same as on the take before it). By the deputy's note n3311 nothing reaches main for now; the line stands for when a batch is laid again.
+- Nothing is called finished: the feelers' work in a hold is not yet seen by my eye beside picture 08 (no draw was made while the four ran); that one draw comes next.
+- After their end, nothing running: my working tree brought to the pushed tip; cleared for room what a command makes again (the page's build folder and the tests' builds): free 1513 MB before, 1849 MB after. Free at this entry: 1849 MB.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 11:53 PM MT, Dec 8: the four run on `7fd761cc`
 
 - The four run alone on `7fd761cc064ebb47eb0f478b40fb3ec949d404b1` (the thirty-ninth take: the feelers work in a hold) since 10:49:37 PM, Dec 8. MEASURED so far from their own record: `npx tsc --noEmit -p .` 0, `npm run build` 0; the tests are under way. Not green and not red yet. The head I offer stands until they end: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (entry 496).
