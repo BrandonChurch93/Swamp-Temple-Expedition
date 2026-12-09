@@ -25,6 +25,18 @@
    "sha256": "77eee3fb64e41f4fef70e13624d0ec204a2defa2c5971ea17e10b9cb2353c79d"
   },
   {
+   "part": "escape.the-wave",
+   "file": "the-wave.glb",
+   "materials": [
+    "broken-plank-wood",
+    "swamp-trunk-bark",
+    "torrent-water"
+   ],
+   "triangles": 40458,
+   "bytes": 1943524,
+   "sha256": "dbb497f8371924c94e50c05a0410c99f20c6fb673f98372f3dbb1b44028cea69"
+  },
+  {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
    "file": "torrents-through-the-side-walls-of-the-hall.glb",
    "materials": [
@@ -37,7 +49,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 166552,
+ "triangles": 207010,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
@@ -113,6 +125,46 @@
   "boards": {
    "things": 1,
    "boards": 26
+  },
+  "wave": {
+   "across": 240,
+   "around": 40,
+   "box": {
+    "min": [
+     -10.0,
+     -1.2,
+     -1.5
+    ],
+    "max": [
+     10.0,
+     0.05,
+     0.0
+    ]
+   },
+   "min": [
+    -10.0,
+    -1.28,
+    -1.5
+   ],
+   "max": [
+    10.0,
+    0.094,
+    0.07
+   ],
+   "crestYM": [
+    -0.798,
+    0.01
+   ],
+   "frontZM": [
+    -0.317,
+    -0.0
+   ],
+   "foamShare01": 0.289,
+   "logs": 2,
+   "planks": 2,
+   "lumps": {},
+   "crests": 75,
+   "tongues": 440
   }
  }
 }
