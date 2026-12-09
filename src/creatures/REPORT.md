@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:19 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:38 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -38,6 +38,13 @@ creatures_builder to the lead. Written 4:19 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 4:38 AM MT, Dec 9: the proof's rough stills go on (after side)
+
+- The proof's rough stills on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, after side, one at a time, lossless, each with its record file: read from the run's own status file, `landing.test` kept from the timed first still and 18 further stills ended with exit 0 (the newest at 4:37:38 AM MT); none ended otherwise. Next, when this side has ended: the before side on main `1ae62470a4108e88a644ba32346c424128668f49`, the same tier, the same machine. Then, by the deputy's note n3415, `npm test` whole once on the head, alone, nothing drawing beside it; the film and ids stills of the eight named rows after it. No pair is compared yet, and no still of the proof is opened.
+- That head is NOT GREEN YET (the lead's word in n3415): I name it green nowhere before that whole run has ended with 0 and the lead has read its raw output.
+- Main has not moved since entry 552.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 4:19 AM MT, Dec 9: the lead's word on the four (not green yet; one whole run of the tests after the rough stills); the stills go on; slip 377
 
 - The deputy's note n3415 (4:13 AM MT, the lead's words of 4:11 AM MT) reached me and is saved word for word. It rules: the four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` are NOT GREEN YET. Three lines stand as run (`npx tsc --noEmit -p .` 0, `npm run build` 0, `npm run determinism` 0); the fourth is `npm test` ending 0 in one whole run on the offered head, and the one file green alone does not replace it. So I name that head green nowhere. By the note: the stills are not stopped for it; when the 44 rough stills are drawn, with nothing drawing beside it, `npm test` runs whole once on that head, alone on my machine, its raw output a file, my machine's free disk and free memory read before and after. If a browser ends again in that run: I stop and write, and run no third time.
