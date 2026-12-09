@@ -1,4 +1,4 @@
-PERFORM: THE PAIR FOR FAULT sideroom-1 (n3500 B). STOPPED AT POINT 2. Written 1:10 PM MT, Dec 9, 2026 (the clock). MEASURED unless marked.
+PERFORM: THE PAIR FOR FAULT sideroom-1 (n3500 B). STOPPED AT POINT 2. Written 1:08 PM MT, Dec 9, 2026 (the clock; a first copy, pushed as 2167d7195, wrote 1:10 PM from no clock reading and is put right here at 1:08 PM). MEASURED unless marked.
 Nothing is drawn, nothing is cleared, no tree is made. I made the fix; I do not judge the pair and do not close the fault.
 
 Free space by df: 1,159 MB. The note's line to begin: 1,500 MB.
