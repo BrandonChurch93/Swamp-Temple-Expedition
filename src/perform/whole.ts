@@ -2821,6 +2821,20 @@ function headUnder(p: Performer, y: number): void {
  */
 export const READ_STAND_CLEAR_M = 0.6;
 
+/**
+ * How much further down than the most his head tilts (performer.build.headMaxPitchDeg) his look goes while he is
+ * bent down over the thing he reads from the stand clear of a low roof (`readStand`), in degrees. The lead's word of
+ * Dec 9, 2026, 3:05 AM MT (the deputy's note n3413, point 3 (ii)): "Lower his look while bent down, by the number
+ * that sets it, by the least amount that brings the journal's middle back to the kept take's place in his frame
+ * (mean y about -0.58)". From that stand the thing lies nearer under his eyes than from the end of the raised floor
+ * (62 to 65 degrees under straight ahead, where it lay 54 to 61), and with his head at the most it tilts the thing
+ * slid to his frame's lower edge. The config's key holds for every look of the take and is not changed here (it is
+ * no file of this folder's); the config has no key for this amount (named in the report). MEASURED Dec 9, 2026,
+ * 3:15 AM MT, by the frame's geometry on the take of the stand: 7.4 degrees bring the middle to a mean y of -0.580,
+ * 7.5 to -0.576; the least half degree is taken.
+ */
+export const READ_LOOK_LOWER_DEG = 7.5;
+
 /** The stand-off of a hand's grip: he comes to a thing his hand closes on until his feet are this far from it, in metres (`withGrip`). */
 const GRIP_GAP_M = 0.42;
 
@@ -2959,6 +2973,9 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   const under = p.duckM;
   bendFor(p, at[1]);
   p.duckM = Math.max(p.duckM, under);
+  // Bent down over the thing he reads from that stand his look goes further down (`READ_LOOK_LOWER_DEG`; n3413),
+  // until he rises from it at the end of his first look of the stay (`stay`).
+  if (stand !== null) p.lowerLookDeg = READ_LOOK_LOWER_DEG;
   headUnder(p, at[1]);
   // With his eyes under the water his look stays on the thing itself through the pull, not on the point his hand
   // closes on (the lead's note n2440, point 2, fault 5): the middle between where the thing lay as he came and
@@ -3645,7 +3662,7 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
       // his head lowered his hands stand higher in his view, so the hand at his right rests low (`viewFirst`).
       if (close !== null && nearby !== undefined) { at = [nearby.centre[0], nearby.centre[1], nearby.centre[2]]; p.duckM = closeLowerM(p, nearby, at, close.eyeY); if (rightHand !== undefined) askLow(p, c.r, rightHand); }
       lookAt(p, at, times);
-      if (i === 0) { lanternDown(p, c.r); if (close === null) p.duckM = 0; }
+      if (i === 0) { lanternDown(p, c.r); if (close === null) p.duckM = 0; p.lowerLookDeg = 0; }
     }
     else {
       const [least, most] = p.n.lookSeconds;
@@ -4073,6 +4090,7 @@ export function wholeRoute(p: Performer): Told {
       const waits = opensFor(p, acts.slice(n + 1));
       if (waits !== null) c.opened = waits;
       else if (linger !== undefined) stay(c, linger.looks, lingers.times, seen, reads);
+      p.lowerLookDeg = 0;
       if (c.r.low !== null && c.r.low.until === null && !goesAwayNext(c)) c.r.low.until = p.state.tick;
       c.r.hands = false;
     } catch (fault) {

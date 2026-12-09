@@ -114,6 +114,11 @@ export class Performer {
   owedViews: { from: Vec3; at: Vec3; climbs?: true }[] = [];
   /** How far the head is asked to be lowered, in metres. */
   duckM = 0;
+  /**
+   * How much further down than performer.build.headMaxPitchDeg his head may tilt, in degrees: asked while he is bent
+   * down over a thing he reads (src/perform/whole.ts, `READ_LOOK_LOWER_DEG`), nothing elsewhere.
+   */
+  lowerLookDeg = 0;
   private way: [number, number][] = [];
   /** Where the leg he walks began: the place he set off from, or the point of the way he passed last. */
   private legFrom: [number, number] = [0, 0];
@@ -652,7 +657,7 @@ export class Performer {
     if (behind(aside) && behind(this.asideWas) && Math.sign(aside) !== Math.sign(this.asideWas)) aside = Math.sign(this.asideWas) * (2 * QUARTER);
     this.asideWas = aside;
     const wantYaw = clamp(aside, -n.headMaxYawDeg, n.headMaxYawDeg);
-    const wantPitch = clamp(this.easedPitch + n.idleHeadDeg * 0.6 * this.headDrift[1](t), -n.headMaxPitchDeg, n.headMaxPitchDeg);
+    const wantPitch = clamp(this.easedPitch + n.idleHeadDeg * 0.6 * this.headDrift[1](t), -(n.headMaxPitchDeg + this.lowerLookDeg), n.headMaxPitchDeg);
     const [yawTo, yawV] = eased(this.headYaw, this.headYawV, wantYaw, n.headSettleSeconds, dt);
     const [pitchTo, pitchV] = eased(this.headPitch, this.headPitchV, wantPitch, n.headSettleSeconds, dt);
     // A head sets off no more sharply than a person's: where what he looks to has moved far at once, the rate of
