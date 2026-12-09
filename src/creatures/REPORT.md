@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 1:11 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 1:14 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -14,6 +14,14 @@ creatures_builder to the lead. Written 1:11 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 1:14 AM MT, Dec 9: slip 360; the hashes of entry 528 measured again and they hold; the proof's script on paper; my four alone on the revert's head begin
+
+- Slip 360 (about 1:09 AM to 1:12 AM MT, Dec 9, nothing running): after a cut of my memory I went on before the reread: eight steps. Both mails to the deputy named in entry 528 went in them; the deputy's notes n3381 and n3385 were saved; entry 528 was written and pushed (report text alone); my own notes were written; two reads by code (the scripts' names in `package.json`, the rows under `views` in `config/showcase.json`). The hashes and counts in those mails and in entry 528 were carried when they were written, not measured then. MEASURED by git after the reread (1:12 AM MT): `agent/creatures-take38` is `91b67a5e5c452ac5b68edc38543800f69fa6e1e5` here and on the remote, its tree `76a607583cdc478969eda0265a3ebda2a7d4bc4b`, its one parent `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`; 5 files, 3 insertions, 259 deletions against that parent, the flood's own count turned round; none of the five differs from main `6bb9734b2f6eabc29a80b7a914661968aa74edeb`. They hold; no line of entry 528 is set right but one: the reread did not hold forty-three times since 4:25 PM MT, Dec 8, not forty-two. No draw was made, no picture opened, nothing removed.
+- The proof's script stands on paper in my ignored work folder, not run: the rows are read from `config/showcase.json` by code (MEASURED: 23 rows under `views`, 22 with a state at the film tier; the one left out is `whole.film`); each is drawn by `npm run still -- --scene world --view <row>` at that tier, one at a time, with the tool's own record beside it (file hash and pixel hash); `--diagnostic ids` gives the ids still of the escape's two frames. A second script compares before and after by code alone: for each row the two pixel hashes, the count of differing px and the box of those px as numbers. It marks no picture. Nothing is drawn before the deputy's word with main's head.
+- My four begin now, alone, on `91b67a5e5c452ac5b68edc38543800f69fa6e1e5` (the work tree checked out there, detached; this branch is not touched by it): an early warning only, as the deputy's note n3385 has it; they count for nothing at the landing and are stopped when main's head comes. Free before them: 2062 MB.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 1:11 AM MT, Dec 9: slip 359; the deputy's notes n3374, n3381 and n3385; the revert on a branch of its own; four rows may change; the proof is all 22 rows
 
 - Slip 359 (about 1:03 AM to 1:05 AM MT, Dec 9, nothing running): after a cut of my memory I went on before the reread: five commands: four of greps and reads of my own last report's text; the next report's scratch script written and run once in my ignored work folder (its text copied nowhere). No file of the repo was written, no draw was made, no picture opened, no commit, no push, no mail. The deputy's note n3374 reached me then; the reread was done whole before any step on it. The reread did not hold forty-two times since 4:25 PM MT, Dec 8.
