@@ -1,0 +1,51 @@
+Take 162 (Dec 8, 2026): the bed under the crossing, built in the place of its grey box.
+
+Asked by the deputy's note n3311 (10:06 PM MT, Dec 8): "MAY START NOW, on your own branch only, one draw at a time on
+your machine, and only a draw of the part you are building: - near: the crossing's bed; ..." and "Change no row of
+parts/PARTS.json ...; name in your report the row your part would change."
+
+What is made: the bed of the landing's kind for the crossing's own floor of world/layout.json ("Bed under the
+crossing": centre [0, -2.3, 30], size [20, 0.2, 20]; the water line of the area -1.2): a grid of bed.cellM cells over
+the box, its rim at the box's top, a low unevenness (bed.bumpM), mounds at the feet of the crossing's own trunks.
+3,200 triangles on 1,681 points, 114,876 bytes, material silt-floor. No new sheet, no key of the config, nothing under
+world/ or references/. The file is public/models/boardwalk/crossing-bed-under-the-crossing.glb on
+agent/scenes-near-crossing-bed; its row stands at the end of public/models/boardwalk/crossing.models.json.
+
+How it is made (three commits of this branch):
+1. 737a9992: shapes.json partsOfOtherUnits.crossing.beds names the bed; bedMoss.also names its file, so that the step
+   bed_moss.py sets the red of COLOR_0 (where moss gathers) to 1 under the water line, as on the landing's bed since
+   take 155.
+2. 10789000: shapes.json bed.moundM (0.5, the number the code held before) and bed.moundMByName (the crossing's bed:
+   0.15); one line of build.py reads them.
+3. a914d6f4: shapes.json bedMoss.also row deep01 1; four lines of bed_moss.py set the blue of COLOR_0 (open skin) to
+   1 - deep01 under the water line for a bed that names deep01.
+The bake: Blender 4.5.17, pipeline/blender/boardwalk/build.py with --maps 1; then
+  python3 pipeline/blender/boardwalk/bed_moss.py <bed.glb in> <bed.glb out> <tree whose config and layout are read>
+
+Why three passes. Each pass got one still of the crossing's test view at the film tier (1360 by 765), and the
+red-orange points of the whole frame were counted by take 155's rule (red over 110 of 255, over 1.6 times green and
+2.2 times blue). MEASURED:
+- the frame before the bed (of 12:40 PM MT that day, another head): 0;
+- first pass (mounds 0.5 m, moss mask): 3,082, mean colour 151, 87, 43. By straight sights from the layout's camera
+  every one of them first meets this bed, 0.71 to 0.98 m under the water line, on the mound at x 4.5 to 5, z 24.5 to
+  26: its flank in the low sun at the lower right of the frame;
+- second pass (mounds 0.15 m): 1,996, mean colour 129, 72, 43: less, lower in the frame, not gone;
+- third pass (the skin deep: blue 0): 0. Mean of the lower right part of the frame (x from 0.80, y from 0.78): 87,
+  73, 52; before the bed 93, 77, 56; the approved picture there 70, 59, 41.
+The look's numbers (the stain of the water, the darkening of a deep skin) were read, not changed.
+
+MEASURED besides: the crossing's posts, plank and roots bake the SAME as laid; the landing's bed bakes the SAME as laid
+and the step bed_moss.py run on its laid file writes the same bytes. The built bed: y -2.319 to -1.974, the highest
+point 0.77 m under the water line.
+
+SEEN, unmarked (the approved picture of the crossing beside the third pass; pass beside pass): the bed shows as no
+patch anywhere in the frame; the lower right is dark water, as before the bed; posts, plank, pale roots, the climb
+and the fallen head are as before; nothing of the bed breaks the water.
+
+Not done: the four (they need 5,000 MB free; 3,538 MB were free); any other view that may see this bed. Not for a
+batch. parts/PARTS.json is not changed; the row it would change is crossing.bed-under-the-crossing (stand-in to built,
+by script, this branch at a914d6f4, pipeline/blender/boardwalk/build.py).
+
+Pictures beside this file: crossing-test-S03-and-bed-take-162-third-pass-film.jpg (the approved picture left, the
+third pass right); crossing-test-bed-take-162-first-and-second-pass-film.jpg;
+crossing-test-bed-take-162-second-and-third-pass-film.jpg.
