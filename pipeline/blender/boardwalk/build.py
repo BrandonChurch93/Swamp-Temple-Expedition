@@ -1772,6 +1772,7 @@ def step_boards(unit, key):
 def bed(s, part, trees):
     sh = shape(part, 'silt-floor'); c = Vector(s['centre']); sx, _, sz = s['size']; cell = SH['bed']['cellM']
     nx, nzz = int(sx / cell), int(sz / cell); P, UV, C = [], [], []
+    mound = SH['bed'].get('moundMByName', {}).get(s['name'], SH['bed']['moundM'])
     for i in range(nzz + 1):
         row, uvr, cr = [], [], []
         for j in range(nx + 1):
@@ -1779,7 +1780,7 @@ def bed(s, part, trees):
             edge = min(j, nx - j, i, nzz - i) > 0
             y = BED_Y + (SH['bed']['bumpM'] * fbm(x * 0.35, 0, z * 0.35) if edge else 0)
             for t in trees:
-                dd = math.hypot(x - t['centre'][0], z - t['centre'][2]); y += (0.5 * math.exp(-(dd / (t['size'][0] * 0.9)) ** 2) if edge else 0)
+                dd = math.hypot(x - t['centre'][0], z - t['centre'][2]); y += (mound * math.exp(-(dd / (t['size'][0] * 0.9)) ** 2) if edge else 0)
             row.append((x, y, z)); uvr.append((x / 2, z / 2)); cr.append((0, 1, 0))
         P.append(row); UV.append(uvr); C.append(cr)
     sh.grid(P, UV, C, (c.x, BED_Y - 5, c.z))

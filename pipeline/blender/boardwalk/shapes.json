@@ -535,7 +535,10 @@
  },
  "bed": {
   "cellM": 0.5,
-  "bumpM": 0.14
+  "bumpM": 0.14,
+  "moundM": 0.5,
+  "moundMByName": {"Bed under the crossing": 0.15},
+  "moundNote": "Take 162, second pass (Dec 8, 2026): moundM: how high the bed rises at the middle of a trunk that stands in it (0.5, as it always was, a number of the code before this key); moundMByName: the same for one bed by the name world/layout.json gives it. The crossing's bed at 0.5 showed in its first still (crossing.test, film tier) a red-orange patch at the lower right: MEASURED by code, the bed's own mound at x 4.5 to 5, z 24.5 to 26, 0.71 to 0.98 m under the water line, its flank in the low sun; with no bed there (the still before it) none. The landing's bed keeps 0.5 and is made the SAME."
  },
  "bedMoss": {
   "note": "Take 155 (Dec 8, 2026; the deputy's note n3095, the lead's ruling on the landing's red speckle: 'mended YOUR way: the bed's moss mask, inside your own part only (the bed under the landing)'). The step bed_moss.py beside this file, with no Blender, on the laid file: the red of COLOR_0 (where moss gathers) set to moss01 for every point of the file that lies under the water line of its unit's area in world/layout.json; green and blue stay; no point moves. Why: the look gives no gloss where moss lies, so the bed mirrors no sun through the water (the look's wet gloss, its stain and the water's settings stay as they are).",
