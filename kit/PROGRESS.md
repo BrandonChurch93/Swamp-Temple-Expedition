@@ -1005,7 +1005,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1837 MB free (MEASURED Dec 8, 4:48 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1703 MB free (MEASURED Dec 8, 5:25 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2799,6 +2799,8 @@ none
 - Dec 8, 2026, 4:04 PM MT: Hourly package; the lead's 3:53 PM rulings passed to six builders; side room's cool light drawn on scratch. Clock ticked 4:04 PM. Package: `out/work/share/s2621/`.
 - Dec 8, 2026, 4:47 PM MT: compaction, the four-hundred-and-seventy-second; picture check pass, 26 of 26 (4:47 PM). late, the twenty-third: one note, four mails to the lead and two saved mails went first; five pairs opened.
 - Dec 8, 2026, 4:48 PM MT: Hourly package; the idol in profile, the side room's walls and the escape's falling block opened as trials; the under-water diagnostic drawn on scratch. Clock ticked 4:48 PM. Package: `out/work/share/s2721/`.
+- Dec 8, 2026, 5:24 PM MT: compaction, the four-hundred-and-seventy-third; picture check pass, 26 of 26 (5:24 PM). late, the twenty-fourth: three mails to the lead, a note, two saved mails and a scratch removal went first.
+- Dec 8, 2026, 5:25 PM MT: the deputy removed its own unit run's test output from the scratch copy (`out/work/trial/out/work/test-site`): 1,005 MB freed (addendum 004, rule 10). Scratch branches: `scratch/trial132` `857752e9`, `scratch/trial4` `0b862fcb`. Clock ticked 5:25 PM.
 
 ## From planning (Dec 1, 2026)
 
