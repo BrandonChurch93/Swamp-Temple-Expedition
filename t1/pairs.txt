@@ -1,4 +1,4 @@
-pairs.txt of scenes_near_builder, turn 1 (the creatures' take), n3424, n3429, n3433 of the deputy. Written 07:22:47 MT, Dec 9, 2026 (clock read by this script).
+pairs.txt of scenes_near_builder, turn 1 (the creatures' take), n3424, n3429, n3433 of the deputy. Written 07:57:01 MT, Dec 9, 2026 (clock read by this script).
 Machine: 4 cores (os.cpu_count), boot id b1a1429c-38b2-4350-81db-c3ba821ddd78 (/proc/sys/kernel/random/boot_id). One draw at a time; no test and no build beside a draw.
 Share (n3433): the row roots.test ALONE, four stills: before film, before ids, after film, after ids. Nothing of roots.walker is drawn here.
 Worktree: /home/user/workspace/ste-pairs, ONE scratch worktree, detached at the named head, built there by `npm run build` before its stills; no source, config or test changed; nothing committed.
@@ -22,11 +22,43 @@ roots.test ids: t1/A/view-roots.test-ids-film-2720x1530.png (146390 bytes, 2720x
   record: machine space-sandbox, linux 6.1.155, 4 cpus, Intel(R) Xeon(R) Processor @ 2.90GHz, node v20.20.2; graphics ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); browser {"build": 1255, "kind": "shell", "version": "159.0.8154.6"}; versions {"app": "0.0.0", "three": "0.185.0", "vite": "8.4.1", "typescript": "7.0.2"}
 
 == t1/B/ : AFTER, the creatures' head (origin/agent/creatures-take38) 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 ==
-roots.test film: NOT DRAWN YET (no file) at 07:22:47 MT
-roots.test ids: NOT DRAWN YET (no file) at 07:22:47 MT
+roots.test film: t1/B/view-roots.test-film-2720x1530.png (5654673 bytes, 2720x1530, PNG) + record t1/B/view-roots.test-film-2720x1530.json + log t1/B/roots.test.log
+  file sha256 2a50e4b31112fc041e0c92d92de5706b6cfbbe33f0319194082a326dfa8276ea (record says the same)
+  pixel hash  3627001ac770f676df59cb362b6330442945cc7caea10b81e724453fa348d723 (record pixelSha256 the same)
+  clock: start 07:21:01, end 07:56:32 MT, 2131 s (rc 0); least free 1818 MB; the record's own seconds 2121.508, loadSeconds 2.456
+  command (from the worktree /home/user/workspace/ste-pairs at 84ccf40d59186aaaf8ff218db1478d13c3b7ee64): npm run still -- --scene world --view roots.test --tier film
+  record: tier film, diagnostic None, drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 (its own tree's head), changed False, tools sha256 fd77ca2fad171c1e9badd0801675419a88c1f1eef974a41edd5773d3d8c005ad
+  record: machine space-sandbox, linux 6.1.155, 4 cpus, Intel(R) Xeon(R) Processor @ 2.90GHz, node v20.20.2; graphics ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); browser {"build": 1255, "kind": "shell", "version": "159.0.8154.6"}; versions {"app": "0.0.0", "three": "0.185.0", "vite": "8.4.1", "typescript": "7.0.2"}
+roots.test ids: t1/B/view-roots.test-ids-film-2720x1530.png (146390 bytes, 2720x1530, PNG) + record t1/B/view-roots.test-ids-film-2720x1530.json + log t1/B/roots.test.ids.log
+  file sha256 89c7fc90c458348a8a98be602c9c8f364aad1d9f91aa5d156d0b52a3d26295e3 (record says the same)
+  pixel hash  1237194bcb7c6fe00bc3c9ba907e97923ebe716488497b80af52839d0394cd76 (record pixelSha256 the same)
+  clock: start 07:56:32, end 07:56:42 MT, 10 s (rc 0); least free 1812 MB; the record's own seconds 4.595, loadSeconds 3.036
+  command (from the worktree /home/user/workspace/ste-pairs at 84ccf40d59186aaaf8ff218db1478d13c3b7ee64): npm run still -- --scene world --view roots.test --tier film --diagnostic ids
+  record: tier film, diagnostic ids, drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 (its own tree's head), changed False, tools sha256 fd77ca2fad171c1e9badd0801675419a88c1f1eef974a41edd5773d3d8c005ad
+  record: machine space-sandbox, linux 6.1.155, 4 cpus, Intel(R) Xeon(R) Processor @ 2.90GHz, node v20.20.2; graphics ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); browser {"build": 1255, "kind": "shell", "version": "159.0.8154.6"}; versions {"app": "0.0.0", "three": "0.185.0", "vite": "8.4.1", "typescript": "7.0.2"}
 
 == pairs: before against after, the count of differing px (numpy) ==
-roots.test film: NO PAIR YET (after not drawn) at 07:22:47 MT
-roots.test ids: NO PAIR YET (after not drawn) at 07:22:47 MT
+roots.test film: DIFFERS: 805 of 4161600 px differ; box x 1321 to 1479, y 506 to 637 (px, from the top left); the greatest step in one channel 14 of 255
+roots.test ids: THE SAME: 0 of 4161600 px differ
 
 I offer nothing and judge nothing: the offer stays with creatures.
+
+== where the differing px lie (n3437; pairs_where.py; numpy over the four stills of roots.test; colourOfName over the ids of parts/PARTS.json) ==
+parts that wear a see-through surface, by the models tables of the worktree: roots.veil-of-web-hole-in-the-roof-above-the-webs (spider-web), roots.web-sheets-on-the-left-wall (spider-web), roots.webs-across-the-far-end (spider-web), sideroom.cell-wall-left-of-the-camera (spider-web), sideroom.rusted-lantern-on-its-side (lantern-glass), sideroom.skeleton-sitting-against-the-back-wall (spider-web)
+film pair, before against after: 805 differing px of 4161600
+  on the animal (in the before or the after ids still): 633 px; box x 1321 to 1479, y 507 to 637
+    633 px: under it before = spider.body; after = spider.body; box x 1321 to 1479, y 507 to 637
+  off the animal: another part: 121 px; box x 1321 to 1479, y 506 to 636
+    81 px: under it before = roots.roots-hanging-from-the-vault-before-the-webs; after = roots.roots-hanging-from-the-vault-before-the-webs; box x 1321 to 1478, y 506 to 634
+    35 px: under it before = roots.hanging-roots-thin-across-the-hall; after = roots.hanging-roots-thin-across-the-hall; box x 1404 to 1479, y 508 to 634
+    3 px: under it before = roots.far-wall-above-the-way-on; after = roots.far-wall-above-the-way-on; box x 1325 to 1412, y 506 to 636
+    2 px: under it before = roots.roots-through-hole-in-the-roof-above-the-webs; after = roots.roots-through-hole-in-the-roof-above-the-webs; box x 1409 to 1409, y 523 to 526
+  off the animal: a see-through model: 51 px; box x 1384 to 1396, y 506 to 525
+    51 px: under it before = roots.veil-of-web-hole-in-the-roof-above-the-webs; after = roots.veil-of-web-hole-in-the-roof-above-the-webs; box x 1384 to 1396, y 506 to 525
+ids pair, before against after: 0 differing px of 4161600
+the animal's id colour (unit spider, either ids still): 7379 px; box x 1303 to 1505, y 505 to 693
+differing px off the animal: 172; distance to the nearest px of the animal's id colour: least 1.0, median 1.0, greatest 5.7 px; within 2 px: 142, within 8 px: 172, beyond 8 px: 0
+their greatest step in one channel: 9 of 255; steps of 1: 78 px, of 2 to 4: 85 px, of 5 or more: 9 px
+differing px on the animal: 633; their greatest step in one channel: 14 of 255
+
+By n3437 (the lead's point 6 of 7:33 AM MT, Dec 9), for the row roots.test: of the 172 differing px off the animal, 51 lie on the id colour of a see-through model (roots.veil-of-web-hole-in-the-roof-above-the-webs, surface spider-web; box x 1384 to 1396, y 506 to 525): written here with count and box, the pair goes on. The other 121 lie on the id colours of four parts that are not see-through (81 roots.roots-hanging-from-the-vault-before-the-webs, 35 roots.hanging-roots-thin-across-the-hall, 3 roots.far-wall-above-the-way-on, 2 roots.roots-through-hole-in-the-roof-above-the-webs; box x 1321 to 1479, y 506 to 636): by that note this is STOP AND WRITE; it is written to the deputy in my mail at the end of this share, with count and box. The measure and the judgement are the lead's. Nothing more is drawn.

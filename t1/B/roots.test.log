@@ -1,0 +1,12 @@
+command (from the worktree /home/user/workspace/ste-pairs at 84ccf40d59186aaaf8ff218db1478d13c3b7ee64): npm run still -- --scene world --view roots.test --tier film
+start 07:21:01 free 1829 MB
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view roots.test --tier film
+
+still: out/work/stills/view-roots.test-film-2720x1530.png
+  the world, the view roots.test in the state it names: the preset roots at tick 0; from the camera of S07 in area 6; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 2121.51 s to draw, 2.46 s to load
+  sha256 2a50e4b31112fc041e0c92d92de5706b6cfbbe33f0319194082a326dfa8276ea
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+end 07:56:32 rc 0 seconds 2131 least free 1818 MB
