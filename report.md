@@ -11,6 +11,7 @@ Since the whole report of 9:04 PM MT, Dec 8, my memory was cut three times by my
 - If a line of the four is red only because the register's row is not changed (n3311 forbids the change), I say so and change nothing.
 - 11:16 PM MT (clock read 23:16:00): the four still runs, alone: `npm run build` 0 (MEASURED from its status file); the tests are under way. Nothing else was begun; nothing else runs.
 - 11:33 PM MT (clock read 23:33:15): the four still runs, alone; its tests are still under way (the status file holds the build's line alone so far). Nothing else was begun.
+- 11:50 PM MT (clock read 23:50:11): the four still runs, alone; its tests are still under way; no line of a failed test stands in its log so far (read by a search for the words, the one hit a test's own printed sentence). Nothing else was begun.
 
 ## Added 10:56 PM MT, Dec 8 (clock read 22:56:57)
 
