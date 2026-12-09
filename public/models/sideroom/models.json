@@ -31,21 +31,24 @@
    "file": "cell-back-wall.glb",
    "materials": [
     "bracket-fungus",
+    "fern",
+    "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 28656,
-   "bytes": 1317664,
-   "sha256": "d1874074cb9b5501486d4c7dcfbb362e34c5d481777c4f9b7432000dee14a248"
+   "triangles": 34696,
+   "bytes": 1849520,
+   "sha256": "bb4658db681a8db26aae104c2c96846d4d67008b12485336b8f400e0caa74da4"
   },
   {
    "part": "sideroom.cell-floor",
    "file": "cell-floor.glb",
    "materials": [
+    "fern",
     "wet-wall-block-stone"
    ],
-   "triangles": 57338,
-   "bytes": 2277168,
-   "sha256": "364bd01c76e34bcb26932600870c0260c9f9408e9aa3242c2945ef44880330fd"
+   "triangles": 58632,
+   "bytes": 2357828,
+   "sha256": "b1c76ee39d9d98a13a8e67c9aec4e6322b885910df8b0bd144b2b3c6d4f85a3a"
   },
   {
    "part": "sideroom.cell-roof-edge",
@@ -72,12 +75,13 @@
    "file": "cell-wall-left-of-the-camera.glb",
    "materials": [
     "bracket-fungus",
+    "fern",
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 45936,
-   "bytes": 3611084,
-   "sha256": "8f150aad59fd5911475ffd2c771a3899fe85b1d6cb5b54b30b4568754b0d0165"
+   "triangles": 35474,
+   "bytes": 2294028,
+   "sha256": "f4f714b2857328040123028821e8c7ce2e19cacb112cef59c6c8cc2771fc15a8"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -93,21 +97,23 @@
    "part": "sideroom.jamb-left-of-the-camera",
    "file": "jamb-left-of-the-camera.glb",
    "materials": [
+    "fern",
     "wet-wall-block-stone"
    ],
-   "triangles": 9476,
-   "bytes": 405640,
-   "sha256": "c074b2b7ed8f0bf206d67aa66f0f57993a51b78befa90c4e5e25e737001a1421"
+   "triangles": 10084,
+   "bytes": 456384,
+   "sha256": "a8d99b7393222da5b8d4836a805750d4cd97c706ca0485b2c9cddb02b2bbd3d6"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
    "file": "jamb-right-of-the-camera.glb",
    "materials": [
+    "fern",
     "wet-wall-block-stone"
    ],
-   "triangles": 58672,
-   "bytes": 2433940,
-   "sha256": "fe1480d31fd99639806384bd12815c4c0c10f3f66057914c73377ea055cf6e37"
+   "triangles": 59960,
+   "bytes": 2529504,
+   "sha256": "0096b9f94bdcc09471377d8513eb534e9170fa434cc79b152e87ce25d82c016c"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -124,12 +130,13 @@
    "part": "sideroom.raised-slab",
    "file": "raised-slab.glb",
    "materials": [
+    "fern",
     "rusted-tin",
     "wet-wall-block-stone"
    ],
-   "triangles": 19950,
-   "bytes": 814264,
-   "sha256": "662101fe9bbda86fb56a85d51c0575cb5e3ca021d570d368c9f35b5c0a85af93"
+   "triangles": 20546,
+   "bytes": 853760,
+   "sha256": "f5905741d2d379df8bac2bb1324c2221472b5427e37d4907de469515d995037f"
   },
   {
    "part": "sideroom.rusted-lantern-on-its-side",
@@ -236,21 +243,23 @@
    "part": "sideroom.side-passage-wall-north",
    "file": "side-passage-wall-north.glb",
    "materials": [
+    "fern",
     "wet-wall-block-stone"
    ],
-   "triangles": 44672,
-   "bytes": 2110536,
-   "sha256": "a670b06177e59ee24cd1092875a0b74b8d8c5c7b41023e5261ef02e43c2ed68b"
+   "triangles": 45012,
+   "bytes": 2139592,
+   "sha256": "581c96894c84e2a6acae238cb8e14f5827504444cf6142a400280010998145a8"
   },
   {
    "part": "sideroom.side-passage-wall-south",
    "file": "side-passage-wall-south.glb",
    "materials": [
+    "fern",
     "wet-wall-block-stone"
    ],
-   "triangles": 43517,
-   "bytes": 2050928,
-   "sha256": "b2380ffb2f2ff36280e06c9bb6d4622527f47e30349062625e07b3e3f317bd3f"
+   "triangles": 44347,
+   "bytes": 2113408,
+   "sha256": "b1f38a0f61e064a8ef1af46df84144d40c6d85b4aed07e1c4b55c79f6d6b8a71"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -260,14 +269,28 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 65274,
-   "bytes": 4323088,
-   "sha256": "4e1abf8f97eb46c517c406d67d6da43d3cba0bae9eecb8716f52dccf98392f3a"
+   "triangles": 55772,
+   "bytes": 2983244,
+   "sha256": "afdb25e2f5af932ecdbb86ca5061c418c12a3467ee9a7c3de79807795bde8db9"
   }
  ],
  "held": [],
- "maps": {},
- "triangles": 478738,
+ "maps": {
+  "fern": {
+   "colour": "moss-cushion-green.colour.png"
+  }
+ },
+ "mapsByFile": {
+  "skeleton-sitting-against-the-back-wall.glb": {
+   "khaki-cloth": {
+    "colour": "khaki-cloth-grey-olive.colour.png"
+   },
+   "bone": {
+    "colour": "bone-old-stained.colour.png"
+   }
+  }
+ },
+ "triangles": 469770,
  "dressing": [],
  "stone": {
   "solids": 19,

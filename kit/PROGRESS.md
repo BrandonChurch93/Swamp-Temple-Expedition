@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: 101 on `main`; 102 is laid next.
+- Open step: batches: 102 on `main`; 103 is laid next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -301,17 +301,20 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 8, 2026, 3:08 PM MT, for the lead's next status (files in `out/work/share/s2521/`): three pairs, each beside its picture, unmarked, 1874 by 525: the flooded room's water, scratch trial 2 (Picture 09) and the heart's take 66, a trial (Picture 12), neither of them main's state; the explorer camp on batch 100 (Picture 11).
 - Dec 8, 2026, 4:04 PM MT, for the lead's next status (files in `out/work/share/s2621/`): Escape, the idol from the walker's eye and the under-water view, each on batch 101 beside Pictures 13, 12b and 10; opened by the deputy: flat curtains, thin strings, even haze.
 - Dec 8, 2026, 4:48 PM MT, for the lead's next status (files in `out/work/share/s2721/`): the idol in profile from a trial camera beside Picture 12b; the side room's walls trial beside Picture 11; the escape's block trial beside Picture 13.
+- Dec 8, 2026, 5:47 PM MT, for the lead's next status (files in `out/work/share/s2821/`): the landing at film tier on batch 102's tree beside Picture 01; the causeway's falls, third trial, beside Picture 04; the side room's walls, take 2, a trial, beside Picture 11.
+- Dec 8, 2026, 6:50 PM MT, for the lead's next status (files in `out/work/share/s2921/`): the causeway at film tier on main beside Picture 04; the gate at film tier on main beside Picture 05; the boardwalk at exposure 1.5, a trial, beside Picture 02.
+- Dec 8, 2026, 7:34 PM MT, for the lead's next status (files in `out/work/share/s3021/`): Hall of Roots, Spider and Flooded Room, each drawn on main at film tier beside its picture (07, 08, 09), unmarked, 1874x525.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 4:48 PM MT. 1 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 65.8 of 72.0 hours used, 6.2 left (running).
+- Clock tick, Dec 8, 2026, 7:33 PM MT. 9 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 68.5 of 72.0 hours used, 3.5 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 99.7 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 94.0).
+- Build time so far, measured only (build work has no hour cap): 102.5 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 96.8).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -1005,7 +1008,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1837 MB free (MEASURED Dec 8, 4:48 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1598 MB free (MEASURED Dec 8, 7:34 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -1047,15 +1050,15 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | Agent | Started | Limit | Branch | Work | State |
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `a244f4fc` on `main` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3132: the wall's trial | `7904e084` on `main` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 102 | batch 101 `e0601f9f` on `main` |
+| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3132: the wall's trial | `fa1e8c4e` on `main` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | Batch 103 | batch 102 `b9205df3` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `659f98b1` on `main` |
+| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `597691ae` on `main` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3127: falls, heart, gate | `5a15fa94` on `main` |
 | `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Note n3090: the idol first, then the hand | `a31dfd5e` on `main` |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider; the fish of `S10` | `cdbe2d72` on `main`; the hang stays out |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `5356f122` on `main` |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Note n3125: the far air | `165a1437` on `main` |
+| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Notes n3073, n3074: the spider; the fish of `S10` | `22845f62` on `main`; the hang stays out |
+| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `0d13687f` on `main` |
+| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Note n3125: the far air | `57ce1677` on `main` |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3124: the plinths' rings | `ac871c93` on `main` |
 | `look_a_photoreal_artist` | Dec 8, 2026, 2:32 PM MT | 120 min | none | Note n3153: the room's depth under water, the side room's light | at work |
 
@@ -2799,6 +2802,15 @@ none
 - Dec 8, 2026, 4:04 PM MT: Hourly package; the lead's 3:53 PM rulings passed to six builders; side room's cool light drawn on scratch. Clock ticked 4:04 PM. Package: `out/work/share/s2621/`.
 - Dec 8, 2026, 4:47 PM MT: compaction, the four-hundred-and-seventy-second; picture check pass, 26 of 26 (4:47 PM). late, the twenty-third: one note, four mails to the lead and two saved mails went first; five pairs opened.
 - Dec 8, 2026, 4:48 PM MT: Hourly package; the idol in profile, the side room's walls and the escape's falling block opened as trials; the under-water diagnostic drawn on scratch. Clock ticked 4:48 PM. Package: `out/work/share/s2721/`.
+- Dec 8, 2026, 5:24 PM MT: compaction, the four-hundred-and-seventy-third; picture check pass, 26 of 26 (5:24 PM). late, the twenty-fourth: three mails to the lead, a note, two saved mails and a scratch removal went first.
+- Dec 8, 2026, 5:25 PM MT: the deputy removed its own unit run's test output from the scratch copy (`out/work/trial/out/work/test-site`): 1,005 MB freed (addendum 004, rule 10). Scratch branches: `scratch/trial132` `857752e9`, `scratch/trial4` `0b862fcb`. Clock ticked 5:25 PM.
+- Dec 8, 2026, 5:47 PM MT: Hourly package; the landing at film tier on batch 102's tree, the falls' third trial and the side room's walls take 2 opened, unmarked. Clock ticked 5:46 PM. Package: `out/work/share/s2821/`.
+- Dec 8, 2026, 6:14 PM MT: batch 102 `b9205df3` merged: tsc 0, build 0; four lines green (STATED by tools; its raw output read).
+- Dec 8, 2026, 6:15 PM MT: compaction, the four-hundred-and-seventy-fourth; picture check pass, 26 of 26 (6:15 PM). late, the twenty-sixth: a mail, a note, merge steps first. The cut before it was never read: the twenty-fifth.
+- Dec 8, 2026, 6:49 PM MT: compaction, the four-hundred-and-seventy-fifth; picture check pass, 26 of 26 (6:49 PM). late, the twenty-seventh: two mails to the lead, a note, two saved mails first; one trial pair opened.
+- Dec 8, 2026, 6:50 PM MT: Hourly package; eight of fourteen review stills drawn; boardwalk exposure 1.5 opened as a trial. Scratch heads: `scratch/trial132` `94f0d35a`, `scratch/trial4` `17a6d9df`, `scratch/escape-block` `a40771a3`. Clock ticked 6:49 PM. Package: `out/work/share/s2921/`.
+- Dec 8, 2026, 7:33 PM MT: compaction, the four-hundred-and-seventy-sixth; picture check pass, 26 of 26 (7:33 PM). late, the twenty-eighth: a note, a mail to the lead and a package draft went first; no picture opened.
+- Dec 8, 2026, 7:34 PM MT: Hourly package; eleven of fourteen review stills drawn; the lead's 7:27 PM rulings passed to four builders. Scratch heads as at 6:50 PM. Clock ticked 7:33 PM. Package: `out/work/share/s3021/`.
 
 ## From planning (Dec 1, 2026)
 

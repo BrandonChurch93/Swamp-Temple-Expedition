@@ -31,21 +31,24 @@
    "file": "cell-back-wall.glb",
    "materials": [
     "bracket-fungus",
+    "fern",
+    "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 4934,
-   "bytes": 293064,
-   "sha256": "9009b9d6930455c9acef44b0355c770677941320cc9ef991ef30acf3ce81eff1"
+   "triangles": 5626,
+   "bytes": 357516,
+   "sha256": "5a7ce1de5c53960749f3bf5d11576f4d2b6857552dd38ec470eea2ea96e8403d"
   },
   {
    "part": "sideroom.cell-floor",
    "file": "cell-floor.glb",
    "materials": [
+    "fern",
     "wet-wall-block-stone"
    ],
-   "triangles": 4036,
-   "bytes": 200408,
-   "sha256": "f827927ad1ff7ccade681c8f4f20d6f30152a9d796ebe307bf8f36565b562556"
+   "triangles": 4212,
+   "bytes": 215900,
+   "sha256": "082db2ebaa67de47092bd7bc9eecc691c006b2c7e1fe53168cb070dc4e8bf465"
   },
   {
    "part": "sideroom.cell-roof-edge",
@@ -72,12 +75,13 @@
    "file": "cell-wall-left-of-the-camera.glb",
    "materials": [
     "bracket-fungus",
+    "fern",
     "spider-web",
     "wet-wall-block-stone"
    ],
-   "triangles": 4624,
-   "bytes": 305724,
-   "sha256": "6d033148488b60830f56d5a7726e11b47c5e953e57d070403eb706dae7eae04b"
+   "triangles": 4768,
+   "bytes": 318784,
+   "sha256": "9f1afdf48c14118187411c00bdb0eb466b168ca7e0eaa2516e61f5f101183e21"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
@@ -93,21 +97,23 @@
    "part": "sideroom.jamb-left-of-the-camera",
    "file": "jamb-left-of-the-camera.glb",
    "materials": [
+    "fern",
     "wet-wall-block-stone"
    ],
-   "triangles": 1120,
-   "bytes": 66224,
-   "sha256": "6081a5459a9ea3dc42224e764e2d618da87e2fa50d55e62231b4e92f2167051f"
+   "triangles": 1204,
+   "bytes": 74524,
+   "sha256": "b6932ca9bd2cc7f3b24a0d1224d2e45adadd480ea2cdc11370c8f730e345ae42"
   },
   {
    "part": "sideroom.jamb-right-of-the-camera",
    "file": "jamb-right-of-the-camera.glb",
    "materials": [
+    "fern",
     "wet-wall-block-stone"
    ],
-   "triangles": 5956,
-   "bytes": 326796,
-   "sha256": "10ee6075c52ca753fb4a8429a4fc7e148dd7798c4c96c409c5659afb85e62296"
+   "triangles": 6083,
+   "bytes": 338512,
+   "sha256": "8df02cacfdd355e8442e82528be37b9d703ba2f0817b5456fe439dd53acac6c2"
   },
   {
    "part": "sideroom.journal-on-the-raised-slab",
@@ -124,12 +130,13 @@
    "part": "sideroom.raised-slab",
    "file": "raised-slab.glb",
    "materials": [
+    "fern",
     "rusted-tin",
     "wet-wall-block-stone"
    ],
-   "triangles": 1214,
-   "bytes": 64108,
-   "sha256": "e7968fb62d8040bf3dea07d6245a5a80be9d6fb88c07b19faa81cbf12b5def7c"
+   "triangles": 1285,
+   "bytes": 71272,
+   "sha256": "d23f91b411d5292d1bf16f0af92140eee46d90f4a0fc99521f7e68ead50a40a9"
   },
   {
    "part": "sideroom.rusted-lantern-on-its-side",
@@ -236,21 +243,23 @@
    "part": "sideroom.side-passage-wall-north",
    "file": "side-passage-wall-north.glb",
    "materials": [
+    "fern",
     "wet-wall-block-stone"
    ],
-   "triangles": 11800,
-   "bytes": 666664,
-   "sha256": "a175eea0fe75fa2f4c8ae7be911d96f626ba20f185dacd4c7ec02667a3138980"
+   "triangles": 11848,
+   "bytes": 672044,
+   "sha256": "458f82642a37b4fa67f6d1ff80f239ba88c2ad035d28acf1e8c73b2274139415"
   },
   {
    "part": "sideroom.side-passage-wall-south",
    "file": "side-passage-wall-south.glb",
    "materials": [
+    "fern",
     "wet-wall-block-stone"
    ],
-   "triangles": 11119,
-   "bytes": 629524,
-   "sha256": "20ad20da2588dab39d5f6e62c07365002e9a09179cb9971c033cf12c590bf571"
+   "triangles": 11242,
+   "bytes": 640944,
+   "sha256": "a6a9159516d11fd28f14b5f9fdefa42e8e15b975ab11aa8a239f261c6b026905"
   },
   {
    "part": "sideroom.skeleton-sitting-against-the-back-wall",
@@ -260,14 +269,14 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 5512,
-   "bytes": 361052,
-   "sha256": "5d4d82457d3cd5c1146b25d9d0a466ed25e3beb6769469e28c6d88c21ca27f72"
+   "triangles": 5404,
+   "bytes": 358364,
+   "sha256": "e4721c2a38c04ae11433fba6e310f7726ffa34c6528a91caf4af14cbb9e62351"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 59845,
+ "triangles": 61202,
  "dressing": [],
  "stone": {
   "solids": 19,
