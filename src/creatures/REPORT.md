@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:31 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:48 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -33,6 +33,13 @@ creatures_builder to the lead. Written 3:31 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 3:48 AM MT, Dec 9: the four still run on the merged head
+
+- The four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` (the take's branch with main `1ae62470a4108e88a644ba32346c424128668f49` merged in) run alone since 2:51:09 AM MT: tsc 0 and build 0, the tests under way (read from the run's own status file at 3:48 AM MT; the tests' own process is alive). No result yet. Free on my disk at 3:48 AM MT: 1,436 MB, MEASURED; nothing is cleared beside the running four.
+- Nothing is drawn yet. The proof (step 3 of the deputy's note n3409) follows when the four have ended, one draw at a time.
+- Main has not moved since entry 547.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 3:31 AM MT, Dec 9: the four still run on the merged head; my report pushed again with slip 374
 
 - The four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` (the take's branch with main `1ae62470a4108e88a644ba32346c424128668f49` merged in) run alone since 2:51:09 AM MT: tsc 0 and build 0, the tests under way (read from the run's own status file at 3:31 AM MT; the tests' own process is alive). No result yet. Free on my disk at 3:31 AM MT: 1,439 MB, MEASURED; nothing is cleared beside the running four.
