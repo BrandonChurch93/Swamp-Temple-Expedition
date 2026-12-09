@@ -1,0 +1,16 @@
+PERFORM: THE LIST BEFORE CLEARING ITS TESTS' SCRATCH (n3453, a). Written 9:02 AM MT, Dec 9, 2026 (the clock). MEASURED.
+Nothing is cleared as this is written. Free now: 1225 MB (df). No test and no draw runs; no process of
+vitest, the browser, the page's server, still or seq is alive (pgrep: none); no process holds a file under these
+folders open (/proc/*/fd read: 0 open).
+Each folder was made by my own test run, the whole four on 23670d067 (7:15:16 to 8:40:59 AM MT, in my scratch tree
+out/work/perform/wt, git-ignored), by the test files named; none is cited by an offer; the four's raw output and
+every proof are on agent/perform-proof (0d76d70b4). Nothing else is cleared: no still, no record, no log, no take.
+
+path (under /home/user/workspace/ste/)                         MB  hours since last change maker
+out/work/perform/wt/out/work/test-hands                       336  0.71 (last 08:20 MT)   the four on 23670d067, tests/hands/page.test.mjs
+out/work/perform/wt/out/work/test-hands-emulator              336  0.56 (last 08:28 MT)   the four on 23670d067, tests/hands/emulator.test.mjs
+out/work/perform/wt/out/work/test-notices                       1  1.35 (last 07:41 MT)   the four on 23670d067, src/build/notices.test.ts
+out/work/perform/wt/out/work/test-page                        670  0.86 (last 08:10 MT)   the four on 23670d067, tests/core/page.test.mjs
+out/work/perform/wt/out/work/test-site                       1004  1.48 (last 07:33 MT)   the four on 23670d067, tests/core/site.test.mjs
+
+Sum: 2345 MB.
