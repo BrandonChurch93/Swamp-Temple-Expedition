@@ -77,6 +77,14 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 
 > Two creatures are units of their own, the big alligator (`alligator`) and the giant spider (`spider`). What each does, the hits it takes to fall and what it never does are in `creatures`. The alligator is a presence: it is seen, and it never touches the walker. There is one on the way in, the big one. In the escape there are two, the big one and one more, the two pairs of eyes of `S14`: they scatter from the wave in the water of the crossing as the boat passes (cue C05). The 3 or 4 dark shapes in the wave are logs and wreckage, not animals. The small life (the snake, the fish, frogs, fireflies, bats, insects, snails, the wading bird) belongs to the unit of the area it lives in. How a creature is made to move like an animal: `kit/03-METHOD.md`, The creatures.
 
+## Things the walker holds or picks up
+
+`kit/02-SUBJECT.md`, Things the walker holds or picks up, line 147:
+
+| Thing | Where it is found | Picture | What it is for |
+|---|---|---|---|
+| Stone disc | Area 2a: in the shallows by the causeway steps (outline). No scene picture shows it. | Thing C | Carried from the crossing to the gate, fitted into the socket of the round door (four lugs into four keyways) and turned with both hands; the door rolls aside. Its size against the socket: not settled. Settled (SP3): the disc is sized to be carried in two hands, as its thing sheet shows it, and the socket's inner seat is made to fit it. Ruled (the manager's call, Dec 2, 2026): the disc is carried in two hands from the crossing to the gate. The machete is needed twice on the way: at the thick vines on the causeway and at the vines on the door. The walker sets the disc down within reach, on the stone, while the machete works, and picks it up again. |
+
 ## Light by area
 
 `kit/02-SUBJECT.md`, Light by area, line 166:
@@ -106,6 +114,24 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 `kit/02-SUBJECT.md`, Materials, line 220:
 
 > The picture and the crop that show each material best are in `world/inventory.json`.
+
+## What the walker can do
+
+`kit/02-SUBJECT.md`, What the walker can do, line 229:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Cuts vines, hanging roots, webs, reeds and the log ropes | The machete, swung | Cut pieces fall, and float where there is water. A cut rope drops its log |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 240:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Comes near small life | Nothing | Frogs jump, bats burst out, the snake moves off, fish scatter from the hand |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 244:
+
+> - Both hands are needed for a few things only. For those, each tool has a place to ride (`hands`): the lantern on the belt hook, where it keeps lighting, and the machete in the sheath on the hip. Turning the stone disc is one such moment. The stone disc is carried in two hands from the crossing to the gate, and the machete is needed twice on the way: at the thick vines on the causeway and at the vines on the door. The walker sets the disc down within reach, on the stone, while the machete works, and picks it up again. The performer does it this way in the film (the manager's call, Dec 2, 2026).
 
 ## The units
 
@@ -176,6 +202,12 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 `kit/02-SUBJECT.md`, Points the pictures do not settle, line 475:
 
 > - Point 12: the flood lifts the boat off its mooring, and the water running in toward the temple carries it to the foot of the causeway flight, where it waits (SP13).
+
+## Pieces
+
+`kit/02-SUBJECT.md`, Pieces, line 494:
+
+> Reused: 45 (Giant trunks with buttressed bases, Hanging moss strands, Dock and mooring posts - and old posts in the water, Deck planks, Duckweed patches, Pale roots under the surface, Sunken planks, Thick hanging vines, Leafy vines on the door, Bracket fungi, Pale mushrooms, Carved heads on plinths - root-wrapped type and disc-and-fringe type, Fallen heads, Plinths carved with ripple rings, Kerb stones, Paving slabs, Wall blocks, Wall piers, Ripple-ring reliefs on walls, Top blocks of the temple, Sill slabs under the door, Wall heads in the flooded room, Pull rings, Thin hanging roots, Roots on floors and over stone, Holes that let daylight in, Spiked logs, Log ropes, Cobweb clusters, Ferns, Orchid blooms, Fallen pieces carved with ripple rings, Stepping slabs in front of the altar, Fallen leaves, Broken wood on the floor, Food cans, Gold coins and rings, Water weed tufts, Small fish, Snails, Fireflies, Stars, Alligators, Falling blocks, Torrents through the hall walls)
 
 ## Framing checks
 
@@ -422,6 +454,232 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 `world/layout.json`, `differences`:
 
 > LOOK (weak pass, worst 115 px, 4.2 percent of width): look target only for how far the stone heads and the temple stand beyond the break, and for the causeway lying at the water with no flight.
+
+## The nine moments
+
+`kit/01-BRIEF.md`, The nine moments, line 110:
+
+> - Two areas have no moment: the causeway and the side room. They are in the world. The film does not have to show them; a short bridging shot of one may sit inside a neighbouring moment's seconds (the planner's call, Dec 1, 2026).
+
+## The parts register and fallback chain
+
+`kit/03-METHOD.md`, The parts register and fallback chain, line 80:
+
+| Part or group | Unit | Method section |
+| --- | --- | --- |
+| The causeway heads, the temple front and round door, the ring heads, the stone disc, the idol | `causeway`, `gate`, `flooded`, `heart` | Hero things |
+
+`kit/03-METHOD.md`, The parts register and fallback chain, line 84:
+
+| Part or group | Unit | Method section |
+| --- | --- | --- |
+| Vines, root curtains, webs, the spiked logs and their ropes, the door and socket, the rings | `causeway`, `gate`, `logrun`, `roots`, `flooded` | The hands and the tools; Determinism and simulation caching |
+
+`kit/03-METHOD.md`, The parts register and fallback chain, line 87:
+
+| Part or group | Unit | Method section |
+| --- | --- | --- |
+| Small life: frogs, bats, the snake, fireflies, insects, the things under the water | the unit of its area | The creatures |
+
+## Hero things
+
+`kit/03-METHOD.md`, Hero things, line 153:
+
+> The things the eye rests on: the causeway heads (`T-G`, `T-H`), the temple front and its round door (`T-J`), the ring heads (`T-I`), the stone disc (`T-C`) and the idol (`T-D`). The creatures have their own section.
+
+`kit/03-METHOD.md`, Hero things, line 157:
+
+> - Verification test (the early test, Phase 3): one hero thing in the look-sample unit: one causeway head (`T-G`), as it stands far off in `boardwalk.test`, small and in the top third of the frame, and in a close still at the film tier beside its sheet. The close still is the planner's call (Dec 1, 2026): the walker passes the heads at arm's length on the causeway. That one head is the one part of another unit that Phase 3 finishes for a near view: the close still is this test's own view, not a frame of Review stop 1, and the rest of `causeway` is built in Phase 3 only as far as the frames of the stop need (The places, the verification test).
+
+## Fog and sun shafts
+
+`kit/03-METHOD.md`, Fog and sun shafts, line 191:
+
+> - Planned, the canopy: the canopy is not in the layout. The builder builds it over areas 1 to 4 and places its gaps so that shafts fall where `LOOK` and `S02` show them. Of the outdoor areas only area 1 holds a sun-shaft point in the layout. For areas 2, 2a, 3 and 4 the builder places the gaps from the pictures and logs each in `kit/PROGRESS.md`.
+
+## The creatures
+
+`kit/03-METHOD.md`, The creatures, line 214:
+
+> The spider (`T-E`) is fought in the hall of roots. The alligator (`T-F`) is a presence and is never fought (settled point SP6). Small life: fish, frogs, bats, the snake, fireflies, insects, and the things under the water of the crossing. What each does, how many hits it takes and what it never does: `creatures` and `kit/02-SUBJECT.md`, Creatures.
+
+## 2. What sells the subject
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 31:
+
+> 5. Nothing twice. Every plank, post, vine, root, trunk and carved head differs from its neighbour, and some are broken, fallen or half sunk. Gives it away: two heads with the same face and tilt; a row of matching planks; one trunk copied round the frame.
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 32:
+
+> 6. Vines and roots that are wood. Woody stems with bark, hair roots and hanging moss, in many thicknesses, layered deep. A cut end is pale, fibrous and splintered, and chips lie where it fell. Gives it away: smooth green tubes; a clean flat cut; a root that could pass for a snake.
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 33:
+
+> 7. Size. Buttressed trunks many times the walker's width, carved heads taller than the walker, a temple front under a tree bigger than the temple. Gives it away: a place that reads as a tabletop model; a door or a step sized for nobody.
+
+## The frame interface
+
+`kit/05-ARCHITECTURE.md`, The frame interface, line 170:
+
+> - `fires`: no fire stands in this project but the lantern, and the `fires` lists of `world/layout.json` hold the sun-shaft points. So this view shows which sun shafts are on and how far each one's light reaches. Outside, only area 1 holds a point; the shafts of areas 2, 2a, 3 and 4 come from the gaps of the canopy the builder builds (`kit/03-METHOD.md`, Fog and sun shafts). Inside, areas 5, 7, 7a and 8 hold one each and area 6 holds three. The direction of the sun outside is the layout's top-level key `sun`.
+
+## The approved images
+
+`kit/06-ASSETS.md`, The approved images, line 13:
+
+| File | Key | Target for |
+| --- | --- | --- |
+| `references/approved/Swamp Temple Expedition - R2 A2 - 2720x1530.png` | `LOOK` | `boardwalk`, the look-sample unit, and the look of every outside unit: the fog, the sun rays, the colour and the contrast. Not its alligator, vine stems or carved heads (settled point SP14; `kit/04-LOOK.md`, 1. The bar) |
+
+## Machine checks
+
+`kit/07-QUALITY-BAR.md`, Machine checks, line 53:
+
+| Check | From | What it reads | What fails it |
+| --- | --- | --- | --- |
+| Places start in the state before the walker acts | Phase 2 on stand-ins, then for each unit as it lands | The state at the tick the walker first enters each area, from the route list of `npm run walk` (settled point SP1) | Any of these is not so at first entry: the machete is in the mooring post and the lantern on its hook, the vine curtain closes the boardwalk, the vines close the causeway and cover the door, the round door is shut, the roots cover the murals, the webs are whole, the idol is held in the roots; a picture's state that cannot be reached by doing what the route asks |
+
+## Judged views
+
+`kit/07-QUALITY-BAR.md`, Judged views, line 149:
+
+| Unit | Views | Beside | The clip, along the performer's path |
+| --- | --- | --- | --- |
+| `causeway` | `causeway.test`, the camera of `S04` | `S04`; `T-G`, `T-H` | The climb out of the water, the thick vines cut, the snake sliding off a statue |
+
+## R9 · Alive (the creatures and the performer)
+
+`kit/07-QUALITY-BAR.md`, R9 · Alive (the creatures and the performer), line 301:
+
+> - The alligator, which is seen and never fought, and was not in the planning test: does its wake come before it; does it glide with body and tail working, or slide like a log; do its eyes shine only when the lantern is on them; does it go under without a pop. The small ones: do the fish turn together and scatter from the hand, each a little differently; does the snake pour off the statue; do frogs, bats, fireflies and insects each keep their own time.
+
+## 8. In the world
+
+`kit/12-SOUND.md`, 8. In the world, line 155:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A01 Swamp at dusk | Frogs and insects in chorus, steady and wide, no single call standing out. Outside, all the way to the gate. Two takes joined into one long bed. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 156:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A02 Insect layer | Crickets and katydids, higher and closer. Outside, over A01. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 157:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A03 Canopy air | Light wind through leaves and hanging moss. Outside. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 158:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A04 Water on wood | Slow lapping against posts, planks and roots. Placed at the dock, the boardwalk and the causeway edge. Units: `landing`, `boardwalk`, `causeway` |
+
+`kit/12-SOUND.md`, 8. In the world, line 183:
+
+| Row | Surface | Where (the list's words) |
+|---|---|---|
+| F04 | Mud and shallows | By the causeway steps. |
+
+`kit/12-SOUND.md`, 8. In the world, line 188:
+
+| Row | Surface | Where (the list's words) |
+|---|---|---|
+| F09 | Wet stone | Causeway and temple floors. |
+
+## Part A · The entries of `world/layout.json` that change
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change, line 19:
+
+> - The boat metres govern. MEASURED by the manager, by script, along the boat's line: the wave front starts at z 0.0 (the round door). It crosses the causeway (z 4 to 20) during boat metres 2.0 to 10.2. It stands at z 20.5 at boat metre 10.5, which is picture 14's moment, 12.0 m off the boat's temple-side end. It meets the boat's temple-side end at metre 22.51 and leaves the far end of the boat at metre 26.86. It reaches z 66.0 at the line's end. Over the forecourt paving and the causeway deck (y 0) it runs as a sheet.
+
+## Part B · Rules in words (no data changed)
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 129:
+
+> - MEASURED by the manager, by script, seen from above: the way in's leg from the crossing's last path point (area 2a, index 3) to the foot of the flight (area 3, index 0) runs through the box of "Flat boat, waiting", up to 0.24 m inside it. The 0.24 m is the leg's own line; the walker's body, 0.4 m wide, reaches 0.44 m inside.
+
+## Part B · A view and a rule in words
+
+`kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part B · A view and a rule in words, line 37:
+
+> Rule 6. A close view of a causeway head. Names: `views` in `config/showcase.json`; `kit/03-METHOD.md`, line 157; `kit/08-BUILD-ORDER.md`, lines 129 and 136; `kit/07-QUALITY-BAR.md`, Judged views.
+
+`kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part B · A view and a rule in words, line 39:
+
+> - The hero's early test asks for "a close still at the film tier beside its sheet". No view in `views` was that still, so the judged list had none. This addendum writes the view `causeway.head`.
+
+`kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part B · A view and a rule in words, line 40:
+
+> - It stands in the unit `causeway`, not in the look-sample unit. `causeway` has it as a second view, as the look-sample unit has `boardwalk.look`.
+
+`kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part B · A view and a rule in words, line 41:
+
+> - Its camera stands at `walk.eyeHeightM` over the floor, at a place where the walker can stand, in front of the head made from `T-G` and no further than 2.5 m from its face, looking at the face. It is `formats.captureFovDegrees` wide, at the film tier and at `formats.sceneStill`, with `beside` `none`. Its `lookTargets` are `S04`, read for the place and the head in it, and `T-G`, read for the head. Neither is read for the camera.
+
+`kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part B · A view and a rule in words, line 42:
+
+> - The builder places it in Phase 3, as it places `alligator.test` and `hands.test`, and records the place, the state and the tick in `kit/PROGRESS.md` under "Decisions made by the Builder".
+
+`kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part B · A view and a rule in words, line 43:
+
+> - Every critic but R1 judges it. R1 keeps the head's compare still, alone on plain grey, laid out as its sheet.
+
+`kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part B · A view and a rule in words, line 44:
+
+> - While a stand-in stands in its frame, rule 35 of `kit/shared/quality-bar.md` holds its score as it holds any still's. The faults listed on the head and its roots are what the early test reads.
+
+`kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part B · A view and a rule in words, line 45:
+
+> - It is not a frame of Review stop 1. (`kit/03-METHOD.md`, line 157.) At a later review stop that shows the causeway it is shown beside its look targets, as `alligator.test` is.
+
+## The rules
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 36:
+
+> Rule 3. The boat is not left on the water, and the water beside the boardwalk and the causeway is not walked. Names: `world/layout.json`, area 1, "The landing": the solids "Flat boat" and "Bed under the landing", and the `path`. Area 2, "The boardwalk": the solid "Bed under the boardwalk". Area 2a, "The crossing": its `note` and the solid "Bed under the crossing". Area 3, "The causeway": the solid "Bed beside the causeway". Area 9, "The escape": the `path`. Also rule 6 of addendum 009; `kit/02-SUBJECT.md`, line 328; `kit/05-ARCHITECTURE.md`, line 290; `kit/07-QUALITY-BAR.md`, line 54. In `config/showcase.json`: `messages.unreachable`, `units.landing.build`, `units.boardwalk.build` and `units.causeway.build`.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 39:
+
+> - The same holds for the water behind the broken end, at z over 40: under the boardwalk, beside it and on to the landing. And for the water beside the causeway, at z under 20. And for the two strips of "Bed under the boardwalk" beside the crossing's bed, at z 38 to 40 outside x -10 and x 10.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 44:
+
+> - "Bed under the landing", "Bed under the boardwalk" and "Bed beside the causeway" keep their kind in the layout. They are the bottom that is seen through the water. How the build keeps them off the walk is the builder's, with its note: `kinds` under the unit's `build` where that serves, and a key by the solid's name where it does not. At the causeway `kinds` does not serve: the paved way is a `floor` too. At the boardwalk it does not serve alone: the build reads the fall's floor off that unit's bed today (`fallsNote` under `units.crossing.build`). This file changes nothing of the fall (rule 2).
+
+## Part C · Two lines read
+
+`kit/addenda/014-the-layouts-ninth-pass.md`, Part C · Two lines read, line 59:
+
+> Rule 7. The camera of `causeway.head`. Names: `views` in `config/showcase.json`; rule 6 of addendum 012; `kit/03-METHOD.md`, line 157.
+
+`kit/addenda/014-the-layouts-ninth-pass.md`, Part C · Two lines read, line 61:
+
+> - Its `camera` has it "in front of the head made from T-G and no further than 2.5 m from its face". By `sampleHead` under `units.causeway.build`, that head stands at the layout's "Near left head (wrapped in roots)".
+
+`kit/addenda/014-the-layouts-ninth-pass.md`, Part C · Two lines read, line 62:
+
+> - MEASURED by the build's lead, Dec 3, 2026, 6:56 PM MT: the platform ends 0.5 m before the face. A standing place on the flight's left edge is 2.3 m from the face and 49 degrees off its front. The path comes no nearer than 3.4 m.
+
+`kit/addenda/014-the-layouts-ninth-pass.md`, Part C · Two lines read, line 63:
+
+> - MEASURED by a helper of the manager from the layout: that place is over the middle of the flight's third step, at x -1.8. Steps 1 and 2 on that edge are nearer, 1.7 to 2.1 m, and 53 to 73 degrees off the front. The 2.5 m of `camera` is from the eye to the middle of the face, through the air. The figures here are to the middle of the front of the head's box.
+
+`kit/addenda/014-the-layouts-ninth-pass.md`, Part C · Two lines read, line 64:
+
+> - So "in front of" is read: on the side the face looks to. The flight's left edge lies on that side. The builder places the camera on that edge within 2.5 m of the face, where the face shows most from the front, and logs the place as rule 6 of addendum 012 asks. The words of `camera` stand as written.
+
+`kit/addenda/014-the-layouts-ninth-pass.md`, Part C · Two lines read, line 65:
+
+> - The close still need not hold the whole head. From the third step the front of the head's box spans 71 degrees of height and 34 of width (MEASURED by the same helper). The frame is 70 degrees wide and 43.0 high (`formats.captureFovDegrees`; addendum 005, rule 19). So within 2.5 m no place on that edge has the front of the box whole in the frame: the nearest that has it is 3.47 m off, on the seventh step, under the water (MEASURED by a reader of the manager). By the layout's note the head is as tall as its box. The camera looks at the face, and what of the head lies outside the frame is no fault of the still.
+
+`kit/addenda/014-the-layouts-ninth-pass.md`, Part C · Two lines read, line 66:
+
+> - Line 157 has "the walker passes the heads at arm's length on the causeway". By the layout his path passes the near heads' boxes at 2.5 m. On the head platform's wings he comes to arm's length of a head. So the close still is taken off the path.
 
 ## Its area in `world/layout.json`
 
