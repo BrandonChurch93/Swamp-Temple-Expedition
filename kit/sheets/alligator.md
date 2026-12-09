@@ -256,6 +256,19 @@ This sheet gathers what the kit says of this one unit, each line with its file a
   "tier": "film",
   "format": "formats.sceneStill",
   "beside": "none",
+  "state": {
+    "preset": "setback.boardwalk.end",
+    "tick": 479,
+    "note": "The state of boardwalk.test and boardwalk.look, and their tick: the walker stands at his stop at the boardwalk's broken end (world/layout.json: the path point [0, -0.7, 40.6]), the last tick of his 8 s stop there, and the alligator glides on its line below the end of the deck. One state for the three views, so that the animal is judged in the frame the look sample is judged in. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+  },
+  "place": {
+    "lookAt": [
+      1.3,
+      -1.35,
+      37.06
+    ],
+    "note": "No `p`: the walker of the state stands at the stop already. `lookAt` is the middle of the alligator at the view's own tick, to the centimetre, as the world's own run gives it in the view's state: under the water of the boardwalk (the boardwalk's water_level_y of world/layout.json), ahead of the walker's stop and to the right of his line, so that the animal stands in the frame as the view's `camera` asks. Before, it was a point on the water on the walker's line, 1.6 m past his stop, and at the view's tick the animal's nose stood over the frame's upper edge. Moved by engine_builder on the lead's word as the deputy's note n3064 passed it on (Dec 7, 2026, 9:01 AM MT); these words set to the moved point on the lead's word of 10:22 AM MT, as the deputy passed it on at 10:26 AM MT. First proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT)."
+  },
   "lookTargets": [
     "S02",
     "T-F"
@@ -266,7 +279,7 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 ## Its keys
 
-`config/showcase.json`, `units.alligator.keys`: `S02`, `T-F`. `units.alligator.pending`: []. `keysPending`, the entries that name the unit: {}.
+`config/showcase.json`, `units.alligator.keys`: `S02`, `T-F`. `units.alligator.pending`: []. `keysPending`: {}.
 
 `keys.S02`:
 
@@ -345,7 +358,7 @@ Area 1:
     "max": [
       24,
       16,
-      72
+      90
     ]
   },
   "water_level_y": -1.2,
@@ -369,7 +382,7 @@ Area 1:
       "turn_y_deg": 40,
       "moves": true,
       "basis": "ESTIMATED",
-      "note": "Rest at the first sight: 15 m from the bow, ahead and left (picture 01). 3.8 long is CHOSEN from the inventory 3.5 to 4. Line through the water (field \"line\"), re-laid in the sixth pass clear of every trunk and post: away from the landing, round the left of the boardwalk, across the axis 2.0 m past the broken end, then down the right of the crossing, where it lies 3.8 m to the right of the walker's wading path. About 34 m in all.",
+      "note": "Arrival wake (field \"line_before\", seventh pass): crosses the water behind the boat as it glides in (14.6 m, clear of every solid), then goes under and is seen again at its rest 12.2 m from the bow, ahead and left (picture 01). 3.8 long is CHOSEN from the inventory 3.5 to 4. Line through the water (field \"line\"), re-laid in the sixth pass clear of every trunk and post: away from the landing, round the left of the boardwalk, across the axis 2.0 m past the broken end, then down the right of the crossing, where it lies 3.8 m to the right of the walker's wading path. About 34 m in all.",
       "line": [
         [
           -4.0,
@@ -395,6 +408,18 @@ Area 1:
           4.4,
           -1.2,
           28.5
+        ]
+      ],
+      "line_before": [
+        [
+          8.5,
+          -1.2,
+          82.3
+        ],
+        [
+          -6.0,
+          -1.2,
+          84.0
         ]
       ]
     }
@@ -508,7 +533,7 @@ Area 9:
       "in_picture_14_m": 4.2,
       "settled_m": 10.0,
       "basis": "ESTIMATED 4.2 from picture 14 (the third tier just awash); settled 10 is CHOSEN",
-      "note": "Settled point, at the last look back: only the crown of the tree is above the water. With 10 m down, the top of the front is 5.7 m under and the top of the heart trunk (y 22) stands 13 m clear."
+      "note": "Settled point, at the last look back: only the crown of the tree is above the water. With 10 m down, the top of the front (y 5.5) is 3.3 m under and the top of the heart trunk (y 22) stands 13 m clear."
     },
     "caught": "RULED (Dec 2): the water gets the walker when it closes over his eyes. In each room it reaches a standing walker's eyes at about twice the time the room takes at this file's speeds (a planning number); the builder sets the rise in each room and logs it. A walker who keeps moving at this file's speeds is never caught. After a set-back the room's water starts again from its level in inside_levels. Outside the round door nothing catches the walker."
   },
