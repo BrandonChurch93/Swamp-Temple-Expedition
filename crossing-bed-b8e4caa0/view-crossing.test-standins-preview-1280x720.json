@@ -1,0 +1,299 @@
+{
+ "made": "2026-12-09T07:11:35.710Z",
+ "code": {
+  "commit": "b8e4caa0a82e06e189c0beeb4a4744b0420e882e",
+  "commitDirty": false,
+  "config": "7dabc9b87f16a97cbba9c5dd50ac4942b53064baacc842e82889f117a16a9d77",
+  "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+  "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+ },
+ "versions": {
+  "app": "0.0.0",
+  "three": "0.185.0",
+  "vite": "8.4.1",
+  "typescript": "7.0.2"
+ },
+ "browser": {
+  "build": 1255,
+  "kind": "shell",
+  "version": "159.0.8154.6"
+ },
+ "graphics": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "extensionsUsed": [
+   "EXT_color_buffer_float",
+   "EXT_color_buffer_half_float"
+  ],
+  "extensionsRefused": [
+   "WEBGL_clip_cull_distance",
+   "OES_texture_float_linear",
+   "WEBGL_multisampled_render_to_texture",
+   "WEBGL_render_shared_exponent",
+   "OCULUS_multiview"
+  ]
+ },
+ "machine": {
+  "host": "space-sandbox",
+  "platform": "linux 6.1.155",
+  "cpus": 4,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "memoryGb": 8.3,
+  "freeMemoryGb": 5.7,
+  "node": "v20.20.2"
+ },
+ "seed": 1936,
+ "scene": "world",
+ "standIns": [
+  {
+   "part": "boardwalk.swamp-water-boardwalk",
+   "unit": "boardwalk",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.swamp-water-causeway-left",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.swamp-water-causeway-right",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.bed-beside-the-causeway",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.swamp-water-crossing",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.water-of-the-flooded-room",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-1",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-2",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.water-round-the-forecourt-left",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.water-round-the-forecourt-right",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.water-at-the-foot-of-the-steps",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.puddle-in-front-of-the-altar",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.swamp-water-landing",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.water-in-the-side-passage",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  }
+ ],
+ "what": "one view of the world, in the state the view names",
+ "file": "out/work/stills/view-crossing.test-standins-preview-1280x720.png",
+ "sha256": "a7e90ef06109221e1e83ba37ab2dc297050a08ebc4aa07db6b6b04f0395afa21",
+ "pixelSha256": "86d3fce89a31b89f26799592316c3fe9356418eba6b8dd47df88ce3b9f90b658",
+ "width": 1280,
+ "height": 720,
+ "tier": "preview",
+ "diagnostic": "standins",
+ "seconds": 2.765,
+ "loadSeconds": 2.092,
+ "drawn": {
+  "kind": "still",
+  "view": "crossing.test",
+  "tick": 0,
+  "standIn": true,
+  "standsInFor": null,
+  "camera": {
+   "key": "S03",
+   "area": "2a",
+   "p": [
+    -0.006,
+    1.171,
+    37
+   ],
+   "lookAt": [
+    -0.002,
+    0.765,
+    32.017
+   ],
+   "vfovDeg": 28.86
+  },
+  "state": {
+   "preset": "crossing",
+   "tick": 0
+  },
+  "tickAsked": null,
+  "ofState": true,
+  "note": "From the camera of S03 in area 2a of the layout. The world in the state the view names: the preset \"crossing\" with the config's seed and no inputs, at tick 0.",
+  "handsLeftOut": {
+   "parts": [
+    "hands.beltHook",
+    "hands.lantern",
+    "hands.machete",
+    "hands.main",
+    "hands.other",
+    "hands.sheath"
+   ],
+   "words": 0,
+   "waiting": [
+    "hands.disc",
+    "hands.idol",
+    "hands.postHook"
+   ],
+   "why": "The still sits beside a picture and is made as the picture was made: the walker's hands, the tools and the messages are not drawn in it, and the walker's own light is (kit/04-LOOK.md, 4. The lens and camera; kit/02-SUBJECT.md, the test views)."
+  },
+  "carriedLight": {
+   "at": [
+    -0.22575911041258523,
+    0.64971,
+    36.69982349627149
+   ],
+   "from": "a walker whose eyes are at the camera, facing as the camera looks",
+   "standing": {
+    "x": -0.006,
+    "z": 37,
+    "yawDeg": -0.0459929899309208,
+    "eyesY": 1.171
+   },
+   "by": "eyes"
+  },
+  "seconds": 0,
+  "width": 1280,
+  "height": 720,
+  "format": "1280x720",
+  "tier": "preview",
+  "samples": 1,
+  "diagnostic": "standins",
+  "seed": 1936,
+  "preset": "start",
+  "scene": "world",
+  "drawCalls": 402,
+  "triangles": 4206626,
+  "modelsLeftOut": [],
+  "lookLeftOut": [
+   {
+    "file": "models/escape/made/",
+    "why": "no unit names a table of models for this folder"
+   }
+  ],
+  "drawnFrom": {
+   "p": [
+    -0.006,
+    1.171,
+    37
+   ],
+   "q": [
+    -0.040637511224349054,
+    -0.0004010329976287103,
+    -0.000016310457426413514,
+    0.9991738745523697
+   ],
+   "viewHeightDegrees": 28.86
+  }
+ },
+ "take": null,
+ "view": {
+  "id": "crossing.test",
+  "state": {
+   "preset": "crossing",
+   "tick": 0
+  },
+  "camera": {
+   "key": "S03",
+   "area": "2a"
+  },
+  "note": "From the camera of S03 in area 2a of the layout. The world in the state the view names: the preset \"crossing\" with the config's seed and no inputs, at tick 0.",
+  "tick": 0,
+  "tickAsked": null,
+  "ofState": true
+ },
+ "drawnBy": {
+  "commit": "b8e4caa0a82e06e189c0beeb4a4744b0420e882e",
+  "changed": false,
+  "tools": {
+   "files": 73,
+   "sha256": "fd77ca2fad171c1e9badd0801675419a88c1f1eef974a41edd5773d3d8c005ad"
+  }
+ },
+ "things": {
+  "standInPieces": 15,
+  "standInParts": 15,
+  "builtModels": 325,
+  "builtParts": 320,
+  "builtLeftOut": 0
+ },
+ "world": {
+  "address": {
+   "scene": "world"
+  },
+  "preset": null,
+  "presetBuilt": null,
+  "drawings": [
+   "alligator",
+   "spider",
+   "hands",
+   "boardwalk",
+   "causeway",
+   "crossing",
+   "escape",
+   "flooded",
+   "gate",
+   "heart",
+   "landing",
+   "logrun",
+   "roots",
+   "sideroom",
+   "walker on water"
+  ]
+ }
+}
