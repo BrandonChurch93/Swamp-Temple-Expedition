@@ -114,6 +114,11 @@ export class Performer {
   owedViews: { from: Vec3; at: Vec3; climbs?: true }[] = [];
   /** How far the head is asked to be lowered, in metres. */
   duckM = 0;
+  /**
+   * The share of his frame's half width, to either side of its middle, that he keeps free of what stands before a
+   * face he looks at (./whole.ts, `frameClear`): the middle two thirds of his frame.
+   */
+  faceMid = 2 / 3;
   private way: [number, number][] = [];
   /** Where the leg he walks began: the place he set off from, or the point of the way he passed last. */
   private legFrom: [number, number] = [0, 0];

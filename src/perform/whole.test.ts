@@ -20,7 +20,7 @@ import type { HandsSlot } from '../hands/slot.ts';
 import { boarding } from '../scenes/escape/system.ts';
 import { gapPoint, shutRows } from '../scenes/gate/system.ts';
 import { reachAt } from '../scenes/reach.ts';
-import type { Pose, Vec3, WorldState } from '../walk/contract.ts';
+import type { Pose, Shape, Vec3, WorldState } from '../walk/contract.ts';
 import { bottomOf, inside, topOf, turnedBy } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
 import { movingOf } from '../walk/state.ts';
@@ -1493,6 +1493,68 @@ function besideFaults(rows: typeof lowLooks, lets: readonly number[]): string[] 
   return out;
 }
 const beside = besideWatch();
+/** The share of his frame's half width, to either side of its middle, that stays free of what stands before a face he looks at: the middle two thirds. */
+const FACE_MID = 2 / 3;
+type FaceLook = { from: number; to: number; where: string; face: string; at: Vec3; ticks: number; before: number; worst: { x: number; id: string } | null };
+/**
+ * Every look of his that rests, he standing, on a place of a slab that stands upright (a still solid that is a box
+ * standing square, thinner than his body is wide, longer and higher than twice that: the murals on the hall's
+ * wall), and at how many of its ticks another still solid stands before that place in the middle of his frame: an
+ * upright edge of it, at the height of his eyes, nearer to him along his look than the place, a tenth of a metre or
+ * more out from the slab, within `FACE_MID` of his frame's half width of its middle. In the hall of roots a pier
+ * stands before the murals' near end: from where he had cut the roots it filled the right 28 % of his frame at his
+ * first look at them and the right 18 % at his second (SEEN Dec 8, 2026, 8:11 PM MT, ticks 16,600 and 16,950;
+ * MEASURED 8:30 PM MT: its edge 0.35 and 0.61 of the half width right of the middle).
+ */
+function faceWatch(of: typeof world) {
+  const looks: FaceLook[] = [];
+  const body = of.sources.config.walk.bodyWidthM;
+  return {
+    looks,
+    see(was: WorldState, state: WorldState, gaze: Vec3 | null): void {
+      const w = state.walker;
+      if (gaze === null || was.walker.feet.some((v, k) => v !== w.feet[k])) return;
+      const mid = framed(of, w.head, gaze);
+      if (!mid.ahead || Math.abs(mid.x) > 0.05 || Math.abs(mid.y) > 0.05) return;
+      let slab: { id: string; shape: Shape; far: number } | null = null;
+      for (const solid of of.ground.solids) { const far = clearOf(solid.shape, gaze); if (far <= 0.25 && (slab === null || far < slab.far)) slab = { id: solid.id, shape: solid.shape, far }; }
+      if (slab === null || slab.shape.kind !== 'box' || slab.shape.turnYDeg !== 0) return;
+      const [thin, long] = [Math.min(slab.shape.size[0], slab.shape.size[2]), Math.max(slab.shape.size[0], slab.shape.size[2])];
+      if (!(thin < body && long > 2 * body && slab.shape.size[1] > 2 * body)) return;
+      const far = Math.hypot(gaze[0] - w.head.p[0], gaze[2] - w.head.p[2]);
+      const way = [(gaze[0] - w.head.p[0]) / far, (gaze[2] - w.head.p[2]) / far];
+      let worst: { x: number; id: string } | null = null;
+      for (const solid of of.ground.solids) {
+        const box = solid.shape;
+        if (solid.id === slab.id || box.kind !== 'box' || box.turnYDeg !== 0) continue;
+        const y = Math.min(box.centre[1] + box.size[1] / 2, Math.max(box.centre[1] - box.size[1] / 2, w.head.p[1]));
+        for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+          const at: Vec3 = [box.centre[0] + (sx * box.size[0]) / 2, y, box.centre[2] + (sz * box.size[2]) / 2];
+          if ((at[0] - w.head.p[0]) * way[0] + (at[2] - w.head.p[2]) * way[1] >= far || clearOf(slab.shape, at) < 0.1) continue;
+          const f = framed(of, w.head, at);
+          if (!f.ahead || Math.abs(f.y) > 1 || Math.abs(f.x) >= FACE_MID - 0.02) continue;
+          if (worst === null || Math.abs(f.x) < Math.abs(worst.x)) worst = { x: f.x, id: solid.id };
+        }
+      }
+      const last = looks[looks.length - 1];
+      const row = last !== undefined && last.where === w.table.at && last.at.every((v, k) => v === gaze[k]) ? last : looks[looks.push({ from: state.tick, to: state.tick, where: w.table.at, face: slab.id, at: [gaze[0], gaze[1], gaze[2]], ticks: 0, before: 0, worst: null }) - 1];
+      row.to = state.tick;
+      row.ticks += 1;
+      if (worst !== null) { row.before += 1; if (row.worst === null || Math.abs(worst.x) < Math.abs(row.worst.x)) row.worst = worst; }
+    },
+  };
+}
+/**
+ * What is wrong with his looks at a slab that stands upright: another still solid stands before the place his look
+ * rests on, in the middle two thirds of his frame, for as long as a least look lasts (performer.build.lookSeconds,
+ * the first) or longer. A take with no such look is named too.
+ */
+function faceFaults(looks: readonly FaceLook[]): string[] {
+  if (looks.length === 0) return ['at no tick does he stand with his look resting on a place of a slab that stands upright'];
+  const least = Math.round(n.lookSeconds[0] / world.tickSeconds);
+  return looks.filter((look) => look.before >= least).map((look) => `at \`${look.where}\`, ticks ${look.from} to ${look.to}, his look rests on a place of \`${look.face}\` and \`${look.worst?.id}\` stands before it in the middle two thirds of his frame, its edge ${Math.abs(look.worst?.x ?? 0).toFixed(2)} of the half width from the middle, at ${look.before} of the ${look.ticks} ticks (a least look lasts ${least}): he does not look past it to a place of the face that stands free`);
+}
+const faces = faceWatch(world);
 const WATER_AT_FOOT = 'the water at the foot of a climb down';
 const THING_TAKEN = 'the thing he takes last on his way in';
 const downLow = downLowWatch(world);
@@ -2198,6 +2260,7 @@ beforeAll(() => {
     back.see(was, inputs, state);
     closeBy.see(was, inputs, state);
     { const him = lantern.performer as { gaze: Vec3 | (() => Vec3) | null; raised: Record<'main' | 'other', number> } | null; const gaze = him?.gaze ?? null; stays.see(was, inputs, state, typeof gaze === 'function' ? gaze() : gaze, him === null ? 0 : Math.max(him.raised.main, him.raised.other)); }
+    { const him = lantern.performer as { gaze: Vec3 | (() => Vec3) | null } | null; const gaze = him?.gaze ?? null; faces.see(was, state, typeof gaze === 'function' ? gaze() : gaze); }
     watch.see(was, inputs, state); view.see(was, inputs, state); touch.see(was, inputs, state); skin.see(was, inputs, state); body.see(was, inputs, state); cuts.see(was, inputs, state); ways.see(was, inputs, state); carry.see(was, inputs, state); pool.see(was, inputs, state); glance.see(was, inputs, state); comesUp.see(was, inputs, state); shownLow.see(was, inputs, state); downLow.see(was, inputs, state); climbLook.see(was, inputs, state); asideLook.see(was, inputs, state); boatLook.see(was, inputs, state); lantern.see(was, inputs, state);
     if (!rideIn.over) {
       if (rideIn.first === '') rideIn.first = was.walker.table.at;
@@ -3394,6 +3457,31 @@ describe('the first whole take', () => {
     const faults = leftLowFaults(watch.left());
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes('the hand at his left stands empty in his frame above the lowest tenth') && line.includes('it comes up to its rest and lies in the corner of his look'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('looks at a place of the murals that stands free in his frame: no pier of the hall stands before the place in the middle two thirds of it for as long as a least look lasts, from where he cut the roots as from where he lights them (found Dec 8, 2026, 8:11 PM MT, beside Picture 07: from where he had cut, the pier before the murals\' near end filled the right 28 % of his frame at his first look and the right 18 % at his second; the code read the lines from his eyes to the face alone)', () => {
+    console.info(`the whole take: his look rests, he standing, on a place of a slab that stands upright at ${faces.looks.length} looks: ${faces.looks.map((look) => `${look.from} to ${look.to} (\`${look.where}\`, \`${look.face}\`, ${look.before} of ${look.ticks} ticks with ${look.worst === null ? 'nothing' : `\`${look.worst.id}\` ${Math.abs(look.worst.x).toFixed(2)} of the half width from the middle`} before it)`).join('; ')}`);
+    expect(faceFaults(faces.looks)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer who reads only the lines from his eyes to the face is named at the murals: the pier stands before the place in the middle of his frame', () => {
+    class Enough extends Error {}
+    const watch = faceWatch(world);
+    const until = (faces.looks[faces.looks.length - 1]?.to ?? 0) + Math.round(n.lookSeconds[1] / world.tickSeconds);
+    let him: { gaze: Vec3 | (() => Vec3) | null } | null = null;
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, _inputs, state) => {
+        const gaze = him?.gaze ?? null;
+        watch.see(was, state, typeof gaze === 'function' ? gaze() : gaze);
+        // Until a longest look after the last such look of the kept take.
+        if (state.tick > until) throw new Enough();
+      }, (performer) => { him = performer; performer.faceMid = 0; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = faceFaults(watch.looks);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('stands before it in the middle two thirds of his frame') && line.includes('he does not look past it to a place of the face that stands free'))).toBe(true);
   }, NO_CLOCK);
 
   it('rests the hand at his right low, with what it carries, while he stands and the hand at his left puts away what it holds: the blade does not stand up into the look that rests on the place before him for as long (the lead\'s note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame\'s lower edge"; the deputy\'s note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it")', () => {

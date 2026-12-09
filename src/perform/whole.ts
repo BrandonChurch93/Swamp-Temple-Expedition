@@ -3291,6 +3291,41 @@ function faceSeen(p: Performer, to: Vec3): boolean {
 }
 
 /**
+ * Whether nothing of the still world stands before a thing's face in the middle part of his frame while his look
+ * rests on a place of it: the lines from his eyes that lie a third, two thirds and the whole of `faceMid` of his
+ * frame's half width (formats.captureFovDegrees, `viewOf`) to either side of the place, read every twentieth of a
+ * metre as far as the plane the place lies in (a tenth of a metre before the face) or as far as the place lies
+ * before him along his look, whichever is nearer. `faceSeen` reads the lines to the face alone, so a pier of the hall that stands before the
+ * murals' near end, beside every such line, filled the right 28 % of his frame at his first look at them after the
+ * cut and the right 18 % at his second, both from where he had cut (SEEN Dec 8, 2026, 8:11 PM MT, ticks 16,600
+ * and 16,950; the pier's near corner 14 and 22 degrees from the middle of his look, MEASURED from the layout).
+ * A face that is no box that stands square has no such plane and is not read.
+ */
+function frameClear(p: Performer, to: Vec3, face: Shape): boolean {
+  if (face.kind !== 'box' || face.turnYDeg !== 0 || !(p.faceMid > 0)) return true;
+  const from = p.state.walker.head.p;
+  const flat = Math.hypot(to[0] - from[0], to[2] - from[2]);
+  if (!(flat > 0)) return true;
+  const turn = Math.atan2(to[0] - from[0], to[2] - from[2]);
+  const rise = (to[1] - from[1]) / flat;
+  const half = viewOf(p.world).halfWide;
+  for (const share of [-1, -2 / 3, -1 / 3, 1 / 3, 2 / 3, 1]) {
+    const aside = Math.atan(share * p.faceMid * half);
+    const dx = Math.sin(turn + aside);
+    const dz = Math.cos(turn + aside);
+    const gap = face.size[2] >= face.size[0] ? (to[0] - from[0]) / dx : (to[2] - from[2]) / dz;
+    // No further than the place lies before him along his look: what stands beyond it is not before it.
+    const deep = flat / Math.cos(aside);
+    const reach = gap > 0 ? Math.min(gap, deep) : deep;
+    for (let d = p.world.sources.config.walk.bodyWidthM; d <= reach; d += 0.05) {
+      const q: Vec3 = [from[0] + dx * d, from[1] + rise * d, from[2] + dz * d];
+      if (p.world.ground.solids.some((solid) => clearOf(solid.shape, q) < 0.02)) return false;
+    }
+  }
+  return true;
+}
+
+/**
  * The most of his frame's height a thing stands in at his look from close by, where a picture was taken close to
  * it: the lead's word of 9:52 AM MT, Dec 8, 2026 (the deputy's note n3099: "BUILD the bend, 0.33 to 0.42 of frame
  * height, and no step past 0.42 without the lead's word"). The config has no key for it (named in the report).
@@ -3357,7 +3392,15 @@ function closeLowerM(p: Performer, shape: Shape, at: Vec3, eyeY: number): number
   const most = Math.min(Math.max(0, p.feet[1] + cfg.walk.eyeHeightM - eyeY), cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM);
   const head = p.state.walker.head.p;
   const drift = (p.n.idleHeadDeg * Math.PI) / 180;
-  const share = (lower: number): number => Math.max(...[-drift, 0, drift].map((tip) => highIn(p, shape, [head[0], p.feet[1] + cfg.walk.eyeHeightM - lower, head[2]], at, tip)));
+  // His head drifts about its aim to every side, not up and down alone (turned aside by as much, the thing lies
+  // as much nearer the plane of his frame and stands larger by one over the cosine of that turn), and his eyes
+  // rise and fall with his breath (performer.build.breathM): at the breath's low, his look still tipping to its
+  // rest, the thing stood 0.4202 of his frame's height at 35 ticks of a look that rested on it, where the take
+  // before him had come out 28 ticks shorter and the breath stood otherwise as he bent (MEASURED Dec 8, 2026,
+  // 8:44 and 8:49 PM MT, `gates/vtf-m10.log`, `gates/bend-m10.log`: tick 32,722, his eyes 3 mm under their place).
+  const around = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => (k * Math.PI) / 4);
+  const seen = (lower: number, tip: number): number => highIn(p, shape, [head[0], p.feet[1] + cfg.walk.eyeHeightM - lower, head[2]], at, tip);
+  const share = (lower: number): number => Math.max(...[-p.n.breathM, 0, p.n.breathM].flatMap((breath) => [seen(lower + breath, 0), ...around.map((turn) => seen(lower + breath, drift * Math.sin(turn)) / Math.cos(drift * Math.cos(turn)))]));
   if (share(most) <= CLOSE_SHARE_MOST) return most;
   let [low, high] = [0, most];
   for (let k = 0; k < 24; k += 1) { const mid = (low + high) / 2; if (share(mid) <= CLOSE_SHARE_MOST) low = mid; else high = mid; }
@@ -3462,7 +3505,8 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
   // a look at a place just clear of the pier had the pier over the right 40 % of his frame (SEEN at tick 17,560).
   const halfLong = face !== undefined && face.kind === 'box' ? Math.max(face.size[0], face.size[2]) / 2 : 1;
   const beside = p.world.sources.config.walk.bodyWidthM / halfLong;
-  const free = (f: number, g: number): boolean => face !== undefined && [f - beside, f, f + beside].every((x) => faceSeen(p, onFace(p, face, Math.max(-1, Math.min(1, x)), g)));
+  // And where nothing stands before the face in the middle two thirds of his frame (`frameClear`).
+  const free = (f: number, g: number): boolean => face !== undefined && [f - beside, f, f + beside].every((x) => faceSeen(p, onFace(p, face, Math.max(-1, Math.min(1, x)), g))) && frameClear(p, onFace(p, face, f, g), face);
   let side = wide && p.stream('along').next() < 0.5 ? 1 : -1;
   // The places of the face open to a look, read once from where he stands: every tenth of its half length to
   // either side of its middle that is free, as far as the strip he looks at lies within the face. Each is looked at
@@ -3470,7 +3514,7 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
   // looks at the murals rested within 6 cm of one another, in what the pier leaves free of their near side
   // (MEASURED Dec 7, 2026, 12:43 PM MT; SEEN 12:58 PM MT).
   const open: number[] = [];
-  if (wide) for (let k = 1; k * 0.1 <= 1 - 2 * beside; k += 1) for (const to of [k * 0.1, -k * 0.1]) if (free(to, 0)) open.push(to);
+  if (wide) for (let k = 1; k * 0.1 <= 1 - beside; k += 1) for (const to of [k * 0.1, -k * 0.1]) if (free(to, 0)) open.push(to);
   // Its middle he has looked at as he lit it.
   let last: number | null = c.still === true ? 0 : null;
   for (let i = 0; i < looks; i += 1) {
