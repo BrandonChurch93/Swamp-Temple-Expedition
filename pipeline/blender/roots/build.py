@@ -3387,7 +3387,7 @@ def build_wave():
     K = SH['wave']; s = next(x for x in AREA['solids'] if x['name'] == K['name']); lo, hi = box_of(s); part = f'{UNIT}.{slug(K["name"])}'
     water = shape(part, slug(K['material'])); coarse = 2 if TIER.get('folder') else 1; nx, nv = K['acrossSteps'] // coarse, K['aroundSteps'] // coarse
     W, H = hi[2] - lo[2], hi[1] - lo[1]; y0 = lo[1] - K['sunkM']; tb = K['backShare01']; fw = 1 if s['travel'][2] >= 0 else -1; front = hi[2] if fw > 0 else lo[2]
-    FO, mask, tile = K['foam'], tuple(K['masks']), K['tileM']
+    FO, mask, tile = K['foam'], tuple(K['masks']), K['tileM']; room = K['proudM'] - 0.01; across = K.get('grain') == 'across'   # the grain: along the front, or down it
     def wander(name):
         w = K['wander'][name]; r = rng_for('wave:' + name); terms = [(r.uniform(*w['lengthM']), r.uniform(0, math.tau), 1.0 / (i + 1)) for i in range(w['terms'])]
         tot = sum(t[2] for t in terms); return lambda x: sum(a * math.sin(math.tau * x / L + ph) for L, ph, a in terms) / tot
@@ -3413,7 +3413,7 @@ def build_wave():
         for j in range(nv): arc.append(arc[-1] + (Vector(P[j + 1]) - Vector(P[j])).length)
         for j in range(nv + 1):
             a, b = Vector(P[max(0, j - 1)]), Vector(P[min(nv, j + 1)]); al = (b - a).normalized()
-            water.add([P[j]], [], [((x - lo[0]) / tile, arc[j] / tile)], [mask]); water.tint.append(foam(x, j / nv)); water.along.append((al.x, al.y, al.z)); water.flow.append((x - lo[0], arc[j]))
+            water.add([P[j]], [], [((x - lo[0]) / tile, arc[j] / tile)], [mask]); water.tint.append(foam(x, j / nv)); water.along.append((1.0, 0.0, 0.0) if across else (al.x, al.y, al.z)); water.flow.append((x - lo[0], arc[j]))
         tops.append(max(p[1] for p in P)); fronts.append(max(fw * p[2] for p in P) * fw)
     for i in range(nx):
         for j in range(nv):
@@ -3423,6 +3423,27 @@ def build_wave():
         for j, p in enumerate([mid] + ring):
             water.add([p], [], [((p[2] - lo[2]) / tile, (p[1] - y0) / tile)], [mask]); water.tint.append(0.0 if j == 0 else water.tint[col(i, j - 1)]); water.along.append((0.0, 0.0, float(fw))); water.flow.append((x - lo[0], 0.0))
         for j in range(nv): water.f.append(faced(water, [b0, b0 + 1 + j, b0 + 2 + j], (out, 0, 0)))
+    lumps = {}                                                                                                                                # lumps of foam, standing on the skin along a line of it (the foot, the crest)
+    for where, G in K.get('lumps', {}).items():
+        r = rng_for('wave:lumps:' + where); n = max(1, int((hi[0] - lo[0]) / G['everyM'])); rings, around = max(4, G['rings'] // coarse), max(6, G['around'] // coarse)
+        for k in range(n):
+            x = lo[0] + (k + r.uniform(0.15, 0.85)) * (hi[0] - lo[0]) / n; c = Vector(at(x, min(1.0, G['around01'] + r.uniform(-1, 1) * G['spread01']))); rad = r.uniform(*G['radiusM']); sx = r.uniform(*G['stretchX']); hy = r.uniform(*G['high01'])
+            c.y += rad * hy * G['lift01']; c.z += fw * rad * G['out01']; ph = [r.uniform(0, math.tau) for _ in range(3)]; tint = r.uniform(*G['tint01']); b0 = len(water.v)
+            def put_lump(th, fi):
+                bump = 1 + G['rough01'] * (math.sin(3 * fi + ph[0]) * math.sin(2 * th + ph[1]) + 0.5 * math.sin(5 * fi + ph[2]) * math.sin(3 * th))
+                p = (c.x + rad * sx * bump * math.sin(th) * math.cos(fi), c.y + rad * hy * bump * math.cos(th), c.z + rad * bump * math.sin(th) * math.sin(fi))
+                p = (min(hi[0], max(lo[0], p[0])), min(hi[1] + room, max(y0, p[1])), min(hi[2] + room, max(lo[2] - room, p[2])))
+                water.add([p], [], [((p[0] - lo[0]) / tile, (p[1] - y0 + p[2] - lo[2]) / tile)], [mask]); water.tint.append(max(0.0, min(1.0, tint + G['tintUp'] * math.cos(th)))); water.along.append((1.0, 0.0, 0.0)); water.flow.append((p[1] - y0, p[0] - lo[0]))
+            put_lump(0.0, 0.0)
+            for a in range(1, rings):
+                for m in range(around): put_lump(math.pi * a / rings, math.tau * m / around)
+            put_lump(math.pi, 0.0); ring = lambda a, m: b0 + 1 + (a - 1) * around + m % around; foot_i = b0 + 1 + (rings - 1) * around
+            for m in range(around):
+                water.f.append(faced(water, [b0, ring(1, m), ring(1, m + 1)], (0, 1, 0))); water.f.append(faced(water, [foot_i, ring(rings - 1, m + 1), ring(rings - 1, m)], (0, -1, 0)))
+                for a in range(1, rings - 1):
+                    q = [ring(a, m), ring(a, m + 1), ring(a + 1, m + 1), ring(a + 1, m)]; mid = sum((Vector(water.v[i]) for i in q), Vector()) / 4; water.f.append(faced(water, q, mid - c))
+        lumps[where] = n
+    if across: del water.flow[:]                                                                                                              # no place in the flow on this water: the look's drawer lays a flow's narrow way by the place on the ground plan, which ribs a body that lies across x; the way along (`_ALONG`) leads the grain instead
     wreck = {'logs': 0, 'planks': 0}
     for n, L in enumerate(K['wreckage']):
         sh = shape(part, slug(L['material'])); r = rng_for(f'wave:wreck:{n}'); c = Vector(at(lerp(lo[0], hi[0], L['across01']), L['around01'])); c.y -= L['sunkM']
@@ -3459,7 +3480,7 @@ def build_wave():
             if any(p[a] < lo[a] - K['proudM'] - 1e-6 or p[a] > hi[a] + K['proudM'] + 1e-6 for a in range(3)): raise SystemExit(f'the wave: the wreckage {n} leaves the box at {[round(q, 3) for q in p]}')
     V = [p for shp in PARTS[part].values() for p in shp.v]
     return {'across': nx, 'around': nv, 'box': {'min': [round(v, 3) for v in lo], 'max': [round(v, 3) for v in hi]}, 'min': [round(min(p[a] for p in V), 3) for a in range(3)], 'max': [round(max(p[a] for p in V), 3) for a in range(3)],
-            'crestYM': [round(min(tops), 3), round(max(tops), 3)], 'frontZM': [round(min(fronts), 3), round(max(fronts), 3)], 'foamShare01': round(sum(1 for t in water.tint if t > 0.5) / len(water.tint), 3), **wreck}
+            'crestYM': [round(min(tops), 3), round(max(tops), 3)], 'frontZM': [round(min(fronts), 3), round(max(fronts), 3)], 'foamShare01': round(sum(1 for t in water.tint if t > 0.5) / len(water.tint), 3), **wreck, 'lumps': lumps}
 
 def build_set(tier):
     """One set of the unit's models (kit/06-ASSETS.md, Built assets: two sets from one source; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT):
