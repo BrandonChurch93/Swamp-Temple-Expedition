@@ -2837,6 +2837,7 @@ none
 - Dec 8, 2026, 11:29 PM MT: compaction, the four-hundred-and-eighty-second; picture check pass, 26 of 26 (11:29 PM). late, the thirty-sixth: a log line, a commit and push of kit/FAULTS.md, a mail to the lead and a note to walk went first; no picture opened.
 - Dec 8, 2026, 11:29 PM MT: Fault 36: 11:25 PM MT, the deputy's: the 482nd reading came after a log line, a commit and push of kit/FAULTS.md, a mail to the lead and a note to walk. Mend: none new; the rule stands as written.
 - Dec 8, 2026, 11:32 PM MT: Removed to make room, on the lead's word (11:28 PM MT): the deputy's scratch copy out/work/trial, 384 MB; its stills and notes moved to out/work/stills/from-trial first. Free: 1,499 MB before, 1858 MB after. A logged command lays it again.
+- Dec 8, 2026, 11:36 PM MT: kit/FAULTS.md, sideroom-1, added on the lead's word: the live walk carries him upright under the side passage's roof (two code places read; walk's probe STATED, 37 of 37 ticks over its face). Open; not graded; the lead's reading: severe.
 
 ## From planning (Dec 1, 2026)
 
