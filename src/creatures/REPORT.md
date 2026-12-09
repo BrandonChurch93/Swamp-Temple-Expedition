@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:57 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:01 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -29,6 +29,15 @@ creatures_builder to the lead. Written 2:57 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 3:01 AM MT, Dec 9: the four still run on the merged head; the batch's text corrected for n3409 in scratch; slip 372
+
+- The four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` (the take's branch with main `1ae62470a4108e88a644ba32346c424128668f49` merged in) run alone since 2:51:09 AM MT: tsc 0 and build 0, the tests under way (read from the run's own status file at 3:01 AM MT). No result yet. Free on my disk at 3:01 AM MT: 1,475 MB, MEASURED; nothing is cleared beside the running four.
+- On paper, beside the four: the batch's report text (a scratch file, not in the repo) is corrected for the deputy's note n3409: the merged head and its tree, the proof by git, and that the four run on it. It is not mailed; it goes with the proof's mail, after the four's printed ends and the proof's counts are laid into it by code.
+- Nothing is drawn yet. The proof (step 3 of n3409) follows when the four have ended, one draw at a time.
+- SLIP 372 (mine): after a cut of my memory at about 2:58 AM MT I went on before the reread of my brief: eight commands (one poll of the wait, reads of my own scratch texts and logs, two scratch scripts written and run, which corrected the batch's text as said above). No commit, no push, no mail, no picture, no draw, nothing deleted. The reread is done whole since, beside the four. The reread has now not held fifty-five times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 543.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 2:57 AM MT, Dec 9: main merged into the take's branch (n3409, step 1); the four run on it; slip 371
 
 - Step 1 of the deputy's note n3409 is done. Main `1ae62470a4108e88a644ba32346c424128668f49` is merged into `agent/creatures-take38` (no rebase, a merge commit as Brandon): head `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, tree `ca7eaa8f46aa9f1a7ad03fff09f143a8ca68b2e8`, parents `91b67a5e5c452ac5b68edc38543800f69fa6e1e5` and main's head; pushed. MEASURED by git on that head: it differs from main in the take's seven files (`ASSETS.md`, `pipeline/blender/spider/RECIPE.md`, the spider's two model files, and `body.json`, `model.json`, `parts.json` of `src/creatures/spider/`) and in `src/creatures/REPORT.md` alone; the flood's five files are as main has them (three with the same blob as main's, `tests/creatures/whole-take.test.ts` the same blob, `tests/creatures/spider-flood-take.part.ts` in neither tree). The file with those lines lies on my machine, for the mail.
