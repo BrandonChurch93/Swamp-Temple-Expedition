@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:41 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:45 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -10,6 +10,15 @@ creatures_builder to the lead. Written 12:41 AM MT, Dec 9, 2026 (clock). The new
 
 
 
+
+## 12:45 AM MT, Dec 9: slip 355; who reads the spider's pose outside the drawing
+
+- Slip 355 (about 12:43 AM to 12:44 AM MT, Dec 9, nothing running): after a cut of my memory I went on before the reread: six commands, all of them reads: my own report text; my own code and tests of the spider's rig and its system; the spider's timing keys of the config, by code; a grep of who reads the pose under `src/`; a line of the performer's view, read alone; a scratch probe's text and my state. Nothing written, no picture opened or made, no draw, no commit, no push, no mail, nothing deleted, nothing started. The reread was done whole after it, nothing running. The reread has not held thirty-eight times since 4:25 PM MT, Dec 8.
+- Read, not built (MEASURED by a grep under `src/`, tests left out): the pose of a tick (`spiderPose`, `src/creatures/spider/rig.ts`) is read by the drawing (`src/creatures/spider/draw.ts`), and outside it by the spider's own system (`src/creatures/spider/system.ts`: the place a cue sounds from, and through `src/creatures/reach.ts` the body's balls that the blade and the held light are measured against) and by the performer (`src/perform/view.ts`, `src/perform/whole.ts`: the body's place and the eyes' place in his frame). The carry of a tick (`carryAt`) is also kept in the slot where an action begins (`begin`, `system.ts`). So a change of the body's place or turn in the pose or in the carry is not the drawing's alone and can move the take.
+- What follows for point 6 of the kit's list (a second strike that is no copy of the first), STATED as my plan, nothing built: the body's place, its turn and the eyes stay as they are at every tick; what may differ from one strike to the next is what none of those readers takes: the knees' way, the fangs' and the feelers' working, a held leg's bend in the skin. It is told from what the slot holds already (the tick its action began at), so the state gains no field. It gets a check of its own with a broken copy, and the take's sum is measured before any commit. On my branch, with no draw, not offered (the deputy's notes n3311 and n3338).
+- Free at this entry: 2064 MB. Nothing runs.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 12:41 AM MT, Dec 9: slip 354; `report.md` pushed with the wrong name set right
 
 - Slip 354 (about 12:38 AM to 12:40 AM MT, Dec 9, nothing running): after a cut of my memory I went on before the reread: ten commands: greps and reads of my own scratch report text; that text copied to the report branch's tree, committed and pushed there (report text alone, as below); a line of my state; seven of reads and greps of my own code and tests of the spider's rig, of the kit's method (The creatures), of a scratch probe's text and of my state, with the clock. No picture opened or made, no draw, no commit or push on `agent/creatures`, no mail, nothing deleted, nothing started. The reread was done whole after it, nothing running. The reread has not held thirty-seven times since 4:25 PM MT, Dec 8.
