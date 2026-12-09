@@ -2833,6 +2833,7 @@ none
 - Dec 8, 2026, 10:25 PM MT: Quality record: 70.92 hours counted. Uncounted: 1.1 hours at the 6:15 AM tick of Dec 8, and the minutes from the 9:56 PM tick to the 10:04 PM stop. The check counted them: 72.0 of 72.0 reached.
 - Dec 8, 2026, 10:42 PM MT: compaction, the four-hundred-and-eighty-first; picture check pass, 26 of 26 (10:41 PM). late, the thirty-fifth: a poll, a script, a saved mail, two notes to builders and a proof draw went first; no picture opened.
 - Dec 8, 2026, 10:42 PM MT: Fault 35: 10:38 PM MT, the deputy's: the 481st reading came after a poll, a script, a saved mail, two notes to builders and a proof draw. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 11:25 PM MT: Listed in kit/FAULTS.md on the lead's order (11:20 PM MT): sideroom-1, open: the side passage's roof stands lower than an upright walker's eyes at the stair's head; the preset's eye is inside it. Live walk's eye UNKNOWN; mend drafted only.
 
 ## From planning (Dec 1, 2026)
 

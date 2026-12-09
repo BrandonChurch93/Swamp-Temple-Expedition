@@ -81,7 +81,9 @@ none
 
 ### `sideroom` · The side room
 
-none
+| No. | Found (round, MT) | Time in the clip | Place in the frame | Kind | How bad | Cropped picture | State | Words |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `sideroom-1` | No round: found by the lead's measure of a proof still, Dec 8, 2026, 11:03 PM MT; proven by `walk_builder`'s probe, 11:16 PM MT | No clip: the still of the walker at the preset `sideroom`, tick 0 | The whole frame: 921,600 px of one part, the side passage's roof | Parts pass through each other | Not graded: no two fresh reviewers have seen it (rule 41). The lead's reading: severe if the live walk carries him upright there, because the viewer then looks from inside the roof | none | `open` | The lead, Dec 8, 2026, 11:20 PM MT: "The layout's roof over the side passage (lowest face y 0.5, x -5.2 to -2.65) does not rise with the six steps: at the stair's head an upright walker's eyes (1.65 m) are over that face from x -4.41 to -5.2, by 0.15 m on the landing and 0.305 m on the raised slab. The sideroom preset stands his eyes inside the roof's box, so its frame is the roof alone. The performer's take lowers his head there (whole.ts line 573): 746 ticks under the roof, none over, closest 0.08 m under it at tick 28722." The live walk's eye there: UNKNOWN until `walk_builder`'s line. The camera's near distance: 0.05 m (`engine.cameraNearM`). The mend is drafted only; nothing of it is built before the lead's word. |
 
 ### `heart` · The heart
 
