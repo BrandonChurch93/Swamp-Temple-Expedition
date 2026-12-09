@@ -257,11 +257,11 @@ This sheet gathers what the kit says of this one unit, each line with its file a
   },
   "place": {
     "lookAt": [
-      0,
-      -1.2,
-      39
+      1.3,
+      -1.35,
+      37.06
     ],
-    "note": "No `p`: the walker of the state stands at the stop already. `lookAt` is a point on the water (the boardwalk's water_level_y of world/layout.json) on the walker's line, 1.6 m past his stop: the water just past the end of the deck, as the view's `camera` asks. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+    "note": "No `p`: the walker of the state stands at the stop already. `lookAt` is the middle of the alligator at the view's own tick, to the centimetre, as the world's own run gives it in the view's state: under the water of the boardwalk (the boardwalk's water_level_y of world/layout.json), ahead of the walker's stop and to the right of his line, so that the animal stands in the frame as the view's `camera` asks. Before, it was a point on the water on the walker's line, 1.6 m past his stop, and at the view's tick the animal's nose stood over the frame's upper edge. Moved by engine_builder on the lead's word as the deputy's note n3064 passed it on (Dec 7, 2026, 9:01 AM MT); these words set to the moved point on the lead's word of 10:22 AM MT, as the deputy passed it on at 10:26 AM MT. First proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT)."
   },
   "lookTargets": [
     "S02",
