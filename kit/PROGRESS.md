@@ -305,17 +305,18 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 - Dec 8, 2026, 6:50 PM MT, for the lead's next status (files in `out/work/share/s2921/`): the causeway at film tier on main beside Picture 04; the gate at film tier on main beside Picture 05; the boardwalk at exposure 1.5, a trial, beside Picture 02.
 - Dec 8, 2026, 7:34 PM MT, for the lead's next status (files in `out/work/share/s3021/`): Hall of Roots, Spider and Flooded Room, each drawn on main at film tier beside its picture (07, 08, 09), unmarked, 1874x525.
 - Dec 8, 2026, 8:28 PM MT, for the lead's next status (files in `out/work/share/s3121/`): Side Room, Heart, Escape Inside and Under the Water, each drawn on main at film tier beside its picture (11, 12, 13, 10), unmarked, 1874x525.
+- Dec 8, 2026, 8:57 PM MT, for the lead's next status (files in `out/work/share/s3221/`): the alligator and the hands, each beside its pictures, drawn from main as it stands (two pairs); the fourteen pairs of the quality check lie in `out/work/share/qc72/`.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 8:27 PM MT. 15 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 69.4 of 72.0 hours used, 2.6 left (running).
+- Clock tick, Dec 8, 2026, 8:57 PM MT. 1 minutes added to the build time of Phase 2, and to the quality clock.
+- Quality clock: 69.9 of 72.0 hours used, 2.1 left (running).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 103.4 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 97.7).
+- Build time so far, measured only (build work has no hour cap): 103.9 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 98.2).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -1009,7 +1010,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1565 MB free (MEASURED Dec 8, 8:27 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1550 MB free (MEASURED Dec 8, 8:57 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2821,6 +2822,9 @@ none
 - Dec 8, 2026, 8:28 PM MT: Hourly package; all fourteen review stills drawn, each beside its picture with the deputy's line of what is wrong; faults 27 to 31 entered above. Clock ticked 8:27 PM. Package: `out/work/share/s3121/`.
 - Dec 8, 2026, 8:36 PM MT: compaction, the four-hundred-and-seventy-eighth; picture check pass, 26 of 26 (8:36 PM). late, the thirty-second: a saved mail, two mails to the lead and the review index went first; no picture opened.
 - Dec 8, 2026, 8:37 PM MT: Fault 32: 8:30 PM MT, the deputy's: the 478th reading came after a saved mail, two mails to the lead and the review index. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 8:56 PM MT: compaction, the four-hundred-and-seventy-ninth; picture check pass, 26 of 26 (8:56 PM). late, the thirty-third: a note to ten builders went first; no picture opened.
+- Dec 8, 2026, 8:57 PM MT: Fault 33: 8:50 PM MT, the deputy's: the 479th reading came after a note to ten builders. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 8:57 PM MT: Hourly package; alligator and hands drawn, so all fourteen units have a pair for the quality check; fault 33 entered above. Clock ticked 8:57 PM. Package: `out/work/share/s3221/`.
 
 ## From planning (Dec 1, 2026)
 
