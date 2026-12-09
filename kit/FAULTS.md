@@ -61,7 +61,9 @@ none
 
 ### `causeway` · The causeway
 
-none
+| No. | Found (round, MT) | Time in the clip | Place in the frame | Kind | How bad | Cropped picture | State | Words |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `causeway-1` | No round: named by `scenes_near_builder` with the bake's take 168 (run 4:25 PM MT, Dec 9, 2026; this row written 4:37 PM MT), listed on the deputy's note n3584 of 4:02 PM MT, Dec 9, 2026 ("They lie still: the drift is owed, and the row and the list the quality round reads both say so") | No clip and no still: nothing is drawn. From the tick of the cut on (tick 9655 of the kept take of the whole walk), for as long as the causeway shows | Not measured in a frame (no still is drawn). In the world, from `world/layout.json` and the laid file by code: on the water left of the causeway's left kerb, beside the thick vines (z 15.67 to 16.95), 2.39 to 4.76 m left of the way's middle line | The builder's reading, no reviewer's: Empty or unfinished area (a motion the kit asks for is not made) | Not graded: no two fresh reviewers have seen it (rule 41) | none | `open` | `kit/02-SUBJECT.md`, line 97: "Cut through with machete swings; cut pieces fall and float." Line 229: "Cut pieces fall, and float where there is water". Two of the 21 cut lengths of the causeway's thick vines (`length-12`, `length-14` of `public/models/boardwalk/causeway-thick-vines-that-close-the-way.cut.glb`) fall over the left kerb and come to rest on the water, their lowest points 0.0103 and 0.0086 m under the layout's water level. There they lie still: they do not drift, bob or turn. The drift is owed. It needs a pose by tick for a node at rest; the row of a fall has none, and whether a slot can carry one is asked of engine by the deputy (n3588, point 3). |
 
 ### `gate` · The gate
 
