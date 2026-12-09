@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:02 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:16 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 8:16 PM MT, Dec 8: the spider's thirty-eighth take is laid and pushed; its four run
+
+- The lay's check ended green, alone, 7:59:10 PM to 8:08:29 PM MT, on the laid tree before the commit (MEASURED from its record): tsc 0; the six near files, 54 tests passed; `tests/creatures/whole-take.test.ts`, 32 tests passed, its printed take 41,080 ticks, sum 8f4c7ef821cc38fe7988f6bc8a8f2499a6dab544ce9503d62f11c8a6a2039935, the same as the four on `3a970a86` printed; the performer's whole test, 126 tests passed. THE TAKE DOES NOT MOVE by the thirty-eighth take: a drawing alone.
+- The thirty-eighth take is committed and pushed: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (seven files: the two bodies, their record, the model's and the parts' tables, the recipe, the row; bake branch `71785dba067c50fbb24e643e56f29ae1fadac198`). It keeps a leg joint's darker skin to the fold of the bend, so that no dark band runs round the leg at a joint; no hair added, moved or left out; the two files' sizes as before (9,634,952 and 3,970,192 bytes).
+- SEEN, the trial's pairs opened once more at about 8:10 PM MT, unmarked, nothing running: a standing knee that was a near-black patch with pale spikes is the leg's brown with a faint seam; a raised foreleg's elbow has lost its black ring and keeps a short dark crease in the fold. Beside picture S08 it is a small gain; still wrong, plainly: the legs are thick straight tubes and the raised forelegs a straight V; the animal is one dull brown with no lit hair edge; head and body are hardly told apart; no webs.
+- Its four run now, alone, on `b8ec2abe`, begun 8:10 PM MT; they have not ended. The head is not offered before they end green.
+- Free room on my machine: 1130 MB, read with this entry; under 2 GB. The build folder and the tests' builds were cleared at 8:09 PM MT (scratch that a command makes again), before the four.
+- Main moved since entry 489, to `92a6517247cb4bc9a0e3bd6af6e1f9fe721a3561`: its record's text and its clock alone (`kit/PROGRESS.md`, one line added; `kit/CLOCK.json`), MEASURED by git. It is merged with this entry; the four that run stay on `b8ec2abe`, which holds main as it stood before.
+- A slip of mine, the 331st (about 8:13 PM to 8:15 PM MT, the four running): after a cut of my memory three commands went before the reread of my saved brief: the fill script of my next report written (scratch, not run); this entry's text written and its push tried (it stopped unpushed, since main had moved); a read of what main brought. No picture opened or made, nothing pushed, no mail, nothing deleted, no code read. The reread is done whole now, as reads of text alone, beside the four.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 8:02 PM MT, Dec 8: the joints' trial is laid in my working tree, not committed; its check runs; slip 330
 
 - The trial of entry 488 ended (its still at 7:54:54 PM MT). MEASURED between the thirty-seventh take's still and the trial's, the same four views at the preview tier, tick 520: points that moved 3,640 (the scratch camera set back), 8,405 (from the eyes), 11,439 (three quarters), 21,006 (behind and above); the mean of the moved points rose from 17.8 to 29.9, from 15.3 to 27.8, from 16.4 to 29.0 and from 10.1 to 22.6 of 255: the near-black joints are lighter. I opened both pairs beside picture S08 and two close cuts at about 7:55 PM MT, unmarked, and took it as a gain; what is seen goes into my report after I have opened them again, not from memory.
