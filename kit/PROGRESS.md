@@ -1063,7 +1063,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | Note n3062 | `0d13687f` on `main` |
 | `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Note n3125: the far air | `57ce1677` on `main` |
 | `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | Note n3124: the plinths' rings | `ac871c93` on `main` |
-| `look_a_photoreal_artist` | Dec 8, 2026, 2:32 PM MT | 120 min | none | Note n3153: the room's depth under water, the side room's light | at work |
+| `look_a_photoreal_artist` | Dec 8, 2026, 2:32 PM MT | 120 min | none | Note n3153 | waits: quality work is stopped |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
