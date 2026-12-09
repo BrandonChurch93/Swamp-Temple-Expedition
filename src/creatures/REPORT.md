@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:01 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:06 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -58,6 +58,16 @@ creatures_builder to the lead. Written 7:01 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 7:06 AM MT, Dec 9: the lead's ruling on the px off the animal (n3428); two measures by code; slip 394
+
+- The deputy's note n3428 (7:03 AM MT) carries the lead's ruling of 7:02 AM MT: his measure of the four rough pairs agrees with mine; the test on px off the animal is tripped in three rows; turn 1 does not land; the merge and the four stay held; nothing is mended. The proof he accepts: (a) `t38-rough/why.txt` on `agent/creatures-proof-take38`, by code, file and line; (b) then a mask of the animal's whole drawn surface with nothing in front of it, for `roots.walker`, `roots.test` and `logrun.test` at the rough tier, made with the still tool as it stands on main, at most six rough draws, one at a time, each begun with 600 MB free or more; if the tool cannot, I draw none and say so with file and line.
+- MEASURED by code from the saved rough stills and their ids stills (scratch `proof-why.py`, numpy and PIL; output saved as `why-measure.txt`; no picture opened or marked): the differing px off the animal touch the animal's own differing px in one group: 57 of 58 in `roots.walker` (one px stands alone), 12 of 12 in `roots.test`, 4 of 4 in `logrun.test`. Their change does not fall off with the distance from the animal's id px (`roots.walker`, sum of the three channels, by steps 1 to 9: 21.8, 18.4, 13.1, 16.8, 17.5, 19.6, 20.7, 19.3, 18.0), which speaks against a pass that spreads light.
+- MEASURED by code from `config/showcase.json`, `world/layout.json` and `public/models/roots/models.json` (scratch `proof-why-place.py`; output saved as `why-place.txt`): in all three views the line of sight through the middle of the off px crosses the box of the veil of web and passes 1.20 to 1.30 m over the middle of the animal's body, 0.04 to 0.06 m to its side. Whether a leg, or hairs of it, stand there before or behind the veil is not yet shown: UNKNOWN until `why.txt`.
+- Disk free: 1,156 MB (MEASURED, 7:05 AM MT). Nothing was cleared.
+- Slip 394, said here as my brief asks: after a cut of my memory at about 7:01 AM MT I went on before the reread of my brief: five commands: a line of my notes with reads of one scratch measure tool of mine and of the veil's rows in `public/models/roots/models.json`; a search of the repo's code and of `config/look.json` for a pass that spreads light; a scratch measure by code of the saved stills' numbers, saved as a file; reads of `config/showcase.json` and `world/layout.json`; a second scratch measure by code of the scene's numbers, saved as a file. No mail, no picture opened, no picture written or marked, no draw or run, nothing removed, no commit, no push. The reread was then done whole, before the deputy's note n3428 was saved. Forty-one slips (354 to 394) since the report `c6e459e1`; the reread did not hold seventy-seven times since 4:25 PM MT, Dec 8. The cause stands as entry 572 names it: the whole reread fills most of my working memory, so the next cut follows within a few steps of it.
+- Main moved to `e61ebcb17` since entry 572: one line of `kit/PROGRESS.md` alone (the deputy removed sixteen copied proof stills on its own machine, on the lead's word; the same bytes lie on my proof branch). It is merged here; no drawn frame and no code changes by it. The head `84ccf40d` of `agent/creatures-take38` is not moved.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:01 AM MT, Dec 9: why the px off the animal differ: in work by code alone; slip 393
 
 - The file `t38-rough/why.txt` for the deputy's note n3426 is in work: by code and by the saved stills' numbers alone, no draw, no test run. What entry 571 says stands as written there.
