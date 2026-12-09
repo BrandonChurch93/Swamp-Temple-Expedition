@@ -34,8 +34,9 @@ no preload is used:
     tests/tools/sound-scratch.test.mjs:21  less VITEST*, VITE_*, TEST, NODE_ENV; plus TMPDIR, NO_COLOR (a test run of its own)
     tools/gate.mjs:33              plus NO_COLOR, FORCE_COLOR
 
-THE KERNEL'S LOG, read 10:40 MT: 1,045 lines; 5 lines of a killed process, the newest of Dec 6, 22:25 MT; no
-  line of a fault of a process (exception-trace is on: 1). None today.
+THE KERNEL'S LOG, read 10:40 MT: 1,045 lines; 5 lines of a killed process, the newest of Dec 6, 22:25 MT; the
+  counter reads 5. By the count no memory kill fell today (the lead's wording, n3471; stand/kill-counters.txt). It
+  holds no line of a fault of a process; that is a hint, not a proof.
 
 DISK (point 4), MEASURED: the most my last four wrote, by its own figures (stand/free-four-23670d067.txt, 50
   readings): 3,631 MB free at its most, 1,201 MB at its least = 2,430 MB. The start line: 2,430 + 600 = 3,030 MB.

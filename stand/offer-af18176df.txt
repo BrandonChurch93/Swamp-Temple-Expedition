@@ -1,0 +1,33 @@
+THE ROOF'S HOLD, PERFORM'S PART: THE PATHS FOR THE OFFER ON af18176df (n3462 point 6; n3430 step 3; n3466 point 5).
+Written 12:09 PM MT, Dec 9, 2026 (the clock). It stands in place of stand/offer.txt (8:49 AM, kept as a record) wherever the
+two differ. Every path is on agent/perform-proof under stand/ unless it names another branch. MEASURED unless STATED.
+OFFERED for the next turn on the lead's terms: the four counts only if the hold lands next; it lands on the lead's
+word alone, after his own check of the head and the pair. Nothing is called mended; the low roof stays an open fault.
+
+1. THE HEAD: af18176df30efd7de58ae9c9becc23ec70b2e906, branch agent/perform-stand-take38 (pushed 10:38 AM MT).
+   Parents 152cdb5fa862ab80a114d5c4135bad07a1dc1ca1 and main 23256994646f030b2c0bb4a28cb2688bc6451285 (main read so
+   again by my fetch at 12:07 PM). 152cdb5fa = 62bdad4c5 (the stand, 23670d067 with main c726fb2d0) merged with the
+   creatures' take 38, 4b2fbc469. Merges only, no rebase.
+2. THE NAMES: against 152cdb5fa, kit/PROGRESS.md alone (names-152cdb5fa-merged.txt). 62bdad4c5 to 152cdb5fa: the
+   spider's eight (names-62bdad4c5-take38.txt). Against main as it stands (git diff --stat origin/main af18176df):
+   12 files, +961 -29: config/showcase.json (+2), src/scenes/logrun/blockout.ts, src/walk/HANDING-IN.md,
+   config-paths.ts, contract.test.ts, contract.ts, lowroof.test.ts, sources.ts, state.ts (walk's hold 98d46760e with
+   near's ceilings; none written by me), and mine: src/perform/whole.ts, performer.ts, whole.test.ts.
+3. THE FOUR, once, on af18176df, alone, no switch: four-af18176df-1/FOUR-READING.txt (the counts), four.log (raw),
+   memory-5s.txt, outer.log. Whole: 253 of 253 files, 2,761 tests passed, 0 failed; "has been closed" 0 lines.
+   The print on 23670d067 (one line failed by an ended browser) stays not green and not counted: four-23670d067-1.log.
+4. THE FILM PAIRS. logrun.test over turn 1: A38/film-logrun.test.png (on 4b2fbc469) and B38/film-logrun.test.png
+   (on 152cdb5fa), the same bytes, sha256 50b78b48004c4ffe9d4c78509f851671f6645ce4c9420cf95b5a8fa749c67fc9; B38 is
+   the second draw, made with the driver's switch on after try1's browser closed, cause not known (B38/RECORD.txt,
+   B38/film-logrun.test.try1.log). The lead hashed both (n3463, point 1). sideroom.test (named may-change):
+   A/film-sideroom.test.png and B/film-sideroom.test.png, the same bytes, drawn on 1ae62470a and 23670d067; it
+   waits for the lead's own measure. The whole list of draws: draws.txt (points 1 to 4, 2e, 2f).
+5. THE ROUGH LIST, 22 rows, 0 changed: PIXELS-rough.txt (drawn on 1ae62470a and 23670d067, before turn 1).
+6. PROOFS (a) TO (h), the two notes of n3416, the batch's text: as listed in offer.txt, points 6 and 8, unchanged.
+   The take they rest on is the same file on this head: sha256 8c73f1fa... in both fours' prints.
+7. WHAT CLOSED TWO BROWSERS TODAY: UNKNOWN. closed-browser-reading.txt; diag/ (the diagnostic draw);
+   preload/preload-proof.txt (why no switch); kill-counters.txt (not memory kills by the kernel, by the count);
+   handshakes-reading.txt (try1 alone has failed handshakes; where they went is not found).
+8. NOT DONE BY ME, as ruled: tools/kept-take.json is not written (its line reads DIFFERS on this head until its own
+   tool writes it in its own commit in the roof's batch, n3404). No test of another folder changed.
+9. MY SLIPS: slips.txt (35 to 49).

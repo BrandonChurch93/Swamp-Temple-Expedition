@@ -34,3 +34,9 @@ WHAT FOLLOWS, AND WHAT DOES NOT
   died and in none of the two other logs that hold a browser's lines.
   If the four runs with the switch on, the browser's lines of every launch are kept, and I say whether such
   lines show there, in which test and at which second.
+
+ADDENDUM after the four (12:09 PM MT, Dec 9; n3462 point 7, n3463 point 5). The four on af18176df ran with no switch
+  (proof two of the preload failed; n3463 3e), so no line of any browser was kept: the last sentence above fell away.
+  MEASURED: the four's whole output (stand/four-af18176df-1/four.log) holds 0 lines with the word "handshake".
+  That says only that no test or tool printed one; whether a browser of the four met failed handshakes: UNKNOWN.
+  No log of mine says where try1's 62 went: no host is named in them. Nothing further is found.
