@@ -2834,6 +2834,8 @@ none
 - Dec 8, 2026, 10:42 PM MT: compaction, the four-hundred-and-eighty-first; picture check pass, 26 of 26 (10:41 PM). late, the thirty-fifth: a poll, a script, a saved mail, two notes to builders and a proof draw went first; no picture opened.
 - Dec 8, 2026, 10:42 PM MT: Fault 35: 10:38 PM MT, the deputy's: the 481st reading came after a poll, a script, a saved mail, two notes to builders and a proof draw. Mend: none new; the rule stands as written.
 - Dec 8, 2026, 11:25 PM MT: Listed in kit/FAULTS.md on the lead's order (11:20 PM MT): sideroom-1, open: the side passage's roof stands lower than an upright walker's eyes at the stair's head; the preset's eye is inside it. Live walk's eye UNKNOWN; mend drafted only.
+- Dec 8, 2026, 11:29 PM MT: compaction, the four-hundred-and-eighty-second; picture check pass, 26 of 26 (11:29 PM). late, the thirty-sixth: a log line, a commit and push of kit/FAULTS.md, a mail to the lead and a note to walk went first; no picture opened.
+- Dec 8, 2026, 11:29 PM MT: Fault 36: 11:25 PM MT, the deputy's: the 482nd reading came after a log line, a commit and push of kit/FAULTS.md, a mail to the lead and a note to walk. Mend: none new; the rule stands as written.
 
 ## From planning (Dec 1, 2026)
 
