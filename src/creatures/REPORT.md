@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:49 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:00 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:00 PM MT, Dec 8: the scratch draw: main's spider frame measured; the deputy's note n3183 read
+
+- MEASURED on main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace`, film tier, 1280 by 720, nothing committed: the spider's frame at the stand-off's first tick (tick 21,996 of the performer's whole take, frame 10,998; the still's record: 41,026 inputs taken, all handled; 549.6 s to draw). By my own measure (a pixel's value is the plain mean of its three channels; dark under 40, bright over 170, white over 240; both images brought to 937 by 527): the frame has mean 69.0, dark 30.2%, bright 0.7%, white 0.00%; Picture 08 has mean 76.2, dark 28.8%, bright 5.8%, white 0.37%. The deputy's numbers for main's frame (57.4, 41.8%, 1.2%) are not met by my measure; which frame or which measure gives them is UNKNOWN to me, and I say so in the mail with the pairs.
+- Running now: main's two judged views of the hall (`roots.test`, `escape.test`) at the film tier, at half their own size (1,360 by 765) for the limit's sake. Then one step of the hall's thrown-back light (the existing key `inside.bounceTimesByArea.6` alone) on the same three, in the scratch copy alone.
+- The deputy's note n3183 (4:51 PM MT) is saved and read: the fallen spider is not drawn from the tick the escape's water begins to rise, in my own state code with its test. It comes after the pairs; before any push I read the ruling in main's record and measure whether the performer's whole take moves.
+- The four have not run on this tip. The offered head stays `22845f6271d461d49694abd94e6b55b45d1b1033`, green by its four alone (entry 464).
+- This entry's commit is report text alone. It does not move the performer's whole take.
 ## 4:49 PM MT, Dec 8: slip 319 said; main's spider frame is drawn again from the take alone
 
 - A slip of mine, said plainly (slip 319): after a cut of my memory at about 4:40 PM MT I went on before the reread of my brief, which comes first. Five commands came before it: one that wrote the take alone to a scratch file, renamed the wrong still and its numbers (neither opened) and started the still again; the writing and the push of entry 467 (report text alone); two wait loops and one poll. No picture was viewed or made, no mail sent, nothing deleted, no tracked file edited, nothing that moves the take. The reread was then done whole, as reads of text alone beside the running still.
