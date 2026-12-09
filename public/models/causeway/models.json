@@ -959,8 +959,8 @@
   "film": {
    "tier": "film",
    "file": "public/models/causeway/head-wrapped-in-roots.glb",
-   "bytes": 9532320,
-   "sha256": "d6ec1393a8822651c7e81f3f4a0e9616abc6cff86e0f61cf99de26878bf3cb38",
+   "bytes": 9533768,
+   "sha256": "482b03f8c59cd43bd5c0b31ccf9920d56ef9fd8194aa55d84ab1b5051fff41ca",
    "layoutSolid": "Near left head (wrapped in roots)",
    "sheetKey": "T-G",
    "meshes": [
@@ -1128,7 +1128,7 @@
    },
    "unseen": {
     "note": "What no eye of the walker sees, thinned by the bake (unseen.py) after the maps were made: counted on the stone alone, the roots untouched. An unseen triangle that shares a point with a seen one (the ring) stays as it is; thinnedFrom counts the triangles inside the ring that hold a point that may move.",
-    "floorsSha256": "889e2e082a07e87ca7bda914ab32cf250385991ce817b25e16528ae4667c3cd5",
+    "floorsSha256": "2481f33dc3d15cc0d971f5dd5ec14990f684994da6336e2a21c7282345c0f548",
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 99119,
