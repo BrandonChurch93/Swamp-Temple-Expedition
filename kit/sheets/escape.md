@@ -32,6 +32,10 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("es
 
 ## The world and subject
 
+`kit/02-SUBJECT.md`, The world and subject, line 15:
+
+> Inside: a corridor where spiked logs swing across on ropes; a long hall hung with roots, with murals behind them and one giant spider in the webs at its far end; a flooded room where stone heads hold rings to pull, one of them under the surface among fish and sunken statues; a small side room with the last explorer's bones and journal; and at the heart a chamber open to the sky, where a giant tree has grown through the altar and holds a jade idol in its roots. Taking the idol floods the temple. The walker runs back out through the same rooms as they fill and fall, gets through the round door as it rolls shut, reaches the boat, and looks back as the temple sinks.
+
 `kit/02-SUBJECT.md`, The world and subject, line 22:
 
 > - `walk.measured`: what `world/layout.json` gives, MEASURED from its path points at `walk.walkSpeedMps`, and at `walk.wadeSpeedMps` in water, with the layout maker's planned stops, which are choices and not measurements. The way in is 138.9 m, of which 36.2 m is waded, and takes 273 seconds (4:33): 131 seconds of walking and wading and 142 seconds of planned stops. The escape on foot is 72.6 m, of which 42.6 m is in water, and takes 95 seconds: 84 seconds of walking and wading and 11 seconds of planned stops. The stops are 2 s at the round door, 3 s getting into the boat, and the 6 s of the last look back, which is made from the boat. On foot alone the escape is 89 seconds. The whole walk on foot is 211.5 m and takes 368 seconds (6:08), without the side room and without the boat. The side room adds 8.2 m. The boat leg is 36.2 m and is not timed. This is the layout's route at walking and wading speed with the layout maker's planned stops and nothing more: it is not how long a visit is, and it is short of `walk.minPlayMinutes`. Of the 368 seconds, 215 are walking and wading and 153 are planned stops, without the side room and without the boat leg. Against `walk.minPlayMinutes`, 600 seconds, that is about 232 seconds short (MEASURED from `world/layout.json`).
@@ -39,6 +43,10 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("es
 `kit/02-SUBJECT.md`, The world and subject, line 35:
 
 > - Dec 1, 2026, 3:23 PM MT, on the ending: "I wish the ending was a bit better though like the temple starts to collapse or something when you grab the idle and you have to like escape out of there." (read as: when you grab the idol)
+
+`kit/02-SUBJECT.md`, The world and subject, line 41:
+
+> - Consistency: one place, one evening, one way in and the same way out. A room is the same room on the way out as on the way in, with what the walker did to it still done: cut vines stay cut, a dropped log stays down, the round door stays open until the flood rolls it shut. There is one big alligator on the way in, one giant spider and one idol. The tools are the same things from the first minute to the last, and they look the same in every area. Time only goes forward: last light at the landing, the last sunlight in the heart, dusk and the first stars at the end.
 
 ## The route
 
@@ -172,6 +180,14 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("es
 
 > Two creatures are units of their own, the big alligator (`alligator`) and the giant spider (`spider`). What each does, the hits it takes to fall and what it never does are in `creatures`. The alligator is a presence: it is seen, and it never touches the walker. There is one on the way in, the big one. In the escape there are two, the big one and one more, the two pairs of eyes of `S14`: they scatter from the wave in the water of the crossing as the boat passes (cue C05). The 3 or 4 dark shapes in the wave are logs and wreckage, not animals. The small life (the snake, the fish, frogs, fireflies, bats, insects, snails, the wading bird) belongs to the unit of the area it lives in. How a creature is made to move like an animal: `kit/03-METHOD.md`, The creatures.
 
+## Things the walker holds or picks up
+
+`kit/02-SUBJECT.md`, Things the walker holds or picks up, line 148:
+
+| Thing | Where it is found | Picture | What it is for |
+|---|---|---|---|
+| Idol | Area 8: held in the roots of the tree above the altar. | Thing D; scenes 12, 12b | Taken after the roots are cut; taking it starts the flood. Carried to the end ("the idol in your hand"). Its form is kept as `S12b` shows it (`world.openArt`). |
+
 ## Light by area
 
 `kit/02-SUBJECT.md`, Light by area, line 173:
@@ -212,17 +228,35 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("es
 
 ## Materials
 
+`kit/02-SUBJECT.md`, Materials, line 213:
+
+> - Water and silt (5): Black swamp water; Brown shallow water; Brown flood water; Dusk surf and foam; Silt floor
+
 `kit/02-SUBJECT.md`, Materials, line 220:
 
 > The picture and the crop that show each material best are in `world/inventory.json`.
 
 ## What the walker can do
 
+`kit/02-SUBJECT.md`, What the walker can do, line 238:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Cuts the roots away from the idol and takes it | The machete, then a hand | The flood starts |
+
 `kit/02-SUBJECT.md`, What the walker can do, line 242:
 
 > The alligator cannot be touched or fought (SP6). The snapping board of the first outline is dropped (SP11).
 
 ## How danger works
+
+`kit/02-SUBJECT.md`, How danger works, line 260:
+
+> - A hit by a trap or a creature, a fall, or the rising water catching the walker: the picture flashes and the walker is set back to the start of that one obstacle (`danger.setBack`, `danger.flashSeconds`). A few seconds lost, nothing more (the outline).
+
+`kit/02-SUBJECT.md`, How danger works, line 261:
+
+> - Most danger is the place answering what the walker did (the outline). Taking the idol starts the flood.
 
 `kit/02-SUBJECT.md`, How danger works, line 269:
 
@@ -305,6 +339,12 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("es
 `kit/02-SUBJECT.md`, The pick-up messages, line 330:
 
 > - Where each thing comes back: the machete to the sheath on the hip; the lantern to the hook on the belt; the stone disc on the ground in front of the walker, within reach, since it is carried before any water rises; the idol to the walker's hand: the hand that held it, or the other if that one is full. The idol is carried only in the escape, where a walker who stops to pick a thing up is caught (the manager's call, Dec 2, 2026).
+
+## The app
+
+`kit/02-SUBJECT.md`, Performance and audio in the app, line 376:
+
+> - Comfort: the horizon never moves. Nothing shakes the walker's view: the flood shakes things in the world, not the view (the planner's call, Dec 1, 2026). The only flash of the whole view is the set-back's.
 
 ## The units
 
@@ -408,6 +448,10 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("es
 
 > - Point 6: the escape passes through the log run. The logs hang dead or lie fallen and are not a trap (SP16).
 
+`kit/02-SUBJECT.md`, Points the pictures do not settle, line 475:
+
+> - Point 12: the flood lifts the boat off its mooring, and the water running in toward the temple carries it to the foot of the causeway flight, where it waits (SP13).
+
 `kit/02-SUBJECT.md`, Points the pictures do not settle, line 479:
 
 > - Point 19: the orange light is the walker's lantern (SP10, and the Final Picture Set's note on picture 07). The small orange glow low on the left wall of `S06` and the warm light inside the boat in `S14` are ruled too; both are told under the Light by area table.
@@ -423,6 +467,12 @@ A line of `kit/02-SUBJECT.md` is copied where it names the unit by its name ("es
 `kit/02-SUBJECT.md`, Points the pictures do not settle, line 482:
 
 > - Points 7, 16, 17 and 20 have no ruling.
+
+## Pieces
+
+`kit/02-SUBJECT.md`, Pieces, line 494:
+
+> Reused: 45 (Giant trunks with buttressed bases, Hanging moss strands, Dock and mooring posts - and old posts in the water, Deck planks, Duckweed patches, Pale roots under the surface, Sunken planks, Thick hanging vines, Leafy vines on the door, Bracket fungi, Pale mushrooms, Carved heads on plinths - root-wrapped type and disc-and-fringe type, Fallen heads, Plinths carved with ripple rings, Kerb stones, Paving slabs, Wall blocks, Wall piers, Ripple-ring reliefs on walls, Top blocks of the temple, Sill slabs under the door, Wall heads in the flooded room, Pull rings, Thin hanging roots, Roots on floors and over stone, Holes that let daylight in, Spiked logs, Log ropes, Cobweb clusters, Ferns, Orchid blooms, Fallen pieces carved with ripple rings, Stepping slabs in front of the altar, Fallen leaves, Broken wood on the floor, Food cans, Gold coins and rings, Water weed tufts, Small fish, Snails, Fireflies, Stars, Alligators, Falling blocks, Torrents through the hall walls)
 
 ## Framing checks
 
