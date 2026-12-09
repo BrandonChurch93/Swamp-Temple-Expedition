@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:36 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:39 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:39 PM MT, Dec 8: the green head is mailed to the deputy; slip 327
+
+- The head `3a970a8678226e1e2aaaa39f445beff5d700861b`, green by its four (entry 485), went to the deputy by one mail at 7:37 PM MT, as its note n3239 asks: the head, the four's printed ends, the test's name (`tests/creatures/spider-flood-take.part.ts`, a part of `tests/creatures/whole-take.test.ts`, where the commit adds a comment and the import) and its cases (`Present`, `Gone`, `Out of sight`, `Preset`, each with its broken copy), and MEASURED over the performer's whole take of 41,080 ticks: the body lies fallen from tick 23,618; it is not drawn from tick 34,204, the first tick of `escape.altar`; he stands then 18.00 m from the hall, none of the body's 25 places in his frame, every straight line from his eyes cut by the solid the layout names "Back wall, above the far door"; his first tick back in the hall is 36,011. The take does not move by it.
+- SLIP 327, mine (about 7:36 to 7:39 PM MT, nothing running): after one more cut of my memory I went on before the reread of my saved brief: eight commands and that mail. The commands: a read of my measure's file; the mail's text written, with two reads by git; reads of my last report's texts and of my report branch's scratch tree; a scratch script that writes my next report's text (not committed, not pushed). No picture seen or made, no commit, no push, no code changed, nothing deleted, nothing started or stopped. This is the first slip of this stretch in which a mail went out before the reread. After the reread I checked the mail's every number and name against my files, my logs and the commit: all hold. The reread is done whole now.
+- The report branch still holds the report pushed at 6:32 PM MT; its rewrite with the green head on its batch line follows this entry.
+- Free room on my machine: 1174 MB, read with this entry's clock; under 2 GB.
+- Main has not moved since entry 485.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:36 PM MT, Dec 8: the four are green on the head that holds the flood's change
 
 - THE FOUR ARE GREEN on `3a970a8678226e1e2aaaa39f445beff5d700861b`, run alone on my machine, 6:24:32 to 7:33:34 PM MT, Dec 8 (MEASURED, their printed ends): tsc 0; build 0; "Test Files  253 passed (253)"; "Tests  2755 passed | 1 expected fail | 2 skipped (2758)"; "Duration  4075.90s"; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order". That head holds main as it stood with batch 102 (`7119454024f79e9ddecd17261fc615191a8dbf14`) and my commit `4cb20be27e656e039f8d234922b47461d9346a55`: from the tick the escape's water begins to rise the fallen spider is not drawn (the deputy's note n3183, the lead's ruling as the deputy STATED it; n3239 names it for batch 103 after the deputy's own look). The performer's whole take does not move by it (MEASURED before the four, entry 479). Over that head lie report text and the merge of main's kit text alone.
