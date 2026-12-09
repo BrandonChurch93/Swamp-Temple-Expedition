@@ -48,5 +48,8 @@ seconds; the longest 1,183). No look back at the skeleton is performed now (n341
 the lead puts that look to Brandon as work for added hours).
 Rows this part would change, named and not changed (n3311): none of parts/PARTS.json; kit/FAULTS.md, the row of
 sideroom-1 (the reading under the roof's edge).
-As of 4:29 AM MT, Dec 9: the proofs' draws (a) to (h) by rule C are being made on this head (begun 4:19 AM MT; before =
-main 1ae62470a, after = this head's tree a9f25fb79); the four has not run on it yet.
+As of 8:49 AM MT, Dec 9: the draws by rule C are made on 23670d067 (before = main 1ae62470a): the rough tier, 22 rows, 0
+changed; the film pairs of sideroom.test and of logrun.test the same bytes each; (h) drawn at ticks 29044 and 29146
+(stand/draws.txt). The whole four on 23670d067: 2,760 passed, 1 failed by an ended browser (tests/tools/seq.test.mjs,
+no red and no green; alone again 32 of 32); main c726fb2d0c merged (kit/PROGRESS.md alone): the head 62bdad4c5, the
+twelve test files that name or read that file 240 of 240 (stand/offer.txt has every path). NOT OFFERED.

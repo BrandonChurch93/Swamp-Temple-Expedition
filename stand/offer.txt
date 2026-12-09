@@ -1,0 +1,78 @@
+PERFORM'S PART OF THE ROOF'S HOLD: THE PATHS FOR THE OFFER (n3430, step 3). Written 8:49 AM MT, Dec 9, 2026 (the clock).
+NOT OFFERED as this is written: the whole four on 23670d067 is not green by its print (one line failed by an ended
+browser; that file alone again: green). ASK AJ is with the deputy (mail of 8:48 AM MT). Every path below is on the
+branch agent/perform-proof under stand/ unless it names another branch. MEASURED unless it says STATED.
+
+1. THE HEADS
+   Tested head (the draws' after tree, the four): 23670d067874814c165de5d7ed53dde2e09021d7, tree a9f25fb79.
+   Merged head, pushed 8:48 AM MT on agent/perform-stand: 62bdad4c507c24f3e2d1283d4f775ca166581e45 = 23670d067 with
+   origin/main c726fb2d0c merged (a merge, no rebase). Main had moved past the e61ebcb17 of n3430: four commits over
+   1ae62470a (e50a7ae63, e61ebcb17, 79637c42d, c726fb2d0), all of them kit/PROGRESS.md alone, +7 lines together.
+
+2. THE NAMES LIST: git diff --name-only 23670d067 62bdad4c5
+   kit/PROGRESS.md
+   (one name; git diff --stat: 1 file changed, 7 insertions)
+
+3. THE FOUR on 23670d067 itself, alone, one worker, 7:15:16 to 8:40:59 AM MT. Raw: four-23670d067-1.log
+   merge 0 (a no-op: the log's head line reads 23670d067); npm ci 0; tsc clean; build 0; the take before the lines 0;
+   npx vitest run without tests/hands/reading.test.mjs (left out, as in every four of mine): Test Files 1 failed, 252
+   passed (253); Tests 1 failed, 2,760 passed, 1 expected fail, 2 skipped (2,764); determinism 0; the take whole 0.
+   The one failed line: tests/tools/seq.test.mjs, "the blockout trial ends the first part where the second begins,
+   draws each frame of the take once and encodes them", after 58.5 s (93 to 105 s in my earlier green fours):
+   "seq: page.evaluate: Target page, context or browser has been closed" (the test's line 491). An ended browser: by
+   the standing rule no red and no green. No file of the tree lies under tests/ or tools/.
+   That file alone again on the same tree, 8:41:43 to 8:46:50 AM MT: 1 of 1 files, 32 of 32, the blockout trial
+   passed in 107.8 s. Raw: seq-alone-23670d067-1.log
+   Least free disk while the four ran: 1,201 MB (free-four-23670d067.txt); while the file ran alone: 1,242 MB
+   (free-seq-alone.txt). The tests' own scratch lies under the scratch tree's out/work (about 2.4 GB); not cleared.
+
+4. STEP 2, on the merged head 62bdad4c5, 8:48:12 to 8:48:28 AM MT, one worker. Raw: progress-tests-62bdad4c5-1.log
+   The nine files my own rg -l 'PROGRESS\.md' --glob '*.test.*' tests src tools names on that head (the deputy's nine:
+   tests/tools/gate-phase1, gate-phase2, gate-phase3, gate, look, parts, status-check, status, working-review, each
+   .test.mjs) and with them tests/tools/caps, judged, unit-sheet (.test.mjs): 12 of 12 files, 240 of 240 tests.
+   The whole four was not run again on the merged head (the names list reads kit/PROGRESS.md alone).
+
+5. THE DRAWS (rule C): draws.txt (the whole list: trees, times, hashes, least free disk)
+   Rough list, 22 rows before and after, 0 changed: PIXELS-rough.txt; stills A/rough-*.png, B/rough-*.png + records.
+   Film pair of sideroom.test (named may-change), the same bytes: A/film-sideroom.test.png, B/film-sideroom.test.png,
+   each with its record (.json) and its log (.log).
+   Film pair of logrun.test (rule C, 2 (ii), n3421), the same bytes: A/film-logrun.test.png, B/film-logrun.test.png,
+   each with its record (.json) and its log (.log). It was drawn before the four.
+   The two lines of n3423: draws.txt, point 2c (config/showcase.json: two added lines, walk.build.lowRoofMarginM 0.5
+   and its Note; read by src/walk/state.ts alone, no tier named: no judged row draws them at the film tier alone).
+
+6. PROOFS (a) TO (h), by path
+   (a) a-states.txt (the per-state list, n3404); point3.txt and point3-*.txt (where the ticks go); try2/pose-cmp-try2.txt
+       (the second try against the stand's take: first differing tick 28855); try2/second-try.txt (count 41,152).
+   (b) try2/b-roofnear-try2.txt, try2/bg-trace-try2.txt
+   (c) try2/cf-read-try2.txt against cf-read-kept.txt
+   (d) PIXELS-rough.txt, draws.txt (point 1, 2, 2b)
+   (e) e-ticks.txt (by event; the list of 2:47 AM kept as e-ticks-0247.txt, withdrawn)
+   (f) try2/cf-reach-try2.txt against cf-reach-kept.txt
+   (g) try2/bg-trace-try2.txt against bg-trace-kept.txt; bcfgh-by-code.txt
+   (h) by code: try2/h-frame-try2.txt against h-frame-kept.txt; drawn: A/ids-frame-14522.png (tick 29044),
+       B/ids-frame-14573.png (tick 29146), each with its record; draws.txt, point 3.
+   Also: try2/second-try.txt (the second try whole), try2/tool-frame-try2.txt, try2/try2-tests-1.log (157 of 157),
+   try2/visit-kept.txt and visit-try2.txt (the skeleton's runs), ag-breath-alone.txt (ff6e8ec32 alone),
+   point4-escape.txt (the escape's 68 to 72), batch-text.txt (the batch's text).
+
+7. EVERY FILE OF THE TREE OUTSIDE MY FOLDER (git diff --stat 1ae62470a 23670d067; none of them written by me; all
+   from walk's hold 98d46760e with near's ceilings)
+   config/showcase.json (+2), src/scenes/logrun/blockout.ts (8 lines), src/walk/HANDING-IN.md (20),
+   src/walk/config-paths.ts (+3), src/walk/contract.test.ts (+36), src/walk/contract.ts (+20),
+   src/walk/lowroof.test.ts (+277), src/walk/sources.ts (9), src/walk/state.ts (53).
+   Mine: src/perform/whole.ts, src/perform/performer.ts, src/perform/whole.test.ts. 12 files in all, +961 -29.
+   And, by the merge of main: kit/PROGRESS.md (main's own lines).
+
+8. THE TWO NOTES OF n3416 (batch-text.txt has them too)
+   (3a) The added test lets the lower look pass inside the span of any place he reads in; the lead's word named the
+        side room alone. The take has one such span, ticks 28854 to 30751, in the unit sideroom (states
+        sideroom.cell and sideroom.read); no other unit has one (try2/try2-tests-1.log, line 163).
+   (3b) lowerLook (src/perform/whole.ts) takes the hand that is not at his left; its comment says the hand that
+        carries the tool. These are one hand only while the tool is carried at his right, as it is through the reading.
+
+9. MY SLIPS on this batch: slips.txt (35 to 45; 43 with the lead's ruling beside it).
+
+10. NOT DONE BY ME, as ruled: tools/kept-take.json is not written (the kept take's line reads DIFFERS on this head
+    until its own tool writes it in its own commit in the roof's batch, n3404). Nothing lands before the lead's own
+    measure of sideroom.test.
