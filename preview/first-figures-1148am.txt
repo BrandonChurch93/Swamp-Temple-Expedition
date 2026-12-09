@@ -1,0 +1,55 @@
+TOOLS, THE RECORDER: first figures for mail 59 (n3468). Written 11:48:12 AM MT, Dec 9, by the clock. Every figure MEASURED on this machine unless marked.
+
+MACHINE: btime 1796256889 (/proc/stat); oom_kill 4 (/proc/vmstat); 4 cores (nproc); 7,957 MB memory (free -m); free disk 2777M (df, out/work) at the time above; 2,780 MB before the timing began. No graphics card: the page is drawn by the browser's own software drawing (its gpu process holds about 3.2 cores).
+
+TREE: out/work/pairs/wt, a linked worktree of my clone (shared objects; the one that stood there, moved by git checkout --detach; no second tree, for the disk), detached at 23256994646f030b2c0bb4a28cb2688bc6451285; npm run build there exit 0. Tracked change: tools/seq.mjs alone (scratch, uncommitted; the diff is attached, 16 lines in, 1 out). Nothing under src/, world/ or config/ changed.
+
+THE TAKE: npm run perform -- --take whole on that tree (about 58 s). MEASURED: 41,080 ticks, 684.67 s, 20,541 frames at 30 a second. THIS IS NOT the note's 38,788 ticks / 646.47 s: src/perform/REPORT.md line 16 is an older figure; its line 1674 and tools/kept-take.json say 41,080. So the file plays 684.67 s.
+  out/work/takes/whole.take.json   sha256 1854c0d37aa3353102fa277a00ea7298be9e5a48a4f02e86ddca725c7aff60dc  (20,430,976 bytes; format walk-take/1; preset start, seed 1936)
+  out/work/takes/whole.inputs.json sha256 bc1d8ed0be0bd91b646130970ce9749ef01ff8af42e2a0d0d2e4adee871dcc26
+  the kept take's sum (tools/kept-take.json): 30401a0df83f3471db3049eb509b7cf9b9114378235189aa1e43db4e9f97710f
+  UNKNOWN: whether whole.take.json comes out the same bytes on another machine; if engine's differs, compare the inputs file's sum.
+
+THE UNITS, by the take's own list of areas (first tick; second of the walk; first frame at 30 a second):
+  landing    tick      0     0.00 s  frame      0
+  boardwalk  tick   2913    48.55 s  frame   1457
+  crossing   tick   5365    89.42 s  frame   2683
+  causeway   tick   8605   143.42 s  frame   4303
+  gate       tick  11217   186.95 s  frame   5609
+  logrun     tick  14095   234.92 s  frame   7048
+  roots      tick  16018   266.97 s  frame   8009
+  flooded    tick  24766   412.77 s  frame  12383
+  sideroom   tick  28275   471.25 s  frame  14138
+  heart      tick  31530   525.50 s  frame  15765
+  escape     tick  34204   570.07 s  frame  17102
+
+THE HEAVY UNIT TIMED: the heart, as the note names it, from the first tick the take stands in it: tick 31530 = frame 15765; frames 15765 to 15964. No measure of mine names another unit as heavier: none was taken.
+
+SETTINGS: preview tier (4 samples a frame), 1280 x 720, the step of 30 a second (every second tick). The tool's line: node tools/seq.mjs --scene world --take out/work/takes/whole.take.json --from 15765 --count 200 --tier preview --name prev-time-heart-b --scratch-min-free-mb 600 --scratch-step 1
+
+TIMES (the run prev-time-heart-b, started 11:39:04 AM MT; it still runs):
+  open the page and hand it the take: about 66 s (the page took the take at 11:40:10 AM: "41080 of 41080 inputs handled, 20541 frames")
+  from there to the first frame's file: about 103 s (the run from tick 0 to tick 31530, drawing nothing, plus that frame's draw; the split stands in record.json only at the run's end)
+  each frame's file, by its time:
+    frame-000000.png  11:41:53 AM  1,203,924 bytes
+    frame-000001.png  11:43:30 AM  1,202,981 bytes  +97 s
+    frame-000002.png  11:45:06 AM  1,205,101 bytes  +96 s
+    frame-000003.png  11:46:43 AM  1,210,569 bytes  +97 s
+  SECONDS A FRAME: 96.8 (mean of 3 intervals; least 96, most 97).
+  The 200 frames: 4 drawn so far; at this rate they end about 5:03 PM MT (FORECAST).
+
+A WHOLE RECORDING ON THIS MACHINE ALONE (FORECAST from the figure above):
+  preview tier, 1280x720, 30 a second: 20,541 frames x 97 s = 553 hours (23.0 days)
+  preview tier, 1280x720, 15 a second: 10,271 frames x 97 s = 276 hours (11.5 days)
+  rough tier (1 sample): NOT TIMED here (engine times it). UNKNOWN whether the cost follows the samples; if it did, about a quarter of the above, still days.
+  By 6:30 PM with a third to spare a lone machine would need under about 1.5 s a frame at 15 a second. NOTHING of point 4 fits on this machine alone.
+
+HOW THE TOOL GIVES THE STEP, by code at 23256994: clock.tickHz 60 over clock.captureFps 30 = 2 ticks a frame (tools/lib/seq-core.mjs line 24); the tool's frame i is tick 2i, and it throws if the page does not stand at that tick (tools/seq.mjs line 204). So 30 a second needs no change. 15 a second: the scratch flag --scratch-step 2 draws every second frame of the tool (every fourth tick); the encoder then reads them at 15 a second.
+BETWEEN TWO DRAWN FRAMES (src/capture/world.ts, goTo): the run steps the state tick by tick with the take's written inputs and draws nothing; no tick is skipped. A run's first frame steps from tick 0.
+
+THE SCRATCH DIFF (attached: prev-scratch.diff; tools/seq.mjs alone, in the scratch tree, uncommitted, never to a branch): (1) --scratch-min-free-mb in the place of work.freeDiskGb (10 GB, which this machine has not), refused under 600; (2) --scratch-step; (3) times in the record (open page, load take, first frame, wall); (4) 2 lines so that --take reads the take out of the file npm run perform writes, which holds it under the key take: WITHOUT IT THE PAGE TOOK "0 of 0 inputs" (my first run, killed, drew nothing). Engine will meet the same.
+960 x 540 would need a scratch change of formats.preview in config/showcase.json (not made here).
+
+THE RUNS' SCRIPT is ready (git-ignored, out/work/b34/prev-runs.py): runs of a fixed count of frames, one npm run seq (a fresh browser) each, each encoded by the tool's own encoder line (libx264, crf from film.roughCut.quality = 29, no sound) with a cap of the bit rate so the whole stays under 100 MB, its frames counted by ffprobe and then deleted before the next run; a closed browser counted and that run made again, twice at most, then stop; stop under 600 MB free; the parts joined without re-encoding. NOT STARTED: it waits for your setting and split.
+
+SLIPS, named plainly: 30 (8:29 AM), an unknown possible one (about 11:33 AM), 31 (about 11:36 AM), 32 (about 11:41 AM), 33 (about 11:44 AM): after each of these cuts of my memory other steps came before the reading of the saved notes. Each is in out/work/STATE.md with its steps; each reading was then made whole (the last 11:46:02 to 11:46:24 AM MT, with every cut middle). In slip 31 the first timing run was killed by me before the reading (it had loaded 0 inputs).
