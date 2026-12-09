@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 11:18 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:35 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:35 PM MT, Dec 8: the four run on `7fd761cc`
+
+- The four run alone on `7fd761cc064ebb47eb0f478b40fb3ec949d404b1` (the thirty-ninth take: the feelers work in a hold) since 10:49:37 PM. MEASURED so far from their own record: `npx tsc --noEmit -p .` 0, `npm run build` 0; the tests are under way. Not green and not red yet. The head I offer stands until they end: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (entry 496).
+- Beside them: the wait, and the next report's text mended in scratch for slip 345. No picture was opened or made, no code was read.
+- Free room at this entry: 1129 MB (under 2 GB; beside the four I clear nothing). The least I read while the four run: 796 MB (11:12 PM).
+- Main moved since entry 506, to `d16c6e1fb431d386af5a5fd321f8ae7b9043c495`: the record's text alone (`kit/FAULTS.md`, `kit/PROGRESS.md`), read before the merge: one fault of the side passage's roof listed open (not in my folders), the record's disk line and one helper's row. No code, no test, no key. This entry merges it; the four run on the head without it.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 11:18 PM MT, Dec 8: the four run on `7fd761cc`; slip 345
 
 - The four run alone on `7fd761cc064ebb47eb0f478b40fb3ec949d404b1` (the thirty-ninth take: the feelers work in a hold) since 10:49:37 PM. MEASURED so far from their own record: `npx tsc --noEmit -p .` 0, `npm run build` 0; the tests are under way. Not green and not red yet. The head I offer stands until they end: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (entry 496).
