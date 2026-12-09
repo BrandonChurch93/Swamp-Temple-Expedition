@@ -1,9 +1,19 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:00 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:06 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:06 PM MT, Dec 8: slip 323 said; the fallen spider and the flood, the test written, its first run under way
+
+- SLIP 323 (MEASURED from my own state file): after a cut of my memory at about 6:03 PM I ran four commands before the reread of my brief and notes. One extended my scratch probe and ran it (seconds). Two were reads of text (the presets' names, my own system, the walk's contract and geometry). One WROTE the new test part `tests/creatures/spider-flood-take.part.ts`, added its comment line and its import to `tests/creatures/whole-take.test.ts`, deleted the scratch probe and ran `npx tsc --noEmit -p .` once (it printed no fault). Nothing of it is committed or pushed. No picture was viewed or made, no mail sent, no file outside my folders edited. The reread was then done whole, with nothing running.
+- What the working tree holds for the deputy's note n3183 (uncommitted): the state's code as entry 475 names it, and the test part with four cases, each with its broken copy. Present: from the tick the body lies fallen to the last tick before the flood it is not taken and it is drawn. Gone: it is taken at the tick the flood begins and nothing of it is drawn from there to the end of the take, his first tick back in the hall among them. Out of sight: at the tick it goes he stands outside the hall's bounds, no part of the body stands in his frame, and a solid cuts every straight line from his eyes to its body's place and to each hip, knee and foot. Preset: a state made at the start of a unit or at the start of the escape carries the mark where its table stands in the flood or past it, and nowhere else.
+- MEASURED by the scratch probe (6:03 PM, the probe deleted since): in a state made at the start of the escape, of 560 places spread through the hall's box a straight line from his eyes reaches 20, all high in the room; in a state made at the first start it reaches none. So "he cannot see the hall" is held by the test for the body's own places and for his frame, not for every place of the room; I say so plainly here and in the report.
+- RUNS NOW, alone: `npx vitest run tests/creatures/whole-take.test.ts` on the working tree (begun 6:06 PM). UNKNOWN until it ends: whether the new cases and the old ones are green, the tick at which the body goes, where he stands then, and whether the sum of the performer's whole take moves. If it moves, the commit stays unpushed until the lead's own word is read in main's record (the notes n3043 and n3044).
+- The two lines that read against each other (entry 474) stand named: the lead's note n2170, point 2, and the ruling of 4:48 PM as n3183 gives it. The ruling is STATED by the deputy.
+- Main has not moved since entry 475.
+- The four have not run on this tip. The offered head stays `22845f6271d461d49694abd94e6b55b45d1b1033`, green by its four alone (entry 464).
+- This entry's commit is report text alone. It does not move the performer's whole take.
 ## 6:00 PM MT, Dec 8: slip 322 said; the fallen spider and the flood, the state's code laid in my working tree, not committed
 
 - SLIP 322 (MEASURED from my own state file): after a cut of my memory at about 5:56 PM I ran eight commands before the reread of my brief and notes. Six were reads of text for the step named below (the performer's view code, the walk's contract and sources, my own checks, rig and system, the test hall). Two EDITED three files of my own folder in the working tree, `src/creatures/spider/rig.ts`, `system.ts` and `draw.ts`, and ran `npx tsc --noEmit -p .` once (it printed no fault). Nothing of it is committed or pushed. No picture was viewed or made, no mail sent, nothing deleted, no file outside my folder edited. The reread was then done whole, with nothing running.
