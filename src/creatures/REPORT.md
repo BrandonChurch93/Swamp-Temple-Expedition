@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:54 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:00 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:00 PM MT, Dec 8: slip 322 said; the fallen spider and the flood, the state's code laid in my working tree, not committed
+
+- SLIP 322 (MEASURED from my own state file): after a cut of my memory at about 5:56 PM I ran eight commands before the reread of my brief and notes. Six were reads of text for the step named below (the performer's view code, the walk's contract and sources, my own checks, rig and system, the test hall). Two EDITED three files of my own folder in the working tree, `src/creatures/spider/rig.ts`, `system.ts` and `draw.ts`, and ran `npx tsc --noEmit -p .` once (it printed no fault). Nothing of it is committed or pushed. No picture was viewed or made, no mail sent, nothing deleted, no file outside my folder edited. The reread was then done whole, with nothing running.
+- What the working tree holds for the deputy's note n3183 (uncommitted): the spider's slot gains an optional mark, set from the first tick the table stands in the first state of the area whose water rises inside the spider's hall; that area and that state are found by code from `world/layout.json` and the walk's table, no id written into the code; the drawing hands nothing for a slot that carries the mark; a slot made at a preset at or after that state carries it too. The pose and the shapes of the body are untouched, so the test of the fallen body beside the way reads as before.
+- NOT yet done: the test (present after the fight; absent at his first tick back in the hall; gone at a tick at which he cannot see the hall), each with its broken copy. UNKNOWN yet, and measured before anything is pushed: the tick at which the body stops being drawn, where he stands then, and whether the sum of the performer's whole take moves. If it moves, the commit stays unpushed until the lead's own word is read in main's record (the notes n3043 and n3044).
+- The two lines that read against each other (entry 474) stand named: the lead's note n2170, point 2, and the ruling of 4:48 PM as n3183 gives it. The ruling is STATED by the deputy: it was not in main's record when I searched at 5:54 PM.
+- Main has not moved since entry 474.
+- The four have not run on this tip. The offered head stays `22845f6271d461d49694abd94e6b55b45d1b1033`, green by its four alone (entry 464).
+- This entry's commit is report text alone. It does not move the performer's whole take.
 ## 5:54 PM MT, Dec 8: slip 321 said; the fallen spider and the flood, begun by reading
 
 - SLIP 321 (MEASURED from my own state file): after a cut of my memory at about 5:50 PM I ran nine commands before the reread of my brief and notes. All nine were reads of text for the step named below: the walk's types, timing and table; my own slot's type and my tests; the config and the layout, read by code; one clock read. No picture was viewed or made, no mail sent, no commit, no push, nothing deleted, no file edited, nothing that moves the take. The reread was then done whole, with nothing running.
