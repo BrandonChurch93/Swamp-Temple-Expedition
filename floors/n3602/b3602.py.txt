@@ -1,0 +1,186 @@
+# n3602 (b): the cause by code, from the part view (the ids view) of the same frames. Pixels are read by PIL/numpy; no still is opened as a picture.
+import json, sys, numpy as np, subprocess
+from collections import Counter, defaultdict
+from PIL import Image
+R='/home/user/workspace/Swamp-Temple-Expedition/'; W=R+'out/work/floors-turn/'
+BEF='0dedd700020e2f990426081772fa338a505b4e10'; AFT='4b89e4027a9185a9f35feac0aef4303d0cb80711'
+def col(name):
+    h=0x811c9dc5
+    for ch in name:
+        h^=ord(ch); h=(h*0x01000193)&0xffffffff
+    return np.array([255*(0.25+0.75*((h>>s)&0xff)/255) for s in (0,8,16)])
+def register(head):
+    P=json.loads(subprocess.run(['git','-C',R,'show',head+':parts/PARTS.json'],capture_output=True,text=True,check=True).stdout); out={}
+    def walk(o):
+        if isinstance(o,dict):
+            if isinstance(o.get('id'),str) and 'state' in o: out[o['id']]=o['state']
+            for v in o.values(): walk(v)
+        elif isinstance(o,list):
+            for v in o: walk(v)
+    walk(P['units']); return out
+REG={'before':register(BEF),'after':register(AFT)}
+assert set(REG['before'])==set(REG['after']) and len(REG['before'])==347
+NAMES=sorted(REG['before'])
+E=json.load(open(R+'config/showcase.json'))['engine']
+g=[E['standInGreyMiddle01'],E['standInGreyUp01'],E['standInGreyRight01'],E['standInGreyBack01']]; tot=g[0]+abs(g[1])+abs(g[2])+abs(g[3])
+FACES=[('flat (a made file: its name colour alone)',1.0),('a stand-in face looking up',(g[0]+g[1])/tot),('a stand-in face looking down',(g[0]-g[1])/tot),('a stand-in face looking +x',(g[0]+g[2])/tot),('a stand-in face looking -x',(g[0]-g[2])/tot),('a stand-in face looking +z',(g[0]+g[3])/tot),('a stand-in face looking -z',(g[0]-g[3])/tot)]
+COLS=np.array([col(n) for n in NAMES])
+FLOORS=['flooded.floor-joined-where-the-layout-lists-none-%d'%k for k in (1,2,3)]
+TOL=1.5
+cache={}
+def decode(c):
+    # c: an (r,g,b) of the ids still. Returns (name, face, fit, others that fit as well).
+    if c in cache: return cache[c]
+    cv=np.array(c,float); fits=[]
+    for fname,f in FACES:
+        d=np.abs(COLS*f-cv).max(axis=1)
+        for i in np.nonzero(d<=TOL)[0]: fits.append((float(d[i]),NAMES[i],fname))
+    fits.sort()
+    if fits:
+        names={x[1] for x in fits}
+        r=(fits[0][1],fits[0][2],fits[0][0],sorted(names-{fits[0][1]}))
+    else:
+        # a face that looks along no axis: the name colour times one free factor
+        f=(COLS@cv)/(COLS*COLS).sum(axis=1); d=np.abs(COLS*f[:,None]-cv).max(axis=1); o=np.argsort(d)
+        if d[o[0]]<=TOL and 0.15<=f[o[0]]<=1.0: r=(NAMES[o[0]],'a stand-in face looking along no axis (name colour times %.3f)'%f[o[0]],float(d[o[0]]),[NAMES[i] for i in o[1:4] if d[i]<=TOL and 0.15<=f[i]<=1.0])
+        else: r=(None,'no name of the register fits within %.1f of 255 (nearest: %s times %.3f, off by %.1f)'%(TOL,NAMES[o[0]],f[o[0]],d[o[0]]),float(d[o[0]]),[])
+    cache[c]=r; return r
+def rgb(p): return np.asarray(Image.open(p).convert('RGB')).astype(np.int16)
+def mark(st): return (st[...,0]>=40)&(st[...,0]>2*st[...,1])&(st[...,2]>1.5*st[...,1])&(st[...,0]>st[...,2])
+def box(m):
+    ys,xs=np.nonzero(m); return 'x %d to %d, y %d to %d'%(xs.min(),xs.max(),ys.min(),ys.max())
+def rec(p):
+    r=json.load(open(p)); return r
+def lab(name,face,side):
+    if name is None: return face
+    return '%s [%s in the register of that side; drawn as %s]'%(name,REG[side][name],face)
+out=[]
+def P(s=''): out.append(s)
+P('n3602 (b): the cause by code, from the part view of the same frames. Written by /tmp/floors/b3602.py (copy beside this file).')
+P('BEFORE = the tree of lead/batch16 %s; AFTER = agent/walk-rooms %s. Both drawn on this one machine.'%(BEF,AFT))
+P('Stills read (all 2720 by 1530, the rough tier, the same view and tick as the rough pair):')
+P('  the rough pair: before/<row>-rough.png, after/<row>-rough.png')
+P('  the part view (npm run still -- --scene world --view <row> --tier rough --diagnostic ids): before-ids/<row>-ids-rough.png, after-ids/<row>-ids-rough.png')
+P('  the stand-ins view: logrun.test and roots.test at the preview tier (before/, after/, drawn with the turn); roots.walker, escape.test, escape.walker at the rough tier (before-ids/, after-ids/)')
+P('How a px of the part view is given a part (src/core/standins.ts: colourOfName, lines 259 to 268; the shader, lines 286 to 301; tintOf, case ids; the models\' dress):')
+P('  a made file is drawn flat in the colour of its part\'s name; a stand-in is drawn in the colour of its part\'s name times the grey of its face\'s direction, as a share of the lightest grey;')
+P('  the greys are config engine.standInGreyMiddle01 %s, Up01 %s, Right01 %s, Back01 %s, read by code: %s.'%(g[0],g[1],g[2],g[3],'; '.join('%s %.4f'%(n,f) for n,f in FACES[1:])))
+P('  A px is given the part whose name colour, flat or times one of those six shares, lies within %.1f of 255 on every channel; where a second name fits as well it is said; a colour no name fits is said so, with its nearest. Names: the 347 ids of parts/PARTS.json (the same 347 on both sides).'%TOL)
+P('The floor rows this branch changes (the turning commit a6ecc178c: stand-in to built): %s.'%', '.join(FLOORS))
+P('"The ten floor rows" of the lead\'s point (b): I could not find by code which ten are meant (the register holds 15 rows with "floor" in id or name); so every px is listed under its part\'s own id, and the three rows above are counted apart. Nothing is guessed: what does not decode is listed as such.')
+SUMMARY=[]
+for row in ('roots.walker','escape.walker','logrun.test','roots.test','escape.test'):
+    a=rgb(W+'before/%s-rough.png'%row); b=rgb(W+'after/%s-rough.png'%row); step=np.abs(a-b).max(axis=2); D=step>0
+    ib=rgb(W+'before-ids/%s-ids-rough.png'%row); ia=rgb(W+'after-ids/%s-ids-rough.png'%row)
+    rb=rec(W+'before-ids/%s-ids-rough.json'%row); ra=rec(W+'after-ids/%s-ids-rough.json'%row); r0=rec(W+'before/%s-rough.json'%row); r1=rec(W+'after/%s-rough.json'%row)
+    for r_,h_ in ((rb,BEF),(r0,BEF),(ra,AFT),(r1,AFT)): assert (r_.get('drawnBy') or r_.get('code') or {}).get('commit',h_)==h_ or json.dumps(r_).count(h_)>=1, row
+    assert a.shape==b.shape==ib.shape==ia.shape==(1530,2720,3)
+    if row in ('logrun.test','roots.test'): sb=rgb(W+'before/%s-standins-preview.png'%row); sa=rgb(W+'after/%s-standins-preview.png'%row); stier='preview'
+    else: sb=rgb(W+'before-ids/%s-standins-rough.png'%row); sa=rgb(W+'after-ids/%s-standins-rough.png'%row); stier='rough'
+    mb=mark(sb); ma=mark(sa); idD=(np.abs(ib-ia).max(axis=2)>0)
+    n=int(D.sum()); ys,xs=np.nonzero(D)
+    P(); P('=== %s'%row)
+    P('rough pair: %d px differ, box %s, largest step %d of 255.'%(n,box(D),int(step.max())))
+    P('part view pair: %d px of the whole frame differ between before and after%s; of the %d px that differ in the rough pair %d lie on them.'%(int(idD.sum()),(', box '+box(idD)) if idD.any() else '',n,int((D&idD).sum())))
+    P('stand-ins view (%s tier): px of the whole frame that read as a share of the stand-in mark: before %d, after %d; of the %d px that differ in the rough pair: mark before %d, mark after %d.'%(stier,int(mb.sum()),int(ma.sum()),n,int((D&mb).sum()),int((D&ma).sum())))
+    groups=defaultdict(list); fb=0; fa=0; fe=0; amb=Counter()
+    for y,x in zip(ys.tolist(),xs.tolist()):
+        nb=decode(tuple(int(v) for v in ib[y,x])); na=decode(tuple(int(v) for v in ia[y,x]))
+        inb=nb[0] in FLOORS; ina=na[0] in FLOORS; fb+=inb; fa+=ina; fe+=(inb or ina)
+        for nn in (nb,na):
+            if nn[3]: amb[(nn[0],tuple(nn[3]))]+=1
+        groups[(lab(nb[0],nb[1],'before'),lab(na[0],na[1],'after'),inb or ina)].append((y,x))
+    P('(b) of the %d px that differ in the rough pair: %d lie where the part view gives one of the three floor rows this branch changes, before or after (before %d, after %d); %d do not.'%(n,fe,fb,fa,n-fe))
+    P('by part (before -> after), each with its count, its box, its largest and mean step, and the mean colour of the rough still there before and after:')
+    for (lb,la,isf),pts in sorted(groups.items(),key=lambda kv:-len(kv[1])):
+        yy=np.array([p[0] for p in pts]); xx=np.array([p[1] for p in pts]); st=step[yy,xx]
+        ca=a[yy,xx].mean(axis=0); cb=b[yy,xx].mean(axis=0)
+        P('  %5d px %s| before: %s'%(len(pts),'[FLOOR ROW] ' if isf else '[not a floor row] ',lb))
+        P('           | after:  %s'%la)
+        P('           | box x %d to %d, y %d to %d; step largest %d, mean %.1f; rough colour mean before (%.0f, %.0f, %.0f), after (%.0f, %.0f, %.0f)'%(xx.min(),xx.max(),yy.min(),yy.max(),int(st.max()),float(st.mean()),ca[0],ca[1],ca[2],cb[0],cb[1],cb[2]))
+    if amb:
+        P('a second name fits as well (within %.1f of 255) at: %s'%(TOL,'; '.join('%d px given %s, also fitting %s'%(k,nm,', '.join(o)) for (nm,o),k in amb.most_common())))
+    else: P('no px of these was fitted by a second name.')
+    # the largest step, named
+    mx=int(step.max()); yy,xx=np.nonzero(step==mx); y,x=int(yy[0]),int(xx[0])
+    nb=decode(tuple(int(v) for v in ib[y,x])); na=decode(tuple(int(v) for v in ia[y,x]))
+    P('THE LARGEST STEP, %d of 255: at %d px; the first at x %d, y %d: the rough still reads (%d, %d, %d) before and (%d, %d, %d) after; the part view there: before %s; after %s; the stand-ins view there: before (%d, %d, %d)%s, after (%d, %d, %d)%s.'%(mx,len(yy),x,y,*[int(v) for v in a[y,x]],*[int(v) for v in b[y,x]],lab(nb[0],nb[1],'before'),lab(na[0],na[1],'after'),*[int(v) for v in sb[y,x]],' = a share of the mark' if mb[y,x] else ' = no mark',*[int(v) for v in sa[y,x]],' = a share of the mark' if ma[y,x] else ' = no mark'))
+    big=step>=max(1,mx//2); yy,xx=np.nonzero(big); cg=Counter()
+    for y,x in zip(yy.tolist(),xx.tolist()):
+        nb=decode(tuple(int(v) for v in ib[y,x])); na=decode(tuple(int(v) for v in ia[y,x])); cg[(lab(nb[0],nb[1],'before'),lab(na[0],na[1],'after'))]+=1
+    P('the %d px whose step is half of that or more (%d or more), by part:'%(len(yy),max(1,mx//2)))
+    for (lb,la),k in cg.most_common(): P('  %5d px | before: %s | after: %s'%(k,lb,la))
+    # what the after side shows in the whole box of the differing px, in the part view
+    y0,y1,x0,x1=ys.min(),ys.max(),xs.min(),xs.max(); cb_=Counter(); ca_=Counter()
+    for y in range(y0,y1+1):
+        for x in range(x0,x1+1):
+            nb=decode(tuple(int(v) for v in ib[y,x])); na=decode(tuple(int(v) for v in ia[y,x])); cb_[lab(nb[0],nb[1],'before')]+=1; ca_[lab(na[0],na[1],'after')]+=1
+    P('the whole box of the differing px (%d px), by part, in the part view:'%((y1-y0+1)*(x1-x0+1)))
+    P('  before: '+'; '.join('%d px %s'%(k,l) for l,k in cb_.most_common()))
+    P('  after:  '+'; '.join('%d px %s'%(k,l) for l,k in ca_.most_common()))
+    SUMMARY.append((row,n,fe,n-fe,mx))
+
+from PIL import ImageFilter
+def near(mask,k): return np.array(Image.fromarray(mask).filter(ImageFilter.MaxFilter(2*k+1)))
+def floormask(ids):
+    m=np.zeros(ids.shape[:2],bool)
+    for c in set(map(tuple,ids.reshape(-1,3)[::1].tolist())) if False else []: pass
+    return m
+def partmask(ids,want):
+    # px of an ids still whose part is in want
+    flat=ids.reshape(-1,3); key=(flat[:,0].astype(np.int64)<<16)|(flat[:,1].astype(np.int64)<<8)|flat[:,2].astype(np.int64); u=np.unique(key); ok=[int(k) for k in u if decode(((int(k)>>16)&255,(int(k)>>8)&255,int(k)&255))[0] in want]
+    return np.isin(key,ok).reshape(ids.shape[:2])
+P(); P('=== what the part view cannot give, and what was read in its place')
+P('git, MEASURED: between the two trees 17 files differ (git diff --stat %s %s): the flooded room\'s floors (six made files, two lists of models, made.ts, made.test.ts, parts.json, RECIPE.md and two page stills), ASSETS.md, parts/PARTS.json, src/walk/boats.ts. No file under src/scenes/roots, src/scenes/escape, public/models/roots or public/models/escape differs: the webs and the rising water are the same files on both sides.'%(BEF[:9],AFT[:9]))
+LK=json.load(open(R+'config/look.json'))['surfaces']['byName']['spider-web']
+assert 'let it through' in LK['note']
+WEBS='its surface spider-web has through01 %s and clear01 %s in config/look.json (surfaces.byName), whose note says the webs "catch the light of the roof hole behind them and let it through": STATED from the config; what share of what stands behind shows at a px I did not measure'%(LK['through01'],LK['clear01'])
+for row in ('roots.walker','logrun.test','roots.test'):
+    a=rgb(W+'before/%s-rough.png'%row); b=rgb(W+'after/%s-rough.png'%row); D=np.abs(a-b).max(axis=2)>0
+    ib=rgb(W+'before-ids/%s-ids-rough.png'%row); ia=rgb(W+'after-ids/%s-ids-rough.png'%row)
+    F=partmask(ib,FLOORS)|partmask(ia,FLOORS); rest=D&~F
+    P('%s: the %d px that differ and lie on no floor row (the part view gives roots.webs-across-the-far-end there, a made file, the same file on both sides; %s): %d of them touch a floor-row px or lie within 1 px of one, %d within 2 px, %d within 4 px, %d within 8 px; the farthest lies %s. Which part stands behind the webs at those px the part view does not give: NOT MEASURED.'%(row,int(rest.sum()),WEBS,int((rest&near(F,1)).sum()),int((rest&near(F,2)).sum()),int((rest&near(F,4)).sum()),int((rest&near(F,8)).sum()),next(('within %d px'%k for k in (8,12,16,24,32,48,64,96,128,200) if int((rest&~near(F,k)).sum())==0),'more than 200 px away')))
+def runs(m):
+    ys,xs=np.nonzero(m); o=np.argsort(xs); xs=xs[o]; ys=ys[o]; g=[]; st=0
+    for i in range(1,len(xs)+1):
+        if i==len(xs) or xs[i]-xs[i-1]>8: g.append('%d px at x %d to %d, y %d to %d'%(i-st,xs[st],xs[i-1],ys[st:i].min(),ys[st:i].max())); st=i
+    return '; '.join(g)+' (px taken as one group where no gap in x passes 8 px)'
+# the step of 129, named
+row='roots.walker'; a=rgb(W+'before/%s-rough.png'%row); b=rgb(W+'after/%s-rough.png'%row); step=np.abs(a-b).max(axis=2)
+ib=rgb(W+'before-ids/%s-ids-rough.png'%row); ia=rgb(W+'after-ids/%s-ids-rough.png'%row)
+big=step>=64; yy,xx=np.nonzero(big); kinds=Counter()
+for y,x in zip(yy.tolist(),xx.tolist()): kinds[(decode(tuple(int(v) for v in ib[y,x]))[0],decode(tuple(int(v) for v in ia[y,x]))[0])]+=1
+ca=a[yy,xx]; cb=b[yy,xx]
+P('roots.walker, THE STEP OF 129, NAMED: every px whose step is 64 or more (%d px) lies in one patch, x %d to %d, y %d to %d, at the right end of floor 1 as the frame shows it. There the rough still reads (%d to %d, %d to %d, %d to %d) before and (%d to %d, %d to %d, %d to %d) after. By the part view: at %d of them the before tree shows flooded.water-of-the-flooded-room (a stand-in, its face looking up) and the after tree shows flooded.floor-joined-where-the-layout-lists-none-1 (built); at the other %d, which touch those from above, both trees show roots.webs-across-the-far-end, the webs\' made file (the same file on both sides), and the px of 129 itself (x 1516, y 1013) is one of these: what stands behind the webs there is not given by the part view (the px next below it, x 1516, y 1014, step 125, is water before and floor 1 after). In the whole frame floor 1 covers %d px of the part view before and %d after: %d px gained, %d lost; the gained px read flooded.water-of-the-flooded-room before (47 of them among the differing px). Where the gained px lie: %s. WHY that water read so bright in the before still (up to 243 of 255) is not measured: UNKNOWN.'%(len(yy),xx.min(),xx.max(),yy.min(),yy.max(),ca[:,0].min(),ca[:,0].max(),ca[:,1].min(),ca[:,1].max(),ca[:,2].min(),ca[:,2].max(),cb[:,0].min(),cb[:,0].max(),cb[:,1].min(),cb[:,1].max(),cb[:,2].min(),cb[:,2].max(),kinds[('flooded.water-of-the-flooded-room',FLOORS[0])],kinds[('roots.webs-across-the-far-end','roots.webs-across-the-far-end')],int(partmask(ib,[FLOORS[0]]).sum()),int(partmask(ia,[FLOORS[0]]).sum()),int((partmask(ia,[FLOORS[0]])&~partmask(ib,[FLOORS[0]])).sum()),int((partmask(ib,[FLOORS[0]])&~partmask(ia,[FLOORS[0]])).sum()),runs(partmask(ia,[FLOORS[0]])&~partmask(ib,[FLOORS[0]]))))
+assert sum(kinds.values())==kinds[('flooded.water-of-the-flooded-room',FLOORS[0])]+kinds[('roots.webs-across-the-far-end','roots.webs-across-the-far-end')]
+# the escape's two rows: under the rising water
+for erow,rrow in (('escape.walker','roots.walker'),('escape.test','roots.test')):
+    re_=rec(W+'after-ids/%s-ids-rough.json'%erow); rr=rec(W+'after-ids/%s-ids-rough.json'%rrow)
+    same=(re_['view'].get('place')==rr['view'].get('place')) and (re_['drawn'].get('camera') or {}).get('p')==(rr['drawn'].get('camera') or {}).get('p') and (re_['drawn'].get('camera') or {}).get('lookAt')==(rr['drawn'].get('camera') or {}).get('lookAt') and (re_['drawn'].get('camera') or {}).get('vfovDeg')==(rr['drawn'].get('camera') or {}).get('vfovDeg')
+    cam=('place %s'%json.dumps(re_['view']['place'])) if re_['view'].get('place') else ('camera p %s, lookAt %s, vfovDeg %s'%(re_['drawn']['camera']['p'],re_['drawn']['camera']['lookAt'],re_['drawn']['camera']['vfovDeg']))
+    a=rgb(W+'before/%s-rough.png'%erow); b=rgb(W+'after/%s-rough.png'%erow); step=np.abs(a-b).max(axis=2); D=step>0
+    a2=rgb(W+'before/%s-rough.png'%rrow); b2=rgb(W+'after/%s-rough.png'%rrow); D2=np.abs(a2-b2).max(axis=2)>0
+    ib=rgb(W+'before-ids/%s-ids-rough.png'%rrow); ia=rgb(W+'after-ids/%s-ids-rough.png'%rrow)
+    ys,xs=np.nonzero(D); g=Counter(); fe=0
+    for y,x in zip(ys.tolist(),xs.tolist()):
+        nb=decode(tuple(int(v) for v in ib[y,x]))[0]; na=decode(tuple(int(v) for v in ia[y,x]))[0]; g[(nb,na)]+=1; fe+=(nb in FLOORS or na in FLOORS)
+    mx=int(step.max()); yy,xx=np.nonzero(step==mx); y,x=int(yy[0]),int(xx[0])
+    P('%s, NAMED AS FAR AS MEASURED: its own part view gives escape.the-rising-water (a stand-in, its face looking up) at every one of the %d px that differ, the same on both sides (0 px of its part view differ in the whole frame), so the change lies under that water, where its own part view does not reach. Read in its place: the records give %s the same camera as %s (%s; %s), in the state of the preset escape at tick 900 where %s has the preset roots at tick 0. Of the %d px, %d also differ in the rough pair of %s (which has %d). At the same px the part view of %s gives: %s; that is %d of %d where it gives one of the three floor rows this branch changes, before or after, and %d where it does not. The largest step, %d, is at x %d, y %d: %s. That the hall\'s parts stand in the escape\'s state where they stand in the hall\'s own is NOT MEASURED by me; if they do not, this cross-reading does not hold and the cause is UNKNOWN.'%(erow,int(D.sum()),erow,rrow,cam,'the same: yes' if same else 'the same: NO',rrow,int(D.sum()),int((D&D2).sum()),rrow,int(D2.sum()),rrow,'; '.join('%d px %s before -> %s after'%(k,nb,na) for (nb,na),k in g.most_common()),fe,int(D.sum()),int(D.sum())-fe,mx,x,y,'the same px as the largest step of roots.walker' if (erow=='escape.walker' and (x,y)==(1516,1013)) else 'the part view of %s there: %s before, %s after'%(rrow,decode(tuple(int(v) for v in ib[y,x]))[0],decode(tuple(int(v) for v in ia[y,x]))[0])))
+    assert same, erow
+P(); P('=== what each row\'s picture shows at that place, in the kit\'s words (kit/02-SUBJECT.md; I opened no picture)')
+K=open(R+'kit/02-SUBJECT.md',encoding='utf8').read().split('\n')
+def kq(n,t): assert t in K[n-1], (n,t); return 'line %d: "%s"'%(n,t)
+P('By line 502 of the same file, "Every unit\'s test view (`<unit>.test` in `views`) is the camera of its first scene picture as `world/layout.json` gives it" and "For `escape` that is `S13`"; the units\' pictures by lines 391 (`logrun`: `S06`), 392 (`roots`: `S07`, `S08`) and 396 (`escape`: `S13`, `S14`).')
+assert 'is the camera of its first scene picture as `world/layout.json` gives it' in K[501] and 'For `escape` that is `S13`' in K[501] and '`S06`' in K[390] and '`S07`, `S08`' in K[391] and '`S13`, `S14`' in K[395]
+import re
+S06=[i+1 for i,l in enumerate(K) if re.search(r'S06|scenes? 06|picture 06|\| 06 \|',l)]
+assert S06 and all(not re.search(r'far end|doorway|flooded',K[n-1]) for n in S06), S06
+assert [n for n in S06 if 'beyond' in K[n-1]]==[281] and K[280].count('beyond')==1 and 'reach 0.15 m beyond the log' in K[280]
+P('logrun.test (by line 502 the camera of S06; the place: the far end of the corridor and what shows beyond it): '+kq(423,'13: the far end of the log run where it meets the hall of roots, and the log run seen walking back')+' (the table of views missing, whose head, line 412, is "| Area id | Views missing |"); '+kq(199,'Mist and dust in the light shafts, thickest under the roof hole and at the far end')+'. Of the lines of that file that name `S06`, scene 06 or picture 06 (lines %s), none holds the words "far end", "doorway" or "flooded", and "beyond" stands once, at line 281, of the spikes ("reach 0.15 m beyond the log"): what S06 shows beyond the corridor\'s far end the kit\'s words do not say, as far as I found.'%', '.join(str(n) for n in S06))
+assert K[411].startswith('| Area id | Views missing |')
+P('roots.test and roots.walker (by line 502 roots.test is the camera of S07; roots.walker stands at the same x and z by the records; the place: the far end of the hall, at and under the webs): '+kq(66,'webs across the far end')+'; '+kq(66,'What is behind the webs: not settled.')+'; '+kq(426,'17: the entry end of the hall of roots, and what is behind the webs')+' (the same table of views missing); '+kq(200,'Mist and dust in both shafts and low at the far end')+'.')
+P('escape.test and escape.walker (by line 502 escape.test is the camera of S13; by the records it is the same camera as roots.test, and escape.walker the same place as roots.walker; the same place in the frame): '+kq(553,'The picture shows the round door at the end of the hall. The door is at the gate, behind this camera, and the glare of the closing door is seen from the log run.')+'; '+kq(471,'Picture `S13` stands for the look of the collapse, not for where the door is')+'; '+kq(200,'in the escape spray, dust and falling grit fill the hall')+'; '+kq(66,'In the escape blocks fall, water bursts through both side walls, the round door rolls shut.')+'.')
+P('I say nothing of what the pictures themselves show beyond these lines: I opened none.')
+P(); P('=== in short (counts only; nothing is judged)')
+for row,n,fe,nf,mx in SUMMARY: P('%s: %d px differ; %d where the part view gives one of the three floor rows this branch changes, before or after; %d not; largest step %d.'%(row,n,fe,nf,mx))
+open(W+'n3602/b.txt','w').write('\n'.join(out)+'\n'); print('\n'.join(out))

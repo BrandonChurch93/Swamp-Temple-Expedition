@@ -1,0 +1,12 @@
+started 4:37:02 PM MT, Dec 9; label after-ids; head 4b89e4027a9185a9f35feac0aef4303d0cb80711; tree 923023aa0719fe5001ec92c40064155e4122bb03; tracked changes []; free 706 MB
+build exit 0, ended 4:37:12 PM MT, Dec 9, free 706 MB
+STILL after-ids logrun.test-ids-rough try 1 exit 0 start [4:37:12 PM MT, Dec 9] end [4:37:20 PM MT, Dec 9] seconds 8.060743 leastFreeMB 705 pixelSha256 0e84094012d4067c56273c7f710d978ed4388e7473d3715d0a3754337cb105bf commit 4b89e4027a9185a9f35feac0aef4303d0cb80711
+STILL after-ids roots.test-ids-rough try 1 exit 0 start [4:37:20 PM MT, Dec 9] end [4:37:26 PM MT, Dec 9] seconds 6.073086 leastFreeMB 705 pixelSha256 e7a4f350904455bc374b860cdb2edfb348bc2f5dc5f83602eeff899e09fed659 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711
+STILL after-ids roots.walker-ids-rough try 1 exit 0 start [4:37:26 PM MT, Dec 9] end [4:37:34 PM MT, Dec 9] seconds 8.081764 leastFreeMB 704 pixelSha256 95743020a54595552e4d21aaf905dac28e5a868eb3e75e3ce033cd2443668536 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711
+STILL after-ids escape.test-ids-rough try 1 exit 0 start [4:37:34 PM MT, Dec 9] end [4:37:45 PM MT, Dec 9] seconds 10.11274 leastFreeMB 704 pixelSha256 f98bccacedc7200f2e6f68cdf01ed3a95f6e4fdca33d3c128b338bd88364b5c3 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711
+STILL after-ids escape.walker-ids-rough try 1 exit 0 start [4:37:45 PM MT, Dec 9] end [4:37:51 PM MT, Dec 9] seconds 6.069690 leastFreeMB 704 pixelSha256 c22286656dda7ac4182969584488f8265479b90fc62d7ae321df97798d0b5c2c commit 4b89e4027a9185a9f35feac0aef4303d0cb80711
+STILL after-ids roots.walker-standins-rough try 1 exit 0 start [4:37:51 PM MT, Dec 9] end [4:37:59 PM MT, Dec 9] seconds 8.083091 leastFreeMB 704 pixelSha256 9b43bfb751f6f624136feb497f2d60e02019e656b8fe318065a74857d71cc6c8 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711
+STILL after-ids escape.test-standins-rough try 1 exit 0 start [4:37:59 PM MT, Dec 9] end [4:38:05 PM MT, Dec 9] seconds 6.070225 leastFreeMB 704 pixelSha256 73257c0137a2aa79b963fcedef63a56d8dd2bdd11cbfdc0e2c3f7b519477ca3b commit 4b89e4027a9185a9f35feac0aef4303d0cb80711
+STILL after-ids escape.walker-standins-rough try 1 exit 0 start [4:38:05 PM MT, Dec 9] end [4:38:13 PM MT, Dec 9] seconds 8.051108 leastFreeMB 704 pixelSha256 e61811ecf6b5df06179966aba0a61da0f5f0488aff8497b380ea35bde10e7872 commit 4b89e4027a9185a9f35feac0aef4303d0cb80711
+disk after: 705 MB free; head 4b89e4027a9185a9f35feac0aef4303d0cb80711; tracked changes []; ended 4:38:13 PM MT, Dec 9
+ended

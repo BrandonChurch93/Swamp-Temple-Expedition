@@ -1,0 +1,12 @@
+command: npm run still -- --scene world --view escape.walker --tier rough --diagnostic standins --out out/work/floors-turn/before-ids/escape.walker-standins-rough.png
+head: 0dedd700020e2f990426081772fa338a505b4e10; try 1; start 4:36:55 PM MT, Dec 9
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view escape.walker --tier rough --diagnostic standins --out out/work/floors-turn/before-ids/escape.walker-standins-rough.png
+
+still: out/work/floors-turn/before-ids/escape.walker-standins-rough.png
+  the world, the view escape.walker in the state it names: the preset escape at tick 900; from the eyes of a walker who stands at the place the view names (x 0.075, z -15.086, facing 2.15 degrees), looking straight ahead; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), diagnostic standins, 2.24 s to draw, 1.73 s to load
+  sha256 49d7f0a2481f80350a4decb58c2b72a0c1725d9870f10f76cebcf6b018dfa765
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+end 4:37:01 PM MT, Dec 9; exit 0; seconds 6.051181; least free disk 705 MB (df -m /, read every 2 s)

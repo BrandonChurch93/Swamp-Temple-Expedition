@@ -1,0 +1,14 @@
+started 4:35:56 PM MT, Dec 9; label before-ids; head 0dedd700020e2f990426081772fa338a505b4e10; tree 3e981ddf02e4251978317e14136f21235d9de422; tracked changes []; free 707 MB
+STILL before-ids logrun.test-ids-rough try 1 exit 0 start [4:35:56 PM MT, Dec 9] end [4:36:04 PM MT, Dec 9] seconds 8.050604 leastFreeMB 706 pixelSha256 f9318c49abe61e9015820c17028627da2b7690493f308c962d95ab3647beb962 commit 0dedd700020e2f990426081772fa338a505b4e10
+STILL before-ids roots.test-ids-rough try 1 exit 0 start [4:36:04 PM MT, Dec 9] end [4:36:10 PM MT, Dec 9] seconds 6.071240 leastFreeMB 706 pixelSha256 5d099fdef28e2f51fc3f7a07412b82522d8691ad66141ed1fd266c1f6a42cd9f commit 0dedd700020e2f990426081772fa338a505b4e10
+STILL before-ids roots.walker-ids-rough try 1 exit 0 start [4:36:10 PM MT, Dec 9] end [4:36:16 PM MT, Dec 9] seconds 6.077742 leastFreeMB 706 pixelSha256 c62ee9f2f6f86bcc5e6ac4ba1893d21cc170b9799094b9298156e9ce91f1e6d6 commit 0dedd700020e2f990426081772fa338a505b4e10
+STILL before-ids escape.test-ids-rough try 1 exit 0 start [4:36:16 PM MT, Dec 9] end [4:36:22 PM MT, Dec 9] seconds 6.055745 leastFreeMB 705 pixelSha256 f98bccacedc7200f2e6f68cdf01ed3a95f6e4fdca33d3c128b338bd88364b5c3 commit 0dedd700020e2f990426081772fa338a505b4e10
+STILL before-ids escape.walker-ids-rough try 1 exit 0 start [4:36:23 PM MT, Dec 9] end [4:36:29 PM MT, Dec 9] seconds 6.066298 leastFreeMB 705 pixelSha256 c22286656dda7ac4182969584488f8265479b90fc62d7ae321df97798d0b5c2c commit 0dedd700020e2f990426081772fa338a505b4e10
+disk after: 707 MB free; head 0dedd700020e2f990426081772fa338a505b4e10; tracked changes []; ended 4:36:29 PM MT, Dec 9
+ended
+started 4:36:43 PM MT, Dec 9; label before-ids; head 0dedd700020e2f990426081772fa338a505b4e10; tree 3e981ddf02e4251978317e14136f21235d9de422; tracked changes []; free 707 MB
+STILL before-ids roots.walker-standins-rough try 1 exit 0 start [4:36:43 PM MT, Dec 9] end [4:36:49 PM MT, Dec 9] seconds 6.057371 leastFreeMB 705 pixelSha256 eee53429153f3cd34ea456a25a021b8876a489c1d6d4da34c3290593e2b4a373 commit 0dedd700020e2f990426081772fa338a505b4e10
+STILL before-ids escape.test-standins-rough try 1 exit 0 start [4:36:49 PM MT, Dec 9] end [4:36:55 PM MT, Dec 9] seconds 6.055617 leastFreeMB 705 pixelSha256 73257c0137a2aa79b963fcedef63a56d8dd2bdd11cbfdc0e2c3f7b519477ca3b commit 0dedd700020e2f990426081772fa338a505b4e10
+STILL before-ids escape.walker-standins-rough try 1 exit 0 start [4:36:55 PM MT, Dec 9] end [4:37:01 PM MT, Dec 9] seconds 6.051181 leastFreeMB 705 pixelSha256 e61811ecf6b5df06179966aba0a61da0f5f0488aff8497b380ea35bde10e7872 commit 0dedd700020e2f990426081772fa338a505b4e10
+disk after: 707 MB free; head 0dedd700020e2f990426081772fa338a505b4e10; tracked changes []; ended 4:37:02 PM MT, Dec 9
+ended

@@ -1,0 +1,12 @@
+command: npm run still -- --scene world --view roots.walker --tier rough --diagnostic ids --out out/work/floors-turn/after-ids/roots.walker-ids-rough.png
+head: 4b89e4027a9185a9f35feac0aef4303d0cb80711; try 1; start 4:37:26 PM MT, Dec 9
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view roots.walker --tier rough --diagnostic ids --out out/work/floors-turn/after-ids/roots.walker-ids-rough.png
+
+still: out/work/floors-turn/after-ids/roots.walker-ids-rough.png
+  the world, the view roots.walker in the state it names: the preset roots at tick 0; from the eyes of a walker who stands at the place the view names (x 0.075, z -15.086, facing 2.15 degrees), looking straight ahead; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), diagnostic ids, 2.87 s to draw, 1.85 s to load
+  sha256 28d967c2fbae5899e2843daeb0f1dc123dc809acf5bd46a39d9db993d27161c7
+  STAND-IN in part: the list the picture is drawn from names 327 built models of 322 parts, and 13 stand-in pieces of 13 parts drawn grey beside them, which stand in for what is not built yet.
+end 4:37:34 PM MT, Dec 9; exit 0; seconds 8.081764; least free disk 704 MB (df -m /, read every 2 s)
