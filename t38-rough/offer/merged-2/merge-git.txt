@@ -1,0 +1,34 @@
+THE SECOND MERGE OF MAIN INTO THE TAKE-38 LINE, by git, as text (8:34:14 AM MT, Dec 9, 2026; the deputy's note n3449)
+$ git rev-parse HEAD
+4b2fbc469f1cef03ea0678442d8e67584f61f4f4
+$ git log -1 --format='%H parents %P | %an | %s'
+4b2fbc469f1cef03ea0678442d8e67584f61f4f4 parents d941761df45ecd09984ebf8fa193a207f3096cd6 c726fb2d0c0a05b28fe4b358adf6a9f940d66168 | Brandon Church | creatures: merge main (c726fb2d0) into the take-38 line
+$ git rev-parse HEAD^{tree} 84ccf40d59186aaaf8ff218db1478d13c3b7ee64^{tree}
+23d70cf20d28fa39d812a9017772fdbfed762b28
+ca7eaa8f46aa9f1a7ad03fff09f143a8ca68b2e8
+$ git diff --name-status 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 HEAD   (the names between the tested head and the new merged head)
+M	kit/PROGRESS.md
+$ git diff-tree -r --name-status 84ccf40d59186aaaf8ff218db1478d13c3b7ee64^{tree} HEAD^{tree}   (the two trees)
+M	kit/PROGRESS.md
+$ git diff --stat 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 HEAD
+ kit/PROGRESS.md | 7 +++++++
+ 1 file changed, 7 insertions(+)
+$ git diff --name-status d941761df45ecd09984ebf8fa193a207f3096cd6 HEAD   (the names between the first merged head and the new one)
+M	kit/PROGRESS.md
+$ git merge-base --is-ancestor c726fb2d0c0a05b28fe4b358adf6a9f940d66168 HEAD; echo $?
+0
+$ git diff --name-status c726fb2d0c0a05b28fe4b358adf6a9f940d66168 HEAD   (every file the batch carries against main)
+M	ASSETS.md
+M	pipeline/blender/spider/RECIPE.md
+M	public/models/spider/spider.glb
+M	public/models/spider/spider.rough.glb
+M	src/creatures/REPORT.md
+M	src/creatures/spider/body.json
+M	src/creatures/spider/model.json
+M	src/creatures/spider/parts.json
+$ git status --short | wc -l
+0
+$ git ls-remote origin refs/heads/agent/creatures-take38   (8:34:15 AM MT, after the push)
+4b2fbc469f1cef03ea0678442d8e67584f61f4f4
+$ git ls-remote origin refs/heads/main
+c726fb2d0c0a05b28fe4b358adf6a9f940d66168

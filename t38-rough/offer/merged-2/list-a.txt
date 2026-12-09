@@ -1,0 +1,9 @@
+./tests/tools/gate-phase1.test.mjs
+./tests/tools/gate-phase2.test.mjs
+./tests/tools/gate-phase3.test.mjs
+./tests/tools/gate.test.mjs
+./tests/tools/look.test.mjs
+./tests/tools/parts.test.mjs
+./tests/tools/status-check.test.mjs
+./tests/tools/status.test.mjs
+./tests/tools/working-review.test.mjs

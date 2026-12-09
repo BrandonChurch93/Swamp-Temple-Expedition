@@ -1,0 +1,6 @@
+8:34:33 AM mem 7047 disk 1145
+8:34:35 AM mem 6719 disk 1143
+8:34:37 AM mem 6715 disk 1143
+8:34:39 AM mem 6644 disk 1142
+8:34:41 AM mem 6738 disk 1142
+8:34:43 AM mem 6927 disk 1144

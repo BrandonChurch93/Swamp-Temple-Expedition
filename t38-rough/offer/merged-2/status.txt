@@ -1,0 +1,5 @@
+head 4b2fbc469f1cef03ea0678442d8e67584f61f4f4 tree 23d70cf20d28fa39d812a9017772fdbfed762b28 start 8:34:33 AM
+list a before: memory available 7048 MB; disk free 1145 MB; 8:34:33 AM
+list a test=0 8:34:43 AM; after: memory available 7033 MB; disk free 1144 MB; least: memory 6644 MB, disk 1142 MB
+end 8:34:43 AM; head 4b2fbc469f1cef03ea0678442d8e67584f61f4f4 changed files 0
+DONE
