@@ -1,0 +1,55 @@
+clock: 12:53:17 AM MT, Dec 9, 2026
+main: 6bb9734b2f6eabc29a80b7a914661968aa74edeb | merge base of 357dbc1d with it: dd81efcc751d2a4b132b9144e03f3f2f8d40b588 | the head: 357dbc1d7eaa484babbc91efacff9452447d0369
+commits dd81efcc751d2a4b132b9144e03f3f2f8d40b588..357dbc1d: 113 (94 not merges, 19 merges) |  43 files changed, 1462 insertions(+), 322 deletions(-)
+commits of them that touch bed.py, bed.test.ts or the bed's .glb: 8e20d747a63368aae1b03017a0f18d9b5b23fc84 
+the bed's commit: 8e20d747a63368aae1b03017a0f18d9b5b23fc84 | parent 0d913a7b62ec8bb79d904da5296b4f235805eba2 | Causeway: the bed beside the causeway built in the place of its stand-in (n3311) |  14 files changed, 636 insertions(+), 10 deletions(-)
+commits not merges that touch a file beside REPORT.md:
+  8e20d747a, 13 files beside REPORT.md | Causeway: the bed beside the causeway built in the place of its stand-in (n3311)
+  d230598eb, 30 files beside REPORT.md | Take 50: every plinth's carving is rings round one middle again, eight, read by the groove (wider, deeper, with tones of their ow
+  3a67017c7, 30 files beside REPORT.md | Take 49: thin dark roots on the outer cheeks, a root straight down a plinth's side, the thin roots end sooner; every plinth's car
+after the bed's commit, 8e20d747a63368aae1b03017a0f18d9b5b23fc84..357dbc1d:  2 files changed, 7 insertions(+), 1 deletion(-) (kit/PROGRESS.md pipeline/blender/causeway/sample/REPORT.md )
+the scratch tree (the bed's commit laid over main's tree in git's object store, no commit, no ref): d9675ca34280f7fddbc0fa6af8aee5e4527db7b2
+it against main, whole:  14 files changed, 799 insertions(+), 10 deletions(-)
+it against main, REPORT.md left out:  13 files changed, 635 insertions(+), 10 deletions(-)
+file by file (added, removed, path | new or edited on main | its blob the same as 357dbc1d's or not | sha256 of the scratch tree's file):
+  1+ 0- ASSETS.md | edited | NOT the same | f7f3511fec69b8adf56df170d7fbb514db030d54af81fff3f7af6749b94cf08b | 357dbc1d's: 2af5a98a5686080a42495159445a2f47abaf1f0c3b6e61dfbfa55382225fcf06 | bytes 1440865
+  19+ 0- pipeline/blender/causeway/sample/RECIPE.md | edited | NOT the same | 86dd13b24ba886050c5352c92793546e88f7c9b722cb57866b4ae45d821c1bc4 | 357dbc1d's: ad8eab44f1eb179244694f797463df3f75271d6c59973dec0dea7fef876a674f | bytes 331374
+  230+ 0- pipeline/blender/causeway/sample/bed.py | NEW | SAME | 9c135f0cd3b5c606a2364a316eaa5fae7c03be46adc3689ebcb6f1d87cce69e9 | 357dbc1d's: 9c135f0cd3b5c606a2364a316eaa5fae7c03be46adc3689ebcb6f1d87cce69e9 | bytes 14330
+  4+ 0- pipeline/blender/causeway/sample/head.json | edited | NOT the same | 3a5224ab0190513b21619790da09ced3d7cacea070694f6c992a197a7e946e04 | 357dbc1d's: 1ebd12d7b991d0472e57f57aae65341831be2e380ddd628bdf689e9990572f7d | bytes 291083
+  14+ 0- pipeline/blender/causeway/sample/join_records.py | edited | SAME | f90ccc091bc22403955edbf811fd5b44cd883e6c6bdac4e526711bcf1a79ae16 | 357dbc1d's: f90ccc091bc22403955edbf811fd5b44cd883e6c6bdac4e526711bcf1a79ae16 | bytes 12150
+  3+ 3- pipeline/blender/causeway/sample/mound.py | edited | SAME | 9b45596b4ffab2d0f3be1e2083abe5d1a215e5b01ff27b79cf199707b3488cf2 | 357dbc1d's: 9b45596b4ffab2d0f3be1e2083abe5d1a215e5b01ff27b79cf199707b3488cf2 | bytes 11207
+  -+ -- public/models/causeway/bed-beside-the-causeway.bed.glb | NEW | SAME | 745128a26b58e010c774c22340a7e5adc6cabe71326197b23fca0dbe21728eb6 | 357dbc1d's: 745128a26b58e010c774c22340a7e5adc6cabe71326197b23fca0dbe21728eb6 | bytes 262568
+  39+ 1- public/models/causeway/models.json | edited | NOT the same | 5973139369133fcc476aa5cd26316fb1107face13b83ba95f66e0aa9570f2755 | 357dbc1d's: 879c11dc3d901699d2c6d4690289bb1710875e4dad274ef74932eeed8b924a4c | bytes 319220
+  2+ 2- src/scenes/causeway/causeway.test.ts | edited | SAME | e247d133a1c836cecbe7885a9d94cb73c585f46bbb84aed9611008e7108f2f7b | 357dbc1d's: e247d133a1c836cecbe7885a9d94cb73c585f46bbb84aed9611008e7108f2f7b | bytes 11270
+  145+ 0- src/scenes/causeway/sample/bed.test.ts | NEW | SAME | 15f7c34ba8cb06d0325efeeea619cdcfed55acf99de91045d39019939aa064cc | 357dbc1d's: 15f7c34ba8cb06d0325efeeea619cdcfed55acf99de91045d39019939aa064cc | bytes 11617
+  134+ 0- src/scenes/causeway/sample/checks.ts | edited | NOT the same | 7102fd684f2eb644e30d6e64c7912ca217c8a4b19892c17a560efa10e4ce5f28 | 357dbc1d's: 3c8f45e58ccbb1a7244497672f2c483ed75f9930ee87a7fc204655c4f36253f9 | bytes 192686
+  41+ 1- src/scenes/causeway/sample/head.ts | edited | SAME | ce7e96dab7431f1a921b5373aad1d59d3ee0d14a0ef23e59066508393afe0e0d | 357dbc1d's: ce7e96dab7431f1a921b5373aad1d59d3ee0d14a0ef23e59066508393afe0e0d | bytes 30721
+  3+ 3- src/scenes/causeway/sample/others.test.ts | edited | SAME | 05bcc0d322b5c27f06cb8c72c93d88efb4ed0ca9eaf64074854270e0e770ee84 | 357dbc1d's: 05bcc0d322b5c27f06cb8c72c93d88efb4ed0ca9eaf64074854270e0e770ee84 | bytes 38743
+the mixed files, what 357dbc1d holds over the scratch tree (lines of takes 49 and 50, not the bed's):
+  ASSETS.md:  1 file changed, 2 insertions(+), 2 deletions(-)
+  pipeline/blender/causeway/sample/RECIPE.md:  1 file changed, 44 insertions(+), 36 deletions(-)
+  pipeline/blender/causeway/sample/head.json:  1 file changed, 104 insertions(+), 21 deletions(-)
+  public/models/causeway/models.json:  1 file changed, 320 insertions(+), 218 deletions(-)
+  src/scenes/causeway/sample/checks.ts:  1 file changed, 92 insertions(+), 12 deletions(-)
+files of 357dbc1d that the scratch tree does NOT take (as on main): 33 under pipeline/, src/ and public/, four of the five mixed files among them (ASSETS.md lies at the root)
+the two lines of src/scenes/causeway/causeway.test.ts (not my folder; a test file), old then new:
+@@ -16 +16 @@ import type { TickEvent } from '../../walk/contract.ts';
+-import { builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, plinthSolids, sampleHeadSolid, stoneSolids } from './sample/head.ts';
++import { bedSolids, builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, plinthSolids, sampleHeadSolid, stoneSolids } from './sample/head.ts';
+@@ -32 +32 @@ describe('the causeway', () => {
+-    const solids = [sampleHeadSolid(sources), ...otherHeadSolids(sources), ...plinthSolids(sources), ...fallenHeadSolids(sources), ...stoneSolids(sources)];
++    const solids = [sampleHeadSolid(sources), ...otherHeadSolids(sources), ...plinthSolids(sources), ...bedSolids(sources), ...fallenHeadSolids(sources), ...stoneSolids(sources)];
+the three lines of src/scenes/causeway/sample/others.test.ts (my folder; a test file), old then new:
+@@ -482,2 +482,2 @@ describe('the other heads of the causeway: their places', () => {
+-    // after the upright heads come the plinths under them, then the fallen heads, then the stone floors and walls, each in the table's order
+-    const lying = [...Object.keys(headTable.plinths ?? {}), ...Object.keys(headTable.fallen ?? {}), ...Object.keys(headTable.stones ?? {})];
++    // after the upright heads come the plinths under them, then the beds under the water, then the fallen heads, then the stone floors and walls, each in the table's order
++    const lying = [...Object.keys(headTable.plinths ?? {}), ...Object.keys(headTable.beds ?? {}), ...Object.keys(headTable.fallen ?? {}), ...Object.keys(headTable.stones ?? {})];
+@@ -486 +486 @@ describe('the other heads of the causeway: their places', () => {
+-    expect(new Set(heads.flatMap((h) => Object.values(h.files ?? {}))).size).toBe(new Set([...Object.values(headTable.tiers).map((r) => r.file), ...made.map((m) => m.record.file), ...[...Object.values(headTable.plinths ?? {}), ...Object.values(headTable.fallen ?? {}), ...Object.values(headTable.stones ?? {})].flatMap((o) => Object.values(o.tiers).map((r) => r.file))]).size);
++    expect(new Set(heads.flatMap((h) => Object.values(h.files ?? {}))).size).toBe(new Set([...Object.values(headTable.tiers).map((r) => r.file), ...made.map((m) => m.record.file), ...[...Object.values(headTable.plinths ?? {}), ...Object.values(headTable.fallen ?? {}), ...Object.values(headTable.stones ?? {})].flatMap((o) => Object.values(o.tiers).map((r) => r.file)), ...Object.values(headTable.beds ?? {}).map((r) => r.file)]).size);
+earlier commits of this line that moved the same line of causeway.test.ts (const solids), each when a kind of part got its built form: b43e0c43a 1 lines; f0b4c61d0 2 lines; d9768776a 2 lines; c82a2e37c 2 lines; 
+the row causeway.bed-beside-the-causeway in src/scenes/causeway/parts.json: main: stand-in | 357dbc1d: stand-in | parts.json differs main to scratch tree: 0 files
+look rows on main for the bed's two materials: silt-floor 1 line, fallen-causeway-head-stone-pale-with-lichen 2 lines
+bed.py: lines that name bpy: 0 | files over 50 MB among the 13: 0 (largest: the .glb, 262568 bytes) | .ktx2 among them: 0
+files the 13 touch under references/, world/, sound/, kit/, config/: 0
