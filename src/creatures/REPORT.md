@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:16 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:20 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -62,6 +62,16 @@ creatures_builder to the lead. Written 7:16 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 7:20 AM MT, Dec 9: slip 398; the text for the lead is drafted, not yet on the proof branch
+
+- Slip 398: after a cut of my memory, about 7:16 AM MT, with nothing running, I ran six commands before the reread that my brief puts first: the push of entry 576 (report text alone), one line of my own notes, a scratch script that prints the cited code lines by their numbers (written, mended, run twice), reads of my own measure texts and of an earlier scratch probe's output, and a draft of the text the lead asks for, kept beside my notes and not committed. No mail, no picture opened, no draw, no test run, nothing deleted, no commit and no push but entry 576. The reread is done whole now. Slips since the report of `7db45a79`: twenty-two (377 to 398); since the report of `a494f7cb`: fourteen (385 to 398). The reread did not hold eighty-one times since 4:25 PM MT, Dec 8.
+- The cause, as I read it (STATED): the whole reread fills most of my memory, so a cut follows within a few steps of it, and the summary that follows the cut is itself a cut. It goes into the next `report.md` as an ask, with my recommendation: a shorter reread (the brief, the notes whose work is open, the newest lines of my notes).
+- In work (nothing of it on a branch yet): the text `t38-rough/why.txt` for the proof branch, each claim with its file and line and labelled; the cited lines are printed by a scratch script from the tree at `84ccf40d`, and `tools`, `src/core`, `src/capture`, `src/world` are the same there as on `1ae62470a` and `e50a7ae63` (MEASURED by git: the diff stat has 0 lines).
+- One pair of readings to name, not settled: my hand sum of the veil's name gives 170 for the first byte of its id colour; the stills' px bear 169, by the lead's measure, the deputy's and mine. The text names both.
+- Nothing is drawn, mended or offered. The merge of main into the take's line and its four stay held.
+- Main has not moved since entry 576.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:16 AM MT, Dec 9: slip 397; the still tool cannot draw the animal alone
 
 - Slip 397: after a cut of my memory, about 7:13 AM MT, with nothing running, I ran nine commands before the reread that my brief puts first: two lines of my own notes, code reads (the still tool's scene and preset flags, the page's scenes and its word for one part, the count of one part's px, the tiers), and one scratch measure text made again with one word changed. No mail, no picture opened, no draw, no test run, nothing deleted, no commit, no push. The reread is done whole now. Slips since the last `report.md`: thirteen (385 to 397).
