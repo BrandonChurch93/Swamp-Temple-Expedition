@@ -13,10 +13,10 @@
 // still without words; and a hand held there closes on it and has it: nobody is stuck.
 // Read from the page's state and from the drawer's own lists (info().scene), never from a picture: this file
 // draws its page small.
-// NOT held here, and so the run of the kit is not whole in a session yet: the second thing of messages.items,
-// the walker who arrives at the shut way without a thing, the stone disc set down while he cuts beside it, the
-// things that come back to the ground or to a hand (the disc, the idol), and the reading of the lines as
-// pictures in the brightest and the darkest place.
+// NOT held here: the second thing of messages.items, the things that come back to the ground or to a hand
+// (the disc, the idol), and the reading of the lines as pictures in the brightest and the darkest place. The
+// walker who arrives at the shut way without a thing is held by tests/hands/arrive-emulator.test.mjs, the
+// stone disc set down while he cuts beside it by tests/hands/disc-emulator.test.mjs.
 // The test hands the page's display frames out itself, as tests/hands/page.test.mjs does: a frame is asked
 // after each change of the emulator and the page says that the device read it. It waits for that frame itself,
 // never for a time. A page whose graphics context the machine lost is taken once more, and no third time

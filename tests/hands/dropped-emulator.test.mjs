@@ -14,10 +14,10 @@
 // Read from the page's state and from the drawer's own list of the lines it drew (info().scene.wordsDrawn),
 // never from a picture: this file draws its page small. How the letters read in the emulator's view is held by
 // tests/hands/emulator.test.mjs for the start messages alone.
-// NOT held here, and so the run of the kit is not whole in a session yet: the second thing of messages.items,
-// the thing let go out of reach, the walker who arrives at the shut way without a thing, the stone disc set
-// down while he cuts beside it, and the reading of the dropped lines as pictures in the brightest and the
-// darkest place.
+// NOT held here: the second thing of messages.items, and the reading of the dropped lines as pictures in the
+// brightest and the darkest place. The thing let go out of reach is held by tests/hands/lost-emulator.test.mjs,
+// the walker who arrives at the shut way without a thing by tests/hands/arrive-emulator.test.mjs, the stone
+// disc set down while he cuts beside it by tests/hands/disc-emulator.test.mjs.
 // The test hands the page's display frames out itself, as tests/hands/page.test.mjs does: a frame is asked
 // after each change of the emulator and the page says that the device read it. It waits for that frame itself,
 // never for a time. A page whose graphics context the machine lost is taken once more, and no third time
