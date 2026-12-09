@@ -22,6 +22,9 @@ import { pieces as vinePieces, vinesOf } from './vines.ts';
 import { PUBLIC_DIR } from '../../core/public-dir.ts';
 import { discBuilt } from './draw.ts';
 import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../build/page-cut.ts';
+import { turnedBy } from '../../walk/geometry.ts';
+import { pointsOf, readGlb } from '../../../tests/scenes/glb.ts';
+import { discSize } from './system.ts';
 import { UNIT, closedShareAt, discRows, doorState, gapPoint, insideM, isThrough, rollTicks, shutRows, slamTicks, socketShape, system, type GateBuild, type GateSlot } from './system.ts';
 
 const slotOf = (state: WorldState) => state.slots[UNIT] as GateSlot;
@@ -152,6 +155,35 @@ describe('the gate', () => {
     const onPage = discBuilt({ ...sources, config: cut as never });
     expect(onPage).not.toBeNull();
     expect(onPage).toEqual(discBuilt(sources));
+  });
+
+  // The pose of the built disc in the door (the lead's word of Dec 9, 2026, 2:00 AM MT): its carved face looks out of the door toward the forecourt, and it is there as wide and as thick as the disc of the layout.
+  // It is read from the file's own points, each turned as the drawn model's pose turns it, and no axis of the file is named here: the carved face is the one whose points lie at more heights than the other's, and the other is flat (one height).
+  it('poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it', () => {
+    const lent = discBuilt(sources)!;
+    const glb = readGlb(resolve(ROOT, lent.file));
+    const hung = new Set((glb.json.nodes ?? []).flatMap((node) => node.children ?? []));
+    const points = (glb.json.nodes ?? []).flatMap((node, i) => (hung.has(i) ? [] : pointsOf(glb, node.name ?? '')));
+    const { acrossM, thickM } = discSize(sources);
+    const mm = (v: number): number => Math.round(v * 1000) / 1000;
+    // Outward along each line of the layout: below zero is outside the door (./system.ts, insideM), where the forecourt lies. The one line that leads out is the door's line through.
+    const outward = [0, 1, 2].map((k) => -Math.sign(insideM(sources, door.centre.map((v, j) => v + (j === k ? 1 : 0)))) || 0);
+    const through = outward.findIndex((v) => v !== 0);
+    const posed: Record<string, unknown> = {};
+    const wanted: Record<string, unknown> = {};
+    for (const stateId of wayStates()) {
+      const state = stateIn(UNIT, stateId);
+      if (slotOf(state).disc !== 'none') wanted[stateId] = { across: [acrossM, acrossM], through: thickM, heightsOfTheFaceIn: 1, moreHeightsOut: true };
+      for (const disc of modelsOf(drawn(UNIT, state)).filter((m) => m.file === lent.file)) {
+        const turned = points.map((p) => turnedBy([p[0], p[1], p[2]], disc.pose.q));
+        const size = [0, 1, 2].map((k) => mm(turned.reduce((most, p) => Math.max(most, p[k]), -Infinity) - turned.reduce((least, p) => Math.min(least, p[k]), Infinity)));
+        // A point's height toward the outside, from the file's middle, to a tenth of a millimetre: counted over the middle of each face (nearer the line through than half the way to the rim), where the rounded edge has no points.
+        const middle = turned.filter((p) => Math.hypot(...p.filter((_, k) => k !== through)) < acrossM / 4);
+        const heights = (out: boolean): number => new Set(middle.map((p) => Math.round(p[through] * outward[through] * 1e4)).filter((h) => (out ? h > 0 : h < 0))).size;
+        posed[stateId] = { across: size.filter((_, k) => k !== through), through: size[through], heightsOfTheFaceIn: heights(false), moreHeightsOut: heights(true) > heights(false) };
+      }
+    }
+    expect(posed).toEqual(wanted);
   });
 
   it('holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut', () => {
