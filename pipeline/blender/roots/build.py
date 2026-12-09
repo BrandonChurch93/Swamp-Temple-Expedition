@@ -3383,6 +3383,8 @@ def build_wave():
     the whole width: a back that rises from the swamp's height to the crest and a steep front that leans out over its own foot. The crest's height, how far it lies behind
     the front, the foot's line and the lean all wander across the width, drawn from the seed, and the crest is torn. Foam is marked on the points (`_TINT`) along the crest,
     down the upper front and where the foot boils; the streaks run along the flow (`_ALONG`, `_FLOW`). The logs and the wreckage lie half in its body. The foot stands a
+    little under the swamp's height. Way one (`crests` in the shapes, Dec 9, 2026): the body is one smooth dark skin fitted to the box; short curled crests lie on it in
+    staggered rows; the froth is the mark alone (the lips' edges, ragged tongues under them, a torn line at the foot and along the body's crest), and no lump is made. The foot stands a
     little under the swamp's height, so that no edge shows at the water. The same wave in every set, cut coarser in a smaller one."""
     K = SH['wave']; s = next(x for x in AREA['solids'] if x['name'] == K['name']); lo, hi = box_of(s); part = f'{UNIT}.{slug(K["name"])}'
     water = shape(part, slug(K['material'])); coarse = 2 if TIER.get('folder') else 1; nx, nv = K['acrossSteps'] // coarse, K['aroundSteps'] // coarse
@@ -3393,7 +3395,8 @@ def build_wave():
         tot = sum(t[2] for t in terms); return lambda x: sum(a * math.sin(math.tau * x / L + ph) for L, ph, a in terms) / tot
     def between(pair, w): return lerp(pair[0], pair[1], 0.5 + 0.5 * w)
     w_h, w_c, w_f, w_o, w_lip, w_r, w_p, w_s = (wander(n) for n in ('height', 'crest', 'foot', 'lean', 'lip', 'ripple', 'patch', 'streak'))
-    def at(x, t):
+    ONE = K.get('crests')                                                                                                                     # way one: one smooth dark body, short curled crests on it, the froth as the mark alone (no lump, no shape of foam)
+    def raw(x, t):
         e = min(1.0, max(0.0, min(x - lo[0], hi[0] - x) / K['endM'])); e = lerp(K['end01'], 1.0, 0.5 - 0.5 * math.cos(math.pi * e))    # the two ends: lower
         Hx = H * between(K['height01'], w_h(x)) * e; dc = W * between(K['crestBehind01'], w_c(x)); df = W * between(K['footBehind01'], w_f(x)); over = between(K['leanM'], w_o(x)) * e
         if t <= tb: q = t / tb; d = lerp(W, dc, q); y = y0 + (Hx + K['sunkM']) * (0.5 - 0.5 * math.cos(math.pi * q))
@@ -3401,6 +3404,23 @@ def build_wave():
         y += K['lipM'] * e * max(0.0, w_lip(x)) * math.exp(-((t - tb) / K['lipWide01']) ** 2)                                               # the torn crest
         y += K['rippleM'] * w_r(x + 7.3 * t) * math.sin(math.pi * t)                                                                          # a fine swell on the skin, none at the two feet
         return (x, min(y, hi[1] + K['proudM']), front - fw * max(d, -K['proudM']))
+    at = raw
+    if ONE:                                                                                                                                   # the body fills its thing's box by measure: its highest point stands `topUnderM` under the box's top, its foremost at the box's front
+        G = [raw(lerp(lo[0], hi[0], i / nx), j / nv) for i in range(nx + 1) for j in range(nv + 1)]; back = front - fw * W
+        sy = (hi[1] - ONE['topUnderM'] - y0) / (max(p[1] for p in G) - y0); sz = W / max(fw * (p[2] - back) for p in G)
+        def at(x, t): p = raw(x, t); return (p[0], y0 + (p[1] - y0) * sy, back + (p[2] - back) * sz)
+    crests, tongues = [], []
+    if ONE:                                                                                                                                   # the crests: short, of unlike length, in staggered rows over the back's top and down the front; under each, ragged tongues of froth
+        r = rng_for('wave:crests'); FR = K['froth']; rf = rng_for('wave:froth')
+        for k in range(ONE['count']):
+            ln = lerp(ONE['lengthM'][0], ONE['lengthM'][1], r.random() ** ONE['shortPower']); x0 = r.uniform(lo[0] + 0.1, hi[0] - 0.1 - ln)
+            tc = ONE['rows01'][k % len(ONE['rows01'])] + r.uniform(-1, 1) * ONE['rowSpread01']; crests.append((x0, ln, tc, r.uniform(*ONE['radiusM']), r.uniform(0, math.tau)))
+            for _ in range(max(1, int(ln / ONE['tongueEveryM']))): tongues.append((x0 + r.uniform(0, ln), tc, r.uniform(*ONE['tongueWideM']) / 2, r.uniform(*ONE['tongueLong01'])))
+    def froth(x, t):
+        """The froth of way one, as the mark alone: a ragged line at the foot, a thin torn line along the body's own crest, and the tongues under the lips; single points drop out, so that it is lace and no band."""
+        m = t >= FR['footFrom01'] - FR['footWander01'] * (0.5 + 0.5 * w_p(x)) or abs(t - tb - FR['crestAt01']) <= FR['crestHalf01'] * (0.5 + 0.5 * w_s(x))
+        if not m: m = any(tc <= t <= tc + long and abs(x - xc) <= hw * (1 - (t - tc) / long) for xc, tc, hw, long in tongues)
+        return FR['mark01'] if m and rf.random() >= FR['drop01'] else 0.0
     def foam(x, t):
         crest = math.exp(-((t - tb - FO['crestAt01']) / FO['crestWide01']) ** 2); foot = max(0.0, (t - FO['footFrom01']) / (1 - FO['footFrom01'])) ** 1.5
         back = FO['back01'] * max(0.0, w_s(x)) * (t / tb if t < tb else 0.0)
@@ -3414,7 +3434,7 @@ def build_wave():
         for j in range(nv): arc.append(arc[-1] + (Vector(P[j + 1]) - Vector(P[j])).length)
         for j in range(nv + 1):
             a, b = Vector(P[max(0, j - 1)]), Vector(P[min(nv, j + 1)]); al = (b - a).normalized()
-            water.add([P[j]], [], [((x - lo[0]) / tile, arc[j] / tile)], [mask]); water.tint.append(foam(x, j / nv)); water.along.append((1.0, 0.0, 0.0) if across else (al.x, al.y, al.z)); water.flow.append((x - lo[0], arc[j]))
+            water.add([P[j]], [], [((x - lo[0]) / tile, arc[j] / tile)], [mask]); water.tint.append(froth(x, j / nv) if ONE else foam(x, j / nv)); water.along.append((1.0, 0.0, 0.0) if across else (al.x, al.y, al.z)); water.flow.append((x - lo[0], arc[j]))
         tops.append(max(p[1] for p in P)); fronts.append(max(fw * p[2] for p in P) * fw)
     for i in range(nx):
         for j in range(nv):
@@ -3424,6 +3444,22 @@ def build_wave():
         for j, p in enumerate([mid] + ring):
             water.add([p], [], [((p[2] - lo[2]) / tile, (p[1] - y0) / tile)], [mask]); water.tint.append(0.0 if j == 0 else water.tint[col(i, j - 1)]); water.along.append((0.0, 0.0, float(fw))); water.flow.append((x - lo[0], 0.0))
         for j in range(nv): water.f.append(faced(water, [b0, b0 + 1 + j, b0 + 2 + j], (out, 0, 0)))
+    for x0, ln, tc, rad, ph in crests:                                                                                                        # each crest a small curled lip: a part tube lying along the front on the skin, its back in the body, its edge thrown forward; the mark on its top and its edge alone
+        n = max(2, int(ln / (ONE['stepM'] * coarse))); na = max(3, ONE['around'] // coarse); b0 = len(water.v); a0, a1 = (math.radians(a) for a in ONE['arcDeg']); mids = []
+        for k in range(n + 1):
+            u = k / n; x = x0 + ln * u; t = min(0.97, max(0.03, tc + ONE['wobble01'] * math.sin(math.tau * (x - x0) / ONE['wobbleM'] + ph)))
+            P = Vector(at(x, t)); d = (Vector(at(x, min(1.0, t + 0.01))) - Vector(at(x, max(0.0, t - 0.01)))).normalized(); nrm = Vector((1.0, 0.0, 0.0)).cross(d).normalized()
+            if nrm.dot(Vector((0.0, 1.0, 0.6 * fw))) < 0: nrm = -nrm
+            rr = rad * max(0.02, math.sin(math.pi * u)) ** 0.6 * (1 + ONE['rough01'] * math.sin(9.0 * x + ph)); c = P + nrm * (rr * ONE['seat01']); mids.append(c)
+            for m in range(na + 1):
+                a = lerp(a0, a1, m / na); p = c + (-d * math.cos(a) + nrm * math.sin(a)) * rr
+                p = (min(hi[0], max(lo[0], p.x)), min(hi[1] + room, max(y0, p.y)), min(hi[2] + room, max(lo[2] - room, p.z)))
+                water.add([p], [], [((p[0] - lo[0]) / tile, rr * (a - a0) / tile)], [mask]); water.tint.append(ONE['mark01'] if m / na >= ONE['markFrom01'] and rf.random() >= ONE['drop01'] else 0.0)
+                water.along.append((1.0, 0.0, 0.0)); water.flow.append((p[0] - lo[0], rr * (a - a0)))
+        for k in range(n):
+            for m in range(na):
+                q = [b0 + k * (na + 1) + m, b0 + k * (na + 1) + m + 1, b0 + (k + 1) * (na + 1) + m + 1, b0 + (k + 1) * (na + 1) + m]; mid = sum((Vector(water.v[i]) for i in q), Vector()) / 4
+                water.f.append(faced(water, q, mid - (mids[k] + mids[k + 1]) / 2))
     lumps = {}                                                                                                                                # lumps of foam, standing on the skin along a line of it (the foot, the crest)
     for where, G in K.get('lumps', {}).items():
         r = rng_for('wave:lumps:' + where); n = max(1, int((hi[0] - lo[0]) / G['everyM'])); rings, around = max(4, G['rings'] // coarse), max(6, G['around'] // coarse)
@@ -3486,7 +3522,7 @@ def build_wave():
             if any(p[a] < lo[a] - K['proudM'] - 1e-6 or p[a] > hi[a] + K['proudM'] + 1e-6 for a in range(3)): raise SystemExit(f'the wave: the wreckage {n} leaves the box at {[round(q, 3) for q in p]}')
     V = [p for shp in PARTS[part].values() for p in shp.v]
     return {'across': nx, 'around': nv, 'box': {'min': [round(v, 3) for v in lo], 'max': [round(v, 3) for v in hi]}, 'min': [round(min(p[a] for p in V), 3) for a in range(3)], 'max': [round(max(p[a] for p in V), 3) for a in range(3)],
-            'crestYM': [round(min(tops), 3), round(max(tops), 3)], 'frontZM': [round(min(fronts), 3), round(max(fronts), 3)], 'foamShare01': round(sum(1 for t in water.tint if t > 0.5) / len(water.tint), 3), **wreck, 'lumps': lumps}
+            'crestYM': [round(min(tops), 3), round(max(tops), 3)], 'frontZM': [round(min(fronts), 3), round(max(fronts), 3)], 'foamShare01': round(sum(1 for t in water.tint if t > 0.5) / len(water.tint), 3), **wreck, 'lumps': lumps, 'crests': len(crests), 'tongues': len(tongues)}
 
 def build_set(tier):
     """One set of the unit's models (kit/06-ASSETS.md, Built assets: two sets from one source; the lead's ruling of note n2040, Dec 3, 2026, 8:44 PM MT):
