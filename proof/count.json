@@ -1,0 +1,53 @@
+{
+ "part": "causeway.bed-beside-the-causeway",
+ "colourOfName8bit": [
+  236,
+  143,
+  79
+ ],
+ "size": [
+  1280,
+  720
+ ],
+ "pixels": 921600,
+ "bedPxInIds": 898708,
+ "bedRows": [
+  0,
+  719
+ ],
+ "bedColumns": [
+  0,
+  1279
+ ],
+ "flaggedPxInStandins": 0,
+ "flaggedAmongBedPx": 0,
+ "builtGreyPxInStandins": 917388,
+ "greyAmongBedPx": 898708,
+ "blackPxInStandins": 4212,
+ "otherPxInStandins": 0,
+ "standinsColours": [
+  [
+   [
+    0,
+    0,
+    0
+   ],
+   4212
+  ],
+  [
+   [
+    77,
+    77,
+    77
+   ],
+   917388
+  ]
+ ],
+ "idsDistinctColours": 3,
+ "sha256": {
+  "bed-357dbc1d-standins.png": "51c98a7895d4c26e824160845bb3397616189324a285b71344d3a6295fd28a9e",
+  "bed-357dbc1d-ids.png": "5398115baf11024c631b458ee98457d6d1ef4554fe02cb74ad7486d9863b87bb",
+  "bed-357dbc1d-standins.json": "2ac91ab68f8ae8ece13fcacc9ba0cd405853067f5ae82245839a16cea37836cd",
+  "bed-357dbc1d-ids.json": "d5387e557648379b9d59dcfb6953349c8330bc6e8703571ff12a670b3a90bea3"
+ }
+}
