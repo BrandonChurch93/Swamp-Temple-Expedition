@@ -1,9 +1,17 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:39 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:44 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:44 PM MT, Dec 8: the report branch offers the green head for batch 103; slip 328
+
+- The report branch was rewritten and pushed at 7:41 PM MT (its head `af68950ce6ffc116f6cc69f6282f1793e6b5c67a`): its batch line offers `3a970a8678226e1e2aaaa39f445beff5d700861b` (the flood takes the fallen spider; green by its four, entry 485) for batch 103, and it names slips 318 to 327 and my paper answer to the deputy's note n3260.
+- SLIP 328, mine (about 7:42 to 7:44 PM MT, nothing running): after one more cut of my memory I went on before the reread of my saved brief: nine steps, all reads: a listing and a read of my scratch trial's script; two of my own pairs beside picture S08 opened (the thirty-seventh take's trial from the scratch camera set back and from the walker's eyes, both unmarked); the legs' numbers and notes of the bake branch's tree read; a part of its script read; one close pair of an elbow over a knee opened; a search of my drawing's code for the bend. No commit, no push, no mail, no file changed, nothing deleted, nothing started or stopped. The reread is done whole now.
+- Now, in scratch alone, the worst first beside picture S08: the near-black band at each joint of a leg, where the picture has soft paler hair; then the legs' arch at the elbow.
+- Free room on my machine: 1509 MB, read with this entry's clock; under 2 GB. The build folder and the tests' builds were cleared at 7:41 PM MT (scratch that a command makes again).
+- Main has not moved since entry 486.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:39 PM MT, Dec 8: the green head is mailed to the deputy; slip 327
 
 - The head `3a970a8678226e1e2aaaa39f445beff5d700861b`, green by its four (entry 485), went to the deputy by one mail at 7:37 PM MT, as its note n3239 asks: the head, the four's printed ends, the test's name (`tests/creatures/spider-flood-take.part.ts`, a part of `tests/creatures/whole-take.test.ts`, where the commit adds a comment and the import) and its cases (`Present`, `Gone`, `Out of sight`, `Preset`, each with its broken copy), and MEASURED over the performer's whole take of 41,080 ticks: the body lies fallen from tick 23,618; it is not drawn from tick 34,204, the first tick of `escape.altar`; he stands then 18.00 m from the hall, none of the body's 25 places in his frame, every straight line from his eyes cut by the solid the layout names "Back wall, above the far door"; his first tick back in the hall is 36,011. The take does not move by it.
