@@ -65,7 +65,9 @@ none
 
 ### `gate` · The gate
 
-none
+| No. | Found (round, MT) | Time in the clip | Place in the frame | Kind | How bad | Cropped picture | State | Words |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `gate-1` | No round: found in `scenes_far_builder`'s proof stills (its paper written Dec 9, 2026, 1:14 AM MT), measured by the deputy at 1:26 AM MT; listed on the lead's order of 1:50 AM MT | No clip: the last frame (951) of `scenes_far_builder`'s scratch take, the disc fitted, the door shut; the stand-ins view, preview tier, 1280 by 720, on main `6bb9734b2` | The hole in the door: 24,118 px carry the stand-in mark, all inside x 528 to 717, y 360 to 549 | Empty or unfinished area | Not graded: no two fresh reviewers have seen it (rule 41) | none | `open` | The stone disc fitted into the door's seat is drawn on main as the flagged stand-in cylinder (0.4 by 0.1 m), though the hands' built disc exists (`hands.disc`): in the ids still of the same frame 0 px carry that part's colour. The judged view `gate.test` (preset gate, tick 0) does not show it: 0 flagged px (MEASURED by the deputy, 1:43 AM MT, on main `84d4ced59`). Cause, STATED by `scenes_far_builder`: the page carries the config cut to the keys the folders list, and the key that names the hands' unit is on no list, so the built disc is handed back as nothing on the page. The mend awaits proof: `scenes_far_builder`'s `c86fd78e6` (one commit over main `84d4ced59`, four files of the gate's folder), since 2:08 AM MT `043b15744` with one test case more, not offered. On the mend's first tree (`97d596b2`) the same frame holds 0 flagged px and 23,252 px of the disc's colour (MEASURED by the deputy from far's stills). The lead, Dec 9, 2026, 1:50 AM MT: "When it lands, the fault of the disc drawn as a stand-in closes." |
 
 ### `logrun` · The log run
 
