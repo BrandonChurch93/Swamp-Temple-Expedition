@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: 103 on `main`; the record batch next.
+- Open step: batches: 103 and the record batch on `main`; the creatures' take next.
 - Open step: `lead_deputy` does the lead's work since Dec 7, 4:50 AM MT, kept (Brandon, 8:02 AM); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1054,7 +1054,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | --- | --- | --- | --- | --- | --- |
 | `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | Note n3064 | `a244f4fc` on `main` |
 | `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | Note n3132: the wall's trial | `fa1e8c4e` on `main` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | The records | batch 103 `e944d992` on `main` |
+| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | The records | the record batch `e13d5b16` on `main` |
 | `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
 | `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | Notes n3071, n3074: the boardwalk's bark, the moss | `597691ae` on `main` |
 | `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | Note n3127: falls, heart, gate | `5a15fa94` on `main` |
@@ -2846,6 +2846,17 @@ none
 - Dec 9, 2026, 1:23 AM MT: Listed in kit/FAULTS.md on the lead's order (12:23 and 12:43 AM MT): flooded-1, open: no part stands beside the stair's sill; 32,261 px with no part on one frame of main. Not graded; no mend now.
 - Dec 9, 2026, 1:36 AM MT: compaction, the four-hundred-and-eighty-fifth; picture check pass, 26 of 26 (1:35 AM). late, the thirty-ninth: file reads, a notes line and a draw script that did not start went first; no picture opened.
 - Dec 9, 2026, 1:36 AM MT: Fault 39: 1:33 AM MT, the deputy's: the 485th reading came after six file reads, a notes line and a draw script that failed at its start. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 2:14 AM MT: compaction, the four-hundred-and-eighty-sixth; picture check pass, 26 of 26 (2:14 AM). late, the fortieth: a mail to the lead and a note to far went first; no picture opened.
+- Dec 9, 2026, 2:14 AM MT: Fault 40: 2:09 AM MT, the deputy's: the 486th reading came after a mail to the lead, a note to far and two log entries. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 2:48 AM MT: The record batch on `main`, the lead's word (1:50 AM MT): tools' `e13d5b16b`, 8 files; the register reads 31 stand-in, 314 built, 2 ended of 347 (`npm run parts -- --check`); four green on its tree (tools, 2:44 AM MT).
+- Dec 9, 2026, 2:48 AM MT: Listed in kit/FAULTS.md on the lead's order (1:50 AM MT): gate-1, open: the disc fitted in the door is drawn as the flagged stand-in, 24,118 px on one frame. Not graded; far's mend awaits proof.
+- Dec 9, 2026, 5:45 AM MT: compaction, the four-hundred-and-eighty-seventh; picture check pass, 26 of 26 (5:45 AM). late, the forty-first: report reads, the state list's file and a mail to the lead went first; no picture opened.
+- Dec 9, 2026, 5:45 AM MT: Fault 41: 5:35 to 5:40 AM MT, the deputy's: the 487th reading came after report reads by git, the state list's file, a mail to the lead and two files of notes. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 7:03 AM MT: Removed to make room, on the lead's word (7:02 AM MT): sixteen copied proof stills under out/work/in/d1414/creatures-0650/, 54 MB; the same bytes lie on agent/creatures-proof-take38. Free: 1,700 MB before, 1,754 MB after. git archive lays them again.
+- Dec 9, 2026, 7:24 AM MT: compaction, the four-hundred-and-eighty-eighth; picture check pass, 26 of 26 (7:24 AM). late, the forty-second: two notes to builders, a mail to the lead and log entries went first; no picture opened.
+- Dec 9, 2026, 7:24 AM MT: Fault 42: 7:21 to 7:23 AM MT, the deputy's: the 488th reading came after two notes to builders, a mail to the lead, a saved mail and three log entries. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 8:31 AM MT: compaction, the four-hundred-and-eighty-ninth; picture check pass, 26 of 26 (8:30 AM). late, the forty-third: one poll of the disk list's running command went first; no picture opened.
+- Dec 9, 2026, 8:31 AM MT: Fault 43: 8:30 AM MT, the deputy's: the 489th reading came after one poll of the running command that lists /tmp. Mend: none new; the rule stands as written.
 
 ## From planning (Dec 1, 2026)
 

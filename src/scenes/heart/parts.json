@@ -637,16 +637,21 @@
       "id": "heart.roots-round-the-idol",
       "name": "Roots round the idol",
       "method": "The hands and the tools",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/heart/stone/roots-round-the-idol.whole.glb",
           "public/models/heart/stone/roots-round-the-idol.cut.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
           "src/scenes/heart/roots.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "2e33eed2",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
@@ -805,30 +810,40 @@
       "id": "heart.orchids-at-the-foot-of-the-tree",
       "name": "Orchids at the foot of the tree",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/heart/stone/orchids-at-the-foot-of-the-tree.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
           "src/scenes/heart/stone.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "04487d39",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
       "name": "Fallen block carved with ripple rings before the passage wall",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/heart/stone/fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
           "src/scenes/heart/stone.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "2e33eed2",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
@@ -855,30 +870,40 @@
       "id": "heart.moss-on-the-chamber-wall-and-roots-down-it",
       "name": "Moss on the chamber wall and roots down it",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/heart/stone/moss-on-the-chamber-wall-and-roots-down-it.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
           "src/scenes/heart/stone.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "a1d09af6",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     },
     {
       "id": "heart.roots-that-clasp-the-pier-at-the-near-right",
       "name": "Roots that clasp the pier at the near right",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/heart/stone/roots-that-clasp-the-pier-at-the-near-right.glb",
           "public/models/heart/stone/models.json",
           "src/scenes/heart/draw.ts",
           "src/scenes/heart/stone.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "39fc2754",
+          "path": "pipeline/blender/heart/stone.py"
+        }
       }
     }
   ]
