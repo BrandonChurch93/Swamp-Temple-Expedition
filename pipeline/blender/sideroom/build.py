@@ -436,10 +436,10 @@ def things():
             nv = max(2, int(round((thi - tlo) * L / CG['spinePitchM']))); h_ = (thi - tlo) * L / nv * 0.72
             for k in range(nv): lathe(bone, sp(tlo + (thi - tlo) * (k + 0.14) / nv), ta_, [(0.0, r_ * 0.7), (h_ * 0.5, r_), (h_, r_ * 0.7)], 5 if rough else 8, smooth=True)   # the bones of the back, one over another
             tube(bone, [sp(tlo), sp(thi)], r_ * 0.5, 4 if rough else 6)
-            rb = CG['ribs']; b0, b1 = CG['breast']; ms = 5 if rough else 10; back = math.radians(rb['backDeg'])
+            rb = CG['ribs']; b0, b1 = CG['breast']; ms = 5 if rough else 10; back = math.radians(rb['backDeg']); r_to = math.radians(rb.get('toDeg', rb['backDeg']))   # `toDeg` (the near builder's take 4 of the skeleton, S11; the lead's word of 7:07 PM MT, Dec 8, 2026: `ribs curved and bone-pale`; optional): a rib is drawn from the breastbone round to this angle only, while its fall is still counted to `backDeg`: its points stand closer on the stretch that is seen, so that its curve is round, and it ends in the dark under the jacket's side
             for k in range(rb['count']):   # each rib from the back round to the breastbone, falling as it goes round; the lowest end free. `fall` (take 41, S11: its ribs curve down and round): the power of the fall along the rib: over 1 the rib leaves the breastbone all but flat and falls faster toward the side, an arch and no straight bar
                 t = rb['from01'] + (rb['to01'] - rb['from01']) * k / (rb['count'] - 1); a0 = math.radians(rb['frontDeg'] + (rb['freeDeg'] - rb['frontDeg']) * max(0.0, min(1.0, (b0 - t) / max(b0 - rb['from01'], 1e-9))))
-                for sg in (1, -1): tube(bone, [within(t - rb['droopM'] * ((a - a0) / (back - a0)) ** rb.get('fall', 1.0) / L, sg * a, rb['inM']) for a in (a0 + (back - a0) * j / ms for j in range(ms + 1))], rb['M'], 4 if rough else 6, ref=ta_ if rb.get('blade') else None, blade=rb.get('blade'))   # `blade` (take 41, S11; the lead's note n3047, line 2): a rib is a flat blade and no round rod: thin from the cage's inside to its outside, taller along the trunk
+                for sg in (1, -1): tube(bone, [within(t - rb['droopM'] * ((a - a0) / (back - a0)) ** rb.get('fall', 1.0) / L, sg * a, rb['inM']) for a in (a0 + (r_to - a0) * j / ms for j in range(ms + 1))], rb['M'], 4 if rough else 6, ref=ta_ if rb.get('blade') else None, blade=rb.get('blade'))   # `blade` (take 41, S11; the lead's note n3047, line 2): a rib is a flat blade and no round rod: thin from the cage's inside to its outside, taller along the trunk
             tube(bone, [within(b0, 0.0, rb['inM'] - rb['M']), within((b0 + b1) / 2, 0.0, rb['inM'] - rb['M'] * 1.5), within(b1, 0.0, rb['inM'] - rb['M'])], CG['breastM'], 4 if rough else 6, ref=bf if CG.get('breastBlade') else None, blade=CG.get('breastBlade'))   # `breastBlade` (take 41, S11): the breastbone is a flat plate, wide across the chest and thin from front to back
             CB = CG.get('collarBones')   # `cage.collarBones` (take 39, S11): from the breastbone's top a thin bone runs out to each shoulder, bowed a little forward, as S11 shows them over the uppermost ribs
             if CB and not rough:
@@ -806,7 +806,22 @@ def things():
             for c_j in bones[:-1]: lathe(on, (c_j[0], c_j[1] - K['boneM'] * K.get('knobTimes', 1.0), c_j[2]), (0.0, 1.0, 0.0), [(K['boneM'] * K.get('knobTimes', 1.0) * (1 - math.cos(math.pi * j / 6)), K['boneM'] * K.get('knobTimes', 1.0) * math.sin(math.pi * j / 6)) for j in range(7)], 10, smooth=True)   # and the knob of each joint
             ground(on, bones[1], DP['seatWideM'])
             held = dist(pts[0], pts[1]) + DP['heldPastM']; pin = [i * n_ + k for i, (q_, s_) in enumerate(Q) if s_ <= held for k in range(n_)]
-            far_ = drape(cloth, rings[0], len(cloth.v), cloth.f[f0:], n_, pin, on, DP, AREA['floor_y'] + DP['clearM'])
+            before_ = list(cloth.v[rings[0]:]); far_ = drape(cloth, rings[0], len(cloth.v), cloth.f[f0:], n_, pin, on, DP, AREA['floor_y'] + DP['clearM'])
+            CRL = DP.get('crumple')   # `folds.drape.crumple` (the near builder's take 4 of the skeleton, S11; the lead's word of 7:07 PM MT, Dec 8, 2026: `thin cloth with folds`; optional): a sleeve or a trouser leg is no smooth skin after its fall: creases run round it, `alongM` apart along the limb and `acrossM` long round it. Each free point is moved along its own way out from the middle of its ring: between two creases out by up to `M` (a ridge), on a crease's line in by `in01` of `M` (so that no bone comes through), least beside a held ring (`easeRows`); a crease's bottom is shut in the look's blue mask by `dark01`. No point ends under the floor. No point and no face is added
+            if CRL:
+                noise, Vector = G['noise'], G['Vector']; nR = (len(cloth.v) - rings[0]) // n_; held_rows = sorted({j // n_ for j in pin}); low_ = AREA['floor_y'] + DP['clearM']; off_ = CRL.get('seed', 0) * 5.7 + sum(ord(ch) for ch in str(key)) % 17
+                for i in range(min(nR, len(Q))):
+                    if i in held_rows: continue
+                    ring_ = cloth.v[rings[0] + i * n_:rings[0] + (i + 1) * n_]; cm_ = tuple(sum(p[a] for p in ring_) / n_ for a in range(3)); q_, s_ = Q[i]
+                    near_ = min(1.0, min(abs(i - i2) for i2 in held_rows) / CRL.get('easeRows', 4.0)) if held_rows else 1.0
+                    for k in range(n_):
+                        j = rings[0] + i * n_ + k; b_ = before_[i * n_ + k]; p = cloth.v[j]; o_ = tuple(p[a] - cm_[a] for a in range(3))
+                        if sum(c * c for c in o_) < 1e-12: continue
+                        nr_ = unit(o_); w_ = noise.noise(Vector(((b_[0] - q_[0]) / CRL['acrossM'] + off_, (b_[1] - q_[1]) / CRL['acrossM'] + s_ / CRL['alongM'], (b_[2] - q_[2]) / CRL['acrossM'])))
+                        rg_ = 1.0 - 2.0 * min(1.0, abs(w_) * CRL.get('sharp', 2.0))   # 1 on a crease's line, -1 between two
+                        d_ = -CRL['M'] * near_ * rg_ * (CRL.get('in01', 0.3) if rg_ > 0 else 1.0)
+                        cloth.v[j] = (p[0] + nr_[0] * d_, max(low_, p[1] + nr_[1] * d_), p[2] + nr_[2] * d_)
+                        if rg_ > 0 and CRL.get('dark01'): c_ = cloth.col[j]; cloth.col[j] = (c_[0], c_[1], c_[2] * (1.0 - CRL['dark01'] * rg_ * near_))
             TR = DP.get('torn')   # `drape.torn`: the cloth's end is no clean ring: past a ragged line, `M` at most from its end and of `waves` waves round it, the cloth is gone
             if TR:
                 tph = [rnd.uniform(0, 2 * math.pi) for _ in range(3)]; gone = lambda k: TR['M'] * max(0.0, min(1.0, 0.5 + 0.35 * math.sin(TR['waves'] * 2 * math.pi * k / n_ + tph[0]) + 0.25 * math.sin((2 * TR['waves'] + 1) * 2 * math.pi * k / n_ + tph[1]) + 0.2 * math.sin(7 * 2 * math.pi * k / n_ + tph[2])))

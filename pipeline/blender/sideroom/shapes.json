@@ -1497,18 +1497,18 @@
     "pinchOver": 0.3,
     "floor01": 0.93,
     "plain": {
-     "base": 0.66,
+     "base": 0.56,
      "dark": 0.84,
      "scaleM": 0.06
     },
     "jaw": {
-     "openDeg": 12,
+     "openDeg": 4,
      "hinge": [
       -0.45,
       -0.05
      ],
      "rootUp01": 0.035,
-     "toothLong01": 0.15,
+     "toothLong01": 0.11,
      "behind01": 0.04,
      "cuts": 4,
      "roughCuts": 1,
@@ -1518,65 +1518,65 @@
       [
        100,
        -0.42,
-       0.71,
-       0.07,
-       0.055,
+       0.66,
+       0.08,
+       0.06,
        1
       ],
       [
        97,
        -0.62,
-       0.705,
-       0.11,
-       0.055,
+       0.655,
+       0.12,
+       0.06,
        1
       ],
       [
        93,
        -0.85,
-       0.7,
-       0.14,
-       0.055,
+       0.65,
+       0.15,
+       0.06,
        1
       ],
       [
        88,
-       -1.1,
-       0.7,
-       0.15,
-       0.055,
+       -1.08,
+       0.66,
+       0.17,
+       0.06,
        0.6
       ],
       [
        70,
        -1.22,
-       0.75,
-       0.12,
-       0.045,
+       0.74,
+       0.17,
+       0.055,
        0
       ],
       [
        48,
        -1.28,
        0.84,
-       0.12,
-       0.05,
+       0.18,
+       0.055,
        0
       ],
       [
        24,
        -1.31,
        0.945,
-       0.13,
-       0.055,
+       0.19,
+       0.06,
        0
       ],
       [
        0,
-       -1.33,
+       -1.32,
        1.0,
-       0.15,
-       0.06,
+       0.19,
+       0.065,
        0
       ]
      ],
@@ -1584,7 +1584,7 @@
       "at01": 0.35,
       "half01": 0.32,
       "top01": -0.9,
-      "foot01": -1.45,
+      "foot01": -1.5,
       "tone": 0.05
      }
     }
@@ -1756,7 +1756,7 @@
      "note": "Take 17 (S11; gap 2 of take 16: `the ribs are a ladder of bars on a trunk where S11 has an open cage with the spine behind it`): the jacket's faces over the chest are left out, between `from01` and `to01` of the line from pelvis to chest and within `halfDeg` to each side of the front; inside lies a dark bowl `deepM` deep (`bowl`: the power its fall is raised to; the look's blue mask shuts its skin), the bones of the back before it (`spineBackM` behind the jacket's front, each `spineM` in radius, one every `spinePitchM`), the ribs round from the back to the breastbone (`ribs`: `inM` inside the jacket's round, no wider than `halfWideM`; `frontDeg` where a rib meets the breastbone, `freeDeg` where the lowest ends free, `backDeg` where it is lost in the jacket; `droopM` how far it falls on its way round), and the breastbone (`breast`: from and to; `breastM`). The ribs, the breastbone and the dark of `face` are not built while this key stands. The build's own starting numbers, by eye beside S11, unmarked.",
      "from01": 0.18,
      "to01": 1.07,
-     "halfDeg": 32,
+     "halfDeg": 34,
      "rows": 10,
      "cols": 10,
      "roughRows": 4,
@@ -1766,7 +1766,7 @@
      "spineBackM": 0.082,
      "spineM": 0.015,
      "spinePitchM": 0.03,
-     "halfWideM": 0.14,
+     "halfWideM": 0.125,
      "breast": [
       0.6,
       0.95
@@ -1779,14 +1779,15 @@
       "frontDeg": 6,
       "freeDeg": 24,
       "backDeg": 105,
-      "droopM": 0.15,
+      "droopM": 0.2,
       "inM": 0.012,
-      "M": 0.0045,
-      "fall": 1.25,
+      "M": 0.006,
+      "fall": 2.0,
       "blade": [
-       0.7,
-       1.1
-      ]
+       0.6,
+       1.45
+      ],
+      "toDeg": 92
      },
      "waist01": 1.15,
      "straight": true,
@@ -1847,11 +1848,11 @@
       62
      ],
      "crumple": {
-      "M": 0.007,
-      "alongM": 0.13,
+      "M": 0.012,
+      "alongM": 0.08,
       "acrossM": 0.35,
       "sharp": 2.0,
-      "dark01": 0.5,
+      "dark01": 0.65,
       "easeCells": 3,
       "seed": 2
      }
@@ -1929,7 +1930,17 @@
      },
      "take52Note": "Take 52 (Dec 7, 2026; the page's still of take 51 beside S11, gap 1: `his sleeves and trouser legs are dark blotched lumps, mottled all over, with ragged ends, where S11's are an even dull olive cloth with a few long soft folds`; numbers alone): the fallen cloth is stiffer against bending (`bending` 0.4 to 1.5), so that it falls into fewer, longer folds and no fine crumple; its net is a little wider (`stepM` 0.009 to 0.012 m); a fold's bottom is darkened less and only where it is deeper (`dark01` 0.35 to 0.15, `darkM` 0.006 to 0.012 m). Taken back by setting the four numbers back.",
      "even": 2,
-     "even01": 0.5
+     "even01": 0.5,
+     "crumple": {
+      "M": 0.011,
+      "alongM": 0.05,
+      "acrossM": 0.22,
+      "sharp": 2.2,
+      "in01": 0.35,
+      "dark01": 0.6,
+      "easeRows": 4,
+      "seed": 4
+     }
     },
     "take51Note": "Take 51 (Dec 7, 2026; the page's still of take 50 beside S11, gap 2: his sleeves and trouser legs draw as a dark ragged shag where the jacket's body, with `body.drape.dark01` 0.5, draws even): the fallen sleeves' and legs' creases are darkened less (`drape.dark01` 0.75 to 0.35) and their hems are torn less deeply (`drape.torn.M` 0.045 to 0.025 m). Numbers alone. Taken back by setting them back."
    },
@@ -1994,8 +2005,8 @@
    },
    "take30Note": "Take 30 (Dec 6, 2026; gap 2 of the page's still of take 29 beside S11: `the skeleton's jacket and trousers are a lumpy pale sack with thick soft limbs, where S11's is a jacket over thin limbs`): the jacket narrower across the shoulders and the chest (`body.rings`: half its width at the shoulders 0.19 to 0.162 on a trunk 0.36 m long), the sleeves and the trouser legs thinner (`sleeveM` 0.05 to 0.042, `trouserM` 0.058 to 0.05). The joints stay where they were; nothing comes nearer to the walker's way.",
    "boneStain": {
-    "base": 0.6,
-    "dark": 0.3,
+    "base": 0.72,
+    "dark": 0.6,
     "scaleM": 0.014,
     "from01": 0.45,
     "edge01": 0.25,
@@ -2082,7 +2093,8 @@
     "lobe01": 0.62
    },
    "nearSkeletonTake2Note": "The near builder's take 2 of the skeleton (S11; the lead's ruling of 5:11 PM MT, Dec 8, 2026, passed on in the deputy's note n3200: thin curved ribs, a skull with sockets and a jaw, shaped bone ends, the jacket grey olive with pockets, a web). Ribs: `body.cage.ribs` M 0.0045 (0.0065), blade [0.7, 1.1] ([0.55, 1.25]), droopM 0.15 (0.1), fall 1.25 (1.7); the breastbone 0.008 (0.011), its blade [1.35, 0.5]. Skull: the nose's hole is moved up and made lower (noseAt [0, -0.38, 0.9], noseWide [0.13, 0.16]; in take 1 it reached down into the upper teeth, and a tooth stood pale in the dark hole: the pale fleck); the bite's line is wider and deeper (teethAt -0.68, teethWide 0.022, teeth01 0.12), the lower teeth lower, a chin's boss in `more`. `ends`: the long bones' shaped heads (code of this take in build.py, `limb`). Jacket: the pockets and flaps stand 0.009 m prouder, the flaps' buttons with them (onFlapM 0.02); `clothStain.base` 0.72 (0.62). The grey olive is no number of this file: it is the colour sheet the side room's table names for this file's cloth alone. Webs: the two webs of the skeleton's file are hung anew between the skull, the wall and the shoulders, and a third in the lap under the ribs; fewer and thicker threads (fine rings 34 for 100, net strand 0.0024 m, cover 0.5), so that the file is lighter than before. In the rough set each of the three webs has 2 rings for 3, so that the rough file is no heavier with the third web. Second step of the take, after the first still (k270: the fleck was gone, the bite still a thin smile on a round face): the mouth stands open (teethAt -0.705, teethWide 0.035, teeth01 0.2; the lower teeth at [-0.755, -0.825]), the lower face is narrower (faceWide 0.47 for 0.52), the temples and the cheekbones a little stronger (temple01 0.28, cheek01 0.3). Third step (after the still k271): `boneStain` finer and darker in its patches (dark 0.3 for 0.4, scaleM 0.014 for 0.03, from01 0.45 for 0.5), since the bones still drew as smooth pale yellow rods; the bone wears a colour sheet of its own in this file too (the side room's table).",
-   "nearSkeletonTake3Note": "The near builder's take 3 of the skeleton (Dec 8, 2026; the lead's word of 6:15 PM MT on take 2: `Take 3 by near, one paper line first: the skull as form (sockets, nose opening, cheek bones, jaw and teeth cut in; no spots on a ball), the cloth's folds as form with less mottling`; his yes of 6:31 PM MT: `the files no heavier`). The skull: `pinch01` draws the face in under the cheekbones, `floor01` ends the skull flat under the upper jaw, `jaw` is the lower jaw as a bone of its own, swung open, with the teeth of both rows as single pegs and a dark face behind them; `teeth01` 0 and `more` empty (the groove of the bite and the chin's swells belonged to the one ball); brow and cheekbones stand further out; `plain` gives the skull one tone without the stain's spots. The cloth: the bottoms of the folds of the sleeves and the trouser legs darker and sooner (`folds.drape.dark01` 0.15 to 0.55, `darkM` 0.012 to 0.008), the cloth stiffer and a little looser so that its folds are fewer and broader (`bending` 1.5 to 6, `slack01` 0.03 to 0.05), and the solver's fine crumple evened out of the sleeves and the trouser legs (`even` 2, `even01` 0.5); the stains fainter (`clothStain.dark` 0.85 to 0.93, `fine.dark` 0.88 to 0.97, `dust.pale` 1.15 to 1.08), the folds' own tone stronger (`fold01` 0.75 to 0.85). By eye, beside S11."
+   "nearSkeletonTake3Note": "The near builder's take 3 of the skeleton (Dec 8, 2026; the lead's word of 6:15 PM MT on take 2: `Take 3 by near, one paper line first: the skull as form (sockets, nose opening, cheek bones, jaw and teeth cut in; no spots on a ball), the cloth's folds as form with less mottling`; his yes of 6:31 PM MT: `the files no heavier`). The skull: `pinch01` draws the face in under the cheekbones, `floor01` ends the skull flat under the upper jaw, `jaw` is the lower jaw as a bone of its own, swung open, with the teeth of both rows as single pegs and a dark face behind them; `teeth01` 0 and `more` empty (the groove of the bite and the chin's swells belonged to the one ball); brow and cheekbones stand further out; `plain` gives the skull one tone without the stain's spots. The cloth: the bottoms of the folds of the sleeves and the trouser legs darker and sooner (`folds.drape.dark01` 0.15 to 0.55, `darkM` 0.012 to 0.008), the cloth stiffer and a little looser so that its folds are fewer and broader (`bending` 1.5 to 6, `slack01` 0.03 to 0.05), and the solver's fine crumple evened out of the sleeves and the trouser legs (`even` 2, `even01` 0.5); the stains fainter (`clothStain.dark` 0.85 to 0.93, `fine.dark` 0.88 to 0.97, `dust.pale` 1.15 to 1.08), the folds' own tone stronger (`fold01` 0.75 to 0.85). By eye, beside S11.",
+   "nearSkeletonTake4Note": "The near builder's take 4 of the skeleton (Dec 8, 2026; the lead's word of 7:07 PM MT on take 3: `Darker, flatter and far more orange than its picture... Near's next take, eyes first: ribs curved and bone-pale, a jaw not a hoop, thin cloth with folds`). The ribs: each is drawn to `toDeg` only and falls by the square of its way round (`fall` 1.25 to 2.0, `droopM` 0.15 to 0.2), so that it leaves the breastbone flat and bends down toward the side; the blade thicker and taller (`M` 0.0045 to 0.006, `blade` 0.7, 1.1 to 0.6, 1.45); the cage narrower (`halfWideM` 0.14 to 0.125) in a wider opening of the jacket (`halfDeg` 32 to 34), so that the ribs are seen to turn back at its sides; the bones paler (`boneStain.base` 0.6 to 0.72, its stains fainter, `dark` 0.3 to 0.6; the colour sheet is paler too, so the skull's `plain.base` goes from 0.66 to 0.56 and stays as light as it was). The lower jaw: shut to 4 degrees (12 before), its body a broad band (half its tall side 0.17 to 0.19 of the radius where 0.12 to 0.15 stood), its rising branches thicker and drawn in under the cheekbones (0.65 of the teeth's distance where 0.7 stood), the teeth shorter so that the rows meet with a dark line between. The cloth: `folds.drape.crumple` lays creases round the sleeves and the trouser legs after their fall, the jacket's own creases deeper and closer (`body.drape.crumple.M` 0.007 to 0.012, `alongM` 0.13 to 0.08). No point and no face more than take 3 had. By eye, beside S11."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
