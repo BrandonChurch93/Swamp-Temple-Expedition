@@ -41,6 +41,17 @@ DISK (point 4), MEASURED: the most my last four wrote, by its own figures (stand
   readings): 3,631 MB free at its most, 1,201 MB at its least = 2,430 MB. The start line: 2,430 + 600 = 3,030 MB.
   df now: 3,505 MB. At or over the line.
 
+TWO LINES THAT READ AGAINST EACH OTHER (n3463), named, not settled silently:
+  the deputy: "Start the four only when that mail has gone AND the proofs passed AND 3c's answer is no AND your df
+  stands at or over his line. Otherwise: wait for my answer."
+  the lead, 3e: "If proof one or two fails: no preload, and (b) without asking again."; the deputy on it: "if proof
+  one or two fails, the four runs with no switch, memory and disk every 5 s alone, without asking again".
+  The reading I take: 3e is the line written for this very case, so the four starts with no switch once the mail
+  has gone and df stands over the line. 3c asks about what the preload meets; with no preload nothing of its four
+  places is touched. A word from the deputy stops the run.
+
+SLIP 49: the proofs above were run before I had read the saved notes again after a memory cut (stand/slips.txt).
+
 THE FOUR, as it will run: head af18176df30efd7de58ae9c9becc23ec70b2e906, alone, one worker, NO switch, by
   stand/preload/four-diag.sh.txt and batchd-sw.sh.txt with SWITCH=none (scratch; my earlier batchd.sh plus the
-  5 s reader); git status shown before and after; tests/hands/reading.test.mjs left out, as in every four of mine.
+  5 s reader; it does not start under 3,030 MB free); git status shown before and after; tests/hands/reading.test.mjs left out, as in every four of mine.

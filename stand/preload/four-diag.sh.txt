@@ -1,5 +1,5 @@
 #!/bin/bash
-# The four ONCE with memory and free disk read every 5 s (n3462, point 3). SCRATCH; no tracked file is edited.
+# The four ONCE with memory and free disk read every 5 s (n3462, point 3; n3463, point 4: the start line is 3,030 MB). SCRATCH; no tracked file is edited.
 #   SWITCH=preload|none bash four-diag.sh <head> <main> <name of the run>
 set -u
 H=$1; B=$2; N=$3
@@ -12,7 +12,7 @@ sample() {
 }
 F=$(df -m $P | tail -1 | awk '{print $4}')
 echo "FOUR-DIAG $N START $(now) head $H with $B, switch ${SWITCH:-none}, free disk $F MB"
-[ "$F" -ge 600 ] || { echo "UNDER 600 MB FREE: $F: not started"; exit 2; }
+[ "$F" -ge "${STARTLINE:-3030}" ] || { echo "UNDER THE START LINE ${STARTLINE:-3030} MB FREE: $F: not started"; exit 2; }
 touch "$G/running"
 ( while [ -e "$G/running" ]; do L=$(sample); echo "$L" >> "$G/memory-5s.txt"; D=$(echo "$L" | sed 's/.*disk \([0-9]*\) MB.*/\1/'); [ "$D" -lt 300 ] && touch "$G/UNDER300"; sleep 5; done ) &
 t0=$(date +%s)
