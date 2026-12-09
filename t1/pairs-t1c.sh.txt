@@ -1,0 +1,59 @@
+#!/bin/bash
+# n3432 (answer to the first-still line): script 3 of the proof draw for turn 1. It waits for script 2
+# (/tmp/pairs-t1b.sh) to end at tree A (A escape.walker film, A logrun.test ids), then draws the after half at tree B
+# in the order of n3432: B logrun.test film, B logrun.test ids; then it WAITS until the file /tmp/pairs-go-escape
+# exists (walk_builder makes it after logrun.test's four stills are pushed and their head is mailed); then
+# B escape.walker film. One still at a time; no source is changed; nothing is committed here. Script 2's own after
+# block was held off by the lock file (LOCK below; walk_builder wrote one line of text into it at 7:15 AM MT, so that
+# script 2 leaves it); this script removes it.
+WT=/home/user/wt-trial132; cd $WT || exit 1
+A=1ae62470a4108e88a644ba32346c424128668f49; B=84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+S=/tmp/pairs-t1.status; O=out/work/pairs-t1/t1; WAS=scratch/trial132
+LOCK=/home/user/workspace/Swamp-Temple-Expedition/.git/worktrees/trial132/index.lock
+now() { TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d'; }
+free() { df -m / | tail -1 | awk '{print $4}'; }
+while ! grep -q '^ended2$' $S; do sleep 2; done
+while pgrep -f 'tools/still.mjs' > /dev/null; do sleep 2; done
+echo "script 3 (n3432) started $(now); free $(free) MB" >> $S
+tree() { # label commit
+  F=$(free); echo "disk before tree $1: $F MB free" >> $S
+  [ "$F" -ge 600 ] || { echo "under 600 MB: nothing drawn at tree $1" >> $S; return 1; }
+  git checkout -q --detach "$2" >> $S 2>&1 || { echo "checkout $1 failed" >> $S; return 1; }
+  echo "tree $1: commit $(git rev-parse HEAD) tree $(git rev-parse 'HEAD^{tree}') tracked changes [$(git status --porcelain --untracked-files=no | tr '\n' ';')]" >> $S
+  [ "$(git rev-parse HEAD)" = "$2" ] || { echo "head is not the named head" >> $S; return 1; }
+  npm run build > $O/$1/build.log 2>&1; E=$?; echo "build $1 exit $E, ended $(now), free $(free) MB" >> $S; [ $E -eq 0 ]
+}
+still() { # label row [ids]
+  N=$2; D=""; [ "$3" = ids ] && { N=$2-ids; D="--diagnostic ids "; }
+  F=$(free); [ "$F" -ge 600 ] || { echo "$1 $N: under 600 MB ($F): not drawn" >> $S; return 1; }
+  for TRY in 1 2; do
+    CMD="npm run still -- --scene world --view $2 --tier film ${D}--out $O/$1/$N.png"
+    echo "command: $CMD" > $O/$1/$N.log; echo "tree: $(git rev-parse HEAD); try $TRY; start $(now)" >> $O/$1/$N.log
+    ST="$(now)"; T0=$(date +%s.%N); MIN=$(free)
+    $CMD >> $O/$1/$N.log 2>&1 & P=$!
+    while kill -0 $P 2>/dev/null; do F=$(free); [ "$F" -lt "$MIN" ] && MIN=$F
+      if [ "$F" -lt 300 ]; then echo "$1 $N: UNDER 300 MB ($F): draw stopped" >> $S; pkill -P $P; kill $P; wait $P; rm -f $O/$1/$N.png $O/$1/$N.json; echo "stopped under 300 MB" >> $O/$1/$N.log; return 2; fi
+      sleep 5; done
+    wait $P; E=$?; T1=$(date +%s.%N); EN="$(now)"; SEC=$(echo "$T1 - $T0" | bc | cut -c1-8)
+    echo "end $EN; exit $E; seconds $SEC; least free disk $MIN MB (df -m /, read every 5 s)" >> $O/$1/$N.log
+    H=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('$O/$1/$N.json','utf8')).pixelSha256)}catch(e){console.log('no-record')}")
+    echo "STILL $1 $N try $TRY exit $E start [$ST] end [$EN] seconds $SEC leastFreeMB $MIN pixelSha256 $H" >> $S
+    [ $E -eq 0 ] && [ -f $O/$1/$N.png ] && [ "$H" != "no-record" ] && return 0
+    rm -f $O/$1/$N.png $O/$1/$N.json
+  done
+  echo "$1 $N: failed twice, left" >> $S; return 1
+}
+echo "tree before script 3: head $(git rev-parse HEAD); tracked changes [$(git status --porcelain --untracked-files=no | tr '\n' ';')]" >> $S
+if [ -e $LOCK ] && grep -q 'held by walk_builder' $LOCK; then rm -f $LOCK; echo "the lock file held by walk_builder is removed, $(now)" >> $S; fi
+if tree B $B; then
+  still B logrun.test
+  still B logrun.test ids
+  echo "ROW logrun.test: after half ended $(now); script 3 waits for /tmp/pairs-go-escape (push and mail first)" >> $S
+  while [ ! -e /tmp/pairs-go-escape ]; do sleep 2; done
+  echo "go for escape.walker read $(now)" >> $S
+  still B escape.walker
+fi
+git checkout -q "$WAS" >> $S 2>&1 || echo "checkout back failed" >> $S
+echo "worktree back on: $(git branch --show-current) $(git rev-parse HEAD); tracked changes [$(git status --porcelain --untracked-files=no | tr '\n' ';')]" >> $S
+echo "disk after: $(free) MB free; ended $(now)" >> $S
+echo ended3 >> $S

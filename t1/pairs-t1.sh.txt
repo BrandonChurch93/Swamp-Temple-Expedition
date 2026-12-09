@@ -1,0 +1,53 @@
+#!/bin/bash
+# n3424: film pairs of logrun.test and escape.walker for turn 1 (the creatures' take), drawn in the scratch worktree
+# /home/user/wt-trial132 at each named head, one still at a time. No source is changed; nothing is committed here.
+WT=/home/user/wt-trial132; cd $WT || exit 1
+A=1ae62470a4108e88a644ba32346c424128668f49; B=84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+S=/tmp/pairs-t1.status; O=out/work/pairs-t1/t1; mkdir -p $O/A $O/B
+now() { TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d'; }
+free() { df -m / | tail -1 | awk '{print $4}'; }
+echo "started $(now); machine $(hostname); worktree $WT" > $S
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "worktree not clean at start"; echo ended; } >> $S
+[ -z "$(git status --porcelain --untracked-files=no)" ] || exit 1
+WAS=$(git branch --show-current); echo "worktree was on: $WAS $(git rev-parse HEAD)" >> $S
+tree() { # label commit
+  F=$(free); echo "disk before tree $1: $F MB free" >> $S
+  [ "$F" -ge 600 ] || { echo "under 600 MB: nothing drawn at tree $1" >> $S; return 1; }
+  git checkout -q --detach "$2" >> $S 2>&1 || { echo "checkout $1 failed" >> $S; return 1; }
+  echo "tree $1: commit $(git rev-parse HEAD) tree $(git rev-parse 'HEAD^{tree}') tracked changes [$(git status --porcelain --untracked-files=no | tr '\n' ';')]" >> $S
+  [ "$(git rev-parse HEAD)" = "$2" ] || { echo "head is not the named head" >> $S; return 1; }
+  npm run build > $O/$1/build.log 2>&1; E=$?; echo "build $1 exit $E, ended $(now), free $(free) MB" >> $S; [ $E -eq 0 ]
+}
+still() { # label row
+  F=$(free); [ "$F" -ge 600 ] || { echo "$1 $2: under 600 MB ($F): not drawn" >> $S; return 1; }
+  for TRY in 1 2; do
+    CMD="npm run still -- --scene world --view $2 --tier film --out $O/$1/$2.png"
+    echo "command: $CMD" > $O/$1/$2.log; echo "tree: $(git rev-parse HEAD); try $TRY; start $(now)" >> $O/$1/$2.log
+    ST="$(now)"; T0=$(date +%s.%N); MIN=$(free)
+    $CMD >> $O/$1/$2.log 2>&1 & P=$!
+    while kill -0 $P 2>/dev/null; do F=$(free); [ "$F" -lt "$MIN" ] && MIN=$F
+      if [ "$F" -lt 300 ]; then echo "$1 $2: UNDER 300 MB ($F): draw stopped" >> $S; pkill -P $P; kill $P; wait $P; rm -f $O/$1/$2.png $O/$1/$2.json; echo "stopped under 300 MB" >> $O/$1/$2.log; return 2; fi
+      sleep 5; done
+    wait $P; E=$?; T1=$(date +%s.%N); EN="$(now)"; SEC=$(echo "$T1 - $T0" | bc | cut -c1-8)
+    echo "end $EN; exit $E; seconds $SEC; least free disk $MIN MB (df -m /, read every 5 s)" >> $O/$1/$2.log
+    H=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('$O/$1/$2.json','utf8')).pixelSha256)}catch(e){console.log('no-record')}")
+    echo "STILL $1 $2 try $TRY exit $E start [$ST] end [$EN] seconds $SEC leastFreeMB $MIN pixelSha256 $H" >> $S
+    [ $E -eq 0 ] && [ -f $O/$1/$2.png ] && [ "$H" != "no-record" ] && { LASTSEC=${SEC%.*}; return 0; }
+    rm -f $O/$1/$2.png $O/$1/$2.json
+  done
+  echo "$1 $2: failed twice, left" >> $S; return 1
+}
+ONLYFIRST=0
+if tree A $A; then
+  still A logrun.test
+  if [ -n "$LASTSEC" ] && [ $((LASTSEC*4+400)) -gt 7200 ]; then ONLYFIRST=1; echo "FORECAST over 120 minutes for the share: first pair only" >> $S; fi
+  [ $ONLYFIRST -eq 1 ] || still A escape.walker
+fi
+if tree B $B; then
+  still B logrun.test
+  [ $ONLYFIRST -eq 1 ] || still B escape.walker
+fi
+git checkout -q "$WAS" >> $S 2>&1 || echo "checkout back failed" >> $S
+echo "worktree back on: $(git branch --show-current) $(git rev-parse HEAD); tracked changes [$(git status --porcelain --untracked-files=no | tr '\n' ';')]" >> $S
+echo "disk after: $(free) MB free; ended $(now)" >> $S
+echo ended >> $S

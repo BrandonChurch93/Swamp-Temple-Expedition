@@ -1,0 +1,129 @@
+# n3424 + n3429: the pairs of turn 1 measured by code (sha256 of the file by hashlib; pixelSha256 from the still tool's
+# record; differing px counted with PIL + numpy; nothing is drawn on a picture and no picture is opened for viewing).
+import json, hashlib, os
+from PIL import Image
+import numpy as np
+Image.MAX_IMAGE_PIXELS=None
+O='/home/user/wt-trial132/out/work/pairs-t1/t1/'
+A='1ae62470a4108e88a644ba32346c424128668f49'; B='84ccf40d59186aaaf8ff218db1478d13c3b7ee64'
+st=open('/tmp/pairs-t1.status',encoding='utf8').read().split('\n')
+items=[('logrun.test',None),('logrun.test','ids'),('escape.walker',None),('escape.walker','ids')]; out=[]; summary=[]
+out.append('turn 1 (the creatures\' take): film pairs of logrun.test and escape.walker, each with its two ids stills at the film tier (--tier film --diagnostic ids), drawn by walk_builder on its own machine (notes n3424, n3429, n3432, n3437, n3439).')
+out.append('BEFORE (A): main '+A+'. AFTER (B): origin/agent/creatures-take38 '+B+'.')
+out.append('Drawn in the scratch worktree /home/user/wt-trial132 (beside the clone; not under out/work/, for lack of disk), detached at each head, one still at a time, by scripts that ran one after the other: t1/pairs-t1.sh.txt (A logrun.test film), t1/pairs-t1b.sh.txt (A escape.walker film, A logrun.test ids; after n3429), t1/pairs-t1d.sh.txt (A escape.walker ids; then B logrun.test film, B logrun.test ids; then, after the push of that row, B escape.walker film, B escape.walker ids; after n3432 and n3439). t1/pairs-t1c.sh.txt is script 3 (after n3432), which walk_builder ended at 7:42 AM MT while it only waited for script 2: it drew nothing; script 4 took its place when n3439 asked for escape.walker\'s ids stills. The status text of the scripts is t1/status.txt and is given whole below. This list is written by t1/pairs-measure.py.txt.')
+out.append('The order was changed without breaking off a draw: the after part of script 1, and then of script 2, was held off by a lock file that walk_builder made in the worktree\'s git folder (7:06 AM MT, Dec 9; a line of text put into it at 7:15 AM MT), at which their checkout of tree B fails; the texts "Unable to create ... index.lock" and the lines "checkout B failed" and "checkout back failed" in the status are that and nothing else; script 4 removed the lock before tree B. Tree A was built once (t1/A/build.log) and its four stills are drawn from that one build; tree B was built once (t1/B/build.log).')
+out.append('Tools: file sha256 by Python hashlib over the PNG file, checked equal to the record\'s sha256; pixelSha256 and every record field from the still tool\'s own record (.json); differing px by PIL '+Image.__version__+' and numpy '+np.__version__+' (RGBA arrays compared; a px differs when any channel differs); times by the clock (TZ=America/Boise date) and seconds by date +%s.%N round the command; least free disk by df -m / read every 5 s while the still ran.')
+def same(a,b,keys): return all(a.get(k)==b.get(k) for k in keys)
+import subprocess,struct
+REPO='/home/user/workspace/Swamp-Temple-Expedition'
+def gshow(commit,path,binary=False):
+    r=subprocess.run(['git','-C',REPO,'show',commit+':'+path],capture_output=True,check=True)
+    return r.stdout if binary else r.stdout.decode('utf8')
+def clear_names(commit):
+    # the surfaces that are see-through: clear01 over 0 under surfaces.byName in config/look.json at that tree
+    L=json.loads(gshow(commit,'config/look.json'))
+    return sorted(k for k,v in L['surfaces']['byName'].items() if isinstance(v,dict) and isinstance(v.get('clear01'),(int,float)) and v['clear01']>0)
+def glb_materials(commit,path,cache={}):
+    if (commit,path) not in cache:
+        b=gshow(commit,path,True); n,t=struct.unpack('<II',b[12:20]); assert b[:4]==b'glTF' and t==0x4E4F534A
+        cache[(commit,path)]=[m.get('name') for m in json.loads(b[20:20+n].decode('utf8')).get('materials',[])]
+    return cache[(commit,path)]
+DIFF=[l for l in subprocess.run(['git','-C',REPO,'diff','--name-only',A,B],capture_output=True,text=True,check=True).stdout.split('\n') if l]
+def names_of(commit):
+    # the ids view's colour of a name: a copy of colourOfName (src/core/standins.ts, lines 259 to 268), read against the ids of parts/PARTS.json at that commit.
+    # For each id: its unit; whether the two trees differ in a file of that unit (a path of git diff --name-only A B that holds the unit's name as a folder);
+    # and the see-through surfaces among the materials of its .glb files (the glb's own JSON, by code).
+    P=json.loads(gshow(commit,'parts/PARTS.json')); clear=clear_names(commit); m={}
+    for un,u in P['units'].items():
+        touched=any(un in l.split('/') for l in DIFF)
+        for q in u['parts']:
+            h=0x811c9dc5
+            for ch in q['id']:
+                h^=ord(ch); h=(h*0x01000193)&0xffffffff
+            see=sorted({x for f in q.get('files',[]) if f['path'].endswith('.glb') for x in glb_materials(commit,f['path']) if x in clear})
+            m.setdefault(tuple(int(round((0.25+0.75*((h>>sh)&0xff)/255)*255)) for sh in (0,8,16)),[]).append({'id':q['id'],'unit':un,'touched':touched,'see':see})
+    return m,clear
+(NA,CLA)=names_of(A); (NB,CLB)=names_of(B)
+def tag(N,k):
+    if k not in N: return '(no register id gives this colour)'
+    return ' / '.join(e['id']+(' [a unit the two trees differ in]' if e['touched'] else '')+(' [see-through: %s]'%', '.join(e['see']) if e['see'] else '') for e in N[k])
+def boxof(mask):
+    ys,xs=np.nonzero(mask)
+    return 'none' if len(xs)==0 else 'x %d to %d, y %d to %d'%(xs.min(),xs.max(),ys.min(),ys.max())
+def under(mask,n):
+    # the colours of the pair's own two ids stills under the differing px of its film pair, and the px in three kinds by one rule. No px is judged here.
+    pa=O+'A/'+n+'-ids.png'; pb=O+'B/'+n+'-ids.png'
+    if not (os.path.exists(pa) and os.path.exists(pb)): return ['  ids colours under the differing px: the pair\'s two ids stills do not both stand yet'],None
+    fa=np.asarray(Image.open(pa).convert('RGB')); fb=np.asarray(Image.open(pb).convert('RGB')); assert fa.shape[:2]==mask.shape==fb.shape[:2]
+    def lut(N,pred):
+        t=np.zeros(1<<24,bool)
+        for k,es in N.items():
+            if any(pred(e) for e in es): t[(k[0]<<16)|(k[1]<<8)|k[2]]=True
+        return t
+    ka=(fa[...,0].astype(np.uint32)<<16)|(fa[...,1].astype(np.uint32)<<8)|fa[...,2]; kb=(fb[...,0].astype(np.uint32)<<16)|(fb[...,1].astype(np.uint32)<<8)|fb[...,2]
+    S=mask&(lut(NA,lambda e:e['touched'])[ka]|lut(NB,lambda e:e['touched'])[kb])
+    T=mask&~S&(lut(NA,lambda e:bool(e['see']))[ka]|lut(NB,lambda e:bool(e['see']))[kb])
+    R=mask&~S&~T
+    L=['  the %d differing px of the film pair in three kinds, by the pair\'s own ids stills (tools: PIL, numpy; git; the rule is this script\'s, the judging is the lead\'s):'%int(mask.sum()),
+       '     kind 1, A\'s or B\'s ids colour is a part of a unit the two trees differ in (%s): %d px (box: %s)'%(', '.join(sorted({e['unit'] for es in list(NA.values())+list(NB.values()) for e in es if e['touched']})) or 'none',int(S.sum()),boxof(S)),
+       '     kind 2, not kind 1, and A\'s or B\'s ids colour is a part whose .glb holds a see-through surface (clear01 over 0 in config/look.json: %s): %d px (box: %s)'%(', '.join(sorted(set(CLA)|set(CLB))),int(T.sum()),boxof(T)),
+       '     kind 3, neither: %d px (box: %s)'%(int(R.sum()),boxof(R))]
+    # distance of each differing px from the px that carry a kind 1 ids colour in A's or B's ids still (this pair's own normal ids stills; NOT the lead's mask, which this machine does not hold), and the step of the film pair there
+    from scipy import ndimage
+    on=(lut(NA,lambda e:e['touched'])[ka]|lut(NB,lambda e:e['touched'])[kb])
+    fa4=np.asarray(Image.open(O+'A/'+n+'.png').convert('RGBA')).astype(np.int16); fb4=np.asarray(Image.open(O+'B/'+n+'.png').convert('RGBA')).astype(np.int16)
+    step=np.abs(fa4-fb4).max(axis=2)
+    if on.any():
+        dist=ndimage.distance_transform_edt(~on); dm=dist[mask]; sm=step[mask]
+        L.append('     px carrying a kind 1 ids colour in A\'s or B\'s ids still: %d (box: %s). Distance of the differing px from them (scipy.ndimage.distance_transform_edt, px): 0: %d; over 0 to 2: %d; over 2 to 4: %d; over 4: %d; farthest %.2f px'%(int(on.sum()),boxof(on),int((dm==0).sum()),int(((dm>0)&(dm<=2)).sum()),int(((dm>2)&(dm<=4)).sum()),int((dm>4).sum()),float(dm.max())))
+        far=dm>2
+        L.append('     largest step of a channel (of 255) among all differing px: %d; among those over 2 px off: %s; those over 2 px off: %d of %d differing px (%.1f in 100), box: %s'%(int(sm.max()),str(int(sm[far].max())) if far.any() else 'none',int(far.sum()),int(mask.sum()),100.0*far.sum()/mask.sum(),boxof(mask&(dist>2))))
+    else:
+        L.append('     no px of A\'s or B\'s ids still carries a kind 1 ids colour; largest step of a channel (of 255) among the differing px: %d'%int(step[mask].max()))
+    ia=fa[mask]; ib=fb[mask]
+    u,c=np.unique(np.concatenate([ia,ib],axis=1),axis=0,return_counts=True); o=np.argsort(-c)
+    L.append('  ids colours under those px (A\'s colour, B\'s colour, px; a name where a register id of that tree gives that colour by the ids view\'s rule, else the bytes alone); %d pairs of colours, the %d largest:'%(len(u),min(len(u),30)))
+    for i in o[:30]:
+        xa=tuple(int(x) for x in u[i][:3]); xb=tuple(int(x) for x in u[i][3:])
+        L.append('     A %s %s | B %s %s | %d px'%(xa,tag(NA,xa),xb,tag(NB,xb),int(c[i])))
+    return L,(int(S.sum()),int(T.sum()),int(R.sum()),boxof(T),boxof(R))
+for r,d in items:
+    n=r+('-ids' if d else ''); out.append(''); out.append('ROW '+r+(' (ids still, --diagnostic ids, film tier)' if d else ' (film still)'))
+    have={}
+    for t,c in (('A',A),('B',B)):
+        p=O+t+'/'+n+'.png'
+        line=[l for l in st if l.startswith('STILL %s %s '%(t,n)) and ' exit 0 ' in l]
+        if not (os.path.exists(p) and os.path.exists(O+t+'/'+n+'.json') and line):
+            out.append('  %s: no still (%s)'%(t,'; '.join(l for l in st if l.startswith('STILL %s %s '%(t,n)) or l.startswith('%s %s:'%(t,n))) or 'not drawn')); continue
+        j=json.load(open(O+t+'/'+n+'.json',encoding='utf8')); sha=hashlib.sha256(open(p,'rb').read()).hexdigest()
+        assert j['sha256']==sha, (t,n,'record sha256 is not the file\'s')
+        assert j['drawnBy']['commit']==c and j['code']['commit']==c and j['drawnBy']['changed'] is False and j['code']['commitDirty'] is False, (t,n,j['drawnBy'])
+        assert j['tier']=='film' and j['view']['id']==r and j['diagnostic']==d and j['scene']=='world', (j['tier'],j['view']['id'],j['diagnostic'])
+        have[t]=j
+        out.append('  %s: t1/%s/%s.png  file sha256 %s  pixelSha256 %s  %dx%d  samples %s  bytes %d'%(t,t,n,sha,j['pixelSha256'],j['width'],j['height'],j['drawn'].get('samples'),os.path.getsize(p)))
+        out.append('     record t1/%s/%s.json: drawnBy.commit %s (its tree\'s head), changed %s; tier %s; diagnostic %s; state %s'%(t,n,j['drawnBy']['commit'],j['drawnBy']['changed'],j['tier'],j['diagnostic'],json.dumps(j['view']['state'],sort_keys=True)))
+        out.append('     '+line[-1].split(' exit 0 ',1)[1]+' (exit 0, try '+line[-1].split(' try ',1)[1].split(' ')[0]+')')
+        out.append('     log t1/%s/%s.log; command: %s'%(t,n,open(O+t+'/'+n+'.log',encoding='utf8').read().split('\n')[0].replace('command: ','')))
+    if len(have)==2:
+        a=np.asarray(Image.open(O+'A/'+n+'.png').convert('RGBA')); b=np.asarray(Image.open(O+'B/'+n+'.png').convert('RGBA'))
+        assert a.shape==b.shape
+        m=(a!=b).any(axis=2); k=int(m.sum()); ys,xs=np.nonzero(m)
+        box='none' if k==0 else 'x %d to %d, y %d to %d'%(xs.min(),xs.max(),ys.min(),ys.max())
+        ja,jb=have['A'],have['B']
+        out.append('  PAIR %s: %d px differ of %d (box: %s); pixelSha256 %s'%(n,k,m.size,box,'the same' if ja['pixelSha256']==jb['pixelSha256'] else 'not the same'))
+        mk=['host','platform','cpus','cpu','memoryGb','node']; gk=['renderer','vendor','version']
+        out.append('  records of the pair: machine %s; graphics %s; browser %s; versions %s'%(
+            'the same (%s)'%', '.join(str(ja['machine'][x]) for x in mk) if same(ja['machine'],jb['machine'],mk) else 'NOT the same (%s | %s)'%(json.dumps(ja['machine']),json.dumps(jb['machine'])),
+            'the same (%s)'%', '.join(str(ja['graphics'][x]) for x in gk) if same(ja['graphics'],jb['graphics'],gk) else 'NOT the same',
+            'the same (%s)'%json.dumps(ja['browser'],sort_keys=True) if ja['browser']==jb['browser'] else 'NOT the same',
+            'the same (%s)'%json.dumps(ja['versions'],sort_keys=True) if ja['versions']==jb['versions'] else 'NOT the same'))
+        out.append('  the command of the two stills: %s'%('the same but for the folder A or B in --out' if open(O+'A/'+n+'.log').read().split('\n')[0].replace('/A/','/X/')==open(O+'B/'+n+'.log').read().split('\n')[0].replace('/B/','/X/') else 'NOT the same'))
+        kinds=None
+        if k and not d:
+            L,kinds=under(m,n); out+=L
+        summary.append('%s: %s, %d px%s%s'%(n,'differs' if k else 'does not differ',k,'' if k==0 else ' ('+box+')','' if not kinds else '; kinds 1/2/3: %d/%d/%d; kind 2 box %s; kind 3 box %s'%kinds))
+    else:
+        out.append('  PAIR %s: not whole (%s drawn)'%(n,' and '.join(sorted(have)) or 'nothing'))
+        summary.append('%s: pair not whole (%s drawn)'%(n,' and '.join(sorted(have)) or 'nothing'))
+out.append(''); out.append('The status text of the scripts, whole:'); out+=['  '+l for l in st if l]
+open(O+'pairs.txt','w',encoding='utf8').write('\n'.join(out)+'\n'); print('\n'.join(summary)); print('written',O+'pairs.txt',len(out),'lines')

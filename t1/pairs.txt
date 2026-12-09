@@ -1,0 +1,122 @@
+turn 1 (the creatures' take): film pairs of logrun.test and escape.walker, each with its two ids stills at the film tier (--tier film --diagnostic ids), drawn by walk_builder on its own machine (notes n3424, n3429, n3432, n3437, n3439).
+BEFORE (A): main 1ae62470a4108e88a644ba32346c424128668f49. AFTER (B): origin/agent/creatures-take38 84ccf40d59186aaaf8ff218db1478d13c3b7ee64.
+Drawn in the scratch worktree /home/user/wt-trial132 (beside the clone; not under out/work/, for lack of disk), detached at each head, one still at a time, by scripts that ran one after the other: t1/pairs-t1.sh.txt (A logrun.test film), t1/pairs-t1b.sh.txt (A escape.walker film, A logrun.test ids; after n3429), t1/pairs-t1d.sh.txt (A escape.walker ids; then B logrun.test film, B logrun.test ids; then, after the push of that row, B escape.walker film, B escape.walker ids; after n3432 and n3439). t1/pairs-t1c.sh.txt is script 3 (after n3432), which walk_builder ended at 7:42 AM MT while it only waited for script 2: it drew nothing; script 4 took its place when n3439 asked for escape.walker's ids stills. The status text of the scripts is t1/status.txt and is given whole below. This list is written by t1/pairs-measure.py.txt.
+The order was changed without breaking off a draw: the after part of script 1, and then of script 2, was held off by a lock file that walk_builder made in the worktree's git folder (7:06 AM MT, Dec 9; a line of text put into it at 7:15 AM MT), at which their checkout of tree B fails; the texts "Unable to create ... index.lock" and the lines "checkout B failed" and "checkout back failed" in the status are that and nothing else; script 4 removed the lock before tree B. Tree A was built once (t1/A/build.log) and its four stills are drawn from that one build; tree B was built once (t1/B/build.log).
+Tools: file sha256 by Python hashlib over the PNG file, checked equal to the record's sha256; pixelSha256 and every record field from the still tool's own record (.json); differing px by PIL 13.0.0 and numpy 2.5.5 (RGBA arrays compared; a px differs when any channel differs); times by the clock (TZ=America/Boise date) and seconds by date +%s.%N round the command; least free disk by df -m / read every 5 s while the still ran.
+
+ROW logrun.test (film still)
+  A: t1/A/logrun.test.png  file sha256 0f1fd9e1db41e095370ce212d290d3c80789135d20daa0e798cab1071c958a78  pixelSha256 d2682df42162deace3bd6c10c485115a0371f0a6179e60dca1e509fd624aa5fa  2720x1530  samples 16  bytes 4891454
+     record t1/A/logrun.test.json: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49 (its tree's head), changed False; tier film; diagnostic None; state {"preset": "logrun", "tick": 135}
+     start [6:45:12 AM MT, Dec 9] end [7:14:18 AM MT, Dec 9] seconds 1745.728 leastFreeMB 1390 pixelSha256 d2682df42162deace3bd6c10c485115a0371f0a6179e60dca1e509fd624aa5fa (exit 0, try 1)
+     log t1/A/logrun.test.log; command: npm run still -- --scene world --view logrun.test --tier film --out out/work/pairs-t1/t1/A/logrun.test.png
+  B: t1/B/logrun.test.png  file sha256 e9890066d4dd1a904e6be3e3b321dec1c200fa126ae03aec3165308cfedf0666  pixelSha256 4a8e1adb86b802521ee4a83e470dd2708f6b62e2b7f9231fd8a4d7b69ed9f690  2720x1530  samples 16  bytes 4891430
+     record t1/B/logrun.test.json: drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 (its tree's head), changed False; tier film; diagnostic None; state {"preset": "logrun", "tick": 135}
+     start [8:02:41 AM MT, Dec 9] end [8:32:21 AM MT, Dec 9] seconds 1780.503 leastFreeMB 1316 pixelSha256 4a8e1adb86b802521ee4a83e470dd2708f6b62e2b7f9231fd8a4d7b69ed9f690 (exit 0, try 1)
+     log t1/B/logrun.test.log; command: npm run still -- --scene world --view logrun.test --tier film --out out/work/pairs-t1/t1/B/logrun.test.png
+  PAIR logrun.test: 422 px differ of 4161600 (box: x 1207 to 1328, y 526 to 620); pixelSha256 not the same
+  records of the pair: machine the same (space-sandbox, linux 6.1.155, 4, Intel(R) Xeon(R) Processor @ 2.90GHz, 8.3, v20.20.2); graphics the same (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver), Google Inc. (Google), WebGL 2.0 (OpenGL ES 3.0 Chromium)); browser the same ({"build": 1255, "kind": "shell", "version": "159.0.8154.6"}); versions the same ({"app": "0.0.0", "three": "0.185.0", "typescript": "7.0.2", "vite": "8.4.1"})
+  the command of the two stills: the same but for the folder A or B in --out
+  the 422 differing px of the film pair in three kinds, by the pair's own ids stills (tools: PIL, numpy; git; the rule is this script's, the judging is the lead's):
+     kind 1, A's or B's ids colour is a part of a unit the two trees differ in (spider): 259 px (box: x 1207 to 1328, y 528 to 620)
+     kind 2, not kind 1, and A's or B's ids colour is a part whose .glb holds a see-through surface (clear01 over 0 in config/look.json: lantern-glass, spider-web): 0 px (box: none)
+     kind 3, neither: 163 px (box: x 1207 to 1326, y 526 to 619)
+     px carrying a kind 1 ids colour in A's or B's ids still: 3153 (box: x 1188 to 1342, y 528 to 660). Distance of the differing px from them (scipy.ndimage.distance_transform_edt, px): 0: 259; over 0 to 2: 94; over 2 to 4: 41; over 4: 28; farthest 8.06 px
+     largest step of a channel (of 255) among all differing px: 11; among those over 2 px off: 4; those over 2 px off: 69 of 422 differing px (16.4 in 100), box: x 1253 to 1263, y 526 to 541
+  ids colours under those px (A's colour, B's colour, px; a name where a register id of that tree gives that colour by the ids view's rule, else the bytes alone); 7 pairs of colours, the 7 largest:
+     A (176, 218, 242) spider.body [a unit the two trees differ in] | B (176, 218, 242) spider.body [a unit the two trees differ in] | 259 px
+     A (169, 242, 247) (no register id gives this colour) | B (169, 242, 247) (no register id gives this colour) | 85 px
+     A (164, 240, 107) roots.roots-hanging-from-the-vault-before-the-webs | B (164, 240, 107) roots.roots-hanging-from-the-vault-before-the-webs | 38 px
+     A (79, 199, 141) (no register id gives this colour) | B (79, 199, 141) (no register id gives this colour) | 29 px
+     A (107, 97, 103) (no register id gives this colour) | B (107, 97, 103) (no register id gives this colour) | 9 px
+     A (157, 254, 154) roots.roots-through-near-hole-in-the-roof | B (157, 254, 154) roots.roots-through-near-hole-in-the-roof | 1 px
+     A (200, 226, 106) roots.far-wall-above-the-way-on | B (200, 226, 106) roots.far-wall-above-the-way-on | 1 px
+
+ROW logrun.test (ids still, --diagnostic ids, film tier)
+  A: t1/A/logrun.test-ids.png  file sha256 9ff98ce84adfe9f3a48c25127ab3c299a02c70b6b96b7ecf0bb132817ef48107  pixelSha256 4d1779ccee052372107125cf996c1c20b0e7313ac7a55dd2ad23c9d11ee1917e  2720x1530  samples 1  bytes 82023
+     record t1/A/logrun.test-ids.json: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49 (its tree's head), changed False; tier film; diagnostic ids; state {"preset": "logrun", "tick": 135}
+     start [8:02:01 AM MT, Dec 9] end [8:02:16 AM MT, Dec 9] seconds 15.04505 leastFreeMB 1351 pixelSha256 4d1779ccee052372107125cf996c1c20b0e7313ac7a55dd2ad23c9d11ee1917e (exit 0, try 1)
+     log t1/A/logrun.test-ids.log; command: npm run still -- --scene world --view logrun.test --tier film --diagnostic ids --out out/work/pairs-t1/t1/A/logrun.test-ids.png
+  B: t1/B/logrun.test-ids.png  file sha256 9ff98ce84adfe9f3a48c25127ab3c299a02c70b6b96b7ecf0bb132817ef48107  pixelSha256 4d1779ccee052372107125cf996c1c20b0e7313ac7a55dd2ad23c9d11ee1917e  2720x1530  samples 1  bytes 82023
+     record t1/B/logrun.test-ids.json: drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 (its tree's head), changed False; tier film; diagnostic ids; state {"preset": "logrun", "tick": 135}
+     start [8:32:22 AM MT, Dec 9] end [8:32:37 AM MT, Dec 9] seconds 15.09595 leastFreeMB 1318 pixelSha256 4d1779ccee052372107125cf996c1c20b0e7313ac7a55dd2ad23c9d11ee1917e (exit 0, try 1)
+     log t1/B/logrun.test-ids.log; command: npm run still -- --scene world --view logrun.test --tier film --diagnostic ids --out out/work/pairs-t1/t1/B/logrun.test-ids.png
+  PAIR logrun.test-ids: 0 px differ of 4161600 (box: none); pixelSha256 the same
+  records of the pair: machine the same (space-sandbox, linux 6.1.155, 4, Intel(R) Xeon(R) Processor @ 2.90GHz, 8.3, v20.20.2); graphics the same (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver), Google Inc. (Google), WebGL 2.0 (OpenGL ES 3.0 Chromium)); browser the same ({"build": 1255, "kind": "shell", "version": "159.0.8154.6"}); versions the same ({"app": "0.0.0", "three": "0.185.0", "typescript": "7.0.2", "vite": "8.4.1"})
+  the command of the two stills: the same but for the folder A or B in --out
+
+ROW escape.walker (film still)
+  A: t1/A/escape.walker.png  file sha256 22c6349d9c4680b013bfcc158f0ffb7aec122b03e5a2a06fec23dbe9d82de6a3  pixelSha256 c2ae13b506aed015239dea7007196166d823133620c524792a6e8a2c9b328892  2720x1530  samples 16  bytes 4816702
+     record t1/A/escape.walker.json: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49 (its tree's head), changed False; tier film; diagnostic None; state {"preset": "escape", "tick": 900}
+     start [7:14:20 AM MT, Dec 9] end [8:02:00 AM MT, Dec 9] seconds 2860.546 leastFreeMB 1352 pixelSha256 c2ae13b506aed015239dea7007196166d823133620c524792a6e8a2c9b328892 (exit 0, try 1)
+     log t1/A/escape.walker.log; command: npm run still -- --scene world --view escape.walker --tier film --out out/work/pairs-t1/t1/A/escape.walker.png
+  B: no still (not drawn)
+  PAIR escape.walker: not whole (A drawn)
+
+ROW escape.walker (ids still, --diagnostic ids, film tier)
+  A: t1/A/escape.walker-ids.png  file sha256 d9906aa7fc8b5de707664013e62154c3e2c89d75a0e7b9d9e922a203b7bba738  pixelSha256 84a322102df9d892ace70b90a13032a61d3258b78cab69f8475de2db53b89191  2720x1530  samples 1  bytes 117455
+     record t1/A/escape.walker-ids.json: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49 (its tree's head), changed False; tier film; diagnostic ids; state {"preset": "escape", "tick": 900}
+     start [8:02:18 AM MT, Dec 9] end [8:02:33 AM MT, Dec 9] seconds 15.06660 leastFreeMB 1351 pixelSha256 84a322102df9d892ace70b90a13032a61d3258b78cab69f8475de2db53b89191 (exit 0, try 1)
+     log t1/A/escape.walker-ids.log; command: npm run still -- --scene world --view escape.walker --tier film --diagnostic ids --out out/work/pairs-t1/t1/A/escape.walker-ids.png
+  B: no still (not drawn)
+  PAIR escape.walker-ids: not whole (A drawn)
+
+The status text of the scripts, whole:
+  started 6:44:59 AM MT, Dec 9; machine space-sandbox; worktree /home/user/wt-trial132
+  worktree was on: scratch/trial132 94f0d35ac33871249e8e6057e90c0fd45ca1805d
+  disk before tree A: 1732 MB free
+  tree A: commit 1ae62470a4108e88a644ba32346c424128668f49 tree 0391e607e65aef4acce4b3e07b89371d72e48e1b tracked changes []
+  build A exit 0, ended 6:45:12 AM MT, Dec 9, free 1395 MB
+  STILL A logrun.test try 1 exit 0 start [6:45:12 AM MT, Dec 9] end [7:14:18 AM MT, Dec 9] seconds 1745.728 leastFreeMB 1390 pixelSha256 d2682df42162deace3bd6c10c485115a0371f0a6179e60dca1e509fd624aa5fa
+  FORECAST over 120 minutes for the share: first pair only
+  disk before tree B: 1391 MB free
+  fatal: Unable to create '/home/user/workspace/Swamp-Temple-Expedition/.git/worktrees/trial132/index.lock': File exists.
+  Another git process seems to be running in this repository, e.g.
+  an editor opened by 'git commit'. Please make sure all processes
+  are terminated then try again. If it still fails, a git process
+  may have crashed in this repository earlier:
+  remove the file manually to continue.
+  checkout B failed
+  fatal: Unable to create '/home/user/workspace/Swamp-Temple-Expedition/.git/worktrees/trial132/index.lock': File exists.
+  Another git process seems to be running in this repository, e.g.
+  an editor opened by 'git commit'. Please make sure all processes
+  are terminated then try again. If it still fails, a git process
+  may have crashed in this repository earlier:
+  remove the file manually to continue.
+  checkout back failed
+  worktree back on:  1ae62470a4108e88a644ba32346c424128668f49; tracked changes []
+  disk after: 1391 MB free; ended 7:14:18 AM MT, Dec 9
+  ended
+  script 2 (n3429) started 7:14:20 AM MT, Dec 9; free 1391 MB
+  tree A still stands (head 1ae62470a4108e88a644ba32346c424128668f49, tracked changes none, dist of script 1's build A): no new build
+  script 3 (pid 27148) was ended by walk_builder at 7:42:34 AM MT, Dec 9 while it only waited for script 2 (it had drawn nothing and changed nothing); script 4 (/tmp/pairs-t1d.sh, after n3439) takes its place
+  STILL A escape.walker try 1 exit 0 start [7:14:20 AM MT, Dec 9] end [8:02:00 AM MT, Dec 9] seconds 2860.546 leastFreeMB 1352 pixelSha256 c2ae13b506aed015239dea7007196166d823133620c524792a6e8a2c9b328892
+  STILL A logrun.test-ids try 1 exit 0 start [8:02:01 AM MT, Dec 9] end [8:02:16 AM MT, Dec 9] seconds 15.04505 leastFreeMB 1351 pixelSha256 4d1779ccee052372107125cf996c1c20b0e7313ac7a55dd2ad23c9d11ee1917e
+  disk before tree B: 1353 MB free
+  fatal: Unable to create '/home/user/workspace/Swamp-Temple-Expedition/.git/worktrees/trial132/index.lock': File exists.
+  Another git process seems to be running in this repository, e.g.
+  an editor opened by 'git commit'. Please make sure all processes
+  are terminated then try again. If it still fails, a git process
+  may have crashed in this repository earlier:
+  remove the file manually to continue.
+  checkout B failed
+  fatal: Unable to create '/home/user/workspace/Swamp-Temple-Expedition/.git/worktrees/trial132/index.lock': File exists.
+  Another git process seems to be running in this repository, e.g.
+  an editor opened by 'git commit'. Please make sure all processes
+  are terminated then try again. If it still fails, a git process
+  may have crashed in this repository earlier:
+  remove the file manually to continue.
+  checkout back failed
+  worktree back on:  1ae62470a4108e88a644ba32346c424128668f49; tracked changes []
+  disk after: 1353 MB free; ended 8:02:16 AM MT, Dec 9
+  ended2
+  script 4 (n3439) started 8:02:18 AM MT, Dec 9; free 1353 MB
+  tree before script 4: head 1ae62470a4108e88a644ba32346c424128668f49; tracked changes []
+  tree A still stands (head 1ae62470a4108e88a644ba32346c424128668f49, tracked changes none, dist of script 1's build A): no new build
+  STILL A escape.walker-ids try 1 exit 0 start [8:02:18 AM MT, Dec 9] end [8:02:33 AM MT, Dec 9] seconds 15.06660 leastFreeMB 1351 pixelSha256 84a322102df9d892ace70b90a13032a61d3258b78cab69f8475de2db53b89191
+  the lock file held by walk_builder is removed, 8:02:33 AM MT, Dec 9
+  disk before tree B: 1352 MB free
+  tree B: commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 tree ca7eaa8f46aa9f1a7ad03fff09f143a8ca68b2e8 tracked changes []
+  build B exit 0, ended 8:02:41 AM MT, Dec 9, free 1348 MB
+  STILL B logrun.test try 1 exit 0 start [8:02:41 AM MT, Dec 9] end [8:32:21 AM MT, Dec 9] seconds 1780.503 leastFreeMB 1316 pixelSha256 4a8e1adb86b802521ee4a83e470dd2708f6b62e2b7f9231fd8a4d7b69ed9f690
+  STILL B logrun.test-ids try 1 exit 0 start [8:32:22 AM MT, Dec 9] end [8:32:37 AM MT, Dec 9] seconds 15.09595 leastFreeMB 1318 pixelSha256 4d1779ccee052372107125cf996c1c20b0e7313ac7a55dd2ad23c9d11ee1917e
+  ROW logrun.test: after half ended 8:32:37 AM MT, Dec 9; script 4 waits for /tmp/pairs-go-escape (push and mail first)

@@ -1,0 +1,12 @@
+command: npm run still -- --scene world --view escape.walker --tier film --out out/work/pairs-t1/t1/A/escape.walker.png
+tree: 1ae62470a4108e88a644ba32346c424128668f49; try 1; start 7:14:20 AM MT, Dec 9
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view escape.walker --tier film --out out/work/pairs-t1/t1/A/escape.walker.png
+
+still: out/work/pairs-t1/t1/A/escape.walker.png
+  the world, the view escape.walker in the state it names: the preset escape at tick 900; from the eyes of a walker who stands at the place the view names (x 0.075, z -15.086, facing 2.15 degrees), looking straight ahead; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 2851.22 s to draw, 4.11 s to load
+  sha256 22c6349d9c4680b013bfcc158f0ffb7aec122b03e5a2a06fec23dbe9d82de6a3
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+end 8:02:00 AM MT, Dec 9; exit 0; seconds 2860.546; least free disk 1352 MB (df -m /, read every 5 s)

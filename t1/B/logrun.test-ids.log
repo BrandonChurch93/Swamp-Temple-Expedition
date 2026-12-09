@@ -1,0 +1,12 @@
+command: npm run still -- --scene world --view logrun.test --tier film --diagnostic ids --out out/work/pairs-t1/t1/B/logrun.test-ids.png
+tree: 84ccf40d59186aaaf8ff218db1478d13c3b7ee64; try 1; start 8:32:22 AM MT, Dec 9
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view logrun.test --tier film --diagnostic ids --out out/work/pairs-t1/t1/B/logrun.test-ids.png
+
+still: out/work/pairs-t1/t1/B/logrun.test-ids.png
+  the world, the view logrun.test in the state it names: the preset logrun at tick 135; from the camera of S06 in area 5; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (1 sample), diagnostic ids, 4.31 s to draw, 7.06 s to load
+  sha256 9ff98ce84adfe9f3a48c25127ab3c299a02c70b6b96b7ecf0bb132817ef48107
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+end 8:32:37 AM MT, Dec 9; exit 0; seconds 15.09595; least free disk 1318 MB (df -m /, read every 5 s)

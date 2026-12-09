@@ -1,0 +1,63 @@
+started 6:44:59 AM MT, Dec 9; machine space-sandbox; worktree /home/user/wt-trial132
+worktree was on: scratch/trial132 94f0d35ac33871249e8e6057e90c0fd45ca1805d
+disk before tree A: 1732 MB free
+tree A: commit 1ae62470a4108e88a644ba32346c424128668f49 tree 0391e607e65aef4acce4b3e07b89371d72e48e1b tracked changes []
+build A exit 0, ended 6:45:12 AM MT, Dec 9, free 1395 MB
+STILL A logrun.test try 1 exit 0 start [6:45:12 AM MT, Dec 9] end [7:14:18 AM MT, Dec 9] seconds 1745.728 leastFreeMB 1390 pixelSha256 d2682df42162deace3bd6c10c485115a0371f0a6179e60dca1e509fd624aa5fa
+FORECAST over 120 minutes for the share: first pair only
+disk before tree B: 1391 MB free
+fatal: Unable to create '/home/user/workspace/Swamp-Temple-Expedition/.git/worktrees/trial132/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+checkout B failed
+fatal: Unable to create '/home/user/workspace/Swamp-Temple-Expedition/.git/worktrees/trial132/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+checkout back failed
+worktree back on:  1ae62470a4108e88a644ba32346c424128668f49; tracked changes []
+disk after: 1391 MB free; ended 7:14:18 AM MT, Dec 9
+ended
+script 2 (n3429) started 7:14:20 AM MT, Dec 9; free 1391 MB
+tree A still stands (head 1ae62470a4108e88a644ba32346c424128668f49, tracked changes none, dist of script 1's build A): no new build
+script 3 (pid 27148) was ended by walk_builder at 7:42:34 AM MT, Dec 9 while it only waited for script 2 (it had drawn nothing and changed nothing); script 4 (/tmp/pairs-t1d.sh, after n3439) takes its place
+STILL A escape.walker try 1 exit 0 start [7:14:20 AM MT, Dec 9] end [8:02:00 AM MT, Dec 9] seconds 2860.546 leastFreeMB 1352 pixelSha256 c2ae13b506aed015239dea7007196166d823133620c524792a6e8a2c9b328892
+STILL A logrun.test-ids try 1 exit 0 start [8:02:01 AM MT, Dec 9] end [8:02:16 AM MT, Dec 9] seconds 15.04505 leastFreeMB 1351 pixelSha256 4d1779ccee052372107125cf996c1c20b0e7313ac7a55dd2ad23c9d11ee1917e
+disk before tree B: 1353 MB free
+fatal: Unable to create '/home/user/workspace/Swamp-Temple-Expedition/.git/worktrees/trial132/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+checkout B failed
+fatal: Unable to create '/home/user/workspace/Swamp-Temple-Expedition/.git/worktrees/trial132/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+checkout back failed
+worktree back on:  1ae62470a4108e88a644ba32346c424128668f49; tracked changes []
+disk after: 1353 MB free; ended 8:02:16 AM MT, Dec 9
+ended2
+script 4 (n3439) started 8:02:18 AM MT, Dec 9; free 1353 MB
+tree before script 4: head 1ae62470a4108e88a644ba32346c424128668f49; tracked changes []
+tree A still stands (head 1ae62470a4108e88a644ba32346c424128668f49, tracked changes none, dist of script 1's build A): no new build
+STILL A escape.walker-ids try 1 exit 0 start [8:02:18 AM MT, Dec 9] end [8:02:33 AM MT, Dec 9] seconds 15.06660 leastFreeMB 1351 pixelSha256 84a322102df9d892ace70b90a13032a61d3258b78cab69f8475de2db53b89191
+the lock file held by walk_builder is removed, 8:02:33 AM MT, Dec 9
+disk before tree B: 1352 MB free
+tree B: commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 tree ca7eaa8f46aa9f1a7ad03fff09f143a8ca68b2e8 tracked changes []
+build B exit 0, ended 8:02:41 AM MT, Dec 9, free 1348 MB
+STILL B logrun.test try 1 exit 0 start [8:02:41 AM MT, Dec 9] end [8:32:21 AM MT, Dec 9] seconds 1780.503 leastFreeMB 1316 pixelSha256 4a8e1adb86b802521ee4a83e470dd2708f6b62e2b7f9231fd8a4d7b69ed9f690
+STILL B logrun.test-ids try 1 exit 0 start [8:32:22 AM MT, Dec 9] end [8:32:37 AM MT, Dec 9] seconds 15.09595 leastFreeMB 1318 pixelSha256 4d1779ccee052372107125cf996c1c20b0e7313ac7a55dd2ad23c9d11ee1917e
+ROW logrun.test: after half ended 8:32:37 AM MT, Dec 9; script 4 waits for /tmp/pairs-go-escape (push and mail first)
