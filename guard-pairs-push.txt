@@ -33,3 +33,14 @@ The branch agent/tools-pairs before: local 0734dc492cb45c5a4f12331bb68992be4b249
 
 THE GUARD: PASSES at every letter (2a, 2b, 2c, 2d); no file is none of the three kinds, so point 3 moves nothing.
 Ended: 8:29:30 AM MT, Dec 9, 2026.
+
+AFTER (the lead's point 4), written 8:30:30 AM MT, Dec 9, 2026 (from the clock).
+Point 3: no file was none of the three kinds; nothing was moved; out/work/kept-from-pairs-push/ was not made.
+The one command, run once in the main clone (/home/user/workspace/Swamp-Temple-Expedition), right after one more `lsof +D <path>` that listed nothing: `git worktree remove --force /home/user/workspace/Swamp-Temple-Expedition/out/work/pairs-push`, 8:30:07 to 8:30:08 AM MT, exit 0, no message. The guard's file was pushed before it (agent/tools-report 2dc6b69d, 8:29 AM MT).
+git worktree list, after:
+    /home/user/workspace/Swamp-Temple-Expedition                    e13d5b16b [agent/tools-record]
+    /home/user/workspace/Swamp-Temple-Expedition/out/work/pairs/wt  1ae62470a (detached HEAD)
+    /home/user/workspace/Swamp-Temple-Expedition/out/work/report-wt 2dc6b69d1 [agent/tools-report]
+The path is gone (test -e: no). Free MB (df -m, the clone's disk): before 1,263; after 2,828 (read at 8:30:08 AM MT); now 2,828.
+The branch that held 0734dc49: agent/tools-pairs, local 0734dc492cb45c5a4f12331bb68992be4b2499c9; on GitHub (git ls-remote) 0734dc492cb45c5a4f12331bb68992be4b2499c9: still at 0734dc49.
+Nothing else was removed: no rm, no git clean, no prune, no other path. out/work/pairs/wt (the scratch worktree of the draws) and out/work/pairs/t1 stand as they stood.
