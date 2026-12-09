@@ -1,6 +1,6 @@
 # engine_builder: report
 
-Time: 3:04 PM MT, Dec 9 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
+Time: 4:27 PM MT, Dec 9 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
 
 FOR THE BATCH: none (the lead's ruling of 4:29 PM MT, Dec 8, n3180, word for word: "not for batch 102, and not for any batch as it stands". The head agent/core-state 0816e7f54a89c9f5c5751a9d468d20f96a4a053d holds the rim rule of the gathering, 5dc82cd2; the five were green whole on 6f074d22, 3:03 to 4:26 PM MT, Dec 8, and over that the head holds words and the kit's files alone, with no five run; it is NOT offered. The rim work is parked until the lead's five conditions stand together on the newest batch; nothing else of mine stands over a244f4fc, which main holds)
 
@@ -43,6 +43,144 @@ FOR THE BATCH: none (the lead's ruling of 4:29 PM MT, Dec 8, n3180, word for wor
 - The five before it, alone on 79950490 (the look point of alligator.test and the mend of the frames kept whole; main d14fd403, batch 84), 9:12 to 10:15 AM MT, MEASURED: green whole: tests 249 files, 2664 passed, 1 expected fail, 2 skipped, 2610.05 s; determinism PASS; perform 0; walk 0; world determinism PASS in 1018 s.
 - The hash that the world determinism prints, old and new (n2930): on 79950490 bb4d5d7cb053436758c735f31f4a3ce76a9ef57a9e607acbd741270f7d44b316, the one the gate printed on batch 84; on 9c6c0033 3f30bd6c0ac0b2c8e191789575dcaf3f245c179c99deaf4f077956cb1ae028e3, the one the gate printed on batch 85 (parts/reports/batch-85.md, line 87), which lacks 3221dad1, 9e9d9457 and d2f4abf1: the hash moved with main, by no commit of mine. MEASURED.
 - Memory in the tests of the run on 9c6c0033, by the sampler every 2 s (ask L), MEASURED: three graphics processes at once at the most, 3,833 MB together (the largest 1,358 MB), all browser processes 8,491 MB in 35, 55 MB left at the least at 10:56 AM MT, and one kill by the kernel two minutes later. On 79950490 it was 76 MB at the least and no kill.
+
+## n3594: the papers' second commit: agent/core-papers 0322c85efb82b747e09b70053f99c93490cee3be over c1992d76e (written 4:26 PM MT, Dec 9; words and one test; nothing drawn, no picture opened, no paid call)
+- The lead's ruling (4:16 PM MT, by n3594): a figure another file of the repo holds is held equal by the test or named by its key without the value; dated measures with place and commit stand. Done in ONE commit over c1992d76e6a06b650f028fc317aeff085913bdb3: head 0322c85efb82b747e09b70053f99c93490cee3be (MEASURED: git ls-remote after the push). Four files and no other: CREDITS.md (5 lines changed; 51 lines), QUEST.md (8 changed; 92), README.md (2 changed; 149), tests/core/papers.test.ts (50 added, 3 removed; 88 lines). No figure changes its meaning.
+- HELD EQUAL BY THE TEST, each figure with its line in the paper and the file that holds it:
+  - CREDITS.md 17 to 21: the versions of three, opentype.js, rolldown, vite and the font's package; CREDITS.md 29, 30, 34, 35: the versions of the SDK, typescript, vitest, playwright-core, the headset emulator and meshoptimizer. Held to package-lock.json (packages, node_modules/NAME, version). The same case holds that CREDITS.md names every package under dependencies and devDependencies of package.json: a new package needs its line.
+  - README.md 5: a film of at most 180 seconds: config/showcase.json 2723 (film.maxSeconds).
+  - README.md 21: Node 20 or newer: package.json 8 (engines.node).
+  - README.md 75: the samples of the three tiers: config/showcase.json, tiers (2707 on).
+  - README.md 76: the config's seed 1936: config/showcase.json 108 (seed); the seed's range, 0 to 4294967295: src/capture/interface.ts 145.
+  - README.md 78: the names of the diagnostic views: src/capture/interface.ts 44 (DIAGNOSTICS); the word "twelve" is taken out, the list stays.
+  - README.md 57 to 67: the left column of the keys at a desktop: src/capture/desktop.ts 40 to 50 (DESKTOP_KEYS, with).
+  - QUEST.md 30: 200,000 triangles, 100 draw calls, 256 MB of textures, and the note's own words: config/showcase.json 3241 on (budgets.rough).
+  - QUEST.md 43: 400 MB in all, 10 MB the largest file, 25 MB the first load: config/showcase.json 3251 on (budgets.site).
+  - QUEST.md 45 and 47: 60 ticks a second: config/showcase.json 2681 (clock.tickHz).
+  - QUEST.md 22: method.scenery is baseline: config/showcase.json 2556.
+  - QUEST.md 35, 36, 37: the samples of the three tiers in the rows' names: config/showcase.json, tiers.
+- NAMED BY ITS KEY, WITHOUT THE VALUE:
+  - CREDITS.md 31, 32, 33: the versions of Chromium's build, of Blender and of ffmpeg: named as ASSETS.md gives them (Terms of the tools).
+  - CREDITS.md 46: the ledger: the count of its calls, the times of its first and last row, the credits charged and the calls by model are taken out; the line names audio/LEDGER.csv and its keys time_mt, model, charged_credits, running_total. The count of the records under audio/records is taken out too. That ElevenLabs was called still stands there, on the ledger.
+  - QUEST.md 40: "each over the 256 MB of budgets.rough" now reads "each over budgets.rough.textureMb". QUEST.md 62: "against 200,000 and 100" now names the triangles and the draw calls of budgets.rough. QUEST.md 63: the second "method.scenery is baseline" now reads "method.scenery, as above".
+  - README.md 149: "five packages" now reads "these packages" (the names stay; a measure of the site built from main 23256994).
+  - Line numbers into files that grow are replaced by the entry's own heading and date: QUEST.md 40 (kit/PROGRESS.md, Render budget, the line that begins "To weigh in Phase 2"), QUEST.md 47, 80, 81 (kit/PROGRESS.md, Decisions made by the Builder, Dec 3, 2026, 5:14 AM and 6:28 AM MT), QUEST.md 42 (src/core/REPORT.md, by its heading), QUEST.md 45 (src/perform/REPORT.md, by its heading, mend 7, Dec 8, 2026, at 1854c0d3).
+- LEFT AS THEY ARE, and why: the dated measures of QUEST.md's table (each with its day, its place and its commit), the 41,080 ticks and 684.67 s of the performer's take (a measure of Dec 8, 2026, at 1854c0d3), the size of the site at 23256994, and the copyright lines of CREDITS.md (read from the notices file of that site; no tracked file holds them). The line numbers into kit/01 to kit/09 stay: no one rewrites those files. The words quoted from kit/03-METHOD.md 366 stay as a quote with its line. The examples in README.md's tables (?seed=7, --frame 45 and the like) are examples, not figures of another file.
+- The case of c1992d76 that holds README.md to every script of package.json is unchanged (the lead: every new script needs its README line in the same merge). The four cases of c1992d76 are unchanged, word for word; three cases are added after them, and the head of the file reads package-lock.json and config/showcase.json.
+- The test alone in the branch's tree (npx vitest run tests/core/papers.test.ts): 7 of 7. tsc on the one file, strict: exit 0. NOT RUN, by n3594: npm test whole, page tests.
+- THE BROKEN COPIES I SAW RED (MEASURED: one change at a time in a paper, the test run alone, the paper put back and its sha256 compared; 19 changes, each red in the case that should hold it; all put back: 7 of 7):
+
+    CREDITS.md: '| 0.185.0 |' -> '| 0.185.1 |': 1 failed; red: ['CREDITS.md gives each package in t']
+    CREDITS.md: '`meshoptimizer` 1.1.1' -> '`meshoptimizer`': 1 failed; red: ['CREDITS.md gives each package in t']
+    README.md: 'at most 180 seconds' -> 'at most 181 seconds': 1 failed; red: ['README.md gives the figures of the']
+    README.md: '`preview` (4)' -> '`preview` (8)': 1 failed; red: ['README.md gives the figures of the']
+    README.md: "the config's, 1936." -> "the config's, 1937.": 1 failed; red: ['README.md gives the figures of the']
+    README.md: 'Node 20 or newer' -> 'Node 22 or newer': 1 failed; red: ['README.md gives the figures of the']
+    README.md: '4294967295' -> '4294967296': 1 failed; red: ['README.md gives the figures of the']
+    README.md: '`texels`, ' -> '': 1 failed; red: ['README.md gives the figures of the']
+    README.md: '| Shift, held |' -> '| Shift |': 1 failed; red: ['README.md gives the figures of the']
+    README.md: 'npm run judged' -> 'npm run judgd': 2 failed; red: ['README.md names every command of p', 'name no command that package.json ']
+    QUEST.md: '200,000 triangles' -> '250,000 triangles': 1 failed; red: ['QUEST.md gives the figures of the ']
+    QUEST.md: 'not measured; the Quest stage' -> 'not yet measured; the Quest stage': 1 failed; red: ['QUEST.md gives the figures of the ']
+    QUEST.md: '400 MB in all' -> '500 MB in all': 1 failed; red: ['QUEST.md gives the figures of the ']
+    QUEST.md: 'at 60 ticks' -> 'at 50 ticks': 1 failed; red: ['QUEST.md gives the figures of the ']
+    QUEST.md: 'steps 60 times' -> 'steps 50 times': 1 failed; red: ['QUEST.md gives the figures of the ']
+    QUEST.md: 'is `baseline`)' -> 'is `splats`)': 1 failed; red: ['QUEST.md gives the figures of the ']
+    QUEST.md: '(1 sample)' -> '(2 sample)': 1 failed; red: ['QUEST.md gives the figures of the ']
+    QUEST.md: '(4 samples)' -> '(8 samples)': 1 failed; red: ['QUEST.md gives the figures of the ']
+    QUEST.md: '(16 samples)' -> '(32 samples)': 1 failed; red: ['QUEST.md gives the figures of the ']
+    all put back: 7 passed (7)
+
+- Every line of tests/core/papers.test.ts, as it stands at 0322c85e (88 lines; lines 2 to 5, 13 to 23 and 53 to 87 are new or changed against c1992d76, by git diff):
+
+    // The papers at the root of the repo (kit/01-BRIEF.md, deliverable 5; kit/06-ASSETS.md, Outside files): README.md,
+    // QUEST.md and CREDITS.md are there, and each command they name is one that package.json has. A figure that another
+    // file of the repo holds (a package's version, a value of the config, a list of the page's code) stands in a paper
+    // only as that file has it, and the cases below hold the two equal. The papers hold no count of the register's rows
+    // and no sum of the ledger (they name the file and its key), so nothing here reads those. It reads text only.
+    import { readFileSync } from 'node:fs';
+    import { resolve } from 'node:path';
+    import { describe, expect, it } from 'vitest';
+
+    const ROOT = resolve(__dirname, '..', '..');
+    const read = (file: string): string => readFileSync(resolve(ROOT, file), 'utf8');
+    const PAPERS = ['README.md', 'QUEST.md', 'CREDITS.md'];
+    const pack = JSON.parse(read('package.json')) as Record<'scripts' | 'dependencies' | 'devDependencies' | 'engines', Record<string, string>>;
+    const scripts = Object.keys(pack.scripts);
+    const lock = (JSON.parse(read('package-lock.json')) as { packages: Record<string, { version: string } | undefined> }).packages;
+    const config = JSON.parse(read('config/showcase.json')) as {
+      seed: number;
+      clock: { tickHz: number };
+      film: { maxSeconds: number };
+      method: { scenery: string };
+      tiers: Record<'rough' | 'preview' | 'film', { samples: number }>;
+      budgets: { rough: { triangles: number; drawCalls: number; textureMb: number; note: string }; site: { totalMb: number; largestFileMb: number; firstLoadMb: number } };
+    };
+
+    describe('the papers at the root of the repo', () => {
+      it('are there, each with a heading and words under it', () => {
+        for (const paper of PAPERS) {
+          const text = read(paper);
+          expect(text.startsWith('# '), paper).toBe(true);
+          expect(text.split('\n').length, paper).toBeGreaterThan(10);
+        }
+      });
+
+      it('name no command that package.json lacks', () => {
+        for (const paper of PAPERS) {
+          for (const [, name] of read(paper).matchAll(/npm run ([a-z:]+)/g)) expect(scripts, `${paper}: npm run ${name}`).toContain(name);
+        }
+      });
+
+      it('README.md names every command of package.json, and says which planned ones are not there', () => {
+        const text = read('README.md');
+        for (const name of scripts) expect(text.includes(name === 'test' ? 'npm test' : `npm run ${name}`), name).toBe(true);
+        const lacking = /Not in `package\.json` today: ([^.]+)\./.exec(text);
+        expect(lacking).not.toBeNull();
+        for (const [, name] of lacking![1].matchAll(/`([a-z:]+)`/g)) expect(scripts, name).not.toContain(name);
+      });
+
+      it('README.md names the four modes and the five parameters of the review menu, each with an example', () => {
+        const text = read('README.md');
+        for (const mode of ['live', 'autopilot', 'capture', 'probe']) expect(text, mode).toContain(`\`?mode=${mode}\``);
+        for (const word of ['tier', 'seed', 'preset', 'view', 'stats']) expect(text, word).toMatch(new RegExp(`\\| \`${word}\` \\|.*\`\\?${word}=`));
+      });
+
+      it('CREDITS.md gives each package in the version package-lock.json holds, and names every package package.json asks for', () => {
+        const given = [...read('CREDITS.md').matchAll(/`([^`]+)`(?: \([^)]*\))?(?: \|)? (\d+\.\d+\.\d+)/g)];
+        for (const [, name, version] of given) expect(lock[`node_modules/${name}`]?.version, name).toBe(version);
+        const names = given.map(([, name]) => name);
+        for (const name of Object.keys({ ...pack.dependencies, ...pack.devDependencies })) expect(names, name).toContain(name);
+      });
+
+      it('README.md gives the figures of the config and the lists of the page as those files hold them', () => {
+        const text = read('README.md');
+        expect(text).toContain(`at most ${config.film.maxSeconds} seconds`);
+        expect(text).toContain(`\`rough\` (${config.tiers.rough.samples} sample a pixel, the default), \`preview\` (${config.tiers.preview.samples}) or \`film\` (${config.tiers.film.samples})`);
+        expect(text).toContain(`the seed is the config's, ${config.seed}.`);
+        expect(text).toContain(`Node ${pack.engines.node.replace('>=', '')} or newer`);
+        const code = read('src/capture/interface.ts');
+        expect(text).toContain(`a whole number from 0 to ${/whole number from 0 to (\d+)/.exec(code)![1]}`);
+        expect(text).toContain(`${/export const DIAGNOSTICS = \[([^\]]+)\]/.exec(code)![1].replace(/'/g, '`')}.`);
+        const keys = [...read('src/capture/desktop.ts').matchAll(/\{ with: '([^']+)'/g)];
+        expect(keys.length).toBeGreaterThan(0);
+        for (const [, key] of keys) expect(text, key).toContain(`| ${key} |`);
+      });
+
+      it('QUEST.md gives the figures of the config as config/showcase.json holds them', () => {
+        const text = read('QUEST.md');
+        const { rough, site } = config.budgets;
+        expect(text).toContain(`${rough.triangles.toLocaleString('en-US')} triangles, ${rough.drawCalls} draw calls, ${rough.textureMb} MB of textures`);
+        expect(text).toContain(`"${rough.note}"`);
+        expect(text).toContain(`${site.totalMb} MB in all, ${site.largestFileMb} MB the largest file, ${site.firstLoadMb} MB the first load`);
+        expect(text).toContain(`ticks at ${config.clock.tickHz} ticks a second`);
+        expect(text).toContain(`the state steps ${config.clock.tickHz} times a second`);
+        expect(text).toContain(`\`method.scenery\` in \`config/showcase.json\` is \`${config.method.scenery}\``);
+        expect(text).toContain(`rough tier (${config.tiers.rough.samples} sample)`);
+        expect(text).toContain(`preview tier (${config.tiers.preview.samples} samples)`);
+        expect(text).toContain(`film tier (${config.tiers.film.samples} samples)`);
+      });
+    });
 
 ## n3559: the papers by the second way, on lead/batch16: agent/core-papers c1992d76e6a06b650f028fc317aeff085913bdb3 (written 3:04 PM MT, Dec 9; words and one test; nothing drawn, no picture opened, no paid call)
 - The lead's ruling (2:58 PM MT, by n3559): no figure in a paper that a hand must move at every register write. I took THE SECOND WAY: the papers point to parts/PARTS.json and hold no count of its rows; the two new cases on the counts are left out. No case on main is touched; no file of tools'; no file outside the four allowed.
@@ -929,4 +1067,4 @@ p1 and p3 stand as in the report before this one; p2 is new in this report. No g
 - No push of the work branch between 12:01 and 1:31 PM MT (90 minutes, over the 20 of the rule), said plainly as a lapse: the first mend was written and green in its unit tests by 12:54 PM MT and I held it back to measure it on the page first (the survey ran in the scratch tree, not in mine); it should have gone out then with its measure owed.
 - No push of the work branch between 2:57 and 3:33 PM MT (36 minutes, over the 20 of the rule) and between 3:34 and 4:12 PM MT (38 minutes): the stills and then the survey ran in the scratch tree, one heavy job at a time, and there was nothing new to push until their records were written.
 - Pushes of the work branch since the report of 12:25 PM MT, Dec 8: at 3:02 PM MT, Dec 8 (6f074d22: the rim rule as mended, its pinning test, the record, main merged twice). Between 12:21 PM and 3:02 PM MT there was no push of the work branch (over the 20 minutes of the rule): the ways to mend the air's share were drawn and measured in scratch one after another and nothing was committed until the lead's three conditions stood together. Then at 4:47 PM MT, Dec 8 (52e53eba and at once ac874d1d: the record of the five, the ruling and the trial, main merged), at 5:01 PM MT, Dec 8 (8466a0d3: the record of n3185, main merged), at 5:29 PM MT, Dec 8 (a40fc421: the record of n3197, main merged), at 5:49 PM MT, Dec 8 (dd26d494: the record of n3216, main 2927407a merged), at 6:06 PM MT, Dec 8 (cf31d7f6: the record of n3223, src/core/REPORT.md alone), at 6:26 PM MT, Dec 8 (301b0250: main 71194540 merged, which holds batch 102; tsc 0) and at 8:12 PM MT, Dec 8 (e4b3de57: main b279374b merged, two files of the kit; tsc 0). Between 6:26 and 8:12 PM MT there was no push of the work branch: nothing was committed, the work was on paper and the trial waits for 9:16 PM. Between 3:02 and 4:47 PM MT there was no push of the work branch: the five ran on the head from 3:03 to 4:26 PM and nothing is edited in a tree while a five runs in it. Then at 8:12 PM MT, Dec 8 (e4b3de57: main b279374b merged) and at 9:56 PM MT, Dec 8 (1fda5d2d: the record of n3232, n3242, n3246, n3306 and the trial, src/core/REPORT.md alone; b7fede04: main 26f096a4 merged, tsc 0). Between 8:12 and 9:56 PM MT there was no push of the work branch: nothing was committed, and the trial ran in scratch from 9:16 to 9:52 PM. Then at 11:43 PM MT, Dec 8 (e0b3c733: the record of the five on b7fede04; 815465ef: main 6bb9734b merged, tsc 0). Between 9:56 and 11:43 PM MT there was no push of the work branch: the five ran on the head from 10:07 to 11:29 PM and nothing is edited in a tree while a five runs in it.
-- Disk, MEASURED: 1746 to 1756 MB free while a trial's own built site stood in the scratch tree (under the 2 GB of the rule; the site goes at each trial's end); 1956 MB at 3:03 PM MT, Dec 8, under the 2 GB: frames of dropped trials and old scratch were removed (about 100 MB; a trial or git makes them again), 2051 MB before the five began; 1419 MB at 3:04 PM MT, Dec 9. 1,483 MB at 5:47 PM MT, Dec 8 while the scratch tree's site stood for the seven looks on batch 102 (336 MB; removed at 5:50 PM when the looks had ended; a build makes it again). Shortly before 6:35 PM MT, Dec 8 I removed the old scratch tree out/work/wt-b12 (838 MB; its branch stays, and git worktree add makes it again), so that 1,500 MB stay free beside the site of the trial of n3246: 2,617 MB free after it. While the trial ran (9:16 to 9:52 PM MT, Dec 8) the least was 2,239 MB free by its own log lines; its site is removed again.
+- Disk, MEASURED: 1746 to 1756 MB free while a trial's own built site stood in the scratch tree (under the 2 GB of the rule; the site goes at each trial's end); 1956 MB at 3:03 PM MT, Dec 8, under the 2 GB: frames of dropped trials and old scratch were removed (about 100 MB; a trial or git makes them again), 2051 MB before the five began; 1419 MB at 4:27 PM MT, Dec 9. 1,483 MB at 5:47 PM MT, Dec 8 while the scratch tree's site stood for the seven looks on batch 102 (336 MB; removed at 5:50 PM when the looks had ended; a build makes it again). Shortly before 6:35 PM MT, Dec 8 I removed the old scratch tree out/work/wt-b12 (838 MB; its branch stays, and git worktree add makes it again), so that 1,500 MB stay free beside the site of the trial of n3246: 2,617 MB free after it. While the trial ran (9:16 to 9:52 PM MT, Dec 8) the least was 2,239 MB free by its own log lines; its site is removed again.
