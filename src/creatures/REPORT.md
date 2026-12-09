@@ -1,9 +1,25 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:06 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:11 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:11 AM MT, Dec 9: slip 348 said; the judged views that hold the spider, measured by code, no draw
+
+- SLIP 348, said plainly: after a cut of my memory (about 12:07 AM MT, Dec 9, nothing running) I went on BEFORE the reread of my saved brief, though the first line of my own summary said the reread comes first. Seven commands: reads of my notes, of my scratch tools, of the config's views, of `src/creatures/spider/draw.ts`, `rig.ts`, `tests/creatures/hall.ts` and `src/build/view-cameras.ts`; one scratch probe test written into the tree, run alone (about 2 s) and removed (0 files differ); reads by git, of `parts/PARTS.json` by code and of the ends of the four on `b8ec2abe`. No picture opened or made, no draw, no commit, no push, no mail, nothing deleted but the probe's own copy. The reread was done whole after them, nothing running.
+- MEASURED by that probe (a scratch test, no draw; on this branch's tip, whose `src/creatures/spider/system.ts` equals that of `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`), for every view of the config at its own state and tick: 41 points of the spider (its middle, the corners of its body's boxes, each leg's root, knee and tip) against the view's frame and against the still solids of `world/layout.json`:
+  - `spider.test` (the camera of picture 08): reared, drawn, 3.47 m off; 39 of 41 points inside the frame, 36 behind no solid.
+  - `spider.walker`: reared, drawn, 3.41 m off; 35 inside, 33 behind no solid.
+  - `roots.test` (picture 07) and `roots.walker`: up in the webs at the hall's far end, drawn, 12.58 m and 11.91 m off; 41 inside, 41 behind no solid. The webs' own sheets are drawn parts and no solids of the layout: whether they cover it there is UNKNOWN by this probe.
+  - `logrun.test` (picture 06): in the webs, 26.03 m off; 41 inside, 41 behind no solid. `gate.test` (picture 05): 39.64 m off; 8 of 41 behind no solid.
+  - `escape.test` (picture 13) and `escape.walker`: fallen, taken by the flood, not drawn (0 parts): the change of the commit `4cb20be27e656e039f8d234922b47461d9346a55`.
+  - Every other view with a state: all its points behind a still solid, outside the frame or behind the camera. `hands.test` (beside no picture, on the boardwalk): the probe read no camera for it; UNKNOWN by it.
+- What the thirty-eighth take changes of the drawing: the legs' joints alone (a joint's darker skin in the bend's fold, no dark band round the leg). So the views it changes are the two of the fight, `spider.test` and `spider.walker`; in `roots.test`, `roots.walker`, `logrun.test` and `gate.test` the animal stands 12 m to 40 m off, and whether one point of a picture differs there is UNKNOWN: no draw is made now (n3338).
+- The rows the head would change, named, not changed (MEASURED from `parts/PARTS.json` and the take's own diff): `spider.body` alone: its script's commit on the bake branch and the sums of its four files (`body.json`, `model.json`, `spider.glb`, `spider.rough.glb`). `spider.legs` and `spider.fangs` stay recorded as stand-ins by it.
+- Next: the five lines to the deputy by mail, then `report.md` anew with the offer `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`.
+- Free at this entry: 1512 MB. Nothing runs.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 12:06 AM MT, Dec 9: the deputy's note n3338 has come; the feelers' draw stopped; slip 347 said
 
 - The deputy's note n3338 (its stamp 12:02 AM MT, Dec 9) passes on a rule it names as the lead's own of 12:00 AM MT: what was made after 10:07 PM MT, Dec 8, and changes a drawn frame does not land, save a stand-in becoming its built part or a listed fault's mend on the lead's word. By it the thirty-ninth take (`7fd761cc064ebb47eb0f478b40fb3ec949d404b1`, the feelers) is not for the batch and stays on this branch, and the draw of the feelers is not made.
