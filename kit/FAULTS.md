@@ -81,7 +81,9 @@ none
 
 ### `sideroom` · The side room
 
-none
+| No. | Found (round, MT) | Time in the clip | Place in the frame | Kind | How bad | Cropped picture | State | Words |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `sideroom-1` | No round: found by the lead's measure of a proof still, Dec 8, 2026, 11:03 PM MT; proven by `walk_builder`'s probe, 11:16 PM MT | No clip: the still of the walker at the preset `sideroom`, tick 0 | The whole frame: 921,600 px of one part, the side passage's roof | Parts pass through each other | Not graded: no two fresh reviewers have seen it (rule 41). The lead's reading: severe if the live walk carries him upright there, because the viewer then looks from inside the roof. Dec 8, 2026, 11:36 PM MT: the condition of the lead's reading is now met, so the lead's reading is severe (a reading, not the grade) | none | `open` | The lead, Dec 8, 2026, 11:20 PM MT: "The layout's roof over the side passage (lowest face y 0.5, x -5.2 to -2.65) does not rise with the six steps: at the stair's head an upright walker's eyes (1.65 m) are over that face from x -4.41 to -5.2, by 0.15 m on the landing and 0.305 m on the raised slab. The sideroom preset stands his eyes inside the roof's box, so its frame is the roof alone. The performer's take lowers his head there (whole.ts line 573): 746 ticks under the roof, none over, closest 0.08 m under it at tick 28722." The live walk's eye there: UNKNOWN until `walk_builder`'s line. The camera's near distance: 0.05 m (`engine.cameraNearM`). The mend is drafted only; nothing of it is built before the lead's word. Added Dec 8, 2026, 11:36 PM MT, on the lead's word: the live walk carries him upright there. No code lowers his head under a roof (MEASURED by reading): `src/capture/desktop.ts` line 195 (the head stands at eye height unless the lower key is held), `src/capture/headset.ts` line 118 (the tracked head as it is), `src/walk/state.ts` lines 337 to 340. `walk_builder`'s probe of 11:31 PM MT (STATED): 37 ticks from x -4.41 to -5.2, eyes over the roof's lowest face at 37 of 37, at most 0.305 m; with the lower key held, 0 of 37. |
 
 ### `heart` · The heart
 
