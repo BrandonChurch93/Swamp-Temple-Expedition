@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 4:38 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 4:44 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -39,6 +39,14 @@ creatures_builder to the lead. Written 4:38 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 4:44 AM MT, Dec 9: the after side's rough stills are drawn; the before side runs; slip 378
+
+- The proof's rough stills on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, after side: read from the run's own status file, all 22 rows lie there, each with its record file (`landing.test` kept from the timed first still, 21 drawn in the second run, every one ended with exit 0, the last at 4:43:07 AM MT; six took 120 s or more, 148 s at most, and each of them wrote its record and ended with 0: none was cut). The before side on main `1ae62470a4108e88a644ba32346c424128668f49` (tree `0391e607e65aef4acce4b3e07b89371d72e48e1b`) was started at 4:44:24 AM MT: the build first, then the 22 rows, the same tier, the same machine, one at a time. Free on my machine before it: 1,354 MB. Then, by the deputy's note n3415, `npm test` whole once on the head, alone, nothing drawing beside it; the film and ids stills of the eight named rows after it. No pair is compared yet, and no still of the proof is opened.
+- That head is NOT GREEN YET (the lead's word in n3415): I name it green nowhere before that whole run has ended with 0 and the lead has read its raw output.
+- Slip 378, said here as my brief asks: after a cut of my memory at about 4:39 AM MT I went on before the reread of my brief: four commands (one poll of the wait beside the stills, a read of my own scratch runner, a new wait started, one poll of it). No commit, no push, no mail, no picture opened or made, no draw started or stopped, nothing deleted, nothing written. The reread was then done whole, with nothing running, before the before side was started. Twenty-five slips (354 to 378) since the report `c6e459e1`; the reread did not hold sixty-one times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 553.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 4:38 AM MT, Dec 9: the proof's rough stills go on (after side)
 
 - The proof's rough stills on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, after side, one at a time, lossless, each with its record file: read from the run's own status file, `landing.test` kept from the timed first still and 18 further stills ended with exit 0 (the newest at 4:37:38 AM MT); none ended otherwise. Next, when this side has ended: the before side on main `1ae62470a4108e88a644ba32346c424128668f49`, the same tier, the same machine. Then, by the deputy's note n3415, `npm test` whole once on the head, alone, nothing drawing beside it; the film and ids stills of the eight named rows after it. No pair is compared yet, and no still of the proof is opened.
