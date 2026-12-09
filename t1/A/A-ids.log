@@ -1,0 +1,13 @@
+tree /home/user/workspace/Swamp-Temple-Expedition/out/work/t1A, HEAD 1ae62470a4108e88a644ba32346c424128668f49, git status --short lines 0
+command: npm run still -- --scene world --view roots.walker --tier film --diagnostic ids
+start 08:02:22 MST Dec 9 (1796828542); free 2198 MB (df -m /)
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view roots.walker --tier film --diagnostic ids
+
+still: out/work/stills/view-roots.walker-ids-film-2720x1530.png
+  the world, the view roots.walker in the state it names: the preset roots at tick 0; from the eyes of a walker who stands at the place the view names (x 0.075, z -15.086, facing 2.15 degrees), looking straight ahead; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (1 sample), diagnostic ids, 3.89 s to draw, 3.60 s to load
+  sha256 f8077ae6c490f5a3a25833e0ea0d7efddd22e8e9f95499b59d74794ad48b763c
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+end 08:02:33 MST Dec 9 (1796828553); seconds 11; exit 0; least free 2198 MB (df -m /, read every 15 s)

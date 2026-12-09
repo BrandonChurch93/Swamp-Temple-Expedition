@@ -1,0 +1,32 @@
+t1/pairs.txt: the proof draw of note n3434 (the deputy, Dec 9, 2026), one judged row, `roots.walker`, by hero_second_builder on its own machine.
+Written 8:05:28 AM MT, Dec 9, 2026 (the clock, `TZ=America/Boise date`) by the scratch script `pairs.py` that lies beside this file. This branch is never merged anywhere and is never a base. Nothing is offered and nothing is judged here.
+Machine: 4 cores (`nproc`), boot id 3a93277d-f7f1-4961-a49b-4bc260077216 (`/proc/sys/kernel/random/boot_id`).
+Each tree: a scratch git worktree under `out/work/` of my main clone, detached at the named head, `git status --short` empty before each draw (the first line of each log), the page built there by `npm run build` (`build.log`). Each tree's tracked files are hard links of my main clone's or of the other tree's where the blobs are the same (two full checkouts did not fit the disk); tree A was held against its head's tree by git with a fresh index after its two draws (0 of 3,142 tracked files differ; nothing untracked beside what git ignores).
+Tools named: file sha256 = `sha256sum`; pixel hash = the record's own `pixelSha256`, written by the build's still tool (`tools/still.mjs`); times = `date` in the scratch script `draw.sh`, which wraps the one command; seconds = end minus start of that command by `date +%s`; the draw's own seconds = the record's `seconds` and `loadSeconds`; least free disk = `df -m /` read before the draw and every 15 s while it ran; differing px = `compare.py` (PIL reads the pixels, numpy counts; a px differs when any channel differs).
+
+== t1/A/ : BEFORE, main, tree 1ae62470a4108e88a644ba32346c424128668f49 ==
+- BEFORE film: `A/view-roots.walker-film-2720x1530.png` (4895100 bytes, 2720 by 1530, tier film, diagnostic None), record `view-roots.walker-film-2720x1530.json`, log `A-film.log`.
+  file sha256 d08026e2b0cf8f12dfea246c342f13f52df4d950a76bc622586fa64bc6309827 (the same in the record)
+  pixel hash  b402ca93cfb1008f5a56947a7657b911ccf172e2d557772c548d238aa6beead7
+  command: `npm run still -- --scene world --view roots.walker --tier film`
+  start 07:25:12 MST Dec 9; end 08:02:00 MST Dec 9; 2208 s command start to end; the draw's own 2197.083 s to draw, 3.157 s to load; exit 0
+  least free disk 2197 MB; free before the draw 2202 MB
+  record: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49, changed false; code.commit the same, commitDirty false; made 2026-12-09T15:02:00.417Z
+- BEFORE ids: `A/view-roots.walker-ids-film-2720x1530.png` (93436 bytes, 2720 by 1530, tier film, diagnostic ids), record `view-roots.walker-ids-film-2720x1530.json`, log `A-ids.log`.
+  file sha256 f8077ae6c490f5a3a25833e0ea0d7efddd22e8e9f95499b59d74794ad48b763c (the same in the record)
+  pixel hash  efdea3f7dd2d25b85e3ad76adc319d5d4edc52755459c1833462d9d7fde06d0a
+  command: `npm run still -- --scene world --view roots.walker --tier film --diagnostic ids`
+  start 08:02:22 MST Dec 9; end 08:02:33 MST Dec 9; 11 s command start to end; the draw's own 3.893 s to draw, 3.6 s to load; exit 0
+  least free disk 2198 MB; free before the draw 2198 MB
+  record: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49, changed false; code.commit the same, commitDirty false; made 2026-12-09T15:02:32.871Z
+
+== t1/B/ : AFTER, the creatures' head (origin/agent/creatures-take38), tree 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 ==
+- AFTER film: not here as this is written.
+- AFTER ids: not here as this is written.
+
+== The records' machine, graphics, browser and versions ==
+- Read from the records by code (Afilm, Aids): Afilm against Aids: the same (compared: `versions`, `browser`, `graphics` whole, and `machine` without `freeMemoryGb`, which is the free memory at the draw).
+- Afilm: machine {"host": "space-sandbox", "platform": "linux 6.1.155", "cpus": 4, "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz", "memoryGb": 8.3, "freeMemoryGb": 5.5, "node": "v20.20.2"}; browser {"build": 1255, "kind": "shell", "version": "159.0.8154.6"}; graphics.renderer ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); versions {"app": "0.0.0", "three": "0.185.0", "vite": "8.4.1", "typescript": "7.0.2"}
+
+== The pairs, differing px by code ==
+- Not counted as this is written: the AFTER half is not drawn yet.
