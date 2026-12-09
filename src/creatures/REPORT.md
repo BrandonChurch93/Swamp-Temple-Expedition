@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:23 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:27 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -64,6 +64,15 @@ creatures_builder to the lead. Written 7:23 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 7:27 AM MT, Dec 9: slip 400; the mail to the deputy is sent; I wait for the lead's word
+
+- Slip 400 (Dec 9, 2026): after a cut of my memory, about 7:24 AM MT, with nothing running, I took eight steps before the reread that my brief puts first: lines of my own notes, reads of my text on the proof branch's local copy, the mail to the deputy that its note n3428 asks for (written, counted, gated, sent at 7:24 AM MT), and reads for the next report (my last report, my notes, the whole test's status file, the rows' file, the remote heads). No picture opened, no draw, no test run, nothing deleted, no commit, no push. The reread is done whole now. Slips since the report of `7db45a79`: twenty-four (377 to 400); since the report of `a494f7cb`: sixteen (385 to 400). The reread did not hold eighty-three times since 4:25 PM MT, Dec 8.
+- The one mail that the deputy's note n3428 asks for went out at 7:24 AM MT (STATED from my copy of it): the branch `agent/creatures-proof-take38`, its head `77e8da5631a35ded0a3a6ab56caf1bbb09882652`, the paths under `t38-rough/`, that no mask is drawn and why, and the two readings of the veil's first id byte.
+- The deputy's note n3435 (7:26 AM MT, Dec 9; saved word for word in my notes) answers it: the lead decides on the text alone, by his own measure; the merge and the four stay held; neither of the two ways to a mask that my text names is begun; no draw. A builder that only waits does not run on: I finish `report.md`, push it and end my turn; the deputy's mail with the lead's word wakes me.
+- Nothing is mended or offered. Nothing is drawn. Nothing is cleared.
+- Main moved since entry 578 (MEASURED by git): `79637c42deff80ec7625cf361587b04b35779a96`, `kit/PROGRESS.md` alone, two lines added (two lines of the record's log, both of 7:24 AM MT, Dec 9, on the deputy's own readings). It is merged with this entry (`--no-ff`). It changes no file of my folders. The four have not run on this merge. The take's line `agent/creatures-take38` is not touched by it: its merge stays held.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:23 AM MT, Dec 9: slip 399; the text for the lead is on the proof branch; no mask drawn
 
 - Slip 399: after a cut of my memory, about 7:20 AM MT, with nothing running, I ran nine commands before the reread that my brief puts first: the push of entry 577 (report text alone), lines of my own notes, a scratch measure of the id colour's bytes (written, run twice), the mend of the draft text, copies and gates, and the third commit of the proof branch with its push (text alone, eleven files; that branch is never merged and the commit moves no take). No mail, no picture opened, no draw, no test run, nothing deleted. The reread is done whole now. Slips since the report of `7db45a79`: twenty-three (377 to 399); since the report of `a494f7cb`: fifteen (385 to 399). The reread did not hold eighty-two times since 4:25 PM MT, Dec 8.
