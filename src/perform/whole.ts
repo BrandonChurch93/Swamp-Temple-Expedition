@@ -565,7 +565,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { actedAt?: number[]; wary?: number; aside?: number; unpassed?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true; shown?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { actedAt?: number[]; wary?: number; aside?: number; unpassed?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; kept?: { hand: HandName; from: number; until: number | null; was: number; at: Vec3 } | null; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true; shown?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -1038,6 +1038,43 @@ function backLookTick(p: Performer, r: Route): void {
 }
 
 /**
+ * Keeps the hand at his left low, empty as it is, from here until he has gone a step from where he stands
+ * (walk.stepLengthM) or it takes a thing (`keptTick`):
+ * asked where the hand at his right puts a thing away and goes straight on to the thing he takes next from where he
+ * stands (`takesNext`), his look down on that thing. The hand at his left had gone down with the other (`lowTick`)
+ * and came up to its rest again as the other was let go for the putting away: at the idol, the roots cut, the tips
+ * of its fingers stood in the lower left corner of his look down, above the lowest tenth of his frame, for more
+ * than three seconds, while he put the blade away, took the idol and looked at it (MEASURED Dec 8, 2026, 6:11 PM MT:
+ * ticks 34,031 to 34,315, above the lowest tenth at 208 of them; SEEN at tick 34,100; the lead's note n3030, point
+ * 3: "hands and what they carry rest low; at most a tip shows at the frame's lower edge").
+ */
+function keepLow(p: Performer, r: Route): void {
+  const hand = p.leftHand;
+  if (p.walking || !(HANDS in p.state.slots) || (handsOf(p).hands[hand].holds ?? null) !== null) return;
+  r.kept = { hand, from: p.state.tick, until: null, was: p.lowered[hand], at: [...p.feet] as Vec3 };
+}
+
+/**
+ * The hand that is kept low (`keepLow`): its rest goes from where it was to performer.build.readCarryLowerM under
+ * its place, eased over the ease of the lantern's hand as the other hand's way down is (`lowTick`), never under what
+ * `lowTick` asks of it at the same tick, and comes up again, eased as long, once he has gone a step from there or the hand holds a thing.
+ */
+function keptTick(p: Performer, r: Route): void {
+  const kept = r.kept ?? null;
+  if (kept === null) return;
+  const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
+  const tick = p.state.tick;
+  const empty = HANDS in p.state.slots && (handsOf(p).hands[kept.hand].holds ?? null) === null;
+  const gone = Math.hypot(p.feet[0] - kept.at[0], p.feet[2] - kept.at[2]) > p.world.sources.config.walk.stepLengthM;
+  if (kept.until === null && (gone || !empty)) kept.until = tick;
+  const base = r.low === null ? 0 : p.lowered[kept.hand];
+  const down = kept.was + (p.n.readCarryLowerM - kept.was) * glide(Math.min(1, (tick - kept.from) / ease));
+  const share = kept.until === null ? 1 : glide(Math.max(0, 1 - (tick - kept.until) / ease));
+  p.lowered[kept.hand] = Math.max(base, down * share);
+  if (kept.until !== null && tick >= kept.until + ease) r.kept = null;
+}
+
+/**
  * The hand at his right goes lower while he reads (the lead's note n2650, point 2: "While he reads, the right hand
  * lower, out of the slab's way"): its rest is lowered by performer.build.readCarryLowerM, a key of its own by the
  * lead's ruling (note n2750, c), set to what stood here before it: twice performer.build.glanceCarryLowerM (once
@@ -1048,7 +1085,7 @@ function backLookTick(p: Performer, r: Route): void {
 function lowTick(p: Performer, r: Route): void {
   underTick(p, r);
   const low = r.low;
-  if (low === null) return;
+  if (low === null) { keptTick(p, r); return; }
   const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
   const tick = p.state.tick;
   const share = low.until === null ? glide(Math.min(1, (tick - low.from) / ease)) : Math.min(glide(Math.min(1, (low.until - low.from) / ease)), glide(Math.max(0, 1 - (tick - low.until) / ease)));
@@ -1075,6 +1112,7 @@ function lowTick(p: Performer, r: Route): void {
     p.lowered[other] = p.lowered[low.hand] * glide(low.both);
   }
   if (low.until !== null && tick >= low.until + ease) { p.lowered[low.hand] = 0; if (other !== undefined) p.lowered[other] = 0; r.low = null; }
+  keptTick(p, r);
 }
 
 /** The seconds he has held of the stop of a point of the way so far. */
@@ -2581,12 +2619,35 @@ function shapesFor(p: Performer, act: Input): SceneReach[] {
   return reachAt(p.world, p.state).filter((x) => x.verb === act.verb && x.thing === act.thing && x.by === 'scene').sort((a, b) => gapTo(a.shape, p.feet[0], p.feet[2]) - gapTo(b.shape, p.feet[0], p.feet[2]));
 }
 
+/**
+ * While he stands and the hand at his left puts away what it holds, the hand at his right rests low with what it
+ * carries (`askLow`, `lowTick`), where no look has asked it down already; true where this asked it. Standing, his
+ * look rests on the place before him for as long as the putting away lasts, and what the other hand carries stood
+ * up into it: at the stair's foot in the flooded room, where he puts the lantern away before he goes under, the
+ * blade's tip stood a sixth of his frame's height over its lower edge, right of the middle, for more than a least
+ * look, before the five faces of the far wall (MEASURED Dec 8, 2026, 4:42 PM MT: ticks 24,810 to 24,876, its top
+ * 0.66 to 0.78 of the half frame under the middle; the lead's note n3030, point 3: "hands and what they carry rest
+ * low; at most a tip shows at the frame's lower edge"). Quality first (the deputy's note n3048, point 2: "Take the
+ * worst fault you can see in your part beside its picture, mend it").
+ */
+function lowBeside(c: Ctx, thing: string): boolean {
+  const right = HAND_NAMES.find((hand) => hand !== c.p.leftHand);
+  if (right === undefined || c.p.walking || holders(c.p, thing).includes(right)) return false;
+  if (typeof handsOf(c.p).hands[right].holds !== 'string') return false;
+  if (c.r.low !== null && c.r.low.until === null) return false;
+  askLow(c.p, c.r, right);
+  return true;
+}
+
 /** Takes an act of the hands that the outline does not name: the table allows it anywhere, and is told. */
 function extra(c: Ctx, input: Input): void {
   const next = step(c.p.world.table, c.want, input);
   if (!next.ok) throw new Missed(`the table refuses \`${nameOf(input)}\`: ${next.why ?? ''}`);
+  const asked = input.verb === STOW && lowBeside(c, input.thing as string);
   if (input.verb === STOW) stow(c.p, input.thing as string); else hold(c.p, input.thing as string);
   c.p.wait(0.4);
+  // The hand at his right comes up again where this putting away asked it down (`lowBeside`).
+  if (asked && c.r.low !== null && c.r.low.until === null) c.r.low.until = c.p.state.tick;
   if (c.p.state.walker.table.tools[input.thing as string] !== next.walker.tools[input.thing as string]) throw new Missed(`\`${nameOf(input)}\` did not come about`);
   c.want = next.walker;
 }
@@ -3775,7 +3836,7 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
     return;
   }
   // A hand that stayed down for it (`goesAwayNext`) is let go as it sets out to where the thing rides.
-  if (act.verb === STOW) { if (r.low !== null && r.low.until === null && r.low.fight !== true && r.low.wet !== true && holders(p, thing).includes(r.low.hand)) r.low.until = p.state.tick; stow(p, thing, { rest: !takesNext(c, thing) }); return; }
+  if (act.verb === STOW) { if (r.low !== null && r.low.until === null && r.low.fight !== true && r.low.wet !== true && holders(p, thing).includes(r.low.hand)) r.low.until = p.state.tick; const asked = lowBeside(c, thing); const on = takesNext(c, thing); if (on) keepLow(p, r); stow(p, thing, { rest: !on }); if (asked && r.low !== null && r.low.until === null) r.low.until = p.state.tick; return; }
   if (act.verb === HOLD) { hold(p, thing); return; }
   if (act.verb === HAND_VERBS[2]) { toCutStand(c); setDown(p, thing); return; }
   if (act.verb === HAND_VERBS[3]) {
