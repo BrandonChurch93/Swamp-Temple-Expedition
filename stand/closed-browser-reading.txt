@@ -52,5 +52,5 @@ D. THE COUNT OF DRAWS ON THIS MACHINE, Dec 9, same tool, one at a time (MEASURED
 E. NOT KNOWN
     Why the browser's process ended; its exit code and signal; the exact step. The one diagnostic draw of
     n3459, point 3, is made to read them: the driver's own switch (DEBUG=pw:browser,pw:protocol,pw:api,pw:error
-    on the tool.s error output) writes the browser.s output, its exit line, the page's console and the crash and close
+    on the tool's error output) writes the browser's output, its exit line, the page's console and the crash and close
     events to a file; no tracked file is edited and no copy of the tool is needed.

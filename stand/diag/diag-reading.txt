@@ -1,0 +1,68 @@
+THE ONE DIAGNOSTIC DRAW (n3459, point 3). NOT FOR THE RECORD. Written 10:13 AM MT, Dec 9, 2026 (the clock).
+It drew whole. By point 5: the file is kept, nothing more is drawn; no four, no second draw, no pair.
+
+Head: 152cdb5fa862ab80a114d5c4135bad07a1dc1ca1 (agent/perform-stand-take38, local, not pushed), tree ac544a892,
+  no tracked file changed (git status: 0), scratch tree out/work/perform/wt, as built at 09:30 to 09:31 for try1.
+Command, the same as try1's and the before half's, seed 1936 from the config:
+  npm run still -- --scene world --view logrun.test --tier film --width 2480 --height 1395 --out out/work/probe/film-logrun.test.png
+  with the driver's own switch in the environment: DEBUG=pw:browser,pw:protocol,pw:api,pw:error (its lines on the
+  tool's error output). No copy of the tool was needed; nothing else ran on the machine but the 5 s reader of
+  memory (and, from 09:49:40 to 09:56, my reading of saved notes as text: slip 48, slips.txt).
+
+MEASURED (the clock, MT; the driver's stamps are UTC, 7 h later):
+  begun 09:49:18, ended 10:12:25, 1,387 s, exit 0.
+  Step times, from the driver's own lines:
+    browser launched        09:49:18.97 (pid 6276); launch call ended 09:49:19.18
+    page opened             09:49:19.31
+    load (goto)             09:49:19.31 to 09:49:19.41
+    page ready              09:49:20.44  (waitForFunction)
+    four short calls        09:49:20.44 to 09:49:21.58  (the state, the view, the size; none over 0.35 s)
+    the long drawing call   09:49:21.58 to 10:12:20.35 = 1,378.77 s (the tool's own figure: 1378.77 s to draw,
+                            2.17 s to load; film, 16 samples = 86.2 s a sample)
+       inside it the page's last request for a file ended 09:49:23.12; after that the driver saw nothing from the
+       page until the answer came: no console line, no event. Where the run to tick 135 ends and where each of
+       the 16 samples begins inside that call: UNKNOWN from these logs (the page writes no line for them).
+    the pixels read         10:12:21.27 to 10:12:21.59
+    context closed          10:12:21.71 to 10:12:21.73
+    the browser's own exit  10:12:21.86  "<process did exit: exitCode=0, signal=null>"
+  try1 on the same head ended 104 to 109 s after launch: by this draw's clock that is 09:51:03 to 09:51:08, inside
+    the long drawing call, 101 to 107 s into it; at 86.2 s a sample that is inside the SECOND sample if the run to
+    tick 135 takes under 15 s, else the first. The run's length alone is not measured (UNKNOWN).
+  Crash and close events in the driver's log: Inspector.targetCrashed 0, Target.targetCrashed 0,
+    Runtime.exceptionThrown 0; console lines 1 (a warning at load: "config: silent-world: No sound packs stand in
+    audio/private/packs/: the world this build makes is silent."); the browser's own output: 34 lines, 27 of them
+    the dbus lines every run has, the rest launch and close.
+  Memory, read every 5 s (270 lines): least MemAvailable 4,998 MB at 09:49:38 (20 s in, while the models load);
+    from 09:49:48 to the end 5,022 to 5,121 MB, flat; the browser's processes 11, their summed resident memory
+    2,710 to 2,799 MB from 09:49:48 on (2,800 at 09:49:43), the largest 1,294 to 1,313 MB, flat through the
+    whole drawing call; the group's kill counter
+    (memory.events oom_kill) 5 at every line, as before today. Least free disk 3,515 MB (the debug log's 16.7 MB
+    lies on it).
+  The still: 4,097,408 bytes, sha256 50b78b48004c4ffe9d4c78509f851671f6645ce4c9420cf95b5a8fa749c67fc9: the same
+    bytes as the before half A38 on 4b2fbc469 (stand/A38/film-logrun.test.png, the same sha256). Kept, not pushed
+    (the note: logs alone go to the proof branch): out/work/perform/gates/diag-152cdb5fa-1/kept/film-logrun.test.png
+    and .json on my machine.
+
+WHAT THIS RULES OUT, AND WHAT STAYS UNKNOWN
+  Ruled out by this draw: that the tree 152cdb5fa closes the browser every time at this view and tier; that memory
+    runs short in this draw (5 GB stayed free; nothing grows across the samples).
+  Not ruled out: that a tree with the roof's hold closes the browser sometimes. Count of my draws today on such trees, all tiers
+    (closed-browser-reading.txt, lines 44 to 48): 26 whole of 27 (25 on 23670d067: 22 rough, two film, one ids;
+    this one; try1 failed), and one closed browser in the four on 23670d067. On trees without it: 26 of 26 whole
+    (25 on 1ae62470a, A38 on 4b2fbc469). At the film tier on trees with the hold: 3 whole of 4.
+  Still UNKNOWN: why the browser's process ended in try1 and in the four's one failure; its exit code and signal
+    there (neither run had the driver's switch on, so the exit line was never written); the step inside the long
+    call. This draw did not die, so it carries no such line.
+  The side room's low roof stays an open fault; nothing is called mended by any of this.
+
+FILES (agent/perform-proof, folder stand/diag/ unless said)
+  diag-reading.txt            this file
+  diag-152cdb5fa-1.log        the run's own five lines (start, exit, the still's sha256, the exit line)
+  still.log                   the tool's output
+  memory-5s.txt               270 lines: clock, MemAvailable, MemFree, the group's memory, its kill counter, free disk,
+                              the browser's processes (count, summed and largest resident memory)
+  driver-debug.cut600.txt     the driver's debug log, every line cut at 600 characters (2,912 lines); the whole
+                              file (16,735,863 bytes, sha256 c4739082cd84fafded58571225ced4e54eff42d35e973dfe4f9c58c9add1f000)
+                              stays on my machine: out/work/perform/gates/diag-152cdb5fa-1/driver-debug.log
+  stand/closed-browser-reading.txt   point 2, by reading alone (written before this draw)
+  stand/B38/film-logrun.test.try1.log   try1's log

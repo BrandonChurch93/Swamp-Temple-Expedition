@@ -1,0 +1,9 @@
+DIAG diag-152cdb5fa-1 START 09:49:18 head 152cdb5fa862ab80a114d5c4135bad07a1dc1ca1 tree ac544a89259108b2b34c27d8d5aec7b69da02996 dirty 0
+before: 09:49:18 avail 7157 MB, free 3624 MB, group 3838 MB, oom_kill 5, disk 3533 MB, browser: 0 procs 0 MB rss, largest 0 MB
+DIAG diag-152cdb5fa-1 EXIT 0 10:12:25 1387 s
+after: 10:12:25 avail 7182 MB, free 3631 MB, group 3843 MB, oom_kill 5, disk 3515 MB, browser: 0 procs 0 MB rss, largest 0 MB
+ser    8253 17:12:21 out/work/probe/film-logrun.test.json
+ser 4097408 17:12:21 out/work/probe/film-logrun.test.png
+50b78b48004c4ffe9d4c78509f851671f6645ce4c9420cf95b5a8fa749c67fc9  out/work/probe/film-logrun.test.png
+exit lines: 1
+2026-12-09T17:12:21.860Z pw:browser [pid=6276] <process did exit: exitCode=0, signal=null>
