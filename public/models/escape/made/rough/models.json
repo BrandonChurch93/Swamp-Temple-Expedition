@@ -10,9 +10,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 120,
-   "bytes": 9072,
-   "sha256": "0ad7e54a965f19592c9484545367e00d36c6a0e0e3fa364ab3daa74861eeb972"
+   "triangles": 768,
+   "bytes": 49260,
+   "sha256": "e80ca3c45d91c5e554a1a6798700433d9c3f72210e175436a7ce40890650daba"
   },
   {
    "part": "escape.flat-boat-waiting",
@@ -37,7 +37,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 57412,
+ "triangles": 58060,
  "dressing": [
   {
    "part": "escape.torrents-through-the-side-walls-of-the-hall",
