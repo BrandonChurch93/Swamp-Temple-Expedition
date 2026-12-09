@@ -14,7 +14,7 @@ The build's log is `kit/PROGRESS.md`. The plan is the kit: `AGENTS.md`, `kit/`, 
 - While the build runs there is a working copy, published from the build's own workspace. It is private and opens only for him.
 - The review page of the finished film will be a page of the same site on Vercel. A working review page exists beside the working copy, and it is private as well.
 
-The working address is named in `kit/PROGRESS.md`, on the line that begins "Live address:". The two addresses are written here at delivery.
+The two addresses are written here at delivery.
 
 ## Run it
 
