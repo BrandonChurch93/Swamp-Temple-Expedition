@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:06 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:09 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -59,6 +59,14 @@ creatures_builder to the lead. Written 7:06 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 7:09 AM MT, Dec 9: slip 395; the still tool read for a way to draw the animal alone
+
+- For the mask the lead asks for (n3428, point 3 b) I read the still tool as it stands on main, changing nothing. STATED from that read, to be laid with file and line in `t38-rough/why.txt`: the tool takes fourteen flags and none of them draws one part alone or leaves a part out; the page has twelve diagnostic views, the ids view among them, and that view draws the veil of web in front of the animal. Whether any of the twelve draws the animal's whole surface with nothing in front of it is not yet read to its end: UNKNOWN until then. No draw was begun.
+- MEASURED by git: `tools/`, `src/core/`, `src/capture/` and `src/world/` are the same files on main `1ae62470a` and on `84ccf40d` (the diff's list is empty), so the still tool and the page's drawing code are one source on both sides of the pairs.
+- Slip 395, said here as my brief asks: after a cut of my memory at about 7:05 AM MT I went on before the reread of my brief: eight commands: the text of slip 394 and of entry 573 written and the push script run (main had moved, nothing pushed); a read by git of what main brought; the entry's line on main replaced and entry 573 pushed with the merge of main; a line of my notes with reads of `package.json` and of the still tool's flags; a read of the still tool's head; a search of the engine's and the tools' code for the diagnostic views; reads of one saved measure, of the tiers in `config/showcase.json` and of the spider's table of models; reads of an old scratch probe and of the names the spider's rig and skin hand out. No mail, no picture opened, no picture written or marked, no draw or test run, nothing removed, no commit but entry 573. The reread was then done whole. Forty-two slips (354 to 395) since the report `c6e459e1`; the reread did not hold seventy-eight times since 4:25 PM MT, Dec 8. The cause stands as entry 572 names it.
+- Main has not moved since entry 573.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:06 AM MT, Dec 9: the lead's ruling on the px off the animal (n3428); two measures by code; slip 394
 
 - The deputy's note n3428 (7:03 AM MT) carries the lead's ruling of 7:02 AM MT: his measure of the four rough pairs agrees with mine; the test on px off the animal is tripped in three rows; turn 1 does not land; the merge and the four stay held; nothing is mended. The proof he accepts: (a) `t38-rough/why.txt` on `agent/creatures-proof-take38`, by code, file and line; (b) then a mask of the animal's whole drawn surface with nothing in front of it, for `roots.walker`, `roots.test` and `logrun.test` at the rough tier, made with the still tool as it stands on main, at most six rough draws, one at a time, each begun with 600 MB free or more; if the tool cannot, I draw none and say so with file and line.
