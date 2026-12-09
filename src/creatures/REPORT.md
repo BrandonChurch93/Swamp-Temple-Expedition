@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:11 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:25 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -43,6 +43,15 @@ creatures_builder to the lead. Written 5:11 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 5:25 AM MT, Dec 9: the 44 rough stills drawn and compared; `npm test` whole runs
+
+- The proof's rough stills are drawn: 22 rows before (main `1ae62470a4108e88a644ba32346c424128668f49`, ended 5:23:35 AM MT) and 22 after (`84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, ended 4:43:07 AM MT), one machine, each with its record file and exit 0.
+- Compared by code, no picture opened (MEASURED): seven rows differ, all among the eight the batch names: `escape.test` 24,769 px, `escape.walker` 49,578 px, `logrun.test` 305 px, `roots.test` 579 px, `roots.walker` 1,312 px, `spider.test` 17,449 px, `spider.walker` 41,334 px. `gate.test` differs in 0 px at the rough tier. The other 14 rows: 0 px, the same pixel hash before and after. No row outside the eight differs.
+- By the deputy's note n3415: `npm test` whole, once, alone, started 5:24:55 AM MT on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, nothing drawing beside it. Before it, on my own machine: 7,020 MB of memory available of 7,957 MB; 1,219 MB of disk free. It has not ended.
+- That head is NOT GREEN YET (the lead's word in n3415): I name it green nowhere before that whole run has ended with 0 and the lead has read its raw output.
+- Main has not moved since entry 557.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 5:11 AM MT, Dec 9: the before side's rough stills go on; slip 380
 
 - The proof's rough stills, before side, on main `1ae62470a4108e88a644ba32346c424128668f49`: read from the run's own status file, 15 of the 22 rows have ended, each with exit 0, the last at 5:09:55 AM MT; none ended otherwise. One draw at a time, nothing beside it but waits, report text and this push from a scratch tree apart. Free on my machine now: 1256 MB. After the 44 rough stills, by the deputy's note n3415: `npm test` whole, once, on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, alone, nothing drawing beside it.
