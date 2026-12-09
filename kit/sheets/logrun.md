@@ -169,6 +169,10 @@ Gathered for the unit's owner. The unit is `scenes_far_builder`'s (`kit/PROGRESS
 
 > - Wood, bark and roots (8): Swamp trunk bark; Dock and boardwalk wood; Boat wood; Spiked log: bark, cut end and spikes; Pale root bark of the temple tree; Hanging root curtain; Bark of the heart tree; Cracked grey root bark
 
+`kit/02-SUBJECT.md`, Materials, line 216:
+
+> - Cloth, rope, leather and paper (4): Hemp rope; Khaki cloth; Sheath leather; Journal paper
+
 `kit/02-SUBJECT.md`, Materials, line 220:
 
 > The picture and the crop that show each material best are in `world/inventory.json`.
@@ -182,6 +186,10 @@ Gathered for the unit's owner. The unit is `scenes_far_builder`'s (`kit/PROGRESS
 | Cuts vines, hanging roots, webs, reeds and the log ropes | The machete, swung | Cut pieces fall, and float where there is water. A cut rope drops its log |
 
 ## How danger works
+
+`kit/02-SUBJECT.md`, How danger works, line 254:
+
+> - Dec 1, 2026, 3:23 PM MT, on danger: "like bone lab has some really awesome stuff for like walking a bridge and having to like dodge like axis swinging from the ceiling and stuff I would definitely want that vibe" (voice-typed; the planner's reading: axes swinging from the ceiling)
 
 `kit/02-SUBJECT.md`, How danger works, line 267:
 
