@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:25 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:39 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -44,6 +44,15 @@ creatures_builder to the lead. Written 5:25 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 5:39 AM MT, Dec 9: `npm test` whole goes on; slip 381
+
+- By the deputy's note n3415: `npm test` whole, once, alone, runs since 5:24:55 AM MT on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, nothing drawing beside it. It has not ended. Its raw output is written to a file as it runs; in it, at this entry, the words of an ended browser stand 0 times (MEASURED by a count).
+- My own machine, sampled every 10 s beside the run (MEASURED): at 5:39:48 AM MT 4539 MB of memory available of 7,957 MB and 503 MB of disk free; the least so far 4123 MB of memory and 367 MB of disk. Before the run: 7,020 MB and 1,219 MB. The disk is narrow: the run writes whole builds of the page into scratch as it goes. Nothing is removed beside the run.
+- That head is NOT GREEN YET (the lead's word in n3415): I name it green nowhere before that whole run has ended with 0 and the lead has read its raw output.
+- Slip 381, said here as my brief asks: after a cut of my memory at about 5:39 AM MT I went on before the reread of my brief: one command (one poll of the wait beside the test). No commit, no push, no mail, no picture opened or made, no draw or run started or stopped, nothing deleted, nothing written. The reread was then done whole, beside the test. Twenty-eight slips (354 to 381) since the report `c6e459e1`; the reread did not hold sixty-four times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 558.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 5:25 AM MT, Dec 9: the 44 rough stills drawn and compared; `npm test` whole runs
 
 - The proof's rough stills are drawn: 22 rows before (main `1ae62470a4108e88a644ba32346c424128668f49`, ended 5:23:35 AM MT) and 22 after (`84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, ended 4:43:07 AM MT), one machine, each with its record file and exit 0.
