@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:09 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:13 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -60,6 +60,14 @@ creatures_builder to the lead. Written 7:09 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 7:13 AM MT, Dec 9: slip 396; the still tool's views read for the mask
+
+- Slip 396: after a cut of my memory, about 7:09 AM MT, with nothing running, I ran eight commands before the reread that my brief puts first: one line of my own notes, code reads (the still tool's views, the ids view's lines, the sampler, the surfaces' lines, two rows of the look's table, the veil's rows) and one text of counts kept off the repo. No mail, no picture opened, no draw, no test run, nothing deleted, no commit, no push. The reread is done whole now. Slips since the last `report.md`: twelve (385 to 396).
+- Read so far for the mask the lead asks (STATED here; each line goes into `t38-rough/why.txt` on the proof branch with its file and line): the still tool takes fourteen named flags and refuses any other; none of them hides a part or draws one part alone. In the `ids` view each model is painted with its part's own colour by a plain material that is not see-through, so the web's veil stands before the animal there. Still to read: what the tool's `scene` and `pieces` flags draw.
+- Nothing is drawn, mended or offered. The merge of main into the take's line and its four stay held, as the deputy's note of 7:03 AM MT has it.
+- Main has not moved since entry 574.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:09 AM MT, Dec 9: slip 395; the still tool read for a way to draw the animal alone
 
 - For the mask the lead asks for (n3428, point 3 b) I read the still tool as it stands on main, changing nothing. STATED from that read, to be laid with file and line in `t38-rough/why.txt`: the tool takes fourteen flags and none of them draws one part alone or leaves a part out; the page has twelve diagnostic views, the ids view among them, and that view draws the veil of web in front of the animal. Whether any of the twelve draws the animal's whole surface with nothing in front of it is not yet read to its end: UNKNOWN until then. No draw was begun.
