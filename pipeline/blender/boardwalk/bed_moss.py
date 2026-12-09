@@ -31,9 +31,11 @@ STEP = json.load(open(os.path.join(HERE, 'shapes.json'), encoding='utf8'))['bedM
 def main(src, dst, tree):
     cfg = json.load(open(os.path.join(tree, 'config', 'showcase.json'), encoding='utf8'))
     lay = json.load(open(os.path.join(tree, cfg['world']['layout']['path']), encoding='utf8'))
-    area = [a for a in lay['areas'] if a['id'] == cfg['units'][STEP['unit']]['area']][0]
+    # Take 162 (Dec 8, 2026; the deputy's note n3311): the bed is the landing's (unit, file) or one of bedMoss.also (the crossing's), told by the file's name.
+    beds = [STEP, *STEP.get('also', [])]; bed = next((s for s in beds if s['file'] == os.path.basename(src)), None)
+    assert bed is not None, (src, [s['file'] for s in beds])
+    area = [a for a in lay['areas'] if a['id'] == cfg['units'][bed['unit']]['area']][0]
     water = float(area['water_level_y'])
-    assert os.path.basename(src) == STEP['file'], (src, STEP['file'])
     b = bytearray(open(src, 'rb').read()); assert b[:4] == b'glTF' and struct.unpack('<I', b[8:12])[0] == len(b)
     n = struct.unpack('<I', b[12:16])[0]; g = json.loads(bytes(b[20:20 + n])); base = 20 + n + 8
     assert not g.get('extensionsUsed'), g.get('extensionsUsed')
