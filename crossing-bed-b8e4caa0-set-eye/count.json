@@ -1,0 +1,61 @@
+{
+ "part": "crossing.bed-under-the-crossing",
+ "colourOfName8bit": [
+  217,
+  145,
+  84
+ ],
+ "mark": [
+  1.0,
+  0.12,
+  0.55
+ ],
+ "builtGrey": 0.3,
+ "size": [
+  1280,
+  720
+ ],
+ "pixels": 921600,
+ "bedPxInIds": 921600,
+ "bedRows": [
+  0,
+  719
+ ],
+ "bedColumns": [
+  0,
+  1279
+ ],
+ "flaggedPxInStandins": 0,
+ "flaggedAmongBedPx": 0,
+ "builtGreyPxInStandins": 921600,
+ "greyAmongBedPx": 921600,
+ "blackPxInStandins": 0,
+ "otherPxInStandins": 0,
+ "standinsColours": [
+  [
+   [
+    77,
+    77,
+    77
+   ],
+   921600
+  ]
+ ],
+ "idsDistinctColours": 1,
+ "idsColours": [
+  [
+   [
+    217,
+    145,
+    84
+   ],
+   921600
+  ]
+ ],
+ "sha256": {
+  "bed-b8e4caa0-seteye-a-standins.png": "68b805a9cc4ff5564f364f11d091647fd91221122da9be013b0c2189bc89f360",
+  "bed-b8e4caa0-seteye-a-ids.png": "d609442384c85208e939c4d56bb09a74c982d7c0c35489ff5688798dd88eb2ea",
+  "bed-b8e4caa0-seteye-a-standins.json": "de1dfb9661003fdb2d926122620afa509611c1553746bd391d56acc6edd5ed44",
+  "bed-b8e4caa0-seteye-a-ids.json": "f43fcc0b9cf9840961e21fdf018285f9d53e61e9def0aca900476e7eb573a451"
+ }
+}

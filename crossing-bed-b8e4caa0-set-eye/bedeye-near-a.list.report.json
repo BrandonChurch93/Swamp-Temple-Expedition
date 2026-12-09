@@ -1,0 +1,1033 @@
+{
+  "record": {
+    "tool": "walk",
+    "when": "Dec 9, 2026, 12:59 AM MT",
+    "code": {
+      "commit": "b8e4caa0a82e06e189c0beeb4a4744b0420e882e",
+      "short": "b8e4caa",
+      "branch": "agent/scenes-near-crossing-bed",
+      "changed": false,
+      "hashes": {
+        "tools": {
+          "files": 73,
+          "sha256": "fd77ca2fad171c1e9badd0801675419a88c1f1eef974a41edd5773d3d8c005ad"
+        },
+        "src": {
+          "files": 388,
+          "sha256": "613aa99b83330df06d0ac60a0162ab13061967a07f49586f8a27be229f836132"
+        }
+      }
+    },
+    "machine": {
+      "platform": "linux 6.1.155 x64",
+      "cpus": 4,
+      "cpuModel": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "memoryMb": 7957,
+      "node": "v20.20.2"
+    },
+    "inputs": "out/work/walk/bedeye-near-a.list.json"
+  },
+  "format": "walk-report/1",
+  "list": "out/work/walk/bedeye-near-a.list.json",
+  "what": "Scratch (n3364): the walker wades from where the preset `crossing` puts him to [-0.6, 33] on the bed under the crossing, turns toward smaller z and lowers his head under the water, eyes 0.6 m over his feet, looking 40 degrees down along the bed.",
+  "preset": "crossing",
+  "seed": 1936,
+  "systems": [
+    "boardwalk",
+    "causeway",
+    "crossing",
+    "escape",
+    "flooded",
+    "gate",
+    "heart",
+    "landing",
+    "logrun",
+    "roots",
+    "sideroom",
+    "waters",
+    "hands",
+    "alligator",
+    "spider"
+  ],
+  "take": {
+    "ticks": 705,
+    "seconds": 11.75,
+    "minutes": 0.19583333333333333,
+    "tickHz": 60
+  },
+  "endedIn": {
+    "tableState": "crossing.water",
+    "feet": [
+      -0.6,
+      -2.1999999999999997,
+      33
+    ],
+    "headingDeg": -6.750155989720952e-14,
+    "gait": "still",
+    "waterYM": -1.2,
+    "setBackPoint": {
+      "id": "The crossing (the alligator; falling in off the path)",
+      "point": [
+        0,
+        -0.7,
+        40.6
+      ]
+    },
+    "flashTicks": 0
+  },
+  "counts": {
+    "cues": 11,
+    "tableSteps": 2,
+    "setBacks": 0,
+    "touches": 0,
+    "refused": 0
+  },
+  "setBacks": [],
+  "cueTimes": {
+    "cues": [
+      {
+        "cue": "A08",
+        "thing": "lantern",
+        "withinTicks": 180
+      },
+      {
+        "cue": "L09",
+        "thing": "lantern",
+        "leastGapTicks": 1800
+      }
+    ],
+    "faults": []
+  },
+  "steps": [
+    {
+      "do": "wait",
+      "ticks": 30,
+      "end": "done"
+    },
+    {
+      "do": "walk to",
+      "ticks": 551,
+      "end": "done"
+    },
+    {
+      "do": "turn to",
+      "ticks": 4,
+      "end": "done"
+    },
+    {
+      "do": "ticks",
+      "ticks": 120,
+      "end": "done"
+    }
+  ],
+  "state": {
+    "tick": 705,
+    "seed": 1936,
+    "preset": "crossing",
+    "walker": {
+      "rig": {
+        "p": [
+          -0.6,
+          -2.1999999999999997,
+          33
+        ],
+        "yawDeg": -6.750155989720952e-14
+      },
+      "head": {
+        "p": [
+          -0.6,
+          -1.5999999999999996,
+          33
+        ],
+        "q": [
+          -0.3420201433256687,
+          -5.535374356191688e-16,
+          -2.0147115011742174e-16,
+          0.9396926207859084
+        ]
+      },
+      "hands": {
+        "main": {
+          "p": [
+            -0.3799999999999996,
+            -0.8499999999999999,
+            32.7
+          ],
+          "q": [
+            0,
+            -5.890622352192356e-16,
+            0,
+            1
+          ]
+        },
+        "other": {
+          "p": [
+            -0.8199999999999996,
+            -0.8499999999999999,
+            32.7
+          ],
+          "q": [
+            0,
+            -5.890622352192356e-16,
+            0,
+            1
+          ]
+        }
+      },
+      "grip": {
+        "main": false,
+        "other": false
+      },
+      "feet": [
+        -0.6,
+        -2.1999999999999997,
+        33
+      ],
+      "waterYM": -1.2,
+      "depthM": 0.9999999999999998,
+      "gait": "still",
+      "setBack": {
+        "id": "The crossing (the alligator; falling in off the path)",
+        "point": [
+          0,
+          -0.7,
+          40.6
+        ]
+      },
+      "flashTicks": 0,
+      "table": {
+        "at": "crossing.water",
+        "tools": {
+          "machete": "hand",
+          "lantern": "hand",
+          "disc": "found",
+          "idol": "found"
+        },
+        "seconds": {
+          "machete": 0,
+          "lantern": 0,
+          "disc": 0,
+          "idol": 0
+        },
+        "lies": {},
+        "hits": 0,
+        "fight": 0,
+        "seed": 1936
+      },
+      "trodM": 0.1280634719952809,
+      "headUnder": true
+    },
+    "slots": {
+      "boardwalk": {
+        "curtain": {
+          "cut": true,
+          "swings": 3,
+          "swinging": false,
+          "fallenTicks": 72
+        }
+      },
+      "causeway": {
+        "vines": {
+          "cut": false,
+          "swings": 0,
+          "swinging": false,
+          "fallenTicks": 0
+        }
+      },
+      "crossing": null,
+      "escape": {
+        "at": "crossing.water",
+        "water": -1,
+        "surfaceYM": 0,
+        "alongM": 81.22310797171573,
+        "boatM": 0,
+        "fell": [],
+        "fallen": [],
+        "riseMps": 0,
+        "climbFromYM": 0,
+        "climbToYM": 0,
+        "climbTicks": 0,
+        "climbedTicks": 0,
+        "kept": false
+      },
+      "flooded": {
+        "at": "crossing.water",
+        "sunk": false,
+        "share": 0
+      },
+      "gate": {
+        "vines": {
+          "cut": false,
+          "swings": 0,
+          "swinging": false,
+          "fallenTicks": 0
+        },
+        "disc": "none",
+        "turnedDeg": 0,
+        "handsDeg": null,
+        "turning": false,
+        "rolledTicks": 0,
+        "closing": "no",
+        "closedShare": 0,
+        "slamTicks": 0
+      },
+      "heart": {
+        "at": "crossing.water",
+        "gone": []
+      },
+      "landing": {
+        "at": "crossing.water",
+        "glides": false
+      },
+      "logrun": {
+        "at": "crossing.water",
+        "down": [],
+        "dead": false
+      },
+      "roots": {
+        "at": "crossing.water",
+        "gone": []
+      },
+      "sideroom": {
+        "at": "crossing.water",
+        "gone": []
+      },
+      "waters": {
+        "main": 0,
+        "other": 0
+      },
+      "hands": {
+        "hands": {
+          "main": {
+            "pose": {
+              "p": [
+                -0.3799999999999996,
+                -0.8499999999999999,
+                32.7
+              ],
+              "q": [
+                0,
+                -5.890622352192356e-16,
+                0,
+                1
+              ]
+            },
+            "closed": false,
+            "holds": "machete"
+          },
+          "other": {
+            "pose": {
+              "p": [
+                -0.8199999999999996,
+                -0.8499999999999999,
+                32.7
+              ],
+              "q": [
+                0,
+                -5.890622352192356e-16,
+                0,
+                1
+              ]
+            },
+            "closed": false,
+            "holds": "lantern"
+          }
+        },
+        "things": {
+          "machete": {
+            "place": "hand",
+            "pose": {
+              "p": [
+                -0.3799999999999996,
+                -0.8499999999999999,
+                32.7
+              ],
+              "q": [
+                0,
+                -5.890622352192356e-16,
+                0,
+                1
+              ]
+            },
+            "loose": true,
+            "lastHand": null
+          },
+          "lantern": {
+            "place": "hand",
+            "pose": {
+              "p": [
+                -0.8199999999999996,
+                -1.025,
+                32.7
+              ],
+              "q": [
+                0,
+                -5.890622352192356e-16,
+                0,
+                1
+              ]
+            },
+            "loose": true,
+            "lastHand": null
+          },
+          "disc": {
+            "place": "found",
+            "pose": {
+              "p": [
+                1.3,
+                -1.54,
+                23
+              ],
+              "q": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "loose": false,
+            "lastHand": null
+          },
+          "idol": {
+            "place": "found",
+            "pose": {
+              "p": [
+                -0.1,
+                0.25,
+                -46.9
+              ],
+              "q": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "loose": false,
+            "lastHand": null
+          }
+        },
+        "body": {
+          "feet": [
+            -0.6,
+            -2.1999999999999997,
+            33
+          ],
+          "yawDeg": -6.750155989720952e-14,
+          "eyesUpM": 0.6000000000000001
+        },
+        "rides": {
+          "machete": [
+            -0.39999999999999997,
+            -1.2499999999999998,
+            33
+          ],
+          "lantern": [
+            -0.8,
+            -1.2499999999999998,
+            33
+          ]
+        },
+        "blade": {
+          "from": [
+            -0.37999999999999956,
+            -0.8499999999999999,
+            32.63
+          ],
+          "tip": [
+            -0.379999999999999,
+            -0.8499999999999999,
+            32.18
+          ],
+          "speedMps": 0,
+          "swings": false,
+          "hand": "main"
+        },
+        "light": {
+          "at": [
+            -0.8199999999999996,
+            -1.025,
+            32.7
+          ],
+          "up": true,
+          "hand": "other"
+        },
+        "messages": [
+          {
+            "row": "machete.take",
+            "thing": "machete",
+            "text": "Take the machete.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "machete.take",
+            "floats": "beside",
+            "at": [
+              4.152874913011364,
+              0.6700000000000002,
+              64.32923451663098
+            ],
+            "showing": false,
+            "why": "the machete is taken"
+          },
+          {
+            "row": "lantern.take",
+            "thing": "lantern",
+            "text": "Take the lantern.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "lantern.take",
+            "floats": "beside",
+            "at": [
+              4.023324320386225,
+              0.15000000000000005,
+              64.22716346241934
+            ],
+            "showing": false,
+            "why": "the lantern is taken"
+          },
+          {
+            "row": "machete.dropped",
+            "thing": "machete",
+            "text": "Pick up your machete.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "machete.dropped",
+            "floats": "above",
+            "at": null,
+            "showing": false,
+            "why": "the machete does not lie on the ground"
+          },
+          {
+            "row": "machete.dropped",
+            "thing": "machete",
+            "text": "Pick up your machete.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "machete.dropped.shutWay",
+            "floats": "shut way",
+            "at": null,
+            "showing": false,
+            "why": "the walker is not at the shut way forward without it"
+          },
+          {
+            "row": "machete.dropped",
+            "thing": "machete",
+            "text": "Pick up your machete.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "machete.dropped.far",
+            "floats": "far",
+            "at": null,
+            "showing": false,
+            "why": "the walker has not gone more than 4 m from it while it lay"
+          },
+          {
+            "row": "lantern.dropped",
+            "thing": "lantern",
+            "text": "Pick up your lantern.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "lantern.dropped",
+            "floats": "above",
+            "at": null,
+            "showing": false,
+            "why": "the lantern does not lie on the ground"
+          },
+          {
+            "row": "lantern.dropped",
+            "thing": "lantern",
+            "text": "Pick up your lantern.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "lantern.dropped.shutWay",
+            "floats": "shut way",
+            "at": null,
+            "showing": false,
+            "why": "the walker is not at the shut way forward without it"
+          },
+          {
+            "row": "lantern.dropped",
+            "thing": "lantern",
+            "text": "Pick up your lantern.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "lantern.dropped.far",
+            "floats": "far",
+            "at": null,
+            "showing": false,
+            "why": "the walker has not gone more than 4 m from it while it lay"
+          },
+          {
+            "row": "machete.leftBehind",
+            "thing": "machete",
+            "text": "Your machete is still in the mooring post.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "machete.leftBehind",
+            "floats": "shut way",
+            "at": null,
+            "showing": false,
+            "why": "the walker is not at the shut way forward without it"
+          },
+          {
+            "row": "lantern.leftBehind",
+            "thing": "lantern",
+            "text": "Your lantern is still on its hook at the dock.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "lantern.leftBehind",
+            "floats": "shut way",
+            "at": null,
+            "showing": false,
+            "why": "the walker is not at the shut way forward without it"
+          },
+          {
+            "row": "disc.dropped",
+            "thing": "disc",
+            "text": "Pick up the stone disc.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "disc.dropped",
+            "floats": "above",
+            "at": null,
+            "showing": false,
+            "why": "the stone disc does not lie on the ground"
+          },
+          {
+            "row": "disc.dropped",
+            "thing": "disc",
+            "text": "Pick up the stone disc.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "disc.dropped.shutWay",
+            "floats": "shut way",
+            "at": null,
+            "showing": false,
+            "why": "the walker is not at the shut way forward without it"
+          },
+          {
+            "row": "disc.dropped",
+            "thing": "disc",
+            "text": "Pick up the stone disc.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "disc.dropped.far",
+            "floats": "far",
+            "at": null,
+            "showing": false,
+            "why": "the walker has not gone more than 4 m from it while it lay"
+          },
+          {
+            "row": "idol.dropped",
+            "thing": "idol",
+            "text": "Pick up the idol.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "idol.dropped",
+            "floats": "above",
+            "at": null,
+            "showing": false,
+            "why": "the jade idol does not lie on the ground"
+          },
+          {
+            "row": "idol.dropped",
+            "thing": "idol",
+            "text": "Pick up the idol.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "idol.dropped.shutWay",
+            "floats": "shut way",
+            "at": null,
+            "showing": false,
+            "why": "the walker is not at the shut way forward without it"
+          },
+          {
+            "row": "idol.dropped",
+            "thing": "idol",
+            "text": "Pick up the idol.",
+            "letterHeightM": 0.035,
+            "shownTicks": 0,
+            "goesInTicks": null,
+            "id": "idol.dropped.far",
+            "floats": "far",
+            "at": null,
+            "showing": false,
+            "why": "the walker has not gone more than 4 m from it while it lay"
+          }
+        ],
+        "far": {}
+      },
+      "alligator": {
+        "beat": 1,
+        "animals": [
+          {
+            "line": 0,
+            "alongM": 27.543796508602888,
+            "deepM": 0.6499999999999997
+          }
+        ]
+      },
+      "spider": {
+        "action": "webs",
+        "since": 0,
+        "from": {
+          "aheadM": 0,
+          "asideM": 0,
+          "upM": 0,
+          "pitchDeg": 0,
+          "rollDeg": 0,
+          "abdomenDeg": 0,
+          "life01": 0,
+          "fangDeg": 0,
+          "lift": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "held": [
+            [
+              0.8619260654559214,
+              -0.45600000000000007,
+              -1.1032150550494106
+            ],
+            [
+              1.3314791228132148,
+              -0.45600000000000007,
+              -0.4326237921249264
+            ],
+            [
+              1.331479122813215,
+              -0.45600000000000007,
+              0.43262379212492624
+            ],
+            [
+              1.1032150550494106,
+              -0.45600000000000007,
+              0.8619260654559215
+            ],
+            [
+              0.8619260654559214,
+              -0.45600000000000007,
+              -1.1032150550494106
+            ],
+            [
+              1.3314791228132148,
+              -0.45600000000000007,
+              -0.4326237921249264
+            ],
+            [
+              1.331479122813215,
+              -0.45600000000000007,
+              0.43262379212492624
+            ],
+            [
+              1.1032150550494106,
+              -0.45600000000000007,
+              0.8619260654559215
+            ]
+          ]
+        },
+        "dropAt": -1,
+        "own": false,
+        "catches": false,
+        "body": {
+          "p": [
+            0,
+            0.45600000000000007,
+            -27
+          ],
+          "yawDeg": -180
+        },
+        "cameM": 0,
+        "feet": [
+          {
+            "p": [
+              0.8619260654559215,
+              0,
+              -25.89678494495059
+            ],
+            "from": [
+              0.8619260654559215,
+              0,
+              -25.89678494495059
+            ],
+            "to": [
+              0.8619260654559215,
+              0,
+              -25.89678494495059
+            ],
+            "began": -1
+          },
+          {
+            "p": [
+              1.3314791228132148,
+              0,
+              -26.567376207875075
+            ],
+            "from": [
+              1.3314791228132148,
+              0,
+              -26.567376207875075
+            ],
+            "to": [
+              1.3314791228132148,
+              0,
+              -26.567376207875075
+            ],
+            "began": -1
+          },
+          {
+            "p": [
+              1.331479122813215,
+              0,
+              -27.432623792124925
+            ],
+            "from": [
+              1.331479122813215,
+              0,
+              -27.432623792124925
+            ],
+            "to": [
+              1.331479122813215,
+              0,
+              -27.432623792124925
+            ],
+            "began": -1
+          },
+          {
+            "p": [
+              1.1032150550494106,
+              0,
+              -27.861926065455922
+            ],
+            "from": [
+              1.1032150550494106,
+              0,
+              -27.861926065455922
+            ],
+            "to": [
+              1.1032150550494106,
+              0,
+              -27.861926065455922
+            ],
+            "began": -1
+          },
+          {
+            "p": [
+              -0.8619260654559213,
+              0,
+              -25.89678494495059
+            ],
+            "from": [
+              -0.8619260654559213,
+              0,
+              -25.89678494495059
+            ],
+            "to": [
+              -0.8619260654559213,
+              0,
+              -25.89678494495059
+            ],
+            "began": -1
+          },
+          {
+            "p": [
+              -1.3314791228132148,
+              0,
+              -26.567376207875075
+            ],
+            "from": [
+              -1.3314791228132148,
+              0,
+              -26.567376207875075
+            ],
+            "to": [
+              -1.3314791228132148,
+              0,
+              -26.567376207875075
+            ],
+            "began": -1
+          },
+          {
+            "p": [
+              -1.331479122813215,
+              0,
+              -27.432623792124925
+            ],
+            "from": [
+              -1.331479122813215,
+              0,
+              -27.432623792124925
+            ],
+            "to": [
+              -1.331479122813215,
+              0,
+              -27.432623792124925
+            ],
+            "began": -1
+          },
+          {
+            "p": [
+              -1.1032150550494106,
+              0,
+              -27.861926065455922
+            ],
+            "from": [
+              -1.1032150550494106,
+              0,
+              -27.861926065455922
+            ],
+            "to": [
+              -1.1032150550494106,
+              0,
+              -27.861926065455922
+            ],
+            "began": -1
+          }
+        ],
+        "near": false,
+        "lit": false,
+        "blade": [
+          -0.3799999999999993,
+          -0.8499999999999999,
+          32.405
+        ]
+      },
+      "walker on water": {
+        "rings": [
+          {
+            "unit": "crossing",
+            "at": [
+              0,
+              -1.2,
+              39.4
+            ],
+            "bornTick": 0,
+            "strength": 0.4924242424242426
+          },
+          {
+            "unit": "crossing",
+            "at": [
+              -0.06533849608514118,
+              -1.2,
+              38.70305604175842
+            ],
+            "bornTick": 90,
+            "strength": 0.606060606060606
+          },
+          {
+            "unit": "crossing",
+            "at": [
+              -0.13067699217028322,
+              -1.2,
+              38.00611208351685
+            ],
+            "bornTick": 150,
+            "strength": 0.606060606060606
+          },
+          {
+            "unit": "crossing",
+            "at": [
+              -0.19601548825542597,
+              -1.2,
+              37.30916812527527
+            ],
+            "bornTick": 210,
+            "strength": 0.606060606060606
+          },
+          {
+            "unit": "crossing",
+            "at": [
+              -0.26135398434057033,
+              -1.2,
+              36.612224167033695
+            ],
+            "bornTick": 270,
+            "strength": 0.606060606060606
+          },
+          {
+            "unit": "crossing",
+            "at": [
+              -0.32669248042571536,
+              -1.2,
+              35.91528020879212
+            ],
+            "bornTick": 330,
+            "strength": 0.606060606060606
+          },
+          {
+            "unit": "crossing",
+            "at": [
+              -0.3920309765108631,
+              -1.2,
+              35.21833625055054
+            ],
+            "bornTick": 390,
+            "strength": 0.606060606060606
+          },
+          {
+            "unit": "crossing",
+            "at": [
+              -0.4573694725960125,
+              -1.2,
+              34.52139229230897
+            ],
+            "bornTick": 450,
+            "strength": 0.606060606060606
+          },
+          {
+            "unit": "crossing",
+            "at": [
+              -0.5227079686811651,
+              -1.2,
+              33.82444833406739
+            ],
+            "bornTick": 510,
+            "strength": 0.606060606060606
+          },
+          {
+            "unit": "crossing",
+            "at": [
+              -0.5880464647663249,
+              -1.2,
+              33.127504375825815
+            ],
+            "bornTick": 570,
+            "strength": 0.606060606060606
+          },
+          {
+            "unit": "crossing",
+            "at": [
+              -0.6,
+              -1.2,
+              33
+            ],
+            "bornTick": 582,
+            "strength": 0.606060606060606
+          }
+        ]
+      }
+    }
+  },
+  "standIn": null
+}
