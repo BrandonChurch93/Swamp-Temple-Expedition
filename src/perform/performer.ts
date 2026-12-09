@@ -119,6 +119,12 @@ export class Performer {
    * face he looks at (./whole.ts, `frameClear`): the middle two thirds of his frame.
    */
   faceMid = 2 / 3;
+  /**
+   * How far apart two of his looks at one face lie, one after the other, in shares of the face's half length
+   * (./whole.ts, `stay`): where no place of it that is open to a look lies further from the one before, he looks
+   * about him instead of at nearly the same piece of it again.
+   */
+  faceApart = 0.15;
   private way: [number, number][] = [];
   /** Where the leg he walks began: the place he set off from, or the point of the way he passed last. */
   private legFrom: [number, number] = [0, 0];

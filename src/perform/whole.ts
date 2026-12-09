@@ -3518,7 +3518,15 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
   // Its middle he has looked at as he lit it.
   let last: number | null = c.still === true ? 0 : null;
   for (let i = 0; i < looks; i += 1) {
-    if (shape !== undefined && i % 2 === 0) {
+    // Where every place of the face still open to a look lies next to the one he looked at before
+    // (`performer.faceApart`), he does not look at nearly the same piece of it again: he looks about him. From where
+    // he had cut the roots only two places of the murals stand free of the pier, 0.17 m apart along the wall, and
+    // his second look at them showed the frame of his first again, its place 0.04 of the half width from the
+    // middle of that frame (SEEN Dec 8, 2026, 8:26 PM MT, ticks 16,600 and 16,950; MEASURED 10:30 PM MT,
+    // `gates/m11-print.log`); the last of his looks from where he lights them went 0.17 m from the one before it too.
+    const before = last;
+    const again = wide && i > 0 && before !== null && open.length > 0 && !open.some((x) => Math.abs(x - before) > p.faceApart);
+    if (shape !== undefined && i % 2 === 0 && !again) {
       let at = pointIn(p, shape, 0.1);
       if (wide) {
         const s = p.stream('along');
@@ -3526,7 +3534,7 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
         const g = 0.5 * (s.next() - 0.5);
         side = -side;
         const was = last;
-        const apartFromLast = open.filter((x) => was === null || Math.abs(x - was) > 0.15);
+        const apartFromLast = open.filter((x) => was === null || Math.abs(x - was) > p.faceApart);
         const from = apartFromLast.length > 0 ? apartFromLast : open;
         if (c.still !== true && i === 0 && free(0, 0)) f = 0;
         else if (from.length > 0) {

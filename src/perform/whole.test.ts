@@ -1495,7 +1495,8 @@ function besideFaults(rows: typeof lowLooks, lets: readonly number[]): string[] 
 const beside = besideWatch();
 /** The share of his frame's half width, to either side of its middle, that stays free of what stands before a face he looks at: the middle two thirds. */
 const FACE_MID = 2 / 3;
-type FaceLook = { from: number; to: number; where: string; face: string; at: Vec3; ticks: number; before: number; worst: { x: number; id: string } | null };
+const FACE_APART = 0.15;
+type FaceLook = { from: number; to: number; where: string; face: string; at: Vec3; ticks: number; before: number; worst: { x: number; id: string } | null; head: WorldState['walker']['head'] };
 /**
  * Every look of his that rests, he standing, on a place of a slab that stands upright (a still solid that is a box
  * standing square, thinner than his body is wide, longer and higher than twice that: the murals on the hall's
@@ -1537,8 +1538,9 @@ function faceWatch(of: typeof world) {
         }
       }
       const last = looks[looks.length - 1];
-      const row = last !== undefined && last.where === w.table.at && last.at.every((v, k) => v === gaze[k]) ? last : looks[looks.push({ from: state.tick, to: state.tick, where: w.table.at, face: slab.id, at: [gaze[0], gaze[1], gaze[2]], ticks: 0, before: 0, worst: null }) - 1];
+      const row = last !== undefined && last.where === w.table.at && last.at.every((v, k) => v === gaze[k]) ? last : looks[looks.push({ from: state.tick, to: state.tick, where: w.table.at, face: slab.id, at: [gaze[0], gaze[1], gaze[2]], ticks: 0, before: 0, worst: null, head: structuredClone(w.head) }) - 1];
       row.to = state.tick;
+      row.head = structuredClone(w.head);
       row.ticks += 1;
       if (worst !== null) { row.before += 1; if (row.worst === null || Math.abs(worst.x) < Math.abs(row.worst.x)) row.worst = worst; }
     },
@@ -1553,6 +1555,26 @@ function faceFaults(looks: readonly FaceLook[]): string[] {
   if (looks.length === 0) return ['at no tick does he stand with his look resting on a place of a slab that stands upright'];
   const least = Math.round(n.lookSeconds[0] / world.tickSeconds);
   return looks.filter((look) => look.before >= least).map((look) => `at \`${look.where}\`, ticks ${look.from} to ${look.to}, his look rests on a place of \`${look.face}\` and \`${look.worst?.id}\` stands before it in the middle two thirds of his frame, its edge ${Math.abs(look.worst?.x ?? 0).toFixed(2)} of the half width from the middle, at ${look.before} of the ${look.ticks} ticks (a least look lasts ${least}): he does not look past it to a place of the face that stands free`);
+}
+/**
+ * What is wrong with his looks at a slab that stands upright, one after the other from one place: the place the
+ * later look rests on stands within `FACE_APART` of the half width of the middle of the frame he had as the look
+ * before it rested, his eyes less than a body's width from where they were: he looks at nearly the same piece of
+ * it again. From where he had cut the roots his two looks at the murals went to places 0.20 m apart, the
+ * later 0.04 of the half width from the middle of the frame of the first (SEEN Dec 8, 2026, 8:26 PM MT, ticks
+ * 16,600 and 16,950; MEASURED 10:30 PM MT).
+ */
+function faceRepeats(looks: readonly FaceLook[]): string[] {
+  const body = world.sources.config.walk.bodyWidthM;
+  const out: string[] = [];
+  for (let i = 1; i < looks.length; i += 1) {
+    const [a, b] = [looks[i - 1], looks[i]];
+    if (a.face !== b.face || Math.hypot(a.head.p[0] - b.head.p[0], a.head.p[1] - b.head.p[1], a.head.p[2] - b.head.p[2]) >= body) continue;
+    const f = framed(world, a.head, b.at);
+    const apart = Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1], a.at[2] - b.at[2]);
+    if (f.ahead && Math.abs(f.x) < FACE_APART && Math.abs(f.y) < FACE_APART) out.push(`at \`${b.where}\`, ticks ${b.from} to ${b.to}, his look rests on a place of \`${b.face}\` ${apart.toFixed(2)} m from the place it rested on at ticks ${a.from} to ${a.to}, he standing where he stood: it stands ${Math.abs(f.x).toFixed(2)} of the half width from the middle of the frame he had then (${FACE_APART} or more is asked): he looks at nearly the same piece of it again`);
+  }
+  return out;
 }
 const faces = faceWatch(world);
 const WATER_AT_FOOT = 'the water at the foot of a climb down';
@@ -3482,6 +3504,31 @@ describe('the first whole take', () => {
     const faults = faceFaults(watch.looks);
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes('stands before it in the middle two thirds of his frame') && line.includes('he does not look past it to a place of the face that stands free'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('does not look at nearly the same piece of the murals twice, one look after the other from one place: where the places still open to a look all lie next to the one before, he looks about him (found Dec 8, 2026, 8:26 PM MT, in the frames of ticks 16,600 and 16,950: from where he had cut the roots his second look at the murals showed the frame of his first again)', () => {
+    console.info(`the whole take: his looks at a slab that stands upright, each place in the frame of the look before it: ${faces.looks.map((look, i) => { const a = faces.looks[i - 1]; return a === undefined ? `${look.from}` : `${look.from} (${Math.abs(framed(world, a.head, look.at).x).toFixed(2)} of the half width from its middle)`; }).join(', ')}.`);
+    expect(faceRepeats(faces.looks)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer who takes any place still open is named at the murals: his look goes to nearly the same piece again', () => {
+    class Enough extends Error {}
+    const watch = faceWatch(world);
+    const until = (faces.looks[faces.looks.length - 1]?.to ?? 0) + 4 * Math.round(n.lookSeconds[1] / world.tickSeconds);
+    let him: { gaze: Vec3 | (() => Vec3) | null } | null = null;
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, _inputs, state) => {
+        const gaze = him?.gaze ?? null;
+        watch.see(was, state, typeof gaze === 'function' ? gaze() : gaze);
+        // Until four longest looks after the last such look of the kept take.
+        if (state.tick > until) throw new Enough();
+      }, (performer) => { him = performer; performer.faceApart = 0; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = faceRepeats(watch.looks);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('he looks at nearly the same piece of it again'))).toBe(true);
   }, NO_CLOCK);
 
   it('rests the hand at his right low, with what it carries, while he stands and the hand at his left puts away what it holds: the blade does not stand up into the look that rests on the place before him for as long (the lead\'s note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame\'s lower edge"; the deputy\'s note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it")', () => {
