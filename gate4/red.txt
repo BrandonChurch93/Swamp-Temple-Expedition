@@ -1,0 +1,464 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/gate-wt
+
+ ❯ |others| tests/tools/gate-phase4.test.mjs (23 tests | 22 failed) 82ms
+     × has a check for the five lines whose record the kit places, and none for the three it does not 18ms
+     × reads the five lines as met when every record is there and whole, and the gate still as not met: three lines have no check 3ms
+     × passes no line by silence: on a repo that holds none of the records no line reads as met 1ms
+     ✓ reads on the real repo without a check that breaks 3ms
+     × passes with one sheet a unit, each with the sections the kit names, and names the count 3ms
+     × waits for the sheet of any one unit that is not there, and names its file: no unit is passed over 3ms
+     × fails on a sheet that lacks a section the kit names, on one that is not committed, and on one left behind by an addendum 4ms
+     × passes where no row of the register reads as a stand-in, and names the rows and the units 3ms
+     × waits for a part that still reads as a stand-in, in any one unit, and names the unit and the part 2ms
+     × fails where the register is missing, cannot be read, or lists no part of a unit 3ms
+     × counts a row ended by an addendum apart, and names a row that carries a mark without failing it 3ms
+     × passes where the register is as the folders' lists stand and git holds the files of every built row 4ms
+     × fails where a list was changed after the register was written, where a built row's file is not in git, and where git gives no answer 3ms
+     × fails where a part of the register stands in no folder's list 3ms
+     × passes with one kept, committed comparison image a picture: a view's still beside its picture, or a compare still beside a further one 2ms
+     × waits for the comparison image of any one picture that has none, and names it: no picture is passed over 2ms
+     × holds a picture of keysPending as it holds a key 6ms
+     × fails on a comparison of a stand-in, on one that does not say, on a file that is not committed or not the one its record names, and on another picture than keys has 2ms
+     × holds a view's still to the state its view names, as Phase 3 does, and a compare still of no view to no state 2ms
+     × takes one good comparison of a picture where another of the same picture is wrong 2ms
+     × passes with the report of the whole route and one list for every cause, the tests green 2ms
+     × waits for the command, for the reports, and for reports played on the rooms of the site 2ms
+     × fails where the route ends in another state, where a cause has no list, and where the walk's own tests are red 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the gate of Phase 4 > has a check for the five lines whose record the kit places, and none for the three it does not
+AssertionError: expected [ …(8) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
++   "a sheet written for every unit",
++   "every unit built with no stand-in left",
++   "parts check green for those units",
++   "a comparison image for every picture in `keys` and `keysPending`",
+    "a walker's still for every low view in `views`",
+    "the escape test of step 2 recorded with its numbers",
++   "`npm run walk` still ends in the last state, and every set-back list still ends where it should",
+    "the log lists green again on the built `logrun`",
+  ]
+
+ ❯ tests/tools/gate-phase4.test.mjs:141:31
+    139|     expect(Object.values(LINE).every(Boolean)).toBe(true);
+    140|     const unwritten = (ctx) => gateRows(ctx).filter((r) => /no check i…
+    141|     expect(unwritten(repo())).toEqual(UNCHECKED);
+       |                               ^
+    142|     expect(unwritten(repo({ whole: false }))).toEqual(UNCHECKED);
+    143|     for (const line of UNCHECKED) expect(lineOf(repo(), line).status).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the gate of Phase 4 > reads the five lines as met when every record is there and whole, and the gate still as not met: three lines have no check
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "not there: a sheet written for every unit: no check is written for this line yet, so it is not counted as met",
++   "not there: every unit built with no stand-in left: no check is written for this line yet, so it is not counted as met",
++   "not there: parts check green for those units: no check is written for this line yet, so it is not counted as met",
++   "not there: a comparison image for every picture in : no check is written for this line yet, so it is not counted as met",
++   "not there: `npm run walk` still ends in the last st: no check is written for this line yet, so it is not counted as met",
++ ]
+
+ ❯ tests/tools/gate-phase4.test.mjs:148:171
+    146|   it('reads the five lines as met when every record is there and whole…
+    147|     const got = gateRows(repo());
+    148|     expect(got.filter((r) => CHECKED.includes(r.line)).map((r) => `${r…
+       |                                                                                                                                                                           ^
+    149|     expect(got).toHaveLength(gate.lines.length);
+    150|     expect(got.filter((r) => r.status === NOT_THERE).map((r) => r.line…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > the gate of Phase 4 > passes no line by silence: on a repo that holds none of the records no line reads as met
+AssertionError: expected 'no check is written for this line yet…' to match /waits for/
+
+- Expected:
+/waits for/
+
++ Received:
+"no check is written for this line yet, so it is not counted as met"
+
+ ❯ tests/tools/gate-phase4.test.mjs:159:111
+    157|     expect(got.filter((r) => r.status === PASS).map((r) => r.line)).to…
+    158|     expect(got.some((r) => /the check itself broke/.test(r.evidence)))…
+    159|     for (const r of got.filter((x) => x.status === NOT_THERE && CHECKE…
+       |                                                                                                               ^
+    160|   });
+    161|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a sheet written for every unit > passes with one sheet a unit, each with the sections the kit names, and names the count
+AssertionError: expected 'not there' to be 'pass' // Object.is equality
+
+Expected: "pass"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:172:24
+    170|   it('passes with one sheet a unit, each with the sections the kit nam…
+    171|     const got = lineOf(repo(), LINE.sheets);
+    172|     expect(got.status).toBe(PASS);
+       |                        ^
+    173|     expect(got.evidence).toContain(`${units.length} sheets`);
+    174|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a sheet written for every unit > waits for the sheet of any one unit that is not there, and names its file: no unit is passed over
+AssertionError: expected 'no check is written for this line yet…' to contain 'kit/sheets/landing.md'
+
+Expected: "kit/sheets/landing.md"
+Received: "no check is written for this line yet, so it is not counted as met"
+
+ ❯ tests/tools/gate-phase4.test.mjs:180:28
+    178|       const got = lineOf(repo({ without: [sheetFile(unit)] }), LINE.sh…
+    179|       expect(got.status).toBe(NOT_THERE);
+    180|       expect(got.evidence).toContain(sheetFile(unit));
+       |                            ^
+    181|       expect(got.evidence).toContain(`${units.length - 1} of ${units.l…
+    182|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a sheet written for every unit > fails on a sheet that lacks a section the kit names, on one that is not committed, and on one left behind by an addendum
+AssertionError: expected { …(3) } to match object { status: 'fail', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringContaining "kit/sheets/hands.md has no section: The route",
+-   "status": "fail",
++   "evidence": "no check is written for this line yet, so it is not counted as met",
++   "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:188:19
+    186|     const last = units[units.length - 1];
+    187|     const lacks = lineOf(repo({ more: { [sheetFile(last)]: sheet(sheet…
+    188|     expect(lacks).toMatchObject({ status: FAIL, evidence: expect.strin…
+       |                   ^
+    189|     expect(lineOf(repo({ times: { [sheetFile(last)]: null } }), LINE.s…
+    190|     // The addendum names the first unit and is newer than that unit's…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > every unit built with no stand-in left > passes where no row of the register reads as a stand-in, and names the rows and the units
+AssertionError: expected 'not there' to be 'pass' // Object.is equality
+
+Expected: "pass"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:204:24
+    202|   it('passes where no row of the register reads as a stand-in, and nam…
+    203|     const got = lineOf(repo(), LINE.built);
+    204|     expect(got.status).toBe(PASS);
+       |                        ^
+    205|     expect(got.evidence).toContain(`${units.length} parts of the ${uni…
+    206|     expect(got.evidence).toContain(parts.register);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > every unit built with no stand-in left > waits for a part that still reads as a stand-in, in any one unit, and names the unit and the part
+AssertionError: expected 'no check is written for this line yet…' to match /waits for/
+
+- Expected:
+/waits for/
+
++ Received:
+"no check is written for this line yet, so it is not counted as met"
+
+ ❯ tests/tools/gate-phase4.test.mjs:213:28
+    211|       const got = lineOf(repo({ more: registerOf((of) => (of === unit …
+    212|       expect(got.status).toBe(NOT_THERE);
+    213|       expect(got.evidence).toMatch(/waits for/);
+       |                            ^
+    214|       expect(got.evidence).toContain(`${unit}.web`);
+    215|       expect(got.evidence).toContain(`1 of the ${units.length + 1} par…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > every unit built with no stand-in left > fails where the register is missing, cannot be read, or lists no part of a unit
+AssertionError: expected 'not there' to be 'fail' // Object.is equality
+
+Expected: "fail"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:220:76
+    218|
+    219|   it('fails where the register is missing, cannot be read, or lists no…
+    220|     expect(lineOf(repo({ without: [parts.register] }), LINE.built).sta…
+       |                                                                            ^
+    221|     expect(lineOf(repo({ more: { [parts.register]: '{ not json' } }), …
+    222|     const none = lineOf(repo({ more: registerOf((of) => (of === units[…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > every unit built with no stand-in left > counts a row ended by an addendum apart, and names a row that carries a mark without failing it
+AssertionError: expected 'not there' to be 'pass' // Object.is equality
+
+Expected: "pass"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:228:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > parts check green for those units > passes where the register is as the folders' lists stand and git holds the files of every built row
+AssertionError: expected 'not there' to be 'pass' // Object.is equality
+
+Expected: "pass"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:241:24
+    239|   it('passes where the register is as the folders\' lists stand and gi…
+    240|     const got = lineOf(repo(), LINE.parts);
+    241|     expect(got.status).toBe(PASS);
+       |                        ^
+    242|     expect(got.evidence).toContain(`0 \`${standIn}\`, ${units.length} …
+    243|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > parts check green for those units > fails where a list was changed after the register was written, where a built row's file is not in git, and where git gives no answer
+AssertionError: expected { …(3) } to match object { status: 'fail', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringMatching /run npm run parts/,
+-   "status": "fail",
++   "evidence": "no check is written for this line yet, so it is not counted as met",
++   "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:248:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > parts check green for those units > fails where a part of the register stands in no folder's list
+AssertionError: expected { …(3) } to match object { status: 'fail', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringMatching /stands in the register and in no folder's list/,
+-   "status": "fail",
++   "evidence": "no check is written for this line yet, so it is not counted as met",
++   "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:258:17
+    256|     const folder = folderOfUnit(parts, last);
+    257|     const got = lineOf(repo({ without: [`${folder}/${parts.file}`, dra…
+    258|     expect(got).toMatchObject({ status: FAIL, evidence: expect.stringM…
+       |                 ^
+    259|   });
+    260| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a comparison image for every picture in keys and keysPending > passes with one kept, committed comparison image a picture: a view's still beside its picture, or a compare still beside a further one
+AssertionError: expected 'not there' to be 'pass' // Object.is equality
+
+Expected: "pass"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:271:24
+    269|     expect(further).toBeTruthy();
+    270|     const got = lineOf(repo(), LINE.compare);
+    271|     expect(got.status).toBe(PASS);
+       |                        ^
+    272|     expect(got.evidence).toContain(`${keys.length} pictures`);
+    273|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a comparison image for every picture in keys and keysPending > waits for the comparison image of any one picture that has none, and names it: no picture is passed over
+AssertionError: expected 'no check is written for this line yet…' to match /waits for the comparison image of 1 o…/
+
+- Expected:
+/waits for the comparison image of 1 of the 26 pictures/
+
++ Received:
+"no check is written for this line yet, so it is not counted as met"
+
+ ❯ tests/tools/gate-phase4.test.mjs:279:28
+    277|       const got = lineOf(repo({ without: [`${keptFile(id)}.record.json…
+    278|       expect(got.status).toBe(NOT_THERE);
+    279|       expect(got.evidence).toMatch(new RegExp(`waits for the compariso…
+       |                            ^
+    280|       expect(got.evidence).toContain(id);
+    281|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a comparison image for every picture in keys and keysPending > holds a picture of keysPending as it holds a key
+AssertionError: expected { …(3) } to match object { status: 'not there', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringContaining "P-1",
++   "evidence": "no check is written for this line yet, so it is not counted as met",
+    "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:290:19
+    288|     cfg.keysPending = { 'P-1': { file: 'references/pending/p1.png', sh…
+    289|     const waits = lineOf(repo({ config: cfg }), LINE.compare);
+    290|     expect(waits).toMatchObject({ status: NOT_THERE, evidence: expect.…
+       |                   ^
+    291|     const there = lineOf(repo({ config: cfg, more: keptFiles({}, cfg, …
+    292|     expect(there.status).toBe(PASS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a comparison image for every picture in keys and keysPending > fails on a comparison of a stand-in, on one that does not say, on a file that is not committed or not the one its record names, and on another picture than keys has
+AssertionError: expected { …(3) } to match object { status: 'fail', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringMatching /is of a stand-in/,
+-   "status": "fail",
++   "evidence": "no check is written for this line yet, so it is not counted as met",
++   "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:299:86
+    297|   it('fails on a comparison of a stand-in, on one that does not say, o…
+    298|     for (const id of [beside, further]) {
+    299|       expect(lineOf(repo({ more: kept(id, { standInStill: true }) }), …
+       |                                                                                      ^
+    300|       expect(lineOf(repo({ more: kept(id, { standInStill: null }) }), …
+    301|       expect(lineOf(repo({ uncommitted: [keptFile(id)] }), LINE.compar…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a comparison image for every picture in keys and keysPending > holds a view's still to the state its view names, as Phase 3 does, and a compare still of no view to no state
+AssertionError: expected { …(3) } to match object { status: 'fail', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringMatching /names the preset/,
+-   "status": "fail",
++   "evidence": "no check is written for this line yet, so it is not counted as met",
++   "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:311:141
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > a comparison image for every picture in keys and keysPending > takes one good comparison of a picture where another of the same picture is wrong
+AssertionError: expected 'not there' to be 'pass' // Object.is equality
+
+Expected: "pass"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:324:24
+    322|     again.kept = second;
+    323|     const got = lineOf(repo({ more: { [second]: `png of ${further}`, […
+    324|     expect(got.status).toBe(PASS);
+       |                        ^
+    325|   });
+    326| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > npm run walk still ends in the last state, and every set-back list still ends where it should > passes with the report of the whole route and one list for every cause, the tests green
+AssertionError: expected 'not there' to be 'pass' // Object.is equality
+
+Expected: "pass"
+Received: "not there"
+
+ ❯ tests/tools/gate-phase4.test.mjs:331:24
+    329|   it('passes with the report of the whole route and one list for every…
+    330|     const got = lineOf(repo(), LINE.walk);
+    331|     expect(got.status).toBe(PASS);
+       |                        ^
+    332|     expect(got.evidence).toContain(`ends in \`${lastState}\``);
+    333|     expect(got.evidence).toContain(`${causes.length} causes`);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > npm run walk still ends in the last state, and every set-back list still ends where it should > waits for the command, for the reports, and for reports played on the rooms of the site
+AssertionError: expected { …(3) } to match object { status: 'not there', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringMatching /waits for npm run walk on this branch/,
++   "evidence": "no check is written for this line yet, so it is not counted as met",
+    "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:337:70
+    335|
+    336|   it('waits for the command, for the reports, and for reports played o…
+    337|     expect(lineOf(repo({ without: ['tools/walk.mjs'] }), LINE.walk)).t…
+       |                                                                      ^
+    338|     expect(lineOf(repo({ without: Object.keys(reportsFor()) }), LINE.w…
+    339|     const onStandIn = Object.fromEntries(Object.keys(reportsFor()).map…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯
+
+ FAIL  |others| tests/tools/gate-phase4.test.mjs > npm run walk still ends in the last state, and every set-back list still ends where it should > fails where the route ends in another state, where a cause has no list, and where the walk's own tests are red
+AssertionError: expected { …(3) } to match object { status: 'fail', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringContaining "the.last.state",
+-   "status": "fail",
++   "evidence": "no check is written for this line yet, so it is not counted as met",
++   "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase4.test.mjs:344:106
+    342|
+    343|   it('fails where the route ends in another state, where a cause has n…
+    344|     expect(lineOf(repo({ more: reportsFor(undefined, report({ ends: 's…
+       |                                                                                                          ^
+    345|     const short = lineOf(repo({ without: [`${g.walkReports}/cause-${ca…
+    346|     expect(short).toMatchObject({ status: FAIL, evidence: expect.strin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  22 failed | 1 passed (23)
+   Start at  22:59:23
+   Duration  539ms (transform 144ms, setup 0ms, import 200ms, tests 82ms, environment 0ms)
+

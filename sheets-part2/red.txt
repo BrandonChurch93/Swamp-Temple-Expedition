@@ -1,0 +1,50 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/sheet-wt
+
+ ❯ |others| tests/tools/unit-sheet.test.mjs (18 tests | 1 failed) 131ms
+     ✓ holds the same bytes where nothing it copies has changed, and writes nothing 7ms
+     ✓ keeps a number as its file writes it 2ms
+     ✓ writes a changed view, key, settled point, unit and keys line as the config has them, and moves no other line 3ms
+     ✓ writes a changed area as the layout has it: the area, a list with its count, the sun and a difference 1ms
+     ✓ with --check writes nothing and ends 1 where the sheet is behind the tree 1ms
+     ✓ names a line copied from a kit file that no longer stands at its line number, and writes nothing 2ms
+     ✓ names what it cannot make again and never passes it by silence 6ms
+     ✓ reads the ids of a unit's area as the config writes them 0ms
+     ✓ reads the block of the creature that names the unit, and writes it again as the config has it, without `build` 2ms
+     ✓ names a creature's block that is another unit's creature, or no creature of the config 4ms
+     ✓ takes a unit whose area is a list of areas, and demands every area of the list 3ms
+     ✓ takes a unit whose area is `all`, and demands no one area 1ms
+     ✓ still fails a sheet of these forms that lacks what is demanded, and passes no block by silence 10ms
+     ✓ holds a part of an area under "Area <id>:" to the layout in what the block names 8ms
+     ✓ holds the single solids of a unit whose area is `all` to the layout, each row with its area 6ms
+     × with --check says in one line that a sheet copies a part of an area or single solids, with the reader's limit, and says it of no other sheet 10ms
+     ✓ of the look sample is read whole by the tool: no block it does not know, every kit line at its number, and what it makes holds its bytes when made again 63ms
+     ✓ reads no file outside the repo 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/unit-sheet.test.mjs > a sheet of a creature, of a unit with a list of areas, of a unit whose area is all > with --check says in one line that a sheet copies a part of an area or single solids, with the reader's limit, and says it of no other sheet
+AssertionError: expected [ Array(1) ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/tools/unit-sheet.test.mjs:363:25
+    361|     const whole = check(r);
+    362|     expect(whole.code).toBe(0);
+    363|     expect(whole.lines).toHaveLength(2);
+       |                         ^
+    364|     expect(said(whole)).toEqual([partLine(FILE, [{ area: '3' }, { area…
+    365|     expect(said(whole)[0]).toContain(`${FILE} copies a part of 2 area(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  23:06:47
+   Duration  550ms (transform 185ms, setup 0ms, import 239ms, tests 131ms, environment 0ms)
+

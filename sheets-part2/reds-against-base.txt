@@ -1,0 +1,7 @@
+fail-audiomap.test.mjs.log: 3 red here, names a7a877a4 / base a7a877a4 SAME
+fail-cut.test.mjs.log: 7 red here, names 43969eb3 / base 43969eb3 SAME
+fail-gate-phase1.test.mjs.log: 3 red here, names c8993da7 / base c8993da7 SAME
+fail-gate-phase2.test.mjs.log: 2 red here, names 58ee1e8f / base 58ee1e8f SAME
+fail-judged.test.mjs.log: 4 red here, names b0716fcd / base b0716fcd SAME
+fail-parts.test.mjs.log: 1 red here, names e634ca30 / base e634ca30 SAME
+fail-sound-scratch.test.mjs.log: 2 red here, names 32d215b3 / base 32d215b3 SAME

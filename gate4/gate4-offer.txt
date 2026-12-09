@@ -1,0 +1,87 @@
+OFFER: the gate checks of Phase 4 (n3578 point 1). tools_builder, 4:02 PM MT, Dec 9.
+
+HEAD    agent/tools-gate-phase4 fd75017061a2e4856e9b22d72d1b56c5c3bd23eb, one commit over lead/batch16
+        0dedd700020e2f990426081772fa338a505b4e10 (ls-remote read 0dedd700 for batch16 at 4:01 PM and again after the push).
+        Pushed to my own branch only, 4:02 PM; ls-remote after: fd750170.
+FILES   tools/lib/gate-core.mjs           +126 -21 (1,108 -> 1,213 lines; 95,590 bytes)
+        tests/tools/gate-phase4.test.mjs  +350     (NEW; 25,658 bytes; 23 tests; no page opened, nothing drawn)
+        Both are in the tools label. No file outside it. Nothing under world/, sound/, references/, kit/, config/.
+
+WHAT STOOD: Phase 4 had no entry in CHECKS: all eight Done-when lines read "no check is written for this line yet, so it
+is not counted as met".
+
+THE FIVE CHECKS (CHECKS[4] = { gate: phase4, machine: machineAlways }), each where the kit says the record lies:
+ 4.1 "a sheet written for every unit"  sheetsLine. The record: kit/sheets/<unit>.md (kit/08 line 167, read from the
+     kit's own sentence; kit/05 line 55). One sheet for each unit of config units, each held as Phase 3 holds its one
+     sheet (the sections the kit names, committed, not older than an addendum that names the unit). A fault -> FAIL;
+     a sheet that is missing -> not there, its file named, "n of N are there".
+ 4.2 "every unit built with no stand-in left"  builtLine. The record: the register of parts (tools.parts.register,
+     parts/PARTS.json). A unit with no part, a register missing or unreadable -> FAIL. A row that still reads as a
+     stand-in -> NOT THERE ("waits for ..."), named by unit and id. Rows ended by an addendum are counted apart; a mark
+     such as `sample` is named and fails no row (addendum 014 rule 6).
+     MY CALL, FOR THE LEAD TO RULE: a stand-in reads "not there" (work that is owed), not FAIL (work that is wrong).
+ 4.3 "parts check green for those units"  the check of Phase 2's "every part registered" (partsLine), reused whole.
+ 4.4 "a comparison image for every picture in `keys` and `keysPending`"  comparisonsLine. The record: a kept,
+     committed record of npm run compare then npm run keep, whose `pictures` holds the picture with its sha256; not of
+     a stand-in; a still that does not say whether it is a stand-in is refused. A view's still is held to the state its
+     view names, as Phase 3 does; a compare still of no view (--key) is held to no state. One good record suffices.
+ 4.7 "`npm run walk` still ends in the last state ..."  the check of Phase 2's walk line (walkLine), reused whole.
+
+THREE LINES WITH NO CHECK; they keep reading "not there":
+ 4.5 "a walker's still for every low view in `views`": the kit names two places and does not say which holds this
+     record: out/work/stills/ (kit/05 line 203, the row of `still`), which git does not hold, and "kept stills" in
+     out/ (kit/05 line 45). I guessed neither. A RULING IS ASKED: where does this record lie, and is it kept?
+ 4.6 "the escape test of step 2 recorded with its numbers": as ordered, no check, no place guessed.
+ 4.8 "the log lists green again on the built `logrun`": as ordered, no check, no place guessed.
+
+SHARED CODE TAKEN OUT, what it does unchanged: keptComparisons and keptComparisonFault (out of Phase 3's
+comparisonLine), sheetOf (out of Phase 3's sheetLine). Phase 3's test: 41 of 41 green before and after.
+NO STANDING CHECK IS LOOSENED OR REMOVED. NO OLD EXPECT CHANGED. NO OLD TEST LINE MOVED: the tests are a new file.
+(tests/tools/gate.test.mjs line 260 asks for "a later phase" by max(CHECKS)+1: that is now 5; the line is untouched
+and green.)
+
+THE TEST LINES (tests/tools/gate-phase4.test.mjs):
+  137  has a check for the five lines whose record the kit places, and none for the three it does not
+  146  reads the five lines as met when every record is there and whole, and the gate still as not met
+  155  passes no line by silence: on a repo that holds none of the records no line reads as met
+  162  reads on the real repo without a check that breaks
+  170 176 185       a sheet written for every unit: passes; waits and names the file; fails (section, uncommitted, stale)
+  202 209 219 226   every unit built: passes; waits and names unit and part; fails (no register, unreadable, a unit
+                    with no part); ended rows apart, a mark named without failing
+  239 245 254       parts check: passes; fails (list changed, file not in git, git silent); fails (a part in no list)
+  267 275 286 297 307 319  comparison image: passes; waits and names the picture; keysPending held as keys; fails
+                    (stand-in, does not say, uncommitted, not the file of its record, sha256); the view's state; one
+                    good record where another is wrong
+  329 336 343       the walk: passes; waits; fails
+
+MEASURED (texts in out/work/gate4/, copies attached):
+  RED on the gate as it stands (the core of 0dedd700, the new test): 22 failed, 1 passed of 23 (red.txt). The one
+    green before is line 162 ("reads on the real repo without a check that breaks"), by design.
+  GREEN with the checks: 23 of 23 (green.txt).
+  BROKEN COPIES: 21 changes to the new code, one at a time; each made the Phase 4 test red (mutations.txt); six of
+    them, in the shared code, made Phase 3's test red as well. After them the core is byte for byte the committed one.
+  tsc --noEmit: rc 0. (tsc reads no .mjs.)
+  tests/tools, one file at a time, on the committed bytes (checks.txt, 4:00:17 to 4:01:12 PM): 28 files rc 0, among
+    them gate-phase4 23, gate-phase3 41, gate 16, unit-sheet 9. SEVEN FILES rc 1: audiomap (3 failed), cut (7),
+    gate-phase1 (3), gate-phase2 (2), judged (4), parts (1), sound-scratch (2). They are red on the base without my
+    change in this same sparse tree: the same counts and the same test names, compared by code with the base's logs
+    (reds-against-base.txt: all seven SAME). Cause, STATED from the logs' first lines, not proven one by one: the
+    sparse tree holds no references/, out/, planning/, and of public/ and pipeline/ only text files.
+  THE FIVE CHECKS ON THE REAL batch16 (real-lines.txt; the sparse tree; the lines alone, not the gate whole):
+    4.1 FAIL: 3 of the 4 sheets that exist are not as the kit asks (and 10 more are not there yet).
+    4.2 not there: 31 of 345 parts in 11 of 14 units still read stand-in.
+    4.3 FAIL here: 325 faults, each "its file is not in the repo": the sparse tree holds no model files. NOT A FINDING
+        about batch16; it must be read on a full tree.
+    4.4 not there: 0 of 26 pictures have a kept comparison (the sparse tree holds no out/; UNKNOWN on a full tree).
+    4.7 not there: no walk reports (out/work/ is no part of a tree).
+
+WHAT WAS NOT RUN: no build; no page; no film render; no draw; no `npm test` whole; no test under tests/ outside
+tests/tools; `npm run gate -- --phase 4` not run whole (it builds and runs every test); nothing on a full tree.
+
+LIMITS, said plainly:
+  - The walk line does not check that a report is of the head's commit (as in Phase 2).
+  - `npm run compare -- --key` reads `keys` only: a picture of keysPending cannot be compared by the tool as it
+    stands. keysPending is {} today, so nothing waits on it; the check holds such a picture all the same.
+  - 4.4 takes a record of either form (a view's still beside its picture, or --key); it does not ask which.
+
+FREE    1,610 MB (df, 4:02 PM). The tree out/work/gate-wt is sparse: 28 MB MEASURED (stated before it was made).

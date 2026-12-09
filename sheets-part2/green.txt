@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/sheet-wt
+
+ ✓ |others| tests/tools/unit-sheet.test.mjs (18 tests) 140ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  23:06:34
+   Duration  534ms (transform 164ms, setup 0ms, import 219ms, tests 140ms, environment 0ms)
+
