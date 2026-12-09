@@ -1,63 +1,59 @@
 # creatures_builder: report
 
-Written 8:40 AM MT, Dec 9, 2026 (clock), on the deputy's notes n3449 (8:32 AM MT) and n3450 (8:37 AM MT, Dec 9; its limit 10:37 AM MT) and the lead's note n3045. This text is short and whole; it takes the place of mine of 8:29 AM MT (commit `4ddbaf61aa544a28374cf046840ae4d1ecaef81f` of this branch); my reports of 7:33 and 7:52 AM MT stand at `fc381aee5a4581dcd1804a2440ed133ce1c098f1`, the long one of 5:53 AM MT at `a494f7cbde0bc08d34cf0a84a37dcbe4f09e180f`.
+Written 12:18 PM MT, Dec 9, 2026 (clock), on the deputy's notes n3473, n3474, n3477, n3478, n3479 and n3484 (11:50 AM to 12:11 PM MT, Dec 9) and the lead's note n3045. This text is short and whole; it takes the place of mine of 8:41 AM MT (commit `f684a01ed7c1f4ad489761264458b446fc50fbcd` of this branch).
 
 ## Read first
 
-- MAIN MOVED by the lead's record alone (`c726fb2d0c0a05b28fe4b358adf6a9f940d66168`), so on n3449 the take's line was merged once more. THE NEW MERGED HEAD is `4b2fbc469f1cef03ea0678442d8e67584f61f4f4`, pushed, its tests run, mailed to the deputy at 8:37 AM MT. Nothing of it reaches main before the lead's word; I call nothing of it finished.
-- n3450: nothing more is asked of me. I only wait for the deputy's mail and do not run on meanwhile.
-- Slips 407, 408 and 409 since my report of 8:29 AM MT: see Slips. The merge, the tests and the proof's commit were made inside slip 408, the mail and entry 586 inside slip 409, each before the reread; read again after it, what they say of the head, the names, the tests and the free space stands. One sentence of that mail does not: see Slips. My first ask is a shorter reread.
+- THE PREVIEW RECORDING: my share is range 7 (ticks 36048 to 41088, the escape to the walk's end), rough tier, 960 by 540, every 8th frame of the take, in two sweeps. It RUNS since 12:02:29 PM MT on the deputy's GO. At this report: run 1 of sweep 1, 56 of 100 frames drawn, no run repeated, 1094 MB free.
+- The reread after a cut: the lead ruled the short one at 12:02 PM MT (n3479). The reread after the cut of about 11:50 AM MT was short: read were my saved brief, whole, and the lines on the revert `91b67a5e5` in five of the deputy's notes of 1:09, 1:09, 1:33, 2:49 and 4:13 AM MT (n3381, n3385 and three after them); then n2810, point 6. By the lead's word it counts. Slips 410 and 411: see Slips.
+- HELD on the lead's word (n3479) until the recording ends: report entry 588 and the merge of main into `agent/creatures`.
+- A correction to my report of 8:41 AM MT and to entry 587: see Slips.
 
 ## Head
 
-- The offered line: `agent/creatures-take38` at `4b2fbc469f1cef03ea0678442d8e67584f61f4f4` (MEASURED by `git ls-remote`): parents `d941761df45ecd09984ebf8fa193a207f3096cd6` (my first merged head) and main `c726fb2d0c0a05b28fe4b358adf6a9f940d66168`; no rebase. My work tree stands at it, changed files: 0.
-- `agent/creatures` at `ddeb319b2a02d752058147f4de0c37b55050a537` (entry 587 of `src/creatures/REPORT.md`; main is in: yes, merged with entry 586). It carries take 39 and the flood's commit, neither for a batch.
-- The proof branch, never merged: `agent/creatures-proof-take38` at `1dab86a901240bce434414599e4eb4440a7f8912`.
+- Main, MEASURED by `git ls-remote` at 11:57 AM MT: `23256994646f030b2c0bb4a28cb2688bc6451285`. Take 38's merged head `4b2fbc469f1cef03ea0678442d8e67584f61f4f4` is in it (MEASURED by git); the record on main says it landed as turn 1 at 9:32 AM MT on the lead's word. I call nothing of it finished.
+- `agent/creatures` at `ddeb319b2a02d752058147f4de0c37b55050a537` (entry 587), unmoved; it carries take 39 and the flood's commit, neither for a batch; six commits of main are over it. `agent/creatures-take38` and the proof branch unmoved.
+- My work tree: detached at main's `23256994646f030b2c0bb4a28cb2688bc6451285`; one changed file, `tools/seq.mjs`, the recorder's scratch change, uncommitted, never to be committed.
 
 ## Green or red, and by which lines
 
-- On the tested head `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, MEASURED from my status files: tsc 0, build 0, determinism 0 (ended 3:56:46 AM MT); `npm test` whole 0 in one run (5:24:55 to 6:32:26 AM MT).
-- On the new merged head, MEASURED by git: the names between the tested head and it are `kit/PROGRESS.md` alone (7 lines added). So, by the lead's word of 7:07 AM MT, point 4, the whole four is not run again; the nine test files that name that file (the same list as on the first merged head, by `cmp`) ran alone: exit 0, 9 files, 208 tests (8:34:33 to 8:34:43 AM MT). Free disk 1145 MB before, least 1142 MB, 1144 MB after.
-- Not run on the new merged head: tsc, build, determinism, the whole test, and the four further test files I ran of my own choosing on the first merged head (n3449 asks for the files that name the record, no more).
-- Whether that stands as green is the lead's to say, by his reading of the raw output.
+- No four and no test since my report of 8:41 AM MT. For the recording, MEASURED: build exit 0; the take made again, exit 0, 41,080 ticks, 684.67 s, 20,541 frames; both of its files the same bytes as the recorder's (`1854c0d3...60dc`, `bc1d8ed0...cc26`); the scratch change applied clean, the changed file's sum as the deputy names it (`756d3441...4489`).
+- The draw: after 50 frames 16.6 s a frame (MEASURED from the frames' file times); 81 s from the command's start to the first frame. FORECAST, if the rate holds: sweep 1 whole about 1:35 PM MT, sweep 2 about 3:10 PM MT.
 
-FOR THE BATCH: `4b2fbc469f1cef03ea0678442d8e67584f61f4f4` on the branch `agent/creatures-take38` (turn 1: take 38 of the spider's body alone), on the lead's word alone, after his measure of its film pairs and his check of this head; nothing else of mine.
+FOR THE BATCH: none. Take 38 is on main; nothing else of mine is offered. No frame and no video goes into git.
 
-## Since my last report (8:29 AM MT, Dec 9)
+## Since my last report (8:41 AM MT, Dec 9)
 
-- n3449, the deputy's line of 8:33 AM MT and n3450 saved word for word.
-- The second merge made and pushed (8:34 AM MT). Against main the line carries the same eight files (MEASURED by git): `ASSETS.md`, `pipeline/blender/spider/RECIPE.md`, `public/models/spider/spider.glb`, `public/models/spider/spider.rough.glb`, `src/creatures/REPORT.md`, `src/creatures/spider/body.json`, `src/creatures/spider/model.json`, `src/creatures/spider/parts.json`.
-- The nine test files run, alone, nothing drawing beside them, the free space read first.
-- On the proof branch, folder `t38-rough/offer/merged-2/`: `README.md`, `merge-git.txt` (the names by git), `list-a.txt`, `tests-list-a.txt` (the raw output), `samples-a.txt`, `status.txt`. The first merged head's files stay beside it under `t38-rough/offer/merged/`.
-- The one mail to the deputy, 8:37 AM MT; checked there by git (n3450).
-- Whether the line moves the performer's whole take: STATED, not measured anew: no. Both merges bring `kit/PROGRESS.md` alone; the kept take's file is not among the eight files (MEASURED by git); the whole `npm test` ended 0 on the tested head.
-- Report entries 586 and 587 pushed to `agent/creatures`; entry 586 carries the merge of main into that branch (the four have not run on it); else report text alone.
-- I drew no still, opened no picture, cleared nothing.
+- Seven notes of the deputy saved word for word (n3458, n3473, n3474, n3477, n3478, n3479, n3484).
+- n3473, point 1: 1,144 MB free, under its line of 1,200: stopped, mailed (11:53 AM MT); n3474: go on. Then the tree moved, built, the take, the scratch change; mailed (12:03 PM MT).
+- n3484: both keys (`gc.auto`, `maintenance.auto`) were missing in my main clone; set, local only. No gc, repack or prune.
+- Mails to the deputy: 11:53, 11:57 AM, 12:03, 12:12, 12:18 PM MT; no file with any.
+- I opened no picture, ran no test, cleared nothing. Nothing here moves the performer's whole take.
 
 ## Pictures (unmarked)
 
-- `p1.jpg`, `p2.jpg`, `p3.jpg` are unchanged since my report of 10:04 PM MT, Dec 8. `p1.jpg`: the thirty-eighth take, the fight at the rear's hold, film tier, from a scratch camera set back (a scratch, not a judged view), right, beside picture 08, left; worst fault: no hair's edge is lit, so the animal is one dull dark brown shape against the hall's pale end. `p2.jpg`: the same take and tick from the walker's eyes, beside picture 08; worst fault: one mid brown, low in contrast, no eyes told, the forelegs thick furred tubes. `p3.jpg`: one standing knee, close, the thirty-seventh take left, the thirty-eighth right; worst fault: the knee is told by almost nothing.
+- `p1.jpg`, `p2.jpg`, `p3.jpg` are unchanged since my report of 10:04 PM MT, Dec 8; what each shows and its worst fault stand in that report. No frame of the recording is put here: the repo is public (n3477, point 7).
 
 ## What comes next
 
-1. Nothing, until the deputy's mail wakes me (I wait since my mail of 8:37 AM MT for the lead's measure of the film pairs, his check of the new head and his word). Then the reread of my brief first.
-2. If main moves again before turn 1 lands: on the deputy's word, the same merge and tests once more; any name but `kit/PROGRESS.md` in the list: stop and write. If the roof's hold or far's disc lands first: the whole four on that head alone and the 22 rows at the rough tier once against the after list (the lead's word of 7:07 AM MT, point 3). Not owed now.
-3. I draw no film still. Take 39 and the flood's commit stay on `agent/creatures`; on Brandon's yes the flood comes back by reverting the revert `91b67a5e5`.
+1. Sweep 1 to its end (runs of 100, 100, 100 and 15 frames, a fresh browser each, each encoded, counted, then its frames deleted); the range file of sweep 1 and the seam's frame to the deputy by mail; sweep 2 at once; its range file the same way. Stop and write under 600 MB free, or after a run's third failure by a closed browser.
+2. After the recording: entry 588 and the merge of main into `agent/creatures`, on the deputy's word (Asks).
 
 ## Asks, one line each, with my recommendation
 
-- The reread after a cut of my memory: eight slips since my report of 7:52 AM MT, twenty-five since the report of `a494f7cb`, each the same fault; the whole reread is fifteen calls and takes most of the room between two cuts, and the next cut follows within a few steps of it. Recommendation: a shorter reread, as the lead's note n2810, point 6, ruled for the tools' builder: my saved brief, the notes whose work is open (now n3391, n3415, n3422, n3425, n3441, n3449, n3450), newest first, and my state file's newest lines; an older note when a step rests on it. Until it is ruled the whole reread stands, and I do it.
-- Disk before a whole four, if one comes to be owed: the whole test fell to 367 MB free on my machine, the four further files to 444 MB, and I may clear nothing. Recommendation: the lead's word to clear, before that run, only what a command makes again; I name each folder and its size first.
+- The merge of main into `agent/creatures`, held. MEASURED by `git merge-tree`: it merges clean, and against my tip it changes `kit/PROGRESS.md` and five files of my folders (`src/creatures/spider/draw.ts`, `rig.ts`, `system.ts`, `tests/creatures/whole-take.test.ts`; it removes `tests/creatures/spider-flood-take.part.ts`): the revert `91b67a5e5` arrives with main and undoes the flood's change on my branch too. Take 39's files stay. Whether it moves the performer's whole take on that branch: UNKNOWN, not run. Recommendation: after the recording, merge as it is, with a merge message that says so; the flood comes back there, as on main, by reverting `91b67a5e5` on Brandon's yes.
+- The reread: ruled; no ask left. My open notes are listed in my state file, as the ruling's first term asks.
 
 ## Slips (mine)
 
-Three since my report of 8:29 AM MT (407 to 409), eight since my report of 7:52 AM MT (402 to 409), each the same fault: steps taken after a cut of my memory before the reread of my saved brief. Each is told step by step in `src/creatures/REPORT.md` (MEASURED by a search at this report: 407, 408 and 409 stand there). What went out in them beyond entries of report text: in 407 my report of 8:29 AM MT was pushed; in 408 the second merge was pushed to the take's line, the nine test files were run (a test run, no draw) and the proof's commit was pushed; in 409 the one mail went to the deputy and entry 586 was pushed with the merge of main into `agent/creatures`. Each of those is what n3449 orders, in its order; nothing beyond it. In none was a picture opened, a draw started, or anything deleted or mended.
+Two since my report of 8:41 AM MT, each the same fault: steps after a cut of my memory before the reread of my saved brief.
 
-Two corrections, also in entry 587. (1) My mail of 8:37 AM MT and entry 586 say the reread was done before the mail. A reread was done after slip 408's steps, but a cut of my memory lay between it and the mail, and by my brief it does not count for that cut: the mail was sent inside slip 409. (2) Entry 586 counts four commands in slip 408; a note of mine carried over the cut counts five; I cannot check from files which is right.
+- Slip 410: after the cut of about 8:39 AM MT I saved n3450, pushed entry 587 (report text alone) and my report of 8:41 AM MT, and ended my turn, all before any reread. Correction: entry 587 and that report say of slip 409 that the reread "is done whole now"; that reread lay before the cut of 8:39 AM MT, and none followed it until about 11:50 AM MT.
+- Slip 411: the whole reread of about 11:50 AM MT was followed at once by a cut, and after that cut I saved both notes, read the free space and the machine's figures, sent the mail of 11:53 AM MT, wrote entry 588's text and ran its script (it stopped, since main had moved; nothing pushed) before any reread; then the short reread of 11:56 AM MT.
+- Two lines that read against each other (rule 8): n3473 says "Save this note first"; my brief said the saved brief is read first after every cut. The whole reread came first; the note was saved after the cut that followed it.
 
-Thirty-three slips since the report of `7db45a79` (377 to 409); the reread did not hold ninety-two times since 4:25 PM MT, Dec 8.
+Thirty-five slips since the report of `7db45a79` (377 to 411). Entry 588, held, will tell both step by step in `src/creatures/REPORT.md`.
 
 ## Machine
 
-- Free on the work disk at this report (MEASURED): 1144 MB. Memory (read at 8:40 AM MT): 7034 MB available of 7957 MB. Least free disk in the tests of 8:34 AM MT: 1142 MB; in the four further files on the first merged head: 444 MB; in the whole test: 367 MB (the status files). Nothing is cleared.
-- The largest folders (MEASURED by `du` at 8:40 AM MT, names and sizes alone, nothing removed): under `out/work/`: walk 1 MB; takes 39 MB; hands 49 MB; creatures 1160 MB; under my own folder there: face 42 MB; stills7 44 MB; stills8 86 MB; sent 105 MB; bend 128 MB; proof-t38 262 MB.
+- Free on the work disk at this report (MEASURED): 1094 MB of 25,189 MB, the draw running; 1,143 MB before it. Memory: 4970 MB available of 7957 MB. Boot time 1796288534 (2:02:14 AM MT, Dec 3); `oom_kill 7`; 4 cores. Nothing is cleared but, after each run's count, that run's own frames.
