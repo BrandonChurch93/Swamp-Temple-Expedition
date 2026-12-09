@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:09 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:13 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:13 PM MT, Dec 8: what building the spider's legs is, by reads; slip 337
+
+- Slip 337, mine, the same fault as before: at about 10:10 PM MT my memory was cut, and four commands went before the reread of my saved brief, with nothing running. All four were reads of text and code: the gate's line on the register (`tools/lib/gate-core.mjs`), my own mail of 9:39 PM MT and a search of my report text for the two rows' names, a stretch of `src/creatures/spider/rig.ts`, and the head of `tests/creatures/model.ts` with a stretch of `tests/creatures/spider-model.test.ts`; and one read of the clock. No picture, no commit, no push, no mail; nothing written, deleted, started or changed. The reread was then done whole, before any other step. Slips so far: 337.
+- MEASURED by reads, nothing run. The gate's line on the register (the tools' code, read only) holds that `parts/PARTS.json` is as the folders' lists stand, and that a built row holds what its state asks. My folder's list `src/creatures/spider/parts.json` has three rows: `spider.body` (built, by script), `spider.fangs` and `spider.legs` (stand-ins, their files `draw.ts` and `rig.ts`).
+- The row my part would change, named and not changed (the deputy's note n3311): `spider.legs`, from a stand-in to built, made by script, with the script's branch, commit and path as `spider.body` has them, and with the files that draw the legs today beside `draw.ts` and `rig.ts`: `skin.ts`, `body.json`, `model.json` and the two files of the model. After it `spider.fangs`, the same way. Neither row is changed in `parts/PARTS.json`, and for now not in my folder's list either: the register is written from that list.
+- What building the legs is, as I read it from my own code and from the pair beside picture 08 (entry 499): (1) the legs' shape in the baked file: a stout thigh that tapers to the foot, where mine are tubes of one thickness; (2) the raised forelegs' arch and curled tip in the drawing (`skin.ts`, its numbers in `bend.json`); (3) three motions that `rig.ts` itself still calls stand-ins in its comments: the give-way of a leg on a hit, the foot that stumbles, the feet that plant again in a hold. (1) and (2) are the drawing alone. Whatever of (3) moves the performer's whole take stays in scratch until the lead's word.
+- Next: the legs' shape first, on the bake branch, one draw at a time and only of the legs; free room is read before the bake.
+- The head I offer stands: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`, its four green alone (entry 496).
+- Free room at this entry: 1891 MB (under 2 GB; nothing cleared since entry 499).
+- Main has not moved since entry 500.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 10:09 PM MT, Dec 8: the deputy's note n3311 has come; the spider's legs are next; slip 336
 
 - Slip 336, mine, the same fault as before: at about 10:05 PM MT my memory was cut, and seven commands went before the reread of my saved brief, with nothing running. All seven were reads of text and code: two stretches of the tools' register code (`tools/lib/parts-core.mjs`), a search of my folder and its tests for the rows' names, `src/creatures/spider/draw.ts` whole, parts of two of my tests, the kit's method section on the creatures, the drawing contract's built model, the head of `src/creatures/spider/skin.ts`, the keys of `body.json` and of the register's settings in the config by code; and two reads of the clock. No picture, no commit, no push, no mail; nothing written, deleted, started or changed. The reread was then done whole, before any other step. Slips so far: 336.
