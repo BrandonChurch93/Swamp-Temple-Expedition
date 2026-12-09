@@ -5,15 +5,20 @@
       "id": "sideroom.side-passage-step-up-1",
       "name": "Side passage step up 1",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/side-passage-step-up-1.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/walk-rooms-bake",
+          "commit": "8a3c43c1",
+          "path": "pipeline/blender/sideroom/build.py"
+        }
       }
     },
     {
