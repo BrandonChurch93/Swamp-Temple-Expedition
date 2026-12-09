@@ -39,6 +39,8 @@ roots.test ids: t1/B/view-roots.test-ids-film-2720x1530.png (146390 bytes, 2720x
 
 == pairs: before against after, the count of differing px (numpy) ==
 roots.test film: DIFFERS: 805 of 4161600 px differ; box x 1321 to 1479, y 506 to 637 (px, from the top left); the greatest step in one channel 14 of 255
+  The lead's words for this row's record (his mail of 8:15 AM MT, Dec 9, point 3, passed on by the deputy's note n3444 of 8:16 AM MT; his words unchanged, between the quotation marks; his measure is against the scratch ids stills of creatures, the see-through models away, not against the ids stills of this folder):
+  "roots.test, film: 10 differing px lie 3 to 4 px off the animal's mask, box x 1423..1467, y 513..592, step 4 of 255 at most, all on the hanging roots. Accepted by the lead (this mail, Dec 9) as the animal's edge at 16 samples; cause of the reach not measured."
 roots.test ids: THE SAME: 0 of 4161600 px differ
 
 I offer nothing and judge nothing: the offer stays with creatures.
