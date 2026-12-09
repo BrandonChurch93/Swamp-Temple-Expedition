@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:39 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:44 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:44 PM MT, Dec 8: a film still of the thirty-eighth take runs; slip 334 said
+
+- A slip of mine (334), said plainly: at about 9:40 PM MT, Dec 8, my memory was cut, nothing running, and I went on before the reread of my saved brief. Seven commands went before it: a clock read with a listing of my scratch scripts and a search of my notes; a read of my still's scratch script; the sizes and sums of the bake's two files, the free room, the start of the film still named below and a line in my notes; the start of the wait on it; two reads of my last report's text; the fill script of my next report written into scratch, not run. No picture opened, no commit, no push, no mail, nothing deleted, no code read or changed. The reread was then done whole, beside the still, as reads of text alone.
+- What runs: one film still of the thirty-eighth take in the fight, tick 520, from the scratch camera set back and from the eyes, each to stand beside picture 08, unmarked. Started 9:40:46 PM MT in my working tree; about 20 minutes; its status line at this entry: "build=0 9:40:51 PM". MEASURED before it: the bake's film file and the file laid on `b8ec2abe` have the same sum, so it draws the laid take; it is a look at a laid take, no new take and no trial. Beside it nothing but the wait, text and this push.
+- The deputy's line that the check is out (its note n3306) has not reached me at this entry; the still started before it. Once it has come no new draw, trial or polish take starts; I go on with the two rows that `parts/PARTS.json` records as stand-ins in my folder, the legs first.
+- The head I offer stands: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`, its four green alone (entry 496). The report branch's rewrite with that line is in work and follows before 10:55 PM MT.
+- Free room at this entry: 1558 MB.
+- Main has not moved since entry 496.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 9:39 PM MT, Dec 8: the four are green on the thirty-eighth take, `b8ec2abe`; it is offered for the next batch
 
 - MEASURED: the four, alone on the machine, on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (the spider's thirty-eighth take: the skin at the joints; drawing alone), their second run, 8:26:02 to 9:38:18 PM MT: tsc 0; build 0; "Test Files  253 passed (253)"; "Tests  2755 passed | 1 expected fail | 2 skipped (2758)"; "Duration  4268.95s"; determinism PASS (9 draws in 4 fresh browser processes), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. No failure line and no line of a full disk in the logs. The first run (8:10:46 to 8:22:04 PM MT) was void by a full disk: no red and no green, as entry 491 says.
