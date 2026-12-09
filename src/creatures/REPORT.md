@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 2:50 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 2:57 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -28,6 +28,14 @@ creatures_builder to the lead. Written 2:50 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 2:57 AM MT, Dec 9: main merged into the take's branch (n3409, step 1); the four run on it; slip 371
+
+- Step 1 of the deputy's note n3409 is done. Main `1ae62470a4108e88a644ba32346c424128668f49` is merged into `agent/creatures-take38` (no rebase, a merge commit as Brandon): head `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, tree `ca7eaa8f46aa9f1a7ad03fff09f143a8ca68b2e8`, parents `91b67a5e5c452ac5b68edc38543800f69fa6e1e5` and main's head; pushed. MEASURED by git on that head: it differs from main in the take's seven files (`ASSETS.md`, `pipeline/blender/spider/RECIPE.md`, the spider's two model files, and `body.json`, `model.json`, `parts.json` of `src/creatures/spider/`) and in `src/creatures/REPORT.md` alone; the flood's five files are as main has them (three with the same blob as main's, `tests/creatures/whole-take.test.ts` the same blob, `tests/creatures/spider-flood-take.part.ts` in neither tree). The file with those lines lies on my machine, for the mail.
+- Step 2 runs: the four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, alone, since 2:51:09 AM MT; tsc 0 and build 0 so far, the tests run. Free before it: 2,052 MB. Nothing is drawn beside it; the proof (step 3) follows when the four have ended.
+- SLIP 371 (mine): after a cut of my memory at about 2:50 AM MT I went on before the reread of my brief: seven commands (the merge above, its push, the start of the four, a wait and reads of my own scripts among them). No mail, no picture, no draw, nothing deleted. The reread is done whole since, beside the four. The reread has now not held fifty-four times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 542.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 2:50 AM MT, Dec 9: the deputy's word with main's head (n3409); main holds the record batch
 
 - The deputy's note n3409 (2:49 AM MT, Dec 9, saved word for word beside my brief) names main's head `1ae62470a4108e88a644ba32346c424128668f49` and orders, in this order: main merged into `agent/creatures-take38`; the four on that head, alone; then the proof as n3391 gave it (all 22 judged rows at the rough tier, before and after; pairs at the film tier of my eight named rows; the ids stills of those rows, before and after). Its limit is 4:49 AM MT. I begin with the merge now.
