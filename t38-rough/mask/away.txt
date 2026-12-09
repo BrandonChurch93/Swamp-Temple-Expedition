@@ -1,0 +1,77 @@
+THE MODELS PUT AWAY IN THE IDS VIEW BY THE PATCH (tool: next/proof-mask.py away; read from the six records, field drawn.modelsAway, which the patched page writes itself; clear01 read from config/look.json by the surface name)
+record mask/after/logrun.test.ids.json: 6 models away; built models 324, stand-in pieces 16
+record mask/after/roots.test.ids.json: 6 models away; built models 324, stand-in pieces 16
+record mask/after/roots.walker.ids.json: 7 models away; built models 324, stand-in pieces 16
+record mask/before/logrun.test.ids.json: 6 models away; built models 324, stand-in pieces 16
+record mask/before/roots.test.ids.json: 6 models away; built models 324, stand-in pieces 16
+record mask/before/roots.walker.ids.json: 7 models away; built models 324, stand-in pieces 16
+
+MODEL hands.lantern
+  file public/models/hands/lantern.glb
+  surface lantern-tin: clear01 0 in config/look.json; on the page see-through no, opacity 1
+  surface tool-brass: clear01 0 in config/look.json; on the page see-through no, opacity 1
+  surface lantern-glass: clear01 0.94 in config/look.json; on the page see-through yes, opacity 0.06
+  surface rusted-tin: clear01 0 in config/look.json; on the page see-through no, opacity 1
+  surface tool-copper: clear01 0 in config/look.json; on the page see-through no, opacity 1
+  surface lantern-flame: clear01 0 in config/look.json; on the page see-through no, opacity 1
+  set: MIXED: it carries surfaces that are not see-through too. The patch puts the WHOLE model away, those surfaces with it.
+  in the records of: after/roots.walker, before/roots.walker
+  id colour by the hand sum, before rounding: 243.00, 237.00, 104.25; other names of parts/PARTS.json within one step of it: none
+  px of that colour, normal ids still -> scratch ids still: before/roots.walker 0 -> 0; after/roots.walker 0 -> 0; before/roots.test 0 -> 0; after/roots.test 0 -> 0; before/logrun.test 0 -> 0; after/logrun.test 0 -> 0
+
+MODEL roots.veil-of-web-hole-in-the-roof-above-the-webs
+  file public/models/roots/rough/veil-of-web-hole-in-the-roof-above-the-webs.glb
+  surface spider-web: clear01 0.8 in config/look.json; on the page see-through yes, opacity 0.2
+  set: see-through alone.
+  in the records of: after/logrun.test, after/roots.test, after/roots.walker, before/logrun.test, before/roots.test, before/roots.walker
+  id colour by the hand sum, before rounding: 169.50, 242.25, 246.75; other names of parts/PARTS.json within one step of it: none
+  px of that colour, normal ids still -> scratch ids still: before/roots.walker 4279 -> 0; after/roots.walker 4279 -> 0; before/roots.test 3184 -> 0; after/roots.test 3184 -> 0; before/logrun.test 957 -> 0; after/logrun.test 957 -> 0
+
+MODEL roots.web-sheets-on-the-left-wall
+  file public/models/roots/rough/web-sheets-on-the-left-wall.glb
+  surface spider-web: clear01 0.8 in config/look.json; on the page see-through yes, opacity 0.2
+  set: see-through alone.
+  in the records of: after/logrun.test, after/roots.test, after/roots.walker, before/logrun.test, before/roots.test, before/roots.walker
+  id colour by the hand sum, before rounding: 110.25, 116.25, 154.50; other names of parts/PARTS.json within one step of it: none
+  px of that colour, normal ids still -> scratch ids still: before/roots.walker 113991 -> 0; after/roots.walker 113991 -> 0; before/roots.test 49461 -> 0; after/roots.test 49461 -> 0; before/logrun.test 0 -> 0; after/logrun.test 0 -> 0
+
+MODEL roots.webs-across-the-far-end
+  file public/models/roots/rough/webs-across-the-far-end.glb
+  surface spider-web: clear01 0.8 in config/look.json; on the page see-through yes, opacity 0.2
+  surface leaf-litter: clear01 0 in config/look.json; on the page see-through no, opacity 1
+  set: MIXED: it carries surfaces that are not see-through too. The patch puts the WHOLE model away, those surfaces with it.
+  in the records of: after/logrun.test, after/roots.test, after/roots.walker, before/logrun.test, before/roots.test, before/roots.walker
+  id colour by the hand sum, before rounding: 208.50, 123.75, 174.00; other names of parts/PARTS.json within one step of it: none
+  px of that colour, normal ids still -> scratch ids still: before/roots.walker 232116 -> 0; after/roots.walker 232116 -> 0; before/roots.test 119944 -> 0; after/roots.test 119944 -> 0; before/logrun.test 57218 -> 0; after/logrun.test 57218 -> 0
+
+MODEL sideroom.cell-wall-left-of-the-camera
+  file public/models/sideroom/rough/cell-wall-left-of-the-camera.glb
+  surface wet-wall-block-stone: clear01 0 in config/look.json; on the page see-through no, opacity 1
+  surface bracket-fungus: clear01 0 in config/look.json; on the page see-through no, opacity 1
+  surface spider-web: clear01 0.8 in config/look.json; on the page see-through yes, opacity 0.2
+  set: MIXED: it carries surfaces that are not see-through too. The patch puts the WHOLE model away, those surfaces with it.
+  in the records of: after/logrun.test, after/roots.test, after/roots.walker, before/logrun.test, before/roots.test, before/roots.walker
+  id colour by the hand sum, before rounding: 173.25, 112.50, 138.75; other names of parts/PARTS.json within one step of it: none
+  px of that colour, normal ids still -> scratch ids still: before/roots.walker 0 -> 0; after/roots.walker 0 -> 0; before/roots.test 293 -> 0; after/roots.test 293 -> 0; before/logrun.test 0 -> 0; after/logrun.test 0 -> 0
+
+MODEL sideroom.rusted-lantern-on-its-side
+  file public/models/sideroom/rough/rusted-lantern-on-its-side.glb
+  surface rusted-tin: clear01 0 in config/look.json; on the page see-through no, opacity 1
+  surface lantern-glass: clear01 0.94 in config/look.json; on the page see-through yes, opacity 0.06
+  set: MIXED: it carries surfaces that are not see-through too. The patch puts the WHOLE model away, those surfaces with it.
+  in the records of: after/logrun.test, after/roots.test, after/roots.walker, before/logrun.test, before/roots.test, before/roots.walker
+  id colour by the hand sum, before rounding: 252.75, 230.25, 79.50; other names of parts/PARTS.json within one step of it: none
+  px of that colour, normal ids still -> scratch ids still: before/roots.walker 0 -> 0; after/roots.walker 0 -> 0; before/roots.test 0 -> 0; after/roots.test 0 -> 0; before/logrun.test 0 -> 0; after/logrun.test 0 -> 0
+
+MODEL sideroom.skeleton-sitting-against-the-back-wall
+  file public/models/sideroom/rough/skeleton-sitting-against-the-back-wall.glb
+  surface bone: clear01 0 in config/look.json; on the page see-through no, opacity 1
+  surface khaki-cloth: clear01 0 in config/look.json; on the page see-through no, opacity 1
+  surface spider-web: clear01 0.8 in config/look.json; on the page see-through yes, opacity 0.2
+  set: MIXED: it carries surfaces that are not see-through too. The patch puts the WHOLE model away, those surfaces with it.
+  in the records of: after/logrun.test, after/roots.test, after/roots.walker, before/logrun.test, before/roots.test, before/roots.walker
+  id colour by the hand sum, before rounding: 156.75, 84.75, 135.00; other names of parts/PARTS.json within one step of it: none
+  px of that colour, normal ids still -> scratch ids still: before/roots.walker 0 -> 0; after/roots.walker 0 -> 0; before/roots.test 0 -> 0; after/roots.test 0 -> 0; before/logrun.test 0 -> 0; after/logrun.test 0 -> 0
+
+SURFACES OF config/look.json WITH clear01 OVER 0 (all 60 surfaces read): lantern-glass 0.94, spider-web 0.8. No other.
+Surfaces among them that no model put away carries: none

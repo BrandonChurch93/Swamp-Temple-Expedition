@@ -1,0 +1,238 @@
+raw output of next/maskrun.sh, begun 7:39:37 AM MT, Dec 9, 2026; work tree /home/user/workspace/ste; patch sha256 181bf3f1782293e4c7a48e1f85c2da1b3afda96e7e1a5d62bc7b06dbe8da50ce
+$ git rev-parse HEAD
+84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:39:37 AM MT, 1152 MB free]
+$ git status --short
+[exit 0, 7:39:37 AM MT, 1152 MB free]
+== side after, commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+$ git checkout -q --detach 84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:39:38 AM MT, 1152 MB free]
+$ git rev-parse HEAD
+84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:39:38 AM MT, 1152 MB free]
+$ git rev-parse HEAD^{tree}
+ca7eaa8f46aa9f1a7ad03fff09f143a8ca68b2e8
+[exit 0, 7:39:38 AM MT, 1152 MB free]
+$ git status --short
+[exit 0, 7:39:38 AM MT, 1152 MB free]
+$ git apply --unidiff-zero /home/user/workspace/ste/out/work/creatures/proof-t38/mask/ids-clear-away.patch
+[exit 0, 7:39:38 AM MT, 1152 MB free]
+$ git status --short
+ M src/capture/interface.ts
+ M src/core/models.ts
+ M src/core/standins.ts
+[exit 0, 7:39:38 AM MT, 1152 MB free]
+$ git diff --stat
+ src/capture/interface.ts |  2 ++
+ src/core/models.ts       | 29 ++++++++++++++++++++++++++++-
+ src/core/standins.ts     |  2 ++
+ 3 files changed, 32 insertions(+), 1 deletion(-)
+[exit 0, 7:39:38 AM MT, 1152 MB free]
+$ npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 193 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 564 in the site, 540 written smaller (564 out of the store): 408158536 bytes before, 238934564 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.03 kB │ gzip:   0.88 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-8AMJjgNL.js                        7.85 kB │ gzip:   3.55 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-BQI39sEi.js                   46.41 kB │ gzip:  17.41 kB
+dist/assets/walked-CRMjkHRQ.js                     211.80 kB │ gzip:  67.54 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-BdFbEhhF.js  1,400.10 kB │ gzip: 211.49 kB
+dist/assets/world-BnrU71LF.js                    1,433.81 kB │ gzip: 379.91 kB
+
+✓ built in 4.53s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 4.2s of the 4.5s build (93%).
+
+  total  %build  calls   avg   max  callback
+   2.0s     43%      1  2.0s  2.0s  plugin vite:prepare-out-dir · renderStart
+   1.4s     30%      1  1.4s  1.4s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[exit 0, 7:39:43 AM MT, 1152 MB free]
+$ npm run still -- --scene world --view roots.walker --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/after/roots.walker.ids.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view roots.walker --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/after/roots.walker.ids.png
+
+still: out/work/creatures/proof-t38/mask/after/roots.walker.ids.png
+  the world, the view roots.walker in the state it names: the preset roots at tick 0; from the eyes of a walker who stands at the place the view names (x 0.075, z -15.086, facing 2.15 degrees), looking straight ahead; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), diagnostic ids, 2.40 s to draw, 2.19 s to load
+  sha256 bfaee697a227aaf4c43560890421c50495edac86e83e728f949211725cf7fd91
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+[exit 0, 7:39:50 AM MT, 1152 MB free]
+$ npm run still -- --scene world --view roots.test --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/after/roots.test.ids.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view roots.test --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/after/roots.test.ids.png
+
+still: out/work/creatures/proof-t38/mask/after/roots.test.ids.png
+  the world, the view roots.test in the state it names: the preset roots at tick 0; from the camera of S07 in area 6; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), diagnostic ids, 2.05 s to draw, 2.20 s to load
+  sha256 6af86c709c959032bc8a99b7131630af5cdef0e600cebf87bd51c5510fcc88cd
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+[exit 0, 7:39:56 AM MT, 1152 MB free]
+$ npm run still -- --scene world --view logrun.test --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/after/logrun.test.ids.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view logrun.test --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/after/logrun.test.ids.png
+
+still: out/work/creatures/proof-t38/mask/after/logrun.test.ids.png
+  the world, the view logrun.test in the state it names: the preset logrun at tick 135; from the camera of S06 in area 5; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), diagnostic ids, 2.29 s to draw, 2.08 s to load
+  sha256 43b9b6af0c7f932c4a907f041176241ff1709b7944f87d34e1ef6cb63512b3e7
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+[exit 0, 7:40:02 AM MT, 1152 MB free]
+$ git apply -R --unidiff-zero /home/user/workspace/ste/out/work/creatures/proof-t38/mask/ids-clear-away.patch
+[exit 0, 7:40:02 AM MT, 1152 MB free]
+$ git rev-parse HEAD
+84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:40:02 AM MT, 1152 MB free]
+$ git status --short
+[exit 0, 7:40:02 AM MT, 1152 MB free]
+== side before, commit 1ae62470a4108e88a644ba32346c424128668f49
+$ git checkout -q --detach 1ae62470a4108e88a644ba32346c424128668f49
+[exit 0, 7:40:02 AM MT, 1152 MB free]
+$ git rev-parse HEAD
+1ae62470a4108e88a644ba32346c424128668f49
+[exit 0, 7:40:02 AM MT, 1152 MB free]
+$ git rev-parse HEAD^{tree}
+0391e607e65aef4acce4b3e07b89371d72e48e1b
+[exit 0, 7:40:02 AM MT, 1152 MB free]
+$ git status --short
+[exit 0, 7:40:03 AM MT, 1152 MB free]
+$ git apply --unidiff-zero /home/user/workspace/ste/out/work/creatures/proof-t38/mask/ids-clear-away.patch
+[exit 0, 7:40:03 AM MT, 1152 MB free]
+$ git status --short
+ M src/capture/interface.ts
+ M src/core/models.ts
+ M src/core/standins.ts
+[exit 0, 7:40:03 AM MT, 1152 MB free]
+$ git diff --stat
+ src/capture/interface.ts |  2 ++
+ src/core/models.ts       | 29 ++++++++++++++++++++++++++++-
+ src/core/standins.ts     |  2 ++
+ 3 files changed, 32 insertions(+), 1 deletion(-)
+[exit 0, 7:40:03 AM MT, 1152 MB free]
+$ npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 193 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 564 in the site, 540 written smaller (564 out of the store): 408158536 bytes before, 238932692 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.03 kB │ gzip:   0.88 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-BK2Savfl.js                        7.85 kB │ gzip:   3.55 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-Cv-t-Tu1.js                   46.41 kB │ gzip:  17.41 kB
+dist/assets/walked-BpXMwilm.js                     211.80 kB │ gzip:  67.54 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-BdFbEhhF.js  1,400.10 kB │ gzip: 211.49 kB
+dist/assets/world-DhK8bXhE.js                    1,433.81 kB │ gzip: 379.91 kB
+
+✓ built in 3.87s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.7s of the 3.9s build (95%).
+
+  total  %build  calls   avg   max  callback
+   1.5s     39%      1  1.5s  1.5s  plugin vite:prepare-out-dir · renderStart
+   1.3s     33%      1  1.3s  1.3s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[exit 0, 7:40:07 AM MT, 1152 MB free]
+$ npm run still -- --scene world --view roots.walker --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/before/roots.walker.ids.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view roots.walker --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/before/roots.walker.ids.png
+
+still: out/work/creatures/proof-t38/mask/before/roots.walker.ids.png
+  the world, the view roots.walker in the state it names: the preset roots at tick 0; from the eyes of a walker who stands at the place the view names (x 0.075, z -15.086, facing 2.15 degrees), looking straight ahead; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), diagnostic ids, 2.08 s to draw, 2.04 s to load
+  sha256 bfaee697a227aaf4c43560890421c50495edac86e83e728f949211725cf7fd91
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+[exit 0, 7:40:13 AM MT, 1152 MB free]
+$ npm run still -- --scene world --view roots.test --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/before/roots.test.ids.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view roots.test --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/before/roots.test.ids.png
+
+still: out/work/creatures/proof-t38/mask/before/roots.test.ids.png
+  the world, the view roots.test in the state it names: the preset roots at tick 0; from the camera of S07 in area 6; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), diagnostic ids, 2.05 s to draw, 2.23 s to load
+  sha256 6af86c709c959032bc8a99b7131630af5cdef0e600cebf87bd51c5510fcc88cd
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+[exit 0, 7:40:20 AM MT, 1152 MB free]
+$ npm run still -- --scene world --view logrun.test --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/before/logrun.test.ids.png
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view logrun.test --tier rough --diagnostic ids --out out/work/creatures/proof-t38/mask/before/logrun.test.ids.png
+
+still: out/work/creatures/proof-t38/mask/before/logrun.test.ids.png
+  the world, the view logrun.test in the state it names: the preset logrun at tick 135; from the camera of S06 in area 5; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), diagnostic ids, 2.77 s to draw, 2.09 s to load
+  sha256 43b9b6af0c7f932c4a907f041176241ff1709b7944f87d34e1ef6cb63512b3e7
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+[exit 0, 7:40:26 AM MT, 1151 MB free]
+$ git apply -R --unidiff-zero /home/user/workspace/ste/out/work/creatures/proof-t38/mask/ids-clear-away.patch
+[exit 0, 7:40:26 AM MT, 1151 MB free]
+$ git rev-parse HEAD
+1ae62470a4108e88a644ba32346c424128668f49
+[exit 0, 7:40:26 AM MT, 1151 MB free]
+$ git status --short
+[exit 0, 7:40:26 AM MT, 1151 MB free]
+== back to the take's head
+$ git checkout -q --detach 84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:40:27 AM MT, 1151 MB free]
+$ git rev-parse HEAD
+84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:40:27 AM MT, 1151 MB free]
+$ git status --short
+[exit 0, 7:40:27 AM MT, 1151 MB free]
+$ npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 193 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 564 in the site, 540 written smaller (564 out of the store): 408158536 bytes before, 238934564 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.03 kB │ gzip:   0.88 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-Dlc_7VcZ.js                        7.85 kB │ gzip:   3.55 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-BP5-5nYz.js                   46.33 kB │ gzip:  17.39 kB
+dist/assets/walked-DasihDOR.js                     211.80 kB │ gzip:  67.54 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-BdFbEhhF.js  1,400.10 kB │ gzip: 211.49 kB
+dist/assets/world-BB4TYvHc.js                    1,433.36 kB │ gzip: 379.76 kB
+
+✓ built in 4.33s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 4.1s of the 4.3s build (94%).
+
+  total  %build  calls   avg   max  callback
+   1.6s     37%      1  1.6s  1.6s  plugin vite:prepare-out-dir · renderStart
+   1.4s     32%      1  1.4s  1.4s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[exit 0, 7:40:32 AM MT, 1151 MB free]

@@ -1,0 +1,51 @@
+diff --git a/src/capture/interface.ts b/src/capture/interface.ts
+index e387f2df3..f76688b8c 100644
+--- a/src/capture/interface.ts
++++ b/src/capture/interface.ts
+@@ -463,0 +464,2 @@
++      // SCRATCH, FOR A PROOF ALONE: the models the ids view hid because the judged draw sees through a surface of them.
++      ...(drawsWorld && diagnostic === 'ids' ? { modelsAway: ((scene.describe().modelsDrawn ?? null) as { away?: unknown[] } | null)?.away ?? null } : {}),
+diff --git a/src/core/models.ts b/src/core/models.ts
+index d96973def..6fea0fa9f 100644
+--- a/src/core/models.ts
++++ b/src/core/models.ts
+@@ -98,0 +99,3 @@
++/** SCRATCH, FOR A PROOF ALONE: a model hidden in the ids view because the judged draw sees through a surface of it. */
++export interface AwayModel { part: string; file: string; surfaces: { name: string; clear: boolean; opacity: number }[]; mixed: boolean }
++
+@@ -548,0 +552,23 @@
++  /**
++   * SCRATCH, FOR A PROOF ALONE (never merged, never on main). Called after the ids view is dressed: each shown
++   * model that carries a surface the judged draw sees through (its own material is see-through with an opacity
++   * under 1: ../world/surfaces.ts, the lines on clear01) is hidden whole, and named in `away` with every surface
++   * it carries. A model with a mixed set of surfaces is hidden whole too and is marked `mixed`.
++   */
++  hideClear(): void {
++    const away: AwayModel[] = [];
++    for (const placed of this.placed.values()) {
++      if (!placed.root.visible) continue;
++      const surfaces = new Map<string, { name: string; clear: boolean; opacity: number }>();
++      for (const own of placed.own.values()) for (const m of Array.isArray(own) ? own : [own]) surfaces.set(m.name, { name: m.name, clear: m.transparent && m.opacity < 1, opacity: m.opacity });
++      const list = [...surfaces.values()];
++      if (!list.some((s) => s.clear)) continue;
++      away.push({ part: placed.thing.part, file: placed.file, surfaces: list, mixed: list.some((s) => !s.clear) });
++      placed.root.visible = false;
++    }
++    this.away = away;
++  }
++
++  /** SCRATCH, FOR A PROOF ALONE: the models the last call of `hideClear` hid. */
++  private away: AwayModel[] = [];
++
+@@ -555 +581 @@
+-  describe(): { named: number; drawn: number; loading: number; failed: { file: string; why: string; node?: string }[]; lightGroups: string[] } {
++  describe(): { named: number; drawn: number; loading: number; failed: { file: string; why: string; node?: string }[]; lightGroups: string[]; away: AwayModel[] } {
+@@ -565,0 +592 @@
++      away: this.away,
+diff --git a/src/core/standins.ts b/src/core/standins.ts
+index ab48618bd..e77889563 100644
+--- a/src/core/standins.ts
++++ b/src/core/standins.ts
+@@ -688,0 +689,2 @@
++    // SCRATCH, FOR A PROOF ALONE: in the ids view each model the judged draw sees through is away (./models.ts, hideClear).
++    if (view === 'ids') this.models?.hideClear();

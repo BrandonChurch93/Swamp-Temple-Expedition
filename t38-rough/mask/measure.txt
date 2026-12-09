@@ -1,0 +1,147 @@
+GUARD AND TEST OF THE LEAD'S POINT 5, MEASURED BY ME (tool: next/proof-mask.py measure; px read as numbers; the lead's own measure decides)
+normal ids stills: rough/<side>/<row>.ids.png; scratch ids stills: mask/<side>/<row>.ids.png; look pairs: rough/before/<row>.png against rough/after/<row>.png; all 2720 by 1530
+the animal's id colour: 176, 218, 242, each channel within 2 (as in my earlier measures); a put-away model's colour: within one step of its hand sum
+
+ROW roots.walker
+  differing px of the look pair: 1312
+  scratch still before against scratch still after: 0 px differ
+  before: GUARD: px of the normal still not on a put-away model's colour: 3811214; of them changed in the scratch still: 0. Px on a put-away colour: 350386; of them changed: 350386, unchanged: 0
+  before: the animal's px: normal still 16273, scratch still 16605; lost 0, won 332
+  before: TEST: differing px on the animal's colour in the scratch still: 1312; within 2 px of it: 0 more; NOT within 2 px: 0
+  before: (the same count against the normal still, as measured before: 58)
+  before: the differing px by colour, normal still -> scratch still:
+      1179 px: (176, 218, 242) (spider.body) -> (176, 218, 242) (spider.body)
+      133 px: (169, 242, 247) (roots.veil-of-web-hole-in-the-roof-above-the-webs) -> (176, 218, 242) (spider.body)
+  before: every changed px of the whole still (350386), by colour, normal -> scratch (the 14 largest groups of 48):
+      101588 px: (110, 116, 155) (roots.web-sheets-on-the-left-wall) -> (121, 165, 188) (roots.left-wall)
+      60013 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (255, 251, 91) (flooded.entry-wall-of-the-room-above-the-stair-mouth)
+      29831 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (122, 104, 136) (roots.arched-head-way-on-behind-the-webs)
+      17775 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (183, 82, 95) (roots.far-wall-right-of-the-way-on)
+      17703 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (188, 131, 191) (roots.far-wall-left-of-the-way-on)
+      14738 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (125, 218, 185) (flooded.back-wall-right-of-the-far-door)
+      13699 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (204, 249, 179) (flooded.back-wall-left-of-the-far-door)
+      11668 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (222, 232, 107) (flooded.far-door-the-block-that-carries-the-middle-head)
+      11220 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (142, 119, 167) (flooded.stair-side-wall-left)
+      10266 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (158, 226, 145) (flooded.stair-side-wall-right)
+      9103 px: (110, 116, 155) (roots.web-sheets-on-the-left-wall) -> (70, 87, 191) (roots.clinging-roots-on-the-left-wall)
+      9094 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (200, 226, 106) (roots.far-wall-above-the-way-on)
+      9037 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (192, 149, 175) (flooded.back-wall-above-the-far-door)
+      6355 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (116, 216, 103) (flooded.stair-roof)
+  after: GUARD: px of the normal still not on a put-away model's colour: 3811214; of them changed in the scratch still: 0. Px on a put-away colour: 350386; of them changed: 350386, unchanged: 0
+  after: the animal's px: normal still 16273, scratch still 16605; lost 0, won 332
+  after: TEST: differing px on the animal's colour in the scratch still: 1312; within 2 px of it: 0 more; NOT within 2 px: 0
+  after: (the same count against the normal still, as measured before: 58)
+  after: the differing px by colour, normal still -> scratch still:
+      1179 px: (176, 218, 242) (spider.body) -> (176, 218, 242) (spider.body)
+      133 px: (169, 242, 247) (roots.veil-of-web-hole-in-the-roof-above-the-webs) -> (176, 218, 242) (spider.body)
+  after: every changed px of the whole still (350386), by colour, normal -> scratch (the 14 largest groups of 48):
+      101588 px: (110, 116, 155) (roots.web-sheets-on-the-left-wall) -> (121, 165, 188) (roots.left-wall)
+      60013 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (255, 251, 91) (flooded.entry-wall-of-the-room-above-the-stair-mouth)
+      29831 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (122, 104, 136) (roots.arched-head-way-on-behind-the-webs)
+      17775 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (183, 82, 95) (roots.far-wall-right-of-the-way-on)
+      17703 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (188, 131, 191) (roots.far-wall-left-of-the-way-on)
+      14738 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (125, 218, 185) (flooded.back-wall-right-of-the-far-door)
+      13699 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (204, 249, 179) (flooded.back-wall-left-of-the-far-door)
+      11668 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (222, 232, 107) (flooded.far-door-the-block-that-carries-the-middle-head)
+      11220 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (142, 119, 167) (flooded.stair-side-wall-left)
+      10266 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (158, 226, 145) (flooded.stair-side-wall-right)
+      9103 px: (110, 116, 155) (roots.web-sheets-on-the-left-wall) -> (70, 87, 191) (roots.clinging-roots-on-the-left-wall)
+      9094 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (200, 226, 106) (roots.far-wall-above-the-way-on)
+      9037 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (192, 149, 175) (flooded.back-wall-above-the-far-door)
+      6355 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (116, 216, 103) (flooded.stair-roof)
+
+ROW roots.test
+  differing px of the look pair: 579
+  scratch still before against scratch still after: 0 px differ
+  before: GUARD: px of the normal still not on a put-away model's colour: 3988718; of them changed in the scratch still: 0. Px on a put-away colour: 172882; of them changed: 172882, unchanged: 0
+  before: the animal's px: normal still 8036, scratch still 8169; lost 0, won 133
+  before: TEST: differing px on the animal's colour in the scratch still: 579; within 2 px of it: 0 more; NOT within 2 px: 0
+  before: (the same count against the normal still, as measured before: 12)
+  before: the differing px by colour, normal still -> scratch still:
+      527 px: (176, 218, 242) (spider.body) -> (176, 218, 242) (spider.body)
+      52 px: (169, 242, 247) (roots.veil-of-web-hole-in-the-roof-above-the-webs) -> (176, 218, 242) (spider.body)
+  before: every changed px of the whole still (172882), by colour, normal -> scratch (the 14 largest groups of 53):
+      43709 px: (110, 116, 155) (roots.web-sheets-on-the-left-wall) -> (121, 165, 188) (roots.left-wall)
+      30399 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (255, 251, 91) (flooded.entry-wall-of-the-room-above-the-stair-mouth)
+      19327 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (122, 104, 136) (roots.arched-head-way-on-behind-the-webs)
+      8971 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (183, 82, 95) (roots.far-wall-right-of-the-way-on)
+      8887 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (188, 131, 191) (roots.far-wall-left-of-the-way-on)
+      8419 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (116, 216, 103) (flooded.stair-roof)
+      6837 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (200, 226, 106) (roots.far-wall-above-the-way-on)
+      5411 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (142, 119, 167) (flooded.stair-side-wall-left)
+      5274 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (125, 218, 185) (flooded.back-wall-right-of-the-far-door)
+      4867 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (192, 149, 175) (flooded.back-wall-above-the-far-door)
+      4580 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (158, 226, 145) (flooded.stair-side-wall-right)
+      4324 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (199, 120, 128) (flooded.roof-slabs-main)
+      4115 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (204, 249, 179) (flooded.back-wall-left-of-the-far-door)
+      3749 px: (110, 116, 155) (roots.web-sheets-on-the-left-wall) -> (70, 87, 191) (roots.clinging-roots-on-the-left-wall)
+  after: GUARD: px of the normal still not on a put-away model's colour: 3988718; of them changed in the scratch still: 0. Px on a put-away colour: 172882; of them changed: 172882, unchanged: 0
+  after: the animal's px: normal still 8036, scratch still 8169; lost 0, won 133
+  after: TEST: differing px on the animal's colour in the scratch still: 579; within 2 px of it: 0 more; NOT within 2 px: 0
+  after: (the same count against the normal still, as measured before: 12)
+  after: the differing px by colour, normal still -> scratch still:
+      527 px: (176, 218, 242) (spider.body) -> (176, 218, 242) (spider.body)
+      52 px: (169, 242, 247) (roots.veil-of-web-hole-in-the-roof-above-the-webs) -> (176, 218, 242) (spider.body)
+  after: every changed px of the whole still (172882), by colour, normal -> scratch (the 14 largest groups of 53):
+      43709 px: (110, 116, 155) (roots.web-sheets-on-the-left-wall) -> (121, 165, 188) (roots.left-wall)
+      30399 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (255, 251, 91) (flooded.entry-wall-of-the-room-above-the-stair-mouth)
+      19327 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (122, 104, 136) (roots.arched-head-way-on-behind-the-webs)
+      8971 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (183, 82, 95) (roots.far-wall-right-of-the-way-on)
+      8887 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (188, 131, 191) (roots.far-wall-left-of-the-way-on)
+      8419 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (116, 216, 103) (flooded.stair-roof)
+      6837 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (200, 226, 106) (roots.far-wall-above-the-way-on)
+      5411 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (142, 119, 167) (flooded.stair-side-wall-left)
+      5274 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (125, 218, 185) (flooded.back-wall-right-of-the-far-door)
+      4867 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (192, 149, 175) (flooded.back-wall-above-the-far-door)
+      4580 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (158, 226, 145) (flooded.stair-side-wall-right)
+      4324 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (199, 120, 128) (flooded.roof-slabs-main)
+      4115 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (204, 249, 179) (flooded.back-wall-left-of-the-far-door)
+      3749 px: (110, 116, 155) (roots.web-sheets-on-the-left-wall) -> (70, 87, 191) (roots.clinging-roots-on-the-left-wall)
+
+ROW logrun.test
+  differing px of the look pair: 305
+  scratch still before against scratch still after: 0 px differ
+  before: GUARD: px of the normal still not on a put-away model's colour: 4103425; of them changed in the scratch still: 0. Px on a put-away colour: 58175; of them changed: 58175, unchanged: 0
+  before: the animal's px: normal still 3386, scratch still 3478; lost 0, won 92
+  before: TEST: differing px on the animal's colour in the scratch still: 305; within 2 px of it: 0 more; NOT within 2 px: 0
+  before: (the same count against the normal still, as measured before: 4)
+  before: the differing px by colour, normal still -> scratch still:
+      259 px: (176, 218, 242) (spider.body) -> (176, 218, 242) (spider.body)
+      46 px: (169, 242, 247) (roots.veil-of-web-hole-in-the-roof-above-the-webs) -> (176, 218, 242) (spider.body)
+  before: every changed px of the whole still (58175), by colour, normal -> scratch (the 14 largest groups of 43):
+      21394 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (255, 251, 91) (flooded.entry-wall-of-the-room-above-the-stair-mouth)
+      5948 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (122, 104, 136) (roots.arched-head-way-on-behind-the-webs)
+      4632 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (192, 149, 175) (flooded.back-wall-above-the-far-door)
+      4083 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (125, 218, 185) (flooded.back-wall-right-of-the-far-door)
+      3199 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (204, 249, 179) (flooded.back-wall-left-of-the-far-door)
+      3005 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (183, 82, 95) (roots.far-wall-right-of-the-way-on)
+      2044 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (222, 232, 107) (flooded.far-door-the-block-that-carries-the-middle-head)
+      1985 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (188, 131, 191) (roots.far-wall-left-of-the-way-on)
+      1733 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (200, 226, 106) (roots.far-wall-above-the-way-on)
+      1569 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (158, 226, 145) (flooded.stair-side-wall-right)
+      1400 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (142, 119, 167) (flooded.stair-side-wall-left)
+      1155 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (116, 216, 103) (flooded.stair-roof)
+      945 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (199, 120, 128) (flooded.roof-slabs-main)
+      771 px: (169, 242, 247) (roots.veil-of-web-hole-in-the-roof-above-the-webs) -> (200, 226, 106) (roots.far-wall-above-the-way-on)
+  after: GUARD: px of the normal still not on a put-away model's colour: 4103425; of them changed in the scratch still: 0. Px on a put-away colour: 58175; of them changed: 58175, unchanged: 0
+  after: the animal's px: normal still 3386, scratch still 3478; lost 0, won 92
+  after: TEST: differing px on the animal's colour in the scratch still: 305; within 2 px of it: 0 more; NOT within 2 px: 0
+  after: (the same count against the normal still, as measured before: 4)
+  after: the differing px by colour, normal still -> scratch still:
+      259 px: (176, 218, 242) (spider.body) -> (176, 218, 242) (spider.body)
+      46 px: (169, 242, 247) (roots.veil-of-web-hole-in-the-roof-above-the-webs) -> (176, 218, 242) (spider.body)
+  after: every changed px of the whole still (58175), by colour, normal -> scratch (the 14 largest groups of 43):
+      21394 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (255, 251, 91) (flooded.entry-wall-of-the-room-above-the-stair-mouth)
+      5948 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (122, 104, 136) (roots.arched-head-way-on-behind-the-webs)
+      4632 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (192, 149, 175) (flooded.back-wall-above-the-far-door)
+      4083 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (125, 218, 185) (flooded.back-wall-right-of-the-far-door)
+      3199 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (204, 249, 179) (flooded.back-wall-left-of-the-far-door)
+      3005 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (183, 82, 95) (roots.far-wall-right-of-the-way-on)
+      2044 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (222, 232, 107) (flooded.far-door-the-block-that-carries-the-middle-head)
+      1985 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (188, 131, 191) (roots.far-wall-left-of-the-way-on)
+      1733 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (200, 226, 106) (roots.far-wall-above-the-way-on)
+      1569 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (158, 226, 145) (flooded.stair-side-wall-right)
+      1400 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (142, 119, 167) (flooded.stair-side-wall-left)
+      1155 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (116, 216, 103) (flooded.stair-roof)
+      945 px: (209, 124, 174) (roots.webs-across-the-far-end) -> (199, 120, 128) (flooded.roof-slabs-main)
+      771 px: (169, 242, 247) (roots.veil-of-web-hole-in-the-roof-above-the-webs) -> (200, 226, 106) (roots.far-wall-above-the-way-on)

@@ -1,0 +1,14 @@
+begun 7:39:37 AM disk 1152 MB
+after build=0 7:39:43 AM disk 1152 MB
+IDS after roots.walker exit=0 start 7:39:43 AM end 7:39:50 AM secs=6.713239453 least free 1150 MB stopped=no
+IDS after roots.test exit=0 start 7:39:50 AM end 7:39:56 AM secs=6.146302803 least free 1150 MB stopped=no
+IDS after logrun.test exit=0 start 7:39:56 AM end 7:40:02 AM secs=6.115500658 least free 1150 MB stopped=no
+after head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 changed files 0
+before build=0 7:40:07 AM disk 1152 MB
+IDS before roots.walker exit=0 start 7:40:07 AM end 7:40:13 AM secs=6.170472466 least free 1150 MB stopped=no
+IDS before roots.test exit=0 start 7:40:13 AM end 7:40:20 AM secs=6.141318418 least free 1150 MB stopped=no
+IDS before logrun.test exit=0 start 7:40:20 AM end 7:40:26 AM secs=6.654431940 least free 1150 MB stopped=no
+before head 1ae62470a4108e88a644ba32346c424128668f49 changed files 0
+back build=0 head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 changed files 0 7:40:32 AM disk 1151 MB
+end 7:40:32 AM
+DONE
