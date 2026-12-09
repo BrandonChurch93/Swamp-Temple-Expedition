@@ -1,0 +1,63 @@
+begins: 60 against 60; streams 20 against 20
+no state                 tick-kept tick-new  shift | all streams kept new diff | perform's kept new diff | streams that differ (name: kept new)
+ 1 landing.boat                1        1    +0 |      79      79    +0 |      79      79    +0 | none
+ 2 landing.dock             1214     1214    +0 |      97      97    +0 |      97      97    +0 | none
+ 3 landing.run              2499     2499    +0 |     141     141    +0 |     141     141    +0 | none
+ 4 boardwalk.curtain        2913     2913    +0 |     158     158    +0 |     158     158    +0 | none
+ 5 boardwalk.cut            3670     3670    +0 |     222     222    +0 |     222     222    +0 | none
+ 6 boardwalk.end            4554     4554    +0 |     239     239    +0 |     239     239    +0 | none
+ 7 crossing.climb           5365     5365    +0 |     240     240    +0 |     240     240    +0 | none
+ 8 crossing.water           5746     5746    +0 |     244     244    +0 |     244     244    +0 | none
+ 9 crossing.shallows        7434     7434    +0 |     342     342    +0 |     342     342    +0 | none
+10 causeway.flight          8605     8605    +0 |     406     406    +0 |     406     406    +0 | none
+11 causeway.vines           8937     8937    +0 |     409     409    +0 |     409     409    +0 | none
+12 causeway.open            9655     9655    +0 |     501     501    +0 |     501     501    +0 | none
+13 gate.vines              11217    11217    +0 |     558     558    +0 |     558     558    +0 | none
+14 gate.socket             11976    11976    +0 |     650     650    +0 |     650     650    +0 | none
+15 gate.fitted             13257    13257    +0 |     693     693    +0 |     693     693    +0 | none
+16 gate.open               13627    13627    +0 |     710     710    +0 |     710     710    +0 | none
+17 logrun.sill             14095    14095    +0 |     720     720    +0 |     720     720    +0 | none
+18 logrun.cut1             14431    14431    +0 |     758     758    +0 |     758     758    +0 | none
+19 logrun.logs1            15170    15170    +0 |     768     768    +0 |     768     768    +0 | none
+20 logrun.past             15506    15506    +0 |     768     768    +0 |     768     768    +0 | none
+21 roots.curtains          16018    16018    +0 |     811     811    +0 |     811     811    +0 | none
+22 roots.murals            16411    16411    +0 |     828     828    +0 |     828     828    +0 | none
+23 roots.thin              19664    19664    +0 |     932     932    +0 |     932     932    +0 | none
+24 roots.webs              20009    20009    +0 |     949     949    +0 |     949     949    +0 | none
+25 roots.cutWebs           21291    21291    +0 |     974     974    +0 |     974     974    +0 | none
+26 roots.rears             21862    21862    +0 |     981     981    +0 |     981     981    +0 | none
+27 roots.opening           22283    22283    +0 |     982     982    +0 |     982     982    +0 | none
+28 roots.rears             22557    22557    +0 |     995     995    +0 |     995     995    +0 | none
+29 roots.opening           22737    22737    +0 |    1001    1001    +0 |    1001    1001    +0 | none
+30 roots.rears             22888    22888    +0 |    1014    1014    +0 |    1014    1014    +0 | none
+31 roots.opening           23067    23067    +0 |    1020    1020    +0 |    1020    1020    +0 | none
+32 roots.rears             23218    23218    +0 |    1033    1033    +0 |    1033    1033    +0 | none
+33 roots.opening           23396    23396    +0 |    1039    1039    +0 |    1039    1039    +0 | none
+34 roots.fallen            23546    23546    +0 |    1052    1052    +0 |    1052    1052    +0 | none
+35 roots.far               24175    24175    +0 |    1106    1106    +0 |    1106    1106    +0 | none
+36 flooded.foot            24766    24766    +0 |    1157    1157    +0 |    1157    1157    +0 | none
+37 flooded.under           25053    25053    +0 |    1167    1167    +0 |    1167    1167    +0 | none
+38 flooded.under1          25517    25517    +0 |    1172    1172    +0 |    1172    1172    +0 | none
+39 flooded.catch1          25711    25711    +0 |    1181    1181    +0 |    1181    1181    +0 | none
+40 flooded.catch2          26558    26558    +0 |    1186    1186    +0 |    1186    1186    +0 | none
+41 flooded.catch3          26931    26931    +0 |    1200    1200    +0 |    1200    1200    +0 | none
+42 flooded.open            27438    27438    +0 |    1214    1214    +0 |    1214    1214    +0 | none
+43 sideroom.cell           28275    28275    +0 |    1253    1253    +0 |    1253    1253    +0 | none
+44 sideroom.read           28876    28980  +104 |    1258    1258    +0 |    1258    1258    +0 | none
+45 flooded.open            31091    31192  +101 |    1535    1466   -69 |    1535    1466   -69 | perform/way: 587 518
+46 heart.chamber           31530    31606   +76 |    1790    1666  -124 |    1790    1666  -124 | perform/way: 842 718
+47 heart.altar             32478    32547   +69 |    1804    1721   -83 |    1804    1721   -83 | perform/way: 856 773
+48 heart.freed             32518    32586   +68 |    1805    1722   -83 |    1805    1722   -83 | perform/way: 857 774
+49 escape.altar            34204    34272   +68 |    1863    1780   -83 |    1863    1780   -83 | perform/way: 857 774
+50 escape.heart            34472    34541   +69 |    1872    1789   -83 |    1872    1789   -83 | perform/way: 857 774
+51 escape.farDoor          34999    35068   +69 |    1872    1789   -83 |    1872    1789   -83 | perform/way: 857 774
+52 escape.flooded          35000    35069   +69 |    1872    1789   -83 |    1872    1789   -83 | perform/way: 857 774
+53 escape.stairTop         35995    36064   +69 |    1872    1789   -83 |    1872    1789   -83 | perform/way: 857 774
+54 escape.roots            36011    36080   +69 |    1872    1789   -83 |    1872    1789   -83 | perform/way: 857 774
+55 escape.hallDoor         37185    37255   +70 |    1872    1789   -83 |    1872    1789   -83 | perform/way: 857 774
+56 escape.logrun           37186    37256   +70 |    1872    1789   -83 |    1872    1789   -83 | perform/way: 857 774
+57 escape.forecourt        38596    38666   +70 |    1872    1789   -83 |    1872    1789   -83 | perform/way: 857 774
+58 escape.flight           38750    38820   +70 |    1872    1789   -83 |    1872    1789   -83 | perform/way: 857 774
+59 escape.boat             39841    39913   +72 |    1872    1789   -83 |    1872    1789   -83 | perform/way: 857 774
+60 escape.away             40422    40494   +72 |    1872    1789   -83 |    1872    1789   -83 | perform/way: 857 774
+at the take's end: perform/way: 857 774

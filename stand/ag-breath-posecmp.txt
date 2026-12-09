@@ -1,0 +1,6 @@
+ticks: 41080 against 41080
+ticks whose pose differs (of the first 41080, tick for tick): 1420; first 32676, last 34127
+  in heart.freed (the first take's state): 1420 ticks, 32676 to 34127
+  runs of ticks on end: 9: 32676-34077, 34079-34079, 34081-34089, 34093-34093, 34098-34100, 34103-34103, 34105-34105, 34107-34107, 34127-34127
+largest change of the height of his eyes: 0.004000 m at tick 32748 (heart.freed): 0.330080 against 0.334080
+over the differing ticks: mean change 0.003473 m; ticks with a change over 0.001 m: 1248

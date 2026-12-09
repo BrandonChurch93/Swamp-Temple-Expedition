@@ -1,0 +1,76 @@
+begins: tick 34204 against 34272 (shift +68); 300 ticks compared
+
+walker: 30 fields differ at some tick of the 300; the first at tick 0 into the state
+  +   0 (kept tick 34204, new 34272) feet[0]: -0.10018663893467945 against -0.10023740276851181
+  +   0 (kept tick 34204, new 34272) feet[2]: -45.99981490939711 against -45.99980426645298
+  +   0 (kept tick 34204, new 34272) hands.main.p[0]: -0.10015392329060631 against -0.10015995849285103
+  +   0 (kept tick 34204, new 34272) hands.main.p[2]: -46.8967926095824 against -46.896786200609064
+  +   0 (kept tick 34204, new 34272) hands.main.q[0]: -0.09082045431111803 against -0.09420566500618262
+  +   0 (kept tick 34204, new 34272) hands.main.q[1]: 0.018076666844896914 against 0.021732472850288558
+  +   0 (kept tick 34204, new 34272) hands.main.q[2]: 0.0016488179734340368 against 0.0020569622193362183
+  +   0 (kept tick 34204, new 34272) hands.main.q[3]: 0.9957018432210475 against 0.9953133984886281
+  +   0 (kept tick 34204, new 34272) hands.other.p[0]: -0.27120754426432375 against -0.2872237623738655
+  +   0 (kept tick 34204, new 34272) hands.other.p[1]: -0.2517499999999999 against -0.2477999999999999
+  +   0 (kept tick 34204, new 34272) hands.other.p[2]: -46.20685511911549 against -46.21349985911118
+  +   0 (kept tick 34204, new 34272) hands.other.q[0]: -0.10393469564998656 against -0.07504796971034715
+  +   0 (kept tick 34204, new 34272) hands.other.q[1]: 0.033487002132000655 against 0.051361849517635436
+  +   0 (kept tick 34204, new 34272) hands.other.q[2]: 0.0035014206895824596 against 0.0038706705553300655
+  +   0 (kept tick 34204, new 34272) hands.other.q[3]: 0.9940140541166963 against 0.9958487739440838
+  +   0 (kept tick 34204, new 34272) head.p[0]: -0.10018663893467945 against -0.10023740276851181
+  +   0 (kept tick 34204, new 34272) head.p[1]: 0.6483000000000002 against 0.64654
+  +   0 (kept tick 34204, new 34272) head.p[2]: -45.99981490939711 against -45.99980426645298
+  +   0 (kept tick 34204, new 34272) head.q[0]: -0.2070417968743514 against -0.20348582408180665
+  +   0 (kept tick 34204, new 34272) head.q[1]: -0.0021736030679663093 against 6.345422390692523e-05
+  +   0 (kept tick 34204, new 34272) head.q[2]: -0.00045999497119983065 against 1.3187954882459135e-05
+  +   0 (kept tick 34204, new 34272) head.q[3]: 0.9783295754506093 against 0.9790778902607224
+  +   0 (kept tick 34204, new 34272) rig.p[0]: -0.10018663893467945 against -0.10023740276851181
+  +   0 (kept tick 34204, new 34272) rig.p[2]: -45.99981490939711 against -45.99980426645298
+  +   0 (kept tick 34204, new 34272) rig.yawDeg: 8.115636700680888 against 8.114676700680752
+  +   0 (kept tick 34204, new 34272) trodM: 0.2527667533233724 against 0.15748415056281634
+  + 109 (kept tick 34313, new 34381) hands.main.p[1]: 0.47001000000000015 against 0.4700200000000002
+  + 261 (kept tick 34465, new 34533) depthM: 0.14364950171103852 against 0.14520199979454274
+  + 261 (kept tick 34465, new 34533) waterYM: -0.7963504982889614 against -0.7947980002054572
+  + 268 (kept tick 34472, new 34540) table.at: escape.heart against escape.altar
+
+inputs: 22 fields differ at some tick of the 300; the first at tick 0 into the state
+  +   0 (kept tick 34204, new 34272) hands.main.p[0]: 0.12666 against 0.12669
+  +   0 (kept tick 34204, new 34272) hands.main.q[0]: -0.09070945649595064 against -0.09411510118156896
+  +   0 (kept tick 34204, new 34272) hands.main.q[1]: -0.052427598224017415 against -0.04874513892319136
+  +   0 (kept tick 34204, new 34272) hands.main.q[2]: -0.004782052299655095 against -0.004613690758158186
+  +   0 (kept tick 34204, new 34272) hands.main.q[3]: 0.9944849287055454 against 0.9943565623148116
+  +   0 (kept tick 34204, new 34272) hands.other.p[0]: -0.14008 against -0.15495
+  +   0 (kept tick 34204, new 34272) hands.other.p[1]: 0.74825 against 0.7522
+  +   0 (kept tick 34204, new 34272) hands.other.p[2]: -0.22911 against -0.23795
+  +   0 (kept tick 34204, new 34272) hands.other.q[0]: -0.10392191830654976 against -0.07513374847310461
+  +   0 (kept tick 34204, new 34272) hands.other.q[1]: -0.03693646115125623 against -0.019227901458197808
+  +   0 (kept tick 34204, new 34272) hands.other.q[2]: -0.003862098158717457 against -0.0014490302182260792
+  +   0 (kept tick 34204, new 34272) hands.other.q[3]: 0.9938918537400943 against 0.9969870149391721
+  +   0 (kept tick 34204, new 34272) head.p[1]: 1.6483 against 1.64654
+  +   0 (kept tick 34204, new 34272) head.q[0]: -0.20649022340439277 against -0.20297676930826591
+  +   0 (kept tick 34204, new 34272) head.q[1]: -0.07139778821115689 against -0.0692111101813634
+  +   0 (kept tick 34204, new 34272) head.q[2]: -0.01510976130644288 against -0.01438443246545084
+  +   0 (kept tick 34204, new 34272) head.q[3]: 0.9757232387261365 against 0.9766285585888266
+  +   2 (kept tick 34206, new 34274) hands.main.p[2]: -0.88941 against -0.88942
+  + 107 (kept tick 34311, new 34379) move.right: 6e-05 against -3e-05
+  + 108 (kept tick 34312, new 34380) turnDeg: -0.03008 against 0
+  + 109 (kept tick 34313, new 34381) hands.main.p[1]: 1.47001 against 1.47002
+  + 109 (kept tick 34313, new 34381) move.forward: -0.0288 against -0.02882
+
+performer: 17 fields differ at some tick of the 300; the first at tick 0 into the state
+  +   0 (kept tick 34204, new 34272) aimPitch: -23.87248187169602 against -23.77102675135965
+  +   0 (kept tick 34204, new 34272) aimYaw: -0.011879360376394485 against -0.015110243092911655
+  +   0 (kept tick 34204, new 34272) asideWas: -8.269762743300817 against -8.18569541483771
+  +   0 (kept tick 34204, new 34272) duck: 7.802755557566892e-15 against 7.706351079065129e-15
+  +   0 (kept tick 34204, new 34272) duckV: -5.6793827337043916e-14 against -5.609212916565397e-14
+  +   0 (kept tick 34204, new 34272) easedPitch: -23.929253857599605 against -23.75872742603704
+  +   0 (kept tick 34204, new 34272) easedYaw: -0.01187934489416461 against -0.01511022707096157
+  +   0 (kept tick 34204, new 34272) headPitch: -23.898163699068128 against -23.481749640346447
+  +   0 (kept tick 34204, new 34272) headPitchV: 0.14187086234578128 against 0.38212067600756044
+  +   0 (kept tick 34204, new 34272) headYaw: -8.370226740926558 against -8.107251547862619
+  +   0 (kept tick 34204, new 34272) headYawV: 0.5730388575839368 against -0.4383112521229145
+  +   0 (kept tick 34204, new 34272) solidsTick: 34203 against 34271
+  +   0 (kept tick 34204, new 34272) stepPhase: 251.36334706699628 against 253.22727648618798
+  +   0 (kept tick 34204, new 34272) travelYaw: -0.007724905390733187 against -0.010810955225025586
+  + 108 (kept tick 34312, new 34380) turnRate: 1.8049808968935237 against 0
+  + 121 (kept tick 34325, new 34393) speed: 0.37500000000000006 against 0.37316279104113925
+  + 262 (kept tick 34466, new 34534) waterTopWas: -0.7963504982889614 against -0.7947980002054572

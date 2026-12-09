@@ -1,0 +1,16 @@
+n3411, point 2: the kept take with ff6e8ec32 alone (no stand, no hold). By code, no draw. Written 3:43 AM MT, Dec 9, 2026,
+by perform. All MEASURED, in the scratch tree, nothing committed there.
+
+  Base: main 1ae62470a as it stands. Its take: 41,080 ticks, sum
+        30401a0df83f3471db3049eb509b7cf9b9114378235189aa1e43db4e9f97710f; the kept take's own tool says THE SAME.
+  With ff6e8ec32 laid over it alone (git cherry-pick -n, src/perform/whole.ts plus 7 minus 2, not committed):
+        41,080 ticks (the same count), sum 47a3c76a150dabcbfa8a00285190272bc0c177c636798ae0a4e9b71c82f36c0f;
+        the tool says DIFFERS.
+  Ticks whose pose differs, tick for tick (his feet, head, hands, rig and the amount his head is laid lower, as
+  one sum a tick): 1,420, the first 32676, the last 34127, every one in heart.freed (the look at the idol from
+  close by). On end: 32676 to 34077 (1,402), then 18 ticks in 8 short runs to 34127.
+  The largest change of the height of his eyes: 0.004000 m at tick 32748 (0.330080 m without the commit, 0.334080 m
+  with it; performer.build.breathM is 0.004). Mean change over the differing ticks 0.0035 m; over 0.001 m at 1,248.
+  No tick differs before 32676 or after 34127; the states' begins do not move.
+
+Raw: ag-breath-posecmp.txt; the tools poserun.mjs, posecmp.py. The two lists of 41,080 lines stay on my machine.

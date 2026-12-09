@@ -1,0 +1,44 @@
+n3411, point 4: the escape's 68 to 72 (a-states rows 48 to 60). The one try, by code, no draw. Written 3:40 AM MT, Dec 9,
+2026, by perform. Kept = 9d001f73f (main b902d90cd + 14019dd2, no hold, no stand); new = the stand 033862ff2 (without
+the try of n3413). Raw: point4-seed-counts.txt (all 60 begins), point4-walker-from-escape-altar.txt (300 ticks).
+Tools: seedcount.mjs, seedcmp.py, walkerdump.mjs, walkercmp.py. No further search was made.
+
+(i) THE COUNT OF VALUES TAKEN FROM THE SEED'S STREAMS AT EACH STATE'S BEGIN, BOTH TAKES.  MEASURED.
+  60 begins and 20 streams in both. To the begin of sideroom.read (kept 28876, new 28980): the same count in every
+  stream (1,258 in all). From there one stream alone differs, perform/way (his looks on the way):
+    begin of            kept   new    all streams kept / new
+    flooded.open (2nd)   587    518   1,535 / 1,466
+    heart.chamber        842    718   1,790 / 1,666
+    heart.altar          856    773   1,804 / 1,721
+    heart.freed          857    774   1,805 / 1,722
+    escape.altar         857    774   1,863 / 1,780
+    escape.heart to end  857    774   1,872 / 1,789
+  From heart.freed on perform/way gives no value in either take. In the escape both takes take the same 9 values
+  (perform/take 1, perform/reach/main 8, between escape.altar and escape.heart) and none after escape.heart. Every
+  stream but perform/way stands at the same count at every begin, so it gives both takes the same values.
+  SO: the escape's 68 to 72 is not drawn from the seed's stream. The seed's part ends before heart.freed (the
+  looks on the way, 83 values fewer; point 3, accepted).
+
+(ii) FROM escape.altar, SHIFT TAKEN OFF (kept 34204, new 34272): THE FIRST TICK AT WHICH A FIELD OF THE WALKER DIFFERS.  MEASURED.
+  Tick 0 into the state. The two takes do not stand on one place to the last digit there. 26 fields of the walker
+  differ at that tick; the first by name feet[0]:
+    feet[0]      -0.100187 against -0.100237   (0.05 mm)
+    feet[2]      -45.999815 against -45.999804 (0.01 mm)
+    rig.yawDeg     8.115637 against 8.114677   (0.001 deg)
+    head.p[1]      0.64830 against 0.64654     (1.8 mm)
+    head.q, hands.main p and q, hands.other p and q (the other hand 16 mm apart)
+    trodM          0.2528 against 0.1575       (how far he has trod since his last footfall: 0.095 m apart)
+  Of the performer's own state at that tick (not the walker's): stepPhase 251.36 against 253.23; headPitch
+  -23.90 against -23.48; headYaw -8.37 against -8.11.
+  Later firsts: +107 the walk's input move.right, +108 turnDeg (-0.030 against 0), +261 depthM and waterYM,
+  +268 the table (kept goes to escape.heart, new one tick later).
+
+THE CAUSE, NAMED
+  MEASURED: he comes to the altar by a way walked otherwise since the side room (point 3), so at escape.altar's
+  begin he stands 0.05 mm aside, faces 0.001 deg otherwise and is 0.095 m further on in his stride. The run out is
+  the same acts from that other start: no tick of it can be the kept tick shifted.
+  STATED, by reading the code, not measured: his pace and his wander follow the take's own seconds
+  (src/perform/performer.ts, the pace's and the head's drift), so a leg begun 68 ticks later walks under another
+  part of that drift; the legs of the run out end 1 tick later by escape.heart, 2 by escape.hallDoor, 4 by
+  escape.boat (a-states rows 50 to 60).
+  If this does not name it for the lead: the raw is beside this file, and I search no further (n3411).
