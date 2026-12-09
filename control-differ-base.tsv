@@ -1,0 +1,18 @@
+# CONTROL for (b): at the start of every unit preset where a hand holds a thing, each hand lets its thing go; the things and words when the dropped words show; the head against the base of the batch
+# tool: /tmp/next/zz-control.test.ts (run by vitest in each tree; no draw); compared line by line by /tmp/next/differ-base.py
+# base: 0dedd700020e2f990426081772fa338a505b4e10 (lead/batch16) file control-base.tsv bytes 12343 lines 129 sha256 315012fa4202c6064274997e839a826d2da66e4c7a00622c694396514e74798c
+# head: c9e8712d413b00c3d3672563fb6bd86ae49fc35f file control-head.tsv bytes 12300 lines 129 sha256 ac993bb6f52f6f4357b8bceb653bc5b03969f87316554774370faffc571d5b28
+# differing lines: 6
+line	tree	row
+23	base	control:crossing.main	211	words	machete.dropped	above	true	[0.15022532062587163,-2.0265,38.64544681361103]	Pick up your machete.
+23	head	control:crossing.main	211	words	machete.dropped	above	true	[0.15022532062587163,-1.05,38.64544681361103]	Pick up your machete.
+30	base	control:crossing.other	211	words	lantern.dropped	above	true	[-0.28785373884021515,-1.75,38.68651672543597]	Pick up your lantern.
+30	head	control:crossing.other	211	words	lantern.dropped	above	true	[-0.28785373884021515,-1.05,38.68651672543597]	Pick up your lantern.
+80	base	control:flooded.main	211	words	machete.dropped	above	true	[0.47806776058355893,-2.0265000000000004,-32.8028012726741]	Pick up your machete.
+80	head	control:flooded.main	211	words	machete.dropped	above	true	[0.47806776058355893,-1.05,-32.8028012726741]	Pick up your machete.
+87	base	control:flooded.other	211	words	lantern.dropped	above	true	[0.06953801659404482,-1.7500000000000004,-32.96621317026991]	Pick up your lantern.
+87	head	control:flooded.other	211	words	lantern.dropped	above	true	[0.06953801659404482,-1.05,-32.96621317026991]	Pick up your lantern.
+95	base	control:sideroom.other	334	thing	machete	hand		[-4.9597503999424655,0.1499999999999999,-36.96632635943468]	
+95	head	control:sideroom.other	334	thing	machete	hand		[-4.9597503999424655,0.34999999999999987,-36.96632635943468]	
+107	base	control:heart.main	211	words	machete.dropped	above	true	[0.22,-1.4264999999999999,-40.237236839860095]	Pick up your machete.
+107	head	control:heart.main	211	words	machete.dropped	above	true	[0.22,-1.05,-40.237236839860095]	Pick up your machete.

@@ -1,0 +1,16 @@
+# CONTROL for (b): at the start of every unit preset where a hand holds a thing, each hand lets its thing go; the things and words when the dropped words show: the base with the head merged in, against the base
+# tool: /tmp/next/zz-control.test.ts (run by vitest in each tree; no draw); compared line by line by /tmp/next/differ-merged.py
+# base: 0dedd700020e2f990426081772fa338a505b4e10 (lead/batch16) file control-base.tsv bytes 12343 lines 129 sha256 315012fa4202c6064274997e839a826d2da66e4c7a00622c694396514e74798c
+# merged: the tree beee98932fd205669c54f6ef4a8158d8cd04dd82 that git merge-tree --write-tree gives for the base and the head c9e8712d413b00c3d3672563fb6bd86ae49fc35f (no conflict; no branch, no commit) file control-merged.tsv bytes 12299 lines 129 sha256 bc5ca492729e1954b8a254950ec0229c93a5887ef588e0e920091368df4bf3d0
+# differing lines: 5
+line	tree	row
+23	base	control:crossing.main	211	words	machete.dropped	above	true	[0.15022532062587163,-2.0265,38.64544681361103]	Pick up your machete.
+23	merged	control:crossing.main	211	words	machete.dropped	above	true	[0.15022532062587163,-1.05,38.64544681361103]	Pick up your machete.
+30	base	control:crossing.other	211	words	lantern.dropped	above	true	[-0.28785373884021515,-1.75,38.68651672543597]	Pick up your lantern.
+30	merged	control:crossing.other	211	words	lantern.dropped	above	true	[-0.28785373884021515,-1.05,38.68651672543597]	Pick up your lantern.
+80	base	control:flooded.main	211	words	machete.dropped	above	true	[0.47806776058355893,-2.0265000000000004,-32.8028012726741]	Pick up your machete.
+80	merged	control:flooded.main	211	words	machete.dropped	above	true	[0.47806776058355893,-1.05,-32.8028012726741]	Pick up your machete.
+87	base	control:flooded.other	211	words	lantern.dropped	above	true	[0.06953801659404482,-1.7500000000000004,-32.96621317026991]	Pick up your lantern.
+87	merged	control:flooded.other	211	words	lantern.dropped	above	true	[0.06953801659404482,-1.05,-32.96621317026991]	Pick up your lantern.
+107	base	control:heart.main	211	words	machete.dropped	above	true	[0.22,-1.4264999999999999,-40.237236839860095]	Pick up your machete.
+107	merged	control:heart.main	211	words	machete.dropped	above	true	[0.22,-1.05,-40.237236839860095]	Pick up your machete.

@@ -1,0 +1,58 @@
+{
+  "tree": "/home/user/workspace/hands-base-tree",
+  "view": "desktop",
+  "tier": "rough",
+  "scene": "world",
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "preset": "crossing",
+  "thing": "machete",
+  "hand": "main",
+  "id": "machete.dropped",
+  "text": "Pick up your machete.",
+  "showing": true,
+  "wordsAt": [
+    0.15022532062587163,
+    -2.0265,
+    38.64544681361103
+  ],
+  "thingAt": [
+    0.15022532062587163,
+    -2.194,
+    38.64544681361103
+  ],
+  "waterAtHisFeetYM": -1.2,
+  "wordsAboveM": 0.15,
+  "lookedAt": [
+    0.15022532062587163,
+    -1.05,
+    38.64544681361103
+  ],
+  "eyes": [
+    0,
+    -0.36250000000000027,
+    39.4
+  ],
+  "headTurn": [
+    -0.3548864779294961,
+    -0.09165318394729993,
+    -0.03498418366549392,
+    0.9297480242239715
+  ],
+  "tick": 240,
+  "frame": 120,
+  "linesDrawn": [
+    "machete.dropped"
+  ],
+  "pixelsTheWordsChange": 0,
+  "sameTickWithoutWords": true,
+  "file": "/home/user/workspace/Swamp-Temple-Expedition/out/work/hands/proof/dropped-over-water.base.png",
+  "bytes": 795587,
+  "sha256": "b64b3690ea1b78580a3bce03dfdb7d357b855ed0f5e3bd20471d9d500ad45552",
+  "rgbSha256": "7c420c46dcb20d0d723b13c1dd14dfcc777f772abd6d03736feb4213fb2fc093",
+  "rgbWithoutWordsSha256": "7c420c46dcb20d0d723b13c1dd14dfcc777f772abd6d03736feb4213fb2fc093",
+  "pageErrors": []
+}

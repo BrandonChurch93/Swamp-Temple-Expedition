@@ -1,0 +1,11 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/hands-merged-tree[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/zz-places.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 40536[2mms[22m[39m
+   [33m[2m✓[22m[39m writes where every message stands [33m 40534[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 22:10:11
+[2m   Duration [22m 44.26s[2m (transform 1.01s, setup 0ms, import 3.50s, tests 40.54s, environment 0ms)[22m
+

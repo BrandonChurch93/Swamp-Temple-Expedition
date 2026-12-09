@@ -1,0 +1,6 @@
+# (b) the places of the pick-up messages at every tick of the whole take and at the state of each row under views that names a state: the base of the batch with the head merged in, against the base
+# tool: /tmp/next/zz-places.test.ts (run by vitest in each tree; no draw); compared line by line by /tmp/next/differ-merged.py
+# base: 0dedd700020e2f990426081772fa338a505b4e10 (lead/batch16) file places-base.tsv bytes 10519169 lines 84633 sha256 37a2ceca0678fb1544588c2f26ac8cfae68ca89548ca4a763b48313fbad39711
+# merged: the tree beee98932fd205669c54f6ef4a8158d8cd04dd82 that git merge-tree --write-tree gives for the base and the head c9e8712d413b00c3d3672563fb6bd86ae49fc35f (no conflict; no branch, no commit) file places-merged.tsv bytes 10519169 lines 84633 sha256 37a2ceca0678fb1544588c2f26ac8cfae68ca89548ca4a763b48313fbad39711
+# differing lines: 0
+line	tree	row
