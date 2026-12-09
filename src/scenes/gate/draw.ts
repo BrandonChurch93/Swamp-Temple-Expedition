@@ -20,6 +20,7 @@
 // such file keeps the cylinder, flagged, under the door's part as before.
 import { NO_TURN, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
 import { PUBLIC_DIR } from '../../core/public-dir.ts';
+import { HANDS } from '../../hands/shapes.ts';
 import { quatOfYaw, quatTimes } from '../../walk/geometry.ts';
 import type { Quat } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
@@ -38,15 +39,17 @@ const FACE_OUT: Quat = [Math.SQRT1_2, 0, 0, Math.SQRT1_2];
 
 /**
  * The built disc as the hands have it: its file, as a path from the root of the repo, where the hands' table of
- * files names one under the thing's key, with the part id and the unit the hands draw it under (the unit is the
- * one the config names as the hands', `tools.parts.handsUnit`). Null where the table names no file for it.
+ * files names one under the thing's key, with the part id and the unit the hands draw it under. The unit is the
+ * hands' own name for themselves (../../hands/shapes.ts), the one every thing they draw carries: the page carries
+ * the config cut to the keys the folders list, and `tools.parts.handsUnit` is none of them, so read from there the
+ * disc stayed a cylinder on the page; `gate.test.ts` holds the name to that key. Null where the table names no
+ * file for it.
  */
 export function discBuilt(sources: WalkSources): { file: string; part: string; unit: string } | null {
-  const config = sources.config as unknown as { hands?: { build?: { toolModels?: Record<string, string> } }; tools?: { parts?: { handsUnit?: string } } };
+  const config = sources.config as unknown as { hands?: { build?: { toolModels?: Record<string, string> } } };
   const files = config.hands?.build?.toolModels;
-  const unit = config.tools?.parts?.handsUnit;
   const tool = buildOf<GateBuild>(sources, UNIT).disc.tool;
-  return files && unit && Object.hasOwn(files, tool) ? { file: `${PUBLIC_DIR}/${files[tool]}`, part: `${unit}.${tool}`, unit } : null;
+  return files && Object.hasOwn(files, tool) ? { file: `${PUBLIC_DIR}/${files[tool]}`, part: `${HANDS}.${tool}`, unit: HANDS } : null;
 }
 
 export const drawing: FolderDrawing<GateSlot> = {
