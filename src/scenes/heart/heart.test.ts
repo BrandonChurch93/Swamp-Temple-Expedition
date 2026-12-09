@@ -92,7 +92,7 @@ describe('the heart, drawn', () => {
     const partsConfig = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }).tools.parts;
     const builtStates = Object.keys(partsConfig.madeBy).filter((state) => partsConfig.madeBy[state].includes(partsConfig.scriptMade));
     const builtFaults = (rows: typeof onDisk.parts): string[] => rows.flatMap((row) => {
-      const made = [...handedIn, ...handedInOfCrown].find((r) => r.part === row.id);
+      const made = [...handedIn, ...handedInOfCrown, ...handedInPieces()].find((r) => r.part === row.id);
       if (!made) return builtStates.includes(row.state) || row.madeOf.script ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
       // A made file that is laid and drawn while its row's word waits for the lead's look (the lead's note n2630 of Dec 4, 2026,
       // 8:10 PM MT, point 1: a row's word never changes on a builder's word): the row reads a stand-in still and names no script.
@@ -104,9 +104,9 @@ describe('the heart, drawn', () => {
     });
     expect(builtFaults(onDisk.parts)).toEqual([]);
     expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[0].part ? { ...row, madeOf: { ...row.madeOf, script: undefined } } : row)))).not.toEqual([]);
-    const waits = onDisk.parts.find((row) => handedIn.some((r) => r.part === row.id) && !builtStates.includes(row.state));
+    const waits = onDisk.parts.find((row) => handedIn.some((r) => r.part === row.id) && builtStates.includes(row.state));
     expect(waits).toBeDefined();
-    expect(builtFaults(onDisk.parts.map((row) => (row.id === waits!.id ? { ...row, madeOf: { ...row.madeOf, script: onDisk.parts.find((r) => r.madeOf.script)!.madeOf.script } } : row)))).not.toEqual([]);
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === waits!.id ? { ...row, state: Object.keys(partsConfig.madeBy).find((state) => !builtStates.includes(state))! } : row)))).not.toEqual([]);
     // The tree's dressing is the heart's own too, and no thing of the layout (./stone.ts): its row stands under the
     // heading of the thing it clings to, and it has no stand-in to be drawn at rest.
     const things = partRows(sources, UNIT, [crown], idol);
