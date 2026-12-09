@@ -118,11 +118,11 @@
   },
   "skeleton": {
     "note": "The skeleton under the one skin (kit/06-ASSETS.md, Built assets; the lead's ruling of Dec 3, 2026, 9:12 AM MT: the spider the same way as the alligator). The body's bone is the root and stands at the middle of the solid, where the rig has the body; the abdomen hangs on it at the waist; each fang hangs on it at the lower end of its jaw; each leg has an upper bone, a lower bone and a bone for the foot's part, the upper on the body at the hip. Names hold letters, digits and hyphens only (engine_builder, Dec 3, 2026, 9:24 AM MT).",
-    "name": "spider-skeleton", "body": "body", "abdomen": "abdomen", "fang": "fang-", "leg": "leg-", "upper": "-upper", "lower": "-lower", "foot": "-foot", "bodyLong01": 0.3, "weightSlack": 0.0001
+    "name": "spider-skeleton", "body": "body", "abdomen": "abdomen", "fang": "fang-", "feeler": "feeler-", "feelerNote": "Take 39 (kit/03-METHOD.md, The creatures, point 2: in a hold the fangs and the feelers work). Each feeler hangs on one bone of its own, from its root to its first joint, on the body's bone; until this take the body's bone held it and the rig could not move it. The feeler's joints, rings and hairs are as they were: no point of the skin moves at rest. Left out, the body's bone holds the feelers as before.", "leg": "leg-", "upper": "-upper", "lower": "-lower", "foot": "-foot", "bodyLong01": 0.3, "weightSlack": 0.0001
   },
   "bend": {
-    "note": "A pose to prove the skin by, not an action of the rig: the abdomen turned at the waist, each fang spread, each leg's upper bone raised at the hip and its lower bone bent at the knee and its foot's part at the ankle, in degrees. The script holds where Blender puts each point of the skin against its own sum, and the bent render shows that no seam opens.",
-    "abdomenDeg": 22, "fangDeg": 20, "hipDeg": 18, "kneeDeg": -24, "ankleDeg": 16
+    "note": "A pose to prove the skin by, not an action of the rig: the abdomen turned at the waist, each fang spread, each feeler lifted on its root (feelerDeg, where the skeleton names feelers), each leg's upper bone raised at the hip and its lower bone bent at the knee and its foot's part at the ankle, in degrees. The script holds where Blender puts each point of the skin against its own sum, and the bent render shows that no seam opens.",
+    "abdomenDeg": 22, "fangDeg": 20, "hipDeg": 18, "kneeDeg": -24, "ankleDeg": 16, "feelerDeg": 14
   },
   "uv": { "note": "One layout for the whole animal: the body's skin runs v from the front (0) to the end of the abdomen (1) and u round it inside bodyU01; every leg, feeler, jaw, fang and eye lies in a row of its own in the strip beside it.", "bodyU01": 0.6, "edge01": 0.05 },
   "render": {

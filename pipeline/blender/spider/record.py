@@ -1,6 +1,6 @@
 # Writes, from what build.py wrote beside the file of the body (spider.skeleton.json), the little the page reads of the
 # skeleton: every bone with the bone it hangs on, its length and its turn at rest in the frame of the bone it hangs on;
-# which bone is the body, which the abdomen, which the two fangs and where each fang hangs in the body's frame; the eight legs in the rig's order (the left side's four
+# which bone is the body, which the abdomen, which the two fangs and where each fang hangs in the body's frame; the two feelers and where each one's root stands; the eight legs in the rig's order (the left side's four
 # from the front to the back, then the right side's), each with its hip in the body's frame and its three bones from the
 # body outward; the foot's rule the bake stood the ankles by; and what the file's points carry of the coat and of the tone. It imports no bpy.
 #   python3 pipeline/blender/spider/record.py <the folder build.py wrote into>
@@ -39,6 +39,11 @@ if len(legs) != 8: raise SystemExit(f'the skeleton has {len(legs)} legs of three
 # The rig's order: the left side (x under nought) from the front (the least z) to the back, then the right side.
 legs.sort(key=lambda limb: (limb[0]['head'][0] > 0, limb[0]['head'][2]))
 # Of the single bones the abdomen is the one on the body's own line behind it; the fangs are the two beside it, the left first.
+# The feelers, where the skeleton names them (skeleton.feeler of proportions.json): the two single bones of that name, the left first.
+FEELER = PR['skeleton'].get('feeler')
+feelers = sorted((b for b in single if FEELER and b['name'].startswith(FEELER)), key=lambda b: b['head'][0])
+if FEELER and len(feelers) != 2: raise SystemExit(f'the skeleton names feelers and the body carries {len(feelers)} bones so named; two are asked.')
+single = [b for b in single if b not in feelers]
 on_line = [b for b in single if abs(b['head'][0]) < 1e-6]
 fangs = sorted((b for b in single if abs(b['head'][0]) >= 1e-6), key=lambda b: b['head'][0])
 if len(on_line) != 1 or len(fangs) != 2: raise SystemExit(f'beside its legs the body carries {len(on_line)} bones on its own line and {len(fangs)} off it; an abdomen and two fangs are asked.')
@@ -62,6 +67,8 @@ out = {
     'bones': [{'name': b['name'], 'on': b['on'], 'lengthM': round(math.dist(b['head'], b['tail']), 5), 'q': b['rest']['q']} for b in made['bones']],
     'body': body['name'], 'abdomen': on_line[0]['name'], 'fangs': [b['name'] for b in fangs], 'fangAt': [b['head'] for b in fangs],
     'legs': [{'hip': limb[0]['head'], 'upper': limb[0]['name'], 'lower': limb[1]['name'], 'foot': limb[2]['name']} for limb in legs],
+    # The feelers: each a bone of its own on the body's bone, and where its root stands in the body's frame (none where the skeleton names none).
+    'feelers': [b['name'] for b in feelers], 'feelerAt': [b['head'] for b in feelers],
     'foot': made['foot'],
     'standsOverFloorM': made['standsOverFloorM'],
     'restSpanM': {'low': low, 'high': high},
@@ -74,7 +81,7 @@ if tone is not None: out['tone'] = {'attribute': PR['tone']['attribute'], 'count
 # The thinner file, where one is named: the same skin, skeleton and material; what differs is its bytes, its span and what its points carry.
 if THIN:
     thin = json.load(open(os.path.join(THIN, f'{UNIT}.body.json'), encoding='utf8'))
-    for k in ('skin', 'skeleton', 'material', 'bones', 'body', 'abdomen', 'fangs', 'fangAt', 'legs', 'foot', 'standsOverFloorM'):
+    for k in ('skin', 'skeleton', 'material', 'bones', 'body', 'abdomen', 'fangs', 'fangAt', 'legs', 'feelers', 'feelerAt', 'foot', 'standsOverFloorM'):
         if thin[k] != out[k]: raise SystemExit(f'the thinner file differs from the full one in {k}; the two differ in how fine they are and in nothing else.')
     out['thin'] = {k: thin[k] for k in ('bytes', 'sha256', 'restSpanM', 'coat', 'tone') if k in thin}
     # The tiers that draw the thinner file: every tier of the config that takes fewer samples than its fullest, the fewest
