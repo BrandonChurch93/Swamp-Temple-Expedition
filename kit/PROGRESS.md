@@ -1011,7 +1011,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1524 MB free (MEASURED Dec 8, 10:25 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1858 MB free (MEASURED Dec 8, 11:32 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2836,6 +2836,7 @@ none
 - Dec 8, 2026, 11:25 PM MT: Listed in kit/FAULTS.md on the lead's order (11:20 PM MT): sideroom-1, open: the side passage's roof stands lower than an upright walker's eyes at the stair's head; the preset's eye is inside it. Live walk's eye UNKNOWN; mend drafted only.
 - Dec 8, 2026, 11:29 PM MT: compaction, the four-hundred-and-eighty-second; picture check pass, 26 of 26 (11:29 PM). late, the thirty-sixth: a log line, a commit and push of kit/FAULTS.md, a mail to the lead and a note to walk went first; no picture opened.
 - Dec 8, 2026, 11:29 PM MT: Fault 36: 11:25 PM MT, the deputy's: the 482nd reading came after a log line, a commit and push of kit/FAULTS.md, a mail to the lead and a note to walk. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 11:32 PM MT: Removed to make room, on the lead's word (11:28 PM MT): the deputy's scratch copy out/work/trial, 384 MB; its stills and notes moved to out/work/stills/from-trial first. Free: 1,499 MB before, 1858 MB after. A logged command lays it again.
 
 ## From planning (Dec 1, 2026)
 
