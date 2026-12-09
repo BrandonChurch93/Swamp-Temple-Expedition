@@ -2846,6 +2846,8 @@ none
 - Dec 9, 2026, 1:23 AM MT: Listed in kit/FAULTS.md on the lead's order (12:23 and 12:43 AM MT): flooded-1, open: no part stands beside the stair's sill; 32,261 px with no part on one frame of main. Not graded; no mend now.
 - Dec 9, 2026, 1:36 AM MT: compaction, the four-hundred-and-eighty-fifth; picture check pass, 26 of 26 (1:35 AM). late, the thirty-ninth: file reads, a notes line and a draw script that did not start went first; no picture opened.
 - Dec 9, 2026, 1:36 AM MT: Fault 39: 1:33 AM MT, the deputy's: the 485th reading came after six file reads, a notes line and a draw script that failed at its start. Mend: none new; the rule stands as written.
+- Dec 9, 2026, 2:14 AM MT: compaction, the four-hundred-and-eighty-sixth; picture check pass, 26 of 26 (2:14 AM). late, the fortieth: a mail to the lead and a note to far went first; no picture opened.
+- Dec 9, 2026, 2:14 AM MT: Fault 40: 2:09 AM MT, the deputy's: the 486th reading came after a mail to the lead, a note to far and two log entries. Mend: none new; the rule stands as written.
 
 ## From planning (Dec 1, 2026)
 
