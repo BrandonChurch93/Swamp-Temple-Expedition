@@ -1,0 +1,53 @@
+PAIRS OF TURN 1 (the creatures' take), drawn by look_builder on its own machine: ONE judged row, spider.walker
+Written Wed Dec  9 08:07:18 MST 2026 (the clock: TZ=America/Boise date). Orders: n3424, n3429, n3439 (the deputy). A proof under rule C: nothing is offered and nothing is judged here.
+
+TREES (git worktrees under out/work/, detached; no source, config or test changed; git status --short of each before and after the draws: only "?? node_modules", an untracked link):
+  A = BEFORE = main 1ae62470a4108e88a644ba32346c424128668f49 (tool: git rev-parse HEAD in the tree)
+  B = AFTER  = 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, origin/agent/creatures-take38 at my fetch (tool: git rev-parse HEAD in the tree)
+  Each tree built once by its own "npm run build" before its stills (logs A/build.log, B/build.log; built 06:46:53 MST by the chain's clock line); the builds stood for the ids stills.
+MACHINE (from the records, the same in all four but machine.freeMemoryGb, which reads 5.3, 5.3, 5.4, 5.3): host space-sandbox, linux 6.1.155, 4 cpus, Intel(R) Xeon(R) Processor @ 2.90GHz, node v20.20.2; boot id 77d0d4e6-db8f-43f4-a5fe-a7d0761b99c8 (/proc/sys/kernel/random/boot_id)
+  graphics: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) | WebGL 2.0 (OpenGL ES 3.0 Chromium); browser: {"build": 1255, "kind": "shell", "version": "159.0.8154.6"}; versions: {"app": "0.0.0", "three": "0.185.0", "typescript": "7.0.2", "vite": "8.4.1"}
+  graphics, browser and versions equal across all four records: True, True, True (tool: python json, compared as sorted text)
+ONE DRAW AT A TIME; no test and no other build beside a draw. Free disk read by df -m every 10 s while the chains ran: least 1,609 MB over everything (457 readings in t1/free.txt; before the first draw 1,640 MB; the line to draw is 600, the line to stop 300). Nothing was cleared.
+NO STILL WAS OPENED AS A PICTURE. Pixels were read by code (python 3, PIL to numpy).
+
+STILLS (file sha256: sha256sum, equal to the record's "sha256"; pixel hash: the record's "pixelSha256", which tools/lib/capture.mjs makes as sha256 over the raw RGB bytes of the page; my own sha256 over the RGB bytes decoded from the PNG by PIL/numpy is equal for all four)
+- t1/A/spider.walker.png (film still; record t1/A/spider.walker.json; log t1/A/spider.walker.log)
+    size 2720x1530 (PIL; the record says 2720x1530), tier film, PNG RGB, 4881114 bytes (python len)
+    file sha256  495966e7fc1cc8361e1493f0a591fb0286c4cb3166d8da1de715bdfb5109ba81
+    pixel sha256 d90a950cf56e030f0da73c30bf6897ac8ce1059744f2ce7d883dcec394079cb7
+    record: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49, drawnBy.changed false, seconds 2286.884 (the page's own draw time)
+    by the clock (date in the chain): start Wed Dec  9 06:46:53 MST 2026 (1796824013) | end Wed Dec  9 07:25:08 MST 2026 (1796826308) | 2295 s whole command | exit 0 | least free disk in this draw 1623 MB (df -m every 10 s)
+    command, run in the tree out/work/t1-A: npm run -s still -- --scene world --view spider.walker --tier film --out out/work/spider.walker.png
+- t1/A/spider.walker.ids.png (normal ids still, --diagnostic ids; record t1/A/spider.walker.ids.json; log t1/A/spider.walker.ids.log)
+    size 2720x1530 (PIL; the record says 2720x1530), tier film, PNG RGB, 107644 bytes (python len)
+    file sha256  bc2ab10e3246989aca8197be7b45f6e812a6b7e1d7038997843c782aa1686c27
+    pixel sha256 fc6d1806e3c40fc245538f1a2d0c4de989c6fe6d76f918bd0f49cb3f34c938fe
+    record: drawnBy.commit 1ae62470a4108e88a644ba32346c424128668f49, drawnBy.changed false, seconds 4.146 (the page's own draw time)
+    by the clock (date in the chain): start Wed Dec  9 08:03:23 MST 2026 (1796828603) | end Wed Dec  9 08:03:32 MST 2026 (1796828612) | 9 s whole command | exit 0 | least free disk in this draw 1610 MB (df -m every 10 s)
+    command, run in the tree out/work/t1-A: npm run -s still -- --scene world --view spider.walker --tier film --diagnostic ids --out out/work/spider.walker.ids.png
+- t1/B/spider.walker.png (film still; record t1/B/spider.walker.json; log t1/B/spider.walker.log)
+    size 2720x1530 (PIL; the record says 2720x1530), tier film, PNG RGB, 4872754 bytes (python len)
+    file sha256  4e79751b03393703aa94a5aa3bb2131a5503498632f64927e0d3d2f75395a39b
+    pixel sha256 2a382ee5fb68928c0779d0ced6d4dc59598ab62a887d16d1a0d37cbac40f173c
+    record: drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, drawnBy.changed false, seconds 2252.804 (the page's own draw time)
+    by the clock (date in the chain): start Wed Dec  9 07:25:09 MST 2026 (1796826309) | end Wed Dec  9 08:02:48 MST 2026 (1796828568) | 2259 s whole command | exit 0 | least free disk in this draw 1614 MB (df -m every 10 s)
+    command, run in the tree out/work/t1-B: npm run -s still -- --scene world --view spider.walker --tier film --out out/work/spider.walker.png
+- t1/B/spider.walker.ids.png (normal ids still, --diagnostic ids; record t1/B/spider.walker.ids.json; log t1/B/spider.walker.ids.log)
+    size 2720x1530 (PIL; the record says 2720x1530), tier film, PNG RGB, 107644 bytes (python len)
+    file sha256  bc2ab10e3246989aca8197be7b45f6e812a6b7e1d7038997843c782aa1686c27
+    pixel sha256 fc6d1806e3c40fc245538f1a2d0c4de989c6fe6d76f918bd0f49cb3f34c938fe
+    record: drawnBy.commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, drawnBy.changed false, seconds 3.824 (the page's own draw time)
+    by the clock (date in the chain): start Wed Dec  9 08:03:32 MST 2026 (1796828612) | end Wed Dec  9 08:03:40 MST 2026 (1796828620) | 8 s whole command | exit 0 | least free disk in this draw 1609 MB (df -m every 10 s)
+    command, run in the tree out/work/t1-B: npm run -s still -- --scene world --view spider.walker --tier film --diagnostic ids --out out/work/spider.walker.ids.png
+
+PAIRS (tool: numpy on the decoded RGB arrays; a px differs when any of R, G, B differs; 4,161,600 px a still)
+- spider.walker, film, A against B: DIFFERS: 42334 px of 4161600 (1.0173 percent); largest difference 44 of 255 in one channel; px with a difference over 8: 24536; over 32: 344; the box that holds every differing px: x 372 to 2412, y 0 to 1523 (from the top left).
+- spider.walker, normal ids stills, A against B: THE SAME BYTES: the two files have one sha256; differing px 0 of 4161600; largest difference 0. Each ids still holds 37 different colours (numpy unique).
+
+NOTES
+- origin/main read e50a7ae63c7da3646157ad0aaa69f54bf5734137 at my fetch (06:43 AM MT), one commit past 1ae62470; BEFORE was drawn on 1ae62470 as the note names it.
+- The film stills were drawn first (A, then B), then the two ids stills (A, then B) in a second short chain, each tree's build still standing; no build was made again.
+- No draw failed; no second try was needed; no still comes from a cut run.
+- t1/free.txt: the free-disk readings of both chains; t1/figures.json: the figures above as python wrote them; t1/chain-T1.log and t1/chain-T1i.log: the lines of the two chains.
+- This branch is a proof branch: never merged anywhere, never a base.

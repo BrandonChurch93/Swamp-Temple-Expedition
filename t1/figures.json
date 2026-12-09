@@ -1,0 +1,393 @@
+{
+ "stills": {
+  "A/spider.walker": {
+   "file_sha256": "495966e7fc1cc8361e1493f0a591fb0286c4cb3166d8da1de715bdfb5109ba81",
+   "bytes": 4881114,
+   "record_sha256": "495966e7fc1cc8361e1493f0a591fb0286c4cb3166d8da1de715bdfb5109ba81",
+   "record_pixelSha256": "d90a950cf56e030f0da73c30bf6897ac8ce1059744f2ce7d883dcec394079cb7",
+   "own_rgba_sha256": "38d2b9e68bea0e4ac60eaf4d91dd0da46ca68e064f072bd856d6804746906bdb",
+   "mode": "RGB",
+   "size": "2720x1530",
+   "rec_size": "2720x1530",
+   "tier": "film",
+   "diagnostic": null,
+   "seconds": 2286.884,
+   "samples": null,
+   "commit": "1ae62470a4108e88a644ba32346c424128668f49",
+   "changed": false,
+   "made": "2026-12-09T14:25:08.325Z",
+   "code": {
+    "commit": "1ae62470a4108e88a644ba32346c424128668f49",
+    "commitDirty": false,
+    "config": "7dabc9b87f16a97cbba9c5dd50ac4942b53064baacc842e82889f117a16a9d77",
+    "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+    "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+   },
+   "seed": 1936,
+   "scene": "world",
+   "machine": {
+    "host": "space-sandbox",
+    "platform": "linux 6.1.155",
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryGb": 8.3,
+    "freeMemoryGb": 5.3,
+    "node": "v20.20.2"
+   },
+   "graphics": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "extensionsUsed": [
+     "EXT_color_buffer_float",
+     "EXT_color_buffer_half_float"
+    ],
+    "extensionsRefused": [
+     "WEBGL_clip_cull_distance",
+     "OES_texture_float_linear",
+     "WEBGL_multisampled_render_to_texture",
+     "WEBGL_render_shared_exponent",
+     "OCULUS_multiview"
+    ]
+   },
+   "browser": {
+    "build": 1255,
+    "kind": "shell",
+    "version": "159.0.8154.6"
+   },
+   "versions": {
+    "app": "0.0.0",
+    "three": "0.185.0",
+    "vite": "8.4.1",
+    "typescript": "7.0.2"
+   },
+   "keys": [
+    "browser",
+    "code",
+    "diagnostic",
+    "drawn",
+    "drawnBy",
+    "file",
+    "graphics",
+    "height",
+    "loadSeconds",
+    "machine",
+    "made",
+    "pixelSha256",
+    "scene",
+    "seconds",
+    "seed",
+    "sha256",
+    "standIns",
+    "take",
+    "things",
+    "tier",
+    "versions",
+    "view",
+    "what",
+    "width",
+    "world"
+   ]
+  },
+  "A/spider.walker.ids": {
+   "file_sha256": "bc2ab10e3246989aca8197be7b45f6e812a6b7e1d7038997843c782aa1686c27",
+   "bytes": 107644,
+   "record_sha256": "bc2ab10e3246989aca8197be7b45f6e812a6b7e1d7038997843c782aa1686c27",
+   "record_pixelSha256": "fc6d1806e3c40fc245538f1a2d0c4de989c6fe6d76f918bd0f49cb3f34c938fe",
+   "own_rgba_sha256": "2920013b3929fe0e602be532c9179b50caaa3c03a08bb7325e8df611acea6ca4",
+   "mode": "RGB",
+   "size": "2720x1530",
+   "rec_size": "2720x1530",
+   "tier": "film",
+   "diagnostic": "ids",
+   "seconds": 4.146,
+   "samples": null,
+   "commit": "1ae62470a4108e88a644ba32346c424128668f49",
+   "changed": false,
+   "made": "2026-12-09T15:03:31.979Z",
+   "code": {
+    "commit": "1ae62470a4108e88a644ba32346c424128668f49",
+    "commitDirty": false,
+    "config": "7dabc9b87f16a97cbba9c5dd50ac4942b53064baacc842e82889f117a16a9d77",
+    "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+    "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+   },
+   "seed": 1936,
+   "scene": "world",
+   "machine": {
+    "host": "space-sandbox",
+    "platform": "linux 6.1.155",
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryGb": 8.3,
+    "freeMemoryGb": 5.3,
+    "node": "v20.20.2"
+   },
+   "graphics": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "extensionsUsed": [
+     "EXT_color_buffer_float",
+     "EXT_color_buffer_half_float"
+    ],
+    "extensionsRefused": [
+     "WEBGL_clip_cull_distance",
+     "OES_texture_float_linear",
+     "WEBGL_multisampled_render_to_texture",
+     "WEBGL_render_shared_exponent",
+     "OCULUS_multiview"
+    ]
+   },
+   "browser": {
+    "build": 1255,
+    "kind": "shell",
+    "version": "159.0.8154.6"
+   },
+   "versions": {
+    "app": "0.0.0",
+    "three": "0.185.0",
+    "vite": "8.4.1",
+    "typescript": "7.0.2"
+   },
+   "keys": [
+    "browser",
+    "code",
+    "diagnostic",
+    "drawn",
+    "drawnBy",
+    "file",
+    "graphics",
+    "height",
+    "loadSeconds",
+    "machine",
+    "made",
+    "pixelSha256",
+    "scene",
+    "seconds",
+    "seed",
+    "sha256",
+    "standIns",
+    "take",
+    "things",
+    "tier",
+    "versions",
+    "view",
+    "what",
+    "width",
+    "world"
+   ]
+  },
+  "B/spider.walker": {
+   "file_sha256": "4e79751b03393703aa94a5aa3bb2131a5503498632f64927e0d3d2f75395a39b",
+   "bytes": 4872754,
+   "record_sha256": "4e79751b03393703aa94a5aa3bb2131a5503498632f64927e0d3d2f75395a39b",
+   "record_pixelSha256": "2a382ee5fb68928c0779d0ced6d4dc59598ab62a887d16d1a0d37cbac40f173c",
+   "own_rgba_sha256": "254c26cc94fa78f4382289edb29394ed57c4861f0943b9ac3b1c35389102cac4",
+   "mode": "RGB",
+   "size": "2720x1530",
+   "rec_size": "2720x1530",
+   "tier": "film",
+   "diagnostic": null,
+   "seconds": 2252.804,
+   "samples": null,
+   "commit": "84ccf40d59186aaaf8ff218db1478d13c3b7ee64",
+   "changed": false,
+   "made": "2026-12-09T15:02:48.281Z",
+   "code": {
+    "commit": "84ccf40d59186aaaf8ff218db1478d13c3b7ee64",
+    "commitDirty": false,
+    "config": "7dabc9b87f16a97cbba9c5dd50ac4942b53064baacc842e82889f117a16a9d77",
+    "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+    "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+   },
+   "seed": 1936,
+   "scene": "world",
+   "machine": {
+    "host": "space-sandbox",
+    "platform": "linux 6.1.155",
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryGb": 8.3,
+    "freeMemoryGb": 5.4,
+    "node": "v20.20.2"
+   },
+   "graphics": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "extensionsUsed": [
+     "EXT_color_buffer_float",
+     "EXT_color_buffer_half_float"
+    ],
+    "extensionsRefused": [
+     "WEBGL_clip_cull_distance",
+     "OES_texture_float_linear",
+     "WEBGL_multisampled_render_to_texture",
+     "WEBGL_render_shared_exponent",
+     "OCULUS_multiview"
+    ]
+   },
+   "browser": {
+    "build": 1255,
+    "kind": "shell",
+    "version": "159.0.8154.6"
+   },
+   "versions": {
+    "app": "0.0.0",
+    "three": "0.185.0",
+    "vite": "8.4.1",
+    "typescript": "7.0.2"
+   },
+   "keys": [
+    "browser",
+    "code",
+    "diagnostic",
+    "drawn",
+    "drawnBy",
+    "file",
+    "graphics",
+    "height",
+    "loadSeconds",
+    "machine",
+    "made",
+    "pixelSha256",
+    "scene",
+    "seconds",
+    "seed",
+    "sha256",
+    "standIns",
+    "take",
+    "things",
+    "tier",
+    "versions",
+    "view",
+    "what",
+    "width",
+    "world"
+   ]
+  },
+  "B/spider.walker.ids": {
+   "file_sha256": "bc2ab10e3246989aca8197be7b45f6e812a6b7e1d7038997843c782aa1686c27",
+   "bytes": 107644,
+   "record_sha256": "bc2ab10e3246989aca8197be7b45f6e812a6b7e1d7038997843c782aa1686c27",
+   "record_pixelSha256": "fc6d1806e3c40fc245538f1a2d0c4de989c6fe6d76f918bd0f49cb3f34c938fe",
+   "own_rgba_sha256": "2920013b3929fe0e602be532c9179b50caaa3c03a08bb7325e8df611acea6ca4",
+   "mode": "RGB",
+   "size": "2720x1530",
+   "rec_size": "2720x1530",
+   "tier": "film",
+   "diagnostic": "ids",
+   "seconds": 3.824,
+   "samples": null,
+   "commit": "84ccf40d59186aaaf8ff218db1478d13c3b7ee64",
+   "changed": false,
+   "made": "2026-12-09T15:03:39.914Z",
+   "code": {
+    "commit": "84ccf40d59186aaaf8ff218db1478d13c3b7ee64",
+    "commitDirty": false,
+    "config": "7dabc9b87f16a97cbba9c5dd50ac4942b53064baacc842e82889f117a16a9d77",
+    "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+    "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+   },
+   "seed": 1936,
+   "scene": "world",
+   "machine": {
+    "host": "space-sandbox",
+    "platform": "linux 6.1.155",
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryGb": 8.3,
+    "freeMemoryGb": 5.3,
+    "node": "v20.20.2"
+   },
+   "graphics": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "extensionsUsed": [
+     "EXT_color_buffer_float",
+     "EXT_color_buffer_half_float"
+    ],
+    "extensionsRefused": [
+     "WEBGL_clip_cull_distance",
+     "OES_texture_float_linear",
+     "WEBGL_multisampled_render_to_texture",
+     "WEBGL_render_shared_exponent",
+     "OCULUS_multiview"
+    ]
+   },
+   "browser": {
+    "build": 1255,
+    "kind": "shell",
+    "version": "159.0.8154.6"
+   },
+   "versions": {
+    "app": "0.0.0",
+    "three": "0.185.0",
+    "vite": "8.4.1",
+    "typescript": "7.0.2"
+   },
+   "keys": [
+    "browser",
+    "code",
+    "diagnostic",
+    "drawn",
+    "drawnBy",
+    "file",
+    "graphics",
+    "height",
+    "loadSeconds",
+    "machine",
+    "made",
+    "pixelSha256",
+    "scene",
+    "seconds",
+    "seed",
+    "sha256",
+    "standIns",
+    "take",
+    "things",
+    "tier",
+    "versions",
+    "view",
+    "what",
+    "width",
+    "world"
+   ]
+  }
+ },
+ "pairs": {
+  "spider.walker": {
+   "points": 4161600,
+   "differing_px": 42334,
+   "share_percent": 1.0173,
+   "largest_difference": 44,
+   "alpha_differs": 0,
+   "box_x0_y0_x1_y1": [
+    372,
+    0,
+    2412,
+    1523
+   ],
+   "over_8": 24536,
+   "over_32": 344
+  },
+  "spider.walker.ids": {
+   "points": 4161600,
+   "differing_px": 0,
+   "share_percent": 0.0,
+   "largest_difference": 0,
+   "alpha_differs": 0,
+   "box_x0_y0_x1_y1": null,
+   "over_8": 0,
+   "over_32": 0
+  }
+ },
+ "same_across_all_four": {
+  "machine": false,
+  "graphics": true,
+  "browser": true,
+  "versions": true
+ }
+}

@@ -1,0 +1,12 @@
+tree: /home/user/workspace/Swamp-Temple-Expedition/out/work/t1-B at 84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+command (in the tree): npm run -s still -- --scene world --view spider.walker --tier film --out out/work/spider.walker.png
+start: Wed Dec  9 07:25:09 MST 2026 (1796826309)
+still: out/work/spider.walker.png
+  the world, the view spider.walker in the state it names: the preset roots.rears at tick 60; from the eyes of a walker who stands at the place the view names (x 0.075, z -15.086, facing 2.15 degrees), looking straight ahead; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (16 samples), 2252.80 s to draw, 2.95 s to load
+  sha256 4e79751b03393703aa94a5aa3bb2131a5503498632f64927e0d3d2f75395a39b
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
+end: Wed Dec  9 08:02:48 MST 2026 (1796828568)
+seconds: 2259
+exit: 0
+least free MB in this draw (df -m, read every 10 s): 1614
