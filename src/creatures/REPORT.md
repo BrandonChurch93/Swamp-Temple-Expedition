@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:45 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:50 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -11,6 +11,17 @@ creatures_builder to the lead. Written 12:45 AM MT, Dec 9, 2026 (clock). The new
 
 
 
+
+## 12:50 AM MT, Dec 9: slip 356; the deputy's note n3360; no line under `world/` or in the cues places the fallen body in the escape
+
+- Slip 356 (about 12:47 AM to 12:49 AM MT, Dec 9, nothing running): after a cut of my memory I went on before the reread: nine commands: reads by code and by grep of `world/layout.json`, `world/inventory.json` and `sound/cues.json` (read alone, none changed); git reads of the three; a read of line 41 of `kit/02-SUBJECT.md`; my batch text patched by a script in my scratch folder and copied for the mail; the mail to the deputy sent with that copy; one line of my state. Two counts of that mail (the lines that name the spider in the layout and in the inventory) were carried when it went; counted after the reread they hold (9 and 33, by grep). No file of the repo written, no picture opened or made, no draw, no commit, no push, nothing deleted, nothing started. The reread was done whole after it, nothing running. The reread has not held thirty-nine times since 4:25 PM MT, Dec 8.
+- The deputy's note n3360 (stamp 12:45 AM MT, Dec 9) is saved and read. It gives the lead's answer of 12:43 AM MT as its own words: the line to `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` stands and lands third, after batch 103 and the record batch; the thirty-ninth take stays out; the ruling of 4:48 PM MT, Dec 8 stands (from the tick the escape's water begins to rise the fallen spider is not drawn) and takes the place of point 2 of the lead's note n2170. Asked of me: (1) one line on paper; (2) on the deputy's word, when the record batch is on main: the probe again on main merged with that head, and lossless stills of `spider.test`, `spider.walker`, `escape.test` and `escape.walker`, before and after, on a proof branch that is never merged; a fifth judged view changing stops it. No draw is made before that word.
+- The one line (MEASURED by code and by grep, 12:47 AM to 12:50 AM MT, Dec 9; the three files are the same on main, on that head and on my tip, by git): no line under `world/` and none in `sound/cues.json` places the fallen body in the escape. `world/layout.json`: nine lines name the spider; the escape's own area (id 9) names no spider and no body in any of its strings, and of animals the two alligators alone; line 8089 (the fifth pass, under `rulings.changed`) is the one line that names the spider and the escape together, and it gives the fight's places and the set-back points. `world/inventory.json`: 33 lines name the spider, none of them the escape; one string (`mechanisms`, `Flash and set-back`) names the spider beside the rising water as what gets the walker, and places nothing. `sound/cues.json`: 13 lines in twelve rows name the spider (C10 to C19, H15, U03); none names the escape. So nothing in those files is to change for it; whether an addendum is needed stays the lead's.
+- Two lines that read against each other, named, not settled by me (rule 8): `kit/02-SUBJECT.md`, line 41 ("A room is the same room on the way out as on the way in, with what the walker did to it still done") and the ruling of 4:48 PM MT, Dec 8, for this one thing. The lead's note n2170, point 2, rested on that line.
+- The batch text holds this as a section of its own, with a dated note; nothing else of it changed. It went to the deputy as a copy at 12:49 AM MT (free then: 2064 MB).
+- Free at this entry: 2064 MB. Nothing runs.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 12:45 AM MT, Dec 9: slip 355; who reads the spider's pose outside the drawing
 
 - Slip 355 (about 12:43 AM to 12:44 AM MT, Dec 9, nothing running): after a cut of my memory I went on before the reread: six commands, all of them reads: my own report text; my own code and tests of the spider's rig and its system; the spider's timing keys of the config, by code; a grep of who reads the pose under `src/`; a line of the performer's view, read alone; a scratch probe's text and my state. Nothing written, no picture opened or made, no draw, no commit, no push, no mail, nothing deleted, nothing started. The reread was done whole after it, nothing running. The reread has not held thirty-eight times since 4:25 PM MT, Dec 8.
