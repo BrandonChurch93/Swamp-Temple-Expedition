@@ -1,6 +1,6 @@
 # hands_builder: report
 
-Written 3:37 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. Branch `agent/hands-sheets`: head `69871f692556cc7d49ae49ae12e8d184c03fd782`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`.
+Written 4:05 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. Branch `agent/hands-sheets`: head `69871f692556cc7d49ae49ae12e8d184c03fd782`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`.
 
 ## Since the last report (2:27 PM MT): two unit sheets, gathered for far (the deputy's note n3538)
 
@@ -25,6 +25,32 @@ Written 3:37 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e871
 - On main, `npm run sheet -- --unit <unit> --check` ends 1 for each of the four sheets that exist (MEASURED on `d59e13445`): `boardwalk` is behind the tree in one block (`views["alligator.test"]`); `spider` (line 287, a block under "Area 6:" that the reader does not know); `alligator` (line 457, a block under "Area 9:"); `hands` (`keys.T-B` is a picture of `hands` and the sheet holds no block of it). The last is my own unit's sheet: a fault I would mend, named here and left (n3427).
 - Pairs of lines that read against each other, named, none settled silently: (1) the brief's "Never change a file under `references/`, `world/`, `sound/`, `kit/` or `config/`" and "You edit only your folders" against n3538, point 4 ("this note is my word for those two files only"); the deputy says the lead is asked to rule, and a no takes the branch back whole. (2) "Push only to your own branch" against the new branch `agent/hands-sheets`. (3) n3538's two mails against n3045 and the lead's mail of 10:12 PM, Dec 6 ("no mail for a take or a limit"). (4) The rule on the three barred words against a sheet's "a quoted line is the kit's own, word for word": 8 copied rows of logrun's sheet and 9 of roots' hold one of them, as the kit and the four sheets on main do; none stands in my own words.
 - Nothing of the recording is removed (n3505 point 4, n3538 point 6). Free space now: 1235 MB.
+
+## The deputy's note n3586 (4:02 PM MT; the lead's rulings of 3:56 PM): (d) and (e), answered by one mail at 4:05 PM MT
+
+- STATED by the deputy: the lead measured proofs b and c himself and took them (the merged tree made again; 0 of 84,633 places differ; the control 5 of 129; the pair in one box). I call nothing of it more than that.
+- No memory cut since the re-read of 3:34 PM. No commit was made for this note; `agent/hands` stands at `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged, as point 3 orders.
+- (d) The kit's lines on where dropped words stand, word for word, copied by code. Both files are the same blobs on main `d59e13445`, on `lead/batch17` `ceda3a21cfeb37d2a9de453c296454463e540fae` and on my head (MEASURED by git).
+  - `kit/02-SUBJECT.md`, line 327:
+
+    > - Dropped: after `messages.dropSeconds` on the ground a message floats above the dropped thing, for example "Pick up your machete." It stays until the thing is picked up. If the walker goes more than `messages.dropFarM` away, the same words show once at reading distance, in the direction of the thing, then fade.
+  - `kit/03-METHOD.md`, line 306:
+
+    > - When they show: at the start, one beside each thing the walker must carry (the machete in the mooring post, the lantern on its hook), with the words in `messages.items`; at the shut way forward (the first vine curtain cannot be cut through) if the walker comes without one (its `leftBehind` words if it was never picked up, its `dropped` words if it was picked up and let go). A thing in a hand or in the place where it rides is with the walker (`hands.items`, `ridesAt`; the manager's call, Dec 2, 2026). They show also above a dropped thing after `messages.dropSeconds`, or once at reading distance if the walker is further off than `messages.dropFarM`. While the walker cuts within reach of a disc that has been set down, its dropped words wait: the count of `messages.dropSeconds` starts when the cutting ends.
+  - `kit/03-METHOD.md`, line 311:
+
+    > - Verification test (the early test, Phase 2): on the blockout, at a desktop and in the emulator with the Quest 3 profile, a scripted run: pick up, drop near, drop far, drop out of reach, arrive without a tool, and set the stone disc down and cut beside it. Every message appears where and when `messages` says, faces the walker, stays inside the view and never hides the thing it names. The same run is the reading test that sets the letter size: each line is read at `messages.readDistanceM`, against the brightest and the darkest place a message shows. The `messages` diagnostic view shows where each floats. R8 Interface reads them (`kit/07-QUALITY-BAR.md`, The critics).
+- (e) What I EXPECT `npm run parts` to turn on the batch's head with my branch in it. Not run by me: the deputy writes the register. The expectation rests on the tool's code (`tools/lib/parts-core.mjs`, `registerRow`: a row's state and making come from the folder's list, each file's sha256 from the tree) and on hashes read by git.
+  - Five rows of the unit `hands` turn, in one file's sha256 each. No state turns; the counts stay as the batch's own (28 stand-in, 317 built, 0 fallback, 2 ended).
+  - `hands.messages`: `src/hands/messages.ts` from `8f7a5a949f85e39c6fbadddc30b8e05cc24c347544a3cd81626ce0ed23607b6c` to `b9eed8b267a49086d280fed4fd6b5a333fd3915ac760fc0cc805364374acd96f`. It stays a stand-in, made by "staging in code".
+  - `hands.beltHook`, `hands.postHook`, `hands.disc`, `hands.idol`: `src/hands/places.ts` from `4145d44e1b42cc7ff5b34785172e53808cdb47a4f608ac77932ced46254c710f` to `1f2f5c006d6f7f05d80ebe843490d9e476f4cb4cb8bbc6cdcf758566ad644075`. They stay built.
+  - MEASURED by git: `git merge-tree --write-tree` of `lead/batch17` with my head gives tree `aaf32e21168a9c3a463b40b76a1dddb7f8d3e2ea`, no conflict; it differs from the batch's head in my nine files alone. No branch and no commit was made of it. The tree is 1,554 MB and 1,153 MB were free, so no copy of it was written out and the command was not tried on it.
+- A commit NAMED to the deputy and NOT made: the command alone does not turn `hands.messages` from stand-in to built, because the folder's list `src/hands/parts.json` still says stand-in (it is as main has it). For the row to read built, that list must change: state built, made by code, with the kit's line that plans it (`kit/03-METHOD.md`, line 305). No row of the batch's register is built by code today (317 built, all by script), so it would be the first. I asked for the deputy's word and wait.
+- Own sheet (point 4): I wait for the deputy's word that the reader's part 2 is offered. Then `kit/sheets/hands.md` is made again by the command on `agent/hands-sheets`, nothing by hand.
+- Pairs of lines that read against each other, named, none settled silently:
+  - n3586 point 2 ("I write the register by the command on the batch's head") against n3418 and n3427 ("the row's change comes by `npm run parts` alone as your second commit"): the newer note holds; I write no register.
+  - n3586 point 3 ("rides lead/batch17 LAST ... Change nothing on it now") against n3427 ("I send you main's head at your turn; then you merge main in, run the four again on that head"): the newer note holds; I merge nothing.
+  - n3586 point 4 ("by hand nothing") against n3557 point 1 (the handwork, commit `9a71f73aa`): the command writes what it writes; what it changes of the handwork I will name.
 
 ## The deputy's note n3577 (3:34 PM MT; the lead's ruling of 3:25 PM, point 7): one sentence in a sheet's head. And slip 353.
 
@@ -80,7 +106,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- I wait for the deputy's mail: the lead's own measure of the hands' head (his a to e), main's head at my turn, and the word on the tool's reader for my own sheet. No draw is begun without a note. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
+- I wait for the deputy's mail: its word on the one commit named under (e), and its word that the reader's part 2 is offered (then my own sheet by the command). The branch rides `lead/batch17` last, as n3586 says; I change nothing on it. No draw is begun without a note. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
 
 ## Asks
 
