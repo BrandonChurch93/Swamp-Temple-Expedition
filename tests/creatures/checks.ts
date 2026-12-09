@@ -6,7 +6,7 @@ import type { Quat, Shape, TickEvent, Vec3, World } from '../../src/walk/contrac
 import { bottomOf, gapOrDepth, topOf } from '../../src/walk/geometry.ts';
 import { add, bodyTurn, dist, distFlat, dot, facing, len, mix3, quatTimes, sub, turned } from '../../src/creatures/math.ts';
 import { alligatorNumbers, bedUnder, eyesOf, onLine, piecesOf, type Animal } from '../../src/creatures/alligator/rig.ts';
-import { SPIDER_BOXES, boxes as spiderBoxes } from '../../src/creatures/spider/draw.ts';
+import { SPIDER_BOXES, boxes as spiderBoxes, type MeasuredBox } from '../../src/creatures/spider/draw.ts';
 import { CORNERS, PAIRS, SIDES, bodyPieces, carryAt, fangsOf, floorUnder, holdTicks, homeOf, spiderNumbers, spiderPose, type SpiderPose, type SpiderSlot } from '../../src/creatures/spider/rig.ts';
 import { GAITS } from '../../src/creatures/spider/system.ts';
 import { sources, type Tick } from './hall.ts';
@@ -25,6 +25,41 @@ export function limitsOf(): Limits {
 }
 
 const MM = 1000;
+
+/** How far the length of a turn may stand from one: the drawing contract's own nearness (src/core/draw.ts), kept here for the boxes that are measured and not drawn. */
+const TURN_NEAR = 1e-6;
+
+/**
+ * What is wrong with the boxes the spider is measured by, in words, one line a fault; empty where nothing is. A measured box is no
+ * thing to draw and carries no flag of a stand-in (the lead's ruling of Dec 9, 2026, 2:34 PM MT). It is whole as the drawing contract
+ * asks of a box: an object, a unit of the config, a part, a piece named once, a place, a turn of length one, three sizes above zero.
+ */
+export function measuredFaults(boxes: readonly MeasuredBox[], units: readonly string[]): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  const numbers = (v: unknown, count: number): v is number[] => Array.isArray(v) && v.length === count && v.every((x) => typeof x === 'number' && Number.isFinite(x));
+  boxes.forEach((box: MeasuredBox | null | undefined, i) => {
+    // As the contract says of a thing that is no object ("it is not a thing to draw"): named, and on to the next box.
+    if (!box || typeof box !== 'object') return void out.push(`box ${i}: it is not a box to measure by`);
+    const say = (text: string) => out.push(`box ${i} (${String(box.part)} / ${String(box.piece)}): ${text}`);
+    if ((box.is as string) !== 'measure') say(`it is called "${String(box.is)}", not a measure`);
+    if ('standIn' in box) say('it carries the flag of a stand-in');
+    if (typeof box.unit !== 'string' || !units.includes(box.unit)) say(`its unit "${String(box.unit)}" is not a unit of the config`);
+    if (typeof box.part !== 'string' || box.part === '') say('it names no part');
+    if (typeof box.piece !== 'string' || box.piece === '') say('its piece has no name');
+    const key = `${box.part}\u0000${box.piece}`;
+    if (seen.has(key)) say('its part and piece stand twice among the boxes');
+    seen.add(key);
+    const p: unknown = box.pose?.p;
+    const q: unknown = box.pose?.q;
+    if (!numbers(p, 3)) say('its place is not three numbers');
+    if (!numbers(q, 4)) say('its turn is not four numbers');
+    else if (Math.abs(Math.hypot(...q) - 1) > TURN_NEAR) say(`its turn is not a unit quaternion (length ${Math.hypot(...q)})`);
+    const size: unknown = box.shape?.kind === 'box' ? box.shape.size : null;
+    if (!numbers(size, 3) || !size.every((v) => v > 0)) say('the sizes of its box are not three numbers above zero');
+  });
+  return out;
+}
 
 /** A spider at a tick: its part of the state. */
 export interface SpiderTick { tick: number; spider: SpiderSlot }
@@ -74,7 +109,7 @@ export function floorFaults(world: World, ticks: readonly SpiderTick[], limits: 
       }
     });
     for (const thing of spiderBoxes(t.spider, t.tick, world)) {
-      if (thing.is !== 'standin' || thing.shape.kind !== 'box' || (thing.part !== SPIDER_BOXES.body && thing.part !== SPIDER_BOXES.fangs)) continue;
+      if (thing.is !== 'measure' || thing.shape.kind !== 'box' || (thing.part !== SPIDER_BOXES.body && thing.part !== SPIDER_BOXES.fangs)) continue;
       const size = thing.shape.size;
       let worst = 0;
       for (const c of CORNERS) {
@@ -119,13 +154,13 @@ const LEG_PLACES = 5;
 export function bodyFaults(world: World, ticks: readonly SpiderTick[], limits: Limits): string[] {
   const out: string[] = [];
   for (const t of ticks) {
-    const boxes = spiderBoxes(t.spider, t.tick, world).filter((thing) => thing.is === 'standin' && thing.part === SPIDER_BOXES.body && thing.shape.kind === 'box');
+    const boxes = spiderBoxes(t.spider, t.tick, world).filter((thing) => thing.is === 'measure' && thing.part === SPIDER_BOXES.body && thing.shape.kind === 'box');
     spiderPose(t.spider, t.tick, world).legs.forEach((leg, k) => {
       let worst = 0;
       for (let i = 0; i < LEG_PLACES; i += 1) {
         const at = mix3(leg.knee, leg.tip, i / (LEG_PLACES - 1));
         for (const box of boxes) {
-          if (box.is !== 'standin' || box.shape.kind !== 'box') continue;
+          if (box.is !== 'measure' || box.shape.kind !== 'box') continue;
           const [x, y, z, w] = box.pose.q;
           const own = turned([-x, -y, -z, w], sub(at, box.pose.p));
           const deep = Math.min(...box.shape.size.map((size, axis) => size / 2 - Math.abs(own[axis])));
@@ -154,7 +189,7 @@ export function wallFaults(world: World, ticks: readonly SpiderTick[], limits: L
       }
     });
     for (const thing of spiderBoxes(t.spider, t.tick, world)) {
-      if (thing.is !== 'standin' || thing.shape.kind !== 'box' || (thing.part !== SPIDER_BOXES.body && thing.part !== SPIDER_BOXES.fangs)) continue;
+      if (thing.is !== 'measure' || thing.shape.kind !== 'box' || (thing.part !== SPIDER_BOXES.body && thing.part !== SPIDER_BOXES.fangs)) continue;
       const size = thing.shape.size;
       for (const c of CORNERS) places.push({ what: `the ${thing.piece}`, p: add(thing.pose.p, turned(thing.pose.q, [c[0] * size[0], c[1] * size[1], c[2] * size[2]])) });
     }
@@ -196,7 +231,7 @@ export function wayClearM(world: World, t: SpiderTick, feet: Vec3): { clearM: nu
     take(flatToBone(feet, leg.knee, leg.tip) - n.legThickM / 2, `the lower leg ${k}`);
   });
   for (const thing of spiderBoxes(t.spider, t.tick, world)) {
-    if (thing.is !== 'standin' || thing.shape.kind !== 'box' || (thing.part !== SPIDER_BOXES.body && thing.part !== SPIDER_BOXES.fangs)) continue;
+    if (thing.is !== 'measure' || thing.shape.kind !== 'box' || (thing.part !== SPIDER_BOXES.body && thing.part !== SPIDER_BOXES.fangs)) continue;
     const size = thing.shape.size;
     const [x, y, z, w] = thing.pose.q;
     const back: Quat = [-x, -y, -z, w];
@@ -601,7 +636,7 @@ export function followFaults(world: World, ticks: readonly SpiderTick[]): { faul
 
 /** How far the abdomen stands turned from the front piece as the two are drawn at a tick, in degrees, in the sense of the body's pitch. */
 export function abdomenTurnDeg(world: World, t: SpiderTick): number {
-  const boxes = spiderBoxes(t.spider, t.tick, world).flatMap((thing) => (thing.is === 'standin' && thing.part === SPIDER_BOXES.body ? [thing] : []));
+  const boxes = spiderBoxes(t.spider, t.tick, world).flatMap((thing) => (thing.is === 'measure' && thing.part === SPIDER_BOXES.body ? [thing] : []));
   if (boxes.length !== 2) throw new Error(`The spider's body is drawn in ${boxes.length} boxes, not in a front piece and an abdomen.`);
   const [front, abdomen] = boxes.map((box) => box.pose.q);
   const turn = quatTimes([-front[0], -front[1], -front[2], front[3]], abdomen);
@@ -740,7 +775,7 @@ export function ballFaults(world: World, ticks: readonly SpiderTick[], ballOf: (
   let turnedTicks = 0;
   let mostMm = 0;
   for (const t of ticks) {
-    const boxes = spiderBoxes(t.spider, t.tick, world).flatMap((thing) => (thing.is === 'standin' && thing.part === SPIDER_BOXES.body && thing.shape.kind === 'box' ? [{ size: thing.shape.size, p: thing.pose.p, q: thing.pose.q }] : []));
+    const boxes = spiderBoxes(t.spider, t.tick, world).flatMap((thing) => (thing.is === 'measure' && thing.part === SPIDER_BOXES.body && thing.shape.kind === 'box' ? [{ size: thing.shape.size, p: thing.pose.p, q: thing.pose.q }] : []));
     if (boxes.length !== SIDES) { faults.push(`tick ${t.tick} (${t.spider.action}): the body is drawn in ${boxes.length} boxes`); continue; }
     const [front, abdomen] = boxes;
     const drawn = mix3(add(front.p, turned(front.q, [0, 0, -front.size[2] / 2])), add(abdomen.p, turned(abdomen.q, [0, 0, abdomen.size[2] / 2])), 1 / 2);

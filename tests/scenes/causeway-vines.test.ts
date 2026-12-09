@@ -3,20 +3,24 @@
 // builder's; the unit's drawing, src/scenes/causeway/draw.ts, stays the builder's of the sample head, who lays the
 // lines that draw this file). Held here: the table the config names (`units.causeway.build.vinesModels`), its one
 // row and the file as the row has it, and that the vines stand where world/layout.json has them and close the way
-// from side to side and from the floor to their top. There is no cut file yet.
+// from side to side and from the floor to their top.
+// The cut piece, at rest (the deputy's notes n3517 and n3520 of Dec 9, 2026, on the lead's word of 2:05 PM MT; kit/02-SUBJECT.md, line 97: "Cut through with
+// machete swings; cut pieces fall and float", and line 63: "in the picture vines hang at both sides and do not close it"): a second row, `piece` cut, whose
+// file leaves the walker's way open, hangs at both sides of it, and has what was cut lying on the floor. Nothing in it moves: no fall is held here.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildOf, partOf, thingOf, type UnitBuild } from '../../src/scenes/area.ts';
-import { builtModels, modelsFolder, type ModelRow, type ModelTable } from '../../src/scenes/boardwalk/models.ts';
+import { builtModels, modelsFolder, PIECES, type FallRow, type ModelRow, type ModelTable, type NodeRow } from '../../src/scenes/boardwalk/models.ts';
+import { poseOfNode } from '../../src/scenes/boardwalk/moves.ts';
 import { UNIT as BOARDWALK } from '../../src/scenes/boardwalk/system.ts';
 import { UNIT } from '../../src/scenes/causeway/system.ts';
 import { CUT } from '../../src/scenes/cut.ts';
-import { ROOT, sources } from './checks.ts';
-import { readGlb, trianglesOf } from './glb.ts';
+import { fallTicks, ROOT, sources, world } from './checks.ts';
+import { pointsOf, readGlb, trianglesOf } from './glb.ts';
 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
-const config = json<{ repo: { hostedFileMaxMb: number }; views: Record<string, unknown> }>('config', 'showcase.json');
+const config = json<{ repo: { hostedFileMaxMb: number }; views: Record<string, unknown>; walk: { eyeHeightM: number; bodyWidthM: number } }>('config', 'showcase.json');
 const tablePath = buildOf<UnitBuild & { vinesModels: string }>(sources, UNIT).vinesModels;
 const table = json<ModelTable>(tablePath);
 const vines = thingOf(sources, UNIT, CUT);
@@ -34,11 +38,13 @@ function readOf(row: ModelRow): Read {
 /** What is wrong with the table's rows against the part they are for and against what their files are. */
 function rowFaults(rows: readonly ModelRow[], of: string, read: (row: ModelRow) => Read, maxBytes: number): string[] {
   const out: string[] = [];
-  if (rows.length !== 1) out.push(`${rows.length} rows, not the one of the vines`);
+  const whole = rows.filter((row) => row.piece === undefined).length; const cut = rows.filter((row) => row.piece === PIECES.cut).length;
+  if (whole !== 1) out.push(`${whole} rows of the vines standing whole, not one`);
+  if (cut !== 1) out.push(`${cut} rows of the vines cut, not one`);
   for (const row of rows) {
     const is = read(row);
     if (row.part !== of) out.push(`${row.file}: the row is for ${row.part}`);
-    if (row.piece !== undefined) out.push(`${row.file}: the row names a piece, and there is no cut file yet`);
+    if (row.piece !== undefined && row.piece !== PIECES.cut) out.push(`${row.file}: the row names the piece ${row.piece}, which the vines do not have`);
     if (!is.there) { out.push(`${row.file}: not in the folder`); continue; }
     if (is.bytes !== row.bytes) out.push(`${row.file}: ${is.bytes} bytes, the row says ${row.bytes}`);
     if (is.triangles !== row.triangles) out.push(`${row.file}: ${is.triangles} triangles, the row says ${row.triangles}`);
@@ -81,6 +87,33 @@ function standFaults(reach: { min: number[]; max: number[] }, size: readonly num
   return out;
 }
 
+/**
+ * What is wrong with the cut vines, read from the points of their file in the solid's own frame: a point in the walker's way (nearer than half his width to
+ * the way's middle line, higher than what lies on the floor and no higher than his eyes); a side of the way at which nothing hangs any more over what lies
+ * on the floor (kit/02-SUBJECT.md, line 63: the vines hang at both sides); nothing lying on the floor (line 97: the cut pieces fall); or a point farther
+ * under the floor than a share of the solid's depth (a lump of a lying length's skin).
+ */
+function cutFaults(points: Float32Array, solid: { centre: readonly number[]; turn_y_deg?: number }, size: readonly number[], halfWidth: number, eye: number, lieShare: number, outShare: number): string[] {
+  const a = ((solid.turn_y_deg ?? 0) * Math.PI) / 180; const floor = -size[1] / 2; const lie = floor + size[1] * lieShare;
+  let inWay = 0; let left = 0; let right = 0; let lying = 0; let lowest = Infinity;
+  for (let i = 0; i < points.length; i += 3) {
+    const dx = points[i] - solid.centre[0]; const dz = points[i + 2] - solid.centre[2];
+    const across = dx * Math.cos(a) - dz * Math.sin(a); const up = points[i + 1] - solid.centre[1];
+    lowest = Math.min(lowest, up);
+    if (up <= lie) { lying += 1; continue; }
+    if (up > size[1] / 2) continue;
+    if (Math.abs(across) < halfWidth && up <= floor + eye) inWay += 1;
+    if (across <= -halfWidth) left += 1;
+    if (across >= halfWidth) right += 1;
+  }
+  const out: string[] = [];
+  if (inWay > 0) out.push(`${inWay} points stand in the walker's way`);
+  if (left === 0 || right === 0) out.push(`nothing hangs at ${left === 0 ? 'the one' : 'the other'} side of the way`);
+  if (lying === 0) out.push('nothing lies on the floor');
+  if (lowest < floor - size[2] * outShare) out.push(`reaches ${(floor - lowest).toFixed(3)} under the floor`);
+  return out;
+}
+
 /** What is wrong with what the vines hang from: a file whose highest point lies less than a share of the solid's height over its top begins in the air. */
 function hangFaults(whole: { max: number[] }, size: readonly number[], riseShare: number): string[] {
   const over = whole.max[1] - size[1] / 2;
@@ -114,34 +147,75 @@ function viewFaults(view: WorkingView, unit: string, solid: { centre: readonly n
 // Shares of the test, no measure of the world: how far out of the solid's depth a lump of bark may stand, how much of the way may stay open at an edge,
 // and how far over the solid's top, as a share of its height, the stems rise at least to what they hang from.
 const OUT_SHARE = 0.25; const OPEN_SHARE = 0.1; const RISE_SHARE = 0.25;
+// The cut piece: up to which share of the solid's height over the floor a thing counts as lying there.
+const LIE_SHARE = 0.1;
+const wholeRow = (): ModelRow => table.parts.find((row) => row.piece === undefined) as ModelRow;
+const cutRow = (): ModelRow => table.parts.find((row) => row.piece === PIECES.cut) as ModelRow;
+/** A point turned by a turn (x, y, z, w), and the turn back. */
+function turnedBy(q: readonly number[], v: readonly number[]): number[] {
+  const [x, y, z, w] = q; const [a, b, c] = v; const tx = 2 * (y * c - z * b); const ty = 2 * (z * a - x * c); const tz = 2 * (x * b - y * a);
+  return [a + w * tx + (y * tz - z * ty), b + w * ty + (z * tx - x * tz), c + w * tz + (x * ty - y * tx)];
+}
+const turnBack = (q: readonly number[]): number[] => [-q[0], -q[1], -q[2], q[3]];
+
+/**
+ * The points of a row's file as they stand. A file with no node: as the file has them. A file of nodes: every node of the row where `poseOf` has it, or,
+ * with none given, at the rest the file itself holds (placed and turned as its nodes say).
+ */
+function placedPoints(row: ModelRow, poseOf?: (node: NodeRow) => { p: readonly number[]; q: readonly number[] }): Float32Array {
+  const glb = readGlb(resolve(ROOT, modelsFolder(tablePath), row.file));
+  if (row.nodes === undefined || row.nodes.length === 0) return trianglesOf(glb);
+  const out: number[] = [];
+  for (const node of row.nodes) {
+    const pose = poseOf?.(node);
+    for (const at of pointsOf(glb, node.node)) {
+      if (pose === undefined) { out.push(...at); continue; }
+      // Out of the file's rest into the node's own frame, then to where the pose has it.
+      const own = turnedBy(turnBack(node.at.q), at.map((v, i) => v - node.at.p[i]));
+      out.push(...turnedBy(pose.q, own).map((v, i) => v + pose.p[i]));
+    }
+  }
+  return new Float32Array(out);
+}
+/** The lowest point of some points over the floor under the layout's solid. */
+const lowestOver = (points: Float32Array, floor: number): number => { let low = Infinity; for (let i = 1; i < points.length; i += 3) low = Math.min(low, points[i]); return low - floor; };
+
 // The working view: how near to the vines and how far from them its walker stands, and how far over the solid's top he looks at most, as shares of the solid's height.
 const VIEW_NEAR = 0.4; const VIEW_FAR = 1.0; const VIEW_UP = 0.6;
 
 describe('the causeway\'s thick vines, standing whole', () => {
-  it('have one row in the table the config names, and the file is what the row says', () => {
+  it('have their row and the cut piece\'s row in the table the config names, and each file is what its row says', () => {
     const maxBytes = config.repo.hostedFileMaxMb * 1024 * 1024;
     expect(table.unit).toBe(UNIT);
     expect(rowFaults(table.parts, part, readOf, maxBytes)).toEqual([]);
     const models = builtModels(table, tablePath);
-    expect(models.map((m) => m.part)).toEqual([part]);
-    expect(models[0].file.endsWith(`/${table.parts[0].file}`)).toBe(true);
-    // Each broken copy is found.
-    const row = table.parts[0];
+    expect(models.map((m) => m.part)).toEqual([part, part]);
+    expect(models.map((m) => m.piece === PIECES.cut)).toEqual(table.parts.map((r) => r.piece === PIECES.cut));
+    const row = wholeRow(); const cut = cutRow();
+    expect(models.find((m) => m.piece !== PIECES.cut)?.file.endsWith(`/${row.file}`)).toBe(true);
+    expect(models.find((m) => m.piece === PIECES.cut)?.file.endsWith(`/${cut.file}`)).toBe(true);
+    expect(cut.file).not.toBe(row.file);
+    // Each broken copy is found: no row, the whole row alone, the cut row alone, either twice, and each row in turn wrong in one thing.
     expect(rowFaults([], part, readOf, maxBytes)).not.toEqual([]);
-    expect(rowFaults([row, row], part, readOf, maxBytes)).not.toEqual([]);
-    expect(rowFaults([{ ...row, part: `${part}-of-another` }], part, readOf, maxBytes)).not.toEqual([]);
-    expect(rowFaults([{ ...row, piece: 'whole' }], part, readOf, maxBytes)).not.toEqual([]);
-    expect(rowFaults([{ ...row, file: `no-${row.file}` }], part, readOf, maxBytes)).not.toEqual([]);
-    expect(rowFaults([{ ...row, bytes: row.bytes + 1 }], part, readOf, maxBytes)).not.toEqual([]);
-    expect(rowFaults([{ ...row, triangles: row.triangles - 1 }], part, readOf, maxBytes)).not.toEqual([]);
-    expect(rowFaults([{ ...row, materials: [...row.materials, 'another'] }], part, readOf, maxBytes)).not.toEqual([]);
-    expect(rowFaults([row], part, readOf, row.bytes - 1)).not.toEqual([]);
-    expect(rowFaults([row], part, (r) => ({ ...readOf(r), extensions: ['KHR_texture_basisu'] }), maxBytes)).not.toEqual([]);
+    expect(rowFaults([row], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([cut], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([row, row, cut], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([row, cut, cut], part, readOf, maxBytes)).not.toEqual([]);
+    expect(rowFaults([{ ...row, piece: 'whole' }, cut], part, readOf, maxBytes)).not.toEqual([]);
+    for (const [one, other] of [[row, cut], [cut, row]]) {
+      expect(rowFaults([{ ...one, part: `${part}-of-another` }, other], part, readOf, maxBytes)).not.toEqual([]);
+      expect(rowFaults([{ ...one, file: `no-${one.file}` }, other], part, readOf, maxBytes)).not.toEqual([]);
+      expect(rowFaults([{ ...one, bytes: one.bytes + 1 }, other], part, readOf, maxBytes)).not.toEqual([]);
+      expect(rowFaults([{ ...one, triangles: one.triangles - 1 }, other], part, readOf, maxBytes)).not.toEqual([]);
+      expect(rowFaults([{ ...one, materials: [...one.materials, 'another'] }, other], part, readOf, maxBytes)).not.toEqual([]);
+    }
+    expect(rowFaults([row, cut], part, readOf, Math.min(row.bytes, cut.bytes) - 1)).not.toEqual([]);
+    expect(rowFaults([row, cut], part, (r) => ({ ...readOf(r), extensions: ['KHR_texture_basisu'] }), maxBytes)).not.toEqual([]);
   });
 
   it('stand in the layout\'s solid up to its top, close the way from side to side and from the floor to that top, and rise over it to what they hang from', () => {
     const size = vines.size as number[];
-    const points = trianglesOf(readGlb(resolve(ROOT, modelsFolder(tablePath), table.parts[0].file)));
+    const points = trianglesOf(readGlb(resolve(ROOT, modelsFolder(tablePath), wholeRow().file)));
     const reach = reachOf(points, vines, size[1] / 2);
     expect(standFaults(reach, size, OUT_SHARE, OPEN_SHARE)).toEqual([]);
     // Over the solid's top they rise to what they hang from; a file that ends at the solid's top begins in the air.
@@ -177,5 +251,83 @@ describe('the causeway\'s thick vines, standing whole', () => {
     expect(faults(placed([x, z], [at[0], vines.centre[1], at[2]]))).not.toEqual([]);
     expect(faults(placed([x, z], [at[0], at[1] + size[1], at[2]]))).not.toEqual([]);
     expect(faults(placed([x, z], [at[0] + size[0], at[1], at[2]]))).not.toEqual([]);
+  });
+});
+
+describe('the causeway\'s thick vines, cut', () => {
+  it('leave the walker\'s way open, hang at both sides of it from what the whole vines hang from, and have what was cut lying on the floor', () => {
+    const size = vines.size as number[]; const half = config.walk.bodyWidthM / 2; const eye = config.walk.eyeHeightM;
+    // The cut file is a file of nodes: its points are read at the rest the file itself holds.
+    const points = placedPoints(cutRow()); const whole = placedPoints(wholeRow());
+    const faults = (of: Float32Array, solid: typeof vines = vines): string[] => cutFaults(of, solid, size, half, eye, LIE_SHARE, OUT_SHARE);
+    expect(faults(points)).toEqual([]);
+    // As wide as the whole vines stand, still inside the layout's solid in depth where they hang, and risen over its top to the same height.
+    const hang = reachOf(points, vines); const was = reachOf(whole, vines);
+    expect(hangFaults(hang, size, RISE_SHARE)).toEqual([]);
+    expect(hang.max[1]).toBeCloseTo(was.max[1], 3);
+    // What lies on the floor lies between the edges of the solid across the way: nothing is thrown past them.
+    const lying = reachOf(points, vines, -size[1] / 2 + size[1] * LIE_SHARE);
+    expect(lying.min[0]).toBeGreaterThanOrEqual(-size[0] / 2);
+    expect(lying.max[0]).toBeLessThanOrEqual(size[0] / 2);
+    // Each broken copy is found: the whole vines (they close the way); the cut ones lifted off the floor by a share of the solid's height, sunk under it,
+    // and moved across the way by half the solid's width (nothing hangs at one side, and what hung at the other stands in the way).
+    expect(faults(whole)).toContain(faults(whole).find((f) => f.endsWith('in the walker\'s way')) ?? 'no fault of the way');
+    const moved = (k: number, by: number): typeof vines => ({ ...vines, centre: vines.centre.map((v, i) => (i === k ? v - by : v)) });
+    expect(faults(points, moved(1, size[1] * 2 * LIE_SHARE))).not.toEqual([]);
+    expect(faults(points, moved(1, -size[2]))).not.toEqual([]);
+    expect(faults(points, moved(0, size[0] / 2))).not.toEqual([]);
+  });
+
+  it('fall by the table (kit/02-SUBJECT.md, line 97: the cut pieces fall): every cut length is a node of the cut file that hangs, at the tick of the cut, where it hung in the whole vines, drops on its lowest point, never under the floor, and comes to rest where the file has it; what still hangs does not move', () => {
+    const row = cutRow(); const nodes = row.nodes ?? []; const size = vines.size as number[]; const floor = vines.centre[1] - size[1] / 2; const slack = size[2] * OUT_SHARE;
+    const glb = readGlb(resolve(ROOT, modelsFolder(tablePath), row.file));
+    // The file's own nodes are the table's, each at the rest its row says.
+    const held = (glb.json.nodes ?? []).filter((n) => (n.children ?? []).length > 0);
+    expect(held.map((n) => n.name).sort()).toEqual(nodes.map((n) => n.node).sort());
+    for (const node of nodes) {
+      const of = held.find((n) => n.name === node.node)!; const q = of.rotation ?? [0, 0, 0, 1];
+      (of.translation ?? [0, 0, 0]).forEach((v, i) => expect(v, node.node).toBeCloseTo(node.at.p[i], 3));
+      expect(Math.abs(q.reduce((sum, v, i) => sum + v * node.at.q[i], 0)), node.node).toBeCloseTo(1, 4);
+    }
+    // One node does not move: what still hangs. Every other is a length that falls.
+    const falls = nodes.filter((n) => n.moves !== undefined);
+    expect(nodes.length - falls.length).toBe(1);
+    expect(falls.length).toBeGreaterThan(0);
+    for (const node of falls) {
+      expect(node.moves!.kind, node.node).toBe('fall');
+      const m = node.moves as FallRow;
+      expect(m.startShare, node.node).toBeGreaterThanOrEqual(0); expect(m.startShare, node.node).toBeLessThan(1);
+      expect(m.dropShare, node.node).toBeGreaterThan(0); expect(m.dropShare, node.node).toBeLessThan(1);
+      // It drops on its lowest point, straight down, onto the floor or to where it stood on it.
+      expect(m.from[1], node.node).toBeGreaterThanOrEqual(m.drop[1]); expect(m.drop[1], node.node).toBeGreaterThanOrEqual(floor);
+      expect([m.drop[0], m.drop[2]], node.node).toEqual([m.from[0], m.from[2]]);
+      expect(poseOfNode(node, 1), node.node).toEqual({ p: node.at.p, q: node.at.q });
+    }
+    // The fall begins with the tick after the cut: one length at least waits less than one tick of the fall's time.
+    expect(Math.min(...falls.map((n) => n.moves!.startShare))).toBeLessThan(1 / fallTicks(world, UNIT));
+    // At the tick of the cut every length hangs where it hung: up to the top of the layout's solid (over it the limb reaches far to its tree) the cut file's
+    // points stand inside the reach of the whole vines, and close the way again.
+    const at = (share: number): Float32Array => placedPoints(row, (node) => poseOfNode(node, share));
+    const whole = placedPoints(wholeRow()); const was = reachOf(whole, vines, size[1] / 2); const hung = at(0); const now = reachOf(hung, vines, size[1] / 2);
+    for (const k of [0, 1, 2]) { expect(now.min[k]).toBeGreaterThanOrEqual(was.min[k] - slack); expect(now.max[k]).toBeLessThanOrEqual(was.max[k] + slack); }
+    const way = (points: Float32Array): string[] => cutFaults(points, vines, size, config.walk.bodyWidthM / 2, config.walk.eyeHeightM, LIE_SHARE, OUT_SHARE).filter((f) => f.endsWith('in the walker\'s way'));
+    expect(way(hung)).not.toEqual([]);
+    // At the end of the fall's time they stand as the file has them, and the way is open.
+    const rest = placedPoints(row); const ended = at(1);
+    expect(ended.length).toBe(rest.length);
+    let far = 0; for (let i = 0; i < rest.length; i += 1) far = Math.max(far, Math.abs(rest[i] - ended[i]));
+    expect(far).toBeLessThan(1e-3);
+    expect(way(ended)).toEqual([]);
+    // On the way down nothing goes under the floor by more than a lump of skin, and nothing is thrown past the edges of the solid across the way.
+    for (const share of [0.1, 0.25, 0.4, 0.55, 0.7, 0.85]) {
+      const points = at(share); const reach = reachOf(points, vines, -size[1] / 2 + size[1] * LIE_SHARE);
+      expect(lowestOver(points, floor), `share ${share}`).toBeGreaterThanOrEqual(-slack);
+      expect(reach.min[0], `share ${share}`).toBeGreaterThanOrEqual(-size[0] / 2); expect(reach.max[0], `share ${share}`).toBeLessThanOrEqual(size[0] / 2);
+    }
+    // Each broken copy is found: the lengths hung a solid's width aside (they did not hang there), and the lengths hung under the floor.
+    const aside = placedPoints(row, (node) => { const pose = poseOfNode(node, 0); return node.moves === undefined ? pose : { p: [pose.p[0] + size[0], pose.p[1], pose.p[2]], q: pose.q }; });
+    expect(reachOf(aside, vines, size[1] / 2).max[0]).toBeGreaterThan(was.max[0] + slack);
+    const sunk = placedPoints(row, (node) => { const pose = poseOfNode(node, 0.5); return node.moves === undefined ? pose : { p: [pose.p[0], pose.p[1] - size[1] * LIE_SHARE, pose.p[2]], q: pose.q }; });
+    expect(lowestOver(sunk, floor)).toBeLessThan(-slack);
   });
 });
