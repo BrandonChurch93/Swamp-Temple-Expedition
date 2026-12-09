@@ -1786,7 +1786,7 @@ function handTo(p: Performer, hand: HandName, at: Vec3 | (() => Vec3), withinM: 
  * to one side": it comes up behind his back there as he stands to put his tools away, and a walker who looked on
  * at the steps before him never saw it). His look is his own again once the thing rides.
  */
-function stow(p: Performer, thing: string): void {
+function stow(p: Performer, thing: string, ask: { rest?: boolean } = {}): void {
   const hand = handsOf(p).hands.main.holds === thing ? 'main' : 'other';
   const ride = (): Vec3 => handsOf(p).rides[thing];
   if (!ride()) throw new Missed(`\`${thing}\` rides nowhere`);
@@ -1799,8 +1799,28 @@ function stow(p: Performer, thing: string): void {
   p.grip(hand, false);
   p.wait(0.3 + 0.2 * p.stream('stow').next());
   turn();
-  p.reach(hand, null);
+  // Where the same hand takes a thing next from where he stands (`takesNext`), it goes on from here to that thing:
+  // it does not come up to its rest between the two.
+  if (ask.rest !== false) p.reach(hand, null);
   p.gaze = was;
+}
+
+/**
+ * True where the act after this one takes, with the hand that holds `thing` now, a thing of one hand that lies
+ * within a step and an arm of where he stands. There the hand that puts `thing` away goes from where the thing
+ * rides straight to what it takes: between the two it came up to its rest and lay, fingers spread, across the lower
+ * edge of his look down at the idol for the better part of a second, the blade put away and the idol not yet taken
+ * (SEEN and MEASURED Dec 8, 2026, 12:34 PM MT: ticks 34,090 to 34,130; the lead's note n3030, point 3: "hands and
+ * what they carry rest low; at most a tip shows at the frame's lower edge").
+ */
+function takesNext(c: Ctx, thing: string): boolean {
+  const p = c.p;
+  const next = (c.ahead ?? [])[0];
+  if (next === undefined || next.verb !== 'take' || next.thing === undefined) return false;
+  const tool = p.world.table.tools.find((t) => t.id === next.thing);
+  if (tool === undefined || tool.hands >= 2 || p.state.walker.table.tools[next.thing] !== 'found') return false;
+  if (!holders(p, thing).includes(handFor(p, next.thing))) return false;
+  return p.flatTo(gripOf(p, next.thing)) <= p.world.sources.config.walk.stepLengthM + p.n.armReachM;
 }
 
 /** Draws a thing from where it rides: the hand goes there, closes, and lifts it out. */
@@ -3755,7 +3775,7 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
     return;
   }
   // A hand that stayed down for it (`goesAwayNext`) is let go as it sets out to where the thing rides.
-  if (act.verb === STOW) { if (r.low !== null && r.low.until === null && r.low.fight !== true && r.low.wet !== true && holders(p, thing).includes(r.low.hand)) r.low.until = p.state.tick; stow(p, thing); return; }
+  if (act.verb === STOW) { if (r.low !== null && r.low.until === null && r.low.fight !== true && r.low.wet !== true && holders(p, thing).includes(r.low.hand)) r.low.until = p.state.tick; stow(p, thing, { rest: !takesNext(c, thing) }); return; }
   if (act.verb === HOLD) { hold(p, thing); return; }
   if (act.verb === HAND_VERBS[2]) { toCutStand(c); setDown(p, thing); return; }
   if (act.verb === HAND_VERBS[3]) {

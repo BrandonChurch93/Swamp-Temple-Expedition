@@ -35,7 +35,7 @@
    ],
    "triangles": 30628,
    "bytes": 1402456,
-   "sha256": "fe9a9e282e3f681a7b4dca10e7226c0760be8370bfea82959a9a1cf8143c875d"
+   "sha256": "854ee6d79255600313b8ff02d252ea92fc0b2da3a2db60dfad4dba19b7bc0f99"
   },
   {
    "part": "sideroom.cell-floor",
@@ -77,7 +77,7 @@
    ],
    "triangles": 47351,
    "bytes": 3673400,
-   "sha256": "77dfc151318ba3976fa0aadb63750af0252e56f4bb5160cc3c429034fc821cf2"
+   "sha256": "826e219ffe2787736161a1f53ac35ff0a56d32254065dc1d3417f662f02b2a01"
   },
   {
    "part": "sideroom.cell-wall-right-of-the-camera",
