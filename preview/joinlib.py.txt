@@ -1,0 +1,23 @@
+"""Shared by join-measure.py and join-places.py: the join script's own functions, taken word for word out of the
+script (TAGS, nframes, matrix, to709, chain: everything from the line 'TAGS=' to the line before 'def rgb'), and a
+reader that gives every frame as 96x54 RGB numbers, read to RGB by the matrix the join reads the file by.
+No picture is opened or written."""
+import subprocess, re, os, sys, hashlib, numpy as np
+W, H = 96, 54
+def load(js):
+    src = open(js, encoding='utf-8').read()
+    block = src[src.index('\nTAGS=') + 1:src.index('\ndef rgb(')]
+    ns = {'subprocess': subprocess, 'os': os, 'sys': sys, 'hashlib': hashlib}
+    exec(block, ns)
+    ns['R'] = eval(re.search(r"^R=(\[.*?\])", src, re.M).group(1))
+    return ns
+def small(args, m, extra=''):
+    """frames as (n, 54, 96, 3) uint8; m = the matrix the frames are read by; args = ffmpeg's inputs and filters before"""
+    raw = subprocess.run(['ffmpeg', '-v', 'error'] + args + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.uint8).reshape(-1, H, W, 3)
+def tail(m):
+    return f'setparams=colorspace={m}:range=tv,scale={W}:{H}:flags=area+accurate_rnd+full_chroma_int,format=rgb24'
+def read(p, m):
+    return small(['-i', p, '-vf', tail(m)], m)
+def mad(x, y):
+    return float(np.abs(x.astype(np.int16) - y.astype(np.int16)).mean())

@@ -1,0 +1,18 @@
+range 6, sweep 2: take frames 15872 to 18024 (ticks 31744 to 36048)
+r6-s2.mp4: 46289823 bytes; sha256 in its place d35b15e770905ffe9bd914eb98ae5646ac77ffe2910aed93d1fe643af1c1d3ec; the copy the same
+seam first: tick 31744, index 15872; file sha256 b343e58875cd79b6475f8cba5c3da82909b2e3b6884d6c19102b5e81214db8fb (the record's the same); pixelSha256 87ee890cb4b2f9b711100284059d568679c83ab39f4cb7c48d9e160bfc9722cf
+seam extra: tick 36048, index 18024; file sha256 c4f9e625863094fe646300d041c3ccb156f27e5552078dd2721fbbbcfa0b05f0 (the record's the same); pixelSha256 848e8a1f117bacc3457c2da5a1cb95bc7e4088ef9f8bc1c92e3df2f73c30a937
+ffprobe: codec_name=h264; width=960; height=540; pix_fmt=yuv420p; r_frame_rate=30/1; avg_frame_rate=30/1; duration=71.733333; nb_read_frames=2152; nb_streams=1; duration=71.733333; size=46289823; bit_rate=5162433
+runs repeated: 0
+sweep 2: 269 drawn frames in the table; seconds a frame: median 8.4, least 3.3, most 70.2; first drawn 2026-12-09T19:55:09.986Z, last 2026-12-09T20:45:10.309Z (UTC)
+units of the range by the take's areas: heart, escape
+stand-ins the records of the page name (standIns), by unit (part, pieces): 
+  heart: heart.puddle-in-front-of-the-altar (1); heart.water-at-the-foot-of-the-steps (1)
+  boardwalk (not a unit of this range): boardwalk.swamp-water-boardwalk (1)
+  causeway (not a unit of this range): causeway.bed-beside-the-causeway (1); causeway.swamp-water-causeway-left (1); causeway.swamp-water-causeway-right (1)
+  crossing (not a unit of this range): crossing.bed-under-the-crossing (1); crossing.swamp-water-crossing (1)
+  flooded (not a unit of this range): flooded.floor-joined-where-the-layout-lists-none-1 (1); flooded.floor-joined-where-the-layout-lists-none-2 (1); flooded.floor-joined-where-the-layout-lists-none-3 (1); flooded.water-of-the-flooded-room (1)
+  gate (not a unit of this range): gate.water-round-the-forecourt-left (1); gate.water-round-the-forecourt-right (1)
+  landing (not a unit of this range): landing.swamp-water-landing (1)
+  sideroom (not a unit of this range): sideroom.water-in-the-side-passage (1)
+  escape: none named by the records

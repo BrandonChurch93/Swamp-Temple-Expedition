@@ -1,0 +1,28 @@
+prev/r6/r6-s2-yuvpath.mp4: 2152 frames; last sweep-1 keep file s1-r0002.mp4 (69 frames), last sweep-2 keep file s2-r0002.mp4 (69 frames)
+  video frame 2147: difference to the LAST sweep-2 keep frame 7.054, to the LAST sweep-1 keep frame 0.361, to the sweep-2 keep frame before 7.265
+  video frame 2148: difference to the LAST sweep-2 keep frame 0.574, to the LAST sweep-1 keep frame 6.988, to the sweep-2 keep frame before 8.792
+  video frame 2151: difference to the LAST sweep-2 keep frame 0.572, to the LAST sweep-1 keep frame 6.991, to the sweep-2 keep frame before 8.792
+  the two last keep frames between themselves (sweep 1 last to sweep 2 last): 7.050
+output frames 2152 of 2152 ; keep frames: sweep 1 269 , sweep 2 269 ; hold in s1 8 , group in s2 8 ; matrix read: s1 bt709 , s2 bt709
+sweep 1 slots (first half of each 8 frames), 269: nearer to its own keep frame in 269, nearer to sweep 2's frame of the same number in 0, no telling (under 0.05) in 0; mean difference to its own 0.413, to sweep 2's 10.113
+sweep 2 slots (second half of each 8 frames), 269: nearer to its own keep frame in 268, nearer to sweep 1's frame of the same number in 0, no telling (under 0.05) in 1; mean difference to its own 0.539, to sweep 1's 10.104
+slots of 4 whose four frames are equal number for number: 538 of 538
+slots in tick order, 538, each against ALL 538 keep frames: the nearest is the wanted one in 537; the wanted one within 0.05 of the nearest in 1; another frame nearer by more in 0  []
+all 537 steps between neighbouring keep frames: median 7.759
+THE LAST FRAME of the range (output frame 2151): difference to sweep 2's last keep frame 0.651, to sweep 1's last keep frame 7.680; equal to the three before it: True
+THE FIRST FRAME (output frame 0): difference to sweep 1's first keep frame 0.543, to sweep 2's first 1.476
+signed mean difference, the chain's output minus the keep frames, R G B: +0.07 -0.01 +0.10
+r6 drawn a sweep 269 ; hold in s1 8 , in s2 8 ; matrix read: s1 bt709 , s2 bt709 ; sha256 s1 dde599f6d9a4c17e s2 5f589b6d1fabfbc9
+  frames 2152 of 2152 ; groups by length [(4, 538)]
+
+COLOUR, MEASURED 1:51 to 1:53 PM MT, Dec 9 (signed mean difference R G B of 255, full size 960x540, read to RGB with exact rounding; a file minus the drawn PNG of the same tick):
+  keep file s1-r0000.mp4 frame 0 minus the drawn PNG of tick 31744 (prev/r6/seam-first-tick31744-index15872.png): -0.07 +0.06 -0.07
+  r6-s1.mp4 (THE FIRST ONE, sha256 08852947...deb0) frame 1 minus that PNG: -1.14 -1.27 -1.05
+  r6-s2.mp4 (THE FIRST ONE, sha256 d35b15e7...d3ec) frame 1 minus that PNG: -1.09 -1.27 -1.03
+  r6-s1-yuvpath.mp4 (sha256 dde599f6d9a4c17eb3bb6c77265d74b9786e8e05c8ec92d89770c6b255c2c861, 28,538,536 bytes, 2,152 frames) frame 1 minus that PNG: +0.07 +0.05 +0.15
+  r6-s2-yuvpath.mp4 (sha256 5f589b6d1fabfbc991f646b1b1b328e01a47d51a8ed43dcf36fc8489ab49852f, 46,467,691 bytes, 2,152 frames) frame 1 minus that PNG: +0.09 +0.06 +0.14
+  creatures' r7-s1.mp4 frame 1 (tick 36048), read as BT.601 (the join's reading of an untagged part), minus MY drawn PNG of tick 36048 (prev/r6/seam-extra-tick36048-index18024.png): -0.00 +0.09 -0.01; read as BT.709: +0.93 -0.09 -0.81
+  creatures' r7-s2.mp4 frame 1, read as BT.601, minus that PNG: +0.01 +0.08 +0.01
+THE CAUSE in my first range files: b34/prev-plan.py wrote the keep frames out as PNG (yuv to RGB by swscale's plain rounding) and encoded the PNGs again. The keep files themselves are true.
+THE MEND (b34/r6-true.py): the keep files' own yuv420p numbers, picture by picture in tick order, each held (8 in s1, 4 in s2), straight into the encoder; the same settings (libx264, medium, crf 23, g 30, yuv420p, 30 a second, no sound), the same tags (bt709, tv). One repeat of the encode of each range file, not of a draw. The first files stay in their place under their names.
+The lines above this block: the last frames of r6-s2-yuvpath.mp4 against the keep files (n3508), the order measure of the THIRD join script's chain on the two yuvpath files (n3509 point 5), and that script's --check on them.

@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""The order of the joined file proven on the file itself, by code (n3507). No picture is opened or written:
+every frame is read as 96x54 RGB numbers, by the matrix the join script reads the file by (joinlib).
+usage: python3 join-places.py <join script> <folder with the twenty parts> <joined mp4> [out text]
+A SLOT is one drawn frame's place in the joined file: 4 video frames, 8 ticks; slot s shows tick 8*s; even slots are
+sweep 1's drawn frames, odd slots sweep 2's. The WANTED frame of a slot is read from the owning range's PART:
+sweep 1's drawn frame j from r<k>-s1.mp4 (file frame ha*j+1), sweep 2's from r<k>-s2.mp4 (file frame hb*j+hb/2+1,
+inside sweep 2's frame for both shapes of an s2 part). For each joined slot (its second video frame, 4*s+1):
+the mean absolute difference (of 255, over R, G, B) to the wanted frames of slots s-2 .. s+2 (ticks -16 .. +16)."""
+import subprocess, sys, re, os, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import joinlib as L
+js, d, joined = sys.argv[1], sys.argv[2], sys.argv[3]
+outp = sys.argv[4] if len(sys.argv) > 4 and not sys.argv[4].startswith('--') else None
+lines = []
+def say(x):
+    print(x); lines.append(x)
+ns = L.load(js); R = ns['R']; matrix = ns['matrix']
+if '--only' in sys.argv: R = [r for r in R if r[0] == sys.argv[sys.argv.index('--only') + 1]]   # a trial on one range
+W, H = L.W, L.H
+def grey(p):
+    return L.read(p, matrix(p))
+mad = L.mad
+o = L.read(joined, 'bt709')   # the joined file is BT.709 by the script
+total = sum(f for _, f in R)
+say(f'joined file {joined}: {len(o)} frames read; wanted {total}; slots {total // 4}')
+T = np.empty((total // 4, H, W, 3), dtype=np.uint8); owner = [None] * (total // 4)
+g = 0
+for name, frames in R:
+    a = grey(os.path.join(d, name + '-s1.mp4')); b = grey(os.path.join(d, name + '-s2.mp4'))
+    drawn = frames // 8; ha = len(a) // drawn; hb = len(b) // drawn
+    s0 = g // 4
+    for j in range(drawn):
+        T[s0 + 2 * j] = a[ha * j + min(1, ha - 1)]; owner[s0 + 2 * j] = f'{name}-s1.mp4 frame {ha * j + min(1, ha - 1)}'
+        fb = hb * j + hb // 2 + (1 if hb >= 4 else 0)
+        T[s0 + 2 * j + 1] = b[fb]; owner[s0 + 2 * j + 1] = f'{name}-s2.mp4 frame {fb}'
+    # the shape of the s2 part: is the first half of each group sweep 1's frame (both sweeps held hb/2) or sweep 2's (alone)?
+    k = range(0, drawn, max(1, drawn // 60))
+    to1 = np.mean([mad(b[hb * j], a[ha * j + min(1, ha - 1)]) for j in k]); to2 = np.mean([mad(b[hb * j], b[hb * j + hb // 2 + (1 if hb >= 4 else 0)]) for j in k])
+    say(f'{name}: ticks {2 * g} to {2 * (g + frames)}, slots {s0} to {s0 + 2 * drawn}; s1 part {len(a)} frames (hold {ha}), s2 part {len(b)} frames (group {hb}); the first half of each s2 group differs from sweep 1\'s frame by {to1:.3f}, from sweep 2\'s by {to2:.3f}: ' + ('BOTH SWEEPS in the s2 part' if to1 < to2 else 'SWEEP 2 ALONE in the s2 part'))
+    g += frames
+    del a, b
+S = total // 4
+offs = (-2, -1, 0, 1, 2)
+D = np.full((S, 5), np.nan)
+for s in range(S):
+    f = o[4 * s + 1].astype(np.int16)
+    for i, k in enumerate(offs):
+        if 0 <= s + k < S: D[s, i] = np.abs(T[s + k].astype(np.int16) - f).mean()
+near = np.nanargmin(D, axis=1)
+right = int((near == 2).sum()); tie = int(((near != 2) & (D[:, 2] - np.nanmin(D, axis=1) < 0.05)).sum()); wrong = S - right - tie
+say(f'THE WHOLE WALK, every slot ({S}): the joined frame is nearest to its own tick in {right}; another tick nearest but its own within 0.05 of 255 (frames alike: he stands or turns little) in {tie}; another tick nearer by more in {wrong}')
+bad = [s for s in range(S) if near[s] != 2 and D[s, 2] - np.nanmin(D[s]) >= 0.05]
+if bad: say('  slots with another tick nearer by 0.05 or more (slot: differences at ticks -16, -8, 0, +8, +16): ' + '; '.join(f'{s}: ' + ', '.join('%.2f' % x for x in D[s]) for s in bad[:12]))
+for label, sw in (('sweep 1 slots (even)', 0), ('sweep 2 slots (odd)', 1)):
+    idx = np.arange(sw, S, 2)
+    say(f'  {label}: {len(idx)}; nearest to its own tick {int((near[idx] == 2).sum())}; mean difference to its own tick {np.nanmean(D[idx, 2]):.3f}, to tick -8 {np.nanmean(D[idx, 1]):.3f}, to tick +8 {np.nanmean(D[idx, 3]):.3f}')
+# three places where he moves: the run of 6 slots whose least step (wanted frame to the next wanted frame) is largest
+step = np.array([mad(T[s], T[s + 1]) for s in range(S - 1)])
+def place(label, lo, hi):
+    best, bs = -1, None
+    for s in range(max(lo, 3), min(hi, S - 10)):
+        m = step[s - 2:s + 8].min()
+        if m > best: best, bs = m, s
+    say(f'PLACE {label}: slots {bs} to {bs + 5} (ticks {8 * bs} to {8 * (bs + 5)}; {8 * bs / 60:.2f} s to {8 * (bs + 5) / 60:.2f} s of the walk); chosen by code: of the slots {lo} to {hi} the run of six whose LEAST step between neighbouring wanted frames (two before to two after the run) is largest: {best:.2f} of 255, so every frame there differs from its neighbours')
+    for s in range(bs, bs + 6):
+        say(f'  tick {8 * s} (joined frames {4 * s} to {4 * s + 3}, {"sweep 1" if s % 2 == 0 else "sweep 2"}; wanted frame read from {owner[s]}): difference to tick -16: {D[s, 0]:.2f}, -8: {D[s, 1]:.2f}, ITS OWN: {D[s, 2]:.2f}, +8: {D[s, 3]:.2f}, +16: {D[s, 4]:.2f}; nearest: {("-16", "-8", "its own", "+8", "+16")[near[s]]}; joined frame to the next slot\'s joined frame: {mad(o[4 * s + 1], o[4 * s + 5]):.2f}; the four frames of the slot among themselves, most: {max(mad(o[4 * s], o[4 * s + i]) for i in (1, 2, 3)):.2f}')
+place('NEAR THE START', 0, S // 10)
+place('NEAR THE MIDDLE', S * 45 // 100, S * 55 // 100)
+place('NEAR THE END', S * 9 // 10, S)
+if outp: open(outp, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')

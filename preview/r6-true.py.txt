@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""The range files of r6 once more from the SAME keep files, with no step through RGB (the first ones went keep ->
+PNG -> yuv by swscale's plain rounding and came out darker). Here the keep files' own yuv420p numbers are read
+whole and written, picture by picture in tick order, each held, straight into the encoder (the same settings:
+libx264, -preset medium, -crf 23, -g 30, yuv420p, 30 a second, no sound; tags as the keep files: bt709, tv).
+usage: python3 r6-true.py <keep folder> <sweep 1|2> <out.mp4>"""
+import subprocess, sys, glob, json
+keep, sweep, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+FS = 960 * 540 * 3 // 2
+frames = {}
+for s in range(1, sweep + 1):
+    for p in sorted(glob.glob(f'{keep}/s{s}-r*.mp4')):
+        meta = json.load(open(p + '.ok'))
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-'], capture_output=True, check=True).stdout
+        assert len(raw) == FS * len(meta['indices']), (p, len(raw) // FS, len(meta['indices']))
+        for i, index in enumerate(meta['indices']): frames[index] = raw[i * FS:(i + 1) * FS]
+idx = sorted(frames); hold = 8 if sweep == 1 else 4
+assert idx == list(range(idx[0], idx[0] + len(idx) * hold, hold)), 'the keep files do not hold every %dth take frame' % hold
+enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', '960x540', '-framerate', '30', '-colorspace', 'bt709', '-color_range', 'tv', '-color_primaries', 'bt709', '-color_trc', 'iec61966-2-1', '-i', '-',
+                        '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-g', '30', '-pix_fmt', 'yuv420p', '-r', '30', '-colorspace', 'bt709', '-color_range', 'tv', '-color_primaries', 'bt709', '-color_trc', 'iec61966-2-1', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+for index in idx:
+    for _ in range(hold): enc.stdin.write(frames[index])
+enc.stdin.close(); assert enc.wait() == 0
+print(out, ':', len(idx), 'drawn frames, take frames', idx[0], 'to', idx[-1], 'by', hold, ', each held', hold, ';', len(idx) * hold, 'video frames written')

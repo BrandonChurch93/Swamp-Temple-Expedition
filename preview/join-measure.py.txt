@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Measure, by code, which drawn frames pass1-join.py's OWN filter chain shows for ONE range (n3506 point 4, n3509 point 5).
+usage: python3 join-measure.py <join script> <folder with r<k>-s1.mp4, r<k>-s2.mp4> <k> <frames> <keep folder>
+The chain and the matrix reading are taken word for word out of the join script (joinlib.load). Every frame is read
+as 96x54 RGB numbers (the chain's output as BT.709, which the chain brings every part to; a keep file by the matrix
+the script reads it by); no picture is opened or written. Truth: the keep files (one video frame a drawn frame,
+near lossless): s1-r*.mp4 = sweep 1's drawn frames, s2-r*.mp4 = sweep 2's. Differences are mean absolute, of 255."""
+import sys, glob, os, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import joinlib as L
+js, d, k, frames, keep = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5]
+ns = L.load(js); chain, nframes, matrix = ns['chain'], ns['nframes'], ns['matrix']
+a = f'{d}/r{k}-s1.mp4'; b = f'{d}/r{k}-s2.mp4'
+drawn = frames // 8; ha = nframes(a) // drawn; hb = nframes(b) // drawn; ma = matrix(a); mb = matrix(b)
+c = chain(0, 0, 1, ha, hb, ma, mb, frames)
+print('join script', js, '; chain:', c)
+o = L.small(['-i', a, '-i', b, '-filter_complex', c + ';[v0]' + L.tail('bt709') + '[o]', '-map', '[o]'], 'bt709')
+def keepframes(sweep):
+    return np.concatenate([L.read(p, matrix(p)) for p in sorted(glob.glob(f'{keep}/s{sweep}-r*.mp4'))])
+t1 = keepframes(1); t2 = keepframes(2)
+print('output frames', len(o), 'of', frames, '; keep frames: sweep 1', len(t1), ', sweep 2', len(t2), '; hold in s1', ha, ', group in s2', hb, '; matrix read: s1', ma, ', s2', mb)
+n = min(drawn, len(t1), len(t2)); mad = L.mad
+for name, off, t_own, t_other, other in (('sweep 1 slots (first half of each 8 frames)', 0, t1, t2, 'sweep 2'), ('sweep 2 slots (second half of each 8 frames)', 4, t2, t1, 'sweep 1')):
+    own = [mad(o[8 * j + off], t_own[j]) for j in range(n)]; oth = [mad(o[8 * j + off], t_other[j]) for j in range(n)]
+    nearer = sum(1 for x, y in zip(own, oth) if x < y - 0.05); far = sum(1 for x, y in zip(own, oth) if y < x - 0.05)
+    print(f'{name}, {n}: nearer to its own keep frame in {nearer}, nearer to {other}\'s frame of the same number in {far}, no telling (under 0.05) in {n - nearer - far}; mean difference to its own {np.mean(own):.3f}, to {other}\'s {np.mean(oth):.3f}')
+same4 = sum(1 for s in range(2 * n) if all((o[4 * s + i] == o[4 * s]).all() for i in range(1, 4)))
+print('slots of 4 whose four frames are equal number for number:', same4, 'of', 2 * n)
+T = np.empty((2 * n, L.H, L.W, 3), dtype=np.int16); T[0::2] = t1[:n]; T[1::2] = t2[:n]
+right = tie = wrong = 0; worst = []
+for s in range(2 * n):
+    dist = np.abs(T - o[4 * s].astype(np.int16)).reshape(2 * n, -1).mean(axis=1)
+    best = int(dist.argmin())
+    if best == s: right += 1
+    elif dist[s] - dist[best] < 0.05: tie += 1
+    else: wrong += 1; worst.append((s, best, round(float(dist[s]), 3), round(float(dist[best]), 3)))
+print(f'slots in tick order, {2 * n}, each against ALL {2 * n} keep frames: the nearest is the wanted one in {right}; the wanted one within 0.05 of the nearest in {tie}; another frame nearer by more in {wrong}', '(slot, nearest, difference to the wanted, to the nearest):' if worst else '', worst[:8])
+for s, best, _, _ in worst[:8]:
+    print(f'  slot {s}: the keep frames {best} and {s} between themselves: {mad(T[best], T[s]):.3f} (he hardly moves there if this is under the part\'s own difference)')
+print('all %d steps between neighbouring keep frames: median %.3f' % (2 * n - 1, float(np.median([mad(T[s], T[s + 1]) for s in range(2 * n - 1)]))))
+print('THE LAST FRAME of the range (output frame %d): difference to sweep 2\'s last keep frame %.3f, to sweep 1\'s last keep frame %.3f; equal to the three before it: %s' % (len(o) - 1, mad(o[-1], t2[n - 1]), mad(o[-1], t1[n - 1]), all((o[-i] == o[-1]).all() for i in (2, 3, 4))))
+print('THE FIRST FRAME (output frame 0): difference to sweep 1\'s first keep frame %.3f, to sweep 2\'s first %.3f' % (mad(o[0], t1[0]), mad(o[0], t2[0])))
+d3 = (o[0::4][:2 * n].astype(np.float64) - T).reshape(2 * n, -1, 3).mean(axis=(0, 1))
+print('signed mean difference, the chain\'s output minus the keep frames, R G B: %+.2f %+.2f %+.2f' % tuple(d3))

@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""A part of pass 1 as it lands (n3504 point 2): its sha256 where it lies against the one given, bytes, frames by ffprobe;
+a LINK to it (no second copy) in out/work/join/parts/ only if the sum is the same; one line in out/work/join/parts.txt.
+usage: python3 join-part.py <builder> <repeats as the builder wrote, or 'not said'> <path>=<sha256 given> [...]"""
+import sys, os, hashlib, subprocess, datetime, zoneinfo
+W = 'out/work/join'
+builder, rep = sys.argv[1], sys.argv[2]
+now = datetime.datetime.now(zoneinfo.ZoneInfo('America/Boise')).strftime('%-I:%M:%S %p')
+for arg in sys.argv[3:]:
+    path, given = arg.rsplit('=', 1)
+    name = os.path.basename(path)
+    h = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+    n = subprocess.check_output(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name,width,height,r_frame_rate,nb_read_frames', '-of', 'csv=p=0', path]).decode().strip()
+    same = (h == given)
+    link = os.path.join(W, 'parts', name)
+    if same:
+        if os.path.islink(link): os.remove(link)
+        assert not os.path.exists(link), link
+        os.symlink(path, link)
+    line = f'{now} MT | {name} | from {builder} | {os.path.getsize(path)} bytes | sha256 given {given} | measured where it landed {h} | {"THE SAME" if same else "DIFFERS: NOT USED, asked again"} | ffprobe {n} | runs repeated, as the builder wrote: {rep} | lies at {path}' + (f' | link join/parts/{name}' if same else '')
+    open(os.path.join(W, 'parts.txt'), 'a', encoding='utf-8').write(line + '\n')
+    print(line[:330])
+print('parts linked now:', ' '.join(sorted(os.listdir(os.path.join(W, 'parts')))))
