@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view logrun.test --tier film --diagnostic ids --out out/work/creatures/proof-t38/mask/film/after/logrun.test.ids.png
+
+still: out/work/creatures/proof-t38/mask/film/after/logrun.test.ids.png
+  the world, the view logrun.test in the state it names: the preset logrun at tick 135; from the camera of S06 in area 5; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (1 sample), diagnostic ids, 3.59 s to draw, 2.03 s to load
+  sha256 4c9511b669e37a7aa5d88596a810701ea080b999e601c7e2e814978baace9e9f
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.

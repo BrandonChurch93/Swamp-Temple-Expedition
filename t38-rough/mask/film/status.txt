@@ -1,0 +1,24 @@
+begun 7:47:26 AM disk 1151 MB
+after build=0 7:47:31 AM disk 1151 MB
+IDS after gate.test exit=0 start 7:47:31 AM end 7:47:39 AM secs=8.250215461 least free 1149 MB stopped=no
+IDS after escape.test exit=0 start 7:47:39 AM end 7:47:47 AM secs=8.246752794 least free 1149 MB stopped=no
+IDS after roots.test exit=0 start 7:47:48 AM end 7:47:55 AM secs=7.786040550 least free 1149 MB stopped=no
+IDS after roots.walker exit=0 start 7:47:55 AM end 7:48:03 AM secs=7.709412410 least free 1149 MB stopped=no
+IDS after logrun.test exit=0 start 7:48:03 AM end 7:48:11 AM secs=7.726054320 least free 1149 MB stopped=no
+IDS after escape.walker exit=0 start 7:48:11 AM end 7:48:19 AM secs=8.168323737 least free 1149 MB stopped=no
+IDS after spider.test exit=0 start 7:48:19 AM end 7:48:26 AM secs=7.207040295 least free 1149 MB stopped=no
+IDS after spider.walker exit=0 start 7:48:26 AM end 7:48:34 AM secs=7.709730564 least free 1148 MB stopped=no
+after head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 changed files 0
+before build=0 7:48:40 AM disk 1150 MB
+IDS before gate.test exit=0 start 7:48:40 AM end 7:48:48 AM secs=8.259804063 least free 1148 MB stopped=no
+IDS before escape.test exit=0 start 7:48:48 AM end 7:48:56 AM secs=7.733082385 least free 1148 MB stopped=no
+IDS before roots.test exit=0 start 7:48:56 AM end 7:49:04 AM secs=7.675094527 least free 1148 MB stopped=no
+IDS before roots.walker exit=0 start 7:49:04 AM end 7:49:12 AM secs=8.193149067 least free 1148 MB stopped=no
+IDS before logrun.test exit=0 start 7:49:12 AM end 7:49:20 AM secs=8.229236950 least free 1148 MB stopped=no
+IDS before escape.walker exit=0 start 7:49:20 AM end 7:49:28 AM secs=7.692930271 least free 1147 MB stopped=no
+IDS before spider.test exit=0 start 7:49:28 AM end 7:49:36 AM secs=7.750519239 least free 1147 MB stopped=no
+IDS before spider.walker exit=0 start 7:49:36 AM end 7:49:44 AM secs=7.741035327 least free 1147 MB stopped=no
+before head 1ae62470a4108e88a644ba32346c424128668f49 changed files 0
+back build=0 head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 changed files 0 7:49:49 AM disk 1149 MB
+end 7:49:49 AM
+DONE

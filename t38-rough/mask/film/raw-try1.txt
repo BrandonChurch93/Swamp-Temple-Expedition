@@ -1,0 +1,111 @@
+raw output of next/maskrun.sh, begun 7:46:54 AM MT, Dec 9, 2026; work tree /home/user/workspace/ste; patch sha256 181bf3f1782293e4c7a48e1f85c2da1b3afda96e7e1a5d62bc7b06dbe8da50ce
+$ git rev-parse HEAD
+84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:46:54 AM MT, 1151 MB free]
+$ git status --short
+[exit 0, 7:46:54 AM MT, 1151 MB free]
+== side after, commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+$ git checkout -q --detach 84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:46:54 AM MT, 1151 MB free]
+$ git rev-parse HEAD
+84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:46:55 AM MT, 1151 MB free]
+$ git rev-parse HEAD^{tree}
+ca7eaa8f46aa9f1a7ad03fff09f143a8ca68b2e8
+[exit 0, 7:46:55 AM MT, 1151 MB free]
+$ git status --short
+[exit 0, 7:46:55 AM MT, 1151 MB free]
+$ git apply --unidiff-zero /home/user/workspace/ste/out/work/creatures/proof-t38/mask/ids-clear-away.patch
+[exit 0, 7:46:55 AM MT, 1151 MB free]
+$ git status --short
+ M src/capture/interface.ts
+ M src/core/models.ts
+ M src/core/standins.ts
+[exit 0, 7:46:55 AM MT, 1151 MB free]
+$ git diff --stat
+ src/capture/interface.ts |  2 ++
+ src/core/models.ts       | 29 ++++++++++++++++++++++++++++-
+ src/core/standins.ts     |  2 ++
+ 3 files changed, 32 insertions(+), 1 deletion(-)
+[exit 0, 7:46:55 AM MT, 1151 MB free]
+$ npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 193 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 564 in the site, 540 written smaller (564 out of the store): 408158536 bytes before, 238934564 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.03 kB │ gzip:   0.88 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-8AMJjgNL.js                        7.85 kB │ gzip:   3.55 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-BQI39sEi.js                   46.41 kB │ gzip:  17.41 kB
+dist/assets/walked-CRMjkHRQ.js                     211.80 kB │ gzip:  67.54 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-BdFbEhhF.js  1,400.10 kB │ gzip: 211.49 kB
+dist/assets/world-BnrU71LF.js                    1,433.81 kB │ gzip: 379.91 kB
+
+✓ built in 4.04s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.8s of the 4.0s build (93%).
+
+  total  %build  calls   avg   max  callback
+   1.6s     39%      1  1.6s  1.6s  plugin vite:prepare-out-dir · renderStart
+   1.1s     29%      1  1.1s  1.1s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[exit 0, 7:46:59 AM MT, 1151 MB free]
+$ npm run still -- --scene world --view gate.test --tier film --diagnostic ids --out out/work/creatures/proof-t38/mask/film/after/gate.test.ids.png
+[exit 1, 7:47:00 AM MT, 1151 MB free]
+$ git apply -R --unidiff-zero /home/user/workspace/ste/out/work/creatures/proof-t38/mask/ids-clear-away.patch
+[exit 0, 7:47:00 AM MT, 1151 MB free]
+$ git rev-parse HEAD
+84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:47:00 AM MT, 1151 MB free]
+$ git status --short
+[exit 0, 7:47:00 AM MT, 1151 MB free]
+== back to the take's head
+$ git checkout -q --detach 84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:47:00 AM MT, 1151 MB free]
+$ git rev-parse HEAD
+84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+[exit 0, 7:47:00 AM MT, 1151 MB free]
+$ git status --short
+[exit 0, 7:47:00 AM MT, 1151 MB free]
+$ npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 193 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 564 in the site, 540 written smaller (564 out of the store): 408158536 bytes before, 238934564 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.03 kB │ gzip:   0.88 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-Dlc_7VcZ.js                        7.85 kB │ gzip:   3.55 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-BP5-5nYz.js                   46.33 kB │ gzip:  17.39 kB
+dist/assets/walked-DasihDOR.js                     211.80 kB │ gzip:  67.54 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-BdFbEhhF.js  1,400.10 kB │ gzip: 211.49 kB
+dist/assets/world-BB4TYvHc.js                    1,433.36 kB │ gzip: 379.76 kB
+
+✓ built in 3.20s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.0s of the 3.2s build (92%).
+
+  total  %build  calls   avg   max  callback
+   1.2s     37%      1  1.2s  1.2s  plugin showcase-packed-models · writeBundle
+   1.0s     33%      1  1.0s  1.0s  plugin vite:prepare-out-dir · renderStart
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+[exit 0, 7:47:04 AM MT, 1151 MB free]

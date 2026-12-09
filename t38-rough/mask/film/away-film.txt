@@ -1,0 +1,82 @@
+THE SIXTEEN SCRATCH IDS STILLS AT THE FILM TIER (tool: a scratch reading of the sixteen records and of the px as numbers; no picture opened by eye, marked or written)
+
+VIEW gate.test: state {"preset": "gate", "tick": 0}
+  before: commit 1ae62470a4108e88a644ba32346c424128668f49, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 4.183; pixelSha256 3bfd410bd7f388d70b3406df419448aad2b523ab3dc51fa2ba977b3824057df4
+  before: 6 models away: roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  before: px on the animal's id colour (176, 218, 242, each channel within 2): 0
+  after: commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.848; pixelSha256 3bfd410bd7f388d70b3406df419448aad2b523ab3dc51fa2ba977b3824057df4
+  after: 6 models away: roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  after: px on the animal's id colour (176, 218, 242, each channel within 2): 0
+  before against after: 0 px differ
+
+VIEW escape.test: state {"preset": "escape", "tick": 900}
+  before: commit 1ae62470a4108e88a644ba32346c424128668f49, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.642; pixelSha256 69adde205682070dd5cf052d4f5b2c24d71924e41bdbbfc0fc01cadc72b0af9c
+  before: 5 models away: roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  before: px on the animal's id colour (176, 218, 242, each channel within 2): 91924
+  after: commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.902; pixelSha256 69adde205682070dd5cf052d4f5b2c24d71924e41bdbbfc0fc01cadc72b0af9c
+  after: 5 models away: roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  after: px on the animal's id colour (176, 218, 242, each channel within 2): 91924
+  before against after: 0 px differ
+
+VIEW roots.test: state {"preset": "roots", "tick": 0}
+  before: commit 1ae62470a4108e88a644ba32346c424128668f49, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.883; pixelSha256 3cc9c25d346f46018536e137c2aa7716cab98b8847942231d96bf1dc943bd6b5
+  before: 6 models away: roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  before: px on the animal's id colour (176, 218, 242, each channel within 2): 7465
+  after: commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.378; pixelSha256 3cc9c25d346f46018536e137c2aa7716cab98b8847942231d96bf1dc943bd6b5
+  after: 6 models away: roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  after: px on the animal's id colour (176, 218, 242, each channel within 2): 7465
+  before against after: 0 px differ
+
+VIEW roots.walker: state {"preset": "roots", "tick": 0}
+  before: commit 1ae62470a4108e88a644ba32346c424128668f49, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.91; pixelSha256 e724f0798762377ceccb220ecfe40a2e72b6a5f3b1329646a59c58a98f5d006a
+  before: 7 models away: hands.lantern (MIXED), roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  before: px on the animal's id colour (176, 218, 242, each channel within 2): 14520
+  after: commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.494; pixelSha256 e724f0798762377ceccb220ecfe40a2e72b6a5f3b1329646a59c58a98f5d006a
+  after: 7 models away: hands.lantern (MIXED), roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  after: px on the animal's id colour (176, 218, 242, each channel within 2): 14520
+  before against after: 0 px differ
+
+VIEW logrun.test: state {"preset": "logrun", "tick": 135}
+  before: commit 1ae62470a4108e88a644ba32346c424128668f49, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.979; pixelSha256 ba027c01f1b47b9d71e2c2f99b022a0de20d3af918a203a95d4043af7f38625c
+  before: 6 models away: roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  before: px on the animal's id colour (176, 218, 242, each channel within 2): 3275
+  after: commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.592; pixelSha256 ba027c01f1b47b9d71e2c2f99b022a0de20d3af918a203a95d4043af7f38625c
+  after: 6 models away: roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  after: px on the animal's id colour (176, 218, 242, each channel within 2): 3275
+  before against after: 0 px differ
+
+VIEW escape.walker: state {"preset": "escape", "tick": 900}
+  before: commit 1ae62470a4108e88a644ba32346c424128668f49, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.579; pixelSha256 d9149bcd70fef5360e2ff9d99ae64b69c53d91cc5a00aa606250524a5791d9fd
+  before: 6 models away: hands.lantern (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  before: px on the animal's id colour (176, 218, 242, each channel within 2): 253722
+  after: commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 4.166; pixelSha256 d9149bcd70fef5360e2ff9d99ae64b69c53d91cc5a00aa606250524a5791d9fd
+  after: 6 models away: hands.lantern (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  after: px on the animal's id colour (176, 218, 242, each channel within 2): 253722
+  before against after: 0 px differ
+
+VIEW spider.test: state {"preset": "roots.rears", "tick": 60}
+  before: commit 1ae62470a4108e88a644ba32346c424128668f49, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.673; pixelSha256 ff9beb8ae281fb4880975e9c27ac09872c1dc131ef30c3758ee91dbb36f80d54
+  before: 6 models away: roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  before: px on the animal's id colour (176, 218, 242, each channel within 2): 605732
+  after: commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.532; pixelSha256 ff9beb8ae281fb4880975e9c27ac09872c1dc131ef30c3758ee91dbb36f80d54
+  after: 6 models away: roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  after: px on the animal's id colour (176, 218, 242, each channel within 2): 605732
+  before against after: 0 px differ
+
+VIEW spider.walker: state {"preset": "roots.rears", "tick": 60}
+  before: commit 1ae62470a4108e88a644ba32346c424128668f49, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.568; pixelSha256 968e6e46c796397e59dff42b70dfd9a0a8058172f9f7ada767d14ba7892fcd72
+  before: 7 models away: hands.lantern (MIXED), roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  before: px on the animal's id colour (176, 218, 242, each channel within 2): 1216312
+  after: commit 84ccf40d59186aaaf8ff218db1478d13c3b7ee64, patch on the tree (commitDirty True); tier film, 2720 by 1530, samples 1, diagnostic ids; the page's seconds 3.536; pixelSha256 968e6e46c796397e59dff42b70dfd9a0a8058172f9f7ada767d14ba7892fcd72
+  after: 7 models away: hands.lantern (MIXED), roots.webs-across-the-far-end (MIXED), roots.web-sheets-on-the-left-wall, roots.veil-of-web-hole-in-the-roof-above-the-webs, sideroom.cell-wall-left-of-the-camera (MIXED), sideroom.skeleton-sitting-against-the-back-wall (MIXED), sideroom.rusted-lantern-on-its-side (MIXED)
+  after: px on the animal's id colour (176, 218, 242, each channel within 2): 1216312
+  before against after: 0 px differ
+
+EVERY MODEL PUT AWAY IN ANY OF THE SIXTEEN, with its surfaces (see-through on the page: yes or no, opacity):
+  hands.lantern | public/models/hands/lantern.glb | lantern-tin no 1; tool-brass no 1; lantern-glass yes 0.06; rusted-tin no 1; tool-copper no 1; lantern-flame no 1 | MIXED: hidden whole
+  roots.veil-of-web-hole-in-the-roof-above-the-webs | public/models/roots/veil-of-web-hole-in-the-roof-above-the-webs.glb | spider-web yes 0.2 | see-through alone
+  roots.web-sheets-on-the-left-wall | public/models/roots/web-sheets-on-the-left-wall.glb | spider-web yes 0.2 | see-through alone
+  roots.webs-across-the-far-end | public/models/roots/webs-across-the-far-end.glb | spider-web yes 0.2; leaf-litter no 1 | MIXED: hidden whole
+  sideroom.cell-wall-left-of-the-camera | public/models/sideroom/cell-wall-left-of-the-camera.glb | wet-wall-block-stone no 1; bracket-fungus no 1; spider-web yes 0.2 | MIXED: hidden whole
+  sideroom.rusted-lantern-on-its-side | public/models/sideroom/rusted-lantern-on-its-side.glb | rusted-tin no 1; lantern-glass yes 0.06 | MIXED: hidden whole
+  sideroom.skeleton-sitting-against-the-back-wall | public/models/sideroom/skeleton-sitting-against-the-back-wall.glb | bone no 1; khaki-cloth no 1; spider-web yes 0.2 | MIXED: hidden whole

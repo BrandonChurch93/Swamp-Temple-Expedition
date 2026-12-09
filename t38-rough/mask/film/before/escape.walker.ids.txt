@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view escape.walker --tier film --diagnostic ids --out out/work/creatures/proof-t38/mask/film/before/escape.walker.ids.png
+
+still: out/work/creatures/proof-t38/mask/film/before/escape.walker.ids.png
+  the world, the view escape.walker in the state it names: the preset escape at tick 900; from the eyes of a walker who stands at the place the view names (x 0.075, z -15.086, facing 2.15 degrees), looking straight ahead; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (1 sample), diagnostic ids, 3.58 s to draw, 1.93 s to load
+  sha256 f0a915990cfdaee9091a5a0d7e4ebcf2e9295c2841718b2739e32d7922b6d903
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.

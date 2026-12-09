@@ -1,0 +1,8 @@
+begun 7:46:54 AM disk 1151 MB
+after build=0 7:46:59 AM disk 1151 MB
+IDS after gate.test exit=1 start 7:46:59 AM end 7:47:00 AM secs=.514447517 least free 1151 MB stopped=no
+A DRAW FAILED: nothing more is drawn
+after head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 changed files 0
+back build=0 head 84ccf40d59186aaaf8ff218db1478d13c3b7ee64 changed files 0 7:47:04 AM disk 1151 MB
+end 7:47:04 AM
+DONE

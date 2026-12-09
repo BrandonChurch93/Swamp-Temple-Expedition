@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view escape.test --tier film --diagnostic ids --out out/work/creatures/proof-t38/mask/film/after/escape.test.ids.png
+
+still: out/work/creatures/proof-t38/mask/film/after/escape.test.ids.png
+  the world, the view escape.test in the state it names: the preset escape at tick 900; from the camera of S13 in area 9; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier film (1 sample), diagnostic ids, 3.90 s to draw, 1.93 s to load
+  sha256 f8035922fd6de27bbe98b97b7c27f9d2c259b90bf020d00d19dc65f62fcb6aaf
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.
