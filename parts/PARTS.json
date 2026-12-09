@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 28,
-    "built": 317,
+    "stand-in": 27,
+    "built": 318,
     "fallback": 0,
     "ended": 2
   },
@@ -207,7 +207,7 @@
             },
             {
               "path": "public/models/escape/made/models.json",
-              "sha256": "7e56849b739030395d2595ceb761b1442884b8b74c251fe675fd772a7a278fac"
+              "sha256": "7f8a12b20f60a01959f90b5286dbba51699b330b60807fae10e4629e4d63856f"
             },
             {
               "path": "src/scenes/escape/made.ts",
@@ -13507,11 +13507,11 @@
             },
             {
               "path": "public/models/escape/made/models.json",
-              "sha256": "7e56849b739030395d2595ceb761b1442884b8b74c251fe675fd772a7a278fac"
+              "sha256": "7f8a12b20f60a01959f90b5286dbba51699b330b60807fae10e4629e4d63856f"
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "566e0efdda638e1829f913ec308da0c5405adc076a787a5eef096d577d4113db"
+              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
             },
             {
               "path": "src/scenes/escape/made.ts",
@@ -13530,21 +13530,39 @@
           "unit": "escape",
           "usedBy": [],
           "method": "Rooms that break",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "09422472",
+              "path": "pipeline/blender/escape/stone.py"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
+              "path": "public/models/escape/made/the-wave.glb",
+              "sha256": "dbb497f8371924c94e50c05a0410c99f20c6fb673f98372f3dbb1b44028cea69"
+            },
+            {
+              "path": "public/models/escape/made/models.json",
+              "sha256": "7f8a12b20f60a01959f90b5286dbba51699b330b60807fae10e4629e4d63856f"
+            },
+            {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "566e0efdda638e1829f913ec308da0c5405adc076a787a5eef096d577d4113db"
+              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
+            },
+            {
+              "path": "src/scenes/escape/made.ts",
+              "sha256": "1393531ae10a2d00c7771bb0ea96121b7f241b5183841ca0f3b518af15f29017"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/escape/draw.ts": "566e0efdda638e1829f913ec308da0c5405adc076a787a5eef096d577d4113db"
+          },
           "light": null,
           "fallback": null
         },
@@ -13573,11 +13591,11 @@
             },
             {
               "path": "public/models/escape/made/models.json",
-              "sha256": "7e56849b739030395d2595ceb761b1442884b8b74c251fe675fd772a7a278fac"
+              "sha256": "7f8a12b20f60a01959f90b5286dbba51699b330b60807fae10e4629e4d63856f"
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "566e0efdda638e1829f913ec308da0c5405adc076a787a5eef096d577d4113db"
+              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
             },
             {
               "path": "src/scenes/escape/made.ts",
@@ -13607,7 +13625,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "566e0efdda638e1829f913ec308da0c5405adc076a787a5eef096d577d4113db"
+              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
             }
           ],
           "standInSha256": null,
@@ -13631,7 +13649,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "566e0efdda638e1829f913ec308da0c5405adc076a787a5eef096d577d4113db"
+              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
             }
           ],
           "standInSha256": null,
@@ -13659,11 +13677,11 @@
             },
             {
               "path": "public/models/escape/made/models.json",
-              "sha256": "7e56849b739030395d2595ceb761b1442884b8b74c251fe675fd772a7a278fac"
+              "sha256": "7f8a12b20f60a01959f90b5286dbba51699b330b60807fae10e4629e4d63856f"
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "566e0efdda638e1829f913ec308da0c5405adc076a787a5eef096d577d4113db"
+              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
             },
             {
               "path": "src/scenes/escape/made.ts",
@@ -14235,7 +14253,7 @@
             },
             {
               "path": "src/hands/places.ts",
-              "sha256": "4145d44e1b42cc7ff5b34785172e53808cdb47a4f608ac77932ced46254c710f"
+              "sha256": "1f2f5c006d6f7f05d80ebe843490d9e476f4cb4cb8bbc6cdcf758566ad644075"
             },
             {
               "path": "src/hands/things.json",
@@ -14288,7 +14306,7 @@
             },
             {
               "path": "src/hands/places.ts",
-              "sha256": "4145d44e1b42cc7ff5b34785172e53808cdb47a4f608ac77932ced46254c710f"
+              "sha256": "1f2f5c006d6f7f05d80ebe843490d9e476f4cb4cb8bbc6cdcf758566ad644075"
             },
             {
               "path": "src/hands/things.json",
@@ -14342,7 +14360,7 @@
             },
             {
               "path": "src/hands/places.ts",
-              "sha256": "4145d44e1b42cc7ff5b34785172e53808cdb47a4f608ac77932ced46254c710f"
+              "sha256": "1f2f5c006d6f7f05d80ebe843490d9e476f4cb4cb8bbc6cdcf758566ad644075"
             },
             {
               "path": "src/hands/things.json",
@@ -14396,7 +14414,7 @@
             },
             {
               "path": "src/hands/places.ts",
-              "sha256": "4145d44e1b42cc7ff5b34785172e53808cdb47a4f608ac77932ced46254c710f"
+              "sha256": "1f2f5c006d6f7f05d80ebe843490d9e476f4cb4cb8bbc6cdcf758566ad644075"
             },
             {
               "path": "src/hands/things.json",
@@ -14439,7 +14457,7 @@
             },
             {
               "path": "src/hands/messages.ts",
-              "sha256": "8f7a5a949f85e39c6fbadddc30b8e05cc24c347544a3cd81626ce0ed23607b6c"
+              "sha256": "b9eed8b267a49086d280fed4fd6b5a333fd3915ac760fc0cc805364374acd96f"
             }
           ],
           "standInSha256": null,
