@@ -1,0 +1,23 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=1 tests/core/site.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/core/site.test.mjs (15 tests) 100339ms
+     ✓ gets its entry and its package's text in the notices of the site it ships in, from the bundle's own list of files  17243ms
+     ✓ is copied into the site by the build: the config names that folder by the one word the drawer of models cuts a path by, and every file under it lies in the site with the same bytes, the geometry of a model packed at the most  9058ms
+     ✓ holds no address that starts with http, but for the ones three.js carries and cannot call  5378ms
+     ✓ holds the word "perplexity" in no file, in any case of letters  5339ms
+     ✓ holds none of the config's notes, quoted words or addresses of a service, but for the keys a folder's code reads  9314ms
+     ✓ keeps nothing in the browser's storage: no built script names localStorage, sessionStorage or indexedDB  5236ms
+     ✓ is in no file of the site: none holds words of the emulator's own build, and the notices name neither it nor what it depends on  5593ms
+     ✓ lie in the built site as THIRD-PARTY-NOTICES.txt, and no built page or script names the file  5146ms
+     ✓ differs from the build for the live address in its scripts and its page alone: every other file has the same bytes  2339ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  06:50:13
+   Duration  100.97s (transform 218ms, setup 0ms, import 198ms, tests 100.34s, environment 0ms)
+
