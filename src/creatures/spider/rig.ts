@@ -59,6 +59,12 @@ export interface SpiderSlot {
   dropAt: number;
   /** Set while it waits up in the webs that have strained, for a walker who stands nearer than the fight's distance to where it lands (kit/addenda/008, rule 10). Left out otherwise. */
   waits?: true;
+  /**
+   * Set from the tick the flood begins: the table has come to the first state of the area whose water rises in the
+   * hall (`states.flood`). The flood has taken the body that lay fallen, and it is not drawn from that tick on
+   * (the lead's ruling of Dec 8, 2026, 4:48 PM MT, as the deputy's note n3183 passes it on). Left out otherwise.
+   */
+  taken?: true;
   /** True for a rear the spider began by itself, after it stood off and no hit came. */
   own: boolean;
   /** True for a strike that gets the walker if he is in reach as it lands. */
@@ -171,7 +177,8 @@ export interface SpiderNumbers {
   /** How far the abdomen swings past its place when it has come to it, as a share of its way there. */
   abdomenOver01: number;
   /** The table's own names for what starts each action. */
-  states: { webs: string; rears: string; opening: string; fallen: string };
+  /** `flood`: the first state of the area whose water rises inside the spider's hall, by world/layout.json; null where the layout has no such area or the table no state of it. */
+  states: { webs: string; rears: string; opening: string; fallen: string; flood: string | null };
   /** The two acts of the table that are done to the spider, which its system reports: the row's id, its words, and the tools it asks for in a hand. */
   hit: { act: string; verb: string; thing: string; tools: string[] };
   light: { act: string; verb: string; thing: string; tools: string[] };
@@ -234,6 +241,11 @@ export function spiderNumbers(world: World): SpiderNumbers {
   const stepBack = 'act' in strikes.on ? actOf(world, strikes.on.act) : fail('the beat of the strike hangs on no act of the table.');
   const lightAct = 'act' in flinches.on ? actOf(world, flinches.on.act) : fail('the beat of the flinch hangs on no act of the table.');
   const hitAct = world.table.areas.flatMap((a) => a.acts).find((a) => a.hits === SPIDER) ?? fail('the table has no act that hits the spider.');
+  // The flood: the area of world/layout.json whose water rises inside the hall (its water names the hall among the
+  // rooms it fills), and the first state the table has in that area: the tick the table comes to it is the tick
+  // that water begins to rise.
+  const rising = layout.areas.find((a) => ((a as unknown as { water?: { inside_levels?: { area: string }[] } }).water?.inside_levels ?? []).some((room) => room.area === area.id));
+  const flood = (rising && world.table.areas.find((a) => a.area === rising.id)?.states[0]?.id) || null;
   const stateOf = (starts: string): string => { const beat = beatOf(world, SPIDER, starts); return 'state' in beat.on ? beat.on.state : fail(`the beat "${starts}" hangs on no state of the table.`); };
   const standOff = beatOf(world, SPIDER, SPIDER_DOES.standsOff);
   if (standOff.lastsSeconds === undefined) fail('the table gives the stand-off no length.');
@@ -307,7 +319,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
     legLagTicks: numbersOf(b, SPIDER, 'legLagSeconds', SIDES * PAIRS).map((seconds) => Math.round(seconds * config.clock.tickHz)),
     abdomenLagTicks: Math.round(n('abdomenLagSeconds') * config.clock.tickHz),
     abdomenOver01: n('abdomenOver01'),
-    states: { webs: stateOf(SPIDER_DOES.drops), rears: stateOf(SPIDER_DOES.rears), opening: stepBack.to, fallen: stateOf(SPIDER_DOES.falls) },
+    states: { webs: stateOf(SPIDER_DOES.drops), rears: stateOf(SPIDER_DOES.rears), opening: stepBack.to, fallen: stateOf(SPIDER_DOES.falls), flood },
     hit: { act: hitAct.id, verb: hitAct.verb, thing: hitAct.thing ?? fail('the hit names no thing.'), tools: hitAct.needs?.inHand ?? [] },
     light: { act: lightAct.id, verb: lightAct.verb, thing: lightAct.thing ?? fail('the light names no thing.'), tools: lightAct.needs?.inHand ?? [] },
     setBackWhat: row.what,
