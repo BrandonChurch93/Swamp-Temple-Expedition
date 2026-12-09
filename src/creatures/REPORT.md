@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:59 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 11:12 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 11:12 PM MT, Dec 8: the four run on `7fd761cc`; the next report's text made ready
+
+- The four run alone on `7fd761cc064ebb47eb0f478b40fb3ec949d404b1` (the thirty-ninth take: the feelers work in a hold) since 10:49:37 PM. MEASURED so far from their own record: `npx tsc --noEmit -p .` 0, `npm run build` 0; the tests are under way. Not green and not red yet. The head I offer stands until they end: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (entry 496).
+- Beside them, text alone: the report for the deputy's limit of 12:06 AM is made ready in scratch (it goes onto the report branch at the limit, with the four's end if they have ended by then, else with what their record holds so far). No picture was opened or made, no code was read.
+- Free room at this entry: 796 MB (under 2 GB; beside the four I clear nothing). The least I read while the four run: 796 MB.
+- Main has not moved since entry 506.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 10:59 PM MT, Dec 8: the four run on `7fd761cc`; slip 344
 
 - The four run alone on `7fd761cc064ebb47eb0f478b40fb3ec949d404b1` (the thirty-ninth take: the feelers work in a hold) since 10:49:37 PM. MEASURED so far from their own record: `npx tsc --noEmit -p .` 0, `npm run build` 0; the tests are under way. Not green and not red yet. The head I offer stands until they end: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (entry 496).
