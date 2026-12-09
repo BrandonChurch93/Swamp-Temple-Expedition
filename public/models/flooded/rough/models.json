@@ -131,9 +131,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 138,
-   "bytes": 9340,
-   "sha256": "97794eff209eb2f7b60b4e810b88e9ebd5270c9c4ca1f88f0d29b86109de7cc2"
+   "triangles": 164,
+   "bytes": 10460,
+   "sha256": "ae06ce7a825699ab316cd1393a01e2fc5eeae5a3b0cfd4cb5a5a0f41621d7367"
   },
   {
    "part": "flooded.floor-joined-where-the-layout-lists-none-2",
@@ -141,9 +141,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 90,
-   "bytes": 7120,
-   "sha256": "776109e3d4c65cc1d98b009b6258e3b1522af988dcf598815f07d1000dcbb875"
+   "triangles": 108,
+   "bytes": 7952,
+   "sha256": "da811953a8383dd86c5163a86d528a42c938eb55e3ab3e3cb26e72428fac93e0"
   },
   {
    "part": "flooded.floor-joined-where-the-layout-lists-none-3",
@@ -151,9 +151,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 90,
-   "bytes": 7124,
-   "sha256": "c41627f1773ba8aa9dda1089dc5d73c2342bdaa0e7a1e42067448bfae128af23"
+   "triangles": 108,
+   "bytes": 7952,
+   "sha256": "3860f405ceed6d29d5ed70eff7802c31e4d02ce971435fb581857d4dfeefa3b1"
   },
   {
    "part": "flooded.floor-of-the-deep-pool-far-part",
@@ -584,7 +584,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 82524,
+ "triangles": 82586,
  "dressing": [],
  "stone": {
   "solids": 38,
