@@ -2581,12 +2581,35 @@ function shapesFor(p: Performer, act: Input): SceneReach[] {
   return reachAt(p.world, p.state).filter((x) => x.verb === act.verb && x.thing === act.thing && x.by === 'scene').sort((a, b) => gapTo(a.shape, p.feet[0], p.feet[2]) - gapTo(b.shape, p.feet[0], p.feet[2]));
 }
 
+/**
+ * While he stands and the hand at his left puts away what it holds, the hand at his right rests low with what it
+ * carries (`askLow`, `lowTick`), where no look has asked it down already; true where this asked it. Standing, his
+ * look rests on the place before him for as long as the putting away lasts, and what the other hand carries stood
+ * up into it: at the stair's foot in the flooded room, where he puts the lantern away before he goes under, the
+ * blade's tip stood a sixth of his frame's height over its lower edge, right of the middle, for more than a least
+ * look, before the five faces of the far wall (MEASURED Dec 8, 2026, 4:42 PM MT: ticks 24,810 to 24,876, its top
+ * 0.66 to 0.78 of the half frame under the middle; the lead's note n3030, point 3: "hands and what they carry rest
+ * low; at most a tip shows at the frame's lower edge"). Quality first (the deputy's note n3048, point 2: "Take the
+ * worst fault you can see in your part beside its picture, mend it").
+ */
+function lowBeside(c: Ctx, thing: string): boolean {
+  const right = HAND_NAMES.find((hand) => hand !== c.p.leftHand);
+  if (right === undefined || c.p.walking || holders(c.p, thing).includes(right)) return false;
+  if (typeof handsOf(c.p).hands[right].holds !== 'string') return false;
+  if (c.r.low !== null && c.r.low.until === null) return false;
+  askLow(c.p, c.r, right);
+  return true;
+}
+
 /** Takes an act of the hands that the outline does not name: the table allows it anywhere, and is told. */
 function extra(c: Ctx, input: Input): void {
   const next = step(c.p.world.table, c.want, input);
   if (!next.ok) throw new Missed(`the table refuses \`${nameOf(input)}\`: ${next.why ?? ''}`);
+  const asked = input.verb === STOW && lowBeside(c, input.thing as string);
   if (input.verb === STOW) stow(c.p, input.thing as string); else hold(c.p, input.thing as string);
   c.p.wait(0.4);
+  // The hand at his right comes up again where this putting away asked it down (`lowBeside`).
+  if (asked && c.r.low !== null && c.r.low.until === null) c.r.low.until = c.p.state.tick;
   if (c.p.state.walker.table.tools[input.thing as string] !== next.walker.tools[input.thing as string]) throw new Missed(`\`${nameOf(input)}\` did not come about`);
   c.want = next.walker;
 }
@@ -3775,7 +3798,7 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
     return;
   }
   // A hand that stayed down for it (`goesAwayNext`) is let go as it sets out to where the thing rides.
-  if (act.verb === STOW) { if (r.low !== null && r.low.until === null && r.low.fight !== true && r.low.wet !== true && holders(p, thing).includes(r.low.hand)) r.low.until = p.state.tick; stow(p, thing, { rest: !takesNext(c, thing) }); return; }
+  if (act.verb === STOW) { if (r.low !== null && r.low.until === null && r.low.fight !== true && r.low.wet !== true && holders(p, thing).includes(r.low.hand)) r.low.until = p.state.tick; const asked = lowBeside(c, thing); stow(p, thing, { rest: !takesNext(c, thing) }); if (asked && r.low !== null && r.low.until === null) r.low.until = p.state.tick; return; }
   if (act.verb === HOLD) { hold(p, thing); return; }
   if (act.verb === HAND_VERBS[2]) { toCutStand(c); setDown(p, thing); return; }
   if (act.verb === HAND_VERBS[3]) {
