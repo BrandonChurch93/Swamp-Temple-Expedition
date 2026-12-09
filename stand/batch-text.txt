@@ -1,0 +1,22 @@
+THE STAND'S BATCH TEXT (n3404, point 5; n3396), as it would be offered. NOT OFFERED: written 2:47 AM MT, Dec 9, 2026.
+
+Perform's part of the roof's batch: branch agent/perform-stand, head dc4eed2c085d9c9a0c438928536815dfb0512df5
+(walk's hold 98d46760e + perform's batch in hand 14019dd2 + the stand e235976c6 + the breath counted at a close look
+ff6e8ec32 + main 4f8cdde05 merged).
+What it does: he reads the journal from the cell's floor beside the slab, feet at (-5.804, -1.000, -36.414), 0.604 m
+outside the low roof's plan, facing across the slab (the lead's rulings n3386 point 3 and n3389); the reading's looks
+and its 1,917 still ticks as before. And: where he bends close to a thing a picture was taken close to, his breath
+(performer.build.breathM) is counted, so the idol's share of his frame stays under 0.42 (ask AG).
+Files: src/perform/whole.ts (+140 -7), src/perform/performer.ts (+9), src/perform/whole.test.ts (+100 -0).
+Tests added to src/perform/whole.test.ts, none changed:
+- "where he stands still the walk lays his head lower for no roof, and the stand he reads from by the edge of a low
+  roof is the floor of the place, clear of the roof by the least the lead ruled (n3386, n3389)"
+- "a broken copy fails: a performer who knows of no roof reads from the end of the raised floor, under the edge of
+  the low roof, and is named twice: the walk lays his standing head lower, and his stand is not clear of the roof"
+Judged views (the 22 rows of views in config/showcase.json): named may-change: sideroom.test (by the lead's word in
+n3396: the preset's head and hands stand 0.2 m lower with the hold). The other 21: none.
+The take: 41,152 ticks, sum addb6572ddb49b1e89525111ed0a0238ed5c72fe3e09fcb18c714d0f7ba381c5 (kept on main: 41,080).
+The kept take's line reads DIFFERS on this head until tools/kept-take.json is written by its own tool in its own
+commit in the roof's batch.
+Rows this part would change, named and not changed (n3311): none of parts/PARTS.json; kit/FAULTS.md, the row of
+sideroom-1 (the reading under the roof's edge).

@@ -1,0 +1,56 @@
+config/showcase.json:1224: 33123: newer list with batch 20 on main, Dec 4, 2026, 3:32 AM MT; 33123 in the take before it; the lead's note n2300, D);
+pipeline/blender/causeway/sample/head.json:1452: 29678: on a seam and is written twice: MEASURED 58,897 points for 29,678 of the mesh's own at 59,138 triangles): over that
+pipeline/blender/causeway/sample/head.json:1895: 32768: the near right head, take 45: the stone's triangles 10,659, 32,768 and 85,436 at `rough`, `preview` and `film` where
+pipeline/blender/causeway/sample/head.json:1895: 32926: 36 at `rough`, `preview` and `film` where they were 10,727, 32,926 and 89,992; its points 7,614, 18,905 and 45,579 w
+pipeline/blender/causeway/sample/head.json:2700: 29058: xels of its face; at -50, 7.0 degrees to the way's side and 29,058 pixels, 0.256 of the far face covered (0.326 at 0
+pipeline/blender/causeway/sample/head.json:2700: 29286: ast the camera at -50; at -35 it looks 0.5 degrees past it, 29,286 pixels, 0.241 of the far face covered, 0.776 m fr
+pipeline/blender/causeway/sample/mound.py:117: 34962: rView": view(b"".join(struct.pack("<3f", *p) for p in pts), 34962), "componentType": 5126, "count": len(pts), "type
+pipeline/blender/causeway/sample/mound.py:118: 34962: w": view(b"".join(struct.pack("<3f", *n) for n in normals), 34962), "componentType": 5126, "count": len(pts), "type
+pipeline/blender/causeway/sample/mound.py:119: 34962: view(b"".join(struct.pack("<2f", p[0], p[2]) for p in pts), 34962), "componentType": 5126, "count": len(pts), "type
+pipeline/blender/causeway/sample/mound.py:120: 34962: ack("<4H", *[round(c * 65535) for c in colour]) * len(pts), 34962), "componentType": 5123, "normalized": True, "cou
+pipeline/blender/causeway/sample/mound.py:121: 34963: View": view(b"".join(struct.pack("<3H", *t) for t in tris), 34963), "componentType": 5123, "count": len(tris) * 3,
+pipeline/sound/lib/format.mjs:77: 32767: out.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(channels[c][i] * 32767))), (i * chann
+pipeline/sound/lib/format.mjs:77: 32767: ath.max(-32768, Math.min(32767, Math.round(channels[c][i] * 32767))), (i * channels.length + c) * 2);
+pipeline/sound/lib/format.mjs:108: 32768: y.from(ch, (_, i) => pcm.readInt16LE((i * count + c) * 2) / 32768));
+pipeline/sound/lib/format.mjs:172: 32768: for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray
+pipeline/sound/lib/format.mjs:172: 32768: 68) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
+pipeline/sound/lib/format.mjs:301: 32768: nder one step of a 16-bit sample (${one(20 * Math.log10(1 / 32768))} dB).` : 'No format that loses nothing passed,
+src/build/notices.test.ts:130: 40000: 00, from: [] }, { name: 'assets/letters-Qq11.woff2', bytes: 40000, from: [at('src', 'letters.woff2')] }];
+src/build/notices.test.ts:138: 35000: es', 'fen-latin-500-normal.woff')}?inline`, renderedLength: 35000 };
+src/build/notices.test.ts:142: 35000: As, p.modules, p.bytes, p.font])).toEqual([['@type/fen', 1, 35000, true]]);
+src/build/notices.test.ts:144: 35000: (https://example.org/fen)\nIn the built scripts: 1 module, 35000 bytes\n');
+src/creatures/fish-shape.ts:164: 34962: e4f534a, bin: 0x004e4942, float: 5126, short: 5123, points: 34962, corners: 34963, triangles: 4 } as const;
+src/creatures/fish-shape.ts:164: 34963: 004e4942, float: 5126, short: 5123, points: 34962, corners: 34963, triangles: 4 } as const;
+src/hands/model.json:114: 37562: "vertices": 37562,
+src/hands/model.json:273: 35698: "bytes": 35698,
+src/perform/perform.test.ts:276: 29160: straight before it (the looks at ticks 16,320 to 16,520 and 29,160 to 29,220 of the take of 2:35 PM MT, Dec 7, went
+src/perform/perform.test.ts:276: 29220: efore it (the looks at ticks 16,320 to 16,520 and 29,160 to 29,220 of the take of 2:35 PM MT, Dec 7, went through a
+src/perform/route.ts:61: 29160: EASURED Dec 7, 2026, 2:36 PM MT, ticks 16,320 to 16,520 and 29,160 to 29,220).
+src/perform/route.ts:61: 29220: c 7, 2026, 2:36 PM MT, ticks 16,320 to 16,520 and 29,160 to 29,220).
+src/perform/stay.ts:6: 40602: found on Dec 7, 2026, 11:39 AM MT, MEASURED on the take of 40,602 ticks): in the hall
+src/perform/whole.test.ts:1298: 33980: put away (MEASURED Dec 8, 2026, 7:06 AM MT: ticks 33,905 to 33,980; SEEN at
+src/perform/whole.test.ts:1405: 34130: * MT: at its rest from tick 34,090 to 34,130, then on to the idol). A take with no such tick i
+src/perform/whole.test.ts:1420: 34315: * (MEASURED Dec 8, 2026, 6:11 PM MT: ticks 34,031 to 34,315, above the lowest tenth at 208 of them). A take w
+src/perform/whole.ts:530: 33980: put away (MEASURED Dec 8, 2026, 7:06 AM MT: ticks 33,905 to 33,980; SEEN at tick 33,940).
+src/perform/whole.ts:1048: 34315: * ticks 34,031 to 34,315, above the lowest tenth at 208 of them; SEEN at t
+src/perform/whole.ts:1853: 34130: SEEN and MEASURED Dec 8, 2026, 12:34 PM MT: ticks 34,090 to 34,130; the lead's note n3030, point 3: "hands and
+src/scenes/escape/sinking.test.ts:231: 38520: M MT: the world's page refused the take at ticks 38,160 and 38,520,
+tests/core/packed/sheet.mjs:9: 32767: const PLACE_STEPS = 32767;
+tests/core/packed/sheet.mjs:78: 34962: 0, byteLength: s.quant.length, byteStride: STRIDE, target: 34962 },
+tests/core/packed/sheet.mjs:79: 34963: pad4(s.quant.length), byteLength: idxBytes.length, target: 34963 },
+tests/core/packed/sheet.mjs:88: 34962: 0, byteLength: s.quant.length, byteStride: STRIDE, target: 34962, extensions: { EXT_meshopt_compression: { buffer:
+tests/core/packed/sheet.mjs:89: 34963: pad4(s.quant.length), byteLength: idxBytes.length, target: 34963, extensions: { EXT_meshopt_compression: { buffer:
+tests/creatures/fish.test.ts:249: 40000: for (const tick of [0, 1, 7, 60, 599, 40000]) {
+tests/sound/files.test.mjs:155: 32767: ate: rate, channels, frames: channels[0].length, fullScale: 32767 / 32768 });
+tests/sound/files.test.mjs:155: 32768: e, channels, frames: channels[0].length, fullScale: 32767 / 32768 });
+tests/sound/files.test.mjs:208: 32767: E(Math.round(Math.cos(2 * Math.PI * 220 * i / rate) * amp * 32767), i * 2);
+tests/sound/fix.test.mjs:32: 32767: const v = Math.max(-32768, Math.min(32767, Math.round(fn(i, frames) * 32768)));
+tests/sound/fix.test.mjs:182: 32768: expect(worst).toBeLessThanOrEqual(0.75 / 32768);
+tests/sound/fix.test.mjs:249: 32768: ed - applied).toBeLessThan(dbOf((linear(c.turnUpToPeakDb) * 32768 + 1) / (linear(c.turnUpToPeakDb) * 32768)));
+tests/sound/fix.test.mjs:249: 32768: .turnUpToPeakDb) * 32768 + 1) / (linear(c.turnUpToPeakDb) * 32768)));
+tests/sound/fix.test.mjs:321: 32768: ed.channels[0][mended.frames - 1])).toBeLessThanOrEqual(1 / 32768);
+tests/sound/fix.test.mjs:377: 32768: ht.channels[0][bought.frames - x])).toBeLessThanOrEqual(1 / 32768);
+tests/sound/helpers.mjs:40: 32767: Math.sin(2 * Math.PI * hz * i / sampleRate) * peak * edge * 32767);
+tests/tools/audiomap.test.mjs:51: 32767: x.length; i += 1) b.writeInt16LE(Math.max(-32767, Math.min(32767, Math.round(x[i] * 32767))), 44 + i * 2);
+tests/tools/audiomap.test.mjs:51: 32767: eInt16LE(Math.max(-32767, Math.min(32767, Math.round(x[i] * 32767))), 44 + i * 2);
+TOTAL 55
