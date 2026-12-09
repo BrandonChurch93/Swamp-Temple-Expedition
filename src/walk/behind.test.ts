@@ -24,10 +24,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { resolve } from 'node:path';
 import { passNow } from '../creatures/alligator/pass.ts';
 import { alligatorNumbers } from '../creatures/alligator/rig.ts';
-import type { Shape, World, WorldState } from './contract.ts';
+import type { Shape, Solid, World, WorldState } from './contract.ts';
 import { REACHED_M } from './drive.ts';
 import { bedsOff, behindLists, cornerLists, dropList, freeFigures, playFree, waysDown, wetOf, type Animal, type BedOff, type FreeList } from './free.ts';
-import { inside, topOf } from './geometry.ts';
+import { bottomOf, gapTo, inside, topOf } from './geometry.ts';
 import { readWalkSources } from './sources-node.ts';
 import { floorAt, makeState, makeWorld, movingOf, noFloorBoxes, setBackPresets, stepState, stillInputs } from './state.ts';
 import { gatherSystems } from './systems.ts';
@@ -134,11 +134,34 @@ describe('the lists behind the broken end and beside the causeway', () => {
     for (const list of lists.filter((l) => !l.name.includes('/beyond/'))) expect(onBeds(broken, list).length, list.name).toBeGreaterThan(0);
   });
 
-  it('fail on the broken copy with the bed beside the causeway as his floor: there the lists beyond the water stand on it', () => {
+  it('are shut from the bed beside the causeway by a wall of the ground, on the broken copy with that bed as his floor too; and fail on the copy broken twice, the bed his floor and that wall out: there the lists beyond the water stand on it', () => {
     const bed = bedOf(areas[wayAt + 1].unit);
     expect(bed).toBeDefined();
+    const beyond = lists.filter((l) => l.name.includes('/beyond/'));
+    expect(beyond.length).toBeGreaterThan(0);
+    const isFloor = (w: World): boolean => w.ground.floors.some((f) => same(f.shape, bed!.shape));
+    const without = (w: World, out: readonly Solid[]): World => ({ ...w, ground: { ...w.ground, solids: w.ground.solids.filter((s) => !out.some((o) => o.id === s.id && same(o.shape, s.shape))) } });
+    // The broken copy is broken: the bed is a floor of its ground, and none of the site's.
     const broken = withBeds(bed!.unit);
-    for (const list of lists.filter((l) => l.name.includes('/beyond/'))) expect(onBeds(broken, list).length, list.name).toBeGreaterThan(0);
+    expect(isFloor(world)).toBe(false);
+    expect(isFloor(broken)).toBe(true);
+    for (const list of beyond) {
+      // The wall: what stands within a body's width of his feet at the end of his press in the broken copy, and reaches from the bed's top to over the water there.
+      const end = playFree(broken, list, () => {});
+      const [x, , z] = end.walker.feet;
+      const shut = broken.ground.solids.filter((s) => gapTo(s.shape, x, z) <= sources.config.walk.bodyWidthM);
+      expect(shut.length, list.name).toBeGreaterThan(0);
+      for (const s of shut) {
+        expect(bottomOf(s.shape), `${list.name}: ${s.id}`).toBeLessThanOrEqual(topOf(bed!.shape) + REACHED_M);
+        expect(broken.ground.waters.filter((w) => gapTo(w.shape, x, z) <= sources.config.walk.bodyWidthM).every((w) => topOf(s.shape) > topOf(w.shape)), `${list.name}: ${s.id}`).toBe(true);
+      }
+      // It shuts the bed: with the bed his floor he still never stands on it.
+      expect(onBeds(broken, list), list.name).toEqual([]);
+      // The copy broken twice: the old claim, whole.
+      expect(onBeds(without(broken, shut), list).length, list.name).toBeGreaterThan(0);
+      // And the key still does its own work behind the wall: the site with the wall out and the key as it is keeps him off the bed.
+      expect(onBeds(without(world, shut), list), list.name).toEqual([]);
+    }
   });
 });
 
