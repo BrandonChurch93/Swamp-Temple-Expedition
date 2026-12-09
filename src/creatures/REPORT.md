@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:19 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:24 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:24 PM MT, Dec 8: the flood takes the fallen spider, measured again on batch 102; the four run
+
+- MEASURED again on my tip with batch 102 in it (`dd9ed6cb6032c7a2a2c127e7d959491a21ca7d5a`; `tests/creatures/whole-take.test.ts` alone, 6:17:50 PM to 6:22:57 PM MT, Dec 8: 32 tests passed, 305.76 s), over the performer's whole take as batch 102 has it, 41,080 ticks: the body lies fallen from tick 23,618; the flood begins at tick 34,204, the first tick the table stands in `escape.altar`, and the body is taken at that same tick (on the take before batch 102: 34,173). He stands then at x -0.10, z -46.00, his feet at y -1.00 and his eyes at y 0.65: 18.00 m from the hall's bounds seen from above. Of the body's 25 places asked none stands in his frame and a straight line from his eyes reaches none: each is cut by the solid the layout names "Back wall, above the far door". His first tick back inside the hall's bounds is tick 36,011, in `escape.roots`, at x 0.04, z -27.99 (before batch 102: 35,956). The test reads every tick from the take itself and names none.
+- THE TAKE DOES NOT MOVE on batch 102 either (MEASURED on `3a970a8678226e1e2aaaa39f445beff5d700861b`, 6:23 PM to 6:24 PM MT: `npm run perform -- --take whole` 0; `npm run take` on the take it wrote: 41,080 ticks, sum `30401a0df83f3471db3049eb509b7cf9b9114378235189aa1e43db4e9f97710f`, the same as `tools/kept-take.json` keeps since batch 102).
+- THE FOUR RUN NOW, alone, on `3a970a8678226e1e2aaaa39f445beff5d700861b` (begun 6:24:32 PM MT; about 70 minutes). That head holds the flood's commit `4cb20be27e656e039f8d234922b47461d9346a55`, main `7119454024f79e9ddecd17261fc615191a8dbf14` with batch 102, and the long report to entry 478. Before them I cleared the build folder `dist` and the tests' builds (scratch that a command makes again; the disk had under 2 GB free: 1,262 MB before, 1,597 MB after).
+- Main has not moved since entry 477.
+- This entry's commit is report text alone over the four's head; it does not move the performer's whole take.
 ## 6:19 PM MT, Dec 8: slip 324 said; the deputy's note n3239; the whole take measured again on batch 102
 
 - SLIP 324 (mine, about 6:16 PM to 6:18 PM MT, Dec 8, nothing running at its start): after a cut of my memory I took ten commands before the reread of my saved brief, though the cut's first line said to read first. What they did: read the last four's status and a listing; moved the last four's logs aside, cleared the build folder `dist` and started the four on `f7af4239`; reworded entry 477 and ran its push, which stopped because main had moved; read what main brought (batch 102); stopped the four by a signal (no red, no green); mended entry 477; pushed it with the merge of main (`dd9ed6cb6032c7a2a2c127e7d959491a21ca7d5a`: report text and the merge alone); brought my working tree to that tip, put a print for the measure into my own test part (not committed) and started the whole take's test; read the texts of my last report twice. No picture seen or made, no mail, nothing removed but `dist`, nothing pushed that moves the take. The reread was then done whole, beside the running test, as reads of text alone.
