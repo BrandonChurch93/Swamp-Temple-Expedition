@@ -1,0 +1,11 @@
+REDRAW START 16:29:41 head 6a982c0a5d9754f4ce3ad686bcec05f833703f8f tree 870af7134d96933d49c189a1ce7ca6a5e42ebc4d status lines 0 disk 3469 MB
+BUILD RC 0 16:30:03 22 s disk 3469 MB status lines 0
+the take file: agent/scenes-far-proof 3a998ba9af0f4a2fb155172f4949696fba65e30a, disc/take-gate-disc.page.json, 961361 bytes, sha256 aeb928944419e5e7302ab568e51a4f3e820d7cf9e176da660117853e57ec76c4
+the take's sum is the one asked
+COMMAND: npm run still -- --scene world --take out/work/gate-disc-redraw/take-gate-disc.page.json --frame 951 --tier rough --out out/work/gate-disc-redraw/disc-frame951.png
+DRAW BEGAN 16:30:03 RC 0 ENDED 16:31:14 71 s disk now 3467 MB, least 3467 MB; status lines 0
+my png: e4b9c5a66bcce7c6a7d1e805074c9b387e0d604aef295d02532d38aeef83e6f7 1076031 bytes
+  the world, the walker at the preset gate, which the page says is built; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1280x720, tier rough (1 sample), 61.85 s to draw, 3.43 s to load
+  sha256 e4b9c5a66bcce7c6a7d1e805074c9b387e0d604aef295d02532d38aeef83e6f7
+  STAND-IN in part: the list the picture is drawn from names 323 built models of 318 parts, and 24 stand-in pieces of 17 parts drawn grey beside them, which stand in for what is not built yet.

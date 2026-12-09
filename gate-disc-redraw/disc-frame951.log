@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --take out/work/gate-disc-redraw/take-gate-disc.page.json --frame 951 --tier rough --out out/work/gate-disc-redraw/disc-frame951.png
+
+still: out/work/gate-disc-redraw/disc-frame951.png
+  the world, the walker at the preset gate, which the page says is built; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1280x720, tier rough (1 sample), 61.85 s to draw, 3.43 s to load
+  sha256 e4b9c5a66bcce7c6a7d1e805074c9b387e0d604aef295d02532d38aeef83e6f7
+  STAND-IN in part: the list the picture is drawn from names 323 built models of 318 parts, and 24 stand-in pieces of 17 parts drawn grey beside them, which stand in for what is not built yet.

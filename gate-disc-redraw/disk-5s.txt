@@ -1,0 +1,14 @@
+16:30:03 disk 3468 MB avail 7117 MB
+16:30:08 disk 3467 MB avail 6179 MB
+16:30:13 disk 3467 MB avail 5647 MB
+16:30:18 disk 3467 MB avail 5546 MB
+16:30:23 disk 3467 MB avail 5497 MB
+16:30:28 disk 3467 MB avail 5286 MB
+16:30:33 disk 3467 MB avail 5350 MB
+16:30:38 disk 3467 MB avail 5268 MB
+16:30:43 disk 3467 MB avail 5327 MB
+16:30:48 disk 3467 MB avail 5297 MB
+16:30:53 disk 3467 MB avail 5310 MB
+16:30:59 disk 3467 MB avail 5385 MB
+16:31:04 disk 3467 MB avail 5397 MB
+16:31:09 disk 3467 MB avail 5389 MB

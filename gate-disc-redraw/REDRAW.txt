@@ -1,0 +1,18 @@
+PERFORM, THE SECOND MACHINE: FAR'S AFTER STILL DRAWN AGAIN FROM MAIN (the deputy's note n3601; the lead's order of 2:34 PM MT, Dec 9, point 3). Written 4:31 PM MT, Dec 9, 2026 (the clock). MEASURED.
+One draw, once, the plain still only. Nothing is said here of how it looks; I judge nothing.
+
+main: 6a982c0a5d9754f4ce3ad686bcec05f833703f8f (the record: commitDirty False, drawnBy.changed False); detached in my one scratch worktree, npm run build rc 0, no tracked file edited; git status 0 lines before and after.
+The take file, by git: agent/scenes-far-proof 3a998ba9af0f4a2fb155172f4949696fba65e30a, disc/take-gate-disc.page.json, 961,361 bytes,
+  sha256 aeb928944419e5e7302ab568e51a4f3e820d7cf9e176da660117853e57ec76c4: the sum asked, checked on arrival.
+The command line as run (in the worktree):
+  npm run still -- --scene world --take out/work/gate-disc-redraw/take-gate-disc.page.json --frame 951 --tier rough --out out/work/gate-disc-redraw/disc-frame951.png
+Drawn 16:30:03 to 16:31:14 MT, rc 0; the record's "made": 2026-12-09T23:31:11.839Z; 1280 by 720 by the record, 1280 by 720 by the file's own header; tier rough (1 sample); diagnostic None; frame index 951, tick 1902.
+
+sha256 of my png (disc-frame951.png, 1,076,031 bytes):  e4b9c5a66bcce7c6a7d1e805074c9b387e0d604aef295d02532d38aeef83e6f7
+sha256 of far's after still (the note, point 4):       e4b9c5a66bcce7c6a7d1e805074c9b387e0d604aef295d02532d38aeef83e6f7
+EQUAL: the two sums are the same.
+pixelSha256 by my record: da3f7b2a34b8668414fdf77fa85d8af3c5dd6ef9059599e839cb42cbcb2307a8 (far's paper, disc/take38-OFFER.md line 26, names da3f7b2a34b8668414fdf77fa85d8af3c5dd6ef9059599e839cb42cbcb2307a8: the same).
+
+The machine: space-sandbox, linux 6.1.155, 4 cores; browser 159.0.8154.6; ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver).
+Disk by df: 3,470 MB before; least while the draw ran 3,467 MB.
+Files here: disc-frame951.png, disc-frame951.json (its record), disc-frame951.log (the tool's lines), build.log, disk-5s.txt, outer.out, redraw-disc.sh.txt (the script).
