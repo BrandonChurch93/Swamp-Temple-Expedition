@@ -10,14 +10,14 @@
         "words": "Brandon, Dec 6, 2026, 10:01 PM MT, in the build's chat: \"Continue working for another 36 hours, updating everything until it matches the quality bar\""
       }
     ],
-    "usedHours": 69.94539583333332,
+    "usedHours": 70.92009999999999,
     "startedAt": "2026-12-04T21:27:55.980Z",
-    "running": true,
+    "running": false,
     "buildTeamDone": false,
-    "check": "not reached"
+    "check": "waiting"
   },
-  "lastTickAt": "2026-12-09T03:57:38.330Z",
-  "lastStatusAt": "2026-12-09T03:57:38.330Z",
+  "lastTickAt": "2026-12-09T05:25:06.073Z",
+  "lastStatusAt": "2026-12-09T04:56:07.265Z",
   "log": [
     {
       "at": "2026-12-03T00:47:28.852Z",
@@ -158,6 +158,18 @@
     {
       "at": "2026-12-08T13:15:44.444Z",
       "what": "no time added: a gap of 66 minutes, longer than a working task leaves (60 minutes)"
+    },
+    {
+      "at": "2026-12-09T05:25:06.073Z",
+      "what": "no time added: the start of a task"
+    },
+    {
+      "at": "2026-12-09T05:25:06.073Z",
+      "what": "quality clock resting: quality check sent 10:07 PM MT Dec 8; quality work stopped; waiting for Brandon"
+    },
+    {
+      "at": "2026-12-09T05:25:06.073Z",
+      "what": "quality check: not reached -> waiting"
     }
   ],
   "build": {
@@ -165,12 +177,12 @@
     "hoursByPhase": {
       "0": 2.981285555555555,
       "1": 2.7015980555555554,
-      "2": 98.18583500000003
+      "2": 99.1605391666667
     }
   },
   "task": {
-    "number": 31,
-    "startedAt": "2026-12-08T13:15:44.444Z",
+    "number": 32,
+    "startedAt": "2026-12-09T05:25:06.073Z",
     "bootId": "b47d8f81-432d-4038-b75b-cc342f60ac59"
   }
 }

@@ -11,7 +11,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 2 (the sound test, from Phase 2; holds every further paid ElevenLabs call, except the remakes his notes on the test ask for): not reached
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
-- Quality check: not reached
+- Quality check: waiting
 - Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active. The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2`; read again in Phase 0 at commit `7921650`: five files the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E); `HOUSE-RULES.md` copied again from commit `3b39dff`.
@@ -311,12 +311,13 @@ The rule this section follows: Phase 0 records here, word for word, the opener t
 
 Last tick of `npm run clock`.
 
-- Clock tick, Dec 8, 2026, 8:57 PM MT. 1 minutes added to the build time of Phase 2, and to the quality clock.
-- Quality clock: 69.9 of 72.0 hours used, 2.1 left (running).
+- Clock tick, Dec 8, 2026, 10:25 PM MT. No time added: the start of a task.
+- Quality clock: 70.9 of 72.0 hours used, 1.1 left (resting).
 - Kept for the finished film: 36.0 hours. Free before the build team has finished: 0.0 hours.
 - Hours added on Brandon's word: 36.0 (1 time).
 - Project score: none yet. Lowest scene: none yet (0 of 14 units judged).
-- Build time so far, measured only (build work has no hour cap): 103.9 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 98.2).
+- Quality check: waiting.
+- Build time so far, measured only (build work has no hour cap): 104.8 hours (Phase 0: 3.0; Phase 1: 2.7; Phase 2: 99.2).
 
 The file is `kit/CLOCK.json`. The kit shipped it with the quality hours and Brandon's words for them; `npm run clock` keeps those keys as they are and adds two of its own, `build` (the phase in hand and the build hours measured for each phase) and `task` (the number of the task and the machine's start mark). A tick adds the time since the tick before; it adds none at the start of a task, after a restart of the machine, or after a gap of more than 60 minutes (twice `work.statusMaxGapMinutes`), and writes down each time it added none. The script decides nothing.
 
@@ -1010,7 +1011,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs. The first review stop delivered names that in one line, with no question (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1550 MB free (MEASURED Dec 8, 8:57 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
+- Disk: 1524 MB free (MEASURED Dec 8, 10:25 PM MT), under `work.freeDiskGb`. Whole-world page tests run on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: line lengths and pair adjustments come from the font (STATED by `engine_builder`, on `main`); how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -2825,6 +2826,13 @@ none
 - Dec 8, 2026, 8:56 PM MT: compaction, the four-hundred-and-seventy-ninth; picture check pass, 26 of 26 (8:56 PM). late, the thirty-third: a note to ten builders went first; no picture opened.
 - Dec 8, 2026, 8:57 PM MT: Fault 33: 8:50 PM MT, the deputy's: the 479th reading came after a note to ten builders. Mend: none new; the rule stands as written.
 - Dec 8, 2026, 8:57 PM MT: Hourly package; alligator and hands drawn, so all fourteen units have a pair for the quality check; fault 33 entered above. Clock ticked 8:57 PM. Package: `out/work/share/s3221/`.
+- Dec 8, 2026, 10:20 PM MT: compaction, the four-hundred-and-eightieth; picture check pass, 26 of 26 (10:05 PM). late, the thirty-fourth: a notes file, a mail to the lead and a saved mail went first; no picture opened.
+- Dec 8, 2026, 10:20 PM MT: Fault 34: 9:57 PM MT, the deputy's: the 480th reading came after a notes file, a mail to the lead and a saved mail. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 10:20 PM MT: The lead's word, 10:18 PM MT: the QUALITY CHECK reached Brandon at 10:07 PM MT, at 4 of 10, the 72.0 hours used up. The Quality check line reads waiting; quality work is stopped; no clock tick since 9:56 PM.
+- Dec 8, 2026, 10:25 PM MT: The lead's order, 10:24 PM MT: one clock run, --start --quality off --check waiting. No time added (MEASURED: 70.9201 before and after); the quality clock rests, its check reads waiting. Ticks go on at each status.
+- Dec 8, 2026, 10:25 PM MT: Quality record: 70.92 hours counted. Uncounted: 1.1 hours at the 6:15 AM tick of Dec 8, and the minutes from the 9:56 PM tick to the 10:04 PM stop. The check counted them: 72.0 of 72.0 reached.
+- Dec 8, 2026, 10:42 PM MT: compaction, the four-hundred-and-eighty-first; picture check pass, 26 of 26 (10:41 PM). late, the thirty-fifth: a poll, a script, a saved mail, two notes to builders and a proof draw went first; no picture opened.
+- Dec 8, 2026, 10:42 PM MT: Fault 35: 10:38 PM MT, the deputy's: the 481st reading came after a poll, a script, a saved mail, two notes to builders and a proof draw. Mend: none new; the rule stands as written.
 
 ## From planning (Dec 1, 2026)
 
