@@ -1,9 +1,15 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 6:38 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 6:55 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 6:55 PM MT, Dec 8: the four still run on the head that holds the flood's change; main's kit text merged
+
+- THE FOUR STILL RUN, alone, on `3a970a8678226e1e2aaaa39f445beff5d700861b` (begun 6:24:32 PM MT, Dec 8): tsc 0 and the build 0 are printed; the tests are under way. Beside them I run only the wait, this text and my state file's lines; no picture is opened or made and no code is read.
+- Free room on my machine: 531 MB, read with this entry's clock (1,242 MB at 6:32 PM MT). It is under 2 GB; the tests' own page builds take it while they run, and I clear nothing beside a running four. Should a test end red by a full disk, that is no red and no green: I make room and run it again alone, and name the free MB.
+- Main moved to `9cc2a3adf193a85ff5d2ff594acab0ac2642b0db` (MEASURED by git: `kit/CLOCK.json` and `kit/PROGRESS.md` alone; the record's clock tick of 6:49 PM MT and the lead's hourly lines; nothing of my folders, no code, no data). It is merged with this entry. The four's head holds main as it stood with batch 102; what main brought since is the kit's text alone.
+- This entry's commit is report text alone over the four's head; it does not move the performer's whole take.
 ## 6:38 PM MT, Dec 8: the report for the limit of 6:55 PM is out; the four still run
 
 - My report for the limit of 6:55 PM MT is on `agent/creatures-report` since 6:32 PM MT (`d4c32964d1115d03f4f6394f63c86dead5d4bbb0`; `report.md` alone). Its ten texts, first written from carried words (slip 325, entry 480), were checked after the reread against my state file, the test's own numbers, my saved mail to the deputy and the stills' status file; three were mended (why the first still of main's spider frame was void; the scratch probe's second number; what batch 102 brought into my folders), and the lines on the pictures were set back to the three I wrote after opening them at 4:24 PM MT. Its three pictures are those of my last report, unchanged and not opened again: beside the running four I open and make no picture. Its `FOR THE BATCH:` line stays at `22845f6271d461d49694abd94e6b55b45d1b1033`, which main holds since batch 102, and names `3a970a8678226e1e2aaaa39f445beff5d700861b` as not offered until its four end green.
