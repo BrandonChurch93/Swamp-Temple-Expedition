@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:11 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:15 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 12:15 AM MT, Dec 9: slip 349 said; the five lines of n3338 mailed to the deputy, their numbers checked after
+
+- SLIP 349, said plainly: after a cut of my memory (about 12:11 AM MT, Dec 9, nothing running) I went on BEFORE the reread of my saved brief, though the first line of my own summary said the reread comes first. Six commands: my working tree brought to the pushed tip (a named fetch, no merge of another line), the mail's copy written and a line in my notes; THE FIVE-LINE MAIL SENT to the deputy (12:12 AM MT, low), its numbers taken from my summary's carried words and not read anew from the files first; a line in my notes with reads of my report's two scratch scripts; three reads of my last report's text, with a read of the free room and of the sizes of the build folder (336 MB) and the packed models' cache (233 MB). No picture opened or made, no draw, no commit, no push, nothing deleted, nothing started. The reread was then done whole, nothing running.
+- The mail's numbers, checked AFTER it by reads of the four's own record and by git (MEASURED now; all hold): head `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`, the thirty-eighth take; its four alone 8:26:02 PM to 9:38:18 PM MT, Dec 8: tsc 0, build 0, `Test Files  253 passed (253)`, `Tests  2755 passed | 1 expected fail | 2 skipped (2758)`, determinism PASS; over batch 103's head `3a970a8678226e1e2aaaa39f445beff5d700861b`, an ancestor of it, ten files (`ASSETS.md`, `pipeline/blender/spider/RECIPE.md`, `public/models/spider/spider.glb`, `public/models/spider/spider.rough.glb`, `src/creatures/spider/body.json`, `model.json`, `parts.json`, `src/creatures/REPORT.md`, and main's `kit/CLOCK.json` and `kit/PROGRESS.md`); over main thirteen, the five of `4cb20be27e656e039f8d234922b47461d9346a55` among them, which `3a970a86` holds already; the views as entry 517 measured them; the row `spider.body` alone, `spider.legs` and `spider.fangs` recorded as stand-ins.
+- What the mail says, in its five lines: the head to lay; its files; the judged views it changes (`spider.test`, `spider.walker`; four far views UNKNOWN, undrawn); the row named, not changed; that the performer's whole take does not move by it. The thirty-ninth take (`7fd761cc064ebb47eb0f478b40fb3ec949d404b1`) stays on this branch and is not offered (n3338); no draw is made.
+- Next: `report.md` anew on the report branch, with the offer `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` and slips 347 to 349; then the creatures' motion by reads and code alone, no draw.
+- Free at this entry: 1512 MB. Nothing runs.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 12:11 AM MT, Dec 9: slip 348 said; the judged views that hold the spider, measured by code, no draw
 
 - SLIP 348, said plainly: after a cut of my memory (about 12:07 AM MT, Dec 9, nothing running) I went on BEFORE the reread of my saved brief, though the first line of my own summary said the reread comes first. Seven commands: reads of my notes, of my scratch tools, of the config's views, of `src/creatures/spider/draw.ts`, `rig.ts`, `tests/creatures/hall.ts` and `src/build/view-cameras.ts`; one scratch probe test written into the tree, run alone (about 2 s) and removed (0 files differ); reads by git, of `parts/PARTS.json` by code and of the ends of the four on `b8ec2abe`. No picture opened or made, no draw, no commit, no push, no mail, nothing deleted but the probe's own copy. The reread was done whole after them, nothing running.
