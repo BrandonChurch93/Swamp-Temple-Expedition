@@ -582,6 +582,13 @@ def things():
         used = sorted({k for q in F for k in q}); at = {k: n_ for n_, k in enumerate(used)}
         sh.add([V[k] for k in used], [[at[k] for k in q] for q in F], [UV[k] for k in used], [M[k] for k in used], [TN[k] for k in used] if TN else None); heads += 1
         facts.setdefault('heads', []).append({'thing': K['thing'], 'cells': [nu, nv], 'faces': len(F)})
+
+    K = T.get('joins')
+    if K:   # take 55: the floors the walk joins where the layout lists none (`joinsOf`): one worn stone of the floor each, inside the floor's own box as the row gives it
+        for row in K['rows']:
+            lo, hi = box_of(row)
+            block(shape(f"{UNIT}.{slug(row['name'])}", slug(K.get('material', ST['floor']['material']))), lo, hi, rng_for(row['name']), seen=((1, 1),) + SIDES, unseen=((1, -1),), of={**ST['floor'], **K.get('of', {})})
+        facts['joins'] = len(K['rows'])
     return facts
 
 def algae():

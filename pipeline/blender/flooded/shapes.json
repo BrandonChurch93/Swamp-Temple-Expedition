@@ -3084,6 +3084,51 @@
    "from01": 0.45,
    "edge01": 0.25,
    "by01": 0.8
+  },
+  "joins": {
+   "note": "Take 55 (Dec 8, 2026): the three floors that the walk joins where the layout lists none (src/scenes/logrun/blockout.ts, `joinsOf`: where the way of the layout crosses ground of the room that no floor of the layout lies under, the walk lays a floor of the doorway's width at the height of the floor before it). parts/PARTS.json held them as grey stand-ins with no made file. Each is built as one worn stone of the room's floor (`stone.floor`, with `of` over it), inside the floor's own box: 1 is the sill between the hall's paving and the first step down; 2 lies between the last step down and the landing at the foot of the stair; 3 lies under the far door. They are no solids of world/layout.json, so their boxes stand here as rows: `centre` and `size` are the walk's own numbers, as `joinsOf` gave them on main 59ce76b4 (read by a probe, not typed by hand), and the unit's test (src/scenes/flooded/made.test.ts) holds each made file to the box the walk makes that day: where the walk's floors move, the test fails and the bake runs again with new rows. No point of the layout moves; what the walker stands on is the walk's floor as before. Taken back by removing this key: the bake is then the same bytes as take 54's.",
+   "of": {},
+   "rows": [
+    {
+     "name": "Floor joined where the layout lists none, 1",
+     "centre": [
+      0,
+      -1.25,
+      -28.33409090909091
+     ],
+     "size": [
+      1.2,
+      2.5,
+      0.6772727272727301
+     ]
+    },
+    {
+     "name": "Floor joined where the layout lists none, 2",
+     "centre": [
+      0,
+      -2.25,
+      -31.722727272727276
+     ],
+     "size": [
+      1.2,
+      0.5,
+      0.3909090909090914
+     ]
+    },
+    {
+     "name": "Floor joined where the layout lists none, 3",
+     "centre": [
+      0,
+      -2.35,
+      -39.24285714285715
+     ],
+     "size": [
+      1.2,
+      0.2999999999999998,
+      0.7142857142857124
+     ]
+    }
+   ]
   }
  }
 }
