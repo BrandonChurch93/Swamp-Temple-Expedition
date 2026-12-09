@@ -1564,7 +1564,7 @@ def way_vines(s, part, rng):
     """Thick vines that close a way of another unit (the lead's note n2630, Dec 4, 2026, 8:10 PM MT, point 1: the causeway's thick vines out of their grey slab). A FIRST
     TAKE, WHOLE ONLY: stems of three girths that hang from the top of the layout's solid down to its foot, each wandering across and in depth and thinning to its foot,
     the thick ones with a strand wound round them, made as the boardwalk curtain's stems are (woody) and wearing their skin; every middle line is held inside the solid,
-    which is where the layout has them. The cut piece (wayVines.cutOpen, Dec 9, 2026): at this function's end, at rest; the boardwalk curtain's nodes are not made here.
+    which is where the layout has them. The cut piece (wayVines.cutOpen, Dec 9, 2026): at this function's end, a file of nodes as the boardwalk curtain's cut file is (take 164).
     Take 80: the heavy stems sweep across from the two sides and the lesser ones hang from them (shapes.json, wayVines.sweeps and its note)."""
     V = SH['wayVines']; sh = shape(part, V['material']); c, ax, az = frame_of(s); w, h, d = s['size']; up = Vector((0, 1, 0)); top = c.y + h / 2; made = {}
     def held(p, r):
@@ -1731,51 +1731,85 @@ def way_vines(s, part, rng):
         print('WAY VINES LEAVES', json.dumps({'masses': made.get('leafMass', 0), 'lowestOverPavingM': round(low - (top - h), 3), 'highestOverPavingM': round(hi_ - (top - h), 3), 'solidTopOverPavingM': h, 'sprigTriangles': len(lsh.f), 'massTriangles': len(csh.f)}))
     Co = V.get('cutOpen')
     if Co:
-        # THE CUT PIECE, AT REST (the lead's word of Dec 9, 2026, 2:05 PM MT; the deputy's notes n3517 and n3520): a file of its own beside the whole one, ONE take.
-        # kit/02-SUBJECT.md, line 97: "Cut through with machete swings; cut pieces fall and float"; line 63: "in the picture vines hang at both sides and do not
-        # close it" (S04). The same stems from the same streams: the limb, its forks, the leaves (all of them over the solid's top) and every stem that hangs clear
-        # of the way stand as in the whole piece. A stem is cut where its middle line passes through the opening: nearer than halfM (and up to halfMoreM more,
-        # each stem its own) across from the way's middle line, and lower than a height of its own out of cutOverPavingM over the paving. What still hangs from
-        # the limb, or from a stem at a place that still hangs, stays, its end torn and of the curtain's cut wood. Everything else of the stem lies on the paving
-        # in lengths out of lengthM, each laid flat near where it hung (within spreadM across of it, its middle no farther than withinHalfM from the way's middle
-        # line and up to alongM before or behind the vines, no point of it farther than edgeHalfM across: the kerbs), turned its own way and bent by up to
-        # turnRad from end to end, at the place out of `tries` that lies farthest from the lengths laid before it. A length is the stem's own: its girth, its
-        # strand, and the skin it wore at that place along the stem. NOTHING MOVES: no node, no chip, no fall (the lead rules on a fall after this form).
+        # THE CUT PIECE (the lead's word of Dec 9, 2026, 2:05 PM MT, and his ruling of 2:28 PM MT: with the fall; the deputy's notes n3517, n3540 and n3545):
+        # a file of its own beside the whole one. Take 163 made it at rest, in one shape; take 164 makes it a file of nodes, as the boardwalk curtain's cut
+        # file is, so that the page lets the lengths fall by the ticks of the unit's slot (src/scenes/boardwalk/moves.ts reads the rows).
+        # kit/02-SUBJECT.md, line 97: "Cut through with machete swings; cut pieces fall and float"; line 229: "Cut pieces fall, and float where there is
+        # water"; line 63: "in the picture vines hang at both sides and do not close it" (S04). The same stems from the same streams: the limb, its forks,
+        # the leaves (all of them over the solid's top) and every stem that hangs clear of the way stand as in the whole piece. A stem is cut where its middle
+        # line passes through the opening: nearer than halfM (and up to halfMoreM more, each stem its own) across from the way's middle line, and lower than
+        # a height of its own out of cutOverPavingM over the paving. What still hangs from the limb, or from a stem at a place that still hangs, stays, its
+        # end torn and of the curtain's cut wood: the node `still`, which does not move. Everything else of the stem is cut into lengths out of lengthM, each
+        # a node `length-NN`: made where it hung (so the fall begins in the whole vines' own place), it drops on its lower end (the curtain's gravity and
+        # shares of the fall's time, its start out of startShare) and topples to its rest: lying as flat as it can (it is stiff: it keeps the bow it hung
+        # in) on the paving, near where it hung (within spreadM across of it, its middle no farther than withinHalfM from the way's middle line and up to
+        # alongM before or behind the vines, no point of it farther than edgeHalfM across: the kerbs), turned its own way, at the place out of `tries` that
+        # lies farthest from the lengths laid before it. onWater: the `count` lengths that hung farthest from the middle line (of those that hung
+        # fromOverPavingM over the paving or higher and are no longer than lengthAtMostM) go over the kerb of their side and end on the water beside the
+        # deck, half sunk (sunkOfRadius), where the layout has water: clear of the kerbs and of the wings of the head platforms.
         # The cut piece draws from streams of its own and is made after the whole piece is whole, so the whole piece is made as before.
-        cut = f'{part}#cut'; bsh = shape(cut, V['material']); ends = shape(cut, SH['curtain']['cutEndMaterial']); paving = top - h; laid = []; kept = {}
-        tally = {'whole': 0, 'stubs': 0, 'lengths': 0, 'lyingM': 0.0, 'shortestM': 1e9, 'longestM': 0.0}
+        unit_ = part.split('.', 1)[0]; cut = f'{part}#cut'; still = f'{cut}@still'; NODES[still] = {'node': 'still', 'pivot': Vector((0, 0, 0)), 'p': Vector((0, 0, 0)), 'q': Quaternion()}
+        bsh = shape(still, V['material']); ends = shape(still, SH['curtain']['cutEndMaterial']); paving = top - h; laid = []; kept = {}; pieces = []
+        Mv = SH['curtain']['moves']; fall_s = CFG['units'][unit_]['build']['cut']['fallSeconds']; Ow = Co['onWater']
+        there = next(a_ for a_ in LAY['areas'] if a_.get('unit') == unit_); water = there.get('water_level_y', LAY.get('water_level_y'))
+        kerbs = [t_ for t_ in there['solids'] if t_['name'] in Ow['kerbs']]; wings = [t_ for t_ in there['solids'] if t_['name'] in Ow['wings']]
+        if len(kerbs) != len(Ow['kerbs']) or len(wings) != len(Ow['wings']) or water is None: raise SystemExit(f'{unit_}: the kerbs, the wings or the water of wayVines.cutOpen.onWater are not in the layout')
+        kerb_out = max(abs((Vector(t_['centre']) - c).dot(ax)) + t_['size'][0] / 2 for t_ in kerbs); kerb_top = max(t_['centre'][1] + t_['size'][1] / 2 for t_ in kerbs)
+        # Where a wing stands, in the solid's frame: from how far across, and between which places along the way.
+        wing_at = [((Vector(t_['centre']) - c).dot(ax), t_['size'][0] / 2, (Vector(t_['centre']) - c).dot(az), t_['size'][2] / 2) for t_ in wings]
+        tally = {'whole': 0, 'stubs': 0, 'lengths': 0, 'onWater': 0, 'lyingM': 0.0, 'shortestM': 1e9, 'longestM': 0.0, 'highestRestM': 0.0}
         for mat_, shp_ in list(PARTS[part].items()):
             if mat_ == V['material']: continue
-            t_ = shape(cut, mat_); t_.v, t_.f, t_.uv, t_.col = list(shp_.v), list(shp_.f), list(shp_.uv), list(shp_.col)
+            t_ = shape(still, mat_); t_.v, t_.f, t_.uv, t_.col = list(shp_.v), list(shp_.f), list(shp_.uv), list(shp_.col)
         torn_at = lambda m_, q_: m_['rad'][q_] * torn_of(m_['rad'][q_], m_['st'].get('fibres'))
-        def lay(m_, a_, b_, r_):
-            """One length of a stem, from its point a_ to its point b_, laid on the paving."""
-            pts_, rad_, st_ = m_['pts'], m_['rad'], m_['st']; n_ = len(pts_) - 1; seg = [(pts_[q_ + 1] - pts_[q_]).length for q_ in range(n_)]; long_ = sum(seg[a_:b_])
-            mid = sum((pts_[q_] - c).dot(ax) for q_ in range(a_, b_ + 1)) / (b_ - a_ + 1); mid = max(-Co['withinHalfM'], min(Co['withinHalfM'], mid))
-            def flat_of(x0, z0, th, turn):
-                out = [(0.0, 0.0)]; run_ = 0.0
-                for q_ in range(a_, b_):
-                    ang = th + turn * ((run_ + seg[q_] / 2) / long_ - 0.5); out.append((out[-1][0] + math.cos(ang) * seg[q_], out[-1][1] + math.sin(ang) * seg[q_])); run_ += seg[q_]
-                mx = sum(o_[0] for o_ in out) / len(out); mz = sum(o_[1] for o_ in out) / len(out)
-                return [(o_[0] - mx + x0, o_[1] - mz + z0) for o_ in out]
+        def lay(k_, m_, a_, b_, wet_):
+            """One length of a stem, from its point a_ to its point b_: a node made where it hung, with its rest and its fall."""
+            pts_, rad_, st_ = m_['pts'], m_['rad'], m_['st']; n_ = len(pts_) - 1; own = f'{cut}@length-{k_:02d}'; r_ = rng_for(f"{st_['key']}:cut:lay:{a_}:{b_}")
+            nsh = shape(own, V['material']); nends = shape(own, SH['curtain']['cutEndMaterial'])
+            woody(nsh, pts_, rad_, st_, nends, torn=(torn_at(m_, b_) if b_ < n_ else 0.0), torn_start=torn_at(m_, a_), only=(a_, b_))
+            lo_end, hi_end = (b_, a_) if pts_[b_].y <= pts_[a_].y else (a_, b_); foot = pts_[lo_end].copy(); fi = lo_end - a_
+            local = [p_ - foot for p_ in pts_[a_:b_ + 1]]; lr = [rad_[q_] * (1 + 2 * st_['twin']) for q_ in range(a_, b_ + 1)]; girth = max(lr)
+            chord = pts_[hi_end] - foot; long_ = sum((pts_[q_ + 1] - pts_[q_]).length for q_ in range(a_, b_))
+            mid = sum((p_ - c).dot(ax) for p_ in pts_[a_:b_ + 1]) / len(local); side = 1.0 if mid >= 0 else -1.0
+            def turned(th, x0, z0):
+                """Laid along the heading th with its middle at x0 across and z0 along: the turn (rolled about the heading until it lies as flat as it can),
+                how low its skin reaches under its lower end, and where its points lie across and along."""
+                h_ = ax * math.cos(th) + az * math.sin(th); align = chord.normalized().rotation_difference(h_); best_ = None
+                for j_ in range(24):
+                    q_ = Quaternion(h_, 2 * math.pi * j_ / 24) @ align; ys = [(q_ @ p_).y for p_ in local]
+                    lo_ = min(y_ - g_ for y_, g_ in zip(ys, lr)); hi_ = max(y_ + g_ for y_, g_ in zip(ys, lr))
+                    if best_ is None or hi_ - lo_ < best_[0]: best_ = (hi_ - lo_, q_, lo_)
+                _, q_, lo_ = best_; flat = [((q_ @ p_).dot(ax), (q_ @ p_).dot(az)) for p_ in local]
+                mx = sum(o_[0] for o_ in flat) / len(flat); mz = sum(o_[1] for o_ in flat) / len(flat)
+                return q_, lo_, [(o_[0] - mx + x0, o_[1] - mz + z0) for o_ in flat], best_[0]
+            def fits(flat):
+                if not wet_: return max(abs(o_[0]) for o_ in flat) <= Co['edgeHalfM']
+                if min(side * o_[0] for o_ in flat) - girth < kerb_out + Ow['clearM']: return False
+                # Not where a wing of a head platform stands: there is no water there.
+                return not any(abs(o_[0] - wx) < wh + girth + Ow['clearM'] and abs(o_[1] - wz) < wd + girth + Ow['clearM'] for o_ in flat for wx, wh, wz, wd in wing_at)
             best = None
-            for _try in range(Co['tries']):
-                flat = flat_of(max(-Co['withinHalfM'], min(Co['withinHalfM'], mid + r_.uniform(-1, 1) * Co['spreadM'])), r_.uniform(-1, 1) * Co['alongM'], r_.uniform(0, 2 * math.pi), r_.uniform(-1, 1) * Co['turnRad'])
-                if max(abs(o_[0]) for o_ in flat) > Co['edgeHalfM']: continue
-                score = min((math.hypot(o_[0] - g_[0], o_[1] - g_[1]) for o_ in flat for g_ in laid), default=1e9)
-                if best is None or score > best[0]: best = (score, flat)
-            flat = best[1] if best else flat_of(mid, 0.0, math.pi / 2, 0.0)  # no room found at any turn: along the way, under where it hung
-            unit2 = lambda u_, v_: (lambda l_: ((u_ / l_, v_ / l_) if l_ > 1e-9 else (0.0, 1.0)))(math.hypot(u_, v_))
-            d0 = unit2(flat[1][0] - flat[0][0], flat[1][1] - flat[0][1]); d1 = unit2(flat[-1][0] - flat[-2][0], flat[-1][1] - flat[-2][1]); at = [None] * (n_ + 1)
-            for q_ in range(a_, b_ + 1): at[q_] = flat[q_ - a_]
-            for q_ in range(a_ - 1, -1, -1): at[q_] = (at[q_ + 1][0] - d0[0] * seg[q_], at[q_ + 1][1] - d0[1] * seg[q_])
-            for q_ in range(b_ + 1, n_ + 1): at[q_] = (at[q_ - 1][0] + d1[0] * seg[q_ - 1], at[q_ - 1][1] + d1[1] * seg[q_ - 1])
-            # The whole stem's line laid out flat, of which woody makes this length alone: so the length wears what the stem wore at that place along it.
-            line = []
-            for q_ in range(n_ + 1):
-                p_ = c + ax * at[q_][0] + az * at[q_][1]; p_.y = paving + rad_[q_] * (1 + 2 * st_['twin']) + Co['overPavingM']; line.append(p_)
-            woody(bsh, line, rad_, st_, ends, torn=(torn_at(m_, b_) if b_ < n_ else 0.0), torn_start=torn_at(m_, a_), only=(a_, b_))
-            laid.extend(flat); tally['lengths'] += 1; tally['lyingM'] += long_; tally['shortestM'] = min(tally['shortestM'], long_); tally['longestM'] = max(tally['longestM'], long_)
+            for _try in range(Co['tries'] * (4 if wet_ else 1)):
+                if wet_: got = turned(math.pi / 2 + r_.uniform(-1, 1) * Ow['turnRad'], side * (kerb_out + r_.uniform(*Ow['offKerbM'])), r_.uniform(*Ow['alongM']))
+                else: got = turned(r_.uniform(0, 2 * math.pi), max(-Co['withinHalfM'], min(Co['withinHalfM'], mid + r_.uniform(-1, 1) * Co['spreadM'])), r_.uniform(-1, 1) * Co['alongM'])
+                if not fits(got[2]): continue
+                score = min((math.hypot(o_[0] - g_[0], o_[1] - g_[1]) for o_ in got[2] for g_ in laid), default=1e9)
+                if best is None or score > best[0]: best = (score, got)
+            if best is None and wet_: return False  # no room on the water for it: it lies on the paving like the others
+            # No room found at any turn: along the way, under where it hung.
+            q_, lo_, flat, tall = best[1] if best else turned(math.pi / 2, max(-Co['withinHalfM'], min(Co['withinHalfM'], mid)), 0.0)
+            base = (water - Ow['sunkOfRadius'] * girth) if wet_ else (paving + Co['overPavingM'])
+            rest = c + ax * flat[fi][0] + az * flat[fi][1]; rest.y = base - lo_
+            if wet_:
+                # Over the kerb of its side, then down to the water.
+                drop = c + ax * (side * (kerb_out + girth + Ow['clearM'])) + az * (((foot - c).dot(az) + (rest - c).dot(az)) / 2); drop.y = kerb_top + girth + Ow['clearM']
+            else: drop = Vector((foot.x, min(foot.y, paving + lr[fi]), foot.z))
+            share = max(Mv['dropShare'][0], min(Mv['dropShare'][1], math.sqrt(2 * max(0.0, foot.y - drop.y) / Mv['gravityMps2']) / fall_s))
+            NODES[own] = {'node': f'length-{k_:02d}', 'pivot': foot, 'p': rest, 'q': q_,
+                          'moves': {'kind': 'fall', 'startShare': round(r_.uniform(*Co['startShare']), 3), 'dropShare': round(share, 3), 'from': [round(v_, 4) for v_ in foot], 'drop': [round(v_, 4) for v_ in drop]}}
+            laid.extend(flat); tally['lengths'] += 1; tally['onWater'] += 1 if wet_ else 0; tally['lyingM'] += long_; tally['shortestM'] = min(tally['shortestM'], long_); tally['longestM'] = max(tally['longestM'], long_)
+            if not wet_: tally['highestRestM'] = max(tally['highestRestM'], tall + Co['overPavingM'])
+            print('WAY VINES LIES', f'length-{k_:02d}', 'on the water' if wet_ else 'on the paving', 'lengthM', round(long_, 2), 'girthM', round(2 * girth, 3), 'hungAcrossM', round(mid, 2), 'footFromM', round(foot.y - paving, 2), 'restAcrossM', [round(min(o_[0] for o_ in flat), 2), round(max(o_[0] for o_ in flat), 2)], 'restAlongM', [round(min(o_[1] for o_ in flat), 2), round(max(o_[1] for o_ in flat), 2)])
+            return True
         for i_, m_ in enumerate(made_stems):
             pts_, rad_, st_ = m_['pts'], m_['rad'], m_['st']; n_ = len(pts_) - 1; key_ = st_['key']
             if ':way-vine:limb' in key_:
@@ -1809,11 +1843,16 @@ def way_vines(s, part, rng):
                     want = r_.uniform(*Co['lengthM']); e_ = j_ + 1
                     while e_ < b_ and sum(seg[j_:e_]) < want: e_ += 1
                     if sum(seg[e_:b_]) < Co['lengthM'][0]: e_ = b_  # what would be left is too short for a length of its own: it stays on this one
-                    lay(m_, j_, e_, r_); j_ = e_
-        low = min(v_[1] for v_ in bsh.v) - paving; box = sum(1 for i_, m_ in enumerate(made_stems) for a_, b_ in kept[i_] for p_ in m_['pts'][a_:b_ + 1] if abs((p_ - c).dot(ax)) < Co['halfM'] and p_.y < paving + Co['cutOverPavingM'][0])
-        print('WAY VINES CUT', json.dumps({'part': cut, 'stemsWhole': tally['whole'], 'stubs': tally['stubs'], 'lyingLengths': tally['lengths'], 'lyingM': round(tally['lyingM'], 2), 'shortestM': round(tally['shortestM'], 3), 'longestM': round(tally['longestM'], 3),
-              'lowestBarkOverPavingM': round(low, 4), 'pointsOfHangingStemsInTheOpening': box, 'farthestAcrossM': round(max((abs(o_[0]) for o_ in laid), default=0.0), 3), 'farthestAlongM': round(max((abs(o_[1]) for o_ in laid), default=0.0), 3),
-              'barkTriangles': len(bsh.f), 'endTriangles': len(ends.f), 'materials': sorted(PARTS[cut])}))
+                    pieces.append((m_, j_, e_)); j_ = e_
+        across_of = lambda pc: sum((p_ - c).dot(ax) for p_ in pc[0]['pts'][pc[1]:pc[2] + 1]) / (pc[2] - pc[1] + 1)
+        may_wet = [i_ for i_, pc in enumerate(pieces) if min(pc[0]['pts'][pc[1]].y, pc[0]['pts'][pc[2]].y) - paving >= Ow['fromOverPavingM'] and sum((pc[0]['pts'][q_ + 1] - pc[0]['pts'][q_]).length for q_ in range(pc[1], pc[2])) <= Ow['lengthAtMostM']]
+        wet = sorted(may_wet, key=lambda i_: -abs(across_of(pieces[i_])))[:Ow['count']]
+        for k_, (m_, a_, b_) in enumerate(pieces):
+            if not (k_ in wet and lay(k_, m_, a_, b_, True)): lay(k_, m_, a_, b_, False)
+        box = sum(1 for i_, m_ in enumerate(made_stems) for a_, b_ in kept[i_] for p_ in m_['pts'][a_:b_ + 1] if abs((p_ - c).dot(ax)) < Co['halfM'] and p_.y < paving + Co['cutOverPavingM'][0])
+        print('WAY VINES CUT', json.dumps({'part': cut, 'stemsWhole': tally['whole'], 'stubs': tally['stubs'], 'lengths': tally['lengths'], 'onTheWater': tally['onWater'], 'lyingM': round(tally['lyingM'], 2), 'shortestM': round(tally['shortestM'], 3), 'longestM': round(tally['longestM'], 3),
+              'highestSkinOfALyingLengthOverPavingM': round(tally['highestRestM'], 3), 'pointsOfHangingStemsInTheOpening': box, 'kerbOuterFaceM': round(kerb_out, 3), 'kerbTopY': round(kerb_top, 3), 'waterY': water, 'fallSeconds': fall_s,
+              'nodes': 1 + tally['lengths'], 'stillBarkTriangles': len(bsh.f), 'stillEndTriangles': len(ends.f)}))
     print('WAY VINES', json.dumps({'part': part, 'stems': made, 'wideM': w, 'highM': h, 'deepM': d}))
 
 def lift_into_sight(part):
