@@ -82,8 +82,8 @@
     "causeway-head-stone-pitted-with-lichen"
    ],
    "triangles": 139848,
-   "bytes": 6095980,
-   "sha256": "99bc49046ea59bf05b922cadbd3c133278d427fa254d1bf64fdb989fb241e3e0"
+   "bytes": 6095500,
+   "sha256": "79b4b45fc5ae232dd9b85cb88292faaf5e111383e67b28516b148fb42efe301b"
   },
   {
    "part": "flooded.entry-wall-left-of-the-stair-mouth",
@@ -284,7 +284,7 @@
    ],
    "triangles": 60974,
    "bytes": 2355444,
-   "sha256": "a65fdd594fa358b9a77af675ca60ffd639aca6eff1c4715473d4eec3a63b7c37"
+   "sha256": "8e6d1b45073c1a6516bd3edb57c8914957e8ab13fa5bb106a4316609d42ea6d1"
   },
   {
    "part": "flooded.ring-right-wall-far-head-half-in-the-water",
