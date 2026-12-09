@@ -781,36 +781,49 @@ function committedKept(ctx) {
 /** The state a view names, as { preset, tick }; null where it names none or it cannot be read. */
 const stateOf = (view) => (view?.state && typeof view.state.preset === 'string' && view.state.preset && Number.isInteger(view.state.tick) && view.state.tick >= 0 ? { preset: view.state.preset, tick: view.state.tick } : null);
 
+/** The kept comparison images that are committed: [{ file, record }], the record of `npm run keep` over the record of `npm run compare`. */
+function keptComparisons(ctx, committed) {
+  return [...committed].filter((f) => f.endsWith('.record.json')).sort().map((file) => { try { return { file, record: JSON.parse(ctx.read(file)) }; } catch { return { file, record: null }; } })
+    .filter((r) => r.record?.tool === 'keep' && r.record.madeWith?.record?.tool === 'compare');
+}
+
+/**
+ * Why one kept comparison image does not count for a picture; null where it counts. `picture` is the id of the picture and `sha256` its
+ * hash as `from` (keys, or keysPending) has it. `view` is the view whose still it is, with its id; null for a compare still, of no view.
+ */
+function keptComparisonFault(ctx, committed, { file, record }, { id, view, picture, sha256, from = 'keys' }) {
+  const made = record.madeWith.record;
+  if (typeof record.kept !== 'string' || !committed.has(record.kept)) return `${file} names ${record.kept ?? 'no file'}, which is not committed`;
+  if (ctx.sha256(record.kept) !== record.sha256 || made.sha256 !== record.sha256) return `${record.kept} is not the file its records name (another sha256)`;
+  if (made.standIn === true) return `${record.kept} is of a stand-in, by the still's own record`;
+  if (made.standIn !== false) return `${record.kept} does not say whether its still is a stand-in: ${typeof made.standInSays === 'string' && made.standInSays ? made.standInSays : 'its record holds no word of it'}`;
+  const beside = (made.pictures ?? []).find((p) => p.what === picture);
+  if (!beside || beside.sha256 !== sha256) return `${record.kept} does not stand beside ${picture} as ${from} has it`;
+  // A compare still (npm run compare -- --key): a frame beside a further picture, of no view. No view names a state for it.
+  if (view === null) return null;
+  // The still is of this view, drawn in the state the view names: its preset and its tick (views.<view>.state).
+  const want = stateOf(view);
+  if (!want) return `views.${id}.state is not in the config as { preset, tick }: the state the still of ${record.kept} is judged in cannot be held`;
+  const got = made.still?.state ?? null;
+  if (made.still?.view !== id || !got) return `${record.kept}: the record of its still does not say that it is of ${id} and in which state it was drawn (npm run still -- --scene <scene> --view ${id} writes both)`;
+  if (got.preset !== want.preset || got.tick !== want.tick) return `${record.kept}: its still was drawn in the preset ${got.preset} at tick ${got.tick}, and views.${id}.state names the preset ${want.preset} at tick ${want.tick}`;
+  // Only a still whose own record says it was drawn in the state its view names is judged (the lead's ruling of Dec 3, 2026, 7:19 PM MT).
+  if (made.still.ofState !== true) return `${record.kept}: the record of its still does not say that it was drawn in the state its view names (still.ofState is ${made.still.ofState === false ? 'false: a working still, never the judged one' : 'not there: the still was drawn before that word'}); draw it again (npm run still -- --scene <scene> --view ${id})`;
+  return null;
+}
+
 export function comparisonLine(ctx) {
   const { config } = ctx;
   const wanted = sampleViews(config);
   if (wanted.length === 0) return fail(`no view of \`${lookSampleUnit(config)}\` stands beside a picture in views: there is nothing to compare`);
   const committed = committedKept(ctx);
   if (!committed) return fail('git ls-tree did not run: what is committed cannot be read');
-  const kept = [...committed].filter((f) => f.endsWith('.record.json')).sort().map((file) => { try { return { file, record: JSON.parse(ctx.read(file)) }; } catch { return { file, record: null }; } })
-    .filter((r) => r.record?.tool === 'keep' && r.record.madeWith?.record?.tool === 'compare');
+  const kept = keptComparisons(ctx, committed);
   const waits = []; const faults = []; const fine = [];
   for (const [id, view] of wanted) {
     const of = kept.filter((r) => r.record.madeWith.record.view === id);
     if (of.length === 0) { waits.push(id); continue; }
-    const why = of.map(({ file, record }) => {
-      const made = record.madeWith.record;
-      if (typeof record.kept !== 'string' || !committed.has(record.kept)) return `${file} names ${record.kept ?? 'no file'}, which is not committed`;
-      if (ctx.sha256(record.kept) !== record.sha256 || made.sha256 !== record.sha256) return `${record.kept} is not the file its records name (another sha256)`;
-      if (made.standIn === true) return `${record.kept} is of a stand-in, by the still's own record`;
-      if (made.standIn !== false) return `${record.kept} does not say whether its still is a stand-in: ${typeof made.standInSays === 'string' && made.standInSays ? made.standInSays : 'its record holds no word of it'}`;
-      const beside = (made.pictures ?? []).find((p) => p.what === view.beside);
-      if (!beside || beside.sha256 !== config.keys?.[view.beside]?.sha256) return `${record.kept} does not stand beside ${view.beside} as keys has it`;
-      // The still is of this view, drawn in the state the view names: its preset and its tick (views.<view>.state).
-      const want = stateOf(view);
-      if (!want) return `views.${id}.state is not in the config as { preset, tick }: the state the still of ${record.kept} is judged in cannot be held`;
-      const got = made.still?.state ?? null;
-      if (made.still?.view !== id || !got) return `${record.kept}: the record of its still does not say that it is of ${id} and in which state it was drawn (npm run still -- --scene <scene> --view ${id} writes both)`;
-      if (got.preset !== want.preset || got.tick !== want.tick) return `${record.kept}: its still was drawn in the preset ${got.preset} at tick ${got.tick}, and views.${id}.state names the preset ${want.preset} at tick ${want.tick}`;
-      // Only a still whose own record says it was drawn in the state its view names is judged (the lead's ruling of Dec 3, 2026, 7:19 PM MT).
-      if (made.still.ofState !== true) return `${record.kept}: the record of its still does not say that it was drawn in the state its view names (still.ofState is ${made.still.ofState === false ? 'false: a working still, never the judged one' : 'not there: the still was drawn before that word'}); draw it again (npm run still -- --scene <scene> --view ${id})`;
-      return null;
-    });
+    const why = of.map((one) => keptComparisonFault(ctx, committed, one, { id, view, picture: view.beside, sha256: config.keys?.[view.beside]?.sha256 }));
     const good = why.indexOf(null);
     if (good >= 0) fine.push(`${id} beside ${view.beside} (${of[good].record.kept})`); else faults.push(why[why.length - 1]);
   }
@@ -968,6 +981,11 @@ export function sheetLine(ctx) {
   const sections = ((text.match(/The sheet holds the unit's rows of `[^`]+` \(([^)]+)\)/) || [])[1] || '').split(/,\s*/).map((s) => s.trim()).filter(Boolean);
   if (!file || sections.length === 0) return fail('the kit\'s sentences on the sheet (its file, and the rows it holds) are not found, so the check cannot read what the sheet must hold');
   if (!file.endsWith(`/${unit}.md`)) return fail(`the kit names the sheet ${file}, and the look-sample unit of units is \`${unit}\`: two lines that read against each other`);
+  return sheetOf(ctx, { unit, file, sections });
+}
+
+/** The sheet of one unit, held to what the kit asks of a sheet: it is there, holds the sections the kit names, is committed, and is not left behind by an addendum that names its unit. */
+function sheetOf(ctx, { unit, file, sections }) {
   const sheet = ctx.read(file);
   if (sheet === null) return notThere(`waits for ${file}, which its owner writes before work on the unit starts`);
   const headings = new Set(sheet.split('\n').filter((r) => /^## /.test(r)).map((r) => r.slice(3).trim()));
@@ -1070,7 +1088,94 @@ const phase3 = [
   { match: /the `REVIEW` block of stop \d+ delivered/, run: reviewLine },
 ];
 
-export const CHECKS = { 0: { gate: phase0, machine: machine0 }, 1: { gate: phase1, machine: machineAlways }, 2: { gate: phase2, machine: machineAlways }, 3: { gate: phase3, machine: machineAlways } };
+// ---- Phase 4 ----------------------------------------------------------------------------------
+// kit/08-BUILD-ORDER.md, Phase 4 · The remaining units. A line of the gate has a check here only where the kit says
+// where its record lies:
+//   a sheet for every unit            `kit/sheets/<unit>.md` (Phase 4, Rules for every unit), held as Phase 3 holds the look sample's;
+//   no stand-in left                  the register of parts, `tools.parts.register` (Phase 4, step 4: "its row in `parts/PARTS.json`");
+//   parts check green                 `npm run parts`, as the line "every part registered" of Phase 2 reads it;
+//   a comparison image a picture      the kept, committed records of `npm run keep` over `npm run compare` (kit/05-ARCHITECTURE.md, The
+//                                     helper commands, the rows of compare and keep; kit/06-ASSETS.md: "Kept stills and comparison images (`out/`)");
+//   the walk and the set-back lists   the reports of `npm run walk`, as the line of Phase 2 reads them.
+// Three lines have no check, and read "not there" until the lead rules where the record of each lies: a walker's still for every low
+// view (the kit names `out/work/stills/`, which git does not hold, and the kept stills of `out/`, and does not say which holds this
+// record), the escape test of step 2 with its numbers, and the log lists on the built `logrun`. No place is guessed for them.
+
+const phase4Text = (ctx) => phaseText(ctx.read('kit/08-BUILD-ORDER.md') || '', 4);
+
+export function sheetsLine(ctx) {
+  const units = Object.keys(ctx.config.units ?? {});
+  const pattern = (phase4Text(ctx).match(/writes its sheet, `([^`]*<unit>[^`]*)`/) || [])[1];
+  const sections = ((phase3Text(ctx).match(/The sheet holds the unit's rows of `[^`]+` \(([^)]+)\)/) || [])[1] || '').split(/,\s*/).map((s) => s.trim()).filter(Boolean);
+  if (!pattern || sections.length === 0) return fail('the kit\'s sentences on the sheets (the file of a unit\'s sheet in Phase 4, and the rows a sheet holds in Phase 3) are not found, so the check cannot read what a sheet must hold');
+  if (units.length === 0) return fail('units holds no unit');
+  const fileOf = (unit) => pattern.replace('<unit>', unit);
+  const got = units.map((unit) => ({ unit, ...sheetOf(ctx, { unit, file: fileOf(unit), sections }) }));
+  const faults = got.filter((r) => r.status === FAIL);
+  const waits = got.filter((r) => r.status === NOT_THERE);
+  if (faults.length) return fail(short(`${faults.length} of the ${units.length} sheets ${faults.length === 1 ? 'is' : 'are'} not as the kit asks${waits.length ? ` (and ${waits.length} more ${waits.length === 1 ? 'is' : 'are'} not there yet)` : ''}: ${faults.map((r) => r.evidence).join('; ')}`, 420));
+  if (waits.length) return notThere(`waits for the sheet of ${waits.length} of the ${units.length} units of units, which its owner writes before work on the unit starts (${units.length - waits.length} of ${units.length} are there): ${waits.map((r) => fileOf(r.unit)).join(', ')}`);
+  return pass(`${units.length} sheets, one for every unit of units (${fileOf('<unit>')}): each holds the ${sections.length} sections the kit names and is committed, and none is left behind by an addendum that names its unit`);
+}
+
+export function builtLine(ctx) {
+  const settings = partsSettings(ctx.config);
+  let register;
+  try { register = JSON.parse(ctx.read(settings.register)); } catch { return fail(`${settings.register} is missing or cannot be read as JSON`); }
+  const all = Object.entries(register?.units ?? {}).flatMap(([unit, body]) => (body?.parts ?? []).map((row) => ({ ...row, unit }))).filter((row) => settings.units.includes(row.unit));
+  // A row that carries the mark of an ended part is counted apart (addendum 012, rule 7): the parts check holds its mark to the rule.
+  const rows = all.filter((row) => !isEnded(settings, row));
+  const empty = settings.units.filter((unit) => !rows.some((row) => row.unit === unit));
+  if (empty.length) return fail(`${settings.register} lists no part of: ${empty.join(', ')}`);
+  const standIn = standInState(settings);
+  const left = rows.filter((row) => row.state === standIn);
+  if (left.length) {
+    const by = settings.units.map((unit) => [unit, left.filter((row) => row.unit === unit)]).filter(([, of]) => of.length > 0);
+    return notThere(`waits for ${left.length} of the ${rows.length} parts, in ${by.length} of the ${settings.units.length} units, which still read \`${standIn}\` in ${settings.register}: ${short(by.map(([unit, of]) => `${unit} ${of.length} (${of.map((row) => row.id).join(', ')})`).join('; '), 320)}`);
+  }
+  // A mark stands beside a row's state and is no state (addendum 014, rule 6): the rows that carry one are named, and none fails for it.
+  const marked = settings.marks.map((mark) => [mark, rows.filter((row) => row.mark === mark).length]).filter(([, n]) => n > 0);
+  const markedSays = marked.length === 0 ? '' : `; ${marked.map(([mark, n]) => `${n} row(s) carry the mark \`${mark}\``).join(', ')} beside their state, which fails no row`;
+  const ended = all.length - rows.length;
+  const endedSays = ended === 0 ? '' : `; ${ended} row(s) carry the mark \`${settings.endedMark}\` and are counted apart`;
+  return pass(`none of the ${rows.length} parts of the ${settings.units.length} units reads \`${standIn}\` in ${settings.register}${markedSays}${endedSays}`);
+}
+
+export function comparisonsLine(ctx) {
+  const { config } = ctx;
+  const wanted = [...thingsOf(config.keys).map(([id, key]) => ({ id, sha256: key?.sha256, from: 'keys' })), ...thingsOf(config.keysPending).map(([id, key]) => ({ id, sha256: key?.sha256, from: 'keysPending' }))];
+  if (wanted.length === 0) return fail('keys and keysPending hold no picture: there is nothing to compare');
+  const committed = committedKept(ctx);
+  if (!committed) return fail('git ls-tree did not run: what is committed cannot be read');
+  const kept = keptComparisons(ctx, committed);
+  const waits = []; const faults = []; let ofViews = 0; let ofNone = 0;
+  for (const { id: picture, sha256, from } of wanted) {
+    const of = kept.filter((r) => (r.record.madeWith.record.pictures ?? []).some((p) => p.what === picture));
+    if (of.length === 0) { waits.push(picture); continue; }
+    const why = of.map((one) => {
+      const id = one.record.madeWith.record.view ?? null;
+      // A view's still is held to the state its view names, as Phase 3 holds the look sample's; a compare still is of no view.
+      if (id !== null && !config.views?.[id]) return `${one.record.kept ?? one.file} is the still of ${id}, which is no view of views`;
+      return keptComparisonFault(ctx, committed, one, { id, view: id === null ? null : config.views[id], picture, sha256, from });
+    });
+    const good = why.indexOf(null);
+    if (good < 0) faults.push(why[why.length - 1]);
+    else if ((of[good].record.madeWith.record.view ?? null) === null) ofNone += 1; else ofViews += 1;
+  }
+  if (faults.length) return fail(short(`${faults.length} of the ${wanted.length} pictures of keys and keysPending ${faults.length === 1 ? 'has' : 'have'} no comparison image that counts: ${faults.join('; ')}`, 420));
+  if (waits.length) return notThere(`waits for the comparison image of ${waits.length} of the ${wanted.length} pictures of keys and keysPending, kept and committed (${wanted.length - waits.length} of ${wanted.length} are there): ${short(waits.join(', '), 200)}: npm run compare -- --view <view> --still <its still> (a further picture: --key <picture> --still <a frame>), then npm run keep into one of ${config.tools.keep.folders.join(', ')}, then a commit`);
+  return pass(`${wanted.length} pictures of keys and keysPending each stand in a kept, committed comparison image, none of a stand-in: ${ofViews} beside a view's still drawn in the state its view names, ${ofNone} beside a compare still`);
+}
+
+const phase4 = [
+  { match: /^a sheet written for every unit$/, run: sheetsLine },
+  { match: /^every unit built with no stand-in left$/, run: builtLine },
+  { match: /^parts check green for those units$/, run: partsLine },
+  { match: /^a comparison image for every picture in `keys` and `keysPending`$/, run: comparisonsLine },
+  { match: /^`npm run walk` still ends in the last state, and every set-back list still ends where it should$/, run: walkLine },
+];
+
+export const CHECKS = { 0: { gate: phase0, machine: machine0 }, 1: { gate: phase1, machine: machineAlways }, 2: { gate: phase2, machine: machineAlways }, 3: { gate: phase3, machine: machineAlways }, 4: { gate: phase4, machine: machineAlways } };
 
 /** Runs the gate of one phase. Returns { phase, name, results: [{ line, status, evidence }], pass, exitCode }. */
 export function runGate(ctx, phase) {
