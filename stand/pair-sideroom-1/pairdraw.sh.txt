@@ -1,0 +1,37 @@
+#!/bin/bash
+# One half of the pair for fault sideroom-1 (the deputy's notes n3500 B and n3503): in the one scratch worktree,
+# the tree asked for is checked out, built and drawn once: the walker's view at the preset sideroom, tick 0, rough,
+# 1280 by 720. The command line is the same for both halves; only the tree differs. No tracked file is edited.
+#   bash pairdraw.sh <before|after> <commit>
+set -u
+H=$1; C=$2
+W=/home/user/workspace/ste/out/work/perform/wt
+G=/home/user/workspace/ste/out/work/perform/gates/pair-sideroom-1; mkdir -p "$G"
+D=/home/user/workspace/ste/out/work/in/root/sideroom-1-pair; mkdir -p "$D"
+cd "$W" || exit 1
+now() { TZ=America/Boise date +%H:%M:%S; }
+disk() { df -m . | tail -1 | awk '{print $4}'; }
+[ "$(git status --porcelain | wc -l)" = 0 ] || { echo "TREE NOT CLEAN: stop"; git status --short | head; exit 3; }
+git -c gc.auto=0 checkout -q --detach "$C" || exit 4
+echo "PAIR $H START $(now) head $(git rev-parse HEAD) tree $(git rev-parse HEAD^{tree}) dirty $(git status --porcelain | wc -l) disk $(disk) MB"
+t0=$(date +%s)
+npm run build > "$G/$H-build.log" 2>&1; B=$?
+echo "BUILD EXIT $B $(now) $(( $(date +%s) - t0 )) s disk $(disk) MB dirty $(git status --porcelain | wc -l)"
+[ "$B" = 0 ] || exit 5
+F=$(disk); [ "$F" -ge 600 ] || { echo "UNDER 600 MB FREE: $F: no draw"; exit 2; }
+mkdir -p out/work/pair-sideroom-1; rm -f out/work/pair-sideroom-1/sideroom-tick0.png out/work/pair-sideroom-1/sideroom-tick0.json
+CMD='npm run still -- --scene world --preset sideroom --tier rough --width 1280 --height 720 --out out/work/pair-sideroom-1/sideroom-tick0.png'
+echo "COMMAND: $CMD"
+touch "$G/running"; : > "$G/$H-disk-5s.txt"
+( while [ -e "$G/running" ]; do f=$(disk); echo "$(now) disk $f MB avail $(awk '/MemAvailable/{printf "%d", $2/1024}' /proc/meminfo) MB" >> "$G/$H-disk-5s.txt"
+    if [ "$f" -lt 300 ]; then echo "$(now) UNDER 300 MB: the draw is stopped" >> "$G/$H-disk-5s.txt"; pkill -f "tools/still.mjs"; fi; sleep 5; done ) &
+t1=$(date +%s); S=$(now)
+$CMD > "$G/$H-still.log" 2> "$G/$H-still.err"; X=$?
+rm -f "$G/running"; wait
+echo "DRAW $H BEGAN $S EXIT $X $(now) $(( $(date +%s) - t1 )) s disk now $(disk) MB, least $(awk '{print $3}' "$G/$H-disk-5s.txt" | sort -n | head -1) MB; dirty $(git status --porcelain | wc -l)"
+[ "$X" = 0 ] || { tail -5 "$G/$H-still.log" "$G/$H-still.err" | cut -c1-300; exit 6; }
+cp out/work/pair-sideroom-1/sideroom-tick0.png "$D/sideroom-tick0-$H.png"
+cp out/work/pair-sideroom-1/sideroom-tick0.json "$D/sideroom-tick0-$H.json" 2>/dev/null
+echo "drawn file: $(sha256sum out/work/pair-sideroom-1/sideroom-tick0.png | cut -c1-64) $(stat -c %s out/work/pair-sideroom-1/sideroom-tick0.png) bytes"
+echo "in place:   $(sha256sum "$D/sideroom-tick0-$H.png" | cut -c1-64) $(stat -c %s "$D/sideroom-tick0-$H.png") bytes $D/sideroom-tick0-$H.png"
+tail -3 "$G/$H-still.log" | cut -c1-600

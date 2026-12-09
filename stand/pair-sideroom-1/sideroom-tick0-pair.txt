@@ -1,0 +1,46 @@
+PERFORM: THE PAIR FOR FAULT sideroom-1 (the deputy's notes n3500 B and n3503). Written 1:13 PM MT, Dec 9, 2026 (the clock). MEASURED.
+Two stills of the walker's view at the preset sideroom, tick 0. Nothing is drawn on either; neither is cropped or scaled.
+Nothing is said here of how they look. I made the fix: I do not judge the pair and I do not close the fault.
+
+The folder: out/work/in/root/sideroom-1-pair/ (of the main clone /home/user/workspace/ste; git ignores it).
+Where drawn: my one scratch worktree out/work/perform/wt (shares the clone's objects), the two trees in turn (n3503: no new
+tree, nothing cleared). For each: git checkout --detach <commit>, npm run build, then the command line below, alone on the machine.
+The tool writes only under its own tree's out/work/, so each still was drawn to wt/out/work/pair-sideroom-1/sideroom-tick0.png
+and copied here under its name; the sum of the drawn file and of the file in its place were read apart and are the same.
+
+The whole command line, the same for both (only the tree differs):
+  npm run still -- --scene world --preset sideroom --tier rough --width 1280 --height 720 --out out/work/pair-sideroom-1/sideroom-tick0.png
+Tier: rough (1 sample). The tier of the fault's proof still of Dec 8 is UNKNOWN to me, so rough, as n3500 and n3503 say.
+Size: 1280 by 720 (921,600 px).
+
+BEFORE: sideroom-tick0-before.png
+  sha256 in its place   c2a8c2301e02d1732d73aebb52262538d6eff097360b05c4c9b9b78f9aabf6d5
+  bytes                 712,914
+  the tree's commit     23256994646f030b2c0bb4a28cb2688bc6451285 (tree 630719d5cd1a081f798ea769f83ccee7ed3dabf0; the record: commitDirty False, drawnBy.changed False)
+  command line          npm run still -- --scene world --preset sideroom --tier rough --width 1280 --height 720 --out out/work/pair-sideroom-1/sideroom-tick0.png
+  tier, size            rough (1 sample), 1280 by 720 by the record; 1280 by 720 by the file's own header
+  time drawn            began 13:11:18, ended 13:11:48 MT, Dec 9, 2026 (exit 0); the record's "made": 2026-12-09T20:11:43.717Z
+  pixelSha256 (record)  0d947a7ada6a7b086709692d4a828a92f6690ef665bf7231a480ec2c01cec4d0
+  the record says       preset sideroom, tick 0, seed 1936, scene world, presetBuilt True, diagnostic None; config 7dabc9b87f16a97c..., layout 1f699fd336d97f27...
+  the record itself     sideroom-tick0-before.json (sha256 def9fded64935fc82b0a3f0d650fc93ea07f1b7227550eff90bd7df5a15349d5)
+  the build             BUILD EXIT 0 13:11:18 11 s disk 1158 MB dirty 0
+  the draw              DRAW before BEGAN 13:11:18 EXIT 0 13:11:48 30 s disk now 1158 MB, least 1156 MB; dirty 0
+
+AFTER: sideroom-tick0-after.png
+  sha256 in its place   cd656d6859a44bc404bf9accff44cb6d4168c84165d6f72f0262ce76e901dff4
+  bytes                 985,156
+  the tree's commit     d59e13445d1216aa1b5800fc38fbd07d3ba035ed (tree 320f7b4e1f56ebc7c423680e25cd8142b633da1f; the record: commitDirty False, drawnBy.changed False)
+  command line          npm run still -- --scene world --preset sideroom --tier rough --width 1280 --height 720 --out out/work/pair-sideroom-1/sideroom-tick0.png
+  tier, size            rough (1 sample), 1280 by 720 by the record; 1280 by 720 by the file's own header
+  time drawn            began 13:12:11, ended 13:12:37 MT, Dec 9, 2026 (exit 0); the record's "made": 2026-12-09T20:12:34.234Z
+  pixelSha256 (record)  8f7210eac3f553fdc7183a7e172c0a6e4c091c9842e661bd8c47b8c28276ed48
+  the record says       preset sideroom, tick 0, seed 1936, scene world, presetBuilt True, diagnostic None; config ba53a955bcbd6fd6..., layout 1f699fd336d97f27...
+  the record itself     sideroom-tick0-after.json (sha256 1998005e0488f094ba81cd5dc3c8b3544516cee4e0aed5d00a5424beb860d72c)
+  the build             BUILD EXIT 0 13:12:11 10 s disk 1157 MB dirty 0
+  the draw              DRAW after BEGAN 13:12:11 EXIT 0 13:12:37 26 s disk now 1157 MB, least 1156 MB; dirty 0
+
+The machine: space-sandbox, linux 6.1.155, 4 cores, node v20.20.2; browser 159.0.8154.6; ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver).
+Disk by df: 1,158 MB before the first build; least while a draw ran 1,156 MB (read every 5 s); 600 MB before each draw held; never under 300 MB.
+git status of the worktree: clean before and after each half (0 lines). No tracked file was edited. No take was made again, nothing was pushed to main, no test line moved.
+The raw output: out/work/perform/gates/pair-sideroom-1-before.out, pair-sideroom-1-after.out, and gates/pair-sideroom-1/ (build logs, the tool's lines, the disk readings); the script: out/work/perform/probe/pairdraw.sh.
+The two trees differ in 15 files, config/showcase.json among them: the records' config sums differ; their layout sums are the same.

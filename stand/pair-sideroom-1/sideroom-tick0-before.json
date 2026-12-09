@@ -1,0 +1,247 @@
+{
+ "made": "2026-12-09T20:11:43.717Z",
+ "code": {
+  "commit": "23256994646f030b2c0bb4a28cb2688bc6451285",
+  "commitDirty": false,
+  "config": "7dabc9b87f16a97cbba9c5dd50ac4942b53064baacc842e82889f117a16a9d77",
+  "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+  "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+ },
+ "versions": {
+  "app": "0.0.0",
+  "three": "0.185.0",
+  "vite": "8.4.1",
+  "typescript": "7.0.2"
+ },
+ "browser": {
+  "build": 1255,
+  "kind": "shell",
+  "version": "159.0.8154.6"
+ },
+ "graphics": {
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "vendor": "Google Inc. (Google)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "extensionsUsed": [
+   "EXT_color_buffer_float",
+   "EXT_color_buffer_half_float"
+  ],
+  "extensionsRefused": [
+   "WEBGL_clip_cull_distance",
+   "OES_texture_float_linear",
+   "WEBGL_multisampled_render_to_texture",
+   "WEBGL_render_shared_exponent",
+   "OCULUS_multiview"
+  ]
+ },
+ "machine": {
+  "host": "space-sandbox",
+  "platform": "linux 6.1.155",
+  "cpus": 4,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "memoryGb": 8.3,
+  "freeMemoryGb": 6.4,
+  "node": "v20.20.2"
+ },
+ "seed": 1936,
+ "scene": "world",
+ "standIns": [
+  {
+   "part": "boardwalk.swamp-water-boardwalk",
+   "unit": "boardwalk",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.swamp-water-causeway-left",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.swamp-water-causeway-right",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.bed-beside-the-causeway",
+   "unit": "causeway",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "causeway.thick-vines-that-close-the-way",
+   "unit": "causeway",
+   "pieces": 8,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.swamp-water-crossing",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "crossing.bed-under-the-crossing",
+   "unit": "crossing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.water-of-the-flooded-room",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-1",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-2",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+   "unit": "flooded",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.water-round-the-forecourt-left",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.water-round-the-forecourt-right",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "gate.round-stone-door",
+   "unit": "gate",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.water-at-the-foot-of-the-steps",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "heart.puddle-in-front-of-the-altar",
+   "unit": "heart",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "landing.swamp-water-landing",
+   "unit": "landing",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  },
+  {
+   "part": "sideroom.water-in-the-side-passage",
+   "unit": "sideroom",
+   "pieces": 1,
+   "flaggedIn": "the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame"
+  }
+ ],
+ "what": "one still of the world, the walker at a preset",
+ "file": "out/work/pair-sideroom-1/sideroom-tick0.png",
+ "sha256": "c2a8c2301e02d1732d73aebb52262538d6eff097360b05c4c9b9b78f9aabf6d5",
+ "pixelSha256": "0d947a7ada6a7b086709692d4a828a92f6690ef665bf7231a480ec2c01cec4d0",
+ "width": 1280,
+ "height": 720,
+ "tier": "rough",
+ "diagnostic": null,
+ "seconds": 20.735,
+ "loadSeconds": 2.432,
+ "drawn": {
+  "kind": "frame",
+  "index": 0,
+  "tick": 0,
+  "take": "cb845d3922028bbc0851883ac8b718b4042e113ba7e57f1631d2da38226b0976",
+  "seconds": 0,
+  "width": 1280,
+  "height": 720,
+  "format": "1280x720",
+  "tier": "rough",
+  "samples": 1,
+  "diagnostic": null,
+  "seed": 1936,
+  "preset": "sideroom",
+  "scene": "world",
+  "standIn": true,
+  "drawCalls": 34,
+  "triangles": 220370,
+  "modelsLeftOut": [],
+  "lookLeftOut": [
+   {
+    "file": "models/escape/made/rough/",
+    "why": "no unit names a table of models for this folder"
+   }
+  ]
+ },
+ "take": {
+  "id": "cb845d3922028bbc0851883ac8b718b4042e113ba7e57f1631d2da38226b0976",
+  "preset": "sideroom",
+  "presetBuilt": true,
+  "presetLacks": null,
+  "seed": 1936,
+  "inputs": 0,
+  "inputsHandled": 0,
+  "frames": 1,
+  "standIn": true,
+  "scene": "world"
+ },
+ "view": null,
+ "drawnBy": {
+  "commit": "23256994646f030b2c0bb4a28cb2688bc6451285",
+  "changed": false,
+  "tools": {
+   "files": 73,
+   "sha256": "fd77ca2fad171c1e9badd0801675419a88c1f1eef974a41edd5773d3d8c005ad"
+  }
+ },
+ "things": {
+  "standInPieces": 25,
+  "standInParts": 18,
+  "builtModels": 317,
+  "builtParts": 313,
+  "builtLeftOut": 0
+ },
+ "world": {
+  "address": {
+   "scene": "world",
+   "preset": "sideroom"
+  },
+  "preset": "sideroom",
+  "presetBuilt": true,
+  "drawings": [
+   "alligator",
+   "spider",
+   "hands",
+   "boardwalk",
+   "causeway",
+   "crossing",
+   "escape",
+   "flooded",
+   "gate",
+   "heart",
+   "landing",
+   "logrun",
+   "roots",
+   "sideroom",
+   "walker on water"
+  ]
+ }
+}

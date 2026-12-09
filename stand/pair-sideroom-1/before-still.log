@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --preset sideroom --tier rough --width 1280 --height 720 --out out/work/pair-sideroom-1/sideroom-tick0.png
+
+still: out/work/pair-sideroom-1/sideroom-tick0.png
+  the world, the walker at the preset sideroom, which the page says is built; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1280x720, tier rough (1 sample), 20.74 s to draw, 2.43 s to load
+  sha256 c2a8c2301e02d1732d73aebb52262538d6eff097360b05c4c9b9b78f9aabf6d5
+  STAND-IN in part: the list the picture is drawn from names 317 built models of 313 parts, and 25 stand-in pieces of 18 parts drawn grey beside them, which stand in for what is not built yet.

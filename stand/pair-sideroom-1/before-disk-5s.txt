@@ -1,0 +1,6 @@
+13:11:18 disk 1158 MB avail 7139 MB
+13:11:23 disk 1157 MB avail 6250 MB
+13:11:28 disk 1157 MB avail 6018 MB
+13:11:33 disk 1157 MB avail 6090 MB
+13:11:38 disk 1157 MB avail 6084 MB
+13:11:43 disk 1156 MB avail 6126 MB

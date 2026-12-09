@@ -1,0 +1,9 @@
+PAIR after START 13:12:01 head d59e13445d1216aa1b5800fc38fbd07d3ba035ed tree 320f7b4e1f56ebc7c423680e25cd8142b633da1f dirty 0 disk 1157 MB
+BUILD EXIT 0 13:12:11 10 s disk 1157 MB dirty 0
+COMMAND: npm run still -- --scene world --preset sideroom --tier rough --width 1280 --height 720 --out out/work/pair-sideroom-1/sideroom-tick0.png
+DRAW after BEGAN 13:12:11 EXIT 0 13:12:37 26 s disk now 1157 MB, least 1156 MB; dirty 0
+drawn file: cd656d6859a44bc404bf9accff44cb6d4168c84165d6f72f0262ce76e901dff4 985156 bytes
+in place:   cd656d6859a44bc404bf9accff44cb6d4168c84165d6f72f0262ce76e901dff4 985156 bytes /home/user/workspace/ste/out/work/in/root/sideroom-1-pair/sideroom-tick0-after.png
+  1280x720, tier rough (1 sample), 18.18 s to draw, 1.93 s to load
+  sha256 cd656d6859a44bc404bf9accff44cb6d4168c84165d6f72f0262ce76e901dff4
+  STAND-IN in part: the list the picture is drawn from names 317 built models of 313 parts, and 25 stand-in pieces of 18 parts drawn grey beside them, which stand in for what is not built yet.
