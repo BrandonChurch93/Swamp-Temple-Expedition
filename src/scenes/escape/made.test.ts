@@ -28,6 +28,7 @@ import { makeWorld } from '../../walk/state.ts';
 import { gatherSystems } from '../../walk/systems.ts';
 import { SLOW_TEST_MS } from '../../walk/testworld.ts';
 import { travellers } from './system.ts';
+import { poseOf, thingsOf } from '../logrun/blockout.ts'; // where a thing's stand-in stands at rest: its solid's centre, or for water the middle of its surface (the deputy's note n3581 of Dec 9, 2026, 3:49 PM MT)
 
 interface Solid { name: string; kind: string; centre: number[]; size?: number[]; turn_y_deg?: number }
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
@@ -172,7 +173,7 @@ describe('the made things of the escape', () => {
     for (const slot of slots()) {
       const [grey, list] = [standInsOf(greyDrawing(slot, world)), draw(slot)];
       for (const row of handedIn.filter((r) => !isDressing(r.part))) {
-        const centre = solidOfPart(row.part)!.centre;
+        const centre = poseOf(thingsOf(sources, UNIT).find((thing) => thing.part === row.part)!.solid).p;
         const boxes = grey.filter((s) => s.part === row.part);
         const files = modelsOf(list).filter((m) => m.part === row.part);
         if (standInsOf(list).some((s) => s.part === row.part)) faults.push(`${slot.at}: ${row.part} is drawn as a grey box`);
