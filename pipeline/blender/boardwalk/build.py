@@ -1740,7 +1740,7 @@ def way_vines(s, part, rng):
         # line passes through the opening: nearer than halfM (and up to halfMoreM more, each stem its own) across from the way's middle line, and lower than
         # a height of its own out of cutOverPavingM over the paving. What still hangs from the limb, or from a stem at a place that still hangs, stays, its
         # end torn and of the curtain's cut wood: the node `still`, which does not move. Everything else of the stem is cut into lengths out of lengthM, each
-        # a node `length-NN`: made where it hung (so the fall begins in the whole vines' own place), it drops on its lower end (the curtain's gravity and
+        # a node `length-NN`: made where it hung (so the fall begins in the whole vines' own place), it drops on its lowest point (the curtain's gravity and
         # shares of the fall's time, its start out of startShare) and topples to its rest: lying as flat as it can (it is stiff: it keeps the bow it hung
         # in) on the paving, near where it hung (within spreadM across of it, its middle no farther than withinHalfM from the way's middle line and up to
         # alongM before or behind the vines, no point of it farther than edgeHalfM across: the kerbs), turned its own way, at the place out of `tries` that
@@ -1767,9 +1767,12 @@ def way_vines(s, part, rng):
             pts_, rad_, st_ = m_['pts'], m_['rad'], m_['st']; n_ = len(pts_) - 1; own = f'{cut}@length-{k_:02d}'; r_ = rng_for(f"{st_['key']}:cut:lay:{a_}:{b_}")
             nsh = shape(own, V['material']); nends = shape(own, SH['curtain']['cutEndMaterial'])
             woody(nsh, pts_, rad_, st_, nends, torn=(torn_at(m_, b_) if b_ < n_ else 0.0), torn_start=torn_at(m_, a_), only=(a_, b_))
-            lo_end, hi_end = (b_, a_) if pts_[b_].y <= pts_[a_].y else (a_, b_); foot = pts_[lo_end].copy(); fi = lo_end - a_
+            # Take 167 (take 166: a length that hung in a bow went 0.237 m under the paving on its way down, standing and turning on its lower end): it stands
+            # and turns on its lowest point, which for a length that hung in a bow lies between its ends.
+            lo_end, hi_end = (b_, a_) if pts_[b_].y <= pts_[a_].y else (a_, b_)
+            fi = min(range(b_ - a_ + 1), key=lambda q_: pts_[a_ + q_].y - rad_[a_ + q_] * (1 + 2 * st_['twin'])); foot = pts_[a_ + fi].copy()
             local = [p_ - foot for p_ in pts_[a_:b_ + 1]]; lr = [rad_[q_] * (1 + 2 * st_['twin']) for q_ in range(a_, b_ + 1)]; girth = max(lr)
-            chord = pts_[hi_end] - foot; long_ = sum((pts_[q_ + 1] - pts_[q_]).length for q_ in range(a_, b_))
+            chord = pts_[hi_end] - pts_[lo_end]; long_ = sum((pts_[q_ + 1] - pts_[q_]).length for q_ in range(a_, b_))
             mid = sum((p_ - c).dot(ax) for p_ in pts_[a_:b_ + 1]) / len(local); side = 1.0 if mid >= 0 else -1.0
             def short(q_):
                 s_ = q_.copy()
