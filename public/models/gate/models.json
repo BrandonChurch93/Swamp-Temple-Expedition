@@ -31,8 +31,8 @@
    "materials": [
     "hanging-moss"
    ],
-   "triangles": 70960,
-   "bytes": 5820344
+   "triangles": 71952,
+   "bytes": 5901688
   },
   {
    "part": "gate.more-trunks-in-the-fog",
@@ -58,8 +58,8 @@
    "materials": [
     "swamp-trunk-bark"
    ],
-   "triangles": 5928,
-   "bytes": 428716
+   "triangles": 6756,
+   "bytes": 488344
   },
   {
    "part": "gate.thin-roots-beside-the-door",
