@@ -1,6 +1,6 @@
 # engine_builder: report
 
-Time: 2:27 PM MT, Dec 9 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
+Time: 3:04 PM MT, Dec 9 (from the clock). Each line is MEASURED, STATED or UNKNOWN. The long record lies in src/core/REPORT.md on agent/core-state.
 
 FOR THE BATCH: none (the lead's ruling of 4:29 PM MT, Dec 8, n3180, word for word: "not for batch 102, and not for any batch as it stands". The head agent/core-state 0816e7f54a89c9f5c5751a9d468d20f96a4a053d holds the rim rule of the gathering, 5dc82cd2; the five were green whole on 6f074d22, 3:03 to 4:26 PM MT, Dec 8, and over that the head holds words and the kit's files alone, with no five run; it is NOT offered. The rim work is parked until the lead's five conditions stand together on the newest batch; nothing else of mine stands over a244f4fc, which main holds)
 
@@ -43,6 +43,66 @@ FOR THE BATCH: none (the lead's ruling of 4:29 PM MT, Dec 8, n3180, word for wor
 - The five before it, alone on 79950490 (the look point of alligator.test and the mend of the frames kept whole; main d14fd403, batch 84), 9:12 to 10:15 AM MT, MEASURED: green whole: tests 249 files, 2664 passed, 1 expected fail, 2 skipped, 2610.05 s; determinism PASS; perform 0; walk 0; world determinism PASS in 1018 s.
 - The hash that the world determinism prints, old and new (n2930): on 79950490 bb4d5d7cb053436758c735f31f4a3ce76a9ef57a9e607acbd741270f7d44b316, the one the gate printed on batch 84; on 9c6c0033 3f30bd6c0ac0b2c8e191789575dcaf3f245c179c99deaf4f077956cb1ae028e3, the one the gate printed on batch 85 (parts/reports/batch-85.md, line 87), which lacks 3221dad1, 9e9d9457 and d2f4abf1: the hash moved with main, by no commit of mine. MEASURED.
 - Memory in the tests of the run on 9c6c0033, by the sampler every 2 s (ask L), MEASURED: three graphics processes at once at the most, 3,833 MB together (the largest 1,358 MB), all browser processes 8,491 MB in 35, 55 MB left at the least at 10:56 AM MT, and one kill by the kernel two minutes later. On 79950490 it was 76 MB at the least and no kill.
+
+## n3559: the papers by the second way, on lead/batch16: agent/core-papers c1992d76e6a06b650f028fc317aeff085913bdb3 (written 3:04 PM MT, Dec 9; words and one test; nothing drawn, no picture opened, no paid call)
+- The lead's ruling (2:58 PM MT, by n3559): no figure in a paper that a hand must move at every register write. I took THE SECOND WAY: the papers point to parts/PARTS.json and hold no count of its rows; the two new cases on the counts are left out. No case on main is touched; no file of tools'; no file outside the four allowed.
+- Branch and head: agent/core-papers c1992d76e6a06b650f028fc317aeff085913bdb3 (MEASURED: git ls-remote after the push). Its commits over the base: 08d9d44e (the offer of before), d373eb22 (a merge of lead/batch16 0dedd700020e2f990426081772fa338a505b4e10 into the branch, clean, no rebase and no force), a730aed4 (the counts taken out), c1992d76 (one line of README.md as on main again). MEASURED: against lead/batch16 the branch differs in four files and no other: QUEST.md (new, 92 lines), CREDITS.md (new, 51 lines), README.md (149 lines; 62 added, 10 removed), tests/core/papers.test.ts (new, 41 lines).
+- Taken out of QUEST.md: the whole count of the register, the table of rows by method, and the counts in the lines of the methods (and the line that no row carries the heading of the light). In their place: what the register is, that `counts` gives the rows by state, and that each row names its state, its mark and its method. Taken out of README.md: the same whole count, and the number of the commands (the list of them stays).
+- Taken out of the test: the reading of parts/PARTS.json, the two cases on its counts, and the line that held README.md to the number of commands. Nothing in the test reads the register now.
+- One binding stays, and I name it: the third case holds that README.md names every script of package.json. A builder who adds a script must add its row to README.md, or that case fails. That is what kit/09-QA-GAUNTLET.md 125 asks of README.md (how to run, capture and build); if the lead wants no such binding, that one line of the case goes.
+- One line of README.md went back to main's words: my offer had said that the working address is named in kit/PROGRESS.md. kit/addenda/001-hosting-pushes-opener.md 111 (rule 39): README.md names no address of the working copy, and until delivery it says that the world will be on Vercel and that the working copy is private. The papers hold no address of the working copy and no name or logo of Perplexity (MEASURED by grep).
+- The test, run alone in the branch's tree on the merged base: 4 of 4. MEASURED also: with one command of README.md misspelt by hand, 2 of the 4 fail; the file was put back. tsc on the one file, strict: exit 0. NOT RUN: npm test whole and the build (the tree does not fit my disk).
+- Every line of tests/core/papers.test.ts, as it stands at c1992d76 (41 lines):
+
+    // The papers at the root of the repo (kit/01-BRIEF.md, deliverable 5; kit/06-ASSETS.md, Outside files): README.md,
+    // QUEST.md and CREDITS.md are there, and each command they name is one that package.json has. The papers hold no
+    // count of the register's rows (they point to parts/PARTS.json), so nothing here reads it. It reads text only.
+    import { readFileSync } from 'node:fs';
+    import { resolve } from 'node:path';
+    import { describe, expect, it } from 'vitest';
+
+    const ROOT = resolve(__dirname, '..', '..');
+    const read = (file: string): string => readFileSync(resolve(ROOT, file), 'utf8');
+    const PAPERS = ['README.md', 'QUEST.md', 'CREDITS.md'];
+    const scripts = Object.keys((JSON.parse(read('package.json')) as { scripts: Record<string, string> }).scripts);
+
+    describe('the papers at the root of the repo', () => {
+      it('are there, each with a heading and words under it', () => {
+        for (const paper of PAPERS) {
+          const text = read(paper);
+          expect(text.startsWith('# '), paper).toBe(true);
+          expect(text.split('\n').length, paper).toBeGreaterThan(10);
+        }
+      });
+
+      it('name no command that package.json lacks', () => {
+        for (const paper of PAPERS) {
+          for (const [, name] of read(paper).matchAll(/npm run ([a-z:]+)/g)) expect(scripts, `${paper}: npm run ${name}`).toContain(name);
+        }
+      });
+
+      it('README.md names every command of package.json, and says which planned ones are not there', () => {
+        const text = read('README.md');
+        for (const name of scripts) expect(text.includes(name === 'test' ? 'npm test' : `npm run ${name}`), name).toBe(true);
+        const lacking = /Not in `package\.json` today: ([^.]+)\./.exec(text);
+        expect(lacking).not.toBeNull();
+        for (const [, name] of lacking![1].matchAll(/`([a-z:]+)`/g)) expect(scripts, name).not.toContain(name);
+      });
+
+      it('README.md names the four modes and the five parameters of the review menu, each with an example', () => {
+        const text = read('README.md');
+        for (const mode of ['live', 'autopilot', 'capture', 'probe']) expect(text, mode).toContain(`\`?mode=${mode}\``);
+        for (const word of ['tier', 'seed', 'preset', 'view', 'stats']) expect(text, word).toMatch(new RegExp(`\\| \`${word}\` \\|.*\`\\?${word}=`));
+      });
+    });
+
+## n3544, point 4: what the kit asks README.md to hold at delivery that cannot be written today (written 3:04 PM MT, Dec 9; MEASURED by a search of kit/ for the file's name)
+- The live address and the review page's address. Asked: kit/09-QA-GAUNTLET.md 125, kit/01-BRIEF.md 178, kit/08-BUILD-ORDER.md 270 (and 51 for the live address). Cannot be written: kit/addenda/001-hosting-pushes-opener.md 111 (rule 39) lets README.md name no address of the working copy, and line 68 (rule 14) wants the finished file's links on Vercel; nothing is on Vercel before Brandon's word. README.md says today that the two addresses are written at delivery.
+- The MacBook Pro render steps. Asked: kit/05-ARCHITECTURE.md 259, kit/08-BUILD-ORDER.md 270, kit/09-QA-GAUNTLET.md 117 (the steps run as written for a short range with npm run render:local, the space the full render needs measured, the steps ending with the render files deleted) and 125, kit/10-KICKOFF.md 178 (with the disk space and the hours it measured). Cannot be written: package.json has no render:local; no space and no hours are measured.
+- How the soundtrack is made. Asked: kit/05-ARCHITECTURE.md 214 (the command mix in the table of helper commands that README.md lists). Cannot be written: package.json has no mix.
+- The credits, whole. Asked: kit/09-QA-GAUNTLET.md 127 (CREDITS.md complete, and the same credits in README.md), kit/06-ASSETS.md 170. Cannot be written whole: ASSETS.md has "none yet" under Sounds and under Music, and by its own line 287 it owes rows for the font, its reader and the headset emulator. README.md and CREDITS.md hold today what the records prove.
+- What is MEASURED and what is UNKNOWN on a real headset. Asked: kit/09-QA-GAUNTLET.md 125. Written today as far as it goes (README.md's section and QUEST.md); the numbers of the delivered world, and Brandon's own words from a headset (kit/03-METHOD.md 367), cannot be written today.
+- THERE TODAY, not a gap: the name; how to run and build; the four modes with one example each (kit/09-QA-GAUNTLET.md 47); the five parameters of the review menu with one example each (kit/05-ARCHITECTURE.md 189); the keys at a desktop (kit/05-ARCHITECTURE.md 187).
 
 ## n3526: the papers, offered on agent/core-papers 08d9d44e0f0eb34524060c48ef3b42904ce2551d (written 2:27 PM MT, Dec 9; words and one test; nothing drawn, no picture opened, no paid call)
 - The re-read after the cut before this section was SHORT, by n3479: read whole were n3526, n3523, n3479, n3505, n3362, n3349, n3311 and the tail of my state file. Four steps slipped in before it (SLIP 214, below).
@@ -869,4 +929,4 @@ p1 and p3 stand as in the report before this one; p2 is new in this report. No g
 - No push of the work branch between 12:01 and 1:31 PM MT (90 minutes, over the 20 of the rule), said plainly as a lapse: the first mend was written and green in its unit tests by 12:54 PM MT and I held it back to measure it on the page first (the survey ran in the scratch tree, not in mine); it should have gone out then with its measure owed.
 - No push of the work branch between 2:57 and 3:33 PM MT (36 minutes, over the 20 of the rule) and between 3:34 and 4:12 PM MT (38 minutes): the stills and then the survey ran in the scratch tree, one heavy job at a time, and there was nothing new to push until their records were written.
 - Pushes of the work branch since the report of 12:25 PM MT, Dec 8: at 3:02 PM MT, Dec 8 (6f074d22: the rim rule as mended, its pinning test, the record, main merged twice). Between 12:21 PM and 3:02 PM MT there was no push of the work branch (over the 20 minutes of the rule): the ways to mend the air's share were drawn and measured in scratch one after another and nothing was committed until the lead's three conditions stood together. Then at 4:47 PM MT, Dec 8 (52e53eba and at once ac874d1d: the record of the five, the ruling and the trial, main merged), at 5:01 PM MT, Dec 8 (8466a0d3: the record of n3185, main merged), at 5:29 PM MT, Dec 8 (a40fc421: the record of n3197, main merged), at 5:49 PM MT, Dec 8 (dd26d494: the record of n3216, main 2927407a merged), at 6:06 PM MT, Dec 8 (cf31d7f6: the record of n3223, src/core/REPORT.md alone), at 6:26 PM MT, Dec 8 (301b0250: main 71194540 merged, which holds batch 102; tsc 0) and at 8:12 PM MT, Dec 8 (e4b3de57: main b279374b merged, two files of the kit; tsc 0). Between 6:26 and 8:12 PM MT there was no push of the work branch: nothing was committed, the work was on paper and the trial waits for 9:16 PM. Between 3:02 and 4:47 PM MT there was no push of the work branch: the five ran on the head from 3:03 to 4:26 PM and nothing is edited in a tree while a five runs in it. Then at 8:12 PM MT, Dec 8 (e4b3de57: main b279374b merged) and at 9:56 PM MT, Dec 8 (1fda5d2d: the record of n3232, n3242, n3246, n3306 and the trial, src/core/REPORT.md alone; b7fede04: main 26f096a4 merged, tsc 0). Between 8:12 and 9:56 PM MT there was no push of the work branch: nothing was committed, and the trial ran in scratch from 9:16 to 9:52 PM. Then at 11:43 PM MT, Dec 8 (e0b3c733: the record of the five on b7fede04; 815465ef: main 6bb9734b merged, tsc 0). Between 9:56 and 11:43 PM MT there was no push of the work branch: the five ran on the head from 10:07 to 11:29 PM and nothing is edited in a tree while a five runs in it.
-- Disk, MEASURED: 1746 to 1756 MB free while a trial's own built site stood in the scratch tree (under the 2 GB of the rule; the site goes at each trial's end); 1956 MB at 3:03 PM MT, Dec 8, under the 2 GB: frames of dropped trials and old scratch were removed (about 100 MB; a trial or git makes them again), 2051 MB before the five began; 1426 MB at 2:27 PM MT, Dec 9. 1,483 MB at 5:47 PM MT, Dec 8 while the scratch tree's site stood for the seven looks on batch 102 (336 MB; removed at 5:50 PM when the looks had ended; a build makes it again). Shortly before 6:35 PM MT, Dec 8 I removed the old scratch tree out/work/wt-b12 (838 MB; its branch stays, and git worktree add makes it again), so that 1,500 MB stay free beside the site of the trial of n3246: 2,617 MB free after it. While the trial ran (9:16 to 9:52 PM MT, Dec 8) the least was 2,239 MB free by its own log lines; its site is removed again.
+- Disk, MEASURED: 1746 to 1756 MB free while a trial's own built site stood in the scratch tree (under the 2 GB of the rule; the site goes at each trial's end); 1956 MB at 3:03 PM MT, Dec 8, under the 2 GB: frames of dropped trials and old scratch were removed (about 100 MB; a trial or git makes them again), 2051 MB before the five began; 1419 MB at 3:04 PM MT, Dec 9. 1,483 MB at 5:47 PM MT, Dec 8 while the scratch tree's site stood for the seven looks on batch 102 (336 MB; removed at 5:50 PM when the looks had ended; a build makes it again). Shortly before 6:35 PM MT, Dec 8 I removed the old scratch tree out/work/wt-b12 (838 MB; its branch stays, and git worktree add makes it again), so that 1,500 MB stay free beside the site of the trial of n3246: 2,617 MB free after it. While the trial ran (9:16 to 9:52 PM MT, Dec 8) the least was 2,239 MB free by its own log lines; its site is removed again.
