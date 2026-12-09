@@ -1,0 +1,9 @@
+PROBE B BUILD START 04:20:33 head 23670d067874814c165de5d7ed53dde2e09021d7 tree a9f25fb79ce4d3087ae402d3807284d9c813b85a dirty 0
+
+BUILD-EXIT-0
+perform: list in out/work/takes/whole.inputs.json; take in out/work/takes/whole.take.json.
+8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322  out/work/takes/whole.take.json
+take: out/work/takes/whole.take.json: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700
+kept take: DIFFERS: the performer's whole take in out/work/takes/whole.take.json is not the one tools/kept-take.json keeps
+views 22
+PROBE B BUILD END 04:21:39

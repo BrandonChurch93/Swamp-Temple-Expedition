@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view boardwalk.look --tier rough --width 2720 --height 1530 --out out/work/probe/rough-boardwalk.look.png
+
+still: out/work/probe/rough-boardwalk.look.png
+  the world, the view boardwalk.look in the state it names: the preset setback.boardwalk.end at tick 479; from the camera of LOOK in area 2; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), 119.45 s to draw, 2.15 s to load
+  sha256 c4acf26d01dd4a8e9ddf591fd644adb769380c2442193fc6eb6d9129eddd0e6e
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.

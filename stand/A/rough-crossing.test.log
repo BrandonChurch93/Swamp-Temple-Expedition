@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view crossing.test --tier rough --width 2720 --height 1530 --out out/work/probe/rough-crossing.test.png
+
+still: out/work/probe/rough-crossing.test.png
+  the world, the view crossing.test in the state it names: the preset crossing at tick 0; from the camera of S03 in area 2a; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), 112.08 s to draw, 2.09 s to load
+  sha256 8134a344b0b779ae13c5a384f03b7a737c41354f77c4896227de990d6def910f
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.

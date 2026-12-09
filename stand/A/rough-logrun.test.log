@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view logrun.test --tier rough --width 2480 --height 1395 --out out/work/probe/rough-logrun.test.png
+
+still: out/work/probe/rough-logrun.test.png
+  the world, the view logrun.test in the state it names: the preset logrun at tick 135; from the camera of S06 in area 5; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2480x1395, tier rough (1 sample), 78.06 s to draw, 1.99 s to load
+  sha256 751b55c324d64d53306d51f843779e57270a241443a6ff67972e4965842db281
+  STAND-IN in part: the list the picture is drawn from names 324 built models of 319 parts, and 16 stand-in pieces of 16 parts drawn grey beside them, which stand in for what is not built yet.

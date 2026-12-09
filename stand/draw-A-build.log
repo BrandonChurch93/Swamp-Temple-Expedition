@@ -1,0 +1,9 @@
+PROBE A BUILD START 04:19:23 head 1ae62470a4108e88a644ba32346c424128668f49 tree 0391e607e65aef4acce4b3e07b89371d72e48e1b dirty 0
+
+BUILD-EXIT-0
+perform: list in out/work/takes/whole.inputs.json; take in out/work/takes/whole.take.json.
+1854c0d37aa3353102fa277a00ea7298be9e5a48a4f02e86ddca725c7aff60dc  out/work/takes/whole.take.json
+take: out/work/takes/whole.take.json: 41080 ticks, sum 30401a0df83f3471db3049eb509b7cf9b9114378235189aa1e43db4e9f97710f
+kept take: THE SAME: 41080 ticks, sum 30401a0df83f3471db3049eb509b7cf9b9114378235189aa1e43db4e9f97710f, as tools/kept-take.json keeps it
+views 22
+PROBE A BUILD END 04:20:27

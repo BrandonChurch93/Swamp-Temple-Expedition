@@ -26,6 +26,14 @@ Tests added to src/perform/whole.test.ts, none changed:
   the low roof, and is named twice: the walk lays his standing head lower, and his stand is not clear of the roof"
 - "tilts his head further down than performer.build.headMaxPitchDeg nowhere but over a thing he reads" (n3414,
   point 3), with its broken copy ("a performer whose lower look is asked where he reads nothing ...").
+  The lead allowed one added test and two came (slip 43 in the report). His ruling (n3416, point 2): both stay; the
+  second performs nothing, feeds the same check an empty span list and one tick before the span and expects a named
+  fault, as the batch's earlier pair does; no line of an old test changed.
+  Note (n3416, 3a): the test lets the lower look pass inside the span of any place he reads in; the lead's word named
+  the side room alone. MEASURED (stand/try2/try2-tests-1.log, line 163): the take has one such span, ticks 28854 to
+  30751, in the unit sideroom (states sideroom.cell and sideroom.read); no other unit has one.
+  Note (n3416, 3b): lowerLook (src/perform/whole.ts) takes the hand that is not at his left; its comment says the hand
+  that carries the tool. These are one hand only while the tool is carried at his right, as it is through the reading.
 Judged views (the 22 rows of views in config/showcase.json): named may-change: sideroom.test (by the lead's word in
 n3396: the preset's head and hands stand 0.2 m lower with the hold). The other 21: none.
 The take: 41,152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700 (kept on main: 41,080).
@@ -33,6 +41,12 @@ The kept take's line reads DIFFERS on this head until tools/kept-take.json is wr
 commit in the roof's batch.
 The stand's cost, accepted for now by the lead (n3414, point 4; Brandon's to undo): the skeleton's middle is in his
 frame at 479 of the visit's 2,917 ticks (kept: 1,912 of 2,816), and at no tick while he reads.
+The runs (stand/try2/visit-try2.txt, visit-kept.txt), MEASURED: with the stand one run, ticks 28275 to 28753 (479
+ticks, about 8 seconds, from the visit's first tick, as he comes into the cell); none while he reads and none on his
+way out. Kept: five runs, 28275-29457, 29584-29786, 29902-30044, 30196-30388, 30469-30658 (1,912 ticks, about 32
+seconds; the longest 1,183). No look back at the skeleton is performed now (n3416, point 4: quality work is stopped;
+the lead puts that look to Brandon as work for added hours).
 Rows this part would change, named and not changed (n3311): none of parts/PARTS.json; kit/FAULTS.md, the row of
 sideroom-1 (the reading under the roof's edge).
-Not yet done on this head: the proofs' draws (a) to (h) by rule C, and the four.
+As of 4:29 AM MT, Dec 9: the proofs' draws (a) to (h) by rule C are being made on this head (begun 4:19 AM MT; before =
+main 1ae62470a, after = this head's tree a9f25fb79); the four has not run on it yet.
