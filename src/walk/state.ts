@@ -160,6 +160,9 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
     ground.solids.push(...g.solids);
     ground.waters.push(...g.waters);
     ground.places.push(...g.places);
+    // The layout's ceilings, where a unit hands them in: the list stands only where one does, so a world without
+    // one is the same bytes as it was.
+    if (g.ceilings) (ground.ceilings ??= []).push(...g.ceilings);
   }
   const hz = sources.config.clock.tickHz;
   if (!(hz > 0)) throw new Error('The walk: clock.tickHz is no rate.');
@@ -171,7 +174,47 @@ export function makeWorld(sources: WalkSources, systems: readonly System[]): Wor
   if (!(sources.config.walk.headUnderBandM >= 0)) throw new Error('The walk: walk.headUnderBandM is no length, and the head has come up from a water by it.');
   // The rings he leaves on the water (./marks.ts) are kept for a time of the config.
   if (!(sources.config.walk.ringKeepSeconds > 0)) throw new Error('The walk: walk.ringKeepSeconds is no time, and a ring of the walker leaves the state by it.');
+  // The hold under a low roof (sunkOf): its margin is a length of the config, and so is the room the eye needs under the stone.
+  if (!(sources.config.walk.build.lowRoofMarginM > 0)) throw new Error('The walk: walk.build.lowRoofMarginM is no length, and a head is laid lower beside a low roof over it.');
+  if (!(sources.config.engine.cameraNearM >= 0)) throw new Error('The walk: engine.cameraNearM is no length, and a head is held that far under a low roof.');
   return { sources, table, systems, ground, tickSeconds: 1 / hz };
+}
+
+/**
+ * An amount under this is none, in metres: where the sum gives nothing but the last bits of its numbers (a head
+ * that stands exactly the eye's room under a roof), the head is not laid lower and the state names no amount. The
+ * lead's ruling of Dec 9, 2026, 12:43 AM MT: "An amount that is zero by the numbers is zero in the state: name a
+ * floor (I suggest 0.001 m) under which the amount is 0 and the field is left out". No key of the config: the same
+ * ruling gives the hold one key, its margin.
+ */
+export const SUNK_LEAST_M = 0.001;
+
+/**
+ * The hold under a low roof (the fault sideroom-1; the lead's rulings of Dec 9, 2026, 12:23 AM and 12:43 AM MT):
+ * how far a head is laid lower so that it never stands in the stone of a roof, in metres. One rule under every
+ * ceiling of the ground: the head's height over the roof's underside and the room the eye needs under it
+ * (engine.cameraNearM), never under 0, so a head that is low enough already is not touched. By place and never by
+ * time: the amount is whole where the HEAD stands under the roof's plan (`head`'s x and z, not the feet's: in a
+ * headset a wearer leans) and slopes to nothing over walk.build.lowRoofMarginM outside the plan's edge, so no tick
+ * steps the eyes. A roof whose underside lies at or under the floor he stands on is no roof over him. The largest
+ * of all roofs' amounts holds. The moving never reads this: a roof stops nobody.
+ */
+export function sunkOf(world: World, head: Vec3, floorY: number): number {
+  const ceilings = world.ground.ceilings;
+  if (!ceilings || ceilings.length === 0) return 0;
+  const marginM = world.sources.config.walk.build.lowRoofMarginM;
+  const roomM = world.sources.config.engine.cameraNearM;
+  let most = 0;
+  for (const c of ceilings) {
+    const under = bottomOf(c.shape);
+    if (!(under > floorY)) continue;
+    const whole = head[1] - under + roomM;
+    if (!(whole > most)) continue;
+    const outM = gapTo(c.shape, head[0], head[2]);
+    if (outM >= marginM) continue;
+    most = Math.max(most, whole * (1 - outM / marginM));
+  }
+  return most < SUNK_LEAST_M ? 0 : most;
 }
 
 /** The slot of a system in a state, as the type its owner declares for it. */
@@ -340,7 +383,12 @@ function placed(world: World, rig: WalkerPart['rig'], inputs: Pick<TickInputs, '
   // Where the moving has said where he stands (`stands`: x and z), his head and his feet are set there. The rig was
   // laid from that place less the head's place in it; adding the two again may differ from it in the last bit, so
   // a walker in a headset who is held at a wall would creep by that bit (the lead's note n2620, point 2).
-  const head: Pose = stands ? { p: [stands[0], laid.p[1], stands[1]], q: laid.q } : laid;
+  const upright: Pose = stands ? { p: [stands[0], laid.p[1], stands[1]], q: laid.q } : laid;
+  // Under a low roof the head and both hands are laid lower by one amount, read at the head's own place in the plan
+  // (sunkOf); the rig stays his point on the floor. Nowhere else: `lower` hands a pose back as it is.
+  const sunkM = sunkOf(world, upright.p, rig.p[1]);
+  const lower = (pose: Pose): Pose => (sunkM > 0 ? { p: [pose.p[0], pose.p[1] - sunkM, pose.p[2]], q: pose.q } : pose);
+  const head = lower(upright);
   const feet: Vec3 = [head.p[0], rig.p[1], head.p[2]];
   const waterYM = waterAt(waters, feet[0], feet[2]);
   // In water only where it stands over the floor: a sheet whose surface lies at the floor he stands on wets nobody.
@@ -349,7 +397,8 @@ function placed(world: World, rig: WalkerPart['rig'], inputs: Pick<TickInputs, '
   return {
     rig: { p: [...rig.p], yawDeg: rig.yawDeg },
     head,
-    hands: { main: inWorld(inputs.hands.main, rig), other: inWorld(inputs.hands.other, rig) },
+    hands: { main: lower(inWorld(inputs.hands.main, rig)), other: lower(inWorld(inputs.hands.other, rig)) },
+    ...(sunkM > 0 ? { sunkM } : {}),
     grip: { main: inputs.grip.main, other: inputs.grip.other },
     feet,
     waterYM: wet ? waterYM : null,
