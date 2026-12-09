@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:20 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:23 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -63,6 +63,16 @@ creatures_builder to the lead. Written 7:20 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 7:23 AM MT, Dec 9: slip 399; the text for the lead is on the proof branch; no mask drawn
+
+- Slip 399: after a cut of my memory, about 7:20 AM MT, with nothing running, I ran nine commands before the reread that my brief puts first: the push of entry 577 (report text alone), lines of my own notes, a scratch measure of the id colour's bytes (written, run twice), the mend of the draft text, copies and gates, and the third commit of the proof branch with its push (text alone, eleven files; that branch is never merged and the commit moves no take). No mail, no picture opened, no draw, no test run, nothing deleted. The reread is done whole now. Slips since the report of `7db45a79`: twenty-three (377 to 399); since the report of `a494f7cb`: fifteen (385 to 399). The reread did not hold eighty-two times since 4:25 PM MT, Dec 8.
+- On `agent/creatures-proof-take38`, head `77e8da5631a35ded0a3a6ab56caf1bbb09882652` (MEASURED by `git ls-remote` after the push): `t38-rough/why.txt`, each claim with its file and line and labelled, with its scratch tools under `t38-rough/scripts/` and their outputs beside it. Read by code and files alone.
+- No mask is drawn (0 of the six draws used): as I read the still tool, it cannot draw the animal alone with nothing before it; the text gives the reason by file and line and names what would give the mask. The lead decides.
+- The two readings of the veil's first id byte are both named there (my hand sum 169.50 before rounding, 170 rounded to the nearest; the stills' px bear 169). Of the 348 names of `parts/PARTS.json` the veil's is the only one within one step of the px colour in all three channels (MEASURED, `why-idbyte.txt`).
+- Nothing is mended or offered. The merge of main into the take's line and its four stay held.
+- Main has not moved since entry 577.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:20 AM MT, Dec 9: slip 398; the text for the lead is drafted, not yet on the proof branch
 
 - Slip 398: after a cut of my memory, about 7:16 AM MT, with nothing running, I ran six commands before the reread that my brief puts first: the push of entry 576 (report text alone), one line of my own notes, a scratch script that prints the cited code lines by their numbers (written, mended, run twice), reads of my own measure texts and of an earlier scratch probe's output, and a draft of the text the lead asks for, kept beside my notes and not committed. No mail, no picture opened, no draw, no test run, nothing deleted, no commit and no push but entry 576. The reread is done whole now. Slips since the report of `7db45a79`: twenty-two (377 to 398); since the report of `a494f7cb`: fourteen (385 to 398). The reread did not hold eighty-one times since 4:25 PM MT, Dec 8.
