@@ -317,7 +317,16 @@ def tube(sh, rows, around, row, across):
         rings.append([sh.point(p + (sidev * math.cos(TWO_PI * j / around) + upv * math.sin(TWO_PI * j / around)) * radius, strip_uv(row, j / around, v)) for j in range(around + 1)])
         # A ring that two bones hold is a joint's (tone.jointSkin): its skin is darker, so that skin bared where the joint opens reads as a crease in the coat.
         if len(bind) > 1 and PR.get('tone', {}).get('jointSkin') is not None:
-            for idx in rings[-1]: sh.joint[idx] = PR['tone']['jointSkin']
+            # Where tone.jointSkinFold stands, the darker skin lies in the bend's fold alone (the side of the ring that looks to the inside of the
+            # bend, found from how the run of rings turns there) and eases to the limb's own tone round the ring: a crease, not a band.
+            fold = PR['tone'].get('jointSkinFold')
+            turn = (rows[min(i + 1, len(rows) - 1)][0] - p).normalized() - (p - rows[max(i - 1, 0)][0]).normalized()
+            inside = turn.normalized() if turn.length > 1e-6 else None
+            for j, idx in enumerate(rings[-1]):
+                if fold is None: sh.joint[idx] = PR['tone']['jointSkin']; continue
+                way = sidev * math.cos(TWO_PI * j / around) + upv * math.sin(TWO_PI * j / around)
+                k = ease(((way.dot(inside) if inside else 0.0) - fold['from']) / (fold['to'] - fold['from']))
+                sh.joint[idx] = lerp(tone_of(sh.tag, False), PR['tone']['jointSkin'], k)
     for i, (ra, rb) in enumerate(zip(rings, rings[1:])):
         inside = (rows[i][0] + rows[i + 1][0]) / 2
         for j in range(around): sh.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], inside)
