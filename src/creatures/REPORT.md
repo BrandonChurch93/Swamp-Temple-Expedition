@@ -1,9 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 9:29 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 9:39 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 9:39 PM MT, Dec 8: the four are green on the thirty-eighth take, `b8ec2abe`; it is offered for the next batch
+
+- MEASURED: the four, alone on the machine, on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (the spider's thirty-eighth take: the skin at the joints; drawing alone), their second run, 8:26:02 to 9:38:18 PM MT: tsc 0; build 0; "Test Files  253 passed (253)"; "Tests  2755 passed | 1 expected fail | 2 skipped (2758)"; "Duration  4268.95s"; determinism PASS (9 draws in 4 fresh browser processes), take hash `03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81`. No failure line and no line of a full disk in the logs. The first run (8:10:46 to 8:22:04 PM MT) was void by a full disk: no red and no green, as entry 491 says.
+- Free room: 2,133 MB before this run, 845 MB at the least I read in it, 1899 MB now, after I cleared the build folder and the tests' builds again (scratch that a command makes again; nothing ran).
+- Does it move the performer's whole take: no. MEASURED by the lay check before the commit (41,080 ticks, the whole-take test's sum the same as on `3a970a86`) and by the take hash above, the same as on `3a970a86`.
+- The tip of my branch is this entry over merges of main that brought `kit/` text and the clock alone; the four ran on `b8ec2abe`, not on the tip. The head I offer is `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e`.
+- One mail went to the deputy at 9:39 PM MT, the one its note n3306 asks, with the head named ready in it: the take in hand (this one, ended), the parts of my folder that `parts/PARTS.json` records as stand-ins (MEASURED by code from the file: `spider.fangs` and `spider.legs`; `spider.body`, `alligator.big` and `alligator.second` are recorded built; the fish of picture 10 have no row), and my free room.
+- Beside picture 08 the thirty-eighth take still reads wrong, the furthest first, as the report of 8:29 PM MT has it from my own look: the legs are thick straight tubes and the two forelegs a straight V; no lit hair edge; body and head one dark mass; no webs in the room.
+- Next: the report branch with the `FOR THE BATCH:` line on `b8ec2abe`. Then, if the deputy's line that the check is out has not come, a film still of this take beside picture 08; once it has come no new draw or polish take starts, and I go on with the two rows recorded as stand-ins, the legs first.
+- Main has not moved since entry 495.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 9:29 PM MT, Dec 8: the four run on (second run)
 
 - The four run on, alone, on `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (their second run, begun 8:26:02 PM MT): tsc 0, build 0, the tests running; at 9:29:28 PM MT their log held 695 lines with a pass mark, no failure line and no line of a full disk. They have not ended; the head is not offered before they end green.
