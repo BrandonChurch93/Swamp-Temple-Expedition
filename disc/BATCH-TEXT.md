@@ -1,6 +1,6 @@
-# The door's disc: the batch text (a draft; written 1:56 AM MT, rewritten 2:08 AM MT, Dec 9, 2026)
+# The door's disc: the batch text (a draft; written 1:56 AM MT, rewritten 2:08 AM MT and 2:16 AM MT, Dec 9, 2026)
 
-Not offered. The split is cut anew, commit by commit, over the head the deputy sends after the record batch (note n3397); its head and the proof by rule C are written in then. Nothing of it lands before the lead's measure.
+Not offered. The split stands as it is at `043b15744` and is not cut anew (the lead's word of 2:13 AM MT, note n3406): at its turn it merges main in, the head the deputy sends, so that `043b15744` stays in the history with only merges of main after it; the merge's head, the red and the green runs once more on that hour's main, and the proof by rule C are written in then. Nothing of it lands before the lead's measure.
 
 ## What it is
 
@@ -54,4 +54,4 @@ The record batch changes `src/scenes/gate/gate.test.ts` line 33 and the gate's l
 
 ## Still owed before it is offered
 
-The split cut anew over the head the deputy sends, one cherry-pick for each of its two commits, with each commit's own diff shown the same by git; the proof by rule C on that head (rough tier, 22 rows, before and after, pixel hashes as a text list; a lossless film pair of `gate.test`; the ids pair); the lead's measure.
+At its turn, on the head the deputy sends: main merged into the split (merge, never rebase; no cherry-pick of it); the red and the green runs once more on that hour's main, raw at a path here; the proof by rule C on that head (rough tier, 22 rows, before and after, pixel hashes as a text list; a lossless film pair of `gate.test`; the ids pair); the lead's measure.
