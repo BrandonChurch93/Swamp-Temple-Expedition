@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 7:25 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 7:36 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 7:36 PM MT, Dec 8: the four are green on the head that holds the flood's change
+
+- THE FOUR ARE GREEN on `3a970a8678226e1e2aaaa39f445beff5d700861b`, run alone on my machine, 6:24:32 to 7:33:34 PM MT, Dec 8 (MEASURED, their printed ends): tsc 0; build 0; "Test Files  253 passed (253)"; "Tests  2755 passed | 1 expected fail | 2 skipped (2758)"; "Duration  4075.90s"; "determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order". That head holds main as it stood with batch 102 (`7119454024f79e9ddecd17261fc615191a8dbf14`) and my commit `4cb20be27e656e039f8d234922b47461d9346a55`: from the tick the escape's water begins to rise the fallen spider is not drawn (the deputy's note n3183, the lead's ruling as the deputy STATED it; n3239 names it for batch 103 after the deputy's own look). The performer's whole take does not move by it (MEASURED before the four, entry 479). Over that head lie report text and the merge of main's kit text alone.
+- The deputy's note n3260 is answered by mail (7:35 PM MT), on paper alone, from git reads of main `9cc2a3ad` and of the scratch head it names, both layouts read by code, nothing built or run: a lift of the causeway's water changes nothing in `tests/creatures/alligator-judged.test.ts` (it reads the water's height of the pass's area alone, the same in both; what the lift adds to its list of hiding solids lies wholly behind the animal's lines as the two cameras see them); no code of mine reads the two sheets of my units; nothing under `src/creatures/` reads that field.
+- Free room on my machine: 1175 MB, read with this entry's clock; under 2 GB.
+- Main moved to `b279374ba769929b5112de0abf25bcfd1d0ad1b0` (MEASURED by git: `kit/CLOCK.json` and `kit/PROGRESS.md` alone: the record's clock tick of 7:33 PM MT and the lead's hourly lines; nothing of my folders, no code, no data). It is merged with this entry; the green head is not touched by it.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 7:25 PM MT, Dec 8: the four still run on the head that holds the flood's change
 
 - THE FOUR STILL RUN, alone, on `3a970a8678226e1e2aaaa39f445beff5d700861b` (begun 6:24:32 PM MT, Dec 8): tsc 0 and the build 0 are printed; the tests are under way. Beside them I run only the wait, this text and my state file's lines; no picture is opened or made and no code is read.
