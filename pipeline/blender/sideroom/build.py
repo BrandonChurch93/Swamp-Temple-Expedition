@@ -1009,6 +1009,34 @@ def things():
                     j1 = (j + 1) % (2 * m); F.append([i * 2 * m + j, i * 2 * m + j1, (i + 1) * 2 * m + j1, (i + 1) * 2 * m + j])
         sh.add(V, F, UV, C); sh.add(V, [q4[::-1] for q4 in F], UV, C); made += 1   # seen from both sides
     facts['webs'] = made
+    made = 0
+    for K in D.get('moss', []):   # moss (the near builder's take of Dec 8, 2026, the deputy's notes n3284 point 2 and n3286; S11): low ragged cushions in clumps on one face of a solid, built into that solid's own file; `axis` and `side` name the face, `span` the two ranges on it in the layout's metres (on a wall: along it, then up; on a top: x, then z)
+        s = solids[K['on']]; lo, hi = box_of(s); ax = K['axis']; sgn = float(K['side']); face = hi[ax] if sgn > 0 else lo[ax]; ua, va = ((2, 1) if ax == 0 else (0, 1) if ax == 2 else (0, 2))
+        sh = shape(part(s), slug(K['material'])); wr = random.Random(f"moss:{K['seed']}"); (u0, u1), (v0, v1) = K['span']; na = K['roughAround'] if rough else K['around']; nr = 1 if rough else K['rings']; SM = K['sheetM']
+        for _ in range(K['clumps']):
+            cu = wr.uniform(u0, u1); cv = v0 + (v1 - v0) * wr.random() ** K.get('lowPow', 1.0); uo, vo = wr.random(), wr.random()
+            for k_ in range(wr.randint(*K['perClump'])):
+                r = wr.uniform(*K['rM']); st = wr.uniform(*K['stretch']); top = wr.uniform(*K['thickM']); pu = min(u1, max(u0, cu + wr.gauss(0.0, K['spreadM'][0]))); pv = min(v1, max(v0, cv + wr.gauss(0.0, K['spreadM'][1]))); tone0 = wr.uniform(*K['tone']); keep = wr.random(); pr = random.Random(wr.random())
+                if rough and keep > K.get('rough01', 0.3): continue   # the rough set keeps a share of the cushions, each of fewer points
+                def at(du, dv, h):
+                    q = [0.0, 0.0, 0.0]; q[ua] = min(hi[ua], max(lo[ua], pu + du)); q[va] = min(hi[va], max(lo[va], pv + dv)); q[ax] = face + sgn * h; return tuple(q)
+                rj = [r * pr.uniform(0.55, 1.45) for _ in range(na)]
+                V = [at(0.0, 0.0, top * pr.uniform(0.8, 1.2))]; C = [(0.0, 0.0, 1.0)]; TT = [tone0 * pr.uniform(0.85, 1.25)]
+                for i in range(1, nr + 1):
+                    f = i / nr
+                    for j in range(na):
+                        a = 2 * math.pi * j / na; rr = rj[j] * f * pr.uniform(0.9, 1.1)
+                        V.append(at(rr * st * math.cos(a), rr * math.sin(a), top * (1.0 - f * f) * pr.uniform(0.6, 1.3) - K['sinkM'] * f ** 3))   # the rim lies inside the stone, so that no edge stands free of an uneven face
+                        C.append((0.0, 0.0, 1.0 - (1.0 - K['rimOpen01']) * f * f)); TT.append(tone0 * pr.uniform(0.7, 1.3) * (1.0 - 0.3 * f))
+                UV = [(q[ua] / SM + uo, q[va] / SM + vo) for q in V]
+                F = [[0, 1 + j, 1 + (j + 1) % na] for j in range(na)]
+                for i in range(1, nr):
+                    b0, b1 = 1 + (i - 1) * na, 1 + i * na
+                    for j in range(na): F.append([b0 + j, b1 + j, b1 + (j + 1) % na, b0 + (j + 1) % na])
+                a_, b_, c_ = (V[k] for k in F[0]); nrm = cross(tuple(b_[i] - a_[i] for i in range(3)), tuple(c_[i] - a_[i] for i in range(3)))
+                if nrm[ax] * sgn < 0: F = [q4[::-1] for q4 in F]   # every face looks out of the stone
+                sh.add(V, F, UV, C, TT); made += 1
+    facts['moss'] = made
     return facts
 
 laid_stone = G['build']
