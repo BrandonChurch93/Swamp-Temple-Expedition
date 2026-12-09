@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:36 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:41 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -9,6 +9,15 @@ creatures_builder to the lead. Written 12:36 AM MT, Dec 9, 2026 (clock). The new
 
 
 
+
+## 12:41 AM MT, Dec 9: slip 354; `report.md` pushed with the wrong name set right
+
+- Slip 354 (about 12:38 AM to 12:40 AM MT, Dec 9, nothing running): after a cut of my memory I went on before the reread: ten commands: greps and reads of my own scratch report text; that text copied to the report branch's tree, committed and pushed there (report text alone, as below); a line of my state; seven of reads and greps of my own code and tests of the spider's rig, of the kit's method (The creatures), of a scratch probe's text and of my state, with the clock. No picture opened or made, no draw, no commit or push on `agent/creatures`, no mail, nothing deleted, nothing started. The reread was done whole after it, nothing running. The reread has not held thirty-seven times since 4:25 PM MT, Dec 8.
+- `report.md` on `agent/creatures-report`, head `c6e459e1fb392d208335aa7f1f431eec08566616` (12:38 AM MT, Dec 9; MEASURED by git): the wrong name of batch 103's head set right where it stood, the batch's corrected text for the line to `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` whole in it, the deputy's notes n3351 and n3358, slips 351 to 353. It says three slips; slip 354 came in its pushing and is said here and in the next one. FOR THE BATCH there is unchanged.
+- Read, not built: the spider's motion as the rig has it against the six points of the kit's list (The creatures). Nothing is changed by it; what I build of it next is by code alone, with no draw, on my branch, and is not offered.
+- Free at this entry: 2065 MB. Nothing runs.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 12:36 AM MT, Dec 9: slip 353; where else the wrong name of batch 103's head stands
 
 - Slip 353 (about 12:33 AM to 12:35 AM MT, Dec 9, nothing running): after a cut of my memory I went on before the reread: five commands: three of greps and reads of my own last report's text and of its scratch script; the next report's scratch script written and run in my ignored work folder (reads by git, a read of the free room and of the clock; it wrote a scratch text, copied nowhere); greps of that text and of two of my earlier texts. No picture opened or made, no draw, no commit, no push, no mail, nothing deleted, nothing started. The reread was done whole after it, nothing running.
