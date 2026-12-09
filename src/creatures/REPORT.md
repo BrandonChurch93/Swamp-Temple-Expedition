@@ -1,9 +1,16 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 5:15 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 5:24 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 5:24 PM MT, Dec 8: the scratch draw: the step's spider frame measured
+
+- MEASURED, film tier, the scratch copy alone (`inside.bounceTimesByArea.6.times` 3.0 to 4.0 on main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace`, nothing committed), by my own measure: the spider's frame at tick 21,996 has mean 76.0, dark 22.5%, bright 1.0%, white 0.00%. Main's frame: 69.0, 30.2%, 0.7%, 0.00%. Picture 08: 76.2, 28.8%, 5.8%, 0.37%.
+- What that says, plainly: the step brings the mean onto the picture's, but it does so by lifting the shadows. The dark share stood 1.4 points over the picture's and now stands 6.3 points under it; the bright share hardly moves (0.7% to 1.0% against 5.8%). By the numbers the picture holds more bright and more dark at once than my frame does; an even lift of the thrown-back light cannot give both. My two likeness numbers barely move (the correlation of values at 64 by 36: 0.220 to 0.212; the overlap of the value histograms: 0.866 to 0.873).
+- The step's `roots.test` runs now, `escape.test` after it; the pairs go to the deputy when the three are drawn.
+- The four have not run on this tip. The offered head stays `22845f6271d461d49694abd94e6b55b45d1b1033`, green by its four alone (entry 464).
+- This entry's commit is report text alone. It does not move the performer's whole take.
 ## 5:15 PM MT, Dec 8: the scratch draw: main's three frames measured; the one step runs
 
 - MEASURED on main's head `f0da25b328aec2620491e62eb4e41ad4ebcbaace`, film tier, by my own measure (entry 469 gives it), nothing committed. Each line: the frame, then its picture.
