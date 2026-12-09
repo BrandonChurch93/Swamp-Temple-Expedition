@@ -572,27 +572,34 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 `config/showcase.json`, `views`, the views of the unit (`hands.test`):
 
+`views["hands.test"]`:
+
 ```json
 {
-  "hands.test": {
-    "unit": "hands",
-    "camera": "the walker's own view, at walk.eyeHeightM, of both hands with the machete and the lantern held up, taken in the look-sample unit (boardwalk) on the performer's path, in that unit's light: on the boardwalk in the shadow of the trunks, where the lantern's light shows",
-    "fovDegrees": "formats.captureFovDegrees",
-    "tier": "film",
-    "format": "formats.sceneStill",
-    "beside": "none",
-    "lookTargets": [
-      "T-A",
-      "T-B"
-    ],
-    "note": "No scene picture shows the walker's hands, so its still has no picture at its camera (beside is \"none\"); at a review stop it is shown beside its look targets; lookTargets names the sheets the critics read for the look of the two things held up. It is taken in the look-sample unit because that unit is built first and the hands are among the things Brandon checks at Review stop 1, with no question of their own. The builder places the view and records the place and the tick in kit/PROGRESS.md under Decisions made by the Builder. The manager's call (Dec 2, 2026)."
-  }
+  "unit": "hands",
+  "camera": "the walker's own view, at walk.eyeHeightM, of both hands with the machete and the lantern held up, taken in the look-sample unit (boardwalk) on the performer's path, in that unit's light: on the boardwalk in the shadow of the trunks, where the lantern's light shows",
+  "fovDegrees": "formats.captureFovDegrees",
+  "tier": "film",
+  "format": "formats.sceneStill",
+  "beside": "none",
+  "state": {
+    "preset": "boardwalk",
+    "tick": 0,
+    "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `boardwalk` puts the walker where the performer's path enters the boardwalk (world/layout.json, area 2, path point 0), in the look-sample unit, with the machete in the main hand and the lantern in the other: the moment the hands first carry both things in that unit's light. In the performer's whole take the walker enters the boardwalk at tick 2573 (MEASURED from out/work/walk/whole.inputs.take.json, the take of his newer list with batch 20 on main, Dec 4, 2026, 3:32 AM MT; 2503 in the take before it; the lead's note n2300, D). Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+  },
+  "lookTargets": [
+    "T-A",
+    "T-B"
+  ],
+  "note": "No scene picture shows the walker's hands, so its still has no picture at its camera (beside is \"none\"); at a review stop it is shown beside its look targets; lookTargets names the sheets the critics read for the look of the two things held up. It is taken in the look-sample unit because that unit is built first and the hands are among the things Brandon checks at Review stop 1, with no question of their own. The builder places the view and records the place and the tick in kit/PROGRESS.md under Decisions made by the Builder. The manager's call (Dec 2, 2026)."
 }
 ```
 
 ## Its keys
 
-`config/showcase.json`, `keys.T-A`:
+`config/showcase.json`, `units.hands.keys`: `T-A`, `T-B`. `units.hands.pending`: []. `keysPending`: {}.
+
+`keys.T-A`:
 
 ```json
 {
@@ -606,7 +613,7 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 }
 ```
 
-`config/showcase.json`, `keys.T-B`:
+`keys.T-B`:
 
 ```json
 {
