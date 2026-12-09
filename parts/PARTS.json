@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 90,
-    "built": 255,
+    "stand-in": 31,
+    "built": 314,
     "fallback": 0,
     "ended": 2
   },
@@ -3962,7 +3962,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4005,7 +4005,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4036,7 +4036,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -4064,7 +4064,7 @@
           "files": [
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/standins.ts",
@@ -4104,7 +4104,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4147,7 +4147,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4190,7 +4190,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4233,7 +4233,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4276,7 +4276,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4319,7 +4319,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4362,7 +4362,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4405,7 +4405,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4448,7 +4448,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4491,7 +4491,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4534,7 +4534,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4577,7 +4577,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4616,7 +4616,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4637,11 +4637,15 @@
           "unit": "gate",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "945ffa34",
+              "path": "pipeline/blender/gate/stone.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -4660,14 +4664,20 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/vines.ts",
               "sha256": "10554bb8a0bb748de9118f015cd319b4a5bdb25a38ffe07370959da066bde446"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/gate/stone/leafy-vines-and-hanging-roots-over-the-door.whole.glb": "ad980a59c2ab5fd930c41ad8749b0edce605be802e997ec63d05b05eb6d0f315",
+            "public/models/gate/stone/leafy-vines-and-hanging-roots-over-the-door.cut.glb": "6899598c5bddc097dc3a8437f5259d852b9bb810264f1d737031d9d1fa9baf0b",
+            "public/models/gate/stone/models.json": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060",
+            "src/scenes/gate/draw.ts": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593",
+            "src/scenes/gate/vines.ts": "10554bb8a0bb748de9118f015cd319b4a5bdb25a38ffe07370959da066bde446"
+          },
           "light": null,
           "fallback": null
         },
@@ -4677,11 +4687,15 @@
           "unit": "gate",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "1295467f",
+              "path": "pipeline/blender/gate/stone.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -4696,14 +4710,19 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
               "sha256": "5c01d21f6a33e1de4c49d489df24ea21c4f3fb9d3c4cdaaa31bab5cab1f531fd"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/gate/stone/roots-and-moss-over-the-tiers-of-the-temple-front.glb": "0bf1f634ec7a7d14228619978b00d1a88efd09948423711cf53e4bc3d1456d91",
+            "public/models/gate/stone/models.json": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060",
+            "src/scenes/gate/draw.ts": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593",
+            "src/scenes/gate/stone.ts": "5c01d21f6a33e1de4c49d489df24ea21c4f3fb9d3c4cdaaa31bab5cab1f531fd"
+          },
           "light": null,
           "fallback": null
         },
@@ -4713,11 +4732,15 @@
           "unit": "gate",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "6c29baad",
+              "path": "pipeline/blender/gate/stone.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -4732,14 +4755,19 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
               "sha256": "5c01d21f6a33e1de4c49d489df24ea21c4f3fb9d3c4cdaaa31bab5cab1f531fd"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/gate/stone/stone-in-the-corners-of-the-round-door-opening.glb": "9bdf3e1e3a1a046fd153dbd44552797f770f305192c7f6f5bd9b9037e377e034",
+            "public/models/gate/stone/models.json": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060",
+            "src/scenes/gate/draw.ts": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593",
+            "src/scenes/gate/stone.ts": "5c01d21f6a33e1de4c49d489df24ea21c4f3fb9d3c4cdaaa31bab5cab1f531fd"
+          },
           "light": null,
           "fallback": null
         },
@@ -4749,11 +4777,15 @@
           "unit": "gate",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "9c389b32",
+              "path": "pipeline/blender/gate/stone.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -4768,14 +4800,19 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
               "sha256": "5c01d21f6a33e1de4c49d489df24ea21c4f3fb9d3c4cdaaa31bab5cab1f531fd"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/gate/stone/ferns-on-the-steps-of-the-temple-front.glb": "9f8d73f35cb2f9a789000b900c4c95f9aebe96fe60738df1eee08cc402250972",
+            "public/models/gate/stone/models.json": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060",
+            "src/scenes/gate/draw.ts": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593",
+            "src/scenes/gate/stone.ts": "5c01d21f6a33e1de4c49d489df24ea21c4f3fb9d3c4cdaaa31bab5cab1f531fd"
+          },
           "light": null,
           "fallback": null
         },
@@ -4785,11 +4822,15 @@
           "unit": "gate",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "06404fb3",
+              "path": "pipeline/blender/gate/stone.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -4804,14 +4845,19 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
               "sha256": "5c01d21f6a33e1de4c49d489df24ea21c4f3fb9d3c4cdaaa31bab5cab1f531fd"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/gate/stone/leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front.glb": "614dd29adce2d292a7f876c56830432e56ee23b096b8e9120293f7805a2c4e89",
+            "public/models/gate/stone/models.json": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060",
+            "src/scenes/gate/draw.ts": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593",
+            "src/scenes/gate/stone.ts": "5c01d21f6a33e1de4c49d489df24ea21c4f3fb9d3c4cdaaa31bab5cab1f531fd"
+          },
           "light": null,
           "fallback": null
         },
@@ -4840,11 +4886,11 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": {
@@ -4883,7 +4929,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4926,7 +4972,7 @@
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             },
             {
               "path": "src/scenes/gate/stone.ts",
@@ -4965,11 +5011,11 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -4997,15 +5043,15 @@
           "files": [
             {
               "path": "public/models/gate/hanging-moss.glb",
-              "sha256": "1cfa20852c9baeb545fd82d114a3cc078ac45300897dc103221934fb1ce72a40"
+              "sha256": "4e7c3397d18c0ee31382c55f919eb9954557c16826390b51aaf67c98bc69f0ab"
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -5037,11 +5083,11 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -5073,11 +5119,11 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -5105,15 +5151,15 @@
           "files": [
             {
               "path": "public/models/gate/thin-bare-limbs.glb",
-              "sha256": "4b78600b760240eb70eff74a1b1de263a0dfc434e37a0d7c2694066e17193887"
+              "sha256": "0f605d9a777b68caccf5448d21e09b60ef82396808a19eb09b6d9d82d11bb1ca"
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -5145,11 +5191,11 @@
             },
             {
               "path": "public/models/gate/models.json",
-              "sha256": "582529d3871271e00ee536be1c40b27ac16c60301741a6fb877736bb4b25f7b2"
+              "sha256": "52e5f4dd40403c17d8c2fd04a3aeb64dd5459e4e325a7fbe78b72fcf45f09bcb"
             },
             {
               "path": "src/scenes/gate/draw.ts",
-              "sha256": "5ce6d02812f083fcd7b29c4e35457f8c25f402c7afb443d279256c09882e5593"
+              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
             }
           ],
           "standInSha256": null,
@@ -8105,7 +8151,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8143,7 +8189,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8181,7 +8227,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8219,7 +8265,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8257,7 +8303,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8295,7 +8341,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8333,7 +8379,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8371,7 +8417,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8409,7 +8455,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8447,7 +8493,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8485,7 +8531,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8523,7 +8569,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8561,7 +8607,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8599,7 +8645,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8637,7 +8683,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8675,7 +8721,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -8713,7 +8759,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
@@ -8730,11 +8776,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -8749,14 +8799,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/wading-ledge-along-the-right-wall.glb": "32562d56a35b638132b043cac6423d99e0e74af1f6e21285ca04a858763ae8da",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -8766,11 +8821,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -8785,14 +8844,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/wading-ledge-in-front-of-the-back-wall.glb": "11a8b4369f2057b575553ca13834aeabf63d5f2e906dc1b6883c878bc8f31cc6",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -8802,11 +8866,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -8821,14 +8889,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb": "9e32c08f94daa2eef67b0e137bcb37f6a0fd3e9a89d993d843408e6d5d70c602",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -8838,11 +8911,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -8857,14 +8934,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/floor-of-the-deep-pool-main-part.glb": "b44116dd0b635a40bf4ac2ebe730d304ac51ecfba18b06f081c5b924c135a3ba",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -8874,11 +8956,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -8893,14 +8979,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/floor-of-the-deep-pool-far-part.glb": "8c9861080f2519358e872843e12d88c955eea1634b49d133e7967fb6bbad8811",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -8910,11 +9001,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -8929,14 +9024,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/kerb-along-the-landing.glb": "995fe58383d83227fe2baa642d60cc7d74d5e7ea45c766c4f904afa210e7b9e9",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -8946,11 +9046,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -8965,14 +9069,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/kerb-along-the-right-ledge.glb": "e6143632932c18062ece6968b4f5653612a2e2db1332d47f77cfb8135d92d807",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -8982,11 +9091,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9001,14 +9114,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/kerb-along-the-back-ledge.glb": "38379b65228b85090dc829ec303437531d12db31340b3d1a85b5540ee5e2463a",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9018,11 +9136,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9037,14 +9159,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/kerb-along-the-widened-left-end-side.glb": "ed52ef4c7ab2508b0da6f9ee7cd147a17102b6b1dafca0bb0f616ffec8d061c6",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9054,11 +9181,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9073,14 +9204,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/kerb-along-the-widened-left-end-front.glb": "232a2306b9562ee491a26927796a597357e5db5b8b002e0719890ed0b33ea4b0",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9114,11 +9250,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9133,14 +9273,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/left-wall-near-part.glb": "66ee5b82cd77546af8e8152aaea30fca18cbd00d61529627d9039bf865893c14",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9150,11 +9295,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9169,14 +9318,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/left-wall-beyond-the-doorway.glb": "9347df729e4767f51fb7e99576a7f8f8fd1b3d92167c19338c6147182b2a6ae0",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9186,11 +9340,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9205,14 +9363,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/left-wall-above-the-doorway.glb": "4499294917827885fcdc6cf81136aba25f933b5ff164ebbb4873848429b398f7",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9222,11 +9385,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9241,14 +9408,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/right-wall.glb": "a4ba7d48505f97d364d8f0ee7f59b8ce15afffbdbb2457c0114ec0e3d139972f",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9277,7 +9449,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -9315,7 +9487,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -9353,7 +9525,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -9391,7 +9563,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -9429,7 +9601,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -9467,7 +9639,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/draw.ts",
@@ -9486,11 +9658,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9505,14 +9681,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/roof-slabs-back-left-edge.glb": "55970530a4d825967c5ef43cc80d512b0c16566a434725162e8a39504c395cb5",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9522,11 +9703,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "ce8aca2b",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9541,14 +9726,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/carved-head-on-the-back-wall-left-ring.glb": "77e076b157600ce85ea389f5b08d196652f4b69b54f3e90aca19715c81c8cb60",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9558,11 +9748,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "ce8aca2b",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9577,14 +9771,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/carved-head-on-the-back-wall-middle-no-ring.glb": "0592f4ff411ff59862002f89de09abccab98e248eb7061acc0ba42a2fbfaa1b4",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9594,11 +9793,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "ce8aca2b",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9613,14 +9816,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/carved-head-on-the-back-wall-right-ring.glb": "c71f94df1dc14828aa06cf30c72987710ffde9af597a5b9911e0ea40f13f3fe3",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9630,11 +9838,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "60aa94bd",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9649,14 +9861,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/carved-head-on-the-right-wall-far-ring-half-in-the-water.glb": "16c7a0f926e7135f78d4ab84af06fcd1a9d101e4196f08b7f4e8622ff7087e4b",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9666,11 +9883,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "Scenery from the pictures",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "4430843d",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9681,18 +9902,23 @@
             },
             {
               "path": "public/models/flooded/carved-head-on-the-right-wall-near-no-ring.glb",
-              "sha256": "99bc49046ea59bf05b922cadbd3c133278d427fa254d1bf64fdb989fb241e3e0"
+              "sha256": "79b4b45fc5ae232dd9b85cb88292faaf5e111383e67b28516b148fb42efe301b"
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/carved-head-on-the-right-wall-near-no-ring.glb": "79b4b45fc5ae232dd9b85cb88292faaf5e111383e67b28516b148fb42efe301b",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9702,11 +9928,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "4430843d",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9717,18 +9947,23 @@
             },
             {
               "path": "public/models/flooded/ring-head-under-the-surface-in-the-pool.glb",
-              "sha256": "a65fdd594fa358b9a77af675ca60ffd639aca6eff1c4715473d4eec3a63b7c37"
+              "sha256": "8e6d1b45073c1a6516bd3edb57c8914957e8ab13fa5bb106a4316609d42ea6d1"
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/ring-head-under-the-surface-in-the-pool.glb": "8e6d1b45073c1a6516bd3edb57c8914957e8ab13fa5bb106a4316609d42ea6d1",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9738,11 +9973,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "d15ebf6d",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9757,14 +9996,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/ring-back-wall-left-head.glb": "f0ce7bd5d14d0c96fe00f0c7a63fe2f00fe69e0679bdc1b9cf4d0b742280cd5c",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9774,11 +10018,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "d15ebf6d",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9793,14 +10041,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/ring-back-wall-right-head.glb": "f909afdef64b4bd7a5a33ef80f179c282588285c36169db14beefc602574573b",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9810,11 +10063,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "d15ebf6d",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9829,14 +10086,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/ring-right-wall-far-head-half-in-the-water.glb": "fffabf973e0940974d0f5362452cd9c1809f63de55e09ba9cfcc8906d4bb518f",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9846,11 +10108,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9865,14 +10131,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/ring-under-the-surface.glb": "99cb2319bd311de2aba13248b0cf1c14db46ecd55a519001c297f7948974c100",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9882,11 +10153,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "Scenery from the pictures",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "9f177531",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9901,14 +10176,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/sunken-head-toppled-wrapped-in-roots.glb": "8c19ead85f3058acc277e9b55a47d30b02f3de7f305d11532c3e7bf73568bac9",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -9937,7 +10217,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
@@ -9954,11 +10234,15 @@
           "unit": "flooded",
           "usedBy": [],
           "method": "Scenery from the pictures",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "eea254fa",
+              "path": "pipeline/blender/flooded/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -9973,14 +10257,19 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
               "sha256": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867",
+            "public/models/flooded/sunken-boulder-or-broken-piece.glb": "a13c8ac99033f077cddb2ac3cb1a626ccad878ae6830eeeeebd3c96097130539",
+            "public/models/flooded/models.json": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938",
+            "src/scenes/flooded/made.ts": "5bbe103dae4a048b6751f0e110e8939593240b79068d14fef9951bec61f89761"
+          },
           "light": null,
           "fallback": null
         },
@@ -10009,7 +10298,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
@@ -10045,7 +10334,7 @@
             },
             {
               "path": "public/models/flooded/models.json",
-              "sha256": "0db1faa3c8c307dcc14454aea33b6dbdf9f113d3146970c51643f1c2311170df"
+              "sha256": "9a020bf673a3366d4957f102826bfda181b667d933c8cc293e0bcc2f5ae74938"
             },
             {
               "path": "src/scenes/flooded/made.ts",
@@ -10140,11 +10429,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10166,7 +10459,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/side-passage-step-up-1.glb": "8f54fcda88b100992f2a2dfcabafe4c6fbbffd57baa27a581af1f13ad728026e",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10176,11 +10474,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10202,7 +10504,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/side-passage-step-up-2.glb": "4254e24b9b7e6086457d864822741419ecfb6de71b1fd39d749343041781b775",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10284,11 +10591,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10310,7 +10621,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/side-passage-step-up-5.glb": "8bb481c33de82430960f454fea27ede39fc477b5c1fe3bf92b6d77c4ba5c10f3",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10320,11 +10636,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10346,7 +10666,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/side-passage-step-up-6.glb": "5b1a932a7b4e0f1c5fd7e36902bdc736b3499a8bf9a34ab6481db2e807afc288",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10356,11 +10681,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10382,7 +10711,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/side-passage-floor-wet-end.glb": "eae67e60fc22d40f79a35127f89bc04ff178fdd4cb805de80dd7f088c450a7ce",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10428,11 +10762,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10454,7 +10792,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/side-passage-wall-north.glb": "a670b06177e59ee24cd1092875a0b74b8d8c5c7b41023e5261ef02e43c2ed68b",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10464,11 +10807,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10490,7 +10837,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/side-passage-wall-south.glb": "b2380ffb2f2ff36280e06c9bb6d4622527f47e30349062625e07b3e3f317bd3f",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10500,11 +10852,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10526,7 +10882,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/side-passage-roof.glb": "288eaa184a598208b777152eed323c509d9493ee43d246833c814a9b78f88801",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10560,11 +10921,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10586,7 +10951,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/cell-floor.glb": "afaf09e1a8499889a7755e6201e2bce18f1301f2dc49a0809e3a84dc37ac911a",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10596,11 +10966,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "6f9f4fc9",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10622,7 +10996,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/cell-back-wall.glb": "854ee6d79255600313b8ff02d252ea92fc0b2da3a2db60dfad4dba19b7bc0f99",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10632,11 +11011,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "6f9f4fc9",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10658,7 +11041,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/cell-wall-left-of-the-camera.glb": "826e219ffe2787736161a1f53ac35ff0a56d32254065dc1d3417f662f02b2a01",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10668,11 +11056,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10694,7 +11086,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/cell-wall-right-of-the-camera.glb": "206a9a43e70d75d795a7ef8ed34c41b9b341fc7d1457b2678d832f8944ed1f34",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10704,11 +11101,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10730,7 +11131,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/jamb-left-of-the-camera.glb": "ae23e1182a946b9fb4be5b0698d4a2d0e7c7527c072b1249ccc8bae7937e59a5",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10740,11 +11146,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10766,7 +11176,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/jamb-right-of-the-camera.glb": "f2c1d6f622a57894274d0caf42dd2e61fcaf1dd1d9f28cd4d100e9bde615b353",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10776,11 +11191,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10802,7 +11221,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/cell-roof-main.glb": "7f572b1f65a142c106939c48d7ea1fdded8baee3eebaf596735acc0362e024c8",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10812,11 +11236,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10838,7 +11266,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/cell-roof-edge.glb": "2623236616a6c271dc545366dbe9ba7bad24f6e704b3a5f87018572ab8777a3f",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10848,11 +11281,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "Scenery from the pictures",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "6f9f4fc9",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10874,7 +11311,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/skeleton-sitting-against-the-back-wall.glb": "c4b9b22225593c00e4258e2ac379e3a5228b7bd5d02fef81f16886e87d2247c2",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10884,11 +11326,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "Scenery from the pictures",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "309039df",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10910,7 +11356,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/bedroll.glb": "0d8c1200710c9d85621bbdbfa28fb84701d51af9af3112b4627e94dddafe2fdb",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10920,11 +11371,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10946,7 +11401,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/raised-slab.glb": "6f969afaa3eb8519c264cb9afb653e360c1e74516fad4e9826bdc49fabc16c6a",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10956,11 +11416,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "8a3c43c1",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -10982,7 +11446,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/journal-on-the-raised-slab.glb": "6e11147d1c4ca5658ecfc4d9fbc81a6d243984529879f7b93ff79feb2218de3f",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -10992,11 +11461,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "Scenery from the pictures",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "0b932f39",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -11018,7 +11491,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/rusted-lantern-on-its-side.glb": "acc76317c23590f6841b95224ed357d3e61c9da90345aae9c0b9d4884e077b98",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         },
@@ -11028,11 +11506,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "Scenery from the pictures",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/walk-rooms-bake",
+              "commit": "9a3ca101",
+              "path": "pipeline/blender/sideroom/build.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -11054,7 +11536,12 @@
               "sha256": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4",
+            "public/models/sideroom/cans-mug-and-candle-stub.glb": "5f8b16dcea9b440ede29ca294c07a2266a92fcbe2746a048cf210c6246065b11",
+            "public/models/sideroom/models.json": "c733ef25a70c26679bb3ac760178da578263280c72540f1e83edb5a0e766118a",
+            "src/scenes/sideroom/made.ts": "0f59820001432a184035d3d86258160ef8a4195b141c8b9b8bcb494ce397abfe"
+          },
           "light": null,
           "fallback": null
         }
@@ -12396,11 +12883,15 @@
           "unit": "heart",
           "usedBy": [],
           "method": "The hands and the tools",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "2e33eed2",
+              "path": "pipeline/blender/heart/stone.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -12426,7 +12917,13 @@
               "sha256": "7fcfb46cfcf0c48d602c7b46fc024152173f6a81d7ecb4c998b80bf4fd13856d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/heart/stone/roots-round-the-idol.whole.glb": "95e5efba12a1629a8ae34588d3ae5652a52b2cbda99bf110fa277201abd62fb1",
+            "public/models/heart/stone/roots-round-the-idol.cut.glb": "41ea42f10bd575c47d789c60334b149282b21a4c0f632116061934aa92239cb4",
+            "public/models/heart/stone/models.json": "1aad89b60b5629b0ead28ca49b4ac6d558c7e91266373ad73b942500c2741c36",
+            "src/scenes/heart/draw.ts": "a023efc43bbd8c2b3b4987d54274163ca3f3da7cb5c08a6d84c9856dd5a52703",
+            "src/scenes/heart/roots.ts": "7fcfb46cfcf0c48d602c7b46fc024152173f6a81d7ecb4c998b80bf4fd13856d"
+          },
           "light": null,
           "fallback": null
         },
@@ -12750,11 +13247,15 @@
           "unit": "heart",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "04487d39",
+              "path": "pipeline/blender/heart/stone.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -12776,7 +13277,12 @@
               "sha256": "1783bf3ad876f77dba4a7ff32de9a8cf29d34aca1a17b95c630832af5fc99249"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/heart/stone/orchids-at-the-foot-of-the-tree.glb": "7d862ec2e2a20939f09d25b29098b0bba70025e748fa842fcbed8e47db874e60",
+            "public/models/heart/stone/models.json": "1aad89b60b5629b0ead28ca49b4ac6d558c7e91266373ad73b942500c2741c36",
+            "src/scenes/heart/draw.ts": "a023efc43bbd8c2b3b4987d54274163ca3f3da7cb5c08a6d84c9856dd5a52703",
+            "src/scenes/heart/stone.ts": "1783bf3ad876f77dba4a7ff32de9a8cf29d34aca1a17b95c630832af5fc99249"
+          },
           "light": null,
           "fallback": null
         },
@@ -12786,11 +13292,15 @@
           "unit": "heart",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "2e33eed2",
+              "path": "pipeline/blender/heart/stone.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -12812,7 +13322,12 @@
               "sha256": "1783bf3ad876f77dba4a7ff32de9a8cf29d34aca1a17b95c630832af5fc99249"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/heart/stone/fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb": "1d9c3019f7688b72739a6adbc883ee888fafae89275e544b5b6efae081ea36fe",
+            "public/models/heart/stone/models.json": "1aad89b60b5629b0ead28ca49b4ac6d558c7e91266373ad73b942500c2741c36",
+            "src/scenes/heart/draw.ts": "a023efc43bbd8c2b3b4987d54274163ca3f3da7cb5c08a6d84c9856dd5a52703",
+            "src/scenes/heart/stone.ts": "1783bf3ad876f77dba4a7ff32de9a8cf29d34aca1a17b95c630832af5fc99249"
+          },
           "light": null,
           "fallback": null
         },
@@ -12862,11 +13377,15 @@
           "unit": "heart",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "a1d09af6",
+              "path": "pipeline/blender/heart/stone.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -12888,7 +13407,12 @@
               "sha256": "1783bf3ad876f77dba4a7ff32de9a8cf29d34aca1a17b95c630832af5fc99249"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/heart/stone/moss-on-the-chamber-wall-and-roots-down-it.glb": "e1cd0b722703fe1163a563180f5f30f690f52ca4dbbc3f08d8f2757726d94424",
+            "public/models/heart/stone/models.json": "1aad89b60b5629b0ead28ca49b4ac6d558c7e91266373ad73b942500c2741c36",
+            "src/scenes/heart/draw.ts": "a023efc43bbd8c2b3b4987d54274163ca3f3da7cb5c08a6d84c9856dd5a52703",
+            "src/scenes/heart/stone.ts": "1783bf3ad876f77dba4a7ff32de9a8cf29d34aca1a17b95c630832af5fc99249"
+          },
           "light": null,
           "fallback": null
         },
@@ -12898,11 +13422,15 @@
           "unit": "heart",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "39fc2754",
+              "path": "pipeline/blender/heart/stone.py"
+            },
             "planned": null,
             "assets": []
           },
@@ -12924,7 +13452,12 @@
               "sha256": "1783bf3ad876f77dba4a7ff32de9a8cf29d34aca1a17b95c630832af5fc99249"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/heart/stone/roots-that-clasp-the-pier-at-the-near-right.glb": "9c2b82807ea49b9bead055c4eac68b8c518cc1919da13d9d6c2be2ee428c0e13",
+            "public/models/heart/stone/models.json": "1aad89b60b5629b0ead28ca49b4ac6d558c7e91266373ad73b942500c2741c36",
+            "src/scenes/heart/draw.ts": "a023efc43bbd8c2b3b4987d54274163ca3f3da7cb5c08a6d84c9856dd5a52703",
+            "src/scenes/heart/stone.ts": "1783bf3ad876f77dba4a7ff32de9a8cf29d34aca1a17b95c630832af5fc99249"
+          },
           "light": null,
           "fallback": null
         }
@@ -13258,7 +13791,7 @@
             "by": "script",
             "script": {
               "branch": "agent/creatures-bake",
-              "commit": "1f6a8532a16d5a6e81350af3699a8e776fa5f107",
+              "commit": "71785dba067c50fbb24e643e56f29ae1fadac198",
               "path": "pipeline/blender/spider/build.py"
             },
             "planned": null,
@@ -13279,19 +13812,19 @@
             },
             {
               "path": "src/creatures/spider/body.json",
-              "sha256": "9cc2fc59be968843a87c0e4d1c4000a97eff719c293ed7320b6b9bca4ff35de2"
+              "sha256": "81e2f5248658245ae4ab6b8b9290a1b5f6ddfa3e27d10b64fede1de91f22a7ef"
             },
             {
               "path": "src/creatures/spider/model.json",
-              "sha256": "89d615f303cd4be6a6e32b2222e1bf2bb6f8d4d01bd588805d1ac1f8064c8135"
+              "sha256": "5bd0f5c210345dd7c4afd79cfdfee54522be7a0916c06ec81a2213b614728fce"
             },
             {
               "path": "public/models/spider/spider.glb",
-              "sha256": "8f621bbaa025d2e999567c2625c63a24b50c7a403562cd608726eb43569e6e67"
+              "sha256": "d29f2e552d1e5cda066d31d79934a85d9ef4d9e9fba03d3aec12dc4a21fc277b"
             },
             {
               "path": "public/models/spider/spider.rough.glb",
-              "sha256": "c38c976fa4f3d9473f885190dc3a4d72f94d2674a9af35372c76b7d56b56541a"
+              "sha256": "8a2b981200080f37cfe0c33d378df93b8beed23ebb09395545d33092c02ec3c6"
             }
           ],
           "standInSha256": {
@@ -13396,7 +13929,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "27adf3ba0c8f23c612c3592b56ba73bbba58e7cdcc816968475609293e15235d"
+              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
             },
             {
               "path": "public/models/hands/hand-right.glb",
@@ -13446,7 +13979,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "27adf3ba0c8f23c612c3592b56ba73bbba58e7cdcc816968475609293e15235d"
+              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
             },
             {
               "path": "public/models/hands/hand-left.glb",
@@ -13496,7 +14029,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "27adf3ba0c8f23c612c3592b56ba73bbba58e7cdcc816968475609293e15235d"
+              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
             },
             {
               "path": "public/models/hands/machete.glb",
@@ -13543,7 +14076,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "27adf3ba0c8f23c612c3592b56ba73bbba58e7cdcc816968475609293e15235d"
+              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
             },
             {
               "path": "public/models/hands/sheath.glb",
@@ -13590,7 +14123,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "27adf3ba0c8f23c612c3592b56ba73bbba58e7cdcc816968475609293e15235d"
+              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
             },
             {
               "path": "public/models/hands/lantern.glb",
@@ -13616,7 +14149,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "05281ef7",
+              "commit": "06c2db59",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -13641,7 +14174,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "27adf3ba0c8f23c612c3592b56ba73bbba58e7cdcc816968475609293e15235d"
+              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
             },
             {
               "path": "public/models/hands/belt-hook.glb",
@@ -13669,7 +14202,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "05281ef7",
+              "commit": "06c2db59",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -13694,7 +14227,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "27adf3ba0c8f23c612c3592b56ba73bbba58e7cdcc816968475609293e15235d"
+              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
             },
             {
               "path": "public/models/hands/post-hook.glb",
@@ -13723,7 +14256,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "05281ef7",
+              "commit": "06c2db59",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -13748,7 +14281,7 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "27adf3ba0c8f23c612c3592b56ba73bbba58e7cdcc816968475609293e15235d"
+              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
             },
             {
               "path": "public/models/hands/disc.glb",
@@ -13777,7 +14310,7 @@
             "by": "script",
             "script": {
               "branch": "agent/hands-bake",
-              "commit": "05281ef7",
+              "commit": "06c2db59",
               "path": "pipeline/blender/hands/tools.py"
             },
             "planned": null,
@@ -13802,11 +14335,11 @@
             },
             {
               "path": "src/hands/model.json",
-              "sha256": "27adf3ba0c8f23c612c3592b56ba73bbba58e7cdcc816968475609293e15235d"
+              "sha256": "ae4d241a3d722f80a0b9b6f0dca167c3b6a8f43d5b38978e7e2164ec1c6f281d"
             },
             {
               "path": "public/models/hands/idol.glb",
-              "sha256": "16b70ba01f15996f8d7664b1580dc24d588cb84d61fa231965fb4e3db16a6d1e"
+              "sha256": "e05f1684bdd70123a6fbe983c8c612789e07a45b6432b5f6a07fbafd29e517aa"
             }
           ],
           "standInSha256": {

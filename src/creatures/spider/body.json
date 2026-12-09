@@ -7,7 +7,7 @@
   "spider-hair-and-fangs"
  ],
  "bytes": 9634952,
- "sha256": "8f621bbaa025d2e999567c2625c63a24b50c7a403562cd608726eb43569e6e67",
+ "sha256": "d29f2e552d1e5cda066d31d79934a85d9ef4d9e9fba03d3aec12dc4a21fc277b",
  "bones": [
   {
    "name": "body",
@@ -450,7 +450,7 @@
  },
  "thin": {
   "bytes": 3970192,
-  "sha256": "c38c976fa4f3d9473f885190dc3a4d72f94d2674a9af35372c76b7d56b56541a",
+  "sha256": "8a2b981200080f37cfe0c33d378df93b8beed23ebb09395545d33092c02ec3c6",
   "restSpanM": {
    "low": [
     -1.38981,
