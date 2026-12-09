@@ -1,0 +1,6 @@
+# (b) the places of the pick-up messages at every tick of the whole take and at the state of each of the 22 rows under views that names a state
+# tool: /tmp/next/zz-places.test.ts (run by vitest in each tree; no draw); compared line by line by /tmp/next/differ.py
+# main: e50a7ae63c7da3646157ad0aaa69f54bf5734137 file places-main.tsv bytes 10499124 lines 84489 sha256 8b0ae8ab22140e071019d818a2cdd202ead846e4f2dc06ba4af75af7e7bddec9
+# head: c9e8712d413b00c3d3672563fb6bd86ae49fc35f file places-head.tsv bytes 10499124 lines 84489 sha256 8b0ae8ab22140e071019d818a2cdd202ead846e4f2dc06ba4af75af7e7bddec9
+# differing lines: 0
+line	tree	row

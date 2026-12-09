@@ -1,0 +1,16 @@
+# CONTROL for (b): at the start of every unit preset where a hand holds a thing, each hand lets its thing go; the things and words when the dropped words show
+# tool: /tmp/next/zz-control.test.ts (run by vitest in each tree; no draw); compared line by line by /tmp/next/differ.py
+# main: e50a7ae63c7da3646157ad0aaa69f54bf5734137 file control-main.tsv bytes 12344 lines 129 sha256 884928babc4e8d630bfb77d61dd2acf1e57b69a6a2972ecf6424a4c8713e6397
+# head: c9e8712d413b00c3d3672563fb6bd86ae49fc35f file control-head.tsv bytes 12300 lines 129 sha256 ac993bb6f52f6f4357b8bceb653bc5b03969f87316554774370faffc571d5b28
+# differing lines: 5
+line	tree	row
+23	main	control:crossing.main	211	words	machete.dropped	above	true	[0.15022532062587163,-2.0265,38.64544681361103]	Pick up your machete.
+23	head	control:crossing.main	211	words	machete.dropped	above	true	[0.15022532062587163,-1.05,38.64544681361103]	Pick up your machete.
+30	main	control:crossing.other	211	words	lantern.dropped	above	true	[-0.28785373884021515,-1.75,38.68651672543597]	Pick up your lantern.
+30	head	control:crossing.other	211	words	lantern.dropped	above	true	[-0.28785373884021515,-1.05,38.68651672543597]	Pick up your lantern.
+80	main	control:flooded.main	211	words	machete.dropped	above	true	[0.47806776058355893,-2.0265000000000004,-32.8028012726741]	Pick up your machete.
+80	head	control:flooded.main	211	words	machete.dropped	above	true	[0.47806776058355893,-1.05,-32.8028012726741]	Pick up your machete.
+87	main	control:flooded.other	211	words	lantern.dropped	above	true	[0.06953801659404482,-1.7500000000000004,-32.96621317026991]	Pick up your lantern.
+87	head	control:flooded.other	211	words	lantern.dropped	above	true	[0.06953801659404482,-1.05,-32.96621317026991]	Pick up your lantern.
+107	main	control:heart.main	211	words	machete.dropped	above	true	[0.22,-1.4264999999999999,-40.237236839860095]	Pick up your machete.
+107	head	control:heart.main	211	words	machete.dropped	above	true	[0.22,-1.05,-40.237236839860095]	Pick up your machete.
