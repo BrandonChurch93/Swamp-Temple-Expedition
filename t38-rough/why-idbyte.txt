@@ -1,0 +1,4 @@
+roots.veil-of-web-hole-in-the-roof-above-the-webs: bytes of the sum [141, 238, 244]; 255 x (0.25 + 0.75 x byte / 255) = ['169.50', '242.25', '246.75']; rounded to nearest [170, 242, 247]; cut down to a whole number [169, 242, 246]
+spider.body: bytes of the sum [150, 205, 237]; 255 x (0.25 + 0.75 x byte / 255) = ['176.25', '217.50', '241.50']; rounded to nearest [176, 218, 242]; cut down to a whole number [176, 217, 241]
+names read from parts/PARTS.json: 348; within one step of [169, 242, 247] in all three channels: 1
+   roots.veil-of-web-hole-in-the-roof-above-the-webs ['169.50', '242.25', '246.75']

@@ -1,0 +1,22 @@
+Search of the drawing code for a pass that spreads light over the picture (tool: rg, ripgrep, over src/world, src/core, src/capture of the tree at 84ccf40d; the same files as on main 1ae62470a by git diff). Count of lines holding each word, test files left out:
+  bloom: 1
+  fxaa: 0
+  smaa: 0
+  EffectComposer: 0
+  UnrealBloom: 0
+  gaussian: 0
+  blur: 13
+Lines holding blur:
+src/capture/desktop.ts:255
+src/capture/desktop.ts:258
+src/capture/desktop.ts:267
+src/world/surfaces.ts:552
+src/world/surfaces.ts:568
+src/world/surfaces.ts:569
+src/world/surfaces.ts:603
+src/world/surfaces.ts:604
+src/world/outside.ts:1322
+src/world/outside.ts:1330
+src/world/outside.ts:1331
+src/world/outside.ts:1332
+src/core/REPORT.md:525

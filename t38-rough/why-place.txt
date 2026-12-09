@@ -1,0 +1,14 @@
+veil part (models.json, dressing): min [-1.15, 4.9959, -27.2485] max [1.1254, 6.7744, -26.2502]
+the animal in the webs (layout, solid "Giant spider"): centre [0, 4.5, -27.0] size [1.2, 0.8, 1.7]; creatures.spider.build legSpanM 2.8 upperLegM 1.25 lowerLegM 1.55
+roots.test: the camera of S07 (layout), picture size [2720, 1530]
+   veil box by these numbers: x 1269..1527 y 375..601; veil id px in the ids still: x 1320..1516 y 395..585
+   the animal's body box (legs not in it) by these numbers: x 1330..1470 y 563..708; animal id px in the ids still: x 1316..1504 y 507..692
+   the line of sight through the middle of the off px box (x 1393..1396 y 508..511): enters the veil's box 12.31 m from the eye and leaves it at 13.41 m; at the depth of the body's middle (z -27.0, 13.13 m along the line) it passes [-0.04, 5.80, -27.00], 1.30 m from the body's middle (-0.04 m to its side, 1.30 m over it)
+logrun.test: the camera of S06 (layout), picture size [2480, 1395], its upright angle kept at 2720 by 1530
+   veil box by these numbers: x 1163..1357 y 428..592; veil id px in the ids still: x 1192..1350 y 500..587
+   the animal's body box (legs not in it) by these numbers: x 1210..1313 y 584..671; animal id px in the ids still: x 1188..1342 y 525..660
+   the line of sight through the middle of the off px box (x 1255..1257 y 526..529): enters the veil's box 25.55 m from the eye and leaves it at 26.56 m; at the depth of the body's middle (z -27.0, 26.31 m along the line) it passes [-0.06, 5.73, -27.00], 1.23 m from the body's middle (-0.06 m to its side, 1.23 m over it)
+roots.walker: my reading of the view's words: S07's place in plan, walk.eyeHeightM 1.65 over a floor taken at 0 (STATED), looking straight ahead, formats.captureFovDegrees across
+   veil box by these numbers: x 1220..1617 y -130..232; veil id px in the ids still: x 1298..1600 y 0..214
+   the animal's body box (legs not in it) by these numbers: x 1315..1525 y 193..393; animal id px in the ids still: x 1300..1580 y 87..370
+   the line of sight through the middle of the off px box (x 1409..1418 y 89..120): enters the veil's box 11.79 m from the eye and leaves it at 12.85 m; at the depth of the body's middle (z -27.0, 12.58 m along the line) it passes [-0.04, 5.70, -27.00], 1.20 m from the body's middle (-0.04 m to its side, 1.20 m over it)

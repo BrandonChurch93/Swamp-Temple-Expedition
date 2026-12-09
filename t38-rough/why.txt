@@ -1,0 +1,53 @@
+WHY THE PX OFF THE ANIMAL DIFFER (creatures_builder, 7:21 AM MT, Dec 9, 2026; the deputy's note of 7:03 AM MT, the lead's ruling of 7:02 AM MT, point 3a)
+
+Read by code and files alone: no draw, no test run, no source or config change, nothing mended. Tree read: 84ccf40d59186aaaf8ff218db1478d13c3b7ee64.
+MEASURED by git: `tools`, `src/core`, `src/capture`, `src/world` are the same on 1ae62470a, e50a7ae63 and 84ccf40d (diff stat, 0 lines; tool: scripts/proof-why-lines.sh, output why-lines.txt, its line 2). So every line below is main's line too.
+Tools and their outputs lie beside this file: scripts/proof-why-lines.sh -> why-lines.txt (the cited lines, printed by number; a line holding a word my texts never carry is named by its number alone); scripts/proof-why.py -> why-measure.txt (the stills' numbers); scripts/proof-why-place.py -> why-place.txt (the scene's numbers); scripts/proof-why-idbyte.py -> why-idbyte.txt; why-idname.txt; why-passes.txt; and, on the branch since its second commit, rows-rough.txt, offpx-rough.txt, glb-rough.txt.
+
+ANSWER, SHORT
+The cause I read is the first of the lead's three: the animal seen through the veil. It is not hairs thinner than a px over the veil, and no pass that spreads light past a shape's edge exists in the code. STATED as a reading; each step under it is labelled. What only a draw could show is named in section 6.
+
+1. THE LINE THAT TURNS A NAME INTO ITS ID COLOUR
+- MEASURED: `src/core/standins.ts` 259-268, `colourOfName(name)`: a sum over the name's characters (line 260 its start, 262-263 the step), then three bytes of it, each as 0.25 + 0.75 x byte / 255 (line 266), returned at 267.
+- MEASURED (why-idbyte.txt, tool scripts/proof-why-idbyte.py: that sum copied by hand): the name `roots.veil-of-web-hole-in-the-roof-above-the-webs` gives 169.50, 242.25, 246.75 before rounding; `spider.body` gives 176.25, 217.50, 241.50. Of the 348 names of `parts/PARTS.json` the veil's is the only one within one step of 169, 242, 247 in all three channels.
+- TWO READINGS, named and not settled by me: the stills' px bear 169, 242, 247 (the lead's measure, the deputy's, and mine in offpx-rough.txt); my hand sum rounded to the nearest whole number gives 170, 242, 247 (why-idname.txt). The first channel stands at a half, 169.50, and the page's own rounding lands on 169 where mine lands on 170. STATED: one step at a half; UNKNOWN which line of the page rounds it down.
+- MEASURED: the veil is `public/models/roots/models.json` parts[51] (its file `veil-of-web-hole-in-the-roof-above-the-webs.glb`, one material `spider-web`, 2,825 triangles) and dressing[10] (why-lines.txt, its last lines).
+
+2. HOW VEIL AND ANIMAL ARE DRAWN IN THE IDS DRAW
+- MEASURED: `src/core/standins.ts` 688: in the view `ids` every built model is dressed with `colourOfName(thing.part)`; in `colliders` with nothing (away); in any other view of that list with one dim grey. Line 20 names the six views of that list.
+- MEASURED: `src/core/models.ts` 385 (named by its number alone): the dressing material is one plain material, both sides drawn; that line holds no see-through word, no opacity and no depth word (why-lines.txt, the "holds" lines). Lines 539-545 lay a colour on it or hide the model; they hold no see-through word either.
+- So in the ids draw the veil is a solid sheet in its own colour and hides whatever lies behind it. STATED from those lines.
+- MEASURED: one sample through the px's middle: `src/core/renderer.ts` 964-965 and `src/capture/interface.ts` 448 (a diagnostic view is drawn with one sample, px offset [0, 0]).
+
+3. HOW VEIL AND ANIMAL ARE DRAWN IN THE JUDGED DRAW
+- MEASURED: `config/look.json`, `surfaces.byName.spider-web`: clear01 0.8, through01 0.8. `surfaces.byName.spider-hair-and-fangs`: clear01 0, through01 0.
+- MEASURED: `src/world/surfaces.ts` 1614-1617: where clear01 is over 0 the material is see-through, its opacity is `clearOpacity(clear01)`, and it writes no depth; 1367-1368: `clearOpacity` is 1 less clear01, so 0.2 for the veil. The comment at 1612-1613 says such a surface is drawn after the others and over them.
+- So in the judged draw the veil lets about four fifths of what lies behind it through, and the animal behind it is seen. STATED from those lines (the share 0.8 is the plain reading of opacity 0.2). UNKNOWN: how much `through01` (line 1630, a number handed to the sheet's drawing) adds or takes; I did not follow it into the drawing code.
+- MEASURED (glb-rough.txt): the animal at the rough tier is one mesh with one material, `spider-hair-and-fangs`, 64,783 points; its hairs are triangles of that same mesh. With clear01 0 the lines 1614-1617 are not taken: the animal, hairs included, is drawn solid and writes depth.
+- MEASURED: one sample, nothing smoothed, at the rough tier: `config/showcase.json` tiers.rough.samples 1; `src/core/sampler.ts` 43-44 (one sample: px offset [0, 0]); `src/core/renderer.ts` 523 and 542 (antialias false), 548 (px ratio 1), 1007 (the view is shifted only where the offset is not 0).
+
+4. WHY NOT HAIRS THINNER THAN A PX OVER THE VEIL
+- STATED from sections 2 and 3: both draws use the same mesh and one sample through the same middle of each px. A hair that lies before the veil and covers a px's middle in the judged draw covers it in the ids draw too, where it is solid and nearer than the veil: that px would bear the animal's colour 176, 218, 242. The off px bear the veil's colour, so at each of them the veil is the nearest surface. A hair that misses the px's middle is drawn in neither.
+- MEASURED (rows-rough.txt and the lead's own measure): the ids pairs are equal before and after, so the animal's outline did not move; glb-rough.txt: before and after differ in `_TONE` alone, at 476 points (largest change 0.2), no place moved.
+
+5. WHY NOT A PASS THAT SPREADS LIGHT
+- MEASURED (why-lines.txt, the line "sheet words"): in `src/world`, `src/core`, `src/capture`, tests and texts left out, no file holds bloom, fxaa, smaa, EffectComposer or gaussian. The one earlier hit for bloom is a report's text, `src/core/REPORT.md` 525, no code.
+- MEASURED (why-measure.txt): the change does not fall off with distance from the animal's id px. roots.walker, mean change by steps 1 to 9 from the animal's px: 21.8, 18.4, 13.1, 16.8, 17.5, 19.6, 20.7, 19.3, 18.0; the off px change by 17.3 on average, the animal's own differing px beside them by 16.7. A spread would fade; this does not.
+- UNKNOWN: a shadow of the animal on the veil. `_TONE` changes no shape, so a shadow should not change; I did not read the shadow code.
+
+6. WHERE THE OFF PX LIE (the scene's numbers and the stills' numbers)
+- MEASURED (why-place.txt, from `world/layout.json`, `config/showcase.json`, `public/models/roots/models.json`): the veil's box is min [-1.15, 4.9959, -27.2485], max [1.1254, 6.7744, -26.2502]; the animal waits in the webs at [0, 4.5, -27.0] (layout, solid "Giant spider"); upperLegM 1.25, lowerLegM 1.55.
+- MEASURED (why-place.txt): the line of sight through the off px crosses the veil's box and passes over the body's middle: roots.test in at 12.31 m, out at 13.41 m, 1.30 m over the body; logrun.test 25.55 m, 26.56 m, 1.23 m over; roots.walker 11.79 m, 12.85 m, 1.20 m over (this last camera is my reading of the view's words: STATED there).
+- MEASURED (why-measure.txt): the animal's id px reach higher than its body's box in each view (roots.walker: id px from y 87, body box from y 193), so its legs stand up into the veil's box. The off px join the animal's own differing px: roots.walker 57 of 58 in one group of 728 px (one px alone), roots.test 12 of 12 (group of 290), logrun.test 4 of 4 (group of 149).
+- MEASURED (why-measure.txt): in the before still the off px are a mix of the animal's tone and the veil's: roots.walker grey 115.3 between 106.4 (animal beside) and 132.2 (veil beside); roots.test 123.9 between 112.4 and 147.3; logrun.test 160.8 between 152.0 and 163.9.
+- STATED, from an earlier scratch probe of mine (not run again now; its head is not recorded): at all three views' states the animal waits in the webs, not taken, body at [0.00, 4.50, -27.00].
+- UNKNOWN without a draw: that at each of the 74 off px a leg of the animal lies behind the veil. The numbers above fit it and nothing I read speaks against it; they do not prove it px by px.
+
+7. THE MASK (point 3b): THE TOOL AS IT STANDS CANNOT; NONE IS DRAWN
+- MEASURED: `tools/still.mjs` 47: fourteen flags (view, frame, take, tier, width, height, format, diagnostic, out, pieces, scene, preset, seed, tick); 81-82: any other flag is refused and nothing is drawn; 105: the tool sends the page three words alone (seed, scene, preset).
+- MEASURED: `src/capture/interface.ts` 78: the page knows two scenes, the world and the heavy test scene; neither holds the animal alone. Line 44: twelve diagnostic views. Of those that dress the models (`src/core/standins.ts` 688) `ids` paints every model solid, `colliders` hides every model, the others paint every model one grey: none shows one part with the others away. `src/world/index.ts` 266, 317, 375: the look's own view shows one group of lights alone, not a part.
+- MEASURED: the page has a word for one part (`src/capture/interface.ts` 93, read at 180), and the tool cannot send it (still.mjs 105). Even sent, it does not give the mask: 283-290 turn the camera onto the part, and 477-482 with `src/core/standins.ts` 846-860 count the part's px with every other model painted black and still standing before it (line 857), and return a count, no picture.
+- So no flag, scene or view of the tool draws the animal's whole surface with nothing before it. I drew nothing: 0 of the six draws used.
+- What would give the mask (named, not done; each needs the lead's word):
+  (i) the `ids` view with every model but the animal away: one line beside `src/core/standins.ts` 688, in a scratch tree: a source change, which the ruling shuts out. It would use the page's own px, so it would be exact. My recommendation, if a source change in a scratch tree is allowed for a proof alone.
+  (ii) a mask by code off the page: the rough mesh, posed by the rig at each view's state, laid through each view's camera and filled, one sample through each px's middle. No draw, no source change; but it is my code, not the page's, and may differ from the page at an edge by about a px.

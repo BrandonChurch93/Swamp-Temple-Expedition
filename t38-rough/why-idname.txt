@@ -1,0 +1,3 @@
+tool: python3, the sum of src/core/standins.ts colourOfName (FNV-1a) copied by hand, over every "id" in parts/PARTS.json; names: 348
+('roots.veil-of-web-hole-in-the-roof-above-the-webs', 'plain', (170, 242, 247), 'veil')
+('spider.body', 'plain', (176, 218, 242), 'animal')

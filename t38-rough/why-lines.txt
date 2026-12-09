@@ -1,0 +1,127 @@
+TREE 84ccf40d59186aaaf8ff218db1478d13c3b7ee64
+SAME SOURCE: git diff --stat 1ae62470a HEAD -- tools src/core src/capture src/world: 0 lines; e50a7ae63 against 1ae62470a, same paths: 0 lines
+tools/still.mjs:47: export const FLAGS = ['view', 'frame', 'take', 'tier', 'width', 'height', 'format', 'diagnostic', 'out', 'pieces', 'scene', 'preset', 'seed', 'tick'];
+tools/still.mjs:81: const unknown = Object.keys(flags).filter((name) => !FLAGS.includes(name));
+tools/still.mjs:82: if (unknown.length > 0) throw new Error(`still does not know ${unknown.map((name) => `--${name}`).join(', ')}. Its flags are: ${FLAGS.map((name) => `--${name}`).join(', ')}. Nothing was drawn.`);
+tools/still.mjs:105: const query = { ...(flags.seed !== undefined ? { seed: flags.seed } : {}), ...(scene !== null ? { scene } : {}), ...(preset !== null ? { preset } : {}) };
+src/capture/interface.ts:44: export const DIAGNOSTICS = ['standins', 'ids', 'albedo', 'normals', 'depth', 'texels', 'light', 'fires', 'water', 'colliders', 'path', 'messages'] as const;
+src/capture/interface.ts:78: export const SCENES = ['world', 'testscene'] as const;
+src/capture/interface.ts:93: export const PART_WORD = 'part';
+src/capture/interface.ts:177: const sceneAsked = params.get('scene');
+src/capture/interface.ts:178: // The part a look is of. A part is a thing of the world, so a page that is given one draws the world for it,
+src/capture/interface.ts:179: // in capture too, where it has a world with things to draw; the address may still ask for the test scene.
+src/capture/interface.ts:180: const partAsked = params.get(PART_WORD) || null;
+src/capture/interface.ts:181: // The mark of a look: with it and a part, the still of a view is drawn of that part (../core/view-camera.ts, lookCamera).
+src/capture/interface.ts:182: const lookAsked = partAsked !== null && params.get(LOOK_WORD) === LOOK_MARK;
+src/capture/interface.ts:183: let drawsWorld = sceneByDefault(mode, seam) === 'world' || (partAsked !== null && sceneByDefault('live', seam) === 'world');
+src/capture/interface.ts:184: if (sceneAsked === 'world') {
+src/capture/interface.ts:185: drawsWorld = seam !== null;
+src/capture/interface.ts:186: if (!seam) note('scene "world" was asked for, and this page has no state of the world to draw yet; showing the heavy test scene.');
+src/capture/interface.ts:187: } else if (sceneAsked === 'testscene') drawsWorld = false;
+src/capture/interface.ts:283: const ball = grey!.ballOfPart(partAsked!);
+src/capture/interface.ts:284: if (!ball) return { camera: null, says: { part: partAsked, drawn: false, why: 'The list the picture is drawn from draws nothing of this part at this tick: the view is drawn whole.' } };
+src/capture/interface.ts:290: const says = { part: partAsked, drawn: true, middle: ball.middle, radiusM: ball.radiusM, from: camera ? `the camera of ${camera.key}` : "the walker's eyes", ...at };
+src/capture/interface.ts:448: samples: diagnostic ? 1 : tierSamples(),
+src/capture/interface.ts:477: if (partAsked === null) return null;
+src/capture/interface.ts:478: if (!drawsWorld) return { id: partAsked, inList: false, why: 'The page draws the heavy test scene, which holds no part of the world.' };
+src/capture/interface.ts:479: showWorld();
+src/capture/interface.ts:480: const found = grey!.partsOfList().find((p) => p.part === partAsked);
+src/capture/interface.ts:481: const pixels = counted
+src/capture/interface.ts:482: ? { ownPixels: grey!.ownPixels(renderer!.renderer, partAsked, renderer!.width, renderer!.height), ofPixels: renderer!.width * renderer!.height }
+src/core/standins.ts:20: export const STANDIN_VIEWS = ['standins', 'ids', 'colliders', 'water', 'path', 'messages'] as const;
+src/core/standins.ts:259: export function colourOfName(name: string): Vec3 {
+src/core/standins.ts:260: let h = 0x811c9dc5;
+src/core/standins.ts:261: for (let i = 0; i < name.length; i += 1) {
+src/core/standins.ts:262: h ^= name.charCodeAt(i);
+src/core/standins.ts:263: h = Math.imul(h, 0x01000193) >>> 0;
+src/core/standins.ts:264: }
+src/core/standins.ts:265: // Three bytes of the sum, kept away from black so that a part is never lost against nothing.
+src/core/standins.ts:266: const byte = (shift: number) => 0.25 + (0.75 * ((h >>> shift) & 0xff)) / 255;
+src/core/standins.ts:267: return [byte(0), byte(8), byte(16)];
+src/core/standins.ts:268: }
+src/core/standins.ts:684: kept.mesh.visible = shown;
+src/core/standins.ts:685: }
+src/core/standins.ts:686: (named by its number alone)
+src/core/standins.ts:687: // part's colour in `ids`, away in `colliders` as the stand-ins are, and dim elsewhere, where the marks are others'.
+src/core/standins.ts:688: this.models?.dress(view === null ? null : (thing) => (view === 'ids' ? colourOfName(thing.part) : view === 'colliders' ? null : [DIM, DIM, DIM]));
+src/core/standins.ts:689: // The letters belong to the picture; a diagnostic view shows its own marks in their place.
+src/core/standins.ts:690: if (this.words) this.words.group.visible = view === null;
+src/core/standins.ts:691: if (!this.marksStale && this.marksOf === view) return;
+src/core/standins.ts:692: for (const child of [...this.marks.children]) {
+src/core/standins.ts:846: ownPixels(renderer: THREE.WebGLRenderer, part: string, width: number, height: number): number {
+src/core/standins.ts:847: const marksShown = this.marks.visible;
+src/core/standins.ts:848: try {
+src/core/standins.ts:849: for (const kept of this.kept.values()) {
+src/core/standins.ts:850: const u = (kept.mesh.material as THREE.RawShaderMaterial).uniforms;
+src/core/standins.ts:851: const own = kept.thing.part === part ? 1 : 0;
+src/core/standins.ts:852: u.uTint.value.set(own, own, own);
+src/core/standins.ts:853: (named by its number alone)
+src/core/standins.ts:854: u.uMark.value = 0;
+src/core/standins.ts:855: kept.mesh.visible = true;
+src/core/standins.ts:856: }
+src/core/standins.ts:857: this.models?.dress((thing) => (thing.part === part ? [1, 1, 1] : [0, 0, 0]));
+src/core/standins.ts:858: this.marks.visible = false;
+src/core/standins.ts:859: if (this.words) this.words.group.visible = false;
+src/core/standins.ts:860: const aspect = width / height;
+src/core/standins.ts:933: viewsOfLook(): string[] {
+src/core/standins.ts:934: if (!this.look?.drawSample) return [];
+src/core/standins.ts:935: return (this.look.views ?? []).filter((view) => !(STANDIN_VIEWS as readonly string[]).includes(view));
+src/core/models.ts:383: if ((o as THREE.Bone).isBone) bones.set(nameInFile(o), { bone: o, p: o.position.clone(), q: o.quaternion.clone() });
+src/core/models.ts:384: });
+src/core/models.ts:385: (named by its number alone)
+src/core/models.ts:386: this.placed.set(key, placed);
+src/core/models.ts:387: this.group.add(root);
+src/core/models.ts:539: (named by its number alone)
+src/core/models.ts:540: (named by its number alone)
+src/core/models.ts:541: for (const placed of this.placed.values()) {
+src/core/models.ts:542: (named by its number alone)
+src/core/models.ts:543: (named by its number alone)
+src/core/models.ts:544: (named by its number alone)
+src/core/models.ts:545: (named by its number alone)
+src/core/models.ts:546: }
+src/core/models.ts:547: }
+src/world/index.ts:266: views: [LIGHT_VIEW],
+src/world/index.ts:317: inside.showAlone(ctx.diagnostic === LIGHT_VIEW ? ((ctx as { lightGroup?: string | null }).lightGroup ?? null) : null);
+src/world/index.ts:375: outside.showAlone(ctx.diagnostic === LIGHT_VIEW ? group : null);
+src/world/surfaces.ts:1367: export function clearOpacity(clear01: number): number {
+src/world/surfaces.ts:1368: return 1 - Math.min(1, Math.max(0, clear01));
+src/world/surfaces.ts:1612: // A clear surface (a lantern's glass): what lies behind it is seen through it by its share. It is drawn after
+src/world/surfaces.ts:1613: // the others and over them, and writes no depth: the flame inside stands, and the fog reads what is behind.
+src/world/surfaces.ts:1614: if (n.clear01 > 0) {
+src/world/surfaces.ts:1615: material.transparent = true;
+src/world/surfaces.ts:1616: material.opacity = clearOpacity(n.clear01);
+src/world/surfaces.ts:1617: material.depthWrite = false;
+src/world/surfaces.ts:1618: }
+src/world/surfaces.ts:1630: uSfSheet: { value: new THREE.Vector4(...(n ? n.sheetTint : [1, 1, 1]), n ? n.through01 : 0) },
+src/core/sampler.ts:39: export function samplesOf(count: number): Sample[] {
+src/core/sampler.ts:40: if (!Number.isInteger(count) || count < 1) throw new Error(`A tier needs a whole number of samples, 1 or more; got ${String(count)}.`);
+src/core/sampler.ts:41: const out: Sample[] = [];
+src/core/sampler.ts:42: for (let i = 0; i < count; i += 1) {
+src/core/sampler.ts:43: if (count === 1) {
+src/core/sampler.ts:44: out.push({ index: 0, count, pixel: [0, 0], lens: [0, 0], shutter: 0, dither: 0.5, weight: 1 });
+src/core/renderer.ts:523: antialias: false, alpha: false, depth: true, stencil: false, premultipliedAlpha: false,
+src/core/renderer.ts:542: this.renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: false, alpha: false, preserveDrawingBuffer: true });
+src/core/renderer.ts:548: this.renderer.setPixelRatio(1);
+src/core/renderer.ts:963: const moved = scene.takeMoved?.() ?? null;
+src/core/renderer.ts:964: let samples = diagnostic
+src/core/renderer.ts:965: ? [{ index: 0, count: 1, pixel: [0, 0] as [number, number], lens: [0, 0] as [number, number], shutter: 0, dither: 0.5, weight: 1 }]
+src/core/renderer.ts:1007: if (sample.pixel[0] !== 0 || sample.pixel[1] !== 0) camera.setViewOffset(width, height, sample.pixel[0], sample.pixel[1], width, height);
+src/core/models.ts:385 holds (count of each word in that one line): MeshBasicMaterial 1 DoubleSide 1 transparent 0 opacity 0 depthWrite 0
+src/core/models.ts:539 holds (count of each word in that one line): dress( 1 visible 0 material 0 color 0 transparent 0 opacity 0
+src/core/models.ts:540 holds (count of each word in that one line): dress( 0 visible 1 material 0 color 0 transparent 0 opacity 0
+src/core/models.ts:542 holds (count of each word in that one line): dress( 0 visible 0 material 0 color 0 transparent 0 opacity 0
+src/core/models.ts:543 holds (count of each word in that one line): dress( 0 visible 1 material 0 color 0 transparent 0 opacity 0
+src/core/models.ts:544 holds (count of each word in that one line): dress( 0 visible 0 material 0 color 1 transparent 0 opacity 0
+src/core/models.ts:545 holds (count of each word in that one line): dress( 0 visible 0 material 1 color 0 transparent 0 opacity 0
+src/core/standins.ts:686 holds (count of each word in that one line): models 0
+--- greps (file:line alone)
+_COAT in src/world/surfaces.ts: 655 1033 1396 1722 
+_TONE in src/world/surfaces.ts: 649 891 1091 1373 1722 
+depthWrite in src/world/surfaces.ts: 1617 
+transparent in src/world/surfaces.ts: 1615 
+sheet words outside tests (rg -c -i, src/world src/core src/capture): bloom 0 files; fxaa 0; smaa 0; EffectComposer 0; gaussian 0
+config/look.json surfaces.byName.spider-web: clear01 0.8, through01 0.8, rim01 1, colour [0.57, 0.62, 0.76]
+config/look.json surfaces.byName.spider-hair-and-fangs: clear01 0, through01 0, rim01 0.7, colour [0.24, 0.18, 0.15]
+config/showcase.json tiers.rough.samples: 1
+public/models/roots/models.json parts[51]: file veil-of-web-hole-in-the-roof-above-the-webs.glb, materials ['spider-web'], triangles 2825
+public/models/roots/models.json dressing[10]: part roots.veil-of-web-hole-in-the-roof-above-the-webs
