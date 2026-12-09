@@ -66,6 +66,8 @@ export interface WalkBuild {
   arrival: { crossSeconds: number; underSeconds: number; hiddenSeconds: number; upSeconds: number };
   /** The walk's timetable of the two alligators of the escape, in metres of the boat's line (addendum 009, rule 9; ./scatter.ts). */
   scatter: { startBoatM: number; runBoatM: number; sinkBoatM: number };
+  /** The hold under a low roof (./state.ts, sunkOf): how far outside the roof's plan the lowering of the head slopes to nothing. */
+  lowRoofMarginM: number;
 }
 
 /** The config as the table reads it. */
@@ -94,8 +96,11 @@ export type WalkConfig = ShowcaseConfig & {
   };
   creatures: Record<string, BigCreature | SmallCreature[] | string> & { small: SmallCreature[] };
   elevenlabs: { list: { file: string } };
-  /** Where a hand rests that no input moves: the three keys of src/capture/hand-rest.ts, the engine's. */
-  engine: HandRestKeys;
+  /**
+   * Where a hand rests that no input moves: the three keys of src/capture/hand-rest.ts, the engine's. And the near
+   * distance of the engine's camera: the room the eye needs under the stone of a low roof (./state.ts, sunkOf).
+   */
+  engine: HandRestKeys & { cameraNearM: number };
 };
 
 export interface WalkSources {
