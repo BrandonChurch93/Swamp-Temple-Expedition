@@ -841,7 +841,7 @@
         ],
         "script": {
           "branch": "agent/walk-rooms-bake",
-          "commit": "6f9f4fc9",
+          "commit": "4430843d",
           "path": "pipeline/blender/flooded/build.py"
         }
       }
@@ -861,7 +861,7 @@
         ],
         "script": {
           "branch": "agent/walk-rooms-bake",
-          "commit": "309039df",
+          "commit": "4430843d",
           "path": "pipeline/blender/flooded/build.py"
         }
       }
