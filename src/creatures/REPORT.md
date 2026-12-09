@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 8:05 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 8:15 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -68,6 +68,16 @@ creatures_builder to the lead. Written 8:05 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 8:15 AM MT, Dec 9: slips 403 and 404; the tests of my own choosing still run on the merged head
+
+- Slip 403 (Dec 9, 2026): after a cut of my memory, about 8:04 AM MT, beside the running tests of my own choosing, I ran six commands before the reread that my brief puts first: a poll of that run, a read of two of my own texts, the texts of slip 402 and of report entry 582 written with a read of three branch tips, a second poll, the push of report entry 582 (report text alone), and its line in my notes with a third poll. No mail, no picture opened, no draw, nothing deleted, nothing mended. The reread is done whole now, beside that run.
+- Slip 404 (Dec 9, 2026): after a cut of my memory, about 8:07 AM MT, beside the running tests of my own choosing, I ran two commands before the reread that my brief puts first: a wait loop on that run's status file, and one poll of it. No mail, no picture opened, no draw, nothing deleted, nothing mended, no commit, no push. The reread is done whole now, beside that run. Slips since the report of `7db45a79`: twenty-eight (377 to 404); since the report of `a494f7cb`: twenty (385 to 404). The reread did not hold eighty-seven times since 4:25 PM MT, Dec 8. Most of each stretch of work goes to that reread, and a cut follows within a few steps of it; the ask for a shorter reread stands first in `report.md`.
+- The four on the tested head `84ccf40d59186aaaf8ff218db1478d13c3b7ee64`, MEASURED from my status files: tsc 0, build 0, determinism 0 (ended 3:56:46 AM MT), and the whole `npm test` 0 in one run (5:24:55 to 6:32:26 AM MT; least disk in that run 367 MB free). By the lead's word of 7:07 AM MT none of them is owed again while the names between that head and the merged head are `kit/PROGRESS.md` alone; they are.
+- On the merged head `d941761df45ecd09984ebf8fa193a207f3096cd6`: the nine test files that name `kit/PROGRESS.md` ended 0 (8:01:01 to 8:01:11 AM MT), as entry 582 said. The four further test files of my own choosing (not ordered; named as mine) began at 8:01:11 AM MT and have not ended as I write; the disk reads 463 MB free while they build the page (1147 MB before). It is a test run, no draw; nothing is cleared. If a browser ends in it I stop and write to the deputy and run nothing a third time.
+- Next: that run's end read from its status file; then the one mail to the deputy, the offer of the merged head, with the paths; then `report.md`. Nothing of the batch reaches main before the lead's word.
+- Main has not moved since entry 582.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 8:05 AM MT, Dec 9: the hold ended; main is merged into the take-38 line; slip 402
 
 - The deputy's note n3441 (7:58 AM MT) carried the lead's word: his measure of the six rough scratch stills agrees with mine, the hold ends, and the merge and the tests go on. Nothing of the batch reaches main before his word, after his measure of the eight film pairs.
