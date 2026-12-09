@@ -30,6 +30,7 @@ ROW logrun.test (film still)
      A (107, 97, 103) (no register id gives this colour) | B (107, 97, 103) (no register id gives this colour) | 9 px
      A (157, 254, 154) roots.roots-through-near-hole-in-the-roof | B (157, 254, 154) roots.roots-through-near-hole-in-the-roof | 1 px
      A (200, 226, 106) roots.far-wall-above-the-way-on | B (200, 226, 106) roots.far-wall-above-the-way-on | 1 px
+  THE LEAD'S MEASURE of this row (the lead's word of 8:38 AM MT, Dec 9, by the deputy's note n3451; his sentence, letter for letter; not a figure of this script): logrun.test, film: by the lead's measure against the scratch ids stills of creatures, 422 px differ, 343 on the animal, 79 in its 2 px ring, 0 off. The count of 163 off above is against this folder's normal ids stills and is not the rule's measure.
 
 ROW logrun.test (ids still, --diagnostic ids, film tier)
   A: t1/A/logrun.test-ids.png  file sha256 9ff98ce84adfe9f3a48c25127ab3c299a02c70b6b96b7ecf0bb132817ef48107  pixelSha256 4d1779ccee052372107125cf996c1c20b0e7313ac7a55dd2ad23c9d11ee1917e  2720x1530  samples 1  bytes 82023
