@@ -1,0 +1,170 @@
+{
+ "what": "npm run determinism: the same take made in fresh browser processes; the same frames alone, in a run and out of order; compared byte for byte as PNG.",
+ "pass": true,
+ "takeHash": "03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81",
+ "takeHashOf": "sha256 of the lines \"<frame index>:<sha256 of the frame's PNG>\", one a frame, in the order asked",
+ "take": {
+  "preset": "start",
+  "seed": 1936,
+  "inputs": [],
+  "id": "b379be34a0a3bfecf3c270fda10b7963893fdbbc002fc8f07ec0f8b067b57c8e"
+ },
+ "takeMade": 4,
+ "takeFile": null,
+ "keptTake": null,
+ "worldAsked": null,
+ "frames": [
+  {
+   "index": 0,
+   "sha256": "adfa9c42c08326680765b29a1ba16957e91461a60823ad799d8d503f29b65b82",
+   "pixelSha256": "aa48a97f387b4a858caba6b24c78a91ab7d38dfedf344fb1fc2cc3640124956a",
+   "same": true,
+   "draws": [
+    {
+     "how": "in a run",
+     "process": 1,
+     "sha256": "adfa9c42c08326680765b29a1ba16957e91461a60823ad799d8d503f29b65b82",
+     "seconds": 5.987
+    },
+    {
+     "how": "out of order",
+     "process": 1,
+     "sha256": "adfa9c42c08326680765b29a1ba16957e91461a60823ad799d8d503f29b65b82",
+     "seconds": 4.894
+    },
+    {
+     "how": "alone",
+     "process": 2,
+     "sha256": "adfa9c42c08326680765b29a1ba16957e91461a60823ad799d8d503f29b65b82",
+     "seconds": 5.864
+    }
+   ]
+  },
+  {
+   "index": 45,
+   "sha256": "586b407462eb815bd14e78436604d2b8481f225e0c79f7ad8696cb633d630349",
+   "pixelSha256": "91f78e2872dd0f1547fb7e608b92aa26b13aafd3e156e449f6925f38be8384ea",
+   "same": true,
+   "draws": [
+    {
+     "how": "in a run",
+     "process": 1,
+     "sha256": "586b407462eb815bd14e78436604d2b8481f225e0c79f7ad8696cb633d630349",
+     "seconds": 4.984
+    },
+    {
+     "how": "out of order",
+     "process": 1,
+     "sha256": "586b407462eb815bd14e78436604d2b8481f225e0c79f7ad8696cb633d630349",
+     "seconds": 4.872
+    },
+    {
+     "how": "alone",
+     "process": 3,
+     "sha256": "586b407462eb815bd14e78436604d2b8481f225e0c79f7ad8696cb633d630349",
+     "seconds": 5.667
+    }
+   ]
+  },
+  {
+   "index": 90,
+   "sha256": "f3e083388ce55e549afc987433fdcad63de2ea717efd803ba33e813c13ad0208",
+   "pixelSha256": "490a37dac008466f0f7ea260efefb8dfae9cda630cc0670c1d45d955fe01b75d",
+   "same": true,
+   "draws": [
+    {
+     "how": "in a run",
+     "process": 1,
+     "sha256": "f3e083388ce55e549afc987433fdcad63de2ea717efd803ba33e813c13ad0208",
+     "seconds": 4.929
+    },
+    {
+     "how": "out of order",
+     "process": 1,
+     "sha256": "f3e083388ce55e549afc987433fdcad63de2ea717efd803ba33e813c13ad0208",
+     "seconds": 4.73
+    },
+    {
+     "how": "alone",
+     "process": 4,
+     "sha256": "f3e083388ce55e549afc987433fdcad63de2ea717efd803ba33e813c13ad0208",
+     "seconds": 5.574
+    }
+   ]
+  }
+ ],
+ "width": 1280,
+ "height": 720,
+ "tier": "preview",
+ "processes": 4,
+ "processesOpened": 4,
+ "redraws": [],
+ "redrawsOf": "the draws under which the page said that the graphics context was lost: the process was closed, a fresh one opened, the take loaded again and the frame drawn once more; one redraw a draw, a second loss is red",
+ "alone": 1,
+ "oneByOne": null,
+ "aloneOf": "how often each frame is drawn alone, each time first thing in a fresh browser process of its own",
+ "problems": [],
+ "record": {
+  "made": "2026-12-09T20:52:28.153Z",
+  "code": {
+   "commit": "909879467ec8a81b3a6a2ca46e25c592842bb529",
+   "commitDirty": false,
+   "config": "ba53a955bcbd6fd68ceafe2132cc3d6d3c485115d5a0f8f0fb89e8681374434b",
+   "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+   "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+  },
+  "versions": {
+   "app": "0.0.0",
+   "three": "0.185.0",
+   "vite": "8.4.1",
+   "typescript": "7.0.2"
+  },
+  "browser": {
+   "build": 1255,
+   "kind": "shell",
+   "version": "159.0.8154.6"
+  },
+  "graphics": {
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "vendor": "Google Inc. (Google)",
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "extensionsUsed": [
+    "EXT_color_buffer_float",
+    "EXT_color_buffer_half_float"
+   ],
+   "extensionsRefused": [
+    "WEBGL_clip_cull_distance",
+    "OES_texture_float_linear",
+    "WEBGL_multisampled_render_to_texture",
+    "WEBGL_render_shared_exponent",
+    "OCULUS_multiview"
+   ]
+  },
+  "machine": {
+   "host": "space-sandbox",
+   "platform": "linux 6.1.155",
+   "cpus": 4,
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+   "memoryGb": 8.3,
+   "freeMemoryGb": 7.2,
+   "node": "v20.20.2"
+  },
+  "seed": 1936,
+  "scene": "testscene",
+  "standIns": [
+   {
+    "part": "testscene",
+    "standsInFor": "the whole world",
+    "flaggedIn": "the standins view and every record of a drawn frame (standIn: true)"
+   }
+  ],
+  "drawnBy": {
+   "commit": "909879467ec8a81b3a6a2ca46e25c592842bb529",
+   "changed": false,
+   "tools": {
+    "files": 73,
+    "sha256": "be37442dd43f2a985f1d1080474658f79a436f7e0e61b40b666abc14decd436e"
+   }
+  }
+ }
+}
