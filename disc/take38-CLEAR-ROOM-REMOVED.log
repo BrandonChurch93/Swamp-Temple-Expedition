@@ -1,0 +1,114 @@
+begin 12:43:03 PM MT; proof on origin: c52b0c699a761bb7c835373163e0ba545f8788df
+df before:
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 23236      1683  94% /
+listing /home/user/workspace/ste/dist: 692 files, 350681592 bytes
+removed /home/user/workspace/ste/dist rc 0; df 2019 MB
+listing /home/user/workspace/ste/out/work/wt-far2/dist: 692 files, 350404194 bytes
+removed /home/user/workspace/ste/out/work/wt-far2/dist rc 0; df 2354 MB
+removed /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough/boardwalk.look.png rc 0 (sha256 c4acf26d01dd4a8e9ddf591fd644adb769380c2442193fc6eb6d9129eddd0e6e)
+removed /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough/boardwalk.test.png rc 0 (sha256 3a0ead08ea8775b4b2536705beb3e0e94b9cd73a325a2d795124ae27945be9b3)
+removed /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough/causeway.head.png rc 0 (sha256 bdb42b0c086b82c041e9e0b2d94211a27e845fd55e8abb819228a291138023d8)
+removed /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough/causeway.test.png rc 0 (sha256 10f22d897f930daafd4278239ef479ae20194b7ad8965c1c319b3f6cf8cd4c1b)
+removed /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough/crossing.test.png rc 0 (sha256 8134a344b0b779ae13c5a384f03b7a737c41354f77c4896227de990d6def910f)
+removed /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough/crossing.walker.png rc 0 (sha256 a189099ebd8ac7ba13492751b0863cedd2174f1ba5f7e15cdd70090f424d99f8)
+removed /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough/gate.test.png rc 0 (sha256 148398414a2300797458df43c0193b6b1c659f920f351dcf4f9b691846f62878)
+removed /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough/landing.test.png rc 0 (sha256 de17892174a9b3431521fe1eba6a2c1bb9aa61fd89be8d2bada051db44d216af)
+removed /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough/logrun.test.png rc 0 (sha256 0ec8501a9554b64bf803b46e06ef6ce297b4b09ed5705a381bea54fa3c612050)
+removed /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough/roots.test.png rc 0 (sha256 0224caede27f32f929383ad5bb389b96c8b154f83cda163943950c3f54f53318)
+removed /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough/roots.walker.png rc 0 (sha256 b405009b2baf84591263948e6728923491d4eefc5ad6d779eaf5be3c857dc712)
+stills removed: 11
+== after: ls of each parent folder
+-- ls -A /home/user/workspace/ste
+.git
+.gitignore
+.vercelignore
+AGENTS.md
+ASSETS.md
+README.md
+audio
+config
+cut
+index.html
+kit
+node_modules
+out
+package-lock.json
+package.json
+parts
+pipeline
+planning
+public
+references
+sound
+src
+tests
+tools
+tsconfig.json
+vercel.json
+vite.config.ts
+vitest.config.ts
+world
+-- ls -A /home/user/workspace/ste/out/work/wt-far2
+.git
+.gitignore
+.vercelignore
+AGENTS.md
+ASSETS.md
+README.md
+audio
+config
+cut
+index.html
+kit
+node_modules
+out
+package-lock.json
+package.json
+parts
+pipeline
+planning
+public
+references
+sound
+src
+tests
+tools
+tsconfig.json
+vercel.json
+vite.config.ts
+vitest.config.ts
+world
+-- ls -A /home/user/workspace/ste/out/work/rows/disc-before-4b2fbc469/rough
+TIMES.tsv
+TREE.txt
+boardwalk.look.json
+boardwalk.look.log
+boardwalk.test.json
+boardwalk.test.log
+causeway.head.json
+causeway.head.log
+causeway.test.json
+causeway.test.log
+crossing.test.json
+crossing.test.log
+crossing.walker.json
+crossing.walker.log
+gate.test.json
+gate.test.log
+landing.test.json
+landing.test.log
+logrun.test.json
+logrun.test.log
+roots.murals.log
+roots.test.json
+roots.test.log
+roots.walker.json
+roots.walker.log
+== after: the df line
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 22494      2425  91% /
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/root      26412470272 23585681408 2542125056  91% /
+git status of the main tree: 0 lines; of the scratch tree: ?? node_modules ; scratch head 909879467ec8a81b3a6a2ca46e25c592842bb529
+end 12:43:04 PM MT
