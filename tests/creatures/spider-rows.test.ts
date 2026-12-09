@@ -212,6 +212,9 @@ describe('the spider\'s legs and fangs: drawn by the built file (the claim of th
     expect(measuredFaults([grey[0], grey[0]], units).join('\n')).toMatch(/its part and piece stand twice among the boxes/);
     expect(one({ shape: { kind: 'box', size: [grey[0].shape.size[0], 0, grey[0].shape.size[2]] } })).toMatch(/the sizes of its box are not three numbers above zero/);
     expect(one({ pose: { p: grey[0].pose.p, q: grey[0].pose.q.map((v) => v * 2) } })).toMatch(/its turn is not a unit quaternion/);
+    // Broken: a list in which two of the boxes are no objects, before a whole one: each is named, and the check goes on to the next.
+    expect(measuredFaults([null, grey.length, grey[0]] as unknown as MeasuredBox[], units)).toEqual(['box 0: it is not a box to measure by', 'box 1: it is not a box to measure by']);
+    expect(measuredFaults([undefined, { ...grey[0], standIn: true }] as unknown as MeasuredBox[], units)).toEqual(['box 0: it is not a box to measure by', `box 1 (${grey[0].part} / ${grey[0].piece}): it carries the flag of a stand-in`]);
     // The code: every file of TypeScript that the three rows name, read as text.
     const code = [...new Set(list.parts.flatMap((row) => row.madeOf.files))].filter((path) => path.endsWith('.ts'));
     expect(code.length).toBeGreaterThan(0);

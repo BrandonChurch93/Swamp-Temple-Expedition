@@ -32,13 +32,15 @@ const TURN_NEAR = 1e-6;
 /**
  * What is wrong with the boxes the spider is measured by, in words, one line a fault; empty where nothing is. A measured box is no
  * thing to draw and carries no flag of a stand-in (the lead's ruling of Dec 9, 2026, 2:34 PM MT). It is whole as the drawing contract
- * asks of a box: a unit of the config, a part, a piece named once, a place, a turn of length one, three sizes above zero.
+ * asks of a box: an object, a unit of the config, a part, a piece named once, a place, a turn of length one, three sizes above zero.
  */
 export function measuredFaults(boxes: readonly MeasuredBox[], units: readonly string[]): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
   const numbers = (v: unknown, count: number): v is number[] => Array.isArray(v) && v.length === count && v.every((x) => typeof x === 'number' && Number.isFinite(x));
-  boxes.forEach((box, i) => {
+  boxes.forEach((box: MeasuredBox | null | undefined, i) => {
+    // As the contract says of a thing that is no object ("it is not a thing to draw"): named, and on to the next box.
+    if (!box || typeof box !== 'object') return void out.push(`box ${i}: it is not a box to measure by`);
     const say = (text: string) => out.push(`box ${i} (${String(box.part)} / ${String(box.piece)}): ${text}`);
     if ((box.is as string) !== 'measure') say(`it is called "${String(box.is)}", not a measure`);
     if ('standIn' in box) say('it carries the flag of a stand-in');
