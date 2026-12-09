@@ -1397,7 +1397,7 @@
      -1.3,
      0.6
     ],
-    "faceWide": 0.52,
+    "faceWide": 0.47,
     "eyeAt": [
      0.43,
      -0.1,
@@ -1425,17 +1425,17 @@
      -0.45,
      0.62
     ],
-    "cheek01": 0.26,
+    "cheek01": 0.3,
     "templeAt": [
      0.85,
      -0.2,
      0.45
     ],
-    "temple01": 0.22,
-    "teethAt": -0.68,
-    "teethWide": 0.022,
+    "temple01": 0.28,
+    "teethAt": -0.705,
+    "teethWide": 0.035,
     "teethAcross": 0.3,
-    "teeth01": 0.12,
+    "teeth01": 0.2,
     "sharp": 4.0,
     "rim01": 0.07,
     "rimWide": 0.35,
@@ -1454,8 +1454,8 @@
       -0.655
      ],
      "lower": [
-      -0.705,
-      -0.775
+      -0.755,
+      -0.825
      ],
      "acrossDeg": 24,
      "M": 0.003,
@@ -1998,7 +1998,7 @@
     "lobeApart01": 0.48,
     "lobe01": 0.62
    },
-   "nearSkeletonTake2Note": "The near builder's take 2 of the skeleton (S11; the lead's ruling of 5:11 PM MT, Dec 8, 2026, passed on in the deputy's note n3200: thin curved ribs, a skull with sockets and a jaw, shaped bone ends, the jacket grey olive with pockets, a web). Ribs: `body.cage.ribs` M 0.0045 (0.0065), blade [0.7, 1.1] ([0.55, 1.25]), droopM 0.15 (0.1), fall 1.25 (1.7); the breastbone 0.008 (0.011), its blade [1.35, 0.5]. Skull: the nose's hole is moved up and made lower (noseAt [0, -0.38, 0.9], noseWide [0.13, 0.16]; in take 1 it reached down into the upper teeth, and a tooth stood pale in the dark hole: the pale fleck); the bite's line is wider and deeper (teethAt -0.68, teethWide 0.022, teeth01 0.12), the lower teeth lower, a chin's boss in `more`. `ends`: the long bones' shaped heads (code of this take in build.py, `limb`). Jacket: the pockets and flaps stand 0.009 m prouder, the flaps' buttons with them (onFlapM 0.02); `clothStain.base` 0.72 (0.62). The grey olive is no number of this file: it is the colour sheet the side room's table names for this file's cloth alone. Webs: the two webs of the skeleton's file are hung anew between the skull, the wall and the shoulders, and a third in the lap under the ribs; fewer and thicker threads (fine rings 34 for 100, net strand 0.0024 m, cover 0.5), so that the file is lighter than before. In the rough set each of the three webs has 2 rings for 3, so that the rough file is no heavier with the third web."
+   "nearSkeletonTake2Note": "The near builder's take 2 of the skeleton (S11; the lead's ruling of 5:11 PM MT, Dec 8, 2026, passed on in the deputy's note n3200: thin curved ribs, a skull with sockets and a jaw, shaped bone ends, the jacket grey olive with pockets, a web). Ribs: `body.cage.ribs` M 0.0045 (0.0065), blade [0.7, 1.1] ([0.55, 1.25]), droopM 0.15 (0.1), fall 1.25 (1.7); the breastbone 0.008 (0.011), its blade [1.35, 0.5]. Skull: the nose's hole is moved up and made lower (noseAt [0, -0.38, 0.9], noseWide [0.13, 0.16]; in take 1 it reached down into the upper teeth, and a tooth stood pale in the dark hole: the pale fleck); the bite's line is wider and deeper (teethAt -0.68, teethWide 0.022, teeth01 0.12), the lower teeth lower, a chin's boss in `more`. `ends`: the long bones' shaped heads (code of this take in build.py, `limb`). Jacket: the pockets and flaps stand 0.009 m prouder, the flaps' buttons with them (onFlapM 0.02); `clothStain.base` 0.72 (0.62). The grey olive is no number of this file: it is the colour sheet the side room's table names for this file's cloth alone. Webs: the two webs of the skeleton's file are hung anew between the skull, the wall and the shoulders, and a third in the lap under the ribs; fewer and thicker threads (fine rings 34 for 100, net strand 0.0024 m, cover 0.5), so that the file is lighter than before. In the rough set each of the three webs has 2 rings for 3, so that the rough file is no heavier with the third web. Second step of the take, after the first still (k270: the fleck was gone, the bite still a thin smile on a round face): the mouth stands open (teethAt -0.705, teethWide 0.035, teeth01 0.2; the lower teeth at [-0.755, -0.825]), the lower face is narrower (faceWide 0.47 for 0.52), the temples and the cheekbones a little stronger (temple01 0.28, cheek01 0.3)."
   },
   "surfacesNote": "The names of the look's rows these things wear, as look_builder gave them on Dec 4, 2026, 10:01 PM MT (agent/look 379f9779): bone; khaki-cloth (jacket, trousers, bedroll); journal-paper; journal-leather; candle-wax. Until those rows stand on a head this branch's unit can merge, the hall's script writes the files that wear them into held/.",
   "dressing": {
