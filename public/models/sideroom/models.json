@@ -260,14 +260,24 @@
     "khaki-cloth",
     "spider-web"
    ],
-   "triangles": 65238,
-   "bytes": 4322512,
-   "sha256": "537aaabd84f5994a54f6e84552d8f51ee796cfba91fe849b4a49df754c8d8250"
+   "triangles": 58830,
+   "bytes": 3434912,
+   "sha256": "fd9fb4dbee817f715b43a9133e3fcaaf56f6723b16a98a60797cce98f23e06e3"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 444082,
+ "mapsByFile": {
+  "skeleton-sitting-against-the-back-wall.glb": {
+   "khaki-cloth": {
+    "colour": "khaki-cloth-grey-olive.colour.png"
+   },
+   "bone": {
+    "colour": "bone-old-stained.colour.png"
+   }
+  }
+ },
+ "triangles": 437674,
  "dressing": [],
  "stone": {
   "solids": 19,
