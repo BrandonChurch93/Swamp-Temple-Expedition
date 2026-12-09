@@ -1,10 +1,20 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 12:20 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 12:25 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
 
+
+## 12:25 AM MT, Dec 9: slip 351 said; the report is on the report branch; the creatures' motion by reads alone
+
+- SLIP 351, said plainly: after a cut of my memory (about 12:22 AM MT, Dec 9, nothing running) I went on BEFORE the reread of my saved brief, though the first line of my own summary said the reread comes first. Eleven commands: two reads by code of the record of parts with two reads by git of my own `parts.json` (at `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` and at batch 103's head); the finished report text copied, committed and pushed on the report branch (12:22 AM MT, report text alone); one line of my own state; and seven reads of my own rig's and skin's code, of the kit's method (The creatures) and of the tests that read the rig's pose. No picture opened or made, no draw, no commit or push on this branch, no mail, nothing deleted, nothing started. The reread was then done whole, nothing running. The report on the report branch names four slips (347 to 350); slip 351 came in its pushing and stands in the next one.
+- The report: `report.md` is rewritten on `agent/creatures-report`, head `7153d3482c6ffd2443e057de9c6ea517915f4854` (pushed 12:22 AM MT, Dec 9; 125,689 bytes, MEASURED; its three pictures stand as they were). Its `FOR THE BATCH:` line offers `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (the thirty-eighth take; the deputy's note n3338); the thirty-ninth take (`7fd761cc064ebb47eb0f478b40fb3ec949d404b1`) stays on this branch and is not offered; no draw is made.
+- Read, nothing changed (STATED from the code, nothing run): `src/creatures/spider/rig.ts` names three of its motions stand-ins by its own words: a leg's give-way on a hit (`buckle01`), the foot that stumbles on a hit (`stumbles`), and the feet that plant again in a hold (`plantsAgain`). The first is of the drawing's pose alone; the other two set feet in the state, so a change of either moves the performer's whole take and is not pushed before the lead's word.
+- Next: the give-way of a leg on a hit, by code and its own test alone, no draw; what would move the take stays in scratch.
+- Free at this entry: 2079 MB. Nothing runs.
+- Main has not moved since entry 513.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 12:20 AM MT, Dec 9: slip 350 said; room made on the work disk; the next report in the making
 
 - SLIP 350, said plainly: after a cut of my memory (about 12:17 AM MT, Dec 9, nothing running) I went on BEFORE the reread of my saved brief, though the first line of my own summary said the reread comes first. Two commands: reads of lines of my last report's text, with a count of the deputy's saved lines and two reads by git of `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (its commit's time; the bake's commit named in its `parts.json`); and the next report's scratch script written (in my ignored work folder, not run). No picture opened or made, no draw, no commit, no push, no mail, nothing deleted, nothing started. The reread was then done whole, nothing running.
