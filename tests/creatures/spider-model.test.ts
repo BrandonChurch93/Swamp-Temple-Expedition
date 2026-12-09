@@ -27,8 +27,8 @@ const kept: ModelRecord = { file: modelFile(world), sha256: body.sha256, bytes: 
 const bytes = new Uint8Array(readFileSync(resolve(ROOT, kept.file)));
 const file = unpack(bytes);
 
-/** How many bones the file has: the body's, the abdomen's, two fangs', and three for each of eight legs. */
-const BONES = 28;
+/** How many bones the file has: the body's, the abdomen's, two fangs', two feelers', and three for each of eight legs. */
+const BONES = 30;
 
 /** A copy of the file with its text part changed, and the record of that copy's own bytes: only what was changed is wrong with it. */
 function changed(change: (json: Gltf) => void): string[] {
@@ -57,7 +57,7 @@ function coatFaults(json: Gltf, bin: Uint8Array, coat: { attribute: string; coun
 }
 
 describe('the spider\'s built body', () => {
-  it('is the file its record names: one skin of the kit\'s material with UVs over one skeleton of 28 bones', () => {
+  it('is the file its record names: one skin of the kit\'s material with UVs over one skeleton of 30 bones', () => {
     expect(modelFaults(bytes, kept, bar)).toEqual([]);
     expect(kept.bones.length).toBe(BONES);
     expect(new Set(kept.bones).size).toBe(BONES);
@@ -169,7 +169,7 @@ function thinnerFaults(whole: Gltf, other: Gltf): string[] {
 }
 
 describe('the thinner file of the spider\'s built body', () => {
-  it('is the file its record names: the same skin over the same 28 bones in the same material, with fewer triangles', () => {
+  it('is the file its record names: the same skin over the same 30 bones in the same material, with fewer triangles', () => {
     expect(lighter.length).toBeGreaterThan(0);
     expect(butPlace(modelFaults(thinBytes, thinKept, bar))).toEqual([]);
     expect(thinFile.startsWith(kept.file.slice(0, kept.file.lastIndexOf('/') + 1))).toBe(true);

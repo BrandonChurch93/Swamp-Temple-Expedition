@@ -10,6 +10,7 @@ import type { Quat, Vec3, World } from '../../walk/contract.ts';
 import { floorAt } from '../../walk/state.ts';
 import { add, bodyTurn, clamp, distFlat, ease, facing, headingOf, mix, mix3, quatAbout, quatTimes, solveLeg, sub, turned, type LegSolved } from '../math.ts';
 import { actOf, areaOf, beatOf, buildOf, creatureOf, numberOf, numbersOf, pointsOf } from '../table.ts';
+import bendOf from './bend.json';
 
 /** The spider's key in `creatures` of the config: the name of its system and of its slot. */
 export const SPIDER = 'spider';
@@ -573,6 +574,8 @@ export interface SpiderPose {
   fangDeg: number[];
   /** How far the abdomen stands turned on its joint at this tick, in degrees: what the carry asks, as far as the floor lets it. */
   abdomenDeg: number;
+  /** How far each feeler stands lifted on its root from its rest at this tick, in degrees, the left first: working, by the life of the hold (./bend.json, `feelers`). The drawing alone: no box of the fight has a feeler, and the state holds none of it. */
+  feelerDeg: number[];
 }
 
 /** A box of the body in the body's own frame: its piece, its size and its middle. */
@@ -730,7 +733,11 @@ export function spiderPose(slot: SpiderSlot, tick: number, world: World, buckleO
     legs.push({ hip, foot, planted: false, pole: out, ...solved });
   }
   const fangDeg = Array.from({ length: SIDES }, (_, side) => carry.fangDeg + n.fangWorkDeg * carry.life01 * swing(n.fangWorkTicks, side * n.fangWorkApart01));
-  return { p, q, yawDeg: slot.body.yawDeg, carry, legs, fangDeg, abdomenDeg };
+  // The feelers work in a hold as the fangs do (kit/03-METHOD.md, The creatures, point 2): each is lifted on its root and comes back, the
+  // two in turn, on a beat of their own told against the fangs' (./bend.json, `feelers`). A feeler is never turned under its rest.
+  const feelers = bendOf.feelers;
+  const feelerDeg = Array.from({ length: SIDES }, (_, side) => (n.fangWorkDeg * feelers.timesFangWork * carry.life01 * (1 + swing(n.fangWorkTicks * feelers.beatsOfFangWork, side * feelers.apart01))) / 2);
+  return { p, q, yawDeg: slot.body.yawDeg, carry, legs, fangDeg, abdomenDeg, feelerDeg };
 }
 
 /** A fang at a pose: its side, its middle and its turn. */

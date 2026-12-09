@@ -1,5 +1,5 @@
 // The spider's built body, its skeleton as the rig sets it (kit/06-ASSETS.md, Built assets: "with skeletons ...
-// inside for the creatures"; the lead's note n2440, point 3: the page's code that lays the 28 bones from the rig at
+// inside for the creatures"; the lead's note n2440, point 3: the page's code that lays the bones from the rig at
 // each tick). The file's leg has three bones where the rig's has two. Held here, over a whole fight in the hall of
 // roots and at the rig's stand: every bone but the body's is set, each by a turn of length one; laid one on the
 // other as a binary glTF lays its nodes, the bones put every foot's tip where the rig has its tip, every hip where
@@ -15,7 +15,10 @@
 // still the rig's, its tip is the rig's or, where its row carries it (`tipM`), the rig's held tip and the row's
 // metres by the share asked, no further and no nearer, its foot's part is turned at the ankle by the share of its row's degrees with the tip
 // curling the row's way, and its knee is on the side its row carries it to. Each check is shown once failing on a
-// broken copy of what it guards.
+// broken copy of what it guards. The two feelers, a bone each on the body's (30 bones with them), work in a hold as
+// the fangs do (kit/03-METHOD.md, The creatures, point 2): each is lifted on its root from its rest by the pose's
+// degrees and comes back, the two in turn, never under its rest, and lies at its rest where the spider has no life;
+// its bone lays its first joint where the feeler was found, higher than at rest wherever it is lifted.
 import { describe, expect, it } from 'vitest';
 import type { Quat, Vec3, World } from '../../src/walk/contract.ts';
 import { add, cross, dist, dot, facing, len, mix3, quatTimes, scale, sub, turned, unit } from '../../src/creatures/math.ts';
@@ -41,8 +44,10 @@ const STEEP_DEG = 1e-3;
 const KNEE_M = 0.3;
 /** How long the stretched leg of the test is, as a share of its three parts laid out straight: the test's own. */
 const STRETCH_01 = 0.99;
-/** How many bones the file has: the body's, the abdomen's, two fangs', and three for each of eight legs. */
-const BONES = 28;
+/** How many bones the file has: the body's, the abdomen's, two fangs', two feelers', and three for each of eight legs. */
+const BONES = 30;
+/** How far a feeler's lift may be from what it is held to, in degrees: the test's own. */
+const FEELER_DEG = 1e-9;
 /** How far the turn of a bent leg's foot's part at the ankle may be from the share of its row's degrees, in degrees: the test's own. */
 const BEND_DEG = 1e-3;
 
@@ -159,7 +164,7 @@ function bendFaults(pose: SpiderPose, skin: SpiderSkin, plain: SpiderSkin, bends
   if (faults.length > 0) return faults;
   const turns = (name: string): Quat => skin.bones[name].q;
   // What is no leg's is as it is without the bend.
-  for (const name of [record.abdomen, ...record.fangs]) {
+  for (const name of [record.abdomen, ...record.fangs, ...record.feelers]) {
     const [a, b] = [turns(name), plain.bones[name].q];
     if (Math.abs(Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]) - 1) > TURN_01) faults.push(`${name}: turned by the legs' bend`);
   }
@@ -219,12 +224,40 @@ function restFaults(pose: SpiderPose, skin: SpiderSkin): string[] {
   return faults;
 }
 
+/** How high a feeler's first joint stands over its root in the body's frame, by a turn of its bone. */
+function feelerUpM(turn: Quat, side: number): number {
+  const name = record.feelers[side];
+  return turned(quatTimes(restOf(record.body), turn), [0, boneOf(name).lengthM, 0])[1];
+}
+
+/** What is wrong with the feelers of a tick: `feelers` the numbers of ./bend.json they are held to. */
+function feelerFaults(pose: SpiderPose, skin: SpiderSkin, feelers = bendOf.feelers): string[] {
+  const faults: string[] = [];
+  const most = n.fangWorkDeg * feelers.timesFangWork;
+  record.feelers.forEach((name, side) => {
+    const bone = skin.bones[name];
+    const built = skin.feelers[side];
+    if (bone === undefined || built === undefined) { faults.push(`${name}: not set`); return; }
+    const deg = pose.feelerDeg[side];
+    if (built.liftDeg !== deg) faults.push(`${name}: lifted ${built.liftDeg} degrees, the pose asks ${deg}`);
+    if (deg < 0) faults.push(`${name}: turned ${deg} degrees under its rest`);
+    if (deg > most * pose.carry.life01 + FEELER_DEG) faults.push(`${name}: lifted ${deg} degrees, at the most ${most} by a life of ${pose.carry.life01}`);
+    const root = add(pose.p, turned(pose.q, v3(record.feelerAt[side])));
+    if (dist(root, built.root) > JOINT_M) faults.push(`${name}: its root ${dist(root, built.root)} m from where the file has it`);
+    const joint = add(root, turned(pose.q, turned(quatTimes(restOf(record.body), bone.q), [0, boneOf(name).lengthM, 0])));
+    if (dist(joint, built.joint) > JOINT_M) faults.push(`${name}: its bone lays its joint ${dist(joint, built.joint)} m from where the feeler was found`);
+    const [up, rest] = [feelerUpM(bone.q, side), feelerUpM(restOf(name), side)];
+    if (deg > FEELER_DEG ? !(up > rest) : Math.abs(up - rest) > JOINT_M) faults.push(`${name}: lifted ${deg} degrees, its joint ${up - rest} m over where it rests`);
+  });
+  return faults;
+}
+
 const ticks = run(world, atCutWebs(world, sources.config.seed), 1500, fighter(world, { hits: true, stepsBack: true }));
 const posed = ticks.map((tick) => { const pose = spiderPose(tick.spider, tick.state.tick, world); return { tick, pose, skin: spiderSkin(pose, n, record, world), plain: spiderSkin(pose, n, record, world, NO_ROWS) }; });
 const standPose = ((w: World, numbers: SpiderNumbers): SpiderPose => spiderPose(standing(w, 'standOff', 0, { p: [numbers.fight[0], numbers.floorY + numbers.standM, numbers.fight[2]], yawDeg: 0 }, 0), 0, w))(world, n);
 
 describe('the spider\'s skeleton as the rig sets it', () => {
-  it('has the record\'s 28 bones, every leg of three from the body outward, in the rig\'s order', () => {
+  it('has the record\'s 30 bones, every leg of three from the body outward, in the rig\'s order', () => {
     expect(record.bones.length).toBe(BONES);
     expect(record.legs.length).toBe(n.hips.length);
     record.legs.forEach((leg, i) => {
@@ -232,7 +265,42 @@ describe('the spider\'s skeleton as the rig sets it', () => {
       expect([boneOf(leg.upper).on, boneOf(leg.lower).on, boneOf(leg.foot).on]).toEqual([record.body, leg.upper, leg.lower]);
     });
     expect(record.fangs.map((name) => boneOf(name).on)).toEqual([record.body, record.body]);
+    expect(record.feelers.map((name) => boneOf(name).on)).toEqual([record.body, record.body]);
+    expect(new Set([record.body, record.abdomen, ...record.fangs, ...record.feelers, ...record.legs.flatMap((leg) => [leg.upper, leg.lower, leg.foot])]).size).toBe(BONES);
     expect(boneOf(record.abdomen).on).toBe(record.body);
+  });
+
+  it('works the feelers in a hold: each lifted on its root from its rest and never under it, the two in turn, at rest where the spider has no life', () => {
+    const faults = posed.flatMap((at) => feelerFaults(at.pose, at.skin).map((fault) => `tick ${at.tick.state.tick} (${at.tick.spider.action}): ${fault}`));
+    expect(faults).toEqual([]);
+    const most = n.fangWorkDeg * bendOf.feelers.timesFangWork;
+    expect(most).toBeGreaterThan(0);
+    // What the fight asks of the rule: each is lifted to near its most and comes back to near its rest while the spider lives, and the two are not in step.
+    for (let side = 0; side < record.feelers.length; side += 1) {
+      const lifts = posed.filter((at) => at.pose.carry.life01 === 1).map((at) => at.pose.feelerDeg[side]);
+      expect(Math.max(...lifts)).toBeGreaterThan(most * 0.95);
+      expect(Math.min(...lifts)).toBeLessThan(most * 0.05);
+    }
+    expect(posed.some((at) => at.pose.feelerDeg[0] - at.pose.feelerDeg[1] > most / 2)).toBe(true);
+    expect(posed.some((at) => at.pose.feelerDeg[1] - at.pose.feelerDeg[0] > most / 2)).toBe(true);
+    // Where the spider has no life (it strikes, it is hurt) the feelers lie at their rests.
+    const still = posed.filter((at) => at.pose.carry.life01 === 0);
+    expect(still.length).toBeGreaterThan(0);
+    for (const at of still) expect(at.pose.feelerDeg).toEqual([0, 0]);
+    const lifted = posed.find((at) => at.pose.feelerDeg[0] > most / 2)!;
+    // Broken copies. A feeler's bone left at its rest where the pose lifts it: its joint is not where the feeler was found, and no higher than at rest.
+    const rested: SpiderSkin = { ...lifted.skin, bones: { ...lifted.skin.bones, [record.feelers[0]]: { q: restOf(record.feelers[0]) } } };
+    expect(feelerFaults(lifted.pose, rested).filter((fault) => fault.startsWith(record.feelers[0])).length).toBe(2);
+    // A feeler turned under its rest.
+    const under: SpiderPose = { ...lifted.pose, feelerDeg: [-lifted.pose.feelerDeg[0], lifted.pose.feelerDeg[1]] };
+    expect(feelerFaults(under, spiderSkin(under, n, record, world)).some((fault) => fault.includes('under its rest'))).toBe(true);
+    // A feeler lifted where the spider has no life.
+    const dead: SpiderPose = { ...still[0].pose, feelerDeg: [most, 0] };
+    expect(feelerFaults(dead, spiderSkin(dead, n, record, world)).some((fault) => fault.includes('by a life of 0'))).toBe(true);
+    // A feeler's bone not set.
+    const { [record.feelers[1]]: _gone, ...rest } = lifted.skin.bones;
+    expect(skinFaults(lifted.pose, { ...lifted.skin, bones: rest })).toEqual([`${record.feelers[1]}: not set`]);
+    expect(feelerFaults(lifted.pose, { ...lifted.skin, bones: rest })).toEqual([`${record.feelers[1]}: not set`]);
   });
 
   it('is the file\'s own at rest where the rig stands', () => {

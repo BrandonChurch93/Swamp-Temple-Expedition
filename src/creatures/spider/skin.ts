@@ -1,5 +1,5 @@
 // The spider's built body as one skin over a skeleton (kit/06-ASSETS.md, Built assets: "with skeletons and actions
-// inside for the creatures"). Here the 28 bones of the file are set for a tick from the pose the rig gives
+// inside for the creatures"). Here the 30 bones of the file are set for a tick from the pose the rig gives
 // (./rig.ts): where the file's own frame stands, and how each bone is turned in the frame of the bone it hangs on,
 // as a binary glTF holds a node and as the page's drawer of built models takes a bone by its name. No action of the
 // file is played and no clock is read: the same pose gives the same bones.
@@ -9,7 +9,8 @@
 // and hangs as the bake hung it, down and a little back under the head. Where the body comes down over the floor (a
 // strike, a fall) the fang is folded back under the body by the least turn that keeps its tip as far over the floor
 // as it hangs at the stand: the rig's grey fang is longer and folds ahead by a rule of its own, which the file's
-// short fang does not need.
+// short fang does not need. Each feeler is one bone, from its root to its first joint, and carries the whole feeler:
+// it is lifted on its root by the rig's degrees (in a hold the feelers work, as the fangs do), from its rest.
 //
 // A leg of the rig has two bones (hip, knee, tip); a leg of the file has three (the thigh, the shin, the foot's part),
 // as the spider of its sheet has. The third is found by the bake's own rule (./body.json, `foot`): the tip of the
@@ -38,7 +39,7 @@ export interface LegBones { hip: readonly number[]; upper: string; lower: string
 export interface FootRule { long01: number; steepDeg: number }
 
 /** What the rig reads of the skeleton (./body.json). The legs stand in the rig's order. */
-export interface SpiderRecord { bones: readonly RestBone[]; body: string; abdomen: string; fangs: readonly string[]; fangAt: readonly (readonly number[])[]; legs: readonly LegBones[]; foot: FootRule; standsOverFloorM: number }
+export interface SpiderRecord { bones: readonly RestBone[]; body: string; abdomen: string; fangs: readonly string[]; fangAt: readonly (readonly number[])[]; feelers: readonly string[]; feelerAt: readonly (readonly number[])[]; legs: readonly LegBones[]; foot: FootRule; standsOverFloorM: number }
 
 /** A bone as it is handed in: its turn in the frame of the bone it hangs on. */
 export interface BonePose { q: Quat }
@@ -55,8 +56,11 @@ export interface BendRow { kneeWay: readonly number[]; curlWay: readonly number[
 /** A fang of the built body at a tick, in the world: its joint, its tip, and by how many degrees it is folded back under the body. */
 export interface BuiltFang { head: Vec3; tail: Vec3; foldDeg: number }
 
+/** A feeler of the built body at a tick, in the world: its root, the end of its bone (its first joint), and by how many degrees it is lifted on its root from its rest. */
+export interface BuiltFeeler { root: Vec3; joint: Vec3; liftDeg: number }
+
 /** The body of a tick: where the file's own frame stands, every bone the rig sets by its name, and the legs' joints and the fangs in the world. */
-export interface SpiderSkin { pose: { p: Vec3; q: Quat }; bones: Record<string, BonePose>; legs: BuiltLeg[]; fangs: BuiltFang[] }
+export interface SpiderSkin { pose: { p: Vec3; q: Quat }; bones: Record<string, BonePose>; legs: BuiltLeg[]; fangs: BuiltFang[]; feelers: BuiltFeeler[] }
 
 /** A name the page's drawer keeps as it is written: letters, digits, `_` and `-` (three.js strips dots and colons on load). */
 const NAME = /^[A-Za-z0-9_-]+$/;
@@ -174,7 +178,7 @@ export function builtLeg(hip: Vec3, kneeOfRig: Vec3, tip: Vec3, pole: Vec3, midd
 
 /**
  * The skeleton at a pose of the rig. Every bone of the record but the body's is set: the abdomen, the two fangs,
- * and the three bones of each of the eight legs.
+ * the two feelers, and the three bones of each of the eight legs.
  */
 export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRecord, world: World, bends: readonly BendRow[] = bendOf.pairs): SpiderSkin {
   const byName = new Map<string, RestBone>();
@@ -188,6 +192,7 @@ export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRec
   if (body.on !== null) fail(`the body's bone "${body.name}" hangs on "${body.on}"; it is the one that hangs on nothing.`);
   if (record.legs.length !== SIDES * PAIRS) fail(`its record names ${record.legs.length} legs, the rig has ${SIDES * PAIRS}.`);
   if (record.fangs.length !== SIDES || record.fangAt.length !== SIDES) fail(`its record names ${record.fangs.length} fangs and where ${record.fangAt.length} hang, the rig has ${SIDES}.`);
+  if (record.feelers.length !== SIDES || record.feelerAt.length !== SIDES || pose.feelerDeg.length !== SIDES) fail(`its record names ${record.feelers.length} feelers and where ${record.feelerAt.length} are rooted, and the pose lifts ${pose.feelerDeg.length}; the rig has ${SIDES}.`);
   // The body's bone as it stands in the file's frame: it is not set, and all the others hang on it.
   const bodyRest = quat(body.q);
   const fromBody = back(bodyRest);
@@ -243,6 +248,18 @@ export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRec
     turnedFromRest(name, turn(foldDeg));
     fangs.push({ head: add(pose.p, turned(pose.q, head)), tail: tailAt(foldDeg), foldDeg });
   });
+  // The feelers: each one bone on the body's, lifted on its root by the rig's degrees from its rest, about the line
+  // across the body (ahead is -z of the body's frame, so a turn that way raises what lies ahead of the root).
+  const feelers: BuiltFeeler[] = [];
+  record.feelers.forEach((name, side) => {
+    const bone = rest(name);
+    const at = record.feelerAt[side];
+    const root: Vec3 = [at[0], at[1], at[2]];
+    const lift = quatAbout('x', pose.feelerDeg[side]);
+    turnedFromRest(name, lift);
+    const way = turned(quatTimes(lift, quatTimes(bodyRest, quat(bone.q))), ALONG);
+    feelers.push({ root: add(pose.p, turned(pose.q, root)), joint: add(pose.p, turned(pose.q, add(root, scale(way, bone.lengthM)))), liftDeg: pose.feelerDeg[side] });
+  });
   // The legs: each bone is carried by the bone it hangs on and then turned the shortest way onto its own way.
   const into = (at: Vec3): Vec3 => turned(intoBody, sub(at, pose.p));
   const legs: BuiltLeg[] = [];
@@ -275,5 +292,5 @@ export function spiderSkin(pose: SpiderPose, n: SpiderNumbers, record: SpiderRec
       on = name;
     });
   });
-  return { pose: { p: pose.p, q: pose.q }, bones, legs, fangs };
+  return { pose: { p: pose.p, q: pose.q }, bones, legs, fangs, feelers };
 }

@@ -15,5 +15,11 @@
       "tipM": [-0.9, 0.6, -0.6],
       "note": "The second pair, held as a short arch between the forelegs over the head (picture S08 has two short inner arches there): the knee is carried back and a little down, so that the thigh lies back over the body's top, behind the forelegs; the drawn tip is carried from the rig's held place in, up and back (`tipM`), to stand between the forelegs' thighs over the head; the shin comes forward and up from the knee to the ankle, the leg's highest point, and the foot's part is turned down and in from it. So from the front the leg, as long as every other, shows as a slim short arch with its end hooked in. MEASURED at the rear's hold: the knee 53 degrees, the ankle 67. Before it the knee was carried up and ahead and the foot's part turned down and out: from the front two stumps that pointed outward. Tried and dropped: a knee carried nearer the body's middle (the two thighs meet), and a turn of 40 degrees (the thigh then lies at the hip's own height)."
     }
-  ]
+  ],
+  "feelers": {
+    "note": "How the feelers work in a hold (kit/03-METHOD.md, The creatures, point 2: in a hold the fangs and the feelers work): numbers of the drawing alone, each told against the config's own keys of the fangs' working under creatures.spider.build, so that no number of the config is copied here and none is added to it. Each feeler is lifted on its root from its rest and comes back, by the life of the hold, and is never turned under its rest; the state is not read and not written, and no box of the fight has a feeler. `timesFangWork`: the most a feeler is lifted, as a multiple of fangWorkDegrees. `beatsOfFangWork`: how long one lift and return lasts, as a multiple of fangWorkSeconds: slower than the fangs, and not in step with them. `apart01`: how far the right feeler's beat stands behind the left's, as a share of one beat: at a half the two work in turn.",
+    "timesFangWork": 2,
+    "beatsOfFangWork": 1.6,
+    "apart01": 0.5
+  }
 }
