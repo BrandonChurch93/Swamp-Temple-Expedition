@@ -39,6 +39,7 @@ export const configPaths: readonly string[] = [
   'walk.build.freeWalkers',
   'walk.build.arrival',
   'walk.build.scatter',
+  'walk.build.lowRoofMarginM',
   'walk.eyeHeightM',
   'walk.bodyWidthM',
   'walk.walkSpeedMps',
@@ -86,4 +87,6 @@ export const configPaths: readonly string[] = [
   'engine.desktopHandSideM',
   'engine.desktopHandDownM',
   'engine.desktopHandNearM',
+  // The room the eye needs under the stone of a low roof (./state.ts, sunkOf).
+  'engine.cameraNearM',
 ];

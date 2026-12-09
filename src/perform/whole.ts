@@ -4,7 +4,7 @@
 // says it is done. Where the performer cannot yet play an act, the take ends there and says so: nothing is skipped.
 import type { HandName, Shape, Vec3 } from '../walk/contract.ts';
 import { floorAt, movingOf, slotOf } from '../walk/state.ts';
-import { facing, gapTo, headingOf, inside, turned, turnedBy } from '../walk/geometry.ts';
+import { bottomOf, facing, gapTo, headingOf, inside, topOf, turned, turnedBy } from '../walk/geometry.ts';
 import { actsFrom, HAND_VERBS, startWalk, step } from '../walk/step.ts';
 import type { ActRow, Input, Walker } from '../walk/types.ts';
 import { logRunOf, logShape, swingAt } from '../walk/logline.ts';
@@ -565,7 +565,7 @@ function lowLeft(p: Performer, r: Route): number {
  * of the hands is being played. `feetWas`: where his feet stood the tick before. `sights`: what the words of a
  * stop have him look at there, and `looked`: whether he has.
  */
-interface Route { actedAt?: number[]; wary?: number; aside?: number; unpassed?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true; shown?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
+interface Route { backBy?: [number, number][]; actedAt?: number[]; wary?: number; aside?: number; unpassed?: number; points: Vec3[]; gap: Vec3[]; stops: number[]; sights: (Vec3 | null)[]; firsts: (Vec3 | null)[]; firstEyes: (number | null)[]; aheads: (Vec3 | null)[]; aheadFroms: (Vec3 | null)[]; owns: boolean[]; lates: boolean[]; aheadSeen: boolean[]; framed: boolean[]; views: (View | null)[]; passes: (Pass | null)[]; passed: boolean[]; kept?: { hand: HandName; from: number; until: number | null; was: number; at: Vec3 } | null; low: { hand: HandName; from: number; until: number | null; down?: boolean; both?: number; wet?: boolean; fight?: true; shown?: true } | null; roof: number; roofBase: number; roofSet: number; roofFeet: [number, number] | null; roofAlong: [number, number] | null; looked: boolean[]; held: number[]; hands: boolean; feetWas: [number, number] | null; next: number; goal: Vec3 | null; under?: UnderView | null; back?: BackLook | null; up: { hand: HandName; from: number; until: number; fight?: boolean } | null; upAt: string[]; light: { take: () => boolean; stow: () => void } | null }
 
 const byM = (p: Performer): number => stopNearM(p.world, p.n);
 
@@ -1038,6 +1038,43 @@ function backLookTick(p: Performer, r: Route): void {
 }
 
 /**
+ * Keeps the hand at his left low, empty as it is, from here until he has gone a step from where he stands
+ * (walk.stepLengthM) or it takes a thing (`keptTick`):
+ * asked where the hand at his right puts a thing away and goes straight on to the thing he takes next from where he
+ * stands (`takesNext`), his look down on that thing. The hand at his left had gone down with the other (`lowTick`)
+ * and came up to its rest again as the other was let go for the putting away: at the idol, the roots cut, the tips
+ * of its fingers stood in the lower left corner of his look down, above the lowest tenth of his frame, for more
+ * than three seconds, while he put the blade away, took the idol and looked at it (MEASURED Dec 8, 2026, 6:11 PM MT:
+ * ticks 34,031 to 34,315, above the lowest tenth at 208 of them; SEEN at tick 34,100; the lead's note n3030, point
+ * 3: "hands and what they carry rest low; at most a tip shows at the frame's lower edge").
+ */
+function keepLow(p: Performer, r: Route): void {
+  const hand = p.leftHand;
+  if (p.walking || !(HANDS in p.state.slots) || (handsOf(p).hands[hand].holds ?? null) !== null) return;
+  r.kept = { hand, from: p.state.tick, until: null, was: p.lowered[hand], at: [...p.feet] as Vec3 };
+}
+
+/**
+ * The hand that is kept low (`keepLow`): its rest goes from where it was to performer.build.readCarryLowerM under
+ * its place, eased over the ease of the lantern's hand as the other hand's way down is (`lowTick`), never under what
+ * `lowTick` asks of it at the same tick, and comes up again, eased as long, once he has gone a step from there or the hand holds a thing.
+ */
+function keptTick(p: Performer, r: Route): void {
+  const kept = r.kept ?? null;
+  if (kept === null) return;
+  const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
+  const tick = p.state.tick;
+  const empty = HANDS in p.state.slots && (handsOf(p).hands[kept.hand].holds ?? null) === null;
+  const gone = Math.hypot(p.feet[0] - kept.at[0], p.feet[2] - kept.at[2]) > p.world.sources.config.walk.stepLengthM;
+  if (kept.until === null && (gone || !empty)) kept.until = tick;
+  const base = r.low === null ? 0 : p.lowered[kept.hand];
+  const down = kept.was + (p.n.readCarryLowerM - kept.was) * glide(Math.min(1, (tick - kept.from) / ease));
+  const share = kept.until === null ? 1 : glide(Math.max(0, 1 - (tick - kept.until) / ease));
+  p.lowered[kept.hand] = Math.max(base, down * share);
+  if (kept.until !== null && tick >= kept.until + ease) r.kept = null;
+}
+
+/**
  * The hand at his right goes lower while he reads (the lead's note n2650, point 2: "While he reads, the right hand
  * lower, out of the slab's way"): its rest is lowered by performer.build.readCarryLowerM, a key of its own by the
  * lead's ruling (note n2750, c), set to what stood here before it: twice performer.build.glanceCarryLowerM (once
@@ -1048,7 +1085,7 @@ function backLookTick(p: Performer, r: Route): void {
 function lowTick(p: Performer, r: Route): void {
   underTick(p, r);
   const low = r.low;
-  if (low === null) return;
+  if (low === null) { keptTick(p, r); return; }
   const ease = Math.max(1, Math.round(lanternLookOf(p).easeSeconds / p.dt));
   const tick = p.state.tick;
   const share = low.until === null ? glide(Math.min(1, (tick - low.from) / ease)) : Math.min(glide(Math.min(1, (low.until - low.from) / ease)), glide(Math.max(0, 1 - (tick - low.until) / ease)));
@@ -1075,6 +1112,7 @@ function lowTick(p: Performer, r: Route): void {
     p.lowered[other] = p.lowered[low.hand] * glide(low.both);
   }
   if (low.until !== null && tick >= low.until + ease) { p.lowered[low.hand] = 0; if (other !== undefined) p.lowered[other] = 0; r.low = null; }
+  keptTick(p, r);
 }
 
 /** The seconds he has held of the stop of a point of the way so far. */
@@ -1506,7 +1544,7 @@ function ridesOn(p: Performer): void {
 }
 
 /** What the acts share: the performer, the way, and the table's walker as the route so far leaves him. */
-interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input; ahead?: readonly Input[]; opened?: string; stays?: boolean; still?: boolean; bared?: Shape }
+interface Ctx { p: Performer; r: Route; want: Walker; pace?: () => void; after?: Input; ahead?: readonly Input[]; opened?: string; stays?: boolean; still?: boolean; bared?: Shape; reads?: boolean }
 
 const [STOW, HOLD] = HAND_VERBS;
 
@@ -1613,6 +1651,7 @@ function onward(p: Performer, r: Route, done: () => boolean, run: boolean, secon
       // The stop of the point he has come to is stood out before he goes on; the time of it is not the way's.
       const stoodFrom = p.state.tick;
       standOut(p, r, r.next - 1, run);
+      backOut(p, r, run);
       end += p.state.tick - stoodFrom;
       if (done()) break;
       r.goal = r.points[r.next];
@@ -1651,6 +1690,7 @@ function unpassedOf(p: Performer, r: Route): number {
 function go(p: Performer, r: Route, act: Input, run: boolean, goesOn: boolean): void {
   // The stop of the point he has come to, or was coming to, is stood out before he goes on.
   standOut(p, r, r.next - 1, run);
+  backOut(p, r, run);
   // A point he was still walking to, where a picture's look on the climb ahead asks for the way's own line (`unpassedOf`).
   let unpassed = unpassedOf(p, r);
   const from = p.state.walker.table.at;
@@ -2581,12 +2621,35 @@ function shapesFor(p: Performer, act: Input): SceneReach[] {
   return reachAt(p.world, p.state).filter((x) => x.verb === act.verb && x.thing === act.thing && x.by === 'scene').sort((a, b) => gapTo(a.shape, p.feet[0], p.feet[2]) - gapTo(b.shape, p.feet[0], p.feet[2]));
 }
 
+/**
+ * While he stands and the hand at his left puts away what it holds, the hand at his right rests low with what it
+ * carries (`askLow`, `lowTick`), where no look has asked it down already; true where this asked it. Standing, his
+ * look rests on the place before him for as long as the putting away lasts, and what the other hand carries stood
+ * up into it: at the stair's foot in the flooded room, where he puts the lantern away before he goes under, the
+ * blade's tip stood a sixth of his frame's height over its lower edge, right of the middle, for more than a least
+ * look, before the five faces of the far wall (MEASURED Dec 8, 2026, 4:42 PM MT: ticks 24,810 to 24,876, its top
+ * 0.66 to 0.78 of the half frame under the middle; the lead's note n3030, point 3: "hands and what they carry rest
+ * low; at most a tip shows at the frame's lower edge"). Quality first (the deputy's note n3048, point 2: "Take the
+ * worst fault you can see in your part beside its picture, mend it").
+ */
+function lowBeside(c: Ctx, thing: string): boolean {
+  const right = HAND_NAMES.find((hand) => hand !== c.p.leftHand);
+  if (right === undefined || c.p.walking || holders(c.p, thing).includes(right)) return false;
+  if (typeof handsOf(c.p).hands[right].holds !== 'string') return false;
+  if (c.r.low !== null && c.r.low.until === null) return false;
+  askLow(c.p, c.r, right);
+  return true;
+}
+
 /** Takes an act of the hands that the outline does not name: the table allows it anywhere, and is told. */
 function extra(c: Ctx, input: Input): void {
   const next = step(c.p.world.table, c.want, input);
   if (!next.ok) throw new Missed(`the table refuses \`${nameOf(input)}\`: ${next.why ?? ''}`);
+  const asked = input.verb === STOW && lowBeside(c, input.thing as string);
   if (input.verb === STOW) stow(c.p, input.thing as string); else hold(c.p, input.thing as string);
   c.p.wait(0.4);
+  // The hand at his right comes up again where this putting away asked it down (`lowBeside`).
+  if (asked && c.r.low !== null && c.r.low.until === null) c.r.low.until = c.p.state.tick;
   if (c.p.state.walker.table.tools[input.thing as string] !== next.walker.tools[input.thing as string]) throw new Missed(`\`${nameOf(input)}\` did not come about`);
   c.want = next.walker;
 }
@@ -2749,6 +2812,154 @@ function headUnder(p: Performer, y: number): void {
   p.until(() => p.state.walker.head.p[1] < surface, 4);
 }
 
+/**
+ * How far outside the plan of a roof that stands lower than his standing eyes he stands where he stays over a
+ * thing that lies low and reads it, in metres. The lead's ruling of Dec 9, 2026, 1:17 AM MT (the deputy's note
+ * n3386, point 3): "the reading's stand at least 0.60 m west of the roof's edge (x -5.80 or further)"; "He stands
+ * further in. A man does not read with his head in a lintel's line". The config has no key for it (named in the
+ * report).
+ */
+export const READ_STAND_CLEAR_M = 0.6;
+
+/**
+ * How much further down than the most his head tilts (performer.build.headMaxPitchDeg) his look goes while he is
+ * bent down over the thing he reads from the stand clear of a low roof (`readStand`), in degrees. The lead's word of
+ * Dec 9, 2026, 3:05 AM MT (the deputy's note n3413, point 3 (ii)): "Lower his look while bent down, by the number
+ * that sets it, by the least amount that brings the journal's middle back to the kept take's place in his frame
+ * (mean y about -0.58)". From that stand the thing lies nearer under his eyes than from the end of the raised floor
+ * (62 to 65 degrees under straight ahead, where it lay 54 to 61), and with his head at the most it tilts the thing
+ * slid to his frame's lower edge. The config's key holds for every look of the take and is not changed here (it is
+ * no file of this folder's); the config has no key for this amount (named in the report). MEASURED Dec 9, 2026,
+ * 3:15 AM MT, by the frame's geometry on the take of the stand: 7.4 degrees bring the middle to a mean y of -0.580,
+ * 7.5 to -0.576; the least half degree is taken.
+ */
+export const READ_LOOK_LOWER_DEG = 7.5;
+
+/**
+ * How far back toward his body the hand that carries the tool rests while his look is asked lower
+ * (`READ_LOOK_LOWER_DEG`), in metres: asked with the lower look and taken back with it (`lowerLook`). The lead's word
+ * of Dec 9, 2026, 3:43 AM MT (the deputy's note n3414, point 2): "while the lower look is asked, take the tool's hand
+ * lower, nearer or turned (perform's choice, a named constant of its own, asked and taken back with the lower look)
+ * until 0 of the 72 points stand in his frame at every tick from his bend to the reading's end". Nearer is taken:
+ * lower would lift the hand at his left over it by as much (the same test's other half) and bring the hanging blade
+ * toward the floor. With his look 7.5 degrees lower a tip of the tool stood at his frame's lower edge at 279 ticks
+ * (up to y -0.95). MEASURED Dec 9, 2026, 3:48 AM MT, by the frame's geometry on that take: 0.020 m back takes every
+ * point out at every one of those ticks; three times that is taken, for the drift of a hand at rest
+ * (performer.build.idleHandM). The config has no key for it (named in the report).
+ */
+export const READ_HAND_NEARER_M = 0.06;
+
+/** His look is asked lower over the thing he reads, or no longer: with it the hand that carries the tool rests nearer his body (n3413, n3414). */
+function lowerLook(p: Performer, on: boolean): void {
+  p.lowerLookDeg = on ? READ_LOOK_LOWER_DEG : 0;
+  for (const hand of HAND_NAMES) p.nearer[hand] = on && hand !== p.leftHand ? READ_HAND_NEARER_M : 0;
+}
+
+/** The stand-off of a hand's grip: he comes to a thing his hand closes on until his feet are this far from it, in metres (`withGrip`). */
+const GRIP_GAP_M = 0.42;
+
+/** The least and the most of a shape along x (`k` 0) or z (`k` 2), seen from above; a box that stands turned by its whole breadth. */
+function spanOf(s: Shape, k: 0 | 2): [number, number] {
+  const half = s.kind === 'round' ? s.radiusM : s.turnYDeg === 0 ? s.size[k] / 2 : Math.hypot(s.size[0], s.size[2]) / 2;
+  return [s.centre[k] - half, s.centre[k] + half];
+}
+
+/**
+ * Where he stands to read a thing that lies low on a raised floor by the edge of a low roof (the lead's rulings of
+ * Dec 9, 2026, 1:17 AM and 1:32 AM MT; the deputy's notes n3386 and n3389: "Perform's stand: its pick, the cell
+ * floor beside the slab at (-5.80, -1.00, -36.40), facing across the slab"). The journal lies on the raised slab
+ * of the side room's cell, and the slab's end stands under the edge of the passage's roof, 1.5 m over the cell's
+ * floor: he read it from the slab's end, his feet 0.007 m outside the roof's plan, where the walk lays a standing
+ * head lower (the fault sideroom-1 of kit/FAULTS.md; src/walk/state.ts, `sunkOf`; MEASURED Dec 9, 2026, 1:31 AM
+ * MT: his head laid lower by up to 0.354 m at 1,584 ticks of his stand there).
+ *
+ * All of it is read from the walk's ground, by code, and no place is written here:
+ * - the roof: a ceiling of the ground that stands square, lower than his standing eyes with the room the eye
+ *   needs under it (engine.cameraNearM, as the walk reads it), whose plan the near side of the thing lies outside
+ *   of, nearer than this clear way and the grip's stand-off together, straight out from one edge of it;
+ * - the raised floor: the highest square floor of the ground under the thing's middle that stands over the floor
+ *   he comes on by more than a step's rise (performer.build.stepRiseM);
+ * - the stand: `READ_STAND_CLEAR_M` out from that edge of the roof, on the floor he comes on, beside the raised
+ *   floor on the side nearer to his feet, in the middle of what the nearest solid that stands there leaves free
+ *   beside it (the doorway's jamb, 0.31 m from the slab's side; the solids asked are those that stand within half
+ *   a body's width of his way from the roof's edge to the stand), no further from the thing than the grip's
+ *   stand-off, and half a body's width (walk.bodyWidthM) or more from every solid, as the walk keeps him;
+ * - `by`, his way to it: beside the raised floor the walk lets his feet no nearer to that solid than half a body's
+ *   width, so the line he comes in on is the middle of what is left of the free breadth for his feet (0.11 m: he
+ *   passes 0.055 m beside the slab's side, and does not step up on its corner and down again). On that line: first
+ *   the place half a body's width before the raised floor's end, on the roof's side; then the place abreast the
+ *   solid's far end, from where his feet are free to go over to the stand. He leaves by the same places (`backOut`).
+ * Null where the ground has no such roof, raised floor or free breadth: then he comes to the thing as to any other.
+ */
+export function readStand(p: Performer, shape: Shape): { by: [number, number][]; at: [number, number] } | null {
+  const cfg = p.world.sources.config as unknown as { engine: { cameraNearM: number }; walk: { eyeHeightM: number; bodyWidthM: number } };
+  const feet = p.feet;
+  const eyes = feet[1] + cfg.walk.eyeHeightM;
+  const half = cfg.walk.bodyWidthM / 2;
+  const square = (s: Shape): s is Extract<Shape, { kind: 'box' }> => s.kind === 'box' && s.turnYDeg === 0;
+  const near = pointIn(p, shape, 0);
+  const out = (s: Shape): number => gapTo(s, near[0], near[2]);
+  const roof = p.roofs().filter(square)
+    .filter((s) => bottomOf(s) > feet[1] && eyes - bottomOf(s) + cfg.engine.cameraNearM > 0 && out(s) > 0 && out(s) < READ_STAND_CLEAR_M + GRIP_GAP_M)
+    .sort((a, b) => out(a) - out(b))[0];
+  if (roof === undefined) return null;
+  // Straight out from one edge of the roof's plan: along x or along z.
+  const [rx, rz] = [spanOf(roof, 0), spanOf(roof, 2)];
+  const d = [near[0] - Math.min(rx[1], Math.max(rx[0], near[0])), near[2] - Math.min(rz[1], Math.max(rz[0], near[2]))];
+  if ((d[0] === 0) === (d[1] === 0)) return null;
+  const a: 0 | 2 = d[0] !== 0 ? 0 : 2;
+  const b: 0 | 2 = a === 0 ? 2 : 0;
+  const away = Math.sign(a === 0 ? d[0] : d[1]);
+  const edge = near[a] - (a === 0 ? d[0] : d[1]);
+  const raised = p.world.ground.floors.map((f) => f.shape).filter(square)
+    .filter((s) => inside(s, shape.centre[0], shape.centre[2]) && topOf(s) > feet[1] + p.n.stepRiseM && topOf(s) < eyes)
+    .sort((x, y) => topOf(y) - topOf(x))[0];
+  if (raised === undefined) return null;
+  // The side of the raised floor nearer to his feet, and what the nearest solid beyond it leaves free.
+  const [low, high] = spanOf(raised, b);
+  const side = Math.abs(feet[b] - high) <= Math.abs(feet[b] - low) ? high : low;
+  const beyond = side === high ? 1 : -1;
+  // He comes to rest within performer.build.arriveWithinM of where he is sent: he is sent that much further out.
+  const stand = edge + away * (READ_STAND_CLEAR_M + p.n.arriveWithinM);
+  const [from, to] = [Math.min(edge, stand) - half, Math.max(edge, stand) + half];
+  const stands = p.world.ground.solids.map((solid) => solid.shape).filter((s) => topOf(s) > feet[1] + p.n.stepRiseM && bottomOf(s) < eyes);
+  let free = Infinity;
+  let farEnd = stand;
+  for (const s of stands) {
+    const along = spanOf(s, a);
+    if (along[1] <= from || along[0] >= to) continue;
+    const across = spanOf(s, b);
+    if (beyond * ((beyond > 0 ? across[1] : across[0]) - side) <= 0) continue;
+    const leaves = beyond * ((beyond > 0 ? across[0] : across[1]) - side);
+    if (leaves < free) { free = leaves; farEnd = away < 0 ? along[0] : along[1]; }
+  }
+  if (!(free > half) || free === Infinity) return null;
+  const line = side + (beyond * free) / 2;
+  const wayLine = side + (beyond * (free - half)) / 2;
+  const end = away < 0 ? spanOf(raised, a)[1] : spanOf(raised, a)[0];
+  const place = (along: number, across: number): [number, number] => (a === 0 ? [along, across] : [across, along]);
+  const at = place(stand, line);
+  const floor = floorAt(p.world.ground, at[0], at[1]);
+  if (floor === null || Math.abs(floor - feet[1]) > p.n.stepRiseM || !(gapTo(shape, at[0], at[1]) > 0) || gapTo(shape, at[0], at[1]) > GRIP_GAP_M) return null;
+  if (stands.some((s) => gapTo(s, at[0], at[1]) < half - p.n.arriveWithinM) || away * (stand - farEnd) <= 0) return null;
+  return { by: [place(end, wayLine), place(farEnd, wayLine)], at };
+}
+
+/**
+ * From a stand beside a raised floor that he took to read (`readStand`) he leaves by the places he came to it by,
+ * the last first, along the same line, and walks on from the first of them: so that his feet go past the end of
+ * the raised floor and not over its corner (the lead's ruling of Dec 9, 2026, 1:32 AM MT, the deputy's note
+ * n3389, proof (g): "his feet clear of the lying lantern, the left jamb and the slab's edge on the way in, at the
+ * stand and on the way out").
+ */
+function backOut(p: Performer, r: Route, run: boolean): void {
+  const by = r.backBy;
+  if (by === undefined) return;
+  r.backBy = undefined;
+  p.walk([...by].reverse(), { stop: false, onLine: true, run });
+  p.until(() => !p.walking, p.n.wayOnSeconds);
+}
+
 function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   const p = c.p;
   const r = c.r;
@@ -2758,19 +2969,33 @@ function withGrip(c: Ctx, act: Input, done: () => boolean): void {
   // Along the way where a point of it lies nearer to the thing than he stands.
   let best = -1;
   for (let i = r.next; i < Math.min(r.points.length, r.next + 4); i += 1) if (gap(r.points[i]) < gap(p.feet) && (best < 0 || gap(r.points[i]) < gap(r.points[best]))) best = i;
-  if (best >= 0 && gap(p.feet) > 0.45) {
+  // Where he stays over the thing and reads it by the edge of a low roof he stands clear of that roof, beside the
+  // raised floor it lies on (`readStand`; n3386, n3389): he comes there along the line beside the raised floor,
+  // his eyes on the thing, and the way's points up to the nearest to the thing are behind him, as below.
+  const stand = c.reads === true ? readStand(p, found.shape) : null;
+  if (stand !== null) {
+    if (best >= 0) r.next = best + 1;
+    r.backBy = stand.by;
+    p.gaze = pointIn(p, found.shape, 0);
+    p.walk([...stand.by, stand.at], { stop: true, onLine: true, share: 0.5 });
+    p.arrive(60);
+    halt(p);
+  } else if (best >= 0 && gap(p.feet) > 0.45) {
     p.walk(r.points.slice(r.next, best + 1), { share: 0.7 });
     r.next = best + 1;
     p.until(() => !p.walking || gap(p.feet) <= 0.5, 60);
     halt(p);
   }
-  approach(p, found.shape, 0.42, done);
+  approach(p, found.shape, GRIP_GAP_M, done);
   const hand = freeHand(c);
   const at = pointIn(p, found.shape, 0.1);
   // A head that is under the water as he comes (the act before put it there) stays under until the grip is done.
   const under = p.duckM;
   bendFor(p, at[1]);
   p.duckM = Math.max(p.duckM, under);
+  // Bent down over the thing he reads from that stand his look goes further down (`READ_LOOK_LOWER_DEG`; n3413),
+  // until he rises from it at the end of his first look of the stay (`stay`).
+  if (stand !== null) lowerLook(p, true);
   headUnder(p, at[1]);
   // With his eyes under the water his look stays on the thing itself through the pull, not on the point his hand
   // closes on (the lead's note n2440, point 2, fault 5): the middle between where the thing lay as he came and
@@ -3289,14 +3514,19 @@ function highIn(p: Performer, shape: Shape, eye: Vec3, at: Vec3, tip: number): n
  * How far he bends his head down for a look from close by at a thing a picture was taken close to: down to the
  * height of that picture's eyes, as at a look from a picture's place (`viewFirst`), no further than a head goes
  * (engine.desktopLoweredHeadM), and no further than leaves the thing within `CLOSE_SHARE_MOST` of his frame's
- * height, however his head drifts about its aim (performer.build.idleHeadDeg).
+ * height, however his head drifts about its aim (performer.build.idleHeadDeg) and rises and falls with his breath
+ * (performer.build.breathM).
  */
 function closeLowerM(p: Performer, shape: Shape, at: Vec3, eyeY: number): number {
   const cfg = p.world.sources.config as unknown as { engine: { desktopLoweredHeadM: number }; walk: { eyeHeightM: number } };
   const most = Math.min(Math.max(0, p.feet[1] + cfg.walk.eyeHeightM - eyeY), cfg.walk.eyeHeightM - cfg.engine.desktopLoweredHeadM);
   const head = p.state.walker.head.p;
   const drift = (p.n.idleHeadDeg * Math.PI) / 180;
-  const share = (lower: number): number => Math.max(...[-drift, 0, drift].map((tip) => highIn(p, shape, [head[0], p.feet[1] + cfg.walk.eyeHeightM - lower, head[2]], at, tip)));
+  // His eyes rise and fall with his breath (performer.build.breathM) as he holds the look: the share is the most of
+  // both ends of it and of its middle. (Left out until Dec 9, 2026, the share came to rest at 0.4199 to 0.4200 of the
+  // frame's height on the takes kept, and at 0.4201, a step past what the lead allows, on a take whose way to the
+  // thing lay some mm aside: MEASURED 2:15 AM MT on the take with the reading's stand moved, n3386.)
+  const share = (lower: number): number => Math.max(...[-p.n.breathM, 0, p.n.breathM].flatMap((breath) => [-drift, 0, drift].map((tip) => highIn(p, shape, [head[0], p.feet[1] + cfg.walk.eyeHeightM - lower + breath, head[2]], at, tip))));
   if (share(most) <= CLOSE_SHARE_MOST) return most;
   let [low, high] = [0, most];
   for (let k = 0; k < 24; k += 1) { const mid = (low + high) / 2; if (share(mid) <= CLOSE_SHARE_MOST) low = mid; else high = mid; }
@@ -3452,7 +3682,7 @@ function stay(c: Ctx, looks: number, times: number, shape: SceneReach['shape'] |
       // his head lowered his hands stand higher in his view, so the hand at his right rests low (`viewFirst`).
       if (close !== null && nearby !== undefined) { at = [nearby.centre[0], nearby.centre[1], nearby.centre[2]]; p.duckM = closeLowerM(p, nearby, at, close.eyeY); if (rightHand !== undefined) askLow(p, c.r, rightHand); }
       lookAt(p, at, times);
-      if (i === 0) { lanternDown(p, c.r); if (close === null) p.duckM = 0; }
+      if (i === 0) { lanternDown(p, c.r); if (close === null) p.duckM = 0; lowerLook(p, false); }
     }
     else {
       const [least, most] = p.n.lookSeconds;
@@ -3775,7 +4005,7 @@ function play(c: Ctx, act: Input, done: () => boolean, run: boolean, goesOn: boo
     return;
   }
   // A hand that stayed down for it (`goesAwayNext`) is let go as it sets out to where the thing rides.
-  if (act.verb === STOW) { if (r.low !== null && r.low.until === null && r.low.fight !== true && r.low.wet !== true && holders(p, thing).includes(r.low.hand)) r.low.until = p.state.tick; stow(p, thing, { rest: !takesNext(c, thing) }); return; }
+  if (act.verb === STOW) { if (r.low !== null && r.low.until === null && r.low.fight !== true && r.low.wet !== true && holders(p, thing).includes(r.low.hand)) r.low.until = p.state.tick; const asked = lowBeside(c, thing); const on = takesNext(c, thing); if (on) keepLow(p, r); stow(p, thing, { rest: !on }); if (asked && r.low !== null && r.low.until === null) r.low.until = p.state.tick; return; }
   if (act.verb === HOLD) { hold(p, thing); return; }
   if (act.verb === HAND_VERBS[2]) { toCutStand(c); setDown(p, thing); return; }
   if (act.verb === HAND_VERBS[3]) {
@@ -3867,6 +4097,7 @@ export function wholeRoute(p: Performer): Told {
       const right = HAND_NAMES.find((hand) => hand !== p.leftHand);
       const reads = seen !== undefined && (row?.needs?.inHand ?? []).length === 0 && pointIn(p, seen, 0.1)[1] - p.feet[1] < p.n.bendBelowM;
       if (reads && right !== undefined && c.r.low === null) c.r.low = { hand: right, from: p.state.tick, until: null };
+      c.reads = reads;
       c.r.hands = act.thing !== undefined;
       play(c, act, done, act.verb === 'run', after !== undefined && after.thing === undefined);
       // A change that an act of the hands sets off and that takes its time (the far door's sinking) is watched to its end before he goes on.
@@ -3879,6 +4110,7 @@ export function wholeRoute(p: Performer): Told {
       const waits = opensFor(p, acts.slice(n + 1));
       if (waits !== null) c.opened = waits;
       else if (linger !== undefined) stay(c, linger.looks, lingers.times, seen, reads);
+      lowerLook(p, false);
       if (c.r.low !== null && c.r.low.until === null && !goesAwayNext(c)) c.r.low.until = p.state.tick;
       c.r.hands = false;
     } catch (fault) {
