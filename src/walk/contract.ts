@@ -106,6 +106,12 @@ export interface Solid { id: string; shape: Shape }
 export interface Water { id: string; shape: Shape }
 /** Where a state of the table is in the world: the walker is in that place when his feet stand inside the shape, seen from above. */
 export interface Place { state: string; shape: Shape }
+/**
+ * A roof over the way: a solid that world/layout.json lists as a ceiling, as it stands still. It stops nobody and
+ * is no solid of the ground. The walk reads only its underside and its plan: where a head would stand in its stone
+ * the walk lays the head and both hands lower (WalkerPart.sunkM).
+ */
+export interface Ceiling { id: string; shape: Shape }
 
 /**
  * What a unit hands the walk once, as it stands at every tick: plain data, in metres.
@@ -116,6 +122,12 @@ export interface Ground {
   solids: Solid[];
   waters: Water[];
   places: Place[];
+  /**
+   * The layout's ceilings, each once, by the unit that hands the layout's solids in; a unit that has none leaves the
+   * list out. Read by the hold under a low roof alone (./state.ts, placed); the moving never reads it: a roof stops
+   * nobody (the lead's ruling of Dec 9, 2026, 12:23 AM MT, point 5b).
+   */
+  ceilings?: Ceiling[];
 }
 
 /** A thing that moves, as it stands at one tick: a swinging log with its spikes, the rolling door, a piece that falls. */
@@ -164,6 +176,14 @@ export interface WalkerPart {
   hands: Record<HandName, Pose>;
   /** True while a hand is closed. */
   grip: Record<HandName, boolean>;
+  /**
+   * How far the head and both hands are laid lower than the inputs give them, in metres, so that no head stands in
+   * the stone of a roof (Ground.ceilings): the head's height over the roof's underside and the room the eye needs
+   * under it, whole where the head stands under the roof's plan and sloping to nothing outside its edge. Left out
+   * where it is 0. `rig.p` stays the point on the floor; a headset's own rig is lowered by this much by the engine,
+   * since the wearer's head is his own (the lead's ruling of Dec 9, 2026, 12:43 AM MT, on the low roof).
+   */
+  sunkM?: number;
   /** The middle of the body on the floor, under the head. */
   feet: Vec3;
   /** The surface of the water at the feet, or null on dry ground; and how deep it is there. */

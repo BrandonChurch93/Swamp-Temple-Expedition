@@ -114,6 +114,17 @@ export class Performer {
   owedViews: { from: Vec3; at: Vec3; climbs?: true }[] = [];
   /** How far the head is asked to be lowered, in metres. */
   duckM = 0;
+  /**
+   * How much further down than performer.build.headMaxPitchDeg his head may tilt, in degrees: asked while he is bent
+   * down over a thing he reads (src/perform/whole.ts, `READ_LOOK_LOWER_DEG`), nothing elsewhere.
+   */
+  lowerLookDeg = 0;
+  /**
+   * How far back toward his body each hand's rest lies, against the facing his hands hang by, in metres: asked for
+   * the hand that carries the tool, with `lowerLookDeg` and taken back with it (src/perform/whole.ts,
+   * `READ_HAND_NEARER_M`), nothing elsewhere. The hand comes there and back as a hand settles.
+   */
+  nearer: Record<HandName, number> = { main: 0, other: 0 };
   private way: [number, number][] = [];
   /** Where the leg he walks began: the place he set off from, or the point of the way he passed last. */
   private legFrom: [number, number] = [0, 0];
@@ -278,6 +289,15 @@ export class Performer {
   /** The alligators as the state has them at this tick; none where the state has no slot of theirs (a world played without them). */
   alligators(): AlligatorSlot['animals'] {
     return (this.state.slots[ALLIGATOR] as AlligatorSlot | undefined)?.animals ?? [];
+  }
+
+  /**
+   * The roofs of the walk's ground as he knows them: the shapes of the layout's ceilings, each as the unit that
+   * hands the layout's solids in gives it; none where the ground has none. Where he stands and reads by the edge
+   * of a low one he stands clear of it (`readStand` of whole.ts).
+   */
+  roofs(): Shape[] {
+    return (this.world.ground.ceilings ?? []).map((c) => c.shape);
   }
 
   /** The surface of open water at a place: water that no floor lies over; null where there is none. */
@@ -460,7 +480,7 @@ export class Performer {
     // One arm swings with one foot, the other with the other: half a step apart, and each a little off by its drift.
     const swing = this.n.armSwingM * amount * Math.sin(Math.PI * this.stepPhase + (side > 0 ? 0 : Math.PI) + h.drift[3](t));
     const [fx, fz] = turned(0, -1, this.headYaw / 2);
-    const at: Vec3 = [rest[0] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] - Math.max(this.lowered[hand], this.wary[hand], this.n.carryLowerM * glide(this.carryLow)) + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] + this.n.idleHandM * h.drift[2](t) + fz * swing];
+    const at: Vec3 = [rest[0] - fx * this.nearer[hand] + this.n.idleHandM * h.drift[0](t) + fx * swing, rest[1] - Math.max(this.lowered[hand], this.wary[hand], this.n.carryLowerM * glide(this.carryLow)) + this.n.idleHandM * h.drift[1](t) + Math.abs(swing) * 0.3, rest[2] - fz * this.nearer[hand] + this.n.idleHandM * h.drift[2](t) + fz * swing];
     const share = this.raised[hand];
     if (share > 0) {
       // Raised: the place stands in the frame of his look, so the thing in the hand stays where it is in his view as he looks about.
@@ -643,7 +663,7 @@ export class Performer {
     if (behind(aside) && behind(this.asideWas) && Math.sign(aside) !== Math.sign(this.asideWas)) aside = Math.sign(this.asideWas) * (2 * QUARTER);
     this.asideWas = aside;
     const wantYaw = clamp(aside, -n.headMaxYawDeg, n.headMaxYawDeg);
-    const wantPitch = clamp(this.easedPitch + n.idleHeadDeg * 0.6 * this.headDrift[1](t), -n.headMaxPitchDeg, n.headMaxPitchDeg);
+    const wantPitch = clamp(this.easedPitch + n.idleHeadDeg * 0.6 * this.headDrift[1](t), -(n.headMaxPitchDeg + this.lowerLookDeg), n.headMaxPitchDeg);
     const [yawTo, yawV] = eased(this.headYaw, this.headYawV, wantYaw, n.headSettleSeconds, dt);
     const [pitchTo, pitchV] = eased(this.headPitch, this.headPitchV, wantPitch, n.headSettleSeconds, dt);
     // A head sets off no more sharply than a person's: where what he looks to has moved far at once, the rate of

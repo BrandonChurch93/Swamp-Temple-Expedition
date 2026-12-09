@@ -22,6 +22,7 @@ import { gapPoint, shutRows } from '../scenes/gate/system.ts';
 import { reachAt } from '../scenes/reach.ts';
 import type { Pose, Vec3, WorldState } from '../walk/contract.ts';
 import { bottomOf, inside, topOf, turnedBy } from '../walk/geometry.ts';
+import { gapTo } from '../walk/geometry.ts';
 import { TAKE_FORMAT } from '../walk/play.ts';
 import { movingOf } from '../walk/state.ts';
 import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
@@ -33,6 +34,7 @@ import { perform, type Performed } from './take.ts';
 import { asideSpanFaults, carriedLowFaults, carryFaults, carryWatch, downFaults, fightLookFaults, fightStandFaults, framed, headLookFaults, headLooks, heldTimeFaults, inFrame, passFaults, passWatch, pitchOf, retakeFaults, viewWatch, waitFaults, waitSight, wayFaults, waySpanFaults, wayWatch, viewOf } from './view.ts';
 import { stayFaults, stayWatch } from './stay.ts';
 import { backShotsOf, CLOSE_SHARE_MOST, middleOf, owedLater, stopNearM, type LaterRow } from './whole.ts';
+import { READ_STAND_CLEAR_M } from './whole.ts';
 import { restedOn, stillThings, type Thing } from './route.ts';
 
 const root = resolve(import.meta.dirname, '..', '..');
@@ -1103,8 +1105,11 @@ function picturedWatch(of: typeof world) {
   const under: { tick: number; unit: string; eye: Vec3; feetY: number }[] = [];
   const came: Record<string, string> = {};
   const tiltDeg: number | undefined = n.headMaxPitchDeg;
+  // Every tick of the whole take at which his head is tilted down as far as it tilts but one degree, or further: the tick, the state and the tilt in degrees.
+  const tilts: { tick: number; at: string; downDeg: number }[] = [];
   return {
     places, looks, reads, under, carried,
+    tilts,
     /** The hand at his right (src/capture/hand-side.ts). */
     right: (MAIN_HAND_SIDE === 'right' ? 'main' : 'other') as 'main' | 'other',
     /** The hand at his left. */
@@ -1113,6 +1118,8 @@ function picturedWatch(of: typeof world) {
       const w = state.walker;
       const unit = w.table.at.split('.')[0];
       const place = places.find((one) => one.unit === unit);
+      const tilted = (-Math.asin(Math.max(-1, Math.min(1, -2 * (w.head.q[1] * w.head.q[2] - w.head.q[3] * w.head.q[0])))) * 180) / Math.PI;
+      if (typeof tiltDeg === 'number' && tilted >= tiltDeg - 1) tilts.push({ tick: state.tick, at: w.table.at, downDeg: tilted });
       if (place === undefined) return;
       if (came[unit] === undefined) came[unit] = w.table.at;
       if (place.blocks.some((block) => {
@@ -1313,6 +1320,7 @@ function downLowWatch(of: typeof world) {
   const both: typeof lowLooks = [];
   const alone: typeof lowLooks = [];
   const bare: typeof lowLooks = [];
+  const free: typeof lowLooks = [];
   const held: Record<string, string | null> = {};
   const last = { step: null as string | null, tick: 0 };
   // Its own watch of the thing a picture was taken close to: a copy of the take run for this watch alone is judged by its own ticks.
@@ -1326,6 +1334,12 @@ function downLowWatch(of: typeof world) {
     away: (): typeof lowLooks => { const from = both.filter((row) => row.where === last.step).pop()?.tick ?? Infinity; return alone.filter((row) => row.where === last.step && row.tick > from); },
     /** The rows at that step after the hand at his right has put away what it held, until a hand of his holds the thing he takes there. */
     empty: (): typeof lowLooks => { const from = alone.filter((row) => row.where === last.step).pop()?.tick ?? Infinity; return bare.filter((row) => row.where === last.step && row.tick > from && row.tick < last.tick); },
+    /**
+     * The rows after the hand at his right has put away what it held at that step, the hand at his left empty, until
+     * a longest look (performer.build.lookSeconds, the second) after he has taken the thing: his look down at the
+     * thing he takes and at it in his hand.
+     */
+    left: (): typeof lowLooks => { const from = alone.filter((row) => row.where === last.step).pop()?.tick ?? Infinity; return free.filter((row) => row.tick > from && row.tick <= last.tick + Math.round(n.lookSeconds[1] / of.tickSeconds)); },
     see(was: WorldState, _inputs: unknown, state: WorldState): void {
       const w = state.walker;
       const hands = (state.slots[HANDS] as HandsSlot | undefined)?.hands;
@@ -1342,6 +1356,7 @@ function downLowWatch(of: typeof world) {
       const bent = near !== undefined && near.tick === state.tick && near.off <= n.idleHeadDeg;
       if (was.walker.feet[0] !== w.feet[0] || was.walker.feet[2] !== w.feet[2] || !(pitchOf(w.head) < -halfDeg || bent)) return;
       if (typeof w.waterYM === 'number' && w.head.p[1] <= w.waterYM) return;
+      if ((hands[pictured.left].holds ?? null) === null) lowSee(state, w.table.at, true, free);
       if ((hands[pictured.right].holds ?? null) === null) { lowSee(state, w.table.at, true, bare); return; }
       const at = feet.find((point) => Math.hypot(point.p[0] - w.feet[0], point.p[2] - w.feet[2]) <= n.passWithinM);
       if (at !== undefined) lowSee(state, `the foot of the climb down to [${at.p.join(', ')}]`, true, foot);
@@ -1401,6 +1416,160 @@ function emptyFaults(rows: typeof lowLooks): string[] {
   if (high.length < least) return [];
   return [`after it has put away what it held, ticks ${rows[0].tick} to ${rows[rows.length - 1].tick} (\`${rows[0].where}\`), still looking down at the thing he takes, the hand at his right stands empty in his frame above the lowest tenth of its height at ${high.length} of the ${rows.length} ticks (a least look lasts ${least}), first at tick ${high[0].tick}: it comes up to its rest between where the thing rides and the thing it takes`];
 }
+/**
+ * What the watch holds against the hand at his left from the tick after the hand at his right has put away what it
+ * held, at the thing he takes last on his way in, until a longest look after he has taken it (`left`), he standing
+ * and looking down, that hand empty: a point of it stands in his frame above the lowest tenth of its height at
+ * fewer ticks than a least look lasts (performer.build.lookSeconds, the first). It stays low, where it went down
+ * with the other; it does not come up to its rest and lay its fingers into the lower left corner of his look
+ * (MEASURED Dec 8, 2026, 6:11 PM MT: ticks 34,031 to 34,315, above the lowest tenth at 208 of them). A take with no
+ * such tick is named too.
+ */
+function leftLowFaults(rows: typeof lowLooks): string[] {
+  if (rows.length === 0) return ['at no tick does he stand looking down at the thing he takes last on his way in, the hand at his left empty, after the hand at his right has put away what it held'];
+  const least = Math.round(n.lookSeconds[0] / world.tickSeconds);
+  const high = rows.filter((row) => handEnds(row.left).some((at) => { const f = framed(world, row.head, at); return inFrame(f) && f.y > -1 + 2 / 10; }));
+  if (high.length < least) return [];
+  return [`after the hand at his right has put away what it held, ticks ${rows[0].tick} to ${rows[rows.length - 1].tick}, still looking down at the thing he takes, the hand at his left stands empty in his frame above the lowest tenth of its height at ${high.length} of the ${rows.length} ticks (a least look lasts ${least}), first at tick ${high[0].tick}: it comes up to its rest and lies in the corner of his look`];
+}
+/**
+ * Every tick at which he stands, his eyes over the water and a thing in the hand at his right: his head and his
+ * hands (`rows`); and each of those ticks at which the hand at his left has let go of what it held (`lets`): the
+ * thing is put away where it rides, he standing. At the stair's foot in the flooded room he puts the lantern away
+ * so before he goes under, his look resting on the room before him, and the blade's tip stood a sixth of his
+ * frame's height over its lower edge, right of the middle, for as long (MEASURED Dec 8, 2026, 4:42 PM MT: ticks
+ * 24,810 to 24,876).
+ */
+function besideWatch() {
+  const rows: typeof lowLooks = [];
+  const lets: number[] = [];
+  let held: string | null = null;
+  return {
+    rows,
+    lets,
+    see(was: WorldState, _inputs: unknown, state: WorldState): void {
+      const w = state.walker;
+      const hands = (state.slots[HANDS] as HandsSlot | undefined)?.hands;
+      if (hands === undefined) return;
+      const left = hands[pictured.left].holds ?? null;
+      const freed = held !== null && left === null;
+      held = left;
+      if (was.walker.feet[0] !== w.feet[0] || was.walker.feet[2] !== w.feet[2]) return;
+      if (typeof w.waterYM === 'number' && w.head.p[1] <= w.waterYM) return;
+      if ((hands[pictured.right].holds ?? null) === null) return;
+      lowSee(state, w.table.at, true, rows);
+      if (freed) lets.push(state.tick);
+    },
+  };
+}
+/**
+ * The ticks on end at which he stood, a thing in the hand at his right, about the tick `at` at which the other hand
+ * let go (`besideWatch`), no further from it than a longest look lasts (performer.build.lookSeconds, the second):
+ * the putting away itself and the wait after it, not the whole of a long stand at a place of work.
+ */
+function besideSpan(rows: typeof lowLooks, at: number): typeof lowLooks {
+  const k = rows.findIndex((row) => row.tick === at);
+  if (k < 0) return [];
+  const far = Math.round(n.lookSeconds[1] / world.tickSeconds);
+  let [from, to] = [k, k];
+  while (from > 0 && rows[from - 1].tick === rows[from].tick - 1 && at - rows[from - 1].tick <= far) from -= 1;
+  while (to + 1 < rows.length && rows[to + 1].tick === rows[to].tick + 1 && rows[to + 1].tick - at <= far) to += 1;
+  return rows.slice(from, to + 1);
+}
+/** The rows of a span at which the hand at his right, or what it carries, stands in his frame above the lowest tenth of its height. */
+function besideHigh(span: typeof lowLooks): typeof lowLooks {
+  return span.filter((row) => [...handEnds(row.right), ...toolPoints(row.right)].some((at) => { const f = framed(world, row.head, at); return inFrame(f) && f.y > -1 + 2 / 10; }));
+}
+/**
+ * What the watch holds against him where he stands and the hand at his left puts away what it holds, a thing in
+ * the hand at his right (`besideWatch`): through the ticks on end he stands there, the hand at his right, or what
+ * it carries, stands in his frame above the lowest tenth of its height at fewer ticks than a least look lasts
+ * (performer.build.lookSeconds, the first): it goes down as the other hand sets out and stays down until the thing
+ * rides (the lead's note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame's
+ * lower edge"). A take with no such tick is named too.
+ */
+function besideFaults(rows: typeof lowLooks, lets: readonly number[]): string[] {
+  if (lets.length === 0) return ['at no tick does he stand, a thing in the hand at his right, and put away what the hand at his left holds'];
+  const least = Math.round(n.lookSeconds[0] / world.tickSeconds);
+  const out: string[] = [];
+  for (const at of lets) {
+    const span = besideSpan(rows, at);
+    const high = besideHigh(span);
+    if (high.length >= least) out.push(`as he stands and the hand at his left puts away what it holds (tick ${at}, \`${span[0].where}\`; watched from tick ${span[0].tick} to ${span[span.length - 1].tick}), the hand at his right, or what it carries, stands in his frame above the lowest tenth of its height at ${high.length} of the ${span.length} ticks (a least look lasts ${least}), first at tick ${high[0].tick}: it does not rest low beside the putting away`);
+  }
+  return out;
+}
+const beside = besideWatch();
+
+/**
+ * The low roofs and where he stands (the lead's rulings of Dec 9, 2026, 1:17 AM and 1:32 AM MT; the deputy's notes
+ * n3386 and n3389): at every tick at which his feet stand still, the amount by which the walk lays his head lower
+ * for a roof (WalkerPart.sunkM), how far outside the plan of the nearest roof that stands lower than his standing
+ * eyes there his feet stand, the top of the floor under them, and whether the table went to another state there.
+ * All of it from the walk's ground and the state, by code.
+ */
+function lowRoofWatch(of: typeof world) {
+  type Row = { tick: number; at: string; sunkM: number; outM: number; roof: string; floorOverM: number; moved: boolean };
+  const rows: Row[] = [];
+  const cfg = of.sources.config as unknown as { engine: { cameraNearM: number }; walk: { eyeHeightM: number } };
+  return {
+    rows,
+    see(was: WorldState, _inputs: unknown, state: WorldState): void {
+      const w = state.walker;
+      if (was.walker.feet[0] !== w.feet[0] || was.walker.feet[1] !== w.feet[1] || was.walker.feet[2] !== w.feet[2]) return;
+      const eyes = w.feet[1] + cfg.walk.eyeHeightM;
+      let [outM, roof] = [Infinity, ''];
+      for (const c of of.ground.ceilings ?? []) {
+        const under = bottomOf(c.shape);
+        if (!(under > w.feet[1]) || !(eyes - under + cfg.engine.cameraNearM > 0)) continue;
+        const out = gapTo(c.shape, w.feet[0], w.feet[2]);
+        if (out < outM) [outM, roof] = [out, c.id];
+      }
+      // The lowest floor of the ground that lies under his feet's place: over it by more than a step's rise he stands on a raised one.
+      const tops = of.ground.floors.filter((f) => inside(f.shape, w.feet[0], w.feet[2])).map((f) => topOf(f.shape));
+      const floorOverM = tops.length === 0 ? 0 : w.feet[1] - Math.min(...tops);
+      rows.push({ tick: state.tick, at: w.table.at, sunkM: w.sunkM ?? 0, outM, roof, floorOverM, moved: was.walker.table.at !== w.table.at });
+    },
+  };
+}
+/** The ticks on end of `rows` (`lowRoofWatch`), each run with its rows. */
+function lowRoofRuns<Row extends { tick: number }>(rows: readonly Row[]): Row[][] {
+  const runs: Row[][] = [];
+  for (const row of rows) {
+    const last = runs[runs.length - 1];
+    if (last !== undefined && last[last.length - 1].tick === row.tick - 1) last.push(row);
+    else runs.push([row]);
+  }
+  return runs;
+}
+/**
+ * What is wrong with where he stands by the low roofs (`lowRoofWatch`):
+ * - a tick at which his feet stand still and the walk lays his head lower for a roof: he stands with his head in
+ *   a roof's line (the lead: "A man does not read with his head in a lintel's line");
+ * - a stand of his feet through which the table goes to another state (an act done standing: the reading), by the
+ *   edge of a roof lower than his standing eyes: outside its plan by less than `READ_STAND_CLEAR_M` ("the reading's
+ *   stand at least 0.60 m west of the roof's edge"), or on a floor raised over the floor of the place by more than
+ *   a step's rise ("the cell floor beside the slab").
+ */
+function lowRoofFaults(rows: ReturnType<typeof lowRoofWatch>['rows']): string[] {
+  const faults: string[] = [];
+  const sunk = rows.filter((row) => row.sunkM > 0);
+  if (sunk.length > 0) {
+    const most = sunk.reduce((a, b) => (b.sunkM > a.sunkM ? b : a));
+    faults.push(`his feet stand still and the walk lays his head lower for a roof at ${sunk.length} ticks, ${sunk[0].tick} to ${sunk[sunk.length - 1].tick}, by ${most.sunkM.toFixed(3)} m at the most (tick ${most.tick}, \`${most.at}\`): he stands with his head in a roof's line`);
+  }
+  for (const run of lowRoofRuns(rows)) {
+    if (!run.some((row) => row.moved)) continue;
+    const least = run.reduce((a, b) => (b.outM < a.outM ? b : a));
+    if (!(least.outM > 0) || least.outM === Infinity) continue;
+    const said = `the stand of ticks ${run[0].tick} to ${run[run.length - 1].tick} (${run.length}), through which the table goes to \`${run[run.length - 1].at}\`, by the edge of \`${least.roof}\``;
+    if (least.outM < READ_STAND_CLEAR_M) faults.push(`${said}: his feet stand ${least.outM.toFixed(3)} m outside the roof's plan, less than ${READ_STAND_CLEAR_M} m`);
+    const high = run.reduce((a, b) => (b.floorOverM > a.floorOverM ? b : a));
+    if (least.outM < READ_STAND_CLEAR_M + n.passWithinM && high.floorOverM > n.stepRiseM) faults.push(`${said}: his feet stand ${high.floorOverM.toFixed(3)} m over the floor of the place, on a raised floor, ${least.outM.toFixed(3)} m outside the roof's plan`);
+  }
+  return faults;
+}
+const lowRoofs = lowRoofWatch(world);
 const WATER_AT_FOOT = 'the water at the foot of a climb down';
 const THING_TAKEN = 'the thing he takes last on his way in';
 const downLow = downLowWatch(world);
@@ -1697,6 +1866,26 @@ function carriedFaults(places: typeof pictured.places, reads: typeof pictured.re
     if (up.length > 0) out.push(`in \`${place.unit}\` the hand at his left stands more than a hand's length over the hand at his right at ${up.length} of the ${span.length} ticks from the start of his bend to the end of the reading, first at tick ${up[0].tick}: it does not stay down while he reads`);
   }
   return out;
+}
+
+/**
+ * What the most his head tilts holds against him, one line for each run of ticks on end (the lead's word of Dec 9,
+ * 2026, 3:43 AM MT; the deputy's note n3414, point 3: "outside the side room's bend and reading, his head never
+ * tilts further down than headMaxPitchDeg"): his look goes lower than performer.build.headMaxPitchDeg only between
+ * the start of his bend and the end of the reading of a place he reads in (`readSpan`; src/perform/whole.ts,
+ * `READ_LOOK_LOWER_DEG`). The numbers of the take are rounded (performer.build.roundTo): four parts of that
+ * rounding, as an angle, are no fault.
+ */
+function tiltFaults(tilts: typeof pictured.tilts, spans: { from: number; to: number }[]): string[] {
+  const slack = ((4 / n.roundTo) * 180) / Math.PI;
+  const over = tilts.filter((row) => row.downDeg > n.headMaxPitchDeg + slack && !spans.some((span) => row.tick >= span.from && row.tick <= span.to));
+  const runs: (typeof over)[] = [];
+  for (const row of over) { const last = runs[runs.length - 1]; if (last !== undefined && last[last.length - 1].tick === row.tick - 1) last.push(row); else runs.push([row]); }
+  return runs.map((run) => `from tick ${run[0].tick} to tick ${run[run.length - 1].tick} (${run.length} ticks, in \`${run[0].at}\`) his head tilts down by up to ${run.reduce((most, row) => Math.max(most, row.downDeg), 0).toFixed(2)} degrees, further than performer.build.headMaxPitchDeg (${n.headMaxPitchDeg}), outside the bend and the reading of a place he reads in`);
+}
+/** The ticks from the start of his bend to the end of the reading, for each place he reads in (`readSpan`). */
+function readSpans(): { from: number; to: number }[] {
+  return pictured.places.map((place) => readSpan(place, pictured.reads, pictured.carried)).filter((span) => span.length > 0).map((span) => ({ from: span[0].tick, to: span[span.length - 1].tick }));
 }
 
 /**
@@ -2123,6 +2312,8 @@ beforeAll(() => {
     pictured.see(was, state);
     { const row = pictured.looks[pictured.looks.length - 1]; if (row !== undefined && row.tick === state.tick && !bentDown(row)) lowSee(state, `from the picture's place in \`${row.unit}\``, true); }
     afterCutSee(state);
+    beside.see(was, inputs, state);
+    lowRoofs.see(was, inputs, state);
     aheadSee(was, state);
     passSee(was, state);
     downSee(was, state);
@@ -2581,6 +2772,26 @@ describe('the first whole take', () => {
     console.info(`the whole take, broken: ${whole.join('; ')}; ${left.join('; ')}`);
     expect(whole.some((line) => line.includes('it is not out of the frame'))).toBe(true);
     expect(left.some((line) => line.includes('it does not stay down while he reads'))).toBe(true);
+  });
+
+  it('tilts his head further down than performer.build.headMaxPitchDeg nowhere but over a thing he reads (the lead\'s word of Dec 9, 2026, 3:43 AM MT; the deputy\'s note n3414, point 3): at every tick of the whole take outside the ticks from the start of his bend to the end of the reading of a place he reads in, his head is tilted down by no more than that key, but for the rounding of the take\'s numbers', () => {
+    const spans = readSpans();
+    const lower = pictured.tilts.filter((row) => row.downDeg > n.headMaxPitchDeg + ((4 / n.roundTo) * 180) / Math.PI);
+    const most = pictured.tilts.reduce((far, row) => (spans.some((span) => row.tick >= span.from && row.tick <= span.to) ? far : Math.max(far, row.downDeg)), 0);
+    console.log(`the whole take: his head is tilted further down than performer.build.headMaxPitchDeg (${n.headMaxPitchDeg}) at ${lower.length} ticks${lower.length > 0 ? ` (tick ${lower[0].tick} to tick ${lower[lower.length - 1].tick}, by up to ${lower.reduce((far, row) => Math.max(far, row.downDeg), 0).toFixed(2)} degrees)` : ''}; he reads from tick ${spans.map((span) => `${span.from} to tick ${span.to}`).join(', and from tick ')}; outside it his head tilts down by ${most.toFixed(4)} degrees at the most`);
+    expect(spans.length).toBeGreaterThan(0);
+    expect(tiltFaults(pictured.tilts, spans)).toEqual([]);
+  });
+
+  it('a broken copy fails (a copy of the take\'s record, not a second performance): a performer whose lower look is asked where he reads nothing, the same tilts with no reading to hold them, is named for every run of them; and one whose head is tilted a tenth of a degree past performer.build.headMaxPitchDeg at one tick before he comes to the place he reads in is named for that tick', () => {
+    const spans = readSpans();
+    const nowhere = tiltFaults(pictured.tilts, []);
+    const before = Math.min(...spans.map((span) => span.from)) - 1;
+    const once = tiltFaults([{ tick: before, at: 'before the reading', downDeg: n.headMaxPitchDeg + 0.1 }, ...pictured.tilts], spans);
+    console.info(`the whole take, broken: ${nowhere.join('; ')}; ${once.join('; ')}`);
+    expect(pictured.tilts.some((row) => row.downDeg > n.headMaxPitchDeg + 1)).toBe(true);
+    expect(nowhere.some((line) => line.includes('outside the bend and the reading'))).toBe(true);
+    expect(once).toEqual([`from tick ${before} to tick ${before} (1 ticks, in \`before the reading\`) his head tilts down by up to ${(n.headMaxPitchDeg + 0.1).toFixed(2)} degrees, further than performer.build.headMaxPitchDeg (${n.headMaxPitchDeg}), outside the bend and the reading of a place he reads in`]);
   });
 
   it('looks at what waits over the webs from the side, then steps back to the line of the way and cuts there (the lead\'s note n2930, point 3 (3)): before the webs strain he stands a body\'s width or more aside of the line with the spider\'s body in his frame, for a shortest look at the least; and at the tick they strain his feet stand within half a body\'s width of the line', () => {
@@ -3277,6 +3488,81 @@ describe('the first whole take', () => {
     const faults = emptyFaults(watch.empty());
     console.info(`the whole take, broken: ${faults.join('; ')}`);
     expect(faults.some((line) => line.includes('after it has put away what it held') && line.includes('it comes up to its rest between where the thing rides and the thing it takes'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('keeps the hand at his left low, empty as it is, while he looks down at the thing he takes last on his way in and at it in his hand: its fingers do not come up into the lower left corner of that look (the lead\'s note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame\'s lower edge"; the deputy\'s note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it")', () => {
+    const rows = downLow.left();
+    const high = rows.filter((row) => handEnds(row.left).some((at) => { const f = framed(world, row.head, at); return inFrame(f) && f.y > -1 + 2 / 10; }));
+    console.info(`the whole take: after the hand at his right has put away what it held at \`${downLow.last.step}\` he stands looking down, the hand at his left empty, at ${rows.length} ticks, ${rows[0]?.tick} to ${rows[rows.length - 1]?.tick} (he takes ${THING_TAKEN} at tick ${downLow.last.tick}); a point of the hand at his left stands in his frame above the lowest tenth of its height at ${high.length} of them${high.length > 0 ? `, ${high[0].tick} to ${high[high.length - 1].tick}` : ''} (a least look lasts ${Math.round(n.lookSeconds[0] / world.tickSeconds)} ticks)`);
+    expect(leftLowFaults(rows)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer whose hand at his left is never lowered is named at the thing he takes last on his way in: its fingers lie in the corner of his look down', () => {
+    class Enough extends Error {}
+    const watch = downLowWatch(world);
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        // Until two longest looks after the tick of the kept take at which he took it.
+        if (state.tick > downLow.last.tick + 2 * Math.round(n.lookSeconds[1] / world.tickSeconds)) throw new Enough();
+      }, (performer) => { Object.defineProperty(performer.lowered, pictured.left, { get: () => 0, set: () => undefined }); });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = leftLowFaults(watch.left());
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('the hand at his left stands empty in his frame above the lowest tenth') && line.includes('it comes up to its rest and lies in the corner of his look'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('rests the hand at his right low, with what it carries, while he stands and the hand at his left puts away what it holds: the blade does not stand up into the look that rests on the place before him for as long (the lead\'s note n3030, point 3: "hands and what they carry rest low; at most a tip shows at the frame\'s lower edge"; the deputy\'s note n3048, point 2: "Take the worst fault you can see in your part beside its picture, mend it")', () => {
+    const least = Math.round(n.lookSeconds[0] / world.tickSeconds);
+    console.info(`the whole take: he stands, a thing in the hand at his right, and the hand at his left puts away what it holds at ${beside.lets.length} ticks: ${beside.lets.map((at) => { const span = besideSpan(beside.rows, at); const high = besideHigh(span); return `${at} (\`${span[0]?.where}\`, watched ${span[0]?.tick} to ${span[span.length - 1]?.tick}, that hand or what it carries above the lowest tenth of his frame at ${high.length} ticks${high.length > 0 ? `, ${high[0].tick} to ${high[high.length - 1].tick}` : ''})`; }).join('; ')} (a least look lasts ${least})`);
+    expect(besideFaults(beside.rows, beside.lets)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer whose hand at his right is never lowered is named where he stands and puts away what the hand at his left holds: what the other hand carries stands up into his look for as long', () => {
+    class Enough extends Error {}
+    const watch = besideWatch();
+    const last = beside.lets[beside.lets.length - 1] ?? 0;
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        // Until a longest look after the last such tick of the kept take.
+        if (state.tick > last + Math.round(n.lookSeconds[1] / world.tickSeconds)) throw new Enough();
+      }, (performer) => { Object.defineProperty(performer.lowered, pictured.right, { get: () => 0, set: () => undefined }); performer.pointTo = () => undefined; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = besideFaults(watch.rows, watch.lets);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('as he stands and the hand at his left puts away what it holds') && line.includes('it does not rest low beside the putting away'))).toBe(true);
+  }, NO_CLOCK);
+
+  it('where he stands still the walk lays his head lower for no roof, and the stand he reads from by the edge of a low roof is the floor of the place, clear of the roof by the least the lead ruled (n3386, n3389)', () => {
+    const stands = lowRoofRuns(lowRoofs.rows).filter((run) => run.some((row) => row.moved) && run.some((row) => row.outM > 0 && row.outM < READ_STAND_CLEAR_M + n.passWithinM));
+    console.info(`the whole take: his feet stand still at ${lowRoofs.rows.length} ticks, at ${lowRoofs.rows.filter((row) => row.sunkM > 0).length} of them with his head laid lower for a roof; stands through which the table goes on, by the edge of a roof lower than his standing eyes: ${stands.map((run) => `ticks ${run[0].tick} to ${run[run.length - 1].tick} (${run.length}), to \`${run[run.length - 1].at}\`, ${Math.min(...run.map((row) => row.outM)).toFixed(3)} m outside \`${run[0].roof}\`, ${Math.max(...run.map((row) => row.floorOverM)).toFixed(3)} m over the floor of the place`).join('; ') || 'none'} (the least ruled: ${READ_STAND_CLEAR_M} m)`);
+    expect(stands.length).toBeGreaterThan(0);
+    expect(lowRoofFaults(lowRoofs.rows)).toEqual([]);
+  });
+
+  it('a broken copy fails: a performer who knows of no roof reads from the end of the raised floor, under the edge of the low roof, and is named twice: the walk lays his standing head lower, and his stand is not clear of the roof', () => {
+    class Enough extends Error {}
+    const watch = lowRoofWatch(world);
+    const least = Math.round(n.lookSeconds[0] / world.tickSeconds);
+    try {
+      perform(world, n.wholeTake, world.sources.config.seed, (was, inputs, state) => {
+        watch.see(was, inputs, state);
+        // Until he has stood a least look's time with his head laid lower, after the stand through which the table went on.
+        const row = watch.rows[watch.rows.length - 1];
+        if (row !== undefined && row.tick === state.tick && row.sunkM > 0 && watch.rows.some((r) => r.moved && r.outM < READ_STAND_CLEAR_M) && watch.rows.filter((r) => r.sunkM > 0).length >= least) throw new Enough();
+      }, (performer) => { performer.roofs = () => []; });
+    } catch (e) {
+      if (!(e instanceof Enough)) throw e;
+    }
+    const faults = lowRoofFaults(watch.rows);
+    console.info(`the whole take, broken: ${faults.join('; ')}`);
+    expect(faults.some((line) => line.includes('the walk lays his head lower for a roof') && line.includes("he stands with his head in a roof's line"))).toBe(true);
+    expect(faults.some((line) => line.includes("outside the roof's plan, less than"))).toBe(true);
   }, NO_CLOCK);
 
   it('a broken copy fails: a performer who does not know of the alligators keeps his look where it was as the two make off, and is named: the nearer of the two never stands in the middle third of his view', () => {

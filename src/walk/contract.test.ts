@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import type { TickInputs } from './contract.ts';
+import type { Ceiling } from './contract.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeState, makeWorld, slotOf, stepState, stillInputs } from './state.ts';
 import { gatherSystems } from './systems.ts';
@@ -53,5 +54,40 @@ describe('the one state', () => {
     expect(a.state.seed).toBe(seed);
     // The systems of the other folders are gathered without a fault, however many of them there are yet.
     expect(Array.isArray(gatherSystems())).toBe(true);
+  });
+
+  it('the amount by which a head is laid lower under a roof is one field of the walker\'s part, left out where it is none', () => {
+    const seed = sources.config.seed;
+    const still = stillInputs(world);
+    // On the flat test floor, which has no roof, the field is not in the state at its making nor after a tick.
+    const open = stepState(world, makeState(world, seed, 'start'), still).state;
+    expect('sunkM' in makeState(world, seed, 'start').walker).toBe(false);
+    expect('sunkM' in open.walker).toBe(false);
+    // The same floor with one roof over it, handed in as the contract's list (Ground.ceilings): a slab whose
+    // underside lies half the eye's height over the floor. The roof's size and height are the test's own.
+    const floor = flatFloor({ x: start[0], y: start[1], z: start[2] }, SIDE_M);
+    const underM = start[1] + sources.config.walk.eyeHeightM / 2;
+    const THICK_M = 0.4;
+    const roof: Ceiling = { id: 'test roof', shape: { kind: 'box', centre: [start[0], underM + THICK_M / 2, start[2]], size: [SIDE_M, THICK_M, SIDE_M], turnYDeg: 0 } };
+    const roofed = makeWorld(sources, [idleSystem('test', { ...floor, ceilings: [roof] })]);
+    expect(roofed.ground.ceilings).toEqual([roof]);
+    expect(roofed.ground.solids).toEqual(world.ground.solids);
+    const under = stepState(roofed, makeState(roofed, seed, 'start'), still).state;
+    // The amount is the head's height over the underside and the room the eye needs under it; the head and both
+    // hands are lower by it; the rig stays the point on the floor; nothing else of his part differs.
+    const amount = sources.config.walk.eyeHeightM - sources.config.walk.eyeHeightM / 2 + sources.config.engine.cameraNearM;
+    expect(under.walker.sunkM).toBeCloseTo(amount, 12);
+    expect(under.walker.head.p[1]).toBeCloseTo(underM - sources.config.engine.cameraNearM, 12);
+    expect(under.walker.rig).toEqual(open.walker.rig);
+    expect(under.walker.feet).toEqual(open.walker.feet);
+    const sunk = under.walker.sunkM ?? 0;
+    const raised = (p: readonly number[]): number[] => [p[0], p[1] + sunk, p[2]];
+    const { sunkM: _amount, ...rest } = under.walker;
+    const again = { ...rest, head: { ...rest.head, p: raised(rest.head.p) }, hands: { main: { ...rest.hands.main, p: raised(rest.hands.main.p) }, other: { ...rest.hands.other, p: raised(rest.hands.other.p) } } };
+    expect(Object.keys(under.walker).filter((k) => !(k in open.walker))).toEqual(['sunkM']);
+    expect(JSON.parse(JSON.stringify(again))).toEqual(JSON.parse(JSON.stringify(open.walker)));
+    // It is plain data, and the same seed and inputs give the same amount.
+    expect(structuredClone(under)).toEqual(under);
+    expect(JSON.stringify(stepState(roofed, makeState(roofed, seed, 'start'), still).state)).toBe(JSON.stringify(under));
   });
 });
