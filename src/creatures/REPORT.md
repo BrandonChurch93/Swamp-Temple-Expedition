@@ -1,6 +1,6 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 3:06 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 3:13 AM MT, Dec 9, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
@@ -31,6 +31,15 @@ creatures_builder to the lead. Written 3:06 AM MT, Dec 9, 2026 (clock). The newe
 
 
 
+
+## 3:13 AM MT, Dec 9: the four still run on the merged head; my report pushed; slip 374
+
+- The four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` (the take's branch with main `1ae62470a4108e88a644ba32346c424128668f49` merged in) run alone since 2:51:09 AM MT: tsc 0 and build 0, the tests under way (read from the run's own status file at 3:12 AM MT). No result yet. Free on my disk at 3:12 AM MT: 766 MB, MEASURED, while the tests' own builds lie on it; nothing is cleared beside the running four.
+- My report on `agent/creatures-report` is pushed: `ea3c5ba87e03175f85f94c669fc381ac4d509e54`, 3:07 AM MT, text alone (the deputy's note n3409, the merged head, the proof by git, the four's state, slips 371 to 373). Its three pictures stand as they were.
+- Nothing is drawn yet. The proof (step 3 of n3409) follows when the four have ended, one draw at a time.
+- SLIP 374 (mine): after a cut of my memory at about 3:07 AM MT I went on before the reread of my brief: four commands (the report named above copied, committed and pushed on my report branch, with a line in my notes; a wait for the four started; one look at that wait). No mail, no picture, no draw, nothing deleted, no file of a merged branch written. The reread is done whole since, beside the four. The reread has now not held fifty-seven times since 4:25 PM MT, Dec 8.
+- Main has not moved since entry 545.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 3:06 AM MT, Dec 9: the four still run on the merged head; this report's text made in scratch; slip 373
 
 - The four on `84ccf40d59186aaaf8ff218db1478d13c3b7ee64` (the take's branch with main `1ae62470a4108e88a644ba32346c424128668f49` merged in) run alone since 2:51:09 AM MT: tsc 0 and build 0, the tests under way (read from the run's own status file at 3:06 AM MT). No result yet. Free on my disk at 3:06 AM MT: 767 MB, MEASURED, while the tests' own builds lie on it; nothing is cleared beside the running four.
