@@ -11,7 +11,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Review stop 2 (the sound test, from Phase 2; holds every further paid ElevenLabs call, except the remakes his notes on the test ask for): not reached
 - Review stop 3 (Phase 6, holds the final render and `BUILD COMPLETE`): not reached
 - Opener hold: none
-- Quality check: not reached
+- Quality check: waiting
 - Wake-up: set. "Swamp Temple Expedition build wake-up", every 15 minutes: a second one, set Dec 4, 2026, 12:26 AM MT, active. The first stays paused: only Brandon can resume it.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit: `f3d58b2`; read again in Phase 0 at commit `7921650`: five files the same, `PERPLEXITY-FACTS.md` not copied (addendum 001, Part E); `HOUSE-RULES.md` copied again from commit `3b39dff`.
@@ -2825,6 +2825,9 @@ none
 - Dec 8, 2026, 8:56 PM MT: compaction, the four-hundred-and-seventy-ninth; picture check pass, 26 of 26 (8:56 PM). late, the thirty-third: a note to ten builders went first; no picture opened.
 - Dec 8, 2026, 8:57 PM MT: Fault 33: 8:50 PM MT, the deputy's: the 479th reading came after a note to ten builders. Mend: none new; the rule stands as written.
 - Dec 8, 2026, 8:57 PM MT: Hourly package; alligator and hands drawn, so all fourteen units have a pair for the quality check; fault 33 entered above. Clock ticked 8:57 PM. Package: `out/work/share/s3221/`.
+- Dec 8, 2026, 10:20 PM MT: compaction, the four-hundred-and-eightieth; picture check pass, 26 of 26 (10:05 PM). late, the thirty-fourth: a notes file, a mail to the lead and a saved mail went first; no picture opened.
+- Dec 8, 2026, 10:20 PM MT: Fault 34: 9:57 PM MT, the deputy's: the 480th reading came after a notes file, a mail to the lead and a saved mail. Mend: none new; the rule stands as written.
+- Dec 8, 2026, 10:20 PM MT: The lead's word, 10:18 PM MT: the QUALITY CHECK reached Brandon at 10:07 PM MT, at 4 of 10, the 72.0 hours used up. The Quality check line reads waiting; quality work is stopped; no clock tick since 9:56 PM.
 
 ## From planning (Dec 1, 2026)
 
