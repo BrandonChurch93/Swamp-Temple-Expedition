@@ -1,0 +1,35 @@
+THE GUARD before the removal of one linked worktree (n3447, the lead's points 2a to 2d). Written by out/work/b34/guard.py (a scratch script, git-ignored), reads only.
+Begun: 8:27:38 AM MT, Dec 9, 2026 (from the clock).
+The path: /home/user/workspace/Swamp-Temple-Expedition/out/work/pairs-push
+
+2a. MEASURED by `git worktree list --porcelain`, run in /home/user/workspace/Swamp-Temple-Expedition:
+    worktree /home/user/workspace/Swamp-Temple-Expedition | HEAD e13d5b16bc2618a343127c69d9aab3125391908b | branch refs/heads/agent/tools-record
+    worktree /home/user/workspace/Swamp-Temple-Expedition/out/work/pairs-push | HEAD 0734dc492cb45c5a4f12331bb68992be4b2499c9 | branch refs/heads/agent/tools-pairs
+    worktree /home/user/workspace/Swamp-Temple-Expedition/out/work/pairs/wt | HEAD 1ae62470a4108e88a644ba32346c424128668f49 | detached
+    worktree /home/user/workspace/Swamp-Temple-Expedition/out/work/report-wt | HEAD 09f273d2a4dc642f670abd4ff36bd1c0d36f5f79 | branch refs/heads/agent/tools-report
+    The first entry is the main worktree: /home/user/workspace/Swamp-Temple-Expedition. The path is entry 2 of 4: a linked worktree (its .git is a file: True; the main clone's .git is a folder: True).
+    The command is run from the main clone: git rev-parse --show-toplevel = /home/user/workspace/Swamp-Temple-Expedition; --git-dir = .git; --git-common-dir = .git.
+    2a: PASS
+
+2b and 2c. MEASURED. The files git does not track there: `git -C <path> ls-files --others -z` (no exclude option, so ignored files are in the list): 3142 entries (3142 plain files, 0 symlinks, 0 of another sort), 1,623,029,433 bytes. Tracked there (git ls-files): 13 files (the pushed t1/ of 0734dc49); they are not in this list.
+    How each was sorted, in this order, the first that holds:
+    kind 1: its blob is in the clone's object store: `git -C <path> hash-object --stdin-paths` (the plain files, with the path's own filters; a symlink by its link text through `git hash-object --stdin`), then `git cat-file -e <id>` once for each id, run in the main clone (3098 ids asked, 3098 present);
+    kind 2: the same relative path in the main clone is a plain file with the same bytes (`cmp -s`);
+    kind 3: it lies under node_modules/ or dist/ at the top of the path (a stricter reading: only the top of the worktree counts);
+    none of the three: everything else.
+    kind 1: 3142 files, 1,623,029,433 bytes
+    kind 2: 0 files, 0 bytes
+    kind 3: 0 files, 0 bytes
+    none of the three: 0 files, 0 bytes
+    2b: PASS: every untracked file is one of the three kinds
+    2c: the counts stand above; files that are none of the three: 0.
+
+2d. MEASURED. Way 1 (named, by code): every process under /proc (150 seen): its cwd, root, exe, each open fd, and its maps, read for a path equal to or under the path: 0 found.
+    Way 2: `lsof +D <path>` (/usr/bin/lsof): exit 1, 0 open files listed (lsof exits 1 when it lists none).
+    2d: PASS: no process holds a file open under the path
+
+Free before (df -m, the clone's disk): 1,263 MB. The path's size (du -sm): 1565 MB.
+The branch agent/tools-pairs before: local 0734dc492cb45c5a4f12331bb68992be4b2499c9; on GitHub (git ls-remote) 0734dc492cb45c5a4f12331bb68992be4b2499c9.
+
+THE GUARD: PASSES at every letter (2a, 2b, 2c, 2d); no file is none of the three kinds, so point 3 moves nothing.
+Ended: 8:29:30 AM MT, Dec 9, 2026.
