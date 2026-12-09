@@ -21,6 +21,7 @@ import { bake as stoneBake, stoneOf } from './stone.ts';
 import { pieces as vinePieces, vinesOf } from './vines.ts';
 import { PUBLIC_DIR } from '../../core/public-dir.ts';
 import { discBuilt } from './draw.ts';
+import { cutToPaths, gatherConfigPaths, pathsForFolders } from '../../build/page-cut.ts';
 import { UNIT, closedShareAt, discRows, doorState, gapPoint, insideM, isThrough, rollTicks, shutRows, slamTicks, socketShape, system, type GateBuild, type GateSlot } from './system.ts';
 
 const slotOf = (state: WorldState) => state.slots[UNIT] as GateSlot;
@@ -142,6 +143,15 @@ describe('the gate', () => {
     // And no stand-in is drawn under the lent part at any state (point 1 a).
     expect(standIns.has(lent!.part)).toBe(false);
     expect([...new Set([...models.map((m) => m.part), ...standIns])].filter((part) => part !== lent!.part && !ids.includes(part))).toEqual([]);
+  });
+
+  // The page carries the config cut to the keys the folders list (src/build/page-cut.ts), and the cases above read the whole config: a disc found in the whole config alone is no disc on the page (the lead's word of Dec 9, 2026, 1:32 AM MT).
+  const named = json<unknown>('config', 'showcase.json');
+  it('hands the built disc back from the config as the page carries it (cut to the keys the folders list)', async () => {
+    const cut = cutToPaths(named, pathsForFolders(await gatherConfigPaths(ROOT)));
+    const onPage = discBuilt({ ...sources, config: cut as never });
+    expect(onPage).not.toBeNull();
+    expect(onPage).toEqual(discBuilt(sources));
   });
 
   it('holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut', () => {
