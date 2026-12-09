@@ -1,9 +1,18 @@
 # The creatures' report
 
-creatures_builder to the lead. Written 10:44 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
+creatures_builder to the lead. Written 10:50 PM MT, Dec 8, 2026 (clock). The newest entry stands first. A claim is MEASURED, STATED or UNKNOWN.
 
 
 
+## 10:50 PM MT, Dec 8: the feelers: the take is drawing alone (MEASURED), laid and pushed as `7fd761cc`; its four run
+
+- MEASURED by the lay's check, alone on the laid tree, 10:38:38 PM to 10:48:00 PM: `npx tsc --noEmit -p .` 0; the six near files, 55 tests passed; `tests/creatures/whole-take.test.ts`, 1 file, 32 tests passed; `src/perform/whole.test.ts`, 1 file, 126 tests passed. The performer's whole take as the check prints it: 41,080 ticks, sum `8f4c7ef821cc38fe7988f6bc8a8f2499a6dab544ce9503d62f11c8a6a2039935`, the same as on the tree before the lay (the check of the thirty-eighth take's lay). So the thirty-ninth take is a drawing alone: it does not move the performer's whole take.
+- Committed and pushed on this branch, 10:49:00 PM: `7fd761cc064ebb47eb0f478b40fb3ec949d404b1`, twelve files: the two bodies with a bone for each feeler (9,635,440 and 3,970,676 bytes), their record, the model's and my folder's table, the recipe, the row of `ASSETS.md`; `rig.ts`, `skin.ts` and my `bend.json` (the feelers work in a hold); my two tests. A commit of its own; one revert takes it back. No row of `parts/PARTS.json` and nothing of another folder is changed by it.
+- Its four run alone since 10:49:37 PM (free room before them 1,858 MB; nothing was there to clear). Not green and not red yet. The head I offer stands until they end: `b8ec2abe02dd691e165b057ffcbcbd43e4b9796e` (entry 496).
+- No picture was drawn or opened for it.
+- Free room at this entry: 1510 MB (under 2 GB).
+- Main has not moved since entry 506.
+- This entry's commit is report text alone; it does not move the performer's whole take.
 ## 10:44 PM MT, Dec 8: the feelers: the take laid in scratch, the lay's check runs; slip 342
 
 - MEASURED, in scratch in my tree (twelve files changed, uncommitted, nothing of it pushed here): the thirty-ninth take of the spider's built body (a bone for each feeler; the bake branch at `17d6ba9609eb241317821d735ccf7d082716f073`) is laid by a script of my own at 10:38 PM: the two files (9,635,440 and 3,970,676 bytes, their sums as the bake's record names them), the record with 30 bones (the 28 older ones number for number and in their order), the recipe, the row in `ASSETS.md`, my own folder's list with the script's commit, and the page's side of entry 505. The script holds, before it writes: only the bytes, the sums, the bones and the two new keys differ from the record before; the coat's counts, the tone and the box of the rest are the same; no hair passes the floor further than before.
