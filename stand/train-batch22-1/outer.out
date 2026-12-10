@@ -1,0 +1,15 @@
+TRAIN-FOUR train-batch22-1 START 05:48:11 free disk 3306 MB
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 tree a7db2c3f04019da7489d66ffcac13b0cf4e32da1 status lines 0
+npm-ci RC 0  began 05:48:11 ended 05:48:17 (6 s)  disk 3539 MB  status lines 0
+build RC 0  began 05:48:18 ended 05:48:28 (10 s)  disk 3306 MB  status lines 0
+tsc RC 0  began 05:48:28 ended 05:48:31 (3 s)  disk 3306 MB  status lines 0
+pre-take RC 0  began 05:48:31 ended 05:49:27 (56 s)  disk 3306 MB  status lines 0
+the take: 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322
+test RC 0  began 05:49:27 ended 07:36:20 (6413 s)  disk 3302 MB  status lines 0
+determinism RC 0  began 07:36:20 ended 07:37:31 (71 s)  disk 3302 MB  status lines 0
+kept-take RC 0  began 07:37:31 ended 07:37:35 (4 s)  disk 3302 MB  status lines 0
+parts-check RC 0  began 07:37:35 ended 07:37:52 (17 s)  disk 3302 MB  status lines 0
+FIRST RED: none
+TRAIN-FOUR train-batch22-1 END 07:37:54
+least disk: 2267 MB; least avail: 4476 MB; oom_kill 5; under 300: no
+status lines at the end: 0; head c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3
