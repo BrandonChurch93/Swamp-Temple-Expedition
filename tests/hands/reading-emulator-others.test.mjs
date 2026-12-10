@@ -597,8 +597,13 @@ describe('the other pick-up messages read in a session of the headset emulator, 
       const side = sideOfHand(hand);
       // His eyes inside a solid of the layout that does not move and is no water: he walks on along the area's path first, as the desktop's reading does.
       const area = sources.layout.areas.find((a) => a.unit === preset);
+      // In a session the state may hold his head lower than the device holds his eyes (MEASURED at the start of the
+      // side room, Dec 9, 2026: his head in the state 1.45 m over his feet, under the passage's roof, where the
+      // config's eye height puts the device's eyes inside it; the page's own picture there showed no pixel of the
+      // words). So the eyes that are asked about are the higher of the two.
+      const eyesOf = (st) => [st.walker.head.p[0], Math.max(st.walker.head.p[1], st.walker.feet[1] + config.walk.eyeHeightM), st.walker.head.p[2]];
       const headIn = (st) => (area?.solids ?? []).filter((solid) => !solid.moves && solid.kind !== 'water').find((solid) => {
-        const inIt = insideSolid(st.walker.feet, st.walker.head.p, solid);
+        const inIt = insideSolid(st.walker.feet, eyesOf(st), solid);
         return inIt !== null && inIt[1] >= 1;
       });
       let walkedOn = null;
@@ -617,7 +622,7 @@ describe('the other pick-up messages read in a session of the headset emulator, 
         await seen();
         await step(1);
         s = await state();
-        walkedOn = { outOf: roof.name, toward: next.map(r4), from: first.walker.feet.map(r4), feet: s.walker.feet.map(r4), tick: s.tick };
+        walkedOn = { outOf: roof.name, toward: next.map(r4), from: first.walker.feet.map(r4), headInTheStateAtFirst: first.walker.head.p.map(r4), eyesOfTheDeviceAtFirst: eyesOf(first).map(r4), feet: s.walker.feet.map(r4), tick: s.tick };
         expect(headIn(s), `${preset}: his eyes are out of every solid where he stands after walking on (feet ${s.walker.feet.map(r4)})`).toBeUndefined();
         expect(s.walker.table.tools[thing], `${line}: the ${thing} came with him`).toBe('hand');
       }
