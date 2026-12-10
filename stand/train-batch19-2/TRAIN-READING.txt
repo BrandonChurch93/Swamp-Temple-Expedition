@@ -1,0 +1,46 @@
+PERFORM: THE FOUR, WHOLE, ON BATCH19'S MENDED HEAD (the deputy's note n3670; the lead's word of 9:49 PM MT, Dec 9). Written 12:10 AM MT, Dec 10, 2026 (the clock). MEASURED.
+Head: lead/batch19 dc420ff785c04c6ee6c9326888bf5b4aaf877e67 (tree 85ddb2c5cb7b1127709f19f356a842428923461a), fetched and the hash checked by git;
+its one parent is e31ebf3e0f6f9ea08d9f50dc16757b67220f98fc; one file differs from it, README.md (git diff --name-only). The mend is the deputy's, not mine.
+Checked out detached in my one scratch worktree; no merge, no commit, no tracked file edited, nothing pushed to it.
+git status of the tree: 0 lines before the run, after every step and at the end.
+One run, alone on the machine, 22:25:02 (Dec 9) to 00:09:27 (Dec 10) MT (outer.out; the script: train-four.sh.txt). FIRST RED: none.
+Free disk before the start: 3,327 MB (the need: 2,400 MB). No draw ran beside it; text and git only (a proof push, a report push).
+
+step          rc  began     ended     raw log
+npm ci         0  22:25:02  22:25:17  npm-ci.log
+build          0  22:25:17  22:25:48  build.log        (npm run build)
+tsc            0  22:25:49  22:25:52  tsc.log          (npx tsc --noEmit -p .)
+the take       0  22:25:52  22:26:59  pre-take.log     (npm run perform -- --take whole; written under out/work/ only)
+                  sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322 (the same as on batch17's, batch18's and e31ebf3e0's trees)
+npm test       0  22:26:59  00:08:12  test.log         (npm test -- --exclude tests/hands/reading.test.mjs --maxWorkers=1; 6,073 s)
+determinism    0  00:08:13  00:09:07  determinism.log
+kept-take      0  00:09:07  00:09:10  kept-take.log    (tests/tools/kept-take.test.mjs alone)
+parts check    0  00:09:10  00:09:24  parts-check.log  (npm run parts -- --check)
+
+LEFT OUT, as before (n3573; n3670): tests/hands/reading.test.mjs. Nothing else is left out.
+
+The raw test log: test.log, git blob 29cae0577a857977acd9e6731e1a06a1510c0f72, sha256 456e18e48ca44803f9f6e82b3b1e1f334bd5900b5735fd3769b643b63b39e536.
+Line numbers below are of that log with its colour codes stripped, 1,394 lines.
+The test log's two lines, word for word:
+ Test Files  269 passed (269)
+      Tests  2981 passed | 1 expected fail | 2 skipped (2984)
+EVERY RED OF THE RUN: NONE. Lines beginning FAIL, with the cross or with the mark of a failed file: 0. Lines "has been closed": 0. Green file lines: 269.
+The file that was red on e31ebf3e0, the log's line 1162: " ✓  others  tests/core/papers.test.ts (7 tests) 127ms": 7 of 7.
+The 2 skipped stand in tests/tools/audiomap.test.mjs (19 tests | 2 skipped), as before.
+tests/tools: 39 green file lines. tests/world: 31 green file lines, their tests summed 346.
+src/scenes/escape/site-config.test.ts, the log's line 1172: 4 tests, green.
+
+The determinism line, word for word:
+determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order
+kept-take alone: Test Files 1 passed (1); Tests 10 passed (10).
+The parts check's last line, word for word:
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+
+The machine during the run (memory-5s.txt, every 5 s, 1,207 lines): least free disk 2,141 MB (never under 300); least memory available 4,408 MB;
+the kernel's oom_kill count 5 on the first line and 5 on the last (it did not move).
+About 11:00 PM MT the tool I wait through failed to answer three times, and the machine itself was slow or stood still in those minutes:
+memory-5s.txt, whose lines come every 5 s, has gaps of 25, 54, 14, 17, 20 and 17 s between 22:58:58 and 23:02:58 (one more of 16 s at 23:50:40;
+the two runs before show gaps of 14 to 17 s too, none longer). Cause UNKNOWN. I touched nothing of the run; it went on and its test step ended rc 0.
+No notice of the filter. Nothing mended, nothing loosened, no second way. Mends 10 and 11 are not in this run and stay unoffered.
+The red run before it on e31ebf3e0 is kept beside this one: stand/train-batch19-1/.
+I judge nothing by this: these are the figures and the logs.
