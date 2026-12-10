@@ -13,7 +13,7 @@ import { standInOf } from '../standins.ts';
 import { makeState } from '../../walk/state.ts';
 import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
-import { builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, plinthSolids, sampleHeadSolid, stoneSolids } from './sample/head.ts';
+import { bedSolids, builtHeads, fallenHeadSolids, filesFaults, otherHeadSolids, plinthSolids, sampleHeadSolid, stoneSolids } from './sample/head.ts';
 import { builtVines } from './draw.ts';
 import { UNIT, type CausewaySlot } from './system.ts';
 
@@ -29,7 +29,7 @@ describe('the causeway', () => {
     const list = drawn(UNIT, makeState(world, SEED, UNIT));
     const models = list.filter((thing): thing is BuiltModel => thing.is === 'model');
     const heads = builtHeads(sources);
-    const solids = [sampleHeadSolid(sources), ...otherHeadSolids(sources), ...plinthSolids(sources), ...fallenHeadSolids(sources), ...stoneSolids(sources)];
+    const solids = [sampleHeadSolid(sources), ...otherHeadSolids(sources), ...plinthSolids(sources), ...bedSolids(sources), ...fallenHeadSolids(sources), ...stoneSolids(sources)];
     // The built models are the heads as hero_builder's folder hands them in with no tier named (the sample head, and
     // the other upright heads as variants of it, the plinths under them and the fallen heads: the lead's note n2500, Dec 4, 2026, points 2 and 3): the drawer takes the
     // file of the page's tier from each one's list.
@@ -66,15 +66,19 @@ describe('the causeway', () => {
     for (const part of new Set(models.map((m) => m.part))) {
       const row = rows.find((r) => r.id === part);
       expect(row, `${part} is drawn and is not in parts.json`).toBeDefined();
-      expect(row!.madeOf.by, part).toBe(partsOf.scriptMade);
+      // A made file drawn for a part whose row still reads stand-in carries the flag of a stand-in (`BuiltModel.standIn`): the bed beside the paved way, a recorded stand-in. Its row is made by the first way of the first state and names no script; every other model's row is made by the script of its bake.
+      const waits = row!.state === Object.keys(partsOf.madeBy)[0];
+      expect(models.filter((m) => m.part === part).every((m) => m.standIn === waits), `${part}: the flag is not the row's word`).toBe(true);
+      expect(row!.madeOf.by, part).toBe(waits ? partsOf.madeBy[row!.state][0] : partsOf.scriptMade);
       expect(partsOf.madeBy[row!.state], `${part}: ${row!.state}`).toContain(row!.madeOf.by);
       // Every file the drawer may draw for it, at any tier, stands in its row; and every file of the row is there.
       const drawnFiles = models.filter((m) => m.part === part).flatMap((m) => [m.file, ...Object.values(m.files ?? {})]);
       expect(drawnFiles.filter((f) => !row!.madeOf.files.includes(f)), part).toEqual([]);
       expect(row!.madeOf.files.filter((f) => !existsSync(resolve(ROOT, f))), part).toEqual([]);
-      expect(row!.madeOf.script?.branch, part).toBeTruthy();
-      expect(row!.madeOf.script?.path, part).toBeTruthy();
-      expect(row!.madeOf.script?.commit ?? '', part).toMatch(/^[0-9a-f]{7,40}$/);
+      if (waits) expect(row!.madeOf.script, part).toBeUndefined();
+      if (!waits) expect(row!.madeOf.script?.branch, part).toBeTruthy();
+      if (!waits) expect(row!.madeOf.script?.path, part).toBeTruthy();
+      if (!waits) expect(row!.madeOf.script?.commit ?? '', part).toMatch(/^[0-9a-f]{7,40}$/);
       // No state draws a part as a model and as a stand-in at once. (The vines are a built file while whole and, until their cut file is made, grey pieces from the cut on: never both in one state.) A head is no stand-in at any state.
       expect(lists.some((list) => twice(list, part)), `${part} is a model and a stand-in at once`).toBe(false);
       if (part !== vinesPart) expect(lists.flatMap((list) => standInsOf(list)).some((t) => t.part === part), `${part} is a model and a stand-in`).toBe(false);

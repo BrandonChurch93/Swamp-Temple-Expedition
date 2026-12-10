@@ -479,10 +479,10 @@ describe('the other heads of the causeway: their places', () => {
 
   it('hands in the sample head and every other head, each once, no two at one place and no two with one file', () => {
     const heads = builtHeads(sources);
-    // after the upright heads come the plinths under them, then the fallen heads, then the stone floors and walls, each in the table's order
-    const lying = [...Object.keys(headTable.plinths ?? {}), ...Object.keys(headTable.fallen ?? {}), ...Object.keys(headTable.stones ?? {})];
+    // after the upright heads come the plinths under them, then the beds under the water, then the fallen heads, then the stone floors and walls, each in the table's order
+    const lying = [...Object.keys(headTable.plinths ?? {}), ...Object.keys(headTable.beds ?? {}), ...Object.keys(headTable.fallen ?? {}), ...Object.keys(headTable.stones ?? {})];
     expect(heads.map((h) => h.part)).toEqual([sampleHead(sources).part, ...names.map((name) => partOf(UNIT, name)), ...lying.map((name) => partOf(UNIT, name))]);
     expect(new Set(heads.map((h) => h.pose.p.join(' '))).size).toBe(heads.length);
-    expect(new Set(heads.flatMap((h) => Object.values(h.files ?? {}))).size).toBe(new Set([...Object.values(headTable.tiers).map((r) => r.file), ...made.map((m) => m.record.file), ...[...Object.values(headTable.plinths ?? {}), ...Object.values(headTable.fallen ?? {}), ...Object.values(headTable.stones ?? {})].flatMap((o) => Object.values(o.tiers).map((r) => r.file))]).size);
+    expect(new Set(heads.flatMap((h) => Object.values(h.files ?? {}))).size).toBe(new Set([...Object.values(headTable.tiers).map((r) => r.file), ...made.map((m) => m.record.file), ...[...Object.values(headTable.plinths ?? {}), ...Object.values(headTable.fallen ?? {}), ...Object.values(headTable.stones ?? {})].flatMap((o) => Object.values(o.tiers).map((r) => r.file)), ...Object.values(headTable.beds ?? {}).map((r) => r.file)]).size);
   });
 });

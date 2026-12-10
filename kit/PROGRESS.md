@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch22 is on `main`; the bed's batch is not cut.
+- Open step: batches: batch23 is on `main`; batch24 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -2969,6 +2969,15 @@ none
 - Dec 10, 2026, 7:37 AM MT: compaction, the five-hundred-and-twenty-sixth; picture check pass, 26 of 26 (7:37 AM). late, the seventy-ninth.
 - Dec 10, 2026, 7:37 AM MT: Fault 83: the deputy's: the 526th reading came late: a rerun's log read, one cover written and one mail to the lead went first. No commit, push, merge or removal.
 - Dec 10, 2026, 8:03 AM MT: Landed, on the lead's word of 8:02 AM MT: lead/batch22 c4b0a0a6e merged into main: the quoted-argument check, the still's seconds split in two, the page test's printed lines and its flagged-row case; parts check rc 0.
+- Dec 10, 2026, 8:10 AM MT: compaction, the five-hundred-and-twenty-seventh; picture check pass, 26 of 26 (8:10 AM). late, the eightieth.
+- Dec 10, 2026, 8:10 AM MT: Fault 84: the deputy's: the 527th reading came late: a run's log read and two notes drafted, none sent, went first. No commit, push, merge, mail or removal.
+- Dec 10, 2026, 10:02 AM MT: compaction, the five-hundred-and-twenty-eighth; picture check pass, 26 of 26 (10:02 AM). late, the eighty-first.
+- Dec 10, 2026, 10:02 AM MT: Fault 85: the deputy's: the 528th reading came late: a check of records by code, one paper and one mail to the lead went first. No commit, push, merge or removal.
+- Dec 10, 2026, 12:01 PM MT: compaction, the five-hundred-and-twenty-ninth; picture check pass, 26 of 26 (12:01 PM). late, the eighty-second.
+- Dec 10, 2026, 12:01 PM MT: Fault 86: the deputy's: the 529th reading came late: a paper read, a scratch rerun and one paper written went first. No commit, push, merge, mail or removal.
+- Dec 10, 2026, 1:50 PM MT: Landed, on the lead's word of 1:48 PM MT: lead/batch23 15084426c merged into main: the bed beside the causeway alone, a recorded stand-in, recorded 4, never a pass; parts check rc 0.
+- Dec 10, 2026, 1:53 PM MT: compaction, the five-hundred-and-thirtieth; picture check pass, 26 of 26 (1:53 PM). late, the eighty-third.
+- Dec 10, 2026, 1:53 PM MT: Fault 87: the deputy's: the 530th reading came late: batch 23's landing checks and its merge, begun and uncommitted, went first. No commit, push, mail or removal.
 
 ## From planning (Dec 1, 2026)
 

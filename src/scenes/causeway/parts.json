@@ -269,8 +269,11 @@
       "madeOf": {
         "by": "stand-in",
         "files": [
-          "src/scenes/causeway/draw.ts",
-          "src/scenes/standins.ts"
+          "public/models/causeway/bed-beside-the-causeway.bed.glb",
+          "public/models/causeway/models.json",
+          "pipeline/blender/causeway/sample/bed.py",
+          "src/scenes/causeway/sample/head.ts",
+          "src/scenes/causeway/draw.ts"
         ]
       }
     },
