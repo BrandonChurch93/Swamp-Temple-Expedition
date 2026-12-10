@@ -503,3 +503,67 @@ export function gatherParts({ settings, repo, before = null, head = {} }) {
 export function registerText(register) {
   return `${JSON.stringify(register, null, 2)}\n`;
 }
+
+/**
+ * The hash term of the parts check (kit/05-ARCHITECTURE.md, Placeholders: "the parts check passes only when the hash
+ * has changed since"; addendum 005, rule 54), read against the sums the register keeps in `standInSha256`. A verdict
+ * for every row that reads built, and no more than a verdict: it fails nothing, changes no return code, and turns no
+ * row back (the lead's ruling of Dec 9, 2026, 8:31 PM MT, on tools' paper parts-hash/hash-term-paper.txt, point 3).
+ *   passes        the files of the row are not the files kept of its stand-in, by path and sum; and, for a row made
+ *                 by a script, a made file of it is new or stands at another sum. A change to code alone does not pass.
+ *   relabel       every file stands at its kept sum, or (made by a script) no made file is new or changed. The row
+ *                 keeps its word and does not pass.
+ *   no kept sums  the register never wrote the row as a stand-in: there is nothing to hold it against.
+ */
+export const HASH_VERDICTS = ['passes', 'relabel', 'no kept sums'];
+
+/**
+ * A made file of a row made by a script: a model the bake wrote, as the paper counted them. No key of the config
+ * holds this yet; where it should lie is the lead's call.
+ */
+export const isMadeFile = (path) => typeof path === 'string' && path.startsWith('public/') && path.endsWith('.glb');
+
+/** The verdict of the hash term for one row of the register that reads built: { verdict, term, why }. */
+export function hashVerdict(row, settings) {
+  const kept = row.standInSha256;
+  if (!isObject(kept) || Object.keys(kept).length === 0) return { verdict: HASH_VERDICTS[2], term: 'c', why: 'the register keeps no sums of a stand-in for it: it was never written there as a stand-in' };
+  const files = Array.isArray(row.files) ? row.files : [];
+  const changed = files.filter((file) => kept[file.path] !== file.sha256);
+  const gone = Object.keys(kept).filter((path) => !files.some((file) => file.path === path));
+  if (changed.length === 0 && gone.length === 0) return { verdict: HASH_VERDICTS[1], term: 'a', why: `each of its ${files.length} file(s) stands at the sum kept of its stand-in: nothing is new or changed` };
+  if (row.madeOf?.by === settings.scriptMade) {
+    const made = files.filter((file) => isMadeFile(file.path));
+    const madeChanged = made.filter((file) => kept[file.path] !== file.sha256);
+    if (madeChanged.length === 0) return { verdict: HASH_VERDICTS[1], term: 'b', why: `it is made by a script and none of its ${made.length} made file(s) is new or changed since the sums kept of its stand-in; only: ${[...changed.map((file) => file.path), ...gone].join(', ')}` };
+    return { verdict: HASH_VERDICTS[0], term: null, why: `${madeChanged.length} of its ${made.length} made file(s) new or changed since the sums kept of its stand-in` };
+  }
+  return { verdict: HASH_VERDICTS[0], term: null, why: `${changed.length + gone.length} of its file(s) new, changed or gone since the sums kept of its stand-in` };
+}
+
+/**
+ * The verdicts of the hash term for a register: one for every row that reads built and carries no mark of an ended
+ * part, in the register's order. Returns { rows: [{ id, unit, verdict, term, why }], built, counts (by verdict),
+ * relabels: { a, b } }. The register is not changed.
+ */
+export function hashVerdicts(register, settings) {
+  const built = builtState(settings);
+  const rows = [];
+  for (const [unit, body] of Object.entries(isObject(register?.units) ? register.units : {})) {
+    for (const row of Array.isArray(body?.parts) ? body.parts : []) {
+      if (!isObject(row) || isEnded(settings, row) || row.state !== built) continue;
+      rows.push({ id: row.id, unit, ...hashVerdict(row, settings) });
+    }
+  }
+  const counts = Object.fromEntries(HASH_VERDICTS.map((verdict) => [verdict, rows.filter((row) => row.verdict === verdict).length]));
+  const relabels = { a: rows.filter((row) => row.term === 'a').length, b: rows.filter((row) => row.term === 'b').length };
+  return { rows, built: rows.length, counts, relabels };
+}
+
+/** What the command prints of the verdicts: a line for every row, and the count at their end. */
+export function hashLines(hash) {
+  const [passes, relabel, none] = HASH_VERDICTS;
+  const wide = Math.max(...HASH_VERDICTS.map((verdict) => verdict.length));
+  const lines = hash.rows.map((row) => `hash  ${row.verdict.padEnd(wide)}  ${row.id}: ${row.why}`);
+  lines.push(`hash  of ${hash.built} part(s) that read built, by the sums the register keeps: ${hash.counts[passes]} ${passes}; ${hash.counts[relabel]} ${relabel} (${hash.relabels.a} with every file at its kept sum, ${hash.relabels.b} made by a script with no made file new or changed); ${hash.counts[none]} ${none}. A ${relabel} keeps its word and does not pass. Nothing is failed or turned back for it.`);
+  return lines;
+}
