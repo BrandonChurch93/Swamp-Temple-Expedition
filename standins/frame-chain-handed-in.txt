@@ -121,6 +121,7 @@ NOT RUN: tests/tools whole (the deputy's, after this hand-in); the page test; an
 real page; the join with engine's 93090e87d.
 
 SLIP 62, MINE: my memory was cut at about 1:01 AM in the middle of this work, and I took five steps before the
-re-read: two commands that wrote in tools/seq.mjs, tools/lib/parts-core.mjs and tests/tools/parts.test.mjs
-(uncommitted) and ran eight existing test files (f0), and three reads. Nothing was committed or pushed by them.
+re-read: three commands that wrote in tools/seq.mjs, tools/lib/parts-core.mjs and tests/tools/parts.test.mjs
+(uncommitted), one of which also ran eight existing test files (f0), and two reads. Nothing was committed or
+pushed by them. (The first push of this paper said two commands and three reads: miscounted, corrected here.)
 Then the short re-read (n3479), alone, at 1:01:50 AM, the cut middle read whole from the saved notes.
