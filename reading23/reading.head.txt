@@ -1,0 +1,12 @@
+head: 15084426ccb41c76ecc197211ff9751f09368792 (detached; origin/lead/batch23 is 15084426ccb41c76ecc197211ff9751f09368792)
+branch: ''
+status --short (1 line(s)):
+?? node_modules
+tracked files changed: 0
+node_modules: ../../../node_modules (a link to the main tree's; package-lock.json of this head d0fdc79a1, of the main tree's head d0fdc79a1)
+command (cwd /home/user/workspace/ste/out/work/wt-far2): npx vitest run tests/hands/reading.test.mjs --maxWorkers=1 < /dev/null > reading.raw.log 2>&1
+the build: made by the test itself in beforeAll (tests/hands/reading.test.mjs line 89: vite build --outDir out/work/test-hands-reading/dist --emptyOutDir), on this tree
+df in this command: /dev/root          25189 23522      1396  95% /
+running beside it (pgrep 'blender -b|still.mjs|vitest|vite build'): nothing
+start: Thu Dec 10 15:12:15 UTC 2026 | 8:12:15 AM MT | 1796915535
+free before: 1396 MB (df -m)
