@@ -4,7 +4,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
-- After a compaction, before any other step, read Part A of kit/addenda/007-the-card-third-version-figures-cue-row.md from disk. The check of the approved pictures is one command, `npm run pictures`. The lead keeps one file of notes, `out/work/lead-notes.md` in its clone (`/home/user/workspace/swamp_build/Swamp-Temple-Expedition`; git ignores it).
+- A memory cut owes no reading and no log line; read only the part of a file a step needs, never this file whole (`kit/addenda/017-a-memory-cut-owes-no-reading.md`, Part A; Brandon's words of Dec 10, 2026, by relay). The check of the approved pictures is one command, `npm run pictures`. The lead keeps one file of notes, `out/work/lead-notes.md` in its clone (`/home/user/workspace/swamp_build/Swamp-Temple-Expedition`; git ignores it).
 - Build: in progress. Started Dec 2, 2026, 5:30 PM MT, in this chat, on Brandon's paste of the opener (5:28 PM MT) and his answer "Start it here". The kit is final since that day (`hold.liftedWords`).
 - Phase: 2 · Engine and blockout, in progress
 - Review stop 1 (Phase 3, holds recording the full film): not reached
