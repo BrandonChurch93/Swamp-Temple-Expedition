@@ -1,6 +1,6 @@
 # hands_builder: report
 
-Written 10:00 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 10:12 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
 ## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
 
@@ -160,6 +160,8 @@ $ du -sm of each: 1982 /home/user/workspace/hands-turn-wt;962 /home/user/workspa
 | `after3.4585-emu2` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator-others.test.mjs` | 8:55:39 AM | 9:45:25 AM | 0 | 2986 | 1577 / 1577 |
 | `after-places` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-places.test.mjs` | 9:45:47 AM | 9:51:44 AM | 0 | 357 | 1577 / 1237 |
 | `after-reading` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading.test.mjs` | 9:51:53 AM | 10:00:18 AM | 0 | 505 | 1237 / 898 |
+| `before-emu1` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator.test.mjs` | 10:01:22 AM | 10:12:18 AM | 1 | 656 | 897 / 897 |
+| `before-emu2` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator-others.test.mjs` | 10:12:35 AM | in flight | | | 897 / |
 
 - Who: hands_builder, on its own machine. Each run's own lines are `records/n3741/<run>.log.txt`; each record a run left is `records/n3741/<tree>/<name>.json`; sha256 of each in `records/n3741/sha256.txt`.
 
@@ -224,16 +226,33 @@ aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/re
 $ df -m . | tail -1: /dev/root          25189 23342      1577  94% /
 ```
 
+Raw lines, the BEFORE tree as laid (`records/n3741/before-tree.txt`):
+
+```
+BEFORE tree, laid 10:01:09 AM MT, Dec 10: git rev-parse HEAD: 6bb77535190828a032d26d6ceb7752ac7fada920
+$ git status --porcelain
+?? tests/hands/reading-emulator-others.test.mjs
+?? tests/hands/reading-emulator.test.mjs
+$ sha256sum of the four, in the tree, before the runs of BEFORE
+58184e0509e9be53bcc0be4edcadfea8c73a2f31b33a100a704bc89ad5a71d36  tests/hands/reading.test.mjs
+150d236613d709024da8f21d1930a2b1d05df109689a4ae0767e07a8ef332712  tests/hands/reading-places.test.mjs
+4ea83b4196f22236107c446772d9c6a56a5f26c5ca482cb37099cc6558a126ac  tests/hands/reading-emulator.test.mjs
+aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/reading-emulator-others.test.mjs
+$ node -e (the key, read from config/showcase.json): engine.wordsStrongerLeastPx = undefined
+$ git diff --stat 6bb77535190828a032d26d6ceb7752ac7fada920 8a5d88116979acbffd4b908a7add6ce32b1fa954 | tail -1:  5 files changed, 404 insertions(+), 9 deletions(-)
+$ df -m . | tail -1: /dev/root          25189 24021       897  97% /
+```
+
 ### The first emulator file, `tests/hands/reading-emulator.test.mjs`: every line (letters against the shadow round them, to 1; least 4.5)
 
-| Line | Held | Dec 9 (the site of main `c660244ee`, my baseline) | AFTER at 3 (`8a5d88116`) | AFTER at 3.4585 (`8a5d88116`, the key alone moved, uncommitted) | Ground, letters, shadow (the newest reading) |
-|---|---|---|---|---|---|
-| `machete.dropped.far` | held | 3.3584 | 4.4912 | 5.3434 | 0.2978, 0.6957, 0.0896 |
-| `machete.dropped` | beside | 7.9993 | 8.0923 | 8.0923 | 0.0160, 0.4659, 0.0137 |
-| `lantern.dropped.far` | held | 3.3626 | 4.4246 | 5.2720 | 0.3001, 0.6941, 0.0911 |
-| `lantern.dropped` | beside | 5.4213 | 5.6740 | 5.6740 | 0.0418, 0.4599, 0.0399 |
-| `lantern.leftBehind` | held | 8.8652 | 9.1637 | 9.3389 | 0.0147, 0.6121, 0.0209 |
-| `machete.leftBehind` | held | 8.5318 | 9.2796 | 9.4895 | 0.0149, 0.6450, 0.0232 |
+| Line | Held | Dec 9 (the site of main `c660244ee`, my baseline) | BEFORE (main `6bb775351`) | AFTER at 3 (`8a5d88116`) | AFTER at 3.4585 (`8a5d88116`, the key alone moved, uncommitted) | Ground, letters, shadow (the newest reading) |
+|---|---|---|---|---|---|---|
+| `machete.dropped.far` | held | 3.3584 | 3.3584 | 4.4912 | 5.3434 | 0.2978, 0.6957, 0.0896 |
+| `machete.dropped` | beside | 7.9993 | 7.9993 | 8.0923 | 8.0923 | 0.0160, 0.4659, 0.0137 |
+| `lantern.dropped.far` | held | 3.3626 | 3.3626 | 4.4246 | 5.2720 | 0.3001, 0.6941, 0.0911 |
+| `lantern.dropped` | beside | 5.4213 | 5.4213 | 5.6740 | 5.6740 | 0.0418, 0.4599, 0.0399 |
+| `lantern.leftBehind` | held | 8.8652 | 8.8652 | 9.1637 | 9.3389 | 0.0147, 0.6121, 0.0209 |
+| `machete.leftBehind` | held | 8.5318 | 8.5318 | 9.2796 | 9.4895 | 0.0149, 0.6450, 0.0232 |
 
 ### The second emulator file, `tests/hands/reading-emulator-others.test.mjs`: every line, by its number in the file's own list
 
@@ -303,19 +322,20 @@ $ df -m . | tail -1: /dev/root          25189 23342      1577  94% /
 
 ### Every line under 4.5 in any reading, with each of its figures
 
-| Line | File | Dec 9 (the site of main `c660244ee`, my baseline) | AFTER at 3 (`8a5d88116`) | AFTER at 3.4585 (`8a5d88116`, the key alone moved, uncommitted) |
-|---|---|---|---|---|
-| `machete.dropped.far` | first emulator file | 3.3584 UNDER | 4.4912 UNDER | 5.3434 |
-| `lantern.dropped.far` | first emulator file | 3.3626 UNDER | 4.4246 UNDER | 5.2720 |
-| `machete.take` (no. 1) | second emulator file | 4.3303 UNDER | 5.8686 | 6.3813 |
-| `machete.take.past` (no. 2) | second emulator file | 4.2891 UNDER | 5.9250 | 6.6064 |
+| Line | File | Dec 9 (the site of main `c660244ee`, my baseline) | BEFORE (main `6bb775351`) | AFTER at 3 (`8a5d88116`) | AFTER at 3.4585 (`8a5d88116`, the key alone moved, uncommitted) |
+|---|---|---|---|---|---|
+| `machete.dropped.far` | first emulator file | 3.3584 UNDER | 3.3584 UNDER | 4.4912 UNDER | 5.3434 |
+| `lantern.dropped.far` | first emulator file | 3.3626 UNDER | 3.3626 UNDER | 4.4246 UNDER | 5.2720 |
+| `machete.take` (no. 1) | second emulator file | 4.3303 UNDER | — | 5.8686 | 6.3813 |
+| `machete.take.past` (no. 2) | second emulator file | 4.2891 UNDER | — | 5.9250 | 6.6064 |
 
-### What stands at the limit of n3745 (10:02 AM MT), written 10:00 AM MT from the clock, and what is not yet run
+### What stands, and what is not yet run (written 10:12 AM MT from the clock)
 
-- Run and ended, all on `8a5d88116979acbffd4b908a7add6ce32b1fa954`: AFTER at 3, all four files (`after-emu1` rc 1 by its known finding, `after-emu2` rc 0, `after-places` rc 0, `after-reading` rc 0); the reading at 3.4585, both emulator files (rc 0, rc 0); the key is back at 3 and `git status` shows no tracked file changed (raw lines above).
-- NOT YET RUN: all four files BEFORE on main `6bb77535190828a032d26d6ceb7752ac7fada920`. So the 26 desktop records AFTER are not yet compared with BEFORE's (UNKNOWN whether equal): the table below sets them beside my baseline of Dec 9 only, which was read on another tree (the site of main `c660244ee` with my branch), so a line that differs there says nothing yet about the engine's change. The figures BEFORE in the emulator tables are that baseline too, not a reading of today on `6bb775351`. BEFORE comes next, the two emulator files first, and stands here as each file ends.
-- Free disk: the three sites the tests built lie where the tests left them (340 MB each, MEASURED by du); each test builds into its own folder with `--emptyOutDir` (line 81, 80 and 89 of the three building files), so a run of BEFORE adds nothing to them.
-- The sha256 of the four test files: read after the reading at 3.4585 (raw lines above, equal to those before); read again when all runs are over.
+- Run and ended on `8a5d88116979acbffd4b908a7add6ce32b1fa954`: AFTER at 3, all four files (`after-emu1` rc 1 by its known finding, `after-emu2` rc 0, `after-places` rc 0, `after-reading` rc 0); the reading at 3.4585, both emulator files (rc 0, rc 0); the key back at 3.
+- Run and ended on main `6bb77535190828a032d26d6ceb7752ac7fada920`: BEFORE, the first emulator file (`before-emu1` rc 1 by its known finding).
+- In flight: BEFORE, the second emulator file (`before-emu2`).
+- NOT YET RUN: BEFORE, the two desktop files. So the 26 desktop records AFTER are not yet compared with BEFORE's (UNKNOWN whether equal): the table sets them beside my baseline of Dec 9 only, which was read on another tree (the site of main `c660244ee` with my branch), so a line that differs there says nothing yet about the engine's change.
+- The sha256 of the four test files: read at each change of the tree (raw lines above, equal each time); read again when all runs are over.
 
 ## The deputy's note n3740 (7:16 AM MT, Dec 10): my old folders read by git and du, and my least need. And slip 360.
 
@@ -610,7 +630,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: BEFORE on main `6bb775351`: the two emulator files (about 10 and 50 minutes), then the two desktop files; then the 26 desktop records are compared, the sha256 of the four read again, and my tree put back on my branch.
+- Next: BEFORE on main: the second emulator file is in flight since 10:12 AM MT (about 50 minutes), then the two desktop files; then the 26 desktop records are compared, the sha256 of the four read again, and my tree put back on my branch.
 
 ## Asks
 
