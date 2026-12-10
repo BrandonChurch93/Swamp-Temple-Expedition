@@ -1,0 +1,108 @@
+
+ RUN  v4.1.12 <tree A>
+
+ >  others  src/core/draw.test.ts (10 tests | 2 failed) 22ms
+     ok lets a folder say what stands in the world at a tick, as plain data, and finds nothing wrong with it 3ms
+     ok gives the same list for the same part of the state and the same tick, and moves a thing only with them 1ms
+     ok hands the folder the world that is made once, and the list follows what the folder reads from it 1ms
+     ok takes a pose of the state as it stands: the same two names, p and q 0ms
+     ok finds every stand-in in the list the picture is drawn from, by the flag in the data 0ms
+     x names what is wrong with a list, a line a fault 11ms
+     ok takes a line of words that says how long it has stood and in how many ticks it is gone, in whole ticks, and names one that says it otherwise 1ms
+     ok takes a built model with a file for a tier beside its file, and names one whose files by tier are not a path under each name 1ms
+     x takes a built model that carries the flag of a stand-in, a file drawn for a part that is still one: no fault, counted with the stand-ins by flaggedOf and never by standInsOf 1ms
+     ok carries no three.js type across the line between two folders, and reads no clock and no random number 1ms
+ >  others  tests/core/standins.test.ts (24 tests | 1 failed) 67ms
+     ok a box has its sizes, twelve triangles, and every face looks out 3ms
+     ok a cylinder has its sizes about each of the three axes, and every face looks out 8ms
+     ok a floor from an outline has its top at its height, its body below, and the area of its outline, whichever way the outline runs 2ms
+     ok a wall from an outline stands from its height up, as thick as it says, and fills its corner 1ms
+     ok a sheet of water is flat at its height and has the area of its outline 0ms
+     ok is handed a list the contract finds no fault in 1ms
+     ok builds one shape a stand-in, and only moves it at the next tick 10ms
+     ok puts the camera at the walker's eyes 2ms
+     ok finds every stand-in for the `standins` view in the list the picture is drawn from, and colours a part by its id in `ids` 3ms
+     x marks a built model that carries the flag in the `standins` view as it marks a stand-in, leaves a built one dim, and counts the flagged one in the picture's flag and its stand-in parts 7ms
+     ok shows in `colliders` the shapes that stop and the walker's round shape, walk.bodyWidthM across, from the floor to the head 2ms
+     ok shows the water alone in `water`, by its depth, the path and the allowed floor in `path`, and where each message floats in `messages` 2ms
+     ok gives a rig that moves by itself a set of greys of its own, in the plain picture alone, and names its parts 4ms
+     ok keeps the rig's greys apart from the room's: its lightest face is darker than the darkest face of a room and than the water 0ms
+     ok draws the six views a blockout can show and refuses a view it cannot 2ms
+     ok is plain and unlit: no light, shadow, mirror, fog or surface in its code, and no clock or random number 1ms
+     ok a mark that stands, born at the picture's own tick, draws nothing: the drawer still tells what moved 2ms
+     ok a ring that spreads (a mark born before the picture's tick) and a wake (a mark that moves) are changes no ball tells 2ms
+     ok a picture that names no tick cannot say how old its marks are: any mark is a change no ball tells 1ms
+     ok where the look tells what it draws for the marks, a ring is told by its ball, and once more after it has left 2ms
+     ok a ring past the life the look gives it draws nothing, though the walk still keeps its mark: the page is at rest 1ms
+     ok where the look cannot say, or hands what is no ball, the marks are a change no ball tells, as without the hook 2ms
+     ok a sheet of water that rises is told as boxes, from its face down as deep as it is: where it lay and where it lies 1ms
+     ok with no look that says where a mark draws, the water of the picture is told whole, a box round each sheet 4ms
+
+------- Failed Tests 3 -------
+
+ FAIL   others  src/core/draw.test.ts > the drawing contract > names what is wrong with a list, a line a fault
+AssertionError: expected [ ...(12) ] to deeply equal [ ...(12) ]
+
+- Expected
++ Received
+
+@@ -6,9 +6,9 @@
+    "thing 4 (small.log): the part and piece \"small.log\" / \"trunk\" stand twice in the list",
+    "thing 4 (small.log): the sizes of its box are not three numbers above zero",
+    "thing 5: the height of its letters is not a number above zero",
+    "thing 5: its reason is empty",
+    "thing 6 (small.idol): its place is not three numbers",
+-   "thing 6 (small.idol): it is a built model and its flag is neither true nor false",
++   "thing 6 (small.idol): it is a built model and carries the flag of a stand-in",
+    "thing 6 (small.idol): its model names no file",
+    "thing 7: \"sprite\" is not a kind of thing of the contract",
+  ]
+
+ > src/core/draw.test.ts:86:37
+     84|     broken.push({ is: 'model', part: 'small.idol', unit, standIn: 'yes...
+     85|     broken.push({ is: 'sprite', unit });
+     86|     expect(faultsOf(broken, units)).toEqual([
+       |                                     ^
+     87|       'thing 0 (small.floor): it is a stand-in and does not carry the ...
+     88|       'thing 1 (small.wall): its unit "nowhere" is not a unit of the c...
+
+------------------------[1/3]-
+
+ FAIL   others  src/core/draw.test.ts > the drawing contract > takes a built model that carries the flag of a stand-in, a file drawn for a part that is still one: no fault, counted with the stand-ins by flaggedOf and never by standInsOf
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "thing 6 (small.idol): it is a built model and carries the flag of a stand-in",
++ ]
+
+ > src/core/draw.test.ts:130:56
+    128|     const flagged = { ...model, standIn: true };
+    129|     const built = { ...model, part: 'small.urn', standIn: false };
+    130|     expect(faultsOf([...list, flagged, built], units)).toEqual([]);
+       |                                                        ^
+    131|     expect(flaggedOf([...list, flagged, built]).map((t) => t.part)).to...
+    132|     expect(flaggedOf([built])).toEqual([]);
+
+------------------------[2/3]-
+
+ FAIL   others  tests/core/standins.test.ts > the drawer of stand-ins, on the small world > marks a built model that carries the flag in the `standins` view as it marks a stand-in, leaves a built one dim, and counts the flagged one in the picture's flag and its stand-in parts
+TypeError: modelTintOf is not a function
+ > tests/core/standins.test.ts:187:17
+    185|     plain.show(p);
+    186|     const mark = plain.tintOf(standInsOf(p.things)[0], 'standins').tin...
+    187|     const dim = modelTintOf(built, 'standins');
+       |                 ^
+    188|     // The view: the stand-in's own mark on the flagged model, and onl...
+    189|     expect(modelTintOf(flagged, 'standins')).toEqual(mark);
+
+------------------------[3/3]-
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 31 passed (34)
+   Duration  639ms (transform 308ms, setup 0ms, import 499ms, tests 89ms, environment 0ms)
+

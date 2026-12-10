@@ -1,0 +1,55 @@
+
+ RUN  v4.1.12 <tree A>
+
+ >  others  tests/core/standins.test.ts (24 tests | 1 failed) 77ms
+     ok a box has its sizes, twelve triangles, and every face looks out 3ms
+     ok a cylinder has its sizes about each of the three axes, and every face looks out 11ms
+     ok a floor from an outline has its top at its height, its body below, and the area of its outline, whichever way the outline runs 2ms
+     ok a wall from an outline stands from its height up, as thick as it says, and fills its corner 1ms
+     ok a sheet of water is flat at its height and has the area of its outline 0ms
+     ok is handed a list the contract finds no fault in 1ms
+     ok builds one shape a stand-in, and only moves it at the next tick 11ms
+     ok puts the camera at the walker's eyes 2ms
+     ok finds every stand-in for the `standins` view in the list the picture is drawn from, and colours a part by its id in `ids` 4ms
+     x marks a built model that carries the flag in the `standins` view as it marks a stand-in, leaves a built one dim, and counts the flagged one in the picture's flag and its stand-in parts 10ms
+     ok shows in `colliders` the shapes that stop and the walker's round shape, walk.bodyWidthM across, from the floor to the head 2ms
+     ok shows the water alone in `water`, by its depth, the path and the allowed floor in `path`, and where each message floats in `messages` 2ms
+     ok gives a rig that moves by itself a set of greys of its own, in the plain picture alone, and names its parts 5ms
+     ok keeps the rig's greys apart from the room's: its lightest face is darker than the darkest face of a room and than the water 0ms
+     ok draws the six views a blockout can show and refuses a view it cannot 2ms
+     ok is plain and unlit: no light, shadow, mirror, fog or surface in its code, and no clock or random number 1ms
+     ok a mark that stands, born at the picture's own tick, draws nothing: the drawer still tells what moved 2ms
+     ok a ring that spreads (a mark born before the picture's tick) and a wake (a mark that moves) are changes no ball tells 2ms
+     ok a picture that names no tick cannot say how old its marks are: any mark is a change no ball tells 1ms
+     ok where the look tells what it draws for the marks, a ring is told by its ball, and once more after it has left 2ms
+     ok a ring past the life the look gives it draws nothing, though the walk still keeps its mark: the page is at rest 1ms
+     ok where the look cannot say, or hands what is no ball, the marks are a change no ball tells, as without the hook 1ms
+     ok a sheet of water that rises is told as boxes, from its face down as deep as it is: where it lay and where it lies 2ms
+     ok with no look that says where a mark draws, the water of the picture is told whole, a box round each sheet 5ms
+
+------- Failed Tests 1 -------
+
+ FAIL   others  tests/core/standins.test.ts > the drawer of stand-ins, on the small world > marks a built model that carries the flag in the `standins` view as it marks a stand-in, leaves a built one dim, and counts the flagged one in the picture's flag and its stand-in parts
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ > tests/core/standins.test.ts:206:27
+    204|     expect(handed[1]).toBeNull();
+    205|     // The counts: a list of files alone carries the flag while one of...
+    206|     expect(world.standIn).toBe(true);
+       |                           ^
+    207|     expect(world.describe().standIn).toBe(true);
+    208|     expect(world.describe().standIns).toBe(1);
+
+------------------------[1/1]-
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Duration  644ms (transform 226ms, setup 0ms, import 390ms, tests 77ms, environment 0ms)
+

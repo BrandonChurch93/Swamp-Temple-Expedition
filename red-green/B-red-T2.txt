@@ -1,0 +1,69 @@
+
+ RUN  v4.1.12 <tree B>
+
+ ok  others  src/core/draw.test.ts (10 tests) 17ms
+ >  others  tests/core/standins.test.ts (26 tests | 1 failed) 84ms
+     ok a box has its sizes, twelve triangles, and every face looks out 3ms
+     ok a cylinder has its sizes about each of the three axes, and every face looks out 10ms
+     ok a floor from an outline has its top at its height, its body below, and the area of its outline, whichever way the outline runs 3ms
+     ok a wall from an outline stands from its height up, as thick as it says, and fills its corner 1ms
+     ok a sheet of water is flat at its height and has the area of its outline 0ms
+     ok is handed a list the contract finds no fault in 2ms
+     ok builds one shape a stand-in, and only moves it at the next tick 9ms
+     ok puts the camera at the walker's eyes 4ms
+     ok finds every stand-in for the `standins` view in the list the picture is drawn from, and colours a part by its id in `ids` 3ms
+     x shows a built sheet of water wherever a stand-in sheet is shown: by its depth in water, by its part in ids, dim in path and messages, grey in the plain picture; and in standins without the mark 12ms
+     ok names a built sheet's part among the parts of the list with its ball and among the water parts, never among the stand-in parts 7ms
+     ok shows in `colliders` the shapes that stop and the walker's round shape, walk.bodyWidthM across, from the floor to the head 2ms
+     ok shows the water alone in `water`, by its depth, the path and the allowed floor in `path`, and where each message floats in `messages` 3ms
+     ok gives a rig that moves by itself a set of greys of its own, in the plain picture alone, and names its parts 3ms
+     ok keeps the rig's greys apart from the room's: its lightest face is darker than the darkest face of a room and than the water 1ms
+     ok draws the six views a blockout can show and refuses a view it cannot 2ms
+     ok is plain and unlit: no light, shadow, mirror, fog or surface in its code, and no clock or random number 1ms
+     ok a mark that stands, born at the picture's own tick, draws nothing: the drawer still tells what moved 1ms
+     ok a ring that spreads (a mark born before the picture's tick) and a wake (a mark that moves) are changes no ball tells 2ms
+     ok a picture that names no tick cannot say how old its marks are: any mark is a change no ball tells 1ms
+     ok where the look tells what it draws for the marks, a ring is told by its ball, and once more after it has left 2ms
+     ok a ring past the life the look gives it draws nothing, though the walk still keeps its mark: the page is at rest 2ms
+     ok where the look cannot say, or hands what is no ball, the marks are a change no ball tells, as without the hook 1ms
+     ok a sheet of water that rises is told as boxes, from its face down as deep as it is: where it lay and where it lies 1ms
+     ok a ring over a built sheet of water is told by the sheet's box, and a built sheet that rises is told as boxes, as a stand-in sheet is 3ms
+     ok with no look that says where a mark draws, the water of the picture is told whole, a box round each sheet 4ms
+
+------- Failed Tests 1 -------
+
+ FAIL   others  tests/core/standins.test.ts > the drawer of stand-ins, on the small world > shows a built sheet of water wherever a stand-in sheet is shown: by its depth in water, by its part in ids, dim in path and messages, grey in the plain picture; and in standins without the mark
+AssertionError: expected { Object (tint, flat, ...) } to deeply equal { tint: [ 0.06, 0.06, 0.06 ], ...(2) }
+
+- Expected
++ Received
+
+  {
+-   "flat": true,
++   "flat": false,
+    "shown": true,
+    "tint": [
+-     0.06,
+-     0.06,
+-     0.06,
++     1,
++     1,
++     1,
+    ],
+  }
+
+ > tests/core/standins.test.ts:192:45
+    190|     expect(world.tintOf(built, null).tint).toEqual([e.standInGreyWater...
+    191|     // `standins`: there, flat and dim as in `path`, and never in the ...
+    192|     expect(world.tintOf(built, 'standins')).toEqual(world.tintOf(pool,...
+       |                                             ^
+    193|     expect(world.tintOf(built, 'standins').tint).not.toEqual(world.tin...
+    194|     // The shape the drawer keeps for it: the triangles of the stand-i...
+
+------------------------[1/1]-
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 35 passed (36)
+   Duration  684ms (transform 312ms, setup 0ms, import 515ms, tests 102ms, environment 0ms)
+

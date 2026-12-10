@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 <tree B>
+
+ ok  others  src/core/draw.test.ts (10 tests) 15ms
+ ok  others  tests/core/standins.test.ts (26 tests) 73ms
+
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+   Duration  706ms (transform 447ms, setup 0ms, import 613ms, tests 88ms, environment 0ms)
+
