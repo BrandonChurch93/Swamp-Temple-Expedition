@@ -1,0 +1,49 @@
+THE KEY planned AS THREE KEYS: THE EXISTING TEST LINES THAT MOVE, BEFORE AND AFTER
+tools_builder to the deputy, Dec 9, 2026, 9:14 PM MT. n3645 step 5; named BEFORE any of them is moved.
+
+Where: a branch of its own, agent/tools-parts-planned, stacked on step 4's head agent/tools-parts-verdict 51c7abfbd
+(itself one over main 8b2bb151c). Why stacked and not cut from main: both change tools/lib/parts-core.mjs, and step 4's
+own test file holds rows made by code, which must name their line by the three keys in the same commit (M6, M7).
+
+The form: madeOf.planned = { "file": a file under kit/, "heading": a heading in it, "words": [quoted strings] }.
+A string in its place is refused. By form in the list's own check; by content (the file is there, has the heading,
+holds each quoted string under that heading) when the lists are gathered, for every row made by code.
+
+MEASURED at 51c7abfbd (the line numbers read the same on main 8b2bb151c for M1 to M5). Seven lines move; five lie on
+main, two in my own unmerged file. No expect is removed. Two expects turn over, both to the harder side: a string that
+passed is now refused (M2, M5). The lines that refuse a row with no planned at all (parts.test.mjs 79,
+gate-phase2.test.mjs 437) do NOT move: the fault keeps the words they match.
+
+M1. tests/tools/parts.test.mjs, line 12: the made-up method file of the tests gains one sentence under its heading The places, so that a quoted string has a text to stand in; its headings are the same six.
+  BEFORE: const methodText = ['# Method', '## The parts register and fallback chain', '### The places', '### Hero things', '### The creatures', '### The hands and the tools'].join('\n');
+  AFTER:  const methodText = ['# Method', '## The parts register and fallback chain', '### The places', 'In a place the water is made in code.', '### Hero things', '### The creatures', '### The hands and the tools'].join('\n');
+
+M2. tests/tools/parts.test.mjs, line 80: the one string, which passed, is now REFUSED (asked harder, not less); the three keys pass in its place. The line before it (made(undefined) is refused, by the same words) does not move.
+  BEFORE: expect(faultsOfFile(made('kit/03-METHOD.md, The creatures: a creature\'s gait is built by code'), creature)).toEqual([]);
+  AFTER:  expect(faultsOfFile(made('kit/03-METHOD.md, The creatures: a creature\'s gait is built by code'), creature).join('\n')).toMatch(/does not give the line of the kit that plans code for it \(addendum 005, rule 55\): `planned` is three keys/);
+  AFTER:  expect(faultsOfFile(made({ file: 'kit/03-METHOD.md', heading: 'The creatures', words: ['a creature\'s gait is built by code'] }), creature)).toEqual([]);
+
+M3. tests/tools/parts.test.mjs, line 176: the row made by code of the rule 56 case names its line by the three keys; its two expects (tracked: no fault; not tracked: is not tracked by git) stay as they read.
+  BEFORE: const coded = row(sceneUnit, 'a.water', { state: built, madeOf: { by: settings.codeMade, files: [drawOf(sceneUnit)], planned: 'kit/03-METHOD.md, The places: the water is made in code' } });
+  AFTER:  const coded = row(sceneUnit, 'a.water', { state: built, madeOf: { by: settings.codeMade, files: [drawOf(sceneUnit)], planned: { file: settings.methodFile, heading: 'The places', words: ['the water is made in code'] } } });
+
+M4. tests/tools/gate-phase2.test.mjs, line 39: the same one sentence under The places in the made-up method file of the gate tests.
+  BEFORE: const methodText = ['# Method', '## The parts register and fallback chain', '### The places'].join('\n');
+  AFTER:  const methodText = ['# Method', '## The parts register and fallback chain', '### The places', 'In a place the water is made in code.'].join('\n');
+
+M5. tests/tools/gate-phase2.test.mjs, line 438: the one string, which passed the gate line, now FAILS it; the three keys pass in its place. The line before it (coded(null) fails) does not move.
+  BEFORE: expect(coded('kit/03-METHOD.md, The places: made in code').status).toBe(PASS);
+  AFTER:  expect(coded('kit/03-METHOD.md, The places: made in code')).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/made by code and does not give the line of the kit/) });
+  AFTER:  expect(coded({ file: parts.methodFile, heading: 'The places', words: ['the water is made in code'] }).status).toBe(PASS);
+
+M6. tests/tools/parts-hash.test.mjs, line 15: my own file of step 4 (agent/tools-parts-verdict 51c7abfbd, not on main): the same one sentence.
+  BEFORE: const methodText = ['# Method', '## The parts register and fallback chain', '### The places'].join('\n');
+  AFTER:  const methodText = ['# Method', '## The parts register and fallback chain', '### The places', 'In a place the water is made in code.'].join('\n');
+
+M7. tests/tools/parts-hash.test.mjs, line 33: my own file of step 4: its rows made by code name their line by the three keys; no expect of its eleven cases changes.
+  BEFORE: const row = (id, state, by, files, more = {}) => ({ id, name: `the ${id} of the test`, method: 'The places', state, madeOf: { by, files, ...(by === settings.scriptMade ? { script } : {}), ...(by === settings.codeMade ? { planned: 'kit/03-METHOD.md, The places' } : {}) }, ...more });
+  AFTER:  const row = (id, state, by, files, more = {}) => ({ id, name: `the ${id} of the test`, method: 'The places', state, madeOf: { by, files, ...(by === settings.scriptMade ? { script } : {}), ...(by === settings.codeMade ? { planned: { file: settings.methodFile, heading: 'The places', words: ['the water is made in code'] } } : {}) }, ...more });
+
+NOT YET DONE at this writing: none of the seven is moved; the new cases (no such file, no such heading, a quoted
+string not under that heading) are not written. STATED, not measured: that M3's two expects and M7's eleven cases stay
+green after the move. The lib change lies uncommitted in my tree (see SLIP 55 in the report).
