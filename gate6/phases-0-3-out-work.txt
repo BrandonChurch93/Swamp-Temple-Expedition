@@ -1,10 +1,13 @@
 THE GATE'S LINES OF PHASES 0 TO 3 THAT READ A FILE UNDER out/work TODAY: one line each, with the file.
 tools_builder, Dec 9, 2026, written 7:22 PM MT (the clock). On n3616, II point 6 ("Paper wanted: every line of theirs
 that reads a file under out/work today, one line each with the file; I rule on that list."). Nothing is changed.
+CORRECTED 7:24 PM MT: five line numbers, each read again at its line; what the lines read is unchanged. The first
+copy (agent/tools-report 7c838d65b) said: Phases 0 to 3 "218 to 1090"; walkLine "503 to 527"; the call of npm run
+determinism "(549)"; the machine check of caps "355 to 356"; comparisonLine "786 to 838".
 
 HOW IT WAS READ (MEASURED)
-tools/lib/gate-core.mjs at agent/tools-gate-phase4 a1839d7195ae (two commits over lead/batch18; Phases 0 to 3 are
-lines 218 to 1090 and are the batch's own, untouched by my two commits). Twice: by reading every ask of the disk in
+tools/lib/gate-core.mjs at agent/tools-gate-phase4 a1839d7195ae (two commits over lead/batch18; the lists of Phases 0 to 3
+and what they call stand in lines 196 to 1089 and are the batch's own: my two commits change lines from 1176 on). Twice: by reading every ask of the disk in
 those lines (ctx.read, exists, list, sha256, size, bytes) and the config's paths under out/work; and by a run of the
 four phases in my sparse tree with a ctx that notes every ask and the line of gate-core.mjs it came from, no tool
 run (npm, npx, node answer 0; git is real): gate6/phases03-trace.mjs, its output gate6/phases03-trace.txt (here).
@@ -13,20 +16,20 @@ What a branch not reached in my tree would ask (reports present, a take beside t
 
 A. LINES THAT READ A FILE UNDER out/work AS THEIR RECORD (two lines, one folder)
 1. Phase 2, "`npm run walk` ends in the last state from inputs, and every set-back list ends where it should"
-   (walkLine, 503 to 527): every *.report.json in out/work/walk/ (the folder tools.gate.phase2.walkReports names),
+   (walkLine, 503 to 526): every *.report.json in out/work/walk/ (the folder tools.gate.phase2.walkReports names),
    listed and read by walkReports (477 to 486). The route's report, one report for each of the 7 causes of
    danger.causes, the events: all from there. Not held to the head, not by git: a report of any commit that lies
    in the folder counts. (The same function is Phase 4's 4.7 today; that one moves under the rule, n3616 II.6.)
 2. Phase 2, "the world's `determinism` run green" (the fifth line of "build, tests, `determinism` and `hostcheck`
    green"; worldDeterminismLine, 538 to 549): the same reports in out/work/walk/ (543), then the take beside the
    route's report, out/work/walk/<list>.take.json (exists, 546), handed by its path to npm run determinism --scene
-   world --take (549). The determinism tool then holds that take against tools/kept-take.json, which git holds,
+   world --take (548). The determinism tool then holds that take against tools/kept-take.json, which git holds,
    where it is the performer's whole take (tools/determinism.mjs 85 to 94); another take is held against nothing.
 
 B. LINES THAT NAME A FILE UNDER out/work AND DO NOT READ IT (two lines, one file)
 3. Phase 0, "records, delivery test, PSNR and the cross-machine take hash logged" (306 to 316; line 311): wants a
    line of kit/PROGRESS.md with the words "npm run caps" and "out/work/caps/caps.json". The file is not opened.
-4. Phase 0, "machine check: `npm run caps`, its record in `kit/PROGRESS.md`" (355 to 356): the same two words in
+4. Phase 0, "machine check: `npm run caps`, its record in `kit/PROGRESS.md`" (353 to 357; the read at 355): the same two words in
    a line of kit/PROGRESS.md; the file out/work/caps/caps.json is not opened.
 
 C. LINES THAT READ WHATEVER FILE A ROW OF kit/PROGRESS.md NAMES (one line; today not under out/work)
@@ -50,10 +53,10 @@ E. READ AND FOUND NOT TO ASK out/work (so that the list can be held complete)
 - Phase 2 "the length of the performer's first whole take" (670 to 684), "the lists of step 3 ... three logs" (644 to
   651), "the blockout plays from the deployed address" (685 to 692): rows of kit/PROGRESS.md and the tests.
 - Phase 2 "the creature checks of step 5" (662 to 669): lists the folder tools.parts.folders.creatures names, in git.
-- Phase 3 "comparison images committed" (comparisonLine, 786 to 838): kept files and records that git holds under
+- Phase 3 "comparison images committed" (comparisonLine, 815 to 837; git ls-tree at 777): kept files and records that git holds under
   the folders of tools.keep.folders (out, cut, deliver), by git ls-tree at the head; a record's madeWith names a
   file under out/work as a word and the file is not opened.
-- Phase 1: cut/CUTLIST.json, cut/MAP.json, cut/CUES.md, kit/01-BRIEF.md, kit/PROGRESS.md, the key pictures' first
+- Phase 1: cut/CUTLIST.json, cut/MAP.json, cut/CUES.md, kit/01-BRIEF.md, kit/PROGRESS.md, the list of src/walk, the key pictures' first
   33 bytes; nothing under out/.
 - The config's other paths under out/work (performer.build.takesFolder, tools.seq.folder, tools.pictures.folders.*,
   tools.probe.folder, tools.animatic.folder, tools.film.folder, tools.audiomap.*): asked by no line of Phases 0 to 3.
