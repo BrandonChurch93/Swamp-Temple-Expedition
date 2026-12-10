@@ -31,6 +31,17 @@ export const handedInBy = (list: { parts: readonly { id: string; madeOf: { files
 /** The made files that the page draws: the rows of the bake's table that this folder's `parts.json` hands in. */
 export const handedIn: Made[] = handedInBy(rows);
 
+/**
+ * True where a part's row reads stand-in in a list of parts: this folder's `parts.json`, the rows that
+ * `parts/PARTS.json` is written from. A made file that the page draws for such a part carries the flag of a
+ * stand-in (`BuiltModel.standIn`, src/core/draw.ts): the `standins` view marks it and the picture's flag counts
+ * it, while the picture draws the file as before. No row's word is changed here: the word is the lead's (the
+ * deputy's note n3641 of Dec 9, 2026, 7:40 PM MT). The word is the first state of `tools.parts.madeBy` in the
+ * config; `made.test.ts` holds the two together.
+ */
+export const readsStandIn = (part: string, list: { parts: readonly { id: string; state: string }[] } = rows): boolean =>
+  list.parts.some((row) => row.id === part && row.state === 'stand-in');
+
 /** The folder a table lies in, from the root of the repo: the files a table names lie beside it. */
 const folderOf = (tablePath: string): string => tablePath.slice(0, tablePath.lastIndexOf('/'));
 
@@ -50,7 +61,7 @@ export function builtOf(sources: WalkSources, part: string, by: readonly number[
   if (!row) return undefined;
   const build = buildOf<MadeBuild>(sources, UNIT);
   const files = Object.fromEntries(Object.entries(build.files ?? {}).map(([tier, path]) => [tier, `${folderOf(path)}/${row.file}`]));
-  return { is: 'model', part, unit: UNIT, standIn: false, file: `${folderOf(build.models)}/${row.file}`, files, pose: { p: [by[0], by[1], by[2]], q: [...NO_TURN] } };
+  return { is: 'model', part, unit: UNIT, standIn: readsStandIn(part), file: `${folderOf(build.models)}/${row.file}`, files, pose: { p: [by[0], by[1], by[2]], q: [...NO_TURN] } };
 }
 
 /**
