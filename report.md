@@ -1,9 +1,11 @@
 # hands_builder: report
 
-Written 11:03 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 11:11 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
 ## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
 
+- Memory cut 362 came between 11:02:56 and 11:03:29 AM MT (STATED), while the third run of BEFORE (before-places) was in flight. The re-read after it was short (n3479), made at 11:06:59 to 11:07 AM MT: the end of my state file; the notes n3751, n3745, n3744, n3741, n3740, n3738, n3736, n3732, n3660, n3655, n3651, n3646, n3634, n3615, n3600, n3595, n3591, n3587, n3586, n3577, n3568, n3557, n3538, n3505, n3479, n3427, n3418 and n3311; and the rules block of the lead's mail of 12:41. Slip 362: two calls came before it: this paper's heartbeat that lay staged was committed and pushed (70f57fc02cb999eda33631dddc802d2bdce959b9, 11:03:29 AM) with a poll of the run in flight, and the wait on that poll. That push runs against n3751 point 5 (a cut during a run: the re-read before the proof's commit); it is listed, not undone. Both new times and that list were mailed to the deputy at 11:08 AM MT, before the last run (before-reading) was started and before any further commit of this paper.
+- The deputy's note n3756 (11:08 AM MT) gives the lead's rule on a short re-read before a proof run (lead-0916, point 2): "(a) the builder's list of open notes, kept in its state file, holds the note that orders the run and the note that holds the run's rules; ... (b) its report says in one line that the re-read was short and which notes it read." Both hold: the list of open notes in my state file (its line of 11:09 AM) holds n3741, which orders the runs of this proof, n3738, which holds their terms, n3745, n3751 (point 5) and n3756; the line on the short re-read is the bullet above. That line was mailed to the deputy at 11:10 AM MT, before the last run started. The note names n3745 as the note that orders this run; as the notes read, n3741 orders it on n3738's terms and n3745 orders the reading at 3.4585: both lines named. My two times as this was written: last memory cut between 11:02:56 and 11:03:29 AM MT, Dec 10; last re-read 11:06:59 to 11:07 AM MT, short. For each run, as the note's point 4 asks (all times Dec 10, MT): `after-emu1`: start 7:44:49 AM, end 7:55:00 AM (MEASURED); the re-read before it: 7:18 AM (short, after cut 360) (STATED); a cut during it: cut 361 (between 7:45 and 7:49 AM); the re-read of 7:50 AM stands before its record was committed (7:55 AM) (STATED); `after-emu2`: start 7:55:15 AM, end 8:45:06 AM (MEASURED); the re-read before it: 7:50 AM (short, after cut 361) (STATED); a cut during it: none (STATED); `after3.4585-emu1`: start 8:45:26 AM, end 8:55:32 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `after3.4585-emu2`: start 8:55:39 AM, end 9:45:25 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `after-places`: start 9:45:47 AM, end 9:51:44 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `after-reading`: start 9:51:53 AM, end 10:00:18 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `before-emu1`: start 10:01:22 AM, end 10:12:18 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `before-emu2`: start 10:12:35 AM, end 11:02:41 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none during it; cut 362 came after its end, and its record was committed at 11:03:29 AM, before the re-read of 11:06:59 AM (slip 362) (STATED); `before-places`: start 11:02:56 AM, end 11:09:28 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: cut 362 (between 11:02:56 and 11:03:29 AM); the re-read of 11:06:59 AM stands before its record was committed (STATED); `before-reading`: start 11:10:50 AM, end in flight (MEASURED); the re-read before it: 11:06:59 to 11:07 AM (short, after cut 362); both times and the notes read were mailed to the deputy at 11:08 and 11:10 AM, before its start (STATED); a cut during it: none (STATED). No run was made again.
 - Memory cut 361 came between 7:45 and 7:49 AM MT, while the first run of the proof was in flight. The re-read after it was short (n3479), made at 7:50 AM MT: the end of my state file; the notes n3744, n3741, n3740, n3738, n3736, n3732, n3660, n3655, n3651, n3646, n3634, n3615, n3600, n3595, n3591, n3587, n3586, n3577, n3568, n3557, n3538, n3505, n3479, n3427, n3418 and n3311; and the rules block of the lead's mail of 12:41. Slip 361: two calls came before it: one poll of the wait on the run in flight (it changed nothing), and the saving of n3744. Two lines read against each other there: n3744's "As your first step save this brief word for word" and the re-read rule as I hold it (the re-read before any other step); I saved the note first, since the newest note's rules block is part of the re-read.
 - The deputy's note n3744 (7:49 AM MT) holds point 5 of n3738: "point 5 of n3738 (the one more reading at 3.4586) is HELD until I mail you the lead's number. Do not run it at 3.4586 and at no other number of your own choosing." It reads against n3738's point 5 ("one more reading with the number 3.4586 in your tree"); the newer holds. So no reading at 3.4586 is made; where AFTER at 3 reads under 4.5, it is said here and in the mail, and I wait for the number.
 - The deputy's note n3745 (8:02 AM MT) ends that hold with the lead's number (lead-0802, point 4): "at 3.4585, on the head of its first, otherwise as your n3738, point 5." So the one more reading is made with `engine.wordsStrongerLeastPx` at 3.4585 in my tree, uncommitted, on `8a5d88116979acbffd4b908a7add6ce32b1fa954`, the two emulator files alone; the line is put back to 3 after it. The order I took, of the two the note leaves me: this reading straight after the second emulator file at 3, before the two desktop files at 3, so that the low lines are in hand first; then BEFORE on main. Its limit is 10:02 AM MT; n3744 says the limit of n3741 (9:39 AM MT) stands: at each of the two, what I have stands here. The line of `config/showcase.json` in my tree reads against the brief's "Never change a file under ... config/" and n3738's "change no tracked file other than laying those two in": it is the lead's order, uncommitted, and taken back after.
@@ -162,7 +164,8 @@ $ du -sm of each: 1982 /home/user/workspace/hands-turn-wt;962 /home/user/workspa
 | `after-reading` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading.test.mjs` | 9:51:53 AM | 10:00:18 AM | 0 | 505 | 1237 / 898 |
 | `before-emu1` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator.test.mjs` | 10:01:22 AM | 10:12:18 AM | 1 | 656 | 897 / 897 |
 | `before-emu2` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator-others.test.mjs` | 10:12:35 AM | 11:02:41 AM | 1 | 3006 | 897 / 896 |
-| `before-places` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-places.test.mjs` | 11:02:56 AM | in flight | | | 896 / |
+| `before-places` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-places.test.mjs` | 11:02:56 AM | 11:09:28 AM | 0 | 392 | 896 / 896 |
+| `before-reading` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading.test.mjs` | 11:10:50 AM | in flight | | | 896 / |
 
 - Who: hands_builder, on its own machine. Each run's own lines are `records/n3741/<run>.log.txt`; each record a run left is `records/n3741/<tree>/<name>.json`; sha256 of each in `records/n3741/sha256.txt`.
 
@@ -292,36 +295,36 @@ $ df -m . | tail -1: /dev/root          25189 24021       897  97% /
 
 ### The desktop records (`tests/hands/reading.test.mjs`, `tests/hands/reading-places.test.mjs`): 26 lines, each whole record compared field by field
 
-| No. | Line | File | Dec 9 (the site of main `c660244ee`, my baseline) | AFTER at 3 (`8a5d88116`) | AFTER's whole record against Dec 9 (the site of main `c660244ee`, my baseline) |
-|---|---|---|---|---|---|
-| 1 | `machete.take` | `reading.test.mjs` | 8.2902 | 8.2902 | equal |
-| 2 | `machete.take.past` | `reading.test.mjs` | 9.3106 | 9.3106 | DIFFERS: contrast 3.056987225306308 → 3.0585054598629187; groundBrightness 0.2145959071822831 → 0.21446456242743675; pixelsRoundTheLetters 713 → 712 |
-| 3 | `lantern.take` | `reading.test.mjs` | 12.2049 | 12.2308 | DIFFERS: contrast 10.730818837918784 → 10.741672899081394; contrastToShadow 12.20489421288936 → 12.230785387969812; groundBrightness 0.02353599455061552 → 0.02346168916168732; pixelsRoundTheLetters 1233 → 1232; shadowBrightness 0.014654508414786813 → 0.014517642208406123 |
-| 4 | `lantern.take.past` | `reading.test.mjs` | 13.5639 | 13.5639 | equal |
-| 5 | `machete.dropped` | `reading.test.mjs` | 13.1966 | 13.1966 | equal |
-| 6 | `machete.dropped.far` | `reading.test.mjs` | 5.6966 | 5.6966 | DIFFERS: contrast 2.618743511674936 → 2.6244937569317193; groundBrightness 0.2595129829972459 → 0.25883484247673905 |
-| 7 | `lantern.dropped` | `reading.test.mjs` | 13.5521 | 13.5521 | equal |
-| 8 | `lantern.dropped.far` | `reading.test.mjs` | 5.6086 | 5.6086 | DIFFERS: contrast 2.60976038612704 → 2.6153289940186513; groundBrightness 0.2605783658575836 → 0.259917076534889 |
-| 9 | `machete.leftBehind` | `reading.test.mjs` | 12.1141 | 12.1141 | equal |
-| 10 | `lantern.leftBehind` | `reading.test.mjs` | 13.0989 | 13.0989 | equal |
-| 11 | `pair.dropped-leftBehind.machete.dropped.shutWay` | `reading.test.mjs` | 14.7506 | 14.7506 | equal |
-| 12 | `pair.dropped-leftBehind.lantern.leftBehind` | `reading.test.mjs` | 12.3044 | 12.3044 | equal |
-| 13 | `pair.dropped-dropped.machete.dropped.shutWay` | `reading.test.mjs` | 13.0896 | 13.0896 | equal |
-| 14 | `pair.dropped-dropped.lantern.dropped.shutWay` | `reading.test.mjs` | 13.1878 | 13.1878 | equal |
-| 15 | `boardwalk.machete` | `reading-places.test.mjs` | 13.0988 | 13.0988 | equal |
-| 16 | `boardwalk.lantern` | `reading-places.test.mjs` | 14.1464 | 14.1464 | equal |
-| 17 | `crossing.machete` | `reading-places.test.mjs` | 13.6854 | 13.8909 | DIFFERS: contrastToShadow 13.6854 → 13.8909; ground 0.0194 → 0.0162; groundHigh 0.0248 → 0.0217; groundLow 0.0149 → 0.013; letterPixels 5600 → 5644; pixelsThatDiffer 30905 → 30385; shadow 0.0093 → 0.0084 |
-| 18 | `crossing.lantern` | `reading-places.test.mjs` | 14.2877 | 14.4755 | DIFFERS: contrastToShadow 14.2877 → 14.4755; ground 0.0133 → 0.0112; groundHigh 0.0191 → 0.0245; groundLow 0.0109 → 0.01; letterPixels 5355 → 5396; mostLighter 202 → 205; pixelsThatDiffer 28031 → 27772; shadow 0.0068 → 0.006 |
-| 19 | `causeway.disc` | `reading-places.test.mjs` | 13.6388 | 13.6388 | equal |
-| 20 | `gate.disc` | `reading-places.test.mjs` | 11.3700 | 11.3700 | equal |
-| 21 | `roots.machete` | `reading-places.test.mjs` | 10.1631 | 10.1631 | equal |
-| 22 | `roots.lantern` | `reading-places.test.mjs` | 12.6663 | 12.6663 | equal |
-| 23 | `flooded.machete` | `reading-places.test.mjs` | 14.5278 | 14.5278 | equal |
-| 24 | `flooded.lantern` | `reading-places.test.mjs` | 14.8042 | 14.8042 | equal |
-| 25 | `sideroom.machete` | `reading-places.test.mjs` | 11.5138 | 14.0561 | DIFFERS: capitalPx 19.2144 → 23.5219; contrastToShadow 11.5138 → 14.0561; distanceM 1.6649 → 1.36; feet [-5.7045, -0.845, -36.8674] → [-4.7, -1, -36.7]; frame 144 → 120; ground 0.0267 → 0.0129; groundHigh 0.0602 → 0.0553; groundLow 0.0081 → 0.0049; letterPixels 2293 → 3329; letters 0.731 → 0.7523; mostLighter 216 → 217; pixelsThatDiffer 11992 → 16305; shadow 0.0178 → 0.0071; thingAt [-6.3955, -0.839, -37.2056] → [-5.391, -0.839, -37.0382]; tick 288 → 240; tiltDeg -62.4773 → -55.5494; walkedOn {"outOf": "Side passage roof", "toward": [-5.9, -1, -36.9], "from": [-4.7, -1, -36.7], "feet": [-5.7045, -0.845 |
-| 26 | `heart.machete` | `reading-places.test.mjs` | 13.2457 | 13.2457 | equal |
+| No. | Line | File | Dec 9 (the site of main `c660244ee`, my baseline) | BEFORE (main `6bb775351`) | AFTER at 3 (`8a5d88116`) | AFTER's whole record against BEFORE (main `6bb775351`) |
+|---|---|---|---|---|---|---|
+| 1 | `machete.take` | `reading.test.mjs` | 8.2902 | not read | 8.2902 | not in the other |
+| 2 | `machete.take.past` | `reading.test.mjs` | 9.3106 | not read | 9.3106 | not in the other |
+| 3 | `lantern.take` | `reading.test.mjs` | 12.2049 | not read | 12.2308 | not in the other |
+| 4 | `lantern.take.past` | `reading.test.mjs` | 13.5639 | not read | 13.5639 | not in the other |
+| 5 | `machete.dropped` | `reading.test.mjs` | 13.1966 | not read | 13.1966 | not in the other |
+| 6 | `machete.dropped.far` | `reading.test.mjs` | 5.6966 | not read | 5.6966 | not in the other |
+| 7 | `lantern.dropped` | `reading.test.mjs` | 13.5521 | not read | 13.5521 | not in the other |
+| 8 | `lantern.dropped.far` | `reading.test.mjs` | 5.6086 | not read | 5.6086 | not in the other |
+| 9 | `machete.leftBehind` | `reading.test.mjs` | 12.1141 | not read | 12.1141 | not in the other |
+| 10 | `lantern.leftBehind` | `reading.test.mjs` | 13.0989 | not read | 13.0989 | not in the other |
+| 11 | `pair.dropped-leftBehind.machete.dropped.shutWay` | `reading.test.mjs` | 14.7506 | not read | 14.7506 | not in the other |
+| 12 | `pair.dropped-leftBehind.lantern.leftBehind` | `reading.test.mjs` | 12.3044 | not read | 12.3044 | not in the other |
+| 13 | `pair.dropped-dropped.machete.dropped.shutWay` | `reading.test.mjs` | 13.0896 | not read | 13.0896 | not in the other |
+| 14 | `pair.dropped-dropped.lantern.dropped.shutWay` | `reading.test.mjs` | 13.1878 | not read | 13.1878 | not in the other |
+| 15 | `boardwalk.machete` | `reading-places.test.mjs` | 13.0988 | 13.0988 | 13.0988 | equal |
+| 16 | `boardwalk.lantern` | `reading-places.test.mjs` | 14.1464 | 14.1464 | 14.1464 | equal |
+| 17 | `crossing.machete` | `reading-places.test.mjs` | 13.6854 | 13.8909 | 13.8909 | equal |
+| 18 | `crossing.lantern` | `reading-places.test.mjs` | 14.2877 | 14.4755 | 14.4755 | equal |
+| 19 | `causeway.disc` | `reading-places.test.mjs` | 13.6388 | 13.6388 | 13.6388 | equal |
+| 20 | `gate.disc` | `reading-places.test.mjs` | 11.3700 | 11.3700 | 11.3700 | equal |
+| 21 | `roots.machete` | `reading-places.test.mjs` | 10.1631 | 10.1631 | 10.1631 | equal |
+| 22 | `roots.lantern` | `reading-places.test.mjs` | 12.6663 | 12.6663 | 12.6663 | equal |
+| 23 | `flooded.machete` | `reading-places.test.mjs` | 14.5278 | 14.5278 | 14.5278 | equal |
+| 24 | `flooded.lantern` | `reading-places.test.mjs` | 14.8042 | 14.8042 | 14.8042 | equal |
+| 25 | `sideroom.machete` | `reading-places.test.mjs` | 11.5138 | 14.0561 | 14.0561 | equal |
+| 26 | `heart.machete` | `reading-places.test.mjs` | 13.2457 | 13.2457 | 13.2457 | equal |
 
-- AFTER against Dec 9 (the site of main `c660244ee`, my baseline): 7 of 26 lines differ: `machete.take.past`, `lantern.take`, `machete.dropped.far`, `lantern.dropped.far`, `crossing.machete`, `crossing.lantern`, `sideroom.machete`. `reading.json` differs somewhere ; `places.json` differs somewhere.
+- AFTER against BEFORE (main `6bb775351`): 0 of 12 lines differ. `places.json` equal as a whole file's content.
 
 ### Every line under 4.5 in any reading, with each of its figures
 
@@ -633,7 +636,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: BEFORE on main: the first desktop file is in flight since 11:02 AM MT, then the second; then the 26 desktop records are compared, the sha256 of the four read again, and my tree put back on my branch.
+- Next: the end of before-reading on main (started 11:10:50 AM MT), then the end steps and the hand-in mail.
 
 ## Asks
 

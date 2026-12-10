@@ -1,0 +1,635 @@
+{
+  "view": "desktop",
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "contrastRead": "the letters against the shadow round them, in the frame with the words, as (letters + 0.05) / (shadow + 0.05)",
+  "leastContrast": 4.5,
+  "darkest": {
+    "name": "boardwalk.lantern",
+    "ground": 0.0096,
+    "contrastToShadow": 14.1464
+  },
+  "brightest": {
+    "name": "roots.machete",
+    "ground": 0.0853,
+    "contrastToShadow": 10.1631
+  },
+  "records": [
+    {
+      "name": "landing",
+      "at": "landing.boat",
+      "note": "no hand holds a thing here"
+    },
+    {
+      "name": "boardwalk.machete",
+      "preset": "boardwalk",
+      "thing": "machete",
+      "hand": "main",
+      "at": "boardwalk.curtain",
+      "place": "down",
+      "feet": [
+        1.5,
+        -0.7,
+        49
+      ],
+      "waterAtHisFeetYM": null,
+      "id": "machete.dropped",
+      "text": "Pick up your machete.",
+      "thingAt": [
+        1.3671,
+        -0.694,
+        48.2422
+      ],
+      "thingTopYM": -0.6765,
+      "waterOverItYM": -1.2,
+      "underWater": false,
+      "wordsAt": [
+        1.3671,
+        -0.5265,
+        48.2422
+      ],
+      "distanceM": 1.6649,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 19.2144,
+      "tiltDeg": -62.4773,
+      "pixelsThatDiffer": 11090,
+      "mostLighter": 208,
+      "letterPixels": 2333,
+      "ground": 0.0121,
+      "groundLow": 0.0085,
+      "groundHigh": 0.1227,
+      "letters": 0.7295,
+      "shadow": 0.0095,
+      "contrastToShadow": 13.0988
+    },
+    {
+      "name": "boardwalk.lantern",
+      "preset": "boardwalk",
+      "thing": "lantern",
+      "hand": "other",
+      "at": "boardwalk.curtain",
+      "place": "down",
+      "feet": [
+        1.5,
+        -0.7,
+        49
+      ],
+      "waterAtHisFeetYM": null,
+      "id": "lantern.dropped",
+      "text": "Pick up your lantern.",
+      "thingAt": [
+        0.9735,
+        -0.55,
+        48.439
+      ],
+      "thingTopYM": -0.4,
+      "waterOverItYM": -1.2,
+      "underWater": false,
+      "wordsAt": [
+        0.9735,
+        -0.25,
+        48.439
+      ],
+      "distanceM": 1.4255,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 22.4423,
+      "tiltDeg": -57.3346,
+      "pixelsThatDiffer": 13695,
+      "mostLighter": 212,
+      "letterPixels": 3020,
+      "ground": 0.0096,
+      "groundLow": 0.0072,
+      "groundHigh": 0.0229,
+      "letters": 0.7471,
+      "shadow": 0.0063,
+      "contrastToShadow": 14.1464
+    },
+    {
+      "name": "crossing.machete",
+      "preset": "crossing",
+      "thing": "machete",
+      "hand": "main",
+      "at": "crossing.climb",
+      "place": "down",
+      "feet": [
+        0,
+        -2.0125,
+        39.4
+      ],
+      "waterAtHisFeetYM": -1.2,
+      "id": "machete.dropped",
+      "text": "Pick up your machete.",
+      "thingAt": [
+        0.1502,
+        -2.194,
+        38.6454
+      ],
+      "thingTopYM": -2.1765,
+      "waterOverItYM": -1.2,
+      "underWater": true,
+      "wordsAt": [
+        0.1502,
+        -1.05,
+        38.6454
+      ],
+      "distanceM": 1.0318,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 31.0051,
+      "tiltDeg": -41.7839,
+      "pixelsThatDiffer": 30385,
+      "mostLighter": 197,
+      "letterPixels": 5644,
+      "ground": 0.0162,
+      "groundLow": 0.013,
+      "groundHigh": 0.0217,
+      "letters": 0.761,
+      "shadow": 0.0084,
+      "contrastToShadow": 13.8909
+    },
+    {
+      "name": "crossing.lantern",
+      "preset": "crossing",
+      "thing": "lantern",
+      "hand": "other",
+      "at": "crossing.climb",
+      "place": "down",
+      "feet": [
+        0,
+        -2.0125,
+        39.4
+      ],
+      "waterAtHisFeetYM": -1.2,
+      "id": "lantern.dropped",
+      "text": "Pick up your lantern.",
+      "thingAt": [
+        -0.2879,
+        -2.05,
+        38.6865
+      ],
+      "thingTopYM": -1.9,
+      "waterOverItYM": -1.2,
+      "underWater": true,
+      "wordsAt": [
+        -0.2879,
+        -1.05,
+        38.6865
+      ],
+      "distanceM": 1.0318,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 31.0051,
+      "tiltDeg": -41.7839,
+      "pixelsThatDiffer": 27772,
+      "mostLighter": 205,
+      "letterPixels": 5396,
+      "ground": 0.0112,
+      "groundLow": 0.01,
+      "groundHigh": 0.0245,
+      "letters": 0.761,
+      "shadow": 0.006,
+      "contrastToShadow": 14.4755
+    },
+    {
+      "name": "causeway.disc",
+      "preset": "causeway",
+      "thing": "disc",
+      "hand": "main",
+      "at": "causeway.flight",
+      "place": "down",
+      "feet": [
+        0,
+        -1.2,
+        21.75
+      ],
+      "waterAtHisFeetYM": null,
+      "id": "disc.dropped",
+      "text": "Pick up the stone disc.",
+      "thingAt": [
+        0.22,
+        -0.55,
+        21.0128
+      ],
+      "thingTopYM": -0.5,
+      "waterOverItYM": null,
+      "underWater": false,
+      "wordsAt": [
+        0.22,
+        -0.35,
+        21.0128
+      ],
+      "distanceM": 1.1099,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 28.8224,
+      "tiltDeg": -46.1184,
+      "pixelsThatDiffer": 26441,
+      "mostLighter": 211,
+      "letterPixels": 4913,
+      "ground": 0.0192,
+      "groundLow": 0.0118,
+      "groundHigh": 0.0399,
+      "letters": 0.7605,
+      "shadow": 0.0094,
+      "contrastToShadow": 13.6388
+    },
+    {
+      "name": "gate.disc",
+      "preset": "gate",
+      "thing": "disc",
+      "hand": "main",
+      "at": "gate.vines",
+      "place": "down",
+      "feet": [
+        0,
+        0,
+        1.2
+      ],
+      "waterAtHisFeetYM": null,
+      "id": "disc.dropped",
+      "text": "Pick up the stone disc.",
+      "thingAt": [
+        0.22,
+        0.05,
+        0.4628
+      ],
+      "thingTopYM": 0.1,
+      "waterOverItYM": null,
+      "underWater": false,
+      "wordsAt": [
+        0.22,
+        0.25,
+        0.4628
+      ],
+      "distanceM": 1.5975,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 20.0257,
+      "tiltDeg": -61.2093,
+      "pixelsThatDiffer": 13538,
+      "mostLighter": 197,
+      "letterPixels": 2465,
+      "ground": 0.0354,
+      "groundLow": 0.0156,
+      "groundHigh": 0.0672,
+      "letters": 0.7396,
+      "shadow": 0.0194,
+      "contrastToShadow": 11.37
+    },
+    {
+      "name": "logrun",
+      "at": "logrun.sill",
+      "note": "no hand holds a thing here"
+    },
+    {
+      "name": "roots.machete",
+      "preset": "roots",
+      "thing": "machete",
+      "hand": "main",
+      "at": "roots.curtains",
+      "place": "down",
+      "feet": [
+        0,
+        0,
+        -14.6
+      ],
+      "waterAtHisFeetYM": null,
+      "id": "machete.dropped",
+      "text": "Pick up your machete.",
+      "thingAt": [
+        0.5568,
+        0.006,
+        -15.131
+      ],
+      "thingTopYM": 0.0235,
+      "waterOverItYM": null,
+      "underWater": false,
+      "wordsAt": [
+        0.5568,
+        0.1735,
+        -15.131
+      ],
+      "distanceM": 1.6649,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 19.2144,
+      "tiltDeg": -62.4773,
+      "pixelsThatDiffer": 12789,
+      "mostLighter": 222,
+      "letterPixels": 1577,
+      "ground": 0.0853,
+      "groundLow": 0.0162,
+      "groundHigh": 0.3258,
+      "letters": 0.7447,
+      "shadow": 0.0282,
+      "contrastToShadow": 10.1631
+    },
+    {
+      "name": "roots.lantern",
+      "preset": "roots",
+      "thing": "lantern",
+      "hand": "other",
+      "at": "roots.curtains",
+      "place": "down",
+      "feet": [
+        0,
+        0,
+        -14.6
+      ],
+      "waterAtHisFeetYM": null,
+      "id": "lantern.dropped",
+      "text": "Pick up your lantern.",
+      "thingAt": [
+        0.1748,
+        0.15,
+        -15.3493
+      ],
+      "thingTopYM": 0.3,
+      "waterOverItYM": null,
+      "underWater": false,
+      "wordsAt": [
+        0.1748,
+        0.45,
+        -15.3493
+      ],
+      "distanceM": 1.4255,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 22.4423,
+      "tiltDeg": -57.3346,
+      "pixelsThatDiffer": 16113,
+      "mostLighter": 222,
+      "letterPixels": 2737,
+      "ground": 0.0285,
+      "groundLow": 0.008,
+      "groundHigh": 0.1137,
+      "letters": 0.7544,
+      "shadow": 0.0135,
+      "contrastToShadow": 12.6663
+    },
+    {
+      "name": "flooded.machete",
+      "preset": "flooded",
+      "thing": "machete",
+      "hand": "main",
+      "at": "flooded.foot",
+      "place": "down",
+      "feet": [
+        0,
+        -2.2,
+        -32.2
+      ],
+      "waterAtHisFeetYM": -1.2,
+      "id": "machete.dropped",
+      "text": "Pick up your machete.",
+      "thingAt": [
+        0.4781,
+        -2.194,
+        -32.8028
+      ],
+      "thingTopYM": -2.1765,
+      "waterOverItYM": -1.2,
+      "underWater": true,
+      "wordsAt": [
+        0.4781,
+        -1.05,
+        -32.8028
+      ],
+      "distanceM": 0.9176,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 34.8647,
+      "tiltDeg": -33.0194,
+      "pixelsThatDiffer": 36010,
+      "mostLighter": 215,
+      "letterPixels": 7024,
+      "ground": 0.0133,
+      "groundLow": 0.0045,
+      "groundHigh": 0.0227,
+      "letters": 0.7603,
+      "shadow": 0.0058,
+      "contrastToShadow": 14.5278
+    },
+    {
+      "name": "flooded.lantern",
+      "preset": "flooded",
+      "thing": "lantern",
+      "hand": "other",
+      "at": "flooded.foot",
+      "place": "down",
+      "feet": [
+        0,
+        -2.2,
+        -32.2
+      ],
+      "waterAtHisFeetYM": -1.2,
+      "id": "lantern.dropped",
+      "text": "Pick up your lantern.",
+      "thingAt": [
+        0.0695,
+        -2.05,
+        -32.9662
+      ],
+      "thingTopYM": -1.9,
+      "waterOverItYM": -1.2,
+      "underWater": true,
+      "wordsAt": [
+        0.0695,
+        -1.05,
+        -32.9662
+      ],
+      "distanceM": 0.9176,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 34.8647,
+      "tiltDeg": -33.0194,
+      "pixelsThatDiffer": 33373,
+      "mostLighter": 210,
+      "letterPixels": 6699,
+      "ground": 0.0099,
+      "groundLow": 0.0072,
+      "groundHigh": 0.0246,
+      "letters": 0.7603,
+      "shadow": 0.0047,
+      "contrastToShadow": 14.8042
+    },
+    {
+      "name": "sideroom.machete",
+      "preset": "sideroom",
+      "thing": "machete",
+      "hand": "main",
+      "at": "sideroom.cell",
+      "place": "down",
+      "feet": [
+        -4.7,
+        -1,
+        -36.7
+      ],
+      "waterAtHisFeetYM": null,
+      "id": "machete.dropped",
+      "text": "Pick up your machete.",
+      "thingAt": [
+        -5.391,
+        -0.839,
+        -37.0382
+      ],
+      "thingTopYM": -0.8215,
+      "waterOverItYM": null,
+      "underWater": false,
+      "wordsAt": [
+        -5.391,
+        -0.6715,
+        -37.0382
+      ],
+      "distanceM": 1.36,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 23.5219,
+      "tiltDeg": -55.5494,
+      "pixelsThatDiffer": 16305,
+      "mostLighter": 217,
+      "letterPixels": 3329,
+      "ground": 0.0129,
+      "groundLow": 0.0049,
+      "groundHigh": 0.0553,
+      "letters": 0.7523,
+      "shadow": 0.0071,
+      "contrastToShadow": 14.0561
+    },
+    {
+      "name": "heart.machete",
+      "preset": "heart",
+      "thing": "machete",
+      "hand": "main",
+      "at": "heart.chamber",
+      "place": "down",
+      "feet": [
+        0,
+        -2,
+        -39.5
+      ],
+      "waterAtHisFeetYM": -1.2,
+      "id": "machete.dropped",
+      "text": "Pick up your machete.",
+      "thingAt": [
+        0.22,
+        -1.594,
+        -40.2372
+      ],
+      "thingTopYM": -1.5765,
+      "waterOverItYM": -1.2,
+      "underWater": true,
+      "wordsAt": [
+        0.22,
+        -1.05,
+        -40.2372
+      ],
+      "distanceM": 1.0402,
+      "letterHeightM": 0.035,
+      "tick": 240,
+      "frame": 120,
+      "inFrame": [
+        640,
+        360
+      ],
+      "capitalPx": 30.7556,
+      "tiltDeg": -42.2973,
+      "pixelsThatDiffer": 30194,
+      "mostLighter": 185,
+      "letterPixels": 5555,
+      "ground": 0.0246,
+      "groundLow": 0.0245,
+      "groundHigh": 0.0256,
+      "letters": 0.7603,
+      "shadow": 0.0112,
+      "contrastToShadow": 13.2457
+    },
+    {
+      "name": "escape.idol",
+      "preset": "escape",
+      "thing": "idol",
+      "hand": "main",
+      "at": "escape.altar",
+      "place": "lost",
+      "feet": [
+        -0.1,
+        -1,
+        -45.9
+      ],
+      "waterAtHisFeetYM": -0.8196379695415211,
+      "note": "the thing is lost, not down: no words"
+    },
+    {
+      "name": "alligator",
+      "note": "no such preset is built"
+    },
+    {
+      "name": "spider",
+      "note": "no such preset is built"
+    },
+    {
+      "name": "hands",
+      "note": "no such preset is built"
+    }
+  ]
+}
