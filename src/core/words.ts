@@ -60,7 +60,7 @@ export interface WordsKeys {
   wordsStrongerShadowSpreadTimes: number;
   wordsStrongerShadowReachLetterHeights: number;
   wordsStrongerShadowSoftTimes: number;
-  wordsStrongerShadowLeastReachPx: number;
+  wordsStrongerLeastPx: number;
   wordsPictureLetterHeightPx: number;
   wordsPictureMaxWidthPx: number;
   wordsSheetSharperSteps: number;
@@ -90,7 +90,7 @@ export function wordsNumbers(e: WordsKeys, tickHz: number): WordsNumbers {
     fadeOutTicks: Math.max(0, e.wordsFadeOutSeconds * tickHz),
     overM: Math.max(0, e.desktopHandFarM),
     sheetSharperSteps: Math.max(0, e.wordsSheetSharperSteps),
-    leastReachPx: e.wordsStrongerShadowLeastReachPx > 0 ? e.wordsStrongerShadowLeastReachPx : 0,
+    leastReachPx: e.wordsStrongerLeastPx > 0 ? e.wordsStrongerLeastPx : 0,
     pixelsPerLetterHeight: e.wordsPictureLetterHeightPx,
     maxWidthPx: e.wordsPictureMaxWidthPx,
     shadowReachLetterHeights: e.wordsShadowReachLetterHeights,
@@ -178,7 +178,7 @@ vec4 sheetSharper(vec2 at) {
 
 /**
  * How many pixels of the screen the near part of the stronger shadow lacks to the least it is to reach past a
- * letter (engine.wordsStrongerShadowLeastReachPx). Every reach of a shadow is a number of heights of a capital, so
+ * letter (engine.wordsStrongerLeastPx). Every reach of a shadow is a number of heights of a capital, so
  * for a line drawn small the near part reaches a pixel or two and is gone where the eye reads the ground beside a
  * stroke (MEASURED by hands in the headset emulator, Dec 9, 2026: the far words on the landing, about 9 pixels a
  * capital, read 3.36 to 1). `capitalPx`: how many pixels of the screen a capital is high as the line is drawn.

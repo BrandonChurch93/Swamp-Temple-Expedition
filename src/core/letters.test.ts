@@ -430,7 +430,7 @@ describe('the least reach of the stronger shadow for a line drawn small', () => 
   const hz = CONFIG.clock.tickHz;
   const look = wordsNumbers(e, hz);
   const font = wordsFont();
-  const KEY = 'wordsStrongerShadowLeastReachPx';
+  const KEY = 'wordsStrongerLeastPx';
   /** How often a piece of text stands in a text. */
   const times = (text: string, piece: string): number => text.split(piece).length - 1;
   /**
@@ -469,7 +469,7 @@ describe('the least reach of the stronger shadow for a line drawn small', () => 
     return { width, height, letters, shadow, wide };
   };
 
-  it('N1: is the key engine.wordsStrongerShadowLeastReachPx, never under 0', () => {
+  it('N1: is the key engine.wordsStrongerLeastPx, never under 0', () => {
     expect(look.leastReachPx).toBe(e[KEY]);
     expect(e[KEY]).toBeGreaterThanOrEqual(0);
     expect(typeof e[`${KEY}Note`]).toBe('string');
@@ -634,6 +634,47 @@ describe('the least reach of the stronger shadow for a line drawn small', () => 
     }
     // And where nothing covers a pixel the shader leaves it out, once: the ground stands unchanged there.
     expect(times(wordsFragments(1, look.leastReachPx > 0 ? look.leastReachPx : 3).alone, 'if (cover <= 0.0) discard;')).toBe(1);
+  });
+
+  it('N6b: inside the reach, where the wide picture is nothing, a line drawn very small is darkened no more than was measured', () => {
+    // NOT held by N6, and taken as what this way is (the lead's word of Dec 10, 2026): inside the wide part's reach from a
+    // stroke, where the wide picture's own byte has rounded to nothing, a line drawn very small is darkened by the widened
+    // shadow. How much: a dated measure, a probe of Dec 10, 2026 on these pictures (the 8 messages of the config, every third
+    // pixel each way; agent/core-state-report, red-green/W-probe-card.txt). Its highest figures stand here as ceilings, so
+    // that it grows by no change unseen: the places of one message, and the widened shadow there of 255. At 4 pixels a capital
+    // and the least 3 (the number the key started at): 673 to 1,634 places, 17 to 26 of 255. At the most the bound allows, at
+    // 9 and at 4 pixels a capital (no number of the key gives more): 2,964 to 6,947 places, 95 to 105 of 255.
+    const CEILINGS = [
+      { capitalPx: 4, least: 3, places: 1634, shadow: 26 },
+      { capitalPx: 9, least: 1e9, places: 6947, shadow: 105 },
+      { capitalPx: 4, least: 1e9, places: 6947, shadow: 105 },
+    ];
+    expect(pictures().length).toBeGreaterThan(0);
+    for (const p of pictures()) {
+      const [W, H] = [p.widthPx, p.heightPx];
+      for (const { capitalPx, least, places, shadow } of CEILINGS) {
+        const shortPx = leastReachShortPx(capitalPx, reachesOf(p), least);
+        const scale = p.pixelsPerLetterHeight / capitalPx;
+        const read = (x: number, y: number): number => {
+          const [i, j] = [Math.floor(x * scale), Math.floor(y * scale)];
+          return i >= 0 && j >= 0 && i < W && j < H ? p.data[2 * (j * W + i) + 1] : 0;
+        };
+        let [bare, lit, darkest] = [0, 0, 0];
+        for (let j = 1; j < H; j += 3) {
+          for (let i = 1; i < W; i += 3) {
+            if (p.wide[j * W + i] !== 0) continue;
+            bare += 1;
+            const widened = widestShadowAt(read, (i + 0.5) / scale, (j + 0.5) / scale, shortPx);
+            if (widened !== 0) lit += 1;
+            darkest = Math.max(darkest, widened);
+          }
+        }
+        const where = `${p.text} at ${capitalPx} pixels a capital, least ${least}`;
+        expect(bare, `${where}: places where the wide picture is nothing`).toBeGreaterThan(0);
+        expect(lit, `${where}: places where the wide picture is nothing that the widened shadow darkens`).toBeLessThanOrEqual(places);
+        expect(darkest, `${where}: the widened shadow where the wide picture is nothing, of 255`).toBeLessThanOrEqual(shadow);
+      }
+    }
   });
 
   it('N7: over 0 the shader of a line alone reads the shadow at the twelve places of the list, and no other shader changes', () => {
