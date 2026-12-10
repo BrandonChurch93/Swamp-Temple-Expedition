@@ -147,6 +147,27 @@ describe('what a frame\'s record tells of the stand-in parts of its own list', (
     expect(gone).toMatchObject({ parts: 3, pieces: 6, sha256: FIXED_SHA256, joined: null, left: null });
   });
 
+  it('the cap is of bytes, not of letters: an object of fewer than 2,000 letters that weighs more than 2,000 bytes names no part', async () => {
+    // A part's id with a letter of two bytes in UTF-8 (e with an acute accent, written here by its number).
+    const accented = (n: number): ListStandIn[] => Array.from({ length: n }, (_, i) => ({ part: `gain.${'\u00e9'.repeat(12)}-${String(i).padStart(2, '0')}`, unit: 'gain', pieces: 2 }));
+    expect(new TextEncoder().encode('\u00e9').length).toBe(2);
+    // 28 such rows: the whole object, as this test makes it itself, lies between the two measures.
+    const drawn = [...FIXED, ...accented(28)];
+    const object = await told(FIXED, drawn);
+    const whole = { ...object, joined: accented(28), left: [] };
+    expect(JSON.stringify(whole).length).toBeLessThan(STAND_INS_OF_DRAW_CAP_BYTES);
+    expect(bytesOf(whole)).toBeGreaterThan(STAND_INS_OF_DRAW_CAP_BYTES);
+    expect([object.joined, object.left]).toEqual([null, null]);
+    expect(bytesOf(object)).toBeLessThanOrEqual(STAND_INS_OF_DRAW_CAP_BYTES);
+    // The counts and the sums stay, and the draw's sum is of the text in UTF-8.
+    expect([object.parts, object.pieces, object.sha256, object.openingSha256]).toEqual([31, 62, sha256OfNode(sumTextOf(drawn)), FIXED_SHA256]);
+    // Fewer of them, within the cap by both measures, are told whole with their letters as they are.
+    const few = await told(FIXED, [...FIXED, ...accented(10)]);
+    expect(few.joined).toEqual(accented(10));
+    expect(few.left).toEqual([]);
+    expect(bytesOf(few)).toBeLessThanOrEqual(STAND_INS_OF_DRAW_CAP_BYTES);
+  });
+
   it('the opening copy is the page\'s own: its rows are sorted and a later change of the list it was made from does not reach it', async () => {
     const handed: ListStandIn[] = FIXED.map((row) => ({ ...row }));
     const kept = await openingListOf(handed, sha256Hex);
@@ -302,5 +323,25 @@ describe('where the page tells its keeping (src/capture/interface.ts, read as te
     // Nothing is awaited between the draw and the reading of the drawer.
     expect(frame.slice(draw, asked)).not.toMatch(/\bawait\b/);
     expect(count(text, 'frameLists.ofDraw(')).toBe(1);
+  });
+
+  // This holds the PRESENCE of one line, not its effect. A page asked with part= and no preset= shows its start once
+  // to find the part's unit and then starts its run again at that unit's preset; the opening its frames are drawn
+  // from is the show after that start, so the keeping is told there to take its copy anew. Whether a page then
+  // tells its frames against that copy is NOT PROVEN here: only a run of a page with part= can show it.
+  it('where a page asked with part= and no preset= starts its run again, the keeping is told to take its copy anew (the line is there; its effect is not held here)', () => {
+    const path = between("    if (partAsked !== null && params.get('preset') === null) {", '\n    }\n');
+    const shown = path.indexOf('showWorld();');
+    const moved = path.indexOf('preset = unitOfPart;');
+    const started = path.indexOf('startRun(seed, preset);');
+    const anew = path.indexOf('frameLists.reopened();');
+    expect(shown).toBeGreaterThan(0);
+    expect(moved).toBeGreaterThan(shown);
+    expect(started).toBeGreaterThan(moved);
+    expect(anew).toBeGreaterThan(started);
+    // Nothing is shown between that start and the call, and the call stands nowhere else in the page.
+    expect(path.slice(started, anew)).not.toContain('showWorld(');
+    expect(count(text, 'frameLists.reopened(')).toBe(1);
+    expect(count(text, "if (partAsked !== null && params.get('preset') === null) {")).toBe(1);
   });
 });
