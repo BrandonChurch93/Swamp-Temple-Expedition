@@ -17,7 +17,7 @@ import { InsideAir, floorsOf, roomMurkOf } from './air.ts';
 import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
-import { LIGHT_VIEW, OutsideLook, outsideAtOf, skyDomeOf, type Ring, type Wake } from './outside.ts';
+import { LIGHT_VIEW, OutsideLook, outsideAtOf, placeShare, skyDomeOf, type Ring, type Wake } from './outside.ts';
 import { RoomWater, coneFactsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
@@ -157,6 +157,34 @@ export function areaAt(areas: readonly AreaIn[], p: readonly number[]): AreaIn |
   return found;
 }
 
+/**
+ * The exposure where the eyes stand in the outside area `area`: a function of the place alone, so a frame drawn alone
+ * has the exposure of the same frame in a run. With `exposure.blendM` of the look file at 0 it is that area's own
+ * number, as it was before the key: a switch at the area's wall. Over 0 the switch is a stretch of that width astride
+ * each side wall: of the outside areas, the smallest first, each takes of what is left the share its box has at the
+ * place (none from half the width outside its side walls, all of it from half the width inside them, smooth
+ * between: `placeShare`), and the exposure is the areas' numbers by those shares. Where one area holds its whole
+ * share its own number stands, to the last bit.
+ */
+export function exposureAt(look: LookNumbers, areas: readonly AreaIn[], area: AreaIn, p: readonly number[]): number {
+  const own = look.exposure.byArea[area.id];
+  const width = look.exposure.blendM;
+  if (!(width > 0)) return own;
+  const size = (b: Box) => (b.max[0] - b.min[0]) * (b.max[1] - b.min[1]) * (b.max[2] - b.min[2]);
+  const boxes = areas.filter((a) => a.outside && p[1] >= a.bounds.min[1] && p[1] <= a.bounds.max[1]).sort((a, b) => size(a.bounds) - size(b.bounds));
+  let left = 1;
+  let shares = 0;
+  let more = 0;
+  for (const a of boxes) {
+    const take = left * placeShare(a.bounds, [-width / 2, width / 2], p);
+    if (take === 0) continue;
+    more += take * (look.exposure.byArea[a.id] - own);
+    shares += take;
+    left -= take;
+  }
+  return shares > 0 ? own + more / shares : own;
+}
+
 /** The direction to the sun on arrival: the first entry of `sun` in world/layout.json. */
 function sunOf(layout: unknown): Triple {
   const sun = isRecord(layout) && isRecord(layout.sun) ? Object.values(layout.sun)[0] : null;
@@ -256,6 +284,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const tickHz = typeof hz === 'number' && hz > 0 ? hz : null;
   let ringMarks: RingMark[] = [];
   let area: AreaIn | null = null;
+  let exposure = 0;
   let thingsKey = '';
   const lights: Readonly<Record<string, GroupLightOut>> = {
     [sun]: { kind: 'far', to: directionToSun, colour: look.lightGroups[sun].colour, strength: look.lightGroups[sun].strength },
@@ -265,7 +294,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   return {
     views: [LIGHT_VIEW],
     get grade(): GradeNumbers | undefined {
-      return area?.outside ? { ...outside.grade, exposure: look.exposure.byArea[area.id] } : undefined;
+      return area?.outside ? { ...outside.grade, exposure } : undefined;
     },
     // The flame is inside where it stands in an area of the layout that is not outside; between areas it burns as outside.
     lights: (_tick: number, _world: unknown, carriedLight?: Triple | null) => carriedLight ? { ...lights, [lantern]: carriedLightOf(look, carriedLight, areaAt(areas, carriedLight)?.outside === false, areaAt(areas, carriedLight)?.id ?? null) } : lights,
@@ -283,6 +312,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // swamp's water draws a ring from each, as old as the mark is at this picture's tick (`beginFrame`).
       ringMarks = ringMarksOf(picture.waterMarks, picture.tick);
       area = areaAt(areas, picture.eyes.p);
+      if (area?.outside) exposure = exposureAt(look, areas, area, picture.eyes.p);
       // The outside's air and sky by place: a function of where the eyes stand (`fog.byArea`, `sky.byArea`).
       outside.setPlace(outsideAtOf(look, areas, picture.eyes.p));
       if (!area?.outside) return;

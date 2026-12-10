@@ -7,7 +7,7 @@
 //
 // Nothing here reads a clock or a random number: the picture is a function of what it is handed.
 import * as THREE from 'three';
-import { standInsOf, type BuiltModel, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
+import { flaggedOf, standInsOf, type BuiltModel, type BuiltWater, type Carried, type DrawList, type Lights, type PlanPoint, type Pose, type StandIn, type StandInShape, type Vec3, type WaterMark, type Words } from './draw.ts';
 import type { ModelsDrawer } from './models.ts';
 import { Moved, ballOfShape, boxOfShape, isBall, roundHolds, type Ball, type Box, type Stood } from './moved.ts';
 import { countWhite } from './count-white.ts';
@@ -301,10 +301,14 @@ void main() {
 }
 `;
 
+/** What the drawer keeps a shape of its own for: a stand-in, and a built sheet of water (the same flat shape a stand-in sheet has). */
+type Laid = StandIn | BuiltWater;
+const laidOf = (list: DrawList): Laid[] => list.filter((thing): thing is Laid => thing.is === 'standin' || thing.is === 'water');
+
 interface Kept {
   mesh: THREE.Mesh;
   shapeKey: string;
-  thing: StandIn;
+  thing: Laid;
   /** Where the stand-in stood when it was laid last, as the gathering of frames is told it (./moved.ts). */
   stood: Stood | null;
 }
@@ -318,6 +322,17 @@ export const SESSION_PASSES: readonly string[] = ['scene'];
 export const SESSION_PASSES_LOOK: readonly string[] = ['look', 'grade'];
 /** What a session's draw does to the colour it writes, said where the page says what ran. */
 export const SESSION_COLOUR = 'the flat view\'s filmic curve and the display\'s transfer, applied in the drawer\'s own shaders; no grade of a look, no vignette, no pattern against banding';
+/**
+ * The flat colour of a built model in a view of the drawer's, or null where the view does not show it: its part's
+ * colour in `ids`, away in `colliders`, the stand-in's mark in `standins` where it carries the flag, dim elsewhere.
+ */
+export function modelTintOf(thing: BuiltModel, view: string): Vec3 | null {
+  if (view === 'ids') return colourOfName(thing.part);
+  if (view === 'colliders') return null;
+  if (view === 'standins' && thing.standIn === true) return MARK_STANDIN;
+  return [DIM, DIM, DIM];
+}
+
 /** The same where a look draws the sample: each eye goes through the flat view's own passes. */
 export const SESSION_COLOUR_LOOK = 'the look\'s own sample for each eye and the frame\'s last pass after it: the look\'s grade, the flat view\'s filmic curve and the display\'s transfer, the pattern against banding; no vignette';
 
@@ -414,9 +429,12 @@ export class StandInWorld implements DrawableScene {
     return this.words !== null;
   }
 
-  /** True while the list holds a stand-in: the flag is read from the list the picture is drawn from. */
+  /**
+   * True while the list holds a thing that carries the flag, a stand-in or a built model drawn for a part that is
+   * still one: the flag is read from the list the picture is drawn from.
+   */
   get standIn(): boolean {
-    return standInsOf(this.picture.things).length > 0;
+    return flaggedOf(this.picture.things).length > 0;
   }
 
   private material(tint: Vec3, flat = false): THREE.RawShaderMaterial {
@@ -456,9 +474,10 @@ export class StandInWorld implements DrawableScene {
     this.rigs = new Set(picture.rigParts ?? []);
     this.marksStale = true;
     const seen = new Set<string>();
-    for (const thing of standInsOf(picture.things)) {
+    for (const thing of laidOf(picture.things)) {
       const key = `${thing.part}\u0000${thing.piece ?? ''}`;
-      const shapeKey = JSON.stringify(thing.shape);
+      // A built sheet's shape is kept under a key of its own, so that a part that turns from one kind to the other is laid anew.
+      const shapeKey = thing.is === 'water' ? `built ${JSON.stringify(thing.shape)}` : JSON.stringify(thing.shape);
       seen.add(key);
       let kept = this.kept.get(key);
       if (kept && kept.shapeKey !== shapeKey) {
@@ -468,7 +487,10 @@ export class StandInWorld implements DrawableScene {
       if (!kept) {
         kept = { mesh: this.meshOf(thing.shape, [1, 1, 1]), shapeKey, thing, stood: null };
         // What a pass of the look tells a mesh by (./look-hook.ts).
-        kept.mesh.userData = { part: thing.part, unit: thing.unit, piece: thing.piece ?? null, standIn: true };
+        // A built sheet says that it is no stand-in and that it is water: a look that draws its surface hides this flat shape by that.
+        kept.mesh.userData = thing.is === 'water'
+          ? { part: thing.part, unit: thing.unit, piece: thing.piece ?? null, standIn: false, water: true }
+          : { part: thing.part, unit: thing.unit, piece: thing.piece ?? null, standIn: true };
         this.scene.add(kept.mesh);
         this.kept.set(key, kept);
       }
@@ -601,12 +623,17 @@ export class StandInWorld implements DrawableScene {
     this.look?.beginFrame?.(frame, _seconds, _tierSamples, tier);
   }
 
-  /** The colour and the flatness of one stand-in in a view, and whether it is drawn there at all. */
-  tintOf(thing: StandIn, view: string | null): { tint: Vec3; flat: boolean; shown: boolean } {
+  /**
+   * The colour and the flatness of one stand-in in a view, and whether it is drawn there at all. A built sheet of
+   * water is asked here too and is answered as a stand-in sheet of its part and depth is, in every view but
+   * `standins`: there it carries no flag, so it lies flat and dim as it does in `path`, without the mark.
+   */
+  tintOf(thing: StandIn | BuiltWater, view: string | null): { tint: Vec3; flat: boolean; shown: boolean } {
     const water = thing.shape.kind === 'water';
     const grey: Vec3 = [1, 1, 1];
     const dim: Vec3 = [DIM, DIM, DIM];
     const waterGrey: Vec3 = [this.numbers.greyWater01, this.numbers.greyWater01, this.numbers.greyWater01];
+    const dimWater: Vec3 = [DIM * this.numbers.greyWater01, DIM * this.numbers.greyWater01, DIM * this.numbers.greyWater01];
     switch (view) {
       case null: {
         if (water) return { tint: waterGrey, flat: true, shown: true };
@@ -615,6 +642,7 @@ export class StandInWorld implements DrawableScene {
         return { tint: this.rigs.has(thing.part) ? [share, share, share] : grey, flat: false, shown: true };
       }
       case 'standins':
+        if (thing.is === 'water') return { tint: dimWater, flat: true, shown: true };
         return { tint: thing.standIn ? MARK_STANDIN : grey, flat: false, shown: true };
       case 'ids':
         return { tint: colourOfName(thing.part), flat: false, shown: true };
@@ -628,7 +656,7 @@ export class StandInWorld implements DrawableScene {
       }
       case 'path':
       case 'messages':
-        return water ? { tint: [DIM * this.numbers.greyWater01, DIM * this.numbers.greyWater01, DIM * this.numbers.greyWater01], flat: true, shown: true } : { tint: dim, flat: false, shown: true };
+        return water ? { tint: dimWater, flat: true, shown: true } : { tint: dim, flat: false, shown: true };
       default:
         throw new Error(`The grey world cannot draw the view "${view}". It draws: ${STANDIN_VIEWS.join(', ')}.`);
     }
@@ -684,8 +712,9 @@ export class StandInWorld implements DrawableScene {
       kept.mesh.visible = shown;
     }
     // A built model wears its file's materials in the picture. A view marks by colour, so there it is flat: its
-    // part's colour in `ids`, away in `colliders` as the stand-ins are, and dim elsewhere, where the marks are others'.
-    this.models?.dress(view === null ? null : (thing) => (view === 'ids' ? colourOfName(thing.part) : view === 'colliders' ? null : [DIM, DIM, DIM]));
+    // part's colour in `ids`, away in `colliders` as the stand-ins are, the stand-in's mark in `standins` where it
+    // carries the flag (a file drawn for a part that is still a stand-in), and dim elsewhere, where the marks are others'.
+    this.models?.dress(view === null ? null : (thing) => modelTintOf(thing, view));
     // The letters belong to the picture; a diagnostic view shows its own marks in their place.
     if (this.words) this.words.group.visible = view === null;
     if (!this.marksStale && this.marksOf === view) return;
@@ -884,8 +913,11 @@ export class StandInWorld implements DrawableScene {
 
   /** What stands in the picture, counted from the list it is drawn from. */
   describe(): Record<string, unknown> {
-    const flagged = standInsOf(this.picture.things);
+    // What carries the flag: the stand-ins, and the built models drawn for a part that is still one.
+    const flagged = flaggedOf(this.picture.things);
     const parts = [...new Set(flagged.map((s) => s.part))];
+    const built = this.picture.things.filter((t): t is BuiltWater => t.is === 'water');
+    const surfaceOf = this.look?.surfaceOf ? (sheet: BuiltWater) => this.look!.surfaceOf!(sheet) : null;
     return {
       name: this.name,
       standIn: this.standIn,
@@ -894,6 +926,10 @@ export class StandInWorld implements DrawableScene {
       standInParts: parts,
       // The parts that stand in the picture as built models, as the list names them: a part is a stand-in's, a built model's, or both while a folder hands in the two.
       modelParts: [...new Set(this.picture.things.filter((t) => t.is === 'model').map((t) => t.part))],
+      // The parts that stand in the picture as built sheets of water (./draw.ts, BuiltWater), as the list names them. A stand-in sheet's part is among `standInParts`.
+      waterParts: [...new Set(built.map((t) => t.part))],
+      // The built sheets the look says it draws no surface for (its `surfaceOf`, ./look-hook.ts), each by its part and piece; null where no look can say.
+      waterWithout: surfaceOf ? built.filter((t) => surfaceOf(t) !== true).map((t) => ({ part: t.part, piece: t.piece ?? null })) : null,
       // The parts of the rigs that move by themselves, as the picture names them. A stand-in of such a part is drawn in the rig's own set of greys; a built model of one is drawn as the model it is.
       rigParts: [...this.rigs],
       // Whether a look draws the sample of the clean picture, in the flat view and in each eye of a session; where none does, the drawer's plain pass runs.
@@ -941,28 +977,44 @@ export class StandInWorld implements DrawableScene {
   }
 
   /**
-   * The parts the list the picture is drawn from holds, each once with its unit: how many stand-in pieces and how
-   * many built models of it the list names, and the ball it fills as it is drawn now (ballOfPart; null where
-   * nothing of it is drawn). A part is a stand-in's, a built model's, or both while a folder hands in the two:
-   * a look of a part, and the record of a still, read a built part here as they read a stand-in.
+   * The parts the list the picture is drawn from holds, each once with its unit: how many stand-in pieces, how
+   * many built models and how many built sheets of water of it the list names, and the ball it fills as it is
+   * drawn now (ballOfPart; null where nothing of it is drawn). A part is a stand-in's, a built model's, or both
+   * while a folder hands in the two: a look of a part, and the record of a still, read a built part here as they
+   * read a stand-in. `flaggedModels` is how many of its models carry the flag of a stand-in (a file drawn for a
+   * part that is still one).
    */
-  partsOfList(): { part: string; unit: string; pieces: number; models: number; ball: { middle: [number, number, number]; radiusM: number } | null }[] {
-    const out = new Map<string, { part: string; unit: string; pieces: number; models: number; ball: { middle: [number, number, number]; radiusM: number } | null }>();
+  partsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; ball: { middle: [number, number, number]; radiusM: number } | null }[] {
+    return this.countsOfList().map((have) => ({ ...have, ball: this.ballOfPart(have.part) }));
+  }
+
+  /**
+   * The same parts in the same order with their counts alone: what `partsOfList` tells without the ball, so with
+   * nothing measured of what is drawn. What a record of a draw keeps of the list (src/capture/record-list.ts).
+   */
+  countsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number }[] {
+    const out = new Map<string, { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number }>();
     for (const thing of this.picture.things) {
-      if (thing.is !== 'standin' && thing.is !== 'model') continue;
-      const have = out.get(thing.part) ?? { part: thing.part, unit: thing.unit, pieces: 0, models: 0, ball: null };
+      if (thing.is !== 'standin' && thing.is !== 'model' && thing.is !== 'water') continue;
+      const have = out.get(thing.part) ?? { part: thing.part, unit: thing.unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0 };
       if (thing.is === 'standin') have.pieces += 1;
-      else have.models += 1;
+      else if (thing.is === 'water') have.sheets += 1;
+      else {
+        have.models += 1;
+        if (thing.standIn === true) have.flaggedModels += 1;
+      }
       out.set(thing.part, have);
     }
-    for (const have of out.values()) have.ball = this.ballOfPart(have.part);
     return [...out.values()];
   }
 
-  /** The parts that are stand-ins, each once with its unit, read from the list the picture is drawn from. */
+  /**
+   * The parts that are stand-ins, each once with its unit, read from the list the picture is drawn from: `pieces`
+   * is how many things of the part carry the flag, stand-in pieces and built models drawn for a stand-in part.
+   */
   standInParts(): { part: string; unit: string; pieces: number }[] {
     const out = new Map<string, { part: string; unit: string; pieces: number }>();
-    for (const s of standInsOf(this.picture.things)) {
+    for (const s of flaggedOf(this.picture.things)) {
       const have = out.get(s.part);
       if (have) have.pieces += 1;
       else out.set(s.part, { part: s.part, unit: s.unit, pieces: 1 });

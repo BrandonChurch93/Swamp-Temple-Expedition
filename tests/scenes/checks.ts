@@ -2,7 +2,7 @@
 // Everything is read by code: the layout, the config, the table, the drawing.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { faultsOf, standInsOf, type DrawList, type FolderDrawing, type StandIn } from '../../src/core/draw.ts';
+import { faultsOf, standInsOf, waterSheetsOf, type DrawList, type FolderDrawing, type Pose, type StandIn, type WaterShape } from '../../src/core/draw.ts';
 import { Stream } from '../../src/core/random.ts';
 import { foundPose, gripPoint } from '../../src/hands/places.ts';
 import { areaOf, buildOf, partOf, roleOf } from '../../src/scenes/area.ts';
@@ -155,27 +155,50 @@ export function handAt(state: WorldState, hand: 'main' | 'other', p: readonly nu
 
 const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
 
-/** The faults of a unit's drawing against the layout: every thing of its area, at its size and place, under its part id. */
-export function layoutFaults(unit: string, list: DrawList): string[] {
+/**
+ * A built sheet of water, as the drawing contract holds it (src/core/draw.ts, BuiltWater): a thing that says
+ * `is: 'water'`, carries the flag `standIn: false` and lies as a stand-in sheet lies (the same shape, the same
+ * pose). It is known by the contract's own `waterSheetsOf`, the one place a sheet of water is taken from, in
+ * either kind; of the sheets it gives, the built ones are those that say `is: 'water'`.
+ */
+export interface BuiltSheet { is: 'water'; part: string; unit: string; standIn: false; piece?: string; shape: WaterShape; pose: Pose }
+
+/** Every thing of a list that says it is a built sheet of water, whatever else it carries. */
+export const builtSheetsOf = (list: readonly unknown[]): BuiltSheet[] => waterSheetsOf(list as DrawList).filter((sheet): sheet is BuiltSheet => sheet.is === 'water');
+
+/**
+ * The faults of a unit's drawing against the layout: every thing of its area, at its size and place, under its part id.
+ * `list` is what the unit's test hands in: the stand-ins of the drawing and the layout's own stand-in of every part a
+ * model stands for. The built sheets of water are taken here, from `drawnAs`: what the unit draws as it starts, or the
+ * list a test names. A water of the layout is found once, as a stand-in sheet of `list` or as a built sheet of
+ * `drawnAs`, and is held to the same sums in either kind; found in neither it is drawn 0 times, in both 2 times.
+ */
+export function layoutFaults(unit: string, list: DrawList, drawnAs: readonly unknown[] = drawn(unit, makeState(world, SEED, unit))): string[] {
   const faults = faultsOf(list, Object.keys(sources.config.units));
   const build = buildOf(sources, unit);
   const things = standInsOf(list);
   for (const thing of list) if (thing.is !== 'standin' || thing.unit !== unit || thing.standIn !== true) faults.push(`a thing of the list is no stand-in of ${unit}`);
+  const sheets = builtSheetsOf(drawnAs);
+  for (const sheet of sheets) {
+    if (sheet.unit !== unit || sheet.standIn !== false) faults.push(`a built sheet of water of the drawing ("${String(sheet.part)}") is not one of ${unit} that carries the flag false`);
+    if (sheet.shape?.kind !== 'water' || !Array.isArray(sheet.shape.outline) || !Array.isArray(sheet.pose?.p) || !Array.isArray(sheet.pose?.q)) faults.push(`a built sheet of water of the drawing ("${String(sheet.part)}") has not a water's shape and a pose`);
+  }
+  const whole = sheets.filter((sheet) => sheet.shape?.kind === 'water' && Array.isArray(sheet.shape.outline) && Array.isArray(sheet.pose?.p) && Array.isArray(sheet.pose?.q));
   // A thing a hand carries (a tool of the table, named among the unit's things by its id) is the hands' thing in
   // every state: src/hands/ draws it where it lies found, and no scene draws it (the lead's ruling 5, 4:00 AM MT).
   const carried = world.table.tools.map((t) => build.things[t.id]).filter((name) => name !== undefined);
   for (const solid of areaOf(sources, unit).solids) {
     if (build.others.includes(solid.name)) continue;
     if (carried.includes(solid.name)) {
-      if (things.some((t) => t.part === partOf(unit, solid.name))) faults.push(`"${solid.name}" is drawn, and it is the hands' to draw`);
+      if (things.some((t) => t.part === partOf(unit, solid.name)) || sheets.some((t) => t.part === partOf(unit, solid.name))) faults.push(`"${solid.name}" is drawn, and it is the hands' to draw`);
       continue;
     }
     // A thing that moves and that the unit names as its own (its vines, its door) has no role among the still things.
     const role = solid.moves && Object.values(build.things).includes(solid.name) ? 'solids' : roleOf(sources, unit, solid.kind);
-    const found = things.filter((t) => t.part === partOf(unit, solid.name) && t.piece === undefined);
+    const found = [...things, ...whole].filter((t) => t.part === partOf(unit, solid.name) && t.piece === undefined);
     if (role === 'notDrawn') { if (found.length) faults.push(`"${solid.name}" is drawn and its kind is not`); continue; }
     if (found.length !== 1) { faults.push(`"${solid.name}" is drawn ${found.length} times`); continue; }
-    const [t] = found as [StandIn];
+    const [t] = found as [StandIn | BuiltSheet];
     const size = solid.size as number[];
     const turn = solid.turn_y_deg ?? 0;
     const half = (turn * Math.PI) / 360;
@@ -197,7 +220,7 @@ export function layoutFaults(unit: string, list: DrawList): string[] {
   return faults;
 }
 
-interface PartsFile { unit: string; parts: { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[] }; ended?: { addendum: string; rule: number; commit: string } }[] }
+export interface PartsFile { unit: string; parts: { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[] }; ended?: { addendum: string; rule: number; commit: string } }[] }
 
 /**
  * A part that an addendum of the manager's ended by name (kit/addenda, addendum 012, rule 7): its row stays in the
@@ -206,10 +229,36 @@ interface PartsFile { unit: string; parts: { id: string; name: string; method: s
  */
 const isEnded = (row: { ended?: unknown }): boolean => row.ended !== undefined && row.ended !== null;
 
-/** The faults of a unit's parts.json against the format, the kit's headings and what the unit draws. */
-export function partsFaults(unit: string, lists: readonly DrawList[]): string[] {
+/** A unit's parts.json as it lies in its folder. */
+export const partsFileOf = (unit: string): PartsFile => JSON.parse(readFileSync(resolve(ROOT, 'src', 'scenes', unit, 'parts.json'), 'utf8')) as PartsFile;
+
+/** The words the config gives a row whose part is built by code (tools.parts: madeBy and codeMade). */
+export const builtByCode = (): { state: string; by: string } => {
+  const parts = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; codeMade: string } } }).tools.parts;
+  const state = Object.keys(parts.madeBy).find((word) => parts.madeBy[word].includes(parts.codeMade));
+  if (state === undefined) throw new Error('tests/scenes/checks.ts: config tools.parts.madeBy names no state that code makes.');
+  return { state, by: parts.codeMade };
+};
+
+/**
+ * The faults of a unit's parts.json against the format, the kit's headings and what the unit draws. `file` is the
+ * unit's own parts.json, or the copy a test names.
+ *
+ * For water the row's word is held against the kind drawn, both ways (the plan for a built sheet of water,
+ * plan-built-water.md, section 5, view 5; the lead's ruling W3 of Dec 9): a row whose part the lists draw as a built
+ * sheet (`builtSheetsOf`) must read built, by code; a row whose part they draw as a stand-in must read stand-in, as
+ * every row did; a part drawn in both kinds, or as a sheet that says it is built and carries no flag false, is a
+ * fault whatever its row reads; a row drawn in neither kind is "never drawn" as it was.
+ */
+export function partsFaults(unit: string, lists: readonly DrawList[], file: PartsFile = partsFileOf(unit)): string[] {
   const faults: string[] = [];
-  const file = JSON.parse(readFileSync(resolve(ROOT, 'src', 'scenes', unit, 'parts.json'), 'utf8')) as PartsFile;
+  const made = builtByCode();
+  const sheets = lists.flatMap((list) => builtSheetsOf(list));
+  const asBuilt = new Set(sheets.map((t) => t.part));
+  const asStandIn = new Set(lists.flatMap((list) => standInsOf(list).map((t) => t.part)));
+  const asGreySheet = new Set(lists.flatMap((list) => standInsOf(list).filter((t) => t.shape.kind === 'water').map((t) => t.part)));
+  for (const part of new Set(sheets.filter((t) => (t as { standIn?: unknown }).standIn !== false).map((t) => t.part))) faults.push(`${part} is drawn as a sheet of water that says it is built and carries no flag false`);
+  for (const part of asBuilt) if (asStandIn.has(part)) faults.push(`${part} is drawn as a built sheet of water and as a stand-in`);
   const headings = new Set([...readFileSync(resolve(ROOT, 'kit', '03-METHOD.md'), 'utf8').matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim()));
   if (file.unit !== unit) faults.push(`its unit is ${file.unit}`);
   const ids = file.parts.map((p) => p.id);
@@ -218,11 +267,16 @@ export function partsFaults(unit: string, lists: readonly DrawList[]): string[] 
     if (/\s/.test(p.id) || !p.id.startsWith(`${unit}.`)) faults.push(`the id "${p.id}" has a space or is not the unit's`);
     if (!headings.has(p.method)) faults.push(`${p.id}: "${p.method}" is no heading of kit/03-METHOD.md`);
     // An ended row stays as it last stood, whatever it was then: it is not asked to be a stand-in.
-    if (!isEnded(p) && (p.state !== 'stand-in' || p.madeOf.by !== 'stand-in')) faults.push(`${p.id} is not a stand-in`);
+    // A row whose part is drawn as a built sheet of water, and nowhere as a stand-in, is asked to read built, by
+    // code; every other row is asked to be a stand-in, as it was.
+    const builtAlone = asBuilt.has(p.id) && !asStandIn.has(p.id);
+    if (!isEnded(p) && !builtAlone && (p.state !== 'stand-in' || p.madeOf.by !== 'stand-in')) faults.push(`${p.id} is not a stand-in`);
+    if (!isEnded(p) && asBuilt.has(p.id) && (p.state !== made.state || p.madeOf.by !== made.by)) faults.push(`${p.id} is drawn as a built sheet of water and its row reads "${p.state}", made by "${p.madeOf.by}", not "${made.state}", made by "${made.by}"`);
+    if (!isEnded(p) && asGreySheet.has(p.id) && (p.state !== 'stand-in' || p.madeOf.by !== 'stand-in')) faults.push(`${p.id} is drawn as a stand-in sheet of water and its row reads "${p.state}", made by "${p.madeOf.by}"`);
     if (p.madeOf.files.length === 0 || !p.madeOf.files.every((f) => existsSync(resolve(ROOT, f)))) faults.push(`${p.id}: a file it is made of is not there`);
     if (!p.name) faults.push(`${p.id} has no name`);
   }
-  const drawnParts = new Set(lists.flatMap((list) => standInsOf(list).map((t) => t.part)));
+  const drawnParts = new Set([...asStandIn, ...asBuilt]);
   // Turned round for an ended row: nothing draws an ended part, and one that is drawn is the fault.
   const ended = new Set(file.parts.filter(isEnded).map((p) => p.id));
   for (const id of ids) {

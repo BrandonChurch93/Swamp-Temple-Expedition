@@ -19,9 +19,17 @@ import { goesDown, sinkingOf } from './sinking.ts';
 import { drawing, greyDrawing } from './draw.ts';
 import { ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
 import { pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
-import { bake, dressingOf, handedIn, handedInBy, madeOf, type Made } from './made.ts';
+import { bake, dressingOf, handedIn, handedInBy, madeOf, readsStandIn, type Made } from './made.ts';
 import { begun, mechanism, UNIT, type EscapeSlot } from './system.ts';
 import rows from './parts.json';
+import { buildOf as performBuildOf } from '../../perform/numbers.ts';
+import { perform } from '../../perform/take.ts';
+import { makeWorld } from '../../walk/state.ts';
+import { gatherSystems } from '../../walk/systems.ts';
+import { SLOW_TEST_MS } from '../../walk/testworld.ts';
+import { travellers } from './system.ts';
+import { poseOf, thingsOf } from '../logrun/blockout.ts'; // where a thing's stand-in stands at rest: its solid's centre, or for water the middle of its surface (the deputy's note n3581 of Dec 9, 2026, 3:49 PM MT)
+import { boatOf, lengthOf } from './system.ts'; // the boat's line and its length: the places of the boat at which the wave's hold is tried (the deputy's note n3605 of Dec 9, 2026, 4:56 PM MT)
 
 interface Solid { name: string; kind: string; centre: number[]; size?: number[]; turn_y_deg?: number }
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
@@ -166,7 +174,7 @@ describe('the made things of the escape', () => {
     for (const slot of slots()) {
       const [grey, list] = [standInsOf(greyDrawing(slot, world)), draw(slot)];
       for (const row of handedIn.filter((r) => !isDressing(r.part))) {
-        const centre = solidOfPart(row.part)!.centre;
+        const centre = poseOf(thingsOf(sources, UNIT).find((thing) => thing.part === row.part)!.solid).p;
         const boxes = grey.filter((s) => s.part === row.part);
         const files = modelsOf(list).filter((m) => m.part === row.part);
         if (standInsOf(list).some((s) => s.part === row.part)) faults.push(`${slot.at}: ${row.part} is drawn as a grey box`);
@@ -177,7 +185,7 @@ describe('the made things of the escape', () => {
           const by = box.pose.p.map((v, k) => v - centre[k]);
           if (by.some((v) => v !== 0)) moved += 1;
           if (files[i].pose.p.some((v, k) => Math.abs(v - by[k]) > 1e-12) || files[i].pose.q.some((v, k) => v !== [0, 0, 0, 1][k])) faults.push(`${slot.at}: ${row.part} is drawn moved by ${files[i].pose.p.join(' ')}, and the escape has it moved by ${by.join(' ')}`);
-          if (files[i].file !== madeOf(sources, row.part)!.file || files[i].unit !== UNIT || files[i].standIn !== false) faults.push(`${slot.at}: ${row.part} is not drawn as its handed-in file`);
+          if (files[i].file !== madeOf(sources, row.part)!.file || files[i].unit !== UNIT || files[i].standIn !== readsStandIn(row.part)) faults.push(`${slot.at}: ${row.part} is not drawn as its handed-in file`);
         });
       }
     }
@@ -244,7 +252,7 @@ describe('the made things of the escape', () => {
           const m = down(d.min.map((v, i) => (v + d.max[i]) / 2)) ? slot.sink?.downM ?? 0 : 0;
           if (m > 0) sunk += 1;
           if (files[0].pose.p.some((v, k) => Math.abs(v - [0, -m, 0][k]) > 1e-12) || files[0].pose.q.some((v, k) => v !== [0, 0, 0, 1][k])) faults.push(`${slot.at}: ${d.part} is drawn moved by ${files[0].pose.p.join(' ')}, and the temple is ${m} m down`);
-          if (files[0].file !== madeOf(sources, d.part)!.file || files[0].unit !== UNIT || files[0].standIn !== false) faults.push(`${slot.at}: ${d.part} is not drawn as its handed-in file`);
+          if (files[0].file !== madeOf(sources, d.part)!.file || files[0].unit !== UNIT || files[0].standIn !== readsStandIn(d.part)) faults.push(`${slot.at}: ${d.part} is not drawn as its handed-in file`);
         }
       }
       if (shown === 0) faults.push('no state has the dressing in the scene: the drawing is not tried');
@@ -277,5 +285,161 @@ describe('the made things of the escape', () => {
       }
       for (const m of handedIn.map((row) => madeOf(sources, row.part)!)) expect(m.files?.[tier], `${tier}: ${m.part}`).toBe(`${dirname(path)}/${m.file.slice(m.file.lastIndexOf('/') + 1)}`);
     }
+  });
+
+  // The wave as its made file (the deputy's note n3567 of Dec 9, 2026, 3:17 PM MT, point 3: "A row whose state has no
+  // model does not read built: your test holds that the wave's file is handed in and no stand-in of it is drawn at
+  // any tick of the kept take where it shows"). The take is the performer's whole take, played here once in the site
+  // as built: the take whose count and sum the repo keeps and `npm run determinism` holds. The wave shows at a tick
+  // where the escape as stand-ins has the wave's grey box in the scene. Each drawing is asked at the tick itself.
+  it('hands in the wave\'s file, in the full set and in each smaller set, and at every tick of the performer\'s whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught', () => {
+    const waves = travellers(world).filter((t) => t.inRoom < 0).map((t) => t.thing.part);
+    expect(waves.length).toBe(1);
+    const wave = waves[0];
+    const row = handedIn.find((r) => r.part === wave);
+    expect(row, wave).toBeDefined();
+    expect(existsSync(resolve(ROOT, dirname(stone.models), row!.file)), row!.file).toBe(true);
+    for (const [tier, path] of Object.entries(stone.files)) expect(existsSync(resolve(ROOT, dirname(path), row!.file)), `${tier}: ${row!.file}`).toBe(true);
+    const built = makeWorld(sources, gatherSystems());
+    /** What is wrong with how one tick's drawing has the wave: its file once, as the handed-in file, and no stand-in of it. */
+    const tickFaults = (list: DrawList, tick: number): string[] => {
+      const out: string[] = [];
+      const files = modelsOf(list).filter((m) => m.part === wave);
+      if (standInsOf(list).some((s) => s.part === wave)) out.push(`tick ${tick}: the wave is drawn as a stand-in`);
+      if (files.length !== 1) out.push(`tick ${tick}: ${files.length} files of the wave are drawn`);
+      else if (files[0].file !== madeOf(sources, wave)!.file || files[0].unit !== UNIT || files[0].standIn !== false) out.push(`tick ${tick}: the wave is not drawn as its handed-in file`);
+      return out;
+    };
+    // The page's own drawing, and the broken copies: the grey box kept; the grey box beside the file; the wave left out.
+    const drawings: Record<string, (slot: EscapeSlot, tick: number) => DrawList> = {
+      own: (slot, tick) => drawing.draw(slot, tick, built),
+      grey: (slot) => greyDrawing(slot, built),
+      beside: (slot, tick) => [...drawing.draw(slot, tick, built), ...greyDrawing(slot, built)],
+      leftOut: (slot, tick) => drawing.draw(slot, tick, built).filter((t) => !(t.is === 'model' && t.part === wave)),
+    };
+    const faults: Record<string, string[]> = Object.fromEntries(Object.keys(drawings).map((name) => [name, []]));
+    let [ticks, shown] = [0, 0];
+    perform(built, performBuildOf(built).wholeTake, SEED, (_was, _inputs, state) => {
+      ticks += 1;
+      const slot = state.slots[UNIT] as EscapeSlot | undefined;
+      if (!slot || !standInsOf(greyDrawing(slot, built)).some((s) => s.part === wave)) return;
+      shown += 1;
+      for (const [name, draw] of Object.entries(drawings)) faults[name].push(...tickFaults(draw(slot, state.tick), state.tick));
+    });
+    // The wave shows in the take, and not at every tick of it: before the boat leaves the flight it is not in the scene.
+    expect(shown).toBeGreaterThan(0);
+    expect(shown).toBeLessThan(ticks);
+    expect(faults.own).toEqual([]);
+    expect(faults.grey.length).toBeGreaterThanOrEqual(shown);
+    expect(faults.beside.length).toBeGreaterThanOrEqual(shown);
+    expect(faults.leftOut.length).toBe(shown);
+    // Red on a broken copy: a row that no longer names the wave's file hands nothing in for the wave.
+    const without = { parts: rows.parts.map((r) => (r.id === wave ? { ...r, madeOf: { ...r.madeOf, files: r.madeOf.files.filter((f) => !f.endsWith(`/${row!.file}`)) } } : r)) };
+    expect(handedInBy(without).some((r) => r.part === wave)).toBe(false);
+    expect(handedInBy(rows).some((r) => r.part === wave)).toBe(true);
+  }, SLOW_TEST_MS);
+
+  // The wave's file beside the blocks and the boat (the lead's word in the deputy's note n3605 of Dec 9, 2026, 4:56 PM MT:
+  // "Far owes, in its next commit, a test that holds (a) for good"; term (a): "with the wave drawn, the blocks and the
+  // boat stand equal to the state without it"). The state without it is the drawing as it was before the wave had a
+  // file: every made thing moved by what its grey box is moved from its solid's centre in world/layout.json, read here
+  // from the layout itself. Since the wave has a file, a made thing's move is reckoned from where its stand-in stands
+  // at rest (./draw.ts): for water the middle of its surface, for every other thing its solid's centre. So the wave's
+  // file stands lower than the old reckoning had it, by half the wave's height, and no other file moves by anything.
+  // Tried at every state of the table, in each the blocks before their fall, half way, down, and down with the temple
+  // settled, and in each of those at nine places of the boat on its line, at its metre 10.5 and at a third of its line.
+  it('with the wave\'s file drawn the made files of the blocks and the boat stand, at every state, at every stage of the fall and at every place of the boat, exactly where they stood before the wave had a file, and the wave alone stands otherwise; a drawing that moves them as the wave is moved, one that leaves one of them out and a try in which the wave is never drawn beside them are caught', () => {
+    const waves = travellers(world).filter((t) => t.inRoom < 0).map((t) => t.thing.part);
+    expect(waves.length).toBe(1);
+    const wave = waves[0];
+    expect(handedIn.some((r) => r.part === wave), wave).toBe(true);
+    const others = handedIn.filter((r) => !isDressing(r.part) && r.part !== wave).map((r) => r.part);
+    expect(others).toContain(boatOf(sources).part);
+    expect(others.some((part) => travellers(world).some((t) => t.inRoom >= 0 && t.thing.part === part))).toBe(true);
+    // Where each thing's stand-in stands at rest: for the blocks and the boat the layout's own centre, to the last digit; for the wave straight above its centre.
+    const restOf = (part: string): number[] => poseOf(thingsOf(sources, UNIT).find((thing) => thing.part === part)!.solid).p;
+    for (const part of others) expect(restOf(part), part).toEqual(solidOfPart(part)!.centre);
+    const lift = restOf(wave).map((v, k) => v - solidOfPart(wave)!.centre[k]);
+    expect(lift[0]).toBe(0);
+    expect(lift[1]).toBeGreaterThan(0);
+    expect(lift[2]).toBe(0);
+    const length = lengthOf(boatOf(sources).line);
+    const places = [...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (length * i) / 8), 10.5, length / 3];
+    /** The drawing without the wave's file, as the page drew before the wave had one: each other handed-in thing as its file, moved by what its grey box is moved from its solid's centre in the layout; the wave a grey box. */
+    const before = (slot: EscapeSlot): DrawList => greyDrawing(slot, world).map((thing) => {
+      if (thing.is !== 'standin' || !others.includes(thing.part)) return thing;
+      const centre = solidOfPart(thing.part)!.centre;
+      return madeOf(sources, thing.part, thing.pose.p.map((v, k) => v - centre[k]))!;
+    });
+    let [tried, beside] = [0, 0];
+    /** What is wrong with how a drawing has the blocks and the boat, held against the drawing without the wave's file: as many files of each, the same file, at the same place and turn to the last digit. */
+    function heldFaults(draw: (slot: EscapeSlot) => DrawList, count = false): string[] {
+      const faults: string[] = [];
+      for (const each of slots()) for (const boatM of places) {
+        const slot: EscapeSlot = { ...each, boatM };
+        const [was, now] = [modelsOf(before(slot)), modelsOf(draw(slot))];
+        if (count) tried += 1;
+        if (count && now.some((m) => m.part === wave) && others.every((part) => now.some((m) => m.part === part))) beside += 1;
+        for (const part of others) {
+          const [a, b] = [was.filter((m) => m.part === part), now.filter((m) => m.part === part)];
+          if (a.length !== b.length) { faults.push(`${slot.at}, the boat at ${boatM} m: ${b.length} files of ${part} are drawn where ${a.length} stood without the wave's file`); continue; }
+          a.forEach((m, i) => {
+            if (m.file !== b[i].file || m.pose.p.some((v, k) => v !== b[i].pose.p[k]) || m.pose.q.some((v, k) => v !== b[i].pose.q[k])) faults.push(`${slot.at}, the boat at ${boatM} m: ${part} stands at ${b[i].pose.p.join(' ')}, and without the wave's file it stood at ${m.pose.p.join(' ')}`);
+          });
+        }
+      }
+      return faults;
+    }
+    expect(heldFaults((slot) => drawing.draw(slot, 0, world), true)).toEqual([]);
+    // The try is not an empty one: every state, stage and place is drawn, and at some of them the wave's file is drawn with every one of the others beside it.
+    expect(tried).toBe(slots().length * places.length);
+    expect(beside).toBeGreaterThan(0);
+    // The wave alone stands otherwise: wherever the escape has its grey box its file is drawn, lower than the box's move from the solid's centre by the lift, and nowhere else.
+    let lower = 0;
+    for (const each of slots()) for (const boatM of places) {
+      const slot: EscapeSlot = { ...each, boatM };
+      const box = standInsOf(greyDrawing(slot, world)).find((s) => s.part === wave);
+      const file = modelsOf(drawing.draw(slot, 0, world)).find((m) => m.part === wave);
+      expect(file === undefined, `${slot.at}, the boat at ${boatM} m`).toBe(box === undefined);
+      if (!box || !file) continue;
+      const centre = solidOfPart(wave)!.centre;
+      expect(file.pose.p.every((v, k) => Math.abs(v - (box.pose.p[k] - centre[k] - lift[k])) <= 1e-12), `${slot.at}, the boat at ${boatM} m: the wave stands at ${file.pose.p.join(' ')}`).toBe(true);
+      lower += 1;
+    }
+    expect(lower).toBe(beside);
+    // Red on broken copies: the blocks and the boat moved as the wave is moved (lower by its lift); one of them left out.
+    const moved = (slot: EscapeSlot): DrawList => drawing.draw(slot, 0, world).map((t) => (t.is === 'model' && others.includes(t.part) ? { ...t, pose: { ...t.pose, p: [t.pose.p[0] - lift[0], t.pose.p[1] - lift[1], t.pose.p[2] - lift[2]] } } : t));
+    expect(heldFaults(moved).length).toBeGreaterThanOrEqual(beside * others.length);
+    const leftOut = (slot: EscapeSlot): DrawList => drawing.draw(slot, 0, world).filter((t) => !(t.is === 'model' && t.part === others[0]));
+    expect(heldFaults(leftOut).length).toBeGreaterThan(0);
+    expect(heldFaults(before)).toEqual([]);
+  });
+  it('gives a handed-in file the flag of a stand-in exactly where its row reads stand-in (the torrents), and calls a flag that does not match its row a fault, both ways: a file that carries the flag while its row reads built, and one that carries none while its row reads stand-in', () => {
+    const parts = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }>('config', 'showcase.json').tools.parts;
+    const waits = Object.keys(parts.madeBy)[0];
+    const built = Object.keys(parts.madeBy).find((state) => parts.madeBy[state].includes(parts.scriptMade))!;
+    const stateOf = (part: string): string | undefined => rows.parts.find((row) => row.id === part)?.state;
+    const waiting = handedIn.filter((row) => stateOf(row.part) === waits).map((row) => row.part);
+    const plain = handedIn.find((row) => stateOf(row.part) === built && !isDressing(row.part))!;
+    expect(waiting.length).toBeGreaterThan(0);
+    expect(plain).toBeDefined();
+    // The word is read from the list handed in, and it is the config's first state. Broken copies: a row that reads
+    // stand-in turned to built loses the flag, a built row turned round gains it, and a part with no row has none.
+    for (const row of handedIn) {
+      expect(madeOf(sources, row.part)!.standIn, row.part).toBe(stateOf(row.part) === waits);
+      expect(readsStandIn(row.part), row.part).toBe(stateOf(row.part) === waits);
+      expect(readsStandIn(row.part, { parts: rows.parts.map((r) => (r.id === row.part ? { ...r, state: stateOf(row.part) === waits ? built : waits } : r)) }), row.part).toBe(stateOf(row.part) !== waits);
+    }
+    expect(readsStandIn(`${handedIn[0].part}-never-made`)).toBe(false);
+    /** The parts whose drawn file's flag is not its row's word, over every state of the table: the rule that the two checks above hold the drawn files to. */
+    const flagFaults = (turn: (m: BuiltModel) => BuiltModel): string[] =>
+      [...new Set(slots().flatMap((slot) => modelsOf(drawing.draw(slot, 0, world)).map(turn).filter((m) => m.standIn !== (stateOf(m.part) === waits)).map((m) => m.part)))].sort();
+    // As the page draws them each flag is its row's word, at every state.
+    expect(flagFaults((m) => m)).toEqual([]);
+    // A file of a built row that carries the flag; a file of a row that reads stand-in that carries none.
+    expect(flagFaults((m) => (m.part === plain.part ? { ...m, standIn: true } : m))).toEqual([plain.part]);
+    expect(flagFaults((m) => (m.part === waiting[0] ? { ...m, standIn: false } : m))).toEqual([waiting[0]]);
+    // The check of the placed files itself finds the first of the two.
+    expect(placedFaults((slot) => drawing.draw(slot, 0, world).map((t) => (t.is === 'model' && t.part === plain.part ? { ...t, standIn: true } : t))).some((f) => f.endsWith(`${plain.part} is not drawn as its handed-in file`))).toBe(true);
   });
 });

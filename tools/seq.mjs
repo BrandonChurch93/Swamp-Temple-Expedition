@@ -1,7 +1,9 @@
 // npm run seq: draws a run of frames of a take to PNGs in out/work/seq/, with its record.
 //
 //   npm run seq -- --from 0 --count 60                    frames 0 to 59 of the take (the stand-in take until takes exist)
-//   npm run seq -- --take <file> --from 300 --seconds 4   a take: { preset, seed, inputs: [{ tick, ... }], frames }
+//   npm run seq -- --take <file> --from 300 --seconds 4   a take: { preset, seed, inputs: [{ tick, ... }], frames }, or the file
+//                                                         `npm run perform` and `npm run walk` write, which holds that take under
+//                                                         `take`: it is read as --walk reads it, held to the walk's format name
 //   --tier rough|preview|film    --name <folder under out/work/seq/>
 //   npm run seq -- --scene world --take <file> --from 0 --count 60   the same run where the page draws the world: the take is
 //                                                         played through the walk's state, and the run is refused where the page
@@ -49,13 +51,14 @@ import { relative, resolve } from 'node:path';
 import { runnerImport } from 'vite';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { checkFreeDisk, drawFrame, freeDiskGb, loadTake, openShowcase as openSite, recordOf, standInTake, writeOut } from './lib/capture.mjs';
+import { framesOfStandIns } from './lib/record-list.mjs';
 import { HandsAtHead, WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { roughCutNumbers } from './lib/animatic-core.mjs';
 import { measureFilm } from './lib/animatic-page.mjs';
 import { previewName } from './lib/cut-core.mjs';
 import { readToolState, sha256OfFile } from './lib/record.mjs';
 import { ofHead } from './lib/site-head.mjs';
-import { blockoutPlan, diskFigure, encodeArgs, frameName, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
+import { blockoutPlan, diskFigure, encodeArgs, frameName, holdsWalkTake, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, takeGiven, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
 
 // The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
 const WORLD = WORLD_ADDRESS;
@@ -122,7 +125,15 @@ async function main() {
     plan = motionPlan({ settings, entries: read.entries, takeFrames: take.frames });
     runs = plan.runs;
   } else {
-    take = typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
+    if (typeof flags.take === 'string') {
+      // The take itself, or the file the walk and the performer write, which holds the take under `take`. That file was handed
+      // to the page whole, and none of its inputs was read (kit/PROGRESS.md, Open items); it is read as --walk reads it.
+      const file = JSON.parse(readFileSync(resolve(flags.take), 'utf8'));
+      const format = holdsWalkTake(file) ? await walkTakeFormat() : null;
+      const given = takeGiven(file, { format, name: flags.take });
+      take = given.take;
+      if (given.walk) console.log(`seq: read ${flags.take} (${format}), the take under \`take\`: preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} inputs, ${take.frames} frames.`);
+    } else take = standInTake(config);
     const from = flags.from !== undefined ? Number(flags.from) : 0;
     const count = flags.seconds !== undefined ? Math.round(Number(flags.seconds) * settings.fps) : Number(flags.count);
     if (flags.count === undefined && flags.seconds === undefined) throw new Error('give --count <frames> or --seconds <s>. Example: npm run seq -- --from 0 --count 60');
@@ -150,6 +161,9 @@ async function main() {
   const query = inWorld ? WORLD : {};
   const session = await openShowcase({ mode: 'capture', width: settings.width, height: settings.height, tier, query });
   const frames = []; let drawSeconds = 0; let loaded; let record; let world = null;
+  // What each frame's record tells of the stand-in parts of its own draw (the page's object standInsOfDraw): kept
+  // for the record at the frames where its sum changes, never for every frame (tools/lib/record-list.mjs).
+  const standInsSeen = framesOfStandIns();
   try {
     rmSync(framesDir, { recursive: true, force: true });
     mkdirSync(framesDir, { recursive: true });
@@ -190,6 +204,7 @@ async function main() {
           if (state.tick !== index * settings.ticksPerFrame) throw new Error(`frame ${index} of the take is tick ${index * settings.ticksPerFrame}; the page stands at tick ${state.tick}`);
         }
         frames.push(row);
+        standInsSeen.see(index, drawn.record);
         drawSeconds += drawn.seconds; place += 1;
       }
     }
@@ -208,6 +223,8 @@ async function main() {
     disk: { neededGb: disk.need, freeGb: disk.free, figure: disk.handed ? 'handed in by --free-disk-gb, in the place of the machine\'s own' : 'the machine\'s own, read before the run' },
     runs, framesSeenTwice: plan && !check ? plan.shared : null, shorterParts: plan && !check ? plan.short ?? [] : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
     nothingDrawnAcross: 'each PNG is the drawing buffer of the page as it was read back; this tool draws nothing on a frame',
+    // The frames at which the stand-in parts of the draw change, each with the page's object; null where no frame told one.
+    standInsOfFrames: standInsSeen.said(),
     frames,
   };
   console.log(`seq: ${frames.length} frames at the ${tier} tier, ${settings.width}x${settings.height}, drawn in ${out.drawSeconds} s${check ? '' : ` -> ${relative(rootPath(), framesDir)}/`}`);
