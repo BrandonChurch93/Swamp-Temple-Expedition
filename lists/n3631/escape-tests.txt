@@ -1,0 +1,21 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts[2m > [22mthe escape lists[2m > [22mthe test's numbers are the kit's: a quarter of his speed, and places 0.1 m apart[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts[2m > [22mthe escape lists[2m > [22mthe rooms are the causes of the escape in danger.causes, in their order along the way out, each at its set-back's point[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts[2m > [22mthe escape lists[2m > [22mthe round door is measured from the world: the walls' end, the last gap in the door, and the places a body's middle may stand at[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts[2m > [22mthe escape lists[2m > [22mthere are three for each room, one for each doorway and one for each place, each under its own name[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts[2m > [22mthe escape lists[2m > [22mmade twice, the lists are the same[33m 11244[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts[2m > [22mthe escape lists[2m > [22ma walker who stops, one who turns back and one in a doorway are each caught once, by the room's own cause, at the list's last tick, on the room's point[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts[2m > [22mthe escape lists[2m > [22ma walker who keeps moving at the quarter is never caught: every step done, his feet moving in every tick, into the room beyond or out through the last gap[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts[2m > [22mthe escape lists[2m > [22mfrom every place at the end of the corridor's walls he gets through the last gap of the round door, and none comes to a stop[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts[2m > [22mthe escape lists[2m > [22mthe lists together hold: every room its three walkers, every doorway its list, every place its list[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts[2m > [22mthe escape lists[2m > [22ma broken copy of a list fails: a standing walker never caught, a tick long or held to another room; a moving walker caught, stopped, standing or a step short[33m 7805[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts[2m > [22mthe escape lists[2m > [22ma broken copy of the run fails: a room short of a walker, a doorway or a place without its list, a list that did not hold[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 01:58:47
+[2m   Duration [22m 91.70s[2m (transform 584ms, setup 0ms, import 1.16s, tests 90.36s, environment 0ms)[22m
+
+rc 0
