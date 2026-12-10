@@ -1,0 +1,24 @@
+// Scratch (n3645, step 2a): for every unit, the states the walk's table gives it, the states the outline of the route
+// stands in, and the waters world/layout.json names for its area. Read by code; no page, no picture, nothing drawn.
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { expect, it } from 'vitest';
+import { areaOf } from '../../../src/scenes/area.ts';
+import { allStates } from '../../../src/walk/table.ts';
+import { sources, statesOnTheWay, world } from '../../../tests/scenes/checks.ts';
+
+it('lists the states and the waters of every unit', () => {
+  const rows = Object.keys(sources.config.units).map((unit) => {
+    let area: ReturnType<typeof areaOf> | null = null;
+    try { area = areaOf(sources, unit); } catch { area = null; }
+    return {
+      unit,
+      area: area ? area.id : null,
+      states: allStates(world.table).filter((s) => s.unit === unit).map((s) => s.id),
+      onTheWay: statesOnTheWay(unit),
+      waters: area ? area.solids.filter((s) => s.kind === 'water').map((s) => s.name) : [],
+    };
+  });
+  writeFileSync(resolve(__dirname, 'states.json'), JSON.stringify(rows, null, 1) + '\n');
+  expect(rows.length).toBeGreaterThan(0);
+});

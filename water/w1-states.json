@@ -1,0 +1,268 @@
+[
+ {
+  "unit": "landing",
+  "area": "1",
+  "states": [
+   "landing.boat",
+   "landing.dock",
+   "landing.run"
+  ],
+  "onTheWay": [
+   "landing.boat",
+   "landing.dock",
+   "landing.run"
+  ],
+  "waters": [
+   "Swamp water, landing"
+  ]
+ },
+ {
+  "unit": "boardwalk",
+  "area": "2",
+  "states": [
+   "boardwalk.curtain",
+   "boardwalk.cut",
+   "boardwalk.end"
+  ],
+  "onTheWay": [
+   "boardwalk.curtain",
+   "boardwalk.cut",
+   "boardwalk.end"
+  ],
+  "waters": [
+   "Swamp water, boardwalk"
+  ]
+ },
+ {
+  "unit": "crossing",
+  "area": "2a",
+  "states": [
+   "crossing.climb",
+   "crossing.water",
+   "crossing.shallows"
+  ],
+  "onTheWay": [
+   "crossing.climb",
+   "crossing.water",
+   "crossing.shallows"
+  ],
+  "waters": [
+   "Swamp water, crossing"
+  ]
+ },
+ {
+  "unit": "causeway",
+  "area": "3",
+  "states": [
+   "causeway.flight",
+   "causeway.vines",
+   "causeway.open"
+  ],
+  "onTheWay": [
+   "causeway.flight",
+   "causeway.vines",
+   "causeway.open"
+  ],
+  "waters": [
+   "Swamp water, causeway left",
+   "Swamp water, causeway right"
+  ]
+ },
+ {
+  "unit": "gate",
+  "area": "4",
+  "states": [
+   "gate.vines",
+   "gate.socket",
+   "gate.fitted",
+   "gate.backCauseway",
+   "gate.backFlight",
+   "gate.backShallows",
+   "gate.open"
+  ],
+  "onTheWay": [
+   "gate.vines",
+   "gate.socket",
+   "gate.fitted",
+   "gate.open"
+  ],
+  "waters": [
+   "Water round the forecourt, left",
+   "Water round the forecourt, right"
+  ]
+ },
+ {
+  "unit": "logrun",
+  "area": "5",
+  "states": [
+   "logrun.sill",
+   "logrun.cut1",
+   "logrun.cut2",
+   "logrun.cut3",
+   "logrun.logs",
+   "logrun.logs1",
+   "logrun.logs2",
+   "logrun.past"
+  ],
+  "onTheWay": [
+   "logrun.sill",
+   "logrun.cut1",
+   "logrun.logs1",
+   "logrun.past"
+  ],
+  "waters": []
+ },
+ {
+  "unit": "roots",
+  "area": "6",
+  "states": [
+   "roots.curtains",
+   "roots.murals",
+   "roots.thin",
+   "roots.webs",
+   "roots.cutWebs",
+   "roots.rears",
+   "roots.opening",
+   "roots.fallen",
+   "roots.far",
+   "roots.backInLogRun"
+  ],
+  "onTheWay": [
+   "roots.curtains",
+   "roots.murals",
+   "roots.thin",
+   "roots.webs",
+   "roots.cutWebs",
+   "roots.rears",
+   "roots.opening",
+   "roots.fallen",
+   "roots.far"
+  ],
+  "waters": []
+ },
+ {
+  "unit": "flooded",
+  "area": "7",
+  "states": [
+   "flooded.foot",
+   "flooded.under",
+   "flooded.under1",
+   "flooded.catch1",
+   "flooded.catch2",
+   "flooded.catch3",
+   "flooded.open"
+  ],
+  "onTheWay": [
+   "flooded.foot",
+   "flooded.under",
+   "flooded.under1",
+   "flooded.catch1",
+   "flooded.catch2",
+   "flooded.catch3",
+   "flooded.open"
+  ],
+  "waters": [
+   "Water of the flooded room"
+  ]
+ },
+ {
+  "unit": "sideroom",
+  "area": "7a",
+  "states": [
+   "sideroom.cellFoot",
+   "sideroom.readFoot",
+   "sideroom.cellCatch1",
+   "sideroom.readCatch1",
+   "sideroom.cellCatch2",
+   "sideroom.readCatch2",
+   "sideroom.cellCatch3",
+   "sideroom.readCatch3",
+   "sideroom.cell",
+   "sideroom.read"
+  ],
+  "onTheWay": [
+   "sideroom.cell",
+   "sideroom.read"
+  ],
+  "waters": [
+   "Water in the side passage"
+  ]
+ },
+ {
+  "unit": "heart",
+  "area": "8",
+  "states": [
+   "heart.chamber",
+   "heart.altar",
+   "heart.freed"
+  ],
+  "onTheWay": [
+   "heart.chamber",
+   "heart.altar",
+   "heart.freed"
+  ],
+  "waters": [
+   "Water at the foot of the steps",
+   "Puddle in front of the altar"
+  ]
+ },
+ {
+  "unit": "escape",
+  "area": "9",
+  "states": [
+   "escape.altar",
+   "escape.heart",
+   "escape.farDoor",
+   "escape.behindFarDoor",
+   "escape.flooded",
+   "escape.stairTop",
+   "escape.behindStairTop",
+   "escape.roots",
+   "escape.hallDoor",
+   "escape.behindHallDoor",
+   "escape.logrun",
+   "escape.forecourt",
+   "escape.flight",
+   "escape.boat",
+   "escape.away"
+  ],
+  "onTheWay": [
+   "escape.altar",
+   "escape.heart",
+   "escape.farDoor",
+   "escape.flooded",
+   "escape.stairTop",
+   "escape.roots",
+   "escape.hallDoor",
+   "escape.logrun",
+   "escape.forecourt",
+   "escape.flight",
+   "escape.boat",
+   "escape.away"
+  ],
+  "waters": [
+   "The wave"
+  ]
+ },
+ {
+  "unit": "alligator",
+  "area": null,
+  "states": [],
+  "onTheWay": [],
+  "waters": []
+ },
+ {
+  "unit": "spider",
+  "area": null,
+  "states": [],
+  "onTheWay": [],
+  "waters": []
+ },
+ {
+  "unit": "hands",
+  "area": null,
+  "states": [],
+  "onTheWay": [],
+  "waters": []
+ }
+]

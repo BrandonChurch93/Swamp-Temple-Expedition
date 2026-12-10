@@ -1,0 +1,50 @@
+W1'S LIST: EVERY UNIT WITH MORE THAN ONE STATE WHOSE CALLER CHECKS THE START ALONE
+tools_builder, 8:52 PM MT, Dec 9, 2026; note n3645, step 2 (a); list only, nothing changed, nothing drawn.
+
+The lead's term (n3645, W1): "when a unit's water row turns built, its caller checks every state its test loops
+over, in the flip's own commit. Tools lists now, list only, every unit with more than one state whose caller
+checks the start alone."
+
+HOW IT WAS READ, at main c660244ee
+- States: MEASURED by a scratch test that reads the walk's table by code (allStates of world.table, by unit; and
+  the states the outline of the route stands in, statesOnTheWay). Its text and output lie beside this paper:
+  water/w1-states.scratch.ts.txt, water/w1-states.json. It ran outside the repo's test list, drew nothing.
+- Waters: MEASURED from world/layout.json (the solids of kind water in the unit's area).
+- The caller: READ, file and line. "The caller" is the line of the unit's own test that holds every thing of the
+  layout, the water among them, to its size and place. The five near units call layoutFaults
+  (tests/scenes/checks.ts 159); the six far units call drawnFaults (src/scenes/logrun/checks.ts 38).
+
+THE LIST: FIVE UNITS (more than one state, a water in the layout, the caller reads the drawing at the start alone)
+  unit       states  on the way  waters  the caller                                    what it reads
+  boardwalk     3        3         1     src/scenes/boardwalk/boardwalk.test.ts 37     makeState(world, SEED, UNIT), line 26: the start
+  crossing      3        3         1     src/scenes/crossing/crossing.test.ts 31, 35   makeState(world, SEED, UNIT), line 24: the start
+  causeway      3        3         2     src/scenes/causeway/causeway.test.ts 49-53    makeState(world, SEED, UNIT), line 29: the start
+  gate          7        4         2     src/scenes/gate/gate.test.ts 94, 96           makeState(world, SEED, UNIT), line 77: the start
+  heart         3        3         2     src/scenes/heart/heart.test.ts 54             greyAt() = drawing.draw(undefined, 0, world): the rest
+  For each of the five, W1's term means: in the commit that turns its water row built, the caller gains a loop
+  over the unit's states (as landing 41 and sideroom 83 have one today) and hands each state's drawing to the check.
+
+NOT ON THE LIST, AND WHY (so that the list can be read against all eleven)
+  landing       3        3         1     src/scenes/landing/landing.test.ts 49, 54     a loop, line 41: once the boat has come in, and the
+                                                                                       last state on the way. Two states, not the bare
+                                                                                       start. NOTE: on my branch agent/tools-water-cases
+                                                                                       layoutFaults reads the built sheets from the
+                                                                                       START's drawing unless a third argument names
+                                                                                       another; this loop must name it at the flip (W1).
+  flooded       7        7         1     src/scenes/flooded/flooded.test.ts 44, 45,    the rest, the far door sunk, and every state of the
+                                         112, 167                                      table from the room to the end (loops, 108 and 163)
+  sideroom     10        2         1     src/scenes/sideroom/sideroom.test.ts 30, 85   the rest, and every state of the unit (loop, 83)
+  escape       15       12         1     src/scenes/escape/escape.test.ts 159, 163     the rest, and every state of the unit with the boat
+                                                                                       at three places (loops, 160 and 161)
+  logrun        8        4         0     src/scenes/logrun/logrun.test.ts 42           no water in its area; the rest at ticks 0 and 37
+  roots        10        9         0     src/scenes/roots/roots.test.ts 124            no water in its area
+  alligator, spider, hands: no area in world/layout.json, no state in the table, no water (MEASURED).
+
+ONE FINDING BESIDE THE LIST, not acted on
+  drawnFaults (the far units' check) counts stand-ins alone (src/scenes/logrun/checks.ts 40 and 45 to 47: standInsOf). A
+  water of the flooded room, the side room, the heart or the escape drawn as a built sheet would read "drawn 0
+  times" there. My branch agent/tools-water-cases mended layoutFaults only (the five near units). The far
+  units' check is far's file, not mine; if the plan turns a far water built, that check needs the same reading.
+
+UNKNOWN: whether any state of a listed unit draws its water otherwise than the start does; I ran no drawing for
+it. NOT RUN: any unit's test.
