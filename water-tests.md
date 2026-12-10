@@ -528,3 +528,45 @@ merge-base --is-ancestor`), and old main `c660244ee` is its ancestor.
   check by `git merge-tree` named in d falls away (my water is in that head).
 - The lines the tests hold by text stand once each at `8b2bb151c` (MEASURED above in d for lead/batch18 `383553163`,
   whose src/world/ and tests/world/ equal the new main's: `git diff --stat`, nothing).
+
+## Added 8:59 PM MT: the notes n3663 and n3664 of the helper; the member under its own name (text only; nothing is laid)
+
+- n3664: step 2, when it is allowed, is cut from main `8b2bb151c`; the lines as named again in the section above are
+  the ones that count.
+- n3663 point 1: the room lines (src/world/pool.ts 93, 117, 504, 608) are with the lead. No line of step 2 is laid
+  before his answer, so that the step lands as one.
+- n3663 point 3: the three terms that stand today are seen red my way: one line broken in the working tree, the test
+  run and seen red, the line put back, nothing committed. For each of the three the mail of step 2 names the line
+  (file, line, before, broken), the test's own failing words, and `git status` clean after.
+- n3663 point 2: the engine's member is `surfaceOf(sheet: BuiltWater): boolean` in src/core/look-hook.ts, a word on
+  the sheet alone, asked of a picture whose eyes stand where the sheet's own part of the world is drawn (outside for
+  an outdoor sheet, in its room for a room's). It is laid in the engine's step 1, on the engine's branch, not on main.
+  So point 3 under "The engine's lines these rest on" in section a is answered, and the design changes so (STATED; no
+  code is written):
+  1. The name `waterDrawn(): readonly SheetDrawn[]` on my LookOut falls away. The filling is laid on LookOut
+     (src/world/index.ts, 102 on) under the member's own name and form: `surfaceOf(sheet: Sheet): boolean`, where
+     `Sheet` is my file's own reading of a sheet's fields (section a). When the engine's step 1 is on main the one
+     word `Sheet` in that line becomes `BuiltWater`, or the line falls away where LookOut takes the member from the
+     engine's type. No second name stands at any time.
+  2. The plain file gets one export more, so that the member stays one call of the same function:
+     `export function surfaceOf(sheet: Sheet, facts: WaterFacts, roomParts?: readonly string[]): boolean`. It sets
+     the eyes at the sheet's own place (the place of its pose) and gives `waterDrawnOf([sheet], thatPlace, facts,
+     roomParts)[0].by !== null`. By the function's rule 1 the eyes then stand in the smallest area that holds the
+     sheet's place.
+  3. That this is the sheet's own part of the world, MEASURED now by python over world/layout.json (the centre of each
+     sheet of water against each area's box, the smallest box taken as src/world/index.ts 149 to 158 takes it): each
+     of the seven outdoor sheets lies in its own area, which has a fog (landing 1; boardwalk 2, held also by 1 and 9,
+     2 the smallest; crossing 2a; causeway left and right 3; forecourt left and right 4); each of the three room
+     sheets lies in its own room (7, 7a, 8), which has none.
+  4. The filling in src/world/index.ts is one call of it with the look's own facts. `roomParts` is handed only where
+     the sheet's place lies in a room: the parts src/world/pool.ts finds for that room (`roomSheetsOf`, line 88) in
+     the picture set last. Whether that room side is laid waits on the lead's answer; without it the member says
+     false for a room's sheet, and the paper's room cases stay text.
+  5. The look's own drawing decides as section a has it, by `waterDrawnOf` with the picture's true eyes (index.ts
+     398; pool.ts 608 if the room lines are laid). Unchanged.
+  6. The cases: b holds one thing more, in the same case: `hook.surfaceOf(sheet)` is true for the boardwalk's sheet
+     and equals the plain function's word for it; and it is false for a sheet the plain function gives null for. No
+     other case changes.
+- UNKNOWN: the fields of `BuiltWater` as the engine's step 1 lays them (I have not read the engine's branch for
+  revision 2). If a field of my `Sheet` is named otherwise there, my reading follows the engine's type in the same
+  commit that takes the type, and I mail you the line first.
