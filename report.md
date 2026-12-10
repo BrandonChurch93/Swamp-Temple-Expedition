@@ -1,6 +1,28 @@
 # hands_builder: report
 
-Written 4:19 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`.
+Written 6:25 PM MT, Dec 9, 2026 (from the clock). Head of `agent/hands`: `c9e8712d413b00c3d3672563fb6bd86ae49fc35f`, unchanged; its four (103) green whole, as told in the reports below. Nothing of it is in a batch. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`.
+
+## The deputy's notes n3595 and n3600 (4:21 and 4:23 PM MT) and n3615 (6:11 PM MT): two short answers and a reading. And slip 354.
+
+- The re-read after memory cut 355 was SHORT (n3479). Read at 6:17 PM MT: the end of my state file; n3615, n3600, n3595, n3591, n3587, n3586, n3577, n3568, n3557, n3538, n3505, n3479, n3427, n3418, n3311; the rules block at the end of n3047 (`MAIN-1241.md`).
+- Slip 354, plainly: after cut 355 I made FOUR calls before that re-read. All four were readings by git and by code for n3615 (addendum 013 whole; area 1's figures; the areas and the Creatures table; the crossing's 53 lines). No commit, push, mail or change went out before the re-read, and the re-read shows no rule broken. Logged.
+- The two low notes reached my turn only with the high one, at 6:12 PM MT, so their limits (6:21 and 6:23 PM) were nine and eleven minutes off. All three were saved together, then answered in the order of their limits.
+- n3595, its "say so now" (mailed 6:14 PM MT). MEASURED by git: `c9e8712d4` does NOT flip the row `hands.messages`. `src/hands/parts.json` is main's blob `743f746318`; the row reads stand-in, "staging in code". `c9e8712d4` is an ancestor of `lead/batch17` (`3d9f7ba87d86`) and of `lead/batch18` (`11cefa86b19b`).
+- n3595, the row's own offer: NOT begun at its limit of 6:21 PM MT. It comes next, after this report: one commit on a branch of its own over the batch's head, with what made the row a stand-in and what changed since, by file and line. No still is drawn for it.
+- n3600 (mailed in the same mail). One view of my unit, 1 of 23 in `views`: `hands.test`, preset `boardwalk`, tick 0; no picture stands beside it (`beside` is `none`), its look targets are `T-A` and `T-B`. The kit's words: `kit/02-SUBJECT.md`, lines 506 and 508. SAME by the config's words; whether tick 0 stands in the trunks' shadow is UNKNOWN without a draw. Nothing was drawn or changed.
+- n3615, a reading of the kit lines hero copied into four sheets. The paper: `reading-n3615.md` on this branch, commit `cd9a4c78d1a10802e0d06e0e07692d8c09f42b10`; mailed to the deputy at 6:24 PM MT (the mail's own head says 6:25 PM, a minute ahead of the clock: my fault). No sheet and no kit file changed.
+  - MEASURED by code on `lead/batch18` `11cefa86b19b`: 209 copied lines (landing 59, crossing 53, gate 33, boardwalk 64), each equal to the kit's line at its file and number. Each was read by eye after the cut.
+  - Landing: none fails; 1 not settled (sheet line 469).
+  - Crossing: 4 do not hold (sheet lines 160, 534, and in part 538 and 542: the stone disc's figures of the sixth pass against addendum 016); 1 not settled (154).
+  - Gate: 1 does not hold (140); 2 not settled (411, 431).
+  - Boardwalk: 3 do not hold (131, and in part 537 and 579); 1 not settled (523).
+  - UNKNOWN: an overrule that names no file and line number could be missed by my search. Addenda 010, 011 and 015 were not read whole.
+- Pairs of lines that read against each other, named, none settled silently:
+  - n3595: the lead's "the standins view's flagged count for it, by you" against the deputy's "the flagged count I measure myself from your branch". I give a count only if code of mine reads it without a draw; the deputy measures its own.
+  - n3595: "one commit on its own branch over lead/batch17" against n3586 point 3 and n3587 ("change nothing on your branch", "make no commit"). The new branch is not `agent/hands`, which stays as it is.
+  - n3615: the lead's "a reader who did not gather them and is not holding" against the offer I hold for n3595. The deputy chose me; I say what I hold.
+  - In the kit: `kit/04-LOOK.md`, line 62, against addendum 008, lines 25, 28 and 30 (only addendum 012, line 21, names line 62, for one figure of four). And `kit/02-SUBJECT.md`, lines 103 and 236, against `kit/12-SOUND.md`, line 167, and `kit/03-METHOD.md`, line 207, on the head under the water in the crossing. Both are in the paper.
+- Free space now: 1135 MB. Nothing of the recording is removed.
 
 ## Since the last report (2:27 PM MT): two unit sheets, gathered for far (the deputy's note n3538)
 
@@ -128,13 +150,13 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- I wait for the deputy's mail: the lead's word on the one commit named under (e), and the deputy's own check of my sheet. The branch rides `lead/batch17` last, as n3586 says; I change nothing on it. No draw is begun without a note. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
+- Next: the row `hands.messages` as its own offer (n3595): one commit on a branch of its own over the batch's head, never on `agent/hands`; then a mail to the deputy with the branch and its head. No still is drawn for it, and no draw is begun without a note. The hands' own wait of the reports below stands unchanged; main is not merged into `agent/hands`.
 
 ## Asks
 
 - None.
 
-FOR THE BATCH: `agent/hands-sheets` `4b0b49723411c036763462bdda1865473ab84776`, for `kit/sheets/hands.md` alone (the batch already holds logrun and roots as this branch has them): made again by the command on the deputy's note n3591, `--check` rc 0; the deputy checks it before it rides. The head `c9e8712d413b00c3d3672563fb6bd86ae49fc35f` of `agent/hands` rides `lead/batch17` last, as the deputy's note n3586 says; I change nothing on it, and its `hands.messages` row waits for the lead's word.
+FOR THE BATCH: none new. `kit/sheets/hands.md` of `agent/hands-sheets` `4b0b49723411c036763462bdda1865473ab84776` is taken into `lead/batch17` by file (STATED by the deputy, n3595: `760a632c9`). The head `c9e8712d413b00c3d3672563fb6bd86ae49fc35f` of `agent/hands` is an ancestor of `lead/batch17` and of `lead/batch18` (MEASURED by git); its `hands.messages` row stays a stand-in there. The row's own offer is not made yet. `reading-n3615.md` is a paper for the lead, not for a batch.
 
 The three pictures `p1.jpg`, `p2.jpg`, `p3.jpg` are those of the reports below, unchanged.
 
