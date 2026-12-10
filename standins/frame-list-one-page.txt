@@ -1,0 +1,60 @@
+A FRAME'S RECORD TELLS THE STAND-IN PARTS OF ITS OWN LIST: THE ONE PAGE (the lead's 11:19 PM, 2 c; n3696; n3697 B 2)
+tools_builder with engine, 11:53 PM MT, Dec 9, 2026. Nothing built, nothing drawn. From tools' paper (agent/tools-report
+4945c7209, standins/frame-list-paper.txt) and engine's answer (agent/core-state-report d82bd0606, frame-list-engine.md).
+Line numbers: engine's files on f1c4ee719, tools' on agent/tools-record-list-flag 8b160c0c5.
+
+1. WHAT IS WRITTEN (agreed). A frame's record gains one object; its flat listOf: 'opening' stays, no partsOfList:
+   standInsOfDraw: { listOf: 'draw', parts: n, pieces: n, sha256, joined: [{part, unit, pieces}], left: [id] }
+   joined: every row of this draw that is not equal to the opening's row of that part (a new part, or another count
+   of pieces: engine's change, taken by tools). left: each part that stood in at the opening and does not now.
+   The sum's text, the same on both sides (engine's words): JSON of the rows sorted by part, each {part, unit, pieces}
+   in that key order, no spaces. THE CAP: where the object's JSON (UTF-8, no spaces) would pass 2,000 bytes, joined and
+   left are null; parts, pieces and sha256 stay. Where the page has no sum (not a safe address), sha256 is null.
+2. WHO WRITES WHAT.
+   ENGINE: a function of its own in src/capture/record-list.ts, awaited in frame() after drawAt (interface.ts 865 to
+   873), NOT inside listOfDraw, which is synchronous while a page's sha256 is a promise (engine's finding; tools takes
+   it). The page holds no opening list today (info() asks the drawer live): it keeps one copy from its first show.
+   TOOLS: tools/lib/record-list.mjs, listOfFrame(opening, object): the frame's rows = the opening's with joined laid
+   over them and left taken out, only where parts, pieces and the sha256 agree; else null: said, never guessed.
+   tools/still.mjs (a frame): standIns with the word draw where it is taken, else as today (opening); things stays
+   asked after the draw (tick). tools/seq.mjs: for a take, the frames at which the sum changes, each with its object.
+3. THE WORD. No new value: draw, inside the object. opening and tick stay. The key standInsOfDraw: confirmed by engine.
+4. BYTES AND TIME A FRAME, both far under 2,000 bytes:
+   ENGINE, MEASURED in node on its head (the page's seam, median of 7 rounds of 2,000 calls): equal to the opening's
+   (23 parts) 0.049 ms, 138 bytes; 2 joined (escape, tick 900) 0.058 ms, 288; 400 parts, over the cap, 0.38 ms, 144.
+   TOOLS, MEASURED in node on main 8b2bb151c (24 states; bytes, no time): 141 equal (15 parts), 202 with 1 joined.
+   The two counts differ by the head (far's flags), not by the form. In a page: UNKNOWN, both.
+5. EXISTING EXPECTS THAT WOULD CHANGE VALUE. Laid as in 2: NONE. Engine's tests/core/record-list.test.ts 94 and
+   tests/core/page.test.mjs 2301 to 2303 stand (STATED by engine); tools' tests/tools/record-list.test.mjs 27 stands
+   (it reads engine's line as text); tests/tools/still.test.mjs 351 stands if its fake page tells no object (the page
+   that tells one is a new case); tests/tools/parts.test.mjs 371 stands if a record without the object keeps today's
+   sentence (see 7 b). Laid inside listOfDraw, as tools first wrote: 94 and 27 would change. Not proposed any more.
+6. TESTS, RED BEFORE AND GREEN AFTER.
+   ENGINE, in node: equal to the opening's; a part gained and one lost; a changed count; over the cap; no sum.
+   One page-test line for a frame's object: text, NOT RUN.
+   TOOLS: listOfFrame gives the rows and refuses a sum, a count or a row that does not agree, and a null sum; a still of
+   a frame says draw where the page tells and opening where not; seq keeps a change only where the sum changes; one
+   list with its sum as the same literal in tests/core and tests/tools, so the two texts cannot drift.
+   Broken copies: a wrong sum taken; joined dropped; a changed count missed; the cap passed.
+7. THE PRESET KIND (parts-core; the lead's 11:44 PM, B 2). Today it reads as on main and says so (8b160c0c5).
+   a. Is the list of a page opened at a unit's preset the same as its first frame's, for every unit? UNKNOWN.
+      By reading (tools/still.mjs 106, 110, 143 to 152; tools/lib/capture.mjs 115): the tool opens the page at
+      scene=world&preset=X and copies the list the page gives as it opened; then it loads a take (preset X, no inputs,
+      one frame) and draws frame 0. Two states, made one after the other; no code holds them equal.
+      MEASURED in node only (main 8b2bb151c): at tick 0 the stand-in names of 10 presets equal the start's. Node makes
+      one state, so this says nothing of the page's run against the take. landing, logrun, escape at tick 0: not read.
+      How the real page proves it: once 1 is laid, the record of npm run still -- --scene world --preset X holds both:
+      the opening copy and frame 0's object. Same means: joined [] and left [], and the tool's sum of its opening copy
+      equal to the object's sha256. One run a unit on a machine that runs the page; a page test for every unit: NOT RUN.
+      Until 1 is laid: things (asked after the draw) against the count of standIns can disprove it, never prove it.
+   b. How the kind comes to read the frame's own parts: keptOf reads listOfFrame(record.standIns, drawn.standInsOfDraw);
+      where it gives rows, those are read and the line says the frame's own draw. Where the record has no object or
+      the sum does not agree: read as on main with today's sentence, or refused? THE LEAD'S TO RULE; tools lays neither.
+   c. The one kept record: out/keep/batch-15/world-roots-rough-2720x1530.png.record.json (made Dec 4 at 5b8aa3757, the
+      address scene=world&preset=roots, frame 0, tick 0, 279 stand-ins, no word, no object; read by git). It can
+      never gain the object. It stays in git, read as on main, until a newer kept still of the world at the preset roots
+      comes from a page that writes the object: keptOf takes the newest, so the old one is passed over, not removed.
+8. WHERE TOOLS DIFFERS FROM ENGINE (not settled by tools): tools would add the sum of the page's OPENING copy to the
+   object (about 85 bytes), so that a tool whose own opening copy differs can say which is off; engine names one sum.
+9. UNKNOWN: time and bytes in a real page; whether the tools' page is served from a safe address in every command (else
+   no sum, nothing taken); the sameness of 7 a; how many ended rows rest on the record of 7 c; seq's bytes for a take.
