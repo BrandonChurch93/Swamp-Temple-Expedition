@@ -1,6 +1,6 @@
 # The two room waters, step 2: one function says whether a surface is drawn for a built sheet
 
-By the room waters' builder, for the lead through the deputy. Written 3:01 AM MT, Dec 10, 2026.
+By the room waters' builder, for the lead through the deputy. Written 3:00 AM MT, Dec 10, 2026.
 MEASURED = I ran it and read the result. STATED = someone told me. UNKNOWN = neither.
 No picture was drawn or opened. No site was built. No page test was run. No row was turned. Nothing is claimed of the look.
 This is the last step of the try. Steps 3 to 10 are not begun.
@@ -28,7 +28,7 @@ The caller gives the area the eyes stand in. It finds it as src/world/index.ts d
 The deputy's word allowed a change there only if I could show, without a page, that a list of stand-ins gives what it gave. I could not, so I left it. Two reasons, both MEASURED by reading:
 
 - The engine's hook (`surfaceOf`, src/core/look-hook.ts lines 62 to 74) must answer from the sheet alone, for eyes that stand "in its room". Which area is a sheet's own room is not ruled: the side passage's sheet lies partly outside its own area's box (see below). My function needs the picture and the area, so it is not that hook's answer.
-- Giving the hook any answer changes what the drawer describes for main's lists (`waterWithout` goes from null to an empty list, src/core/standins.ts lines 920 to 932). That is read by the page, and I may not run a page test.
+- Giving the hook any answer changes what the drawer describes for main's lists (`waterWithout` goes from null to an empty list, src/core/standins.ts lines 920 to 932; src/world/index.ts has no `surfaceOf` today). Whether a page test reads that is UNKNOWN to me, and I may not run one.
 
 So no picture of main moves by this commit: it adds a function that nothing on the page calls.
 
@@ -61,11 +61,11 @@ The red is a weak one: with the file missing, no case runs. So I also broke the 
 
 ## One thing I had wrong, and corrected in the test, not in the facts
 
-Between the first red and the committed test I changed the test file (sha256 a0113408… then 952574ca…). The first green run had 9 passed and 1 failed. The failing line expected no surface for a second built sheet standing 0.24 m higher in the flooded room. The code does the opposite: the higher sheet becomes the room's water, as water that has risen, and the lower one loses its surface. I read `wetRoomOf` to confirm, then wrote the case to say what the code does. I also made the table of the draw case name each expected answer, in place of two loose counts. I did not keep a copy of the first test file; only its sha256 and its red run are kept.
+Between the first red and the committed test I changed the test file (sha256 a0113408… then 952574ca…). The first run with the function had 9 passed and 1 failed (read on the screen; its raw was not kept). The failing line expected no surface for a second built sheet standing 0.24 m higher in the flooded room. The code does the opposite: the higher sheet becomes the room's water, as water that has risen, and the lower one loses its surface. I read `wetRoomOf` to confirm, then wrote the case to say what the code does. I also made the table of the draw case name each expected answer, in place of two loose counts. I did not keep a copy of the first test file; only its sha256 and its red run are kept.
 
 ## The cases against the draw itself (MEASURED)
 
-Cases 9 and 10 run the look's own sample (`makeLook(...).drawSample`) with a renderer that draws nothing, and read two things: was the drawer's flat shape of the sheet hidden, and did the look's own water lie in the scene. Over 10 pictures and 16 sheets, the draw, the function and the expected answer agree every time.
+Cases 9 and 10 run the look's own sample (`makeLook(...).drawSample`) with a renderer that draws nothing, and read two things: was the drawer's flat shape of the sheet hidden, and did the look's own water lie in the scene. Case 9: 10 pictures, 15 answers for built sheets; the draw, the function and the expected answer agree in each. Case 10: the two waters from two places of the eyes, 4 answers; the draw and the function agree in each.
 
 ## What it says of the two waters (MEASURED by the test; the sheets made built in the test alone)
 
