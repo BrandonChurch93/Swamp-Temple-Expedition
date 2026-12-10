@@ -260,8 +260,8 @@ describe('npm run still -- --scene world --view <view>', () => {
 
   it('says the world is drawn grey only where the page\'s list names no built thing; where it names some, it counts both, in the line and in the record', async () => {
     const unit = units[0];
-    const grey = [{ part: 'a.plank', unit, pieces: 2, models: 0, ball: null }, { part: 'a.post', unit, pieces: 1, models: 0, ball: null }];
-    const mixed = [...grey, { part: 'a.rail', unit, pieces: 0, models: 1, ball: null }, { part: 'a.rope', unit, pieces: 0, models: 3, ball: null }];
+    const grey = [{ part: 'a.plank', unit, pieces: 2, models: 0, sheets: 0, ball: null }, { part: 'a.post', unit, pieces: 1, models: 0, sheets: 0, ball: null }];
+    const mixed = [...grey, { part: 'a.rail', unit, pieces: 0, models: 1, sheets: 0, ball: null }, { part: 'a.rope', unit, pieces: 0, models: 3, sheets: 0, ball: null }];
     const whole = 'STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet.';
     const ask = async (parts, more = {}) => {
       const page = pageOf({ stillSays: says({ standIn: true, ...more }), parts });
@@ -271,12 +271,12 @@ describe('npm run still -- --scene world --view <view>', () => {
     };
     const allGrey = await ask(grey);
     expect(allGrey.text).toContain(whole);
-    expect(allGrey.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtLeftOut: null });
+    expect(allGrey.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
     expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(1);
     const both = await ask(mixed, { modelsLeftOut: [{ file: 'a/rope.glb', why: 'a file that failed' }] });
     expect(both.text).not.toContain(whole);
     expect(both.text).toContain('STAND-IN in part: the list the picture is drawn from names 4 built models of 2 parts, and 3 stand-in pieces of 2 parts drawn grey beside them, which stand in for what is not built yet. 1 built model the list names is left out of the picture (modelsLeftOut in the record).');
-    expect(both.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
+    expect(both.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
     const allBuilt = await ask(mixed.slice(2), { modelsLeftOut: [] });
     expect(allBuilt.text).not.toContain('STAND-IN');
     expect(allBuilt.text).toContain('No stand-in piece is in the list the picture is drawn from: it names 4 built models of 2 parts.');
@@ -285,6 +285,27 @@ describe('npm run still -- --scene world --view <view>', () => {
     expect(noList.text).not.toContain(whole);
     expect(noList.text).toContain('STAND-IN: the page flags the world as a stand-in and gave no list of what its picture is drawn from');
     expect(noList.things).toBe(null);
+  });
+
+  it('counts a built sheet of water that the page\'s list names, in the line and in the record; a list whose rows do not say their sheets is refused, never read as one without a sheet', async () => {
+    const unit = units[0];
+    const row = (part, pieces, models, sheets) => ({ part, unit, pieces, models, sheets, ball: null });
+    const ask = async (parts) => {
+      const page = pageOf({ stillSays: says({ standIn: true }), parts });
+      const lines = [];
+      const made = await runStill({ flags: { out, scene: WORLD_ADDRESS.scene, view: judged }, config, capture: page, say: (line) => lines.push(line) });
+      return { text: lines.join('\n'), things: made.record.things };
+    };
+    // A post drawn grey and the water as a built sheet, no model: the world is not said to be drawn grey.
+    const some = await ask([row('a.post', 1, 0, 0), row('a.water', 0, 0, 1)]);
+    expect(some.text).not.toContain('the world is drawn grey');
+    expect(some.text).toContain('STAND-IN in part: the list the picture is drawn from names 1 built sheet of water of 1 part, and 1 stand-in piece of 1 part drawn grey beside them, which stand in for what is not built yet.');
+    expect(some.things).toEqual({ standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: null });
+    // A page whose rows do not say their sheets (a build from before the key): the list is refused.
+    const old = await ask([{ part: 'a.post', unit, pieces: 1, models: 0, ball: null }]);
+    expect(old.things).toBe(null);
+    expect(old.text).not.toContain('the world is drawn grey');
+    expect(old.text).toContain('STAND-IN: the page flags the world as a stand-in and gave no list of what its picture is drawn from');
   });
 
   it('writes no still of a view that names no state, of a page that does not say the state, or of another tick than the state\'s', async () => {

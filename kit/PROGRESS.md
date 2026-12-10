@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch19 is on `main`; batch20 waits.
+- Open step: batches: batch20 is on `main`; batch21 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7, kept (Brandon); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1003,7 +1003,7 @@ A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that
 - Dec 4, 2026, 2:31 PM MT: `scenes_far_builder`. The same notice, six minutes after its mail that named its next step: the ray and the three carved heads on the flooded room's back wall; cause UNKNOWN. Stopped; the second way: `walk_builder` carves the heads (n3050).
 - Ended by the lead, no second way, cause UNKNOWN: `scenes_near_builder`, Dec 7, 10:41 AM MT (the log run's stone, take 20); `look_builder`, Dec 7, 1:39 PM MT (the heart's lit air; its two commits enter no batch).
 - Dec 8, 2026, 12:24 AM MT: `look_builder`. The same notice, at the flooded room's water colour, its second; cause UNKNOWN. That step stays aside until Brandon's word; it works on (Partner, 1:11 AM MT).
-- Dec 9, 2026: the same notice, cause UNKNOWN: 3:26 PM MT, `scenes_near_builder`, reading four sheets (withdrawn); between 7:25 and 7:31 PM MT, `tools_builder`, step UNKNOWN (stopped); 9:12 PM MT, `look_builder`, the water's step 2 (stopped). All work on.
+- Dec 9, 2026: the same notice, cause UNKNOWN: 3:26 PM MT, `scenes_near_builder`, reading four sheets (withdrawn); between 7:25 and 7:31 PM MT, `tools_builder`, step UNKNOWN (stopped); 9:12 PM MT, `look_builder`, the water's step 2 (stopped). The first two work on; look_builder is idle on the lead's order.
 
 ## Probe results
 
@@ -2947,6 +2947,11 @@ none
 - Dec 10, 2026, 12:21 AM MT: compaction, the five-hundred-and-seventeenth; picture check pass, 26 of 26 (12:21 AM). late, the seventy-first: one saved mail, one note sent to tools and a line in the deputy's own list went first; no picture opened.
 - Dec 10, 2026, 12:21 AM MT: Fault 75: the deputy's: the 517th reading came one step late: engine's mail saved, one note sent to tools. No commit, push, merge, mail to the lead or removal before it.
 - Dec 10, 2026, 12:31 AM MT: Landed, on the lead's word of 12:29 AM MT: lead/batch19 dc420ff78 merged into main: the film tool's command and its proof tests (no render), the walk's log lists, a Phase 4 check; parts check rc 0.
+- Dec 10, 2026, 12:51 AM MT: compaction, the five-hundred-and-eighteenth; picture check pass, 26 of 26 (12:51 AM). late, the seventy-second.
+- Dec 10, 2026, 12:51 AM MT: Fault 76: the deputy's: the 518th reading came late: test runs of engine's branch and one saved mail of the lead's went first. No commit, push, merge, note or mail sent.
+- Dec 10, 2026, 1:48 AM MT: compaction, the five-hundred-and-nineteenth; picture check pass, 26 of 26 (1:48 AM).
+- Dec 10, 2026, 2:34 AM MT: Landed, on the lead's word of 2:28 AM MT: lead/batch20 442f07f1f merged into main: far's flag, the built sheet's step 1, the still's sheets; parts check rc 0.
+- Dec 10, 2026, 2:34 AM MT: At batch 19's landing six lines of this file were changed in place; git keeps the old text at 8b2bb151c.
 
 ## From planning (Dec 1, 2026)
 

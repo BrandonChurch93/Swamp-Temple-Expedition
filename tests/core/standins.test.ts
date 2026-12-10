@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { Group } from 'three';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
-import { faultsOf, NO_TURN, standInsOf, type PlanPoint, type StandIn, type StandInShape, type WaterMark } from '../../src/core/draw.ts';
+import { builtWaterOf, faultsOf, NO_TURN, standInsOf, type BuiltModel, type PlanPoint, type StandIn, type StandInShape, type WaterMark } from '../../src/core/draw.ts';
 import type { LookHook } from '../../src/core/look-hook.ts';
-import { colourOfName, STANDIN_VIEWS, StandInWorld, trianglesOf, type StandInNumbers, type WorldPicture } from '../../src/core/standins.ts';
+import type { ModelsDrawer } from '../../src/core/models.ts';
+import { colourOfName, modelTintOf, STANDIN_VIEWS, StandInWorld, trianglesOf, type StandInNumbers, type WorldPicture } from '../../src/core/standins.ts';
 import { SMALL_COLLIDERS, SMALL_FLOOR, SMALL_PATH, smallWorld, UNREAD_WORLD } from './small-world/small-world.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -172,6 +174,122 @@ describe('the drawer of stand-ins, on the small world', () => {
     expect(world.tintOf(trunk, 'ids').tint).toEqual(world.tintOf(spike, 'ids').tint);
     expect(world.tintOf(trunk, 'ids').tint).toEqual(colourOfName('small.log'));
     expect(new Set(flagged.map((s) => world.tintOf(s, 'ids').tint.join())).size).toBe(new Set(flagged.map((s) => s.part)).size);
+  });
+
+  it('shows a built sheet of water wherever a stand-in sheet is shown: by its depth in water, by its part in ids, dim in path and messages, grey in the plain picture; and in standins without the mark', () => {
+    const p = picture(0);
+    const pool = standInsOf(p.things).find((s) => s.shape.kind === 'water')!;
+    const built = builtWaterOf(pool);
+    const world = new StandInWorld(numbers);
+    world.show({ ...p, things: p.things.map((t) => (t === pool ? built : t)) });
+    // Every view but `standins`: the answer a stand-in sheet of that part and depth gets, and shown wherever that one is.
+    for (const view of [null, 'water', 'ids', 'path', 'messages', 'colliders']) expect(world.tintOf(built, view)).toEqual(world.tintOf(pool, view));
+    for (const view of [null, 'water', 'ids', 'path', 'messages', 'standins']) expect(world.tintOf(built, view).shown).toBe(true);
+    expect(world.tintOf(built, 'water').flat).toBe(true);
+    expect(world.tintOf(built, 'water').tint).not.toEqual(world.tintOf(builtWaterOf({ ...pool, shape: { ...pool.shape, depthM: 3 } } as StandIn), 'water').tint);
+    expect(world.tintOf(built, 'water').tint).not.toEqual(world.tintOf(standInsOf(p.things).find((s) => s.shape.kind === 'floor')!, 'water').tint);
+    expect(world.tintOf(built, 'ids').tint).toEqual(colourOfName(pool.part));
+    expect(world.tintOf(built, null).tint).toEqual([e.standInGreyWater01, e.standInGreyWater01, e.standInGreyWater01]);
+    // `standins`: there, flat and dim as in `path`, and never in the mark of a stand-in.
+    expect(world.tintOf(built, 'standins')).toEqual(world.tintOf(pool, 'path'));
+    expect(world.tintOf(built, 'standins').tint).not.toEqual(world.tintOf(pool, 'standins').tint);
+    // The shape the drawer keeps for it: the triangles of the stand-in sheet, told as built water, and dressed by the view.
+    type KeptShape = { mesh: { userData: unknown; visible: boolean; geometry: { getAttribute(name: string): { array: ArrayLike<number> } }; material: { uniforms: { uTint: { value: { toArray(): number[] } } } } } };
+    const keptOf = (of: StandInWorld) => (of as unknown as { kept: Map<string, KeptShape> }).kept.get(`${pool.part}\u0000`)!;
+    const grey = new StandInWorld(numbers);
+    grey.show(p);
+    expect(keptOf(world).mesh.userData).toEqual({ part: pool.part, unit: pool.unit, piece: null, standIn: false, water: true });
+    expect(keptOf(grey).mesh.userData).toEqual({ part: pool.part, unit: pool.unit, piece: null, standIn: true });
+    expect(Array.from(keptOf(world).mesh.geometry.getAttribute('position').array)).toEqual(Array.from(keptOf(grey).mesh.geometry.getAttribute('position').array));
+    for (const view of ['water', 'ids', 'standins', 'path', null]) {
+      (world as unknown as { dress(view: string | null): void }).dress(view);
+      expect(keptOf(world).mesh.visible).toBe(true);
+      keptOf(world).mesh.material.uniforms.uTint.value.toArray().forEach((got, i) => expect(got).toBeCloseTo(world.tintOf(built, view).tint[i], 6));
+    }
+  });
+
+  it('names a built sheet\'s part among the parts of the list with its ball and among the water parts, never among the stand-in parts', () => {
+    const p = picture(0);
+    const pool = standInsOf(p.things).find((s) => s.shape.kind === 'water')!;
+    const built = builtWaterOf(pool);
+    const flipped = { ...p, things: p.things.map((t) => (t === pool ? built : t)) };
+    const before = new StandInWorld(numbers);
+    before.show(p);
+    const world = new StandInWorld(numbers);
+    world.show(flipped);
+    const was = before.partsOfList().find((part) => part.part === pool.part)!;
+    expect(was.ball).not.toBeNull();
+    expect(was).toEqual({ part: pool.part, unit: pool.unit, pieces: 1, models: 0, flaggedModels: 0, sheets: 0, ball: was.ball });
+    expect(world.partsOfList().find((part) => part.part === pool.part)).toEqual({ ...was, pieces: 0, sheets: 1 });
+    expect(world.partsOfList().map((part) => part.part)).toEqual(before.partsOfList().map((part) => part.part));
+    expect(before.describe().waterParts).toEqual([]);
+    expect(world.describe().waterParts).toEqual([pool.part]);
+    expect(before.describe().standInParts).toContain(pool.part);
+    expect(world.describe().standInParts).not.toContain(pool.part);
+    expect(world.standInParts().map((s) => s.part)).not.toContain(pool.part);
+    expect(world.describe().standIns).toBe((before.describe().standIns as number) - 1);
+    expect(world.describe().things).toBe(before.describe().things);
+    // The flag of the picture falls only when no stand-in is left; the list's document names the sheet as it is.
+    expect(world.standIn).toBe(true);
+    world.show({ ...p, things: [built] });
+    expect(world.standIn).toBe(false);
+    expect(world.ballOfPart(pool.part)).toEqual(was.ball);
+    expect(world.piecesDocument().things).toEqual([built]);
+    // Whether a surface is drawn for it is the look's to say: null with no look or a look that leaves it out, and a sheet the look draws none for is named.
+    expect(world.describe().waterWithout).toBeNull();
+    const asked: unknown[] = [];
+    const says = (answer: boolean) => {
+      const hooked = new StandInWorld(numbers, null, { surfaceOf: (sheet) => (asked.push(sheet), answer) } as LookHook);
+      hooked.show({ ...p, things: [built] });
+      return hooked.describe().waterWithout;
+    };
+    expect(says(true)).toEqual([]);
+    expect(says(false)).toEqual([{ part: pool.part, piece: null }]);
+    expect(asked).toEqual([built, built]);
+    const silent = new StandInWorld(numbers, null, {} as LookHook);
+    silent.show(flipped);
+    expect(silent.describe().waterWithout).toBeNull();
+  });
+
+  it('marks a built model that carries the flag in the `standins` view as it marks a stand-in, leaves a built one dim, and counts the flagged one in the picture\'s flag and its stand-in parts', () => {
+    const model = { is: 'model' as const, unit, file: 'public/models/small/idol.glb', pose: { p: [0, 0, 0] as [number, number, number], q: NO_TURN } };
+    const flagged: BuiltModel = { ...model, part: 'small.idol', standIn: true };
+    const built: BuiltModel = { ...model, part: 'small.urn', standIn: false };
+    const p = picture(0);
+    const plain = new StandInWorld(numbers);
+    plain.show(p);
+    const mark = plain.tintOf(standInsOf(p.things)[0], 'standins').tint;
+    const dim = modelTintOf(built, 'standins');
+    // The view: the stand-in's own mark on the flagged model, and only there; every other view reads both alike.
+    expect(modelTintOf(flagged, 'standins')).toEqual(mark);
+    expect(dim).not.toEqual(mark);
+    for (const view of STANDIN_VIEWS.filter((v) => v !== 'standins')) expect(modelTintOf({ ...flagged, part: built.part }, view)).toEqual(modelTintOf(built, view));
+    expect(modelTintOf(flagged, 'ids')).toEqual(colourOfName('small.idol'));
+    expect(modelTintOf(flagged, 'colliders')).toBeNull();
+    // The drawer hands that colour to the drawer of the models in the view, and the files' own materials in the picture.
+    const handed: (((thing: BuiltModel) => unknown) | null)[] = [];
+    const models = { group: new Group(), show: () => undefined, describe: () => ({}), rootsOf: () => [], dress: (flat: ((thing: BuiltModel) => unknown) | null) => handed.push(flat) } as unknown as ModelsDrawer;
+    const world = new StandInWorld(numbers, models);
+    world.show({ ...p, things: [flagged, built] });
+    const dress = (view: string | null) => (world as unknown as { dress(view: string | null): void }).dress(view);
+    dress('standins');
+    expect(handed[0]!(flagged)).toEqual(mark);
+    expect(handed[0]!(built)).toEqual(dim);
+    dress(null);
+    expect(handed[1]).toBeNull();
+    // The counts: a list of files alone carries the flag while one of them does, and names the part as a stand-in.
+    expect(world.standIn).toBe(true);
+    expect(world.describe().standIn).toBe(true);
+    expect(world.describe().standIns).toBe(1);
+    expect(world.describe().standInParts).toEqual(['small.idol']);
+    expect(world.standInParts()).toEqual([{ part: 'small.idol', unit, pieces: 1 }]);
+    expect(world.partsOfList().map((part) => [part.part, part.pieces, part.models, part.flaggedModels])).toEqual([['small.idol', 0, 1, 1], ['small.urn', 0, 1, 0]]);
+    world.show({ ...p, things: [built] });
+    expect(world.standIn).toBe(false);
+    expect(world.standInParts()).toEqual([]);
+    // Beside the stand-ins of the small world the flagged model is one more, and the built one none.
+    plain.show({ ...p, things: [...p.things, flagged, built] });
+    expect(plain.describe().standIns).toBe(standInsOf(p.things).length + 1);
   });
 
   it('shows in `colliders` the shapes that stop and the walker\'s round shape, walk.bodyWidthM across, from the floor to the head', () => {
@@ -389,6 +507,41 @@ describe('the drawer of stand-ins and the marks on the water, as the gathering o
     // Gone from the list: the box where it lay.
     world.show(picture(0));
     expect(world.takeMoved()).toEqual([[6, -1.75, -26, 14, 0.25, -14]]);
+  });
+
+  it('a ring over a built sheet of water is told by the sheet\'s box, and a built sheet that rises is told as boxes, as a stand-in sheet is', () => {
+    const sheet = (part: string, y: number, at: [number, number]) => builtWaterOf({ is: 'standin', part, unit, standIn: true, shape: { kind: 'water', outline: [[-4, -6], [4, -6], [4, 6], [-4, 6]], depthM: 2 }, pose: { p: [at[0], y, at[1]], q: NO_TURN } });
+    // The small world with its own pool handed in as built, and one more built sheet.
+    const withSheet = (more: ReturnType<typeof sheet>, tick?: number, marks?: readonly WaterMark[]): WorldPicture => {
+      const base = picture(0);
+      return { ...base, things: [...base.things.map((t) => (t.is === 'standin' && t.shape.kind === 'water' ? builtWaterOf(t) : t)), more], ...(tick === undefined ? {} : { tick, waterMarks: marks ?? [] }) };
+    };
+    expect(standInsOf(withSheet(sheet('small.basin', 0, [0, 0])).things).some((s) => s.shape.kind === 'water')).toBe(false);
+    // A ring that spreads over the built basin: the boxes of the two built sheets, as with two stand-in sheets.
+    const pools = [[-4, -1.4, -16, 4, -0.4, -10], [-4, -2, -6, 4, 0, 6]];
+    const ringed = new StandInWorld(numbers);
+    const shown = (tick: number, marks: readonly WaterMark[]) => {
+      ringed.show(withSheet(sheet('small.basin', 0, [0, 0]), tick, marks));
+      return ringed.takeMoved();
+    };
+    expect(shown(0, [])).toBeNull();
+    expect(shown(1, [])).toEqual([]);
+    expect(shown(2, [mark(1)])).toEqual(pools);
+    expect(shown(3, [mark(1)])).toEqual(pools);
+    expect(shown(4, [])).toEqual(pools);
+    expect(shown(5, [])).toEqual([]);
+    // A built sheet that rises: the box where it lay and the box where it lies; gone from the list, the box where it lay.
+    const rising = new StandInWorld(numbers);
+    rising.show(withSheet(sheet('small.rising', 0, [10, -20])));
+    expect(rising.takeMoved()).toBeNull();
+    rising.show(withSheet(sheet('small.rising', 0, [10, -20])));
+    expect(rising.takeMoved()).toEqual([]);
+    rising.show(withSheet(sheet('small.rising', 0.25, [10, -20])));
+    expect(rising.takeMoved()).toEqual([[6, -2, -26, 14, 0, -14], [6, -1.75, -26, 14, 0.25, -14]]);
+    rising.show(withSheet(sheet('small.rising', 0.25, [10, -20])));
+    expect(rising.takeMoved()).toEqual([]);
+    rising.show({ ...withSheet(sheet('small.rising', 0.25, [10, -20])), things: withSheet(sheet('small.rising', 0.25, [10, -20])).things.slice(0, -1) });
+    expect(rising.takeMoved()).toEqual([[6, -1.75, -26, 14, 0.25, -14]]);
   });
 
   it('with no look that says where a mark draws, the water of the picture is told whole, a box round each sheet', () => {

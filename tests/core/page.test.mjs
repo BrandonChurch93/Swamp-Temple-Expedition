@@ -2058,7 +2058,7 @@ part('world.look', 'the world on the page', () => {
         await window.showcase.ready;
         const record = await window.showcase.still(v);
         const info = window.showcase.info();
-        return { record, scene: info.scene.name, part: info.world.part };
+        return { record, scene: info.scene.name, part: info.world.part, parts: window.showcase.testscene.parts() };
       }, view);
       // One page at a time, as in the look test of the shipped site below: closed before the next is opened.
       await done(page);
@@ -2067,8 +2067,10 @@ part('world.look', 'the world on the page', () => {
     // As the helper opens it: capture, the part, and the mark of a look.
     const given = await look({ part, look: '1' });
     const { ownPixels, ofPixels, ...listed } = given.record.part;
-    // The row may be a stand-in's or a built thing's, as the register has it today: the list holds it either way.
-    expect(listed).toEqual({ id: part, inList: true, unit, pieces: expect.any(Number), standIn: listed.pieces > 0, ...(listed.models === undefined ? {} : { models: expect.any(Number) }) });
+    // The row may be a stand-in's or a built thing's, as the register has it today: the list holds it either way. It is said
+    // a stand-in where a stand-in piece of it is drawn or a built model of it carries the stand-in flag (partsOfList, flaggedModels).
+    const flagged = given.parts.find((p) => p.part === part)?.flaggedModels ?? 0;
+    expect(listed).toEqual({ id: part, inList: true, unit, pieces: expect.any(Number), standIn: listed.pieces > 0 || flagged > 0, ...(listed.models === undefined ? {} : { models: expect.any(Number) }) });
     expect(listed.pieces + (listed.models ?? 0)).toBeGreaterThan(0);
     // What info() says of the part is what the list holds; the pixels belong to a picture, so to the still's record.
     expect(given.part).toEqual(listed);
@@ -3009,7 +3011,7 @@ part('world.ships', 'the world on the page', () => {
         const whole = await draw({ [PART_WORD]: thing.part });
         expect(whole.record.look).toBeUndefined();
         expect(whole.record.drawnFrom).toEqual(bare.record.drawnFrom);
-        expect(whole.record.part).toMatchObject({ id: thing.part, inList: true, unit: sample, pieces: thing.pieces, standIn: thing.pieces > 0, ...(thing.models > 0 ? { models: thing.models } : {}) });
+        expect(whole.record.part).toMatchObject({ id: thing.part, inList: true, unit: sample, pieces: thing.pieces, standIn: thing.pieces > 0 || thing.flaggedModels > 0, ...(thing.models > 0 ? { models: thing.models } : {}) });
         if (whole.record.part.ownPixels > 0) {
           held.push({ kind, thing, whole, hidden });
           break;
@@ -3041,7 +3043,7 @@ part('world.ships', 'the world on the page', () => {
       expect(along(line, toPart)).toBeCloseTo(1, 6);
       expect(Math.hypot(...look.record.look.middle.map((v, i) => v - from.p[i]))).toBeLessThanOrEqual(Math.hypot(...look.record.look.middle.map((v, i) => v - camera.p[i])) + 1e-6);
       // More of the picture is the part's own than in the whole view, and not all of it.
-      expect(look.record.part).toMatchObject({ id: thing.part, inList: true, unit: sample, standIn: thing.pieces > 0 });
+      expect(look.record.part).toMatchObject({ id: thing.part, inList: true, unit: sample, standIn: thing.pieces > 0 || thing.flaggedModels > 0 });
       expect(look.record.part.ownPixels, `${thing.part}, ${kind}: its own pixels in the look, over the whole view's ${whole.record.part.ownPixels}`).toBeGreaterThan(whole.record.part.ownPixels);
       expect(look.record.part.ownPixels).toBeLessThan(look.record.part.ofPixels);
       console.log(`The look of ${thing.part} (${kind}: ${thing.pieces} stand-in, ${thing.models} built) at ${view} on the site as it ships: ${look.record.part.ownPixels} of ${look.record.part.ofPixels} pixels are the part's own (${whole.record.part.ownPixels} in the whole view); moved ${look.record.look.moved}, turned ${look.record.look.turned}.${hidden.length ? ` Passed over, hidden in the whole view: ${hidden.join(', ')}.` : ''}`);
