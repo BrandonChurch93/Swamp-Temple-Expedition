@@ -10,6 +10,7 @@ import { turnAboutY, type BuiltModel, type Quat, type Vec3 } from '../../../core
 import type { LayoutSolid, WalkSources } from '../../../walk/sources.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
+import rows from '../parts.json';
 import table from '../../../../public/models/causeway/models.json';
 import headData from '../../../../pipeline/blender/causeway/sample/head.json';
 
@@ -32,6 +33,14 @@ export interface MoundRecord {
   meshes: { material: string; triangles: number; points: number }[];
   /** How high its flat top stands over the bed, how far its plan reaches along and across the head's box, how far its rim lies under the bed's top: metres. */
   mound: { highM: number; halfM: [number, number]; sunkM: number; stones: number };
+}
+
+/** The made file of a bed under the unit's water, as `bed.py` recorded it: one file for every tier. */
+export interface BedRecord {
+  tier: string; file: string; bytes: number; sha256: string; layoutSolid: string;
+  meshes: { material: string; triangles: number; points: number }[];
+  /** How thick the layout's box is and how far its plan reaches along x and z; by how much at most the silt falls under the box's top; within which distances of a thing that stands on it the silt lies at the top and is free to fall; beside how many things and under how many laid heads it lies at the top; its broken stones and how far under the top they stay: metres and counts. */
+  bed: { tallM: number; halfM: [number, number]; dipMostM: number; nearM: number; farM: number; flatBeside: number; flatUnder: number; stones: number; stoneUnderTopM: number };
 }
 
 /** The table of the made models, as the bake wrote it: a record for each tier. */
@@ -59,6 +68,12 @@ export const headTable = table as unknown as {
    * `fallenBeforeMound` sets it on the bed under the head's box.
    */
   fallenBeforeMounds?: Record<string, MoundRecord>;
+  /**
+   * The beds under the causeway's water (`bed.py`): the things of the layout that are the bottom seen through the
+   * water beside the paved way (the config's `noFloor`: drawn, never walked), by their names: one record each, its
+   * one file drawn at every tier; `bed` sets it at the foot of its own box.
+   */
+  beds?: Record<string, BedRecord>;
   /**
    * The plinths of the causeway's heads (the same note, point 3): the things of the layout an upright head stands
    * on. Each file holds courses of cut stone inside the layout's box, the stone alone; `plinth` sets it at the box's foot.
@@ -360,6 +375,44 @@ export function plinth(sources: WalkSources, name: string, tier?: string): Built
 }
 
 /**
+ * The beds of the causeway that have a built form: the things of the layout the table of the made models names
+ * under `beds`, in the table's order. A bed is the bottom that is seen through the water beside the paved way
+ * (the config's `noFloor`: drawn, never walked).
+ */
+export function bedSolids(sources: WalkSources): LayoutSolid[] {
+  const area = areaOf(sources, UNIT);
+  return Object.keys(headTable.beds ?? {}).map((name) => solidOf(area, name));
+}
+
+/** The record of a bed's one file, which serves every tier. */
+export function bedRecord(name: string): BedRecord {
+  return headTable.beds?.[name] ?? fail(`the table of the made models has no record of the bed "${name}".`);
+}
+
+/**
+ * True where a part's row reads stand-in in a list of parts: this unit's `parts.json`, the rows that
+ * `parts/PARTS.json` is written from. A made file that the page draws for such a part carries the flag of a
+ * stand-in (`BuiltModel.standIn`, src/core/draw.ts): the `standins` view marks it and the picture's flag counts
+ * it, while the picture draws the file as it draws any other. No row's word is changed here: the word is the
+ * lead's. The word is the first state of `tools.parts.madeBy` in the config; `bed.test.ts` holds the two together.
+ */
+export const readsStandIn = (part: string, list: { parts: readonly { id: string; state: string }[] } = rows): boolean =>
+  list.parts.some((row) => row.id === part && row.state === 'stand-in');
+
+/**
+ * A bed as a thing to draw: the middle of its foot on the middle of the foot of its own box of the layout, turned
+ * as the layout turns it, never scaled; its one file at every tier. The layout's box stays what the world reads.
+ * It carries the flag of a stand-in while its row reads so (`readsStandIn`): the bed beside the causeway is a
+ * recorded stand-in (the lead's ruling of Dec 9, 2026, 7:18 PM MT; the deputy's note n3729 of Dec 10, 2026):
+ * `bed.py` is a script without Blender and bakes no height or normal map, which is not the way
+ * kit/03-METHOD.md plans a place (The places), so its file is drawn and marked, and its row does not read built.
+ */
+export function bed(sources: WalkSources, name: string, tier?: string): BuiltModel {
+  const solid = solidOf(areaOf(sources, UNIT), name);
+  return { ...headAt(sources, solid, () => bedRecord(name) as unknown as HeadRecord, tier), standIn: readsStandIn(partOf(UNIT, solid.name)) };
+}
+
+/**
  * What the config says of the unit's kinds of things (`units.<unit>.build.kinds`, `noFloor`): the kinds it counts
  * among the unit's floors and solids, and the things it names as no floor. The stone floors and walls are told by them.
  */
@@ -391,13 +444,14 @@ export function stone(sources: WalkSources, name: string, tier?: string): BuiltM
 
 /**
  * Every thing of the causeway that has a built form, the sample head first, then the other upright heads, the
- * plinths, the fallen heads, and the stone floors and walls last: what the causeway's drawing hands in.
+ * plinths, the beds under the water, the fallen heads, and the stone floors and walls last: what the causeway's drawing hands in.
  */
 export function builtHeads(sources: WalkSources, tier?: string): BuiltModel[] {
   return [
     sampleHead(sources, tier),
     ...otherHeadSolids(sources).map((solid) => otherHead(sources, solid.name, tier)),
     ...plinthSolids(sources).map((solid) => plinth(sources, solid.name, tier)),
+    ...bedSolids(sources).map((solid) => bed(sources, solid.name, tier)),
     ...fallenHeadSolids(sources).map((solid) => fallenHead(sources, solid.name, tier)),
     ...stoneSolids(sources).map((solid) => stone(sources, solid.name, tier)),
   ];
@@ -414,6 +468,8 @@ function recordOfPart(sources: WalkSources, part: string, tier: string): HeadRec
   if (bears) return plinthRecord(sources, bears.name, tier);
   const paves = stoneSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
   if (paves) return stoneRecord(sources, paves.name, tier);
+  const lower = bedSolids(sources).find((solid) => partOf(UNIT, solid.name) === part);
+  if (lower) return bedRecord(lower.name) as unknown as HeadRecord;
   return other ? otherHeadRecord(sources, other.name, tier) : headRecord(sources, tier);
 }
 

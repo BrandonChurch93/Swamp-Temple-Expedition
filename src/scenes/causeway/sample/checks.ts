@@ -2597,3 +2597,140 @@ export function stoneFaults(
 ): string[] {
   return plinthFaults(stones, solids, keys, tiers, full, stonesDue(solids, keys.solid, kinds, noFloor), STONE_WORDS);
 }
+
+/** What the check of a bed under the unit's water holds it to (the data's `bed`, the layout and the config). */
+export interface BedLimits {
+  /** The top of the water over the bed, in metres. */
+  water: number;
+  /** By how much at most the silt falls under the top of the bed's box, in metres. */
+  dipMostM: number;
+  /** Within which distance of a thing that stands on the bed, or of a laid head, the silt lies at the box's top, in metres. */
+  nearM: number;
+  /** How far at least under the box's top the highest corner of a broken stone lies, in metres. */
+  stoneUnderTopM: number;
+  /** The material names: the silt, then the broken stone. */
+  materials: readonly [string, string];
+  /** The things of the layout that stand in the water on the bed. */
+  stands: readonly LayoutSolid[];
+  /** Where the scene lays a fallen head off its box: its name, its place in plan (x, z) and its reach about that place, in metres. */
+  laid: readonly { name: string; at: readonly [number, number]; reachM: number }[];
+}
+
+/**
+ * What is wrong with a bed under the unit's water (`bed.py`) as a thing to draw, against its own box of the
+ * layout. Nothing where: it is a model of the unit that carries the flag its row gives (`waits`: true where the
+ * row of its part reads stand-in, so that the made file is drawn and marked as one; false where it reads built)
+ * and the whole of its part (`part`), never scaled and
+ * turned about the upright alone; its file holds the silt and the broken stone and no other skin; no point of
+ * it stands out of the box, so that nothing of it rises over the height the layout gives the bed, on which
+ * other things are built; the silt reaches the box's top and its four sides, covers the box's whole plan once
+ * with no face that looks down, falls under the top by the data's hollow at most, and lies at the top beside
+ * every thing that stands in the water on it and under every laid head; the broken stone stays under the box's
+ * top by the data's margin; and the whole lies under the water.
+ */
+export function bedFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, part: string, file: string, limits: BedLimits, waits: boolean): string[] {
+  const faults: string[] = [];
+  const near = 1e-4;
+  const size = solid.size;
+  if (!size) return [`"${solid.name}" of world/layout.json has no size.`];
+  const top = solid.centre[1] + size[1] / 2;
+  const foot = solid.centre[1] - size[1] / 2;
+  if (thing.is !== 'model') faults.push('the bed is not a model.');
+  else if (thing.standIn !== waits) faults.push(waits ? 'the bed does not carry the flag of a stand-in, and its row reads stand-in.' : 'the bed carries the flag of a stand-in, and its row reads built.');
+  if (thing.unit !== unit || thing.part !== part || thing.piece !== undefined) faults.push(`the bed is not the whole of its own part of the unit ${unit}.`);
+  if (thing.file !== file) faults.push('the bed does not name the file of its record.');
+  const q = thing.pose.q;
+  if (Math.abs(Math.hypot(q[0], q[1], q[2], q[3]) - 1) > 1e-9) faults.push('the bed\'s pose is no plain turn: it would scale the model.');
+  if (Math.abs(turnedAs(q, [0, 1, 0])[1] - 1) > 1e-9) faults.push('the bed does not lie flat: its pose turns it off the upright.');
+  let glb: Glb;
+  try { glb = readGlb(bytes); } catch (e) { return [...faults, (e as Error).message]; }
+  const skins = (glb.json.meshes ?? []).flatMap((mesh) => mesh.primitives.map((prim) => glb.json.materials?.[prim.material ?? -1]?.name ?? ''));
+  if (skins.join('|') !== limits.materials.join('|')) faults.push(`the bed's file holds the skins ${skins.join(', ')}: it should hold the silt and the broken stone, ${limits.materials.join(', ')}.`);
+  // a place of the world in a thing's own plan, and how far it lies from that plan (nothing inside it)
+  const inPlan = (s: LayoutSolid, x: number, z: number): [number, number] => {
+    const a = ((s.turn_y_deg ?? 0) * Math.PI) / 180;
+    const dx = x - s.centre[0];
+    const dz = z - s.centre[2];
+    return [dx * Math.cos(a) - dz * Math.sin(a), dx * Math.sin(a) + dz * Math.cos(a)];
+  };
+  const away = (s: LayoutSolid, x: number, z: number): number => {
+    const [lx, lz] = inPlan(s, x, z);
+    return Math.hypot(Math.max(0, Math.abs(lx) - (s.size?.[0] ?? 0) / 2), Math.max(0, Math.abs(lz) - (s.size?.[2] ?? 0) / 2));
+  };
+  let silt = 0;
+  let broken = 0;
+  let out = 0;
+  let high = -Infinity;
+  let siltHigh = -Infinity;
+  let brokenHigh = -Infinity;
+  let down = 0;
+  let covered = 0;
+  let deep = 0;
+  const reach = [Infinity, -Infinity, Infinity, -Infinity];
+  const beside = new Set<string>();
+  try {
+    for (const mesh of glb.json.meshes ?? []) {
+      for (const prim of mesh.primitives) {
+        const skin = glb.json.materials?.[prim.material ?? -1]?.name ?? '';
+        const points = rowsOf(glb, prim.attributes.POSITION).map((point) => {
+          const w = turnedAs(q, point);
+          return [w[0] + thing.pose.p[0], w[1] + thing.pose.p[1], w[2] + thing.pose.p[2]];
+        });
+        for (const p of points) {
+          const [lx, lz] = inPlan(solid, p[0], p[2]);
+          if (Math.abs(lx) > size[0] / 2 + near || Math.abs(lz) > size[2] / 2 + near || p[1] > top + near || p[1] < foot - near) out += 1;
+          high = Math.max(high, p[1]);
+          if (skin !== limits.materials[0]) continue;
+          reach[0] = Math.min(reach[0], lx);
+          reach[1] = Math.max(reach[1], lx);
+          reach[2] = Math.min(reach[2], lz);
+          reach[3] = Math.max(reach[3], lz);
+          siltHigh = Math.max(siltHigh, p[1]);
+        }
+        if (skin === limits.materials[1]) {
+          broken += points.length;
+          for (const p of points) brokenHigh = Math.max(brokenHigh, p[1]);
+        }
+        if (skin !== limits.materials[0]) continue;
+        silt += points.length;
+        if (prim.indices === undefined) {
+          faults.push('the silt has no list of its faces.');
+          continue;
+        }
+        // the faces: the file holds their points' numbers as whole numbers of 16 bits, which `rowsOf` gives as parts of one
+        const index = rowsOf(glb, prim.indices).map((row) => Math.round(row[0] * 65535));
+        const sheet = new Set<number>();
+        for (let i = 0; i + 2 < index.length; i += 3) {
+          const a = points[index[i]];
+          const b = points[index[i + 1]];
+          const c = points[index[i + 2]];
+          if (!a || !b || !c) throw new Error('a face of the silt names a point the file does not hold.');
+          // how much of the plan the face covers, seen from above: under nought, it looks down
+          const up = ((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])) / 2;
+          if (up < -1e-9) down += 1;
+          if (up <= 1e-9) continue;
+          covered += up;
+          sheet.add(index[i]).add(index[i + 1]).add(index[i + 2]);
+        }
+        for (const i of sheet) {
+          const p = points[i];
+          if (p[1] < top - limits.dipMostM - near) deep += 1;
+          if (p[1] >= top - near) continue;
+          for (const s of limits.stands) if (away(s, p[0], p[2]) < limits.nearM - near) beside.add(s.name);
+          for (const l of limits.laid) if (Math.hypot(p[0] - l.at[0], p[2] - l.at[1]) - l.reachM < limits.nearM - near) beside.add(l.name);
+        }
+      }
+    }
+  } catch (e) { return [...faults, (e as Error).message]; }
+  if (silt === 0 || broken === 0) return [...faults, 'the bed has no silt or no broken stone.'];
+  if (out > 0) faults.push(`${out} points of the bed stand out of its box of the layout.`);
+  if (Math.abs(siltHigh - top) > near) faults.push(`the silt does not reach the top of its box: it stands at ${siltHigh.toFixed(3)} m, the box's top at ${top.toFixed(3)} m.`);
+  if (Math.abs(reach[0] + size[0] / 2) > near || Math.abs(reach[1] - size[0] / 2) > near || Math.abs(reach[2] + size[2] / 2) > near || Math.abs(reach[3] - size[2] / 2) > near) faults.push('the silt does not reach the four sides of its box.');
+  if (down > 0) faults.push(`${down} faces of the silt look down.`);
+  if (Math.abs(covered - size[0] * size[2]) > 1e-3) faults.push(`the silt does not cover the plan of its box once: ${covered.toFixed(3)} of ${(size[0] * size[2]).toFixed(3)} square metres.`);
+  if (deep > 0) faults.push(`${deep} points of the silt fall further under the box's top than the data's ${limits.dipMostM} m.`);
+  for (const name of beside) faults.push(`the silt falls away beside "${name}", which stands or lies on the bed.`);
+  if (brokenHigh > top - limits.stoneUnderTopM + near) faults.push(`a broken stone stands nearer the box's top than the data's ${limits.stoneUnderTopM} m: its highest corner at ${brokenHigh.toFixed(3)} m, the top at ${top.toFixed(3)} m.`);
+  if (high >= limits.water) faults.push(`the bed does not lie under the water: its top stands at ${high.toFixed(3)} m, the water at ${limits.water.toFixed(3)} m.`);
+  return faults;
+}

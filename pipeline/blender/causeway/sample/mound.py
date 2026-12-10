@@ -100,9 +100,9 @@ def stones(N, half, rng, edge, high):
     return pts, normals, tris
 
 
-def glb(meshes):
-    """A .glb in the agreed form: a material name a mesh; places, normals, the places as tiles of a metre, and the point colours (moss in the red, wet in the green, the hollow measure in the blue)."""
-    j = {"asset": {"generator": "mound.py", "version": "2.0"}, "scene": 0, "scenes": [{"name": "Scene", "nodes": list(range(len(meshes)))}], "nodes": [], "materials": [], "meshes": [], "accessors": [], "bufferViews": [], "buffers": []}
+def glb(meshes, generator="mound.py"):
+    """A .glb in the agreed form: a material name a mesh; places, normals, the places as tiles of a metre, and the point colours (moss in the red, wet in the green, the hollow measure in the blue); `generator`: the script that makes it (bed.py makes its file by these lines)."""
+    j = {"asset": {"generator": generator, "version": "2.0"}, "scene": 0, "scenes": [{"name": "Scene", "nodes": list(range(len(meshes)))}], "nodes": [], "materials": [], "meshes": [], "accessors": [], "bufferViews": [], "buffers": []}
     blob = bytearray()
 
     def view(data, target):
