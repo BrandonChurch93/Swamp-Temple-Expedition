@@ -1,6 +1,282 @@
 # hands_builder: report
 
-Written 2:19 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 4:12 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+
+## The paper on what the far row of the disc reads (the deputy's note n3771)
+
+Written 4:12 PM MT, Dec 10, 2026 (from the clock), by `mkcross4.py` from the records of one run. Labels: MEASURED (read from a record of the run), STATED (read from a line of the code or the config, by the script that wrote this paper, which finds each line by its text), UNKNOWN.
+
+### The run
+
+- One run, the counted one; no second run was made. By node alone: no page, no emulator, no picture opened, no still, no draw. No source line, test line or config number was changed; the scratch test lay untracked in `src/hands/` for the run and was moved out by one `mv`.
+- HEAD: 0813b65759419730daaa09893460db3feeaf1816 (branch agent/hands). COMMAND: `CROSS_OUT=/home/user/workspace/Swamp-Temple-Expedition/out/work/hands/cross4/records npx vitest run src/hands/zz-cross4.test.ts`. RC: 0. START: 4:08:07 PM MT, Dec 10, 2026; END: 4:11:17 PM MT (from the clock).
+- processes of earlier starts alive (pgrep -fc "vitest|cross3run"): 0; free disk: 892M; the need: under 5 MB of records.
+- `config/showcase.json`: sha256 ba53a955bcbd6fd68ceafe2132cc3d6d3c485115d5a0f8f0fb89e8681374434b before the run, ba53a955bcbd6fd68ceafe2132cc3d6d3c485115d5a0f8f0fb89e8681374434b after it.
+- The run's own last lines: `Tests  1 passed (1)`.
+- MEASURED: against the records of the uncounted run of 2:12 PM (`records/n3762/`): `cross4-dropped.tsv` has the same bytes as `cross3-dropped.tsv` (sha256 f4b73a98c12d); `cross4-far.tsv` has the same bytes as `cross3-far.tsv` (sha256 c469fbb9549d).
+- Faults written by the run: 0.
+
+### (a) Which values place the words of the far row, and where each is read
+
+The row is made in `src/hands/messages.ts` line 497 (`wordsPlace(numbers, lies.p, eyes, false)`) and laid in the line after it; the rule itself is `src/walk/words.ts` line 22. STATED, each from the line named:
+
+| What | The value it reads | Where it is read |
+|---|---|---|
+| Height | The height of his eyes, `eyes[1]`, and nothing of the thing: the rule takes the way to the thing on the plan only (`dx`, `dz`). The eyes are `walker.head.p`. No number of the config sets it apart from the walk's own eye height (`walk.eyeHeightM` 1.65, config line 1720). | `src/walk/words.ts` line 28; `src/walk/words.ts` line 23; `src/hands/slot.ts` line 146 |
+| Height, second part | A step up of `lines * lineStepM` where a line at reading distance already stands at that tick (`lineStepM` is the letter height and `hands.build.wordsLineGapM`). | `src/hands/messages.ts` line 416; `src/hands/messages.ts` line 344 |
+| Distance | `Math.min(numbers.readDistanceM, awayM)` from his eyes on the plan; `numbers` is `world.table.numbers`, filled from `messages.readDistanceM` (1.5, config line 2059). | `src/walk/words.ts` line 27; `src/hands/messages.ts` line 331; `src/walk/table.ts` line 587 |
+| Side | None: the words stand on the straight line on the plan from his eyes toward the thing. | `src/walk/words.ts` line 28 |
+| When | Once, at the first tick he is further on the plan from the thing than `messages.dropFarM` (4, config line 2057) while the dropped row counts and the shut way does not show; the place is kept from that tick and shows for `hands.build.wordsFarSeconds`. | `src/hands/messages.ts` line 498; `src/hands/messages.ts` line 496; `src/hands/messages.ts` line 409 |
+| Letter height | The engine's own (`engine.wordsLetterHeightM`), not made smaller with distance. | `src/hands/messages.ts` line 474; `src/hands/numbers.ts` line 130 |
+| Not read | `hands.build.wordsAboveM` (0.15, config line 1948): it is read for the `.dropped` row only; the block of the far row holds no `wordsAboveM`. | `src/hands/messages.ts` line 486 |
+
+- STATED: `wordsAboveM` stands 0 times between lines 493 and 503 of `src/hands/messages.ts` (the far row's block).
+- MEASURED: far ways shown: 72; this file's own copy of the rule, at messages.readDistanceM 1.5, no lift and no step to the side, gives the engine's place within 1e-9 m in 64 of 72.
+- MEASURED: the 8 ways on which the copy and the engine differ are all of the idol in the table state escape.away (by 0.0191 to 0.06 m; the words there stand 1.519 to 1.559 m from his eyes on the plan); none is the disc's and each reads 0 from all four places: yes. UNKNOWN why they differ; it was not looked into. On those ways the grids of (d) place the words by the copy.
+- MEASURED over the 72 far ways shown: the words stand over his eyes by 0 to 0 m; from his eyes on the plan by 1.5 to 1.559 m; off the plan line to the thing by -0.026 to 0.001 m.
+
+### (b) Why the far row of the disc crosses and the other three do not
+
+MEASURED, by thing, over the far ways shown (a way is "over 0" where any of the four places counts a point of the thing behind the words; the down angle is from his eyes to the middle of the thing; the sheet's half height is the angle half the letter height takes at the words):
+
+| Thing | Far ways shown | Ways over 0 | Eyes over the thing, least to most (m) | Down angle to the thing, least to most (deg) | Half height of the sheet (deg) |
+|---|---|---|---|---|---|
+| machete | 18 | 0 | 0.289 to 3.644 | 4.129 to 42.256 | 0.668 to 0.668 |
+| lantern | 14 | 0 | 1.5 to 3.3 | 20.463 to 39.472 | 0.668 to 0.668 |
+| disc | 22 | 6 | 0 to 2.2 | 0 to 28.79 | 0.668 to 0.668 |
+| idol | 18 | 0 | 1.5 to 2.6 | 20.463 to 30.221 | 0.643 to 0.668 |
+
+- MEASURED: the down angle to the thing is within the sheet's half height on 6 of the 72 far ways; 6 of those are ways over 0, and 0 ways over 0 are not among them.
+- MEASURED, the ways over 0 (6):
+
+| Way | Table state | His feet (m) | His eyes (m) | The thing (m) | Eyes over the thing (m) | On the plan from the thing (m) | Under water |
+|---|---|---|---|---|---|---|---|
+| `cross:causeway.main.far.3` | causeway.flight | -2.2 | -0.55 | -0.55 | 0 | 4.009 | false |
+| `cross:causeway.main.far.4` | causeway.flight | -2.2 | -0.55 | -0.55 | 0 | 4.005 | false |
+| `cross:causeway.main.far.5` | causeway.flight | -2.2 | -0.55 | -0.55 | 0 | 4.004 | false |
+| `cross:causeway.other.far.3` | causeway.flight | -2.2 | -0.55 | -0.55 | 0 | 4.004 | false |
+| `cross:causeway.other.far.4` | causeway.flight | -2.2 | -0.55 | -0.55 | 0 | 4.005 | false |
+| `cross:causeway.other.far.5` | causeway.flight | -2.2 | -0.55 | -0.55 | 0 | 4.002 | false |
+
+- MEASURED, the other 16 far ways of the disc: eyes over the thing 1.6 to 2.2 m, his feet at 0 to 0 m.
+- STATED from (a): the words stand at the height of his eyes, on the plan line toward the thing, and read nothing of the thing's height. A thing lies behind them only where the straight line from his eyes to it passes through the sheet, which is where his eyes stand at about the thing's own height. MEASURED above: the down angle is within the sheet's half height on the ways over 0 and on no other far way of any thing.
+- UNKNOWN in this paper: what ground it is that brings his feet that low on those ways; the script reads no layout, only his place and the table's state.
+
+### (c) In which of the cases it crosses, by place, and the share in each
+
+MEASURED (`cross4-far.tsv`, the count B2: points of the thing's own shape behind the sheet of the words, of all its points): 88 rows (22 ways shown, the places [0,0.5,1,2] m back from where he stands); over 0 in 24 rows on 6 ways; the largest share 0.8182.
+
+| Way | Eyes over the thing (m) | 0 m back: behind of points (share) | 0.5 m back: behind of points (share) | 1 m back: behind of points (share) | 2 m back: behind of points (share) |
+|---|---|---|---|---|---|
+| `cross:causeway.main.far.0` | 2.2 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:causeway.main.far.1` | 2.2 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:causeway.main.far.3` | 0 | 11313 of 13827 (0.8182) | 9563 of 13827 (0.6916) | 8799 of 13827 (0.6364) | 7619 of 13827 (0.5510) |
+| `cross:causeway.main.far.4` | 0 | 11313 of 13827 (0.8182) | 9539 of 13827 (0.6899) | 8799 of 13827 (0.6364) | 7581 of 13827 (0.5483) |
+| `cross:causeway.main.far.5` | 0 | 11313 of 13827 (0.8182) | 9523 of 13827 (0.6887) | 8799 of 13827 (0.6364) | 7567 of 13827 (0.5473) |
+| `cross:causeway.main.far.7` | 2.2 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:causeway.other.far.0` | 2.2 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:causeway.other.far.1` | 2.2 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:causeway.other.far.3` | 0 | 11313 of 13827 (0.8182) | 9523 of 13827 (0.6887) | 8799 of 13827 (0.6364) | 7567 of 13827 (0.5473) |
+| `cross:causeway.other.far.4` | 0 | 11313 of 13827 (0.8182) | 9539 of 13827 (0.6899) | 8799 of 13827 (0.6364) | 7581 of 13827 (0.5483) |
+| `cross:causeway.other.far.5` | 0 | 11313 of 13827 (0.8182) | 9505 of 13827 (0.6874) | 8799 of 13827 (0.6364) | 7555 of 13827 (0.5464) |
+| `cross:causeway.other.far.7` | 2.2 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:gate.main.far.2` | 1.6 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:gate.main.far.3` | 1.6 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:gate.main.far.4` | 1.6 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:gate.main.far.5` | 1.6 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:gate.main.far.6` | 1.6 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:gate.other.far.2` | 1.6 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:gate.other.far.3` | 1.6 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:gate.other.far.4` | 1.6 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:gate.other.far.5` | 1.6 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+| `cross:gate.other.far.6` | 1.6 | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) | 0 of 13827 (0.0000) |
+
+### (d) What value of what it reads would bring every case to 0
+
+The grids were stated before the run (`plan-n3771.md`). Each changes one value in the test's memory alone: the words are placed anew by the test's own copy of the rule (equal to the engine's place on the ways counted in (a)) and the count B2 is made again from the four places. A row is one far way from one place. MEASURED:
+
+**distanceM**: the distance of the words from his eyes (what the row reads as `messages.readDistanceM`).
+
+| distanceM | Laid | Far ways of the disc | Disc rows over 0 | Largest disc share | Far ways of the others | Other rows over 0 | Largest other share |
+|---|---|---|---|---|---|---|---|
+| 0.25 |  | 22 | 24 of 88 | 1.0000 | 50 | 1 of 200 | 0.6637 |
+| 0.5 |  | 22 | 24 of 88 | 1.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.75 |  | 22 | 24 of 88 | 1.0000 | 50 | 0 of 200 | 0.0000 |
+| 1 |  | 22 | 24 of 88 | 1.0000 | 50 | 0 of 200 | 0.0000 |
+| 1.25 |  | 22 | 24 of 88 | 1.0000 | 50 | 0 of 200 | 0.0000 |
+| 1.5 | yes | 22 | 24 of 88 | 0.8182 | 50 | 0 of 200 | 0.0000 |
+| 1.75 |  | 22 | 24 of 88 | 0.7328 | 50 | 0 of 200 | 0.0000 |
+| 2 |  | 22 | 24 of 88 | 0.6364 | 50 | 0 of 200 | 0.0000 |
+| 2.25 |  | 22 | 24 of 88 | 0.6239 | 50 | 0 of 200 | 0.0000 |
+| 2.5 |  | 22 | 24 of 88 | 0.4545 | 50 | 0 of 200 | 0.0000 |
+| 2.75 |  | 22 | 24 of 88 | 0.4545 | 50 | 0 of 200 | 0.0000 |
+| 3 |  | 22 | 24 of 88 | 0.4545 | 50 | 0 of 200 | 0.0000 |
+| 3.25 |  | 22 | 24 of 88 | 0.4545 | 50 | 0 of 200 | 0.0000 |
+| 3.5 |  | 22 | 24 of 88 | 0.3692 | 50 | 0 of 200 | 0.0000 |
+| 3.75 |  | 22 | 24 of 88 | 0.2727 | 50 | 0 of 200 | 0.0000 |
+| 4 |  | 22 | 24 of 88 | 0.1447 | 50 | 0 of 200 | 0.0000 |
+
+- Values on this grid at which every far row of the disc reads 0 from all four places: none.
+- Of those, values at which every far row of the other things reads 0 as well: none.
+
+**liftM**: a lift of the words over the height of his eyes (the rule has no such number).
+
+| liftM | Laid | Far ways of the disc | Disc rows over 0 | Largest disc share | Far ways of the others | Other rows over 0 | Largest other share |
+|---|---|---|---|---|---|---|---|
+| -1 |  | 22 | 16 of 88 | 0.3949 | 50 | 24 of 200 | 0.4104 |
+| -0.95 |  | 22 | 16 of 88 | 0.4253 | 50 | 50 of 200 | 0.9031 |
+| -0.9 |  | 22 | 22 of 88 | 0.3039 | 50 | 39 of 200 | 0.3721 |
+| -0.85 |  | 22 | 16 of 88 | 0.3887 | 50 | 63 of 200 | 0.5635 |
+| -0.8 |  | 22 | 16 of 88 | 0.5577 | 50 | 66 of 200 | 0.7638 |
+| -0.75 |  | 22 | 26 of 88 | 0.1715 | 50 | 69 of 200 | 0.7785 |
+| -0.7 |  | 22 | 10 of 88 | 0.5723 | 50 | 55 of 200 | 0.4853 |
+| -0.65 |  | 22 | 20 of 88 | 0.0534 | 50 | 76 of 200 | 0.5228 |
+| -0.6 |  | 22 | 10 of 88 | 0.6480 | 50 | 54 of 200 | 0.9047 |
+| -0.55 |  | 22 | 10 of 88 | 0.0672 | 50 | 29 of 200 | 0.3225 |
+| -0.5 |  | 22 | 0 of 88 | 0.0000 | 50 | 22 of 200 | 0.7288 |
+| -0.45 |  | 22 | 0 of 88 | 0.0000 | 50 | 1 of 200 | 0.7313 |
+| -0.4 |  | 22 | 0 of 88 | 0.0000 | 50 | 1 of 200 | 0.3941 |
+| -0.35 |  | 22 | 0 of 88 | 0.0000 | 50 | 1 of 200 | 0.3103 |
+| -0.3 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.25 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.2 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.15 |  | 22 | 0 of 88 | 0.0000 | 50 | 3 of 200 | 0.8876 |
+| -0.1 |  | 22 | 0 of 88 | 0.0000 | 50 | 2 of 200 | 1.0000 |
+| -0.05 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0 | yes | 22 | 24 of 88 | 0.8182 | 50 | 0 of 200 | 0.0000 |
+| 0.05 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.1 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.15 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.2 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.25 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.3 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.35 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.4 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.45 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.5 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.55 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.6 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.65 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.7 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.75 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.8 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.85 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.9 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.95 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 1 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+
+- Values on this grid at which every far row of the disc reads 0 from all four places: -0.5, -0.45, -0.4, -0.35, -0.3, -0.25, -0.2, -0.15, -0.1, -0.05, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.
+- Of those, values at which every far row of the other things reads 0 as well: -0.3, -0.25, -0.2, -0.05, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.
+
+**sideM**: a step of the words to his right on the plan as he faces the thing, under 0 to his left (the rule has no such number).
+
+| sideM | Laid | Far ways of the disc | Disc rows over 0 | Largest disc share | Far ways of the others | Other rows over 0 | Largest other share |
+|---|---|---|---|---|---|---|---|
+| -1 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.95 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.9 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.85 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.8 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.75 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.7 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.65 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.6 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.55 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.5 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.45 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.4 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.35 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| -0.3 |  | 22 | 8 of 88 | 0.1686 | 50 | 0 of 200 | 0.0000 |
+| -0.25 |  | 22 | 18 of 88 | 0.5038 | 50 | 0 of 200 | 0.0000 |
+| -0.2 |  | 22 | 24 of 88 | 0.7921 | 50 | 0 of 200 | 0.0000 |
+| -0.15 |  | 22 | 24 of 88 | 0.8182 | 50 | 0 of 200 | 0.0000 |
+| -0.1 |  | 22 | 24 of 88 | 0.8182 | 50 | 0 of 200 | 0.0000 |
+| -0.05 |  | 22 | 24 of 88 | 0.8182 | 50 | 0 of 200 | 0.0000 |
+| 0 | yes | 22 | 24 of 88 | 0.8182 | 50 | 0 of 200 | 0.0000 |
+| 0.05 |  | 22 | 24 of 88 | 0.8182 | 50 | 0 of 200 | 0.0000 |
+| 0.1 |  | 22 | 24 of 88 | 0.8182 | 50 | 0 of 200 | 0.0000 |
+| 0.15 |  | 22 | 24 of 88 | 0.8182 | 50 | 0 of 200 | 0.0000 |
+| 0.2 |  | 22 | 24 of 88 | 0.7921 | 50 | 0 of 200 | 0.0000 |
+| 0.25 |  | 22 | 18 of 88 | 0.5038 | 50 | 0 of 200 | 0.0000 |
+| 0.3 |  | 22 | 9 of 88 | 0.1686 | 50 | 0 of 200 | 0.0000 |
+| 0.35 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.4 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.45 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.5 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.55 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.6 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.65 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.7 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.75 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.8 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.85 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.9 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 0.95 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+| 1 |  | 22 | 0 of 88 | 0.0000 | 50 | 0 of 200 | 0.0000 |
+
+- Values on this grid at which every far row of the disc reads 0 from all four places: -1, -0.95, -0.9, -0.85, -0.8, -0.75, -0.7, -0.65, -0.6, -0.55, -0.5, -0.45, -0.4, -0.35, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.
+- Of those, values at which every far row of the other things reads 0 as well: -1, -0.95, -0.9, -0.85, -0.8, -0.75, -0.7, -0.65, -0.6, -0.55, -0.5, -0.45, -0.4, -0.35, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.
+
+- values tried: distanceM 16 from 0.25 to 4; liftM 41 from -1 to 1; sideM 41 from -1 to 1; far ways 72; at the values as laid (distanceM 1.5, liftM 0, sideM 0) the counts equal the far table's in 864 of 864 rows.
+
+**dropFarM**: the distance past which the row shows (`messages.dropFarM`). He walks the same ways again; at the first tick he is further from the thing on the plan than the value, the words are placed by the test's own copy of the rule at that tick. The ways reached differ from value to value (the walk is 20 s at most, and a thing that is no longer down or has moved ends its way), so the count of ways is given with each value.
+
+| dropFarM | Laid | Far ways of the disc | Disc rows over 0 | Largest disc share | Far ways of the others | Other rows over 0 | Largest other share | Eyes over the disc, least to most (m) |
+|---|---|---|---|---|---|---|---|---|
+| 1 |  | 30 | 0 of 120 | 0.0000 | 91 | 0 of 364 | 0.0000 | 1 to 2 |
+| 1.5 |  | 28 | 0 of 112 | 0.0000 | 81 | 0 of 324 | 0.0000 | 0.6 to 2.2 |
+| 2 |  | 24 | 0 of 96 | 0.0000 | 77 | 0 of 308 | 0.0000 | 0.4 to 2.2 |
+| 2.5 |  | 22 | 8 of 88 | 0.5071 | 74 | 0 of 296 | 0.0000 | 0 to 2.2 |
+| 3 |  | 22 | 16 of 88 | 0.6364 | 66 | 0 of 264 | 0.0000 | 0 to 2.2 |
+| 3.5 |  | 22 | 24 of 88 | 0.7720 | 56 | 0 of 224 | 0.0000 | 0 to 2.2 |
+| 4 | yes | 22 | 24 of 88 | 0.8182 | 50 | 0 of 200 | 0.0000 | 0 to 2.2 |
+| 4.5 |  | 20 | 24 of 80 | 1.0000 | 39 | 0 of 156 | 0.0000 | 0 to 2.2 |
+| 5 |  | 20 | 24 of 80 | 1.0000 | 35 | 0 of 140 | 0.0000 | 0 to 2.2 |
+| 5.5 |  | 18 | 24 of 72 | 1.0000 | 34 | 0 of 136 | 0.0000 | 0 to 2.2 |
+| 6 |  | 16 | 24 of 64 | 1.0000 | 26 | 0 of 104 | 0.0000 | 0 to 2.2 |
+| 6.5 |  | 12 | 24 of 48 | 1.0000 | 24 | 0 of 96 | 0.0000 | 0 to 2.2 |
+| 7 |  | 8 | 24 of 32 | 1.0000 | 20 | 0 of 80 | 0.0000 | 0 to 1.6 |
+| 7.5 |  | 8 | 24 of 32 | 1.0000 | 17 | 0 of 68 | 0.0000 | 0 to 1.6 |
+| 8 |  | 8 | 24 of 32 | 1.0000 | 15 | 0 of 60 | 0.0000 | 0 to 1.6 |
+
+- Values on this grid at which every far row of the disc that is reached reads 0: 1, 1.5, 2.
+- Of those, values at which every far row of the other things reaches 0 as well: 1, 1.5, 2.
+- values tried: 15 from 1 to 8; ways walked: 136 (17 cases, 8 ways each, 20 s at most); at messages.dropFarM as laid (4): of the 72 far ways the engine showed, 72 are reached here, and in 64 of them the tick, the place of the words and the counts equal the engine's.
+
+What the grids say, MEASURED and no more:
+
+- distanceM: no value on the grid brings every far row of the disc to 0.
+- liftM: every far row of the disc reads 0 at 30 of the values tried, the others too at 24 (the values are listed above).
+- sideM: every far row of the disc reads 0 at 28 of the values tried, the others too at 28 (the values are listed above).
+- dropFarM: every far row of the disc reads 0 at 3 of the values tried, the others too at 3 (the values are listed above).
+- STATED, why no distance alone can do it where his eyes stand at the thing's height: the words stand on the plan line from his eyes to the thing and at his eyes' height, so with the thing at that height the straight line from his eyes to the thing runs through the middle of the sheet at any distance short of the thing (the rule never places them further than the thing: `Math.min(numbers.readDistanceM, awayM)`).
+- STATED, what "every case" is here: the far ways of this run (eight straight ways from each case, the row placed where it first shows). A lift or a step to the side is measured on those ways alone; by the rule of (a) the words would then stand on the line from his eyes to the thing wherever his eyes stand under or over the thing by the lift times his distance to the thing over his distance to the words, or the like to the side, and no such place is among the ways walked. Whether a walker comes to such a place is UNKNOWN here.
+- No grid was widened. No mend is begun and none is proposed here: the figures are the paper's whole say.
+
+### (e) What stays unknown without a page
+
+- UNKNOWN: what an eye sees. The count is of points of the thing's own shape behind the whole sheet of the line (its length by its letter height, turned as the engine turns it); the gaps between and inside letters, the letters' weight, the light, the water over the thing and the mist are not in it.
+- UNKNOWN: whether the thing is seen at all from those places (the rows over 0 are marked under water or not in (b); what the water shows of it is a matter of the picture).
+- UNKNOWN: whether a walker comes to stand there within the time the row counts. The eight ways are the test's own straight walks from the world's own step; a walker's way, a headset's own head height, a lowered or leaning head are not in the run (the head is fed at `walk.eyeHeightM` over his feet).
+- UNKNOWN: how the line reads in the `hands.build.wordsFarSeconds` s it shows (size in view, against what lies behind it), and whether the engine draws it over or under the thing where both lie on one line of sight.
+- UNKNOWN: the same for a place between the four measured ([0,0.5,1,2] m back) and for a way between the eight.
+
+### Lines that read against each other
+
+- n3771 point 1 names "messages.ts 498" for where the far rows do not read `hands.build.wordsAboveM`; by the script the place is made at line 497 and laid at line 498, and `wordsAboveM` is read at line 486 only. The paper names all three.
+- n3771 point 1 (c) says "the 88 cases" and its first lines "24 of 88 rows": the paper reads both as the 88 rows of (c), 22 ways by 4 places.
+
+### Records
+
+`records/n3771/` on `agent/hands-report`: the records of the run, `run.log` (the command, the clock, the raw output, the tree shown back), the scratch test and both scripts as `.txt`, the plan, `sha256.txt`.
+
+- `cross4-dropped.tsv`: sha256 `f4b73a98c12d45d439168d614a4e174aaf528c00f42bf5a1dfe2ae9de7165e27`, 13,443 bytes.
+- `cross4-far.tsv`: sha256 `c469fbb9549d1c29d25d2e2433ad5798a5c0938c3ce52faa768871f889c12faa`, 55,361 bytes.
+- `cross4-farm.tsv`: sha256 `bf7a209b6ba596308da686d2ac93ecb51ccd75f8eaa23906bc2875442073ed82`, 255,119 bytes.
+- `cross4-grid.tsv`: sha256 `f532eb3cc84237ab4fccecfdd6f556b9eda8b9fcacecdd8b9b1f1d0ec7b96ebf`, 592,612 bytes.
+- `cross4-notes.txt`: sha256 `bbc2c99abaee4ddc53f9e985e6c2b5605b2d458f7f417c1b439af7302308a0c4`, 20,727 bytes.
+- `cross4-why.tsv`: sha256 `5a7ac34c56c5b86ef19d2aa6c274db2bf97e69b1e4c144eb387fb3677d80a64a`, 13,127 bytes.
+- `zz-cross4.test.ts`: sha256 `c98b6ef2b12065b63462e240ad506233c14ce20ec1fcc19b94bc8e9ca5609708`.
 
 ## The same measure for `idol.dropped` and for the rows that end in `.dropped.far`, and the least `hands.build.wordsAboveM` at which a share reads 0 (the deputy's notes n3762, 1:58 PM, and n3767, 2:06 PM MT, Dec 10): the run of 2:12:12 PM, UNCOUNTED, and its records
 
@@ -918,7 +1194,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: The run of 2:12:12 PM is UNCOUNTED by the lead's ruling (lead-1416, point 1, by n3768); I do not start it again. Its records, the script and the paper are handed in here; the deputy makes the one counted run itself. I wait for the deputy's next note.
+- Next: the paper for n3771 is handed in; wait for the deputy's word. The heads 2183f3e6d, fec728586 and 0813b6575 wait; no page run and no emulator run without the lead's word.
 
 ## Asks
 

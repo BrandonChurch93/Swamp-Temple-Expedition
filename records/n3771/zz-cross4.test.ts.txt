@@ -1,0 +1,447 @@
+// Scratch, never committed (the deputy's note n3771). By code and without a draw, node alone.
+// What the far row of a thing that was let go reads, and where its words stand against the thing as the walker
+// sees it. The measure is that of zz-cross3.test.ts (the four ways A, B0, B1, B2, word for word), made for:
+//   1, 2. the cases of that file again (a hand lets go at the start of every unit; the thing that comes back to
+//      the hand in the states of the performer's whole take);
+//   3. the rows that end in `.far` again: from each case he walks away in WAYS ways on the plan, FAR_SECONDS at most;
+//   4. for each far way shown: the heights of his eyes, of the thing and of the words, and the place this file's own
+//      copy of the rule of src/walk/words.ts gives against the place the engine gave;
+//   5. three grids, each over one value the far row's place reads, in this file's memory alone: the distance (DIST),
+//      a lift over the height of his eyes (LIFT), a step to the side on the plan (SIDE); the words are placed anew
+//      by this file's copy of the rule and the measure is made again; the world is stepped no further;
+//   6. a grid over the distance past which the far row shows (FARS): he walks the same ways again and at the first
+//      tick he is further from the thing on the plan than each number the words are placed by this file's copy.
+// No file under config/ is written, no tracked file moves, no number of the world changes.
+// The files it writes lie in the folder named by CROSS_OUT.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { expect, it } from 'vitest';
+import { handHeld } from '../capture/hand-rest.ts';
+import { facing } from '../core/letters.ts';
+import { buildOf as performBuild } from '../perform/numbers.ts';
+import { worldOf } from '../perform/perform-node.ts';
+import { perform } from '../perform/take.ts';
+import type { TickInputs, World, WorldState } from '../walk/contract.ts';
+import { turnedBy } from '../walk/geometry.ts';
+import { makeState, slotOf, stepState } from '../walk/state.ts';
+import { allStates } from '../walk/table.ts';
+import { lineLengthM } from './messages.ts';
+import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
+import { bladeEnds, isRound, kindOf, sizeOf, waterOver } from './places.ts';
+import type { HandsSlot } from './slot.ts';
+
+type V = [number, number, number];
+const root = resolve(import.meta.dirname, '..', '..');
+const world = worldOf(root);
+const out = process.env.CROSS_OUT ?? '';
+const NO_CLOCK = 0;
+const LET_GO_PITCH_DEG = -35;
+const LET_GO_TICKS = { out: 6, open: 26, back: 30 };
+/** How far back from where he stands the measure is made again, in metres, and how many points of a thing are tried along each side (A). The file's own, as on Dec 9. */
+const BACK_M = [0, 0.5, 1, 2];
+const STEPS = 40;
+/** B2: how far apart the points of a thing's own shape stand at most, in metres. The file's own. */
+const GRAIN_M = 0.01;
+/** The values tried, stated in the plan before the run. In metres. DIST: for the distance the words stand from his eyes. LIFT: over the height of his eyes. SIDE: to his right on the plan as he faces the thing (under 0: to his left). FARS: for the distance past which the far row shows. */
+const DIST = Array.from({ length: 16 }, (_, i) => (i + 1) / 4);
+const LIFT = Array.from({ length: 41 }, (_, i) => (i - 20) / 20);
+const SIDE = Array.from({ length: 41 }, (_, i) => (i - 20) / 20);
+const FARS = Array.from({ length: 15 }, (_, i) => 1 + i / 2);
+/** The ways he walks away on the plan, evenly round from where his head faces, and the seconds he walks at most. Stated to the deputy before the run. */
+const WAYS = 8;
+const FAR_SECONDS = 20;
+
+const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a: V, b: V): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = (a: V): V => { const n = Math.hypot(a[0], a[1], a[2]); return [a[0] / n, a[1] / n, a[2] / n]; };
+const r3 = (n: number): number => Math.round(n * 1000) / 1000;
+const r4 = (n: number): number => Math.round(n * 10000) / 10000;
+
+/** Whether the straight line from the eyes to a point is cut by a sheet (its middle, its two ways of length one, its half sizes) before the point. */
+function cutBy(eyes: V, p: V, at: V, right: V, up: V, halfW: number, halfH: number): boolean {
+  const n = cross(right, up);
+  const d = sub(p, eyes);
+  const den = dot(n, d);
+  if (Math.abs(den) < 1e-12) return false;
+  const t = dot(n, sub(at, eyes)) / den;
+  if (!(t > 0 && t < 1)) return false;
+  const x: V = [eyes[0] + d[0] * t - at[0], eyes[1] + d[1] * t - at[1], eyes[2] + d[2] * t - at[2]];
+  return Math.abs(dot(x, right)) <= halfW && Math.abs(dot(x, up)) <= halfH;
+}
+
+/** The points of a box: its middle, its three ways of length one, its three sizes; no two neighbours further apart than the grain. */
+function boxPoints(mid: V, ways: [V, V, V], size: V): V[] {
+  const n = size.map((s) => Math.max(1, Math.ceil(s / GRAIN_M)));
+  const points: V[] = [];
+  for (let i = 0; i <= n[0]; i += 1) for (let j = 0; j <= n[1]; j += 1) for (let k = 0; k <= n[2]; k += 1) {
+    const [a, b, c] = [(i / n[0] - 0.5) * size[0], (j / n[1] - 0.5) * size[1], (k / n[2] - 0.5) * size[2]];
+    points.push([mid[0] + ways[0][0] * a + ways[1][0] * b + ways[2][0] * c, mid[1] + ways[0][1] * a + ways[1][1] * b + ways[2][1] * c, mid[2] + ways[0][2] * a + ways[1][2] * b + ways[2][2] * c]);
+  }
+  return points;
+}
+
+interface Pose { p: number[]; q: number[] }
+interface Words { id: string; at: number[] | null; showing: boolean; text: string; letterHeightM: number; why: string }
+interface Tool { id: string; name: string; returnPlace?: string }
+interface Share { backM: number; eyes: V; at: V; lineLongM: number; letterM: number; leansDeg: number; pointsA: number; behindA: number; behindB0: number; behindB1: number; pointsB2: number; behindB2: number }
+
+/** The measure of zz-cross2.test.ts for one line of words and the thing it names, from his eyes and from further back. */
+function sharesOf(w: World, tool: Tool, pose: Pose, words: Words, eyes0: V): Share[] {
+  const build = buildOf(w);
+  const kind = kindOf(w, tool.id);
+  // A, B0, B1: the points of the thing as the first measure tried them.
+  const points: V[] = [];
+  if (kind === 'blade') {
+    const ends = bladeEnds(w, pose as never);
+    const back: V = [2 * pose.p[0] - ends.from[0], 2 * pose.p[1] - ends.from[1], 2 * pose.p[2] - ends.from[2]];
+    for (let i = 0; i <= STEPS; i += 1) { const s = i / STEPS; points.push([back[0] + (ends.tip[0] - back[0]) * s, back[1] + (ends.tip[1] - back[1]) * s, back[2] + (ends.tip[2] - back[2]) * s]); }
+  } else {
+    const size = sizeOf(w, tool as never);
+    const n = 6;
+    for (let i = 0; i <= n; i += 1) for (let j = 0; j <= n; j += 1) for (let k = 0; k <= n; k += 1) points.push([pose.p[0] + (i / n - 0.5) * size[0], pose.p[1] + (j / n - 0.5) * size[1], pose.p[2] + (k / n - 0.5) * size[2]]);
+  }
+  // B2: the points of the thing's own shape, turned as it lies.
+  const ways: [V, V, V] = [turnedBy([1, 0, 0], pose.q as never) as V, turnedBy([0, 1, 0], pose.q as never) as V, turnedBy([0, 0, -1], pose.q as never) as V];
+  const mid = pose.p as V;
+  let shape: V[];
+  if (kind === 'blade') {
+    const [g, b] = [build.macheteGripM as V, build.macheteBladeM as V];
+    const f = ways[2];
+    const along = g[2] / 2 + b[2] / 2;
+    shape = [...boxPoints(mid, ways, g), ...boxPoints([mid[0] + f[0] * along, mid[1] + f[1] * along, mid[2] + f[2] * along], ways, b)];
+  } else if (isRound(w, tool as never)) {
+    const size = sizeOf(w, tool as never);
+    const r = Math.max(size[0], size[2]) / 2;
+    shape = boxPoints(mid, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [2 * r, size[1], 2 * r]).filter((p) => Math.hypot(p[0] - mid[0], p[2] - mid[2]) <= r + 1e-9);
+  } else {
+    shape = boxPoints(mid, ways, sizeOf(w, tool as never) as V);
+  }
+  const at = words.at as V;
+  const letterM = words.letterHeightM;
+  const half = lineLengthM(w, words.text, letterM) / 2;
+  const away = unit([eyes0[0] - at[0], 0, eyes0[2] - at[2]]);
+  const got: Share[] = [];
+  for (const backM of BACK_M) {
+    const eyes: V = [eyes0[0] + away[0] * backM, eyes0[1], eyes0[2] + away[2] * backM];
+    // A, as on Dec 9.
+    const f = unit(sub(at, eyes));
+    const r = unit(cross(f, [0, 1, 0]));
+    const u = cross(r, f);
+    const seen = (p: V): [number, number, number] => { const d = sub(p, eyes); const z = dot(d, f); return [dot(d, r) / z, dot(d, u) / z, z]; };
+    const flat = unit([f[0], 0, f[2]]);
+    const acrossWay: V = [-flat[2], 0, flat[0]];
+    const corner = (s: number, v: number): [number, number, number] => seen([at[0] + acrossWay[0] * half * s, at[1] + (letterM / 2) * v, at[2] + acrossWay[2] * half * s]);
+    const xs = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
+    const [x0, x1] = [Math.min(...xs.map((c) => c[0])), Math.max(...xs.map((c) => c[0]))];
+    const [y0, y1] = [Math.min(...xs.map((c) => c[1])), Math.max(...xs.map((c) => c[1]))];
+    const far = Math.min(...xs.map((c) => c[2]));
+    const behindA = points.filter((p) => { const s = seen(p); return s[2] > far && s[0] >= x0 && s[0] <= x1 && s[1] >= y0 && s[1] <= y1; }).length;
+    // B0: the same upright sheet, cut in the world.
+    const behindB0 = points.filter((p) => cutBy(eyes, p, at, acrossWay, [0, 1, 0], half, letterM / 2)).length;
+    // B1, B2: the sheet as the engine turns it.
+    const turn = facing(at, eyes);
+    const leansDeg = (Math.acos(Math.max(-1, Math.min(1, turn.up[1]))) * 180) / Math.PI;
+    const behindB1 = points.filter((p) => cutBy(eyes, p, at, turn.right as V, turn.up as V, half, letterM / 2)).length;
+    const behindB2 = shape.filter((p) => cutBy(eyes, p, at, turn.right as V, turn.up as V, half, letterM / 2)).length;
+    got.push({ backM, eyes, at, lineLongM: half * 2, letterM, leansDeg, pointsA: points.length, behindA, behindB0, behindB1, pointsB2: shape.length, behindB2 });
+  }
+  return got;
+}
+
+it('writes what the far row reads, where its words stand against the thing, and the measure over the values tried', () => {
+  expect(out).not.toBe('');
+  mkdirSync(out, { recursive: true });
+  const config = world.sources.config;
+  const laid = buildOf(world).wordsAboveM;
+  const eye = config.walk.eyeHeightM;
+  const hz = config.clock.tickHz;
+  const head = { p: [0, eye, 0] as V, q: [0, 0, 0, 1] as [number, number, number, number] };
+  const held = (hold: { yawDeg: number; pitchDeg: number; reachM: number }) => Object.fromEntries(HAND_NAMES.map((h) => [h, handHeld(h, head.p, 0, config.engine, hold)])) as TickInputs['hands'];
+  const atRest = () => held({ yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM });
+  const heldOut = () => held({ yawDeg: 0, pitchDeg: LET_GO_PITCH_DEG, reachM: config.engine.desktopHandFarM });
+  const grips = (open: HandName[]) => Object.fromEntries(HAND_NAMES.map((h) => [h, !open.includes(h)])) as TickInputs['grip'];
+  const inputs = (hands: TickInputs['hands'], grip: TickInputs['grip']): TickInputs => ({ head, hands, grip, move: { forward: 0, right: 0, run: false }, turnDeg: 0 });
+  const dropTicks = Math.ceil(config.messages.dropSeconds * hz);
+  const slotAt = (state: WorldState): HandsSlot => slotOf<HandsSlot>(state, HANDS);
+  const tools = world.table.tools as unknown as Tool[];
+  const noReach = new Set(allStates(world.table).filter((s) => s.noReach === true).map((s) => s.id));
+  const notes: string[] = [];
+  const faults: string[] = [];
+  const t0 = Date.now();
+  const lap = (what: string): void => { notes.push(`# clock: ${what} at ${Math.round((Date.now() - t0) / 1000)} s of the run`); };
+  const flush = (name: string, lines: string[]): void => writeFileSync(resolve(out, name), lines.join('\n') + '\n');
+
+  /** The first ticks at rest, as zz-cross2.test.ts takes them. */
+  const rested = (w: World, start: WorldState): WorldState => {
+    let first = start;
+    for (let i = 0; i < 4; i += 1) first = stepState(w, first, inputs(atRest(), grips([]))).state;
+    return first;
+  };
+  /** The hands named let go, as zz-cross2.test.ts lets one go: the state at the tick dropped words first show (the row named, or any), or null. */
+  const letGo = (w: World, first: WorldState, open: HandName[], want: string | null): { state: WorldState; words: Words } | null => {
+    let state = first;
+    const from = first.tick;
+    const bound = from + LET_GO_TICKS.back + dropTicks + 2 * hz;
+    const shown = (): Words | undefined => (slotAt(state).messages as unknown as Words[]).find((m) => (want === null ? m.id.endsWith('.dropped') : m.id === want) && m.showing);
+    while (!shown() && state.tick < bound) {
+      const t = state.tick + 1 - from;
+      const now = t >= LET_GO_TICKS.back ? inputs(atRest(), grips(open)) : t >= LET_GO_TICKS.open ? inputs(heldOut(), grips(open)) : t >= LET_GO_TICKS.out ? inputs(heldOut(), grips([])) : inputs(atRest(), grips([]));
+      state = stepState(w, state, now).state;
+    }
+    const words = shown();
+    return words && words.at !== null ? { state, words } : null;
+  };
+
+  const HEAD_CASES = 'where\trow\tthing\tkind\tunderWater\ttick\ttableAt\tbackM\teyes\twordsAt\tthingAt\tplanAwayM\tlineLongM\tletterM\tsheetLeansDeg\tpointsA\tbehindA\tshareA\tbehindB0\tshareB0\tbehindB1\tshareB1\tpointsB2\tbehindB2\tshareB2';
+  const rowsOf = (w: World, where: string, tool: Tool, pose: Pose, words: Words, state: WorldState): { lines: string[]; shares: Share[] } => {
+    const surface = waterOver(w, pose.p[0], pose.p[2]);
+    const under = surface !== null && surface > pose.p[1];
+    const eyes0 = state.walker.head.p as V;
+    const shares = sharesOf(w, tool, pose, words, eyes0);
+    const planAwayM = Math.hypot(eyes0[0] - pose.p[0], eyes0[2] - pose.p[2]);
+    const lines = shares.map((s) => [where, words.id, tool.id, kindOf(w, tool.id), under, state.tick, state.walker.table.at, s.backM, JSON.stringify(s.eyes.map(r3)), JSON.stringify(s.at.map(r3)), JSON.stringify((pose.p as V).map(r3)), r3(planAwayM), r3(s.lineLongM), r3(s.letterM), r3(s.leansDeg), s.pointsA, s.behindA, r3(s.behindA / s.pointsA), s.behindB0, r3(s.behindB0 / s.pointsA), s.behindB1, r3(s.behindB1 / s.pointsA), s.pointsB2, s.behindB2, r4(s.behindB2 / s.pointsB2)].join('\t'));
+    return { lines, shares };
+  };
+
+  interface Case { where: string; from: 'start' | 'take'; preset: string; taken: WorldState | null; open: HandName[]; tool: Tool; row: string; state: WorldState; shares: Share[]; lines: string[] }
+  const cases: Case[] = [];
+  const dropped: string[] = [HEAD_CASES];
+
+  // 1. A hand lets go at the start of every unit, as zz-cross2.test.ts.
+  for (const preset of Object.keys(config.units)) {
+    let start: WorldState;
+    try { start = makeState(world, config.seed, preset); } catch { notes.push(`# start ${preset}: no state is made at this preset`); continue; }
+    const first = rested(world, start);
+    const inHand = Object.entries(slotAt(first).things).filter(([, t]) => t.place === 'hand');
+    if (inHand.length === 0) { notes.push(`# start ${preset}: nothing is in a hand`); continue; }
+    for (const hand of HAND_NAMES) {
+      const got = letGo(world, first, [hand], null);
+      if (!got) { notes.push(`# start ${preset}.${hand}: no dropped words show (the hand holds ${slotAt(first).hands[hand].holds ?? 'nothing'}; the table stands in ${first.walker.table.at})`); continue; }
+      const tool = tools.find((t) => got.words.id === t.id + '.dropped');
+      const pose = tool ? (slotAt(got.state).things[tool.id].pose as Pose | null) : null;
+      if (!tool || !pose) continue;
+      const where = 'cross:' + preset + '.' + hand;
+      const made = rowsOf(world, where, tool, pose, got.words, got.state);
+      dropped.push(...made.lines);
+      cases.push({ where, from: 'start', preset, taken: null, open: [hand], tool, row: got.words.id, state: got.state, shares: made.shares, lines: made.lines });
+    }
+  }
+  const startCases = cases.length;
+  lap('the unit starts measured');
+  flush('cross4-dropped.tsv', dropped);
+
+  // 2. The thing that comes back to the hand, in the states of the performer's whole take in which a thing let go stays within reach.
+  const back = tools.filter((t) => t.returnPlace === 'hand');
+  notes.push(`# the things that come back to the hand, by the table: ${back.map((t) => t.id).join(', ') || 'none'}`);
+  const takes: { at: string; tool: Tool; state: WorldState }[] = [];
+  const passed: string[] = [];
+  let ticks = 0;
+  try {
+    const name = performBuild(world).wholeTake;
+    perform(world, name, config.seed, (_was, _inputs, state) => {
+      ticks += 1;
+      const at = state.walker.table.at;
+      if (passed.includes(at)) return;
+      passed.push(at);
+      for (const tool of back) {
+        const place = state.walker.table.tools[tool.id];
+        if (place !== 'hand') continue;
+        if (noReach.has(at)) { notes.push(`# take ${at}: the ${tool.id} is in a hand; the state is marked noReach, so a thing let go there is lost and gets no words: no case`); continue; }
+        takes.push({ at, tool, state });
+      }
+    });
+    notes.push(`# take ${name}: ${ticks} ticks, ${passed.length} states of the table passed; the last is ${passed[passed.length - 1]}`);
+  } catch (e) { faults.push(`the take: ${String((e as Error).stack ?? e).slice(0, 600)}`); }
+  lap('the take played');
+  for (const taken of takes) {
+    const first = rested(world, taken.state);
+    const open = HAND_NAMES.filter((h) => slotAt(first).hands[h].holds === taken.tool.id);
+    const where = 'take:' + taken.at + '.' + (open.join('+') || 'none');
+    if (open.length === 0) { notes.push(`# ${where}: not reached: no hand holds the ${taken.tool.id} (its place in the hands' slot: ${slotAt(first).things[taken.tool.id]?.place})`); continue; }
+    const row = taken.tool.id + '.dropped';
+    const got = letGo(world, first, open, row);
+    if (!got) {
+      let state = first;
+      const bound = first.tick + LET_GO_TICKS.back + dropTicks + 2 * hz;
+      while (state.tick < bound) { const t = state.tick + 1 - first.tick; state = stepState(world, state, t >= LET_GO_TICKS.back ? inputs(atRest(), grips(open)) : t >= LET_GO_TICKS.open ? inputs(heldOut(), grips(open)) : t >= LET_GO_TICKS.out ? inputs(heldOut(), grips([])) : inputs(atRest(), grips([]))).state; }
+      const m = (slotAt(state).messages as unknown as Words[]).find((x) => x.id === row);
+      notes.push(`# ${where}: not reached: the row ${row} does not show within ${r3((bound - first.tick) / hz)} s of the letting go; at the end the table stands in ${state.walker.table.at}, has the ${taken.tool.id} as ${state.walker.table.tools[taken.tool.id]}, the hands' slot as ${slotAt(state).things[taken.tool.id]?.place}; the row's own why: ${m?.why ?? 'no such row'}`);
+      continue;
+    }
+    const pose = slotAt(got.state).things[taken.tool.id].pose as Pose | null;
+    if (!pose) { notes.push(`# ${where}: not reached: the thing has no pose`); continue; }
+    const made = rowsOf(world, where, taken.tool, pose, got.words, got.state);
+    dropped.push(...made.lines);
+    cases.push({ where, from: 'take', preset: taken.at, taken: taken.state, open, tool: taken.tool, row, state: got.state, shares: made.shares, lines: made.lines });
+  }
+  dropped.push(`# cases: ${cases.length} (${startCases} at the unit starts, ${cases.length - startCases} from the take)`);
+  flush('cross4-dropped.tsv', dropped);
+  lap('the take\'s cases measured');
+
+  // 3. The far rows: he walks away from each case.
+  const far: string[] = [HEAD_CASES];
+  interface Shown { where: string; c: Case; pose: Pose; words: Words; state: WorldState; shares: Share[] }
+  const farWays: Shown[] = [];
+  let farShown = 0;
+  let farTried = 0;
+  try {
+  for (const c of cases) {
+    const farId = c.row + '.far';
+    for (let k = 0; k < WAYS; k += 1) {
+      farTried += 1;
+      const a = (k * 2 * Math.PI) / WAYS;
+      const move = { forward: Math.cos(a), right: Math.sin(a), run: false };
+      let state = c.state;
+      const bound = c.state.tick + FAR_SECONDS * hz;
+      let words: Words | undefined;
+      while (state.tick < bound) {
+        state = stepState(world, state, { ...inputs(atRest(), grips(c.open)), move }).state;
+        words = (slotAt(state).messages as unknown as Words[]).find((m) => m.id === farId);
+        if (words?.showing && words.at !== null) break;
+      }
+      const where = c.where + '.far.' + k;
+      const thing = slotAt(state).things[c.tool.id];
+      const eyes = state.walker.head.p as V;
+      if (!(words?.showing && words.at !== null) || !thing?.pose) {
+        const lies = thing?.pose ? r3(Math.hypot(eyes[0] - thing.pose.p[0], eyes[2] - thing.pose.p[2])) : null;
+        notes.push(`# ${where}: not reached: the row ${farId} does not show within ${FAR_SECONDS} s; at the end the table stands in ${state.walker.table.at}, has the ${c.tool.id} as ${state.walker.table.tools[c.tool.id]}; he stands ${lies === null ? 'UNKNOWN (the thing has no pose)' : lies + ' m'} from it on the plan; the row's own why: ${words?.why ?? 'no such row'}`);
+        continue;
+      }
+      farShown += 1;
+      const madeFar = rowsOf(world, where, c.tool, thing.pose as Pose, words, state);
+      far.push(...madeFar.lines);
+      farWays.push({ where, c, pose: thing.pose as Pose, words, state, shares: madeFar.shares });
+    }
+  }
+  } catch (e) { faults.push(`the far rows: ${String((e as Error).stack ?? e).slice(0, 600)}`); }
+  far.push(`# far rows shown: ${farShown} of ${farTried} ways tried (${cases.length} cases, ${WAYS} ways each, ${FAR_SECONDS} s at most)`);
+  flush('cross4-far.tsv', far);
+  lap('the far rows measured');
+  flush('cross4-notes.txt', notes);
+
+  // 4. What the far row's place reads, for each far way shown.
+  const numbers = world.table.numbers as unknown as { readDistanceM: number; dropFarM: number };
+  const readM = numbers.readDistanceM;
+  const farM = numbers.dropFarM;
+  const deg = (r: number): number => (r * 180) / Math.PI;
+  /** This file's own copy of the rule of src/walk/words.ts for a line not at the shut way, with three values to try: the distance, a lift over the eyes' height, a step to his right on the plan. */
+  const placed = (eyes: V, thing: V, reachM: number, liftM: number, sideM: number): V | null => {
+    const [dx, dz] = [thing[0] - eyes[0], thing[2] - eyes[2]];
+    const awayM = Math.hypot(dx, dz);
+    if (awayM === 0) return null;
+    const reach = Math.min(reachM, awayM);
+    const [ux, uz] = [dx / awayM, dz / awayM];
+    return [eyes[0] + ux * reach - uz * sideM, eyes[1] + liftM, eyes[2] + uz * reach + ux * sideM];
+  };
+  const gap = (a: V, b: V): number => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
+  const why: string[] = ['where\tthing\ttick\ttableAt\tunderWater\teyes\tfeetYM\tthingAt\teyesOverThingM\tplanAwayM\twordsAt\twordsOverEyesM\twordsFromEyesOnPlanM\twordsOffTheLineToThingM\tdownToThingDeg\tsheetHalfHighDeg\townCopyOffM\tpointsB2\tbehindB2at0\tbehindB2at0p5\tbehindB2at1\tbehindB2at2'];
+  let copyEqual = 0;
+  try {
+  for (const s of farWays) {
+    const eyes = s.state.walker.head.p as V;
+    const thing = s.pose.p as V;
+    const at = s.words.at as V;
+    const [dx, dz] = [thing[0] - eyes[0], thing[2] - eyes[2]];
+    const awayM = Math.hypot(dx, dz);
+    const [wx, wz] = [at[0] - eyes[0], at[2] - eyes[2]];
+    const along = (wx * dx + wz * dz) / awayM;
+    const off = (wx * -dz + wz * dx) / awayM;
+    const own = placed(eyes, thing, readM, 0, 0) as V;
+    const offM = gap(own, at);
+    if (offM < 1e-9) copyEqual += 1;
+    const surface = waterOver(world, thing[0], thing[2]);
+    why.push([s.where, s.c.tool.id, s.state.tick, s.state.walker.table.at, surface !== null && surface > thing[1], JSON.stringify(eyes.map(r3)), r3(eyes[1] - eye), JSON.stringify(thing.map(r3)), r3(eyes[1] - thing[1]), r3(awayM), JSON.stringify(at.map(r3)), r3(at[1] - eyes[1]), r3(Math.hypot(wx, wz)), r3(off), r3(deg(Math.atan2(eyes[1] - thing[1], awayM))), r3(deg(Math.atan2(s.words.letterHeightM / 2, along))), offM.toExponential(2), s.shares[0].pointsB2, ...s.shares.map((x) => x.behindB2)].join('\t'));
+  }
+  } catch (e) { faults.push(`what the far row reads: ${String((e as Error).stack ?? e).slice(0, 600)}`); }
+  why.push(`# far ways shown: ${farWays.length}; this file's own copy of the rule, at messages.readDistanceM ${readM}, no lift and no step to the side, gives the engine's place within 1e-9 m in ${copyEqual} of ${farWays.length}`);
+  why.push(`# read by code: messages.readDistanceM ${readM}, messages.dropFarM ${farM}, walk.eyeHeightM ${eye}, hands.build.wordsAboveM ${laid}, back places ${JSON.stringify(BACK_M)}`);
+  flush('cross4-why.tsv', why);
+  lap('what the far row reads written');
+
+  // 5. The three grids over what the place reads.
+  const TRIALS: { kind: string; values: number[]; laid: number; at: (v: number) => [number, number, number] }[] = [
+    { kind: 'distanceM', values: DIST, laid: readM, at: (v) => [v, 0, 0] },
+    { kind: 'liftM', values: LIFT, laid: 0, at: (v) => [readM, v, 0] },
+    { kind: 'sideM', values: SIDE, laid: 0, at: (v) => [readM, 0, v] },
+  ];
+  const grid: string[] = ['where\tthing\tkind\tvalue\tisLaid\twordsAt\tpointsB2\tbehindB2at0\tbehindB2at0p5\tbehindB2at1\tbehindB2at2'];
+  let laidRows = 0;
+  let laidEqual = 0;
+  try {
+  for (const trial of TRIALS) {
+    for (const v of trial.values) {
+      const isLaid = Math.abs(v - trial.laid) < 1e-9;
+      for (const s of farWays) {
+        const eyes = s.state.walker.head.p as V;
+        const [reachM, liftM, sideM] = trial.at(v);
+        const at = placed(eyes, s.pose.p as V, reachM, liftM, sideM) as V;
+        const shares = sharesOf(world, s.c.tool, s.pose, { ...s.words, at }, eyes);
+        if (isLaid) { laidRows += shares.length; laidEqual += shares.filter((x, i) => x.behindB2 === s.shares[i].behindB2 && x.pointsB2 === s.shares[i].pointsB2).length; }
+        grid.push([s.where, s.c.tool.id, trial.kind, v, isLaid, JSON.stringify(at.map(r3)), shares[0].pointsB2, ...shares.map((x) => x.behindB2)].join('\t'));
+      }
+    }
+    flush('cross4-grid.tsv', grid);
+    lap('the grid ' + trial.kind + ' measured');
+  }
+  } catch (e) { faults.push(`the grids: ${String((e as Error).stack ?? e).slice(0, 600)}`); }
+  grid.push(`# values tried: distanceM ${DIST.length} from ${DIST[0]} to ${DIST[DIST.length - 1]}; liftM ${LIFT.length} from ${LIFT[0]} to ${LIFT[LIFT.length - 1]}; sideM ${SIDE.length} from ${SIDE[0]} to ${SIDE[SIDE.length - 1]}; far ways ${farWays.length}`);
+  grid.push(`# at the values as laid (distanceM ${readM}, liftM 0, sideM 0) the counts equal the far table's in ${laidEqual} of ${laidRows} rows`);
+  flush('cross4-grid.tsv', grid);
+
+  // 6. The grid over the distance past which the far row shows.
+  const farm: string[] = ['where\tthing\tdropFarM\tisLaid\ttick\ttableAt\teyes\tthingAt\teyesOverThingM\tplanAwayM\twordsAt\tpointsB2\tbehindB2at0\tbehindB2at0p5\tbehindB2at1\tbehindB2at2'];
+  let farmWays = 0;
+  let farmSame = 0;
+  let farmShown = 0;
+  try {
+  for (const c of cases) {
+    const farId = c.row + '.far';
+    const lay = (slotAt(c.state).things[c.tool.id].pose as Pose).p as V;
+    for (let k = 0; k < WAYS; k += 1) {
+      farmWays += 1;
+      const where = c.where + '.far.' + k;
+      const a = (k * 2 * Math.PI) / WAYS;
+      const move = { forward: Math.cos(a), right: Math.sin(a), run: false };
+      let state = c.state;
+      const bound = c.state.tick + FAR_SECONDS * hz;
+      const done = new Set<number>();
+      let ended = '';
+      while (state.tick < bound && done.size < FARS.length) {
+        state = stepState(world, state, { ...inputs(atRest(), grips(c.open)), move }).state;
+        const thing = slotAt(state).things[c.tool.id];
+        if (!thing?.pose || thing.place !== 'down') { ended = `the thing is ${thing?.place ?? 'gone'} at tick ${state.tick}`; break; }
+        const p = thing.pose.p as V;
+        if (gap(p, lay) > 1e-3) { ended = `the thing lies ${r3(gap(p, lay))} m from where it lay, at tick ${state.tick}`; break; }
+        const row = (slotAt(state).messages as unknown as Words[]).find((m) => m.id === farId);
+        if (!row) { ended = `no row ${farId} at tick ${state.tick}`; break; }
+        const eyes = state.walker.head.p as V;
+        const awayM = Math.hypot(p[0] - eyes[0], p[2] - eyes[2]);
+        for (const d of FARS) {
+          if (done.has(d) || !(awayM > d)) continue;
+          done.add(d);
+          const at = placed(eyes, p, readM, 0, 0) as V;
+          const isLaid = Math.abs(d - farM) < 1e-9;
+          const shares = sharesOf(world, c.tool, thing.pose as Pose, { ...row, at, showing: true }, eyes);
+          if (isLaid) {
+            const was = farWays.find((x) => x.where === where);
+            if (was) { farmShown += 1; if (was.state.tick === state.tick && gap(was.words.at as V, at) < 1e-9 && shares.every((x, i) => x.behindB2 === was.shares[i].behindB2)) farmSame += 1; }
+          }
+          farm.push([where, c.tool.id, d, isLaid, state.tick, state.walker.table.at, JSON.stringify(eyes.map(r3)), JSON.stringify(p.map(r3)), r3(eyes[1] - p[1]), r3(awayM), JSON.stringify(at.map(r3)), shares[0].pointsB2, ...shares.map((x) => x.behindB2)].join('\t'));
+        }
+      }
+      for (const d of FARS) if (!done.has(d)) farm.push([where, c.tool.id, d, Math.abs(d - farM) < 1e-9, 'not reached: ' + (ended || `he is not further than this from the thing within ${FAR_SECONDS} s`)].join('\t'));
+    }
+    flush('cross4-farm.tsv', farm);
+  }
+  } catch (e) { faults.push(`the grid over the far distance: ${String((e as Error).stack ?? e).slice(0, 600)}`); }
+  farm.push(`# values tried: ${FARS.length} from ${FARS[0]} to ${FARS[FARS.length - 1]}; ways walked: ${farmWays} (${cases.length} cases, ${WAYS} ways each, ${FAR_SECONDS} s at most)`);
+  farm.push(`# at messages.dropFarM as laid (${farM}): of the ${farWays.length} far ways the engine showed, ${farmShown} are reached here, and in ${farmSame} of them the tick, the place of the words and the counts equal the engine's`);
+  flush('cross4-farm.tsv', farm);
+  lap('the grid over the far distance measured');
+  notes.push(`# the world after the run: messages.readDistanceM ${world.table.numbers.readDistanceM}, messages.dropFarM ${world.table.numbers.dropFarM}, hands.build.wordsAboveM ${buildOf(world).wordsAboveM}, walk.eyeHeightM ${config.walk.eyeHeightM}`);
+  if (faults.length > 0) notes.push(...faults.map((f) => '# FAULT: ' + f));
+  flush('cross4-notes.txt', notes);
+  expect(faults).toEqual([]);
+  expect(cases.length).toBeGreaterThan(0);
+}, NO_CLOCK);

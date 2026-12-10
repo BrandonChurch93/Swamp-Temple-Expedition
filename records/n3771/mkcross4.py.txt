@@ -1,0 +1,146 @@
+# The paper for n3771, made by code from the records of the counted run. Every figure is read from a record or the repo.
+import os, re, json, hashlib, subprocess, sys
+REPO='/home/user/workspace/Swamp-Temple-Expedition'; D=REPO+'/out/work/hands/cross4/'; R=D+'records/'; OLD='/home/user/workspace/hands-report-wt/records/n3762/'
+def sha(p): return hashlib.sha256(open(p,'rb').read()).hexdigest()
+def rows(fn):
+    lines=open(R+fn).read().rstrip('\n').split('\n'); head=lines[0].split('\t'); body=[]; notes=[]
+    for l in lines[1:]:
+        if l.startswith('#'): notes.append(l[2:]); continue
+        f=l.split('\t'); body.append(dict(zip(head,f)) if len(f)==len(head) else {'where':f[0],'thing':f[1],head[2]:f[2],'isLaid':f[3],'not':f[4]})
+    return body,notes
+def ln(path,frag):
+    hits=[i+1 for i,l in enumerate(open(REPO+'/'+path).read().split('\n')) if frag in l]
+    assert len(hits)==1,(path,frag,hits); return '`%s` line %d'%(path,hits[0])
+def num(x): return ('%.4f'%x).rstrip('0').rstrip('.') if isinstance(x,float) else str(x)
+def spans(vals):
+    vals=sorted(vals)
+    return ', '.join(num(v) for v in vals) if vals else 'none'
+log=open(D+'run.log').read(); g=lambda k: re.search(r'^%s: (.*)$'%k,log,re.M).group(1)
+far,farN=rows('cross4-far.tsv'); why,whyN=rows('cross4-why.tsv'); grid,gridN=rows('cross4-grid.tsv'); farm,farmN=rows('cross4-farm.tsv')
+notes=open(R+'cross4-notes.txt').read()
+BACK=['behindB2at0','behindB2at0p5','behindB2at1','behindB2at2']
+things=[]; [things.append(w['thing']) for w in why if w['thing'] not in things]
+disc=[t for t in things if any(int(w[b])>0 for w in why if w['thing']==t for b in BACK)]
+cfg=dict(re.findall(r'(messages\.readDistanceM|messages\.dropFarM|walk\.eyeHeightM|hands\.build\.wordsAboveM) ([0-9.]+)',' '.join(whyN)))
+backs=re.search(r'back places (\[[^\]]*\])',' '.join(whyN)).group(1)
+L=[]
+now=subprocess.run(['date','+%-I:%M %p'],env={'TZ':'America/Boise'},capture_output=True,text=True).stdout.strip()
+L+=["## The paper on what the far row of the disc reads (the deputy's note n3771)",'']
+L+=['Written %s MT, Dec 10, 2026 (from the clock), by `mkcross4.py` from the records of one run. Labels: MEASURED (read from a record of the run), STATED (read from a line of the code or the config, by the script that wrote this paper, which finds each line by its text), UNKNOWN.'%now,'']
+L+=['### The run','']
+L+=['- One run, the counted one; no second run was made. By node alone: no page, no emulator, no picture opened, no still, no draw. No source line, test line or config number was changed; the scratch test lay untracked in `src/hands/` for the run and was moved out by one `mv`.']
+L+=['- HEAD: %s. COMMAND: `%s`. RC: %s. START: %s.'%(g('HEAD'),g('COMMAND'),g('RC'),g('START'))]
+L+=['- %s.'%g('BEFORE THE RUN')]
+L+=['- %s.'%g('config/showcase.json').join(['`config/showcase.json`: ',''])]
+tests=re.search(r'Tests\s+(.*)',log); L+=['- The run\'s own last lines: `%s`.'%(tests.group(0).strip() if tests else 'UNKNOWN')]
+same=[(a,b,sha(R+a)==sha(OLD+b)) for a,b in [('cross4-dropped.tsv','cross3-dropped.tsv'),('cross4-far.tsv','cross3-far.tsv')] if os.path.exists(OLD+b)]
+L+=['- MEASURED: against the records of the uncounted run of 2:12 PM (`records/n3762/`): '+'; '.join('`%s` %s `%s` (sha256 %s)'%(a,'has the same bytes as' if s else 'DIFFERS from',b,sha(R+a)[:12]) for a,b,s in same)+'.']
+faults=[l for l in notes.split('\n') if 'FAULT' in l]; L+=['- Faults written by the run: %d.'%len(faults)]+['  '+f for f in faults]+['']
+# (a)
+vals=lambda k: [float(w[k]) for w in why]
+L+=['### (a) Which values place the words of the far row, and where each is read','']
+L+=['The row is made in %s (`wordsPlace(numbers, lies.p, eyes, false)`) and laid in the line after it; the rule itself is %s. STATED, each from the line named:'%(ln('src/hands/messages.ts','const spot = wordsPlace(numbers, lies.p, eyes, false);'),ln('src/walk/words.ts','export function wordsPlace')),'']
+L+=['| What | The value it reads | Where it is read |','|---|---|---|']
+L+=['| Height | The height of his eyes, `eyes[1]`, and nothing of the thing: the rule takes the way to the thing on the plan only (`dx`, `dz`). The eyes are `walker.head.p`. No number of the config sets it apart from the walk\'s own eye height (`walk.eyeHeightM` %s, config line %s). | %s; %s; %s |'%(cfg['walk.eyeHeightM'],ln('config/showcase.json','"eyeHeightM"').split(' line ')[1],ln('src/walk/words.ts','eyes[0] + (dx / awayM) * reach, eyes[1], eyes[2] + (dz / awayM) * reach'),ln('src/walk/words.ts','const [dx, dz] = [thing[0] - eyes[0], thing[2] - eyes[2]]'),ln('src/hands/slot.ts','const words = wordsOf(world, table, slot.things, walker.head.p'))]
+L+=['| Height, second part | A step up of `lines * lineStepM` where a line at reading distance already stands at that tick (`lineStepM` is the letter height and `hands.build.wordsLineGapM`). | %s; %s |'%(ln('src/hands/messages.ts','const lineUp = (p: Vec3): Vec3'),ln('src/hands/messages.ts','const lineStepM = letterM + n.wordsLineGapM'))]
+L+=['| Distance | `Math.min(numbers.readDistanceM, awayM)` from his eyes on the plan; `numbers` is `world.table.numbers`, filled from `messages.readDistanceM` (%s, config line %s). | %s; %s; %s |'%(cfg['messages.readDistanceM'],ln('config/showcase.json','"readDistanceM"').split(' line ')[1],ln('src/walk/words.ts','const reach = Math.min(numbers.readDistanceM, awayM)'),ln('src/hands/messages.ts','const numbers = world.table.numbers;'),ln('src/walk/table.ts','readDistanceM: m.readDistanceM'))]
+L+=['| Side | None: the words stand on the straight line on the plan from his eyes toward the thing. | %s |'%ln('src/walk/words.ts','eyes[0] + (dx / awayM) * reach, eyes[1], eyes[2] + (dz / awayM) * reach')]
+L+=['| When | Once, at the first tick he is further on the plan from the thing than `messages.dropFarM` (%s, config line %s) while the dropped row counts and the shut way does not show; the place is kept from that tick and shows for `hands.build.wordsFarSeconds`. | %s; %s; %s |'%(cfg['messages.dropFarM'],ln('config/showcase.json','"dropFarM"').split(' line ')[1],ln('src/hands/messages.ts','if (state === undefined && spot.awayM > numbers.dropFarM)'),ln('src/hands/messages.ts','if (count && !shutShows) {'),ln('src/hands/messages.ts','const farTicks = Math.max(1, Math.round(n.wordsFarSeconds / world.tickSeconds))'))]
+L+=['| Letter height | The engine\'s own (`engine.wordsLetterHeightM`), not made smaller with distance. | %s; %s |'%(ln('src/hands/messages.ts','const base = { row: row.id, thing: tool.id, text, letterHeightM: letterM'),ln('src/hands/numbers.ts','export function letterHeightOf'))]
+L+=['| Not read | `hands.build.wordsAboveM` (%s, config line %s): it is read for the `.dropped` row only; the block of the far row holds no `wordsAboveM`. | %s |'%(cfg['hands.build.wordsAboveM'],ln('config/showcase.json','"wordsAboveM"').split(' line ')[1],ln('src/hands/messages.ts','topOverThing(world, tool, lies) + n.wordsAboveM')),'']
+blk=open(REPO+'/src/hands/messages.ts').read().split('\n'); i0=[i for i,l in enumerate(blk) if '// Once at reading distance for a walker who went far' in l][0]; i1=[i for i,l in enumerate(blk) if "floats: 'far'" in l][0]
+L+=['- STATED: `wordsAboveM` stands %d times between lines %d and %d of `src/hands/messages.ts` (the far row\'s block).'%(sum(l.count('wordsAboveM') for l in blk[i0:i1+1]),i0+1,i1+1)]
+eq=[n for n in whyN if 'own copy' in n][0]
+L+=['- MEASURED: %s.'%eq]
+offs=[w for w in why if float(w['ownCopyOffM'])>=1e-9]
+if offs: L+=['- MEASURED: the %d ways on which the copy and the engine differ are all of the %s in the table state %s (by %s to %s m; the words there stand %s to %s m from his eyes on the plan); none is the disc\'s and each reads 0 from all four places: %s. UNKNOWN why they differ; it was not looked into. On those ways the grids of (d) place the words by the copy.'%(len(offs),', '.join(sorted(set(w['thing'] for w in offs))),', '.join(sorted(set(w['tableAt'] for w in offs))),num(min(float(w['ownCopyOffM']) for w in offs)),num(max(float(w['ownCopyOffM']) for w in offs)),num(min(float(w['wordsFromEyesOnPlanM']) for w in offs)),num(max(float(w['wordsFromEyesOnPlanM']) for w in offs)),'yes' if all(int(w[b])==0 for w in offs for b in BACK) else 'NO')]
+L+=['- MEASURED over the %d far ways shown: the words stand over his eyes by %s to %s m; from his eyes on the plan by %s to %s m; off the plan line to the thing by %s to %s m.'%(len(why),num(min(vals('wordsOverEyesM'))),num(max(vals('wordsOverEyesM'))),num(min(vals('wordsFromEyesOnPlanM'))),num(max(vals('wordsFromEyesOnPlanM'))),num(min(vals('wordsOffTheLineToThingM'))),num(max(vals('wordsOffTheLineToThingM')))),'']
+# (b)
+L+=['### (b) Why the far row of the disc crosses and the other three do not','']
+L+=['MEASURED, by thing, over the far ways shown (a way is "over 0" where any of the four places counts a point of the thing behind the words; the down angle is from his eyes to the middle of the thing; the sheet\'s half height is the angle half the letter height takes at the words):','']
+L+=['| Thing | Far ways shown | Ways over 0 | Eyes over the thing, least to most (m) | Down angle to the thing, least to most (deg) | Half height of the sheet (deg) |','|---|---|---|---|---|---|']
+for t in things:
+    ws=[w for w in why if w['thing']==t]; ov=[w for w in ws if any(int(w[b])>0 for b in BACK)]
+    f=lambda k: (min(float(w[k]) for w in ws),max(float(w[k]) for w in ws))
+    L+=['| %s | %d | %d | %s to %s | %s to %s | %s to %s |'%(t,len(ws),len(ov),*map(num,f('eyesOverThingM')),*map(num,f('downToThingDeg')),*map(num,f('sheetHalfHighDeg')))]
+L+=['']
+over=[w for w in why if any(int(w[b])>0 for b in BACK)]; inside=[w for w in why if abs(float(w['downToThingDeg']))<=float(w['sheetHalfHighDeg'])]
+L+=['- MEASURED: the down angle to the thing is within the sheet\'s half height on %d of the %d far ways; %d of those are ways over 0, and %d ways over 0 are not among them.'%(len(inside),len(why),len([w for w in inside if w in over]),len([w for w in over if w not in inside]))]
+L+=['- MEASURED, the ways over 0 (%d):'%len(over),'','| Way | Table state | His feet (m) | His eyes (m) | The thing (m) | Eyes over the thing (m) | On the plan from the thing (m) | Under water |','|---|---|---|---|---|---|---|---|']
+for w in over: L+=['| `%s` | %s | %s | %s | %s | %s | %s | %s |'%(w['where'],w['tableAt'],w['feetYM'],json.loads(w['eyes'])[1],json.loads(w['thingAt'])[1],w['eyesOverThingM'],w['planAwayM'],w['underWater'])]
+L+=['']
+for t in disc:
+    rest=[w for w in why if w['thing']==t and w not in over]
+    L+=['- MEASURED, the other %d far ways of the %s: eyes over the thing %s to %s m, his feet at %s to %s m.'%(len(rest),t,num(min(float(w['eyesOverThingM']) for w in rest)),num(max(float(w['eyesOverThingM']) for w in rest)),num(min(float(w['feetYM']) for w in rest)),num(max(float(w['feetYM']) for w in rest)))]
+L+=['- STATED from (a): the words stand at the height of his eyes, on the plan line toward the thing, and read nothing of the thing\'s height. A thing lies behind them only where the straight line from his eyes to it passes through the sheet, which is where his eyes stand at about the thing\'s own height. '+('MEASURED above: the down angle is within the sheet\'s half height on the ways over 0 and on no other far way of any thing.' if sorted(w['where'] for w in inside)==sorted(w['where'] for w in over) else 'MEASURED above: the ways within the sheet\'s half height and the ways over 0 are not the same set; see the counts.')]
+L+=['- UNKNOWN in this paper: what ground it is that brings his feet that low on those ways; the script reads no layout, only his place and the table\'s state.','']
+# (c)
+dfar=[r for r in far if r['thing'] in disc and r['row'].endswith('.far')]
+ways=[]; [ways.append(r['where']) for r in dfar if r['where'] not in ways]
+L+=['### (c) In which of the cases it crosses, by place, and the share in each','']
+ov=[r for r in dfar if int(r['behindB2'])>0]
+L+=['MEASURED (`cross4-far.tsv`, the count B2: points of the thing\'s own shape behind the sheet of the words, of all its points): %d rows (%d ways shown, the places %s m back from where he stands); over 0 in %d rows on %d ways; the largest share %s.'%(len(dfar),len(ways),backs,len(ov),len(set(r['where'] for r in ov)),num(max(int(r['behindB2'])/int(r['pointsB2']) for r in dfar))),'']
+bm=[]; [bm.append(r['backM']) for r in dfar if r['backM'] not in bm]
+L+=['| Way | Eyes over the thing (m) | '+' | '.join('%s m back: behind of points (share)'%b for b in bm)+' |','|---|---|'+'---|'*len(bm)]
+wy={w['where']:w for w in why}
+for wn in ways:
+    cells=[]
+    for b in bm:
+        r=[x for x in dfar if x['where']==wn and x['backM']==b][0]; cells.append('%s of %s (%.4f)'%(r['behindB2'],r['pointsB2'],int(r['behindB2'])/int(r['pointsB2'])))
+    L+=['| `%s` | %s | %s |'%(wn,wy[wn]['eyesOverThingM'],' | '.join(cells))]
+L+=['']
+# (d)
+L+=['### (d) What value of what it reads would bring every case to 0','']
+L+=['The grids were stated before the run (`plan-n3771.md`). Each changes one value in the test\'s memory alone: the words are placed anew by the test\'s own copy of the rule (equal to the engine\'s place on the ways counted in (a)) and the count B2 is made again from the four places. A row is one far way from one place. MEASURED:','']
+kinds=[]; [kinds.append(r['kind']) for r in grid if r['kind'] not in kinds]
+names={'distanceM':'the distance of the words from his eyes (what the row reads as `messages.readDistanceM`)','liftM':'a lift of the words over the height of his eyes (the rule has no such number)','sideM':'a step of the words to his right on the plan as he faces the thing, under 0 to his left (the rule has no such number)'}
+answer=[]
+def table(rs,key,title):
+    ex='eyesOverThingM' in rs[0]; out=['| %s | Laid | Far ways of the disc | Disc rows over 0 | Largest disc share | Far ways of the others | Other rows over 0 | Largest other share |'%title+(' Eyes over the disc, least to most (m) |' if ex else ''),'|---|---|---|---|---|---|---|---|'+('---|' if ex else '')]; zero=[]; zeroall=[]
+    vs=[]; [vs.append(r[key]) for r in rs if r[key] not in vs]
+    for v in vs:
+        got=[r for r in rs if r[key]==v and 'not' not in r]
+        def part(sel):
+            xs=[(int(r[b]),int(r['pointsB2'])) for r in got if sel(r) for b in BACK]
+            return len(xs)//len(BACK),len(xs),sum(1 for a,_ in xs if a>0),max([a/p for a,p in xs] or [0.0])
+        dw,dr,do,dm=part(lambda r: r['thing'] in disc); ow,orr,oo,om=part(lambda r: r['thing'] not in disc)
+        laid=[r['isLaid'] for r in rs if r[key]==v][0]
+        out.append('| %s | %s | %d | %d of %d | %.4f | %d | %d of %d | %.4f |'%(v,'yes' if laid=='true' else '',dw,do,dr,dm,ow,oo,orr,om))
+        if ex: ev=[float(r['eyesOverThingM']) for r in got if r['thing'] in disc]; out[-1]+=' %s to %s |'%(num(min(ev)),num(max(ev))) if ev else ' |'
+        if do==0 and dr>0: zero.append(float(v))
+        if do==0 and oo==0 and dr>0: zeroall.append(float(v))
+    return out,zero,zeroall
+for k in kinds:
+    t,z,za=table([r for r in grid if r['kind']==k],'value',k)
+    L+=['**%s**: %s.'%(k,names.get(k,k)),'']+t+['']
+    L+=['- Values on this grid at which every far row of the disc reads 0 from all four places: %s.'%spans(z),'- Of those, values at which every far row of the other things reads 0 as well: %s.'%spans(za),'']
+    answer.append((k,z,za))
+L+=['- '+'; '.join(n for n in gridN)+'.','']
+t,z,za=table(farm,'dropFarM','dropFarM')
+L+=['**dropFarM**: the distance past which the row shows (`messages.dropFarM`). He walks the same ways again; at the first tick he is further from the thing on the plan than the value, the words are placed by the test\'s own copy of the rule at that tick. The ways reached differ from value to value (the walk is 20 s at most, and a thing that is no longer down or has moved ends its way), so the count of ways is given with each value.','']+t+['']
+L+=['- Values on this grid at which every far row of the disc that is reached reads 0: %s.'%spans(z),'- Of those, values at which every far row of the other things reaches 0 as well: %s.'%spans(za)]
+L+=['- '+'; '.join(farmN)+'.','']
+answer.append(('dropFarM',z,za))
+L+=['What the grids say, MEASURED and no more:','']
+for k,z,za in answer:
+    L+=['- %s: %s.'%(k,('no value on the grid brings every far row of the disc to 0' if not z else 'every far row of the disc reads 0 at %d of the values tried, the others too at %d (the values are listed above)'%(len(z),len(za))))]
+L+=['- STATED, why no distance alone can do it where his eyes stand at the thing\'s height: the words stand on the plan line from his eyes to the thing and at his eyes\' height, so with the thing at that height the straight line from his eyes to the thing runs through the middle of the sheet at any distance short of the thing (the rule never places them further than the thing: `Math.min(numbers.readDistanceM, awayM)`).']
+L+=['- STATED, what "every case" is here: the far ways of this run (eight straight ways from each case, the row placed where it first shows). A lift or a step to the side is measured on those ways alone; by the rule of (a) the words would then stand on the line from his eyes to the thing wherever his eyes stand under or over the thing by the lift times his distance to the thing over his distance to the words, or the like to the side, and no such place is among the ways walked. Whether a walker comes to such a place is UNKNOWN here.']
+L+=['- No grid was widened. No mend is begun and none is proposed here: the figures are the paper\'s whole say.','']
+# (e)
+L+=['### (e) What stays unknown without a page','']
+L+=['- UNKNOWN: what an eye sees. The count is of points of the thing\'s own shape behind the whole sheet of the line (its length by its letter height, turned as the engine turns it); the gaps between and inside letters, the letters\' weight, the light, the water over the thing and the mist are not in it.',
+    '- UNKNOWN: whether the thing is seen at all from those places (the rows over 0 are marked under water or not in (b); what the water shows of it is a matter of the picture).',
+    '- UNKNOWN: whether a walker comes to stand there within the time the row counts. The eight ways are the test\'s own straight walks from the world\'s own step; a walker\'s way, a headset\'s own head height, a lowered or leaning head are not in the run (the head is fed at `walk.eyeHeightM` over his feet).',
+    '- UNKNOWN: how the line reads in the %s s it shows (size in view, against what lies behind it), and whether the engine draws it over or under the thing where both lie on one line of sight.'%'`hands.build.wordsFarSeconds`',
+    '- UNKNOWN: the same for a place between the four measured (%s m back) and for a way between the eight.'%backs,'']
+L+=['### Lines that read against each other','']
+L+=['- n3771 point 1 names "messages.ts 498" for where the far rows do not read `hands.build.wordsAboveM`; by the script the place is made at %s and laid at %s, and `wordsAboveM` is read at %s only. The paper names all three.'%(ln('src/hands/messages.ts','const spot = wordsPlace(numbers, lies.p, eyes, false);').split('` ')[1],ln('src/hands/messages.ts','if (state === undefined && spot.awayM > numbers.dropFarM)').split('` ')[1],ln('src/hands/messages.ts','topOverThing(world, tool, lies) + n.wordsAboveM').split('` ')[1]),
+    '- n3771 point 1 (c) says "the 88 cases" and its first lines "24 of 88 rows": the paper reads both as the %d rows of (c), %d ways by %d places.'%(len(dfar),len(ways),len(bm)),'']
+L+=['### Records','']
+L+=['`records/n3771/` on `agent/hands-report`: the records of the run, `run.log` (the command, the clock, the raw output, the tree shown back), the scratch test and both scripts as `.txt`, the plan, `sha256.txt`.','']
+for fn in sorted(os.listdir(R)): L+=['- `%s`: sha256 `%s`, %s bytes.'%(fn,sha(R+fn),format(os.path.getsize(R+fn),','))]
+L+=['- `zz-cross4.test.ts`: sha256 `%s`.'%sha(D+'zz-cross4.test.ts'),'']
+txt='\n'.join(L)
+assert not re.search(r'\b(ga'+r'me|lev'+r'el|pla'+r'yer)s?\b',txt,re.I)
+open(D+'paper-n3771.md','w').write(txt+'\n'); print(len(txt),'chars',len(L),'lines')
