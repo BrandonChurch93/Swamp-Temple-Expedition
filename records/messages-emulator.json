@@ -1,0 +1,66 @@
+{
+  "view": "headset emulator",
+  "tick": 690,
+  "eyes": [
+    3.2670479176164897,
+    0.549999976158142,
+    65.71166517670089
+  ],
+  "readDistanceM": 1.5,
+  "firstThingWordsAwayM": 1.4810203305472518,
+  "showing": [
+    "machete.take",
+    "lantern.take"
+  ],
+  "lookDraws": true,
+  "drawn": {
+    "width": 1280,
+    "height": 720,
+    "lightest": 193,
+    "lines": [
+      {
+        "fromRow": 320,
+        "toRow": 341,
+        "fromColumn": 603,
+        "toColumn": 719,
+        "faces": 407,
+        "lettersBrightness": 0.6450139564423588,
+        "groundBrightness": 0.14982317683498372
+      },
+      {
+        "fromRow": 445,
+        "toRow": 468,
+        "fromColumn": 532,
+        "toColumn": 642,
+        "faces": 556,
+        "lettersBrightness": 0.5602505588300796,
+        "groundBrightness": 0.024179940398273356
+      }
+    ]
+  },
+  "kept": {
+    "width": 1280,
+    "height": 720,
+    "lightest": 180,
+    "lines": [
+      {
+        "fromRow": 321,
+        "toRow": 341,
+        "fromColumn": 605,
+        "toColumn": 720,
+        "faces": 380,
+        "lettersBrightness": 0.6941313247352451,
+        "groundBrightness": 0.1011566230490834
+      },
+      {
+        "fromRow": 445,
+        "toRow": 468,
+        "fromColumn": 533,
+        "toColumn": 643,
+        "faces": 387,
+        "lettersBrightness": 0.7013588115862229,
+        "groundBrightness": 0.1289357651177096
+      }
+    ]
+  }
+}

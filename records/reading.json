@@ -1,0 +1,571 @@
+{
+  "view": "desktop",
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "contrastRead": "the letters against the shadow round them, in the frame with the words, as (letters + 0.05) / (shadow + 0.05)",
+  "leastContrast": 4.5,
+  "lineComesInTicks": 24,
+  "lineGoesInTicks": 36,
+  "widthOfViewDegrees": 70,
+  "readDistanceM": 1.5,
+  "letterHeightM": 0.035,
+  "darkestPlace": "machete.leftBehind",
+  "brightestPlace": "lantern.dropped.far",
+  "emulator": "not read by this test",
+  "shutWay": {
+    "tableSeenSteppedAtTick": 1466,
+    "tableSeenSteppedOffSolidM": 4.458449547833105,
+    "linesShowAtTick": 1618,
+    "linesShowOffSolidM": 1.4658824526785978,
+    "solid": "Vine curtain across the boardwalk"
+  },
+  "pairsAtTheShutWay": [
+    {
+      "pair": "dropped-leftBehind",
+      "unsettled": null,
+      "message": "pair.dropped-leftBehind.machete.dropped.shutWay",
+      "text": "Pick up your machete.",
+      "tick": 1656,
+      "eyes": [
+        0.05734577594331615,
+        0.95,
+        46.11400712774612
+      ],
+      "at": [
+        -0.2796723860676515,
+        0.9925684001826693,
+        45.44399312903061
+      ],
+      "distanceM": 0.7512070744435995,
+      "letterHeightM": 0.017528165070350654,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 21.327010234015578,
+      "lettersHighPx": 32,
+      "facesHighPx": 31,
+      "lineFromPx": 478,
+      "lineToPx": 800,
+      "lettersBrightness": 0.7395798003343297,
+      "shadowBrightness": 0.0035286252863686823,
+      "contrastToShadow": 14.750608596993056,
+      "pixelsRoundTheLetters": 1653,
+      "groundBrightness": 0.021141087378021898,
+      "groundDarkest": 0.0029259090328390734,
+      "groundBrightest": 0.4490744169470202,
+      "contrast": 11.098787345472315,
+      "still": "pair.dropped-leftBehind.machete.dropped.shutWay.png",
+      "runsOfRows": 2,
+      "firstWarmRow": 347,
+      "lastWarmRow": 424,
+      "emptyRowsBetween": 19
+    },
+    {
+      "pair": "dropped-leftBehind",
+      "unsettled": null,
+      "message": "pair.dropped-leftBehind.lantern.leftBehind",
+      "text": "Your lantern is still on its hook at the dock.",
+      "tick": 1656,
+      "eyes": [
+        0.05734577594331615,
+        0.95,
+        46.11400712774612
+      ],
+      "at": [
+        0.06708185617918855,
+        0.95,
+        44.6838226111204
+      ],
+      "distanceM": 1.4302176557623356,
+      "letterHeightM": 0.03337174530112117,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 21.327010234015585,
+      "lettersHighPx": 34,
+      "facesHighPx": 25,
+      "lineFromPx": 326,
+      "lineToPx": 951,
+      "lettersBrightness": 0.7454208129903301,
+      "shadowBrightness": 0.014645385591769096,
+      "contrastToShadow": 12.30437108092068,
+      "pixelsRoundTheLetters": 3311,
+      "groundBrightness": 0.0028398988919174192,
+      "groundDarkest": 0.0006496691555879317,
+      "groundBrightest": 0.07975743505642666,
+      "contrast": 15.053412850341402,
+      "still": "pair.dropped-leftBehind.lantern.leftBehind.png",
+      "runsOfRows": 2,
+      "firstWarmRow": 282,
+      "lastWarmRow": 371,
+      "emptyRowsBetween": 26
+    },
+    {
+      "pair": "dropped-dropped",
+      "unsettled": {
+        "drawnAgain": 1,
+        "apart": [
+          {
+            "pixels": 26,
+            "fromColumn": 963,
+            "toColumn": 966,
+            "fromRow": 288,
+            "toRow": 322
+          }
+        ],
+        "apartStill": {
+          "pixels": 26,
+          "fromColumn": 963,
+          "toColumn": 966,
+          "fromRow": 288,
+          "toRow": 322
+        },
+        "steady": true
+      },
+      "message": "pair.dropped-dropped.machete.dropped.shutWay",
+      "text": "Pick up your machete.",
+      "tick": 1656,
+      "eyes": [
+        0.05734577594331615,
+        0.95,
+        46.11400712774612
+      ],
+      "at": [
+        -0.4583427857251211,
+        0.95,
+        45.5338646389002
+      ],
+      "distanceM": 0.7762087348130029,
+      "letterHeightM": 0.018111537145636736,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 21.32701023401558,
+      "lettersHighPx": 32,
+      "facesHighPx": 31,
+      "lineFromPx": 478,
+      "lineToPx": 800,
+      "lettersBrightness": 0.7454208129903301,
+      "shadowBrightness": 0.010767482594651486,
+      "contrastToShadow": 13.089579805307583,
+      "pixelsRoundTheLetters": 1684,
+      "groundBrightness": 0.048163024919661734,
+      "groundDarkest": 0.0018407152930000564,
+      "groundBrightest": 0.1838918277792772,
+      "contrast": 8.103059310176269,
+      "still": "pair.dropped-dropped.machete.dropped.shutWay.png",
+      "runsOfRows": 2,
+      "firstWarmRow": 283,
+      "lastWarmRow": 377,
+      "emptyRowsBetween": 25
+    },
+    {
+      "pair": "dropped-dropped",
+      "unsettled": {
+        "drawnAgain": 1,
+        "apart": [
+          {
+            "pixels": 1,
+            "fromColumn": 322,
+            "toColumn": 322,
+            "fromRow": 414,
+            "toRow": 414
+          }
+        ],
+        "apartStill": {
+          "pixels": 1,
+          "fromColumn": 322,
+          "toColumn": 322,
+          "fromRow": 414,
+          "toRow": 414
+        },
+        "steady": true
+      },
+      "message": "pair.dropped-dropped.lantern.dropped.shutWay",
+      "text": "Pick up your lantern.",
+      "tick": 1656,
+      "eyes": [
+        0.05734577594331615,
+        0.95,
+        46.11400712774612
+      ],
+      "at": [
+        -0.10100198641018178,
+        0.9939851616394032,
+        45.35412161916102
+      ],
+      "distanceM": 0.7774539822037316,
+      "letterHeightM": 0.018140592918087072,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 21.32701023401558,
+      "lettersHighPx": 33,
+      "facesHighPx": 31,
+      "lineFromPx": 486,
+      "lineToPx": 792,
+      "lettersBrightness": 0.7454208129903301,
+      "shadowBrightness": 0.010315093173722381,
+      "contrastToShadow": 13.18775734457247,
+      "pixelsRoundTheLetters": 1618,
+      "groundBrightness": 0.03797904108606617,
+      "groundDarkest": 0.0030788960387637737,
+      "groundBrightest": 0.5911625889241208,
+      "contrast": 9.041026171360558,
+      "still": "pair.dropped-dropped.lantern.dropped.shutWay.png",
+      "runsOfRows": 2,
+      "firstWarmRow": 347,
+      "lastWarmRow": 432,
+      "emptyRowsBetween": 20
+    }
+  ],
+  "messages": [
+    {
+      "unsettled": null,
+      "message": "machete.take",
+      "text": "Take the machete.",
+      "tick": 716,
+      "eyes": [
+        3.2670479176164897,
+        0.5499999999999998,
+        65.71166517670089
+      ],
+      "at": [
+        3.451554585394197,
+        0.6700000000000002,
+        64.24709066405134
+      ],
+      "distanceM": 1.4810203285428243,
+      "letterHeightM": 0.03455714099933245,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 21.327010234015507,
+      "lettersHighPx": 33,
+      "facesHighPx": 24,
+      "lineFromPx": 503,
+      "lineToPx": 772,
+      "lettersBrightness": 0.7605351160031925,
+      "shadowBrightness": 0.04776986181883116,
+      "contrastToShadow": 8.29023485279262,
+      "pixelsRoundTheLetters": 1263,
+      "groundBrightness": 0.2113678486127678,
+      "groundDarkest": 0.013252965102741463,
+      "groundBrightest": 0.8356783361654625,
+      "contrast": 3.101127856028111,
+      "still": "machete.take.png"
+    },
+    {
+      "unsettled": null,
+      "message": "machete.take.past",
+      "text": "Take the machete.",
+      "tick": 754,
+      "eyes": [
+        3.3391822456781557,
+        0.75,
+        64.89149786663991
+      ],
+      "at": [
+        3.60020449349393,
+        0.6700000000000002,
+        64.21272035016388
+      ],
+      "distanceM": 0.7316225329554642,
+      "letterHeightM": 0.017071192435627387,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 21.32701023401544,
+      "lettersHighPx": 35,
+      "facesHighPx": 24,
+      "lineFromPx": 506,
+      "lineToPx": 773,
+      "lettersBrightness": 0.758866308124573,
+      "shadowBrightness": 0.036875799491097636,
+      "contrastToShadow": 9.310605633131,
+      "pixelsRoundTheLetters": 713,
+      "groundBrightness": 0.2145959071822831,
+      "groundDarkest": 0.01202606450192113,
+      "groundBrightest": 0.8644030730151065,
+      "contrast": 3.056987225306308,
+      "still": "machete.take.past.png",
+      "nearestOnTheWay": false
+    },
+    {
+      "unsettled": null,
+      "message": "lantern.take",
+      "text": "Take the lantern.",
+      "tick": 720,
+      "eyes": [
+        3.2746410047808756,
+        0.5499999999999998,
+        65.62533177564184
+      ],
+      "at": [
+        3.155812240106874,
+        0.15000000000000005,
+        64.1858871543308
+      ],
+      "distanceM": 1.4987064733079762,
+      "letterHeightM": 0.03496981771051942,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 21.327010234015564,
+      "lettersHighPx": 26,
+      "facesHighPx": 24,
+      "lineFromPx": 514,
+      "lineToPx": 764,
+      "lettersBrightness": 0.739101435588838,
+      "shadowBrightness": 0.014654508414786813,
+      "contrastToShadow": 12.20489421288936,
+      "pixelsRoundTheLetters": 1233,
+      "groundBrightness": 0.02353599455061552,
+      "groundDarkest": 0.0069657980192996535,
+      "groundBrightest": 0.1400758068413531,
+      "contrast": 10.730818837918784,
+      "still": "lantern.take.png"
+    },
+    {
+      "unsettled": null,
+      "message": "lantern.take.past",
+      "text": "Take the lantern.",
+      "tick": 774,
+      "eyes": [
+        3.377147681500085,
+        0.75,
+        64.45983086134466
+      ],
+      "at": [
+        3.3704758433670925,
+        0.15000000000000005,
+        64.027903272389
+      ],
+      "distanceM": 0.7393280432427286,
+      "letterHeightM": 0.01725098767566358,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 21.32701023401547,
+      "lettersHighPx": 25,
+      "facesHighPx": 25,
+      "lineFromPx": 514,
+      "lineToPx": 764,
+      "lettersBrightness": 0.7316483361054658,
+      "shadowBrightness": 0.007627270353507962,
+      "contrastToShadow": 13.56386188883375,
+      "pixelsRoundTheLetters": 1215,
+      "groundBrightness": 0.012942685272364123,
+      "groundDarkest": 0.0059478687334927885,
+      "groundBrightest": 0.06414187372723042,
+      "contrast": 12.418414192580682,
+      "still": "lantern.take.past.png",
+      "nearestOnTheWay": false
+    },
+    {
+      "unsettled": null,
+      "message": "machete.dropped",
+      "text": "Pick up your machete.",
+      "tick": 970,
+      "eyes": [
+        3.3866390404555675,
+        0.95,
+        64.35191411002084
+      ],
+      "at": [
+        3.452348448608904,
+        -0.5265,
+        63.60479813931741
+      ],
+      "distanceM": 1.6560652915872596,
+      "letterHeightM": 0.035,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 19.31718242845485,
+      "lettersHighPx": 29,
+      "facesHighPx": 28,
+      "lineFromPx": 493,
+      "lineToPx": 785,
+      "lettersBrightness": 0.7321236249109534,
+      "shadowBrightness": 0.009266885937838082,
+      "contrastToShadow": 13.196637760439813,
+      "pixelsRoundTheLetters": 1411,
+      "groundBrightness": 0.011226482497070691,
+      "groundDarkest": 0.004932435521171097,
+      "groundBrightest": 0.6574802285456631,
+      "contrast": 12.774270103600564,
+      "still": "machete.dropped.png"
+    },
+    {
+      "unsettled": null,
+      "message": "machete.dropped.far",
+      "text": "Pick up your machete.",
+      "tick": 1188,
+      "eyes": [
+        3.1628072721595286,
+        0.95,
+        59.59050565761807
+      ],
+      "at": [
+        3.2719383638802557,
+        0.95,
+        61.10824716115072
+      ],
+      "distanceM": 1.5216599050792265,
+      "letterHeightM": 0.035,
+      "shownTicks": 24,
+      "goesInTicks": 211,
+      "capitalPx": 21.023433189138117,
+      "lettersHighPx": 34,
+      "facesHighPx": 30,
+      "lineFromPx": 480,
+      "lineToPx": 800,
+      "lettersBrightness": 0.7605351160031925,
+      "shadowBrightness": 0.09228330837900517,
+      "contrastToShadow": 5.696628263971351,
+      "pixelsRoundTheLetters": 1780,
+      "groundBrightness": 0.2595129829972459,
+      "groundDarkest": 0.14116478248339426,
+      "groundBrightest": 0.4577562859795998,
+      "contrast": 2.618743511674936,
+      "still": "machete.dropped.far.png",
+      "coming": {
+        "tick": 1164,
+        "shownTicks": 5,
+        "lettersBrightness": 0.37751597978999607,
+        "still": "machete.dropped.far.coming.png"
+      }
+    },
+    {
+      "unsettled": null,
+      "message": "lantern.dropped",
+      "text": "Pick up your lantern.",
+      "tick": 970,
+      "eyes": [
+        3.3866390404555675,
+        0.95,
+        64.35191411002084
+      ],
+      "at": [
+        3.452348448608904,
+        -0.24999999999999992,
+        63.60479813931741
+      ],
+      "distanceM": 1.4150971698084889,
+      "letterHeightM": 0.035,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 22.606585634930486,
+      "lettersHighPx": 33,
+      "facesHighPx": 33,
+      "lineFromPx": 476,
+      "lineToPx": 802,
+      "lettersBrightness": 0.7470801129774762,
+      "shadowBrightness": 0.00881583324937898,
+      "contrastToShadow": 13.552135010956295,
+      "pixelsRoundTheLetters": 1728,
+      "groundBrightness": 0.009128238598403933,
+      "groundDarkest": 0.004157842463782962,
+      "groundBrightest": 0.6195902606774765,
+      "contrast": 13.480532007577713,
+      "still": "lantern.dropped.png"
+    },
+    {
+      "unsettled": null,
+      "message": "lantern.dropped.far",
+      "text": "Pick up your lantern.",
+      "tick": 1188,
+      "eyes": [
+        3.1628072721595286,
+        0.95,
+        59.59050565761807
+      ],
+      "at": [
+        3.2719383638802557,
+        0.95,
+        61.10824716115072
+      ],
+      "distanceM": 1.5216599050792265,
+      "letterHeightM": 0.035,
+      "shownTicks": 24,
+      "goesInTicks": 211,
+      "capitalPx": 21.023433189138117,
+      "lettersHighPx": 33,
+      "facesHighPx": 31,
+      "lineFromPx": 488,
+      "lineToPx": 791,
+      "lettersBrightness": 0.7605351160031925,
+      "shadowBrightness": 0.0945169799332511,
+      "contrastToShadow": 5.608580502980058,
+      "pixelsRoundTheLetters": 1670,
+      "groundBrightness": 0.2605783658575836,
+      "groundDarkest": 0.14116478248339426,
+      "groundBrightest": 0.4577562859795998,
+      "contrast": 2.60976038612704,
+      "still": "lantern.dropped.far.png"
+    },
+    {
+      "unsettled": null,
+      "message": "machete.leftBehind",
+      "text": "Your machete is still in the mooring post.",
+      "tick": 1646,
+      "eyes": [
+        0.058453542663465044,
+        0.95,
+        46.1158824526786
+      ],
+      "at": [
+        0.06821152930922023,
+        0.95,
+        44.68386511937125
+      ],
+      "distanceM": 1.4320505791333182,
+      "letterHeightM": 0.03341451351311076,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 21.32701023401558,
+      "lettersHighPx": 32,
+      "facesHighPx": 31,
+      "lineFromPx": 337,
+      "lineToPx": 940,
+      "lettersBrightness": 0.7454208129903301,
+      "shadowBrightness": 0.01566065097633679,
+      "contrastToShadow": 12.11411707259785,
+      "pixelsRoundTheLetters": 3115,
+      "groundBrightness": 0.002301859513594878,
+      "groundDarkest": 0.0006496691555879317,
+      "groundBrightest": 0.11584653945283518,
+      "contrast": 15.208270229542709,
+      "still": "machete.leftBehind.png"
+    },
+    {
+      "unsettled": null,
+      "message": "lantern.leftBehind",
+      "text": "Your lantern is still on its hook at the dock.",
+      "tick": 1646,
+      "eyes": [
+        0.058453542663465044,
+        0.95,
+        46.1158824526786
+      ],
+      "at": [
+        0.06821152930922023,
+        1.0311495328175546,
+        44.68386511937125
+      ],
+      "distanceM": 1.4343479730778648,
+      "letterHeightM": 0.033468119371816846,
+      "shownTicks": 24,
+      "goesInTicks": null,
+      "capitalPx": 21.327010234015578,
+      "lettersHighPx": 34,
+      "facesHighPx": 25,
+      "lineFromPx": 326,
+      "lineToPx": 951,
+      "lettersBrightness": 0.7454208129903301,
+      "shadowBrightness": 0.010724094408114686,
+      "contrastToShadow": 13.098932487069522,
+      "pixelsRoundTheLetters": 3017,
+      "groundBrightness": 0.0026799734200542475,
+      "groundDarkest": 0.0006496691555879317,
+      "groundBrightest": 0.05425900988070615,
+      "contrast": 15.099111889216116,
+      "still": "lantern.leftBehind.png"
+    }
+  ]
+}
