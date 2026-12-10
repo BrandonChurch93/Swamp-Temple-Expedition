@@ -7,7 +7,7 @@ import { closeSync, existsSync, openSync, readFileSync, readSync, readdirSync, s
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT, readConfig, readFlags, rootPath } from './lib/config.mjs';
-import { makeRecord, sha256OfFile, writeJson, writeText } from './lib/record.mjs';
+import { makeRecord, readCodeHashes, sha256OfFile, writeJson, writeText } from './lib/record.mjs';
 import { runGate, gateText } from './lib/gate-core.mjs';
 
 const { flags } = readFlags();
@@ -28,6 +28,8 @@ const ctx = {
   exists: (path) => existsSync(rootPath(path)),
   sha256: (path) => { try { return sha256OfFile(rootPath(path)); } catch { return null; } },
   size: (path) => { try { return statSync(rootPath(path)).size; } catch { return null; } },
+  // The hashes of tools/ and src/ as they stand, as every record of a tool carries them: what a kept record is held to.
+  codeHashes: () => { try { return readCodeHashes(); } catch { return null; } },
   bytes: (path, n) => { try { const fd = openSync(rootPath(path), 'r'); const head = Buffer.alloc(n); const got = readSync(fd, head, 0, n, 0); closeSync(fd); return head.subarray(0, got); } catch { return null; } },
   run: (cmd, args) => {
     const got = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } });
