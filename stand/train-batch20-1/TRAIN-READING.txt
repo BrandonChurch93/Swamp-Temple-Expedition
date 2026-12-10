@@ -1,0 +1,72 @@
+PERFORM: THE FOUR AND THE WHOLE SUITE ON BATCH 20'S LAST HEAD (the deputy's notes n3672, n3676, n3682; the lead's word of 9:41 PM MT, Dec 9). Written 1:53 AM MT, Dec 10, 2026 (the clock). MEASURED where not said otherwise.
+Head: lead/batch20 442f07f1ff9ff6c8258a07e0ef919f52a449c03b (tree 3e9239ae8825a51b2f74de310465229300e51f45), fetched and the hash checked by git (fetch and ls-remote agree);
+lead/batch19 dc420ff785c04c6ee6c9326888bf5b4aaf877e67 and 7d874668a6b253249729892b30f043740596240d are its ancestors; 26 files differ from dc420ff78, 6 from 7d874668a (git diff --name-only).
+Checked out detached in my one scratch worktree; no merge, no commit, no tracked file edited, nothing pushed to it.
+git status of the tree: 0 lines before the run, after every step and at the end.
+One run, alone on the machine, 00:09:52 to 01:52:06 MT, Dec 10 (outer.out; the script: train-four.sh.txt). FIRST RED: none.
+Free disk before the start: 3,322 MB (the need: 2,400 MB). No draw ran beside it; text and git only (a proof push, a report push).
+
+step          rc  began     ended     raw log
+npm ci         0  00:09:53  00:09:58  npm-ci.log
+build          0  00:09:58  00:10:21  build.log        (npm run build)
+tsc            0  00:10:21  00:10:24  tsc.log          (npx tsc --noEmit -p .)
+the take       0  00:10:24  00:11:25  pre-take.log     (npm run perform -- --take whole; written under out/work/ only)
+                  sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322 (the same as on batch17's, batch18's and batch19's trees)
+npm test       0  00:11:26  01:50:53  test.log         (npm test -- --exclude tests/hands/reading.test.mjs --maxWorkers=1; 5,967 s)
+determinism    0  01:50:53  01:51:49  determinism.log
+kept-take      0  01:51:49  01:51:51  kept-take.log    (tests/tools/kept-take.test.mjs alone)
+parts check    0  01:51:51  01:52:04  parts-check.log  (npm run parts -- --check)
+
+LEFT OUT, as before (n3573; n3682): tests/hands/reading.test.mjs. Nothing else is left out.
+
+The raw test log: test.log, git blob ccd78ec2c3959c70aad842ebff20769399e18467, sha256 d60509eb9eb8401035df8b6670858c7f5c428d391c32bbe4d37a2b66d4d62a2e.
+Line numbers below are of that log with its colour codes stripped (sed 's/\x1b\[[0-9;]*m//g'), 1,397 lines.
+The test log's two lines, word for word (the log's lines 1393 and 1394):
+ Test Files  272 passed (272)
+      Tests  3017 passed | 1 expected fail | 2 skipped (3020)
+EVERY RED OF THE RUN: NONE. Lines beginning FAIL, with the cross or with the mark of a failed file: 0. Lines "has been closed": 0. Green file lines: 272.
+The 2 skipped stand in tests/tools/audiomap.test.mjs (19 tests | 2 skipped), as before.
+tests/tools: 40 green file lines. tests/world: 31 green file lines, their tests summed 346.
+Files the batch touches or adds, each a green file line: tests/core/standins.test.ts (27 tests, line 679); src/scenes/escape/made.test.ts (9, line 694);
+tests/tools/still.test.mjs (22, line 700); src/scenes/gate/stone.test.ts (10, line 749); src/scenes/flooded/made.test.ts (10, line 762);
+src/scenes/sideroom/made.test.ts (9, line 916); src/core/draw.test.ts (11, line 1003); tests/scenes/checks-parts.test.ts (10, line 1049);
+tests/scenes/checks.test.ts (8, line 1067); tests/tools/still-says.test.mjs (8, line 1157); tests/core/papers.test.ts (7, line 1166);
+src/scenes/escape/site-config.test.ts (4, line 1175); tests/tools/still-sheets.test.mjs (4, line 1224); tests/core/page.test.mjs (80 tests, line 1293).
+
+THE FOUR PLACES OF tests/core/page.test.mjs (n3672 point 4, n3682), as the file reads on 442f07f1f (the same file as on 7d874668a).
+The notes name them differently (n3672: 2061, 2070 to 2073, 3014, 3046; n3682: 2061, 2070 to 2071, 3012, 3044). On this head:
+ line 2061        the page's answer to the test carries "parts: window.showcase.testscene.parts()"
+ lines 2072-2073  "const flagged = ...flaggedModels ?? 0" and "expect(listed).toEqual({ ... standIn: listed.pieces > 0 || flagged > 0 ... })"
+                  (2070 and 2071 are the two comment lines above them)
+ line 3014        "expect(whole.record.part).toMatchObject({ ... standIn: thing.pieces > 0 || thing.flaggedModels > 0 ... })"
+                  (3012 and 3013 are the two expects before it, on the look and on drawnFrom)
+ line 3046        "expect(look.record.part).toMatchObject({ ... standIn: thing.pieces > 0 || thing.flaggedModels > 0 })"
+                  (3044 is the expect before it, on the distance to the part's middle)
+They lie in two cases. Both ran, and both read green:
+ A. the test that begins at line 2049, the log's line 1333:
+    "✓ a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part  79903ms"
+    Lines 2061 and 2072-2073 stand on its one straight way (no branch, no loop before them): they ran, and the expect of line 2073 held.
+    The part it asks: the first row of the first unit of parts/PARTS.json that has rows and a view "<unit>.test". READ by code from the register and the config
+    on this head (not printed by the log): landing.swamp-water-landing, whose row says "stand-in".
+ B. the test that begins at line 2957, the log's line 1346:
+    "✓ on the site as it ships, a look is of the part it is given: ... and with the part alone the view is whole  178706ms"
+    Its own two lines in the log (1284 and 1285), word for word:
+    "The look of boardwalk.loose-plank-standing-on-end-at-the-break (built: 0 stand-in, 1 built) at boardwalk.test on the site as it ships: 3513 of 57600 pixels are the part's own (1517 in the whole view); moved true, turned true."
+    "The parts of boardwalk before the camera of boardwalk.test as the list stands: 0 stand-in, 1 built; a look held of built."
+    So line 3014 ran for the one part of the unit that lay before the camera (a built one; no stand-in was there), and line 3046 ran for the look held of it; both expects held.
+WHAT THE RUN DOES NOT SHOW, said plainly: neither case prints the count of flagged models of the part it asked, nor the record's standIn word.
+Whether either of the two parts carries a flagged model, and so whether the words "a stand-in for a flagged model too" were tried in a browser by these two cases: UNKNOWN from the log.
+Case B's part had 0 stand-in pieces and 1 built model; the expect there says standIn = (0 > 0 or flaggedModels > 0), and it held, whichever the count was.
+The flag's own lines are tried without a browser in tests/core/standins.test.ts (27 tests, green) and the four made-files' tests named above (green): that much is in the log.
+To know it for a flagged part in a browser, one of the two cases would have to print or be given such a part; I start no run of my own for it.
+
+The determinism line, word for word:
+determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order
+kept-take alone: Test Files 1 passed (1); Tests 10 passed (10).
+The parts check's last line, word for word:
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+
+The machine during the run (memory-5s.txt, every 5 s, 1,211 lines): least free disk 2,257 MB (never under 300); least memory available 4,438 MB;
+the kernel's oom_kill count 5 on the first line and 5 on the last (it did not move). One gap of 20 s in the 5 s lines (01:00:19 to 01:00:39); none longer.
+No notice of the filter. Nothing mended, nothing loosened, no second way. Mends 10 and 11 are not in this run and stay unoffered.
+I judge nothing by this: these are the figures and the logs.
