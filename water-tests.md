@@ -491,3 +491,40 @@ YES. An answer only; nothing is laid for it.
 1. The room lines (c): laid with the rest, or the three cases stay text.
 2. The member's name and form (a, the engine's line 3), or my own name until it stands.
 3. The way the three standing terms are seen red once (d): one line broken in my working tree and put back, or another.
+
+## Added 8:56 PM MT: the lines named again as they read on the new main (the helper's note n3660)
+
+Main moved to `8b2bb151c` at 8:54 PM MT, after this paper was pushed. It holds my water `4df4761fa` (MEASURED: `git
+merge-base --is-ancestor`), and old main `c660244ee` is its ancestor.
+
+- Of the files this paper names, ONE differs between `c660244ee` and `8b2bb151c`: src/world/outside.ts (MEASURED by `git
+  diff --stat` over src/world/index.ts, pool.ts, inside.ts, outside.ts, src/core/draw.ts, standins.ts, look-hook.ts,
+  renderer.ts, src/capture/interface.ts, tests/world/pool.test.ts, index.test.ts and world/layout.json).
+  config/look.json differs too (my water's first values); the numbers this paper reads from it (`reachM`,
+  `mirrorKeepUnderM`, `fresnelFloor01`, `fresnelPower`, `rippleCount`, `mirrorScale01`) are read by the tests at their
+  run, not written into them.
+- So every line number of index.ts, pool.ts, inside.ts, the engine's files and the tests stands as written above.
+- src/world/outside.ts, each line this paper names, old main to new main (MEASURED: python difflib over the two files,
+  each line's own text found again unchanged):
+
+| At `c660244ee` | At `8b2bb151c` | The line |
+|---|---|---|
+| 294 to 300 | 311 to 317 | the shader's sum of the ripples |
+| 302 | 319 | the calm patches scale it |
+| 339, 340, 341 | 362, 363, 364 | the normal, the angle, the mirror's share |
+| 360 | 383 | the mix of the deep and the mirror |
+| 708 | 768 | standInTriangles reads the list |
+| 1116 to 1121 | 1183 to 1188 | the one sheet of open water |
+| 1117 to 1119 | 1184 to 1186 | the middle of the outside |
+| 1124, 1125 | 1191, 1192 | the skip at the water line; a sheet's own triangles |
+| 1127, 1128 | 1194, 1195 | the surface is set; the look's count |
+| 1251 | 1318 | the time is handed to the water |
+| 1321 to 1336 | 1388 to 1403 | the surround's blur in `beginFrame` |
+| 1405 | 1472 | the water is shown again after the mirror |
+| 1415 to 1418 | 1482 to 1485 | the picture's draw |
+
+- The cut of step 2: n3647 says a branch from main `c660244ee`; n3660, the newer, says "an offer is cut from that head"
+  (`8b2bb151c`). Two lines against each other, the newest taken: the branch of step 2 is cut from `8b2bb151c`, and the
+  check by `git merge-tree` named in d falls away (my water is in that head).
+- The lines the tests hold by text stand once each at `8b2bb151c` (MEASURED above in d for lead/batch18 `383553163`,
+  whose src/world/ and tests/world/ equal the new main's: `git diff --stat`, nothing).
