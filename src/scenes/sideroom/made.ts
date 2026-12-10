@@ -110,7 +110,7 @@ export function madeFaults(sources: WalkSources, drawn: DrawList): string[] {
     if (mine.length !== 1) { faults.push(`${row.part}: drawn ${mine.length} times`); continue; }
     const [t] = mine;
     const want = builtOf(sources, row.part)!;
-    if (t.is !== 'model' || t.standIn !== false) { faults.push(`${row.part}: it is not drawn as its made file`); continue; }
+    if (t.is !== 'model' || t.standIn !== readsStandIn(row.part)) { faults.push(`${row.part}: it is not drawn as its made file`); continue; }
     if (!thingOf(sources, row.part)) faults.push(`${row.part}: it is no thing of the layout`);
     if (t.unit !== UNIT) faults.push(`${row.part}: its unit is ${t.unit}, not ${UNIT}`);
     if (t.file !== want.file || JSON.stringify(t.files ?? {}) !== JSON.stringify(want.files)) faults.push(`${row.part}: it is not drawn from the file the table names`);
