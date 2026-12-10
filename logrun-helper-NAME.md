@@ -19,7 +19,7 @@ The two stay two, and mine reads both kinds as the tools' will. They do not beco
 
 1. They hold different things, and neither holds the other's. Mine takes the file as a value so that a test can hand it a broken copy (a row cut, a stray row, a wall's row left out: 18 of its 25 call lines ask for a fault of such a copy), and it holds the file against the layout's own list. The tools' reads the file from disk and holds the format, the kit's headings, the files and the ended rows. One helper would need both ways in, or one of the two holds would be lost.
 2. The roots' test uses both, on purpose: mine for the list of the layout, the tools' for the ended rows. That is the one file where the shared name is seen, and it already imports the tools' under another name.
-3. Becoming one moves test lines in nine test files (25 call lines of mine, 3 of the tools', the import lines). Each would have to be named to the lead before it moves. Reading both kinds moves no caller's line: the change lies inside the helper.
+3. Becoming one moves test lines in nine test files (25 call lines of mine; 7 of the tools': one each in the causeway's, the crossing's and the landing's test, four in the roots'; the import lines). Each would have to be named to the lead before it moves. Reading both kinds moves no caller's line: the change lies inside the helper.
 
 ## What "reads both kinds as the first does" asks of mine, in words
 
