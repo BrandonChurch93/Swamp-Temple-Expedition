@@ -1,0 +1,262 @@
+read by code 7:17 AM MT, Dec 10 (n3740); tools: git, du, ls
+=== hands-turn-wt
+kind: worktree of the main clone (.git is a file)
+branch: HEAD head: 23256994646f030b2c0bb4a28cb2688bc6451285
+detached; remote branches that hold the head (local refs, no fetch): 58
+status --porcelain: 2 lines (1 untracked)
+ M tools/seq.mjs
+?? node_modules
+du -sm whole: 1982
+largest, MB:
+53	planning
+113	pipeline
+236	out
+336	dist
+493	public
+730	references
+under out, MB:
+1	out/keep
+92	out/work
+144	out/look
+=== hands-bake-wt
+kind: worktree of the main clone (.git is a file)
+branch: agent/hands-bake head: 06c2db5949b1efde68811608162b0be8abbf14e0
+ls-remote origin agent/hands-bake: 06c2db5949b1efde68811608162b0be8abbf14e0
+status --porcelain: 0 lines ( untracked)
+du -sm whole: 1312
+largest, MB:
+4	src
+51	pipeline
+53	planning
+119	public
+352	out
+730	references
+under out, MB:
+1	out/keep
+77	out/look
+275	out/work
+=== hands-handin-wt
+kind: worktree of the main clone (.git is a file)
+branch: HEAD head: 1ab49d2bc6feee3d17e57ca821b505414ed71f1a
+detached; remote branches that hold the head (local refs, no fetch): 246
+status --porcelain: 218 lines (2 untracked)
+M  ASSETS.md
+M  config/look.json
+M  config/showcase.json
+A  out/look/boardwalk-preset-through-the-hook-scratch-merge-core-27cf7c3-sheets-bound-far-trunks-in-the-fog-preview-1280x720.json
+A  out/look/boardwalk-preset-through-the-hook-scratch-merge-core-27cf7c3-sheets-bound-far-trunks-in-the-fog-preview-1280x720.png
+A  out/look/boardwalk.look-clearer-air-near-the-eye-milky-far-hanging-moss-cards-scenes-near-56bcf6d-hero-54f69f6-scratch-merge-preview-1280x720.json
+A  out/look/boardwalk.look-clearer-air-near-the-eye-milky-far-hanging-moss-cards-scenes-near-56bcf6d-hero-54f69f6-scratch-merge-preview-1280x720.png
+A  out/look/boardwalk.look-colour-sheets-of-scenes-near-8fb30ec-greyer-fog-calmer-shafts-head-of-hero-preview-1280x720.json
+A  out/look/boardwalk.look-colour-sheets-of-scenes-near-8fb30ec-greyer-fog-calmer-shafts-head-of-hero-preview-1280x720.png
+A  out/look/boardwalk.look-duckweed-without-the-net-scenes-near-8a7bff8-hero-0ba709c-v56-scratch-merge-preview-1280x720.json
+du -sm whole: 962
+largest, MB:
+4	src
+39	out
+50	pipeline
+53	planning
+83	public
+730	references
+under out, MB:
+2	out/work
+38	out/look
+=== /tmp
+no clone and no tree; du -sm whole: 783; entries: 475
+8	/tmp/film
+9	/tmp/b22root
+9	/tmp/b24
+11	/tmp/bwQ7VolcWI32mYo9JsZqZ
+13	/tmp/PWczI4UTLKUNtqq05kKXP
+14	/tmp/b21root
+15	/tmp/emu
+15	/tmp/h15root
+17	/tmp/ring
+25	/tmp/Pptw6CQzTsO45Lkeot7fl
+30	/tmp/turn
+328	/tmp/next
+under /tmp/next, MB:
+5	/tmp/next/old-left.glb
+5	/tmp/next/old-right.glb
+5	/tmp/next/old137
+20	/tmp/next/whole-b.take.json
+20	/tmp/next/whole-c.before-39990325.take.json
+20	/tmp/next/whole-c.take.json
+25	/tmp/next/block
+31	/tmp/next/iv
+=== hands-turn-wt: what git does not hold (ignored and untracked), MB by du -sm
+link node_modules -> ../Swamp-Temple-Expedition/node_modules
+92	out/work/
+336	dist/
+tracked files in the tree, MB (git ls-files, sizes summed): 1264
+changed tracked files:  1 file changed, 22 insertions(+), 2 deletions(-)
+-- out/work, largest:
+1	out/work/seq
+39	out/work/takes
+52	out/work/hands
+-- out/look, largest:
+2	out/look/head-lichen-in-larger-gathered-flecks-lichenSizeTimes-1.3-lichenMore-0.02-lichenUp-0.08-hero-ebf894a-in-the-boardwalk-s-light-scratch-merge-sunlit-side-preview-1280x720.png
+2	out/look/head-lichen-in-larger-gathered-flecks-lichenSizeTimes-1.3-lichenMore-0.02-lichenUp-0.08-hero-ebf894a-in-the-boardwalk-s-light-scratch-merge-walker-side-preview-1280x720.png
+2	out/look/head-roots-greyer-with-long-grain-fern-cooler-darker-lichen-stronger-hero-ebf894a-in-the-boardwalk-s-light-scratch-merge-sunlit-side-preview-1280x720.png
+2	out/look/head-roots-greyer-with-long-grain-fern-cooler-darker-lichen-stronger-hero-ebf894a-in-the-boardwalk-s-light-scratch-merge-walker-side-preview-1280x720.png
+5	out/look/hall-of-roots-roots.test-film-2720x1530-on-e3d298a9.png
+=== hands-bake-wt: what git does not hold (ignored and untracked), MB by du -sm
+275	out/work/
+tracked files in the tree, MB (git ls-files, sizes summed): 1037
+changed tracked files: 
+-- out/work, largest:
+275	out/work/hands-bake
+-- out/look, largest:
+2	out/look/head-grain-along-the-roots-by-_ALONG-hero-5a3b6d3-v71-cooler-sky-light-in-the-boardwalk-s-light-scratch-merge-walker-side-preview-1280x720.png
+2	out/look/head-lichen-in-larger-gathered-flecks-lichenSizeTimes-1.3-lichenMore-0.02-lichenUp-0.08-hero-ebf894a-in-the-boardwalk-s-light-scratch-merge-sunlit-side-preview-1280x720.png
+2	out/look/head-lichen-in-larger-gathered-flecks-lichenSizeTimes-1.3-lichenMore-0.02-lichenUp-0.08-hero-ebf894a-in-the-boardwalk-s-light-scratch-merge-walker-side-preview-1280x720.png
+2	out/look/head-roots-greyer-with-long-grain-fern-cooler-darker-lichen-stronger-hero-ebf894a-in-the-boardwalk-s-light-scratch-merge-sunlit-side-preview-1280x720.png
+2	out/look/head-roots-greyer-with-long-grain-fern-cooler-darker-lichen-stronger-hero-ebf894a-in-the-boardwalk-s-light-scratch-merge-walker-side-preview-1280x720.png
+=== hands-handin-wt: what git does not hold (ignored and untracked), MB by du -sm
+link node_modules -> ../Swamp-Temple-Expedition/node_modules
+1	tests/hands/sheets.test.mjs
+2	out/work/
+tracked files in the tree, MB (git ls-files, sizes summed): 960
+changed tracked files:  216 files changed, 11297 insertions(+), 1346 deletions(-)
+-- out/work, largest:
+1	out/work/probe-A.raw
+1	out/work/probe-B.raw
+2	out/work/hands
+-- out/look, largest:
+2	out/look/boardwalk.look-near-water-dark-never-flat-black-roots-pale-on-a-darker-stone-scenes-near-8a7bff8-hero-a03922f-scratch-merge-preview-1280x720.png
+2	out/look/boardwalk.look-pale-haze-clear-near-air-shafts-cut-stubs-and-moss-cards-scenes-near-8a7bff8-hero-a03922f-scratch-merge-preview-1280x720.png
+2	out/look/boardwalk.look-the-head-of-hero-1ee4a71-far-off-stone-without-swirls-preview-1280x720.png
+2	out/look/causeway-head-of-hero-a03922f-moss-by-the-mask-on-band-and-crown-sunlit-side-from-the-causeway-scratch-merge-film-1280x720.png
+2	out/look/causeway-head-of-hero-a03922f-moss-by-the-mask-on-band-and-crown-sunlit-side-from-the-causeway-scratch-merge-preview-1280x720.png
+--- n3740, more readings, 7:19 AM MT; tools: git ls-tree, git merge-base, git ls-remote, du, python
+free now, MB (df): 548M
+tracked tree sizes, MB (git ls-tree -r -l, blob sizes summed):
+  0813b65759419730daaa09893460db3feeaf1816 1557.0
+  6bb77535190828a032d26d6ceb7752ac7fada920 1557.6
+  8a5d88116979acbffd4b908a7add6ce32b1fa954 1557.6
+files that differ, agent/hands head to main: 74; main to the engine's head: 5
+the kept site, MB (du -sm out/work/test-hands-reading-emulator): 340; desktop site folders there: 0
+  PNG the reading files keep under out/work (by path match): 200 files, 225.2 MB
+main clone, largest under out/work, MB:
+1	out/work/sound
+1	out/work/tmp
+1	out/work/walk
+6	out/work/stills
+40	out/work/takes
+340	out/work/test-hands-reading-emulator
+846	out/work/hands
+main clone: node_modules 900 MB; .git 6697 MB; dist  MB; whole 11876 MB
+caches, MB: ~/.npm 2; ~/.cache 420
+0	/home/user/.cache/thumbnails
+1	/home/user/.cache/dconf
+2	/home/user/.cache/fontconfig
+419	/home/user/.cache/ms-playwright
+--- n3740, folders in detail, 7:20 AM MT
+ls-remote origin main: 6bb77535190828a032d26d6ceb7752ac7fada920
+== hands-turn-wt head 23256994646f030b2c0bb4a28cb2688bc6451285
+  is an ancestor of main 6bb775351 (git merge-base --is-ancestor): yes
+  remote branches whose tip is this head (local refs): 
+  local branches at this head: 
+== hands-handin-wt head 1ab49d2bc6feee3d17e57ca821b505414ed71f1a
+  is an ancestor of main 6bb775351 (git merge-base --is-ancestor): yes
+  remote branches whose tip is this head (local refs): 
+  local branches at this head: 
+  MERGE_HEAD: 1b9581ca4e84bc42f110f35f88c9f328b68cbe72
+== hands-turn-wt: tools/seq.mjs against its head: 22	2	tools/seq.mjs; the patch is 7306 bytes
+  out/work, each folder MB and files:
+   52 MB, 62 files: out/work/hands
+   1 MB, 12 files: out/work/seq
+   39 MB, 3 files: out/work/takes
+  out/work/takes kinds:       3 json 
+  out/work/hands largest:
+1	hands-turn-wt/out/work/hands/eye.mjs
+2	hands-turn-wt/out/work/hands/curtain-t45-tick-3214-film.png
+2	hands-turn-wt/out/work/hands/curtain-t46a-tick-3214-film.png
+2	hands-turn-wt/out/work/hands/eye-lantern-near-rough.png
+36	hands-turn-wt/out/work/hands/reading
+  dist: 336 MB, index.html there: 1
+== hands-bake-wt/out/work/hands-bake:
+8	hands-bake-wt/out/work/hands-bake/k156t
+18	hands-bake-wt/out/work/hands-bake/h83
+18	hands-bake-wt/out/work/hands-bake/h84
+18	hands-bake-wt/out/work/hands-bake/h85
+18	hands-bake-wt/out/work/hands-bake/h86
+18	hands-bake-wt/out/work/hands-bake/h87
+18	hands-bake-wt/out/work/hands-bake/h88
+18	hands-bake-wt/out/work/hands-bake/h89
+18	hands-bake-wt/out/work/hands-bake/h90
+18	hands-bake-wt/out/work/hands-bake/h91
+  kinds:       4 out      12 log      54 json     103 glb     127 png 
+  newest file: 2026-12-08 23:18 hands-bake-wt/out/work/hands-bake/k167/idol.glb
+== hands-handin-wt: staged 205 files; unstaged 11; untracked: ?? node_modules ?? tests/hands/sheets.test.mjs 
+  tests/hands/sheets.test.mjs: 6004 bytes; the same file in a pushed commit? agent/hands-sheets: yes, main: yes, agent/hands: yes
+--- n3740, the rest, 7:20 AM MT
+== hands-handin-wt: MERGE_HEAD 1b9581ca4e84bc42f110f35f88c9f328b68cbe72 an ancestor of main 6bb775351: yes; of any remote branch (local refs): 246 branches
+  unstaged (git diff --numstat):
+-	-	public/models/hands/lantern-tin.colour.png
+-	-	public/models/hands/machete-steel.colour.png
+7	7	public/models/hands/models.json
+-	-	public/models/hands/rusted-tin.colour.png
+-	-	public/models/hands/sheath-leather.colour.png
+-	-	public/models/hands/tool-brass.colour.png
+-	-	public/models/hands/tool-copper.colour.png
+-	-	public/models/hands/tool-grip-wood.colour.png
+16	16	src/hands/model.json
+3	3	src/hands/parts.json
+18	2	tests/hands/page.test.mjs
+fatal: could not open 'hands-handin-wt/tests/hands/sheets.test.mjs' for reading: No such file or directory
+  sheets.test.mjs blob there: ; on main: 23d8121f85d368cc8f6d09e203f8e8501a4feef9; on agent/hands-sheets: 23d8121f85d368cc8f6d09e203f8e8501a4feef9
+== the recording's parts and seam PNG (n3505 point 4), by find:
+  22104592 bytes /home/user/workspace/Swamp-Temple-Expedition/out/work/hands/send/r4-s1.mp4
+  29989429 bytes /home/user/workspace/Swamp-Temple-Expedition/out/work/hands/send/r4-s2.mp4
+  7177004 bytes /home/user/workspace/Swamp-Temple-Expedition/out/work/hands/send/r2b-s1.mp4
+  10001337 bytes /home/user/workspace/Swamp-Temple-Expedition/out/work/hands/send/r2b-s2.mp4
+  22104592 bytes /home/user/workspace/Swamp-Temple-Expedition/out/work/hands/prev/r4-s1.mp4
+  29989429 bytes /home/user/workspace/Swamp-Temple-Expedition/out/work/hands/prev/r4-s2.mp4
+  7177004 bytes /home/user/workspace/Swamp-Temple-Expedition/out/work/hands/prev/r2b-s1.mp4
+  10001337 bytes /home/user/workspace/Swamp-Temple-Expedition/out/work/hands/prev/r2b-s2.mp4
+  seam PNG (name has seam): 8 files; folders:       4 /home/user/workspace/Swamp-Temple-Expedition/out/work/hands/prev/keep;      4 /home/user/workspace/Swamp-Temple-Expedition/out/work/hands/send;
+== /tmp by kind (du -sm, ls):
+  /tmp/next (my scratch tools and copies): 327 MB
+  folders with a random 21-letter name: 119, 103 MB
+   the largest holds: ssr
+  browser folders (playwright and the like): 35, 82 MB
+  the others: 320, 269 MB; the largest:
+   5 MB eye36
+   5 MB film41
+   5 MB z1
+   6 MB y1
+   6 MB x1
+   7 MB film
+   8 MB b22
+   8 MB b24
+   8 MB b22root
+   14 MB b21root
+   14 MB emu
+   14 MB h15root
+   17 MB ring
+   30 MB turn
+  /tmp/next by kind of file, MB:
+   87 MB .png
+   77 MB .glb
+   64 MB .json
+   44 MB .md
+   32 MB .jpg
+   5 MB .py
+   2 MB .tar
+   2 MB .out
+--- n3740, working files against pushed heads (git hash-object against git rev-parse <head>:<path>), 7:21 AM MT
+  handin public/models/hands/lantern-tin.colour.png 807406 bytes:  origin/agent/hands-bak
+  handin public/models/hands/machete-steel.colour.png 344480 bytes:  origin/agent/hands-bak
+  handin public/models/hands/models.json 4707 bytes:  origin/agent/hands-bak
+  handin public/models/hands/rusted-tin.colour.png 17339 bytes:  origin/agent/hands-bak
+  handin public/models/hands/sheath-leather.colour.png 202250 bytes:  origin/agent/hands-bak
+  handin public/models/hands/tool-brass.colour.png 65382 bytes:  origin/agent/hands-bak
+  handin public/models/hands/tool-copper.colour.png 68045 bytes:  origin/agent/hands-bak
+  handin public/models/hands/tool-grip-wood.colour.png 371339 bytes:  origin/agent/hands-bak
+  handin src/hands/model.json 8461 bytes: EQUAL TO NONE of main, agent/hands, agent/hands-bake
+  handin src/hands/parts.json 3676 bytes: EQUAL TO NONE of main, agent/hands, agent/hands-bake
+  handin tests/hands/page.test.mjs 25134 bytes:  origin/agent/hands-bak
+  handin tests/hands/sheets.test.mjs 6004 bytes:  origin/agent/hands-bak
+  turn tools/seq.mjs 24595 bytes: EQUAL TO NONE of main, agent/hands, agent/hands-bake
+--- git count-objects -v in the main clone (7:21 AM MT): count: 5724 size: 780796 in-pack: 109188 packs: 76 size-pack: 6068926 prune-packable: 260 garbage: 0 size-garbage: 0 
