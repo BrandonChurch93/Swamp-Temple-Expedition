@@ -24,6 +24,17 @@ How they are read in this kit:
 - A new builder's first reading of its rules stays as `AGENTS.md`, Memory, now has it, without `kit/PROGRESS.md` whole.
 - What was done and recorded under the cards stays as recorded. No slip or fault is taken out of a log.
 
+## Part B · For the lead
+
+From the mail of the Desert Tomb Expedition lead's chat to the lead (Dec 10, 2026, 2:37 PM MT), letter for letter as the lead's record holds it (`out/work/lead-clearing.md` in the lead's clone, lines 1154 and 1155). The numbers are the mail's own.
+
+> 3. A message to Brandon may be written at any point. Answer him first.
+> 6. At most two pictures per status, shared under fixed names so the attachment list stops growing. Text-only statuses are allowed.
+> 8. Three cuts in a row with nothing finished: stop and tell Brandon briefly.
+> On a wake-up: do not read the progress file; run the checks and the clock in one short command, take the next real step, send a lean status.
+
+`kit/shared/status.md` lines 3 and 10 give way, unedited.
+
 ## Why it exists
 
 Brandon, Dec 10, 2026, 1:13 AM MT, in the Desert Tomb Expedition lead's chat: "Can you fix your rules so this doesn’t keep happening?? Please fix yourself and continue the work. Send the update for the jungle chat as well it probably has the same issue"
