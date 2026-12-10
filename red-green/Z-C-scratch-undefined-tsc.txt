@@ -1,0 +1,8 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-look-part, HEAD 2467560978cd824b284e6eae75b6c93c855678c1
+tree against that head (git status --short -- src tests; nothing listed = equal): ?? tests/core/z-scratch-undefined.ts;
+when: 7:44 AM MT, Dec 10
+what: n3743: A PROBE, not a test of the tree: on the head 2467560978 with ONE scratch file, untracked, never committed (tests/core/z-scratch-undefined.ts, kept as out/work/red-green/Z-C-scratch-undefined.ts.txt): three rows written with a member set to undefined (a file row with part: undefined; a part row with file: undefined; a part row with piece: undefined). rc 0 = the type takes all three
+command: timeout 280 npx tsc --noEmit -p tsconfig.json
+--- output, raw ---
+--- end of output ---
+rc 0

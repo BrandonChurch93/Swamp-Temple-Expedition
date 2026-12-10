@@ -1,0 +1,8 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-look-part, HEAD 2467560978cd824b284e6eae75b6c93c855678c1
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:43 AM MT, Dec 10
+what: n3743: on the head 246756097 (one commit over dd2259c20), tsc
+command: timeout 280 npx tsc --noEmit -p tsconfig.json
+--- output, raw ---
+--- end of output ---
+rc 0

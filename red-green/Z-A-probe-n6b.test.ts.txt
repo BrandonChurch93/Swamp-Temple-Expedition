@@ -1,0 +1,48 @@
+// A scratch probe for n3742 A, never committed: N6b's own count (the places, every third pixel each way, where the wide
+// picture's byte is 0 that the widened shadow darkens, and the darkest there of 255), at 4 pixels a capital, for each of
+// the 8 messages of the config and three numbers of the least: 3 (the key as laid), 3.4586 and the most the bound allows.
+// The config is the head's own (the key at 3); the least is handed to the function by its number.
+import { resolve } from 'node:path';
+import { it } from 'vitest';
+import { readRawConfig } from './config-facts.ts';
+import { letterPicture } from './letters.ts';
+import { leastReachShortPx, widestShadowAt, wordsNumbers } from './words.ts';
+import { wordsFont } from './words-font.ts';
+it('probe', () => {
+  const C = readRawConfig(resolve(__dirname, '..', '..')) as any;
+  const look = wordsNumbers(C.engine, C.clock.tickHz);
+  const texts: string[] = [];
+  for (const item of C.messages.items) for (const key of ['take', 'dropped', 'leftBehind']) if (typeof item[key] === 'string') texts.push(item[key]);
+  for (const item of C.messages.neededLater) if (typeof item.dropped === 'string') texts.push(item.dropped);
+  const capitalPx = 4;
+  const top = new Map<number, { lit: number; dark: number }>();
+  console.log(`the key on this head: look.leastReachPx = ${look.leastReachPx}; ${texts.length} messages; ${capitalPx} pixels a capital`);
+  for (const text of texts) {
+    const p = letterPicture(wordsFont(), text, look);
+    const [W, H] = [p.widthPx, p.heightPx];
+    const scale = p.pixelsPerLetterHeight / capitalPx;
+    const read = (x: number, y: number): number => {
+      const [i, j] = [Math.floor(x * scale), Math.floor(y * scale)];
+      return i >= 0 && j >= 0 && i < W && j < H ? p.data[2 * (j * W + i) + 1] : 0;
+    };
+    const row: string[] = [];
+    for (const least of [3, 3.4586, 1e9]) {
+      const shortPx = leastReachShortPx(capitalPx, { near: p.reachLetterHeights, wide: p.wideLetterHeights }, least);
+      let [bare, lit, darkest] = [0, 0, 0];
+      for (let j = 1; j < H; j += 3) {
+        for (let i = 1; i < W; i += 3) {
+          if (p.wide[j * W + i] !== 0) continue;
+          bare += 1;
+          const widened = widestShadowAt(read, (i + 0.5) / scale, (j + 0.5) / scale, shortPx);
+          if (widened !== 0) lit += 1;
+          darkest = Math.max(darkest, widened);
+        }
+      }
+      const t = top.get(least) ?? { lit: 0, dark: 0 };
+      top.set(least, { lit: Math.max(t.lit, lit), dark: Math.max(t.dark, darkest) });
+      row.push(`least ${least}: lacks ${shortPx.toFixed(4)} px of the screen, places ${lit} of ${bare}, darkest ${darkest}`);
+    }
+    console.log(`${text} | ${row.join(' | ')}`);
+  }
+  for (const [least, t] of top) console.log(`over the ${texts.length} messages at least ${least}: highest places ${t.lit}, darkest ${t.dark} of 255`);
+});

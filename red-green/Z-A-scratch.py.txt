@@ -1,0 +1,9 @@
+# n3742 A: the scratch copy, never committed: the key engine.wordsStrongerLeastPx at 3.4586 in config/showcase.json. The old text must stand once.
+import io
+path = 'config/showcase.json'
+text = io.open(path, encoding='utf-8').read()
+old = '    "wordsStrongerLeastPx": 3,\n'
+new = '    "wordsStrongerLeastPx": 3.4586,\n'
+assert text.count(old) == 1
+io.open(path, 'w', encoding='utf-8', newline='').write(text.replace(old, new))
+print('scratch: the key at 3.4586')

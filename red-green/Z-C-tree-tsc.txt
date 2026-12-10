@@ -1,0 +1,8 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-look-part, HEAD dd2259c202b2daceeffd3a5402e81e05c81d7897
+tree against that head (git status --short -- src tests; nothing listed = equal):  M src/capture/interface.ts;
+when: 7:43 AM MT, Dec 10
+what: n3743: the tree of the one comment line, NOT YET COMMITTED (over dd2259c20: src/capture/interface.ts 890 alone, 1 added 1 removed): tsc
+command: timeout 280 npx tsc --noEmit -p tsconfig.json
+--- output, raw ---
+--- end of output ---
+rc 0

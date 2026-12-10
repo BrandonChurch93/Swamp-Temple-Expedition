@@ -359,3 +359,67 @@ turned, name them: it is three lines in two of the five files and one comment li
   does; that the 26 desktop records are equal before and after; that any line reads 4.5 (my estimate of section 6
   says 3 is likely short at the far words; the number stays 3 by the lead's word).
 - For hands: the key it reads in the config is now engine.wordsStrongerLeastPx.
+
+## 11. n3742 A (the lead's word of 7:36 AM MT, Dec 10): N6b's first ceiling is read at the key's number
+
+Written 7:45 AM MT, Dec 10, by engine. Branch agent/core-words-reach, head 60f06a79752f0c90c8ca7189da5302d042eb4106, ONE commit over
+8a5d88116979acbffd4b908a7add6ce32b1fa954 (MEASURED, git ls-remote and git rev-parse HEAD^). git diff --numstat of the two: src/core/letters.test.ts
+2 added 2 removed, and no other file (MEASURED). Nothing lands by it. No page, no build, no draw.
+
+### 11.1 The line and the sentence, before and after (copied from git by code, whole; red-green/Z-paper-gen.py.txt)
+
+The line, src/core/letters.test.ts 648, before (8a5d88116):
+    648:       { capitalPx: 4, least: 3, places: 1634, shadow: 26 },
+After (60f06a797):
+    648:       { capitalPx: 4, least: look.leastReachPx, places: 1634, shadow: 26 },
+The sentence of the comment stands on src/core/letters.test.ts 644 to 645; line 644 is the same bytes before and after (it ends
+"At 4 pixels a capital"), and line 645 alone changes. Before:
+    644:     // that it grows by no change unseen: the places of one message, and the widened shadow there of 255. At 4 pixels a capital
+    645:     // and the least 3 (the number the key started at): 673 to 1,634 places, 17 to 26 of 255. At the most the bound allows, at
+After:
+    644:     // that it grows by no change unseen: the places of one message, and the widened shadow there of 255. At 4 pixels a capital
+    645:     // and the key's own number, look.leastReachPx (these were measured at 3, where the key started): 673 to 1,634 places, 17 to 26 of 255. At the most the bound allows, at
+Said plainly: line 645 also holds the first words of the next sentence ("At the most the bound allows, at"); those
+words are the same bytes. No number changes: 1,634 and 26 stay. The row's message in a red run now prints the
+key's number where it printed 3.
+
+### 11.2 The runs (MEASURED; who: engine_builder, in out/work/wt-reclist; each log carries who, head, the tree against the head, when, command, rc)
+
+On the head 60f06a797, the key at 3 as laid, one at a time:
+- red-green/Z-A-head-letters.txt: timeout 250 npx vitest run src/core/letters.test.ts, whole: 26 of 26, rc 0.
+- red-green/Z-A-head-page-config.txt: timeout 250 npx vitest run src/core/page-config.test.ts: 7 of 7, rc 0. The
+  file is not touched: git diff of main against the head for it is empty.
+- red-green/Z-A-head-tsc.txt: timeout 280 npx tsc --noEmit -p tsconfig.json: rc 0, no error.
+Before the commit, on the tree that became the head: Z-A-tree-tsc.txt rc 0; Z-A-tree-letters.txt 26 of 26, rc 0.
+The edit itself, by code, each old text standing once: red-green/Z-A-edit.py.txt.
+
+### 11.3 The scratch run, the key at 3.4586: N6b is RED there (MEASURED)
+
+The scratch copy, never committed: the head 60f06a797 with config/showcase.json line 79 alone changed, the key
+engine.wordsStrongerLeastPx at 3.4586 in place of 3 (red-green/Z-A-scratch.py.txt; git diff --numstat 1 added
+1 removed). N6b run once, alone: red-green/Z-A-scratch-N6b.txt, command
+"timeout 250 npx vitest run src/core/letters.test.ts -t N6b", rc 1, 1 failed, 25 skipped. Its raw words:
+    AssertionError: Take the machete. at 4 pixels a capital, least 3.4586: places where the wide picture is nothing that the widened shadow darkens: expected 3242 to be less than or equal to 1634
+    at src/core/letters.test.ts:674
+So what it read: 3,242 places of the first message, against the ceiling 1,634. The run stops at its first red
+expect; it names no other message and no figure of the shadow. The config was put back by git and is equal to its
+keep copy by cmp; git status clean.
+
+The other figures at 3.4586, by a probe that is not N6b (red-green/Z-A-probe-n6b.txt, rc 0; its file kept as
+red-green/Z-A-probe-n6b.test.ts.txt, never committed; the config as laid, the least handed in by its number; N6b's
+own count copied): at 4 pixels a capital,
+- at the least 3: the near shadow lacks 2.2500 pixels of the screen; 673 to 1,634 places, 17 to 26 of 255 (the
+  ceilings as laid; highest 1,634 and 26, in "Your machete is still in the mooring post.");
+- at the least 3.4586: it lacks 2.6250 pixels, which IS the most the bound allows at 4 pixels a capital, so each
+  message reads there what it reads at the bound: 2,964 to 6,947 places, 95 to 105 of 255. Each of the 8 messages
+  is over both first ceilings (the least of them 2,964 places and 95 of 255, against 1,634 and 26).
+So with the key at 3.4586 the first row is red for every message, by places and by shadow, and its figures equal
+the third row's (4 pixels a capital at the most the bound allows: ceilings 6,947 and 105, which hold).
+TWO LINES THAT READ AGAINST EACH OTHER, named: the comment's sentence says the figures were "measured at 3, where
+the key started"; the row now reads whatever the key holds. That is the lead's word: the ceiling follows the key
+and goes red when the key moves, and the figures are then measured anew or the move is refused.
+
+### 11.4 NOT RUN
+
+Any page; a build; a draw, a still or a frame; tests/core/page.test.mjs; hands' tests; the whole npm test; the ten
+files beside (not asked by this note; no source file changed); the parts check; every other test file of the tree.

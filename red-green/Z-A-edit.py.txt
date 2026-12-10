@@ -1,0 +1,16 @@
+# n3742 A: the one line of N6b and the one sentence of its comment, in src/core/letters.test.ts. Each old text must stand once.
+import io
+path = 'src/core/letters.test.ts'
+text = io.open(path, encoding='utf-8').read()
+pairs = [
+    ("    // and the least 3 (the number the key started at): 673 to 1,634 places, 17 to 26 of 255. At the most the bound allows, at\n",
+     "    // and the key's own number, look.leastReachPx (these were measured at 3, where the key started): 673 to 1,634 places, 17 to 26 of 255. At the most the bound allows, at\n"),
+    ("      { capitalPx: 4, least: 3, places: 1634, shadow: 26 },\n",
+     "      { capitalPx: 4, least: look.leastReachPx, places: 1634, shadow: 26 },\n"),
+]
+for old, new in pairs:
+    assert text.count(old) == 1, old
+    text = text.replace(old, new)
+assert all(ord(c) < 128 for p in pairs for c in p[1])
+io.open(path, 'w', encoding='utf-8', newline='').write(text)
+print('laid')

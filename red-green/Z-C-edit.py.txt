@@ -1,0 +1,10 @@
+# n3743: the comment at src/capture/interface.ts 890 alone. The old line must stand once.
+import io
+path = 'src/capture/interface.ts'
+text = io.open(path, encoding='utf-8').read()
+old = "     * names none. Beside it, `lookLeftOut` names what the look could not load for itself ({ file, why } or { part, piece?, why }): the\n"
+new = "     * names none. Beside it, `lookLeftOut` names what the look left out for itself: a part it draws no surface for ({ part, piece?, why }), or a file it could not load ({ file, why }): the\n"
+assert text.count(old) == 1
+assert all(ord(c) < 128 for c in new)
+io.open(path, 'w', encoding='utf-8', newline='').write(text.replace(old, new))
+print('laid')

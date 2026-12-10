@@ -1,0 +1,8 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 60f06a79752f0c90c8ca7189da5302d042eb4106
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:42 AM MT, Dec 10
+what: n3742 A: on the head 60f06a797, tsc
+command: timeout 280 npx tsc --noEmit -p tsconfig.json
+--- output, raw ---
+--- end of output ---
+rc 0

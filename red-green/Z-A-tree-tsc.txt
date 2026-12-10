@@ -1,0 +1,8 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 8a5d88116979acbffd4b908a7add6ce32b1fa954
+tree against that head (git status --short -- src tests; nothing listed = equal):  M src/core/letters.test.ts;
+when: 7:41 AM MT, Dec 10
+what: n3742 A: the tree of the one line and the one sentence of N6b, NOT YET COMMITTED (over 8a5d88116: src/core/letters.test.ts alone, 2 added 2 removed): tsc
+command: timeout 280 npx tsc --noEmit -p tsconfig.json
+--- output, raw ---
+--- end of output ---
+rc 0

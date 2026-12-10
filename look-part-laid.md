@@ -220,3 +220,48 @@ above, in tests/core/. Free disk 1,181 MB before the runs, 1,180 MB after; no ru
 - The look's side (src/world/index.ts 119 and where it fills the rows; its one case in tests/world/): the look
   builder's, unbegun, on the lead's word.
 - Your word on section 0 B and C, and on interface.ts 890's sentence (section 1.3).
+
+## 8. n3743 (the lead's word of 7:40 AM MT, Dec 10): the comment at src/capture/interface.ts 890, one commit more
+
+Written 7:45 AM MT, Dec 10, by engine. Branch agent/core-look-part, head 2467560978cd824b284e6eae75b6c93c855678c1, ONE commit over
+dd2259c202b2daceeffd3a5402e81e05c81d7897 (MEASURED, git ls-remote and git rev-parse HEAD^). git diff --numstat of the two: src/capture/interface.ts
+1 added 1 removed, and no other file (MEASURED): a comment line alone; no code, no type, no test line.
+The lead's rulings on section 0 B and C, as the deputy's note has them (STATED): the never members stay; the case
+stands where it is, a node case, with no text case in tests/core/page.test.mjs.
+
+### 8.1 The comment, before and after (copied from git by code, whole)
+
+src/capture/interface.ts 890, before (dd2259c20):
+    890:      * names none. Beside it, `lookLeftOut` names what the look could not load for itself ({ file, why } or { part, piece?, why }): the
+After (246756097):
+    890:      * names none. Beside it, `lookLeftOut` names what the look left out for itself: a part it draws no surface for ({ part, piece?, why }), or a file it could not load ({ file, why }): the
+Line 891, NOT changed, the end of the same sentence:
+    891:      * model that wears it is drawn, in what the look gave it first. A still that sits beside a picture (a view whose `beside` names a key of the config) is drawn without
+A CHOICE OF MINE, named: the lead's words name the file first and the part second; I wrote the part first and
+the file last. The sentence ends on line 891 with "the model that wears it is drawn, in what the look gave it
+first", which is true of a file the look could not load and not of a part; with the file named last those words
+read of the file. Line 891 was not mine to change by this note. If you want the lead's order, it is one word's
+move and 891 would have to change with it.
+
+### 8.2 The two runs on the head 246756097 (MEASURED; who: engine_builder, in out/work/wt-reclist)
+
+- red-green/Z-C-head-tsc.txt: timeout 280 npx tsc --noEmit -p tsconfig.json: rc 0, no error.
+- red-green/Z-C-head-standins.txt: timeout 250 npx vitest run tests/core/standins.test.ts: 28 of 28, rc 0.
+Not asked, two extras, because they read interface.ts as text: Z-C-head-frame-list.txt (tests/core/frame-list.test.ts,
+16 of 16, rc 0) and Z-C-head-papers.txt (tests/core/papers.test.ts, 7 of 7, rc 0). Before the commit, on the tree:
+Z-C-tree-tsc.txt rc 0, Z-C-tree-standins.txt 28 of 28. The edit by code: red-green/Z-C-edit.py.txt.
+NOT RUN: any page, build, draw; tests/core/page.test.mjs; the whole npm test; every other test file.
+
+### 8.3 Two sentences added on the lead's word
+
+1. The type does not refuse a member written as undefined. tsconfig.json sets "strict": true and does not set
+   exactOptionalPropertyTypes (MEASURED, by reading it), so a row written with part: undefined passes the type
+   LookWithout: the lead's reading, and MEASURED by me since by a scratch file under tsc, never committed
+   (red-green/Z-C-scratch-undefined-tsc.txt, rc 0: a file row with part: undefined, a part row with file:
+   undefined and a part row with piece: undefined are all three taken; the file is kept as
+   red-green/Z-C-scratch-undefined.ts.txt). Such a row would hold a field named part (or file) whose value is
+   undefined. No test of the tree holds against it, and no mend is asked.
+2. The new case pins what the code already did: it passes by vitest on main's own sources (Y-R0-vitest.txt), and
+   its red was seen by broken copies and by tsc alone (section 4). Whether a page's record carries a row with a
+   part stays UNKNOWN until the look's side is built and a page run shows one; nothing in this paper says more
+   than that of it.

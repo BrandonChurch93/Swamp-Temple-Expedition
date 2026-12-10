@@ -1,0 +1,33 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 60f06a79752f0c90c8ca7189da5302d042eb4106
+tree against that head (git status --short -- src tests; nothing listed = equal): ?? src/core/z-probe-n6b.test.ts;
+when: 7:44 AM MT, Dec 10
+what: n3742 A: A PROBE, not a test of the tree and not N6b itself: on the head 60f06a797 (the config as laid, the key at 3) with ONE scratch file, untracked, never committed (src/core/z-probe-n6b.test.ts, kept as out/work/red-green/Z-A-probe-n6b.test.ts.txt): N6b's own count at 4 pixels a capital for each of the 8 messages, the least handed in by its number: 3, 3.4586 and the most the bound allows
+command: timeout 250 npx vitest run src/core/z-probe-n6b.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | src/core/z-probe-n6b.test.ts > probe
+the key on this head: look.leastReachPx = 3; 8 messages; 4 pixels a capital
+Take the machete. | least 3: lacks 2.2500 px of the screen, places 689 of 14133, darkest 18 | least 3.4586: lacks 2.6250 px of the screen, places 3242 of 14133, darkest 100 | least 1000000000: lacks 2.6250 px of the screen, places 3242 of 14133, darkest 100
+Pick up your machete. | least 3: lacks 2.2500 px of the screen, places 905 of 24411, darkest 23 | least 3.4586: lacks 2.6250 px of the screen, places 3936 of 24411, darkest 95 | least 1000000000: lacks 2.6250 px of the screen, places 3936 of 24411, darkest 95
+Your machete is still in the mooring post. | least 3: lacks 2.2500 px of the screen, places 1634 of 41183, darkest 26 | least 3.4586: lacks 2.6250 px of the screen, places 6916 of 41183, darkest 105 | least 1000000000: lacks 2.6250 px of the screen, places 6916 of 41183, darkest 105
+Take the lantern. | least 3: lacks 2.2500 px of the screen, places 673 of 13449, darkest 20 | least 3.4586: lacks 2.6250 px of the screen, places 3114 of 13449, darkest 103 | least 1000000000: lacks 2.6250 px of the screen, places 3114 of 13449, darkest 103
+Pick up your lantern. | least 3: lacks 2.2500 px of the screen, places 851 of 23471, darkest 23 | least 3.4586: lacks 2.6250 px of the screen, places 3775 of 23471, darkest 98 | least 1000000000: lacks 2.6250 px of the screen, places 3775 of 23471, darkest 98
+Your lantern is still on its hook at the dock. | least 3: lacks 2.2500 px of the screen, places 1528 of 26847, darkest 25 | least 3.4586: lacks 2.6250 px of the screen, places 6947 of 26847, darkest 103 | least 1000000000: lacks 2.6250 px of the screen, places 6947 of 26847, darkest 103
+Pick up the stone disc. | least 3: lacks 2.2500 px of the screen, places 841 of 23560, darkest 18 | least 3.4586: lacks 2.6250 px of the screen, places 3800 of 23560, darkest 102 | least 1000000000: lacks 2.6250 px of the screen, places 3800 of 23560, darkest 102
+Pick up the idol. | least 3: lacks 2.2500 px of the screen, places 688 of 17380, darkest 17 | least 3.4586: lacks 2.6250 px of the screen, places 2964 of 17380, darkest 102 | least 1000000000: lacks 2.6250 px of the screen, places 2964 of 17380, darkest 102
+over the 8 messages at least 3: highest places 1634, darkest 26 of 255
+over the 8 messages at least 3.4586: highest places 6947, darkest 105 of 255
+over the 8 messages at least 1000000000: highest places 6947, darkest 105 of 255
+
+ ✓ |others| src/core/z-probe-n6b.test.ts (1 test) 745ms
+   ✓ probe  743ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:44:59
+   Duration  1.29s (transform 189ms, setup 0ms, import 327ms, tests 745ms, environment 0ms)
+
+--- end of output ---
+rc 0

@@ -1,0 +1,5 @@
+// A scratch file for n3743, never committed: does the type LookWithout take a row written with a member set to undefined?
+import type { LookWithout } from '../../src/core/look-hook.ts';
+export const fileRowWithPartUndefined: LookWithout = { file: 'small/idol.png', why: 'w', part: undefined };
+export const partRowWithFileUndefined: LookWithout = { part: 'small.pool', why: 'w', file: undefined };
+export const partRowWithPieceUndefined: LookWithout = { part: 'small.pool', piece: undefined, why: 'w' };
