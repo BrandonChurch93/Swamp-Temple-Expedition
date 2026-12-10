@@ -1,0 +1,25 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 86adb7e52cce7d9a5b21d5b41ae2f591383e7b57
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 1:35 AM MT, Dec 10
+what: the committed head, clean: the new file beside the files that stood, and tools' two of the chain
+command: timeout 200 npx vitest run tests/core/frame-list.test.ts tests/core/record-list.test.ts tests/core/standins.test.ts src/core/draw.test.ts tests/tools/record-list.test.mjs tests/tools/frame-list.test.mjs
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| tests/core/frame-list.test.ts (16 tests) 155ms
+ ✓ |others| tests/core/standins.test.ts (27 tests) 220ms
+ ✓ |others| tests/core/record-list.test.ts (3 tests) 48ms
+ ✓ |others| src/core/draw.test.ts (11 tests) 26ms
+ ✓ |others| tests/tools/record-list.test.mjs (6 tests) 29ms
+ ✓ |others| tests/tools/frame-list.test.mjs (10 tests) 1630ms
+     ✓ lays the frame's own rows beside the record with the word draw where they come out at the object, and still asks the page once  350ms
+     ✓ keeps the list as the page opened, with the word opening, and says so, where the object does not agree: never the word draw without the gate  1027ms
+
+ Test Files  6 passed (6)
+      Tests  73 passed (73)
+   Start at  08:35:30
+   Duration  2.11s (transform 837ms, setup 0ms, import 2.30s, tests 2.11s, environment 1ms)
+
+--- end of output ---
+rc 0

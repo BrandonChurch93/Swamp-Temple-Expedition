@@ -1,0 +1,61 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 669bed33c38f662f7885890c8fce2251d2508147
+tree against that head (git status --short -- src tests; nothing listed = equal):  M src/capture/record-list.ts;
+when: 1:34 AM MT, Dec 10
+what: broken copy m (sha256Hex takes the sum over one byte a letter, latin1) on the join's head, BEFORE the new case: the test file as it stood
+command: timeout 120 npx vitest run tests/core/frame-list.test.ts tests/core/record-list.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| tests/core/record-list.test.ts (3 tests) 33ms
+ ❯ |others| tests/core/frame-list.test.ts (15 tests | 1 failed) 130ms
+     ✓ the text is the JSON of the rows sorted by part, each with part, unit and pieces in that order and no more, without spaces; the list handed in is left as it was 3ms
+     ✓ the sum is the sha256 of that text in hex, and null where the page is given none 3ms
+     ✓ a draw of the opening's own list: the word draw, the counts, the two sums equal, nobody joined and nobody left 2ms
+     ✓ a part gained and one lost: the one row in joined, the one id in left, the draw's sum its own and the opening's sum unmoved 1ms
+     ✓ a part that stands in at both with another count, or under another unit, is told in joined with its row of this draw; joined and left are sorted 2ms
+     ✓ the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay 73ms
+     × the cap is of bytes, not of letters: an object of fewer than 2,000 letters that weighs more than 2,000 bytes names no part 17ms
+     ✓ the opening copy is the page's own: its rows are sorted and a later change of the list it was made from does not reach it 2ms
+     ✓ a page with no sum: both sums are null and the rest is told as ever 1ms
+     ✓ before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once 16ms
+     ✓ the drawer is read in the step of the draw: a list it is shown while the sums are made does not reach the frame's object 4ms
+     ✓ a page whose run starts again before it is open keeps the copy of the show after that start 3ms
+     ✓ one keeping for the page, made with the page's one way to a sum; every show of the world is told to it, after the drawer was shown 1ms
+     ✓ a frame of a take awaits the object after its draw and lays it into the record it returns 1ms
+     ✓ where a page asked with part= and no preset= starts its run again, the keeping is told to take its copy anew (the line is there; its effect is not held here) 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > the cap is of bytes, not of letters: an object of fewer than 2,000 letters that weighs more than 2,000 bytes names no part
+AssertionError: expected [ 31, 62, …(2) ] to deeply equal [ 31, 62, …(2) ]
+
+- Expected
++ Received
+
+  [
+    31,
+    62,
+-   "ce2c67bc5cf41cd522afd9e4515027167d2dd33b3c4486d98e499345a9849fc8",
++   "d74309fe39038aae28e5344600eefd501a14c00173b6119ccb89b9448dc94399",
+    "90bca9b8ee7ec9a7bfa1f5bda83d23fa04859bd035fc16cfcc6c4292c49132a4",
+  ]
+
+ ❯ tests/core/frame-list.test.ts:163:80
+    161|     expect(bytesOf(object)).toBeLessThanOrEqual(STAND_INS_OF_DRAW_CAP_…
+    162|     // The counts and the sums stay, and the draw's sum is of the text…
+    163|     expect([object.parts, object.pieces, object.sha256, object.opening…
+       |                                                                                ^
+    164|     // Fewer of them, within the cap by both measures, are told whole …
+    165|     const few = await told(FIXED, [...FIXED, ...accented(10)]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 17 passed (18)
+   Start at  08:34:51
+   Duration  846ms (transform 582ms, setup 0ms, import 958ms, tests 163ms, environment 0ms)
+
+--- end of output ---
+rc 1

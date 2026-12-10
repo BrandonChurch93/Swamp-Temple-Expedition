@@ -1,0 +1,4 @@
+p='src/capture/record-list.ts'; s=open(p).read()
+a="  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));\n"
+assert s.count(a)==1
+open(p,'w').write(s.replace(a,"  const digest = await crypto.subtle.digest('SHA-256', Uint8Array.from(text, (letter) => letter.charCodeAt(0) & 0xff));\n"))

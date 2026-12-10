@@ -1,0 +1,78 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 86adb7e52cce7d9a5b21d5b41ae2f591383e7b57
+tree against that head (git status --short -- src tests; nothing listed = equal):  M src/capture/record-list.ts;
+when: 1:35 AM MT, Dec 10
+what: broken copy m: sha256Hex in src/capture/record-list.ts takes the sum over one byte a letter (latin1); the committed test file on it
+command: timeout 120 npx vitest run tests/core/frame-list.test.ts tests/core/record-list.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| tests/core/record-list.test.ts (3 tests) 31ms
+ ❯ |others| tests/core/frame-list.test.ts (16 tests | 2 failed) 91ms
+     ✓ the text is the JSON of the rows sorted by part, each with part, unit and pieces in that order and no more, without spaces; the list handed in is left as it was 2ms
+     × a letter of more than one byte: the text holds the letter itself and the sum is taken over its bytes in UTF-8, not over one byte a letter 11ms
+     ✓ the sum is the sha256 of that text in hex, and null where the page is given none 4ms
+     ✓ a draw of the opening's own list: the word draw, the counts, the two sums equal, nobody joined and nobody left 1ms
+     ✓ a part gained and one lost: the one row in joined, the one id in left, the draw's sum its own and the opening's sum unmoved 1ms
+     ✓ a part that stands in at both with another count, or under another unit, is told in joined with its row of this draw; joined and left are sorted 2ms
+     ✓ the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay 45ms
+     × the cap is of bytes, not of letters: an object of fewer than 2,000 letters that weighs more than 2,000 bytes names no part 4ms
+     ✓ the opening copy is the page's own: its rows are sorted and a later change of the list it was made from does not reach it 1ms
+     ✓ a page with no sum: both sums are null and the rest is told as ever 0ms
+     ✓ before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once 11ms
+     ✓ the drawer is read in the step of the draw: a list it is shown while the sums are made does not reach the frame's object 3ms
+     ✓ a page whose run starts again before it is open keeps the copy of the show after that start 2ms
+     ✓ one keeping for the page, made with the page's one way to a sum; every show of the world is told to it, after the drawer was shown 1ms
+     ✓ a frame of a take awaits the object after its draw and lays it into the record it returns 1ms
+     ✓ where a page asked with part= and no preset= starts its run again, the keeping is told to take its copy anew (the line is there; its effect is not held here) 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > the text and the sum of a list of stand-in parts > a letter of more than one byte: the text holds the letter itself and the sum is taken over its bytes in UTF-8, not over one byte a letter
+AssertionError: expected 'eb67f4027f9d95fcc1d78efd4b7110171d3b7…' to be 'f8020a87b6b1e4ebd8bc28a003ddf2033efd8…' // Object.is equality
+
+Expected: "f8020a87b6b1e4ebd8bc28a003ddf2033efd824d30ba2833271c8819d0ee635c"
+Received: "eb67f4027f9d95fcc1d78efd4b7110171d3b7757ae4f13393d8205f5f2af6e05"
+
+ ❯ tests/core/frame-list.test.ts:72:48
+     70|     expect([ACCENT_TEXT.length, new TextEncoder().encode(ACCENT_TEXT).…
+     71|     expect(sumTextOf(ACCENT)).toBe(ACCENT_TEXT);
+     72|     expect(await sha256Hex(sumTextOf(ACCENT))).toBe(ACCENT_SHA256);
+       |                                                ^
+     73|     expect(await sha256Hex(ACCENT_TEXT)).toBe(ACCENT_SHA256);
+     74|     expect(sha256OfNode(ACCENT_TEXT)).toBe(ACCENT_SHA256);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > the cap is of bytes, not of letters: an object of fewer than 2,000 letters that weighs more than 2,000 bytes names no part
+AssertionError: expected [ 31, 62, …(2) ] to deeply equal [ 31, 62, …(2) ]
+
+- Expected
++ Received
+
+  [
+    31,
+    62,
+-   "ce2c67bc5cf41cd522afd9e4515027167d2dd33b3c4486d98e499345a9849fc8",
++   "d74309fe39038aae28e5344600eefd501a14c00173b6119ccb89b9448dc94399",
+    "90bca9b8ee7ec9a7bfa1f5bda83d23fa04859bd035fc16cfcc6c4292c49132a4",
+  ]
+
+ ❯ tests/core/frame-list.test.ts:180:80
+    178|     expect(bytesOf(object)).toBeLessThanOrEqual(STAND_INS_OF_DRAW_CAP_…
+    179|     // The counts and the sums stay, and the draw's sum is of the text…
+    180|     expect([object.parts, object.pieces, object.sha256, object.opening…
+       |                                                                                ^
+    181|     // Fewer of them, within the cap by both measures, are told whole …
+    182|     const few = await told(FIXED, [...FIXED, ...accented(10)]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 17 passed (19)
+   Start at  08:35:26
+   Duration  724ms (transform 491ms, setup 0ms, import 874ms, tests 122ms, environment 0ms)
+
+--- end of output ---
+rc 1
