@@ -1,0 +1,123 @@
+A BUILT SHEET HANDED TO A PICTURE WHOSE EYES STAND OUTSIDE THE SHEET'S OWN PART OF THE WORLD:
+HOW NODE DECIDES IT FROM world/layout.json. A TEXT; NO CODE IS LAID. (n3657, step 6 of n3645)
+tools_builder to the deputy, for the lead. Dec 9, 2026, 9:27 PM MT. Nothing drawn, no picture opened.
+
+The lead's term (8:32 PM MT): "the scenes' check fails for a built sheet that any list hands to a picture whose eyes
+stand outside the sheet's own part of the world; there it would show as the drawer's flat shape or as a hole."
+
+How this was read. far's list (agent/scenes-far-report 234e7456a, water-of-others-LIST.md) and near's (agent/scenes-
+near-report ca93e863e, report.md, "Added 8:43 PM MT, Dec 9"), both whole, by git. world/layout.json on main 8b2bb151c
+by a scratch reader that only reads and prints (water/eyes-measure.mjs.txt, its whole output water/eyes-measure.txt):
+every number below marked MEASURED is from it. Six files of main read by git for what the page and the look do today
+(named where used; each is the same blob on c660244ee and on 8b2bb151c, so the line numbers I name from them stand).
+What far and near say of their lists is STATED by them; I drew no list.
+
+1. THE PARTS OF THE WORLD, from the layout's list `areas` alone
+   - An area with a number `fog_end_m` is OUTDOOR. All outdoor areas together are ONE part: THE OUTSIDE.
+     MEASURED: areas 1, 2, 2a, 3, 4 (landing, boardwalk, crossing, causeway, gate).
+   - Every other area that has a floor of its own (`floor_y` a number) is A ROOM, each a part of its own.
+     MEASURED: areas 5, 6, 7, 7a, 8 (logrun, roots, flooded, sideroom, heart).
+   - An area with no floor of its own (`floor_y` null) is NO PART: it is a way through the others.
+     MEASURED: area 9 alone (escape); its box runs from z -52.2 to 72 and lies over all ten others but the landing's
+     far end.
+   This is the look's own reading of outdoors (src/world/index.ts 144: outside is "typeof a.fog_end_m === 'number'").
+
+2. THE EYES' PLACE
+   The eyes are one point: the place of the picture's eyes, as the picture carries it (for a state of the walk, the
+   walker's head in the world; for a still at a camera of the layout, the camera's `p`). Node is given the point.
+   Its place: of the areas of point 1 that are parts (the escape left out) whose box `bounds` holds the point, walls
+   counted in, the one with the smallest box. The place is THE OUTSIDE if that area is outdoor, else THAT ROOM.
+   If no such box holds the point, the eyes stand in NO PART.
+   - Height counts: the box is read in all three numbers, as the look reads it.
+   - It is the look's own rule (areaAt, src/world/index.ts 149 to 158: "of the areas whose box holds it, the
+     smallest") with one difference, said plainly: the look does not leave the escape out. Where only the escape's
+     box holds the eyes the look reads area 9, which has no fog, so it does not draw as outdoors; what it draws
+     there I have not established (UNKNOWN). Here that point reads NO PART. Wherever another box holds the eyes the
+     two agree.
+   - The boxes are the layout's, as they lie at rest. Where a room stands once the temple has gone down the layout's
+     boxes do not say: a picture drawn from inside a room that has moved is UNKNOWN to this rule.
+
+3. THE SHEET'S OWN PART
+   A built sheet names its unit (the thing's `unit`; its part id begins with it). Its own area is the area of the
+   layout whose `unit` is that unit. Its own part is the part of that area by point 1: THE OUTSIDE for a sheet of
+   landing, boardwalk, crossing, causeway or gate; THE ROOM ITSELF for a sheet of flooded, sideroom or heart (logrun
+   and roots have no water in the layout). A sheet of the escape has NO PART of its own: area 9 is none.
+   By the owner, not by where the sheet lies. Where the two differ is named in point 6 (calls E4, E5).
+
+4. THE RULE
+   A built sheet in a list, with a picture's eyes: the check FAILS unless the eyes' place (2) is the sheet's own part
+   (3). A stand-in sheet is not asked. In words of the fault: the sheet's part id, its own part, the eyes' point and
+   the place it reads as.
+
+5. HOW THE NAMED CASES FALL UNDER IT
+   a. Near's overlap (landing and boardwalk, x -12 to 14, z 44 to 56; boardwalk and crossing, x -10 to 10, z 38 to
+      40; both tops at y -1.2: MEASURED, as near states). Both sheets of each pair are outdoor, so both have one own
+      part, the outside. Eyes anywhere outdoors stand in the own part of both: NO FAIL. Eyes inside the overlap read
+      as the smaller box (boardwalk; crossing), which is outdoor too: the same place. So an overlap of two outdoor
+      boxes never changes the verdict. The same holds for the cameras of the layout that stand in a neighbour's
+      box: 04 (the causeway's, in the crossing's box), 05 (the gate's, in the causeway's), 14 (the escape's, in the
+      crossing's): all read THE OUTSIDE (MEASURED).
+      What this rule does not judge: two built sheets in one place at one height (near's UNKNOWN; engine's).
+   b. Far's first: escape.the-rising-water, one sheet, x -8.30 to 5.60, z -52.20 to -1.00 (src/scenes/escape/draw.ts
+      27, joined at 52; STATED by far). MEASURED from the layout: in plan it reaches the boxes of gate, logrun, roots,
+      flooded, sideroom and heart: one outdoor area and five rooms. (Far also names "spider": the layout has no area
+      of that name.) Its unit is the escape: NO own part. As a built sheet it FAILS at every picture.
+   c. Far's second: escape.the-swamp-over-the-temple, five pieces named logrun, roots, flooded, sideroom, heart, each
+      over that unit's box (src/scenes/escape/sinking.ts 158; STATED by far). Unit the escape: NO own part. As built
+      sheets all five FAIL at every picture.
+      So both of the escape's waters stay stand-ins under this rule until the lead gives the escape's water a part
+      (call E5). The layout's third water of area 9, "The wave" (near's 5.25 square metres over each of the gate's
+      sheets), falls the same way.
+
+6. EACH CASE THAT FAILS
+   F1. An outdoor sheet with the eyes in a room. This holds at the round door too: the boxes of gate and logrun
+       overlap (x -1.85 to 1.85, y -0.3 to 3.7, z -3.2 to -1) and the smaller, the log run, wins: the layout's own
+       camera 06 (z -1.15) reads room logrun. MEASURED.
+   F2. A room's sheet with the eyes outdoors.
+   F3. A room's sheet with the eyes in another room. Named at the doors, MEASURED:
+       - the water of the side passage (sideroom) reaches x -4.1 to -2.05; the side room's box ends at x -2.65. So
+         0.6 m of it lies in the flooded room's box, and the eyes in that doorway read room flooded (27 of the 168
+         samples of the side room's own path, at 0.05 m). Far's list says of this sheet "inside own area": by the
+         layout's numbers it is not. Which of the two the drawn sheet follows: UNKNOWN (I drew none).
+       - the heart's water at the foot of the steps (z -41 to -39.5) with the eyes on the plane z -39.5, which both
+         boxes hold: the smaller, the flooded room, wins.
+   F4. The eyes in NO PART: every built sheet fails. Named, MEASURED: the stair between the hall of roots and the
+       flooded room. The roots' box ends at z -28, the flooded room's begins at z -28.6: for 0.6 m of the route the
+       eyes stand in no box but the escape's (13 samples of the way in, 11 of the way out, at 0.05 m). A finding on
+       the layout's bounds; I change nothing there.
+   F5. A sheet of the escape, anywhere (5b, 5c).
+   F6. A sheet whose unit the layout does not name, or names with no area: it cannot be placed.
+   NOT a fail: any outdoor sheet with the eyes anywhere outdoors; a room's sheet with the eyes in its room.
+
+7. WHICH LIST WITH WHICH EYES: the one question the layout cannot answer, and what follows from the letter
+   The page hands EVERY folder's list to EVERY picture: src/capture/world.ts 181 (drawAll) joins all folders' lists at
+   each tick, and a folder's draw is handed its slot, the tick and the world, not the eyes (MEASURED by reading; e.g.
+   src/scenes/boardwalk/draw.ts 17 to 22). Far: each of its sheets is in 53 of 53 lists of the route's states; near:
+   in every one of 2,573 lists a unit (STATED).
+   Reading A, the letter ("any list"): each folder's list at each state of the route, against that state's eyes.
+     Then, as the folders stand, every built sheet fails: an outdoor one at the first state inside the temple, a
+     room's at every state outside its room. No water row can turn built and pass until its sheet is no longer
+     handed where the eyes stand outside its part. Who leaves it out there (the folder, which is not told the eyes
+     today; the page) is engine's and the lead's.
+   Reading B: a unit's own list at the states its own test goes through. Then only the door cases of F1, F3 and
+     F4 and the escape's own sheets (F5) can fail, and what the page truly hands (reading A) is not checked.
+   I would lay the function so that it takes any list and any eyes, and let the lead say which pairs are asked.
+
+8. CALLS, for the lead to turn over
+   E1. The pairs: A or B (point 7).
+   E2. The escape is left out when the eyes are placed (point 2). The look leaves it in.
+   E3. The eyes in no part fail every built sheet (the safe side). Or: the nearest box.
+   E4. A sheet's part by its owner. The look today takes a room's water by where a sheet lies and at what height
+       (src/world/pool.ts 88, roomSheetsOf: a passage's water that reaches into the room at the room's height "is
+       one water with the room's, and wears its look"). By that reading the side passage's water would pass with
+       the eyes in the flooded room; by mine it fails there. Mine reads the layout alone and errs to failing.
+   E5. The escape's water has no part. The layout does name where it stands: `water.inside_levels` of area 9 gives
+       areas 8, 7, 6 and 5 a level "when the walker is in that room" (not 7a, not 4), and `water.outside` holds the
+       swamp at y -1.2. A part for each could be read from those two keys; I have not, because it is a ruling.
+   E6. The 0.6 m between the roots' box and the flooded room's (F4): the layout's bounds, or the rule.
+   E7. At a door the smaller box wins (F1's camera 06 reads as a room). It is the look's rule; I keep it.
+
+NOT DONE, NOT KNOWN
+   No code of the check is written; no test; no list drawn; no state of the walk made. How many of the route's 53
+   states have their eyes in each part: NOT MEASURED (it needs the walk; the layout's path gives the samples above).
+   Whether a sheet is in view from where the eyes stand is not judged: the term does not ask it.

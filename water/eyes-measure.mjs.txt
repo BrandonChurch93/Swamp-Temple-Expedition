@@ -1,0 +1,45 @@
+// Scratch (n3657 step 6): numbers for the TEXT only, read from world/layout.json; nothing laid, nothing drawn.
+import { readFileSync } from 'node:fs';
+const L = JSON.parse(readFileSync('world/layout.json', 'utf8'));
+const eye = L.eye_height_m;
+const areas = L.areas.map((a) => ({ id: String(a.id), unit: a.unit, b: a.bounds, fog: typeof a.fog_end_m === 'number', floor: a.floor_y, a }));
+const vol = (b) => (b.max[0] - b.min[0]) * (b.max[1] - b.min[1]) * (b.max[2] - b.min[2]);
+const holds = (b, p) => [0, 1, 2].every((i) => p[i] >= b.min[i] && p[i] <= b.max[i]);
+const route = areas.filter((x) => x.floor === null);
+console.log('areas with floor_y null:', route.map((x) => x.unit).join(', '), '| with fog_end_m:', areas.filter((x) => x.fog).map((x) => x.unit).join(', '));
+const places = areas.filter((x) => x.floor !== null);
+const partOf = (x) => (x.fog ? 'OUTSIDE' : `room ${x.unit}`);
+const placeOf = (p) => { const in_ = places.filter((x) => holds(x.b, p)).sort((m, n) => vol(m.b) - vol(n.b)); return in_.length ? { part: partOf(in_[0]), area: in_[0].unit, all: in_.map((x) => x.unit) } : { part: 'NO PART', area: null, all: [] }; };
+const lookAt = (p) => { const in_ = areas.filter((x) => holds(x.b, p)).sort((m, n) => vol(m.b) - vol(n.b)); return in_.length ? in_[0].unit : null; };
+console.log('\nBOXES and volumes'); for (const x of areas) console.log(' ', x.id.padEnd(3), x.unit.padEnd(9), JSON.stringify(x.b.min), JSON.stringify(x.b.max), Math.round(vol(x.b)), 'm3', x.fog ? 'fog' : '', x.floor === null ? 'no floor' : '');
+console.log('\nOVERLAPS of two boxes (escape left out)');
+for (let i = 0; i < places.length; i++) for (let j = i + 1; j < places.length; j++) {
+  const A = places[i], B = places[j]; const lo = [0, 1, 2].map((k) => Math.max(A.b.min[k], B.b.min[k])), hi = [0, 1, 2].map((k) => Math.min(A.b.max[k], B.b.max[k]));
+  if ([0, 1, 2].every((k) => hi[k] >= lo[k])) console.log(' ', A.unit, 'and', B.unit, ': x', lo[0], 'to', hi[0], ' y', lo[1], 'to', hi[1], ' z', lo[2], 'to', hi[2], '| the smaller box:', vol(A.b) < vol(B.b) ? A.unit : B.unit, '|', partOf(A) === partOf(B) ? 'one part' : 'TWO PARTS');
+}
+console.log('\nCAMERAS (the eyes of a picture of the layout)');
+for (const x of areas) for (const c of x.a.cameras ?? []) { const q = placeOf(c.p); console.log(' ', x.unit.padEnd(9), (c.scene ?? '').padEnd(26), JSON.stringify(c.p), '->', q.part, q.area !== x.unit ? `(in the box of ${q.area ?? 'none'}, not its own)` : '', '| the look\'s areaAt:', lookAt(c.p)); if (c.p_with_the_temple_down) { const r = placeOf(c.p_with_the_temple_down); console.log('            p_with_the_temple_down', JSON.stringify(c.p_with_the_temple_down), '->', r.part, r.area); } }
+console.log('\nTHE PATH: the eyes at each point (p.y + eye_height_m) and along each leg in steps of 0.05 m');
+const all = []; for (const x of areas) for (const pt of x.a.path ?? []) all.push({ unit: x.unit, p: pt.p });
+const count = {}; const runs = [];
+for (let i = 0; i < all.length; i++) {
+  const here = all[i], e = [here.p[0], here.p[1] + eye, here.p[2]], q = placeOf(e);
+  if (q.part === 'NO PART' || (q.area !== here.unit && here.unit !== 'escape')) console.log('  point', here.unit, JSON.stringify(here.p), 'eyes y', e[1].toFixed(2), '->', q.part, q.area ?? '');
+  if (i + 1 < all.length && all[i + 1].unit !== 'escape' && here.unit !== 'escape' || (i + 1 < all.length && all[i + 1].unit === here.unit)) {
+    const n = all[i + 1].p, d = Math.hypot(n[0] - here.p[0], n[1] - here.p[1], n[2] - here.p[2]), steps = Math.max(1, Math.ceil(d / 0.05));
+    for (let s = 0; s <= steps; s++) { const t = s / steps, p = [0, 1, 2].map((k) => here.p[k] + (n[k] - here.p[k]) * t), ee = [p[0], p[1] + eye, p[2]], r = placeOf(ee); const key = `${here.unit === all[i + 1].unit ? here.unit : here.unit + '>' + all[i + 1].unit}: ${r.part}`; count[key] = (count[key] ?? 0) + 1; if (r.part === 'NO PART') runs.push({ leg: `${here.unit}>${all[i + 1].unit}`, p: ee.map((v) => +v.toFixed(2)) }); }
+  }
+}
+for (const [k, v] of Object.entries(count)) console.log('  ', k, v, 'samples');
+console.log('  samples in NO PART:', runs.length, runs.length ? `from ${JSON.stringify(runs[0])} to ${JSON.stringify(runs.at(-1))}` : '');
+const byLeg = {}; for (const r of runs) (byLeg[r.leg] ??= []).push(r.p); for (const [leg, ps] of Object.entries(byLeg)) console.log('    leg', leg, ps.length, 'samples: z', Math.min(...ps.map((p) => p[2])), 'to', Math.max(...ps.map((p) => p[2])), ' y', Math.min(...ps.map((p) => p[1])), 'to', Math.max(...ps.map((p) => p[1])), ' x', Math.min(...ps.map((p) => p[0])), 'to', Math.max(...ps.map((p) => p[0])));
+console.log('\nTHE WATERS of the layout (kind water): the outline in plan, the top, and the boxes it reaches in plan');
+for (const x of areas) for (const s of x.a.solids ?? []) if (s.kind === 'water') {
+  const lo = [s.centre[0] - s.size[0] / 2, s.centre[2] - s.size[2] / 2], hi = [s.centre[0] + s.size[0] / 2, s.centre[2] + s.size[2] / 2], top = s.centre[1] + s.size[1] / 2;
+  const reach = places.filter((y) => hi[0] > y.b.min[0] && lo[0] < y.b.max[0] && hi[1] > y.b.min[2] && lo[1] < y.b.max[2]);
+  const inside = lo[0] >= x.b.min[0] && hi[0] <= x.b.max[0] && lo[1] >= x.b.min[2] && hi[1] <= x.b.max[2];
+  console.log(' ', x.unit.padEnd(9), s.name.padEnd(34), 'x', +lo[0].toFixed(3), 'to', +hi[0].toFixed(3), 'z', +lo[1].toFixed(3), 'to', +hi[1].toFixed(3), 'top', +top.toFixed(2), s.moves ? 'MOVES' : '', '| whole in its own box in plan:', inside, '| reaches:', reach.map((y) => `${y.unit}(${partOf(y)})`).join(', '));
+}
+console.log('\nescape.water:', JSON.stringify(L.areas.find((a) => a.unit === 'escape').water).slice(0, 1500));
+const rising = { lo: [-8.3, -52.2], hi: [5.6, -1.0] };
+console.log('\nfar\'s rising water x -8.30 to 5.60, z -52.20 to -1.00 reaches in plan:', places.filter((y) => rising.hi[0] > y.b.min[0] && rising.lo[0] < y.b.max[0] && rising.hi[1] > y.b.min[2] && rising.lo[1] < y.b.max[2]).map((y) => `${y.unit}(${partOf(y)})`).join(', '));
