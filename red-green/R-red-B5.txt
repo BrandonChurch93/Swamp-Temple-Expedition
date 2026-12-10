@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| src/core/draw.test.ts (11 tests) 13ms
+ ❯ |others| tests/core/record-list.test.ts (3 tests | 1 failed) 38ms
+     × a still's record carries the list as the drawer holds it at that draw, not the list of the page as it opened, and says so in one word 23ms
+     ✓ the rows of a record are the parts of the list with their counts and without the ball, row for row 9ms
+     ✓ a frame of a take says its list is of the page as it opened and carries none; a draw of another kind, and a page that draws no world, say nothing 4ms
+ ✓ |others| tests/core/standins.test.ts (27 tests) 96ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/record-list.test.ts > the list a record of a draw rests on > a still's record carries the list as the drawer holds it at that draw, not the list of the page as it opened, and says so in one word
+AssertionError: expected undefined to be 'draw' // Object.is equality
+
+- Expected:
+"draw"
+
++ Received:
+undefined
+
+ ❯ tests/core/record-list.test.ts:56:27
+     54|     // The words of the key, all of them: the page writes the first tw…
+     55|     expect(LIST_OF).toEqual({ draw: 'draw', opening: 'opening', tick: …
+     56|     expect(atDraw.listOf).toBe(LIST_OF.draw);
+       |                           ^
+     57|     // The two lists differ, and each record holds the one its draw wa…
+     58|     expect(names(atOpening.standIns)).toContain(pool.part);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 40 passed (41)
+   Start at  06:03:11
+   Duration  742ms (transform 531ms, setup 0ms, import 962ms, tests 147ms, environment 0ms)
+

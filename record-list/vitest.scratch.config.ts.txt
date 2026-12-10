@@ -1,0 +1,7 @@
+// SCRATCH (n3684): a measure that draws nothing; not part of the repo.
+import { resolve } from 'node:path';
+import { defineConfig } from 'vitest/config';
+export default defineConfig({
+  resolve: { alias: { 'virtual:showcase-world': resolve(__dirname, 'stub-world.ts') } },
+  test: { root: resolve(__dirname, '..', '..', '..'), include: ['out/work/frame-cost/*.scratch.test.ts'], exclude: ['node_modules/**'], environment: 'node', testTimeout: 600000 },
+});

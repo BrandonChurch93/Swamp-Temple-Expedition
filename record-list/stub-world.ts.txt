@@ -1,0 +1,2 @@
+// scratch stub: the page's virtual module is not asked in this measure
+export const sources = null; export const lookFile = null; export const viewCameras = null;

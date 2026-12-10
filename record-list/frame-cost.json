@@ -1,0 +1,90 @@
+{
+ "node": "v20.20.2",
+ "rounds": 7,
+ "callsARound": 2000,
+ "captureFps": 30,
+ "tickHz": 60,
+ "rows": [
+  {
+   "preset": "start",
+   "tick": 0,
+   "things": 342,
+   "standInParts": 23,
+   "partsOfList": 335,
+   "bytesOfJson": 39154,
+   "bytesStandIns": 1734,
+   "bytesParts": 37376,
+   "listOfDraw": {
+    "medianMs": 0.03705532000000016,
+    "leastMs": 0.035470839999999955,
+    "mostMs": 0.04299229200000002
+   },
+   "standInPartsAlone": {
+    "medianMs": 0.005643042499999865,
+    "leastMs": 0.005388582499999984,
+    "mostMs": 0.005838735000000043
+   },
+   "countsOfListAlone": {
+    "medianMs": 0.030826068999999963,
+    "leastMs": 0.029518831000000093,
+    "mostMs": 0.03943782050000005
+   },
+   "jsonOfIt": {
+    "medianMs": 0.1096992210000003,
+    "leastMs": 0.10856478449999986,
+    "mostMs": 0.14096082649999994
+   },
+   "partsOfListWithBallsInNode": {
+    "medianMs": 0.4025068655,
+    "leastMs": 0.3803260909999999,
+    "mostMs": 0.45606699949999985
+   },
+   "frameSaysOpening": {
+    "medianMs": 0.00008555549999982758,
+    "leastMs": 0.00007087249999949563,
+    "mostMs": 0.00012632050000047456
+   }
+  },
+  {
+   "view": "escape.test",
+   "preset": "escape",
+   "tick": 900,
+   "things": 337,
+   "standInParts": 25,
+   "partsOfList": 334,
+   "bytesOfJson": 39191,
+   "bytesStandIns": 1885,
+   "bytesParts": 37262,
+   "listOfDraw": {
+    "medianMs": 0.03645558600000004,
+    "leastMs": 0.03618002250000063,
+    "mostMs": 0.04464746850000029
+   },
+   "standInPartsAlone": {
+    "medianMs": 0.005773583999999573,
+    "leastMs": 0.005324797000000217,
+    "mostMs": 0.0058145189999995635
+   },
+   "countsOfListAlone": {
+    "medianMs": 0.029595780500000727,
+    "leastMs": 0.029349660500000027,
+    "mostMs": 0.030579388500000276
+   },
+   "jsonOfIt": {
+    "medianMs": 0.12148863849999998,
+    "leastMs": 0.10845911449999948,
+    "mostMs": 0.1404885475000001
+   },
+   "partsOfListWithBallsInNode": {
+    "medianMs": 0.3798688114999995,
+    "leastMs": 0.366536926499999,
+    "mostMs": 0.41478104899999924
+   },
+   "frameSaysOpening": {
+    "medianMs": 0.000035509999999703725,
+    "leastMs": 0.000027842499999678693,
+    "mostMs": 0.00012409149999984947
+   }
+  }
+ ]
+}

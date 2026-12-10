@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| tests/core/record-list.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/record-list.test.ts [ tests/core/record-list.test.ts ]
+Error: Cannot find module '../../src/capture/record-list.ts' imported from /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist/tests/core/record-list.test.ts
+ ❯ tests/core/record-list.test.ts:10:1
+      8| import { builtWaterOf, NO_TURN, standInsOf, type BuiltModel } from '..…
+      9| import { StandInWorld, type StandInNumbers, type WorldPicture } from '…
+     10| import { LIST_OF, listOfDraw, type ListOfStill } from '../../src/captu…
+       | ^
+     11| import { SMALL_COLLIDERS, SMALL_FLOOR, SMALL_PATH, smallWorld, UNREAD_…
+     12|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  06:02:46
+   Duration  623ms (transform 254ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+

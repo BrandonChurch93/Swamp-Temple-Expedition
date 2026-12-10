@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| src/core/draw.test.ts (11 tests) 17ms
+ ❯ |others| tests/core/record-list.test.ts (3 tests | 1 failed) 37ms
+     ✓ a still's record carries the list as the drawer holds it at that draw, not the list of the page as it opened, and says so in one word 16ms
+     ✓ the rows of a record are the parts of the list with their counts and without the ball, row for row 7ms
+     × a frame of a take says its list is of the page as it opened and carries none; a draw of another kind, and a page that draws no world, say nothing 12ms
+ ✓ |others| tests/core/standins.test.ts (27 tests) 82ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/record-list.test.ts > the list a record of a draw rests on > a frame of a take says its list is of the page as it opened and carries none; a draw of another kind, and a page that draws no world, say nothing
+AssertionError: expected { listOf: 'draw', standIns: [], …(1) } to deeply equal {}
+
+- Expected
++ Received
+
+- {}
++ {
++   "listOf": "draw",
++   "partsOfList": [],
++   "standIns": [],
++ }
+
+ ❯ tests/core/record-list.test.ts:96:39
+     94|     expect(listOfDraw('frame', world)).toEqual({ listOf: LIST_OF.openi…
+     95|     for (const kind of ['live', 'probe', 'capture', undefined, null, 7…
+     96|     expect(listOfDraw('still', null)).toEqual({});
+       |                                       ^
+     97|     expect(listOfDraw('frame', null)).toEqual({});
+     98|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 40 passed (41)
+   Start at  06:03:10
+   Duration  716ms (transform 547ms, setup 0ms, import 964ms, tests 135ms, environment 0ms)
+
