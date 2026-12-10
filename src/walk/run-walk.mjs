@@ -15,6 +15,13 @@
 //                     order of the starts, untouched or hit, the sha256 of its inputs, and PASS or FAIL. It ends 0
 //                     when at least five starts that follow each other pass untouched and one more, outside that
 //                     row, is hit and ends on the sill (kit/08-BUILD-ORDER.md, Phase 2, step 3)
+//   --escape          makes the lists of the escape's test (./escapelists.ts: in each room of the escape a walker who
+//                     stops, one who turns back and one who keeps moving at a quarter of his speed; one list for each
+//                     doorway between two rooms; at the round door one list for each place 0.1 m apart across the
+//                     corridor's width), writes them into out/work/walk/lists/ and plays each: its report holds the
+//                     block `escapeList`: the list's name, which walker it is, the room (the index of its cause in
+//                     danger.causes; none at the round door), the sha256 of its inputs, and PASS or FAIL. It ends 0
+//                     when every list held (kit/08-BUILD-ORDER.md, Phase 4, step 2)
 // The walk is TypeScript, so it is loaded through Vite's own runner; nothing is drawn and no page is opened.
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,13 +76,36 @@ if (flags.logs) {
   }
 }
 
+if (flags.escape) {
+  try {
+    const held = [];
+    for (const of of module.escapeListsOf(root)) {
+      const list = relative(root, writeJson(resolve(folder, 'lists', `${of.name}.json`), of.list));
+      const run = module.runEscapeList(root, list, of);
+      const out = writeJson(resolve(folder, run.name), { record: makeRecord('walk', { inputs: list }), ...run.report, escapeList: run.escapeList });
+      writeJson(resolve(folder, run.takeName), { record: makeRecord('walk', { inputs: list }), ...run.take });
+      for (const line of run.lines) console.log(line);
+      console.log(`walk: list in ${list}; report in ${relative(root, out)}.`);
+      held.push(run.escapeList);
+    }
+    const all = module.escapeRunHeld(root, held);
+    const count = (walker) => held.filter((h) => h.walker === walker);
+    console.log(`walk: the escape lists: ${all.rooms} rooms, each with a walker who stops, one who turns back and one who keeps moving; ${all.doorways} doorways; ${all.places} places at the round door, ${all.apartM} m apart; held (o) or not (x), in their order: ${['stops', 'turns back', 'keeps moving', 'doorway', 'round door'].map((w) => `${w} ${count(w).map((h) => (h.verdict === 'PASS' ? 'o' : 'x')).join('')}`).join(', ')}.`);
+    console.log(`walk: the escape lists: the round door, measured from the world: the corridor's walls end at z ${all.door.endZ}; the last gap is ${all.door.gapM} m wide, its middle at x ${all.door.gapX}; ${all.verdict}${all.why ? ` (${all.why})` : ''}.`);
+    process.exit(all.verdict === 'PASS' ? 0 : 1);
+  } catch (fault) {
+    console.error(`walk: ${fault instanceof Error ? fault.message : fault}`);
+    process.exit(1);
+  }
+}
+
 let file = typeof flags.inputs === 'string' ? flags.inputs : null;
 if (flags['test-list']) {
   file = relative(root, writeJson(resolve(folder, 'lists', 'test-world.json'), module.testListOf(root)));
   console.log(`walk: wrote ${file}.`);
 }
 if (file === null) {
-  console.error('walk: no list. Run: npm run walk -- --inputs <file>   or: npm run walk -- --test-list   or: npm run walk -- --set-backs   or: npm run walk -- --logs');
+  console.error('walk: no list. Run: npm run walk -- --inputs <file>   or: npm run walk -- --test-list   or: npm run walk -- --set-backs   or: npm run walk -- --logs   or: npm run walk -- --escape');
   process.exit(1);
 }
 try {
