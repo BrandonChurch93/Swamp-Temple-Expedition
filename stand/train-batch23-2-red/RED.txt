@@ -1,0 +1,5 @@
+RED. Written 10:11 AM MT, Dec 10, 2026 (the clock), by perform, on the deputy's note n3754.
+This folder holds the re-run of the four on lead/batch23 15084426ccb41c76ecc197211ff9751f09368792, 10:06:41 to 10:07:22 MT, Dec 10, as it lies:
+it stopped at its build step (rc 143). Every log byte for byte as the run wrote it; nothing rewritten, nothing deleted.
+The same files lie also under stand/train-batch23-2/ (commit c0a5037548ce39f282037cf70adbd005ae0d102e, a push that was in flight when the note came);
+this folder adds this file and now-ps-and-ports-n3754.txt.

@@ -1,0 +1,9 @@
+TRAIN-FOUR train-batch23-2 START 10:06:41 free disk 3290 MB
+HEAD 15084426ccb41c76ecc197211ff9751f09368792 tree c8a84a8ebcf52d7d2fe5f197698373d49678c252 status lines 0
+npm-ci RC 0  began 10:06:41 ended 10:06:52 (11 s)  disk 3523 MB  status lines 0
+build RC 143  began 10:06:52 ended 10:07:21 (29 s)  disk 3845 MB  status lines 0
+RED AT build: stopped here; nothing mended, no second way (n3547, point 5)
+FIRST RED: build
+TRAIN-FOUR train-batch23-2 END 10:07:22
+least disk: 3290 MB; least avail: 6968 MB; oom_kill 5; under 300: no
+status lines at the end: 0; head 15084426ccb41c76ecc197211ff9751f09368792

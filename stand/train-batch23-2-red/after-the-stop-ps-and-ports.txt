@@ -1,0 +1,107 @@
+Listing made 10:09:20 MT, Dec 10, after the re-run stopped at its build step (10:07:22). Raw.
+== pgrep -a node|vitest|vite|chrome|chromium|blender|esbuild (none printed = none alive)
+rc of pgrep 1
+== listening ports (ss -ltnp)
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      4096            [::]:22           [::]:*          
+== ps -eo pid,ppid,etimes,rss,args
+  PID  PPID ELAPSED   RSS COMMAND
+    1     0  630519  5428 /sbin/init
+    2     0  630519     0 [kthreadd]
+    3     2  630519     0 [rcu_gp]
+    4     2  630519     0 [rcu_par_gp]
+    5     2  630519     0 [slub_flushwq]
+    6     2  630519     0 [netns]
+    8     2  630519     0 [kworker/0:0H-events_highpri]
+   10     2  630519     0 [mm_percpu_wq]
+   11     2  630519     0 [rcu_tasks_kthread]
+   12     2  630519     0 [rcu_tasks_trace_kthread]
+   13     2  630519     0 [ksoftirqd/0]
+   14     2  630519     0 [rcu_preempt]
+   15     2  630519     0 [migration/0]
+   17     2  630519     0 [cpuhp/0]
+   18     2  630519     0 [cpuhp/1]
+   19     2  630519     0 [migration/1]
+   20     2  630519     0 [ksoftirqd/1]
+   22     2  630519     0 [kworker/1:0H-kblockd]
+   23     2  630519     0 [cpuhp/2]
+   24     2  630519     0 [migration/2]
+   25     2  630519     0 [ksoftirqd/2]
+   27     2  630519     0 [kworker/2:0H-kblockd]
+   28     2  630519     0 [cpuhp/3]
+   29     2  630519     0 [migration/3]
+   30     2  630519     0 [ksoftirqd/3]
+   32     2  630519     0 [kworker/3:0H-kblockd]
+   37     2  630519     0 [kdevtmpfs]
+   38     2  630519     0 [inet_frag_wq]
+   39     2  630519     0 [kauditd]
+   40     2  630519     0 [khungtaskd]
+   41     2  630519     0 [oom_reaper]
+   42     2  630519     0 [writeback]
+   43     2  630519     0 [kcompactd0]
+   44     2  630519     0 [ksmd]
+   45     2  630519     0 [kintegrityd]
+   46     2  630519     0 [kblockd]
+   47     2  630519     0 [blkcg_punt_bio]
+   49     2  630519     0 [watchdogd]
+   50     2  630519     0 [rpciod]
+   51     2  630519     0 [kworker/0:1H-kblockd]
+   52     2  630519     0 [xprtiod]
+   66     2  630519     0 [kswapd0]
+   86     2  630519     0 [nfsiod]
+   90     2  630519     0 [xfsalloc]
+   91     2  630519     0 [xfs_mru_cache]
+   93     2  630519     0 [kthrotld]
+  100     2  630519     0 [irq/24-ACPI:Ged]
+  102     2  630519     0 [irq/25-ACPI:Ged]
+  152     2  630519     0 [iscsi_conn_clea]
+  194     2  630519     0 [mld]
+  195     2  630519     0 [ipv6_addrconf]
+  206     2  630519     4 bpfilter_umh
+  207     2  630519     0 [kstrp]
+  219     2  630519     0 [zswap-shrink]
+  220     2  630519     0 [kworker/u9:0]
+  291     2  630519     0 [kworker/1:1H-kblockd]
+  292     2  630519     0 [jbd2/vda-8]
+  293     2  630519     0 [ext4-rsv-conver]
+  310     2  630518     0 [kworker/2:1H-kblockd]
+  311     2  630518     0 [kworker/3:1H-kblockd]
+  312     1  630518  2532 /usr/local/bin/spaced-svc --hold-cgroup
+  318     2  630518     0 [khugepaged]
+  319     1  630518 25508 /usr/local/bin/spaced-svc
+  482     1  627838   128 /opt/CrowdStrike/falcond
+  484   482  627838 236544 falcon-sensor-bpf
+ 1004     2    1017     0 [kworker/1:0-virtio_vsock]
+ 5039 28122  272883   972 /usr/local/bin/asi_exec --guardian eyJjb21tYW5kIjoiZXhwb3J0IEFHRU5UIEFTSV9CQVNIX1RPT0wgQVNJX0NMSV9DT05GSUdfSE9NRSBBU0lfQ0xJX1NFU1NJT05fVE9LRU5fREFUQURPRyBBU0lfQ0xJX1NFU1NJT05
+ 5044  5039  272883  3188 /bin/bash -lc export -n __ASI_EXEC_COMMAND; eval "$__ASI_EXEC_COMMAND"
+ 5220     2     488     0 [kworker/0:2]
+ 5390 28122  242469   972 /usr/local/bin/asi_exec --guardian eyJjb21tYW5kIjoiZXhwb3J0IEFHRU5UIEFTSV9CQVNIX1RPT0wgQVNJX0NMSV9DT05GSUdfSE9NRSBBU0lfQ0xJX1NFU1NJT05fVE9LRU5fREFUQURPRyBBU0lfQ0xJX1NFU1NJT05
+ 5395  5390  242469  3188 /bin/bash -lc export -n __ASI_EXEC_COMMAND; eval "$__ASI_EXEC_COMMAND"
+ 5520   319     450  7892 spaced-fsworker
+ 6489     2     282     0 [kworker/1:2-events]
+10186     2    6433     0 [kworker/u8:1-events_unbound]
+12056     2    3522     0 [kworker/1:1-virtio_vsock]
+15717     2  105513     0 [kworker/3:1-events]
+17714     2   10174     0 [kworker/0:1-virtio_vsock]
+18312     2   10092     0 [kworker/2:2-mm_percpu_wq]
+19894  5044       2  6628 sleep 5
+19896  5395       2  6684 sleep 20
+19899   319       0  1412 asi_exec request eyJvcCI6InN0YXJ0IiwiY29tbWFuZF9pZCI6ImE2Zjc3ZTZiLWE0NWEtNGY0My1iZjRmLWYwOGE5MmMwNjY3MyIsImNvbW1hbmQiOiJleHBvcnQgQUdFTlQgQVNJX0JBU0hfVE9PTCBBU0lfQ0xJX0NPTkZJR
+19903 28122       0  1412 /usr/local/bin/asi_exec --guardian eyJjb21tYW5kIjoiZXhwb3J0IEFHRU5UIEFTSV9CQVNIX1RPT0wgQVNJX0NMSV9DT05GSUdfSE9NRSBBU0lfQ0xJX1NFU1NJT05fVE9LRU5fREFUQURPRyBBU0lfQ0xJX1NFU1NJT05
+19905 19903       0  3720 /bin/bash -lc export -n __ASI_EXEC_COMMAND; eval "$__ASI_EXEC_COMMAND"
+19921 19905       0  4012 ps -eo pid,ppid,etimes,rss,args
+19922 19905       0  6784 cut -c1-200
+20410     2  122074     0 [kworker/2:1-events]
+24349     2    2352     0 [kworker/u8:2-ext4-rsv-conversion]
+25862     1    2174 36488 /usr/local/bin/python3 /usr/local/bin/asi-cli-telemetry flush
+26824     2  104846     0 [kworker/3:0-mm_percpu_wq]
+27015     2    1995     0 [kworker/u8:0-cpuset_migrate_mm]
+28122     1  300788  7136 /usr/local/bin/asi_exec --daemon
+== ls wt/dist
+total 4
+drwxr-xr-x  3 user user  128 Dec 10 17:07 .
+drwxr-xr-x 19 user user 4096 Dec 10 15:11 ..
+drwxr-xr-x  4 user user   60 Dec 10 17:07 models
+== df -m
+/dev/root          25189 21119      3799  85% /
