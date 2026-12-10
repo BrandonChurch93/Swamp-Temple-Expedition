@@ -1173,7 +1173,7 @@ export function comparisonsLine(ctx) {
 // the head, else it reads not there. 4.5: a kept still for each such view. 4.6, 4.8: the walk tool's kept report for those
 // lists." So each of the three reads the records of `npm run keep` that git holds under out/keep, and a record made from
 // another config, layout, code or models than the head's is no record of this head: the line then waits, it does not fail.
-const KEPT_RECORDS = 'out/keep';
+export const KEPT_RECORDS = 'out/keep';
 
 /** The records of `npm run keep` that git holds under out/keep: [{ file, record }]. */
 function keptUnderKeep(ctx, committed) {
