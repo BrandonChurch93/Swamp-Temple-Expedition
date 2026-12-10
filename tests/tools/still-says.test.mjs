@@ -63,6 +63,16 @@ describe('the line that says what stands in', () => {
     }
     expect(standInLine({ drawsWorld: true, record, things: thingsOf([part(0, 1, 1)], []) })).toBe('  STAND-IN: every thing in the list the picture is drawn from stands in for what is not built yet: 1 stand-in piece of 1 part (0 drawn grey, 1 a made file that carries the flag of a stand-in).');
   });
+  it('says STAND-IN in part where the list holds a made model that carries the flag and a built sheet of water: the sheet never takes the word away, and the flagged file is never counted as built', () => {
+    // A flagged file and a sheet and nothing else: the sheet is built, so not every thing in the list stands in.
+    const two = thingsOf([part(0, 1, 1), part(0, 0, 0, 1)], []);
+    expect(two).toEqual({ standInPieces: 1, standInParts: 1, flaggedModels: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: 0 });
+    expect(standInLine({ drawsWorld: true, record, things: two })).toBe('  STAND-IN in part: the list the picture is drawn from names 1 built sheet of water of 1 part, and 1 stand-in piece of 1 part beside them (0 drawn grey, 1 a made file that carries the flag of a stand-in), which stand in for what is not built yet.');
+    // Beside a grey piece and a built model too.
+    const four = thingsOf([part(2, 0), part(0, 2, 1), part(0, 0, 0, 2)], []);
+    expect(four).toEqual({ standInPieces: 3, standInParts: 2, flaggedModels: 1, builtModels: 1, builtParts: 1, builtSheets: 2, builtSheetParts: 1, builtLeftOut: 0 });
+    expect(standInLine({ drawsWorld: true, record, things: four })).toBe('  STAND-IN in part: the list the picture is drawn from names 1 built model of 1 part and 2 built sheets of water of 1 part, and 3 stand-in pieces of 2 parts beside them (2 drawn grey, 1 a made file that carries the flag of a stand-in), which stand in for what is not built yet.');
+  });
   it('keeps the heavy test scene\'s line as it was', () => {
     expect(standInLine({ drawsWorld: false, record: { standIn: true, standsInFor: null }, things: null })).toBe('  STAND-IN: this is the heavy test scene.');
     expect(standInLine({ drawsWorld: false, record: { standIn: true, standsInFor: 'a.view' }, things: null })).toBe('  STAND-IN: this is the heavy test scene, standing in for the view a.view, which is not built.');
