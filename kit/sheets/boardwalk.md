@@ -4,6 +4,8 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56 PM MT).
 
+A second reader has read the copied lines of this sheet (`reading-n3615.md` on `agent/hands-report`, commit `cd9a4c78d`). By the lead's ruling of Dec 9, 2026, 7:18 PM MT, a copied line that the reading found not to hold for the unit is taken out, and a row that begins "Not settled:" or "In part:" stands under a copied line and names what reads against it, or which part of it gives way to a newer line; such a row is no line of the kit and settles nothing. Taken out of this sheet: `kit/02-SUBJECT.md`, line 240.
+
 ## The unit in the config
 
 `config/showcase.json`, `units.boardwalk` (without `build`, the build's own numbers):
@@ -127,12 +129,6 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 | What the walker does | With | What answers |
 | --- | --- | --- |
 | Cuts vines, hanging roots, webs, reeds and the log ropes | The machete, swung | Cut pieces fall, and float where there is water. A cut rope drops its log |
-
-`kit/02-SUBJECT.md`, What the walker can do, line 240:
-
-| What the walker does | With | What answers |
-| --- | --- | --- |
-| Comes near small life | Nothing | Frogs jump, bats burst out, the snake moves off, fish scatter from the hand |
 
 ## The units
 
@@ -526,6 +522,8 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 | --- | --- | --- |
 | Small life: frogs, bats, the snake, fireflies, insects, the things under the water | the unit of its area | The creatures |
 
+Not settled: no row of the Creatures table (`kit/02-SUBJECT.md`, lines 120 to 126) places small life in area 2; only the insects could come there, "round the lantern (outline)" (line 125). Whether that makes a part of this unit, no kit line says.
+
 ## The places
 
 `kit/03-METHOD.md`, The places, line 117:
@@ -537,6 +535,8 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 `kit/03-METHOD.md`, Hero things, line 157:
 
 > - Verification test (the early test, Phase 3): one hero thing in the look-sample unit: one causeway head (`T-G`), as it stands far off in `boardwalk.test`, small and in the top third of the frame, and in a close still at the film tier beside its sheet. The close still is the planner's call (Dec 1, 2026): the walker passes the heads at arm's length on the causeway. That one head is the one part of another unit that Phase 3 finishes for a near view: the close still is this test's own view, not a frame of Review stop 1, and the rest of `causeway` is built in Phase 3 only as far as the frames of the stop need (The places, the verification test).
+
+In part: the "close still at the film tier beside its sheet" is the view `causeway.head`, which stands in the unit `causeway`, not in this one (`kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, line 40, copied below); and "the walker passes the heads at arm's length on the causeway" gives way to `kit/addenda/014-the-layouts-ninth-pass.md`, line 66, copied below (his path passes the near heads' boxes at 2.5 m, so the close still is taken off the path). The head far off in `boardwalk.test` holds.
 
 ## Fog and sun shafts
 
@@ -579,6 +579,8 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 `kit/04-LOOK.md`, 4. The lens and camera, line 62:
 
 > - The two stills of the look sample, `boardwalk.test` and `boardwalk.look`: one tick fixes the state of the world for both. The walker's hands and tools are not drawn in them. The carried light is placed for each still at that still's own camera: where it rides on a walker standing at the camera's place in plan. The builder records the tick and the place of the light in `kit/PROGRESS.md`. A still's take need not be the film's take (the manager's call, Dec 2, 2026; `kit/07-QUALITY-BAR.md`, Judged views). In this project the cameras are those of `S02`, at [0.508, 0.55, 42.6], and of `LOOK`, at [-0.032, 0.55, 46.0], both 1.25 m over the deck (`world/layout.json`); the deck ends at z 40 and the vine curtain hangs at z 44.5. The state: the curtain is cut and its pieces lie on the planks. The tick lies within the walker's 8 s stop at the broken end: the alligator, on its line, has passed the deck's end and glides off to the right of the deck, and the builder picks the tick, through both cameras, at which most of it shows from the camera of `LOOK`. MEASURED by the manager from the layout: the deck's end hides the water over the deck's width nearer than about z 39.0 from the camera of `S02` and z 37.6 from that of `LOOK`, and the line crosses the deck's width at z 39.3 to 39.6; near the deck the line shows from `LOOK` for x from about -3.0 to -2.3 and from about 1.0 to 3.5, and from `S02` for x from about -1.6 to -1.2 and from about 0.8 to 3.4: to the left and to the right of the deck, and hidden between, so it is whole in neither; on its last leg, toward [7, -1.2, 28.5], it is out of `LOOK`'s frame or behind the near right trunk. Why near: Brandon's words of Dec 1, 2026, 3:23 PM MT, on the alligator, and his look pick both have it near (his words: `kit/02-SUBJECT.md`, The world and subject; his look pick: 1. The bar). The builder checks these figures in the scene and logs what it finds.
+
+In part: four figures of the alligator's line are those of the line before the sixth pass and give way to `kit/addenda/008-the-layouts-sixth-pass.md`, lines 25, 28 and 30, and `kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, line 21, all copied below. The line goes across the axis at z 37.96 (line 28), where this line has "the line crosses the deck's width at z 39.3 to 39.6"; it shows from `LOOK` for x -3.03 to -0.97 (addendum 012, line 21), where this line has "about -3.0 to -2.3"; the frame of `S02` takes it in from x -1.96 to its end (line 30), where this line has "from about -1.6 to -1.2 and from about 0.8 to 3.4"; and it ends at [4.4, -1.2, 28.5] (line 25), where this line has "toward [7, -1.2, 28.5]". The rest of the line holds.
 
 ## The frame interface
 
@@ -666,6 +668,18 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 
 ## Part A · Six entries of `world/layout.json`
 
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 25:
+
+> Rule 3. The alligator's line on the way in. Area 1, "The landing"; the solid "Alligator (wake)"; `line`. New value: [[-4.0, -1.2, 55.0], [-9.0, -1.2, 48.0], [-7.0, -1.2, 42.8], [4.0, -1.2, 35.2], [4.4, -1.2, 28.5]]. It had six corners and has five; the first two are as they were. Its length is 34.26 m.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 28:
+
+> - The way: from where it lies at the first sight, away from the landing and round the left of the boardwalk; then across the axis at z 37.96, which is 2.04 m past the end of the deck (z 40.0); then down the right of the crossing to where it lies at the end. The pass is the stretch from the second corner to the fourth: 18.94 m, which is 8.6 s at 2.2 m/s, the build's own speed for it. From the second corner the animal is at the axis after 14.08 m, 6.4 s. When the pass starts against the walker's 8 s stop at the broken end is the builder's, as it was: the pass was 8.4 s before.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 30:
+
+> - From the two cameras of the look sample, MEASURED with each camera's frame and the deck's last run as a plain slab: the frame of the camera of `S02` takes the line in from x -1.96 to its end, the crossing of the axis with it, and the deck hides none of that. The frame of the camera of `LOOK` takes it in from x -3.03 to its end, and the deck hides it between x -0.97 and x 0.53, where it crosses beyond the deck's end. The first three corners lie outside both frames. What trunks hide was not measured.
+
 `kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 33:
 
 > Rule 4. One trunk, moved out of the boat's way. Area 2, "The boardwalk"; the solid "Trunk, boardwalk right"; `centre`. New value: [8.8, 6.9, 47.5]. It was [4.6, 6.9, 47.5]: it stands 4.2 m further right, and nothing else of it changed. It is CHOSEN and not pictured, and the boat's line out ran through it.
@@ -752,6 +766,12 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 
 > Rule 4. The split plank that floats in `LOOK` is not laid: it would lie across the alligator's line and on the floor a fall ends on. The note of "Loose plank standing on end at the break" says so.
 
+## Part B · A view and a rule in words
+
+`kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md`, Part B · A view and a rule in words, line 40:
+
+> - It stands in the unit `causeway`, not in the look-sample unit. `causeway` has it as a second view, as the look-sample unit has `boardwalk.look`.
+
 ## The rules
 
 `kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 13:
@@ -793,6 +813,12 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 `kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 67:
 
 > - Under the deck and back up: standing, the deck stops his body. With his head lower than 1.40 m over his feet he goes under it. He comes back up only by the way down and by the causeway's flight. Once the table has `crossing.water`, a drop off the broken end sets nothing off, and he stands in the water.
+
+## Part C · Two lines read
+
+`kit/addenda/014-the-layouts-ninth-pass.md`, Part C · Two lines read, line 66:
+
+> - Line 157 has "the walker passes the heads at arm's length on the causeway". By the layout his path passes the near heads' boxes at 2.5 m. On the head platform's wings he comes to arm's length of a head. So the close still is taken off the path.
 
 ## Its area in `world/layout.json`
 
