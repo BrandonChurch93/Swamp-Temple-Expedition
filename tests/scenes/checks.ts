@@ -220,7 +220,7 @@ export function layoutFaults(unit: string, list: DrawList, drawnAs: readonly unk
   return faults;
 }
 
-interface PartsFile { unit: string; parts: { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[] }; ended?: { addendum: string; rule: number; commit: string } }[] }
+export interface PartsFile { unit: string; parts: { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[] }; ended?: { addendum: string; rule: number; commit: string } }[] }
 
 /**
  * A part that an addendum of the manager's ended by name (kit/addenda, addendum 012, rule 7): its row stays in the
@@ -229,10 +229,36 @@ interface PartsFile { unit: string; parts: { id: string; name: string; method: s
  */
 const isEnded = (row: { ended?: unknown }): boolean => row.ended !== undefined && row.ended !== null;
 
-/** The faults of a unit's parts.json against the format, the kit's headings and what the unit draws. */
-export function partsFaults(unit: string, lists: readonly DrawList[]): string[] {
+/** A unit's parts.json as it lies in its folder. */
+export const partsFileOf = (unit: string): PartsFile => JSON.parse(readFileSync(resolve(ROOT, 'src', 'scenes', unit, 'parts.json'), 'utf8')) as PartsFile;
+
+/** The words the config gives a row whose part is built by code (tools.parts: madeBy and codeMade). */
+export const builtByCode = (): { state: string; by: string } => {
+  const parts = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; codeMade: string } } }).tools.parts;
+  const state = Object.keys(parts.madeBy).find((word) => parts.madeBy[word].includes(parts.codeMade));
+  if (state === undefined) throw new Error('tests/scenes/checks.ts: config tools.parts.madeBy names no state that code makes.');
+  return { state, by: parts.codeMade };
+};
+
+/**
+ * The faults of a unit's parts.json against the format, the kit's headings and what the unit draws. `file` is the
+ * unit's own parts.json, or the copy a test names.
+ *
+ * For water the row's word is held against the kind drawn, both ways (the plan for a built sheet of water,
+ * plan-built-water.md, section 5, view 5; the lead's ruling W3 of Dec 9): a row whose part the lists draw as a built
+ * sheet (`builtSheetsOf`) must read built, by code; a row whose part they draw as a stand-in must read stand-in, as
+ * every row did; a part drawn in both kinds, or as a sheet that says it is built and carries no flag false, is a
+ * fault whatever its row reads; a row drawn in neither kind is "never drawn" as it was.
+ */
+export function partsFaults(unit: string, lists: readonly DrawList[], file: PartsFile = partsFileOf(unit)): string[] {
   const faults: string[] = [];
-  const file = JSON.parse(readFileSync(resolve(ROOT, 'src', 'scenes', unit, 'parts.json'), 'utf8')) as PartsFile;
+  const made = builtByCode();
+  const sheets = lists.flatMap((list) => builtSheetsOf(list));
+  const asBuilt = new Set(sheets.map((t) => t.part));
+  const asStandIn = new Set(lists.flatMap((list) => standInsOf(list).map((t) => t.part)));
+  const asGreySheet = new Set(lists.flatMap((list) => standInsOf(list).filter((t) => t.shape.kind === 'water').map((t) => t.part)));
+  for (const part of new Set(sheets.filter((t) => (t as { standIn?: unknown }).standIn !== false).map((t) => t.part))) faults.push(`${part} is drawn as a sheet of water that says it is built and carries no flag false`);
+  for (const part of asBuilt) if (asStandIn.has(part)) faults.push(`${part} is drawn as a built sheet of water and as a stand-in`);
   const headings = new Set([...readFileSync(resolve(ROOT, 'kit', '03-METHOD.md'), 'utf8').matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim()));
   if (file.unit !== unit) faults.push(`its unit is ${file.unit}`);
   const ids = file.parts.map((p) => p.id);
@@ -241,11 +267,16 @@ export function partsFaults(unit: string, lists: readonly DrawList[]): string[] 
     if (/\s/.test(p.id) || !p.id.startsWith(`${unit}.`)) faults.push(`the id "${p.id}" has a space or is not the unit's`);
     if (!headings.has(p.method)) faults.push(`${p.id}: "${p.method}" is no heading of kit/03-METHOD.md`);
     // An ended row stays as it last stood, whatever it was then: it is not asked to be a stand-in.
-    if (!isEnded(p) && (p.state !== 'stand-in' || p.madeOf.by !== 'stand-in')) faults.push(`${p.id} is not a stand-in`);
+    // A row whose part is drawn as a built sheet of water, and nowhere as a stand-in, is asked to read built, by
+    // code; every other row is asked to be a stand-in, as it was.
+    const builtAlone = asBuilt.has(p.id) && !asStandIn.has(p.id);
+    if (!isEnded(p) && !builtAlone && (p.state !== 'stand-in' || p.madeOf.by !== 'stand-in')) faults.push(`${p.id} is not a stand-in`);
+    if (!isEnded(p) && asBuilt.has(p.id) && (p.state !== made.state || p.madeOf.by !== made.by)) faults.push(`${p.id} is drawn as a built sheet of water and its row reads "${p.state}", made by "${p.madeOf.by}", not "${made.state}", made by "${made.by}"`);
+    if (!isEnded(p) && asGreySheet.has(p.id) && (p.state !== 'stand-in' || p.madeOf.by !== 'stand-in')) faults.push(`${p.id} is drawn as a stand-in sheet of water and its row reads "${p.state}", made by "${p.madeOf.by}"`);
     if (p.madeOf.files.length === 0 || !p.madeOf.files.every((f) => existsSync(resolve(ROOT, f)))) faults.push(`${p.id}: a file it is made of is not there`);
     if (!p.name) faults.push(`${p.id} has no name`);
   }
-  const drawnParts = new Set(lists.flatMap((list) => standInsOf(list).map((t) => t.part)));
+  const drawnParts = new Set([...asStandIn, ...asBuilt]);
   // Turned round for an ended row: nothing draws an ended part, and one that is drawn is the fault.
   const ended = new Set(file.parts.filter(isEnded).map((p) => p.id));
   for (const id of ids) {
