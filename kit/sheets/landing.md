@@ -6,6 +6,8 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 
 The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56 PM MT).
 
+A second reader has read the copied lines of this sheet (`reading-n3615.md` on `agent/hands-report`, commit `cd9a4c78d`). By the lead's ruling of Dec 9, 2026, 7:18 PM MT, a row that begins "Not settled:" stands under a copied line and names what reads against it; such a row is no line of the kit and settles nothing. No line is taken out of this sheet.
+
 ## The unit in the config
 
 `config/showcase.json`, `units.landing` (without `build`, the build's own numbers):
@@ -469,6 +471,8 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 `kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 21:
 
 > - `units.landing.build.noStop` in `config/showcase.json` names the leaning post because the path ran into it, as the note beside it says. The builder empties that list and mends its note in the build's next commit to `main`. With the list emptied the build's own tests pass (rule 8).
+
+Not settled: the first sentence, that `units.landing.build.noStop` "names the leaning post", reads against `config/showcase.json` as it stands, where that list is empty and its note names this rule: the order of the line is carried out. No kit line says so.
 
 `kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 22:
 
