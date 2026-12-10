@@ -4,7 +4,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
-- After a compaction, before any other step, read Part A of kit/addenda/007-the-card-third-version-figures-cue-row.md from disk. The check of the approved pictures is one command, `npm run pictures`. The lead keeps one file of notes, `out/work/lead-notes.md` in its clone (`/home/user/workspace/swamp_build/Swamp-Temple-Expedition`; git ignores it).
+- A memory cut owes no reading and no log line; read only the part of a file a step needs, never this file whole (`kit/addenda/017-a-memory-cut-owes-no-reading.md`, Part A; Brandon's words of Dec 10, 2026, by relay). The check of the approved pictures is one command, `npm run pictures`. The lead keeps one file of notes, `out/work/lead-notes.md` in its clone (`/home/user/workspace/swamp_build/Swamp-Temple-Expedition`; git ignores it).
 - Build: in progress. Started Dec 2, 2026, 5:30 PM MT, in this chat, on Brandon's paste of the opener (5:28 PM MT) and his answer "Start it here". The kit is final since that day (`hold.liftedWords`).
 - Phase: 2 · Engine and blockout, in progress
 - Review stop 1 (Phase 3, holds recording the full film): not reached
@@ -1037,6 +1037,7 @@ none
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand.
 - The hall picture's camera (S07; also 08, 13) stands higher and narrower than the layout's (the manager, ESTIMATED); the lead's call now; until then no one re-fits it.
+- `out/work/commit.sh` still asks for a compaction's line in the Session log before a commit on `main`; since addendum 017 no cut is logged. It is given 530 until the lead rules on the tool.
 
 ## Review items not done
 
@@ -2978,6 +2979,7 @@ none
 - Dec 10, 2026, 1:50 PM MT: Landed, on the lead's word of 1:48 PM MT: lead/batch23 15084426c merged into main: the bed beside the causeway alone, a recorded stand-in, recorded 4, never a pass; parts check rc 0.
 - Dec 10, 2026, 1:53 PM MT: compaction, the five-hundred-and-thirtieth; picture check pass, 26 of 26 (1:53 PM). late, the eighty-third.
 - Dec 10, 2026, 1:53 PM MT: Fault 87: the deputy's: the 530th reading came late: batch 23's landing checks and its merge, begun and uncommitted, went first. No commit, push, mail or removal.
+- Dec 10, 2026, 3:46 PM MT: Landed, on the lead's word of 3:42 PM MT: lead/kit-017 41a59eb4f merged into main: addendum 017, a memory cut owes no reading; ten kit lines reworded in place; the ten readers rc 0.
 
 ## From planning (Dec 1, 2026)
 

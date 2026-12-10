@@ -54,10 +54,10 @@ The other files of `kit/shared/` hold as written unless a kit line says in so ma
 ## Working protocol
 
 1. Check stop condition 1 in `AGENTS.md`.
-2. Fetch and merge. Read `kit/PROGRESS.md`, every addendum and `kit/shared/`. Post the opening status.
+2. Fetch and merge. Read every addendum and `kit/shared/`, and of `kit/PROGRESS.md` the part the next step needs, never the file whole (addendum 017). Post the opening status.
 3. Work the current phase of `kit/08-BUILD-ORDER.md`: re-read its "Read first" files, do its steps, verify its gate with evidence.
 4. At a gate: log, commit, push, publish, post the status, and go on without waiting. In this project a review stop is not a pause either (`kit/08-BUILD-ORDER.md`, The three review stops).
-5. Before work on a unit starts, the unit's owner writes its sheet, `kit/sheets/<unit>.md`. The sheet holds the unit's rows of `kit/02-SUBJECT.md`, its views, its keys and pending pictures, its settled points, and its area in `world/layout.json`. Each line cites its file and heading. The sheet adds nothing: where the sheet and a kit file differ, the kit file is the plan. It is made again after any addendum that names the unit. Read it at the start of every task on that unit and after a compaction. The sheets are in `kit/sheets/` (`kit/08-BUILD-ORDER.md`, Before Phase 0, in every task).
+5. Before work on a unit starts, the unit's owner writes its sheet, `kit/sheets/<unit>.md`. The sheet holds the unit's rows of `kit/02-SUBJECT.md`, its views, its keys and pending pictures, its settled points, and its area in `world/layout.json`. Each line cites its file and heading. The sheet adds nothing: where the sheet and a kit file differ, the kit file is the plan. It is made again after any addendum that names the unit. Read it at the start of every task on that unit. A compaction owes no reading of it (addendum 017). The sheets are in `kit/sheets/` (`kit/08-BUILD-ORDER.md`, Before Phase 0, in every task).
 
 ## Vocabulary
 
