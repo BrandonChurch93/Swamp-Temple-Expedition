@@ -1,0 +1,25 @@
+Step 1, 11:27:09 AM MT, Dec 10: git rev-parse HEAD: 6bb77535190828a032d26d6ceb7752ac7fada920
+$ sha256sum of the two laid-in files where they lie (main clone)
+4ea83b4196f22236107c446772d9c6a56a5f26c5ca482cb37099cc6558a126ac  tests/hands/reading-emulator.test.mjs
+aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/reading-emulator-others.test.mjs
+$ df (one disk for both folders): /dev/root /dev/root 
+Step 2, 11:27:09 AM MT: moved by one mv each (never rm) into out/work/hands/laid-in-n3741/tests/hands (git-ignored: git check-ignore rc 0)
+$ sha256sum there
+4ea83b4196f22236107c446772d9c6a56a5f26c5ca482cb37099cc6558a126ac  tests/hands/reading-emulator.test.mjs
+aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/reading-emulator-others.test.mjs
+$ the same two lines of before-tree.txt
+4ea83b4196f22236107c446772d9c6a56a5f26c5ca482cb37099cc6558a126ac  tests/hands/reading-emulator.test.mjs
+aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/reading-emulator-others.test.mjs
+$ git status --porcelain (lines counted)
+0
+Step 3, 11:27:18 AM MT: git -c gc.auto=0 checkout agent/hands
+$ git rev-parse HEAD: 0813b65759419730daaa09893460db3feeaf1816
+$ git symbolic-ref --short HEAD: agent/hands
+$ git status --porcelain (lines counted): 0
+$ sha256sum of the four as the branch holds them in the tree
+58184e0509e9be53bcc0be4edcadfea8c73a2f31b33a100a704bc89ad5a71d36  tests/hands/reading.test.mjs
+150d236613d709024da8f21d1930a2b1d05df109689a4ae0767e07a8ef332712  tests/hands/reading-places.test.mjs
+4ea83b4196f22236107c446772d9c6a56a5f26c5ca482cb37099cc6558a126ac  tests/hands/reading-emulator.test.mjs
+aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/reading-emulator-others.test.mjs
+$ origin's agent/hands by ls-remote: 0813b65759419730daaa09893460db3feeaf1816
+$ df -m . | tail -1: /dev/root          25189 24023       896  97% /
