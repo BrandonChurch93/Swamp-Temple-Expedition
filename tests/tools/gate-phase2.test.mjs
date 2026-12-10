@@ -36,7 +36,7 @@ const reportsFor = (list = causes.map((_, i) => i)) => ({
 const routeTake = `${g.walkReports}/route.take.json`;
 const walkNotes = { [g.walkNotes]: `# The walk\n\nThe walk starts in \`the.first.state\` and ends in \`${lastState}\`.\n` };
 
-const methodText = ['# Method', '## The parts register and fallback chain', '### The places'].join('\n');
+const methodText = ['# Method', '## The parts register and fallback chain', '### The places', 'In a place the water is made in code.'].join('\n');
 const drawOf = (unit) => `${folderOfUnit(parts, unit)}/draw.ts`;
 const partsRow = (unit, more = {}) => ({ id: `${unit}.body`, name: `the body of ${unit}`, method: 'The places', state: standInState(parts), madeOf: { by: parts.madeBy[standInState(parts)][0], files: [drawOf(unit)] }, ...more });
 function partsFiles({ units = parts.units, rowOf = partsRow, beside = {} } = {}) {
@@ -435,7 +435,8 @@ describe('every part registered', () => {
     expect(asStandIn).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/fault\(s\) in the lists of parts/) });
     const coded = (planned) => lineOf(git(withRow(() => partsRow(first, { state: built, madeOf: { by: parts.codeMade, files: [drawOf(first)], ...(planned ? { planned } : {}) } })), [drawOf(first)]), line);
     expect(coded(null)).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/made by code and does not give the line of the kit/) });
-    expect(coded('kit/03-METHOD.md, The places: made in code').status).toBe(PASS);
+    expect(coded('kit/03-METHOD.md, The places: made in code')).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/made by code and does not give the line of the kit/) });
+    expect(coded({ file: parts.methodFile, heading: 'The places', words: ['the water is made in code'] }).status).toBe(PASS);
   });
 
   it('takes a fallback row that says which fallback was taken and where it is logged, and fails on one that does not', () => {

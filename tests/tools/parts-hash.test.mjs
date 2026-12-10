@@ -12,7 +12,7 @@ const settings = partsSettings(config);
 const [standIn, built, fallback] = statesOf(settings);
 const [plain] = settings.madeBy[standIn];
 const [passes, relabel, none] = HASH_VERDICTS;
-const methodText = ['# Method', '## The parts register and fallback chain', '### The places'].join('\n');
+const methodText = ['# Method', '## The parts register and fallback chain', '### The places', 'In a place the water is made in code.'].join('\n');
 const unit = settings.units.find((u) => u !== settings.handsUnit && !settings.creatures.includes(u));
 const draw = `${folderOfUnit(settings, unit)}/draw.ts`;
 const made = `${folderOfUnit(settings, unit)}/made.ts`;
@@ -30,7 +30,7 @@ const repoOf = (files) => ({
   folders: () => [],
 });
 const base = { [settings.methodFile]: methodText, [draw]: '// the drawing', [made]: '// the made list', [model]: 'model 1', [second]: 'rough 1', [table]: '{"parts":[]}' };
-const row = (id, state, by, files, more = {}) => ({ id, name: `the ${id} of the test`, method: 'The places', state, madeOf: { by, files, ...(by === settings.scriptMade ? { script } : {}), ...(by === settings.codeMade ? { planned: 'kit/03-METHOD.md, The places' } : {}) }, ...more });
+const row = (id, state, by, files, more = {}) => ({ id, name: `the ${id} of the test`, method: 'The places', state, madeOf: { by, files, ...(by === settings.scriptMade ? { script } : {}), ...(by === settings.codeMade ? { planned: { file: settings.methodFile, heading: 'The places', words: ['the water is made in code'] } } : {}) }, ...more });
 const greyRow = (id, files = [draw]) => row(id, standIn, plain, files);
 const scriptRow = (id, files) => row(id, built, settings.scriptMade, files);
 const codeRow = (id, files) => row(id, built, settings.codeMade, files);
