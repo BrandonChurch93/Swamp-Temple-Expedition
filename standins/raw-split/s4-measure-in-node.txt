@@ -1,0 +1,10 @@
+RUN BY tools_builder, 5:26:46 AM MT, Dec 10, out/work/water-wt (sparse), a reading in node of the two parts over a page made by code (no browser; reclist/split/measure.mjs)
+HEAD 6d9153aedac79caffd69a018f63b1d0b826272dd (agent/tools-draw-seconds)
+git status --short:
+COMMAND: node ../reclist/split/measure.mjs
+a draw of 150 ms, nothing after: seconds 0.150842  pageDrawSeconds 0.150628  handBackSeconds 0.000214  |sum - seconds| 0.00e+0
+no draw time, pixels() keeps the thread 150 ms: seconds 0.150175  pageDrawSeconds 0.000005  handBackSeconds 0.150170  |sum - seconds| 0.00e+0
+no draw time, the answer 150 ms under way: seconds 0.150890  pageDrawSeconds 0.000003  handBackSeconds 0.150887  |sum - seconds| 0.00e+0
+draw 60 ms, pixels() 30 ms, the way 30 ms: seconds 0.120750  pageDrawSeconds 0.060266  handBackSeconds 0.060484  |sum - seconds| 0.00e+0
+rc 0
+

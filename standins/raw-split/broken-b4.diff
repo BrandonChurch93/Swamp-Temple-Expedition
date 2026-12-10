@@ -1,0 +1,15 @@
+diff --git a/../reclist/split/capture.mjs.laid b/tools/lib/capture.mjs
+index 459b8ea30..7cbd1dd3b 100644
+--- a/../reclist/split/capture.mjs.laid
++++ b/tools/lib/capture.mjs
+@@ -225,8 +225,9 @@ async function readDrawn(session, draw, arg, at = null) {
+     if (draw === 'frame') await s.frame(arg);
+     else if (at === null) await s.still(arg);
+     else await s.still(arg, at);
++    const packed = s.pixels();
+     const pageDrawMs = performance.now() - before;
+-    return { ...s.pixels(), pageDrawMs };
++    return { ...packed, pageDrawMs };
+   }, { draw, arg, at });
+   const seconds = Number(process.hrtime.bigint() - started) / 1e9;
+   const rgb = Buffer.from(got.base64, 'base64');

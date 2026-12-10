@@ -1,0 +1,134 @@
+THE SECONDS OF A DRAW NAMED IN TWO PARTS: HANDED IN (n3722 and n3724; the lead's point b of 5:13 AM, Dec 10)
+tools_builder, 5:28 AM MT, Dec 10, 2026. The plan was mailed before a line was laid (mail 141, 5:18 AM) and the
+names were passed by the deputy (n3724, 5:18 AM).
+
+SLIP 66, MINE: my memory was cut at about 5:20 AM, the two tools files laid and uncommitted, and I ran no re-read
+before going on. Three steps were taken without one: a read of code by text, the new test file written, one run
+of it alone (7 of 7). Nothing was committed, pushed or mailed by them. The short re-read was run alone at
+5:21:59 AM and its middle read from the files; everything below was done after it.
+
+HEAD    agent/tools-draw-seconds 6d9153aedac79caffd69a018f63b1d0b826272dd, my own branch, new on origin,
+        ONE commit over agent/tools-frame-list 6d034e02199e709f2d1802fac1ba6452601f44c9.
+        As Brandon, the trailer once; pushed over nothing, no force; read back by git ls-remote.
+FILES   tools/lib/capture.mjs              38 added, 3 removed
+        tools/still.mjs                    12 added, 1 removed
+        tests/tools/draw-seconds.test.mjs  NEW, 214 lines, 7 cases
+        No file of src/ (no line of the engine's). Not seq, budget or determinism. No paper (README.md, kit/).
+
+FOR THE LEAD, ONE LINE: pageDrawSeconds holds the page's call WHOLE, so THE READ OF THE PIXELS OFF THE GRAPHICS
+CARD IS ON THE DRAW'S SIDE; handBackSeconds holds only the packing of the pixels as a text and the answer's way.
+
+WHAT EACH KEY HOLDS (the tool's own words: the comment at the head of tools/lib/capture.mjs, lines 13 to 27, and
+the comment above the record in tools/still.mjs, lines 191 to 195)
+  seconds          UNCHANGED, letter for letter: one clock of the tool's, in node, over one call into the page.
+  pageDrawSeconds  the page's call frame(index) or still(view) whole, by the page's own clock (performance.now,
+                   read by the tool's own lines inside the page, before the call and after it): going to the
+                   tick, the wait for the models, the draw, the read of the pixels off the graphics card
+                   (src/capture/interface.ts, drawAt, line 433 on 6d034e021: MEASURED by reading), and for a
+                   frame of the world the sum of its list of stand-ins.
+  handBackSeconds  seconds minus pageDrawSeconds: the page's pixels(), which packs the pixels it holds as a text
+                   (base64), and the answer's way from the page to node.
+  Parting the page's call further (tick, models, draw, read) takes a line of the page's: not done, not asked.
+  WHERE: every result of drawFrame and drawStill carries the two beside seconds (not rounded). The still's record
+  (tools/still.mjs) writes them to three places beside seconds, in the order seconds, pageDrawSeconds,
+  handBackSeconds, loadSeconds. One more printed line, only where both are times:
+    "  of the X s to draw: Y s the page's own call (to the tick, the models, the draw, the read of the pixels off
+    the graphics card), Z s the hand-back (the pixels packed as a text, and the answer's way to node)"
+  seq, budget and determinism call drawFrame and write neither key: MEASURED by reading (rg: none spreads a
+  result into a record; tools/determinism.mjs 164 names its keys one by one) and by seq's and budget's tests,
+  green. Determinism's own tests are NOT RUN: with a built site they draw a real page.
+
+WHERE A SESSION GIVES NO PAGE TIME (n3724, term 2)
+  BOTH KEYS ARE WRITTEN, AS null. Not 0, not NaN, not left out; seconds stands; the new line is not printed.
+  That is every stand-in of the tests that stand today (tests/tools/still.test.mjs 31, seconds: 0), a page that
+  answers without running the tool's lines, and a draw whose parts are no numbers or not finite.
+  Held by the new file's last case (three ways) and by case 4.
+
+THE BOUND, AND WHY
+  As handed on by capture.mjs: the second part IS seconds minus the first, so the two sum to seconds; the test
+  holds 1e-9 (MEASURED in node: the difference read 0 in four draws, raw-split/s4-measure-in-node.txt).
+  In the still's record: 0.001 s. Each of the three is rounded to three places by itself, so each is a whole count
+  of thousandths and off by at most 0.0005; the two parts then miss seconds by at most one thousandth. The bound
+  is reached, not passed: 81.7064 = 80.1236 + 1.5828 is written 81.706, 80.124, 1.583 (case 6, figures made by
+  code; they are NOT a reading of the still of point 7).
+  A hand-back a hair under nothing (two clocks) is written 0, never -0 (case 6).
+
+EVERY EXISTING LINE CHANGED OR REMOVED
+  Of a TEST file: NONE. No expect of an existing test file changes value; no existing test line is touched.
+  Of the two tools files, four lines (old and new whole in raw-split/code.diff):
+  capture.mjs readDrawn   old: return s.pixels();
+                          new: const pageDrawMs = performance.now() - before; return { ...s.pixels(), pageDrawMs };
+                               (and `const before = performance.now();` before the page's call)
+  capture.mjs readDrawn   old: return { png, sha256: sha256(png), seconds, pixelSha256: ...
+                          new: return { png, sha256: sha256(png), seconds, ...partsOfSeconds(seconds,
+                               got.pageDrawMs), pixelSha256: ...   (the rest of the line letter for letter)
+  capture.mjs drawFrame   its one-line comment gains: with `pageDrawSeconds` and `handBackSeconds` beside it.
+  still.mjs the record    old: ..., seconds: +drawn.seconds.toFixed(3), loadSeconds: ...
+                          new: ..., seconds: +drawn.seconds.toFixed(3), pageDrawSeconds:
+                               thousandths(drawn.pageDrawSeconds), handBackSeconds:
+                               thousandths(drawn.handBackSeconds), loadSeconds: ...
+  The page is asked as before: its draw, then pixels(), once each, in one call (held by case 2).
+
+A MISS OF MINE, CAUGHT BY AN EXISTING TEST, MENDED IN MY CODE BEFORE THE COMMIT
+  My first layout put six comment lines inside the record's object in tools/still.mjs. That pushed the line
+  `drawnBy: readToolState()` more than six lines below `recordOf(session, {`, and tests/tools/record.test.mjs 67
+  went red (raw-split/s2a-...-record-test-red.txt). The test was right. I moved the comment above the call and put
+  the two keys on the line of seconds; no test line was touched. The red first was then run AGAIN on the mended
+  code: s1-red-first.txt is of the code as committed; s1a is the first layout's, kept so nothing is hidden.
+
+RED FIRST (raw-split/s1-red-first.txt; who, head, command, rc in each run; command: NO_COLOR=1 npx vitest run
+tests/tools/draw-seconds.test.mjs; broken copies never committed, made by raw-split/broken.py.txt)
+  run 0  the new test on the code of the head 6d034e021               7 red of 7   rc 1
+  b1     handBackSeconds = seconds (the parts do not sum)             4 red of 7   rc 1   broken-b1.diff
+  b2     handBackSeconds left out of the still's record               3 red of 7   rc 1   broken-b2.diff
+  b3     no time written as 0 in the still's record                   1 red of 7   rc 1   broken-b3.diff
+  b4     the page's clock stopped after pixels() (packing on the      2 red of 7   rc 1   broken-b4.diff
+         draw's side)
+  b5     no page time handed on as 0 and the whole                    3 red of 7   rc 1   broken-b5.diff
+  clean  the code as committed                                        7 of 7       rc 0
+
+THE PROOF IS ON FRAMES MADE BY CODE ALONE
+  The page is a stand-in of the test's own: an 8 by 4 frame of bytes made by code; its evaluate runs the tool's
+  own lines in node against a stub of window.showcase, as tests/core/capture-lib.test.mjs does. Its draw waits,
+  its pixels() keeps the thread, its answer waits, each by a number the case names; the case then holds on which
+  side the time fell. MEASURED in node (s4, the tool's drawFrame, not rounded):
+    a draw of 150 ms, nothing after          seconds 0.150842  pageDraw 0.150628  handBack 0.000214
+    no draw time, pixels() 150 ms            seconds 0.150175  pageDraw 0.000005  handBack 0.150170
+    no draw time, the answer 150 ms under way seconds 0.150890 pageDraw 0.000003  handBack 0.150887
+    draw 60 ms, pixels() 30 ms, the way 30 ms seconds 0.120750 pageDraw 0.060266  handBack 0.060484
+
+RUNS, MEASURED by me (vitest in node, my sparse tree out/work/water-wt, no site, no browser)
+  before the commit (s2): the fifteen named files 237 passed, 4 skipped, 1 red, rc 1; the red is the sparse tree's
+    baseline alone (tests/tools/parts.test.mjs 603:24, 329 faults, as on 6d034e021 before my work);
+    tests/core/capture-lib.test.mjs with the new file 14 of 14, rc 0; tsc (npx tsc --noEmit -p .) rc 0.
+  on the commit 6d9153aed (s3): the same three: 14 of 14 rc 0; 237 passed, 4 skipped, 1 red (the same) rc 1;
+    tsc rc 0.
+  The fifteen: still, still-says, still-sheets, parts, gate-phase2, record, pictures, budget, record-list,
+  page-door, frame-list, seq, seq-take under tests/tools, and tests/core/record-list.test.ts, frame-list.test.ts.
+
+NOT RUN
+  tests/tools whole (the deputy's, each file alone, on a whole tree); of it, by name, determinism.test.mjs and
+  determinism-core.test.mjs, whose tool calls drawFrame. The page test. Any page, in a browser or
+  anywhere: NO page of the world opened or drawn, no still of the world, no frame of a real page, no build.
+  Perform was not asked. Point 7's folder at perform's was not opened.
+
+STATED, not measured
+  A browser's performance.now is made coarser by the browser (about 0.1 ms; from my memory, not looked up and
+  not run): the place of the cut between the parts is no finer than that on a real page. The sum is untouched
+  by it, since the second part is what is left of seconds.
+  The 81.706 s of the still of point 7 is the deputy's figure (n3722).
+
+UNKNOWN
+  How those 81.706 s part. No record made before this commit can say. It is read from the record of the next
+  still of the world drawn by this head; that still needs the lead's word first, and I asked nobody for one.
+  What the two extra clock reads cost on a real page (two performance.now and one small object: FORECAST nothing
+  that a record to three places shows).
+
+PAPERS (n3724, term 3): I added to none. rg for loadSeconds and pixelSha256 in every .md of my sparse tree:
+  README.md none; kit/PROGRESS.md 437 names pixelSha256 inside the engine's report of Dec 2 (a line of history,
+  no list of the still's record's keys). tools/ holds no paper.
+
+RAW, in standins/raw-split/: s1-red-first.txt, s2-fifteen-files-capture-lib-and-tsc.txt, s3-on-the-commit.txt,
+  s4-measure-in-node.txt, measure.mjs.txt, broken.py.txt, broken-b1.diff to broken-b5.diff, code.diff (the two
+  tools files, 6d034e021 against 6d9153aed), draw-seconds.test.mjs.txt (the new file as committed),
+  s1a-red-first-on-the-first-layout.txt, s2a-fifteen-files-on-the-first-layout-record-test-red.txt.

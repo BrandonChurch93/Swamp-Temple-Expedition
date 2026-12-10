@@ -1,0 +1,118 @@
+diff --git a/tools/lib/capture.mjs b/tools/lib/capture.mjs
+index 7ad2974e9..459b8ea30 100644
+--- a/tools/lib/capture.mjs
++++ b/tools/lib/capture.mjs
+@@ -10,6 +10,22 @@
+ // `pixelSha256` (the hash of the raw pixels), `width`, `height` and `record` (what the page says it drew:
+ // tier, samples, seed, stand-in or not).
+ //
++// THE SECONDS OF A DRAW, AND THEIR TWO PARTS (the lead's word of Dec 10, 2026, 5:13 AM MT). `seconds` is the whole,
++// by the tool's clock in node: one call into the page, from asking it to draw until its answer has come back. Beside
++// it each result carries the two parts of that same time:
++//   `pageDrawSeconds`   the page's call `frame(index)` or `still(view)` WHOLE, by the page's own clock
++//                       (performance.now, read by the tool's own lines inside the page, before the call and after
++//                       it): going to the tick, the wait for the models, the draw, AND THE READ OF THE PIXELS OFF
++//                       THE GRAPHICS CARD into the page's memory (src/capture/interface.ts, drawAt: the page reads
++//                       them inside its draw), and for a frame of the world the sum of its list of stand-ins.
++//   `handBackSeconds`   the rest of `seconds`, `seconds - pageDrawSeconds`: the page's `pixels()`, which packs the
++//                       pixels it holds as a text (base64), and the answer's way from the page to node.
++// So the read off the card is on the DRAW's side, not on the hand-back's. The two parts are of two clocks (the
++// page's for the first, node's for the whole); the second is what is left, so they sum to `seconds` as they are
++// handed on. Parting the page's call further (the tick, the models, the draw, the read) takes a line of the page's.
++// Both parts are null, never 0, where the page's answer names no time of its draw (a stand-in of a test that
++// answers without running the tool's lines): a time that was not clocked is not written as one.
++//
+ // `tick` of drawStill is for choosing a tick: absent or null, the page is asked for `still(view)` exactly as
+ // before; a whole number of 0 or more asks for `still(view, { tick })`, the view's own state at that tick in
+ // place of the state's. The page's record then carries `tickAsked` and `ofState`: a still whose `ofState` is
+@@ -188,23 +204,39 @@ export async function openShowcase({ mode = 'capture', width, height, tier, quer
+   }
+ }
+ 
++/**
++ * The two parts of the seconds of one draw (the comment at the head of this file). `seconds` is the whole by the
++ * tool's clock; `pageDrawMs` is what the page's own clock read round its call `frame` or `still` alone, in
++ * milliseconds. Returns { pageDrawSeconds, handBackSeconds }: the page's call whole, and the rest of `seconds`.
++ * Both are null where `pageDrawMs` is no time (no number, not finite, below 0): never 0 and never NaN.
++ */
++export function partsOfSeconds(seconds, pageDrawMs) {
++  if (typeof pageDrawMs !== 'number' || !Number.isFinite(pageDrawMs) || pageDrawMs < 0) return { pageDrawSeconds: null, handBackSeconds: null };
++  const pageDrawSeconds = pageDrawMs / 1000;
++  return { pageDrawSeconds, handBackSeconds: seconds - pageDrawSeconds };
++}
++
+ async function readDrawn(session, draw, arg, at = null) {
+   const started = process.hrtime.bigint();
+   const got = await session.page.evaluate(async ({ draw, arg, at }) => {
+     const s = window.showcase;
++    // The page's own clock round the page's call alone: what `pixels()` and the answer's way take is not in it.
++    const before = performance.now();
+     if (draw === 'frame') await s.frame(arg);
+     else if (at === null) await s.still(arg);
+     else await s.still(arg, at);
+-    return s.pixels();
++    const pageDrawMs = performance.now() - before;
++    return { ...s.pixels(), pageDrawMs };
+   }, { draw, arg, at });
+   const seconds = Number(process.hrtime.bigint() - started) / 1e9;
+   const rgb = Buffer.from(got.base64, 'base64');
+   const png = encodePng(rgb, got.width, got.height);
+-  return { png, sha256: sha256(png), seconds, pixelSha256: sha256(rgb), width: got.width, height: got.height, record: got.record };
++  return { png, sha256: sha256(png), seconds, ...partsOfSeconds(seconds, got.pageDrawMs), pixelSha256: sha256(rgb), width: got.width, height: got.height, record: got.record };
+ }
+ 
+ /**
+  * Draws the still of a view. Resolves to { png, sha256, seconds }; `seconds` is the drawing and the read-back, not the PNG.
++ * Beside it `pageDrawSeconds` and `handBackSeconds`, its two parts (the comment at the head of this file).
+  * With `tick`, a whole number of 0 or more, the still is of the view's own state at that tick in place of the state's.
+  */
+ export async function drawStill(session, { view, tier, width, height, diagnostic = null, tick = null } = {}) {
+@@ -219,7 +251,7 @@ export async function drawStill(session, { view, tier, width, height, diagnostic
+   return readDrawn(session, 'still', view, tick === null || tick === undefined ? null : { tick });
+ }
+ 
+-/** Draws one frame of the loaded take (window.showcase.loadTake). Resolves to { png, sha256, seconds }. */
++/** Draws one frame of the loaded take (window.showcase.loadTake). Resolves to { png, sha256, seconds }, with `pageDrawSeconds` and `handBackSeconds` beside it. */
+ export async function drawFrame(session, index) {
+   return readDrawn(session, 'frame', index);
+ }
+diff --git a/tools/still.mjs b/tools/still.mjs
+index cb728bd73..2c9818c43 100644
+--- a/tools/still.mjs
++++ b/tools/still.mjs
+@@ -47,6 +47,9 @@ import { captureOfHead } from './lib/site-head.mjs';
+ /** Every flag the tool reads. One that is not here is refused, never passed over. */
+ export const FLAGS = ['view', 'frame', 'take', 'tier', 'width', 'height', 'format', 'diagnostic', 'out', 'pieces', 'scene', 'preset', 'seed', 'tick'];
+ 
++/** Seconds to three places as a record holds them; null for what is no time (not a number, not finite): never 0, never NaN. */
++const thousandths = (seconds) => (typeof seconds === 'number' && Number.isFinite(seconds) ? +seconds.toFixed(3) + 0 : null);
++
+ /** The tick of --tick: a whole number of 0 or more, as a number (the page refuses a string). Throws on anything else. */
+ function tickOf(word) {
+   const whole = typeof word === 'number' ? Number.isSafeInteger(word) && word >= 0 : typeof word === 'string' && /^\d+$/.test(word) && Number.isSafeInteger(Number(word));
+@@ -185,10 +188,15 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
+     const stem = `${name}${diagnostic ? `-${diagnostic}` : ''}-${tier}-${width}x${height}`;
+     const to = file ?? rootPath('out', 'work', 'stills', `${stem}.png`);
+     writeOut(to, drawn.png);
++    // Beside `seconds` the record names its two parts (tools/lib/capture.mjs, the comment at its head).
++    // `pageDrawSeconds`: the page's call `frame` or `still` whole, by the page's clock: going to the tick, the wait
++    // for the models, the draw and THE READ OF THE PIXELS OFF THE GRAPHICS CARD. `handBackSeconds`: the rest, the
++    // packing of the pixels as a text and the answer's way to node. Each is rounded by itself, so the two may miss
++    // `seconds` by 0.001. Both are null, never 0, where the draw came with no time of the page's call.
+     const record = recordOf(session, {
+       what: preset !== null ? 'one still of the world, the walker at a preset' : isFrame ? 'one frame of a take' : view ? (view.ofState ? 'one view of the world, in the state the view names' : 'one view of the world at a tick asked for, NOT the state the view names: a working still, never the judged one') : 'one view',
+       file: relative(rootPath(), to), sha256: drawn.sha256, pixelSha256: drawn.pixelSha256,
+-      width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), loadSeconds: +session.loadSeconds.toFixed(3),
++      width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), pageDrawSeconds: thousandths(drawn.pageDrawSeconds), handBackSeconds: thousandths(drawn.handBackSeconds), loadSeconds: +session.loadSeconds.toFixed(3),
+       drawn: drawn.record, take: drawn.take ?? null, view,
+       drawnBy: readToolState(),
+       // The count of what the still holds, stand-in and built, with its own word of the state it is of; left out where the world is not drawn.
+@@ -208,6 +216,8 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
+     else if (view) say(`  the world, the view ${view.id} in the state it names: the preset ${view.state.preset} at tick ${view.state.tick}${view.tickAsked !== null ? ', which is the tick asked for' : ''}; ${cameraSays}; ${handed}`);
+     else if (drawsWorld) say(`  the world, the walker at the preset ${drawn.take?.preset}, which the page says is built; ${handed}`);
+     say(`  ${drawn.width}x${drawn.height}, tier ${tier} (${drawn.record.samples} sample${drawn.record.samples === 1 ? '' : 's'})${diagnostic ? `, diagnostic ${diagnostic}` : ''}, ${drawn.seconds.toFixed(2)} s to draw, ${session.loadSeconds.toFixed(2)} s to load`);
++    // The two parts of the seconds to draw, where the draw came with them (tools/lib/capture.mjs, the comment at its head).
++    if (record.pageDrawSeconds !== null && record.handBackSeconds !== null) say(`  of the ${record.seconds.toFixed(3)} s to draw: ${record.pageDrawSeconds.toFixed(3)} s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), ${record.handBackSeconds.toFixed(3)} s the hand-back (the pixels packed as a text, and the answer's way to node)`);
+     say(`  sha256 ${drawn.sha256}`);
+     // What stands in: grey is said of the whole world only where no built thing is in the list the picture is drawn from.
+     const standInSays = standInLine({ drawsWorld, record: drawn.record, things });

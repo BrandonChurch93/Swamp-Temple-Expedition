@@ -1,0 +1,18 @@
+// A reading in node of the two parts as the tool's own drawFrame hands them on, over a page made by code
+// (no browser, no page of the world, nothing drawn). Run from out/work/water-wt: node ../reclist/split/measure.mjs
+import * as capture from '../../water-wt/tools/lib/capture.mjs';
+const W = 8, H = 4;
+const FRAME = Buffer.from(Array.from({ length: W * H * 3 }, (_, i) => (i * 7) % 256));
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const work = (ms) => { const until = performance.now() + ms; while (performance.now() < until); };
+function pageOf({ drawMs = 0, packMs = 0, wayMs = 0 }) {
+  const showcase = {
+    frame: async () => { if (drawMs) await wait(drawMs); },
+    pixels: () => { if (packMs) work(packMs); return { base64: FRAME.toString('base64'), width: W, height: H, record: { kind: 'frame' } }; },
+  };
+  return { page: { evaluate: async (run, arg) => { globalThis.window = { showcase }; try { const a = await run(JSON.parse(JSON.stringify(arg))); if (wayMs) await wait(wayMs); return a; } finally { delete globalThis.window; } } } };
+}
+for (const [name, opts] of [['a draw of 150 ms, nothing after', { drawMs: 150 }], ['no draw time, pixels() keeps the thread 150 ms', { packMs: 150 }], ['no draw time, the answer 150 ms under way', { wayMs: 150 }], ['draw 60 ms, pixels() 30 ms, the way 30 ms', { drawMs: 60, packMs: 30, wayMs: 30 }]]) {
+  const d = await capture.drawFrame(pageOf(opts), 0);
+  console.log(`${name}: seconds ${d.seconds.toFixed(6)}  pageDrawSeconds ${d.pageDrawSeconds.toFixed(6)}  handBackSeconds ${d.handBackSeconds.toFixed(6)}  |sum - seconds| ${Math.abs(d.pageDrawSeconds + d.handBackSeconds - d.seconds).toExponential(2)}`);
+}
