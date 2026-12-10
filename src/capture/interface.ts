@@ -14,6 +14,7 @@ import { FixedClock } from '../core/clock.ts';
 import { finalSize, type PageConfig, type PageData } from '../core/page-config.ts';
 import { FrameRenderer, viewHeightDegrees, type DrawableScene } from '../core/renderer.ts';
 import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
+import type { LookWithout } from '../core/look-hook.ts';
 import { ModelsDrawer } from '../core/models.ts';
 import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
@@ -416,9 +417,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const models = (scene.describe().modelsDrawn ?? null) as { failed: { file: string; node?: string; why: string }[] } | null;
     return models ? models.failed : [];
   };
-  /** What the look could not load for itself for the picture as it stands (a sheet it binds to a model), each with its file and the look's words. */
-  const lookLeftOut = (): { file: string; why: string }[] => {
-    const models = (scene.describe().modelsDrawn ?? null) as { lookWithout?: { file: string; why: string }[] } | null;
+  /** What the look left out for itself for the picture as it stands, each with the look's words: a file it could not load (a sheet it binds to a model; file), or a built sheet of water it draws no surface for (part, the id of its part, and piece where the part is in several sheets). */
+  const lookLeftOut = (): LookWithout[] => {
+    const models = (scene.describe().modelsDrawn ?? null) as { lookWithout?: LookWithout[] } | null;
     return models?.lookWithout ? [...models.lookWithout] : [];
   };
   /**
@@ -886,7 +887,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      * and whether it is the state's, and a still at another tick is a working one, never the view's judged one.
      * The record of a still of the world, like that of a frame of it, names in `modelsLeftOut` each built model of
      * the list that the picture does not hold, with the reason ({ file, node?, why }); a picture that holds them all
-     * names none. Beside it, `lookLeftOut` names what the look could not load for itself ({ file, why }): the
+     * names none. Beside it, `lookLeftOut` names what the look left out for itself: a part it draws no surface for ({ part, piece?, why }), or a file it could not load ({ file, why }): the
      * model that wears it is drawn, in what the look gave it first. A still that sits beside a picture (a view whose `beside` names a key of the config) is drawn without
      * the walker's hands, tools and messages, and its record names in `handsLeftOut` the parts left out, how many lines of
      * words, why, and in `waiting` the parts of the hands' folder that stay because they are not on the walker
