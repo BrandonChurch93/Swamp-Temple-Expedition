@@ -1,0 +1,16 @@
+RUN BY tools_builder, 11:47:39 PM MT, Dec 9, out/work/water-wt (sparse), agent/tools-record-list-flag 176dd5847 with THE NEW CASE of the gap laid in tests/tools/still-says.test.mjs (uncommitted), the code as merged
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/still.test.mjs tests/tools/still-says.test.mjs tests/tools/still-sheets.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/still-sheets.test.mjs (4 tests) 6ms
+ ✓ |others| tests/tools/still-says.test.mjs (12 tests) 12ms
+ ✓ |others| tests/tools/still.test.mjs (26 tests) 3062ms
+     ✓ says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record  369ms
+
+ Test Files  3 passed (3)
+      Tests  42 passed (42)
+   Start at  06:47:39
+   Duration  3.43s (transform 201ms, setup 0ms, import 317ms, tests 3.08s, environment 0ms)
+
+rc 0

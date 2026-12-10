@@ -1,0 +1,148 @@
+EVERY EXISTING LINE OF A TEST FILE CHANGED OR REMOVED ON agent/tools-record-list-flag, old text and new, BY COMMIT.
+Written by code from git diff -U0 over the folder tests/ (tools_builder, Dec 9, 2026). A new line is named as new.
+
+==== COMMIT 1, THE MERGE 176dd5847, against its FIRST parent 37b227ad9 (agent/tools-record-list)
+tests/tools/still-says.test.mjs, line 7 of 37b227ad9 (line 7 of 176dd5847)
+  OLD 7: const part = (pieces, models, sheets = 0) => ({ part: `p${pieces}.${models}.${sheets}`, unit: 'a unit', pieces, models, sheets, ball: null });
+  NEW 7: const part = (pieces, models, flaggedModels = 0, sheets = 0) => ({ part: `p${pieces}.${models}.${flaggedModels}.${sheets}`, unit: 'a unit', pieces, models, flaggedModels, sheets, ball: null });
+
+tests/tools/still-says.test.mjs, lines 12 to 13 of 37b227ad9 (lines 12 to 13 of 176dd5847)
+  OLD 12: expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+  OLD 13: expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 0 });
+  NEW 12: expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, flaggedModels: 0, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+  NEW 13: expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, flaggedModels: 0, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 0 });
+
+tests/tools/still-says.test.mjs: 13 NEW lines after line 15 of 37b227ad9 (lines 16 to 28 of 176dd5847); no existing line changed or removed
+
+tests/tools/still-says.test.mjs: 15 NEW lines after line 37 of 37b227ad9 (lines 51 to 65 of 176dd5847); no existing line changed or removed
+
+tests/tools/still-sheets.test.mjs, line 7 of 37b227ad9 (line 7 of 176dd5847)
+  OLD 7: const row = (part, pieces, models, sheets) => ({ part, unit: 'a unit', pieces, models, sheets, ball: null });
+  NEW 7: const row = (part, pieces, models, sheets) => ({ part, unit: 'a unit', pieces, models, flaggedModels: 0, sheets, ball: null });
+
+tests/tools/still-sheets.test.mjs, lines 13 to 14 of 37b227ad9 (lines 13 to 14 of 176dd5847)
+  OLD 13: expect(thingsOf([row('a.post', 1, 0, 0), row('a.water', 0, 0, 1)], [])).toEqual({ standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: 0 });
+  OLD 14: expect(thingsOf([row('a.water', 0, 0, 2), row('a.pool', 0, 0, 1), row('a.rail', 0, 2, 0)], [])).toEqual({ standInPieces: 0, standInParts: 0, builtModels: 2, builtParts: 1, builtSheets: 3, builtSheetParts: 2, builtLeftOut: 0 });
+  NEW 13: expect(thingsOf([row('a.post', 1, 0, 0), row('a.water', 0, 0, 1)], [])).toEqual({ standInPieces: 1, standInParts: 1, flaggedModels: 0, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: 0 });
+  NEW 14: expect(thingsOf([row('a.water', 0, 0, 2), row('a.pool', 0, 0, 1), row('a.rail', 0, 2, 0)], [])).toEqual({ standInPieces: 0, standInParts: 0, flaggedModels: 0, builtModels: 2, builtParts: 1, builtSheets: 3, builtSheetParts: 2, builtLeftOut: 0 });
+
+tests/tools/still-sheets.test.mjs, line 26 of 37b227ad9 (line 26 of 176dd5847)
+  OLD 26: expect(thingsOf([{ part: 'a.water', unit: 'a unit', pieces: 0, models: 0, ball: null }], [])).toBe(null);
+  NEW 26: expect(thingsOf([{ part: 'a.water', unit: 'a unit', pieces: 0, models: 0, flaggedModels: 0, ball: null }], [])).toBe(null);
+
+tests/tools/still.test.mjs, lines 264 to 265 of 37b227ad9 (lines 264 to 265 of 176dd5847)
+  OLD 264: const grey = [{ part: 'a.plank', unit, pieces: 2, models: 0, sheets: 0, ball: null }, { part: 'a.post', unit, pieces: 1, models: 0, sheets: 0, ball: null }];
+  OLD 265: const mixed = [...grey, { part: 'a.rail', unit, pieces: 0, models: 1, sheets: 0, ball: null }, { part: 'a.rope', unit, pieces: 0, models: 3, sheets: 0, ball: null }];
+  NEW 264: const grey = [{ part: 'a.plank', unit, pieces: 2, models: 0, flaggedModels: 0, sheets: 0, ball: null }, { part: 'a.post', unit, pieces: 1, models: 0, flaggedModels: 0, sheets: 0, ball: null }];
+  NEW 265: const mixed = [...grey, { part: 'a.rail', unit, pieces: 0, models: 1, flaggedModels: 0, sheets: 0, ball: null }, { part: 'a.rope', unit, pieces: 0, models: 3, flaggedModels: 0, sheets: 0, ball: null }];
+
+tests/tools/still.test.mjs, line 275 of 37b227ad9 (line 275 of 176dd5847)
+  OLD 275: expect(allGrey.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+  NEW 275: expect(allGrey.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, flaggedModels: 0, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+
+tests/tools/still.test.mjs, line 280 of 37b227ad9 (line 280 of 176dd5847)
+  OLD 280: expect(both.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+  NEW 280: expect(both.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, flaggedModels: 0, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+
+tests/tools/still.test.mjs, line 293 of 37b227ad9 (line 293 of 176dd5847)
+  OLD 293: const row = (part, pieces, models, sheets) => ({ part, unit, pieces, models, sheets, ball: null });
+  NEW 293: const row = (part, pieces, models, sheets) => ({ part, unit, pieces, models, flaggedModels: 0, sheets, ball: null });
+
+tests/tools/still.test.mjs, line 304 of 37b227ad9 (line 304 of 176dd5847)
+  OLD 304: expect(some.things).toEqual({ listOf: 'draw', standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: null });
+  NEW 304: expect(some.things).toEqual({ listOf: 'draw', standInPieces: 1, standInParts: 1, flaggedModels: 0, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: null });
+
+tests/tools/still.test.mjs, line 306 of 37b227ad9 (line 306 of 176dd5847)
+  OLD 306: const old = await ask([{ part: 'a.post', unit, pieces: 1, models: 0, ball: null }]);
+  NEW 306: const old = await ask([{ part: 'a.post', unit, pieces: 1, models: 0, flaggedModels: 0, ball: null }]);
+
+tests/tools/still.test.mjs, line 335 of 37b227ad9 (line 335 of 176dd5847)
+  OLD 335: const page = pageOf({ stillSays: says({ standIn: true }), after: [{ part: 'a.post', unit, pieces: 1, models: 0, sheets: 0, ball: null }] });
+  NEW 335: const page = pageOf({ stillSays: says({ standIn: true }), after: [{ part: 'a.post', unit, pieces: 1, models: 0, flaggedModels: 0, sheets: 0, ball: null }] });
+
+tests/tools/still.test.mjs, line 346 of 37b227ad9 (line 346 of 176dd5847)
+  OLD 346: const page = pageOf({ after: [{ part: 'a.post', unit, pieces: 1, models: 0, sheets: 0, ball: null }, { part: 'a.rail', unit, pieces: 0, models: 2, sheets: 0, ball: null }] });
+  NEW 346: const page = pageOf({ after: [{ part: 'a.post', unit, pieces: 1, models: 0, flaggedModels: 0, sheets: 0, ball: null }, { part: 'a.rail', unit, pieces: 0, models: 2, flaggedModels: 0, sheets: 0, ball: null }] });
+
+tests/tools/still.test.mjs: 25 NEW lines after line 354 of 37b227ad9 (lines 355 to 379 of 176dd5847); no existing line changed or removed
+
+==== COMMIT 1, THE MERGE 176dd5847, against its SECOND parent bbf42429e (agent/tools-still-flag). This list also holds what 37b227ad9 itself changed over the common base and the lead ruled before (still.test.mjs 28, 40, 41, 60, 61, 275 there; still-sheets.test.mjs whole; parts.test.mjs, gate-phase2.test.mjs, record-list.test.mjs and the page tests of 37b227ad9 and of the batches under it)
+tests/tools/still-says.test.mjs, line 7 of bbf42429e (line 7 of 176dd5847)
+  OLD 7: const part = (pieces, models, flaggedModels = 0) => ({ part: `p${pieces}.${models}.${flaggedModels}`, unit: 'a unit', pieces, models, flaggedModels, ball: null });
+  NEW 7: const part = (pieces, models, flaggedModels = 0, sheets = 0) => ({ part: `p${pieces}.${models}.${flaggedModels}.${sheets}`, unit: 'a unit', pieces, models, flaggedModels, sheets, ball: null });
+
+tests/tools/still-says.test.mjs, lines 12 to 13 of bbf42429e (lines 12 to 13 of 176dd5847)
+  OLD 12: expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, flaggedModels: 0, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
+  OLD 13: expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, flaggedModels: 0, builtModels: 0, builtParts: 0, builtLeftOut: 0 });
+  NEW 12: expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, flaggedModels: 0, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+  NEW 13: expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, flaggedModels: 0, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 0 });
+
+tests/tools/still-says.test.mjs, lines 18 to 19 of bbf42429e (lines 18 to 19 of 176dd5847)
+  OLD 18: expect(thingsOf([part(2, 0), part(0, 2, 1), part(0, 1, 1), part(0, 3)], [])).toEqual({ standInPieces: 4, standInParts: 3, flaggedModels: 2, builtModels: 4, builtParts: 2, builtLeftOut: 0 });
+  OLD 19: expect(thingsOf([part(0, 1, 1)], [])).toEqual({ standInPieces: 1, standInParts: 1, flaggedModels: 1, builtModels: 0, builtParts: 0, builtLeftOut: 0 });
+  NEW 18: expect(thingsOf([part(2, 0), part(0, 2, 1), part(0, 1, 1), part(0, 3)], [])).toEqual({ standInPieces: 4, standInParts: 3, flaggedModels: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 0 });
+  NEW 19: expect(thingsOf([part(0, 1, 1)], [])).toEqual({ standInPieces: 1, standInParts: 1, flaggedModels: 1, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 0 });
+
+tests/tools/still-says.test.mjs, line 25 of bbf42429e (line 25 of 176dd5847)
+  OLD 25: const row = { part: 'x', unit: 'a unit', pieces: 1, models: 1, ball: null };
+  NEW 25: const row = { part: 'x', unit: 'a unit', pieces: 1, models: 1, sheets: 0, ball: null };
+
+tests/tools/still.test.mjs, line 28 of bbf42429e (line 28 of 176dd5847)
+  OLD 28: function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null, parts = null } = {}) {
+  NEW 28: function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null, parts = null, after = null } = {}) {
+
+tests/tools/still.test.mjs, lines 40 to 41 of bbf42429e (lines 40 to 41 of 176dd5847)
+  OLD 40: // What the page says its picture is drawn from (testscene.parts()) where a test hands a list in; the state for every other ask, as before.
+  OLD 41: page: { evaluate: async (fn) => { const list = parts !== null && /testscene\?\.parts/.test(String(fn)); calls.push({ call: 'evaluate', asks: /showcase\.state\(\)/.test(String(fn)) ? 'state' : list ? 'parts' : 'other' }); return list ? parts : state; } },
+  NEW 40: // What the page answers where it is asked for its list after a draw (testscene.parts()): `after` where a test hands one in, the list of the page's own run, else `parts`; the state for every other ask, as before.
+  NEW 41: page: { evaluate: async (fn) => { const list = (parts !== null || after !== null) && /testscene\?\.parts/.test(String(fn)); calls.push({ call: 'evaluate', asks: /showcase\.state\(\)/.test(String(fn)) ? 'state' : list ? 'parts' : 'other' }); return list ? after ?? parts : state; } },
+
+tests/tools/still.test.mjs, lines 60 to 61 of bbf42429e (lines 60 to 62 of 176dd5847)
+  OLD 60: // state. `tick` is in the call only where the tool handed one on.
+  OLD 61: async drawStill(session, { view, tick }) { calls.push({ call: 'drawStill', view, ...(tick !== undefined ? { tick } : {}) }); const drawn = drawnOf(session); return stillSays ? { ...drawn, record: { ...drawn.record, ...stillSays(view, tick) } } : drawn; },
+  NEW 60: // state. `tick` is in the call only where the tool handed one on. Where a test hands `parts` in, the record of the
+  NEW 61: // still holds them as the page's does (src/capture/record-list.ts): the word `draw`, the stand-in parts, every part.
+  NEW 62: async drawStill(session, { view, tick }) { calls.push({ call: 'drawStill', view, ...(tick !== undefined ? { tick } : {}) }); const drawn = drawnOf(session); const listed = parts !== null ? { listOf: 'draw', standIns: parts.filter((p) => p.pieces > 0).map((p) => ({ part: p.part, unit: p.unit, pieces: p.pieces })), partsOfList: parts } : {}; return { ...drawn, record: { ...drawn.record, ...(stillSays ? stillSays(view, tick) : {}), ...listed } }; },
+
+tests/tools/still.test.mjs, lines 263 to 264 of bbf42429e (lines 264 to 265 of 176dd5847)
+  OLD 263: const grey = [{ part: 'a.plank', unit, pieces: 2, models: 0, flaggedModels: 0, ball: null }, { part: 'a.post', unit, pieces: 1, models: 0, flaggedModels: 0, ball: null }];
+  OLD 264: const mixed = [...grey, { part: 'a.rail', unit, pieces: 0, models: 1, flaggedModels: 0, ball: null }, { part: 'a.rope', unit, pieces: 0, models: 3, flaggedModels: 0, ball: null }];
+  NEW 264: const grey = [{ part: 'a.plank', unit, pieces: 2, models: 0, flaggedModels: 0, sheets: 0, ball: null }, { part: 'a.post', unit, pieces: 1, models: 0, flaggedModels: 0, sheets: 0, ball: null }];
+  NEW 265: const mixed = [...grey, { part: 'a.rail', unit, pieces: 0, models: 1, flaggedModels: 0, sheets: 0, ball: null }, { part: 'a.rope', unit, pieces: 0, models: 3, flaggedModels: 0, sheets: 0, ball: null }];
+
+tests/tools/still.test.mjs, lines 274 to 275 of bbf42429e (lines 275 to 276 of 176dd5847)
+  OLD 274: expect(allGrey.things).toEqual({ standInPieces: 3, standInParts: 2, flaggedModels: 0, builtModels: 0, builtParts: 0, builtLeftOut: null });
+  OLD 275: expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(1);
+  NEW 275: expect(allGrey.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, flaggedModels: 0, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+  NEW 276: expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(0);
+
+tests/tools/still.test.mjs, line 279 of bbf42429e (line 280 of 176dd5847)
+  OLD 279: expect(both.things).toEqual({ standInPieces: 3, standInParts: 2, flaggedModels: 0, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
+  NEW 280: expect(both.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, flaggedModels: 0, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+
+tests/tools/still.test.mjs: 64 NEW lines after line 289 of bbf42429e (lines 291 to 354 of 176dd5847); no existing line changed or removed
+
+tests/tools/still.test.mjs, line 292 of bbf42429e (line 357 of 176dd5847)
+  OLD 292: const row = (part, pieces, models, flaggedModels) => ({ part, unit, pieces, models, flaggedModels, ball: null });
+  NEW 357: const row = (part, pieces, models, flaggedModels) => ({ part, unit, pieces, models, flaggedModels, sheets: 0, ball: null });
+
+tests/tools/still.test.mjs, line 302 of bbf42429e (line 367 of 176dd5847)
+  OLD 302: expect(some.things).toEqual({ standInPieces: 3, standInParts: 2, flaggedModels: 1, builtModels: 3, builtParts: 1, builtLeftOut: null });
+  NEW 367: expect(some.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, flaggedModels: 1, builtModels: 3, builtParts: 1, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+
+tests/tools/still.test.mjs, line 308 of bbf42429e (line 373 of 176dd5847)
+  OLD 308: expect(all.things).toEqual({ standInPieces: 4, standInParts: 2, flaggedModels: 4, builtModels: 0, builtParts: 0, builtLeftOut: null });
+  NEW 373: expect(all.things).toEqual({ listOf: 'draw', standInPieces: 4, standInParts: 2, flaggedModels: 4, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+
+tests/tools/still.test.mjs, line 310 of bbf42429e (line 375 of 176dd5847)
+  OLD 310: const old = await ask([{ part: 'a.rail', unit, pieces: 0, models: 1, ball: null }]);
+  NEW 375: const old = await ask([{ part: 'a.rail', unit, pieces: 0, models: 1, sheets: 0, ball: null }]);
+
+==== COMMIT 2, THE GAP 1a2b722b2, against the merge
+tests/tools/still-says.test.mjs: 10 NEW lines after line 65 of 176dd5847 (lines 66 to 75 of 1a2b722b2); no existing line changed or removed
+
+==== COMMIT 3, THE PRESET KIND 8b160c0c5, against the gap
+tests/tools/parts.test.mjs, line 371 of 1a2b722b2 (line 371 of 8b160c0c5)
+  OLD 371: expect(clean.ended.lines[0].says).toMatch(new RegExp(`the record read: ${world}, a still of the world at the preset ${sceneUnit}, no tick asked for, made 2026-12-03T19:00:00\\.000Z: it holds 1 stand-ins and the part is not among them`));
+  NEW 371: expect(clean.ended.lines[0].says).toMatch(new RegExp(`the record read: ${world}, a still of the world at the preset ${sceneUnit}, no tick asked for, made 2026-12-03T19:00:00\\.000Z: the list read is of the page as it opened, not of the frame's own draw; it holds 1 stand-ins and the part is not among them`));
+

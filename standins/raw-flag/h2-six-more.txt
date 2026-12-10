@@ -1,0 +1,23 @@
+RUN BY tools_builder, 11:49:50 PM MT, Dec 9, out/work/water-wt (sparse), agent/tools-record-list-flag at its head of three commits
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/gate.test.mjs tests/tools/gate-phase3.test.mjs tests/tools/gate-phase4.test.mjs tests/tools/look.test.mjs tests/tools/preset.test.mjs tests/core/capture-lib.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/gate-phase3.test.mjs (41 tests) 816ms
+ ✓ |others| tests/core/capture-lib.test.mjs (7 tests) 66ms
+ ✓ |others| tests/tools/gate.test.mjs (16 tests) 44ms
+ ✓ |others| tests/tools/gate-phase4.test.mjs (50 tests) 2384ms
+ ✓ |others| tests/tools/look.test.mjs (22 tests) 5900ms
+     ✓ gives the same bytes for the same look  452ms
+     ✓ draws 12 looks of a part in a round and then nothing, and says so  1893ms
+     ✓ counts each part and each round by itself  1601ms
+     ✓ says no, with the reason the engine gives, where nothing of the part is drawn or the camera is not turned  403ms
+     ✓ never reads silence as a yes: a record with no word of the part is UNKNOWN  301ms
+ ✓ |pages| tests/tools/preset.test.mjs (19 tests | 4 skipped) 24ms
+
+ Test Files  6 passed (6)
+      Tests  151 passed | 4 skipped (155)
+   Start at  06:49:51
+   Duration  6.64s (transform 748ms, setup 0ms, import 1.64s, tests 9.23s, environment 1ms)
+
+rc 0

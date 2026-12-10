@@ -1,0 +1,43 @@
+RUN BY tools_builder, 11:47:34 PM MT, Dec 9, out/work/water-wt (sparse), agent/tools-record-list-flag 176dd5847 with THE NEW CASE of the gap laid in tests/tools/still-says.test.mjs (uncommitted) and THE BROKEN COPY fb4 of tools/lib/still-says.mjs: 'if (things.builtModels === 0 && things.builtSheets === 0 && flagged) return' replaced by 'if (things.builtModels === 0 && flagged) return' (a built sheet takes "in part" away where the list holds a flagged model)
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/still.test.mjs tests/tools/still-says.test.mjs tests/tools/still-sheets.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/still-sheets.test.mjs (4 tests) 5ms
+ ❯ |others| tests/tools/still-says.test.mjs (12 tests | 1 failed) 25ms
+     ✓ is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models left out 4ms
+     ✓ counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says how many such files there are 1ms
+     ✓ is not counted from a row that does not say how many of its models carry the flag, or says more than it has models 1ms
+     ✓ is not counted from what is no such list: nothing, an object, a list with a row that has no counts 0ms
+     ✓ says the whole world is drawn grey only where the list names no built thing 1ms
+     ✓ counts both where the list names stand-ins and built things, each one and many in their own words, and names what is left out 0ms
+     ✓ claims no stand-in where the list holds none, and nothing of what is built where the page gave no list 1ms
+     ✓ names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it that it is drawn grey or built 1ms
+     × says STAND-IN in part where the list holds a made model that carries the flag and a built sheet of water: the sheet never takes the word away, and the flagged file is never counted as built 14ms
+     ✓ keeps the heavy test scene's line as it was 1ms
+     ✓ goes by what the view names: its camera; its place; and only with neither, the walker's eyes with no camera 1ms
+     ✓ reads a place only from a record that says where the walker stands 0ms
+ ✓ |others| tests/tools/still.test.mjs (26 tests) 3127ms
+     ✓ says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record  384ms
+     ✓ names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is counted with the stand-in pieces and never as built  310ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/still-says.test.mjs > the line that says what stands in > says STAND-IN in part where the list holds a made model that carries the flag and a built sheet of water: the sheet never takes the word away, and the flagged file is never counted as built
+AssertionError: expected '  STAND-IN: every thing in the list t…' to be '  STAND-IN in part: the list the pict…' // Object.is equality
+
+Expected: "  STAND-IN in part: the list the picture is drawn from names 1 built sheet of water of 1 part, and 1 stand-in piece of 1 part beside them (0 drawn grey, 1 a made file that carries the flag of a stand-in), which stand in for what is not built yet."
+Received: "  STAND-IN: every thing in the list the picture is drawn from stands in for what is not built yet: 1 stand-in piece of 1 part (0 drawn grey, 1 a made file that carries the flag of a stand-in)."
+
+ ❯ tests/tools/still-says.test.mjs:70:68
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 41 passed (42)
+   Start at  06:47:35
+   Duration  3.53s (transform 220ms, setup 0ms, import 340ms, tests 3.16s, environment 0ms)
+
+rc 1

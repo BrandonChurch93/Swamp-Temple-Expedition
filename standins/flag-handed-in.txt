@@ -1,0 +1,65 @@
+THE FLAG BRANCH, HANDED IN (n3697 point 4). tools_builder, 11:51 PM MT, Dec 9, 2026.
+
+BRANCH agent/tools-record-list-flag, head 8b160c0c516ddf9c81eeafe1676c98e08a112ea2, pushed. Three commits over
+37b227ad9 (agent/tools-record-list, accepted as laid), each as Brandon with the Co-authored-by trailer once:
+ 1. THE MERGE   176dd5847a0b607bd22e5ee2378ea34d05999fff  parents 37b227ad9 and bbf42429e, nothing else in it
+ 2. THE GAP     1a2b722b2c2f1585aaf7906f0b06ec93b836036e  one new case, tests/tools/still-says.test.mjs
+ 3. THE PRESET  8b160c0c516ddf9c81eeafe1676c98e08a112ea2  tools/lib/parts-core.mjs, tests/tools/parts.test.mjs
+
+EVERY EXISTING TEST LINE CHANGED OR REMOVED, old text and new whole, by commit: standins/raw-flag/moved-lines-by-commit.txt
+(written by code from git diff -U0). In short, by the number on the commit's parent:
+ 1. THE MERGE. Expects, each gains exactly the named keys, the rest letter for letter:
+    on 37b227ad9: still-says.test.mjs 12, 13; still-sheets.test.mjs 13, 14; still.test.mjs 275, 280, 304
+                  (each + flaggedModels: 0). 276 stays toHaveLength(0).
+    on bbf42429e: still-says.test.mjs 12, 13, 18, 19 (+ builtSheets: 0, builtSheetParts: 0); still.test.mjs 274,
+                  279, 302, 308 (+ listOf: 'draw', builtSheets: 0, builtSheetParts: 0); 275 there read
+                  toHaveLength(1) and is 37b227ad9's toHaveLength(0), as ruled at 10:51 PM.
+    Rows and the helper (no expect): on 37b227ad9 still-says.test.mjs 7; still-sheets.test.mjs 7, 26;
+    still.test.mjs 264, 265, 293, 306, 335, 346 (+ flaggedModels: 0); on bbf42429e still-says.test.mjs 7, 25;
+    still.test.mjs 263, 264, 292, 310 (+ sheets: 0). The three rows not needed for green stay (26; 306; 310).
+    No line removed. Against bbf42429e git also shows 37b227ad9's own ruled lines (still.test.mjs 28, 40, 41, 60, 61).
+ 2. THE GAP. No existing line changed or removed. NEW: 10 lines after still-says.test.mjs 65.
+ 3. THE PRESET. ONE expect moved, tests/tools/parts.test.mjs 371, a sentence:
+    OLD ... no tick asked for, made 2026-12-03T19:00:00\\.000Z: it holds 1 stand-ins and the part is not among them
+    NEW ... no tick asked for, made 2026-12-03T19:00:00\\.000Z: the list read is of the page as it opened, not of
+        the frame's own draw; it holds 1 stand-ins and the part is not among them
+    No other expect moved: 316 and 372, which hold the kind's name, stand letter for letter (the kind's name is
+    not changed; the sentence stands in the says-line alone, after the made time). 323 (the view kind) stands.
+
+THE CLASHES OF THE MERGE AND HOW EACH WAS SETTLED (8 places in 3 files; by hand)
+ tools/lib/still-says.mjs, 2. (1) thingsOf: both sides' checks kept (pieces, models, flaggedModels whole and
+ flaggedModels at most models, from bbf42429e; sheets a whole number, from 37b227ad9); a stand-in part is one with
+ pieces or flagged models; a built part is one with models beyond the flagged; sheets counted as on 37b227ad9; the
+ two comments joined. (2) standInLine: bbf42429e's words for the flag and 37b227ad9's words for sheets, both kept;
+ "every thing in the list ... stands in" and "the world is drawn grey" only where the list holds no built model
+ AND no built sheet.
+ tests/tools/still-says.test.mjs, 2. The helper at 7 (third argument flaggedModels = 0, fourth sheets = 0; no call
+ of either side changes); the two expects at 12, 13 (both sides' keys).
+ tests/tools/still.test.mjs, 4. The rows at 264, 265 (both keys); the expects at 275, 280 (both sides' keys, 276
+ kept); then, where git cut the two new cases at their common inner lines (two places): 37b227ad9's sheets case
+ whole, its three cases of the record's word whole, then bbf42429e's flag case whole as its own case.
+ Outside any clash, laid by hand in the same commit because the merged thingsOf needs them: the lines of B and C
+ and the rows, as listed above; tests/tools/still-sheets.test.mjs clashed nowhere and holds three of them.
+
+RAW (standins/raw-flag/; each file says who ran it, the command and the rc; tools_builder, out/work/water-wt, a
+SPARSE tree, not a whole one)
+ THE MERGE, red first: t3-expects-as-they-stand-RED.txt (the code and rows merged, each expect as it stands on its
+ own parent: 6 of 41 red, rc 1: still-says.test 12:99, 18:82; still-sheets.test 13:77; still.test 275:28, 304:25,
+ 367:25; a case stops at its first red line); green: t4-expects-keyed-GREEN.txt (41 of 41, rc 0). Both were run on
+ the trial before the commit; the commit holds the same four files byte for byte (cmp).
+ THE GAP, red first against the broken copy fb4: g1-gap-against-fb4-RED.txt (1 of 42, still-says.test 70:68: the
+ broken copy says "every thing in the list ... stands in" beside a built sheet); g2-gap-GREEN.txt (42 of 42, rc 0).
+ THE PRESET, red first: p1-new-expect-on-old-code-RED.txt (371:39 red); p3-old-expect-on-new-code-RED.txt (371:39
+ red: the expect had to move); p2-new-expect-on-new-code.txt (371 green).
+ AT THE HEAD 8b160c0c5: h1-ten-files.txt: 165 of 166, rc 1. h1-tsc.txt: rc 0. h2-six-more.txt (gate, gate-phase3,
+ gate-phase4, look, preset, core/capture-lib): 151 passed, 4 skipped, rc 0.
+ Broken copies of the merged still-says.mjs (fb1 to fb5): 2, 2, 3, 0 (the gap, now 1 by commit 2), 4 red.
+
+THE ONE RED, SAID PLAINLY: tests/tools/parts.test.mjs 459:24 ("have no fault: every folder that is there has a
+list in the format") is red on MY tree in every run above that holds parts.test.mjs (p1, p2, p3, h1). It was red
+on f1c4ee719 and on 37b227ad9 before any change of mine (432:24 and 459:24 there; mail 127), with the same count
+of faults; my tree is sparse and lacks folders the case reads. MEASURED on my tree only. Whether it is green at
+8b160c0c5 on a whole tree: NOT RUN by me (I hold no whole tree: n3571, under the disk rule); the deputy's run says.
+
+NOT RUN: the page test; tests/tools whole; anything drawn. Nothing of frames is built. Nothing else of the preset
+kind is changed: it reads as on main.
