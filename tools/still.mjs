@@ -47,6 +47,9 @@ import { captureOfHead } from './lib/site-head.mjs';
 /** Every flag the tool reads. One that is not here is refused, never passed over. */
 export const FLAGS = ['view', 'frame', 'take', 'tier', 'width', 'height', 'format', 'diagnostic', 'out', 'pieces', 'scene', 'preset', 'seed', 'tick'];
 
+/** Seconds to three places as a record holds them; null for what is no time (not a number, not finite): never 0, never NaN. */
+const thousandths = (seconds) => (typeof seconds === 'number' && Number.isFinite(seconds) ? +seconds.toFixed(3) + 0 : null);
+
 /** The tick of --tick: a whole number of 0 or more, as a number (the page refuses a string). Throws on anything else. */
 function tickOf(word) {
   const whole = typeof word === 'number' ? Number.isSafeInteger(word) && word >= 0 : typeof word === 'string' && /^\d+$/.test(word) && Number.isSafeInteger(Number(word));
@@ -185,10 +188,15 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
     const stem = `${name}${diagnostic ? `-${diagnostic}` : ''}-${tier}-${width}x${height}`;
     const to = file ?? rootPath('out', 'work', 'stills', `${stem}.png`);
     writeOut(to, drawn.png);
+    // Beside `seconds` the record names its two parts (tools/lib/capture.mjs, the comment at its head).
+    // `pageDrawSeconds`: the page's call `frame` or `still` whole, by the page's clock: going to the tick, the wait
+    // for the models, the draw and THE READ OF THE PIXELS OFF THE GRAPHICS CARD. `handBackSeconds`: the rest, the
+    // packing of the pixels as a text and the answer's way to node. Each is rounded by itself, so the two may miss
+    // `seconds` by 0.001. Both are null, never 0, where the draw came with no time of the page's call.
     const record = recordOf(session, {
       what: preset !== null ? 'one still of the world, the walker at a preset' : isFrame ? 'one frame of a take' : view ? (view.ofState ? 'one view of the world, in the state the view names' : 'one view of the world at a tick asked for, NOT the state the view names: a working still, never the judged one') : 'one view',
       file: relative(rootPath(), to), sha256: drawn.sha256, pixelSha256: drawn.pixelSha256,
-      width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), loadSeconds: +session.loadSeconds.toFixed(3),
+      width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), pageDrawSeconds: thousandths(drawn.pageDrawSeconds), handBackSeconds: thousandths(drawn.handBackSeconds), loadSeconds: +session.loadSeconds.toFixed(3),
       drawn: drawn.record, take: drawn.take ?? null, view,
       drawnBy: readToolState(),
       // The count of what the still holds, stand-in and built, with its own word of the state it is of; left out where the world is not drawn.
@@ -208,6 +216,8 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
     else if (view) say(`  the world, the view ${view.id} in the state it names: the preset ${view.state.preset} at tick ${view.state.tick}${view.tickAsked !== null ? ', which is the tick asked for' : ''}; ${cameraSays}; ${handed}`);
     else if (drawsWorld) say(`  the world, the walker at the preset ${drawn.take?.preset}, which the page says is built; ${handed}`);
     say(`  ${drawn.width}x${drawn.height}, tier ${tier} (${drawn.record.samples} sample${drawn.record.samples === 1 ? '' : 's'})${diagnostic ? `, diagnostic ${diagnostic}` : ''}, ${drawn.seconds.toFixed(2)} s to draw, ${session.loadSeconds.toFixed(2)} s to load`);
+    // The two parts of the seconds to draw, where the draw came with them (tools/lib/capture.mjs, the comment at its head).
+    if (record.pageDrawSeconds !== null && record.handBackSeconds !== null) say(`  of the ${record.seconds.toFixed(3)} s to draw: ${record.pageDrawSeconds.toFixed(3)} s the page's own call (to the tick, the models, the draw, the read of the pixels off the graphics card), ${record.handBackSeconds.toFixed(3)} s the hand-back (the pixels packed as a text, and the answer's way to node)`);
     say(`  sha256 ${drawn.sha256}`);
     // What stands in: grey is said of the whole world only where no built thing is in the list the picture is drawn from.
     const standInSays = standInLine({ drawsWorld, record: drawn.record, things });
