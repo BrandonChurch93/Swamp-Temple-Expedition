@@ -1,0 +1,13 @@
+UNCOUNTED. Written 10:05 AM MT, Dec 10, 2026 (the clock), by perform.
+This folder holds the first run of the four and the whole suite on lead/batch23 15084426ccb41c76ecc197211ff9751f09368792,
+08:11:50 to 10:01:28 MT, Dec 10, as it lies: every log byte for byte as the run wrote it, nothing rewritten, nothing deleted.
+It does NOT count (the lead's ruling of 8:35 AM MT, in the deputy's note n3750): it was begun with no re-read of my notes
+after a memory cut at about 2:42 AM MT, Dec 10 (my slip 54, in stand/slips.txt; slip 55 beside it). It was not stopped
+(the lead's word of 9:16 AM MT, n3752: it goes to its end "by no stop line of any name").
+Files: outer.out (the script's own lines); npm-ci.log, build.log, tsc.log, pre-take.log, test.log, determinism.log, kept-take.log,
+parts-check.log; memory-5s.txt; train-four.sh.txt (the script, git blob 408d877650e13539b958e0b3b3cd284f3a620076);
+after-the-run-ps-and-ports.txt (made 10:01 AM MT after the end: ps of the whole machine raw, pgrep for node, vitest, vite, chrome,
+chromium, blender: rc 1, none alive; listening ports: 22 alone); point7-ls-before-batch23.txt and point7-ls-after-batch23.txt
+(the listing of out/work/point7 before and after: the same, byte for byte; no file of it opened).
+test.log: git blob ee626447521df06a4330a8d844b5ba0aed8f40e2, sha256 f66e3ade949eab79f764bce2b414bfac27064265c4e977cc31c6994b8dba19bb.
+No reading of it is given here and nothing is named green by it. The re-run stands in a folder of its own (train-batch23-2).
