@@ -12,10 +12,12 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
+import { flaggedOf } from '../../core/draw.ts';
 import { areaOf, partOf, thingOf } from '../area.ts';
 import { ROOT, drawn, sources, stateIn, wayStates, world } from '../../../tests/scenes/checks.ts';
 import { boundsOf, pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
 import { bake, carriedBy, handedIn, handedInBy, stoneOf, type Made } from './stone.ts';
+import { readsStandIn } from './stone.ts';
 import { UNIT, doorOffset, type GateSlot } from './system.ts';
 import { pieces as vinePieces } from './vines.ts';
 import rows from './parts.json';
@@ -24,6 +26,10 @@ interface Solid { name: string; kind: string; centre: number[]; size?: number[] 
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
 const config = json<{ repo: { hostedFileMaxMb: number }; look: { file: string }; walk: { bodyWidthM: number }; units: Record<string, { build: { stone: { models: string; files: Record<string, string>; proudM: number } } }> }>('config', 'showcase.json');
 const stone = config.units[UNIT].build.stone;
+/** The word of a row that waits: the first state of the config's `tools.parts.madeBy`; and the word of a row made by script. */
+const partsOf = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }>('config', 'showcase.json').tools.parts;
+const waits = Object.keys(partsOf.madeBy)[0];
+const built = Object.keys(partsOf.madeBy).find((state) => partsOf.madeBy[state].includes(partsOf.scriptMade))!;
 const surfaces = json<{ surfaces: { byName: Record<string, unknown> } }>(config.look.file).surfaces.byName;
 const solids = areaOf(sources, UNIT).solids as Solid[];
 const solidOfPart = (part: string): Solid | undefined => solids.filter((solid) => partOf(UNIT, solid.name) === part)[0];
@@ -269,5 +275,31 @@ describe('the made stone of the gate', () => {
       }
       for (const m of stoneOf(sources)) expect(m.files?.[tier], `${tier}: ${m.part}`).toBe(`${dirname(path)}/${m.file.slice(m.file.lastIndexOf('/') + 1)}`);
     }
+  });
+
+  it('flags each handed-in file whose row reads stand-in and no file of a row that reads built, at every state of the route, the round door where it has rolled to; a row whose word is turned turns the flag', () => {
+    const stateOf = (part: string): string | undefined => rows.parts.find((row) => row.id === part)?.state;
+    const waiting = rows.parts.filter((row) => row.state === waits && handedIn.some((m) => m.part === row.id)).map((row) => row.id).sort();
+    const models = stoneOf(sources);
+    for (const m of models) expect(m.standIn, m.part).toBe(stateOf(m.part) === waits);
+    expect(models.filter((m) => stateOf(m.part) === built && m.standIn !== false).map((m) => m.part)).toEqual([]);
+    expect(models.filter((m) => m.standIn).map((m) => m.part).sort()).toEqual(waiting);
+    const files = new Set(models.map((m) => m.file));
+    const states = wayStates();
+    expect(states.length).toBeGreaterThan(1);
+    for (const state of states) {
+      const list = drawn(UNIT, stateIn(UNIT, state));
+      // Each file of the stone is drawn at every state, so each file of a row that reads stand-in carries the flag there.
+      expect(flaggedOf(list).flatMap((t) => (t.is === 'model' && files.has(t.file) ? [t.part] : [])).sort(), state).toEqual(waiting);
+      // The flag makes no stand-in and takes none away: the grey shapes of the list are counted as before.
+      expect(flaggedOf(list).filter((t) => t.is === 'standin'), state).toEqual(standInsOf(list));
+    }
+    // The word is read from the list handed in, and it is the config's first state. Broken copies: a row that reads
+    // stand-in turned to built loses the flag, a built row turned round gains it, and a part with no row has none.
+    for (const row of handedIn) {
+      expect(readsStandIn(row.part, rows), row.part).toBe(stateOf(row.part) === waits);
+      expect(readsStandIn(row.part, { parts: rows.parts.map((r) => (r.id === row.part ? { ...r, state: stateOf(row.part) === waits ? built : waits } : r)) }), row.part).toBe(stateOf(row.part) !== waits);
+    }
+    expect(readsStandIn(`${handedIn[0].part}-never-made`, rows)).toBe(false);
   });
 });
