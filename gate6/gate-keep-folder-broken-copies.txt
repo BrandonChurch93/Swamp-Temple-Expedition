@@ -1,0 +1,9 @@
+1 RED by the new test alone (rc 1 Tests  1 failed | 49 skipped (50)); the whole file: rc 1 Tests  25 failed | 25 passed (50) :: tools/lib/gate-core.mjs: the constant names another folder under out
+2 RED by the new test alone (rc 1 Tests  1 failed | 49 skipped (50)); the whole file: rc 1 Tests  25 failed | 25 passed (50) :: tools/lib/gate-core.mjs: the constant names a place under out/work
+3 RED by the new test alone (rc 1 Tests  1 failed | 49 skipped (50)); the whole file: rc 1 Tests  25 failed | 25 passed (50) :: tools/lib/gate-core.mjs: the constant names the keep folder cut
+4 RED by the new test alone (rc 1 Tests  1 failed | 49 skipped (50)); the whole file: rc 1 Tests  10 failed | 40 passed (50) :: tools/lib/gate-core.mjs: the constant names all of out
+5 RED by the new test alone (rc 1 Tests  1 failed | 49 skipped (50)); the whole file: rc 1 Tests  1 failed | 49 passed (50) :: tools/keep.mjs: the keep command's head comment names another folder for out
+6 RED by the new test alone (rc 1 Tests  1 failed | 49 skipped (50)); the whole file: rc 1 Tests  1 failed | 49 passed (50) :: tools/keep.mjs: the keep command's usage line names another folder for out
+7 RED by the new test alone (rc 1 Tests  1 failed | 49 skipped (50)); the whole file: rc 1 Tests  1 failed | 49 passed (50) :: .gitignore: git ignores the folder
+8 RED by the new test alone (rc 1 Tests  1 failed | 49 skipped (50)); the whole file: rc 1 Tests  1 failed | 49 passed (50) :: tools/lib/judge-core.mjs: the keep command takes no place under a folder of its list
+ALL ENDED, every file is as it was

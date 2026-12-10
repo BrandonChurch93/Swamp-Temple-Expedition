@@ -1,0 +1,45 @@
+tree /home/user/workspace/Swamp-Temple-Expedition/out/work/walk48-wt
+head 7627581767622251303d02ba682206e5a4007c91; tracked files changed: 0; reports read from out/work/walk/: 60
+
+A. THE LINE, on the 60 reports as walk wrote them:
+status: pass
+evidence: the log lists: 12 pass the three logs untouched (the kit asks at least 5 starts in a row) and 48 are hit and set back, by the walk tool's verdict and by each report's own counts; in a row: starts 1 to 6 of 60, 6 that follow each other 0.1 s apart; outside that row start 0 is hit; each list's report kept under out/keep/ by npm run keep and committed, played on no stand-in world, by the tools, the code, the config and the layout the head holds
+
+B. THE FIELDS THE LINE READS (as the line wants it / of the reports):
+  report.format: 60 of 60 (the format tools.gate.phase2.walkReportFormat names)
+  report.standIn: 60 of 60 (null or empty: played on no stand-in world)
+  report.setBacks: 60 of 60 (a list of events, each with cause as the place of its cause in danger.causes)
+  report.counts.touches: 60 of 60 (a whole number)
+  report.record.code.commit: 60 of 60 (40 hex)
+  report.record.code.changed: 60 of 60 (false)
+  report.record.code.hashes.tools.sha256: 60 of 60 (a hash)
+  report.record.code.hashes.src.sha256: 60 of 60 (a hash)
+  logList.name: 60 of 60 (a name)
+  logList.verdict: 60 of 60 (PASS or FAIL)
+  logList.why: 60 of 60 (a text (read only where the verdict is FAIL))
+  logList.inputsSha256: 60 of 60 (a hash)
+  logList.run: 60 of 60 (untouched or hit)
+  logList.start: 60 of 60 (a whole number from 0)
+  logList.starts: 60 of 60 (a whole number over 0)
+  logList.apartSeconds: 60 of 60 (0.1)
+
+C. WHAT WALK'S BLOCK CARRIES THAT THE LINE DOES NOT READ, and how it stands against the report's own fields:
+  the block's keys: name, start, startSeconds, starts, apartSeconds, run, touches, setBacks, endedIn, endedAtTick, verdict, why, inputsSha256
+  not read by the line: startSeconds, touches, setBacks, endedIn, endedAtTick
+  logList.touches equals report.counts.touches: 60 of 60
+  logList.setBacks (a count) equals report.setBacks.length: 60 of 60; equals report.counts.setBacks: 60 of 60
+  logList.endedIn equals report.endedIn.tableState: 60 of 60
+  hit: 48; they end in: logrun.sill 48; their set-backs' causes (places in danger.causes): 1 48
+  untouched: 12; they end in: logrun.past 12; starts: 1 2 3 4 5 6 31 32 33 34 35 36
+  logList.startSeconds equals start times apartSeconds (to 1e-9): 60 of 60
+
+D. THE SAME REPORTS CHANGED IN MEMORY (nothing written):
+  d1 without the reports of starts 1 to 6 and 31 to 36: not there: waits for the walk tool's kept report of the log lists under out/keep/, made from what the head holds: 0 of at least 5 lists that pass the three logs untouched and follow each other by their start numbers (0 untouched in all) (48 list(s) count so far)
+  d2 only starts 1 to 6 (no hit start): not there: waits for the walk tool's kept report of the log lists under out/keep/, made from what the head holds: no list that is hit and ends on the sill, starting outside that row (6 list(s) count so far)
+  d3 only starts 0 to 6: pass: the log lists: 6 pass the three logs untouched (the kit asks at least 5 starts in a row) and 1 is hit and set back, by the walk tool's verdict and by each report's own counts; in a row: starts 1 to 6 of 60, 6 that follow each other 0.1 s apart; outside that row start 0 is hit; each list's report kept under out/keep/ by npm run k
+  d4 start 3 said hit in the block alone: fail: logs-start-03: the list that is to be hit was set back by no log, by the report's own set-backs
+  d5 start 0 said untouched in the block alone: fail: logs-start-00: a list that is to pass untouched has 1 touch(es) and 1 set-back(s), by the report's own counts
+  d6 the block without start: not there: waits for the walk tool's kept report of the log lists under out/keep/, made from what the head holds: 60 of the 60 lists give no start number (logList.start): logs-start-00, logs-start-01, logs-start-02, logs-start-03, logs-start-04, logs…; 0 of at least 5 lists that pass the three logs untouched and follow each other by their 
+  d7 record.code.changed true (as the second run wrote it, with my link in the tree): not there: waits for the walk tool's kept report of the log lists under out/keep/, made from what the head holds: out/keep/phase-4/logs-start-00.report.json: it was made on a tree with changes that no commit holds, or its record does not say; out/keep/phase-4/logs-start-01.report.json: it was made on a tree with changes that no commit hold
+  d8 the block's endedIn of start 0 set to logrun.past, verdict left PASS: pass: the log lists: 12 pass the three logs untouched (the kit asks at least 5 starts in a row) and 48 are hit and set back, by the walk tool's verdict and by each report's own counts; in a row: starts 1 to 6 of 60, 6 that follow each other 0.1 s apart; outside that row start 0 is hit; each list's report kept under out/keep/ by npm ru
+  d9 the block's touches of start 2 set to 3, the report's own counts left: pass: the log lists: 12 pass the three logs untouched (the kit asks at least 5 starts in a row) and 48 are hit and set back, by the walk tool's verdict and by each report's own counts; in a row: starts 1 to 6 of 60, 6 that follow each other 0.1 s apart; outside that row start 0 is hit; each list's report kept under out/keep/ by npm ru

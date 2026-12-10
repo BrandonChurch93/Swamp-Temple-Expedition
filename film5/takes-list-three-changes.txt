@@ -1,0 +1,115 @@
+THE PERFORMER'S THREE CHANGES TO THE LIST OF TAKES: what each would change in the film command and its tests,
+and whether the still's "inputs 0" is a fault of the still command.
+tools_builder, Dec 9, 2026, written 7:18 PM MT (the clock). On n3632, point 2. A paper: no code written, no tracked
+file changed, nothing run but text reads by git and by rg.
+
+READ FOR IT (MEASURED: read in the files, at these lines)
+- the performer's paper: agent/perform-report 9a325c7426a0, film-takes-list.md (40 lines), as data.
+- my command, agent/tools-film e758e1a7c: tools/lib/film-command.mjs (takesOfShots 68 to 82, filmCommand 105 to 126),
+  tools/film.mjs (lines 37, 47, 49), tools/lib/film-core.mjs (chunkPlan 120 to 126),
+  tests/tools/film-command.test.mjs (the fixture, line 31; "the take of each shot", 129 to 152; its eight refusals, 143 to 150; drawer(), 158 to 166).
+- the door seq has: tools/lib/seq-core.mjs walkTakeOf 86 to 114, holdsWalkTake 120, takeGiven 134 to 139,
+  worldFaults 156 to 172; tools/seq.mjs 69 to 72 (the walk's format name, from src/walk/play.ts line 15,
+  TAKE_FORMAT = 'walk-take/1'), 131 to 132, 167 to 184.
+- the still: tools/still.mjs 144 to 154; tools/lib/capture.mjs 224 to 226 (loadTake); tools/lib/preset-core.mjs 106
+  to 114 (mayRecord); beside them tools/determinism.mjs 65 to 67 and 100 to 111.
+NOT RUN: the still command on the performer's file (the performer's measure is STATED, its own); no test.
+
+WHAT STANDS TODAY (MEASURED in the code)
+The film command never opens a take. takesOfShots reads of each entry two words, `take` (a path) and `from` (a whole
+frame, 0 where left out), sums the file's bytes (sha256OfTake) and hands on { sha256, from, file }. Any other word in
+an entry is passed over. The sum goes into the chunk's key (film-core.mjs 125), so a take written again makes its
+chunks be drawn again. What is IN the file is read by nobody on the tools' side: that would be the draw (DRAW is null).
+
+(a) `take` NAMES THE PERFORMER'S FILE (walk-take/1), READ THROUGH walkTakeOf; A TAKE THAT PLAYS FEWER INPUTS THAN IT
+    HOLDS IS REFUSED
+It is two changes, in two places.
+a1. Read at the plan, before anything is drawn. The entry (tools/film.mjs) hands in two more things: a reader of the
+    take's file as JSON, and the walk's own name for the format, got as seq.mjs gets it (line 69: src/walk/play.ts
+    through Vite's runner; no name typed in tools). film-command.mjs reads each take's file once through walkTakeOf
+    (imported from seq-core.mjs as it stands; nothing moved) and refuses, naming every shot: a file that is no JSON; a
+    file of another format (a report, a list); a take with no inputs, a first input not at tick 0, no count of
+    frames, areas not as the walk writes them (walkTakeOf's own words). One call to rule: a bare take ({ preset,
+    seed, inputs, frames }), which seq's --take still passes: I would REFUSE it in the film, so that the list has
+    one form. And one refusal the reading makes possible, which nothing holds today: from + the shot's frames lies
+    past the take's count of frames (the shot would run off the take's end).
+    What walkTakeOf wants of the file: format, take, areas. Whether the performer's file carries `areas` as the
+    walk's does: STATED by the seq mend's wording ("the file the walk and the performer write"); not read by me
+    from a real file of the performer's today.
+a2. "Plays fewer inputs than it holds" can only be read from what the page answers to loadTake (inputs,
+    inputsHandled, frames). That is the draw's side. seq holds it with worldFaults (seq-core.mjs 166 to 170: "the
+    page counted N inputs; the take holds M", "the page handled N of the take's M inputs", the frames). For the film
+    I would hold it in the tools, not leave it to the draw: `draw(chunk, settings)` gives back what the page
+    answered; film-run.mjs (finishChunk) holds it against the take's own counts, read in a1, with worldFaults'
+    three lines, BEFORE the chunk is encoded; a chunk with a fault is refused and nothing of it is written but the
+    refusal; a draw that gives back no answer is refused too (it never passes by silence). The chunk's record
+    carries the answer; reuse (film-core.mjs) draws again a chunk whose record holds none, as it does today for a
+    record with no second proof.
+    The key stays as it is: the take's part of it is the sum of the file's bytes.
+Files: tools/film.mjs, tools/lib/film-command.mjs, tools/lib/film-run.mjs, tools/lib/film-core.mjs (the record and
+reuse). seq-core.mjs is read, not changed.
+Tests. New, each red on the command as it stands: a file of another format refused with the shot's id; a bare take
+refused (if so ruled); a take with no inputs; a shot that runs past the take's end; a draw whose page handled fewer
+inputs than the take holds; a draw whose page counted another number; a draw that answers nothing; a record without
+the answer is drawn again. Touched: the fixture of film-command.test.mjs (line 31 and `sums`, line 32: the takes
+become files of the walk's format, held in memory) and drawer() (158 to 166: it gives back an answer). FORECAST, not
+run: no expect of the 25 changes; the one at 134 to 138 stands, since `file` stays the path. film.test.mjs (60):
+untouched if runFilm holds the answer only where the command hands it the take's counts; if the lead wants it held
+always, the draws of film.test.mjs give an answer too and each moved line is named.
+
+(b) EACH ENTRY ALSO CARRIES THE TAKE FILE'S sha256
+Today the word is passed over (film-command.mjs 73 to 81 read `take` and `from` alone), as the performer read.
+Change, in takesOfShots alone: the entry's sha256 is held to the sum of the file as it lies; where they differ the
+run is refused, naming every such shot with both sums ("the take was written again after the list"); a sum that is
+no 64 hex is refused. One call to rule: REQUIRED (an entry without it is refused) or held only where given. I would
+make it required: one form, and the list then says by itself which takes it was written for.
+What it adds: today a take written again after the list is drawn silently from the new file (the key changes, the
+chunk is drawn again). With (b) that run stops instead.
+tools/film.mjs: nothing (sha256OfTake is handed in already). film-core.mjs: nothing.
+Tests. New: a differing sum refused with the shot's id and both sums; no sum (if required); a sum that is no hash.
+Touched: the fixture (line 31) gains the word in each entry. If the new check comes LAST in takesOfShots (after "no
+take", the first frame, "file is not there"), the eight expects of 143 to 150 stand as written: each of their
+entries fails earlier on its own fault (read line by line; FORECAST, not run). The expect of 134 to 138 stands.
+
+(c) `from` IS ALWAYS WRITTEN; THE PATH IS FROM THE ROOT OF THE REPO
+Today `from` left out reads 0 (film-command.mjs 75 and 81; film-core.mjs 122 and 125), and my own fixture leaves it
+out for two of three shots (line 31). The performer says no change is needed on my side; that is so. If the lead
+wants the two tools to hold one form, the change is one refusal in takesOfShots ("names no first frame") and the
+fixture's two entries gain `from: 0`; the expect of 134 to 138 stands (it already reads from 0). chunkPlan's own
+"0 where left out" can stay: film.test.mjs calls it without the list. I would hold it: a left-out word that means 0
+is the kind of silence (a) is about.
+The path: tools/film.mjs reads it from the root already (rootPath, line 49). Not held today: a path that leaves the
+repo or lies outside the folder performer.build.takesFolder names. One more refusal if the lead wants it; the
+folder is read from the config, never typed.
+The list's own name and place (shots.takes.json under performer.build.takesFolder, the key performer.build.shotsList)
+change nothing in the command: it takes the path --takes gives. The film's record could carry the list's own sum
+beside each chunk's take; it does not today.
+
+IS THE STILL'S "inputs 0" A FAULT OF THE STILL COMMAND?  YES, by the code (MEASURED by reading; the run itself is the
+performer's, STATED).
+tools/still.mjs line 146 parses the file of --take and line 149 hands it to the page whole. The file the walk and
+the performer write holds its take under `take`; at its top stand `format`, `take`, `areas`, so the page finds no
+preset, seed, inputs or frames where it looks and plays a take of no inputs. mayRecord (preset-core.mjs 106) asks
+only whether the preset is built and where the hands stand; nothing in the still command holds the page's answer
+(inputs, inputsHandled, frames) against the file. So it draws the walker at the start and says nothing: the same
+fault kit/PROGRESS.md lists open for `npm run seq -- --take`, which the seq mend closed for seq alone (takeGiven
+and worldFaults). The still's own header gives `--take out/work/takes/x.json` as its example (line 5).
+Of the commands that hand a file's take to the page (rg "loadTake(" under tools/): seq.mjs reads it through
+takeGiven and holds the answer with worldFaults; determinism.mjs unwraps `take` itself (line 67) and holds the
+answer with worldFaults in the world (104 to 110); still.mjs does neither. budget.mjs hands only the tool's own
+stand-in take.
+What follows from it for work already done: any still drawn with --take from a file of the walk's or the
+performer's format shows the start preset at the frame's tick with no inputs played, whatever the file held. Which
+kept stills were drawn so: UNKNOWN to me; a still's record carries `take` (what the page answered, still.mjs 154 and
+175), so each can be read by code: inputs 0 beside a --take is the mark.
+The mend, if the lead orders it (not written): still.mjs reads the file through takeGiven with the walk's format
+name; where the page draws the world the answer is held with worldFaults before the frame is kept; a frame past
+the take's count of frames is refused; a test red on the tool as it stands; determinism.mjs line 67 could take the
+same door (it lets a file of another format through as a bare take today).
+
+CALLS FOR THE LEAD, in one place
+1. (a) a bare take in the film's list: refused (my call) or passed.
+2. (a) the page's answer held by the tools in film-run before a chunk is encoded (my call), or left to the draw.
+3. (b) sha256 required in every entry (my call) or held only where given.
+4. (c) `from` required (my call) or 0 where left out, as today.
+5. the still command's mend: ordered now, or with the film's draw.
