@@ -38,6 +38,14 @@ export interface LookFacts {
   lookFile: unknown | null;
 }
 
+/**
+ * One row of a look's without: a file the look could not load, or a built sheet of water it draws no surface for.
+ * A row names one of the two, never both, and a part's id never stands in the field named file. `part`: the id of
+ * the sheet's part, as BuiltWater.part has it (its row in parts/PARTS.json). `piece`: on a row with part alone,
+ * which sheet of a water in several sheets, as BuiltWater.piece has it; left out where the part is one sheet.
+ */
+export type LookWithout = { file: string; why: string; part?: never; piece?: never } | { part: string; piece?: string; why: string; file?: never };
+
 export interface LookHook extends WorldLook {
   /** The grade of the frame's last pass. Left out, the frame is graded plain. */
   readonly grade?: GradeNumbers;
@@ -115,8 +123,8 @@ export interface LookHook extends WorldLook {
    * wait. What the look could not load it lists in `without` and draws in its own way.
    */
   settled?(): Promise<void>;
-  /** What the look could not load for itself, each with the look's words. The page shows it beside the models that failed (`modelsDrawn.lookWithout`). */
-  readonly without?: readonly { file: string; why: string }[];
+  /** What the look left out for itself, each with the look's words: a file it could not load (a row with file), and a built sheet of water of the picture set last that it draws no surface for (a row with part, the id of the sheet's part, and with piece where the part is in several sheets). The page shows it beside the models that failed (`modelsDrawn.lookWithout`). */
+  readonly without?: readonly LookWithout[];
 }
 
 /** The name of what src/world/index.ts exports for the page to find the look by (src/capture/walked.ts): `makeLook(facts)`. */
