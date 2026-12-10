@@ -1,0 +1,59 @@
+THE BARE-NAME SCAN (n3699; the lead's word of Dec 10, 12:15 AM MT), handed in. Tools, Dec 10, 2026, 12:24 AM MT.
+
+COMMIT  agent/tools-record-list-flag 04ab0220e145ff7836f284e94192afb7e016f9c7, one over 1affbd655, pushed.
+FILE    tests/tools/record-list.test.mjs alone (14 lines added, 2 changed). No file under tools/ or src/ is touched.
+A FAULT OF MINE IN THE COMMIT'S MESSAGE, said plainly: it names the two changed lines "93 and 94 at 1affbd655".
+        By git they are 94 and 95. The commit is pushed and I rewrite no pushed history; the numbers below are right.
+
+EXISTING LINES CHANGED (numbers at 1affbd655): two, neither is an expect.
+  94 old:         // A written key of any right-hand side, not a read (`record.standIns`) and not a comment.
+     new:         // A written key of any right-hand side or by its bare name, not a read (`record.standIns`) and not a comment.
+  95 old:         if (!writes.test(line) || /^\s*(\/\/|\*)/.test(line)) return;
+     new:         if (!(writes.test(line) || byName.test(line)) || /^\s*(\/\/|\*)/.test(line)) return;
+EXISTING EXPECTS THAT CHANGE VALUE: none. Removed: none. passedOver is [0, 1, 2], written is 2, bare is [] stand.
+
+ADDED (numbers on the new file):
+  80 to 82: the bare name as it is caught:   /(^|,|(?<!\$)\{)\s*(\.\.\.)?standIns\s*(,|\}|$)/
+     inside an object, first ( { standIns ) or after a comma ( , standIns ), or first on a line of its own; then a comma,
+     a closing brace or the line's end. A template's ${standIns} is never caught (the brace after a dollar is passed).
+  83 to 87: the reads of that form, one by one, each by file and WHOLE text, in a list of their own (readsByName). One today:
+       tools/lib/gate-core.mjs   return [{ line: lines[0], ...standIns }, { line: lines[1], ...delivered }];   (line 1077 today)
+  98, 107, 108: a line that is one of the named reads is passed over and noted.
+  115: expect(readOver.sort((a, b) => a - b)).toEqual([0]);   the named read stands once; a stale name is red.
+  The three lines of the commit before stay in their own list; its expect is untouched.
+
+ONE THING BEYOND THE LEAD'S WORDS, said so that he can strike it: the SPREAD ( ...standIns ) is caught too.
+  His words name the shorthand; the one line under tools/ that holds the bare name before a brace is a spread
+  (gate-core.mjs 1077; I take it to be the deputy's "the bare form once"). With the spread caught that line is named
+  as a read; without it the list of reads would be empty today. To strike it: the group (\.\.\.)? and the named line leave.
+
+THE 16 LINES THAT HOLD THE NAME under tools/ (6 files), by my grep at 1affbd655, and what the scan does with each:
+  caught as a key, a write (2):          lib/capture.mjs 115; still.mjs 192
+  caught as a key, named no write (3):   lib/record-list.mjs 36; lib/parts-core.mjs 336, 338
+  caught by its bare name, named a read (1):  lib/gate-core.mjs 1077
+  not caught (10): comments lib/parts-core.mjs 315, lib/record-list.mjs 31; a variable lib/gate-core.mjs 1071, 1075,
+     lib/status-run.mjs 109; the template lib/status-run.mjs 110; reads record.standIns lib/parts-core.mjs 332, 377,
+     383; a word inside a sentence lib/parts-core.mjs 375.
+
+RED FIRST, ONE LOG with who, command and rc in each part: raw-flag/n1-shorthand-red-first.txt
+  1  the test as committed at 1affbd655, on broken copy c (n-broken-c.diff.txt: capture.mjs gains a function that
+     returns { made: ..., standIns })                                  6 passed of 6, rc 0  (the fault goes unseen)
+  2  the new test on c                                                 RED 116:21 expected 3 to be 2, rc 1
+  3  a scratch copy of the new test with its last two expects in the other order, on c (never committed, removed):
+     RED 116:18 expected [ 'tools/lib/capture.mjs:254' ] to deeply equal [], rc 1: the list of bare writes holds the line
+  4  the new test, clean tree                                          6 passed of 6, rc 0
+  5  the test of 1affbd655 (a copy, cmp same as git show), on broken copy d (n-broken-d.diff.txt: the key on a line of
+     its own, and first in an object: ({ standIns }))                  6 passed of 6, rc 0
+  6  the new test on d                                                 RED 116:21 expected 4 to be 2, rc 1
+  7  the new test, clean tree again                                    6 passed of 6, rc 0
+  THE TEMPLATE: no broken copy was needed: lib/status-run.mjs 110 stands in the clean tree and the count is 2 (parts 4, 7).
+THE TEN FILES at the new test: raw-flag/n2-ten-files.txt: 165 of 166, rc 1; the one red parts.test.mjs 459:24, the
+  baseline's on my sparse tree (green on the deputy's whole tree, n3698, n3699). tsc: raw-flag/n2-tsc.txt, rc 0.
+  The whole tree: NOT RUN by me. THE DIFF whole: raw-flag/n-test-diff.txt.
+A SHORTFALL OF THE HAND-IN BEFORE (mail 132), said plainly: its raw logs raw-flag/s-* carry no who, command and rc.
+
+WHAT THE SCAN STILL DOES NOT HOLD:
+  - a key put together from pieces ( ['stand' + 'Ins'] ), or a list reaching a record inside another object.
+  - a bare name handed to a call ( f(standIns) ) or set in a list ( [standIns] after an opening bracket ): no object key.
+  - the word is looked for on the same line or the three after it, as before.
+  - the named lines are named by their whole text: an edit of one turns this test red until the name follows. Meant.

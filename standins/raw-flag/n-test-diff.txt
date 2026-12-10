@@ -1,0 +1,46 @@
+diff --git a/tests/tools/record-list.test.mjs b/tests/tools/record-list.test.mjs
+index 29ce630c4..7d0b4fae3 100644
+--- a/tests/tools/record-list.test.mjs
++++ b/tests/tools/record-list.test.mjs
+@@ -77,6 +77,14 @@ describe('the word in the records the tools write', () => {
+     expect(files.length).toBeGreaterThan(10);
+     // A written key `standIns`, whatever stands to its right: `standIns: <anything>`, bare or in quotes, and `.standIns = <anything>`.
+     const writes = /(^|[\s{(,])['"]?standIns['"]?\s*:|(\.standIns|\[['"]standIns['"]\])\s*=(?!=)/;
++    // The same key written by its bare name inside an object, first or after a comma: the shorthand `{ standIns }`,
++    // `, standIns,`, on a line of its own too, alone or spread (`...standIns`). Never a template's `${standIns}`.
++    const byName = /(^|,|(?<!\$)\{)\s*(\.\.\.)?standIns\s*(,|\}|$)/;
++    // The lines that hold the bare name so and are reads, one by one, each by its file and its whole text: the gate's
++    // answer to "does a stand-in show at this stop", held in a variable of that name and spread into a row of the gate.
++    const readsByName = [
++      ['tools/lib/gate-core.mjs', "return [{ line: lines[0], ...standIns }, { line: lines[1], ...delivered }];"],
++    ];
+     // The lines that hold the key and write no list into a record, one by one, each by its file and its whole text:
+     // the list a still was drawn from, handed on to the tool that asked (no record); and the two rows the parts tool
+     // keeps of a record it has READ (a still of a view; a still of the world at a unit's preset).
+@@ -87,20 +95,24 @@ describe('the word in the records the tools write', () => {
+     ];
+     const bare = [];
+     const passedOver = [];
++    const readOver = [];
+     let written = 0;
+     for (const parts of files) {
+       const lines = read(...parts).split('\n');
+       lines.forEach((line, at) => {
+-        // A written key of any right-hand side, not a read (`record.standIns`) and not a comment.
+-        if (!writes.test(line) || /^\s*(\/\/|\*)/.test(line)) return;
++        // A written key of any right-hand side or by its bare name, not a read (`record.standIns`) and not a comment.
++        if (!(writes.test(line) || byName.test(line)) || /^\s*(\/\/|\*)/.test(line)) return;
+         const named = noRecordWrites.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
+         if (named !== -1) { passedOver.push(named); return; }
++        const read = readsByName.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
++        if (read !== -1) { readOver.push(read); return; }
+         written += 1;
+         if (!/listOf/.test(lines.slice(at, at + 4).join('\n'))) bare.push(`${parts.join('/')}:${at + 1}`);
+       });
+     }
+     // Each named line stands in its file, once; a name that fits no line any more is red here.
+     expect(passedOver.sort((a, b) => a - b)).toEqual([0, 1, 2]);
++    expect(readOver.sort((a, b) => a - b)).toEqual([0]);
+     expect(written).toBe(2);
+     expect(bare).toEqual([]);
+   });

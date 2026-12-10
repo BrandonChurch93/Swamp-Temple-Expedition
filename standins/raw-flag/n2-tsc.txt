@@ -1,0 +1,3 @@
+RUN BY tools_builder, 12:23:07 AM MT, Dec 10, out/work/water-wt (sparse), the same tree
+COMMAND: npx tsc --noEmit -p .
+rc 0
