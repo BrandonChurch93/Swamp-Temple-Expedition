@@ -887,7 +887,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
      * and whether it is the state's, and a still at another tick is a working one, never the view's judged one.
      * The record of a still of the world, like that of a frame of it, names in `modelsLeftOut` each built model of
      * the list that the picture does not hold, with the reason ({ file, node?, why }); a picture that holds them all
-     * names none. Beside it, `lookLeftOut` names what the look could not load for itself ({ file, why } or { part, piece?, why }): the
+     * names none. Beside it, `lookLeftOut` names what the look left out for itself: a part it draws no surface for ({ part, piece?, why }), or a file it could not load ({ file, why }): the
      * model that wears it is drawn, in what the look gave it first. A still that sits beside a picture (a view whose `beside` names a key of the config) is drawn without
      * the walker's hands, tools and messages, and its record names in `handsLeftOut` the parts left out, how many lines of
      * words, why, and in `waiting` the parts of the hands' folder that stay because they are not on the walker
