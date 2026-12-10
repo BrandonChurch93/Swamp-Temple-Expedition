@@ -1,0 +1,22 @@
+diff --git a/tools/lib/capture.mjs b/tools/lib/capture.mjs
+index 7ad2974e9..fcb1cec6a 100644
+--- a/tools/lib/capture.mjs
++++ b/tools/lib/capture.mjs
+@@ -130,7 +130,7 @@ export function writeOut(file, data) {
+  * Serves dist/, starts the browser through tools/lib/browser.mjs, opens the page and waits for window.showcase.ready.
+  * Resolves to a session { page, info, close() } (and, beside the contract, loadSeconds, url, browser, messages).
+  */
+-export async function openShowcase({ mode = 'capture', width, height, tier, query = {}, before = null } = {}) {
++export async function openShowcase({ mode = 'capture', width, height, tier, query = {}, before = null, address = null } = {}) {
+   const config = readConfig();
+   const w = width ?? config.formats.preview.width;
+   const h = height ?? config.formats.preview.height;
+@@ -151,7 +151,7 @@ export async function openShowcase({ mode = 'capture', width, height, tier, quer
+     const url = `${server.url}?${params.toString()}`;
+     // `before`, where one is given, is handed the page before it is sent to the address: a probe lays its hold on the page's loads there.
+     if (before) await before(page);
+-    await page.goto(url, { waitUntil: 'load', timeout: 180000 });
++    await page.goto(address ?? url, { waitUntil: 'load', timeout: 180000 });
+     await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), null, { timeout: 180000 });
+     let info;
+     try {

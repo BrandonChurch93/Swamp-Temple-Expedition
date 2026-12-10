@@ -1,0 +1,126 @@
+THE FRAME CHAIN, TOOLS' PART: HANDED IN (n3704 points 2 to 5, n3705, n3707)
+tools_builder, 1:10 AM MT, Dec 10, 2026 (read from the clock). No page was opened. No still and no frame of a real page.
+Every figure below is MEASURED on my sparse tree (out/work/water-wt) unless it says otherwise.
+
+BRANCH agent/tools-frame-list, HEAD e2b0d6849d839a272b63ef4f27d29221766090eb, pushed. Two commits of mine over
+engine's 3b799024d2ea20d9e79c3e70e3af2eeccce5de16 (which is one over 04ab0220e): merge-free, nothing rebased.
+Engine's branch agent/core-frame-list reads 93090e87d now (its further commit): NOT merged by me (n3707, point 2).
+
+COMMIT 1, 621044d61dd8d233b4a4e71dd9cafab5ad08ef3f (the scan's points 3 to 6, the guard)
+  tests/tools/record-list.test.mjs   the key standIns in brackets inside an object, either quote, is caught; one
+                                     line of comment (a key made of pieces or in a variable: the reader of 7 b (2)
+                                     is the first net); the constant read renamed namedRead.
+  tests/tools/page-door.test.mjs     NEW, 98 lines, 4 cases: the guard of the addresses' point 4.
+  Its message carries the line that corrects 04ab0220e's: 94 and 95.
+COMMIT 2, e2b0d6849d839a272b63ef4f27d29221766090eb (the frame work of the one page)
+  tools/lib/record-list.mjs    sumTextOf, sumOfRows (the sum's text, as the page's); frameListOf(list, object)
+                               gives { there, rows, why }; listOfFrame(list, object) = rows or null;
+                               framesOfStandIns(); the cap 2000 (lines 58, 69, 74, 95, 128, 140).
+  tools/still.mjs              a frame (183, 184, 199, 216 to 218): the frame's own rows beside the record with
+                               the word draw where the gate holds; else the opening list, word opening, as before,
+                               and one line that says NOT and why. things stays asked once after the draw (tick).
+  tools/seq.mjs                54, 166, 207, 227: the take's record gains standInsOfFrames: null, or
+                               { framesTold, changes: [{ frame, standInsOfDraw }] }, a frame kept where the sum
+                               is another than the last kept one's. Its source still holds no text listOf.
+  tools/lib/parts-core.mjs     keptOf, the preset kind (347 to 350, 388, 390, 396), 7 b:
+                               (1) object there, rows given: those rows are read; the line says "the list read is
+                                   of the frame's own draw, held by the counts and the sum the page's record of
+                                   the frame tells (`standInsOfDraw`)".
+                               (2) object there, no rows: the record stays the newest of its unit and is REFUSED:
+                                   a fault that names the file and the kind, what did not agree, and "No older
+                                   record is read in its place".
+                               (3) no object (key absent or null): the line of before, 8b160c0c5's sentence
+                                   letter for letter (the code line of before stands whole under an else).
+  tests/tools/frame-list.test.mjs  NEW, 297 lines, 10 cases.
+  tests/tools/parts.test.mjs       one NEW case (397 to 459) and one NEW import line (7). 65 added, 0 removed.
+  It was amended once BEFORE it was pushed (four lines of comment in parts-core.mjs), never after.
+
+THE GATE (the lead's 8): parts, pieces and the draw's sum, nothing else. openingSha256 is read only where the gate
+has failed, for the line: "the list beside the record is the page's copy of its opening list (both sums are ...),
+so the side that is off is what the object tells of the draw", or "... is not the page's copy ... so the side that
+is off is the list beside the record". A test holds that a wrong or missing opening sum closes nothing.
+
+EVERY EXISTING LINE OF A TEST FILE CHANGED OR REMOVED (raw-chain/test-diff.txt)
+  Commit 1, tests/tools/record-list.test.mjs, line numbers at 04ab0220e. Four changed, none removed, no expect:
+  106 old: // A written key of any right-hand side or by its bare name, not a read (`record.standIns`) and not a comment.
+      new: // A written key of any right-hand side, by its bare name or in brackets, not a read (`record.standIns`) and not a comment.
+  107 old: if (!(writes.test(line) || byName.test(line)) || /^\s*(\/\/|\*)/.test(line)) return;
+      new: if (!(writes.test(line) || byName.test(line) || inBrackets.test(line)) || /^\s*(\/\/|\*)/.test(line)) return;
+  110 old: const read = readsByName.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
+      new: const namedRead = readsByName.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
+  111 old: if (read !== -1) { readOver.push(read); return; }
+      new: if (namedRead !== -1) { readOver.push(namedRead); return; }
+  Three lines added after 82 (a comment, the regex inBrackets, the one line of comment of point 4).
+  Commit 2: NONE. No existing line of any test file is changed or removed (git: 362 added, 0 removed in tests/).
+  NO EXISTING EXPECT CHANGES VALUE, in either commit. still.test.mjs 344 to 353 and parts.test.mjs 371 stand.
+
+RAW LOGS, each with who, command and rc: standins/raw-chain/ on this branch.
+  k1-bracket-key-red-first.txt     the test of 04ab0220e on broken copy e: 6 of 6, rc 0 (blind); the new test red
+                                   119:21, rc 1; clean 6 of 6, rc 0.
+  g0-guard-first-green.txt, g1-guard-red-first.txt   the guard: red on g1 (listen 0.0.0.0), g1b (no address), g2
+                                   (host), g3 (port), g4 (address), g5 (still loads through capture-load); clean 4
+                                   of 4. g3's first run was red by a syntax fault of my own broken copy and proves
+                                   nothing; it stays in the log, said so, with the rerun (2 red of 4).
+  h1-ten-files-and-guard.txt, h1-tsc.txt   before the frame work: 169 of 170, tsc rc 0.
+  c1-on-engines-head.txt           commit 1's two files with engine's two on 3b799024d: 26 of 26, rc 0.
+  f0-existing-on-new-code.txt      eight existing test files on the new code, no test file touched: 124 passed, 4
+                                   skipped, 1 red (the baseline's), rc 1.
+  f1-frame-work-red-first.txt      RED FIRST: the four tools files as at 621044d61, the new tests laid: 11 red of
+                                   47 (9 of the 10 new cases of frame-list, the new case of parts, the baseline's).
+                                   The tenth new case (no object: as before) is GREEN on the old code, as it must.
+                                   Then green; the first green run was red at parts.test.mjs 437:54 BY A FAULT OF MY
+                                   OWN NEW TEST (it asked a refusal where none was owed); mended, run again, in the log.
+  f2-broken-copies.txt             parts-core as at the head beside the new library: the new case red by its
+                                   expect. Then 18 broken copies (broken-frame-b1 to b18 .diff; laid by
+                                   broken-frame.py.txt), each red on a new case, each restored and compared:
+                                   b1 a wrong sum taken; b2 joined dropped; b3 a changed count missed; b4 the cap
+                                   passed; b5 a null sum read on; b6 left kept; b7 the opening sum made a second
+                                   gate; b8 keptOf passes on to an older record; b9 keptOf reads a refused record
+                                   as before; b10 keptOf reads the opening list where the frame is proven; b11 the
+                                   still writes draw without the gate; b12 the still never takes the frame's rows;
+                                   b13 seq keeps every frame; b14 seq hands no record on; b15 seq writes nothing;
+                                   b16 the sum's text in another key order; b17, b18 a count not held.
+  h2-named-files-on-the-frame-work.txt, h2-tsc.txt, h3-after-the-comment.txt   fifteen named files (the ten, the
+                                   guard, tools' and engine's frame-list, seq's two): 230 passed, 4 skipped (seq's
+                                   own), 1 red; tsc rc 0. h3 is the same run on the tree as committed: f0 to h2 ran
+                                   before four lines of comment were added to parts-core.mjs, no code line.
+  THE ONE RED is the baseline's, of my sparse tree: tests/tools/parts.test.mjs "have no fault: every folder that is
+  there has a list in the format", 329 faults, the same count as before the work. It read 459:24; it reads 524:24
+  now, since 65 lines stand above it. On a whole tree it was green by the deputy's runs (STATED, n3698).
+
+POINT 5 OF THE ADDRESSES, by file and line on e2b0d6849: no command that writes a frame's record loads through
+SWAMP_CAPTURE_MODULE. The name is read at one place, tools/lib/capture-load.mjs 18; that file is loaded by
+tools/look.mjs alone (18, called at 22). The four that write a frame's record load the capture module by its own
+path: tools/still.mjs 227 and tools/budget.mjs 141, import('./lib/capture.mjs'); tools/seq.mjs 53 and
+tools/determinism.mjs 39, import from './lib/capture.mjs'. The guard's fourth case holds it (page-door.test.mjs 84).
+
+STRICTER THAN THE LEAD'S WORDS, his to strike (n3705, point 4):
+  1. openShowcase's whole list of arguments is pinned (page-door.test.mjs 70): ANY new argument is red, not only one
+     for a host, a port or an address.
+  2. A fourth case (84) holds every goto under tools/ and that still, seq, budget and determinism never load through
+     capture-load.
+NOT CAUGHT, said plainly: a key standIns in backticks inside brackets ({ [`standIns`]: ... }); the words say either quote.
+
+CHOICES OF MINE, to be undone if the lead reads the page otherwise:
+  a. The still of a frame does not refuse where the gate fails: it writes the opening list with the word opening,
+     keeps the page's object in the record, and says NOT with the cause. The refusal is keptOf's, 7 b (2), since
+     the record still holds the object. The one page says "else as today (opening)".
+  b. A kept record whose list beside it is already the frame's own (word draw, as a still writes it after this
+     commit) goes through the same gate and comes out as itself.
+  c. seq's key is standInsOfFrames; a frame's row gains nothing. Where the page has no sum, the object's whole text
+     stands in for the sum, which misses a change over the cap that leaves the counts alike.
+  d. The preset kind alone reads the object. A frame of a take that is no such still is no kept kind today.
+UNKNOWN:
+  - Whether the tool's opening copy (info().standIns, asked as the page is ready) is the same list as the page's own
+    copy of its opening. If not, the still says NOT and 7 b (2) refuses, and the line says by the opening's sum that
+    the list beside the record is the side that is off. Only a real page tells.
+  - The sameness at the preset (7 a of the one page): unchanged, UNKNOWN.
+  - Bytes and time in a real page; seq's bytes for a take.
+  - still and seq never open a page with part=: the ruling on part= (n3707, point 1) is rested on by no line of mine.
+NOT RUN: tests/tools whole (the deputy's, after this hand-in); the page test; any page; any still or frame of a
+real page; the join with engine's 93090e87d.
+
+SLIP 62, MINE: my memory was cut at about 1:01 AM in the middle of this work, and I took five steps before the
+re-read: two commands that wrote in tools/seq.mjs, tools/lib/parts-core.mjs and tests/tools/parts.test.mjs
+(uncommitted) and ran eight existing test files (f0), and three reads. Nothing was committed or pushed by them.
+Then the short re-read (n3479), alone, at 1:01:50 AM, the cut middle read whole from the saved notes.

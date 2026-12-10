@@ -1,0 +1,10 @@
+--- ../reclist/chain/new/tools/seq.mjs	2026-12-10 08:05:04.067542613 +0000
++++ tools/seq.mjs	2026-12-10 08:06:48.715542613 +0000
+@@ -224,7 +224,6 @@
+     runs, framesSeenTwice: plan && !check ? plan.shared : null, shorterParts: plan && !check ? plan.short ?? [] : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
+     nothingDrawnAcross: 'each PNG is the drawing buffer of the page as it was read back; this tool draws nothing on a frame',
+     // The frames at which the stand-in parts of the draw change, each with the page's object; null where no frame told one.
+-    standInsOfFrames: standInsSeen.said(),
+     frames,
+   };
+   console.log(`seq: ${frames.length} frames at the ${tier} tier, ${settings.width}x${settings.height}, drawn in ${out.drawSeconds} s${check ? '' : ` -> ${relative(rootPath(), framesDir)}/`}`);

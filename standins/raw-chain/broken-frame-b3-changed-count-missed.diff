@@ -1,0 +1,11 @@
+--- ../reclist/chain/new/tools/lib/record-list.mjs	2026-12-10 08:05:04.059542613 +0000
++++ tools/lib/record-list.mjs	2026-12-10 08:06:19.611542613 +0000
+@@ -102,7 +102,7 @@
+   if (object.sha256 === null) return no('the page had no sum for the frame\'s list (`sha256` is null): it was not opened at a safe address');
+   if (!isSum(object.sha256)) return no('`sha256` is no sum of 64 hex digits');
+   const rows = new Map(list.map((row) => [row.part, row]));
+-  for (const row of object.joined) rows.set(row.part, row);
++  for (const row of object.joined) if (!rows.has(row.part)) rows.set(row.part, row);
+   for (const part of object.left) rows.delete(part);
+   const made = rowsInOrder([...rows.values()]);
+   const pieces = made.reduce((n, row) => n + row.pieces, 0);

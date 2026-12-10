@@ -1,0 +1,42 @@
+diff --git a/tools/lib/capture.mjs b/tools/lib/capture.mjs
+index 7ad2974e9..e0aeadca0 100644
+--- a/tools/lib/capture.mjs
++++ b/tools/lib/capture.mjs
+@@ -130,13 +130,13 @@ export function writeOut(file, data) {
+  * Serves dist/, starts the browser through tools/lib/browser.mjs, opens the page and waits for window.showcase.ready.
+  * Resolves to a session { page, info, close() } (and, beside the contract, loadSeconds, url, browser, messages).
+  */
+-export async function openShowcase({ mode = 'capture', width, height, tier, query = {}, before = null } = {}) {
++export async function openShowcase({ mode = 'capture', width, height, tier, query = {}, before = null, port = 0 } = {}) {
+   const config = readConfig();
+   const w = width ?? config.formats.preview.width;
+   const h = height ?? config.formats.preview.height;
+   if (!existsSync(rootPath('dist', 'index.html'))) throw new Error('dist/ is not built: run `npm run build` first.');
+   const started = process.hrtime.bigint();
+-  const server = await serveDist();
++  const server = await serveDist({ port });
+   let launched = null;
+   try {
+     launched = await launchBrowser();
+diff --git a/tools/lib/serve.mjs b/tools/lib/serve.mjs
+index e1f03acdf..00dd4eb56 100644
+--- a/tools/lib/serve.mjs
++++ b/tools/lib/serve.mjs
+@@ -17,7 +17,7 @@ const TYPES = {
+  * Starts a server for a folder (dist/ unless another is given) on a free port of 127.0.0.1.
+  * Resolves to { url, port, dir, close() }. Throws, with the fix, when the folder has no index.html.
+  */
+-export async function serveDist({ dir = rootPath('dist') } = {}) {
++export async function serveDist({ dir = rootPath('dist'), port = 0 } = {}) {
+   const base = resolve(dir);
+   if (!existsSync(join(base, 'index.html'))) throw new Error(`${base} holds no index.html: run \`npm run build\` first.`);
+   const server = createServer((req, res) => {
+@@ -48,7 +48,7 @@ export async function serveDist({ dir = rootPath('dist') } = {}) {
+   });
+   await new Promise((done, fail) => {
+     server.once('error', fail);
+-    server.listen(0, '127.0.0.1', done);
++    server.listen(port, '127.0.0.1', done);
+   });
+   const { port } = server.address();
+   return {

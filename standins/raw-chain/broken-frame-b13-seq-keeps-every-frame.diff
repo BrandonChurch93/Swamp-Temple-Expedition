@@ -1,0 +1,11 @@
+--- ../reclist/chain/new/tools/lib/record-list.mjs	2026-12-10 08:05:04.059542613 +0000
++++ tools/lib/record-list.mjs	2026-12-10 08:06:43.787542613 +0000
+@@ -147,7 +147,7 @@
+       if (object === undefined || object === null || typeof object !== 'object') return;
+       told += 1;
+       const mark = isSum(object.sha256) ? object.sha256 : JSON.stringify(object);
+-      if (mark !== last) changes.push({ frame, standInsOfDraw: object });
++      changes.push({ frame, standInsOfDraw: object });
+       last = mark;
+     },
+     said: () => (told === 0 ? null : { framesTold: told, changes }),

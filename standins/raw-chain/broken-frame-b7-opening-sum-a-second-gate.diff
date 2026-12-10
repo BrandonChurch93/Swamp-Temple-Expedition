@@ -1,0 +1,10 @@
+--- ../reclist/chain/new/tools/lib/record-list.mjs	2026-12-10 08:05:04.059542613 +0000
++++ tools/lib/record-list.mjs	2026-12-10 08:06:29.043542613 +0000
+@@ -111,6 +111,7 @@
+   if (object.parts !== made.length) off.push(`the object says ${object.parts} stand-in parts and the rows come to ${made.length}`);
+   if (object.pieces !== pieces) off.push(`the object says ${object.pieces} pieces and the rows come to ${pieces}`);
+   if (object.sha256 !== sum) off.push(`the object's sum of the frame's list is ${object.sha256} and the rows come to ${sum}`);
++  if (object.openingSha256 !== sumOfRows(list)) off.push('the opening sums differ');
+   if (off.length === 0) return { there: true, rows: made, why: null };
+   // Which side is off, by the sum of the page's own copy of its opening list. No gate: it is read only here.
+   const beside = sumOfRows(list);

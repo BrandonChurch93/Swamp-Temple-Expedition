@@ -1,0 +1,18 @@
+diff --git a/tests/tools/record-list.test.mjs b/tests/tools/record-list.test.mjs
+index 7d0b4fae3..c09c77cb7 100644
+--- a/tests/tools/record-list.test.mjs
++++ b/tests/tools/record-list.test.mjs
+@@ -82,0 +83,3 @@ describe('the word in the records the tools write', () => {
++    // The same key in brackets inside an object, in either quote: `{ ['standIns']: <anything> }`, `{ ["standIns"]: <anything> }`.
++    const inBrackets = /\[\s*['"]standIns['"]\s*\]\s*:/;
++    // A key made of pieces or held in a variable cannot be caught by text: the guard for it is the reader, which refuses a record whose proof does not agree (the lead's ruling 7 b (2) of Dec 10, 2026); this scan is the second net, not the first.
+@@ -103,2 +106,2 @@ describe('the word in the records the tools write', () => {
+-        // A written key of any right-hand side or by its bare name, not a read (`record.standIns`) and not a comment.
+-        if (!(writes.test(line) || byName.test(line)) || /^\s*(\/\/|\*)/.test(line)) return;
++        // A written key of any right-hand side, by its bare name or in brackets, not a read (`record.standIns`) and not a comment.
++        if (!(writes.test(line) || byName.test(line) || inBrackets.test(line)) || /^\s*(\/\/|\*)/.test(line)) return;
+@@ -107,2 +110,2 @@ describe('the word in the records the tools write', () => {
+-        const read = readsByName.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
+-        if (read !== -1) { readOver.push(read); return; }
++        const namedRead = readsByName.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
++        if (namedRead !== -1) { readOver.push(namedRead); return; }

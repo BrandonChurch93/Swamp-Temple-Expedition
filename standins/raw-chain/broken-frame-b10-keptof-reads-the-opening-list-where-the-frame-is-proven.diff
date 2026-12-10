@@ -1,0 +1,11 @@
+--- ../reclist/chain/new/tools/lib/parts-core.mjs	2026-12-10 08:05:04.063542613 +0000
++++ tools/lib/parts-core.mjs	2026-12-10 08:06:36.711542613 +0000
+@@ -383,7 +383,7 @@
+     if (record === null) say(`a record is missing: no kept record lists the stand-ins of \`${row.unit}\`, so whether the standins view flags a pixel of the part is UNKNOWN. Such a record is a tracked .json under ${settings.keptFolders.join(', ')} with \`drawn\` and \`standIns\`, of one of two kinds: a still of a view of the unit (${views.join(' or ') || 'the config names none'}) whose view.ofState is true, or a still of the world at the preset ${row.unit} with no tick asked for (npm run still -- --scene ${WORLD_ADDRESS.scene} --preset ${row.unit}); npm run keep copies it there. A record of a view is read only where it says its list is of the still's own draw (\`listOf\`: ${LIST_OF.draw}); one without that word holds the list of the page as it opened`);
+     else if (record.refused) say(`the newest kept record that lists the stand-ins of \`${row.unit}\` (${record.file}, ${record.kind}) is refused: the page's record of the frame tells the stand-in parts of the frame's own list (\`standInsOfDraw\`) and the list beside the record does not come out at it: ${record.refused}. No older record is read in its place`);
+     else {
+-      if ((record.rows ?? record.standIns).some((s) => isObject(s) && s.part === row.id)) say(`the newest kept record that lists the stand-ins of \`${row.unit}\` (${record.file}, ${record.kind}) holds the part among the stand-ins of the list it was drawn from`);
++      if (record.standIns.some((s) => isObject(s) && s.part === row.id)) say(`the newest kept record that lists the stand-ins of \`${row.unit}\` (${record.file}, ${record.kind}) holds the part among the stand-ins of the list it was drawn from`);
+       // Where the record carries the commit it was drawn at and git can tell: the commit that ends the part must be in it.
+       const within = record.drawnAt !== null && typeof repo.within === 'function' ? repo.within(commit, record.drawnAt) : null;
+       if (within === false) say(`the newest kept record that lists the stand-ins of \`${row.unit}\` (${record.file}, ${record.kind}) was drawn at the commit ${record.drawnAt}, and the commit ${commit} that ends the part is not in it: the record is of the tree before the part was ended`);

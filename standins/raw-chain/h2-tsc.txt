@@ -1,0 +1,4 @@
+RUN BY tools_builder, 1:07:31 AM MT, Dec 10, out/work/water-wt (sparse), tsc on the same tree
+git status --short:  M tests/tools/parts.test.mjs; M tools/lib/parts-core.mjs; M tools/lib/record-list.mjs; M tools/seq.mjs; M tools/still.mjs;?? tests/tools/frame-list.test.mjs;
+COMMAND: npx tsc --noEmit -p .
+rc 0

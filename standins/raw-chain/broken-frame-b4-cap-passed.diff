@@ -1,0 +1,12 @@
+--- ../reclist/chain/new/tools/lib/record-list.mjs	2026-12-10 08:05:04.059542613 +0000
++++ tools/lib/record-list.mjs	2026-12-10 08:06:22.183542613 +0000
+@@ -97,7 +97,8 @@
+   const no = (why) => ({ there: true, rows: null, why });
+   if (typeof object !== 'object' || Array.isArray(object) || object.listOf !== LIST_OF.draw) return no(`the object does not say that it is of the frame's own draw (\`listOf\`: ${LIST_OF.draw})`);
+   if (!Array.isArray(list) || !list.every(isRow)) return no('no list of stand-in parts (part, unit, pieces) lies beside the record to lay the object over');
+-  if (object.joined === null || object.left === null) return no(`the object names no part: \`joined\` and \`left\` are null, as the page writes them where the object would weigh more than ${STAND_INS_OF_DRAW_CAP_BYTES} bytes (the cap)`);
++  if (object.joined === null || object.left === null) object = { ...object, joined: object.joined ?? [], left: object.left ?? [] };
++  if (false) return no(`the object names no part: \`joined\` and \`left\` are null, as the page writes them where the object would weigh more than ${STAND_INS_OF_DRAW_CAP_BYTES} bytes (the cap)`);
+   if (!Array.isArray(object.joined) || !object.joined.every(isRow) || !Array.isArray(object.left) || !object.left.every((part) => typeof part === 'string')) return no('`joined` is no list of rows (part, unit, pieces) or `left` no list of ids');
+   if (object.sha256 === null) return no('the page had no sum for the frame\'s list (`sha256` is null): it was not opened at a safe address');
+   if (!isSum(object.sha256)) return no('`sha256` is no sum of 64 hex digits');

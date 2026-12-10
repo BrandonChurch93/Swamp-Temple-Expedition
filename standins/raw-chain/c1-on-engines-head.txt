@@ -1,0 +1,16 @@
+RUN BY tools_builder, 12:54:45 AM MT, Dec 10, out/work/water-wt (sparse), agent/tools-frame-list at engine's head 3b799024d with the preparation uncommitted (git status --short:  M tests/tools/record-list.test.mjs;?? tests/tools/page-door.test.mjs;)
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/record-list.test.mjs tests/tools/page-door.test.mjs tests/core/frame-list.test.ts tests/core/record-list.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/page-door.test.mjs (4 tests) 65ms
+ ✓ |others| tests/core/record-list.test.ts (3 tests) 32ms
+ ✓ |others| tests/core/frame-list.test.ts (13 tests) 75ms
+ ✓ |others| tests/tools/record-list.test.mjs (6 tests) 26ms
+
+ Test Files  4 passed (4)
+      Tests  26 passed (26)
+   Start at  07:54:46
+   Duration  1.13s (transform 555ms, setup 0ms, import 1.52s, tests 198ms, environment 0ms)
+
+rc 0

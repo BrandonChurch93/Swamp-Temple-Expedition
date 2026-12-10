@@ -1,0 +1,11 @@
+--- ../reclist/chain/new/tools/lib/record-list.mjs	2026-12-10 08:05:04.059542613 +0000
++++ tools/lib/record-list.mjs	2026-12-10 08:06:51.203542613 +0000
+@@ -60,7 +60,7 @@
+ const isRow = (row) => row !== null && typeof row === 'object' && typeof row.part === 'string' && typeof row.unit === 'string' && Number.isInteger(row.pieces);
+ const isSum = (sum) => typeof sum === 'string' && /^[0-9a-f]{64}$/.test(sum);
+ /** The rows in the order of their parts (by code unit), each with its three keys alone, in the order part, unit, pieces. */
+-const rowsInOrder = (rows) => rows.map((row) => ({ part: row.part, unit: row.unit, pieces: row.pieces })).sort((a, b) => (a.part < b.part ? -1 : a.part > b.part ? 1 : 0));
++const rowsInOrder = (rows) => rows.map((row) => ({ unit: row.unit, part: row.part, pieces: row.pieces })).sort((a, b) => (a.part < b.part ? -1 : a.part > b.part ? 1 : 0));
+ 
+ /**
+  * The text the sum of a list of stand-in parts is taken over, the same as the page's (src/capture/record-list.ts,

@@ -1,0 +1,11 @@
+--- ../reclist/chain/new/tools/lib/parts-core.mjs	2026-12-10 08:05:04.063542613 +0000
++++ tools/lib/parts-core.mjs	2026-12-10 08:06:31.591542613 +0000
+@@ -341,7 +341,7 @@
+             // it stays the newest of its unit, so that no older record is read in its place. (3) It tells none:
+             // read as before, by the line below, letter for letter.
+             const framed = frameListOf(record.standIns, record.drawn.standInsOfDraw, { listOf: listOfSaid(record) });
+-            if (framed.there) kept.push({ file, unit: record.drawn.preset, kind: `a still of the world at the preset ${record.drawn.preset}, no tick asked for`, ...(framed.rows !== null ? { listSays: 'the list read is of the frame\'s own draw, held by the counts and the sum the page\'s record of the frame tells (`standInsOfDraw`)', rows: framed.rows } : { refused: framed.why }), made: record.made, drawnAt });
++            if (framed.there && framed.rows === null) { /* passed over */ } else if (framed.there) kept.push({ file, unit: record.drawn.preset, kind: `a still of the world at the preset ${record.drawn.preset}, no tick asked for`, ...(framed.rows !== null ? { listSays: 'the list read is of the frame\'s own draw, held by the counts and the sum the page\'s record of the frame tells (`standInsOfDraw`)', rows: framed.rows } : { refused: framed.why }), made: record.made, drawnAt });
+             else
+               kept.push({ file, unit: record.drawn.preset, kind: `a still of the world at the preset ${record.drawn.preset}, no tick asked for`, listSays: 'the list read is of the page as it opened, not of the frame\'s own draw', made: record.made, standIns: record.standIns, drawnAt });
+           }

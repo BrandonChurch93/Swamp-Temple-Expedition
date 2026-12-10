@@ -1,0 +1,13 @@
+diff --git a/tools/lib/serve.mjs b/tools/lib/serve.mjs
+index e1f03acdf..87b1344eb 100644
+--- a/tools/lib/serve.mjs
++++ b/tools/lib/serve.mjs
+@@ -48,7 +48,7 @@ export async function serveDist({ dir = rootPath('dist') } = {}) {
+   });
+   await new Promise((done, fail) => {
+     server.once('error', fail);
+-    server.listen(0, '127.0.0.1', done);
++    server.listen(0, '0.0.0.0', done);
+   });
+   const { port } = server.address();
+   return {

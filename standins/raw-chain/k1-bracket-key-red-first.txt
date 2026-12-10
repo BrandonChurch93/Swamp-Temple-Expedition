@@ -1,0 +1,76 @@
+RUN BY tools_builder, 12:36:14 AM MT, Dec 10, out/work/water-wt (sparse), agent/tools-record-list-flag 04ab0220e, THE TEST AS COMMITTED THERE (git status: tools/lib/capture.mjs alone modified), on THE BROKEN COPY e of tools/lib/capture.mjs (broken-e.diff: two functions, { made: ..., ['standIns']: ... } and { ["standIns"]: list })
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/record-list.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/record-list.test.mjs (6 tests) 22ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  07:36:15
+   Duration  702ms (transform 67ms, setup 0ms, import 488ms, tests 22ms, environment 0ms)
+
+rc 0
+
+================
+
+RUN BY tools_builder, 12:36:16 AM MT, Dec 10, out/work/water-wt (sparse), THE NEW TEST (uncommitted: the key in brackets caught, the comment, the constant renamed), on the same BROKEN COPY e
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/record-list.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/record-list.test.mjs (6 tests | 1 failed) 46ms
+     ✓ is the page's own: the same key and the same three values as src/capture/record-list.ts 6ms
+     ✓ reads a record without the word, or with a word that is none of the three, as the page as it opened 2ms
+     ✓ takes the list of a draw from the page's record only where the record says draw and holds its rows 2ms
+     ✓ stands beside the list recordOf copies from the page as it opened, and says opening: the records of seq, budget and determinism 7ms
+     ✓ is written by recordOf alone for seq, budget and determinism: each calls it and hands in no list and no word of its own 3ms
+     × is beside every list of stand-ins a tool writes into a record: no file under tools/ writes `standIns:` with no `listOf` on the same line or the three after it 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/record-list.test.mjs > the word in the records the tools write > is beside every list of stand-ins a tool writes into a record: no file under tools/ writes `standIns:` with no `listOf` on the same line or the three after it
+AssertionError: expected 4 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 4
+
+ ❯ tests/tools/record-list.test.mjs:119:21
+    117|     expect(passedOver.sort((a, b) => a - b)).toEqual([0, 1, 2]);
+    118|     expect(readOver.sort((a, b) => a - b)).toEqual([0]);
+    119|     expect(written).toBe(2);
+       |                     ^
+    120|     expect(bare).toEqual([]);
+    121|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  07:36:16
+   Duration  702ms (transform 58ms, setup 0ms, import 454ms, tests 46ms, environment 0ms)
+
+rc 1
+
+================
+
+RUN BY tools_builder, 12:36:17 AM MT, Dec 10, out/work/water-wt (sparse), THE NEW TEST on the CLEAN tree (broken copy e taken out; git status: the test file alone modified)
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/record-list.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/record-list.test.mjs (6 tests) 26ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  07:36:18
+   Duration  653ms (transform 53ms, setup 0ms, import 464ms, tests 26ms, environment 0ms)
+
+rc 0
+
+================
+

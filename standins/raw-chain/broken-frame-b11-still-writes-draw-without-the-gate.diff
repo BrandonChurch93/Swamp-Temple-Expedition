@@ -1,0 +1,11 @@
+--- ../reclist/chain/new/tools/still.mjs	2026-12-10 08:05:04.067542613 +0000
++++ tools/still.mjs	2026-12-10 08:06:39.283542613 +0000
+@@ -181,7 +181,7 @@
+     // where they come out at the object's counts and its sum (tools/lib/record-list.mjs, frameListOf). Where they do
+     // not, or the page told no object, the list beside the record stays the page's as it opened, as before.
+     const framed = drawsWorld && isFrame ? frameListOf(session.info?.standIns, drawn.record.standInsOfDraw) : null;
+-    const ownList = listed !== null && listed.standIns !== null ? listed.standIns : framed !== null && framed.rows !== null ? framed.rows : null;
++    const ownList = listed !== null && listed.standIns !== null ? listed.standIns : framed !== null && framed.there ? framed.rows ?? session.info.standIns : null;
+     const stem = `${name}${diagnostic ? `-${diagnostic}` : ''}-${tier}-${width}x${height}`;
+     const to = file ?? rootPath('out', 'work', 'stills', `${stem}.png`);
+     writeOut(to, drawn.png);

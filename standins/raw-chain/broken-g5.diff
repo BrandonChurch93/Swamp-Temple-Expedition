@@ -1,0 +1,13 @@
+diff --git a/tools/still.mjs b/tools/still.mjs
+index 42adb6e65..c0a9a9bc8 100644
+--- a/tools/still.mjs
++++ b/tools/still.mjs
+@@ -213,7 +213,7 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
+ 
+ // Run as a command (not where a test imports it).
+ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+-  import('./lib/capture.mjs')
++  import('./lib/capture-load.mjs').then((load) => load.loadCapture()).then((loaded) => loaded.module)
+     .then((capture) => runStill({ flags: readFlags().flags, capture: captureOfHead(capture) }))
+     .catch((e) => {
+       console.error(`still: ${e.message}`);

@@ -1,0 +1,22 @@
+diff --git a/tools/lib/capture.mjs b/tools/lib/capture.mjs
+index 7ad2974e9..12bf8c188 100644
+--- a/tools/lib/capture.mjs
++++ b/tools/lib/capture.mjs
+@@ -130,7 +130,7 @@ export function writeOut(file, data) {
+  * Serves dist/, starts the browser through tools/lib/browser.mjs, opens the page and waits for window.showcase.ready.
+  * Resolves to a session { page, info, close() } (and, beside the contract, loadSeconds, url, browser, messages).
+  */
+-export async function openShowcase({ mode = 'capture', width, height, tier, query = {}, before = null } = {}) {
++export async function openShowcase({ mode = 'capture', width, height, tier, query = {}, before = null, host = null } = {}) {
+   const config = readConfig();
+   const w = width ?? config.formats.preview.width;
+   const h = height ?? config.formats.preview.height;
+@@ -148,7 +148,7 @@ export async function openShowcase({ mode = 'capture', width, height, tier, quer
+     });
+     page.on('pageerror', (e) => messages.push(`pageerror: ${e.message}`));
+     const params = new URLSearchParams({ mode, ...(tier ? { tier } : {}), ...Object.fromEntries(Object.entries(query).map(([k, v]) => [k, String(v)])) });
+-    const url = `${server.url}?${params.toString()}`;
++    const url = `${host ? `http://${host}:${server.port}/` : server.url}?${params.toString()}`;
+     // `before`, where one is given, is handed the page before it is sent to the address: a probe lays its hold on the page's loads there.
+     if (before) await before(page);
+     await page.goto(url, { waitUntil: 'load', timeout: 180000 });

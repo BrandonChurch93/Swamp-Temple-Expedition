@@ -1,0 +1,16 @@
+RUN BY tools_builder, 12:37:59 AM MT, Dec 10, out/work/water-wt (sparse), THE GUARD as written, on the clean tree at 04ab0220e (a first look, before the red runs)
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/page-door.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/page-door.test.mjs (4 tests) 53ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  07:38:00
+   Duration  272ms (transform 31ms, setup 0ms, import 46ms, tests 53ms, environment 0ms)
+
+rc 0
+
+================
+

@@ -1,0 +1,10 @@
+--- ../reclist/chain/new/tools/seq.mjs	2026-12-10 08:05:04.067542613 +0000
++++ tools/seq.mjs	2026-12-10 08:06:46.267542613 +0000
+@@ -204,7 +204,6 @@
+           if (state.tick !== index * settings.ticksPerFrame) throw new Error(`frame ${index} of the take is tick ${index * settings.ticksPerFrame}; the page stands at tick ${state.tick}`);
+         }
+         frames.push(row);
+-        standInsSeen.see(index, drawn.record);
+         drawSeconds += drawn.seconds; place += 1;
+       }
+     }

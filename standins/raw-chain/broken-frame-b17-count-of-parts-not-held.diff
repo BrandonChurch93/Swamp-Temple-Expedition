@@ -1,0 +1,11 @@
+--- ../reclist/chain/new/tools/lib/record-list.mjs	2026-12-10 08:05:04.059542613 +0000
++++ tools/lib/record-list.mjs	2026-12-10 08:06:53.239542613 +0000
+@@ -108,7 +108,7 @@
+   const pieces = made.reduce((n, row) => n + row.pieces, 0);
+   const sum = sumOfRows(made);
+   const off = [];
+-  if (object.parts !== made.length) off.push(`the object says ${object.parts} stand-in parts and the rows come to ${made.length}`);
++  if (false) off.push(`the object says ${object.parts} stand-in parts and the rows come to ${made.length}`);
+   if (object.pieces !== pieces) off.push(`the object says ${object.pieces} pieces and the rows come to ${pieces}`);
+   if (object.sha256 !== sum) off.push(`the object's sum of the frame's list is ${object.sha256} and the rows come to ${sum}`);
+   if (off.length === 0) return { there: true, rows: made, why: null };
