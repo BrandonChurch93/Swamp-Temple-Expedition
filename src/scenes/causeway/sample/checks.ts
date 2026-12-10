@@ -2618,7 +2618,9 @@ export interface BedLimits {
 
 /**
  * What is wrong with a bed under the unit's water (`bed.py`) as a thing to draw, against its own box of the
- * layout. Nothing where: it is a built model of the unit and the whole of its part (`part`), never scaled and
+ * layout. Nothing where: it is a model of the unit that carries the flag its row gives (`waits`: true where the
+ * row of its part reads stand-in, so that the made file is drawn and marked as one; false where it reads built)
+ * and the whole of its part (`part`), never scaled and
  * turned about the upright alone; its file holds the silt and the broken stone and no other skin; no point of
  * it stands out of the box, so that nothing of it rises over the height the layout gives the bed, on which
  * other things are built; the silt reaches the box's top and its four sides, covers the box's whole plan once
@@ -2626,14 +2628,15 @@ export interface BedLimits {
  * every thing that stands in the water on it and under every laid head; the broken stone stays under the box's
  * top by the data's margin; and the whole lies under the water.
  */
-export function bedFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, part: string, file: string, limits: BedLimits): string[] {
+export function bedFaults(thing: BuiltModel, bytes: Uint8Array, solid: LayoutSolid, unit: string, part: string, file: string, limits: BedLimits, waits: boolean): string[] {
   const faults: string[] = [];
   const near = 1e-4;
   const size = solid.size;
   if (!size) return [`"${solid.name}" of world/layout.json has no size.`];
   const top = solid.centre[1] + size[1] / 2;
   const foot = solid.centre[1] - size[1] / 2;
-  if (thing.is !== 'model' || thing.standIn !== false) faults.push('the bed is not a built model.');
+  if (thing.is !== 'model') faults.push('the bed is not a model.');
+  else if (thing.standIn !== waits) faults.push(waits ? 'the bed does not carry the flag of a stand-in, and its row reads stand-in.' : 'the bed carries the flag of a stand-in, and its row reads built.');
   if (thing.unit !== unit || thing.part !== part || thing.piece !== undefined) faults.push(`the bed is not the whole of its own part of the unit ${unit}.`);
   if (thing.file !== file) faults.push('the bed does not name the file of its record.');
   const q = thing.pose.q;

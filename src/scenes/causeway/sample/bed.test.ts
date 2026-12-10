@@ -6,11 +6,16 @@
 // record and the data's numbers; the thing to draw against its box, the things that stand in the water on it
 // and the laid heads; and the drawing, which holds the model once and no stand-in of its part. Each guard is
 // shown to fail on a broken copy.
+// The bed is a RECORDED STAND-IN (the lead's ruling of Dec 9, 2026, 7:18 PM MT; the deputy's note n3729 of Dec 10,
+// 2026): `bed.py` is a script without Blender and bakes no height or normal map, so the row of the part reads
+// stand-in and not built. The made file is drawn all the same and carries the flag of a stand-in while its row
+// reads so (`readsStandIn`): the `standins` view marks it and the picture's flag counts it. Held here too: the
+// flag against the row, both ways.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { standInsOf } from '../../../core/draw.ts';
+import { flaggedOf, standInsOf } from '../../../core/draw.ts';
 import { makeState } from '../../../walk/state.ts';
 import type { LayoutSolid } from '../../../walk/sources.ts';
 import { drawn, ROOT, SEED, sources, world } from '../../../../tests/scenes/checks.ts';
@@ -18,7 +23,8 @@ import { areaOf, partOf, solidOf } from '../../area.ts';
 import { standInOf } from '../../standins.ts';
 import { UNIT } from '../system.ts';
 import { bedFaults, readGlb, writeGlb, type BedLimits } from './checks.ts';
-import { bed, bedRecord, bedSolids, builtHeads, fallenHeadSolids, fallenPose, filesFaults, headTable, plinthSolids, tierNames } from './head.ts';
+import { bed, bedRecord, bedSolids, builtHeads, fallenHeadSolids, fallenPose, filesFaults, headTable, plinthSolids, readsStandIn, tierNames } from './head.ts';
+import rows from '../parts.json';
 
 const TIERS = tierNames(sources);
 const data = JSON.parse(readFileSync(join(ROOT, 'pipeline', 'blender', UNIT, 'sample', 'head.json'), 'utf8')) as { numbers: Record<string, { v: unknown }>; materials: { fallenStone: string; moundSilt: string } };
@@ -99,8 +105,11 @@ describe('the bed under the water beside the paved way', () => {
       expect(filesFaults(thing, sources), name).toEqual([]);
       expect(new Set(Object.values(thing.files ?? {})), name).toEqual(new Set([record.file]));
       for (const t of TIERS) expect(bed(sources, name, t).file, `${name} ${t}`).toBe(record.file);
-      const faults = (of = thing, limits = lim, from = bytes): string[] => bedFaults(of, from, solid, UNIT, part, record.file, limits);
+      const faults = (of = thing, limits = lim, from = bytes): string[] => bedFaults(of, from, solid, UNIT, part, record.file, limits, readsStandIn(part));
       expect(faults(), name).toEqual([]);
+      // the flag is the row's word: a bed that carries the other flag is told, and so is the same bed held to a row that reads the other way
+      expect(has(faults({ ...thing, standIn: !thing.standIn }), /the flag of a stand-in/), name).toBe(true);
+      expect(has(bedFaults(thing, bytes, solid, UNIT, part, record.file, lim, !readsStandIn(part)), /the flag of a stand-in/), name).toBe(true);
       const p = thing.pose.p;
       const moved = (by: readonly number[]) => ({ ...thing, pose: { ...thing.pose, p: [p[0] + by[0], p[1] + by[1], p[2] + by[2]] as [number, number, number] } });
       expect(has(faults(moved([0, 0.05, 0])), /stand out of its box/), name).toBe(true);
@@ -141,5 +150,35 @@ describe('the bed under the water beside the paved way', () => {
       // the layout's own stand-in of the thing bears the same part: drawn beside the model it would be found
       expect(standInOf(UNIT, solidOf(area, name)).part, name).toBe(part);
     }
+  });
+
+  it('carries the flag of a stand-in exactly while its row reads stand-in: the standins view marks the made file, and the flag follows the row both ways', () => {
+    const madeBy = (sources.config.tools as unknown as { parts: { madeBy: Record<string, string[]>; scriptMade: string } }).parts;
+    const waits = Object.keys(madeBy.madeBy)[0];
+    const built = Object.keys(madeBy.madeBy).find((state) => madeBy.madeBy[state].includes(madeBy.scriptMade))!;
+    // the word the scene's code reads is the config's first state, and no other
+    expect(waits).toBe('stand-in');
+    expect(built).not.toBe(waits);
+    const stateOf = (part: string): string | undefined => rows.parts.find((row) => row.id === part)?.state;
+    const list = drawn(UNIT, makeState(world, SEED, UNIT));
+    for (const name of names) {
+      const part = partOf(UNIT, name);
+      expect(stateOf(part), name).toBeDefined();
+      expect(readsStandIn(part), name).toBe(stateOf(part) === waits);
+      expect(bed(sources, name).standIn, name).toBe(stateOf(part) === waits);
+      // among the things the standins view marks and the picture's flag counts exactly while the row reads stand-in
+      expect(flaggedOf(list).filter((t) => t.part === part).length, name).toBe(stateOf(part) === waits ? 1 : 0);
+      // a row turned round turns the flag round
+      expect(readsStandIn(part, { parts: rows.parts.map((r) => (r.id === part ? { ...r, state: stateOf(part) === waits ? built : waits } : r)) }), name).toBe(stateOf(part) !== waits);
+      // the row says how the bed was made: by no script of the register's kind and by no code planned by the kit, with the script without Blender among its files
+      const row = rows.parts.find((r) => r.id === part)! as { state: string; madeOf: { by: string; files: string[]; script?: unknown } };
+      if (row.state === waits) {
+        expect(madeBy.madeBy[waits], name).toContain(row.madeOf.by);
+        expect(row.madeOf.script, name).toBeUndefined();
+        expect(row.madeOf.files, name).toContain(bedRecord(name).file);
+        expect(row.madeOf.files.some((f) => f.endsWith('/bed.py')), name).toBe(true);
+      }
+    }
+    expect(readsStandIn('causeway.no-such-part')).toBe(false);
   });
 });

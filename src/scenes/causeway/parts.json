@@ -265,21 +265,16 @@
       "id": "causeway.bed-beside-the-causeway",
       "name": "Bed beside the causeway",
       "method": "The places",
-      "state": "built",
+      "state": "stand-in",
       "madeOf": {
-        "by": "script",
+        "by": "stand-in",
         "files": [
           "public/models/causeway/bed-beside-the-causeway.bed.glb",
           "public/models/causeway/models.json",
           "pipeline/blender/causeway/sample/bed.py",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
-        ],
-        "script": {
-          "branch": "agent/hero",
-          "commit": "8e20d747a63368aae1b03017a0f18d9b5b23fc84",
-          "path": "pipeline/blender/causeway/sample/bed.py"
-        }
+        ]
       }
     },
     {

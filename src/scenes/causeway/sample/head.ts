@@ -10,6 +10,7 @@ import { turnAboutY, type BuiltModel, type Quat, type Vec3 } from '../../../core
 import type { LayoutSolid, WalkSources } from '../../../walk/sources.ts';
 import { areaOf, partOf, solidOf } from '../../area.ts';
 import { UNIT } from '../system.ts';
+import rows from '../parts.json';
 import table from '../../../../public/models/causeway/models.json';
 import headData from '../../../../pipeline/blender/causeway/sample/head.json';
 
@@ -389,11 +390,26 @@ export function bedRecord(name: string): BedRecord {
 }
 
 /**
+ * True where a part's row reads stand-in in a list of parts: this unit's `parts.json`, the rows that
+ * `parts/PARTS.json` is written from. A made file that the page draws for such a part carries the flag of a
+ * stand-in (`BuiltModel.standIn`, src/core/draw.ts): the `standins` view marks it and the picture's flag counts
+ * it, while the picture draws the file as it draws any other. No row's word is changed here: the word is the
+ * lead's. The word is the first state of `tools.parts.madeBy` in the config; `bed.test.ts` holds the two together.
+ */
+export const readsStandIn = (part: string, list: { parts: readonly { id: string; state: string }[] } = rows): boolean =>
+  list.parts.some((row) => row.id === part && row.state === 'stand-in');
+
+/**
  * A bed as a thing to draw: the middle of its foot on the middle of the foot of its own box of the layout, turned
  * as the layout turns it, never scaled; its one file at every tier. The layout's box stays what the world reads.
+ * It carries the flag of a stand-in while its row reads so (`readsStandIn`): the bed beside the causeway is a
+ * recorded stand-in (the lead's ruling of Dec 9, 2026, 7:18 PM MT; the deputy's note n3729 of Dec 10, 2026):
+ * `bed.py` is a script without Blender and bakes no height or normal map, which is not the way
+ * kit/03-METHOD.md plans a place (The places), so its file is drawn and marked, and its row does not read built.
  */
 export function bed(sources: WalkSources, name: string, tier?: string): BuiltModel {
-  return headAt(sources, solidOf(areaOf(sources, UNIT), name), () => bedRecord(name) as unknown as HeadRecord, tier);
+  const solid = solidOf(areaOf(sources, UNIT), name);
+  return { ...headAt(sources, solid, () => bedRecord(name) as unknown as HeadRecord, tier), standIn: readsStandIn(partOf(UNIT, solid.name)) };
 }
 
 /**
