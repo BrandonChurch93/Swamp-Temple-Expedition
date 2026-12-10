@@ -7,7 +7,7 @@ import type { FolderDrawing } from '../../../src/core/draw.ts';
 import { seamFrom } from '../../../src/capture/walked.ts';
 import type { WorldSeam } from '../../../src/capture/world.ts';
 import { viewCameras as readViews } from '../../../src/build/view-cameras.ts';
-import { CARRIED_WORD, FAULT_WORD, HANDS_OUT_OF, MODEL_WORD, RIG_WORD, SMALL_MODEL, SMALL_RIG, STANDS_WORD, HOLDS_WORD, OWN_VIEW, VIEW_CAMERAS, VIEW_PLACE, VIEW_STATE, WAITS_WORD, smallModel, smallRig, smallWorld } from './small-world.ts';
+import { CARRIED_WORD, FAULT_WORD, HANDS_OUT_OF, MODEL_WORD, RIG_WORD, SHEET_WORD, SMALL_MODEL, SMALL_RIG, STANDS_WORD, HOLDS_WORD, OWN_VIEW, VIEW_CAMERAS, VIEW_PLACE, VIEW_STATE, WAITS_WORD, smallModel, smallRig, smallWorld } from './small-world.ts';
 import { LOOK_WORD, smallLookOf } from './small-look.ts';
 import { smallSources, smallSystem } from './system.ts';
 
@@ -28,7 +28,8 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
     : undefined;
   // `fault=<tick>` makes the small world's list one the drawing contract refuses, from that tick on.
   const faultFrom = address.has(FAULT_WORD) ? Number(address.get(FAULT_WORD)) : null;
-  const drawings = none ? [] : [smallWorld(Object.keys(config.units)[0], reading, faultFrom) as FolderDrawing];
+  // `sheet` in the address adds one more sheet of water in sight of the start, as a stand-in or as a built sheet.
+  const drawings = none ? [] : [smallWorld(Object.keys(config.units)[0], reading, faultFrom, address.get(SHEET_WORD.key)) as FolderDrawing];
   // `rig` in the address adds the small rig. `rig=told` hands its slot to the seam as a rig that moves by itself,
   // as the site does for a creature's folder; any other word draws it as a thing like any other. With `carried`
   // the rig hands in the place of a light it carries, as the hands' folder does; with `waits` it says its part

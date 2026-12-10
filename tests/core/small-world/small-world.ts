@@ -2,7 +2,7 @@
 // drawing contract, until the folders of the units deliver theirs. A room with a floor from an outline, two
 // walls, a pool of water, a pillar, a log that swings with the tick, a box to take, and one line of words.
 // Every size here is the test's own and stands in no world: nothing of it ships.
-import { NO_TURN, turnAboutY, type DrawList, type DrawThing, type FolderDrawing, type PlanPoint, type Quat, type Standing, type Vec3 } from '../../../src/core/draw.ts';
+import { NO_TURN, builtWaterOf, turnAboutY, type DrawList, type DrawThing, type FolderDrawing, type PlanPoint, type Quat, type StandIn, type Standing, type Vec3 } from '../../../src/core/draw.ts';
 import type { ColliderPicture } from '../../../src/core/standins.ts';
 import type { World } from '../../../src/walk/contract.ts';
 
@@ -58,7 +58,18 @@ export const FAULT_WORD = 'fault';
 /** The part that stands twice from the tick the word names. */
 export const FAULT_PART = 'small.box';
 
-export function smallWorld(unit: string, reading?: Reading, faultFrom: number | null = null): FolderDrawing<SmallPart> {
+/**
+ * The word of the address by which a test asks the small world for one more sheet of water, on the floor before
+ * the walker at the start and in sight from there (the pool lies behind the far wall, out of sight from every place
+ * of the floor): `sheet=standin` hands it as a stand-in sheet, `sheet=built` as a built sheet of the same part,
+ * shape and place (src/core/draw.ts, builtWaterOf). Without the word the list is as it was.
+ */
+export const SHEET_WORD = { key: 'sheet', standIn: 'standin', built: 'built' } as const;
+/** That sheet: its part, its outline in plan, how high its surface lies over the floor, and its depth. The tests' own numbers. */
+export const SMALL_SHEET: { part: string; outline: PlanPoint[]; surfaceY: number; depthM: number } = { part: 'small.puddle', outline: [[-0.6, -7.6], [0.6, -7.6], [0.6, -6.4], [-0.6, -6.4]], surfaceY: 0.05, depthM: 0.2 };
+
+export function smallWorld(unit: string, reading?: Reading, faultFrom: number | null = null, sheet: string | null = null): FolderDrawing<SmallPart> {
+  const puddle: StandIn = { is: 'standin', part: SMALL_SHEET.part, unit, standIn: true, shape: { kind: 'water', outline: SMALL_SHEET.outline, depthM: SMALL_SHEET.depthM }, pose: { p: [0, SMALL_SHEET.surfaceY, 0], q: NO_TURN } };
   return {
     slot: 'small',
     draw(part, tick) {
@@ -67,6 +78,8 @@ export function smallWorld(unit: string, reading?: Reading, faultFrom: number | 
         { is: 'standin', part: 'small.floor', unit, standIn: true, shape: { kind: 'floor', outline: SMALL_FLOOR, thicknessM: 0.3 }, pose: { p: [0, 0, 0], q: NO_TURN } },
         { is: 'standin', part: 'small.walls', unit, standIn: true, shape: { kind: 'wall', outline: [[-4, 2], [-4, -10], [4, -10]], heightM: 3, thicknessM: 0.4, closed: false }, pose: { p: [0, 0, 0], q: NO_TURN } },
         { is: 'standin', part: 'small.pool', unit, standIn: true, shape: { kind: 'water', outline: SMALL_POOL, depthM: 1 }, pose: { p: [0, -0.4, 0], q: NO_TURN } },
+        // The sheet a test asks for by the word `sheet`: after the pool, so that the last thing of the list stays the box.
+        ...(sheet === null ? [] : [sheet === SHEET_WORD.built ? builtWaterOf(puddle) : puddle]),
         { is: 'standin', part: 'small.bed', unit, standIn: true, shape: { kind: 'box', size: [8, 0.2, 6] }, pose: { p: [0, -1.5, -13], q: NO_TURN } },
         { is: 'standin', part: 'small.pillar', unit, standIn: true, shape: { kind: 'cylinder', size: [0.8, 3, 0.8], axis: 'y' }, pose: { p: [2.5, 1.5, -7], q: NO_TURN } },
         { is: 'standin', part: 'small.log', piece: 'trunk', unit, standIn: true, shape: { kind: 'cylinder', size: [0.45, 0.45, 1.6], axis: 'z' }, pose: { p: [-1.5, 1.2, -6], q: swing } },

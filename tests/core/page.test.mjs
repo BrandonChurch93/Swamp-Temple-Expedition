@@ -3495,6 +3495,92 @@ part('world.hook', 'the world on the page', () => {
 });
 
 /** Makes the graphics side report one refused call, once, after the page has started. */
+part('world.water', 'the world on the page', () => {
+  // T5 of the plan for a built sheet of water (the lead's ruling of 8:32 PM MT, Dec 9, 2026). LAID AS TEXT: it was
+  // not run when it was written, and it is no green until it has run. It runs alone, by `PAGE_PART=world.water`.
+  // Two pages of the small world, one after the other, each closed before the next is opened: on the first the
+  // small world hands one more sheet of water as a stand-in, on the second the same sheet as built (the word
+  // `sheet`, tests/core/small-world/small-world.ts). No world's look stands on either page, so the drawer's own
+  // flat shape is what is seen. Three pictures a page, at the tests' own small size, one for each view.
+  test('a built sheet of water is seen in the views water and ids as a stand-in sheet of its part and depth is, and the view standins leaves it unmarked', async () => {
+    const { SHEET_WORD, SMALL_SHEET } = await import('./small-world/small-world.ts');
+    const [W, H] = [SIZE.width, SIZE.height];
+    const VIEWS = ['water', 'ids', 'standins'];
+    const drawn = async (word) => {
+      const { page } = await worldPage({ [SHEET_WORD.key]: word });
+      const got = await page.evaluate(async ({ preset, views }) => {
+        const s = window.showcase;
+        await s.loadTake({ preset, frames: 2, inputs: [] });
+        const pictures = {};
+        for (const view of views) {
+          await s.setDiagnostic(view);
+          await s.frame(0);
+          pictures[view] = s.pixels();
+        }
+        await s.setDiagnostic(null);
+        return { state: s.state(), scene: s.info().scene, parts: s.testscene.parts(), pictures };
+      }, { preset: START_PRESET, views: VIEWS });
+      await done(page);
+      for (const view of VIEWS) expect([got.pictures[view].width, got.pictures[view].height], view).toEqual([W, H]);
+      return { ...got, rgb: Object.fromEntries(VIEWS.map((view) => [view, Buffer.from(got.pictures[view].base64, 'base64')])) };
+    };
+    const standIn = await drawn(SHEET_WORD.standIn);
+    const built = await drawn(SHEET_WORD.built);
+
+    // The two lists hold the same things but for the one sheet: a stand-in on the first page, built on the second.
+    expect(built.scene.things).toBe(standIn.scene.things);
+    expect(standIn.scene.standInParts).toContain(SMALL_SHEET.part);
+    expect(standIn.scene.waterParts).toEqual([]);
+    expect(built.scene.standInParts).not.toContain(SMALL_SHEET.part);
+    expect(built.scene.waterParts).toEqual([SMALL_SHEET.part]);
+    expect(built.scene.standIns).toBe(standIn.scene.standIns - 1);
+    // The picture of the second page still holds stand-ins: its flag stays up.
+    expect(built.scene.standIn).toBe(true);
+    const rowOf = (shot) => shot.parts.find((p) => p.part === SMALL_SHEET.part);
+    expect(rowOf(standIn)).toMatchObject({ pieces: 1, models: 0, sheets: 0 });
+    expect(rowOf(built)).toMatchObject({ pieces: 0, models: 0, sheets: 1 });
+    // The built sheet fills the ball the stand-in sheet fills: the list of parts does not go blind to it.
+    expect(rowOf(built).ball).not.toBeNull();
+    expect(rowOf(built).ball).toEqual(rowOf(standIn).ball);
+
+    // Where a point of the world falls in the picture, for eyes that look along -z: the view is
+    // formats.captureFovDegrees wide. Worked out from the state's eyes and the sheet's own numbers; nothing is
+    // drawn over a picture.
+    const eyes = standIn.state.walker.head.p;
+    expect(built.state.walker.head.p).toEqual(eyes);
+    const perM = W / 2 / Math.tan((CONFIG.formats.captureFovDegrees * Math.PI) / 360);
+    const fall = (p) => [Math.round(W / 2 + (perM * (p[0] - eyes[0])) / (eyes[2] - p[2])), Math.round(H / 2 - (perM * (p[1] - eyes[1])) / (eyes[2] - p[2]))];
+    const bytesAt = (rgb, p) => {
+      const [x, y] = fall(p);
+      expect(x >= 0 && x < W && y >= 0 && y < H, `the point ${p} falls in the picture`).toBe(true);
+      const at = 3 * (y * W + x);
+      return [rgb[at], rgb[at + 1], rgb[at + 2]];
+    };
+    // The middle of the sheet, and a point of the bare floor beside it, as far off as the sheet is.
+    const xs = SMALL_SHEET.outline.map(([x]) => x);
+    const zs = SMALL_SHEET.outline.map(([, z]) => z);
+    const middle = [(Math.min(...xs) + Math.max(...xs)) / 2, SMALL_SHEET.surfaceY, (Math.min(...zs) + Math.max(...zs)) / 2];
+    const beside = [Math.min(...xs) - (Math.max(...xs) - Math.min(...xs)) / 2, 0, middle[2]];
+
+    for (const view of ['water', 'ids']) {
+      // The sheet is in sight at its middle: there the picture is not what the floor beside it is.
+      expect(bytesAt(standIn.rgb[view], middle), `${view}: the stand-in sheet against the floor beside it`).not.toEqual(bytesAt(standIn.rgb[view], beside));
+      // And the built sheet wears what the stand-in sheet wears, the tint of its depth and the colour of its part's
+      // name: the whole picture is the same bytes.
+      expect(built.rgb[view].equals(standIn.rgb[view]), `${view}: the page with the built sheet draws the bytes of the page with the stand-in sheet`).toBe(true);
+    }
+
+    // The view standins: the stand-in sheet wears the mark, a colour; the built sheet lies dim and grey, unmarked.
+    const marked = bytesAt(standIn.rgb.standins, middle);
+    const unmarked = bytesAt(built.rgb.standins, middle);
+    expect(new Set(marked).size, 'the stand-in sheet in the view standins wears a colour').toBeGreaterThan(1);
+    expect(new Set(unmarked).size, 'the built sheet in the view standins is one grey').toBe(1);
+    // The floor beside it is a stand-in on both pages, and is marked on both alike.
+    expect(new Set(bytesAt(built.rgb.standins, beside)).size).toBeGreaterThan(1);
+    expect(bytesAt(built.rgb.standins, beside)).toEqual(bytesAt(standIn.rgb.standins, beside));
+  }, 2);
+});
+
 // The headset emulator (iwer, a dev dependency) is put into the page by the browser's driver before the page's
 // own code runs, so the page these tests enter is the page as it is built: no file of a site holds the emulator
 // (tests/core/site.test.mjs measures that on the site as it ships). Every run below is an emulator run.
