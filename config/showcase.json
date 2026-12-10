@@ -1242,16 +1242,16 @@
       "beside": "none",
       "state": {
         "preset": "setback.boardwalk.end",
-        "tick": 479,
-        "note": "The state of boardwalk.test and boardwalk.look, and their tick: the walker stands at his stop at the boardwalk's broken end (world/layout.json: the path point [0, -0.7, 40.6]), the last tick of his 8 s stop there, and the alligator glides on its line below the end of the deck. One state for the three views, so that the animal is judged in the frame the look sample is judged in. Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+        "tick": 404,
+        "note": "The view's own state and its own tick, parted from boardwalk.test and boardwalk.look on the lead's ruling of 6:42 AM MT, Dec 10, 2026 (the deputy's note n3734): the preset those two views name, at the tick at which the alligator's eyes cross the walker's line, straight ahead of his stop at the boardwalk's broken end (world/layout.json: the path point [0, -0.7, 40.6]). The walker stands as he stands in the state of those two views: the same feet and the same eyes. Read by code from the world's own run, no frame drawn (creatures_builder, the papers alligator-pass and alligator-view of the branch agent/creatures-report, Dec 10, 2026). boardwalk.test and boardwalk.look keep their state and their tick. Before: tick 479, one state for the three views (engine_builder on the lead's note n2160, point 1b, Dec 4, 2026, 12:30 AM MT). At this tick the tool the walker carries, the machete, covers 1 of the 8 eye points and 181 of the 1,076 skin points of the animal over the water, by the creatures builder's rays from the walker's eyes (the same paper alligator-view); no solid of the scene covers any of them. Whether that spoils the view is decided by a frame once the stop lifts. These words added, and the lines laid, by engine_builder on the lead's word of 7:36 AM MT, Dec 10, 2026 (the deputy's note n3742). Whether the eyes shine in the lantern is not yet seen: no still has been drawn at this tick."
       },
       "place": {
         "lookAt": [
-          1.3,
+          -0.96,
           -1.35,
-          37.06
+          38.63
         ],
-        "note": "No `p`: the walker of the state stands at the stop already. `lookAt` is the middle of the alligator at the view's own tick, to the centimetre, as the world's own run gives it in the view's state: under the water of the boardwalk (the boardwalk's water_level_y of world/layout.json), ahead of the walker's stop and to the right of his line, so that the animal stands in the frame as the view's `camera` asks. Before, it was a point on the water on the walker's line, 1.6 m past his stop, and at the view's tick the animal's nose stood over the frame's upper edge. Moved by engine_builder on the lead's word as the deputy's note n3064 passed it on (Dec 7, 2026, 9:01 AM MT); these words set to the moved point on the lead's word of 10:22 AM MT, as the deputy passed it on at 10:26 AM MT. First proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT)."
+        "note": "No `p`: the walker of the state stands at the stop already. `lookAt` is the middle of the alligator at the view's own tick, to the centimetre, as the world's own run gives it in the view's state: under the water of the boardwalk (the boardwalk's water_level_y of world/layout.json), ahead of the walker's stop and to the left of his line, so that the animal's head stands right of the frame's middle with its eyes on his line, and its tail left of the middle. Fitted again for the view's own tick on the lead's ruling of 6:42 AM MT, Dec 10, 2026 (the deputy's note n3734), by the same rule. Before, for tick 479, it was [1.3, -1.35, 37.06] (moved there by engine_builder on the lead's word as the deputy's note n3064 passed it on, Dec 7, 2026, 9:01 AM MT); before that, a point on the water on the walker's line, 1.6 m past his stop. First proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT)."
       },
       "lookTargets": [
         "S02",
