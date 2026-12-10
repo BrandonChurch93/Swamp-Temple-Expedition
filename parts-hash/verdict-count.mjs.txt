@@ -1,0 +1,14 @@
+// Scratch: the verdicts on the register as it lies in the tree (parts/PARTS.json), by the lib's own function.
+import { readFileSync } from 'node:fs';
+import { readConfig } from '../../../tools/lib/config.mjs';
+import { hashLines, hashVerdicts, partsSettings } from '../../../tools/lib/parts-core.mjs';
+const settings = partsSettings(readConfig());
+const register = JSON.parse(readFileSync(process.argv[2] ?? 'parts/PARTS.json', 'utf8'));
+const hash = hashVerdicts(register, settings);
+const lines = hashLines(hash);
+console.log(lines.length, 'lines;', JSON.stringify({ built: hash.built, counts: hash.counts, relabels: hash.relabels }));
+console.log(lines.at(-1));
+const by = {}; for (const r of hash.rows) if (r.verdict === 'relabel') by[`${r.term} ${r.unit}`] = (by[`${r.term} ${r.unit}`] ?? 0) + 1;
+console.log(JSON.stringify(by));
+for (const v of ['passes', 'relabel', 'no kept sums']) console.log(lines.find((l) => l.startsWith(`hash  ${v.padEnd(12)}  `)));
+console.log(lines.find((l) => l.includes('made by a script and none')));

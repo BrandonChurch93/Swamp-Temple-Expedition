@@ -1,0 +1,63 @@
+STEP 4 (n3645): THE COMPARISON OF THE HASH TERM, A VERDICT BY ROW, PRINTED AND COUNTED BY THE PARTS TOOL
+tools_builder, 9:10 PM MT, Dec 9, 2026. Labels: MEASURED = read or run by code in my sparse tree; STATED; UNKNOWN.
+
+Branch  agent/tools-parts-verdict  51c7abfbd1ade09b94299e8cd2a558a2c92de75d
+        one commit over main 8b2bb151c (batch 18; cut from it, as n3660 asks). Pushed to my own branch only.
+Files   tools/lib/parts-core.mjs (+64, at the file's end: HASH_VERDICTS, isMadeFile, hashVerdict, hashVerdicts, hashLines)
+        tools/parts.mjs (+6: one import, four lines that print, one key hashTerm in the record under out/work)
+        tests/tools/parts-hash.test.mjs (new, 11 cases). NO EXISTING TEST LINE MOVES.
+
+1. THE COUNTS ON MAIN'S REGISTER (MEASURED: the lib's own hashVerdicts on parts/PARTS.json as it lies at 8b2bb151c;
+   parts-hash/verdict-count.txt, made by verdict-count.mjs.txt)
+     318 rows read built.   217 passes;   59 relabel = 54 (every file at its kept sum) and 5 (made by a script, no
+     made file new or changed);   42 no kept sums.
+   They come to the lead's 217, 54 and 5, and 42. The 54: flooded 27, sideroom 22, heart 5. The 5: gate.
+   Batch 18 changed one row of the register (one commit, two sums, a boardwalk-baked causeway row); the counts are the
+   same on c660244ee (my scratch of the paper) and on 8b2bb151c.
+
+2. WHAT IS PRINTED (by npm run parts and npm run parts -- --check, after the lines of today, before the last line)
+   One line for every row that reads built, then the count:
+     hash  passes        <id>: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+     hash  relabel       <id>: each of its 4 file(s) stands at the sum kept of its stand-in: nothing is new or changed
+     hash  relabel       <id>: it is made by a script and none of its 2 made file(s) is new or changed since the sums
+                               kept of its stand-in; only: src/scenes/gate/draw.ts
+     hash  no kept sums  <id>: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+     hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (54 with every file
+           at its kept sum, 5 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its
+           word and does not pass. Nothing is failed or turned back for it.
+   The words FAIL, pass and wait of today are not used for it. No return code changes: the three exits of the command
+   stand as they stood (a test holds their three lines and that no condition after the verdicts reads them).
+   Nothing at a unit's gate reads it. No row is turned back: the function changes no register (a test holds the text).
+
+3. THE RULE, AS THE PAPER'S R (a), (b), (c)
+   (c) no kept sums: standInSha256 is null (or holds nothing).
+   (a) relabel: every file of the row is in the kept set at its sum and no kept file is gone.
+   (b) relabel: the row is made by a script and no MADE FILE of it is new or at another sum (code, a table, a map
+       changed, or a file gone, does not pass it).
+   else passes. A row made by code is held to (a) alone: it has no made file.
+
+4. THREE CALLS OF MINE, FOR THE LEAD
+   V1. What a made file is. The paper said "a file under public/ that the unit's bake table names for the part". The
+       tables are not of one form (MEASURED: read as {part, file}, they name every model of 275 rows and fewer than
+       the row's models for 43), so the tool reads: a file of the row under public/ that ends .glb. On main all of
+       these give the same counts (MEASURED): .glb under public/; any file under public/; any file outside src/.
+       The rule lies in one line (isMadeFile); no key of the config holds it. If the lead wants a key, it is the
+       deputy's hand.
+   V2. "Every row that reads built": rows in the state built, without the ended rows. A fallback row gets no verdict
+       (0 on main).
+   V3. With faults in the lists the command still prints the verdicts, of the rows it could gather. In my sparse tree
+       that is 0 of 0 (329 faults: the model files are not on this disk).
+
+5. MEASURED (out/work/water-wt, sparse, at 51c7abfbd)
+   tests/tools/parts-hash.test.mjs 11 of 11. tests/tools/parts.test.mjs 34 of 35, the same before and after: the one
+   red ("have no fault: every folder that is there has a list in the format") reads the real repo and wants the model
+   files. npx tsc --noEmit -p . rc 0.
+   node tools/parts.mjs --check: rc 1 before and after (the sparse tree's 329 faults); its output is the same lines
+   plus the hash lines (diff by code).
+   RED: fifteen broken copies V1 to V15 of the two tool files, each caught (parts-hash/verdict-red-runs.txt): a term
+   left out, a row with no sums passing, an ended or a fallback row given a verdict, a table read as a made file,
+   a relabel turned back, a relabel counted as passing, the command failing on a relabel, the lines not printed.
+
+6. NOT RUN
+   npm run parts in a whole tree (the 319 lines as the command prints them, against files hashed fresh: the counts
+   above are of the register's own sums); tests/tools whole; npm run gate.

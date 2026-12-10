@@ -1,0 +1,7 @@
+319 lines; {"built":318,"counts":{"passes":217,"relabel":59,"no kept sums":42},"relabels":{"a":54,"b":5}}
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (54 with every file at its kept sum, 5 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+{"b gate":5,"a flooded":27,"a sideroom":22,"a heart":5}
+hash  passes        landing.bed-under-the-landing: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  relabel       gate.leafy-vines-and-hanging-roots-over-the-door: it is made by a script and none of its 2 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/gate/draw.ts
+hash  no kept sums  boardwalk.canopy: the register keeps no sums of a stand-in for it: it was never written there as a stand-in
+hash  relabel       gate.leafy-vines-and-hanging-roots-over-the-door: it is made by a script and none of its 2 made file(s) is new or changed since the sums kept of its stand-in; only: src/scenes/gate/draw.ts

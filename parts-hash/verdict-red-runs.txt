@@ -1,0 +1,34 @@
+as laid: ([], 11, '11 passed (11)', 0)
+V1 the first term left out: a row with every file at its kept sum is not read as such
+    red: cases [3, 6, 9] of 11; 3 failed | 8 passed (11); rc 1
+V2 the second term left out: a row made by a script passes on any change
+    red: cases [4, 7] of 11; 2 failed | 9 passed (11); rc 1
+V3 a row with no kept sums passes
+    red: cases [5, 7, 9, 10] of 11; 4 failed | 7 passed (11); rc 1
+V4 an ended row is given a verdict
+    red: cases [7] of 11; 1 failed | 10 passed (11); rc 1
+V5 every row that is no stand-in is given a verdict (a fallback too)
+    red: cases [7] of 11; 1 failed | 10 passed (11); rc 1
+V6 every file under public/ is read as a made file (a table, a map)
+    red: cases [1, 2, 4] of 11; 3 failed | 8 passed (11); rc 1
+V7 every made file must have changed
+    red: cases [2, 4] of 11; 2 failed | 9 passed (11); rc 1
+V8 a row made by code is held to made files too
+    red: cases [6] of 11; 1 failed | 10 passed (11); rc 1
+V9 a relabel is turned back to a stand-in in the register
+    red: cases [3, 8, 10] of 11; 3 failed | 8 passed (11); rc 1
+V10 a relabel is counted among the rows that pass
+    red: cases [7, 9, 10] of 11; 3 failed | 8 passed (11); rc 1
+V11 a file of the stand-in that the row no longer names is not read
+    red: cases [4] of 11; 1 failed | 10 passed (11); rc 1
+V12 the count line does not say that a relabel does not pass
+    red: cases [9] of 11; 1 failed | 10 passed (11); rc 1
+V13 the command fails where a relabel stands
+    red: cases [11] of 11; 1 failed | 10 passed (11); rc 1
+V14 the command does not print the verdicts
+    red: cases [11] of 11; 1 failed | 10 passed (11); rc 1
+V15 the command lets a relabel fail the check
+    red: cases [11] of 11; 1 failed | 10 passed (11); rc 1
+put back byte for byte: aec27b409d3d37eb, ad520659a01592df
+after: ([], 11, '11 passed (11)', 0)
+EVERY COPY CAUGHT
