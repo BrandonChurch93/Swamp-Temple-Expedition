@@ -1,0 +1,153 @@
+who: engine_builder, in the main tree /home/user/workspace/Swamp-Temple-Expedition, by git alone (no checkout); when: 2:11:45 PM MT, Dec 10
+origin/main 2b8e7c153dec62940d8aa5f9596ee6d00fbb551d; f21780c72 = f21780c7271707f710de93eae5a867f406132d03; its parent ba8c673caffa768b8e7de8a93d781126ef86a4cc; merge-base with origin/main ba8c673caffa768b8e7de8a93d781126ef86a4cc
+
+command: git grep -n -i -E skipped|todo origin/main -- tools package.json vitest.config.ts
+rc 1
+
+command: git grep -n PAGE_PART origin/main -- tools package.json vitest.config.ts src
+origin/main:src/core/REPORT.md:1311:- Done in this commit, in tests/core/page.test.mjs alone (no code of the page): the file runs in parts. `PAGE_PART=<part> npx vitest run tests/core/page.test.mjs` runs one part (a list with commas runs several; `world` is every `world.*`; a word that names no part stops the file with the list of the parts); with no word the whole file runs as before. Every test keeps its name: the 74 names of the whole file with the split are the 74 of the file before it, in the same order, and the ten parts alone give the same 74 names (MEASURED by code from the logs).
+origin/main:src/core/REPORT.md:1370:- The answer to the note's point 2 stands as sent at 5:51 PM MT: the limit and the file are not right for a machine that slow; each part runs alone (`PAGE_PART=<part>`), each in under two minutes on my machine on this head. On the lead's machine in the hour it measured (over 8 times my seconds for the same test on the same tree, MEASURED 5:35 PM MT) a part that opens pages of the shipped site would still take many minutes; how many is UNKNOWN until it is run there.
+origin/main:src/core/REPORT.md:1397:The ask: the test "on the site as it ships, a look is of the part it is given" (PAGE_PART=world.ships) went red twice on the lead's machine on a trial of main c2189e78 with batch 74 (03dd6b55) and the hands' head (8b6e526b): at 9:54 PM MT "The graphics context was lost while this frame was drawn: the frame is not trusted. Reload the page and draw it again."; at 10:05 PM MT, alone, at line 2832 the list of console warnings held "warning: WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost". Does the page itself call for the loss, or does the machine lose it?
+origin/main:src/core/REPORT.md:1404:- The mend, mine, tests/core/page.test.mjs alone: in that test a page's lines are copied and the page is closed once its still is drawn, before the next is opened. Every check stands as it was (the lines of each page are still asked to be empty). MEASURED on the scratch merge with the mend, alone, 10:21 to 10:23 PM MT: PASS, 133.6 s; graphics process 1243 MB at the most (3127 before); all the browser's processes 2731 MB (6084); 4898 MB left (1849). At my head, PAGE_PART=world.ships alone, 10:24 to 10:25 PM MT, both sites built anew in it: 3 of 3, 81.79 s; the look test 44.4 s.
+origin/main:src/core/REPORT.md:1405:- The same in one more test, "a look is given its part in the address" (part world.look): its three pages of the shipped site (one of the world, two of the heavy test scene) are closed one by one too; MEASURED alone, PAGE_PART=world.look, 10:26 to 10:27 PM MT, both sites built anew in it: 2 of 2, 38.18 s. The other tests of the shipped site open one page each, or close a page before the next (the autopilot's); none was changed. A test is not run again when the browser takes a context by itself: the rule that an ended browser is no red and no green covers a browser that ended, and I did not stretch it; with a third of the memory the loss should not come. If it comes again on the lead's machine with this commit, the next step is mine: the still's own memory on that machine, by the same sampler (out/work/leadlook.sh).
+rc 0
+
+command: git grep -l page.test.mjs origin/main -- tests src tools package.json vitest.config.ts
+origin/main:src/core/REPORT.md
+origin/main:src/core/renderer.ts
+origin/main:src/creatures/REPORT.md
+origin/main:src/hands/REPORT.md
+origin/main:src/perform/REPORT.md
+origin/main:src/scenes/REPORT-near.md
+origin/main:src/scenes/gate/REPORT-stone.md
+origin/main:src/walk/REPORT.md
+origin/main:tests/core/headset.test.ts
+origin/main:tests/core/light-page/light-scene.ts
+origin/main:tests/core/light-page/vite.config.ts
+origin/main:tests/core/page-lines.test.ts
+origin/main:tests/core/page-lines.ts
+origin/main:tests/core/page.test.mjs
+origin/main:tests/core/view-cameras.test.mjs
+origin/main:tests/hands/arrive-emulator.test.mjs
+origin/main:tests/hands/desk-run.test.mjs
+origin/main:tests/hands/disc-emulator.test.mjs
+origin/main:tests/hands/dropped-emulator.test.mjs
+origin/main:tests/hands/emulator.test.mjs
+origin/main:tests/hands/lost-emulator.test.mjs
+origin/main:tests/hands/page.test.mjs
+origin/main:tests/hands/reading.test.mjs
+origin/main:tests/tools/gate.test.mjs
+origin/main:vitest.config.ts
+rc 0
+
+command: git grep -n -E \.skip|\.todo|\.only|\.each|skipIf|runIf f21780c72 -- tests/core/page.test.mjs
+rc 1
+
+command: git grep -n -E \.skip|\.todo|\.only|\.each|skipIf|runIf origin/main -- tests/core/page.test.mjs
+rc 1
+
+command: git grep -n "test" origin/main -- package.json
+origin/main:package.json:13:    "test": "vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs",
+rc 0
+
+command: git grep -n -E ^const (PARTS|ASKED|runs|part) |^  if \(runs\(name\)\)|^  if \(!PARTS|^part\(|^for \(const word of ASKED f21780c72 -- tests/core/page.test.mjs
+f21780c72:tests/core/page.test.mjs:63:const PARTS = [];
+f21780c72:tests/core/page.test.mjs:65:const ASKED = (process.env.PAGE_PART ?? '').split(',').map((word) => word.trim()).filter(Boolean);
+f21780c72:tests/core/page.test.mjs:67:const runs = (name) => ASKED.length === 0 || ASKED.some((word) => name === word || name.startsWith(`${word}.`));
+f21780c72:tests/core/page.test.mjs:72:const part = (name, group, tests) => {
+f21780c72:tests/core/page.test.mjs:73:  if (!PARTS.includes(name)) PARTS.push(name);
+f21780c72:tests/core/page.test.mjs:74:  if (runs(name)) describe(group, tests);
+f21780c72:tests/core/page.test.mjs:336:part('capture', 'the page in capture mode', () => {
+f21780c72:tests/core/page.test.mjs:519:part('window', 'the page in a window', () => {
+f21780c72:tests/core/page.test.mjs:1013:part('world.state', 'the world on the page', () => {
+f21780c72:tests/core/page.test.mjs:1903:part('world.autopilot', 'the world on the page', () => {
+f21780c72:tests/core/page.test.mjs:2048:part('world.look', 'the world on the page', () => {
+f21780c72:tests/core/page.test.mjs:2183:part('world.models', 'the world on the page', () => {
+f21780c72:tests/core/page.test.mjs:2872:part('world.ships', 'the world on the page', () => {
+f21780c72:tests/core/page.test.mjs:3055:part('world.hook', 'the world on the page', () => {
+f21780c72:tests/core/page.test.mjs:3498:part('world.water', 'the world on the page', () => {
+f21780c72:tests/core/page.test.mjs:3591:part('emulator', 'the page in the headset emulator', () => {
+f21780c72:tests/core/page.test.mjs:4251:part('faults', 'a call the graphics side refused', () => {
+f21780c72:tests/core/page.test.mjs:4285:part('faults', 'a graphics context that is taken from the page for a while', () => {
+f21780c72:tests/core/page.test.mjs:4518:part('faults', 'the page where it cannot draw', () => {
+f21780c72:tests/core/page.test.mjs:4537:for (const word of ASKED) if (!PARTS.some((name) => name === word || name.startsWith(`${word}.`))) throw new Error(`tests/core/page.test.mjs has no part "${word}". Its parts: ${PARTS.join(', ')}.`);
+rc 0
+
+command: git grep -n -E ^const (PARTS|ASKED|runs|part) |^  if \(runs\(name\)\)|^  if \(!PARTS|^part\(|^for \(const word of ASKED origin/main -- tests/core/page.test.mjs
+origin/main:tests/core/page.test.mjs:64:const PARTS = [];
+origin/main:tests/core/page.test.mjs:66:const ASKED = (process.env.PAGE_PART ?? '').split(',').map((word) => word.trim()).filter(Boolean);
+origin/main:tests/core/page.test.mjs:68:const runs = (name) => ASKED.length === 0 || ASKED.some((word) => name === word || name.startsWith(`${word}.`));
+origin/main:tests/core/page.test.mjs:73:const part = (name, group, tests) => {
+origin/main:tests/core/page.test.mjs:74:  if (!PARTS.includes(name)) PARTS.push(name);
+origin/main:tests/core/page.test.mjs:75:  if (runs(name)) describe(group, tests);
+origin/main:tests/core/page.test.mjs:337:part('capture', 'the page in capture mode', () => {
+origin/main:tests/core/page.test.mjs:520:part('window', 'the page in a window', () => {
+origin/main:tests/core/page.test.mjs:1014:part('world.state', 'the world on the page', () => {
+origin/main:tests/core/page.test.mjs:1904:part('world.autopilot', 'the world on the page', () => {
+origin/main:tests/core/page.test.mjs:2049:part('world.look', 'the world on the page', () => {
+origin/main:tests/core/page.test.mjs:2243:part('world.models', 'the world on the page', () => {
+origin/main:tests/core/page.test.mjs:2945:part('world.ships', 'the world on the page', () => {
+origin/main:tests/core/page.test.mjs:3131:part('world.hook', 'the world on the page', () => {
+origin/main:tests/core/page.test.mjs:3581:part('emulator', 'the page in the headset emulator', () => {
+origin/main:tests/core/page.test.mjs:4241:part('faults', 'a call the graphics side refused', () => {
+origin/main:tests/core/page.test.mjs:4275:part('faults', 'a graphics context that is taken from the page for a while', () => {
+origin/main:tests/core/page.test.mjs:4508:part('faults', 'the page where it cannot draw', () => {
+origin/main:tests/core/page.test.mjs:4527:for (const word of ASKED) if (!PARTS.some((name) => name === word || name.startsWith(`${word}.`))) throw new Error(`tests/core/page.test.mjs has no part "${word}". Its parts: ${PARTS.join(', ')}.`);
+rc 0
+
+command: git grep -c -E ^  test\(|^    test\( f21780c72 -- tests/core/page.test.mjs
+f21780c72:tests/core/page.test.mjs:79
+rc 0
+
+command: git grep -c -E ^  test\(|^    test\( origin/main -- tests/core/page.test.mjs
+origin/main:tests/core/page.test.mjs:79
+rc 0
+
+command: git diff --stat f21780c72^ f21780c72
+ tests/core/page.test.mjs              | 86 +++++++++++++++++++++++++++++++++++
+ tests/core/small-world/page-seam.ts   |  5 +-
+ tests/core/small-world/small-world.ts | 17 ++++++-
+ 3 files changed, 104 insertions(+), 4 deletions(-)
+rc 0
+
+command: git branch -r --contains f21780c72
+  origin/agent/core-built-water-t5
+rc 0
+
+second reading, 2:11:56 PM MT, Dec 10, the same tree, by git alone:
+
+command: git grep -n -E page.test.mjs|readFileSync origin/main -- tests/core/page-lines.test.ts
+origin/main:tests/core/page-lines.test.ts:1:// The two plain functions of tests/core/page-lines.ts, in node, and by text that tests/core/page.test.mjs calls
+origin/main:tests/core/page-lines.test.ts:4:import { readFileSync } from 'node:fs';
+origin/main:tests/core/page-lines.test.ts:10:const read = (...path: string[]): string => readFileSync(resolve(ROOT, ...path), 'utf8');
+origin/main:tests/core/page-lines.test.ts:88:describe('tests/core/page.test.mjs, by text: the presence of the lines, not their effect (the page test is not run here)', () => {
+origin/main:tests/core/page-lines.test.ts:89:  const page = read('tests', 'core', 'page.test.mjs');
+rc 0
+
+command: git grep -n -E page.test.mjs origin/main -- tests/tools/gate.test.mjs tests/core/headset.test.ts tests/core/view-cameras.test.mjs
+origin/main:tests/core/headset.test.ts:2:// The run in the emulator is in tests/core/page.test.mjs.
+origin/main:tests/core/view-cameras.test.mjs:117:  // point 1a) is held on the site as it ships by tests/core/page.test.mjs ("the still of the landing keeps what
+origin/main:tests/tools/gate.test.mjs:203:  const TEST_BY_TIME = [' FAIL  tests/b/page.test.mjs > the page > is opened', 'Error: Test timed out in 240000ms.', ' ❯ tests/b/page.test.mjs:286:3', ''];
+origin/main:tests/tools/gate.test.mjs:215:    expect(reds.map((r) => [r.file, r.byTime])).toEqual([['src/a/slow.test.ts', true], ['tests/b/page.test.mjs', true], ['tests/c/rows.test.mjs', false]]);
+origin/main:tests/tools/gate.test.mjs:247:    const sameFile = [' FAIL  tests/b/page.test.mjs > the page > holds its rows', 'AssertionError: expected 1 to be 2', ''];
+origin/main:tests/tools/gate.test.mjs:249:    expect(mixed).toContain('red by what a test holds: tests/b/page.test.mjs ("AssertionError: expected 1 to be 2")');
+rc 0
+
+command: git grep -n -E describe\(|  it\(|  test\( origin/main -- tests/core/page-lines.test.ts
+origin/main:tests/core/page-lines.test.ts:28:describe('the line a page test prints of a part it asks', () => {
+origin/main:tests/core/page-lines.test.ts:29:  it('names the part, its pieces and its flagged models with the list they are read from, and the record\'s word', () => {
+origin/main:tests/core/page-lines.test.ts:39:  it('says so where the list holds no row of the part, and where the record says no word', () => {
+origin/main:tests/core/page-lines.test.ts:48:describe('the rows the register has as a stand-in whose made file lies under public/', () => {
+origin/main:tests/core/page-lines.test.ts:49:  it('are the stand-in rows with a file under public/ that is no table, in the register\'s order, each with the view of its unit', () => {
+origin/main:tests/core/page-lines.test.ts:56:  it('reads the word of a stand-in as it is handed over, and gives nothing where no row has it', () => {
+origin/main:tests/core/page-lines.test.ts:62:  it('on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held', () => {
+origin/main:tests/core/page-lines.test.ts:88:describe('tests/core/page.test.mjs, by text: the presence of the lines, not their effect (the page test is not run here)', () => {
+origin/main:tests/core/page-lines.test.ts:92:  it('takes the two functions from tests/core/page-lines.ts', () => {
+origin/main:tests/core/page-lines.test.ts:96:  it('prints the line at each of the four places where a part is asked and the record\'s standIn is held', () => {
+origin/main:tests/core/page-lines.test.ts:102:  it('holds the case that asks a flagged row: its row comes from the register by madeStandInRows, and it expects a flagged model and the record\'s standIn true', () => {
+origin/main:tests/core/page-lines.test.ts:108:  it('holds that the case of a flagged row never ends green without asking: it counts on a row of the register, and no line of it leaves the case before its expects', () => {
+origin/main:tests/core/page-lines.test.ts:113:    const first = lines.findIndex((line) => line.startsWith("  test('a part that is still a stand-in and is drawn as its made file says it is one:"));
+rc 0
+
+command: git ls-tree --name-only -r f21780c72 -- tests/core/page-lines.test.ts tests/core/page-lines.ts
+rc 0

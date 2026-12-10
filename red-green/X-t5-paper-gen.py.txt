@@ -1,0 +1,133 @@
+# Writes the paper of n3763/n3765/n3766 from the raw logs; every figure in it is asserted against a kept file first.
+import re, subprocess, sys
+base = '/home/user/workspace/Swamp-Temple-Expedition'
+rg = base + '/out/work/red-green/'
+git = lambda *a: subprocess.run(['git', '-C', base, *a], check=True, capture_output=True).stdout.decode('utf8')
+clock = subprocess.run(['date', '+%-I:%M %p MT, %b %-d, 2026'], env={'TZ': 'America/Boise'}, check=True, capture_output=True).stdout.decode().strip()
+F = git('rev-parse', 'f21780c72').strip(); M = git('rev-parse', 'origin/main').strip()
+assert F == 'f21780c7271707f710de93eae5a867f406132d03' and M == '2b8e7c153dec62940d8aa5f9596ee6d00fbb551d'
+L = git('show', 'f21780c72:tests/core/page.test.mjs').split('\n'); ML = git('show', 'origin/main:tests/core/page.test.mjs').split('\n')
+ln = lambda n: L[n - 1]
+ASKED = "const ASKED = (process.env.PAGE_PART ?? '').split(',').map((word) => word.trim()).filter(Boolean);"
+RUNS = 'const runs = (name) => ASKED.length === 0 || ASKED.some((word) => name === word || name.startsWith(`${word}.`));'
+PART = ['const part = (name, group, tests) => {', '  if (!PARTS.includes(name)) PARTS.push(name);', '  if (runs(name)) describe(group, tests);', '};']
+assert ln(65) == ASKED and ln(67) == RUNS and L[71:75] == PART
+assert ML[65] == ASKED and ML[67] == RUNS and ML[72:76] == PART            # main: 66, 68, 73 to 76
+assert ln(3498) == "part('world.water', 'the world on the page', () => {"
+T5 = "  test('a built sheet of water is seen in the views water and ids as a stand-in sheet of its part and depth is, and the view standins leaves it unmarked', async () => {"
+assert ln(3505) == T5
+assert ln(94) == 'const test = (name, run, pages = 1) =>' and ln(95).strip() == 'it('
+assert 'With no part named the whole file runs, as before' in ln(17)
+assert ln(304) == 'beforeAll(async () => {' and ln(321) == '}, SITES * TEST_MS);'
+assert sum('execFileSync(process.execPath, [vite' in l for l in L[303:321]) == 2 and 'launchBrowser()' in ln(320)
+assert ln(4537).startswith('for (const word of ASKED) if (!PARTS.some(')
+blocks = lambda name: open(rg + name, encoding='utf8').read().split('=' * 66 + '\n')[1:]
+def info(b):
+    cmd = re.search(r'^command: (.*)$', b, re.M).group(1); rc = int(re.search(r'^rc (\d+)$', b, re.M).group(1))
+    assert 'HEAD ' + F in b.split('\n')[0] and 'who: engine_builder, in out/work/wt-t5' in b
+    body = b.split('--- output, raw ---\n')[1].split('--- end of output ---')[0]
+    return cmd, rc, body
+LB = [info(b) for b in blocks('X-t5-list.txt')]; WB = [info(b) for b in blocks('X-t5-words.txt')]
+assert all(' RUN  v4.1.12 ' in w[2] for w in WB)
+assert len(LB) == 20 and len(WB) == 18
+def listed(i, way, env, n, t5):
+    cmd, rc, body = LB[i - 1]
+    assert cmd == f'env {env} npx vitest list tests/core/X-t5-{way}.test.mjs' and rc == 0, (i, cmd, rc)
+    rows = [l for l in body.split('\n') if '.test.mjs > ' in l]
+    assert len(rows) == n and sum('a built sheet of water is seen' in l for l in rows) == t5, (i, len(rows))
+    assert not any('laid as text, not run' in l or 'skip' in l.lower() or 'todo' in l.lower() for l in rows), i
+U, W, O = '-u PAGE_PART', 'PAGE_PART=world.water', 'PAGE_PART=world'
+listed(2, 'laid', U, 81, 1); listed(3, 'laid', W, 1, 1); listed(4, 'laid', O, 43, 1)
+listed(15, 'a', U, 80, 0); listed(5, 'a', W, 1, 1); listed(6, 'a', O, 42, 0)
+listed(16, 'b', U, 80, 0); listed(7, 'b', W, 1, 1); listed(8, 'b', O, 42, 0)
+listed(17, 'c', U, 80, 0); listed(9, 'c', W, 1, 1); listed(10, 'c', O, 42, 0)
+listed(18, 'd', U, 80, 0); listed(11, 'd', W, 1, 1); listed(12, 'd', O, 42, 0)
+listed(19, 'e', U, 81, 1); listed(13, 'e', W, 1, 1); listed(14, 'e', O, 43, 1)
+assert LB[0][1] == 1 and "public/models/causeway/models.json" in LB[0][2]
+assert LB[19][0].endswith('X-t5-main.test.mjs') and LB[19][1] == 1 and "Cannot find module './page-lines.ts'" in LB[19][2]
+def words(i, way, env, fileline, tests, ran):
+    cmd, rc, body = WB[i - 1]
+    assert cmd == f'env {env} WAY={way} npx vitest run --reporter=default tests/core/X-t5-words.test.mjs' and rc == 0, (i, cmd)
+    assert f'tests/core/X-t5-words.test.mjs ({fileline})' in body and re.search(r'^ +Tests  ' + re.escape(tests) + '$', body, re.M), (i, body)
+    assert ' Test Files  1 passed (1)' in body and body.count('THE BODY OF THE HELD TEST RAN') == ran, i
+words(1, 'laid', U, '3 tests', '3 passed (3)', 1); words(2, 'laid', W, '1 test', '1 passed (1)', 1); words(3, 'laid', O, '3 tests', '3 passed (3)', 1)
+words(4, 'a', U, '2 tests', '2 passed (2)', 0); words(5, 'a', W, '1 test', '1 passed (1)', 1); words(6, 'a', O, '2 tests', '2 passed (2)', 0)
+words(7, 'b', U, '3 tests | 1 skipped', '2 passed | 1 skipped (3)', 0); words(8, 'b', W, '1 test', '1 passed (1)', 1); words(9, 'b', O, '2 tests', '2 passed (2)', 0)
+words(10, 'c', U, '3 tests | 1 todo', '2 passed | 1 todo (3)', 0); words(11, 'c', W, '1 test', '1 passed (1)', 1); words(12, 'c', O, '2 tests', '2 passed (2)', 0)
+words(13, 'd', U, '2 tests', '2 passed (2)', 0); words(14, 'd', W, '1 test', '1 passed (1)', 1); words(15, 'd', O, '2 tests', '2 passed (2)', 0)
+words(16, 'e', U, '3 tests', '3 passed (3)', 0); words(17, 'e', W, '1 test', '1 passed (1)', 1); words(18, 'e', O, '3 tests', '3 passed (3)', 0)
+tiny = open(rg + 'X-t5-words.test.mjs.txt', encoding='utf8').read()
+assert [l for l in tiny.split('\n') if l.startswith('import')] == ["import { describe, expect, it } from 'vitest';"]
+G = open(rg + 'X-t5-greps.txt', encoding='utf8').read()
+assert 'command: git grep -n -i -E skipped|todo origin/main -- tools package.json vitest.config.ts\nrc 1\n' in G
+assert G.count('command: git grep -n -E \\.skip|\\.todo|\\.only|\\.each|skipIf|runIf') == 2 and 'tests/core/page.test.mjs\nrc 1\n\ncommand: git grep -n -E \\.skip' in G and 'origin/main -- tests/core/page.test.mjs\nrc 1\n' in G
+assert 'origin/main:package.json:13:    "test": "vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs",' in G
+assert "origin/main:tests/core/page-lines.test.ts:89:  const page = read('tests', 'core', 'page.test.mjs');" in G
+assert '\n  origin/agent/core-built-water-t5\nrc 0' in G
+tb = git('show', 'origin/main:tools/lib/test-builds.mjs').split('\n')
+assert [i + 1 for i, l in enumerate(tb) if 'console.' in l or 'process.stdout' in l] == [79] and 'left for its builder, the file ended red' in tb[78]
+cfg = git('show', 'origin/main:vitest.config.ts')
+assert "const include = ['src/**/*.test.ts', 'tests/**/*.test.{ts,mjs}'];" in cfg
+B = open(rg + 'X-t5-tree-back.txt', encoding='utf8').read()
+assert 'command: git status --short (in out/work/wt-t5, after the move)\n?? node_modules\nrc 0\ncommand: git diff --numstat HEAD (in out/work/wt-t5)\nrc 0\n' in B
+assert B.count('04d04289fa567b250aa66d192865390450c1f5238699c160f3fedba9a152a20f') == 3 and "ls: cannot access 'wt-t5/out'" in B and '\n0\ncommand: git status --short (main tree)' in B and 'free MB 1141' in B
+mk = open(rg + 'X-t5-make.py.txt', encoding='utf8').read()
+A1 = '/** A part held out of every run but its own: it is registered only where it is asked for by its whole name. */'
+A4 = '  if (ASKED.includes(name)) describe(group, tests);'
+B5 = '  else if (ASKED.length === 0) describe.skip(group, tests);'
+C5 = '  else if (ASKED.length === 0) describe(group, () => it.todo(`${name}: laid as text, not run; it runs alone, by PAGE_PART=${name}`));'
+D1 = "const ALONE = ['world.water'];"
+D2 = 'const runs = (name) => (ALONE.includes(name) ? ASKED.includes(name) : ASKED.length === 0 || ASKED.some((word) => name === word || name.startsWith(`${word}.`)));'
+E1 = "    if (!ASKED.includes('world.water')) return;"
+for piece in (A1, A4, B5, C5, D1, D2, E1): assert ('> ' + piece) in B and piece in mk, piece
+c = lambda s: '`` ' + s + ' ``' if '`' in s else '`' + s + '`'
+P = f'''# T5 of the built sheet of water and a whole run: a paper by code (notes n3763, n3765, n3766)
+
+Engine builder, {clock}. Nothing lands by this paper. No tracked file changed, no test line moved; T5 NOT RUN; no page, build, browser, server or picture.
+My two times: last memory cut between 2:01:03 and 2:02:43 PM MT, Dec 10; last re-read 2:02 to 2:03 PM MT, Dec 10, short by n3479 (the 39 notes n3763 down to n3311, my state file's tail). Between them: SLIP 231, four reading steps by git and grep, redone after where this paper rests on them. Every reading and run below began after my mail of both times (2:04 PM) and the deputy's yes (n3766).
+Raw, under red-green/ beside this paper, each block with who, head, command, rc: X-t5-list.txt (20 blocks: vitest list, collect only, on untracked copies; "L2" below is its block 2), X-t5-words.txt (18 runs of one tiny file of no page, no import from the page file; "W4" is its block 4), X-t5-greps.txt, X-t5-tree-back.txt (each way's diff, the copies moved out, the tree equal to its head), X-t5-words.test.mjs.txt, X-t5-make.py.txt (makes the copies), X-t5-runlog-here.sh.txt.
+Where: a thin scratch tree out/work/wt-t5, detached at {F} (kept, 28 MB), vitest 4.1.12, node alone. A mishap, mailed 2:07 PM: the tree's first make, a whole checkout, ran the disk to nothing; git took it away itself, I removed nothing; free disk after 1,170 MB, at the end 1,141 MB.
+
+## 1. Is that so? YES (MEASURED)
+Lines of tests/core/page.test.mjs at f21780c72 (on main 2b8e7c153 the same words stand one line lower: 66, 68, 73 to 76):
+- 65: {c(ASKED)}
+- 67: {c(RUNS)}
+- 72 to 75: {c(PART[0])} / {c(PART[1])} / {c(PART[2])} / {c(PART[3])}
+- 3498: {c(ln(3498))}; 3505: `  test('a built sheet of water is seen in the views water and ids ...', async () => {{`, a plain test (line 94 and 95: `test` is `it`).
+With PAGE_PART unset ASKED is empty, so line 67 is true for every name and line 74 registers every part. The head's line 17 says so: "With no part named the whole file runs, as before".
+By the runner, on an untracked byte copy of the file (sha256 equal), nothing run: no part named: 81 tests listed, T5 among them (L2); PAGE_PART=world.water: 1, T5 (L3); PAGE_PART=world: 43, T5 among them (L4). So there are two doors into a run that is not alone: no part named, and the word world.
+Collecting started no build, browser or server: the two builds and the browser stand in beforeAll (lines 304 to 321), and a list ran no hook: no such process and no out/ folder after (X-t5-tree-back.txt).
+Main's own count is not measured by me: my copy of main's file does not collect in this tree (L20, rc 1: it imports ./page-lines.ts, not there at f21780c72); not gone round. "81 on batch 23" is the deputy's (STATED). In a batch with f21780c72 as laid: 82 by sum, not measured.
+
+## 2. The ways
+Each is MEASURED on an untracked copy at f21780c72 by vitest list. The runner's count words are MEASURED by the tiny file (two plain tests of another part, one held test whose body prints a line), default reporter. As laid it prints `(3 tests)` and `Tests  3 passed (3)`, body run (W1).
+
+A. A second helper beside `part`: the part is registered only where it is asked for by its whole name.
+- Added after line 75, five lines: {c(A1)} / `const partAlone = (name, group, tests) => {{` / {c(PART[1])} / {c(A4)} / `}};`
+- Line 3498, before: {c(ln(3498))}; after: `partAlone('world.water', 'the world on the page', () => {{`. That line is of f21780c72, my unmerged commit; no line of main moves.
+- Whole run: 80 listed, T5 not among them (L15): the file's count without T5; no skipped, no todo: tiny `(2 tests)`, `Tests  2 passed (2)`, body not run (W4). The log does not name T5 at all.
+- PAGE_PART=world.water: 1 listed, T5 (L5); tiny `Tests  1 passed (1)`, body run (W5). PAGE_PART=world: 42, T5 not among them (L6; W6).
+B. As A, and one line more after the helper's fourth: {c(B5)}
+- Whole run: 80 listed (L16; a list names no skipped test), but the run counts it: tiny `(3 tests | 1 skipped)`, `Tests  2 passed | 1 skipped (3)`, body not run (W7). The bracket's total counts T5; the passed count does not.
+- PAGE_PART=world.water: 1, T5 (L7; W8). PAGE_PART=world: 42 (L8), tiny `Tests  2 passed (2)`, no skipped (W9).
+C. As A, and one line more after the helper's fourth: {c(C5)}
+- Whole run: 80 listed (L17); tiny `(3 tests | 1 todo)`, `Tests  2 passed | 1 todo (3)`, body not run (W10). The log can name the part. PAGE_PART=world.water: 1, T5 (L9; W11). PAGE_PART=world: 42 (L10; W12).
+D. No helper; line 67 changed. Before: line 67 as in section 1. After, two lines: {c(D1)} / {c(D2)}
+- Counts as A (L18, L11, L12; W13 to W15). But line 67 is a standing line of main: a line of a test file moves. Not offered.
+E. One line in the test's body after line 3505: {c(E1)}
+- Whole run: 81 listed, T5 among them (L19); tiny `(3 tests)`, `Tests  3 passed (3)`, body NOT run (W16): a test counted passed that did not run. Against "never counted green"; named so that it is refused.
+F. Not in the file (by reading, not made): T5's text in a file that the runner's pattern does not match (vitest.config.ts: `tests/**/*.test.{{ts,mjs}}`) needs the page file's own helpers, which are not exported; as a comment it is no code and cannot be named. G. As today: f21780c72 in no batch.
+By sum from the deputy's 81, not measured: a whole run of the file in a batch would read, as laid, 82 passed (82) with T5 run; A or D, 81 passed (81); B, 81 passed | 1 skipped (82); C, 81 passed | 1 todo (82); E, 82 passed (82) with T5 unrun.
+
+## 3. Which way I would take, and why
+A. (1) "A test that does not run is never counted": under A the runner counts nothing for T5, in no bracket. B and C put it into the bracket's total and bring a skipped or todo mark into every whole run, where the file holds none today (git grep for .skip, .todo, .only, .each, skipIf, runIf: rc 1 at both heads). (2) No standing line of main moves: five added lines and one line of my own unmerged commit. (3) Both doors are shut, and PAGE_PART=world.water alone opens it: the lead's "alone". (4) The check of the last line (4537) still knows the name: a word that names no part still stops the file.
+Its cost: a whole run's log is silent on T5; nothing in the train's line tells that a test is held. If that is to be told in each run, C tells it by name and B by a count. Two lines would read against each other: the head's line 17 ("With no part named the whole file runs") and the helper; one sentence added at the head would mend it, on a comment line of main, the lead's to allow. Nothing is laid: no skip mark, flag or helper is committed anywhere.
+
+UNKNOWN: T5's own result (never run). Main's count by my own measure, and a batch's. How perform's train takes its count: its script, its reporter and whether it reads a skipped or todo count are not known to me; MEASURED on main: no file under tools/, nor package.json, nor vitest.config.ts holds the word skipped or todo (git grep, rc 1); npm test (package.json 13) names the default reporter and tools/lib/test-builds.mjs, whose one printed line (79) is for a red file's kept build. Whether main's tests/core/page-lines.test.ts, which reads the page file by text (line 89), is green with T5's text or a helper in the file: not run, no merge made.
+NOT RUN: T5; any page test; any tracked test file; tsc; npm test; a merge of f21780c72 with main. No picture opened or made.
+'''
+assert all(ord(ch) < 128 for ch in P), [ch for ch in P if ord(ch) >= 128]
+assert '@' not in P
+n = len(P.rstrip('\n').split('\n')); assert n <= 60, n
+open(base + '/out/work/wt-report/t5-out-of-whole-run.md', 'w', encoding='utf8').write(P)
+print('paper written,', n, 'lines,', len(P.split()), 'words,', clock)

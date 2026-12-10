@@ -1,0 +1,86 @@
+who: engine_builder, in out/work/wt-t5, HEAD f21780c7271707f710de93eae5a867f406132d03; when: 2:12:09 PM MT, Dec 10
+command: sha256sum of the eight untracked scratch files, before they are moved out
+7b95a192b60b9a7ad812acd6e87cf4a871cbbf5df3a77542c71982c60aa57783  tests/core/X-t5-a.test.mjs
+2afa03fed6993b489fc9cb906ad73ed40bf676ad9c7b060c8a3dbed9cdb0fbd3  tests/core/X-t5-b.test.mjs
+25b76516a9cea9fe56cca0f759a0366f404d95ed90f3c97f8be4820db29d5315  tests/core/X-t5-c.test.mjs
+07a0808c69a0a290577da5b6c9ba849678421c0cc4c043e784be478bf3a0dfe7  tests/core/X-t5-d.test.mjs
+4b7e17e4648c3735bafa4390f8fef0e95a1f302136be65777e478042215950f2  tests/core/X-t5-e.test.mjs
+04d04289fa567b250aa66d192865390450c1f5238699c160f3fedba9a152a20f  tests/core/X-t5-laid.test.mjs
+5ddef72db2dbc04b931c7fd987cce3076d650ec1d81f1d61e37df2f0ed7efa54  tests/core/X-t5-main.test.mjs
+8bee913577e6f282f0b3b9f39745b34f953be4b0956096eca4b9fde3d5b47576  tests/core/X-t5-words.test.mjs
+command: diff of each way's copy against the laid copy (the laid copy equals the tracked file: cmp rc 0)
+--- diff tests/core/X-t5-laid.test.mjs tests/core/X-t5-a.test.mjs
+75a76,80
+> /** A part held out of every run but its own: it is registered only where it is asked for by its whole name. */
+> const partAlone = (name, group, tests) => {
+>   if (!PARTS.includes(name)) PARTS.push(name);
+>   if (ASKED.includes(name)) describe(group, tests);
+> };
+3498c3503
+< part('world.water', 'the world on the page', () => {
+---
+> partAlone('world.water', 'the world on the page', () => {
+rc 1
+--- diff tests/core/X-t5-laid.test.mjs tests/core/X-t5-b.test.mjs
+75a76,81
+> /** A part held out of every run but its own: it is registered only where it is asked for by its whole name. */
+> const partAlone = (name, group, tests) => {
+>   if (!PARTS.includes(name)) PARTS.push(name);
+>   if (ASKED.includes(name)) describe(group, tests);
+>   else if (ASKED.length === 0) describe.skip(group, tests);
+> };
+3498c3504
+< part('world.water', 'the world on the page', () => {
+---
+> partAlone('world.water', 'the world on the page', () => {
+rc 1
+--- diff tests/core/X-t5-laid.test.mjs tests/core/X-t5-c.test.mjs
+75a76,81
+> /** A part held out of every run but its own: it is registered only where it is asked for by its whole name. */
+> const partAlone = (name, group, tests) => {
+>   if (!PARTS.includes(name)) PARTS.push(name);
+>   if (ASKED.includes(name)) describe(group, tests);
+>   else if (ASKED.length === 0) describe(group, () => it.todo(`${name}: laid as text, not run; it runs alone, by PAGE_PART=${name}`));
+> };
+3498c3504
+< part('world.water', 'the world on the page', () => {
+---
+> partAlone('world.water', 'the world on the page', () => {
+rc 1
+--- diff tests/core/X-t5-laid.test.mjs tests/core/X-t5-d.test.mjs
+67c67,68
+< const runs = (name) => ASKED.length === 0 || ASKED.some((word) => name === word || name.startsWith(`${word}.`));
+---
+> const ALONE = ['world.water'];
+> const runs = (name) => (ALONE.includes(name) ? ASKED.includes(name) : ASKED.length === 0 || ASKED.some((word) => name === word || name.startsWith(`${word}.`)));
+rc 1
+--- diff tests/core/X-t5-laid.test.mjs tests/core/X-t5-e.test.mjs
+3505a3506
+>     if (!ASKED.includes('world.water')) return;
+rc 1
+command: mv wt-t5/tests/core/X-t5-*.test.mjs scratch/X-t5/
+rc 0
+command: git status --short (in out/work/wt-t5, after the move)
+?? node_modules
+rc 0
+command: git diff --numstat HEAD (in out/work/wt-t5)
+rc 0
+command: sha256sum tests/core/page.test.mjs (tracked, in out/work/wt-t5); git show f21780c72:tests/core/page.test.mjs | sha256sum
+04d04289fa567b250aa66d192865390450c1f5238699c160f3fedba9a152a20f  tests/core/page.test.mjs
+04d04289fa567b250aa66d192865390450c1f5238699c160f3fedba9a152a20f  -
+command: ls -d wt-t5/out (a folder the page file's builds would lie under); pgrep -fc 'chrom|vite build|headless'
+ls: cannot access 'wt-t5/out': No such file or directory
+0
+command: git status --short (main tree); git worktree list; df -m
+ition                     0816e7f54 [agent/core-state]
+ition/out/work/wt-draws   d1f279b19 (detached HEAD)
+ition/out/work/wt-flag    1937a260b [agent/core-model-flag]
+ition/out/work/wt-keys    527ac8f47 [agent/core-grade]
+ition/out/work/wt-papers  0322c85ef [agent/core-papers]
+ition/out/work/wt-pub     442cfb2bd (detached HEAD)
+ition/out/work/wt-reclist 40e265dc3 [agent/core-words-reach]
+ition/out/work/wt-report  9dc59002d [agent/core-state-report]
+ition/out/work/wt-t5      f21780c72 (detached HEAD)
+ition/out/work/wt-trial   232569946 (detached HEAD)
+ition/out/work/wt-water   d60704efb [agent/core-built-water]
+free MB 1141

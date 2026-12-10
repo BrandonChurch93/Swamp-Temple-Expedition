@@ -1,0 +1,37 @@
+// A scratch probe of the notes n3763, n3765 and n3766 (Dec 10, 2026): the runner's own words for a test that
+// stands in a file and does not run. It holds no page and imports nothing from tests/core/page.test.mjs.
+// PARTS, ASKED, runs and part are copies of that file's lines 63 to 75 at f21780c72; the ways are the paper's.
+// WAY chooses how the held part is laid: laid (as f21780c72 has it), a, b, c, d or e.
+import { describe, expect, it } from 'vitest';
+
+const WAY = process.env.WAY ?? 'laid';
+const PARTS = [];
+const ASKED = (process.env.PAGE_PART ?? '').split(',').map((word) => word.trim()).filter(Boolean);
+const ALONE = WAY === 'd' ? ['world.water'] : [];
+const runs = (name) => (ALONE.includes(name) ? ASKED.includes(name) : ASKED.length === 0 || ASKED.some((word) => name === word || name.startsWith(`${word}.`)));
+const part = (name, group, tests) => {
+  if (!PARTS.includes(name)) PARTS.push(name);
+  if (runs(name)) describe(group, tests);
+};
+const partAlone = (name, group, tests) => {
+  if (!PARTS.includes(name)) PARTS.push(name);
+  if (ASKED.includes(name)) describe(group, tests);
+  else if (WAY === 'b' && ASKED.length === 0) describe.skip(group, tests);
+  else if (WAY === 'c' && ASKED.length === 0) describe(group, () => it.todo(`${name}: laid as text, not run; it runs alone, by PAGE_PART=${name}`));
+};
+const held = ['a', 'b', 'c'].includes(WAY) ? partAlone : part;
+
+part('world.state', 'the world on the page', () => {
+  it('a first plain test of another part', () => expect(1 + 1).toBe(2));
+  it('a second plain test of another part', () => expect(2 + 2).toBe(4));
+});
+
+held('world.water', 'the world on the page', () => {
+  it('the held test, standing for T5', () => {
+    if (WAY === 'e' && !ASKED.includes('world.water')) return;
+    console.log('THE BODY OF THE HELD TEST RAN');
+    expect(3 + 3).toBe(6);
+  });
+});
+
+for (const word of ASKED) if (!PARTS.some((name) => name === word || name.startsWith(`${word}.`))) throw new Error(`no part "${word}"`);

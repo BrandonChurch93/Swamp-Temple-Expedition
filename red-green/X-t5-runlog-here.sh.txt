@@ -1,0 +1,20 @@
+#!/bin/bash
+# runlog-here.sh <log name> <note> <command...>: runs the command in the current folder and APPENDS a block to the raw log:
+# who, head, the tree against the head, when, what, command and rc first; the raw output follows.
+name="$1"; note="$2"; shift 2
+base=/home/user/workspace/Swamp-Temple-Expedition
+log=$base/out/work/red-green/$name
+tmp="$log.raw.tmp"
+here="$(pwd)"
+who="who: engine_builder, in ${here#$base/}, $(git rev-parse --abbrev-ref HEAD), HEAD $(git rev-parse HEAD)"
+tree="tree against that head (git status --short, whole; nothing listed = equal): $(git status --short | tr '\n' ';')"
+when="when: started $(TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d')"
+NO_COLOR=1 "$@" > "$tmp" 2>&1; rc=$?
+{
+  echo "=================================================================="
+  echo "$who"; echo "$tree"; echo "$when; ended $(TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d')"
+  echo "what: $note"; echo "command: $*"; echo "rc $rc"
+  echo "--- output, raw ---"; cat "$tmp"; echo "--- end of output ---"
+} >> "$log"
+rm -f "$tmp"
+echo "$name rc $rc: $*"

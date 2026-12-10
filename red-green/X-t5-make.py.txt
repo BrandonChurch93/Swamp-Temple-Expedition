@@ -1,0 +1,42 @@
+# Makes the untracked scratch copies of n3763's probe in out/work/wt-t5/tests/core/. Nothing tracked is written.
+import subprocess, hashlib, sys
+base = '/home/user/workspace/Swamp-Temple-Expedition'
+tree = base + '/out/work/wt-t5/tests/core/'
+show = lambda ref: subprocess.run(['git', '-C', base, 'show', ref + ':tests/core/page.test.mjs'], check=True, capture_output=True).stdout.decode('utf8')
+laid = show('f21780c72')
+main = show('origin/main')
+L = laid.split('\n')
+assert L[62] == 'const PARTS = [];', L[62]
+assert L[64].startswith("const ASKED = (process.env.PAGE_PART ?? '')"), L[64]
+assert L[66] == 'const runs = (name) => ASKED.length === 0 || ASKED.some((word) => name === word || name.startsWith(`${word}.`));', L[66]
+assert L[71:75] == ['const part = (name, group, tests) => {', '  if (!PARTS.includes(name)) PARTS.push(name);', '  if (runs(name)) describe(group, tests);', '};'], L[71:75]
+assert L[3497] == "part('world.water', 'the world on the page', () => {", L[3497]
+assert L[3504].startswith("  test('a built sheet of water is seen in the views water and ids"), L[3504]
+assert laid.count("part('world.water'") == 1
+head = ['/** A part held out of every run but its own: it is registered only where it is asked for by its whole name. */',
+        'const partAlone = (name, group, tests) => {',
+        '  if (!PARTS.includes(name)) PARTS.push(name);']
+tails = {
+  'a': ['  if (ASKED.includes(name)) describe(group, tests);', '};'],
+  'b': ['  if (ASKED.includes(name)) describe(group, tests);', '  else if (ASKED.length === 0) describe.skip(group, tests);', '};'],
+  'c': ['  if (ASKED.includes(name)) describe(group, tests);',
+        '  else if (ASKED.length === 0) describe(group, () => it.todo(`${name}: laid as text, not run; it runs alone, by PAGE_PART=${name}`));', '};'],
+}
+out = {'laid': laid, 'main': main}
+for way, tail in tails.items():
+    M = L[:75] + head + tail + L[75:]
+    at = 3497 + len(head) + len(tail)
+    assert M[at] == L[3497]
+    M[at] = M[at].replace("part('world.water'", "partAlone('world.water'")
+    out[way] = '\n'.join(M)
+D = list(L)
+D[66:67] = ["const ALONE = ['world.water'];",
+            'const runs = (name) => (ALONE.includes(name) ? ASKED.includes(name) : ASKED.length === 0 || ASKED.some((word) => name === word || name.startsWith(`${word}.`)));']
+out['d'] = '\n'.join(D)
+E = list(L)
+E[3505:3505] = ["    if (!ASKED.includes('world.water')) return;"]
+out['e'] = '\n'.join(E)
+for way, text in out.items():
+    path = tree + 'X-t5-' + way + '.test.mjs'
+    open(path, 'w', encoding='utf8').write(text)
+    print(way, len(text.split('\n')) - 1, 'lines', hashlib.sha256(text.encode('utf8')).hexdigest(), path[len(base) + 1:])
