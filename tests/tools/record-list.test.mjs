@@ -67,23 +67,40 @@ describe('the word in the records the tools write', () => {
         expect(call[1], tool).not.toMatch(/standIns|listOf/);
       }
       expect(source, tool).not.toMatch(/standIns\s*:/);
+      // The word on no line of the tool at all: a call's second line, or a record put together away from the call, holds none.
+      expect(source, tool).not.toMatch(/listOf/);
     }
   });
 
   it('is beside every list of stand-ins a tool writes into a record: no file under tools/ writes `standIns:` with no `listOf` on the same line or the three after it', () => {
     const files = [...readdirSync(rootPath('tools')).filter((f) => f.endsWith('.mjs')).map((f) => ['tools', f]), ...readdirSync(rootPath('tools', 'lib')).filter((f) => f.endsWith('.mjs')).map((f) => ['tools', 'lib', f])];
     expect(files.length).toBeGreaterThan(10);
+    // A written key `standIns`, whatever stands to its right: `standIns: <anything>`, bare or in quotes, and `.standIns = <anything>`.
+    const writes = /(^|[\s{(,])['"]?standIns['"]?\s*:|(\.standIns|\[['"]standIns['"]\])\s*=(?!=)/;
+    // The lines that hold the key and write no list into a record, one by one, each by its file and its whole text:
+    // the list a still was drawn from, handed on to the tool that asked (no record); and the two rows the parts tool
+    // keeps of a record it has READ (a still of a view; a still of the world at a unit's preset).
+    const noRecordWrites = [
+      ['tools/lib/record-list.mjs', "return { parts: drawn.partsOfList, standIns: Array.isArray(drawn.standIns) ? drawn.standIns : null };"],
+      ['tools/lib/parts-core.mjs', "if (named(settings.views[view]) && record.view.ofState === true && listOfSaid(record) === LIST_OF.draw) kept.push({ file, unit: settings.views[view], kind: `a still of the view ${view}, drawn in the state the view names`, made: record.made, standIns: record.standIns, drawnAt });"],
+      ['tools/lib/parts-core.mjs', "kept.push({ file, unit: record.drawn.preset, kind: `a still of the world at the preset ${record.drawn.preset}, no tick asked for`, listSays: 'the list read is of the page as it opened, not of the frame\\'s own draw', made: record.made, standIns: record.standIns, drawnAt });"],
+    ];
     const bare = [];
+    const passedOver = [];
     let written = 0;
     for (const parts of files) {
       const lines = read(...parts).split('\n');
       lines.forEach((line, at) => {
-        // A written key (`standIns: <a list>`), not a read (`record.standIns`), a comment, or a row the parts tool keeps of a record it has read.
-        if (!/(^|[\s{(,])standIns: (info\.standIns|listed\.standIns)/.test(line) || /^\s*(\/\/|\*)/.test(line)) return;
+        // A written key of any right-hand side, not a read (`record.standIns`) and not a comment.
+        if (!writes.test(line) || /^\s*(\/\/|\*)/.test(line)) return;
+        const named = noRecordWrites.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
+        if (named !== -1) { passedOver.push(named); return; }
         written += 1;
         if (!/listOf/.test(lines.slice(at, at + 4).join('\n'))) bare.push(`${parts.join('/')}:${at + 1}`);
       });
     }
+    // Each named line stands in its file, once; a name that fits no line any more is red here.
+    expect(passedOver.sort((a, b) => a - b)).toEqual([0, 1, 2]);
     expect(written).toBe(2);
     expect(bare).toEqual([]);
   });
