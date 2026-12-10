@@ -2290,6 +2290,17 @@ part('world.models', 'the world on the page', () => {
     }, TAKE);
     expect(frame.kind).toBe('frame');
     expect(frame.modelsLeftOut).toEqual(missing.record.modelsLeftOut);
+    // The record of a still carries the list its picture was drawn from, with the one word that says which state the
+    // list is of (src/capture/record-list.ts): the built part is a row of it with its one model and no ball, and is
+    // no stand-in part. The record of a frame of a take says by the same word that its list is of the page as it
+    // opened, and carries none.
+    expect(looked.record.listOf).toBe('draw');
+    expect(looked.record.partsOfList.find((row) => row.part === SMALL_MODEL.part)).toMatchObject({ pieces: 0, models: 1, flaggedModels: 0, sheets: 0 });
+    expect(looked.record.partsOfList.every((row) => !('ball' in row))).toBe(true);
+    expect(looked.record.standIns.map((row) => row.part)).not.toContain(SMALL_MODEL.part);
+    expect(frame.listOf).toBe('opening');
+    expect(frame.standIns).toBeUndefined();
+    expect(frame.partsOfList).toBeUndefined();
     // A body in parts: a file of two nodes, each resting away from the file's origin and one of them turned. A thing that
     // names a node draws that node alone at its pose, the rest place in the file unread: the very picture of
     // the one sheet. A thing that names none draws the whole file, with or without a piece, which is a label of

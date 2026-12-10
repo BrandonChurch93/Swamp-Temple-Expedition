@@ -18,6 +18,7 @@ import { ModelsDrawer } from '../core/models.ts';
 import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
+import { listOfDraw } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
@@ -461,6 +462,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // failed, a node, a skin or a bone its file lacks, a surface the look does not dress (ModelsDrawer.describe, `failed`).
       // In the record of a still and of a frame of a take: a page that follows a clock, and the probe, are not asked each frame.
       ...(drawsWorld && (what.kind === 'still' || what.kind === 'frame') ? { modelsLeftOut: modelsLeftOut(), lookLeftOut: lookLeftOut() } : {}),
+      // The list this picture was drawn from, as the drawer holds it now, in the record of a still: its stand-in parts
+      // and every part with its counts, with the word that says the list is this draw's (./record-list.ts, `listOf`).
+      // A still of a view puts the page's own run back before it returns, so no later call can tell this list. The
+      // record of a frame of a take says by the same word that its list is of the page as it opened, and carries none.
+      ...listOfDraw(what.kind, drawsWorld ? grey : null),
     };
     return lastRecord;
   };
