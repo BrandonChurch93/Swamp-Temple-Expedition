@@ -2301,6 +2301,8 @@ part('world.models', 'the world on the page', () => {
     expect(frame.listOf).toBe('opening');
     expect(frame.standIns).toBeUndefined();
     expect(frame.partsOfList).toBeUndefined();
+    // A frame tells the stand-in parts of its own list in one object of its own word, held by two sums (standInsOfDraw).
+    expect(frame.standInsOfDraw).toMatchObject({ listOf: 'draw', sha256: expect.stringMatching(/^[0-9a-f]{64}$/), openingSha256: expect.stringMatching(/^[0-9a-f]{64}$/) });
     // A body in parts: a file of two nodes, each resting away from the file's origin and one of them turned. A thing that
     // names a node draws that node alone at its pose, the rest place in the file unread: the very picture of
     // the one sheet. A thing that names none draws the whole file, with or without a piece, which is a label of
