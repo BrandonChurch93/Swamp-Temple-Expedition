@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch17 is on `main`; batch18 and batch19 wait for the lead's word.
+- Open step: batches: batch18 is on `main`; batch19 waits.
 - Open step: `lead_deputy` does the lead's work since Dec 7, kept (Brandon); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1003,7 +1003,7 @@ A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that
 - Dec 4, 2026, 2:31 PM MT: `scenes_far_builder`. The same notice, six minutes after its mail that named its next step: the ray and the three carved heads on the flooded room's back wall; cause UNKNOWN. Stopped; the second way: `walk_builder` carves the heads (n3050).
 - Ended by the lead, no second way, cause UNKNOWN: `scenes_near_builder`, Dec 7, 10:41 AM MT (the log run's stone, take 20); `look_builder`, Dec 7, 1:39 PM MT (the heart's lit air; its two commits enter no batch).
 - Dec 8, 2026, 12:24 AM MT: `look_builder`. The same notice, at the flooded room's water colour, its second; cause UNKNOWN. That step stays aside until Brandon's word; it works on (Partner, 1:11 AM MT).
-- Dec 9, 2026, 3:26 PM MT: `scenes_near_builder`. The same notice, reading four sheets; cause UNKNOWN. That reading is withdrawn; it works on.
+- Dec 9, 2026: the same notice, cause UNKNOWN: 3:26 PM MT, `scenes_near_builder`, reading four sheets (withdrawn); between 7:25 and 7:31 PM MT, `tools_builder`, step UNKNOWN (stopped). Both work on.
 
 ## Probe results
 
@@ -1017,10 +1017,10 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1119 MB free (MEASURED Dec 9, 7:20 PM MT), under `work.freeDiskGb`. Whole-world page tests: on builders' machines.
+- Disk: 1100 MB free (MEASURED Dec 9, 8:51 PM MT), under `work.freeDiskGb`. Whole-world page tests: on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
-- The words in the world: how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
+- The words in the world, emulator, `hands`' figures: 3.3584 and 3.3626 at the brightest ground, under 4.5; 8.8652 and 8.5318 at the shut way. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
 - `@iwsdk/core` is installed and no code of it is in the built site (MEASURED Dec 3).
 - KTX2: no tool that writes it is installed. Textures and baked maps are PNG or WebP (`kit/06-ASSETS.md`, line 142).
@@ -1031,6 +1031,7 @@ none
 - M19 is held until Brandon's answer to the sound test (addendum 007, Part C). The build's own words are in line on `main`.
 - The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06.
 - Stand-ins on `main` (the register, MEASURED Dec 9): 27 rows of 347: 14 waters, one bed, the round door, ten of the flooded and side rooms, the hands' messages.
+- Fault, open: the parts check does not read two things of `kit/05-ARCHITECTURE.md`, line 142; tools owes a paper.
 - The trunk the sixth pass moved (addendum 008): whether its shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then the lead's call.
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand.
@@ -2920,6 +2921,15 @@ none
 - Dec 9, 2026, 7:17 PM MT: Removed, on the lead's word of 7:15 PM MT: 5,320 files of 1,330 blob packs the runaway trace fetched (fault 62), by his list, each by name; free 656 MB before, 1049 MB after.
 - Dec 9, 2026, 7:18 PM MT: Removed, on the lead's word of 7:15 PM MT: 1,255 loose objects each also held in a pack, by git prune-packed; free 1049 MB before, 1119 MB after.
 - Dec 9, 2026, 7:21 PM MT: Landed, on the lead's word of 7:16 PM MT: lead/batch17 3d9f7ba87 merged into main: the wave, the gate's Phase 4 checks, the hands' words, the seq mend, seven sheets; parts check rc 0; the seq fault's line leaves Open items.
+- Dec 9, 2026, 7:27 PM MT: Fault 65, on the lead's word of 7:25 PM MT: the parts check reads two things of kit/05-ARCHITECTURE.md line 142 nowhere: the kept stand-in hash, and a flagged pixel or code path left. Tools owes a paper.
+- Dec 9, 2026, 7:32 PM MT: tools_builder reports the blocked-turn notice, between 7:25 and 7:31 PM MT; which step UNKNOWN; nothing on disk; that step is stopped; the lead is told.
+- Dec 9, 2026, 7:49 PM MT: compaction, the five-hundred-and-ninth; picture check pass, 26 of 26 (7:49 PM). late, the sixty-third: eight mails to the lead, two notes, papers and scratch test runs went first; no picture opened.
+- Dec 9, 2026, 7:49 PM MT: Fault 66: the deputy's: the 509th reading came some sixty steps late: eight mails to the lead, notes n3641 and n3642, eight papers, test runs in the scratch tree. No commit, push, merge or removal before it.
+- Dec 9, 2026, 8:02 PM MT: compaction, the five-hundred-and-tenth; picture check pass, 26 of 26 (8:02 PM). late, the sixty-fourth: a register measure, one paper and one mail to the lead went first; no picture opened.
+- Dec 9, 2026, 8:02 PM MT: Fault 67: the deputy's: the 510th reading came after four reads of the register, tools' hash cover, one mail to the lead and two lines in its own lists. No commit, push, merge, note or removal before it.
+- Dec 9, 2026, 8:41 PM MT: compaction, the five-hundred-and-eleventh; picture check pass, 26 of 26 (8:41 PM). late, the sixty-fifth: two notes, one mail to the lead and register reads went first; no picture opened.
+- Dec 9, 2026, 8:41 PM MT: Fault 68: the deputy's: the 511th reading came ten steps late: two notes, one mail to the lead, reads of the register. No commit, push, merge or removal before it.
+- Dec 9, 2026, 8:51 PM MT: Landed, on the lead's word of 8:48 PM MT: lead/batch18 383553163 merged into main: the float, the wave's hold test, the swamp's water, five sheets, the film core, three Phase 4 checks; gate-1 fixed; parts check rc 0.
 
 ## From planning (Dec 1, 2026)
 

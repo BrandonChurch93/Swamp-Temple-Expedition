@@ -3911,7 +3911,7 @@
             "by": "script",
             "script": {
               "branch": "agent/scenes-near-bake",
-              "commit": "d416d581",
+              "commit": "19ec32c9",
               "path": "pipeline/blender/boardwalk/build.py"
             },
             "planned": null,
@@ -3920,7 +3920,7 @@
           "files": [
             {
               "path": "public/models/boardwalk/causeway-thick-vines-that-close-the-way.cut.glb",
-              "sha256": "0259764a5423b052f178471f1828749350e57bd4621a2d3de07b0c38801de57b"
+              "sha256": "49dde9dad03a3a751c3b0a4e77b75aca76deaf0f1fba385c462d783beee256d4"
             },
             {
               "path": "public/models/boardwalk/causeway-thick-vines-that-close-the-way.glb",
@@ -3928,7 +3928,7 @@
             },
             {
               "path": "public/models/boardwalk/causeway.models.json",
-              "sha256": "ec68f34b835b078b108a5d0a06b20965bc026f8f399eb47aca40e4b0a9562929"
+              "sha256": "93923b3ed7c7853b4d63f0942a95ee19ed0994f27b47d43c9c465c68a307b180"
             },
             {
               "path": "src/scenes/causeway/draw.ts",
