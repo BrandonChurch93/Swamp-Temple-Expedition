@@ -6,6 +6,8 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 
 The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56 PM MT).
 
+A second reader has read the copied lines of this sheet (`reading-n3615.md` on `agent/hands-report`, commit `cd9a4c78d`). By the lead's ruling of Dec 9, 2026, 7:18 PM MT, a copied line that the reading found not to hold for the unit is taken out, and a row that begins "Not settled:" or "In part:" stands under a copied line and names what reads against it, or which part of it gives way to a newer line; such a row is no line of the kit and settles nothing. Taken out of this sheet: `kit/02-SUBJECT.md`, line 240; and `kit/addenda/008-the-layouts-sixth-pass.md`, line 51, which gives way to `kit/addenda/016-the-stone-disc-in-the-layout.md`, lines 11 and 12, copied below.
+
 ## The unit in the config
 
 `config/showcase.json`, `units.crossing` (without `build`, the build's own numbers):
@@ -157,11 +159,7 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 | --- | --- | --- |
 | Puts the head under the water | The head | The view changes to green murk lit from above, with small fish, sunken statues and glints of gold |
 
-`kit/02-SUBJECT.md`, What the walker can do, line 240:
-
-| What the walker does | With | What answers |
-| --- | --- | --- |
-| Comes near small life | Nothing | Frogs jump, bats burst out, the snake moves off, fish scatter from the hand |
+Not settled: for the crossing this reads against `kit/02-SUBJECT.md`, lines 103 and 121 (the head under the water and its fish are of area 7), and `kit/03-METHOD.md`, line 205 ("In the flooded room all of it is in the deep pool"); yet `kit/12-SOUND.md`, line 167, names the crossing for the sound under the water, and `kit/03-METHOD.md`, line 207, tests the view under the surface on the crossing's blockout. No kit line says what the walker sees under the surface in the crossing.
 
 `kit/02-SUBJECT.md`, What the walker can do, line 244:
 
@@ -531,17 +529,17 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 
 ## Part A · Six entries of `world/layout.json`
 
-`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 51:
-
-> Rule 7. The stone disc. Area 2a, "The crossing"; the solid "Stone disc in the shallows by the steps"; `centre`. New value: [1.3, -1.53, 23.0]. It was [1.3, -1.94, 23.0], which put it inside the eighth and ninth steps of the flight. It is lifted 0.41 m.
-
 `kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 53:
 
 > - As a level solid it lies 0.01 m over the top of "Flight step 8" (y -1.6) and overhangs the two steps below. Its top is at y -1.47, under 0.27 m of water.
 
+In part: "Its top is at y -1.47, under 0.27 m of water" gives way to `kit/addenda/016-the-stone-disc-in-the-layout.md`, line 21, copied below (the new top at y -1.49, 0.29 m). That it "overhangs the two steps below" is left open by line 13 of that addendum ("lies on that step whole or overhangs less: not measured again here"). That it lies 0.01 m over the eighth step's top holds (line 12 of that addendum).
+
 `kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 54:
 
 > - From the walker's stop at [1.2, -2.2, 23.9] its middle is 0.91 m off, seen from above, and its top is 0.73 m above his feet.
+
+In part: "its top is 0.73 m above his feet" gives way to `kit/addenda/016-the-stone-disc-in-the-layout.md`, line 21, copied below: with the new top at y -1.49 and his feet at y -2.2 it is 0.71 m, a sum that no kit line has. The 0.91 m from his stop to its middle holds.
 
 `kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 55:
 
@@ -642,6 +640,10 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 `kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A · The entry and its new value, line 13:
 
 > - Its note, from "Size" on, now reads: "Size RULED (the lead's note n2620 of Dec 4, 2026, points 1 and 2): 0.40 m across and 0.10 m thick, one thing of one size in the shallows, in his two hands and in the socket; before, 0.85 by 0.12 m, the socket hole of picture 05, which stays the carved surround at the door. Its underside lies where it lay (0.01 m over the eighth step's top), so its middle is 0.01 m lower; at 0.40 m it lies on that step whole or overhangs less: not measured again here. Picked up here and carried to the gate, about 23 m."
+
+`kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A · The entry and its new value, line 21:
+
+> - The entry's note keeps the words "under 0.27 m of water", written for the old size, whose top lay at y -1.47. The new top lies at y -1.49: by that sentence's own count, 0.29 m. `centre` and `size` hold.
 
 ## Its area in `world/layout.json`
 
