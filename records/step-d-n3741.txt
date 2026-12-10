@@ -1,0 +1,9 @@
+TERM d (n3741), 7:43:16 AM MT, Dec 10
+$ df -m /home/user/workspace
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 23335      1584  94% /
+$ ls -d /home/user/workspace/hands-turn-wt /home/user/workspace/hands-handin-wt /tmp   (term e: they stay)
+/home/user/workspace/hands-handin-wt
+/home/user/workspace/hands-turn-wt
+/tmp
+$ du -sm of each: 1982 /home/user/workspace/hands-turn-wt;962 /home/user/workspace/hands-handin-wt;783 /tmp;

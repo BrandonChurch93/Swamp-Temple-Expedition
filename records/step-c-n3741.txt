@@ -1,0 +1,22 @@
+TERM c (n3741), 7:43:15 AM MT, Dec 10, in /home/user/workspace/Swamp-Temple-Expedition
+$ before: df -m . | tail -1: /dev/root          25189 24372       546  98% /
+$ before: git -C ../hands-bake-wt status --porcelain --ignored | wc -l: 0; its head: 06c2db5949b1efde68811608162b0be8abbf14e0
+$ git -c gc.auto=0 worktree remove /home/user/workspace/hands-bake-wt   (no --force)
+rc 0
+AFTER, 7:43:15 AM MT
+$ ls -d /home/user/workspace/hands-bake-wt: ls: cannot access '/home/user/workspace/hands-bake-wt': No such file or directory
+$ git worktree list
+/home/user/workspace/Swamp-Temple-Expedition 0813b6575 [agent/hands]
+/home/user/workspace/hands-handin-wt         1ab49d2bc (detached HEAD)
+/home/user/workspace/hands-look-wt           ebd178630 (detached HEAD)
+/home/user/workspace/hands-proof-wt          d59d6b43b [agent/hands-proof]
+/home/user/workspace/hands-report-wt         8cf7a53f6 [agent/hands-report]
+/home/user/workspace/hands-row-wt            2183f3e6d [agent/hands-messages-row]
+/home/user/workspace/hands-rule-wt           49fe967b0 (detached HEAD)
+/home/user/workspace/hands-sheets-wt         4b0b49723 [agent/hands-sheets]
+/home/user/workspace/hands-turn-wt           232569946 (detached HEAD)
+/home/user/workspace/hands-wt                e56166bb8 [agent/hands-glide]
+$ git rev-parse refs/heads/agent/hands-bake   (the branch here): 06c2db5949b1efde68811608162b0be8abbf14e0
+$ git ls-remote origin refs/heads/agent/hands-bake   (the branch at origin): 06c2db5949b1efde68811608162b0be8abbf14e0	refs/heads/agent/hands-bake
+$ the moved folder: 300 files, 287017630 bytes
+$ git status --porcelain | wc -l (main clone): 0; on: agent/hands 0813b65759419730daaa09893460db3feeaf1816

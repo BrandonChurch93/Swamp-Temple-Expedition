@@ -1,6 +1,6 @@
 # hands_builder: report
 
-Written 7:42 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 7:43 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
 ## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
 
@@ -97,7 +97,56 @@ $ in the main clone: git status --porcelain | wc -l: 0   (0 = the moved folder i
 $ df -m /home/user/workspace | tail -1: /dev/root          25189 24372       546  98% /
 ```
 
-- The proof: not begun when this was written (7:42 AM MT; 546 MB free).
+### Term c: `git worktree remove`, no force (MEASURED)
+
+- `git worktree remove` of `hands-bake-wt`, without force, ended rc 0 and said nothing. The folder is gone; the branch `agent/hands-bake` stands here and at origin at the same commit as before; the moved folder still counts 300 files and 287,017,630 bytes. No rm was used.
+
+Raw lines (`records/step-c-n3741.txt`):
+
+```
+TERM c (n3741), 7:43:15 AM MT, Dec 10, in /home/user/workspace/Swamp-Temple-Expedition
+$ before: df -m . | tail -1: /dev/root          25189 24372       546  98% /
+$ before: git -C ../hands-bake-wt status --porcelain --ignored | wc -l: 0; its head: 06c2db5949b1efde68811608162b0be8abbf14e0
+$ git -c gc.auto=0 worktree remove /home/user/workspace/hands-bake-wt   (no --force)
+rc 0
+AFTER, 7:43:15 AM MT
+$ ls -d /home/user/workspace/hands-bake-wt: ls: cannot access '/home/user/workspace/hands-bake-wt': No such file or directory
+$ git worktree list
+/home/user/workspace/Swamp-Temple-Expedition 0813b6575 [agent/hands]
+/home/user/workspace/hands-handin-wt         1ab49d2bc (detached HEAD)
+/home/user/workspace/hands-look-wt           ebd178630 (detached HEAD)
+/home/user/workspace/hands-proof-wt          d59d6b43b [agent/hands-proof]
+/home/user/workspace/hands-report-wt         8cf7a53f6 [agent/hands-report]
+/home/user/workspace/hands-row-wt            2183f3e6d [agent/hands-messages-row]
+/home/user/workspace/hands-rule-wt           49fe967b0 (detached HEAD)
+/home/user/workspace/hands-sheets-wt         4b0b49723 [agent/hands-sheets]
+/home/user/workspace/hands-turn-wt           232569946 (detached HEAD)
+/home/user/workspace/hands-wt                e56166bb8 [agent/hands-glide]
+$ git rev-parse refs/heads/agent/hands-bake   (the branch here): 06c2db5949b1efde68811608162b0be8abbf14e0
+$ git ls-remote origin refs/heads/agent/hands-bake   (the branch at origin): 06c2db5949b1efde68811608162b0be8abbf14e0	refs/heads/agent/hands-bake
+$ the moved folder: 300 files, 287017630 bytes
+$ git status --porcelain | wc -l (main clone): 0; on: agent/hands 0813b65759419730daaa09893460db3feeaf1816
+```
+
+### Term d: the disk after (MEASURED)
+
+- MEASURED by `df -m` right after: 1,584 MB free (546 MB before the removal). That is over the 1,290 MB the lead sets for the start, so the proof begins. Terms c and d were read in one call (d is the reading of the disk alone) and stand here together. Term e: `hands-turn-wt`, `hands-handin-wt`, `/tmp` and every other folder lie as they lay; nothing else was removed, moved or emptied.
+
+Raw lines (`records/step-d-n3741.txt`):
+
+```
+TERM d (n3741), 7:43:16 AM MT, Dec 10
+$ df -m /home/user/workspace
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 23335      1584  94% /
+$ ls -d /home/user/workspace/hands-turn-wt /home/user/workspace/hands-handin-wt /tmp   (term e: they stay)
+/home/user/workspace/hands-handin-wt
+/home/user/workspace/hands-turn-wt
+/tmp
+$ du -sm of each: 1982 /home/user/workspace/hands-turn-wt;962 /home/user/workspace/hands-handin-wt;783 /tmp;
+```
+
+- The proof: not begun when this was written (7:43 AM MT; 1,584 MB free).
 
 ## The deputy's note n3740 (7:16 AM MT, Dec 10): my old folders read by git and du, and my least need. And slip 360.
 
@@ -392,7 +441,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: term c (git worktree remove of hands-bake-wt, no force), term d, then the proof.
+- Next: the proof: AFTER on the engine's head (first emulator file, second, then the two desktop files), then BEFORE on main; one page file at a time; raw lines pushed as each file ends.
 
 ## Asks
 
