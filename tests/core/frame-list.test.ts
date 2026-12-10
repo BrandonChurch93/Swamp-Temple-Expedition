@@ -24,6 +24,12 @@ const FIXED: ListStandIn[] = [
 ];
 const FIXED_TEXT = '[{"part":"fix.arch","unit":"fix","pieces":3},{"part":"fix.bank","unit":"fix","pieces":2},{"part":"fix.pool","unit":"fix","pieces":1}]';
 const FIXED_SHA256 = '90bca9b8ee7ec9a7bfa1f5bda83d23fa04859bd035fc16cfcc6c4292c49132a4';
+// FIXED with one row more, whose id ends in a letter of two bytes in UTF-8 (e with an acute accent, written by its
+// number): the text is 177 letters and 178 bytes, and its sum is over the bytes. The tools' side holds the same two
+// lines, letter for letter, and looks for them here as text.
+const ACCENT: ListStandIn[] = [...FIXED, { part: 'fix.caf\u00e9', unit: 'fix', pieces: 1 }];
+const ACCENT_TEXT = '[{"part":"fix.arch","unit":"fix","pieces":3},{"part":"fix.bank","unit":"fix","pieces":2},{"part":"fix.caf\u00e9","unit":"fix","pieces":1},{"part":"fix.pool","unit":"fix","pieces":1}]';
+const ACCENT_SHA256 = 'f8020a87b6b1e4ebd8bc28a003ddf2033efd824d30ba2833271c8819d0ee635c';
 // The same list after one part left (fix.bank) and one joined (fix.idol): its sum, a literal too.
 const MOVED: ListStandIn[] = [
   { part: 'fix.idol', unit: 'fix', pieces: 1 },
@@ -58,6 +64,17 @@ describe('the text and the sum of a list of stand-in parts', () => {
     const wide = FIXED.map((row) => ({ pieces: row.pieces, models: 4, unit: row.unit, part: row.part }));
     expect(sumTextOf(wide)).toBe(FIXED_TEXT);
     expect(sumTextOf([])).toBe('[]');
+  });
+
+  it('a letter of more than one byte: the text holds the letter itself and the sum is taken over its bytes in UTF-8, not over one byte a letter', async () => {
+    expect([ACCENT_TEXT.length, new TextEncoder().encode(ACCENT_TEXT).length]).toEqual([177, 178]);
+    expect(sumTextOf(ACCENT)).toBe(ACCENT_TEXT);
+    expect(await sha256Hex(sumTextOf(ACCENT))).toBe(ACCENT_SHA256);
+    expect(await sha256Hex(ACCENT_TEXT)).toBe(ACCENT_SHA256);
+    expect(sha256OfNode(ACCENT_TEXT)).toBe(ACCENT_SHA256);
+    // The sum over one byte a letter is another, and is not the one a record carries.
+    expect(createHash('sha256').update(ACCENT_TEXT, 'latin1').digest('hex')).not.toBe(ACCENT_SHA256);
+    expect((await told(FIXED, ACCENT)).sha256).toBe(ACCENT_SHA256);
   });
 
   it('the sum is the sha256 of that text in hex, and null where the page is given none', async () => {
