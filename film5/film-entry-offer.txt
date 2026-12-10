@@ -1,0 +1,60 @@
+THE FILM COMMAND'S ENTRY (n3616, I point 2), tools_builder, written 6:28 PM MT, Dec 9, 2026.
+Branch agent/tools-film, one commit over lead/batch18 3835531634199eb34c2609532ad5dd9f0af83bd9 (my branch was moved
+forward to it without a merge commit: 8cb80e37 is its ancestor). The commit's hash stands in the mail and in STATE.
+
+FILES (three, all new; nothing else changed)
+  tools/film.mjs                        the entry. Flags: --tier, --takes, --sound, --plan.
+  tools/lib/film-command.mjs            what a run reads from the config and what it refuses.
+  tests/tools/film-command.test.mjs     22 tests, on frames made by code alone (96 by 54, three shots, 18 frames).
+NOT in the commit, by the deputy's hand: the package.json line ("film": "node tools/film.mjs").
+
+WHAT THE ENTRY DOES TODAY
+  It draws NOTHING. The film of the page is not built, so nothing is handed in to draw a chunk's frames
+  (const DRAW = null, one place, held by a test). --plan says what stands, what would be drawn and why, in which
+  lanes, and writes nothing. A run without --plan stops before anything is written, with one plain line.
+  MEASURED in the repo as it stands (batch18's config):
+    --tier film                 refused: "tools.film.quality is not named (it reads null)..." before a list is read.
+    --tier preview --sound f    refused: "tools.film.sound.encoder and tools.film.sound.bitrate are not named".
+    --tier preview --plan       reads formats.preview (1280 by 720), stops at the list of takes (none lies here).
+
+THE ONE LINE ASKED: where the rough cut's own quality number stands
+  config/showcase.json, film.roughCut.quality: it reads 29 (read now by code). A preview-size run takes it from there
+  and from nowhere else (the name stands in the tool as PREVIEW_QUALITY_AT; a test holds that tools.film.quality is
+  never taken for a preview-size run).
+
+WHAT IT READS, EACH FROM ONE PLACE
+  size: formats.film for the tier film, formats.preview for preview and rough; a width in tools.film is not read.
+  frame rate: film.fps; a format that names another is refused.
+  quality: tools.film.quality for film (refused while null); film.roughCut.quality for preview and rough.
+  sound: tools.film.sound, read only where --sound is given (refused while null).
+  folder, proof, encoder: tools.film. file words and colour: tools.animatic.file. lanes: work.renderProcessesPerMachine.
+  disk rule: work.freeDiskGb. commit and whether the tree is clean: git (tools/lib/record.mjs readCommit).
+
+MY CALLS, FOR THE LEAD
+  1. The tier names the run: film is the final; preview and rough are a preview-size run. No flag sets a size or a quality.
+  2. Each tier's chunks and film lie in a folder of their own, <tools.film.folder>/<tier>, so a preview-size run never
+     reads or writes a chunk of the final.
+  3. The takes of the shots come by a list, --takes: a JSON file, for each shot id { "take": path, "from": frame }.
+     UNKNOWN: where the performer's takes of the shots will lie and which take belongs to which shot; nothing in kit/ or
+     config names it. Asked: who writes that list (the performer, by its tool?) and where it is kept.
+  4. A run wants a clean tree: a chunk is keyed by the commit, and code that no commit holds would be keyed falsely.
+     --plan wants it too.
+  5. A flag the command does not know is refused; so is --plan with a value and --sound without a path.
+
+MEASURED
+  green: 22 of 22 (film-command.test.mjs), with film.test.mjs 60 of 60 beside it, on batch18's tree (6:27 PM MT).
+  broken copies: 51 of 51 red (film5/mutations.txt): 50 in the run of 6:20 to 6:25 PM against the 21-test file;
+    number 43 (the plan's line of a standing chunk) was NOT CAUGHT there, one expect was added, then red alone.
+  tsc --noEmit rc 0; tests/tools one at a time: 29 files rc 0, the seven reds of the sparse tree the same by name
+    (audiomap, cut, gate-phase1, gate-phase2, judged, parts, sound-scratch): run 6:25 to 6:26 PM on 8cb80e37 plus the
+    entry, BEFORE the move to batch18; on batch18's tree only the two film files were run again (82 of 82).
+NOT RUN: tests/tools whole in a whole tree; npm test; npm run gate; npm run build; the entry on a real take, on the
+  world, or with anything that draws. No real chunk, no page, no render.
+
+FAULTS AND FINDINGS OF MINE
+  a. My first test run drew code frames into out/work/film-wt/out/work/tests/filmcmd-none/ (80 KB, ignored by git):
+     a wrong default in the test's helper. Mended; the debris lies there, not removed.
+  b. At the rough cut's quality (29) the first proof (0.5) does not always pass on frames made by code: a right chunk of
+     96 by 54 read +0.74 red; at 1280 by 720 a right chunk of smooth ramps read 1.13 at quality 29 and 0.43 at 20
+     (film5/proof2-720.txt). The entry's tests therefore encode at quality 12. Whether the world's frames at 1280 by 720
+     pass 0.5 at quality 29 is UNKNOWN; the paper on the second proof carries the figures.

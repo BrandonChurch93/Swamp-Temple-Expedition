@@ -1,0 +1,593 @@
+diff --git a/tests/tools/film-command.test.mjs b/tests/tools/film-command.test.mjs
+index 72d3bfff8..9e81a84cb 100644
+--- a/tests/tools/film-command.test.mjs
++++ b/tests/tools/film-command.test.mjs
+@@ -17,7 +17,9 @@ const real = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'
+ const FILTER = 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p';
+ const { threads, aqMode, preset } = real.film.roughCut.encoder;
+ /** The block as the lead ruled it, in a folder of the test's own. */
+-const block = (over = {}) => ({ folder: 'out/work/tests/filmcmd-none', proof: { maxMeanDifference: 0.5, everyFrames: 30 }, encoder: { threads, aqMode, preset, filter: FILTER }, quality: null, sound: { encoder: null, bitrate: null }, ...over });
++// The second proof, as the tests name it: frames this small are read over 2 by 2 equal parts.
++const SECOND = { parts: { across: 2, down: 2 }, maxPartDifference: 3 };
++const block = (over = {}) => ({ folder: 'out/work/tests/filmcmd-none', proof: { maxMeanDifference: 0.5, everyFrames: 30, ...SECOND }, encoder: { threads, aqMode, preset, filter: FILTER }, quality: null, sound: { encoder: null, bitrate: null }, ...over });
+ /** The repo's config with the block laid over it (null: with no block); `over` changes a part of it for one test. */
+ const { film: _blockOfTheRepo, ...toolsWithoutFilm } = real.tools;
+ const configWith = (film = block(), over = {}) => ({ ...real, ...over, tools: { ...toolsWithoutFilm, ...(film === null ? {} : { film }) } });
+@@ -102,12 +104,28 @@ describe('the settings of a run, read from the config', () => {
+     expect(s.freeDiskGb).toBe(real.work.freeDiskGb);
+     expect(s.file.colour).toEqual(real.tools.animatic.file.colour);
+     expect(s.encoder).toEqual({ threads, aqMode, preset, filter: FILTER });
+-    expect(s.proof).toEqual({ maxMeanDifference: 0.5, everyFrames: 30 });
+-    expect(() => filmRunSettings({ config: configWith(block({ proof: { everyFrames: 30 } })), tier: 'preview' })).toThrow(/proof\.maxMeanDifference/);
++    expect(s.proof).toEqual({ maxMeanDifference: 0.5, everyFrames: 30, ...SECOND });
++    expect(() => filmRunSettings({ config: configWith(block({ proof: { everyFrames: 30, ...SECOND } })), tier: 'preview' })).toThrow(/proof\.maxMeanDifference/);
+     expect(() => filmRunSettings({ config: configWith(block({ folder: undefined })), tier: 'preview' })).toThrow(/tools\.film\.folder is not named/);
+   });
+ });
+ 
++describe('the second proof, read from the config', () => {
++  it('is wanted whole: a run is refused while its parts or its limit are not named', () => {
++    const not = /tools\.film\.proof\.parts \(across, down\) and tools\.film\.proof\.maxPartDifference are not named: no chunk is proven without the second proof/;
++    for (const proof of [{ maxMeanDifference: 0.5, everyFrames: 30 }, { maxMeanDifference: 0.5, everyFrames: 30, parts: SECOND.parts, maxPartDifference: null }, { maxMeanDifference: 0.5, everyFrames: 30, maxPartDifference: 3 }, { maxMeanDifference: 0.5, everyFrames: 30, parts: { across: 2 }, maxPartDifference: 3 }, { maxMeanDifference: 0.5, everyFrames: 30, parts: { across: 2, down: 0 }, maxPartDifference: 3 }]) {
++      expect(() => filmRunSettings({ config: configWith(block({ proof })), tier: 'preview' })).toThrow(not);
++    }
++  });
++
++  it('holds the parts to the size of the run: equal parts only', () => {
++    const sized = (parts) => configWith(block({ proof: { maxMeanDifference: 0.5, everyFrames: 30, parts, maxPartDifference: 3 } }), { formats: { ...real.formats, film: FILM_SIZE } });
++    expect(filmRunSettings({ config: sized({ across: 8, down: 6 }), tier: 'preview' }).proof).toEqual({ maxMeanDifference: 0.5, everyFrames: 30, parts: { across: 8, down: 6 }, maxPartDifference: 3 });
++    expect(() => filmRunSettings({ config: sized({ across: 7, down: 6 }), tier: 'preview' })).toThrow(/proof\.parts \(equal parts: across divides the width and down the height\)/);
++    expect(() => filmRunSettings({ config: sized({ across: 8, down: 7 }), tier: 'preview' })).toThrow(/proof\.parts \(equal parts/);
++  });
++});
++
+ describe('the take of each shot', () => {
+   const sha256OfTake = (path) => sums[path];
+   it('is the sha256 of the file the list names, and the frame it starts on', () => {
+@@ -156,7 +174,7 @@ describe('the command, on frames made by code', () => {
+   // the proof at the repo's own (MEASURED: +0.74 in red on a frame of 96 by 54 at quality 29).
+   const QUALITY = 12;
+   const small = { formats: { ...real.formats, preview: { width: 96, height: 54, fps: 30 }, film: { width: 192, height: 108 } }, film: { ...real.film, roughCut: { ...real.film.roughCut, quality: QUALITY } } };
+-  const config = configWith(block({ folder, proof: { maxMeanDifference: 0.5, everyFrames: 1 } }), small);
++  const config = configWith(block({ folder, proof: { maxMeanDifference: 0.5, everyFrames: 1, ...SECOND } }), small);
+   const command = (over = {}) => filmCommand({
+     flags: { tier: 'preview', takes: 'takes.json' }, config, cutList, takesList, code: { commit: COMMIT, changed: false },
+     sha256OfTake: (path) => sums[path], standing: readStanding, run: runFilm, freeGb: () => 50, when: () => 'Dec 9, 2026, 6:30 PM MT', ...over,
+@@ -181,6 +199,26 @@ describe('the command, on frames made by code', () => {
+     expect(written()).toBe(false);
+   });
+ 
++  it('with --plan draws again a chunk whose record holds no second proof, and reuses the one whose record holds it', async () => {
++    const d = drawer();
++    const sha = 'f'.repeat(64);
++    const within = { pass: true, limit: 3, across: 2, down: 2, worst: { frame: 0, across: 1, down: 1, channel: 'R', value: -1.2 } };
++    const standing = (chunks) => ({
++      records: Object.fromEntries(chunks.map((c) => [c.id, { id: c.id, key: c.key, parts: c.parts, file: c.file, sha256: sha, frames: c.frames, proof: { pass: true, ...(c.id === 's02' ? { parts: within } : {}) } }])),
++      files: Object.fromEntries(chunks.map((c) => [c.file, sha])),
++    });
++    const got = await command({ flags: { tier: 'preview', takes: 'takes.json', plan: true }, draw: d.draw, standing });
++    const why = 'its record holds no second proof that passes by 2 by 2 equal parts and the limit 3';
++    expect(got.lines.slice(1, 5)).toEqual([
++      'film: 3 chunks, one a shot; 18 frames, 0.6 s; 1 stand and are reused, 2 are drawn',
++      `film: s01, frames 0 to 5 (6): drawn (${why})`,
++      'film: s02, frames 6 to 9 (4): reused',
++      `film: s03, frames 10 to 17 (8): drawn (${why})`,
++    ]);
++    expect(d.calls).toEqual([]);
++    expect(written()).toBe(false);
++  });
++
+   it('refuses, before anything is written, what the lead\'s rulings refuse', async () => {
+     const d = drawer();
+     await expect(command({ flags: { tier: 'film', takes: 'takes.json' }, draw: d.draw })).rejects.toThrow(/tools\.film\.quality is not named/);
+@@ -211,7 +249,7 @@ describe('the command, on frames made by code', () => {
+   it('hands the file of the sound to the join only where --sound is given and its encoder is named', async () => {
+     const seen = [];
+     const run = async (args) => { seen.push(args); return { drawn: [], reused: ['s01', 's02', 's03'], film: { file: 'f', bytes: 1, frames: 18, seconds: 0.6, sha256: 'x' } }; };
+-    const named = configWith(block({ folder, proof: { maxMeanDifference: 0.5, everyFrames: 1 }, sound: { encoder: 'aac', bitrate: '256k' } }), small);
++    const named = configWith(block({ folder, proof: { maxMeanDifference: 0.5, everyFrames: 1, ...SECOND }, sound: { encoder: 'aac', bitrate: '256k' } }), small);
+     const d = drawer();
+     await command({ config: named, flags: { tier: 'preview', takes: 'takes.json', sound: 'out/work/sound/mix.wav' }, draw: d.draw, run });
+     await command({ config: named, draw: d.draw, run });
+@@ -299,6 +337,11 @@ describe('the entry, tools/film.mjs', () => {
+   });
+ 
+   it('reads, in the repo as it stands, the preview\'s size and the rough cut\'s quality, and no sound while its encoder is null', () => {
++    // Until the second proof's parts and limit stand in the config (the lead names the limit), every run is refused.
++    if (typeof real.tools.film.proof.maxPartDifference !== 'number') {
++      expect(() => filmRunSettings({ config: real, tier: 'preview' })).toThrow(/tools\.film\.proof\.parts \(across, down\) and tools\.film\.proof\.maxPartDifference are not named/);
++      return;
++    }
+     const settings = filmRunSettings({ config: real, tier: 'preview' });
+     expect([settings.width, settings.height, settings.fps]).toEqual([real.formats.preview.width, real.formats.preview.height, real.film.fps]);
+     expect(settings.quality).toBe(real.film.roughCut.quality);
+diff --git a/tests/tools/film-proof.test.mjs b/tests/tools/film-proof.test.mjs
+new file mode 100644
+index 000000000..4b54187ba
+--- /dev/null
++++ b/tests/tools/film-proof.test.mjs
+@@ -0,0 +1,244 @@
++// Tests of the film's second proof (tools/lib/film-core.mjs partDifference, partVerdict, secondProof; film-run.mjs): the
++// signed mean of each channel over equal parts of the frame, beside the first proof, which stays as it is (the lead's
++// ruling of Dec 9, 2026, 6:10 PM MT, on finding 3). The frames are made by code, 96 by 54, a few a chunk: no test here
++// opens a page, draws the world, reads a take or makes a film, and nothing is drawn on a frame: the parts are counted.
++// Each test with ffmpeg works in a folder of its own under out/work/tests/, made by the run and removed by it.
++import { afterAll, describe, expect, it } from 'vitest';
++import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { basename } from 'node:path';
++import { rootPath } from '../../tools/lib/config.mjs';
++import { encodePng } from '../../tools/lib/png.mjs';
++import { chunkPlan, encodeArgs, filmSettings, frameDifference, joinFaults, partDifference, partVerdict, reuse, secondProof, shotsOf } from '../../tools/lib/film-core.mjs';
++import { finishChunk, framesThere, joinFilm, proveChunk, proveJoined, runFilm } from '../../tools/lib/film-run.mjs';
++
++const config = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'));
++const { threads, aqMode, preset } = config.film.roughCut.encoder;
++const filter = 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p';
++const { encoder, codec, pixelFormat, colour, plain, start } = config.tools.animatic.file;
++const FIRST = { maxMeanDifference: 0.5, everyFrames: 1 };
++const SECOND = { parts: { across: 2, down: 2 }, maxPartDifference: 3 };
++const given = (over = {}) => ({
++  folder: 'out/work/tests/film-proof-none', fps: 30, width: 96, height: 54, tier: 'rough', quality: 12, processes: 2, freeDiskGb: config.work.freeDiskGb,
++  encoder: { threads, aqMode, preset, filter }, file: { encoder, codec, pixelFormat, colour, plain, start },
++  proof: { ...FIRST, ...SECOND }, ...over,
++});
++const COMMIT = '1'.repeat(40);
++// Two shots of the same length: what one holds in its left half the other holds one band further on.
++const cutList = { byFrame: { shots: [{ id: 's01', bar: 1, first: 0, last: 3, frames: 4 }, { id: 's02', bar: 3, first: 4, last: 7, frames: 4 }] } };
++const takes = { s01: { sha256: 'a'.repeat(64) }, s02: { sha256: 'b'.repeat(64) } };
++const planOf = (settings) => chunkPlan({ shots: shotsOf(cutList), takes, settings, commit: COMMIT });
++
++// Frames whose colours balance each other, by their making: six upright bands, each colour beside its complement about
++// one grey (120). What a wrong matrix adds to one band it takes from the next, so the mean over the whole frame stays
++// near 0 (MEASURED: brought to BT.601 and tagged BT.709, 0.00 to 0.17 of 255 over the whole frame; 6.3 over a quarter).
++const BALANCED = [[200, 40, 40], [40, 200, 200], [40, 200, 40], [200, 40, 200], [40, 40, 200], [200, 200, 40]];
++const frameBytes = (shot, frame) => encodePng(96, 54, (x, y) => [...BALANCED[(Math.floor(x / 16) + shot) % 6].map((v) => v + frame + Math.floor(y / 6)), 255]);
++const draw = (chunk) => {
++  mkdirSync(rootPath(chunk.framesFolder), { recursive: true });
++  for (let i = 0; i < chunk.frames; i += 1) writeFileSync(rootPath(chunk.framesFolder, `frame-${String(i).padStart(6, '0')}.png`), frameBytes(chunk.index, i));
++};
++const as601 = (given_) => encodeArgs(given_).map((word) => word.replace('out_color_matrix=bt709', 'out_color_matrix=bt601'));
++const run = (settings, over = {}) => runFilm({ settings, cutList, takes, commit: COMMIT, draw, freeGb: () => 50, when: () => 'Dec 9, 2026, 6:40 PM MT', ...over });
++
++// A frame of 4 by 2 as R, G, B bytes, each pixel made by `at(x, y)`.
++const tiny = (at) => { const out = []; for (let y = 0; y < 2; y += 1) for (let x = 0; x < 4; x += 1) out.push(...at(x, y)); return Uint8Array.from(out); };
++const SIZE = { width: 4, height: 2, across: 2, down: 1 };
++
++describe('the reading of the second proof', () => {
++  it('is the signed mean of each channel over each equal part, and names the part that lies furthest', () => {
++    const drawn = tiny(() => [100, 100, 100]);
++    const read = tiny((x) => (x < 2 ? [100, 100, 100] : [96, 100, 103]));
++    expect(partDifference(read, drawn, SIZE)).toEqual({ parts: 2, worst: { across: 2, down: 1, channel: 'R', value: -4 } });
++    expect(partDifference(drawn, read, SIZE).worst).toEqual({ across: 2, down: 1, channel: 'R', value: 4 });
++    const lower = { width: 4, height: 2, across: 1, down: 2 };
++    expect(partDifference(tiny((x, y) => (y === 1 ? [100, 107, 100] : [100, 100, 100])), drawn, lower).worst).toEqual({ across: 1, down: 2, channel: 'G', value: 7 });
++    expect(partDifference(tiny((x, y) => (x === 3 && y === 1 ? [100, 100, 108] : [100, 100, 100])), drawn, { width: 4, height: 2, across: 4, down: 2 })).toEqual({ parts: 8, worst: { across: 4, down: 2, channel: 'B', value: 8 } });
++  });
++
++  it('reads what the mean over the whole frame hides: parts that lean against each other', () => {
++    const drawn = tiny(() => [100, 100, 100]);
++    const read = tiny((x) => (x < 2 ? [106, 100, 100] : [94, 100, 100]));
++    expect(frameDifference(read, drawn).mean).toEqual([0, 0, 0]);
++    expect(partDifference(read, drawn, SIZE).worst).toEqual({ across: 1, down: 1, channel: 'R', value: 6 });
++    expect(partDifference(read, drawn, { ...SIZE, across: 1 }).worst.value).toBe(0);
++  });
++
++  it('takes equal parts alone, and two frames of the size it is told', () => {
++    const frame = tiny(() => [1, 2, 3]);
++    expect(() => partDifference(frame, frame, { ...SIZE, across: 3 })).toThrow(/equal parts: 3 across does not divide the width 4/);
++    expect(() => partDifference(frame, frame, { width: 4, height: 2, across: 2, down: 4 })).toThrow(/equal parts: .* or 4 down the height 2/);
++    expect(() => partDifference(frame, frame, { ...SIZE, down: 0 })).toThrow(/whole counts of parts/);
++    expect(() => partDifference(frame, frame.subarray(3), SIZE)).toThrow(/two frames of 4x2, as R, G, B bytes, are compared: these hold 24 and 21 bytes/);
++    expect(() => partDifference(frame, frame, { ...SIZE, width: 2 })).toThrow(/two frames of 2x2/);
++    expect(() => partDifference(null, frame, SIZE)).toThrow(/these hold 0 and 24 bytes/);
++  });
++});
++
++describe('the verdict of the second proof', () => {
++  const frames = [{ frame: 0, worst: { across: 1, down: 1, channel: 'G', value: -1.2 } }, { frame: 30, worst: { across: 2, down: 1, channel: 'R', value: 3 } }, { frame: 59, worst: { across: 1, down: 2, channel: 'B', value: -2.99 } }];
++
++  it('passes where no part of any proven frame lies beyond the limit, by its amount', () => {
++    expect(partVerdict({ frames, limit: 3, across: 2, down: 2 })).toEqual({ pass: true, limit: 3, across: 2, down: 2, worst: { frame: 30, across: 2, down: 1, channel: 'R', value: 3 }, why: 'no channel of any of the 2 by 2 equal parts of the 3 proven frame(s) lies beyond 3 of 255' });
++  });
++
++  it('fails beyond it and names the frame, the part, the channel and what it was held against', () => {
++    const low = partVerdict({ frames: [...frames, { frame: 60, worst: { across: 2, down: 2, channel: 'B', value: -3.5 } }], limit: 3, across: 2, down: 2 });
++    expect([low.pass, low.worst.frame, low.why]).toEqual([false, 60, 'frame 60, part 2 across and 2 down of 2 by 2: B lies -3.50 of 255 from the drawn frame over that part, beyond 3']);
++    expect(partVerdict({ frames, limit: 2.5, across: 2, down: 2, from: 'the chunk\'s own frame' }).why).toBe('frame 30, part 2 across and 1 down of 2 by 2: R lies +3.00 of 255 from the chunk\'s own frame over that part, beyond 2.5');
++  });
++
++  it('is no proof where no frame was proven, where a reading is no number, or where no limit is named', () => {
++    expect(partVerdict({ frames: [], limit: 3, across: 2, down: 2 })).toMatchObject({ pass: false, worst: null, why: 'no frame was proven by its parts' });
++    expect(partVerdict({ frames: [frames[0], { frame: 7, worst: { across: 1, down: 1, channel: 'R', value: NaN } }, frames[1]], limit: 3, across: 2, down: 2 })).toMatchObject({ pass: false, why: expect.stringMatching(/^frame 7, .*R lies no number of 255/) });
++    expect(partVerdict({ frames: [{ frame: 2 }], limit: 3, across: 2, down: 2 }).pass).toBe(false);
++    expect(() => partVerdict({ frames, across: 2, down: 2 })).toThrow(/the second proof is held to a limit/);
++    expect(() => partVerdict({ frames, limit: -1, across: 2, down: 2 })).toThrow(/the second proof is held to a limit/);
++  });
++});
++
++describe('the settings of the second proof', () => {
++  it('leave the first proof as it is where no second is named', () => {
++    const s = filmSettings(given({ proof: FIRST }));
++    expect(s.proof).toEqual(FIRST);
++    expect(secondProof(s)).toBe(null);
++  });
++
++  it('name it whole: its equal parts and its limit', () => {
++    const s = filmSettings(given());
++    expect(s.proof).toEqual({ ...FIRST, parts: { across: 2, down: 2 }, maxPartDifference: 3 });
++    expect(secondProof(s)).toEqual({ across: 2, down: 2, limit: 3 });
++    expect(() => filmSettings(given({ proof: { ...FIRST, parts: { across: 2, down: 2 } } }))).toThrow(/do not hold proof\.maxPartDifference$/);
++    expect(() => filmSettings(given({ proof: { ...FIRST, parts: { across: 2, down: 2 }, maxPartDifference: 0 } }))).toThrow(/do not hold proof\.maxPartDifference$/);
++    expect(() => filmSettings(given({ proof: { ...FIRST, maxPartDifference: 3 } }))).toThrow(/do not hold proof\.parts\.across and proof\.parts\.down$/);
++    expect(() => filmSettings(given({ proof: { ...FIRST, parts: { across: 2 }, maxPartDifference: 3 } }))).toThrow(/proof\.parts\.across and proof\.parts\.down$/);
++  });
++
++  it('refuse parts that are not equal: across divides the width and down the height', () => {
++    expect(() => filmSettings(given({ proof: { ...FIRST, parts: { across: 5, down: 2 }, maxPartDifference: 3 } }))).toThrow(/do not hold proof\.parts \(equal parts: across divides the width and down the height\)$/);
++    expect(() => filmSettings(given({ proof: { ...FIRST, parts: { across: 2, down: 4 }, maxPartDifference: 3 } }))).toThrow(/proof\.parts \(equal parts/);
++    expect(filmSettings(given({ proof: { ...FIRST, parts: { across: 16, down: 9 }, maxPartDifference: 3 } })).proof.parts).toEqual({ across: 16, down: 9 });
++  });
++});
++
++describe('a chunk that stands', () => {
++  const settings = filmSettings(given());
++  const chunks = planOf(settings);
++  const recordOf = (chunk, parts) => ({ id: chunk.id, key: chunk.key, parts: chunk.parts, file: chunk.file, sha256: 'f'.repeat(64), frames: chunk.frames, proof: { pass: true, ...(parts ? { parts } : {}) } });
++  const files = Object.fromEntries(chunks.map((chunk) => [chunk.file, 'f'.repeat(64)]));
++  const held = (parts, second = secondProof(settings)) => reuse({ chunks, records: Object.fromEntries(chunks.map((chunk) => [chunk.id, recordOf(chunk, parts)])), files, second });
++  const within = { pass: true, limit: 3, across: 2, down: 2, worst: { frame: 0, across: 1, down: 1, channel: 'R', value: -2.4 } };
++
++  it('is reused where its record holds a second proof that passes by the parts and the limit asked now', () => {
++    expect(held(within).map((c) => c.reused)).toEqual([true, true]);
++    expect(held({ ...within, limit: 9 }).map((c) => c.reused)).toEqual([true, true]);
++  });
++
++  it('is drawn again where its record holds none, one of other parts, or one beyond the limit asked now', () => {
++    const why = 'its record holds no second proof that passes by 2 by 2 equal parts and the limit 3';
++    expect(held(undefined).map((c) => [c.reused, c.why])).toEqual([[false, why], [false, why]]);
++    expect(held({ ...within, across: 4 })[0]).toMatchObject({ reused: false, why });
++    expect(held({ ...within, down: 3 })[0].reused).toBe(false);
++    expect(held({ ...within, worst: { ...within.worst, value: -3.2 } })[0].reused).toBe(false);
++    expect(held({ ...within, worst: { ...within.worst, value: 3.2 } })[0].reused).toBe(false);
++    expect(held({ ...within, worst: null })[0].reused).toBe(false);
++    expect(held(within, { across: 2, down: 2, limit: 2 })[0].reused).toBe(false);
++    expect(joinFaults({ chunks, records: { s01: recordOf(chunks[0], within), s02: recordOf(chunks[1]) }, files, second: secondProof(settings) })).toEqual([`chunk s02: ${why}`]);
++  });
++
++  it('is reused as before where the settings name no second proof', () => {
++    expect(held(undefined, null).map((c) => c.reused)).toEqual([true, true]);
++    expect(joinFaults({ chunks, records: { s01: recordOf(chunks[0]), s02: recordOf(chunks[1]) }, files })).toEqual([]);
++  });
++});
++
++describe('the second proof, on frames made by code', () => {
++  mkdirSync(rootPath('out', 'work', 'tests'), { recursive: true });
++  const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-proof-'));
++  afterAll(() => rmSync(scratch, { recursive: true, force: true }));
++  const fresh = (name, proof = { ...FIRST, ...SECOND }) => filmSettings(given({ folder: `out/work/tests/${basename(scratch)}/${name}`, proof }));
++  const there = (path) => existsSync(rootPath(path));
++  const prepared = (name, proof) => { const settings = fresh(name, proof); const chunk = planOf(settings)[0]; draw(chunk); return { settings, chunk }; };
++
++  it('passes a right chunk of frames whose colours balance each other, and writes its reading into the record', () => {
++    const { settings, chunk } = prepared('right');
++    const record = finishChunk({ settings, chunk });
++    expect(record.proof.pass).toBe(true);
++    expect(record.proof.parts).toMatchObject({ pass: true, limit: 3, across: 2, down: 2 });
++    expect(Math.abs(record.proof.parts.worst.value)).toBeLessThan(1.5);
++    expect(Object.keys(record.proof.parts.worst).sort()).toEqual(['across', 'channel', 'down', 'frame', 'value']);
++    expect(JSON.parse(readFileSync(rootPath(chunk.record), 'utf8')).proof.parts).toEqual(record.proof.parts);
++  });
++
++  it('catches such a chunk brought to BT.601 and tagged BT.709, which the first proof lets through', () => {
++    // By the first proof alone the chunk enters the join: the limit of that proof (finding 3).
++    const alone = prepared('as601-first', FIRST);
++    const let_ = finishChunk({ settings: alone.settings, chunk: alone.chunk, args: as601 });
++    expect(let_.proof.pass).toBe(true);
++    expect('parts' in let_.proof).toBe(false);
++    // With the second beside it the same chunk does not.
++    const { settings, chunk } = prepared('as601');
++    expect(() => finishChunk({ settings, chunk, args: as601 })).toThrow(/^chunk s01 does not enter the join: frame \d+, part [12] across and [12] down of 2 by 2: [RGB] lies [+-]\d+\.\d\d of 255 from the drawn frame over that part, beyond 3\. Its frames stay in /);
++    expect(framesThere(chunk).length).toBe(4);
++    expect(there(chunk.record)).toBe(false);
++    const proof = proveChunk({ settings, chunk });
++    expect(proof.pass).toBe(true);
++    expect(proof.parts.pass).toBe(false);
++    expect(Math.abs(proof.parts.worst.value)).toBeGreaterThan(5);
++  });
++
++  it('holds the joined film by its parts too: chunks joined in another order whose means are alike are caught', async () => {
++    const turned = (given_) => joinFilm({ ...given_, plan: [...given_.plan].reverse() });
++    // By the first proof alone the turned film is given: the two shots hold the same colours over the whole frame.
++    const alone = await run(fresh('turned-first', FIRST), { join: turned });
++    expect(alone.film.proof.pass).toBe(true);
++    const settings = fresh('turned');
++    await expect(run(settings, { join: turned })).rejects.toThrow(/^The joined film is not as its chunks are: frame \d+, part [12] across and [12] down of 2 by 2: [RGB] lies [+-]\d+\.\d\d of 255 from the chunk's own frame over that part, beyond 3\.$/);
++    expect(there(`${settings.folder}/film.json`)).toBe(false);
++    // Joined as they are, the film is given and its record holds the second proof.
++    const got = await run(settings);
++    expect(got.reused).toEqual(['s01', 's02']);
++    expect(got.film.proof.parts).toMatchObject({ pass: true, limit: 3, across: 2, down: 2 });
++    expect(JSON.parse(readFileSync(rootPath(settings.folder, 'film.json'), 'utf8')).proof.parts.pass).toBe(true);
++  });
++
++  it('draws again a chunk that was proven by the first proof alone, once the second is named', async () => {
++    const name = 'named-later';
++    const first = await run(fresh(name, FIRST));
++    expect(first.drawn).toEqual(['s01', 's02']);
++    const second = await run(fresh(name));
++    expect(second.drawn).toEqual(['s01', 's02']);
++    const third = await run(fresh(name));
++    expect([third.drawn, third.reused]).toEqual([[], ['s01', 's02']]);
++    // A tighter limit than a record's own reading draws the chunk again; a looser one does not.
++    expect((await run(fresh(name, { ...FIRST, parts: SECOND.parts, maxPartDifference: 30 }))).drawn).toEqual([]);
++    const settings = fresh(name, { ...FIRST, parts: SECOND.parts, maxPartDifference: 0.01 });
++    await expect(run(settings)).rejects.toThrow(/does not enter the join: frame \d+, part .* beyond 0\.01\./);
++  });
++
++  it('names a frame of the joined film by its place in the film, not by its place in its chunk', async () => {
++    const settings = fresh('place');
++    await run(settings);
++    const chunks = planOf(settings);
++    // The first shot's chunk joined twice: the film's frames 4 to 7 hold the first shot where the second belongs.
++    const file = `${settings.folder}/twice.mp4`;
++    joinFilm({ settings, plan: [chunks[0], chunks[0]], to: file });
++    const proof = proveJoined({ settings, plan: chunks, file });
++    expect(proof.parts.pass).toBe(false);
++    expect(proof.parts.worst.frame).toBeGreaterThanOrEqual(4);
++    expect(proof.parts.why).toMatch(/^frame [4-7], part [12] across and [12] down of 2 by 2: /);
++  });
++
++  it('asks every chunk for its second proof again at the join: a record that lost it while another chunk was drawn stops the join', async () => {
++    const name = 'lost';
++    await run(fresh(name));
++    const settings = fresh(name);
++    const [one, two] = planOf(settings);
++    const strip = (chunk) => { const record = JSON.parse(readFileSync(rootPath(chunk.record), 'utf8')); delete record.proof.parts; writeFileSync(rootPath(chunk.record), JSON.stringify(record)); };
++    // The second chunk's record holds no second proof: it is drawn again. While it is drawn, the first chunk's record loses its own.
++    strip(two);
++    const drawn = [];
++    const drawAndLose = (chunk) => { drawn.push(chunk.id); draw(chunk); strip(one); };
++    await expect(run(settings, { draw: drawAndLose })).rejects.toThrow(/^The film is not joined: chunk s01: its record holds no second proof that passes by 2 by 2 equal parts and the limit 3\.$/);
++    expect(drawn).toEqual(['s02']);
++  });
++});
+diff --git a/tools/lib/film-command.mjs b/tools/lib/film-command.mjs
+index b84be4baa..491f888b0 100644
+--- a/tools/lib/film-command.mjs
++++ b/tools/lib/film-command.mjs
+@@ -14,7 +14,7 @@
+ // so that a preview run and the final never write over each other's chunks; the takes of the shots are named in a list
+ // that is handed in (`--takes`), because nothing in the kit or the config says yet where the performer's takes of the
+ // shots lie.
+-import { chunkPlan, filmSettings, lanes, reuse, shotsOf } from './film-core.mjs';
++import { chunkPlan, filmSettings, lanes, reuse, secondProof, shotsOf } from './film-core.mjs';
+ 
+ const isCount = (n) => Number.isInteger(n) && n > 0;
+ const isWord = (s) => typeof s === 'string' && s.trim() !== '';
+@@ -49,6 +49,8 @@ export function filmRunSettings({ config, tier, sound = false }) {
+   }
+   if (sound && (!isWord(block.sound?.encoder) || !isWord(block.sound?.bitrate))) throw new Error('tools.film.sound.encoder and tools.film.sound.bitrate are not named (they read null): a join with sound is refused until the lead names them');
+   if (!isWord(block.folder)) throw new Error('tools.film.folder is not named');
++  // The second proof (the lead's ruling of Dec 9, 2026, 6:10 PM MT): no chunk is proven by the first alone.
++  if (!isBlock(block.proof?.parts) || !isCount(block.proof.parts.across) || !isCount(block.proof.parts.down) || typeof block.proof.maxPartDifference !== 'number') throw new Error('tools.film.proof.parts (across, down) and tools.film.proof.maxPartDifference are not named: no chunk is proven without the second proof, and the lead names its limit');
+   return filmSettings({
+     folder: `${block.folder.replace(/\/+$/, '')}/${tier}`, fps, width: size.width, height: size.height, tier, quality,
+     processes: config.work?.renderProcessesPerMachine, freeDiskGb: config.work?.freeDiskGb,
+@@ -112,7 +114,7 @@ export async function filmCommand({ flags, config, cutList, takesList, code, sha
+   const shots = shotsOf(cutList);
+   const takes = takesOfShots({ list: takesList, shots, sha256OfTake });
+   const chunks = chunkPlan({ shots, takes, settings, commit: code.commit });
+-  const plan = reuse({ chunks, ...standing(chunks) });
++  const plan = reuse({ chunks, ...standing(chunks), second: secondProof(settings) });
+   const lines = planLines({ plan, settings });
+   if (flags.plan === true) return { lines: [...lines, 'film: --plan: nothing is drawn, encoded, joined or written'], plan, settings, drawn: [], reused: [], film: null };
+   if (typeof draw !== 'function') throw new Error('nothing draws the frames of a chunk yet: the film of the page is not built (src/film/). With --plan the film says what it would draw and writes nothing');
+diff --git a/tools/lib/film-core.mjs b/tools/lib/film-core.mjs
+index 16527ae90..a3516e002 100644
+--- a/tools/lib/film-core.mjs
++++ b/tools/lib/film-core.mjs
+@@ -54,6 +54,11 @@ export function filmSettings(given) {
+   if (!Array.isArray(s.file?.plain) || !s.file.plain.every(isWord)) wrong.push('file.plain');
+   if (typeof s.proof?.maxMeanDifference !== 'number' || !(s.proof.maxMeanDifference > 0)) wrong.push('proof.maxMeanDifference');
+   if (!isCount(s.proof?.everyFrames)) wrong.push('proof.everyFrames');
++  // The second proof is named whole or not at all: its equal parts and its limit.
++  const second = s.proof?.parts !== undefined || s.proof?.maxPartDifference !== undefined;
++  if (second && (!isCount(s.proof.parts?.across) || !isCount(s.proof.parts?.down))) wrong.push('proof.parts.across and proof.parts.down');
++  else if (second && isCount(s.width) && isCount(s.height) && (s.width % s.proof.parts.across || s.height % s.proof.parts.down)) wrong.push('proof.parts (equal parts: across divides the width and down the height)');
++  if (second && (typeof s.proof.maxPartDifference !== 'number' || !(s.proof.maxPartDifference > 0))) wrong.push('proof.maxPartDifference');
+   if (s.sound !== undefined && (!isWord(s.sound?.encoder) || !isWord(s.sound?.bitrate))) wrong.push('sound.encoder and sound.bitrate');
+   if (wrong.length) throw new Error(`the settings of the film do not hold ${wrong.join(', ')}`);
+   // One matrix: the filter makes of every frame what the tags then say of the file. A filter that names another matrix or
+@@ -66,7 +71,7 @@ export function filmSettings(given) {
+     folder: s.folder.replace(/\/+$/, ''), fps: s.fps, width: s.width, height: s.height, tier: s.tier, quality: s.quality, processes: s.processes, freeDiskGb: s.freeDiskGb,
+     encoder: { threads: s.encoder.threads, aqMode: s.encoder.aqMode, preset: s.encoder.preset, filter: s.encoder.filter },
+     file: { encoder: s.file.encoder, codec: s.file.codec, pixelFormat: s.file.pixelFormat, colour: { ...s.file.colour }, plain: [...s.file.plain], start: s.file.start },
+-    proof: { maxMeanDifference: s.proof.maxMeanDifference, everyFrames: s.proof.everyFrames },
++    proof: { maxMeanDifference: s.proof.maxMeanDifference, everyFrames: s.proof.everyFrames, ...(second ? { parts: { across: s.proof.parts.across, down: s.proof.parts.down }, maxPartDifference: s.proof.maxPartDifference } : {}) },
+     ...(s.sound ? { sound: { encoder: s.sound.encoder, bitrate: s.sound.bitrate } } : {}),
+   };
+ }
+@@ -130,7 +135,7 @@ const PART_WORDS = { take: 'its take', from: 'the frame of the take it starts on
+  * A chunk is reused only where its key is the record's, its file is the one the record names and its proof passed; each
+  * chunk to draw says why. Nothing unchanged is drawn again, and nothing changed is passed over.
+  */
+-export function reuse({ chunks, records = {}, files = {} }) {
++export function reuse({ chunks, records = {}, files = {}, second = null }) {
+   return chunks.map((chunk) => {
+     const was = records[chunk.id];
+     const draw = (why) => ({ ...chunk, reused: false, why });
+@@ -143,6 +148,7 @@ export function reuse({ chunks, records = {}, files = {} }) {
+     if (files[chunk.file] === undefined) return draw('its file is not there');
+     if (files[chunk.file] !== was.sha256) return draw('its file is not the one its record names (sha256)');
+     if (was.proof?.pass !== true) return draw('its record holds no proof that passed');
++    if (second && !secondHeld(was.proof.parts, second)) return draw(`its record holds no second proof that passes by ${second.across} by ${second.down} equal parts and the limit ${second.limit}`);
+     return { ...chunk, reused: true, why: 'its key has not changed, its file is the one its record names, its proof passed' };
+   });
+ }
+@@ -275,6 +281,65 @@ export function proofVerdict({ frames, limit, from = 'the drawn frame' }) {
+   return { pass, limit, worst, why: pass ? `no channel of the ${frames.length} proven frame(s) lies beyond ${limit} of 255` : `frame ${worst.frame}: ${worst.channel} lies ${Number.isFinite(worst.value) ? `${worst.value >= 0 ? '+' : ''}${worst.value.toFixed(2)}` : 'at no number'} from ${from}, beyond ${limit} of 255` };
+ }
+ 
++/**
++ * The second proof's reading (the lead's ruling of Dec 9, 2026, 6:10 PM MT, on finding 3; it stands beside the first,
++ * which stays as it is): two frames of the same size as R, G, B bytes, the frame taken as `across` by `down` equal parts.
++ * For each part the signed mean difference of each channel, the first less the second, of 255; `worst` names the part
++ * (counted from 1, across and down), the channel and the value that lies furthest from 0. The parts are counted here;
++ * nothing is drawn on a frame. A frame whose colours balance each other reads near 0 over the whole frame whatever the
++ * matrix (frameDifference); over its parts it does not.
++ */
++export function partDifference(a, b, { width, height, across, down }) {
++  if (![width, height, across, down].every(isCount)) throw new Error('the second proof takes a frame of a whole width and height as whole counts of parts across and down');
++  if (width % across || height % down) throw new Error(`equal parts: ${across} across does not divide the width ${width}, or ${down} down the height ${height}`);
++  if (!a || !b || a.length !== b.length || a.length !== width * height * 3) throw new Error(`two frames of ${width}x${height}, as R, G, B bytes, are compared: these hold ${a?.length ?? 0} and ${b?.length ?? 0} bytes`);
++  const sums = new Float64Array(across * down * 3);
++  const partWidth = width / across; const partHeight = height / down;
++  for (let y = 0; y < height; y += 1) {
++    const row = Math.floor(y / partHeight) * across;
++    for (let x = 0; x < width; x += 1) {
++      const p = (y * width + x) * 3; const at = (row + Math.floor(x / partWidth)) * 3;
++      sums[at] += a[p] - b[p]; sums[at + 1] += a[p + 1] - b[p + 1]; sums[at + 2] += a[p + 2] - b[p + 2];
++    }
++  }
++  let worst = null;
++  for (let i = 0; i < sums.length; i += 1) {
++    const value = sums[i] / (partWidth * partHeight); const part = Math.floor(i / 3);
++    if (worst === null || Math.abs(value) > Math.abs(worst.value)) worst = { across: (part % across) + 1, down: Math.floor(part / across) + 1, channel: 'RGB'[i % 3], value };
++  }
++  return { parts: across * down, worst };
++}
++
++/**
++ * The verdict of the second proof: `frames` holds for each proven frame its `frame` and its `worst` (partDifference). It
++ * passes only where no channel of any part of any proven frame lies beyond `limit` of 255, by its amount. No frame
++ * proven is no proof.
++ */
++export function partVerdict({ frames, limit, across, down, from = 'the drawn frame' }) {
++  if (typeof limit !== 'number' || !(limit >= 0)) throw new Error('the second proof is held to a limit, a number of 255 that is not negative');
++  if (!Array.isArray(frames) || frames.length === 0) return { pass: false, limit, across, down, worst: null, why: 'no frame was proven by its parts' };
++  let worst = null;
++  for (const f of frames) {
++    if (!Number.isFinite(f.worst?.value)) { worst = { frame: f.frame, ...f.worst, value: NaN }; break; }
++    if (worst === null || Math.abs(f.worst.value) > Math.abs(worst.value)) worst = { frame: f.frame, ...f.worst };
++  }
++  const pass = Number.isFinite(worst.value) && Math.abs(worst.value) <= limit;
++  const why = pass
++    ? `no channel of any of the ${across} by ${down} equal parts of the ${frames.length} proven frame(s) lies beyond ${limit} of 255`
++    : `frame ${worst.frame}, part ${worst.across} across and ${worst.down} down of ${across} by ${down}: ${worst.channel} lies ${Number.isFinite(worst.value) ? `${worst.value >= 0 ? '+' : ''}${worst.value.toFixed(2)}` : 'no number'} of 255 from ${from} over that part, beyond ${limit}`;
++  return { pass, limit, across, down, worst, why };
++}
++
++/** The second proof the settings name: its parts and its limit; null where they name none. */
++export function secondProof(settings) {
++  return settings?.proof?.parts ? { across: settings.proof.parts.across, down: settings.proof.parts.down, limit: settings.proof.maxPartDifference } : null;
++}
++
++/** Whether a record's second proof holds by the parts and the limit asked now: read from its worst value, not from its word. */
++function secondHeld(got, want) {
++  return Boolean(got) && got.across === want.across && got.down === want.down && Number.isFinite(got.worst?.value) && Math.abs(got.worst.value) <= want.limit;
++}
++
+ /** The record written beside a chunk once it is encoded and proven: what a later run reads to reuse it. */
+ export function chunkRecord({ chunk, sha256: fileSha256, bytes, stream, proof }) {
+   return { id: chunk.id, key: chunk.key, parts: chunk.parts, file: chunk.file, sha256: fileSha256, bytes, frames: chunk.frames, first: chunk.first, last: chunk.last, stream, proof };
+@@ -285,6 +350,6 @@ export function chunkRecord({ chunk, sha256: fileSha256, bytes, stream, proof })
+  * proof that passed. An empty list where the film can be joined. (The same reading as `reuse`: a chunk that would be
+  * drawn again is no chunk to join.)
+  */
+-export function joinFaults({ chunks, records, files }) {
+-  return reuse({ chunks, records, files }).filter((c) => !c.reused).map((c) => `chunk ${c.id}: ${c.why}`);
++export function joinFaults({ chunks, records, files, second = null }) {
++  return reuse({ chunks, records, files, second }).filter((c) => !c.reused).map((c) => `chunk ${c.id}: ${c.why}`);
+ }
+diff --git a/tools/lib/film-run.mjs b/tools/lib/film-run.mjs
+index d10fe6726..82f2537eb 100644
+--- a/tools/lib/film-run.mjs
++++ b/tools/lib/film-run.mjs
+@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
+ import { rootPath } from './config.mjs';
+ import { decodePng } from './png.mjs';
+ import { sha256OfFile, writeJson } from './record.mjs';
+-import { chunkPlan, chunkRecord, concatList, diskFault, encodeArgs, frameDifference, joinArgs, joinFaults, lanes, proofFrames, proofVerdict, readFilter, renderLog, reuse, shotsOf, streamFaults } from './film-core.mjs';
++import { chunkPlan, chunkRecord, concatList, diskFault, encodeArgs, frameDifference, joinArgs, joinFaults, lanes, partDifference, partVerdict, proofFrames, proofVerdict, readFilter, secondProof, renderLog, reuse, shotsOf, streamFaults } from './film-core.mjs';
+ 
+ const FRAME = /^frame-\d{6}\.png$/;
+ const frameName = (index) => `frame-${String(index).padStart(6, '0')}.png`;
+@@ -68,20 +68,26 @@ export function encodeChunk({ settings, chunk, args = encodeArgs }) {
+ export function proveChunk({ settings, chunk }) {
+   const indexes = proofFrames(chunk.frames, settings.proof.everyFrames);
+   const read = fileFrames(chunk.file, settings, indexes);
+-  const frames = indexes.map((index, k) => ({ frame: index, ...frameDifference(read[k], drawnFrame(join(chunk.framesFolder, frameName(index)), settings)) }));
+-  return { against: 'the frames as drawn', frames, ...proofVerdict({ frames, limit: settings.proof.maxMeanDifference }) };
++  const second = secondProof(settings); const parts = [];
++  const frames = indexes.map((index, k) => {
++    const drawn = drawnFrame(join(chunk.framesFolder, frameName(index)), settings);
++    if (second) parts.push({ frame: index, ...partDifference(read[k], drawn, { width: settings.width, height: settings.height, across: second.across, down: second.down }) });
++    return { frame: index, ...frameDifference(read[k], drawn) };
++  });
++  return { against: 'the frames as drawn', frames, ...proofVerdict({ frames, limit: settings.proof.maxMeanDifference }), ...(second ? { parts: partVerdict({ frames: parts, ...second }) } : {}) };
+ }
+ 
+ /** The joined film held against its chunks: the film's frame less the chunk's own, at the frames each chunk's proof names. */
+ export function proveJoined({ settings, plan, file }) {
+-  const frames = [];
++  const frames = []; const second = secondProof(settings); const parts = [];
+   for (const chunk of plan) {
+     const indexes = proofFrames(chunk.frames, settings.proof.everyFrames);
+     const own = fileFrames(chunk.file, settings, indexes);
+     const joined = fileFrames(file, settings, indexes.map((i) => chunk.first + i));
+     indexes.forEach((index, k) => frames.push({ frame: chunk.first + index, chunk: chunk.id, ...frameDifference(joined[k], own[k]) }));
++    if (second) indexes.forEach((index, k) => parts.push({ frame: chunk.first + index, ...partDifference(joined[k], own[k], { width: settings.width, height: settings.height, across: second.across, down: second.down }) }));
+   }
+-  return { against: 'its chunks', frames, ...proofVerdict({ frames, limit: settings.proof.maxMeanDifference, from: 'the chunk\'s own frame' }) };
++  return { against: 'its chunks', frames, ...proofVerdict({ frames, limit: settings.proof.maxMeanDifference, from: 'the chunk\'s own frame' }), ...(second ? { parts: partVerdict({ frames: parts, ...second, from: 'the chunk\'s own frame' }) } : {}) };
+ }
+ 
+ /** Deletes the drawn frames of a chunk: the files named frame-NNNNNN.png in its own folder and nothing else, then the folder where it is left empty. */
+@@ -103,6 +109,9 @@ export function readStanding(chunks) {
+   return { records, files };
+ }
+ 
++/** What a record keeps of a second proof. */
++const partsRecord = (parts) => ({ pass: parts.pass, limit: parts.limit, across: parts.across, down: parts.down, worst: parts.worst });
++
+ /** One chunk from its drawn frames to its record. Throws, naming the chunk, where a step fails; the frames then stay. */
+ export function finishChunk({ settings, chunk, args }) {
+   const there = framesThere(chunk);
+@@ -114,7 +123,8 @@ export function finishChunk({ settings, chunk, args }) {
+   if (faults.length) throw new Error(`chunk ${chunk.id} does not enter the join: ${faults.join('; ')}. Its frames stay in ${chunk.framesFolder}.`);
+   const proof = proveChunk({ settings, chunk });
+   if (!proof.pass) throw new Error(`chunk ${chunk.id} does not enter the join: ${proof.why}. Its frames stay in ${chunk.framesFolder}.`);
+-  const record = chunkRecord({ chunk, sha256: sha256OfFile(rootPath(chunk.file)), bytes: statSync(rootPath(chunk.file)).size, stream, proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length } });
++  if (proof.parts && !proof.parts.pass) throw new Error(`chunk ${chunk.id} does not enter the join: ${proof.parts.why}. Its frames stay in ${chunk.framesFolder}.`);
++  const record = chunkRecord({ chunk, sha256: sha256OfFile(rootPath(chunk.file)), bytes: statSync(rootPath(chunk.file)).size, stream, proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, ...(proof.parts ? { parts: partsRecord(proof.parts) } : {}) } });
+   writeJson(rootPath(chunk.record), record);
+   deleteFrames(chunk);
+   return record;
+@@ -142,7 +152,7 @@ export async function runFilm({ settings, cutList, takes, commit, draw, freeGb,
+   const room = () => { const fault = diskFault({ freeGb: freeGb(), needGb: settings.freeDiskGb }); if (fault) throw new Error(`${fault[0].toUpperCase()}${fault.slice(1)}.`); };
+   room();
+   const chunks = chunkPlan({ shots: shotsOf(cutList), takes, settings, commit });
+-  const plan = reuse({ chunks, ...readStanding(chunks) });
++  const plan = reuse({ chunks, ...readStanding(chunks), second: secondProof(settings) });
+   mkdirSync(rootPath(settings.folder), { recursive: true });
+   appendFileSync(rootPath(settings.folder, 'render-log.txt'), `${renderLog({ plan, settings, commit, when: when() }).join('\n')}\n`);
+   const toDraw = plan.filter((chunk) => !chunk.reused);
+@@ -154,7 +164,7 @@ export async function runFilm({ settings, cutList, takes, commit, draw, freeGb,
+       finishChunk({ settings, chunk });
+     }
+   }));
+-  const faults = joinFaults({ chunks, ...readStanding(chunks) });
++  const faults = joinFaults({ chunks, ...readStanding(chunks), second: secondProof(settings) });
+   if (faults.length) throw new Error(`The film is not joined: ${faults.join('; ')}.`);
+   room();
+   const file = `${settings.folder}/film.mp4`;
+@@ -165,7 +175,8 @@ export async function runFilm({ settings, cutList, takes, commit, draw, freeGb,
+   if (streamWrong.length) throw new Error(`The joined film is not as its chunks are: ${streamWrong.join('; ')}.`);
+   const proof = proveJoined({ settings, plan: chunks, file });
+   if (!proof.pass) throw new Error(`The joined film is not as its chunks are: ${proof.why}.`);
+-  const film = { file, sha256: sha256OfFile(rootPath(file)), bytes: statSync(rootPath(file)).size, frames, seconds: frames / settings.fps, commit, stream, streams: streamKinds(file), proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length }, chunks: plan.map((chunk) => ({ id: chunk.id, key: chunk.key, reused: chunk.reused, why: chunk.why })) };
++  if (proof.parts && !proof.parts.pass) throw new Error(`The joined film is not as its chunks are: ${proof.parts.why}.`);
++  const film = { file, sha256: sha256OfFile(rootPath(file)), bytes: statSync(rootPath(file)).size, frames, seconds: frames / settings.fps, commit, stream, streams: streamKinds(file), proof: { pass: proof.pass, limit: proof.limit, worst: proof.worst, against: proof.against, frames: proof.frames.length, ...(proof.parts ? { parts: partsRecord(proof.parts) } : {}) }, chunks: plan.map((chunk) => ({ id: chunk.id, key: chunk.key, reused: chunk.reused, why: chunk.why })) };
+   writeJson(rootPath(settings.folder, 'film.json'), film);
+   return { reused: plan.filter((c) => c.reused).map((c) => c.id), drawn: toDraw.map((c) => c.id), film };
+ }

@@ -1,0 +1,53 @@
+WHAT A RUN AT 1280 BY 720 NEEDS ON DISK (n3616, I point 7). tools_builder, 6:44 PM MT, Dec 9, 2026.
+No run on the world. MEASURED on frames made by code (film5/proof2.mjs, 6 frames a chunk, the film's own encode words)
+and on the cut list as it stands; every total below is a FORECAST made from those measures.
+
+1. WHAT LIES ON DISK DURING A RUN (read from tools/lib/film-run.mjs)
+   a. the drawn frames of the chunks in hand: one chunk a lane, PNG files; a chunk's frames are deleted once it is
+      encoded and proven. A chunk that fails keeps its frames, and its lane stops there.
+   b. every chunk encoded so far (all of them at the end), each with a small record.
+   c. the joined film: a copy of the chunks' picture, so as large as all chunks together (more with sound).
+
+2. THE CUT LIST AND THE LANES (MEASURED: cut/CUTLIST.json at lead/batch18; work.renderProcessesPerMachine 2)
+   35 shots, 4,920 frames. The longest shot: m1.3, 360 frames; then m7.3, 240; then m2.3 and m3.1, 180 each.
+   Two lanes of 2,460 frames each (17 and 18 chunks); the largest chunk of each lane: 360 and 240.
+   So at most 600 frames lie drawn at once.
+
+3. BYTES A FRAME, 1280 by 720
+   Frames made by code, as PNG with an alpha channel (tools/lib/png.mjs writes colour type 6):
+     balanced bands 18,405; bands 16,879; grey 27,031; ramps 249,429; dark with fine noise 2,308,125;
+     bands under fine noise 3,077,955. Nothing compresses worse than noise: 3,077,955 is the largest MEASURED.
+   The ceiling by arithmetic: 1280 x 720 x 4 bytes = 3,686,400 a frame with alpha; 2,764,800 without.
+   Beside it, files of the world that lie on this machine from earlier work, their sizes read by code and none opened
+   (1280 by 720 PNG without alpha): 120 stills of the look least 42,015, median 1,059,741, largest 1,448,188;
+   35 stills of the hands median 1,522,336, largest 1,637,191. They were drawn at other heads; they say what a frame of
+   the world has weighed, not what the film's will.
+   An encoded chunk, bytes over frames, code frames: quality 29: 582 to 68,153; quality 20: 586 to 331,508; quality 12:
+   508 to 582,069 (the largest always the noise). Beside it: the smoother preview file that passed (lead0325),
+   92,692,582 bytes over 20,544 frames at 1280 by 720: 4,512 a frame.
+
+4. THE NEED, FORECAST (600 frames drawn at once + the chunks + the joined film as large again)
+                                              frames at once      chunks + film (4,920 frames, twice)    together
+   code frames, worst (noise, quality 29)     600 x 3,077,955 = 1,847 MB    2 x 335 MB = 671 MB          2,518 MB
+   the ceiling with alpha, quality 29 worst   600 x 3,686,400 = 2,212 MB    671 MB                       2,883 MB
+   the world's stills, the largest seen       600 x 1,637,191 =   982 MB    2 x 22 MB (4,512 a frame)    1,026 MB
+   the world's stills, the look's median      600 x 1,059,741 =   636 MB    44 MB                          680 MB
+   A preview-size run is small beside work.freeDiskGb (10): by the worst figure it needs 2.9 GB.
+   This machine: 1525 MB free now (df): by the worst code figure a preview-size run does not fit here. By the world's
+   stills it would leave about 499 MB (the largest still seen: under n3571's 600 MB line) to 845 MB (the look's
+   median: above it). I start none.
+   (MB in this table: 1,000,000 bytes; df's MB are 1,048,576.)
+
+5. THE FINAL, by the same arithmetic and NOT measured (3840 by 2160 holds 9 times the pixels): the ceiling with alpha
+   33,177,600 bytes a frame, 600 frames 19.9 GB; nine times the largest still seen, 14.7 MB a frame, 600 frames 8.8 GB.
+   So 10 GB free is more than a preview-size run needs and can be less than the final needs.
+
+6. A DISK RULE BY SIZE, offered for the lead's ruling (nothing is built for it; work.freeDiskGb stays 10 as ruled)
+   Before each chunk: free bytes >= (the frames of the largest chunk still to draw in each lane, summed)
+                                     x width x height x 4
+                                   + twice the bytes of the chunks that stand, scaled up to the whole film.
+   At 1280 by 720 it asks 2.2 GB at the start and less as the long shots are done; at 3840 by 2160, 19.9 GB.
+   It needs no number in the config beyond the lanes. A plainer one: a number a format, formats.preview.freeDiskGb 3
+   and formats.film.freeDiskGb 24, read where the size is read.
+
+NOT MEASURED: a frame of the world as the film will draw it; a chunk of the world at any quality; the time of a run.
