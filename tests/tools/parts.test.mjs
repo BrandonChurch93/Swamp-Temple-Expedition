@@ -231,7 +231,7 @@ describe('a part that an addendum ends (addendum 012, rule 7)', () => {
   const three = { addendum, rule: 7, commit };
   const web = (more = {}) => row(sceneUnit, 'a.web', { mark: ended, ended: three, ...more });
   const view = Object.keys(settings.views).find((id) => settings.views[id] === sceneUnit);
-  const record = (made, parts, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true }, drawn: { standIn: false }, standIns: parts === null ? undefined : parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 })), ...more });
+  const record = (made, parts, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true }, drawn: { standIn: false }, standIns: parts === null ? undefined : parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 })), listOf: 'draw', ...more });
   // What stands beside the lists where the mark stands: the layout with the unit's area and no solid of the web's name, and a kept record of a still of a view of the unit, without the web.
   const [keptFolder] = settings.keptFolders;
   const kept = `${keptFolder}/keep/still.json`;
@@ -332,6 +332,33 @@ describe('a part that an addendum ends (addendum 012, rule 7)', () => {
     // None of them hides an older record that does say, and a newer working still that holds the part does not fail the mark.
     expect(after(web(), says).faults).toEqual([]);
     expect(after(web(), { [`${keptFolder}/keep/working.json`]: record('2026-12-03T21:30:00.000Z', ['a.web'], { view: { id: view, tick: 100, tickAsked: 100, ofState: false } }) }).faults).toEqual([]);
+  });
+
+  it('reads a kept record of a still of a view only where it says its list is of the still\'s own draw: one without the word, or whose word is another, is never read as the view\'s', () => {
+    // The lead's ruling of Dec 9, 2026, 10:51 PM MT (Q2): every record says in one word which state its list is of
+    // (`listOf`, tools/lib/record-list.mjs). A record without the word is read as the page as it opened, which for a
+    // view is not the state the view names: the record is missing, whatever its list holds.
+    const made = '2026-12-03T19:00:00.000Z';
+    const alone = (text) => after(web(), { [kept]: text });
+    expect(alone(record(made, ['a.floor'])).faults).toEqual([]);
+    expect(alone(record(made, ['a.floor', 'a.web'])).faults.join('\n')).toMatch(/holds the part among the stand-ins/);
+    for (const listOf of [undefined, 'opening', 'tick', 'no such word', 7]) {
+      const clean = alone(record(made, ['a.floor'], { listOf }));
+      expect(clean.faults, String(listOf)).toHaveLength(1);
+      expect(clean.faults[0], String(listOf)).toMatch(/a record is missing: no kept record lists the stand-ins of /);
+      expect(clean.faults[0], String(listOf)).toContain('A record of a view is read only where it says its list is of the still\'s own draw (`listOf`: draw); one without that word holds the list of the page as it opened');
+      expect(clean.ended, String(listOf)).toEqual({ rows: 1, lines: [] });
+      // Its list is not held against the part either: what it holds says nothing of the view.
+      const held = alone(record(made, ['a.floor', 'a.web'], { listOf })).faults.join('\n');
+      expect(held, String(listOf)).toMatch(/a record is missing/);
+      expect(held, String(listOf)).not.toMatch(/holds the part among the stand-ins/);
+    }
+    // The record as npm run keep holds it (`madeWith.record`) is held the same way.
+    const byKeep = (more) => ({ [kept]: null, [`${keptFolder}/keep/still.png.record.json`]: JSON.stringify({ made: '2026-12-03T22:00:00.000Z', kept: `${keptFolder}/keep/still.png`, madeWith: { file: 'still.json', record: JSON.parse(record(made, ['a.floor'], more)) } }) });
+    expect(after(web(), byKeep({})).faults).toEqual([]);
+    expect(after(web(), byKeep({ listOf: undefined })).faults.join('\n')).toMatch(/a record is missing/);
+    // A newer record without the word does not hide an older one that says draw, and does not fail the mark by what it holds.
+    expect(after(web(), { [`${keptFolder}/keep/newer.json`]: record('2026-12-04T09:00:00.000Z', ['a.floor', 'a.web'], { listOf: undefined }) }).faults).toEqual([]);
   });
 
   it('takes a kept still of the world at the unit\'s own preset as well, says which of the two kinds it read, and holds the record to the commit that ends the part', () => {

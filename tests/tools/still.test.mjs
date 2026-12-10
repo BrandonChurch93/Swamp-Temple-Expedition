@@ -25,7 +25,7 @@ const RESTING = { tick: 0, walker: { head: { p: HEAD }, hands: { main: { p: [1.7
 const AT_HEAD = { tick: 0, walker: { head: { p: HEAD }, hands: { main: { p: [...HEAD] }, other: { p: [...HEAD] } } } };
 
 /** A stand-in for tools/lib/capture.mjs. `state` is what the page's state() gives. `lacks` is what the page says each preset lacks: { preset: line }; a preset not in it is built. */
-function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null, parts = null } = {}) {
+function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null, parts = null, after = null } = {}) {
   const calls = [];
   const sessions = [];
   const drawnOf = (session) => ({ png: Buffer.from(`pixels of ${session.scene}`), sha256: 'a'.repeat(64), pixelSha256: 'b'.repeat(64), seconds: 0, width: session.width, height: session.height, record: { samples: 1, standIn: true } });
@@ -37,8 +37,8 @@ function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null, 
       const drawn = query.scene === WORLD_ADDRESS.scene;
       const session = {
         scene: drawn ? WORLD_ADDRESS.scene : 'testscene', width, height, closed: false, loadSeconds: 0,
-        // What the page says its picture is drawn from (testscene.parts()) where a test hands a list in; the state for every other ask, as before.
-        page: { evaluate: async (fn) => { const list = parts !== null && /testscene\?\.parts/.test(String(fn)); calls.push({ call: 'evaluate', asks: /showcase\.state\(\)/.test(String(fn)) ? 'state' : list ? 'parts' : 'other' }); return list ? parts : state; } },
+        // What the page answers where it is asked for its list after a draw (testscene.parts()): `after` where a test hands one in, the list of the page's own run, else `parts`; the state for every other ask, as before.
+        page: { evaluate: async (fn) => { const list = (parts !== null || after !== null) && /testscene\?\.parts/.test(String(fn)); calls.push({ call: 'evaluate', asks: /showcase\.state\(\)/.test(String(fn)) ? 'state' : list ? 'parts' : 'other' }); return list ? after ?? parts : state; } },
         info: {
           presets: [START_PRESET, ...units].map((name) => ({ name })),
           world: { drawn, state: true, drawings: [], reachedBy: { world: 'scene=world', testscene: 'scene=testscene' } },
@@ -57,8 +57,9 @@ function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null, 
     },
     async drawFrame(session, index) { calls.push({ call: 'drawFrame', index }); return drawnOf(session); },
     // `stillSays(view, tick)` is what the page's record of a still holds beside the rest: its view, tick, camera and
-    // state. `tick` is in the call only where the tool handed one on.
-    async drawStill(session, { view, tick }) { calls.push({ call: 'drawStill', view, ...(tick !== undefined ? { tick } : {}) }); const drawn = drawnOf(session); return stillSays ? { ...drawn, record: { ...drawn.record, ...stillSays(view, tick) } } : drawn; },
+    // state. `tick` is in the call only where the tool handed one on. Where a test hands `parts` in, the record of the
+    // still holds them as the page's does (src/capture/record-list.ts): the word `draw`, the stand-in parts, every part.
+    async drawStill(session, { view, tick }) { calls.push({ call: 'drawStill', view, ...(tick !== undefined ? { tick } : {}) }); const drawn = drawnOf(session); const listed = parts !== null ? { listOf: 'draw', standIns: parts.filter((p) => p.pieces > 0).map((p) => ({ part: p.part, unit: p.unit, pieces: p.pieces })), partsOfList: parts } : {}; return { ...drawn, record: { ...drawn.record, ...(stillSays ? stillSays(view, tick) : {}), ...listed } }; },
     recordOf: (session, extra) => ({ tool: 'still', ...extra }),
     standInTake: (c) => ({ preset: START_PRESET, seed: c.seed, inputs: [] }),
     writeOut(file, data) { mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, data); calls.push({ call: 'writeOut', file }); return file; },
@@ -271,12 +272,12 @@ describe('npm run still -- --scene world --view <view>', () => {
     };
     const allGrey = await ask(grey);
     expect(allGrey.text).toContain(whole);
-    expect(allGrey.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
-    expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(1);
+    expect(allGrey.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+    expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(0);
     const both = await ask(mixed, { modelsLeftOut: [{ file: 'a/rope.glb', why: 'a file that failed' }] });
     expect(both.text).not.toContain(whole);
     expect(both.text).toContain('STAND-IN in part: the list the picture is drawn from names 4 built models of 2 parts, and 3 stand-in pieces of 2 parts drawn grey beside them, which stand in for what is not built yet. 1 built model the list names is left out of the picture (modelsLeftOut in the record).');
-    expect(both.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+    expect(both.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
     const allBuilt = await ask(mixed.slice(2), { modelsLeftOut: [] });
     expect(allBuilt.text).not.toContain('STAND-IN');
     expect(allBuilt.text).toContain('No stand-in piece is in the list the picture is drawn from: it names 4 built models of 2 parts.');
@@ -300,12 +301,55 @@ describe('npm run still -- --scene world --view <view>', () => {
     const some = await ask([row('a.post', 1, 0, 0), row('a.water', 0, 0, 1)]);
     expect(some.text).not.toContain('the world is drawn grey');
     expect(some.text).toContain('STAND-IN in part: the list the picture is drawn from names 1 built sheet of water of 1 part, and 1 stand-in piece of 1 part drawn grey beside them, which stand in for what is not built yet.');
-    expect(some.things).toEqual({ standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: null });
+    expect(some.things).toEqual({ listOf: 'draw', standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: null });
     // A page whose rows do not say their sheets (a build from before the key): the list is refused.
     const old = await ask([{ part: 'a.post', unit, pieces: 1, models: 0, ball: null }]);
     expect(old.things).toBe(null);
     expect(old.text).not.toContain('the world is drawn grey');
     expect(old.text).toContain('STAND-IN: the page flags the world as a stand-in and gave no list of what its picture is drawn from');
+  });
+
+  it('counts a still of a view from the list in the page\'s record of its draw, not from what the page answers afterwards, and asks the page nothing after the draw', async () => {
+    const unit = units[0];
+    const row = (part, pieces, models) => ({ part, unit, pieces, models, flaggedModels: 0, sheets: 0 });
+    // The list the drawer held at the draw, of the view's state; and the list the page answers once the still is
+    // drawn, of its own run, which it has put back: that one lacks the water and the rail.
+    const ofDraw = [row('a.post', 1, 0), row('a.water', 1, 0), row('a.rail', 0, 2)];
+    const ofOpening = [row('a.post', 1, 0)];
+    const page = pageOf({ stillSays: says({ standIn: true }), parts: ofDraw, after: ofOpening });
+    const lines = [];
+    const made = await runStill({ flags: { out, scene: WORLD_ADDRESS.scene, view: judged }, config, capture: page, say: (line) => lines.push(line) });
+    expect(page.calls.filter((c) => c.asks === 'parts')).toHaveLength(0);
+    expect(made.record.things).toMatchObject({ standInPieces: 2, standInParts: 2, builtModels: 2, builtParts: 1, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+    expect(lines.join('\n')).toContain('STAND-IN in part: the list the picture is drawn from names 2 built models of 1 part, and 2 stand-in pieces of 2 parts drawn grey beside them');
+    // Each place says which state it is of: the counts, and the list of stand-ins copied beside the record.
+    expect(made.record.things.listOf).toBe('draw');
+    expect(made.record.standIns).toEqual([{ part: 'a.post', unit, pieces: 1 }, { part: 'a.water', unit, pieces: 1 }]);
+    expect(made.record.listOf).toBe('draw');
+  });
+
+  it('asks a page whose record of the draw holds no list once after the draw, as before, and says in both places that the list is of the page as it opened', async () => {
+    const unit = units[0];
+    // A build from before the word: the record of its still names no list, so the page is asked, and what it answers
+    // after a still of a view is of its own run again. Never said by silence, never said of the draw.
+    const page = pageOf({ stillSays: says({ standIn: true }), after: [{ part: 'a.post', unit, pieces: 1, models: 0, sheets: 0, ball: null }] });
+    const made = await runStill({ flags: { out, scene: WORLD_ADDRESS.scene, view: judged }, config, capture: page, say: () => undefined });
+    expect(page.calls.filter((c) => c.asks === 'parts')).toHaveLength(1);
+    expect(made.record.things).toMatchObject({ standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0 });
+    expect(made.record.things.listOf).toBe('opening');
+    expect(made.record.listOf).toBe('opening');
+    expect(Object.hasOwn(made.record, 'standIns')).toBe(false);
+  });
+
+  it('still asks the page once after the draw of a frame, as before, and says its counts are of the frame\'s tick and its list of the page as it opened', async () => {
+    const unit = units[0];
+    const page = pageOf({ after: [{ part: 'a.post', unit, pieces: 1, models: 0, sheets: 0, ball: null }, { part: 'a.rail', unit, pieces: 0, models: 2, sheets: 0, ball: null }] });
+    const made = await still(page, { scene: WORLD_ADDRESS.scene, preset: unit, tier: 'rough' });
+    expect(page.calls.filter((c) => c.asks === 'parts')).toHaveLength(1);
+    expect(made.record.things).toMatchObject({ standInPieces: 1, standInParts: 1, builtModels: 2, builtParts: 1 });
+    expect(made.record.things.listOf).toBe('tick');
+    expect(made.record.listOf).toBe('opening');
+    expect(Object.hasOwn(made.record, 'standIns')).toBe(false);
   });
 
   it('writes no still of a view that names no state, of a page that does not say the state, or of another tick than the state\'s', async () => {

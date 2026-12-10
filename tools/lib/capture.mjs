@@ -22,6 +22,7 @@ import { deflateSync } from 'node:zlib';
 import { launchBrowser, openPage } from './browser.mjs';
 import { readConfig, rootPath } from './config.mjs';
 import { serveDist } from './serve.mjs';
+import { LIST_OF } from './record-list.mjs';
 
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -112,6 +113,9 @@ export function recordOf(session, extra = {}) {
     seed: info.seed,
     scene: info.scene?.name ?? null,
     standIns: info.standIns,
+    // That list was asked as the page opened: it is of the page's own run, not of any later draw (./record-list.mjs).
+    // A tool that holds the list of a draw hands it in with its own word, and wins.
+    listOf: LIST_OF.opening,
     ...extra,
   };
 }

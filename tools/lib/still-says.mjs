@@ -10,8 +10,10 @@ const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 /**
  * What a still of the world holds, counted from the list the page says its picture is drawn from (each part with its
  * stand-in `pieces`, its built `models` and its built `sheets` of water, src/core/standins.ts, partsOfList) and from the record's `modelsLeftOut`.
- * Null where the page gave no such list: then nothing is said of what is built. The list is the whole world's at the
- * still's tick, not only what lies inside the picture's edges, and the lines say "the list", never "the picture".
+ * Null where the page gave no such list: then nothing is said of what is built. The list is the whole world's, not
+ * only what lies inside the picture's edges, and the lines say "the list", never "the picture". Which state it is of
+ * is the caller's to say (tools/still.mjs; tools/lib/record-list.mjs): the still's own draw where the page's record
+ * of the draw holds the list.
  */
 export function thingsOf(parts, modelsLeftOut) {
   if (!Array.isArray(parts) || parts.some((p) => !isObject(p) || !Number.isInteger(p.pieces) || !Number.isInteger(p.models) || !Number.isInteger(p.sheets))) return null;

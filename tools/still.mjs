@@ -39,6 +39,7 @@ import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { mayKeep, mayRecord, viewStill } from './lib/preset-core.mjs';
 import { cameraLine, standInLine, thingsOf } from './lib/still-says.mjs';
+import { LIST_OF, listOfDrawn } from './lib/record-list.mjs';
 import { tickWord } from './lib/judge-core.mjs';
 import { readToolState } from './lib/record.mjs';
 import { captureOfHead } from './lib/site-head.mjs';
@@ -162,9 +163,19 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
       // A still with a tick asked never takes the name of the judged one.
       name = `view-${flags.view}${tickAsked !== null ? tickWord(tickAsked) : ''}`;
     }
-    // What the picture is drawn from, as the page's own list has it once the still is drawn: each part with its
-    // stand-in pieces and its built models (tools/lib/still-says.mjs). Null where the page gives no such list.
-    const things = drawsWorld ? thingsOf(await session.page.evaluate(() => window.showcase.testscene?.parts?.() ?? null), drawn.record.modelsLeftOut) : null;
+    // What the picture is drawn from: each part with its stand-in pieces, its built models and its sheets
+    // (tools/lib/still-says.mjs), and the word of the state that list is of (tools/lib/record-list.mjs, `listOf`).
+    //   A still of a view: the list in the page's own record of the draw (`draw`). The page puts its own run back
+    //   before the still returns, so what it would answer afterwards is the list of the page as it opened: the page
+    //   is asked nothing after the draw.
+    //   A frame of a take, whose record carries no list: the page is asked once after the draw, as before, and what
+    //   it answers is of the frame's tick (`tick`).
+    //   A still from a page whose record of the draw holds no list (a build from before the word): asked once too,
+    //   and what it answers is of the page as it opened (`opening`); it is never said of the draw.
+    // Null where no list is given.
+    const listed = drawsWorld ? listOfDrawn(drawn.record) : null;
+    const counted = !drawsWorld ? null : thingsOf(listed !== null ? listed.parts : await session.page.evaluate(() => window.showcase.testscene?.parts?.() ?? null), drawn.record.modelsLeftOut);
+    const things = counted === null ? null : { listOf: listed !== null ? LIST_OF.draw : isFrame ? LIST_OF.tick : LIST_OF.opening, ...counted };
     const stem = `${name}${diagnostic ? `-${diagnostic}` : ''}-${tier}-${width}x${height}`;
     const to = file ?? rootPath('out', 'work', 'stills', `${stem}.png`);
     writeOut(to, drawn.png);
@@ -174,8 +185,11 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
       width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), loadSeconds: +session.loadSeconds.toFixed(3),
       drawn: drawn.record, take: drawn.take ?? null, view,
       drawnBy: readToolState(),
-      // The count of what the still holds, stand-in and built, from the page's list; left out where the world is not drawn.
+      // The count of what the still holds, stand-in and built, with its own word of the state it is of; left out where the world is not drawn.
       ...(drawsWorld ? { things } : {}),
+      // The list of stand-ins beside the record, and its word: the draw's own where the page's record of the still
+      // holds one; else the list recordOf copied as the page opened, and said to be that.
+      ...(drawsWorld ? (listed !== null && listed.standIns !== null ? { standIns: listed.standIns, listOf: LIST_OF.draw } : { listOf: LIST_OF.opening }) : {}),
       world: drawsWorld ? { address: query, preset: drawn.take?.preset ?? null, presetBuilt: drawn.take?.presetBuilt ?? null, drawings: world.drawings ?? null } : null,
     });
     writeOut(to.replace(/\.png$/, '') + '.json', JSON.stringify(record, null, 1) + '\n');

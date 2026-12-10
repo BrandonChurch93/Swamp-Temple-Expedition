@@ -53,6 +53,7 @@
 // that is missing (the lead's ruling of Dec 3, 2026, 7:16 PM MT: UNKNOWN does not let the mark stand).
 
 import { WORLD_ADDRESS } from './preset-core.mjs';
+import { LIST_OF, listOfSaid } from './record-list.mjs';
 
 const named = (v) => typeof v === 'string' && v.trim().length > 0;
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -307,7 +308,9 @@ export function endedFaults({ settings, repo, rows, lists }) {
   // The kept records that say what the `standins` view would flag, the newest first. Two kinds are taken (the lead's
   // rulings of Dec 3, 2026, 7:19 and 7:22 PM MT):
   //   - a still of a view of the unit whose `view.ofState` is true (a kept working still, drawn at a tick that is
-  //     not the view's state, says nothing here);
+  //     not the view's state, says nothing here) and whose list says it is of that draw (`listOf: draw`,
+  //     ./record-list.mjs; the lead's ruling of Dec 9, 2026, 10:51 PM MT). A record without the word holds the list
+  //     of the page as it opened, which for a view is not the view's state: it is never read as the view's;
   //   - a still of the world at the preset of the unit's own name, with no view and no tick asked for: its
   //     `standIns` is the list of the whole world that the `standins` view flags from, and a part that is not in
   //     that list has no pixel in any view.
@@ -326,7 +329,7 @@ export function endedFaults({ settings, repo, rows, lists }) {
           const drawnAt = isObject(record.code) && named(record.code.commit) ? record.code.commit : null;
           const view = isObject(record.view) ? record.view.id : null;
           if (named(view)) {
-            if (named(settings.views[view]) && record.view.ofState === true) kept.push({ file, unit: settings.views[view], kind: `a still of the view ${view}, drawn in the state the view names`, made: record.made, standIns: record.standIns, drawnAt });
+            if (named(settings.views[view]) && record.view.ofState === true && listOfSaid(record) === LIST_OF.draw) kept.push({ file, unit: settings.views[view], kind: `a still of the view ${view}, drawn in the state the view names`, made: record.made, standIns: record.standIns, drawnAt });
           } else if ((record.view === undefined || record.view === null) && record.drawn.scene === WORLD_ADDRESS.scene && settings.units.includes(record.drawn.preset) && (record.drawn.tick ?? 0) === 0 && (record.drawn.index ?? 0) === 0) {
             kept.push({ file, unit: record.drawn.preset, kind: `a still of the world at the preset ${record.drawn.preset}, no tick asked for`, made: record.made, standIns: record.standIns, drawnAt });
           }
@@ -365,7 +368,7 @@ export function endedFaults({ settings, repo, rows, lists }) {
     const record = keptOf(row.unit);
     const views = Object.keys(settings.views).filter((id) => settings.views[id] === row.unit);
     let drawn = '';
-    if (record === null) say(`a record is missing: no kept record lists the stand-ins of \`${row.unit}\`, so whether the standins view flags a pixel of the part is UNKNOWN. Such a record is a tracked .json under ${settings.keptFolders.join(', ')} with \`drawn\` and \`standIns\`, of one of two kinds: a still of a view of the unit (${views.join(' or ') || 'the config names none'}) whose view.ofState is true, or a still of the world at the preset ${row.unit} with no tick asked for (npm run still -- --scene ${WORLD_ADDRESS.scene} --preset ${row.unit}); npm run keep copies it there`);
+    if (record === null) say(`a record is missing: no kept record lists the stand-ins of \`${row.unit}\`, so whether the standins view flags a pixel of the part is UNKNOWN. Such a record is a tracked .json under ${settings.keptFolders.join(', ')} with \`drawn\` and \`standIns\`, of one of two kinds: a still of a view of the unit (${views.join(' or ') || 'the config names none'}) whose view.ofState is true, or a still of the world at the preset ${row.unit} with no tick asked for (npm run still -- --scene ${WORLD_ADDRESS.scene} --preset ${row.unit}); npm run keep copies it there. A record of a view is read only where it says its list is of the still's own draw (\`listOf\`: ${LIST_OF.draw}); one without that word holds the list of the page as it opened`);
     else {
       if (record.standIns.some((s) => isObject(s) && s.part === row.id)) say(`the newest kept record that lists the stand-ins of \`${row.unit}\` (${record.file}, ${record.kind}) holds the part among the stand-ins of the list it was drawn from`);
       // Where the record carries the commit it was drawn at and git can tell: the commit that ends the part must be in it.
