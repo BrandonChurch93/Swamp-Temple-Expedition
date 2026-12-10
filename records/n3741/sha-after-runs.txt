@@ -1,0 +1,18 @@
+After all runs, read 11:20:15 AM MT, Dec 10: git rev-parse HEAD: 6bb77535190828a032d26d6ceb7752ac7fada920
+$ git status --porcelain
+?? tests/hands/reading-emulator-others.test.mjs
+?? tests/hands/reading-emulator.test.mjs
+$ sha256sum of the four, in the tree, after the last run (before-reading)
+58184e0509e9be53bcc0be4edcadfea8c73a2f31b33a100a704bc89ad5a71d36  tests/hands/reading.test.mjs
+150d236613d709024da8f21d1930a2b1d05df109689a4ae0767e07a8ef332712  tests/hands/reading-places.test.mjs
+4ea83b4196f22236107c446772d9c6a56a5f26c5ca482cb37099cc6558a126ac  tests/hands/reading-emulator.test.mjs
+aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/reading-emulator-others.test.mjs
+$ sha256 of the two emulator files as git holds them at 0813b65759419730daaa09893460db3feeaf1816
+4ea83b4196f22236107c446772d9c6a56a5f26c5ca482cb37099cc6558a126ac  tests/hands/reading-emulator.test.mjs
+aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/reading-emulator-others.test.mjs
+$ sha256 of the two desktop files as git holds them at 6bb77535190828a032d26d6ceb7752ac7fada920 and at 8a5d88116979acbffd4b908a7add6ce32b1fa954
+58184e0509e9be53bcc0be4edcadfea8c73a2f31b33a100a704bc89ad5a71d36  tests/hands/reading.test.mjs  (6bb77535190828a032d26d6ceb7752ac7fada920)
+150d236613d709024da8f21d1930a2b1d05df109689a4ae0767e07a8ef332712  tests/hands/reading-places.test.mjs  (6bb77535190828a032d26d6ceb7752ac7fada920)
+58184e0509e9be53bcc0be4edcadfea8c73a2f31b33a100a704bc89ad5a71d36  tests/hands/reading.test.mjs  (8a5d88116979acbffd4b908a7add6ce32b1fa954)
+150d236613d709024da8f21d1930a2b1d05df109689a4ae0767e07a8ef332712  tests/hands/reading-places.test.mjs  (8a5d88116979acbffd4b908a7add6ce32b1fa954)
+$ df -m . | tail -1: /dev/root          25189 24023       895  97% /

@@ -1,11 +1,11 @@
 # hands_builder: report
 
-Written 11:11 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 11:20 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
 ## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
 
 - Memory cut 362 came between 11:02:56 and 11:03:29 AM MT (STATED), while the third run of BEFORE (before-places) was in flight. The re-read after it was short (n3479), made at 11:06:59 to 11:07 AM MT: the end of my state file; the notes n3751, n3745, n3744, n3741, n3740, n3738, n3736, n3732, n3660, n3655, n3651, n3646, n3634, n3615, n3600, n3595, n3591, n3587, n3586, n3577, n3568, n3557, n3538, n3505, n3479, n3427, n3418 and n3311; and the rules block of the lead's mail of 12:41. Slip 362: two calls came before it: this paper's heartbeat that lay staged was committed and pushed (70f57fc02cb999eda33631dddc802d2bdce959b9, 11:03:29 AM) with a poll of the run in flight, and the wait on that poll. That push runs against n3751 point 5 (a cut during a run: the re-read before the proof's commit); it is listed, not undone. Both new times and that list were mailed to the deputy at 11:08 AM MT, before the last run (before-reading) was started and before any further commit of this paper.
-- The deputy's note n3756 (11:08 AM MT) gives the lead's rule on a short re-read before a proof run (lead-0916, point 2): "(a) the builder's list of open notes, kept in its state file, holds the note that orders the run and the note that holds the run's rules; ... (b) its report says in one line that the re-read was short and which notes it read." Both hold: the list of open notes in my state file (its line of 11:09 AM) holds n3741, which orders the runs of this proof, n3738, which holds their terms, n3745, n3751 (point 5) and n3756; the line on the short re-read is the bullet above. That line was mailed to the deputy at 11:10 AM MT, before the last run started. The note names n3745 as the note that orders this run; as the notes read, n3741 orders it on n3738's terms and n3745 orders the reading at 3.4585: both lines named. My two times as this was written: last memory cut between 11:02:56 and 11:03:29 AM MT, Dec 10; last re-read 11:06:59 to 11:07 AM MT, short. For each run, as the note's point 4 asks (all times Dec 10, MT): `after-emu1`: start 7:44:49 AM, end 7:55:00 AM (MEASURED); the re-read before it: 7:18 AM (short, after cut 360) (STATED); a cut during it: cut 361 (between 7:45 and 7:49 AM); the re-read of 7:50 AM stands before its record was committed (7:55 AM) (STATED); `after-emu2`: start 7:55:15 AM, end 8:45:06 AM (MEASURED); the re-read before it: 7:50 AM (short, after cut 361) (STATED); a cut during it: none (STATED); `after3.4585-emu1`: start 8:45:26 AM, end 8:55:32 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `after3.4585-emu2`: start 8:55:39 AM, end 9:45:25 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `after-places`: start 9:45:47 AM, end 9:51:44 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `after-reading`: start 9:51:53 AM, end 10:00:18 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `before-emu1`: start 10:01:22 AM, end 10:12:18 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `before-emu2`: start 10:12:35 AM, end 11:02:41 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none during it; cut 362 came after its end, and its record was committed at 11:03:29 AM, before the re-read of 11:06:59 AM (slip 362) (STATED); `before-places`: start 11:02:56 AM, end 11:09:28 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: cut 362 (between 11:02:56 and 11:03:29 AM); the re-read of 11:06:59 AM stands before its record was committed (STATED); `before-reading`: start 11:10:50 AM, end in flight (MEASURED); the re-read before it: 11:06:59 to 11:07 AM (short, after cut 362); both times and the notes read were mailed to the deputy at 11:08 and 11:10 AM, before its start (STATED); a cut during it: none (STATED). No run was made again.
+- The deputy's note n3756 (11:08 AM MT) gives the lead's rule on a short re-read before a proof run (lead-0916, point 2): "(a) the builder's list of open notes, kept in its state file, holds the note that orders the run and the note that holds the run's rules; ... (b) its report says in one line that the re-read was short and which notes it read." Both hold: the list of open notes in my state file (its line of 11:09 AM) holds n3741, which orders the runs of this proof, n3738, which holds their terms, n3745, n3751 (point 5) and n3756; the line on the short re-read is the bullet above. That line was mailed to the deputy at 11:10 AM MT, before the last run started. The note names n3745 as the note that orders this run; as the notes read, n3741 orders it on n3738's terms and n3745 orders the reading at 3.4585: both lines named. My two times as this was written: last memory cut between 11:02:56 and 11:03:29 AM MT, Dec 10; last re-read 11:06:59 to 11:07 AM MT, short. For each run, as the note's point 4 asks (all times Dec 10, MT): `after-emu1`: start 7:44:49 AM, end 7:55:00 AM (MEASURED); the re-read before it: 7:18 AM (short, after cut 360) (STATED); a cut during it: cut 361 (between 7:45 and 7:49 AM); the re-read of 7:50 AM stands before its record was committed (7:55 AM) (STATED); `after-emu2`: start 7:55:15 AM, end 8:45:06 AM (MEASURED); the re-read before it: 7:50 AM (short, after cut 361) (STATED); a cut during it: none (STATED); `after3.4585-emu1`: start 8:45:26 AM, end 8:55:32 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `after3.4585-emu2`: start 8:55:39 AM, end 9:45:25 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `after-places`: start 9:45:47 AM, end 9:51:44 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `after-reading`: start 9:51:53 AM, end 10:00:18 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `before-emu1`: start 10:01:22 AM, end 10:12:18 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none (STATED); `before-emu2`: start 10:12:35 AM, end 11:02:41 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: none during it; cut 362 came after its end, and its record was committed at 11:03:29 AM, before the re-read of 11:06:59 AM (slip 362) (STATED); `before-places`: start 11:02:56 AM, end 11:09:28 AM (MEASURED); the re-read before it: 7:50 AM (short) (STATED); a cut during it: cut 362 (between 11:02:56 and 11:03:29 AM); the re-read of 11:06:59 AM stands before its record was committed (STATED); `before-reading`: start 11:10:50 AM, end 11:19:36 AM (MEASURED); the re-read before it: 11:06:59 to 11:07 AM (short, after cut 362); both times and the notes read were mailed to the deputy at 11:08 and 11:10 AM, before its start (STATED); a cut during it: none (STATED). No run was made again.
 - Memory cut 361 came between 7:45 and 7:49 AM MT, while the first run of the proof was in flight. The re-read after it was short (n3479), made at 7:50 AM MT: the end of my state file; the notes n3744, n3741, n3740, n3738, n3736, n3732, n3660, n3655, n3651, n3646, n3634, n3615, n3600, n3595, n3591, n3587, n3586, n3577, n3568, n3557, n3538, n3505, n3479, n3427, n3418 and n3311; and the rules block of the lead's mail of 12:41. Slip 361: two calls came before it: one poll of the wait on the run in flight (it changed nothing), and the saving of n3744. Two lines read against each other there: n3744's "As your first step save this brief word for word" and the re-read rule as I hold it (the re-read before any other step); I saved the note first, since the newest note's rules block is part of the re-read.
 - The deputy's note n3744 (7:49 AM MT) holds point 5 of n3738: "point 5 of n3738 (the one more reading at 3.4586) is HELD until I mail you the lead's number. Do not run it at 3.4586 and at no other number of your own choosing." It reads against n3738's point 5 ("one more reading with the number 3.4586 in your tree"); the newer holds. So no reading at 3.4586 is made; where AFTER at 3 reads under 4.5, it is said here and in the mail, and I wait for the number.
 - The deputy's note n3745 (8:02 AM MT) ends that hold with the lead's number (lead-0802, point 4): "at 3.4585, on the head of its first, otherwise as your n3738, point 5." So the one more reading is made with `engine.wordsStrongerLeastPx` at 3.4585 in my tree, uncommitted, on `8a5d88116979acbffd4b908a7add6ce32b1fa954`, the two emulator files alone; the line is put back to 3 after it. The order I took, of the two the note leaves me: this reading straight after the second emulator file at 3, before the two desktop files at 3, so that the low lines are in hand first; then BEFORE on main. Its limit is 10:02 AM MT; n3744 says the limit of n3741 (9:39 AM MT) stands: at each of the two, what I have stands here. The line of `config/showcase.json` in my tree reads against the brief's "Never change a file under ... config/" and n3738's "change no tracked file other than laying those two in": it is the lead's order, uncommitted, and taken back after.
@@ -165,7 +165,7 @@ $ du -sm of each: 1982 /home/user/workspace/hands-turn-wt;962 /home/user/workspa
 | `before-emu1` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator.test.mjs` | 10:01:22 AM | 10:12:18 AM | 1 | 656 | 897 / 897 |
 | `before-emu2` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator-others.test.mjs` | 10:12:35 AM | 11:02:41 AM | 1 | 3006 | 897 / 896 |
 | `before-places` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-places.test.mjs` | 11:02:56 AM | 11:09:28 AM | 0 | 392 | 896 / 896 |
-| `before-reading` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading.test.mjs` | 11:10:50 AM | in flight | | | 896 / |
+| `before-reading` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading.test.mjs` | 11:10:50 AM | 11:19:36 AM | 0 | 526 | 896 / 896 |
 
 - Who: hands_builder, on its own machine. Each run's own lines are `records/n3741/<run>.log.txt`; each record a run left is `records/n3741/<tree>/<name>.json`; sha256 of each in `records/n3741/sha256.txt`.
 
@@ -247,6 +247,29 @@ $ git diff --stat 6bb77535190828a032d26d6ceb7752ac7fada920 8a5d88116979acbffd4b9
 $ df -m . | tail -1: /dev/root          25189 24021       897  97% /
 ```
 
+Raw lines, the sha256 of the four after the runs (`records/n3741/sha-after-runs.txt`):
+
+```
+After all runs, read 11:20:15 AM MT, Dec 10: git rev-parse HEAD: 6bb77535190828a032d26d6ceb7752ac7fada920
+$ git status --porcelain
+?? tests/hands/reading-emulator-others.test.mjs
+?? tests/hands/reading-emulator.test.mjs
+$ sha256sum of the four, in the tree, after the last run (before-reading)
+58184e0509e9be53bcc0be4edcadfea8c73a2f31b33a100a704bc89ad5a71d36  tests/hands/reading.test.mjs
+150d236613d709024da8f21d1930a2b1d05df109689a4ae0767e07a8ef332712  tests/hands/reading-places.test.mjs
+4ea83b4196f22236107c446772d9c6a56a5f26c5ca482cb37099cc6558a126ac  tests/hands/reading-emulator.test.mjs
+aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/reading-emulator-others.test.mjs
+$ sha256 of the two emulator files as git holds them at 0813b65759419730daaa09893460db3feeaf1816
+4ea83b4196f22236107c446772d9c6a56a5f26c5ca482cb37099cc6558a126ac  tests/hands/reading-emulator.test.mjs
+aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/reading-emulator-others.test.mjs
+$ sha256 of the two desktop files as git holds them at 6bb77535190828a032d26d6ceb7752ac7fada920 and at 8a5d88116979acbffd4b908a7add6ce32b1fa954
+58184e0509e9be53bcc0be4edcadfea8c73a2f31b33a100a704bc89ad5a71d36  tests/hands/reading.test.mjs  (6bb77535190828a032d26d6ceb7752ac7fada920)
+150d236613d709024da8f21d1930a2b1d05df109689a4ae0767e07a8ef332712  tests/hands/reading-places.test.mjs  (6bb77535190828a032d26d6ceb7752ac7fada920)
+58184e0509e9be53bcc0be4edcadfea8c73a2f31b33a100a704bc89ad5a71d36  tests/hands/reading.test.mjs  (8a5d88116979acbffd4b908a7add6ce32b1fa954)
+150d236613d709024da8f21d1930a2b1d05df109689a4ae0767e07a8ef332712  tests/hands/reading-places.test.mjs  (8a5d88116979acbffd4b908a7add6ce32b1fa954)
+$ df -m . | tail -1: /dev/root          25189 24023       895  97% /
+```
+
 ### The first emulator file, `tests/hands/reading-emulator.test.mjs`: every line (letters against the shadow round them, to 1; least 4.5)
 
 | Line | Held | Dec 9 (the site of main `c660244ee`, my baseline) | BEFORE (main `6bb775351`) | AFTER at 3 (`8a5d88116`) | AFTER at 3.4585 (`8a5d88116`, the key alone moved, uncommitted) | Ground, letters, shadow (the newest reading) |
@@ -297,20 +320,20 @@ $ df -m . | tail -1: /dev/root          25189 24021       897  97% /
 
 | No. | Line | File | Dec 9 (the site of main `c660244ee`, my baseline) | BEFORE (main `6bb775351`) | AFTER at 3 (`8a5d88116`) | AFTER's whole record against BEFORE (main `6bb775351`) |
 |---|---|---|---|---|---|---|
-| 1 | `machete.take` | `reading.test.mjs` | 8.2902 | not read | 8.2902 | not in the other |
-| 2 | `machete.take.past` | `reading.test.mjs` | 9.3106 | not read | 9.3106 | not in the other |
-| 3 | `lantern.take` | `reading.test.mjs` | 12.2049 | not read | 12.2308 | not in the other |
-| 4 | `lantern.take.past` | `reading.test.mjs` | 13.5639 | not read | 13.5639 | not in the other |
-| 5 | `machete.dropped` | `reading.test.mjs` | 13.1966 | not read | 13.1966 | not in the other |
-| 6 | `machete.dropped.far` | `reading.test.mjs` | 5.6966 | not read | 5.6966 | not in the other |
-| 7 | `lantern.dropped` | `reading.test.mjs` | 13.5521 | not read | 13.5521 | not in the other |
-| 8 | `lantern.dropped.far` | `reading.test.mjs` | 5.6086 | not read | 5.6086 | not in the other |
-| 9 | `machete.leftBehind` | `reading.test.mjs` | 12.1141 | not read | 12.1141 | not in the other |
-| 10 | `lantern.leftBehind` | `reading.test.mjs` | 13.0989 | not read | 13.0989 | not in the other |
-| 11 | `pair.dropped-leftBehind.machete.dropped.shutWay` | `reading.test.mjs` | 14.7506 | not read | 14.7506 | not in the other |
-| 12 | `pair.dropped-leftBehind.lantern.leftBehind` | `reading.test.mjs` | 12.3044 | not read | 12.3044 | not in the other |
-| 13 | `pair.dropped-dropped.machete.dropped.shutWay` | `reading.test.mjs` | 13.0896 | not read | 13.0896 | not in the other |
-| 14 | `pair.dropped-dropped.lantern.dropped.shutWay` | `reading.test.mjs` | 13.1878 | not read | 13.1878 | not in the other |
+| 1 | `machete.take` | `reading.test.mjs` | 8.2902 | 8.2902 | 8.2902 | equal |
+| 2 | `machete.take.past` | `reading.test.mjs` | 9.3106 | 9.3106 | 9.3106 | equal |
+| 3 | `lantern.take` | `reading.test.mjs` | 12.2049 | 12.2308 | 12.2308 | equal |
+| 4 | `lantern.take.past` | `reading.test.mjs` | 13.5639 | 13.5639 | 13.5639 | equal |
+| 5 | `machete.dropped` | `reading.test.mjs` | 13.1966 | 13.1966 | 13.1966 | equal |
+| 6 | `machete.dropped.far` | `reading.test.mjs` | 5.6966 | 5.6966 | 5.6966 | equal |
+| 7 | `lantern.dropped` | `reading.test.mjs` | 13.5521 | 13.5521 | 13.5521 | equal |
+| 8 | `lantern.dropped.far` | `reading.test.mjs` | 5.6086 | 5.6086 | 5.6086 | equal |
+| 9 | `machete.leftBehind` | `reading.test.mjs` | 12.1141 | 12.1141 | 12.1141 | equal |
+| 10 | `lantern.leftBehind` | `reading.test.mjs` | 13.0989 | 13.0989 | 13.0989 | equal |
+| 11 | `pair.dropped-leftBehind.machete.dropped.shutWay` | `reading.test.mjs` | 14.7506 | 14.7506 | 14.7506 | equal |
+| 12 | `pair.dropped-leftBehind.lantern.leftBehind` | `reading.test.mjs` | 12.3044 | 12.3044 | 12.3044 | equal |
+| 13 | `pair.dropped-dropped.machete.dropped.shutWay` | `reading.test.mjs` | 13.0896 | 13.0896 | 13.0896 | equal |
+| 14 | `pair.dropped-dropped.lantern.dropped.shutWay` | `reading.test.mjs` | 13.1878 | 13.1878 | 13.1878 | equal |
 | 15 | `boardwalk.machete` | `reading-places.test.mjs` | 13.0988 | 13.0988 | 13.0988 | equal |
 | 16 | `boardwalk.lantern` | `reading-places.test.mjs` | 14.1464 | 14.1464 | 14.1464 | equal |
 | 17 | `crossing.machete` | `reading-places.test.mjs` | 13.6854 | 13.8909 | 13.8909 | equal |
@@ -324,7 +347,7 @@ $ df -m . | tail -1: /dev/root          25189 24021       897  97% /
 | 25 | `sideroom.machete` | `reading-places.test.mjs` | 11.5138 | 14.0561 | 14.0561 | equal |
 | 26 | `heart.machete` | `reading-places.test.mjs` | 13.2457 | 13.2457 | 13.2457 | equal |
 
-- AFTER against BEFORE (main `6bb775351`): 0 of 12 lines differ. `places.json` equal as a whole file's content.
+- AFTER against BEFORE (main `6bb775351`): 0 of 26 lines differ. `reading.json` equal as a whole file's content ; `places.json` equal as a whole file's content.
 
 ### Every line under 4.5 in any reading, with each of its figures
 
@@ -335,13 +358,13 @@ $ df -m . | tail -1: /dev/root          25189 24021       897  97% /
 | `machete.take` (no. 1) | second emulator file | 4.3303 UNDER | 4.3303 UNDER | 5.8686 | 6.3813 |
 | `machete.take.past` (no. 2) | second emulator file | 4.2891 UNDER | 4.2891 UNDER | 5.9250 | 6.6064 |
 
-### What stands, and what is not yet run (written 11:03 AM MT from the clock)
+### What was run, and what was not (written 11:20 AM MT from the clock, all runs over)
 
 - Run and ended on `8a5d88116979acbffd4b908a7add6ce32b1fa954`: AFTER at 3, all four files (`after-emu1` rc 1 by its known finding, `after-emu2` rc 0, `after-places` rc 0, `after-reading` rc 0); the reading at 3.4585, both emulator files (rc 0, rc 0); the key back at 3.
-- Run and ended on main `6bb77535190828a032d26d6ceb7752ac7fada920`: BEFORE, both emulator files (`before-emu1` rc 1 and `before-emu2` rc 1, each by its known finding alone: a held line under 4.5).
-- In flight: BEFORE, the first desktop file (`before-places`).
-- NOT YET RUN: BEFORE, `tests/hands/reading.test.mjs`. Until both desktop files of BEFORE have ended, the 26 desktop records are not compared with BEFORE's (UNKNOWN whether equal).
-- The sha256 of the four test files: read at each change of the tree (raw lines above, equal each time); read again when all runs are over.
+- Run and ended on main `6bb77535190828a032d26d6ceb7752ac7fada920`: BEFORE, all four files (`before-emu1` rc 1 and `before-emu2` rc 1, each by its known finding alone: a held line under 4.5; `before-places` rc 0; `before-reading` rc 0).
+- NOT RUN: nothing that n3738, n3741 and n3745 ask. Not asked and not run: the two desktop files at 3.4585; any reading at another number; any run on the engine's later commit over `8a5d88116`; the real headset (UNKNOWN). No run was made twice.
+- The sha256 of the four test files: read at each change of the tree and again after the last run (raw lines above and in `sha-after-runs.txt`): equal each time (MEASURED).
+- The tree after the runs: the main clone still lies detached at main `6bb77535190828a032d26d6ceb7752ac7fada920` with the two emulator files laid in untracked. `git checkout agent/hands` was tried once and git refused it over those two files (its words: "The following untracked working tree files would be overwritten by checkout ... Please move or remove them before you switch branches. Aborting"); nothing was forced and nothing removed. The two are byte-equal copies of the files git holds at `0813b65759419730daaa09893460db3feeaf1816` (sha256 in `sha-after-runs.txt`). Two lines read against each other: n3741 term e ("Nothing else is removed, moved or emptied.") against taking out what n3738 point 3 had me lay in; I take the two copies out and return to `agent/hands` only on the deputy's word.
 
 ## The deputy's note n3740 (7:16 AM MT, Dec 10): my old folders read by git and du, and my least need. And slip 360.
 
@@ -636,7 +659,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: the end of before-reading on main (started 11:10:50 AM MT), then the end steps and the hand-in mail.
+- Next: the deputy's word on the two laid-in copies in the main clone; nothing else is begun.
 
 ## Asks
 
