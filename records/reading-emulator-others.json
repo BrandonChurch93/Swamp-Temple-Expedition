@@ -13,8 +13,8 @@
   "readDistanceM": 1.5,
   "lineComesInTicks": 24,
   "freeDisk": {
-    "atTheStartMb": 746,
-    "leastSeenMb": 719,
+    "atTheStartMb": 705,
+    "leastSeenMb": 704,
     "leastMb": 600
   },
   "site": "the site built by tests/hands/reading-emulator.test.mjs, served as it lies; nothing built by this file",
@@ -56,9 +56,7 @@
     "boardwalk.machete",
     "boardwalk.lantern",
     "crossing.machete",
-    "crossing.lantern"
-  ],
-  "linesNotRead": [
+    "crossing.lantern",
     "causeway.disc",
     "gate.disc",
     "roots.machete",
@@ -68,6 +66,7 @@
     "sideroom.machete",
     "heart.machete"
   ],
+  "linesNotRead": [],
   "darkest": {
     "line": "boardwalk.lantern",
     "ground": 0.0093,
@@ -111,16 +110,7 @@
     }
   ],
   "sessionsFailed": [],
-  "sessionsNotTaken": [
-    "way.causeway.main",
-    "way.gate.main",
-    "way.roots.main",
-    "way.roots.other",
-    "way.flooded.main",
-    "way.flooded.other",
-    "way.sideroom.main",
-    "way.heart.main"
-  ],
+  "sessionsNotTaken": [],
   "sessions": {
     "take.machete": {
       "readAt": "2026-12-10T03:52:51.265Z",
@@ -1211,6 +1201,603 @@
           "shadow": 0.0104,
           "contrastToShadow": 11.9769,
           "contrastToGround": 11.8233
+        }
+      ]
+    },
+    "way.causeway.main": {
+      "readAt": "2026-12-10T04:24:49.447Z",
+      "seconds": 202,
+      "failed": null,
+      "rows": [
+        {
+          "place": "causeway.disc: the dropped words above the disc let go at the start of causeway (causeway.flight)",
+          "preset": "causeway",
+          "thing": "disc",
+          "hand": "main",
+          "startsAt": "causeway.flight",
+          "thingIs": "down",
+          "feet": [
+            0,
+            -1.2,
+            21.75
+          ],
+          "thingLies": [
+            0.224,
+            -0.75,
+            21.0624
+          ],
+          "line": "causeway.disc",
+          "id": "disc.dropped",
+          "held": true,
+          "text": "Pick up the stone disc.",
+          "floats": "above",
+          "at": [
+            0.224,
+            -0.55,
+            21.0624
+          ],
+          "eyes": [
+            0,
+            0.45,
+            21.75
+          ],
+          "distanceM": 1.2341,
+          "lookTiltDeg": -54.1272,
+          "letterHeightM": 0.035,
+          "tick": 810,
+          "tableAt": "causeway.flight",
+          "shownTicks": 24,
+          "lookDraws": true,
+          "pictures": [
+            "reading-emulator-others.causeway.disc.png",
+            "reading-emulator-others.causeway.disc.ground.png"
+          ],
+          "linesOutsideThePicture": [],
+          "rows": [
+            347,
+            375
+          ],
+          "columns": [
+            565,
+            732
+          ],
+          "partOfRun": null,
+          "mostLighter": 207,
+          "letterPixels": 810,
+          "shadowPixels": 517,
+          "ground": 0.0231,
+          "groundLow": 0.0115,
+          "groundHigh": 0.0498,
+          "letters": 0.6377,
+          "shadow": 0.0197,
+          "contrastToShadow": 9.8635,
+          "contrastToGround": 9.4031
+        }
+      ]
+    },
+    "way.gate.main": {
+      "readAt": "2026-12-10T04:27:41.078Z",
+      "seconds": 172,
+      "failed": null,
+      "rows": [
+        {
+          "place": "gate.disc: the dropped words above the disc let go at the start of gate (gate.vines)",
+          "preset": "gate",
+          "thing": "disc",
+          "hand": "main",
+          "startsAt": "gate.vines",
+          "thingIs": "down",
+          "feet": [
+            0,
+            0,
+            1.2
+          ],
+          "thingLies": [
+            0.224,
+            0.05,
+            0.5124
+          ],
+          "line": "gate.disc",
+          "id": "disc.dropped",
+          "held": true,
+          "text": "Pick up the stone disc.",
+          "floats": "above",
+          "at": [
+            0.224,
+            0.25,
+            0.5124
+          ],
+          "eyes": [
+            0,
+            1.65,
+            1.2
+          ],
+          "distanceM": 1.5757,
+          "lookTiltDeg": -62.6818,
+          "letterHeightM": 0.035,
+          "tick": 810,
+          "tableAt": "gate.vines",
+          "shownTicks": 24,
+          "lookDraws": true,
+          "pictures": [
+            "reading-emulator-others.gate.disc.png",
+            "reading-emulator-others.gate.disc.ground.png"
+          ],
+          "linesOutsideThePicture": [],
+          "rows": [
+            350,
+            371
+          ],
+          "columns": [
+            581,
+            712
+          ],
+          "partOfRun": null,
+          "mostLighter": 193,
+          "letterPixels": 490,
+          "shadowPixels": 352,
+          "ground": 0.0385,
+          "groundLow": 0.0148,
+          "groundHigh": 0.0698,
+          "letters": 0.6328,
+          "shadow": 0.0295,
+          "contrastToShadow": 8.5849,
+          "contrastToGround": 7.7158
+        }
+      ]
+    },
+    "way.roots.main": {
+      "readAt": "2026-12-10T04:29:35.846Z",
+      "seconds": 115,
+      "failed": null,
+      "rows": [
+        {
+          "place": "roots.machete: the dropped words above the machete let go at the start of roots (roots.curtains)",
+          "preset": "roots",
+          "thing": "machete",
+          "hand": "main",
+          "startsAt": "roots.curtains",
+          "thingIs": "down",
+          "feet": [
+            0,
+            0,
+            -14.6
+          ],
+          "thingLies": [
+            0.5356,
+            0.006,
+            -15.0859
+          ],
+          "line": "roots.machete",
+          "id": "machete.dropped",
+          "held": true,
+          "text": "Pick up your machete.",
+          "floats": "above",
+          "at": [
+            0.5356,
+            0.1735,
+            -15.0859
+          ],
+          "eyes": [
+            0,
+            1.65,
+            -14.6
+          ],
+          "distanceM": 1.6441,
+          "lookTiltDeg": -63.9055,
+          "letterHeightM": 0.035,
+          "tick": 810,
+          "tableAt": "roots.curtains",
+          "shownTicks": 24,
+          "lookDraws": true,
+          "pictures": [
+            "reading-emulator-others.roots.machete.png",
+            "reading-emulator-others.roots.machete.ground.png"
+          ],
+          "linesOutsideThePicture": [],
+          "rows": [
+            351,
+            371
+          ],
+          "columns": [
+            584,
+            709
+          ],
+          "partOfRun": null,
+          "mostLighter": 201,
+          "letterPixels": 319,
+          "shadowPixels": 344,
+          "ground": 0.087,
+          "groundLow": 0.0164,
+          "groundHigh": 0.2912,
+          "letters": 0.6517,
+          "shadow": 0.0797,
+          "contrastToShadow": 5.4088,
+          "contrastToGround": 5.1235
+        }
+      ]
+    },
+    "way.roots.other": {
+      "readAt": "2026-12-10T04:31:32.479Z",
+      "seconds": 117,
+      "failed": null,
+      "rows": [
+        {
+          "place": "roots.lantern: the dropped words above the lantern let go at the start of roots (roots.curtains)",
+          "preset": "roots",
+          "thing": "lantern",
+          "hand": "other",
+          "startsAt": "roots.curtains",
+          "thingIs": "down",
+          "feet": [
+            0,
+            0,
+            -14.6
+          ],
+          "thingLies": [
+            0.1467,
+            0.15,
+            -15.3081
+          ],
+          "line": "roots.lantern",
+          "id": "lantern.dropped",
+          "held": true,
+          "text": "Pick up your lantern.",
+          "floats": "above",
+          "at": [
+            0.1467,
+            0.45,
+            -15.3081
+          ],
+          "eyes": [
+            0,
+            1.65,
+            -14.6
+          ],
+          "distanceM": 1.4011,
+          "lookTiltDeg": -58.9256,
+          "letterHeightM": 0.035,
+          "tick": 810,
+          "tableAt": "roots.curtains",
+          "shownTicks": 24,
+          "lookDraws": true,
+          "pictures": [
+            "reading-emulator-others.roots.lantern.png",
+            "reading-emulator-others.roots.lantern.ground.png"
+          ],
+          "linesOutsideThePicture": [],
+          "rows": [
+            349,
+            373
+          ],
+          "columns": [
+            577,
+            718
+          ],
+          "partOfRun": null,
+          "mostLighter": 202,
+          "letterPixels": 553,
+          "shadowPixels": 422,
+          "ground": 0.0318,
+          "groundLow": 0.0097,
+          "groundHigh": 0.1169,
+          "letters": 0.6119,
+          "shadow": 0.0209,
+          "contrastToShadow": 9.3315,
+          "contrastToGround": 8.0874
+        }
+      ]
+    },
+    "way.flooded.main": {
+      "readAt": "2026-12-10T04:33:58.525Z",
+      "seconds": 146,
+      "failed": null,
+      "rows": [
+        {
+          "place": "flooded.machete: the dropped words above the machete let go at the start of flooded (flooded.foot)",
+          "preset": "flooded",
+          "thing": "machete",
+          "hand": "main",
+          "startsAt": "flooded.foot",
+          "thingIs": "down",
+          "feet": [
+            0,
+            -2.2,
+            -32.2
+          ],
+          "thingLies": [
+            0.4633,
+            -2.194,
+            -32.7552
+          ],
+          "line": "flooded.machete",
+          "id": "machete.dropped",
+          "held": true,
+          "text": "Pick up your machete.",
+          "floats": "above",
+          "at": [
+            0.4633,
+            -1.05,
+            -32.7552
+          ],
+          "eyes": [
+            0,
+            -0.55,
+            -32.2
+          ],
+          "distanceM": 0.8792,
+          "lookTiltDeg": -34.6605,
+          "letterHeightM": 0.035,
+          "tick": 810,
+          "tableAt": "flooded.foot",
+          "shownTicks": 24,
+          "lookDraws": true,
+          "pictures": [
+            "reading-emulator-others.flooded.machete.png",
+            "reading-emulator-others.flooded.machete.ground.png"
+          ],
+          "linesOutsideThePicture": [],
+          "rows": [
+            343,
+            381
+          ],
+          "columns": [
+            535,
+            768
+          ],
+          "partOfRun": null,
+          "mostLighter": 215,
+          "letterPixels": 1393,
+          "shadowPixels": 870,
+          "ground": 0.0138,
+          "groundLow": 0.0058,
+          "groundHigh": 0.0928,
+          "letters": 0.6955,
+          "shadow": 0.0118,
+          "contrastToShadow": 12.0729,
+          "contrastToGround": 11.6864
+        }
+      ]
+    },
+    "way.flooded.other": {
+      "readAt": "2026-12-10T04:36:29.166Z",
+      "seconds": 151,
+      "failed": null,
+      "rows": [
+        {
+          "place": "flooded.lantern: the dropped words above the lantern let go at the start of flooded (flooded.foot)",
+          "preset": "flooded",
+          "thing": "lantern",
+          "hand": "other",
+          "startsAt": "flooded.foot",
+          "thingIs": "down",
+          "feet": [
+            0,
+            -2.2,
+            -32.2
+          ],
+          "thingLies": [
+            0.0474,
+            -2.05,
+            -32.9216
+          ],
+          "line": "flooded.lantern",
+          "id": "lantern.dropped",
+          "held": true,
+          "text": "Pick up your lantern.",
+          "floats": "above",
+          "at": [
+            0.0474,
+            -1.05,
+            -32.9216
+          ],
+          "eyes": [
+            0,
+            -0.55,
+            -32.2
+          ],
+          "distanceM": 0.8792,
+          "lookTiltDeg": -34.6605,
+          "letterHeightM": 0.035,
+          "tick": 810,
+          "tableAt": "flooded.foot",
+          "shownTicks": 24,
+          "lookDraws": true,
+          "pictures": [
+            "reading-emulator-others.flooded.lantern.png",
+            "reading-emulator-others.flooded.lantern.ground.png"
+          ],
+          "linesOutsideThePicture": [],
+          "rows": [
+            343,
+            381
+          ],
+          "columns": [
+            541,
+            763
+          ],
+          "partOfRun": null,
+          "mostLighter": 207,
+          "letterPixels": 1399,
+          "shadowPixels": 837,
+          "ground": 0.0105,
+          "groundLow": 0.0073,
+          "groundHigh": 0.0939,
+          "letters": 0.6807,
+          "shadow": 0.009,
+          "contrastToShadow": 12.3836,
+          "contrastToGround": 12.0773
+        }
+      ]
+    },
+    "way.heart.main": {
+      "readAt": "2026-12-10T04:40:50.319Z",
+      "seconds": 138,
+      "failed": null,
+      "rows": [
+        {
+          "place": "heart.machete: the dropped words above the machete let go at the start of heart (heart.chamber)",
+          "preset": "heart",
+          "thing": "machete",
+          "hand": "main",
+          "startsAt": "heart.chamber",
+          "thingIs": "down",
+          "feet": [
+            0,
+            -2,
+            -39.5
+          ],
+          "thingLies": [
+            0.224,
+            -1.594,
+            -40.1876
+          ],
+          "line": "heart.machete",
+          "id": "machete.dropped",
+          "held": true,
+          "text": "Pick up your machete.",
+          "floats": "above",
+          "at": [
+            0.224,
+            -1.05,
+            -40.1876
+          ],
+          "eyes": [
+            0,
+            -0.35,
+            -39.5
+          ],
+          "distanceM": 1.0065,
+          "lookTiltDeg": -44.0678,
+          "letterHeightM": 0.035,
+          "tick": 810,
+          "tableAt": "heart.chamber",
+          "shownTicks": 24,
+          "lookDraws": true,
+          "pictures": [
+            "reading-emulator-others.heart.machete.png",
+            "reading-emulator-others.heart.machete.ground.png"
+          ],
+          "linesOutsideThePicture": [],
+          "rows": [
+            344,
+            378
+          ],
+          "columns": [
+            548,
+            753
+          ],
+          "partOfRun": null,
+          "mostLighter": 185,
+          "letterPixels": 1130,
+          "shadowPixels": 671,
+          "ground": 0.0248,
+          "groundLow": 0.0245,
+          "groundHigh": 0.0951,
+          "letters": 0.6732,
+          "shadow": 0.0216,
+          "contrastToShadow": 10.0959,
+          "contrastToGround": 9.6633
+        }
+      ]
+    },
+    "way.sideroom.main": {
+      "readAt": "2026-12-10T04:48:20.724Z",
+      "seconds": 122,
+      "failed": null,
+      "rows": [
+        {
+          "place": "sideroom.machete: the dropped words above the machete let go at the start of sideroom (sideroom.cell)",
+          "preset": "sideroom",
+          "thing": "machete",
+          "hand": "main",
+          "startsAt": "sideroom.cell",
+          "thingIs": "down",
+          "feet": [
+            -5.7045,
+            -0.845,
+            -36.8674
+          ],
+          "walkedOn": {
+            "outOf": "Side passage roof",
+            "toward": [
+              -5.9,
+              -1,
+              -36.9
+            ],
+            "from": [
+              -4.7,
+              -1,
+              -36.7
+            ],
+            "headInTheStateAtFirst": [
+              -4.7,
+              0.45,
+              -36.7
+            ],
+            "eyesOfTheDeviceAtFirst": [
+              -4.7,
+              0.65,
+              -36.7
+            ],
+            "feet": [
+              -5.7045,
+              -0.845,
+              -36.8674
+            ],
+            "tick": 649
+          },
+          "thingLies": [
+            -6.3459,
+            -0.839,
+            -37.2014
+          ],
+          "line": "sideroom.machete",
+          "id": "machete.dropped",
+          "held": true,
+          "text": "Pick up your machete.",
+          "floats": "above",
+          "at": [
+            -6.3459,
+            -0.6715,
+            -37.2014
+          ],
+          "eyes": [
+            -5.7045,
+            0.805,
+            -36.8674
+          ],
+          "distanceM": 1.6441,
+          "lookTiltDeg": -63.9055,
+          "letterHeightM": 0.035,
+          "tick": 858,
+          "tableAt": "sideroom.cell",
+          "shownTicks": 24,
+          "lookDraws": true,
+          "pictures": [
+            "reading-emulator-others.sideroom.machete.png",
+            "reading-emulator-others.sideroom.machete.ground.png"
+          ],
+          "linesOutsideThePicture": [],
+          "rows": [
+            351,
+            371
+          ],
+          "columns": [
+            584,
+            709
+          ],
+          "partOfRun": null,
+          "mostLighter": 202,
+          "letterPixels": 445,
+          "shadowPixels": 326,
+          "ground": 0.0308,
+          "groundLow": 0.0089,
+          "groundHigh": 0.0808,
+          "letters": 0.6306,
+          "shadow": 0.0409,
+          "contrastToShadow": 7.4847,
+          "contrastToGround": 8.4263
         }
       ]
     }
