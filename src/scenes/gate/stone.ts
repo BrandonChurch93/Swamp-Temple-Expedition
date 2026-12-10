@@ -43,6 +43,17 @@ export const handedInBy = (list: { parts: readonly { id: string; madeOf: { files
 /** The made files that the page draws: the rows of the bake's table that this folder's `parts.json` hands in. */
 export const handedIn: Made[] = handedInBy(rows);
 
+/**
+ * True where a part's row reads stand-in in a list of parts: this folder's `parts.json`, the rows that
+ * `parts/PARTS.json` is written from. A made file that the page draws for such a part carries the flag of a
+ * stand-in (`BuiltModel.standIn`, src/core/draw.ts): the `standins` view marks it and the picture's flag counts
+ * it, while the picture draws the file as before. No row's word is changed here: the word is the lead's (the
+ * deputy's note n3641 of Dec 9, 2026, 7:40 PM MT). The word is the first state of `tools.parts.madeBy` in the
+ * config; `stone.test.ts` holds the two together.
+ */
+export const readsStandIn = (part: string, list: { parts: readonly { id: string; state: string }[] } = rows): boolean =>
+  list.parts.some((row) => row.id === part && row.state === 'stand-in');
+
 /** The made files of a thing that moves (the round door, once its file is handed in): each drawn where the thing has moved to, its own place and the thing's way from its rest. Where the list holds no file under that part, nothing: the thing keeps its stand-in. */
 export const carriedBy = (stone: readonly BuiltModel[], part: string, by: readonly number[]): BuiltModel[] =>
   stone.filter((model) => model.part === part).map((model) => ({ ...model, pose: { p: [model.pose.p[0] + by[0], model.pose.p[1] + by[1], model.pose.p[2] + by[2]], q: [...model.pose.q] } }));
@@ -55,7 +66,7 @@ export function stoneOf(sources: WalkSources): BuiltModel[] {
   if (!list) {
     const { stone } = buildOf<StoneBuild>(sources, bake.unit);
     list = handedIn.map((row) => ({
-      is: 'model' as const, part: row.part, unit: bake.unit, standIn: false as const, file: `${folderOf(stone.models)}/${row.file}`,
+      is: 'model' as const, part: row.part, unit: bake.unit, standIn: readsStandIn(row.part), file: `${folderOf(stone.models)}/${row.file}`,
       files: Object.fromEntries(Object.entries(stone.files ?? {}).map(([tier, path]) => [tier, `${folderOf(path)}/${row.file}`])),
       pose: { p: [0, 0, 0], q: [...NO_TURN] },
     }));

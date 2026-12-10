@@ -27,6 +27,7 @@
     "audiomap": "node tools/audiomap.mjs",
     "cut": "node tools/cut.mjs",
     "animatic": "node tools/animatic.mjs",
+    "film": "node tools/film.mjs",
     "parts": "node tools/parts.mjs",
     "hostcheck": "node tools/hostcheck.mjs",
     "judged": "node tools/judged.mjs",

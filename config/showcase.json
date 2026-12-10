@@ -2694,6 +2694,11 @@
       "width": 2720,
       "height": 1530
     },
+    "film": {
+      "width": 3840,
+      "height": 2160,
+      "note": "The final film's frame: film.finalResolution's \"4K only\" in numbers (the lead's ruling of Dec 9, 2026, 6:10 PM MT). A preview run reads formats.preview. The film command reads a size from nowhere else."
+    },
     "window": {
       "maxPixelRatio": 2,
       "maxPixels": 3686400,
@@ -3357,6 +3362,27 @@
         "startNote": "The value of -movflags for a file that is sent or put on a page: the index of the film (the moov box) stands before its frames, so that it starts to play before it is whole. The frames kept without loss are not given it. The build's starting word (Dec 2, 2026)."
       },
       "note": "What npm run animatic and its parts (tools/animatic.mjs, tools/lib/animatic-page.mjs) still held as words in code after the numbers of the rough cut went to film.roughCut: the folder, and the words of the file. They are read by code (tools/lib/animatic-core.mjs, roughCutNumbers), and tools/lib/seq-core.mjs reads the same words for the preview of npm run seq, so that the two write one kind of file. Each key has its own note beside it. Changing a word of `file` changes the bytes of every cut made after it."
+    },
+    "film": {
+      "folder": "out/work/film",
+      "proof": {
+        "maxMeanDifference": 0.5,
+        "everyFrames": 30,
+        "parts": { "across": 8, "down": 6 },
+        "maxPartDifference": 3
+      },
+      "encoder": {
+        "threads": 4,
+        "aqMode": 3,
+        "preset": "slow",
+        "filter": "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p"
+      },
+      "quality": null,
+      "sound": {
+        "encoder": null,
+        "bitrate": null
+      },
+      "note": "The film command's numbers (the lead's ruling of Dec 9, 2026, 6:10 PM MT). proof.maxMeanDifference is the lead's. proof.everyFrames is a first value with no measure behind it. encoder is film.roughCut.encoder's, the filter with the exact rounding added. quality is null for the film tier: the tool refuses a film-tier chunk while it is null, and the lead names it after a measure on a first real chunk, when one is allowed. A run at the preview's size takes the rough cut's own number, film.roughCut.quality. sound.encoder and sound.bitrate are null: a join with sound is refused while they are null. Not repeated here: film.fps, work.renderProcessesPerMachine, work.freeDiskGb, tools.animatic.file, tiers.film. Width and height: formats.preview for a preview run, formats.film for the final, and nowhere else. The second proof (the lead's ruling of Dec 9, 2026, 6:48 PM MT): proof.parts, the frame as 8 across and 6 down equal parts, and proof.maxPartDifference, 3 of 255, the lead's number for the signed mean of a channel over a part, from frames made by code (right at most 1.56, wrong at least 6.46 at 1280 by 720, STATED by tools); it is read again on the first real chunk. It stands beside the first proof; proof.maxMeanDifference does not move."
     },
     "audiomap": {
       "outDir": "out/work/audiomap",

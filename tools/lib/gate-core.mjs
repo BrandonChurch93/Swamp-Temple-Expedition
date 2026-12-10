@@ -1167,12 +1167,290 @@ export function comparisonsLine(ctx) {
   return pass(`${wanted.length} pictures of keys and keysPending each stand in a kept, committed comparison image, none of a stand-in: ${ofViews} beside a view's still drawn in the state its view names, ${ofNone} beside a compare still`);
 }
 
+// ---- Phase 4: the three lines whose record lies under out/keep ---------------------------------------------------------
+// The lead's ruling of Dec 9, 2026, 4:16 PM MT, word for word: "nothing under out/work is a record. A record lies under
+// out/keep, put there by the keep command, held by git, with the hashes of what it was made from; the check holds them to
+// the head, else it reads not there. 4.5: a kept still for each such view. 4.6, 4.8: the walk tool's kept report for those
+// lists." So each of the three reads the records of `npm run keep` that git holds under out/keep, and a record made from
+// another config, layout, code or models than the head's is no record of this head: the line then waits, it does not fail.
+export const KEPT_RECORDS = 'out/keep';
+
+/** The records of `npm run keep` that git holds under out/keep: [{ file, record }]. */
+function keptUnderKeep(ctx, committed) {
+  return [...committed].filter((f) => f.startsWith(`${KEPT_RECORDS}/`) && f.endsWith('.record.json')).sort()
+    .map((file) => { try { return { file, record: JSON.parse(ctx.read(file)) }; } catch { return { file, record: null }; } })
+    .filter((r) => r.record?.tool === 'keep' && typeof r.record.kept === 'string');
+}
+
+/** Whether the paths are the same at the commit and at the head: true, false, or null where git gives no answer. */
+function sameSince(ctx, commit, paths) {
+  if (typeof commit !== 'string' || !/^[0-9a-f]{40}$/.test(commit)) return null;
+  let got = null;
+  try { got = ctx.run('git', ['diff', '--quiet', `${commit}^{commit}`, 'HEAD', '--', ...paths]); } catch { got = null; }
+  return got && got.code === 0 ? true : got && got.code === 1 ? false : null;
+}
+
+/** The two files of the world's data, as the config names them. */
+const worldFiles = (config) => [config.world?.layout?.path, config.world?.inventory?.path].filter((path) => typeof path === 'string' && path);
+
+/**
+ * Why what a record was made from is not what the head holds; null where it is. `made` gives the commit it was made on and
+ * whether the tree had changes then (`changed`), the hashes it carries of whole folders (`folders`, held to
+ * `ctx.codeHashes()`, the hashes `tools/lib/record.mjs` makes) and of single files (`files`, held to `ctx.sha256`), and
+ * the paths it carries no hash of (`since`): those are held by git, the commit against the head.
+ */
+function notOfTheHead(ctx, made) {
+  if (made.changed !== false) return 'it was made on a tree with changes that no commit holds, or its record does not say';
+  const head = typeof ctx.codeHashes === 'function' ? ctx.codeHashes() : null;
+  for (const [folder, sha] of Object.entries(made.folders)) {
+    if (typeof sha !== 'string' || !sha) return `its record carries no hash of ${folder}/`;
+    if (typeof head?.[folder]?.sha256 !== 'string') return `the hash of ${folder}/ at the head cannot be read`;
+    if (head[folder].sha256 !== sha) return `${folder}/ is not as it was when it was made (the hash of ${folder}/ in its record is not the head's)`;
+  }
+  for (const [path, sha] of Object.entries(made.files)) {
+    if (typeof sha !== 'string' || !sha) return `its record carries no hash of ${path}`;
+    if (ctx.sha256(path) !== sha) return `${path} is not as it was when it was made (its hash in the record is not the head's)`;
+  }
+  if (made.since.length) {
+    const same = sameSince(ctx, made.commit, made.since);
+    if (same === null) return `git does not say whether ${made.since.join(', ')} changed since the commit it was made on (${short(String(made.commit ?? 'none named'), 12)})`;
+    if (!same) return `${made.since.join(' or ')} changed since the commit it was made on (${made.commit.slice(0, 9)})`;
+  }
+  return null;
+}
+
+/** The size a view's format names (`formats.<name>` in the config), as { width, height }; null where it names none. */
+function sizeOfView(config, view) {
+  const name = typeof view?.format === 'string' && view.format.startsWith('formats.') ? view.format.slice('formats.'.length) : null;
+  const size = name ? config.formats?.[name] : null;
+  return Number.isInteger(size?.width) && Number.isInteger(size?.height) ? { width: size.width, height: size.height } : null;
+}
+
+/**
+ * One kept still of a walker's view: { fail } where the record is wrong, { wait } where it is no record of this head or
+ * of the built world yet, null where it counts. The still's own record (`npm run still`) lies in the keep record.
+ */
+function keptStillFault(ctx, committed, { file, record }, { id, view }) {
+  const made = record.madeWith.record;
+  if (!record.kept.startsWith(`${KEPT_RECORDS}/`) || !committed.has(record.kept)) return { fail: `${file} names ${record.kept}, which git does not hold under ${KEPT_RECORDS}/` };
+  if (ctx.sha256(record.kept) !== record.sha256 || made.sha256 !== record.sha256) return { fail: `${record.kept} is not the file its records name (another sha256)` };
+  // What a still is made from: the config, the world's two files (their hashes are in its record), the tools that drew it
+  // (their hash is in its record), and the world's code and models (no hash of them in it: held by its commit).
+  const [layout, inventory] = [ctx.config.world?.layout?.path, ctx.config.world?.inventory?.path];
+  const old = notOfTheHead(ctx, {
+    commit: made.code?.commit, changed: made.code?.commitDirty === false && made.drawnBy?.changed === false ? false : null,
+    folders: { tools: made.drawnBy?.tools?.sha256 },
+    files: { 'config/showcase.json': made.code?.config, ...(layout ? { [layout]: made.code?.layout } : {}), ...(inventory ? { [inventory]: made.code?.inventory } : {}) },
+    since: ['src', 'public'],
+  });
+  if (old) return { wait: `${record.kept}: ${old}` };
+  const want = stateOf(view);
+  if (!want) return { fail: `views.${id}.state is not in the config as { preset, tick }: the state the still of ${record.kept} is judged in cannot be held` };
+  const got = stateOf(made.view);
+  if (!got) return { fail: `${record.kept}: the record of its still does not say in which state it was drawn (npm run still -- --scene <scene> --view ${id} writes it)` };
+  if (got.preset !== want.preset || got.tick !== want.tick) return { fail: `${record.kept}: its still was drawn in the preset ${got.preset} at tick ${got.tick}, and views.${id}.state names the preset ${want.preset} at tick ${want.tick}` };
+  if (made.view.ofState !== true) return { fail: `${record.kept}: the record of its still does not say that it was drawn in the state its view names (view.ofState is ${made.view.ofState === false ? 'false: a working still, never the judged one' : 'not there'})` };
+  if (typeof view.tier === 'string' && made.tier !== view.tier) return { fail: `${record.kept} was drawn at the tier ${made.tier ?? '(not named)'}, and views.${id}.tier names ${view.tier}` };
+  const size = sizeOfView(ctx.config, view);
+  if (size && (made.width !== size.width || made.height !== size.height)) return { fail: `${record.kept} is ${made.width} by ${made.height}, and views.${id}.format (${view.format}) names ${size.width} by ${size.height}` };
+  if (made.drawn?.standIn === true) return { wait: `${record.kept} was drawn while a stand-in stood in the world, by its own record` };
+  if (made.drawn?.standIn !== false) return { fail: `${record.kept}: the record of its still does not say whether a stand-in stood in the world it was drawn from` };
+  return null;
+}
+
+/**
+ * "a walker's still for every low view in `views`". The kit names the walker's still of a low view `<unit>.walker`, "the
+ * same place in plan, the same heading, the same state and the same tick as the test view" (kit/08-BUILD-ORDER.md, Phase
+ * 4): in `views` such a view names the low view it stands at (`place.ofView`). Each needs one still of it, kept under
+ * out/keep by `npm run keep` and committed.
+ */
+export function walkerStillsLine(ctx) {
+  const views = ctx.config.views ?? {};
+  const wanted = Object.entries(views).filter(([, view]) => view && typeof view === 'object' && typeof view.place?.ofView === 'string');
+  if (wanted.length === 0) return fail('no view in `views` stands at the place of another (place.ofView): no walker\'s still of a low view is named');
+  const lost = wanted.filter(([, view]) => !views[view.place.ofView] || typeof views[view.place.ofView] !== 'object');
+  if (lost.length) return fail(`${lost.map(([id, view]) => `views.${id} stands at the place of ${view.place.ofView}, which is no view`).join('; ')}`);
+  const committed = committedKept(ctx);
+  if (!committed) return fail('git ls-tree did not run: what is committed cannot be read');
+  const kept = keptUnderKeep(ctx, committed).filter((r) => r.record.madeWith?.record && typeof r.record.madeWith.record === 'object' && typeof r.record.madeWith.record.view?.id === 'string');
+  const waits = []; const faults = []; const fine = [];
+  for (const [id, view] of wanted) {
+    const of = kept.filter((r) => r.record.madeWith.record.view.id === id);
+    if (of.length === 0) { waits.push(`${id} (of ${view.place.ofView}): no still of it is kept`); continue; }
+    const why = of.map((one) => keptStillFault(ctx, committed, one, { id, view }));
+    const good = why.indexOf(null);
+    if (good >= 0) { fine.push(`${id} of ${view.place.ofView} (${of[good].record.kept})`); continue; }
+    const wrong = why.filter((w) => w.fail);
+    if (wrong.length) faults.push(wrong[wrong.length - 1].fail); else waits.push(why[why.length - 1].wait);
+  }
+  if (faults.length) return fail(short(faults.join('; '), 260));
+  if (waits.length) return notThere(`waits for the walker's still of ${waits.length} of the ${wanted.length} low views, kept under ${KEPT_RECORDS}/, committed and made from what the head holds: ${short(waits.join('; '), 220)} (npm run still -- --scene <scene> --view <view>, then npm run keep -- --file <the still> --to ${KEPT_RECORDS}/<folder>, then a commit)`);
+  return pass(`${fine.length} walker's stills kept under ${KEPT_RECORDS}/ and committed, one for each low view, each drawn in the state its view names, at its tier and size, of no stand-in, and made from the config, the layout, the tools, the code and the models the head holds: ${fine.join('; ')}`);
+}
+
+/**
+ * The walk tool's reports that `npm run keep` put under out/keep and git holds: { file, kept, report } each, or
+ * { file, broken }. A kept file of another format is another tool's report and is passed over: it is no fault of the walk's.
+ */
+function keptWalkReports(ctx, committed) {
+  const g = phase2Settings(ctx);
+  return keptUnderKeep(ctx, committed).filter((r) => /\.report\.json$/.test(r.record.kept)).map(({ file, record }) => {
+    if (!record.kept.startsWith(`${KEPT_RECORDS}/`) || !committed.has(record.kept)) return { file, broken: `${file} names ${record.kept}, which git does not hold under ${KEPT_RECORDS}/` };
+    if (ctx.sha256(record.kept) !== record.sha256) return { file, broken: `${record.kept} is not the file its record names (another sha256)` };
+    let report = null;
+    try { report = JSON.parse(ctx.read(record.kept)); } catch { report = null; }
+    if (report?.format !== g.walkReportFormat) return null;
+    if (!Array.isArray(report.setBacks)) return { file, broken: `${record.kept} is a report of the format ${g.walkReportFormat} with no list of set-backs` };
+    return { file, kept: record.kept, report };
+  }).filter(Boolean);
+}
+
+/**
+ * The lists of one test of the walk, read from the walk tool's kept reports. A report belongs to the test where it carries
+ * the block `block`, as a report of `npm run walk -- --set-backs` carries `setBackList`: the list's `name`, the tool's own
+ * `verdict` (PASS or FAIL) with its `why`, and `inputsSha256`, the hash of the list it was played from. Where the walk
+ * tool of the head writes no such block (walk's `--logs` writes `logList` once its log lists are merged; nothing writes
+ * `escapeList` yet), or no report with it is kept, the line reads not there. A report played on a stand-in world, or by another code, config or layout than the
+ * head's, is no record of this head. `judge(lists)` gives { faults, missing, numbers } for the lists that count.
+ */
+function keptListsLine(ctx, { block, what, judge }) {
+  const missing = toolMissing(ctx, 'walk');
+  if (missing) return notThere(`waits for npm run walk on this branch: ${missing}`);
+  const committed = committedKept(ctx);
+  if (!committed) return fail('git ls-tree did not run: what is committed cannot be read');
+  const all = keptWalkReports(ctx, committed);
+  const broken = all.filter((r) => r.broken);
+  if (broken.length) return fail(short(broken.map((r) => r.broken).join('; '), 260));
+  const of = all.filter((r) => r.report[block] && typeof r.report[block] === 'object');
+  if (of.length === 0) return notThere(`waits for the walk tool's kept report of ${what} under ${KEPT_RECORDS}/: ${all.length === 0 ? 'no report of npm run walk is kept there and committed' : `none of the ${all.length} report(s) of npm run walk kept there carries the block \`${block}\``} (npm run walk plays the lists; npm run keep -- --file <each report> --to ${KEPT_RECORDS}/<folder>; then a commit)`);
+  const waits = []; const lists = [];
+  for (const one of of) {
+    const code = one.report.record?.code;
+    const old = notOfTheHead(ctx, { commit: code?.commit, changed: code?.changed, folders: { tools: code?.hashes?.tools?.sha256, src: code?.hashes?.src?.sha256 }, files: {}, since: ['config/showcase.json', ...worldFiles(ctx.config)] });
+    if (old) waits.push(`${one.kept}: ${old}`);
+    else if (one.report.standIn) waits.push(`${one.kept} was played on a stand-in world (${short(String(one.report.standIn), 60)})`);
+    else lists.push({ ...one, list: one.report[block] });
+  }
+  const unsaid = lists.filter((r) => typeof r.list.name !== 'string' || !r.list.name || !['PASS', 'FAIL'].includes(r.list.verdict) || typeof r.list.inputsSha256 !== 'string' || !r.list.inputsSha256);
+  if (unsaid.length) return fail(`${short(unsaid.map((r) => r.kept).join(', '), 160)}: the block \`${block}\` does not give the list's name, the tool's verdict (PASS or FAIL) and the sha256 of its inputs`);
+  const failed = lists.filter((r) => r.list.verdict !== 'PASS');
+  if (failed.length) return fail(`${failed.length} of the ${lists.length} lists of ${what} did not hold, by the walk tool's own verdict: ${short(failed.map((r) => `${r.list.name}: ${r.list.why || 'no reason given'}`).join('; '), 200)}`);
+  const got = judge(lists);
+  if (got.faults.length) return fail(short(got.faults.join('; '), 260));
+  if (got.missing.length || waits.length) return notThere(`waits for the walk tool's kept report of ${what} under ${KEPT_RECORDS}/, made from what the head holds: ${short([...waits, ...got.missing].join('; '), 240)} (${lists.length} list(s) count so far)`);
+  return pass(`${got.numbers}; each list's report kept under ${KEPT_RECORDS}/ by npm run keep and committed, played on no stand-in world, by the tools, the code, the config and the layout the head holds`);
+}
+
+const setBacksOf = (r, cause) => r.report.setBacks.filter((e) => e.cause === cause).length;
+const minutesOf = (lists) => Math.max(...lists.map((r) => (typeof r.report.take?.minutes === 'number' ? r.report.take.minutes : 0)));
+
+/**
+ * "the escape test of step 2 recorded with its numbers" (kit/08-BUILD-ORDER.md, Phase 4, step 2; kit/05-ARCHITECTURE.md,
+ * Tests): in each room of the escape three scripted walkers, one who stops and one who turns back, each caught and set
+ * back to that room's point, and one who keeps moving, never caught; one list for each doorway between two rooms, caught
+ * and set back; and the walkers at the round door, places 0.1 m apart, every one through. The rooms are the causes of
+ * `danger.causes` whose unit is `escape`. The block is `escapeList`: beside the name, the verdict and the hash it gives
+ * `walker` (stops, turns back, keeps moving, doorway, round door) and, but at the round door, `room`, the number of the
+ * room's cause. The tool's verdict is held against the report's own set-backs: "A walker who stops and is never caught is
+ * a fault, and so is a moving walker who is caught."
+ */
+export function escapeTestLine(ctx) {
+  const causes = ctx.config.danger?.causes ?? [];
+  const rooms = causes.map((c, i) => ({ c, i })).filter(({ c }) => c?.unit === 'escape');
+  if (rooms.length === 0) return fail('danger.causes names no cause of the unit `escape`: the rooms of the escape cannot be read');
+  const caught = ['stops', 'turns back', 'doorway']; const free = ['keeps moving', 'round door'];
+  return keptListsLine(ctx, { block: 'escapeList', what: 'the escape test\'s lists', judge(lists) {
+    const faults = []; const missing = [];
+    for (const r of lists) {
+      const { walker, room, name } = r.list;
+      if (![...caught, ...free].includes(walker)) faults.push(`${name}: escapeList.walker names none of ${[...caught, ...free].join(', ')}`);
+      else if (walker !== 'round door' && !rooms.some(({ i }) => i === room)) faults.push(`${name}: escapeList.room names no cause of danger.causes of the unit \`escape\``);
+      else if (caught.includes(walker) && setBacksOf(r, room) === 0) faults.push(`${name}: the walker who ${walker === 'doorway' ? 'turns back through a doorway' : walker} was not set back by ${causes[room].what}, by the report's own set-backs`);
+      else if (free.includes(walker) && r.report.setBacks.length > 0) faults.push(`${name}: the walker ${walker === 'round door' ? 'at the round door' : 'who keeps moving'} was set back ${r.report.setBacks.length} time(s), by the report's own set-backs`);
+    }
+    const has = (walker, room) => lists.some((r) => r.list.walker === walker && (room === undefined || r.list.room === room));
+    for (const { c, i } of rooms) for (const walker of ['stops', 'turns back', 'keeps moving']) if (!has(walker, i)) missing.push(`no list of the walker who ${walker} in ${c.what}`);
+    const doorways = new Set(lists.filter((r) => r.list.walker === 'doorway').map((r) => r.list.room)).size;
+    if (doorways < rooms.length - 1) missing.push(`${doorways} of the ${rooms.length - 1} doorway lists`);
+    const door = lists.filter((r) => r.list.walker === 'round door').length;
+    if (door < 2) missing.push(`${door} list(s) at the round door, where walkers come at places 0.1 m apart`);
+    const count = (names) => lists.filter((r) => names.includes(r.list.walker)).length;
+    return { faults, missing, numbers: `the escape test in ${rooms.length} rooms: ${lists.length} lists, ${count(['stops', 'turns back'])} of walkers who stop or turn back and ${doorways} of doorways, each set back by its room's water (${lists.reduce((n, r) => n + r.report.setBacks.length, 0)} set-backs in all), ${count(['keeps moving'])} of walkers who keep moving and ${door} at the round door, none set back; the longest ran ${lists.length ? minutesOf(lists).toFixed(2) : '0.00'} min` };
+  } });
+}
+
+/**
+ * "the log lists green again on the built `logrun`" (kit/08-BUILD-ORDER.md, Phase 2, step 3, and Phase 4): "Scripted walkers
+ * start from the sill 0.1 s apart through two whole swings ... At least five starts in a row reach the far side of the third
+ * log untouched. One more list starts outside that run, is hit, and ends on the sill. Five and 0.1 s are the test's numbers."
+ * The block is `logList`, as `npm run walk -- --logs` writes it for every start (src/walk/loglists.ts): beside the name, the
+ * verdict and the hash it gives `run` (untouched, or hit), `start` (the start's number in the order of the starts, a whole
+ * number from 0), `starts` (how many starts the run has) and `apartSeconds`. The line is met by five lists whose start
+ * numbers follow each other, each untouched, and one more that starts outside that row and is hit: A COUNT OF FIVE PASSES
+ * THAT DO NOT FOLLOW EACH OTHER IS NOT THE LINE. Until the tool writes the number the line reads not there. The lists are of
+ * one run, 0.1 s apart, one report a start. The tool's verdict is held against the report's own counts: an untouched list
+ * with a touch or a set-back is a fault, and so is a hit list that no log set back. That `logrun` is built is the line of
+ * the stand-ins' own (no stand-in left); this line holds that no report was played on a stand-in world.
+ */
+export function logListsLine(ctx) {
+  const causes = ctx.config.danger?.causes ?? [];
+  const logs = causes.map((c, i) => ({ c, i })).filter(({ c }) => c?.unit === 'logrun').map(({ i }) => i);
+  if (logs.length === 0) return fail('danger.causes names no cause of the unit `logrun`: the set-back of a log cannot be read');
+  const least = 5; const apart = 0.1;
+  const given = (v) => v !== undefined && v !== null;
+  const place = (v) => Number.isInteger(v) && v >= 0;
+  return keptListsLine(ctx, { block: 'logList', what: 'the log lists', judge(lists) {
+    const faults = []; const missing = [];
+    const names = (rows) => short(rows.map((r) => r.list.name).join(', '), 80);
+    for (const r of lists) {
+      const { run, name, start, starts, apartSeconds } = r.list;
+      const touches = r.report.counts?.touches;
+      if (!['untouched', 'hit'].includes(run)) faults.push(`${name}: logList.run names neither untouched nor hit`);
+      else if (run === 'untouched' && (touches !== 0 || r.report.setBacks.length > 0)) faults.push(`${name}: a list that is to pass untouched has ${touches ?? 'no count of'} touch(es) and ${r.report.setBacks.length} set-back(s), by the report's own counts`);
+      else if (run === 'hit' && !logs.some((i) => setBacksOf(r, i) > 0)) faults.push(`${name}: the list that is to be hit was set back by no log, by the report's own set-backs`);
+      if (given(start) && !place(start)) faults.push(`${name}: logList.start is no whole number from 0`);
+      if (given(starts) && !(Number.isInteger(starts) && starts > 0)) faults.push(`${name}: logList.starts is no whole number over 0`);
+      else if (place(start) && given(starts) && start >= starts) faults.push(`${name}: logList.start (${start}) is no start of a run of ${starts} starts`);
+      if (given(apartSeconds) && !(typeof apartSeconds === 'number' && apartSeconds > 0)) faults.push(`${name}: logList.apartSeconds is no number over 0`);
+    }
+    // Until the tool writes the start's number, and the run it is a start of, a row of starts cannot be read.
+    const unnumbered = lists.filter((r) => !given(r.list.start));
+    if (unnumbered.length) missing.push(`${unnumbered.length} of the ${lists.length} lists give no start number (logList.start): ${names(unnumbered)}`);
+    const unsized = lists.filter((r) => !given(r.list.starts) || !given(r.list.apartSeconds));
+    if (unsized.length) missing.push(`${unsized.length} of the ${lists.length} lists do not say how many starts their run has and how far apart they are (logList.starts, logList.apartSeconds): ${names(unsized)}`);
+    // One run, the kit's 0.1 s apart, one report a start: else a start's number is no place in one order.
+    const runs = [...new Set(lists.filter((r) => given(r.list.starts) && given(r.list.apartSeconds)).map((r) => `${r.list.starts} starts ${r.list.apartSeconds} s apart`))];
+    const other = lists.find((r) => typeof r.list.apartSeconds === 'number' && r.list.apartSeconds !== apart);
+    if (runs.length > 1) faults.push(`the lists are not of one run: ${short(runs.join('; '), 120)}`);
+    else if (other) faults.push(`the lists start ${other.list.apartSeconds} s apart, and the kit's test starts them ${apart} s apart`);
+    const numbered = lists.filter((r) => place(r.list.start)).sort((x, y) => x.list.start - y.list.start);
+    numbered.forEach((r, i) => { if (i > 0 && r.list.start === numbered[i - 1].list.start) faults.push(`start ${r.list.start} is carried by two kept reports (${numbered[i - 1].kept}, ${r.kept}): one report a start`); });
+    // The longest row of starts whose numbers follow each other, each untouched; and a hit start outside it.
+    let row = { from: 0, length: 0 };
+    for (let i = 0; i < numbered.length;) {
+      if (numbered[i].list.run !== 'untouched') { i += 1; continue; }
+      let j = i + 1;
+      while (j < numbered.length && numbered[j].list.run === 'untouched' && numbered[j].list.start === numbered[j - 1].list.start + 1) j += 1;
+      if (j - i > row.length) row = { from: numbered[i].list.start, length: j - i };
+      i = j;
+    }
+    const outside = numbered.find((r) => r.list.run === 'hit' && (r.list.start < row.from || r.list.start >= row.from + row.length));
+    const passed = lists.filter((r) => r.list.run === 'untouched').length; const hit = lists.filter((r) => r.list.run === 'hit').length;
+    if (row.length < least) missing.push(`${row.length} of at least ${least} lists that pass the three logs untouched and follow each other by their start numbers (${passed} untouched in all)`);
+    if (!outside) missing.push('no list that is hit and ends on the sill, starting outside that row');
+    return { faults, missing, numbers: `the log lists: ${passed} pass the three logs untouched (the kit asks at least ${least} starts in a row) and ${hit} ${hit === 1 ? 'is' : 'are'} hit and set back, by the walk tool's verdict and by each report's own counts; in a row: starts ${row.from} to ${row.from + row.length - 1} of ${numbered[0]?.list.starts}, ${row.length} that follow each other ${apart} s apart; outside that row start ${outside?.list.start} is hit` };
+  } });
+}
+
 const phase4 = [
   { match: /^a sheet written for every unit$/, run: sheetsLine },
   { match: /^every unit built with no stand-in left$/, run: builtLine },
   { match: /^parts check green for those units$/, run: partsLine },
   { match: /^a comparison image for every picture in `keys` and `keysPending`$/, run: comparisonsLine },
+  { match: /^a walker's still for every low view in `views`$/, run: walkerStillsLine },
+  { match: /^the escape test of step 2 recorded with its numbers$/, run: escapeTestLine },
   { match: /^`npm run walk` still ends in the last state, and every set-back list still ends where it should$/, run: walkLine },
+  { match: /^the log lists green again on the built `logrun`\.?$/, run: logListsLine },
 ];
 
 export const CHECKS = { 0: { gate: phase0, machine: machine0 }, 1: { gate: phase1, machine: machineAlways }, 2: { gate: phase2, machine: machineAlways }, 3: { gate: phase3, machine: machineAlways }, 4: { gate: phase4, machine: machineAlways } };

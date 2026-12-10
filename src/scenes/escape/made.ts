@@ -44,13 +44,24 @@ export const handedInBy = (list: { parts: readonly { id: string; madeOf: { files
 /** The made files that the page draws: the rows of the bake's table that this folder's `parts.json` hands in. */
 export const handedIn: Made[] = handedInBy(rows);
 
+/**
+ * True where a part's row reads stand-in in a list of parts: this folder's `parts.json`, the rows that
+ * `parts/PARTS.json` is written from. A made file that the page draws for such a part carries the flag of a
+ * stand-in (`BuiltModel.standIn`, src/core/draw.ts): the `standins` view marks it and the picture's flag counts
+ * it, while the picture draws the file as before. No row's word is changed here: the word is the lead's (the
+ * deputy's notes n3658 and n3659 of Dec 9, 2026, 8:54 and 8:55 PM MT: the torrents). The word is the first
+ * state of `tools.parts.madeBy` in the config; `made.test.ts` holds the two together.
+ */
+export const readsStandIn = (part: string, list: { parts: readonly { id: string; state: string }[] } = rows): boolean =>
+  list.parts.some((row) => row.id === part && row.state === 'stand-in');
+
 /** The made file of one part as the page draws it, where a file is handed in for it: moved from its place in the layout by `by` metres, with the same file of a smaller set for each tier the config names one for. */
 export function madeOf(sources: WalkSources, part: string, by: readonly number[] = [0, 0, 0]): BuiltModel | undefined {
   const row = handedIn.find((r) => r.part === part);
   if (!row) return undefined;
   const made = buildOf<MadeBuild>(sources, bake.unit).stone;
   const files = Object.fromEntries(Object.entries(made.files ?? {}).map(([tier, path]) => [tier, `${folderOf(path)}/${row.file}`]));
-  return { is: 'model', part, unit: bake.unit, standIn: false, file: `${folderOf(made.models)}/${row.file}`, files, pose: { p: [by[0], by[1], by[2]], q: [...NO_TURN] } };
+  return { is: 'model', part, unit: bake.unit, standIn: readsStandIn(part), file: `${folderOf(made.models)}/${row.file}`, files, pose: { p: [by[0], by[1], by[2]], q: [...NO_TURN] } };
 }
 
 /** The dressing as the page draws it: each part of the table's `dressing` whose file is handed in, at its place in the layout, lower by `downM` metres. */
