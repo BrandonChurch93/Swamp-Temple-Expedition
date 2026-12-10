@@ -2,7 +2,7 @@
 // Everything is read by code: the layout, the config, the table, the drawing.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { faultsOf, standInsOf, type DrawList, type FolderDrawing, type StandIn } from '../../src/core/draw.ts';
+import { faultsOf, standInsOf, type DrawList, type FolderDrawing, type Pose, type StandIn, type WaterShape } from '../../src/core/draw.ts';
 import { Stream } from '../../src/core/random.ts';
 import { foundPose, gripPoint } from '../../src/hands/places.ts';
 import { areaOf, buildOf, partOf, roleOf } from '../../src/scenes/area.ts';
@@ -155,27 +155,50 @@ export function handAt(state: WorldState, hand: 'main' | 'other', p: readonly nu
 
 const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
 
-/** The faults of a unit's drawing against the layout: every thing of its area, at its size and place, under its part id. */
-export function layoutFaults(unit: string, list: DrawList): string[] {
+/**
+ * A built sheet of water, as the plan for the drawing contract words it (agent/core-state-report 271087dba,
+ * plan-built-water.md, section 2): a thing that says `is: 'water'`, carries the flag `standIn: false` and lies as a
+ * stand-in sheet lies (the same shape, the same pose). src/core/draw.ts does not hold the kind yet, so it is known
+ * here by its data alone; once the contract holds it, this reads the contract's own `waterSheetsOf`.
+ */
+export interface BuiltSheet { is: 'water'; part: string; unit: string; standIn: false; piece?: string; shape: WaterShape; pose: Pose }
+
+/** Every thing of a list that says it is a built sheet of water, whatever else it carries. */
+export const builtSheetsOf = (list: readonly unknown[]): BuiltSheet[] => list.filter((thing): thing is BuiltSheet => typeof thing === 'object' && thing !== null && (thing as { is?: unknown }).is === 'water');
+
+/**
+ * The faults of a unit's drawing against the layout: every thing of its area, at its size and place, under its part id.
+ * `list` is what the unit's test hands in: the stand-ins of the drawing and the layout's own stand-in of every part a
+ * model stands for. The built sheets of water are taken here, from `drawnAs`: what the unit draws as it starts, or the
+ * list a test names. A water of the layout is found once, as a stand-in sheet of `list` or as a built sheet of
+ * `drawnAs`, and is held to the same sums in either kind; found in neither it is drawn 0 times, in both 2 times.
+ */
+export function layoutFaults(unit: string, list: DrawList, drawnAs: readonly unknown[] = drawn(unit, makeState(world, SEED, unit))): string[] {
   const faults = faultsOf(list, Object.keys(sources.config.units));
   const build = buildOf(sources, unit);
   const things = standInsOf(list);
   for (const thing of list) if (thing.is !== 'standin' || thing.unit !== unit || thing.standIn !== true) faults.push(`a thing of the list is no stand-in of ${unit}`);
+  const sheets = builtSheetsOf(drawnAs);
+  for (const sheet of sheets) {
+    if (sheet.unit !== unit || sheet.standIn !== false) faults.push(`a built sheet of water of the drawing ("${String(sheet.part)}") is not one of ${unit} that carries the flag false`);
+    if (sheet.shape?.kind !== 'water' || !Array.isArray(sheet.shape.outline) || !Array.isArray(sheet.pose?.p) || !Array.isArray(sheet.pose?.q)) faults.push(`a built sheet of water of the drawing ("${String(sheet.part)}") has not a water's shape and a pose`);
+  }
+  const whole = sheets.filter((sheet) => sheet.shape?.kind === 'water' && Array.isArray(sheet.shape.outline) && Array.isArray(sheet.pose?.p) && Array.isArray(sheet.pose?.q));
   // A thing a hand carries (a tool of the table, named among the unit's things by its id) is the hands' thing in
   // every state: src/hands/ draws it where it lies found, and no scene draws it (the lead's ruling 5, 4:00 AM MT).
   const carried = world.table.tools.map((t) => build.things[t.id]).filter((name) => name !== undefined);
   for (const solid of areaOf(sources, unit).solids) {
     if (build.others.includes(solid.name)) continue;
     if (carried.includes(solid.name)) {
-      if (things.some((t) => t.part === partOf(unit, solid.name))) faults.push(`"${solid.name}" is drawn, and it is the hands' to draw`);
+      if (things.some((t) => t.part === partOf(unit, solid.name)) || sheets.some((t) => t.part === partOf(unit, solid.name))) faults.push(`"${solid.name}" is drawn, and it is the hands' to draw`);
       continue;
     }
     // A thing that moves and that the unit names as its own (its vines, its door) has no role among the still things.
     const role = solid.moves && Object.values(build.things).includes(solid.name) ? 'solids' : roleOf(sources, unit, solid.kind);
-    const found = things.filter((t) => t.part === partOf(unit, solid.name) && t.piece === undefined);
+    const found = [...things, ...whole].filter((t) => t.part === partOf(unit, solid.name) && t.piece === undefined);
     if (role === 'notDrawn') { if (found.length) faults.push(`"${solid.name}" is drawn and its kind is not`); continue; }
     if (found.length !== 1) { faults.push(`"${solid.name}" is drawn ${found.length} times`); continue; }
-    const [t] = found as [StandIn];
+    const [t] = found as [StandIn | BuiltSheet];
     const size = solid.size as number[];
     const turn = solid.turn_y_deg ?? 0;
     const half = (turn * Math.PI) / 360;
