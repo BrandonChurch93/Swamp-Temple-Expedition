@@ -1,0 +1,110 @@
+THE DRAW SECONDS TEST WITHOUT A BOUND ON THE WALL CLOCK: HANDED IN (n3728, the deputy, 5:50 AM MT, Dec 10)
+tools_builder, 6:13 AM MT, Dec 10, 2026.
+
+STARTED UNDER THE LEAD'S LINE of 5:30 AM, as the deputy's note copies it: "An item plainly inside lead-2204 that
+needs no ruling of mine may start at once on its builder's own branch; say so in the paper. In doubt it waits.
+Nothing lands without my word." It is a test of the tools alone, on my own branch. It lands on the lead's word,
+in a later batch, never by me.
+
+SLIP 67, MINE: my memory was cut at about 5:57 AM, the test's change laid and uncommitted and the load run in
+flight, and ONE step came before the re-read: one poll of the running load command, which gave back nothing but
+that it ran. Nothing was written, committed, pushed or mailed by it. The short re-read (n3479) was then run
+alone (begun 5:58:32 AM, stamped 5:58:45 AM) and its truncated middle read whole from the saved files: n3700
+n3699 n3698, n3690 n3689 n3687, n3612 n3593 lead0325 n3571 lead0306; the other open notes stood whole on the
+screen. The commit, the push and this paper were made after it.
+
+HEAD    agent/tools-draw-seconds-clock fcece37ff6e562025be07f21a21ef8024a4d7601, my own branch, new on origin,
+        ONE commit over lead/batch22 c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3.
+        As Brandon, the trailer once; pushed over nothing, no force; read back by git ls-remote.
+FILE    tests/tools/draw-seconds.test.mjs alone: 49 added, 7 removed; 8 cases (7 before).
+        NO TOOLS CODE CHANGES: no line of tools/, none of src/. No paper of the repo.
+
+THE WAY CHOSEN, AND WHY, IN ONE LINE: a clock handed in, because the two parts held against each other would
+still be two readings of the wall clock, which load can move, while under a made clock no wall time is read at
+all and every figure is exact.
+
+HOW IT IS HANDED IN: the tool reads two clocks, performance.now inside the page's lines and
+process.hrtime.bigint in node (tools/lib/capture.mjs, readDrawn). The test's underMadeClock puts ONE made clock
+behind both (vi.spyOn of each), and time passes on it only where the test's own page says so: its draw
+(drawMs), its packing (packMs), its answer's way (wayMs). Both clocks are put back when the case ends, also
+where it fails; the case itself holds that they are the machine's own again. Because the tool's own clocks are
+stood in for at their source, no argument is added to any function of the tools.
+
+EVERY EXISTING LINE OF THE TEST CHANGED OR GONE (numbers of c4b0a0a6e; a line too long for this paper is broken
+at " \"; unbroken in standins/raw-clock/test-old-and-new.diff)
+  11  OLD  import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+      NEW  import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+  37  OLD  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+      NEW  const wait = (ms) => (made ? Promise.resolve(made.pass(ms)) : \
+           new Promise((done) => setTimeout(done, ms)));                              (now line 57)
+  38  OLD  /** Keeps the thread for `ms` milliseconds: work that no wait gives away, as the packing of pixels \
+           is. */
+      NEW  /** Keeps the thread for `ms` milliseconds: work that no wait gives away, as the packing of pixels \
+           is. Under a made clock `ms` pass on that clock and the thread is not kept. */  (a comment; now 58)
+  39  OLD  const work = (ms) => { const until = performance.now() + ms; while (performance.now() < until); };
+      NEW  const work = (ms) => { if (made) return made.pass(ms); const until = performance.now() + ms; \
+           while (performance.now() < until); };                                      (now line 59)
+ 110  OLD      expect(slowDraw.handBackSeconds).toBeLessThan(0.1);                    REMOVED
+ 114  OLD      expect(slowPack.pageDrawSeconds).toBeLessThan(0.1);                    REMOVED
+ 118  OLD      expect(slowWay.pageDrawSeconds).toBeLessThan(0.1);                     REMOVED
+  Lines 37 and 39 are no expects: outside a made clock each does what it did, letter for letter. The case of
+  line 106 keeps its title and every other line; its four lower bounds (the slowed side and the whole at least 0.14 s
+  after 150 ms) stay, and load can only lengthen those. Two comment lines are added at its end. No other expect
+  changes value; no case is removed. After the commit the file holds no upper bound on a wall time: the four
+  toBeLessThanOrEqual left (lines 114, 138, 211, 226 of the commit) are sums of figures.
+
+WHAT IS NEW (all named as new): the made clock (lines 37 to 55), the comment of wait (56), and ONE case, line
+144: "give the slowed side the time whole and the other side none, read under a clock of this test's own: no
+time of the wall clock is in it, so no load of the machine moves a figure". It draws the same three draws as
+the case before, and one more, and holds [seconds, pageDrawSeconds, handBackSeconds] to the millionth:
+  a slow draw (150 ms)                    [0.15, 0.15, 0]      what line 110 held: the hand-back takes none
+  a slow packing (150 ms)                 [0.15, 0, 0.15]      what line 114 held: the page's call takes none
+  a slow way to node (150 ms), a still    [0.15, 0, 0.15]      what line 118 held: the page's call takes none
+  each its own (60, 30 and 20 ms)         [0.11, 0.06, 0.05]
+  It is stricter than the three lines were: "under 0.1 s" has become "0".
+
+RED FIRST, MEASURED (standins/raw-clock/c1-red-first.txt; each run with who, head, command, rc; vitest in node,
+my sparse tree; broken copies of the tools code, never committed: broken.py.txt, broken-b1..b7.diff)
+ PART A, which of my broken copies the three lines caught, the test as on lead/batch22:
+  b1 (5:29 AM: handBack written as the whole)          red at 110 (and 77, 94, 169)
+  b4 (5:29 AM: the page's clock stopped after pixels)  red at 113, the line before 114, which ends the case
+  b2, b3, b5 (5:29 AM)                                 not caught by 110, 114 or 118: they bit at 162, 182, 200;
+                                                       at 201; at 81, 128, 201 (standins/raw-split/s1-red-first.txt)
+  So of the five copies of 5:29 AM, line 110 caught one (b1); 114 stood behind 113 for b4; 118 caught none.
+  Two copies made NEW for this item, so that 114 and 118 each have one that reaches them:
+  b6 (pageDraw written as the whole)                   red at 114 (and 77, 94, 169)
+  b7 (for a still alone pageDraw written as the whole) red at 118 (and 94)
+ PART B, the new test against all seven, each rc 1:
+  b1 5 red of 8, the new case at 155     b2 3 red of 8     b3 1 red of 8
+  b4 3 red of 8, the new case at 157     b5 3 red of 8
+  b6 5 red of 8, the new case at 157     b7 3 red of 8, the new case at 159
+  CLEAN (the tools code as on lead/batch22): 8 of 8, rc 0.
+  Every copy the three lines caught (b1, b6, b7) and b4 is caught by the new case; b2, b3, b5 are red as before.
+
+UNDER LOAD, MEASURED, AND WHAT IT DOES NOT SHOW (c3-under-load.txt, c3b-under-load-low-priority.txt)
+  64 busy loops on 4 processors, load average 64 to 66, six runs each:
+    the test as on lead/batch22   6 of 6 runs green (7 of 7, rc 0)
+    the new test                  6 of 6 runs green (8 of 8, rc 0)
+  16 busy loops and the test at niceness 10, three runs: the test as on lead/batch22 3 of 3 green.
+  SO THE THREE LINES DID NOT TURN RED UNDER LOAD ON MY MACHINE, in 9 runs. That they can is the deputy's word
+  (STATED) and follows from what they read, a wall time under a bound; I have not shown it. What is MEASURED is
+  that the new case reads no wall time: its figures are exact to the millionth in every run, loaded or not.
+
+THE RUNS, MEASURED (vitest in node, my sparse tree)
+  before the commit (c2-...txt): the file with tests/core/capture-lib.test.mjs 15 of 15, rc 0; the fifteen
+    named files 237 passed, 4 skipped, 1 red, rc 1; tsc rc 0.
+  on the commit (c4-on-the-commit.txt): the same three, the same counts.
+  The one red is my sparse tree's baseline, as in every hand-in before: tests/tools/parts.test.mjs 603:24 (329
+  faults, files my tree does not hold); the deputy's whole tree has it green (n3709, point 7: STATED).
+
+NOT RUN: tests/tools whole (the deputy's, each file alone, in a whole tree); determinism's tests; the page
+  test; any page of the world; any still or frame of a real page; any build. No picture was made or opened.
+UNKNOWN, unchanged: how the 81.706 s of the still of point 7 (the deputy's figure, STATED) part.
+LIMIT OF THE NEW CASE, said plainly: it stands in for the two clocks by their names. If the tool one day reads
+  another clock (Date.now, performance.timeOrigin), the case would read wall time again and its exact figures
+  would turn red, which names the change; it would not pass in silence.
+
+RAW (standins/raw-clock/, 18 files): c1-red-first.txt, c2-fifteen-files-capture-lib-and-tsc.txt,
+  c3-under-load.txt, c3b-under-load-low-priority.txt, c4-on-the-commit.txt, broken-b1.diff to broken-b7.diff,
+  broken.py.txt, run.sh.txt, load.sh.txt, load2.sh.txt, test-old-and-new.diff, draw-seconds.test.mjs.txt (the
+  test as committed).

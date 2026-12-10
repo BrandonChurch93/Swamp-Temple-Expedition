@@ -1,0 +1,12 @@
+#!/bin/sh
+# usage: load.sh <spinners> <runs>   (from out/work/water-wt): runs the file <runs> times beside <spinners> busy loops
+N="$1"; RUNS="$2"; PIDS=""
+i=0; while [ $i -lt $N ]; do ( while :; do :; done ) & PIDS="$PIDS $!"; i=$((i+1)); done
+echo "spinners started: $N on $(nproc) processors; load average before the runs: $(cut -d' ' -f1-3 /proc/loadavg)"
+r=1; while [ $r -le $RUNS ]; do
+  OUT=$(NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs 2>&1); RC=$?
+  echo "run $r: rc $RC; $(echo "$OUT" | grep 'Tests  ' | sed 's/^ *//'); $(echo "$OUT" | grep -o 'draw-seconds.test.mjs:[0-9]*:[0-9]*' | tr '\n' ' ')"
+  r=$((r+1))
+done
+echo "load average after the runs: $(cut -d' ' -f1-3 /proc/loadavg)"
+kill $PIDS 2>/dev/null; wait 2>/dev/null

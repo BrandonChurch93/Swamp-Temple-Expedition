@@ -1,0 +1,13 @@
+diff --git a/tools/still.mjs b/tools/still.mjs
+index 2c9818c43..823ba73ac 100644
+--- a/tools/still.mjs
++++ b/tools/still.mjs
+@@ -196,7 +196,7 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
+     const record = recordOf(session, {
+       what: preset !== null ? 'one still of the world, the walker at a preset' : isFrame ? 'one frame of a take' : view ? (view.ofState ? 'one view of the world, in the state the view names' : 'one view of the world at a tick asked for, NOT the state the view names: a working still, never the judged one') : 'one view',
+       file: relative(rootPath(), to), sha256: drawn.sha256, pixelSha256: drawn.pixelSha256,
+-      width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), pageDrawSeconds: thousandths(drawn.pageDrawSeconds), handBackSeconds: thousandths(drawn.handBackSeconds), loadSeconds: +session.loadSeconds.toFixed(3),
++      width: drawn.width, height: drawn.height, tier, diagnostic, seconds: +drawn.seconds.toFixed(3), pageDrawSeconds: thousandths(drawn.pageDrawSeconds), loadSeconds: +session.loadSeconds.toFixed(3),
+       drawn: drawn.record, take: drawn.take ?? null, view,
+       drawnBy: readToolState(),
+       // The count of what the still holds, stand-in and built, with its own word of the state it is of; left out where the world is not drawn.

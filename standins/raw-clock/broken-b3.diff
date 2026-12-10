@@ -1,0 +1,13 @@
+diff --git a/tools/still.mjs b/tools/still.mjs
+index 2c9818c43..4d74a7f6f 100644
+--- a/tools/still.mjs
++++ b/tools/still.mjs
+@@ -48,7 +48,7 @@ import { captureOfHead } from './lib/site-head.mjs';
+ export const FLAGS = ['view', 'frame', 'take', 'tier', 'width', 'height', 'format', 'diagnostic', 'out', 'pieces', 'scene', 'preset', 'seed', 'tick'];
+ 
+ /** Seconds to three places as a record holds them; null for what is no time (not a number, not finite): never 0, never NaN. */
+-const thousandths = (seconds) => (typeof seconds === 'number' && Number.isFinite(seconds) ? +seconds.toFixed(3) + 0 : null);
++const thousandths = (seconds) => (typeof seconds === 'number' && Number.isFinite(seconds) ? +seconds.toFixed(3) + 0 : 0);
+ 
+ /** The tick of --tick: a whole number of 0 or more, as a number (the page refuses a string). Throws on anything else. */
+ function tickOf(word) {

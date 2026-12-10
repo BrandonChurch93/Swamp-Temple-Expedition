@@ -1,0 +1,13 @@
+diff --git a/tools/lib/capture.mjs b/tools/lib/capture.mjs
+index 459b8ea30..2dd83f179 100644
+--- a/tools/lib/capture.mjs
++++ b/tools/lib/capture.mjs
+@@ -211,7 +211,7 @@ export async function openShowcase({ mode = 'capture', width, height, tier, quer
+  * Both are null where `pageDrawMs` is no time (no number, not finite, below 0): never 0 and never NaN.
+  */
+ export function partsOfSeconds(seconds, pageDrawMs) {
+-  if (typeof pageDrawMs !== 'number' || !Number.isFinite(pageDrawMs) || pageDrawMs < 0) return { pageDrawSeconds: null, handBackSeconds: null };
++  if (typeof pageDrawMs !== 'number' || !Number.isFinite(pageDrawMs) || pageDrawMs < 0) return { pageDrawSeconds: 0, handBackSeconds: seconds };
+   const pageDrawSeconds = pageDrawMs / 1000;
+   return { pageDrawSeconds, handBackSeconds: seconds - pageDrawSeconds };
+ }

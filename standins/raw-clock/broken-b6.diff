@@ -1,0 +1,13 @@
+diff --git a/tools/lib/capture.mjs b/tools/lib/capture.mjs
+index 459b8ea30..50e607e0b 100644
+--- a/tools/lib/capture.mjs
++++ b/tools/lib/capture.mjs
+@@ -213,7 +213,7 @@ export async function openShowcase({ mode = 'capture', width, height, tier, quer
+ export function partsOfSeconds(seconds, pageDrawMs) {
+   if (typeof pageDrawMs !== 'number' || !Number.isFinite(pageDrawMs) || pageDrawMs < 0) return { pageDrawSeconds: null, handBackSeconds: null };
+   const pageDrawSeconds = pageDrawMs / 1000;
+-  return { pageDrawSeconds, handBackSeconds: seconds - pageDrawSeconds };
++  return { pageDrawSeconds: seconds, handBackSeconds: seconds - pageDrawSeconds };
+ }
+ 
+ async function readDrawn(session, draw, arg, at = null) {

@@ -1,0 +1,13 @@
+#!/bin/sh
+# usage: load2.sh <spinners> <runs> <nice>   (from out/work/water-wt): runs the file <runs> times, at niceness <nice>,
+# beside <spinners> busy loops of niceness 0: the test as the slow one of a loaded machine
+N="$1"; RUNS="$2"; NICE="$3"; PIDS=""
+i=0; while [ $i -lt $N ]; do ( while :; do :; done ) & PIDS="$PIDS $!"; i=$((i+1)); done
+echo "spinners started: $N (niceness 0) on $(nproc) processors; the test at niceness $NICE; load average before the runs: $(cut -d' ' -f1-3 /proc/loadavg)"
+r=1; while [ $r -le $RUNS ]; do
+  OUT=$(NO_COLOR=1 nice -n "$NICE" npx vitest run tests/tools/draw-seconds.test.mjs 2>&1); RC=$?
+  echo "run $r: rc $RC; $(echo "$OUT" | grep 'Tests  ' | sed 's/^ *//'); $(echo "$OUT" | grep -o 'draw-seconds.test.mjs:[0-9]*:[0-9]*' | tr '\n' ' '); $(echo "$OUT" | grep 'AssertionError' | cut -c1-110 | tr '\n' ';')"
+  r=$((r+1))
+done
+echo "load average after the runs: $(cut -d' ' -f1-3 /proc/loadavg)"
+kill $PIDS 2>/dev/null; wait 2>/dev/null

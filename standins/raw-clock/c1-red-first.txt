@@ -1,0 +1,896 @@
+RUN BY tools_builder, 5:54:29 AM MT, Dec 10, out/work/water-wt (sparse), PART A, THE TEST AS ON lead/batch22 c4b0a0a6e (lines 110, 114, 118 in it), BROKEN COPY b1 of the tools code (never committed): which line bites
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tools/lib/capture.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/draw-seconds.test.mjs (7 tests | 4 failed) 972ms
+     × are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time 12ms
+     × come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on 3ms
+     × put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's 152ms
+     ✓ are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests) 1ms
+     × names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 234ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed 230ms
+     ✓ writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said  335ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time
+AssertionError: expected { pageDrawSeconds: 80, …(1) } to deeply equal { pageDrawSeconds: 80, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "handBackSeconds": NumberCloseTo 1.706 (9 digits),
++   "handBackSeconds": 81.706,
+    "pageDrawSeconds": 80,
+  }
+
+ ❯ tests/tools/draw-seconds.test.mjs:77:51
+     75| describe('the two parts of the seconds of a draw', () => {
+     76|   it('are the page\'s call whole and the rest of the seconds; both nul…
+     77|     expect(capture.partsOfSeconds(81.706, 80000)).toEqual({ pageDrawSe…
+       |                                                   ^
+     78|     expect(capture.partsOfSeconds(0.25, 0)).toEqual({ pageDrawSeconds:…
+     79|     for (const none of [undefined, null, NaN, Infinity, -Infinity, -1,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on
+AssertionError: frame: expected 0.000022415999999907392 to be less than or equal to 1e-9
+ ❯ tests/tools/draw-seconds.test.mjs:94:93
+     92|       expect(typeof drawn.handBackSeconds, draw).toBe('number');
+     93|       expect(drawn.pageDrawSeconds, draw).toBeGreaterThanOrEqual(0);
+     94|       expect(Math.abs(drawn.pageDrawSeconds + drawn.handBackSeconds - …
+       |                                                                                             ^
+     95|       // The page is asked as before: its draw, then its pixels, once …
+     96|       expect(page.calls.map((c) => c[0]), draw).toEqual([draw, 'pixels…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's
+AssertionError: expected 0.150870686 to be less than 0.1
+ ❯ tests/tools/draw-seconds.test.mjs:110:38
+    108|     const slowDraw = await capture.drawFrame(pageOf({ drawMs: 150 }).s…
+    109|     expect(slowDraw.pageDrawSeconds).toBeGreaterThanOrEqual(0.14);
+    110|     expect(slowDraw.handBackSeconds).toBeLessThan(0.1);
+       |                                      ^
+    111|     // A draw that takes no time and a slow packing: the time is the h…
+    112|     const slowPack = await capture.drawFrame(pageOf({ packMs: 150 }).s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the record of a still, and the two parts of its seconds > names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001
+AssertionError: expected 0.06 to be less than or equal to 0.001000001
+ ❯ tests/tools/draw-seconds.test.mjs:169:90
+    167|         expect(wholeThousandths(record[key]), key).toBe(true);
+    168|       }
+    169|       expect(Math.abs(record.pageDrawSeconds + record.handBackSeconds …
+       |                                                                                          ^
+    170|       expect(record.pageDrawSeconds).toBeGreaterThanOrEqual(0.05);
+    171|       expect(record.handBackSeconds).toBeGreaterThanOrEqual(0.05);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  12:54:30
+   Duration  1.73s (transform 149ms, setup 0ms, import 580ms, tests 972ms, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 5:54:32 AM MT, Dec 10, out/work/water-wt (sparse), PART A, THE TEST AS ON lead/batch22 c4b0a0a6e (lines 110, 114, 118 in it), BROKEN COPY b4 of the tools code (never committed): which line bites
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tools/lib/capture.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/draw-seconds.test.mjs (7 tests | 2 failed) 1107ms
+     ✓ are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time 5ms
+     ✓ come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on 5ms
+     × put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's 310ms
+     ✓ are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests) 1ms
+     × names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 236ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed 211ms
+     ✓ writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said  334ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's
+AssertionError: expected 0.000142085000000014 to be greater than or equal to 0.14
+ ❯ tests/tools/draw-seconds.test.mjs:113:38
+    111|     // A draw that takes no time and a slow packing: the time is the h…
+    112|     const slowPack = await capture.drawFrame(pageOf({ packMs: 150 }).s…
+    113|     expect(slowPack.handBackSeconds).toBeGreaterThanOrEqual(0.14);
+       |                                      ^
+    114|     expect(slowPack.pageDrawSeconds).toBeLessThan(0.1);
+    115|     // A draw and a packing that take no time, and a slow way to node:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the record of a still, and the two parts of its seconds > names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001
+AssertionError: expected 0.031 to be greater than or equal to 0.05
+ ❯ tests/tools/draw-seconds.test.mjs:171:38
+    169|       expect(Math.abs(record.pageDrawSeconds + record.handBackSeconds …
+    170|       expect(record.pageDrawSeconds).toBeGreaterThanOrEqual(0.05);
+    171|       expect(record.handBackSeconds).toBeGreaterThanOrEqual(0.05);
+       |                                      ^
+    172|     }
+    173|     expect(kept).toEqual(JSON.parse(JSON.stringify(made.record)));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  12:54:33
+   Duration  1.93s (transform 131ms, setup 0ms, import 605ms, tests 1.11s, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 5:54:35 AM MT, Dec 10, out/work/water-wt (sparse), PART A, THE TEST AS ON lead/batch22 c4b0a0a6e (lines 110, 114, 118 in it), BROKEN COPY b6 of the tools code (never committed): which line bites
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tools/lib/capture.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/draw-seconds.test.mjs (7 tests | 4 failed) 1076ms
+     × are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time 11ms
+     × come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on 3ms
+     × put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's 304ms
+     ✓ are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests) 1ms
+     × names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 270ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed 200ms
+     ✓ writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said 283ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time
+AssertionError: expected { pageDrawSeconds: 81.706, …(1) } to deeply equal { pageDrawSeconds: 80, …(1) }
+
+- Expected
++ Received
+
+  {
+    "handBackSeconds": 1.706000000000003,
+-   "pageDrawSeconds": 80,
++   "pageDrawSeconds": 81.706,
+  }
+
+ ❯ tests/tools/draw-seconds.test.mjs:77:51
+     75| describe('the two parts of the seconds of a draw', () => {
+     76|   it('are the page\'s call whole and the rest of the seconds; both nul…
+     77|     expect(capture.partsOfSeconds(81.706, 80000)).toEqual({ pageDrawSe…
+       |                                                   ^
+     78|     expect(capture.partsOfSeconds(0.25, 0)).toEqual({ pageDrawSeconds:…
+     79|     for (const none of [undefined, null, NaN, Infinity, -Infinity, -1,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on
+AssertionError: frame: expected 0.00016694099999996695 to be less than or equal to 1e-9
+ ❯ tests/tools/draw-seconds.test.mjs:94:93
+     92|       expect(typeof drawn.handBackSeconds, draw).toBe('number');
+     93|       expect(drawn.pageDrawSeconds, draw).toBeGreaterThanOrEqual(0);
+     94|       expect(Math.abs(drawn.pageDrawSeconds + drawn.handBackSeconds - …
+       |                                                                                             ^
+     95|       // The page is asked as before: its draw, then its pixels, once …
+     96|       expect(page.calls.map((c) => c[0]), draw).toEqual([draw, 'pixels…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's
+AssertionError: expected 0.150225576 to be less than 0.1
+ ❯ tests/tools/draw-seconds.test.mjs:114:38
+    112|     const slowPack = await capture.drawFrame(pageOf({ packMs: 150 }).s…
+    113|     expect(slowPack.handBackSeconds).toBeGreaterThanOrEqual(0.14);
+    114|     expect(slowPack.pageDrawSeconds).toBeLessThan(0.1);
+       |                                      ^
+    115|     // A draw and a packing that take no time, and a slow way to node:…
+    116|     const slowWay = await capture.drawStill(pageOf({ wayMs: 150 }).ses…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the record of a still, and the two parts of its seconds > names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001
+AssertionError: expected 0.061 to be less than or equal to 0.001000001
+ ❯ tests/tools/draw-seconds.test.mjs:169:90
+    167|         expect(wholeThousandths(record[key]), key).toBe(true);
+    168|       }
+    169|       expect(Math.abs(record.pageDrawSeconds + record.handBackSeconds …
+       |                                                                                          ^
+    170|       expect(record.pageDrawSeconds).toBeGreaterThanOrEqual(0.05);
+    171|       expect(record.handBackSeconds).toBeGreaterThanOrEqual(0.05);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  12:54:36
+   Duration  1.83s (transform 118ms, setup 0ms, import 586ms, tests 1.08s, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 5:54:38 AM MT, Dec 10, out/work/water-wt (sparse), PART A, THE TEST AS ON lead/batch22 c4b0a0a6e (lines 110, 114, 118 in it), BROKEN COPY b7 of the tools code (never committed): which line bites
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tools/lib/capture.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/draw-seconds.test.mjs (7 tests | 2 failed) 1269ms
+     ✓ are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time 4ms
+     × come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on 11ms
+     × put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's 454ms
+     ✓ are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests) 1ms
+     ✓ names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 242ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed 212ms
+     ✓ writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said  340ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on
+AssertionError: still: expected 0.00003518900000003314 to be less than or equal to 1e-9
+ ❯ tests/tools/draw-seconds.test.mjs:94:93
+     92|       expect(typeof drawn.handBackSeconds, draw).toBe('number');
+     93|       expect(drawn.pageDrawSeconds, draw).toBeGreaterThanOrEqual(0);
+     94|       expect(Math.abs(drawn.pageDrawSeconds + drawn.handBackSeconds - …
+       |                                                                                             ^
+     95|       // The page is asked as before: its draw, then its pixels, once …
+     96|       expect(page.calls.map((c) => c[0]), draw).toEqual([draw, 'pixels…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's
+AssertionError: expected 0.150490886 to be less than 0.1
+ ❯ tests/tools/draw-seconds.test.mjs:118:37
+    116|     const slowWay = await capture.drawStill(pageOf({ wayMs: 150 }).ses…
+    117|     expect(slowWay.handBackSeconds).toBeGreaterThanOrEqual(0.14);
+    118|     expect(slowWay.pageDrawSeconds).toBeLessThan(0.1);
+       |                                     ^
+    119|     for (const drawn of [slowDraw, slowPack, slowWay]) {
+    120|       expect(drawn.seconds).toBeGreaterThanOrEqual(0.14);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  12:54:38
+   Duration  2.06s (transform 185ms, setup 0ms, import 615ms, tests 1.27s, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 5:54:41 AM MT, Dec 10, out/work/water-wt (sparse), PART B, THE NEW TEST (uncommitted), BROKEN COPY b1 of the tools code (never committed; broken-b1.diff): RED EXPECTED
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tests/tools/draw-seconds.test.mjs
+ M tools/lib/capture.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/draw-seconds.test.mjs (8 tests | 5 failed) 1246ms
+     × are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time 13ms
+     × come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on 4ms
+     × put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's 455ms
+     × give the slowed side the time whole and the other side none, read under a clock of this test's own: no time of the wall clock is in it, so no load of the machine moves a figure 4ms
+     ✓ are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests) 1ms
+     × names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 235ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed 203ms
+     ✓ writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said  328ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time
+AssertionError: expected { pageDrawSeconds: 80, …(1) } to deeply equal { pageDrawSeconds: 80, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "handBackSeconds": NumberCloseTo 1.706 (9 digits),
++   "handBackSeconds": 81.706,
+    "pageDrawSeconds": 80,
+  }
+
+ ❯ tests/tools/draw-seconds.test.mjs:97:51
+     95| describe('the two parts of the seconds of a draw', () => {
+     96|   it('are the page\'s call whole and the rest of the seconds; both nul…
+     97|     expect(capture.partsOfSeconds(81.706, 80000)).toEqual({ pageDrawSe…
+       |                                                   ^
+     98|     expect(capture.partsOfSeconds(0.25, 0)).toEqual({ pageDrawSeconds:…
+     99|     for (const none of [undefined, null, NaN, Infinity, -Infinity, -1,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on
+AssertionError: frame: expected 0.000023897000000033575 to be less than or equal to 1e-9
+ ❯ tests/tools/draw-seconds.test.mjs:114:93
+    112|       expect(typeof drawn.handBackSeconds, draw).toBe('number');
+    113|       expect(drawn.pageDrawSeconds, draw).toBeGreaterThanOrEqual(0);
+    114|       expect(Math.abs(drawn.pageDrawSeconds + drawn.handBackSeconds - …
+       |                                                                                             ^
+    115|       // The page is asked as before: its draw, then its pixels, once …
+    116|       expect(page.calls.map((c) => c[0]), draw).toEqual([draw, 'pixels…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's
+AssertionError: expected 0.15041397299999995 to be less than or equal to 1e-9
+ ❯ tests/tools/draw-seconds.test.mjs:138:87
+    136|     for (const drawn of [slowDraw, slowPack, slowWay]) {
+    137|       expect(drawn.seconds).toBeGreaterThanOrEqual(0.14);
+    138|       expect(Math.abs(drawn.pageDrawSeconds + drawn.handBackSeconds - …
+       |                                                                                       ^
+    139|     }
+    140|     // That the other side takes none of that time is held by the next…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > give the slowed side the time whole and the other side none, read under a clock of this test's own: no time of the wall clock is in it, so no load of the machine moves a figure
+AssertionError: expected [ 0.15, 0.15, 0.15 ] to deeply equal [ 0.15, 0.15, +0 ]
+
+- Expected
++ Received
+
+  [
+    0.15,
+    0.15,
+-   0,
++   0.15,
+  ]
+
+ ❯ tests/tools/draw-seconds.test.mjs:155:37
+    153|     const figures = (d) => [d.seconds, d.pageDrawSeconds, d.handBackSe…
+    154|     // A slow draw: the whole is the draw's, and the hand-back holds n…
+    155|     expect(figures(drawn.slowDraw)).toEqual([0.15, 0.15, 0]);
+       |                                     ^
+    156|     // A slow packing: the whole is the hand-back's, and the page's ca…
+    157|     expect(figures(drawn.slowPack)).toEqual([0.15, 0, 0.15]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the record of a still, and the two parts of its seconds > names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001
+AssertionError: expected 0.061 to be less than or equal to 0.001000001
+ ❯ tests/tools/draw-seconds.test.mjs:211:90
+    209|         expect(wholeThousandths(record[key]), key).toBe(true);
+    210|       }
+    211|       expect(Math.abs(record.pageDrawSeconds + record.handBackSeconds …
+       |                                                                                          ^
+    212|       expect(record.pageDrawSeconds).toBeGreaterThanOrEqual(0.05);
+    213|       expect(record.handBackSeconds).toBeGreaterThanOrEqual(0.05);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  12:54:41
+   Duration  2.14s (transform 153ms, setup 0ms, import 714ms, tests 1.25s, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 5:54:44 AM MT, Dec 10, out/work/water-wt (sparse), PART B, THE NEW TEST (uncommitted), BROKEN COPY b2 of the tools code (never committed; broken-b2.diff): RED EXPECTED
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tests/tools/draw-seconds.test.mjs
+ M tools/still.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/draw-seconds.test.mjs (8 tests | 3 failed) 1170ms
+     ✓ are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time 4ms
+     ✓ come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on 4ms
+     ✓ put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's  453ms
+     ✓ give the slowed side the time whole and the other side none, read under a clock of this test's own: no time of the wall clock is in it, so no load of the machine moves a figure 3ms
+     ✓ are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests) 1ms
+     × names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 273ms
+     × rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed 97ms
+     × writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said 332ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the record of a still, and the two parts of its seconds > names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001
+TypeError: Cannot read properties of undefined (reading 'toFixed')
+ ❯ runStill tools/still.mjs:220:298
+
+ ❯ stillOf tests/tools/draw-seconds.test.mjs:196:16
+ ❯ tests/tools/draw-seconds.test.mjs:204:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the record of a still, and the two parts of its seconds > rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed
+TypeError: Cannot read properties of undefined (reading 'toFixed')
+ ❯ runStill tools/still.mjs:220:298
+
+ ❯ stillOf tests/tools/draw-seconds.test.mjs:196:16
+ ❯ tests/tools/draw-seconds.test.mjs:224:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the record of a still, and the two parts of its seconds > writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said
+AssertionError: bare: expected [ 'made', 'code', 'versions', …(24) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
++ [
++   "made",
++   "code",
++   "versions",
++   "browser",
++   "graphics",
++   "machine",
++   "seed",
++   "scene",
++   "standIns",
++   "listOf",
++   "what",
++   "file",
++   "sha256",
++   "pixelSha256",
++   "width",
++   "height",
++   "tier",
++   "diagnostic",
++   "seconds",
+    "pageDrawSeconds",
+-   "handBackSeconds",
++   "loadSeconds",
++   "drawn",
++   "take",
++   "view",
++   "drawnBy",
++   "things",
++   "world",
+  ]
+
+ ❯ tests/tools/draw-seconds.test.mjs:242:43
+    240|     for (const [name, { made, said, kept, text }] of Object.entries({ …
+    241|       for (const record of [made.record, kept]) {
+    242|         expect(Object.keys(record), name).toEqual(expect.arrayContaini…
+       |                                           ^
+    243|         expect(record.pageDrawSeconds, name).toBe(null);
+    244|         expect(record.handBackSeconds, name).toBe(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  12:54:45
+   Duration  1.90s (transform 121ms, setup 0ms, import 549ms, tests 1.17s, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 5:54:47 AM MT, Dec 10, out/work/water-wt (sparse), PART B, THE NEW TEST (uncommitted), BROKEN COPY b3 of the tools code (never committed; broken-b3.diff): RED EXPECTED
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tests/tools/draw-seconds.test.mjs
+ M tools/still.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/draw-seconds.test.mjs (8 tests | 1 failed) 1220ms
+     ✓ are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time 4ms
+     ✓ come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on 4ms
+     ✓ put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's  453ms
+     ✓ give the slowed side the time whole and the other side none, read under a clock of this test's own: no time of the wall clock is in it, so no load of the machine moves a figure 3ms
+     ✓ are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests) 1ms
+     ✓ names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 226ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed 214ms
+     × writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said 309ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the record of a still, and the two parts of its seconds > writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said
+AssertionError: bare: expected +0 to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+0
+
+ ❯ tests/tools/draw-seconds.test.mjs:243:46
+    241|       for (const record of [made.record, kept]) {
+    242|         expect(Object.keys(record), name).toEqual(expect.arrayContaini…
+    243|         expect(record.pageDrawSeconds, name).toBe(null);
+       |                                              ^
+    244|         expect(record.handBackSeconds, name).toBe(null);
+    245|         expect(typeof record.seconds, name).toBe('number');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  12:54:48
+   Duration  1.95s (transform 123ms, setup 0ms, import 551ms, tests 1.22s, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 5:54:50 AM MT, Dec 10, out/work/water-wt (sparse), PART B, THE NEW TEST (uncommitted), BROKEN COPY b4 of the tools code (never committed; broken-b4.diff): RED EXPECTED
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tests/tools/draw-seconds.test.mjs
+ M tools/lib/capture.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/draw-seconds.test.mjs (8 tests | 3 failed) 1081ms
+     ✓ are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time 4ms
+     ✓ come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on 4ms
+     × put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's 308ms
+     × give the slowed side the time whole and the other side none, read under a clock of this test's own: no time of the wall clock is in it, so no load of the machine moves a figure 6ms
+     ✓ are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests) 1ms
+     × names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 220ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed 201ms
+     ✓ writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said  330ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's
+AssertionError: expected 0.00008825700000009151 to be greater than or equal to 0.14
+ ❯ tests/tools/draw-seconds.test.mjs:132:38
+    130|     // A draw that takes no time and a slow packing: the time is the h…
+    131|     const slowPack = await capture.drawFrame(pageOf({ packMs: 150 }).s…
+    132|     expect(slowPack.handBackSeconds).toBeGreaterThanOrEqual(0.14);
+       |                                      ^
+    133|     // A draw and a packing that take no time, and a slow way to node:…
+    134|     const slowWay = await capture.drawStill(pageOf({ wayMs: 150 }).ses…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > give the slowed side the time whole and the other side none, read under a clock of this test's own: no time of the wall clock is in it, so no load of the machine moves a figure
+AssertionError: expected [ 0.15, 0.15, +0 ] to deeply equal [ 0.15, +0, 0.15 ]
+
+- Expected
++ Received
+
+  [
+    0.15,
+-   0,
+    0.15,
++   0,
+  ]
+
+ ❯ tests/tools/draw-seconds.test.mjs:157:37
+    155|     expect(figures(drawn.slowDraw)).toEqual([0.15, 0.15, 0]);
+    156|     // A slow packing: the whole is the hand-back's, and the page's ca…
+    157|     expect(figures(drawn.slowPack)).toEqual([0.15, 0, 0.15]);
+       |                                     ^
+    158|     // A slow way to node: the hand-back's too, and the page's call ho…
+    159|     expect(figures(drawn.slowWay)).toEqual([0.15, 0, 0.15]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the record of a still, and the two parts of its seconds > names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001
+AssertionError: expected 0.03 to be greater than or equal to 0.05
+ ❯ tests/tools/draw-seconds.test.mjs:213:38
+    211|       expect(Math.abs(record.pageDrawSeconds + record.handBackSeconds …
+    212|       expect(record.pageDrawSeconds).toBeGreaterThanOrEqual(0.05);
+    213|       expect(record.handBackSeconds).toBeGreaterThanOrEqual(0.05);
+       |                                      ^
+    214|     }
+    215|     expect(kept).toEqual(JSON.parse(JSON.stringify(made.record)));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  12:54:50
+   Duration  1.85s (transform 172ms, setup 0ms, import 598ms, tests 1.08s, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 5:54:52 AM MT, Dec 10, out/work/water-wt (sparse), PART B, THE NEW TEST (uncommitted), BROKEN COPY b5 of the tools code (never committed; broken-b5.diff): RED EXPECTED
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tests/tools/draw-seconds.test.mjs
+ M tools/lib/capture.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/draw-seconds.test.mjs (8 tests | 3 failed) 1225ms
+     × are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time 12ms
+     ✓ come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on 5ms
+     ✓ put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's  453ms
+     ✓ give the slowed side the time whole and the other side none, read under a clock of this test's own: no time of the wall clock is in it, so no load of the machine moves a figure 3ms
+     × are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests) 1ms
+     ✓ names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 217ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed 231ms
+     × writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said 297ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time
+AssertionError: undefined: expected { pageDrawSeconds: +0, …(1) } to deeply equal { pageDrawSeconds: null, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "handBackSeconds": null,
+-   "pageDrawSeconds": null,
++   "handBackSeconds": 0.25,
++   "pageDrawSeconds": 0,
+  }
+
+ ❯ tests/tools/draw-seconds.test.mjs:101:35
+     99|     for (const none of [undefined, null, NaN, Infinity, -Infinity, -1,…
+    100|       const parts = capture.partsOfSeconds(0.25, none);
+    101|       expect(parts, String(none)).toEqual({ pageDrawSeconds: null, han…
+       |                                   ^
+    102|       expect(Object.keys(parts)).toEqual(['pageDrawSeconds', 'handBack…
+    103|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests)
+AssertionError: expected +0 to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+0
+
+ ❯ tests/tools/draw-seconds.test.mjs:170:35
+    168|     const drawn = await capture.drawFrame(pageOf({ runs: false }).sess…
+    169|     expect(typeof drawn.seconds).toBe('number');
+    170|     expect(drawn.pageDrawSeconds).toBe(null);
+       |                                   ^
+    171|     expect(drawn.handBackSeconds).toBe(null);
+    172|     expect(drawn.pixelSha256).toBe(capture.sha256(FRAME));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the record of a still, and the two parts of its seconds > writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said
+AssertionError: unrun: expected +0 to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+0
+
+ ❯ tests/tools/draw-seconds.test.mjs:243:46
+    241|       for (const record of [made.record, kept]) {
+    242|         expect(Object.keys(record), name).toEqual(expect.arrayContaini…
+    243|         expect(record.pageDrawSeconds, name).toBe(null);
+       |                                              ^
+    244|         expect(record.handBackSeconds, name).toBe(null);
+    245|         expect(typeof record.seconds, name).toBe('number');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  12:54:53
+   Duration  2.00s (transform 139ms, setup 0ms, import 598ms, tests 1.23s, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 5:54:55 AM MT, Dec 10, out/work/water-wt (sparse), PART B, THE NEW TEST (uncommitted), BROKEN COPY b6 of the tools code (never committed; broken-b6.diff): RED EXPECTED
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tests/tools/draw-seconds.test.mjs
+ M tools/lib/capture.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/draw-seconds.test.mjs (8 tests | 5 failed) 1217ms
+     × are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time 12ms
+     × come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on 3ms
+     × put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's 455ms
+     × give the slowed side the time whole and the other side none, read under a clock of this test's own: no time of the wall clock is in it, so no load of the machine moves a figure 4ms
+     ✓ are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests) 1ms
+     × names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 220ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed 192ms
+     ✓ writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said  326ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time
+AssertionError: expected { pageDrawSeconds: 81.706, …(1) } to deeply equal { pageDrawSeconds: 80, …(1) }
+
+- Expected
++ Received
+
+  {
+    "handBackSeconds": 1.706000000000003,
+-   "pageDrawSeconds": 80,
++   "pageDrawSeconds": 81.706,
+  }
+
+ ❯ tests/tools/draw-seconds.test.mjs:97:51
+     95| describe('the two parts of the seconds of a draw', () => {
+     96|   it('are the page\'s call whole and the rest of the seconds; both nul…
+     97|     expect(capture.partsOfSeconds(81.706, 80000)).toEqual({ pageDrawSe…
+       |                                                   ^
+     98|     expect(capture.partsOfSeconds(0.25, 0)).toEqual({ pageDrawSeconds:…
+     99|     for (const none of [undefined, null, NaN, Infinity, -Infinity, -1,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on
+AssertionError: frame: expected 0.00016207900000002207 to be less than or equal to 1e-9
+ ❯ tests/tools/draw-seconds.test.mjs:114:93
+    112|       expect(typeof drawn.handBackSeconds, draw).toBe('number');
+    113|       expect(drawn.pageDrawSeconds, draw).toBeGreaterThanOrEqual(0);
+    114|       expect(Math.abs(drawn.pageDrawSeconds + drawn.handBackSeconds - …
+       |                                                                                             ^
+    115|       // The page is asked as before: its draw, then its pixels, once …
+    116|       expect(page.calls.map((c) => c[0]), draw).toEqual([draw, 'pixels…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's
+AssertionError: expected 0.0000895160000000117 to be less than or equal to 1e-9
+ ❯ tests/tools/draw-seconds.test.mjs:138:87
+    136|     for (const drawn of [slowDraw, slowPack, slowWay]) {
+    137|       expect(drawn.seconds).toBeGreaterThanOrEqual(0.14);
+    138|       expect(Math.abs(drawn.pageDrawSeconds + drawn.handBackSeconds - …
+       |                                                                                       ^
+    139|     }
+    140|     // That the other side takes none of that time is held by the next…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > give the slowed side the time whole and the other side none, read under a clock of this test's own: no time of the wall clock is in it, so no load of the machine moves a figure
+AssertionError: expected [ 0.15, 0.15, 0.15 ] to deeply equal [ 0.15, +0, 0.15 ]
+
+- Expected
++ Received
+
+  [
+    0.15,
+-   0,
++   0.15,
+    0.15,
+  ]
+
+ ❯ tests/tools/draw-seconds.test.mjs:157:37
+    155|     expect(figures(drawn.slowDraw)).toEqual([0.15, 0.15, 0]);
+    156|     // A slow packing: the whole is the hand-back's, and the page's ca…
+    157|     expect(figures(drawn.slowPack)).toEqual([0.15, 0, 0.15]);
+       |                                     ^
+    158|     // A slow way to node: the hand-back's too, and the page's call ho…
+    159|     expect(figures(drawn.slowWay)).toEqual([0.15, 0, 0.15]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the record of a still, and the two parts of its seconds > names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001
+AssertionError: expected 0.06 to be less than or equal to 0.001000001
+ ❯ tests/tools/draw-seconds.test.mjs:211:90
+    209|         expect(wholeThousandths(record[key]), key).toBe(true);
+    210|       }
+    211|       expect(Math.abs(record.pageDrawSeconds + record.handBackSeconds …
+       |                                                                                          ^
+    212|       expect(record.pageDrawSeconds).toBeGreaterThanOrEqual(0.05);
+    213|       expect(record.handBackSeconds).toBeGreaterThanOrEqual(0.05);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  12:54:56
+   Duration  1.94s (transform 131ms, setup 0ms, import 560ms, tests 1.22s, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 5:54:58 AM MT, Dec 10, out/work/water-wt (sparse), PART B, THE NEW TEST (uncommitted), BROKEN COPY b7 of the tools code (never committed; broken-b7.diff): RED EXPECTED
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tests/tools/draw-seconds.test.mjs
+ M tools/lib/capture.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/draw-seconds.test.mjs (8 tests | 3 failed) 1201ms
+     ✓ are the page's call whole and the rest of the seconds; both null, never 0 and never NaN, where the page's time is no time 6ms
+     × come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on 14ms
+     × put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's 454ms
+     × give the slowed side the time whole and the other side none, read under a clock of this test's own: no time of the wall clock is in it, so no load of the machine moves a figure 8ms
+     ✓ are both null, and the seconds stand, where the page answers a draw without running the tool's lines (the stand-ins of the other tests) 1ms
+     ✓ names the two parts beside `seconds`, each in seconds to three places, and they come to `seconds` within 0.001 246ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed 189ms
+     ✓ writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said 279ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > come with every frame and every still drawn through the tool's own lines, and sum to the seconds as they are handed on
+AssertionError: still: expected 0.00005422100000009699 to be less than or equal to 1e-9
+ ❯ tests/tools/draw-seconds.test.mjs:114:93
+    112|       expect(typeof drawn.handBackSeconds, draw).toBe('number');
+    113|       expect(drawn.pageDrawSeconds, draw).toBeGreaterThanOrEqual(0);
+    114|       expect(Math.abs(drawn.pageDrawSeconds + drawn.handBackSeconds - …
+       |                                                                                             ^
+    115|       // The page is asked as before: its draw, then its pixels, once …
+    116|       expect(page.calls.map((c) => c[0]), draw).toEqual([draw, 'pixels…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's
+AssertionError: expected 0.1494986359999999 to be less than or equal to 1e-9
+ ❯ tests/tools/draw-seconds.test.mjs:138:87
+    136|     for (const drawn of [slowDraw, slowPack, slowWay]) {
+    137|       expect(drawn.seconds).toBeGreaterThanOrEqual(0.14);
+    138|       expect(Math.abs(drawn.pageDrawSeconds + drawn.handBackSeconds - …
+       |                                                                                       ^
+    139|     }
+    140|     // That the other side takes none of that time is held by the next…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |others| tests/tools/draw-seconds.test.mjs > the two parts of the seconds of a draw > give the slowed side the time whole and the other side none, read under a clock of this test's own: no time of the wall clock is in it, so no load of the machine moves a figure
+AssertionError: expected [ 0.15, 0.15, 0.15 ] to deeply equal [ 0.15, +0, 0.15 ]
+
+- Expected
++ Received
+
+  [
+    0.15,
+-   0,
++   0.15,
+    0.15,
+  ]
+
+ ❯ tests/tools/draw-seconds.test.mjs:159:36
+    157|     expect(figures(drawn.slowPack)).toEqual([0.15, 0, 0.15]);
+    158|     // A slow way to node: the hand-back's too, and the page's call ho…
+    159|     expect(figures(drawn.slowWay)).toEqual([0.15, 0, 0.15]);
+       |                                    ^
+    160|     // Each its own: the draw's 60 ms on the one side, the packing's 3…
+    161|     expect(figures(drawn.each)).toEqual([0.11, 0.06, 0.05]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  12:54:59
+   Duration  1.97s (transform 125ms, setup 0ms, import 588ms, tests 1.20s, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 5:55:01 AM MT, Dec 10, out/work/water-wt (sparse), PART B, THE NEW TEST (uncommitted), THE TOOLS CODE AS ON lead/batch22: GREEN EXPECTED
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tests/tools/draw-seconds.test.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/draw-seconds.test.mjs (8 tests) 1209ms
+     ✓ put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's  453ms
+     ✓ writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said  325ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:55:02
+   Duration  1.96s (transform 128ms, setup 0ms, import 537ms, tests 1.21s, environment 0ms)
+
+rc 0
+

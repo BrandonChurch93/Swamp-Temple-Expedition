@@ -1,0 +1,22 @@
+import sys, pathlib
+which = sys.argv[1]
+cap = pathlib.Path('tools/lib/capture.mjs'); still = pathlib.Path('tools/still.mjs')
+def swap(path, old, new):
+    text = path.read_text()
+    assert text.count(old) == 1, (which, old, text.count(old))
+    path.write_text(text.replace(old, new))
+if which == 'b1':   # the two parts do not sum to the whole
+    swap(cap, 'handBackSeconds: seconds - pageDrawSeconds };', 'handBackSeconds: seconds };')
+elif which == 'b2': # one part missing from the still's record
+    swap(still, 'pageDrawSeconds: thousandths(drawn.pageDrawSeconds), handBackSeconds: thousandths(drawn.handBackSeconds),', 'pageDrawSeconds: thousandths(drawn.pageDrawSeconds),')
+elif which == 'b3': # no time written as 0 in the still's record
+    swap(still, '+seconds.toFixed(3) + 0 : null);', '+seconds.toFixed(3) + 0 : 0);')
+elif which == 'b4': # the page's clock stopped after pixels(): the packing on the draw's side
+    swap(cap, "    const pageDrawMs = performance.now() - before;\n    return { ...s.pixels(), pageDrawMs };", "    const packed = s.pixels();\n    const pageDrawMs = performance.now() - before;\n    return { ...packed, pageDrawMs };")
+elif which == 'b5': # no time of the page handed on as 0 and the whole
+    swap(cap, "pageDrawMs < 0) return { pageDrawSeconds: null, handBackSeconds: null };", "pageDrawMs < 0) return { pageDrawSeconds: 0, handBackSeconds: seconds };")
+elif which == 'b6': # the page's call written as the whole; the hand-back stays right
+    swap(cap, "  return { pageDrawSeconds, handBackSeconds: seconds - pageDrawSeconds };", "  return { pageDrawSeconds: seconds, handBackSeconds: seconds - pageDrawSeconds };")
+elif which == 'b7': # for a still alone the page's call written as the whole; the hand-back stays right
+    swap(cap, "...partsOfSeconds(seconds, got.pageDrawMs), pixelSha256", "...partsOfSeconds(seconds, got.pageDrawMs), ...(draw === 'still' ? { pageDrawSeconds: seconds } : {}), pixelSha256")
+else: raise SystemExit('which?')

@@ -1,0 +1,11 @@
+RUN BY tools_builder, 6:04:54 AM MT, Dec 10, out/work/water-wt (sparse), UNDER LOAD, THE TEST AT LOW PRIORITY, THE TEST AS ON lead/batch22 (lines 110, 114, 118 in it), the tools code clean: three runs at niceness 10 beside 16 busy loops
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+COMMAND: sh ../reclist/clock/load2.sh 16 3 10
+spinners started: 16 (niceness 0) on 4 processors; the test at niceness 10; load average before the runs: 36.92 47.91 26.76
+run 1: rc 0; Tests  7 passed (7); ; 
+run 2: rc 0; Tests  7 passed (7); ; 
+run 3: rc 0; Tests  7 passed (7); ; 
+load average after the runs: 18.17 27.15 23.93
+rc 0
+

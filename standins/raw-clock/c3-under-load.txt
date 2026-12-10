@@ -1,0 +1,29 @@
+RUN BY tools_builder, 5:55:52 AM MT, Dec 10, out/work/water-wt (sparse), UNDER LOAD, THE TEST AS ON lead/batch22 (lines 110, 114, 118 in it), the tools code clean: six runs beside busy loops
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+COMMAND: sh ../reclist/clock/load.sh 64 6
+spinners started: 64 on 4 processors; load average before the runs: 1.58 0.59 0.26
+run 1: rc 0; Tests  7 passed (7); 
+run 2: rc 0; Tests  7 passed (7); 
+run 3: rc 0; Tests  7 passed (7); 
+run 4: rc 0; Tests  7 passed (7); 
+run 5: rc 0; Tests  7 passed (7); 
+run 6: rc 0; Tests  7 passed (7); 
+load average after the runs: 65.04 38.52 16.28
+rc 0
+
+RUN BY tools_builder, 6:00:11 AM MT, Dec 10, out/work/water-wt (sparse), UNDER LOAD, THE NEW TEST (uncommitted), the tools code clean: six runs beside busy loops
+HEAD c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3 (agent/tools-draw-seconds-clock)
+git status --short:
+ M tests/tools/draw-seconds.test.mjs
+COMMAND: sh ../reclist/clock/load.sh 64 6
+spinners started: 64 on 4 processors; load average before the runs: 65.04 38.52 16.28
+run 1: rc 0; Tests  8 passed (8); 
+run 2: rc 0; Tests  8 passed (8); 
+run 3: rc 0; Tests  8 passed (8); 
+run 4: rc 0; Tests  8 passed (8); 
+run 5: rc 0; Tests  8 passed (8); 
+run 6: rc 0; Tests  8 passed (8); 
+load average after the runs: 66.22 53.86 27.79
+rc 0
+
