@@ -1,0 +1,183 @@
+POINT 7 AS ONE STEP OF BATCH 21'S TRAIN: THE COMMAND, AND WHAT ITS RECORD MUST SHOW (n3711, point 2)
+tools_builder, 2:38 AM MT, Dec 10, 2026. TEXT ONLY, written by reading the code on agent/tools-frame-list
+761e1f03b2efd630c7dbbc278065556379b42c07 (line numbers are of that head). I started no page, no still and no frame
+for it. Each line below is MEASURED BY READING unless it says STATED, FORECAST or UNKNOWN. Nothing here was run on a
+page; the one thing run is the small reader of section D, in node, on nine records I made by hand.
+
+A. THE COMMAND (perform, once, after the train's build and take, in the train's tree at batch 21's head)
+
+  Working folder: the root of the train's tree (where package.json lies). Three lines, in this order:
+
+  mkdir out/work/point7
+  node tools/still.mjs --scene world --preset roots --tier rough --out out/work/point7/world-roots-rough-2720x1530.png > out/work/point7/still-lines.txt 2>&1; echo "rc $?" >> out/work/point7/still-lines.txt
+  sha256sum out/work/point7/world-roots-rough-2720x1530.png > out/work/point7/picture-sha256.txt
+
+  If mkdir fails (the folder is there, or out/work is not), STOP: run neither of the other two lines; one line
+  to the deputy.
+  (The second line is one line, 204 letters. node tools/still.mjs is what npm run still runs, package.json 14; the
+  node form is chosen so that npm writes no log of its own and the lines are the tool's alone.)
+
+  Every flag, and why:
+  --scene world    the page is asked for the world (still.mjs 106; refused at 115 to 121 where it names no such scene).
+  --preset roots   the walker at that preset, at rest: a take of the tool's own, { preset, inputs: [], frames: 1 },
+                   frame 0 (still.mjs 96, 97, 145, 146, 152). MY CHOICE, the lead's to change: roots is the preset of
+                   the one kept record (out/keep/batch-15/world-roots-rough-2720x1530.png.record.json, 7 c of the one
+                   page), and that record says the page called it built on Dec 4. Whether it is built on batch 21's
+                   head: UNKNOWN until the page says so; where it is not, see C 6.
+  --tier rough     one sample; the kept record's tier. With no --tier a still at a preset is drawn at the film tier
+                   (still.mjs 99), 16 samples: not needed, the proof is the record.
+  --out ...        a file under out/work/ (else refused, still.mjs 107, 108), in a folder that does not exist yet:
+                   mkdir without -p fails where out/work/point7 is there, so no older file is written over. With no
+                   --out the two files would go to out/work/stills/ under the same name (still.mjs 186) and would
+                   silently replace a still of that name on the train machine (capture.mjs 123 to 127).
+  No other flag. Not given: --width, --height, --format (the size is then formats.sceneStill, 2720 by 1530, still.mjs
+  57 to 72 and 101); --frame (frame 0); --seed (the config's, 1936); --take (see below); --pieces; --diagnostic.
+
+  THE TAKE IS NOT READ. A still at a preset takes no take file: --preset with --take is refused (still.mjs 88). So
+  "the real page of the take" is, for this command, the built site of the train at batch 21's head; the take file
+  is neither opened nor touched. I do not offer the other way (--take <file> --frame <n>): still.mjs 147 hands the
+  file's own JSON to the page, with no walkTakeOf (that door stands in seq alone: seq.mjs 101, seq-core.mjs 86), and
+  perform measured that such a still drew its file with inputs 0 and refused nothing (n3632, 2 a; STATED, perform's).
+
+  What must exist before it:
+  1. The tree at batch 21's head (it holds engine's 86adb7e52 and tools' 761e1f03b), no tracked file changed.
+  2. dist/ built from THAT head: dist/index.html (capture.mjs 137), and the commit the page names equal to
+     git rev-parse HEAD in the tree (site-head.mjs 49 to 60); where they differ nothing is drawn and both are named.
+  3. node_modules with playwright-core, and the workspace's own Chromium headless shell under PLAYWRIGHT_BROWSERS_PATH
+     or ~/.cache/ms-playwright (browser.mjs 14, 37 to 48); the tool never downloads one.
+  4. No folder out/work/point7. At least 600 MB free (the house floor); the step itself needs far less:
+  Disk: FORECAST under 15 MB for the two files. The picture is at most about 12.5 MB (2720 x 1530 x 3 bytes before
+     the PNG packs them); the Dec 4 one is 219,671 bytes (read from git's list, the file not opened); the Dec 4
+     record about 70,000 bytes. Beside them the browser's own passing folder, see B.
+  Time: FORECAST 10 to 60 seconds, UNKNOWN on today's world. MEASURED on Dec 4 (the kept record, a machine of 4
+     cpus, 163 draw calls): 1.3 s to load, 2.6 s to draw. The tool's own waits end at 180 s for the page's load and
+     180 s for its ready (capture.mjs 154, 155).
+  The page's address: http://127.0.0.1:<a free port>/?mode=capture&tier=rough&scene=world&preset=roots
+     (serve.mjs 51 and 55, capture.mjs 150 and 151). No network beyond this machine.
+
+B. EVERY FILE IT WRITES
+
+  By the tool's code, two files, both under out/work/ (git ignores it):
+  1. out/work/point7/world-roots-rough-2720x1530.png    the picture (still.mjs 187)
+  2. out/work/point7/world-roots-rough-2720x1530.json   the record (still.mjs 202)
+  The tool has three writes in all (still.mjs 136, 187, 202; each through writeOut, capture.mjs 123 to 127); 136 is
+  the pieces file of --pieces, not asked. The other files on its way (serve.mjs, site-head.mjs, record.mjs's
+  readCommit and readCodeHashes, preset-core.mjs, still-says.mjs, record-list.mjs) write nothing on this path.
+  By the command line itself, two more, under out/work/point7/: still-lines.txt and picture-sha256.txt.
+  NOT UNDER out/work/, and not by the tool's code (STATED, each from what I know of the program, none read here):
+  a. The browser's passing profile folder, made by Playwright under the system's temporary folder for the run and
+     taken away by it when the browser closes. Not in the tree; git never sees it.
+  b. git status, which the tool asks twice (record.mjs 30), may refresh .git/index. No tracked file changes.
+  No code is changed for either; I ask nothing. With npm run still, npm's own log under ~/.npm/_logs would be a third.
+  Where the tool refuses (C 6) it writes neither of its two files; point7/ then holds still-lines.txt alone, and
+  sha256sum's line says that there is no such file.
+
+C. WHAT THE RECORD MUST SHOW, KEY BY KEY (the record is JSON, one space of indent; keys as written)
+
+  1. Whatever the outcome; a line that reads otherwise is a FAULT of the step, to the lead before anything else:
+     what           "one still of the world, the walker at a preset"
+     file           "out/work/point7/world-roots-rough-2720x1530.png"
+     sha256         64 hex digits, EQUAL to the first word of picture-sha256.txt and to the tool's line "  sha256 ..."
+     width, height  2720, 1530        tier  "rough"        diagnostic  null        scene  "world"        seed  1936
+     code.commit    batch 21's head, whole; code.commitDirty false      drawnBy.commit the same; drawnBy.changed false
+     world          address { scene "world", preset "roots" }, preset "roots", presetBuilt true
+     take           preset "roots", presetBuilt true, presetLacks null, seed 1936, inputs 0, frames 1, and id 64 hex
+                    digits (the page's own sum, interface.ts 845: a first sign that the address gives a sum)
+     drawn          kind "frame", index 0, tick 0, preset "roots", tier "rough", samples 1; listOf "opening" (the
+                    page's flat word of a frame, which stays and speaks of the list a tool keeps beside the record;
+                    record-list.ts 26, 59); NO standIns and NO partsOfList inside drawn
+     things         listOf "tick", and its counts (asked of the page once, after the draw; still.mjs 177, 178)
+
+  2. The object, drawn.standInsOfDraw (laid in by the page, interface.ts 877, 878; record-list.ts 119 to 151):
+     listOf         "draw"
+     parts, pieces  whole numbers: the stand-in parts of frame 0's own list, and the things that carry the flag
+     sha256         64 hex digits: the sum of that list. null means the browser gave the page no sum at 127.0.0.1.
+                    64 hex digits here, under any outcome, turn the rule of the safe address from STATED to
+                    MEASURED for the one door on that machine (n3704, addresses 1)
+     openingSha256  64 hex digits: the sum of the page's one copy of its opening list (made at its first show)
+     joined, left   two lists (rows part, unit, pieces; ids). Both null means the object passed 2,000 bytes
+     Expected by reading (STATED): things.standInParts = parts and things.standInPieces = pieces, two readings of
+     the drawer after the same draw (standins.ts 1015 to 1022, still-says.mjs 26 to 31). No gate reads that; where
+     they differ it is a finding to name.
+
+  3. The word beside the list and the tool's last line. The tool makes frame 0's rows from ITS OWN COPY of the
+     opening list (what the page answered to info() as it opened, capture.mjs 158 to 167, 115) with joined laid over
+     and left taken out, and takes them only where they come out at parts, pieces and sha256 (record-list.mjs 95 to
+     114; still.mjs 183, 184, 199). openingSha256 is no gate: it is read only where that gate fails (116 to 123).
+
+     OUTCOME A, DRAW.   listOf "draw" (top level); standIns = frame 0's rows, each { part, unit, pieces } and no
+       other key, sorted by part; their count = parts, their pieces = pieces, their sum = sha256. The tool's last
+       line: "  the list beside the record is the frame's own: <n> stand-in parts, held by the counts and the sum
+       the page's record of the frame tells (standInsOfDraw)".
+       A1: joined [] and left [], and sha256 = openingSha256. THIS ANSWERS BOTH UNKNOWNS WITH YES, for roots, rough,
+           this size, on that machine: with nothing laid over it, the rows beside the record ARE the tool's opening
+           copy; the gate held their sum to the page's sha256; and that is the page's openingSha256. So the tool's
+           copy is the page's copy, and the list of the page opened at roots is its frame 0's (7 a of the one page).
+       A2: joined or left names a part. The gate held. The sameness at roots is answered NO: a finding, no fault,
+           and joined and left say which parts. The opening copy is answered ONLY IN PART: under draw the tool's own
+           copy is not in the record, and a copy that was off only in rows that joined lays over or left takes out
+           would pass. To answer it whole the sum of the tool's copy would have to stand in the record or the line:
+           a change of code, NOT made; yours to ask.
+       (joined [] and left [] with sha256 not equal to openingSha256 cannot come from record-list.ts 133 to 151:
+       a FAULT of the page.)
+
+     OUTCOME B, NOT.   listOf "opening" (top level); standIns = the tool's opening copy, each row with a fourth
+       key flaggedIn. The tool's last line: "  the list beside the record is NOT the frame's own, it is the page's
+       as it opened: the page's record of the frame tells its stand-in parts (standInsOfDraw) and the list the page
+       gave as it opened does not come out at it: <the cause>". The causes, in the tool's own words:
+       B1 "... the list beside the record is not the page's copy of its opening list (its sum is X, the page's
+          `openingSha256` is Y), so the side that is off is the list beside the record": THIS ANSWERS THE UNKNOWN
+          ON THE OPENING COPY WITH NO. A FAULT of the chain: the tool asks its copy later than the page's first
+          show (capture.mjs 158 to 167 against interface.ts 299 and 1170). keptOf refuses such a record, 7 b (2).
+       B2 "... is the page's copy of its opening list (both sums are X), so the side that is off is what the
+          object tells of the draw": the opening copy is answered YES; a FAULT on the page's side (engine's object).
+       B3 "the page had no sum for the frame's list (`sha256` is null): it was not opened at a safe address":
+          the stated rule of the address does not hold at 127.0.0.1 on that machine. A finding against n3704,
+          addresses 1; both UNKNOWNS stay.
+       B4 "the object names no part: `joined` and `left` are null ... (the cap)": frame 0 at a preset differs from
+          the opening by more than 2,000 bytes of rows. Sameness NO by far; the opening copy stays UNKNOWN. A finding.
+       B5 "the page told no sum of its copy of the opening list (`openingSha256`)" beside a count or a sum that is
+          off; "the object does not say ..."; "`joined` is no list ..."; "`sha256` is no sum ...";
+          "no list of stand-in parts ... lies beside the record": each a FAULT, the first four of the page.
+
+     OUTCOME C, NO OBJECT.   listOf "opening", no drawn.standInsOfDraw, and the tool prints NO line about the list
+       (still.mjs 216). A FAULT of the step: the site drawn is not of a head that holds engine's 86adb7e52.
+
+  4. The tool's lines in order (still.mjs 203 to 218), all in still-lines.txt:
+       still: out/work/point7/world-roots-rough-2720x1530.png
+         the world, the walker at the preset roots, which the page says is built; <n> drawings handed in: ...
+         2720x1530, tier rough (1 sample), <s> s to draw, <s> s to load
+         sha256 <64 hex digits>
+         STAND-IN ... (one line of what stands in, where anything does; still-says.mjs 52 to 65)
+         the list beside the record is the frame's own: ...      or      ... is NOT the frame's own ...: <the cause>
+       rc 0
+  5. rc 0 says only that the two files were written: it is 0 under A, B and C alike. The word and the line decide.
+  6. rc 1 and one line "still: ..." means the tool refused and wrote nothing: the preset "roots" is not built (with
+     the page's line of what it lacks); the hands stand at the head; dist/ was built from another commit than the
+     head, or is not built; no Chromium; --scene world is not a scene of the page. Then nothing is proved and the
+     step is not run again without the lead's word; for a preset that is not built, the lead names another.
+     A picture with no record beside it (the tool broken off between its two writes) is a FAULT, named so.
+
+D. WHAT PERFORM BRINGS BACK (copies, laid into a folder that git ignores under out/work/ and attached from there)
+
+  1. out/work/point7/world-roots-rough-2720x1530.json   the record's file, whole.
+  2. out/work/point7/still-lines.txt                    the tool's printed lines, raw, with the rc line.
+  3. out/work/point7/picture-sha256.txt                 sha256sum's one line.
+  4. Three lines of its own: git rev-parse HEAD; the count of lines of git status --short; df before and after.
+  NEVER THE PICTURE: out/work/point7/world-roots-rough-2720x1530.png stays where it lies; it is not opened, judged,
+  put in git, uploaded or shown, nor removed. Nothing is kept under out/keep.
+
+  A reader for the record, if you want one (yours or perform's to run; it opens the record's file alone, no page,
+  no picture, and writes nothing). From the root of a tree that holds tools/lib/record-list.mjs of 761e1f03b:
+
+  node --input-type=module - out/work/point7/world-roots-rough-2720x1530.json < point7-reader.mjs.txt
+
+  point7-reader.mjs.txt lies beside this paper (standins/point7-reader.mjs.txt, 19 lines). It prints the word,
+  the count and the sum of the rows beside the record, the object's seven keys, and one of: A1, A2, B with the
+  cause (made again by frameListOf, as keptOf makes it), C, or FAULT where the word and the rows do not agree.
+  MEASURED by me in node on nine records made by hand (A1, A2, B1, B2, B3, B4, C, and the two FAULT lines): each
+  gave its own line. It was run on no record of a page: none exists yet.
+
+WHAT THIS PAPER DOES NOT TELL: whether roots is built on batch 21's head; the time and the bytes on today's world;
+any preset but roots, any tier but rough (one run answers for one place); and the two UNKNOWNS themselves, which
+the record of that one run answers as C 3 says.

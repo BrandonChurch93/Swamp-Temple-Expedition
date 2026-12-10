@@ -1,0 +1,19 @@
+import { readFileSync } from 'node:fs';
+import { frameListOf, listOfSaid, sumOfRows } from './tools/lib/record-list.mjs';
+const r = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+const o = r.drawn?.standInsOfDraw ?? null;
+const rows = Array.isArray(r.standIns) ? r.standIns : null;
+console.log(`picture: ${r.file}, sha256 in the record ${r.sha256}`);
+console.log(`the word beside the list: ${r.listOf}; rows beside the record: ${rows ? rows.length : 'none'}; their sum: ${rows ? sumOfRows(rows) : 'none'}`);
+if (o === null) console.log('C. NO OBJECT: the record of the frame holds no standInsOfDraw');
+else {
+  console.log(`object: listOf ${o.listOf}, parts ${o.parts}, pieces ${o.pieces}, joined ${o.joined === null ? 'null' : o.joined.length}, left ${o.left === null ? 'null' : o.left.length}`);
+  console.log(`object: sha256 ${o.sha256}`);
+  console.log(`object: openingSha256 ${o.openingSha256}`);
+  const g = frameListOf(rows, o, { listOf: listOfSaid(r) });
+  if (r.listOf === 'draw' && g.rows === null) console.log(`FAULT: the record says draw and its rows do not hold: ${g.why}`);
+  else if (r.listOf === 'draw' && o.joined.length === 0 && o.left.length === 0 && o.sha256 === o.openingSha256) console.log('A1. DRAW, and the frame\'s list is the opening\'s: the rows hold; joined and left are empty; both sums of the page are equal');
+  else if (r.listOf === 'draw') console.log('A2. DRAW, and the frame\'s list is NOT the opening\'s: the rows hold; joined or left names a part');
+  else if (g.rows !== null) console.log('FAULT: the record says opening and its rows hold at the object: the tool should have written draw');
+  else console.log(`B. NOT: ${g.why}`);
+}
