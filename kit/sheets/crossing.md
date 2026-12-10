@@ -4,6 +4,8 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing to the gate, `scenes_near_builder`) by `hero_second_builder`, Dec 9, 2026, 2:29 PM MT. The gathering changes no ownership and no folder.
 
+The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56 PM MT).
+
 ## The unit in the config
 
 `config/showcase.json`, `units.crossing` (without `build`, the build's own numbers):
@@ -93,6 +95,14 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 
 > - The things under the water are in the crossing, two or three times as the walker wades (cue C06): a swirl or a line of ripples that passes close by his legs, and under it a dark shape that is never seen whole. It is never the alligator and never touches hard enough to move him. What it is stays unnamed on purpose. Where and when are the builder's, logged in the same place.
 
+## Things the walker holds or picks up
+
+`kit/02-SUBJECT.md`, Things the walker holds or picks up, line 147:
+
+| Thing | Where it is found | Picture | What it is for |
+|---|---|---|---|
+| Stone disc | Area 2a: in the shallows by the causeway steps (outline). No scene picture shows it. | Thing C | Carried from the crossing to the gate, fitted into the socket of the round door (four lugs into four keyways) and turned with both hands; the door rolls aside. Its size against the socket: not settled. Settled (SP3): the disc is sized to be carried in two hands, as its thing sheet shows it, and the socket's inner seat is made to fit it. Ruled (the manager's call, Dec 2, 2026): the disc is carried in two hands from the crossing to the gate. The machete is needed twice on the way: at the thick vines on the causeway and at the vines on the door. The walker sets the disc down within reach, on the stone, while the machete works, and picks it up again. |
+
 ## Light by area
 
 `kit/02-SUBJECT.md`, Light by area, line 165:
@@ -126,6 +136,36 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 `kit/02-SUBJECT.md`, Materials, line 220:
 
 > The picture and the crop that show each material best are in `world/inventory.json`.
+
+## What the walker can do
+
+`kit/02-SUBJECT.md`, What the walker can do, line 233:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Wades | The walker's own steps | Ring ripples spread, duckweed and leaves part and drift, things brush past under the water |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 234:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Finds, carries, fits and turns the stone disc | Both hands | The round door rolls aside |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 236:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Puts the head under the water | The head | The view changes to green murk lit from above, with small fish, sunken statues and glints of gold |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 240:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Comes near small life | Nothing | Frogs jump, bats burst out, the snake moves off, fish scatter from the hand |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 244:
+
+> - Both hands are needed for a few things only. For those, each tool has a place to ride (`hands`): the lantern on the belt hook, where it keeps lighting, and the machete in the sheath on the hip. Turning the stone disc is one such moment. The stone disc is carried in two hands from the crossing to the gate, and the machete is needed twice on the way: at the thick vines on the causeway and at the vines on the door. The walker sets the disc down within reach, on the stone, while the machete works, and picks it up again. The performer does it this way in the film (the manager's call, Dec 2, 2026).
 
 ## The units
 
@@ -354,6 +394,254 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 `kit/02-SUBJECT.md`, Settled differences and rejected directions, line 568:
 
 > - Dry, clean planks; vines as a few smooth green tubes with clean cuts; water as an empty black mirror with nothing on it and nothing under it (Look Round 1).
+
+## The nine moments
+
+`kit/01-BRIEF.md`, The nine moments, line 98:
+
+| # | Moment (the outline's words) | Units | Pictures |
+| --- | --- | --- | --- |
+| 3 | The alligator passes the broken end of the boardwalk, and then you wade across. | `boardwalk`, `alligator`, `crossing` | `S02`, `S03`, `T-F` |
+
+## The parts register and fallback chain
+
+`kit/03-METHOD.md`, The parts register and fallback chain, line 83:
+
+| Part or group | Unit | Method section |
+| --- | --- | --- |
+| Open water, the crossing, the flooded room, the view under the surface, the fish | `boardwalk`, `crossing`, `flooded` | Water |
+
+`kit/03-METHOD.md`, The parts register and fallback chain, line 87:
+
+| Part or group | Unit | Method section |
+| --- | --- | --- |
+| Small life: frogs, bats, the snake, fireflies, insects, the things under the water | the unit of its area | The creatures |
+
+## Fog and sun shafts
+
+`kit/03-METHOD.md`, Fog and sun shafts, line 191:
+
+> - Planned, the canopy: the canopy is not in the layout. The builder builds it over areas 1 to 4 and places its gaps so that shafts fall where `LOOK` and `S02` show them. Of the outdoor areas only area 1 holds a sun-shaft point in the layout. For areas 2, 2a, 3 and 4 the builder places the gaps from the pictures and logs each in `kit/PROGRESS.md`.
+
+## The creatures
+
+`kit/03-METHOD.md`, The creatures, line 214:
+
+> The spider (`T-E`) is fought in the hall of roots. The alligator (`T-F`) is a presence and is never fought (settled point SP6). Small life: fish, frogs, bats, the snake, fireflies, insects, and the things under the water of the crossing. What each does, how many hits it takes and what it never does: `creatures` and `kit/02-SUBJECT.md`, Creatures.
+
+## 2. What sells the subject
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 31:
+
+> 5. Nothing twice. Every plank, post, vine, root, trunk and carved head differs from its neighbour, and some are broken, fallen or half sunk. Gives it away: two heads with the same face and tilt; a row of matching planks; one trunk copied round the frame.
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 32:
+
+> 6. Vines and roots that are wood. Woody stems with bark, hair roots and hanging moss, in many thicknesses, layered deep. A cut end is pale, fibrous and splintered, and chips lie where it fell. Gives it away: smooth green tubes; a clean flat cut; a root that could pass for a snake.
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 33:
+
+> 7. Size. Buttressed trunks many times the walker's width, carved heads taller than the walker, a temple front under a tree bigger than the temple. Gives it away: a place that reads as a tabletop model; a door or a step sized for nobody.
+
+## The frame interface
+
+`kit/05-ARCHITECTURE.md`, The frame interface, line 170:
+
+> - `fires`: no fire stands in this project but the lantern, and the `fires` lists of `world/layout.json` hold the sun-shaft points. So this view shows which sun shafts are on and how far each one's light reaches. Outside, only area 1 holds a point; the shafts of areas 2, 2a, 3 and 4 come from the gaps of the canopy the builder builds (`kit/03-METHOD.md`, Fog and sun shafts). Inside, areas 5, 7, 7a and 8 hold one each and area 6 holds three. The direction of the sun outside is the layout's top-level key `sun`.
+
+## The approved images
+
+`kit/06-ASSETS.md`, The approved images, line 13:
+
+| File | Key | Target for |
+| --- | --- | --- |
+| `references/approved/Swamp Temple Expedition - R2 A2 - 2720x1530.png` | `LOOK` | `boardwalk`, the look-sample unit, and the look of every outside unit: the fog, the sun rays, the colour and the contrast. Not its alligator, vine stems or carved heads (settled point SP14; `kit/04-LOOK.md`, 1. The bar) |
+
+## Machine checks
+
+`kit/07-QUALITY-BAR.md`, Machine checks, line 53:
+
+| Check | From | What it reads | What fails it |
+| --- | --- | --- | --- |
+| Places start in the state before the walker acts | Phase 2 on stand-ins, then for each unit as it lands | The state at the tick the walker first enters each area, from the route list of `npm run walk` (settled point SP1) | Any of these is not so at first entry: the machete is in the mooring post and the lantern on its hook, the vine curtain closes the boardwalk, the vines close the causeway and cover the door, the round door is shut, the roots cover the murals, the webs are whole, the idol is held in the roots; a picture's state that cannot be reached by doing what the route asks |
+
+## Judged views
+
+`kit/07-QUALITY-BAR.md`, Judged views, line 148:
+
+| Unit | Views | Beside | The clip, along the performer's path |
+| --- | --- | --- | --- |
+| `crossing` | `crossing.test`, the camera of `S03` | `S03` | The climb down, the wade with the lantern held up, the stone disc found in the shallows |
+
+## R9 · Alive (the creatures and the performer)
+
+`kit/07-QUALITY-BAR.md`, R9 · Alive (the creatures and the performer), line 301:
+
+> - The alligator, which is seen and never fought, and was not in the planning test: does its wake come before it; does it glide with body and tail working, or slide like a log; do its eyes shine only when the lantern is on them; does it go under without a pop. The small ones: do the fish turn together and scatter from the hand, each a little differently; does the snake pour off the statue; do frogs, bats, fireflies and insects each keep their own time.
+
+## 8. In the world
+
+`kit/12-SOUND.md`, 8. In the world, line 155:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A01 Swamp at dusk | Frogs and insects in chorus, steady and wide, no single call standing out. Outside, all the way to the gate. Two takes joined into one long bed. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 156:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A02 Insect layer | Crickets and katydids, higher and closer. Outside, over A01. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 157:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A03 Canopy air | Light wind through leaves and hanging moss. Outside. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 159:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A05 Open water | Soft surface movement all round you. The crossing. Units: `crossing` |
+
+`kit/12-SOUND.md`, 8. In the world, line 167:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A13 Under the water | Muffled pressure, slow low movement, a few bubbles. Head under. Units: `crossing`, `flooded` |
+
+`kit/12-SOUND.md`, 8. In the world, line 183:
+
+| Row | Surface | Where (the list's words) |
+|---|---|---|
+| F04 | Mud and shallows | By the causeway steps. |
+
+`kit/12-SOUND.md`, 8. In the world, line 184:
+
+| Row | Surface | Where (the list's words) |
+|---|---|---|
+| F05 | Climbing down into the water | At the broken end of the boardwalk. |
+
+`kit/12-SOUND.md`, 8. In the world, line 185:
+
+| Row | Surface | Where (the list's words) |
+|---|---|---|
+| F06 | Wading, waist-deep | One stride pushing through water. The crossing and the flooded room. |
+
+## Part A · Six entries of `world/layout.json`
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 51:
+
+> Rule 7. The stone disc. Area 2a, "The crossing"; the solid "Stone disc in the shallows by the steps"; `centre`. New value: [1.3, -1.53, 23.0]. It was [1.3, -1.94, 23.0], which put it inside the eighth and ninth steps of the flight. It is lifted 0.41 m.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 53:
+
+> - As a level solid it lies 0.01 m over the top of "Flight step 8" (y -1.6) and overhangs the two steps below. Its top is at y -1.47, under 0.27 m of water.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 54:
+
+> - From the walker's stop at [1.2, -2.2, 23.9] its middle is 0.91 m off, seen from above, and its top is 0.73 m above his feet.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 55:
+
+> - The solid is its place. Dressed, it may lie tilted on the steps.
+
+## Part B · What the build found, ruled in words
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words, line 63:
+
+> Rule 9. The way down off the broken end. The layout gets no new solid. What the walker climbs down is the deck's next span: its far end has dropped, and it hangs from the break into the water, steep, its planks the rungs. That is CHOSEN by the manager. From the cameras of `S02` and `LOOK` the deck's last run hides it.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words, line 65:
+
+> - The build's stand-in stays as the walk's shape: `units.crossing.build.stairs.climb`, 1.5 m down in 8 rises over 0.65 m, 0.8 m across.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words, line 66:
+
+> - Dressed in Phase 4, the span is no wider than the deck (1.4 m), it hangs on the axis, and its foot lies no further than 0.6 m past the break (z 39.4). The alligator's body then passes 0.33 m clear of its nearest corner. Of the stand-in, 0.8 m across, it passes 0.50 m clear.
+
+## Part B · Rules in words (no data changed)
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 100:
+
+> - "Fallen branch across the planks" (area 2, "The boardwalk") and "Sunken plank on the path" (area 2a, "The crossing") lie on the path by design. No mail of the build raised them: they come from the manager's own reading of the layout.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 129:
+
+> - MEASURED by the manager, by script, seen from above: the way in's leg from the crossing's last path point (area 2a, index 3) to the foot of the flight (area 3, index 0) runs through the box of "Flat boat, waiting", up to 0.24 m inside it. The 0.24 m is the leg's own line; the walker's body, 0.4 m wide, reaches 0.44 m inside.
+
+## The rules
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 13:
+
+> - A fall is not the way down. As built, a fall while the walk's table has `boardwalk.end` or `crossing.climb` sets him back in the same tick and never leaves him in the water. The table's states are named in `src/walk/WALK.md`. A drop that leaves him in the water makes him a walker in the water: rule 2 names one.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 33:
+
+> - As built, a drop off the broken end sets nothing off once the table has `crossing.water` (rule 4). Line 266 has that fall with no such bound. So the drop is a fault of the build against line 266: the build mends it, and this file rules nothing of it. Until then rule 1 covers him.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 36:
+
+> Rule 3. The boat is not left on the water, and the water beside the boardwalk and the causeway is not walked. Names: `world/layout.json`, area 1, "The landing": the solids "Flat boat" and "Bed under the landing", and the `path`. Area 2, "The boardwalk": the solid "Bed under the boardwalk". Area 2a, "The crossing": its `note` and the solid "Bed under the crossing". Area 3, "The causeway": the solid "Bed beside the causeway". Area 9, "The escape": the `path`. Also rule 6 of addendum 009; `kit/02-SUBJECT.md`, line 328; `kit/05-ARCHITECTURE.md`, line 290; `kit/07-QUALITY-BAR.md`, line 54. In `config/showcase.json`: `messages.unreachable`, `units.landing.build`, `units.boardwalk.build` and `units.causeway.build`.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 42:
+
+> - What stays his floor on the way in is the crossing's bed, x -10 to 10 and z 20 to 40. It holds the wading path and the water beside it, the foot of the way down, the foot of the flight, and the stretch a fall ends on (`falls` under `units.boardwalk.build`). Line 328 has "The crossing is not such a place: it is waist-deep".
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 43:
+
+> - The layout has a slip in two corners of that bed. At x 9 to 10 on each side, z 20 to 21.75, no water lies over it: the crossing's water starts at z 21.75, and the causeway's ends at x 9. MEASURED by a helper of the manager at `a7c608f`: a walker who walks there stands on the bed with no water over him, and nothing is set off there. How fast he moves there was not measured. A later pass of the layout lays water there. Until then those corners are the builder's, logged.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 45:
+
+> - His floor then ends in open water on four sides of the crossing's bed: at z 40, at z 20 outside the head platform, and at x -10 and x 10. There the bed's edge stops him, as the beds' outer edges stop him today (rule 4). This file adds nothing there that is seen and nothing that stops a body.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 46:
+
+> - It is an edge of the world beside his way. The wait that rule 2 takes away stood on the way itself.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 47:
+
+> - In the end each of those edges reads as the swamp's own: deeper water, roots, reeds or fallen wood. The builder proposes how, in one `FOR THE MANAGER:` line, when the unit `crossing` is dressed. A pass of the layout then lays whatever stops a body.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 48:
+
+> - Whatever comes to stand there keeps clear of the alligators' lines, of the boat's `line` of the escape and of the stretch a fall ends on. In area 9 the alligators' `line` ends 0.8 m inside the edge at x -10, and `line_2` ends 0.8 m inside the edge at z 40. The edge at z 40 lies in the frame of `boardwalk.look` for about 3 m to each side of the axis, by the manager's sum from the layout's camera of `LOOK`. What is added there is judged beside `LOOK`.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 52:
+
+> - In the escape the crossing is not waded. The layout has it then as "crossed by boat, not on foot" (area 2a). So the crossing's bed is no floor of the walk in the escape: from the flight he steps onto the boat or back up, and not onto the bed. The flight's steps under the water stay his floor. As built he can step off its last step onto the bed (rule 4).
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 61:
+
+> - His first step down shows in his feet. The earliest he can take it is 0.42 s (25 ticks) after the pass starts, running in from the deck's left side. Down the middle of the way it is 0.53 s (32 ticks) running and 1.08 s (65 ticks) walking. At the tick of that step the table still has `boardwalk.end`; `crossing.climb` comes 3 to 6 ticks later. His feet are under the surface from the third tread, 3 ticks after that step running and 6 walking.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 63:
+
+> - A free walker in the crossing: the animal is shown from the tick the table comes to the shallows. It has no shape. A walker waded into it and stood in it, its body 0.20 m inside him, and the build reported nothing.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 67:
+
+> - Under the deck and back up: standing, the deck stops his body. With his head lower than 1.40 m over his feet he goes under it. He comes back up only by the way down and by the causeway's flight. Once the table has `crossing.water`, a drop off the broken end sets nothing off, and he stands in the water.
+
+## Part A · The entry and its new value
+
+`kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A · The entry and its new value, line 10:
+
+> - The entry: `areas[2]` (id `2a`, "The crossing"), `solids[8]`, "Stone disc in the shallows by the steps".
+
+`kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A · The entry and its new value, line 11:
+
+> - Before (as the ninth pass, addendum 014, left it): `centre` `[1.3, -1.53, 23.0]`, `size` `[0.85, 0.12, 0.85]`; its note said "Size UNKNOWN: 0.85 is the socket hole it has to fit (picture 05)."
+
+`kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A · The entry and its new value, line 12:
+
+> - Now: `centre` `[1.3, -1.54, 23.0]`, `size` `[0.4, 0.1, 0.4]`. The disc is 0.40 m across and 0.10 m thick. Its underside lies where it lay, at y -1.59, 0.01 m over the eighth step's top, so its middle is 0.01 m lower.
+
+`kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A · The entry and its new value, line 13:
+
+> - Its note, from "Size" on, now reads: "Size RULED (the lead's note n2620 of Dec 4, 2026, points 1 and 2): 0.40 m across and 0.10 m thick, one thing of one size in the shallows, in his two hands and in the socket; before, 0.85 by 0.12 m, the socket hole of picture 05, which stays the carved surround at the door. Its underside lies where it lay (0.01 m over the eighth step's top), so its middle is 0.01 m lower; at 0.40 m it lies on that step whole or overhangs less: not measured again here. Picked up here and carried to the gate, about 23 m."
 
 ## Its area in `world/layout.json`
 
