@@ -1,0 +1,36 @@
+who: room waters' builder (/root/room_waters_builder)
+when: 2026-12-10 02:55:50 AM MT
+head: 4af1be155f2e39e0d5ae16d8a7ca7f50faf28dae (branch agent/roomwater); tree: the new test file alone; src/world/built-surface.ts does not exist yet
+git status --short:
+?? tests/world/built-surface.test.ts
+sha256 of the test file: a01134081db6303f894a7b5b8e85d51bea269a571b1bc9c3c5f5f299edcde3a5
+command: NO_COLOR=1 npx vitest run tests/world/built-surface.test.ts --project others --reporter=verbose
+----
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/world/built-surface.test.ts [ tests/world/built-surface.test.ts ]
+Error: Cannot find module '../../src/world/built-surface.ts' imported from /home/user/workspace/Swamp-Temple-Expedition/tests/world/built-surface.test.ts
+ ❯ tests/world/built-surface.test.ts:20:1
+     18| import { readWalkSources } from '../../src/walk/sources-node.ts';
+     19| import { makeWorld } from '../../src/walk/state.ts';
+     20| import { builtSurfaceDrawn } from '../../src/world/built-surface.ts';
+       | ^
+     21| import { areaAt, areasOf, makeLook } from '../../src/world/index.ts';
+     22| import { standInTriangles } from '../../src/world/outside.ts';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  09:55:51
+   Duration  832ms (transform 388ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+----
+rc: 1

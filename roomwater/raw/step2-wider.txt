@@ -1,0 +1,94 @@
+who: room waters' builder (/root/room_waters_builder)
+when: 2026-12-10 02:58:29 AM MT
+head: 4af1be155f2e39e0d5ae16d8a7ca7f50faf28dae (branch agent/roomwater); tree: the test file and src/world/built-surface.ts, not yet committed
+git status --short:
+?? src/world/built-surface.ts
+?? tests/world/built-surface.test.ts
+sha256 tests/world/built-surface.test.ts: 952574ca9282ba74a8a3656e011c016384367561bcd2bac27ba49e14399c05c1
+sha256 src/world/built-surface.ts: f27e5597c94a3859903f8cc17f09eecc4a7e71090149f70b8c90e48257b3fa0a
+command: NO_COLOR=1 npx vitest run tests/world src/world src/core src/scenes/flooded src/scenes/sideroom --project others
+----
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/world/built-surface.test.ts (10 tests) 1717ms
+     ✓ for sheets of a test's own: in the room, over and under; high, away, mixed; in a dry room, dry and risen; in no area  1301ms
+     ✓ for the two room waters as built: with the eyes in the flooded room and with the eyes over the passage's water  398ms
+ ✓ |others| src/scenes/flooded/made.test.ts (10 tests) 3271ms
+     ✓ holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds  2232ms
+     ✓ lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout  765ms
+ ✓ |others| tests/world/pool.test.ts (21 tests) 1882ms
+     ✓ stands as it stood also where the draw breaks  434ms
+     ✓ is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays  408ms
+     ✓ is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room  382ms
+ ✓ |others| tests/world/inside.test.ts (19 tests) 5933ms
+     ✓ cuts a shaft by the edges of its own opening, on the face the light leaves by: inside the opening the light passes whole, outside it none, with a soft edge between, and a shaft in no opening stays a round cone (kit/addenda/014, rule 1; the lead's note n2350, point 4)  3937ms
+     ✓ lets the light of the log run's hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead's note n3043: the log run's shaft beside S06)  753ms
+ ✓ |others| tests/world/index.test.ts (37 tests) 3463ms
+     ✓ reads of the config the keys its list names and no other, and says which key a cut lacks  1487ms
+ ✓ |others| tests/world/open-sky.test.ts (11 tests) 1652ms
+     ✓ lays the dome into the clean picture of that room alone, and takes it out again  619ms
+     ✓ lets that light down in shafts with an end before and behind where the row names gaps a second way, across the first (`crossEveryM`, `crossPassM`: the holes between the leaves of a crown; beside S12, whose shafts leave the near things unlit), in the lamp's sheet, in the air and on the specks alike; a light through an opening takes none  665ms
+ ✓ |others| src/scenes/flooded/flooded.test.ts (24 tests) 1713ms
+     ✓ fails on a broken copy: a system that reports nothing, and one whose rings are counted in the layout's order  304ms
+ ✓ |others| tests/world/air.test.ts (27 tests) 1588ms
+     ✓ gives one shaft a share of its own of that gain by the name of its opening, and leaves a shaft with no row as it stands (the lead's note n2940 of Dec 5, 2026, point 4: `inside.shaftMistTimesByFire`)  428ms
+     ✓ holds a share of a shaft's whole light in the mist between its rays, by its row's own number, and leaves the stone and a row without the number as they stand (the lead's note n3045 of Dec 5, 2026: the log run beside S06, whose rays stand in a glow of their own light; `haze01` of `inside.shaftSplitByFire`)  329ms
+ ✓ |others| tests/world/afloat.test.ts (11 tests) 1469ms
+     ✓ cover the water where a leaf lies and nowhere else, with a leaf's outline  1235ms
+ ✓ |others| tests/world/thrown.test.ts (11 tests) 1099ms
+     ✓ is set by the page each sample: in the room that holds water the pool lies at the water's top under the room's shaft with the file's share, reach and mesh, the mirror alone is drawn turned, and in a dry room nothing is thrown  482ms
+     ✓ takes the water's colour: three shares of the look file, each from 0 to 1 and one over 0, warm in the file (the water is brown); the pool's light is the shaft's times the share times the colour, and the page hands the file's colour on  325ms
+ ✓ |others| tests/world/pool-built.test.ts (10 tests) 1282ms
+     ✓ is drawn twice for an eye over the water, as with a stand-in sheet: the room turned over into the mirror, then the room with the look's sheets where the drawer's flat shape lay; what else is built of the part stays; afterwards the group stands as it stood  312ms
+     ✓ stands as it stood also where the draw breaks  341ms
+     ✓ is drawn once, with the drawer's flat shape as it stands, where the room has no built sheet to draw: no sheet in the picture, a part with a box beside its sheet, a dry room  374ms
+ ✓ |others| tests/world/shore.test.ts (4 tests) 873ms
+     ✓ is full at the foot of each trunk of the layout, falls with the distance, and is nothing beyond the reach  866ms
+ ✓ |others| tests/world/outside.test.ts (22 tests) 821ms
+     ✓ stand by the seed alone, as many as the look file says, each beyond the box the areas fill by its foot and nearM, none past farM  306ms
+ ✓ |others| tests/world/surfaces.test.ts (71 tests) 443ms
+ ✓ |others| src/core/random.test.ts (8 tests) 519ms
+     ✓ stays in range and spreads evenly  498ms
+ ✓ |others| tests/world/maps.test.ts (21 tests) 470ms
+ ✓ |others| src/core/config.test.ts (42 tests) 598ms
+ ✓ |others| src/core/models.test.ts (7 tests) 438ms
+ ✓ |others| tests/world/spread.test.ts (4 tests) 323ms
+ ✓ |others| tests/world/wear.test.ts (4 tests) 309ms
+ ✓ |others| tests/world/by-place.test.ts (10 tests) 174ms
+ ✓ |others| src/scenes/sideroom/sideroom.test.ts (11 tests) 253ms
+ ✓ |others| src/scenes/sideroom/made.test.ts (9 tests) 316ms
+ ✓ |others| tests/world/hollow.test.ts (3 tests) 158ms
+ ✓ |others| tests/world/look.test.ts (8 tests) 128ms
+ ✓ |others| tests/world/pits.test.ts (5 tests) 171ms
+ ✓ |others| tests/world/runs.test.ts (4 tests) 144ms
+ ✓ |others| tests/world/glow.test.ts (9 tests) 104ms
+ ✓ |others| tests/world/rim-cone.test.ts (5 tests) 129ms
+ ✓ |others| src/core/letters.test.ts (18 tests) 112ms
+ ✓ |others| tests/world/coat-mirror.test.ts (4 tests) 91ms
+ ✓ |others| tests/world/exposure-blend.test.ts (3 tests) 97ms
+ ✓ |others| tests/world/room-roof.test.ts (5 tests) 70ms
+ ✓ |others| tests/world/wet-floor.test.ts (5 tests) 81ms
+ ✓ |others| tests/world/room-tint.test.ts (5 tests) 65ms
+ ✓ |others| tests/world/shafts.test.ts (2 tests) 64ms
+ ✓ |others| tests/world/low-mist.test.ts (5 tests) 40ms
+ ✓ |others| tests/world/laid.test.ts (3 tests) 33ms
+ ✓ |others| src/core/sampler.test.ts (11 tests) 23ms
+ ✓ |others| src/core/page-config.test.ts (7 tests) 37ms
+ ✓ |others| tests/world/silt-soft.test.ts (3 tests) 36ms
+ ✓ |others| tests/world/tables.test.ts (2 tests) 32ms
+ ✓ |others| src/core/draw.test.ts (11 tests) 19ms
+ ✓ |others| src/core/draw-order.test.ts (2 tests) 5ms
+ ✓ |others| src/core/moved.test.ts (11 tests) 11ms
+ ✓ |others| src/core/clock.test.ts (5 tests) 7ms
+ ✓ |others| src/core/view-camera.test.ts (3 tests) 5ms
+ ✓ |others| src/core/view-angle.test.ts (3 tests) 5ms
+ ✓ |others| tests/world/over-air.test.ts (2 tests) 5ms
+
+ Test Files  49 passed (49)
+      Tests  548 passed (548)
+   Start at  09:58:30
+   Duration  17.96s (transform 2.34s, setup 0ms, import 11.05s, tests 32.28s, environment 5ms)
+
+----
+rc: 0

@@ -1,0 +1,12 @@
+who: room waters' builder (/root/room_waters_builder)
+when: 2026-12-10 02:58:48 AM MT
+head: 4af1be155f2e39e0d5ae16d8a7ca7f50faf28dae (branch agent/roomwater); tree: the same
+git status --short:
+?? src/world/built-surface.ts
+?? tests/world/built-surface.test.ts
+sha256 tests/world/built-surface.test.ts: 952574ca9282ba74a8a3656e011c016384367561bcd2bac27ba49e14399c05c1
+sha256 src/world/built-surface.ts: f27e5597c94a3859903f8cc17f09eecc4a7e71090149f70b8c90e48257b3fa0a
+command: npx tsc --noEmit -p tsconfig.json
+----
+----
+rc: 0

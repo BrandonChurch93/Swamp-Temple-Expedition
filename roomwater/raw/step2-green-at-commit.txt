@@ -1,0 +1,31 @@
+who: room waters' builder (/root/room_waters_builder)
+when: 2026-12-10 02:59:12 AM MT
+head: c39de03ede1934bc8d0069d2acd1381ee6f97d2e (branch agent/roomwater); tree: clean, the commit itself
+git status --short:
+sha256 tests/world/built-surface.test.ts: 952574ca9282ba74a8a3656e011c016384367561bcd2bac27ba49e14399c05c1
+sha256 src/world/built-surface.ts: f27e5597c94a3859903f8cc17f09eecc4a7e71090149f70b8c90e48257b3fa0a
+command: NO_COLOR=1 npx vitest run tests/world/built-surface.test.ts tests/world/pool-built.test.ts tests/world/pool.test.ts --project others
+----
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/world/pool-built.test.ts (10 tests) 1312ms
+     ✓ is drawn twice for an eye over the water, as with a stand-in sheet: the room turned over into the mirror, then the room with the look's sheets where the drawer's flat shape lay; what else is built of the part stays; afterwards the group stands as it stood  377ms
+     ✓ stands as it stood also where the draw breaks  333ms
+     ✓ is drawn once, with the drawer's flat shape as it stands, where the room has no built sheet to draw: no sheet in the picture, a part with a box beside its sheet, a dry room  369ms
+ ✓ |others| tests/world/pool.test.ts (21 tests) 2037ms
+     ✓ is drawn twice for an eye over the water: first the room turned over at the water's line into the mirror, cut a little under that line, then the room with the look's sheets where the drawer's sheet lay; afterwards the group stands as it stood  306ms
+     ✓ stands as it stood also where the draw breaks  424ms
+     ✓ is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays  467ms
+     ✓ is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room  431ms
+ ✓ |others| tests/world/built-surface.test.ts (10 tests) 1894ms
+     ✓ for sheets of a test's own: in the room, over and under; high, away, mixed; in a dry room, dry and risen; in no area  1509ms
+     ✓ for the two room waters as built: with the eyes in the flooded room and with the eyes over the passage's water  373ms
+
+ Test Files  3 passed (3)
+      Tests  41 passed (41)
+   Start at  09:59:13
+   Duration  3.23s (transform 1.30s, setup 0ms, import 2.48s, tests 5.24s, environment 0ms)
+
+----
+rc: 0

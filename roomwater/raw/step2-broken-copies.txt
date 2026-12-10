@@ -1,0 +1,174 @@
+who: room waters' builder (/root/room_waters_builder)
+when: 2026-12-10 02:57:57 AM MT
+head: 4af1be155f2e39e0d5ae16d8a7ca7f50faf28dae (branch agent/roomwater); tree: the test file as committed; src/world/built-surface.ts broken on purpose, one way at a time, and put back after each (cmp with a kept copy)
+sha256 tests/world/built-surface.test.ts: 952574ca9282ba74a8a3656e011c016384367561bcd2bac27ba49e14399c05c1
+sha256 src/world/built-surface.ts (whole): f27e5597c94a3859903f8cc17f09eecc4a7e71090149f70b8c90e48257b3fa0a
+command, each time: NO_COLOR=1 npx vitest run tests/world/built-surface.test.ts --project others --reporter=verbose
+
+==== broken copy: always no (the body is `return false;`)
+----
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is drawn in a room that holds water for the room's own built sheet, for an eye over the water and for an eye under it 8ms
+   → expected false to be true // Object.is equality
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet that is not the room's water: outside the room's box, over its roof, under a sheet that stands higher in the room, or of a part that holds anything else 1ms
+   → expected false to be true // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet the picture does not hold as built: no such part, or the part's sheet is a stand-in there 0ms
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn where the eyes stand in a room that holds no water, and is drawn there once water stands in it; is not drawn where the eyes stand in no area 1ms
+   → expected false to be true // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn under the open sky: the outside lays its water from the stand-in sheets alone, and its reader gives none for a built sheet 1ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > each folder hands its water as one stand-in sheet today, and no folder hands a built sheet 1ms
+ × |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > the flooded room's water is drawn with the eyes in the flooded room; the passage's water is drawn there too, as one water with the room's, and only while the room's own sheet stands in the picture 0ms
+   → expected false to be true // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > with the eyes in the side passage's own area no surface is drawn for either water: the passage's sheet lies partly outside that area's plan and makes no room wet 1ms
+ × |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for sheets of a test's own: in the room, over and under; high, away, mixed; in a dry room, dry and risen; in no area 267ms
+   → over the room's water: room.water, the function: expected false to be true // Object.is equality
+ × |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for the two room waters as built: with the eyes in the flooded room and with the eyes over the passage's water 118ms
+   → flooded.water-of-the-flooded-room from 0, -0.19999999999999996, -34.05: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  6 failed | 4 passed (10)
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: over the room's water: room.water, the function: expected false to be true // Object.is equality
+AssertionError: flooded.water-of-the-flooded-room from 0, -0.19999999999999996, -34.05: expected false to be true // Object.is equality
+----
+rc: 1
+
+==== broken copy: always yes (the body is `return true;`)
+----
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is drawn in a room that holds water for the room's own built sheet, for an eye over the water and for an eye under it 2ms
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet that is not the room's water: outside the room's box, over its roof, under a sheet that stands higher in the room, or of a part that holds anything else 7ms
+   → expected true to be false // Object.is equality
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet the picture does not hold as built: no such part, or the part's sheet is a stand-in there 1ms
+   → expected true to be false // Object.is equality
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn where the eyes stand in a room that holds no water, and is drawn there once water stands in it; is not drawn where the eyes stand in no area 1ms
+   → expected true to be false // Object.is equality
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn under the open sky: the outside lays its water from the stand-in sheets alone, and its reader gives none for a built sheet 1ms
+   → expected true to be false // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > each folder hands its water as one stand-in sheet today, and no folder hands a built sheet 1ms
+ × |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > the flooded room's water is drawn with the eyes in the flooded room; the passage's water is drawn there too, as one water with the room's, and only while the room's own sheet stands in the picture 1ms
+   → expected true to be false // Object.is equality
+ × |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > with the eyes in the side passage's own area no surface is drawn for either water: the passage's sheet lies partly outside that area's plan and makes no room wet 1ms
+   → expected true to be false // Object.is equality
+ × |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for sheets of a test's own: in the room, over and under; high, away, mixed; in a dry room, dry and risen; in no area 277ms
+   → over the room's water: away.water, the function: expected true to be false // Object.is equality
+ × |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for the two room waters as built: with the eyes in the flooded room and with the eyes over the passage's water 244ms
+   → flooded.water-of-the-flooded-room from -3.575, -0.19999999999999996, -36.7: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  8 failed | 2 passed (10)
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: over the room's water: away.water, the function: expected true to be false // Object.is equality
+AssertionError: flooded.water-of-the-flooded-room from -3.575, -0.19999999999999996, -36.7: expected true to be false // Object.is equality
+----
+rc: 1
+
+==== broken copy: without the line `if (!held) return false;`
+----
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is drawn in a room that holds water for the room's own built sheet, for an eye over the water and for an eye under it 4ms
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet that is not the room's water: outside the room's box, over its roof, under a sheet that stands higher in the room, or of a part that holds anything else 2ms
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet the picture does not hold as built: no such part, or the part's sheet is a stand-in there 7ms
+   → expected true to be false // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn where the eyes stand in a room that holds no water, and is drawn there once water stands in it; is not drawn where the eyes stand in no area 1ms
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn under the open sky: the outside lays its water from the stand-in sheets alone, and its reader gives none for a built sheet 0ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > each folder hands its water as one stand-in sheet today, and no folder hands a built sheet 1ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > the flooded room's water is drawn with the eyes in the flooded room; the passage's water is drawn there too, as one water with the room's, and only while the room's own sheet stands in the picture 1ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > with the eyes in the side passage's own area no surface is drawn for either water: the passage's sheet lies partly outside that area's plan and makes no room wet 1ms
+ ✓ |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for sheets of a test's own: in the room, over and under; high, away, mixed; in a dry room, dry and risen; in no area 1274ms
+ ✓ |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for the two room waters as built: with the eyes in the flooded room and with the eyes over the passage's water 400ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+AssertionError: expected true to be false // Object.is equality
+----
+rc: 1
+
+==== broken copy: without the line `if (area === null) return false;` (a null area read as an empty room box instead)
+----
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is drawn in a room that holds water for the room's own built sheet, for an eye over the water and for an eye under it 4ms
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet that is not the room's water: outside the room's box, over its roof, under a sheet that stands higher in the room, or of a part that holds anything else 2ms
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet the picture does not hold as built: no such part, or the part's sheet is a stand-in there 0ms
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn where the eyes stand in a room that holds no water, and is drawn there once water stands in it; is not drawn where the eyes stand in no area 7ms
+   → expected true to be false // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn under the open sky: the outside lays its water from the stand-in sheets alone, and its reader gives none for a built sheet 0ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > each folder hands its water as one stand-in sheet today, and no folder hands a built sheet 1ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > the flooded room's water is drawn with the eyes in the flooded room; the passage's water is drawn there too, as one water with the room's, and only while the room's own sheet stands in the picture 1ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > with the eyes in the side passage's own area no surface is drawn for either water: the passage's sheet lies partly outside that area's plan and makes no room wet 1ms
+ × |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for sheets of a test's own: in the room, over and under; high, away, mixed; in a dry room, dry and risen; in no area 1354ms
+   → eyes in no area: room.water, the function: expected true to be false // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for the two room waters as built: with the eyes in the flooded room and with the eyes over the passage's water 402ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+AssertionError: expected true to be false // Object.is equality
+AssertionError: eyes in no area: room.water, the function: expected true to be false // Object.is equality
+----
+rc: 1
+
+==== broken copy: without the line `if (area.outside) return false;`
+----
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is drawn in a room that holds water for the room's own built sheet, for an eye over the water and for an eye under it 7ms
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet that is not the room's water: outside the room's box, over its roof, under a sheet that stands higher in the room, or of a part that holds anything else 4ms
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet the picture does not hold as built: no such part, or the part's sheet is a stand-in there 1ms
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn where the eyes stand in a room that holds no water, and is drawn there once water stands in it; is not drawn where the eyes stand in no area 1ms
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn under the open sky: the outside lays its water from the stand-in sheets alone, and its reader gives none for a built sheet 13ms
+   → expected true to be false // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > each folder hands its water as one stand-in sheet today, and no folder hands a built sheet 1ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > the flooded room's water is drawn with the eyes in the flooded room; the passage's water is drawn there too, as one water with the room's, and only while the room's own sheet stands in the picture 1ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > with the eyes in the side passage's own area no surface is drawn for either water: the passage's sheet lies partly outside that area's plan and makes no room wet 1ms
+ ✓ |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for sheets of a test's own: in the room, over and under; high, away, mixed; in a dry room, dry and risen; in no area 1215ms
+ ✓ |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for the two room waters as built: with the eyes in the flooded room and with the eyes over the passage's water 429ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+AssertionError: expected true to be false // Object.is equality
+----
+rc: 1
+
+==== broken copy: without `parts.includes(sheet.part)` (the last line is `return triangles.length > 0;`)
+----
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is drawn in a room that holds water for the room's own built sheet, for an eye over the water and for an eye under it 4ms
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet that is not the room's water: outside the room's box, over its roof, under a sheet that stands higher in the room, or of a part that holds anything else 8ms
+   → expected true to be false // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet the picture does not hold as built: no such part, or the part's sheet is a stand-in there 0ms
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn where the eyes stand in a room that holds no water, and is drawn there once water stands in it; is not drawn where the eyes stand in no area 1ms
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn under the open sky: the outside lays its water from the stand-in sheets alone, and its reader gives none for a built sheet 0ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > each folder hands its water as one stand-in sheet today, and no folder hands a built sheet 2ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > the flooded room's water is drawn with the eyes in the flooded room; the passage's water is drawn there too, as one water with the room's, and only while the room's own sheet stands in the picture 1ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > with the eyes in the side passage's own area no surface is drawn for either water: the passage's sheet lies partly outside that area's plan and makes no room wet 1ms
+ × |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for sheets of a test's own: in the room, over and under; high, away, mixed; in a dry room, dry and risen; in no area 302ms
+   → over the room's water: away.water, the function: expected true to be false // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for the two room waters as built: with the eyes in the flooded room and with the eyes over the passage's water 480ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+AssertionError: expected true to be false // Object.is equality
+AssertionError: over the room's water: away.water, the function: expected true to be false // Object.is equality
+----
+rc: 1
+
+==== broken copy: without `wetRoomOf` (the room is the area as the layout has it: `{ bounds, waterY: area.waterY ?? 0, bedY: area.bedY ?? null }`)
+----
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is drawn in a room that holds water for the room's own built sheet, for an eye over the water and for an eye under it 5ms
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet that is not the room's water: outside the room's box, over its roof, under a sheet that stands higher in the room, or of a part that holds anything else 9ms
+   → expected false to be true // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn for a sheet the picture does not hold as built: no such part, or the part's sheet is a stand-in there 1ms
+ × |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn where the eyes stand in a room that holds no water, and is drawn there once water stands in it; is not drawn where the eyes stand in no area 1ms
+   → expected false to be true // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > whether a surface is drawn for a built sheet of water, with the eyes in an area > is not drawn under the open sky: the outside lays its water from the stand-in sheets alone, and its reader gives none for a built sheet 1ms
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > each folder hands its water as one stand-in sheet today, and no folder hands a built sheet 1ms
+ × |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > the flooded room's water is drawn with the eyes in the flooded room; the passage's water is drawn there too, as one water with the room's, and only while the room's own sheet stands in the picture 2ms
+   → expected true to be false // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > the two room waters, as their folders hand them, were they built > with the eyes in the side passage's own area no surface is drawn for either water: the passage's sheet lies partly outside that area's plan and makes no room wet 1ms
+ × |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for sheets of a test's own: in the room, over and under; high, away, mixed; in a dry room, dry and risen; in no area 635ms
+   → a higher sheet in the room over the room's own: room.water, the function: expected true to be false // Object.is equality
+ ✓ |others| tests/world/built-surface.test.ts > the function against the draw: the look hides the drawer's flat shape of a built sheet and lays its own water exactly where the function says a surface is drawn > for the two room waters as built: with the eyes in the flooded room and with the eyes over the passage's water 538ms
+ Test Files  1 failed (1)
+      Tests  4 failed | 6 passed (10)
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: a higher sheet in the room over the room's own: room.water, the function: expected true to be false // Object.is equality
+----
+rc: 1
+put back: same bytes
