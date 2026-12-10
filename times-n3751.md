@@ -12,7 +12,7 @@ Written 8:40 AM MT, Dec 10, 2026, by hero. Nothing is mended, reverted, rewritte
 ## 2. The last re-read
 
 - 6:00:52 AM MT, Dec 10 (the clock read in the first command after it): the SHORT re-read of note n3479, after that cut. Read: `open-notes.md`, the rules block at the end of n3729, and notes n3729, n3660, n3646, n3633, n3609, each up to its rules line. No file of its own records it; the line in `open-notes.md` does.
-- The last re-read that was whole in the plain sense (the saved brief and every saved note): ended 8:07:25 AM MT, Dec 9, by `REPORT.md` on `agent/hero`, line 2398 (STATED from my own record). I find no later whole one recorded. Seven cuts with a short re-read stand after it (slips 147 to 154 are the eight under n3479; the first of them 12:23 PM MT, Dec 9).
+- The last re-read that was whole in the plain sense (the saved brief and every saved note): ended 8:07:25 AM MT, Dec 9, by `REPORT.md` on `agent/hero`, line 2398 (STATED from my own record). I find no later whole one recorded. Eight cuts with a short re-read stand after it (slips 147 to 154, the eight under n3479; the first of them counted 12:23 PM MT, Dec 9).
 
 ## 3. Two lines that read against each other (named, not settled)
 
