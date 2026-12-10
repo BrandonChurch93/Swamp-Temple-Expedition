@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+# Q-break.py <name>: lays one broken copy for note n3725 into tests/core/page.test.mjs of out/work/wt-reclist.
+# c6 is laid on the file as ac4068f9d has it (out/work/red-green/Q-page.test.ac4068.keep.mjs); K1..K4 on the head's.
+import sys
+T='tests/core/page.test.mjs'
+E="    expect(rows.length, 'the register has no stand-in row with a made file under public/: this case has nothing left to ask, and it is to be taken out on the lead\\'s word, never left to end green without asking').toBeGreaterThan(0);\n"
+B={
+ 'c6':("    if (rows.length === 0) {\n","    if (rows.length >= 0) {\n"),
+ 'K1':(E,"    if (rows.length === 0) return;\n"+E),
+ 'K2':(E,E.replace(".toBeGreaterThan(0);",".toBeGreaterThanOrEqual(0);")),
+ 'K3':(E,""),
+ 'K4':(E,E+"    if (rows.length >= 0) { console.log('nothing is asked'); return; }\n"),
+ 'K5':("    expect(asked, `no stand-in row","    if (asked === null) return;\n    expect(asked, `no stand-in row"),
+}
+old,new=B[sys.argv[1]]
+s=open(T,encoding='utf-8').read()
+assert s.count(old)==1,(sys.argv[1],s.count(old))
+open(T,'w',encoding='utf-8').write(s.replace(old,new))
+print(sys.argv[1],'laid')

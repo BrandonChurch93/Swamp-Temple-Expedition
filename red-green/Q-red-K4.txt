@@ -1,0 +1,54 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-page-lines, HEAD 1a33b88e3643f06958429e3402eae17a79730372
+tree against that head (git status --short -- src tests; nothing listed = equal):  M tests/core/page.test.mjs;
+when: 5:37 AM MT, Dec 10
+what: n3725, broken copy K4 of the head's tests/core/page.test.mjs (out/work/red-green/Q-break.py K4): the helper's test must be red.
+command: timeout 250 npx vitest run tests/core/page-lines.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | tests/core/page-lines.test.ts > the rows the register has as a stand-in whose made file lies under public/ > on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held
+The register's stand-in rows with a made file under public/ as it lies: 9 (9 with a view of their unit): gate.round-stone-door, flooded.wading-ledge-landing-at-the-foot-of-the-stair, flooded.sunken-head-pitted-on-its-side, flooded.sunken-plank, flooded.pale-roots-on-the-floor-under-the-water, sideroom.side-passage-step-up-3, sideroom.side-passage-step-up-4, sideroom.side-passage-landing, escape.torrents-through-the-side-walls-of-the-hall.
+
+ ❯ |others| tests/core/page-lines.test.ts (9 tests | 1 failed) 25ms
+     ✓ names the part, its pieces and its flagged models with the list they are read from, and the record's word 2ms
+     ✓ says so where the list holds no row of the part, and where the record says no word 0ms
+     ✓ are the stand-in rows with a file under public/ that is no table, in the register's order, each with the view of its unit 1ms
+     ✓ reads the word of a stand-in as it is handed over, and gives nothing where no row has it 0ms
+     ✓ on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held 11ms
+     ✓ takes the two functions from tests/core/page-lines.ts 0ms
+     ✓ prints the line at each of the four places where a part is asked and the record's standIn is held 1ms
+     ✓ holds the case that asks a flagged row: its row comes from the register by madeStandInRows, and it expects a flagged model and the record's standIn true 1ms
+     × holds that the case of a flagged row never ends green without asking: it counts on a row of the register, and no line of it leaves the case before its expects 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/page-lines.test.ts > tests/core/page.test.mjs, by text: the presence of the lines, not their effect (the page test is not run here) > holds that the case of a flagged row never ends green without asking: it counts on a row of the register, and no line of it leaves the case before its expects
+AssertionError: expected [ …(2) ] to deeply equal [ 'return window.showcase.still(v);' ]
+
+- Expected
++ Received
+
+  [
++   "if (rows.length >= 0) { console.log('nothing is asked'); return; }",
+    "return window.showcase.still(v);",
+  ]
+
+ ❯ tests/core/page-lines.test.ts:122:87
+    120|     // The one line of the case that returns is the page's own, which …
+    121|     // ends the case, so every run reaches its expects or fails before…
+    122|     expect(body.filter((line) => /\breturn\b/.test(line)).map((line) =…
+       |                                                                                       ^
+    123|     // The count of rows is asked before any page is opened, and the f…
+    124|     const at = (text: string): number => body.findIndex((line) => line…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  12:37:29
+   Duration  280ms (transform 59ms, setup 0ms, import 75ms, tests 25ms, environment 0ms)
+
+--- end of output ---
+rc 1
