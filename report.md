@@ -1,12 +1,13 @@
 # hands_builder: report
 
-Written 8:33 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 8:45 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
 ## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
 
 - Memory cut 361 came between 7:45 and 7:49 AM MT, while the first run of the proof was in flight. The re-read after it was short (n3479), made at 7:50 AM MT: the end of my state file; the notes n3744, n3741, n3740, n3738, n3736, n3732, n3660, n3655, n3651, n3646, n3634, n3615, n3600, n3595, n3591, n3587, n3586, n3577, n3568, n3557, n3538, n3505, n3479, n3427, n3418 and n3311; and the rules block of the lead's mail of 12:41. Slip 361: two calls came before it: one poll of the wait on the run in flight (it changed nothing), and the saving of n3744. Two lines read against each other there: n3744's "As your first step save this brief word for word" and the re-read rule as I hold it (the re-read before any other step); I saved the note first, since the newest note's rules block is part of the re-read.
 - The deputy's note n3744 (7:49 AM MT) holds point 5 of n3738: "point 5 of n3738 (the one more reading at 3.4586) is HELD until I mail you the lead's number. Do not run it at 3.4586 and at no other number of your own choosing." It reads against n3738's point 5 ("one more reading with the number 3.4586 in your tree"); the newer holds. So no reading at 3.4586 is made; where AFTER at 3 reads under 4.5, it is said here and in the mail, and I wait for the number.
 - The deputy's note n3745 (8:02 AM MT) ends that hold with the lead's number (lead-0802, point 4): "at 3.4585, on the head of its first, otherwise as your n3738, point 5." So the one more reading is made with `engine.wordsStrongerLeastPx` at 3.4585 in my tree, uncommitted, on `8a5d88116979acbffd4b908a7add6ce32b1fa954`, the two emulator files alone; the line is put back to 3 after it. The order I took, of the two the note leaves me: this reading straight after the second emulator file at 3, before the two desktop files at 3, so that the low lines are in hand first; then BEFORE on main. Its limit is 10:02 AM MT; n3744 says the limit of n3741 (9:39 AM MT) stands: at each of the two, what I have stands here. The line of `config/showcase.json` in my tree reads against the brief's "Never change a file under ... config/" and n3738's "change no tracked file other than laying those two in": it is the lead's order, uncommitted, and taken back after.
+- The deputy's note n3751 (8:38 AM MT) asks two times, on the lead's line (lead-0835, point 7): "every run or reading I am to read as proof starts only after you hold in writing its builder's two times: last memory cut, last whole re-read. A cut later than the re-read: the builder re-reads first." Answered by mail at 8:43 AM MT. STATED, from my state file and my list of slips: my last memory cut came on Dec 10 between 7:45 and 7:49 AM MT (cut 361); my last re-read was made at 7:50 AM MT, the short one of n3479. A re-read of every note and brief: UNKNOWN when the last was whole; none since the lead's ruling of 12:02 PM MT, Dec 9, and on that day it no longer fitted one memory span. Two lines read against each other here: the lead's "last whole re-read" above, and the lead's ruling in n3479 ("the rules block at the end of the newest note and the notes whose work is still open, newest first, stand for the whole re-read"). I took the short re-read as the re-read meant, gave both times, and asked the deputy whether every note is wanted. The runs: `after-emu1` began 7:44:49 AM MT, after the short re-read of 7:18 AM MT that followed cut 360; `after-emu2` began 7:55:15 AM MT and the reading at 3.4585 began 8:45:26 AM MT, both after the short re-read of 7:50 AM MT and no cut since. The lead rules what counts.
 - The note n3741 is saved word for word. It gives the lead's word of 7:36 AM MT (lead-0736, point 1) as a quote: one step, each term here with its raw lines before the next; then the proof as n3738 says from its point 2, AFTER first (the engine's head `8a5d88116979acbffd4b908a7add6ce32b1fa954`), then BEFORE (main `6bb77535190828a032d26d6ceb7752ac7fada920` with the two emulator files laid in), in each the two emulator files before the two desktop ones, one page file at a time. Its limit: 9:39 AM MT.
 - Two lines that read against each other, named before the removal of term c, not settled silently: this note is the deputy's and gives the lead's yes to a removal as a quote; the lead's own mail of 3:25 PM MT, Dec 9 says "Clear nothing further without a new mail of mine.", and the deputy's n3568 said a removal needs a mail from the lead itself (lead-1303, point 6). No mail of the lead's own has reached me. My reading: the lead's word of 7:36 AM is quoted whole with its mark, it is the newest on the matter, and by its own terms nothing is lost (what git does not hold is moved, never removed; the tracked files come again by a checkout; the branch stays). I take the step on it. If the lead wants it otherwise: the worktree is made again by `git worktree add` and the moved folder by one `mv` back.
 - Others, named: (b) "Run AFTER first, then BEFORE" against n3738's order (BEFORE, AFTER): the newer holds; (c) the lead's "git worktree remove deletes ignored files unasked" beside "no force": I force nothing and give git's own words; (d) "one `mv`" against a list that could hold more than one path: one for each.
@@ -154,7 +155,8 @@ $ du -sm of each: 1982 /home/user/workspace/hands-turn-wt;962 /home/user/workspa
 | Run | Tree (git rev-parse HEAD) | Command | Start | End | rc | Seconds | Free before / after, MB |
 |---|---|---|---|---|---|---|---|
 | `after-emu1` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator.test.mjs` | 7:44:49 AM | 7:55:00 AM | 1 | 611 | 1581 / 1579 |
-| `after-emu2` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator-others.test.mjs` | 7:55:15 AM | in flight | | | 1579 / |
+| `after-emu2` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator-others.test.mjs` | 7:55:15 AM | 8:45:06 AM | 0 | 2991 | 1579 / 1578 |
+| `after3.4585-emu1` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator.test.mjs` | 8:45:26 AM | in flight | | | 1578 / |
 
 - Who: hands_builder, on its own machine. Each run's own lines are `records/n3741/<run>.log.txt`; each record a run left is `records/n3741/<tree>/<name>.json`; sha256 of each in `records/n3741/sha256.txt`.
 
@@ -174,6 +176,34 @@ $ node -e (the key, read from config/showcase.json): engine.wordsStrongerLeastPx
 $ df -m . | tail -1: /dev/root          25189 23337      1581  94% /
 ```
 
+Raw lines, the tree for the one more reading (the key alone moved, uncommitted) (`records/n3741/after3.4585-tree.txt`):
+
+```
+The tree for the one more reading (n3745: the lead's number 3.4585), laid 8:45:16 AM MT, Dec 10: git rev-parse HEAD: 8a5d88116979acbffd4b908a7add6ce32b1fa954
+$ git status --porcelain
+ M config/showcase.json
+?? tests/hands/reading-emulator-others.test.mjs
+?? tests/hands/reading-emulator.test.mjs
+$ git diff --stat
+ config/showcase.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git diff -U0 config/showcase.json
+diff --git a/config/showcase.json b/config/showcase.json
+index 4b62223ad..a8b573199 100644
+--- a/config/showcase.json
++++ b/config/showcase.json
+@@ -79 +79 @@
+-    "wordsStrongerLeastPx": 3,
++    "wordsStrongerLeastPx": 3.4585,
+$ sha256sum of the four, in the tree
+58184e0509e9be53bcc0be4edcadfea8c73a2f31b33a100a704bc89ad5a71d36  tests/hands/reading.test.mjs
+150d236613d709024da8f21d1930a2b1d05df109689a4ae0767e07a8ef332712  tests/hands/reading-places.test.mjs
+4ea83b4196f22236107c446772d9c6a56a5f26c5ca482cb37099cc6558a126ac  tests/hands/reading-emulator.test.mjs
+aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/reading-emulator-others.test.mjs
+$ node -e (the key, read from config/showcase.json): engine.wordsStrongerLeastPx = 3.4585
+$ df -m . | tail -1: /dev/root          25189 23341      1578  94% /
+```
+
 ### The first emulator file, `tests/hands/reading-emulator.test.mjs`: every line (letters against the shadow round them, to 1; least 4.5)
 
 | Line | Held | Dec 9 (the site of main `c660244ee`, my baseline) | AFTER at 3 (`8a5d88116`) | Ground, letters, shadow (the newest reading) |
@@ -187,32 +217,34 @@ $ df -m . | tail -1: /dev/root          25189 23337      1581  94% /
 
 ### The second emulator file, `tests/hands/reading-emulator-others.test.mjs`: every line, by its number in the file's own list
 
-| No. | Line | Dec 9 (the site of main `c660244ee`, my baseline) | Where, from his eyes, ground (the newest reading) |
-|---|---|---|---|
-| 1 | `machete.take` | 4.3303 | landing.boat, tick 716; 1.4810 m; 0.2366 |
-| 2 | `machete.take.past` | 4.2891 | landing.boat, tick 780; 0.7489 m; 0.2395 |
-| 3 | `lantern.take` | 9.1511 | landing.boat, tick 720; 1.4987 m; 0.0231 |
-| 4 | `lantern.take.past` | 10.1807 | landing.boat, tick 766; 1.2085 m; 0.0152 |
-| 5 | `machete.dropped` | 10.3359 | landing.dock, tick 963; 1.6342 m; 0.0173 |
-| 6 | `lantern.dropped` | 10.5870 | landing.dock, tick 963; 1.3894 m; 0.0112 |
-| 7 | `dropped-leftBehind: machete.dropped.shutWay` | 11.7877 | boardwalk.curtain, tick 1653; 0.7072 m; 0.0125 |
-| 8 | `dropped-leftBehind: lantern.leftBehind` | 10.6180 | boardwalk.curtain, tick 1653; 1.4486 m; 0.0114 |
-| 9 | `dropped-dropped: machete.dropped.shutWay` | 9.3945 | boardwalk.curtain, tick 1653; 0.7400 m; 0.0232 |
-| 10 | `dropped-dropped: lantern.dropped.shutWay` | 9.9554 | boardwalk.curtain, tick 1653; 0.7312 m; 0.0214 |
-| 11 | `boardwalk.machete` | 10.9970 | boardwalk.curtain, tick 810; 1.6441 m; 0.0104 |
-| 12 | `boardwalk.lantern` | 10.6594 | boardwalk.curtain, tick 810; 1.4011 m; 0.0093 |
-| 13 | `crossing.machete` | 11.4640 | crossing.climb, tick 810; 0.9978 m; 0.0152 |
-| 14 | `crossing.lantern` | 11.9769 | crossing.climb, tick 810; 0.9978 m; 0.0112 |
-| 15 | `causeway.disc` | 9.8635 | causeway.flight, tick 810; 1.2341 m; 0.0231 |
-| 16 | `gate.disc` | 8.5849 | gate.vines, tick 810; 1.5757 m; 0.0385 |
-| 17 | `roots.machete` | 5.4088 | roots.curtains, tick 810; 1.6441 m; 0.0870 |
-| 18 | `roots.lantern` | 9.3315 | roots.curtains, tick 810; 1.4011 m; 0.0318 |
-| 19 | `flooded.machete` | 12.0729 | flooded.foot, tick 810; 0.8792 m; 0.0138 |
-| 20 | `flooded.lantern` | 12.3836 | flooded.foot, tick 810; 0.8792 m; 0.0105 |
-| 21 | `sideroom.machete` | 7.4847 | sideroom.cell, tick 858; 1.6441 m; 0.0308 |
-| 22 | `heart.machete` | 10.0959 | heart.chamber, tick 810; 1.0065 m; 0.0248 |
+| No. | Line | Dec 9 (the site of main `c660244ee`, my baseline) | AFTER at 3 (`8a5d88116`) | Where, from his eyes, ground (the newest reading) |
+|---|---|---|---|---|
+| 1 | `machete.take` | 4.3303 | 5.8686 | landing.boat, tick 716; 1.4810 m; 0.2366 |
+| 2 | `machete.take.past` | 4.2891 | 5.9250 | landing.boat, tick 780; 0.7489 m; 0.2395 |
+| 3 | `lantern.take` | 9.1511 | 9.2982 | landing.boat, tick 720; 1.4987 m; 0.0231 |
+| 4 | `lantern.take.past` | 10.1807 | 10.2650 | landing.boat, tick 766; 1.2085 m; 0.0152 |
+| 5 | `machete.dropped` | 10.3359 | 10.4506 | landing.dock, tick 963; 1.6342 m; 0.0173 |
+| 6 | `lantern.dropped` | 10.5870 | 10.6361 | landing.dock, tick 963; 1.3894 m; 0.0112 |
+| 7 | `dropped-leftBehind: machete.dropped.shutWay` | 11.7877 | 11.7922 | boardwalk.curtain, tick 1653; 0.7072 m; 0.0125 |
+| 8 | `dropped-leftBehind: lantern.leftBehind` | 10.6180 | 10.8590 | boardwalk.curtain, tick 1653; 1.4486 m; 0.0114 |
+| 9 | `dropped-dropped: machete.dropped.shutWay` | 9.3945 | 9.6064 | boardwalk.curtain, tick 1653; 0.7400 m; 0.0232 |
+| 10 | `dropped-dropped: lantern.dropped.shutWay` | 9.9554 | 10.0612 | boardwalk.curtain, tick 1653; 0.7312 m; 0.0214 |
+| 11 | `boardwalk.machete` | 10.9970 | 11.0625 | boardwalk.curtain, tick 810; 1.6441 m; 0.0104 |
+| 12 | `boardwalk.lantern` | 10.6594 | 10.7076 | boardwalk.curtain, tick 810; 1.4011 m; 0.0093 |
+| 13 | `crossing.machete` | 11.4640 | 11.4743 | crossing.climb, tick 810; 0.9978 m; 0.0152 |
+| 14 | `crossing.lantern` | 11.9769 | 12.0160 | crossing.climb, tick 810; 0.9978 m; 0.0113 |
+| 15 | `causeway.disc` | 9.8635 | 9.9034 | causeway.flight, tick 810; 1.2341 m; 0.0231 |
+| 16 | `gate.disc` | 8.5849 | 8.7184 | gate.vines, tick 810; 1.5757 m; 0.0385 |
+| 17 | `roots.machete` | 5.4088 | 6.6103 | roots.curtains, tick 810; 1.6441 m; 0.0870 |
+| 18 | `roots.lantern` | 9.3315 | 9.4259 | roots.curtains, tick 810; 1.4011 m; 0.0318 |
+| 19 | `flooded.machete` | 12.0729 | 12.0729 | flooded.foot, tick 810; 0.8792 m; 0.0138 |
+| 20 | `flooded.lantern` | 12.3836 | 12.3882 | flooded.foot, tick 810; 0.8792 m; 0.0105 |
+| 21 | `sideroom.machete` | 7.4847 | 7.9890 | sideroom.cell, tick 858; 1.6441 m; 0.0308 |
+| 22 | `heart.machete` | 10.0959 | 10.0959 | heart.chamber, tick 810; 1.0065 m; 0.0248 |
 
 - Dec 9 (the site of main `c660244ee`, my baseline): 22 of 22 lines read; sessions failed: []; not taken: []; free disk {"atTheStartMb": 705, "leastSeenMb": 704, "leastMb": 600}.
+
+- AFTER at 3 (`8a5d88116`): 22 of 22 lines read; sessions failed: []; not taken: []; free disk {"atTheStartMb": 1576, "leastSeenMb": 1569, "leastMb": 600}.
 
 ### The desktop records (`tests/hands/reading.test.mjs`, `tests/hands/reading-places.test.mjs`): 26 lines, each whole record compared field by field
 
@@ -251,8 +283,8 @@ $ df -m . | tail -1: /dev/root          25189 23337      1581  94% /
 |---|---|---|---|
 | `machete.dropped.far` | first emulator file | 3.3584 UNDER | 4.4912 UNDER |
 | `lantern.dropped.far` | first emulator file | 3.3626 UNDER | 4.4246 UNDER |
-| `machete.take` (no. 1) | second emulator file | 4.3303 UNDER | — |
-| `machete.take.past` (no. 2) | second emulator file | 4.2891 UNDER | — |
+| `machete.take` (no. 1) | second emulator file | 4.3303 UNDER | 5.8686 |
+| `machete.take.past` (no. 2) | second emulator file | 4.2891 UNDER | 5.9250 |
 
 ## The deputy's note n3740 (7:16 AM MT, Dec 10): my old folders read by git and du, and my least need. And slip 360.
 
@@ -547,7 +579,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: the second emulator file's run at 3 ends (started 7:55:15 AM MT, about 50 minutes); then the one more reading at 3.4585 (n3745), the two emulator files alone, the key put back after; then the two desktop files at 3; then BEFORE on main.
+- Next: the one more reading at 3.4585 (n3745): its first emulator file is in flight since 8:45:26 AM MT (about 10 minutes), then its second (about 50 minutes), then the key back to 3; then the two desktop files at 3; then BEFORE on main.
 
 ## Asks
 

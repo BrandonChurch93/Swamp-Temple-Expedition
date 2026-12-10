@@ -45,3 +45,29 @@ pair.dropped-dropped | dropped-dropped: machete.dropped.shutWay | held | 0.74 | 
 [90mstdout[2m | tests/hands/reading-emulator-others.test.mjs[2m > [22m[2mthe other pick-up messages read in a session of the headset emulator, each where the desktop readings read it[2m > [22m[2mstand at 4.5 to 1 or more against the shadow round them: the start messages at and past their reading place, the dropped words above their thing on the landing and along the way, and the pairs at the shut way
 [22m[39mway.gate.main | gate.disc | held | 1.5757 | 0.0385 | 0.6328 | 0.0283 | 490 | 8.7184 | 7.7158
 
+[90mstdout[2m | tests/hands/reading-emulator-others.test.mjs[2m > [22m[2mthe other pick-up messages read in a session of the headset emulator, each where the desktop readings read it[2m > [22m[2mstand at 4.5 to 1 or more against the shadow round them: the start messages at and past their reading place, the dropped words above their thing on the landing and along the way, and the pairs at the shut way
+[22m[39mway.roots.main | roots.machete | held | 1.6441 | 0.087 | 0.6517 | 0.0561 | 318 | 6.6103 | 5.1235
+
+[90mstdout[2m | tests/hands/reading-emulator-others.test.mjs[2m > [22m[2mthe other pick-up messages read in a session of the headset emulator, each where the desktop readings read it[2m > [22m[2mstand at 4.5 to 1 or more against the shadow round them: the start messages at and past their reading place, the dropped words above their thing on the landing and along the way, and the pairs at the shut way
+[22m[39mway.roots.other | roots.lantern | held | 1.4011 | 0.0318 | 0.6119 | 0.0202 | 553 | 9.4259 | 8.0874
+
+[90mstdout[2m | tests/hands/reading-emulator-others.test.mjs[2m > [22m[2mthe other pick-up messages read in a session of the headset emulator, each where the desktop readings read it[2m > [22m[2mstand at 4.5 to 1 or more against the shadow round them: the start messages at and past their reading place, the dropped words above their thing on the landing and along the way, and the pairs at the shut way
+[22m[39mway.flooded.main | flooded.machete | held | 0.8792 | 0.0138 | 0.6955 | 0.0118 | 1392 | 12.0729 | 11.6864
+
+[90mstdout[2m | tests/hands/reading-emulator-others.test.mjs[2m > [22m[2mthe other pick-up messages read in a session of the headset emulator, each where the desktop readings read it[2m > [22m[2mstand at 4.5 to 1 or more against the shadow round them: the start messages at and past their reading place, the dropped words above their thing on the landing and along the way, and the pairs at the shut way
+[22m[39mway.flooded.other | flooded.lantern | held | 0.8792 | 0.0105 | 0.6807 | 0.009 | 1399 | 12.3882 | 12.0773
+
+[90mstdout[2m | tests/hands/reading-emulator-others.test.mjs[2m > [22m[2mthe other pick-up messages read in a session of the headset emulator, each where the desktop readings read it[2m > [22m[2mstand at 4.5 to 1 or more against the shadow round them: the start messages at and past their reading place, the dropped words above their thing on the landing and along the way, and the pairs at the shut way
+[22m[39mway.sideroom.main | sideroom.machete | held | 1.6441 | 0.0308 | 0.6321 | 0.0354 | 444 | 7.989 | 8.4451
+
+[90mstdout[2m | tests/hands/reading-emulator-others.test.mjs[2m > [22m[2mthe other pick-up messages read in a session of the headset emulator, each where the desktop readings read it[2m > [22m[2mstand at 4.5 to 1 or more against the shadow round them: the start messages at and past their reading place, the dropped words above their thing on the landing and along the way, and the pairs at the shut way
+[22m[39mway.heart.main | heart.machete | held | 1.0065 | 0.0248 | 0.6732 | 0.0216 | 1128 | 10.0959 | 9.6633
+
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/reading-emulator-others.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 2987892[2mms[22m[39m
+     [33m[2m✓[22m[39m stand at 4.5 to 1 or more against the shadow round them: the start messages at and past their reading place, the dropped words above their thing on the landing and along the way, and the pairs at the shut way [33m 2987137[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 14:55:16
+[2m   Duration [22m 2989.81s[2m (transform 444ms, setup 0ms, import 1.73s, tests 2987.89s, environment 0ms)[22m
+
