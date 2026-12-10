@@ -1,0 +1,7 @@
+picture: out/work/point7/world-roots-rough-2720x1530.png, sha256 in the record 119f31ad0c5521a60942c55e14dfbfe7970bc87770d6651d637ff35423e499f3
+the word beside the list: draw; rows beside the record: 23; their sum: e2c2b41ea4387543fcee8af3f9cb69c4a8b1d6e2c4963cca329726b30f9cd976
+object: listOf draw, parts 23, pieces 23, joined 0, left 0
+object: sha256 e2c2b41ea4387543fcee8af3f9cb69c4a8b1d6e2c4963cca329726b30f9cd976
+object: openingSha256 e2c2b41ea4387543fcee8af3f9cb69c4a8b1d6e2c4963cca329726b30f9cd976
+A1. DRAW, and the frame's list is the opening's: the rows hold; joined and left are empty; both sums of the page are equal
+rc 0

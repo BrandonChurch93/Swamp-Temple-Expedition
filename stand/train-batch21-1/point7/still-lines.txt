@@ -1,0 +1,7 @@
+still: out/work/point7/world-roots-rough-2720x1530.png
+  the world, the walker at the preset roots, which the page says is built; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), 81.71 s to draw, 4.39 s to load
+  sha256 119f31ad0c5521a60942c55e14dfbfe7970bc87770d6651d637ff35423e499f3
+  STAND-IN in part: the list the picture is drawn from names 316 built models of 312 parts, and 23 stand-in pieces of 23 parts beside them (15 drawn grey, 8 made files that carry the flag of a stand-in), which stand in for what is not built yet.
+  the list beside the record is the frame's own: 23 stand-in parts, held by the counts and the sum the page's record of the frame tells (standInsOfDraw)
+rc 0

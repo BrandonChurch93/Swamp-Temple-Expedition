@@ -1,0 +1,46 @@
+PERFORM'S OWN LINES OF THE STILL OF POINT 7 (n3719, g; n3715 item 4). Written Dec 10 04:41:31 MT, 2026.
+Who: perform_builder (the performer's builder). Machine: space-sandbox, 4 cpus, the train's machine. Tree: /home/user/workspace/ste/out/work/perform/wt, the train's tree of batch 21.
+The three lines were run once, letter for letter as n3719 gives them, from the tree's root. mkdir rc 0. No second run. No other flag.
+Line 2 began 04:39:30 MT and came back 04:40:59 MT: 89.4 seconds (date +%s.%N before and after: 1796902770.154793985, 1796902859.653564144). Line 3 rc 0.
+
+AFTER:
+git rev-parse HEAD: cf4bbb0a54955d9a0dcd43d5b02eb639341d03b6
+git status --short | wc -l: 0
+df -m . (after)
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 21611      3307  87% /
+free -m (after)
+               total        used        free      shared  buff/cache   available
+Mem:            7957         789        3700           0        3777        7167
+Swap:              0           0           0
+memory kills after (/sys/fs/cgroup/space.slice/space-workloads.service/workloads/memory.events): oom_kill 5   (before: oom_kill 5, see below)
+processes after, rows of ps -eo pid,ppid,etimes,rss,comm whose comm holds node, chrom, headless, blender, ffmpeg, vitest, npm (none below = none alive):
+end of rows.
+ls -l out/work/point7 (the times are the machine's clock, UTC; 11:40:59 UTC is 04:40:59 MT):
+total 7776
+-rw-r--r-- 1 user user     114 Dec 10 11:40 picture-sha256.txt
+-rw-r--r-- 1 user user     836 Dec 10 11:40 still-lines.txt
+-rw-r--r-- 1 user user    5847 Dec 10 11:40 world-roots-rough-2720x1530.json
+-rw-r--r-- 1 user user 7948035 Dec 10 11:40 world-roots-rough-2720x1530.png
+The picture out/work/point7/world-roots-rough-2720x1530.png: not opened, judged, copied, moved, attached, uploaded, shown or removed; in git on no branch. Of it: its name, its bytes above, its sum in picture-sha256.txt.
+The reader: run once on the record alone (point7-reader.mjs.txt, blob 1b24b3b92edbf48e053eee85f9c6208c81c2d8e2, taken by git from agent/tools-report 4488f9ab1a01f1ef9f35ef8c2d4046bb9232adda); its lines: reader-lines.txt.
+No notice of the filter. Nothing mended, no code changed. I name no outcome letter as settled and judge nothing by this.
+
+BEFORE (the file before.txt, whole):
+PERFORM, BEFORE THE STILL OF POINT 7 (n3719, a to e). Dec 10 04:39:15 MT. Machine: space-sandbox, 4 cpus; user user; tree /home/user/workspace/ste/out/work/perform/wt
+a. git rev-parse HEAD: cf4bbb0a54955d9a0dcd43d5b02eb639341d03b6
+a. git status --short | wc -l: 0
+a. ls -d out/work/point7: ls: cannot access 'out/work/point7': No such file or directory
+a. dist/index.html: 2038 bytes, written 09:42:55; files of dist/ that hold the head's 40 letters: dist/assets/index-DCvkQfwy.js 
+a. the train's build step (gates/train-batch21-1.out): build RC 0  began 02:42:49 ended 02:43:00 (12 s)  disk 3318 MB  status lines 0
+b. df -m .
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 21604      3315  87% /
+c. free -m
+               total        used        free      shared  buff/cache   available
+Mem:            7957         770        3727           0        3769        7186
+Swap:              0           0           0
+d. memory kills (/sys/fs/cgroup/space.slice/space-workloads.service/workloads/memory.events): oom_kill 5
+e. ps -eo pid,ppid,etimes,rss,comm | rows whose comm holds node, chrom, headless, blender, ffmpeg, vitest, npm (none below = none alive):
+e. end of rows. All processes alive: 97; their comm names: asi_exec x5, awk x1, bash x4, blkcg_punt_bio x1, bpfilter_umh x1, cpuhp/0 x1, cpuhp/1 x1, cpuhp/2 x1, cpuhp/3 x1, ext4-rsv-conver x1, falcon-sensor-b x1, falcond x1, inet_frag_wq x1, ipv6_addrconf x1, irq/24-ACPI:Ged x1, irq/25-ACPI:Ged x1, iscsi_conn_clea x1, jbd2/vda-8 x1, kauditd x1, kblockd x1, kcompactd0 x1, kdevtmpfs x1, khugepaged x1, khungtaskd x1, kintegrityd x1, ksmd x1, ksoftirqd/0 x1, ksoftirqd/1 x1, ksoftirqd/2 x1, ksoftirqd/3 x1, kstrp x1, kswapd0 x1, kthreadd x1, kthrotld x1, kworker/0:0 x1, kworker/0:0H-events_highpri x1, kworker/0:1H-kblockd x1, kworker/0:2-mm_percpu_wq x1, kworker/1:0-virtio_vsock x1, kworker/1:0H-kblockd x1, kworker/1:1 x1, kworker/1:1H-kblockd x1, kworker/1:2-events x1, kworker/2:0-events x1, kworker/2:0H-kblockd x1, kworker/2:1-events x1, kworker/2:1H-kblockd x1, kworker/3:0-virtio_vsock x1, kworker/3:0H-kblockd x1, kworker/3:1-mm_percpu_wq x1, kworker/3:1H-kblockd x1, kworker/u8:0-cpuset_migrate_mm x1, kworker/u8:1-flush-254:0 x1, kworker/u8:2 x1, kworker/u9:0 x1, migration/0 x1, migration/1 x1, migration/2 x1, migration/3 x1, mld x1, mm_percpu_wq x1, netns x1, nfsiod x1, oom_reaper x1, ps x1, python3 x1, rcu_gp x1, rcu_par_gp x1, rcu_preempt x1, rcu_tasks_kthread x1, rcu_tasks_trace_kthread x1, rpciod x1, sh x3, sleep x5, slub_flushwq x1, sort x1, spaced-svc x2, systemd x1, uniq x1, watchdogd x1, writeback x1, xfs_mru_cache x1, xfsalloc x1, xprtiod x1, zswap-shrink x1, 
+(dist/index.html's time above is the machine's own clock, UTC: 09:42:55 UTC is 02:42:55 MT, inside the train's build step.) All of a to e hold; the run follows.
