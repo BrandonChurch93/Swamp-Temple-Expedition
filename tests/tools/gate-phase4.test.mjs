@@ -7,9 +7,11 @@
 // numbers, and the log lists on the built `logrun` are read from records under out/keep, put there by `npm run keep`,
 // held by git, and held to the head by the hashes of what each was made from; else the line reads "not there".
 import { describe, it, expect } from 'vitest';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { readConfig, rootPath } from '../../tools/lib/config.mjs';
-import { gateOf, runGate, phaseText, PASS, FAIL, NOT_THERE } from '../../tools/lib/gate-core.mjs';
+import { readConfig, rootPath, ROOT } from '../../tools/lib/config.mjs';
+import { gateOf, runGate, phaseText, KEPT_RECORDS, PASS, FAIL, NOT_THERE } from '../../tools/lib/gate-core.mjs';
+import { keepPlan } from '../../tools/lib/judge-core.mjs';
 import { ADDENDA, folderOfUnit, gatherParts, partsSettings, registerText, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
 import { thingsOf } from '../../tools/lib/things.mjs';
 
@@ -240,6 +242,23 @@ describe('the gate of Phase 4', () => {
     expect(got.filter((r) => r.status === PASS).map((r) => r.line)).toEqual([]);
     expect(got.some((r) => /the check itself broke/.test(r.evidence))).toBe(false);
     for (const r of got.filter((x) => x.status === NOT_THERE && CHECKED.includes(x.line))) expect(r.evidence).toMatch(/waits for/);
+  });
+
+  it('holds the folder of its kept records to the folder the keep command writes for out: tools.keep.folders names out, the command takes a place under it and names it in its own examples, and git ignores nothing there', () => {
+    const folders = config.tools.keep.folders;
+    expect(folders).toContain('out');
+    expect(KEPT_RECORDS).toBe(`${folders.find((f) => f === 'out')}/keep`);
+    // The keep command, with the config as it stands, takes a file to a folder under it.
+    const report = 'logs-start-00.report.json';
+    expect(keepPlan(config, { file: `${g.walkReports}/${report}`, to: `${KEPT_RECORDS}/phase-4`, bytes: 1 })).toEqual({ to: `${KEPT_RECORDS}/phase-4/${report}`, record: `${KEPT_RECORDS}/phase-4/${report}.record.json` });
+    // The command's own examples (its head comment and its usage line) name that folder, and no other.
+    const examples = [...readFileSync(rootPath('tools/keep.mjs'), 'utf8').matchAll(/--to ((?:[\w.-]+\/)*[\w.-]+)/g)].map((m) => m[1]);
+    expect(examples.length).toBeGreaterThan(1);
+    for (const to of examples) expect(to.split('/').slice(0, -1).join('/')).toBe(KEPT_RECORDS);
+    // git ignores nothing under it, so a record kept there can be committed (git check-ignore ends 1 on a path it does not ignore).
+    let ended = 0;
+    try { execFileSync('git', ['check-ignore', '-q', `${KEPT_RECORDS}/phase-4/${report}`], { cwd: ROOT, stdio: 'ignore' }); } catch (e) { ended = e.status; }
+    expect(ended).toBe(1);
   });
 
   it('reads on the real repo without a check that breaks', () => {
