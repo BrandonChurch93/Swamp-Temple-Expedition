@@ -1,0 +1,146 @@
+AS LAID: 1 failed | 91 passed (92) rc 1
+      x tests/tools/parts.test.mjs > the lists of the repo as it stands > have no fault: every folder that is there has a list in the format
+BEFORE (lib and the three old test files as at 51c7abfbd): 1 failed | 80 passed (81) rc 1
+      x tests/tools/parts.test.mjs > the lists of the repo as it stands > have no fault: every folder that is there has a list in the format
+P0 the lib as at 51c7abfbd under the tests as laid
+    16 failed | 76 passed (92); rc 1; red beyond the sparse tree's one: 15
+      x tests/tools/gate-phase2.test.mjs > every part registered > fails on a built row that does not hold by rule 54: made as a stand-in is, or by code with no line of the kit that plans code for it
+      x tests/tools/parts-hash.test.mjs > the verdict of the hash term for a row that reads built > holds a row made by code to its files alone: a changed file passes, the same files are a relabel
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > asks it of a row made by code alone
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > is three keys, and the method file of the config lies under the kit
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > names each key that is missing or misformed, one fault each
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > passes the three keys and refuses a row made by code that has none, or a string in their place
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > asks it of every row made by code, in every list, and of no other row
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a quoted string that does not stand under that heading, each one by its words, and leaves the row out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose file is not there, and leaves it out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose heading the file does not have, and leaves it out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > passes a row whose file is there, has the heading and holds each quoted string under it, and carries the three keys into the regist
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > passes the line of the built water against the kit as it lies, and fails a broken copy of each key
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > reads under a heading to the next heading of its depth or a shallower one, across line ends
+      x tests/tools/parts.test.mjs > npm run parts: the gathering > fails on a built part whose file lies on the disk and is not tracked by git, and where git gives no answer (addendum 005, rule 56)
+      x tests/tools/parts.test.mjs > the format of a folder's list of parts > asks a built part made by code for the line of the kit that plans code for it (addendum 005, rule 55)
+M1 left as it was: tests/tools/parts.test.mjs
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts.test.mjs > npm run parts: the gathering > fails on a built part whose file lies on the disk and is not tracked by git, and where git gives no answer (addendum 005, rule 56)
+      (M1: red)
+M2 left as it was: tests/tools/parts.test.mjs
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts.test.mjs > the format of a folder's list of parts > asks a built part made by code for the line of the kit that plans code for it (addendum 005, rule 55)
+      (M2: red)
+M3 left as it was: tests/tools/parts.test.mjs
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts.test.mjs > npm run parts: the gathering > fails on a built part whose file lies on the disk and is not tracked by git, and where git gives no answer (addendum 005, rule 56)
+      (M3: red)
+M4 left as it was: tests/tools/gate-phase2.test.mjs
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/gate-phase2.test.mjs > every part registered > fails on a built row that does not hold by rule 54: made as a stand-in is, or by code with no line of the kit that plans code for it
+      (M4: red)
+M5 left as it was: tests/tools/gate-phase2.test.mjs
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/gate-phase2.test.mjs > every part registered > fails on a built row that does not hold by rule 54: made as a stand-in is, or by code with no line of the kit that plans code for it
+      (M5: red)
+M6 left as it was: tests/tools/parts-hash.test.mjs
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-hash.test.mjs > the verdict of the hash term for a row that reads built > holds a row made by code to its files alone: a changed file passes, the same files are a relabel
+      (M6: red)
+M7 left as it was: tests/tools/parts-hash.test.mjs
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-hash.test.mjs > the verdict of the hash term for a row that reads built > holds a row made by code to its files alone: a changed file passes, the same files are a relabel
+      (M7: red)
+K1 a file that is not there passes
+    3 failed | 89 passed (92); rc 1; red beyond the sparse tree's one: 2
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose file is not there, and leaves it out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > passes the line of the built water against the kit as it lies, and fails a broken copy of each key
+K2 a heading the file does not have passes
+    4 failed | 88 passed (92); rc 1; red beyond the sparse tree's one: 3
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose file is not there, and leaves it out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose heading the file does not have, and leaves it out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > passes the line of the built water against the kit as it lies, and fails a broken copy of each key
+K3 the quoted strings are not looked up
+    5 failed | 87 passed (92); rc 1; red beyond the sparse tree's one: 4
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > asks it of every row made by code, in every list, and of no other row
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a quoted string that does not stand under that heading, each one by its words, and leaves the row out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > passes the line of the built water against the kit as it lies, and fails a broken copy of each key
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > reads under a heading to the next heading of its depth or a shallower one, across line ends
+K4 a quoted string is looked up in the whole file, not under the heading
+    5 failed | 87 passed (92); rc 1; red beyond the sparse tree's one: 4
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > asks it of every row made by code, in every list, and of no other row
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a quoted string that does not stand under that heading, each one by its words, and leaves the row out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > passes the line of the built water against the kit as it lies, and fails a broken copy of each key
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > reads under a heading to the next heading of its depth or a shallower one, across line ends
+K5 under a heading runs to the end of the file
+    4 failed | 88 passed (92); rc 1; red beyond the sparse tree's one: 3
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a quoted string that does not stand under that heading, each one by its words, and leaves the row out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > passes the line of the built water against the kit as it lies, and fails a broken copy of each key
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > reads under a heading to the next heading of its depth or a shallower one, across line ends
+K6 under a heading ends at a deeper heading too
+    3 failed | 89 passed (92); rc 1; red beyond the sparse tree's one: 2
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > passes a row whose file is there, has the heading and holds each quoted string under it, and carries the three keys into the regist
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > reads under a heading to the next heading of its depth or a shallower one, across line ends
+K7 a heading is met by a part of its words
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose heading the file does not have, and leaves it out of the register
+K8 gathering does not look the line up
+    5 failed | 87 passed (92); rc 1; red beyond the sparse tree's one: 4
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > asks it of every row made by code, in every list, and of no other row
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a quoted string that does not stand under that heading, each one by its words, and leaves the row out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose file is not there, and leaves it out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose heading the file does not have, and leaves it out of the register
+K9 a row whose line fails stays in the register
+    5 failed | 87 passed (92); rc 1; red beyond the sparse tree's one: 4
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > asks it of every row made by code, in every list, and of no other row
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a quoted string that does not stand under that heading, each one by its words, and leaves the row out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose file is not there, and leaves it out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose heading the file does not have, and leaves it out of the register
+K10 a string in place of the three keys passes, as before
+    4 failed | 88 passed (92); rc 1; red beyond the sparse tree's one: 3
+      x tests/tools/gate-phase2.test.mjs > every part registered > fails on a built row that does not hold by rule 54: made as a stand-in is, or by code with no line of the kit that plans code for it
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > passes the three keys and refuses a row made by code that has none, or a string in their place
+      x tests/tools/parts.test.mjs > the format of a folder's list of parts > asks a built part made by code for the line of the kit that plans code for it (addendum 005, rule 55)
+K11 a file outside kit/ passes the form
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > names each key that is missing or misformed, one fault each
+K12 a path that climbs out of kit/ passes the form
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > names each key that is missing or misformed, one fault each
+K13 an empty list of words passes the form
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > names each key that is missing or misformed, one fault each
+K14 an unknown key of planned passes
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > names each key that is missing or misformed, one fault each
+K15 the first quoted string alone is looked up
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a quoted string that does not stand under that heading, each one by its words, and leaves the row out of the register
+K16 a heading is met in other letters (case)
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose heading the file does not have, and leaves it out of the register
+K17 a quoted string is met in other letters (case)
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a quoted string that does not stand under that heading, each one by its words, and leaves the row out of the register
+K18 the form of planned is not asked of a row made by code
+    5 failed | 87 passed (92); rc 1; red beyond the sparse tree's one: 4
+      x tests/tools/gate-phase2.test.mjs > every part registered > fails on a built row that does not hold by rule 54: made as a stand-in is, or by code with no line of the kit that plans code for it
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > names each key that is missing or misformed, one fault each
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > passes the three keys and refuses a row made by code that has none, or a string in their place
+      x tests/tools/parts.test.mjs > the format of a folder's list of parts > asks a built part made by code for the line of the kit that plans code for it (addendum 005, rule 55)
+K19 of a heading that stands twice the first alone is read
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > reads under a heading to the next heading of its depth or a shallower one, across line ends
+K20 a planned with no heading passes the form
+    2 failed | 90 passed (92); rc 1; red beyond the sparse tree's one: 1
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: its form > names each key that is missing or misformed, one fault each
+K21 a line that is no heading is read as one
+    10 failed | 82 passed (92); rc 1; red beyond the sparse tree's one: 9
+      x tests/tools/gate-phase2.test.mjs > every part registered > fails on a built row that does not hold by rule 54: made as a stand-in is, or by code with no line of the kit that plans code for it
+      x tests/tools/parts-hash.test.mjs > the verdict of the hash term for a row that reads built > holds a row made by code to its files alone: a changed file passes, the same files are a relabel
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > asks it of every row made by code, in every list, and of no other row
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a quoted string that does not stand under that heading, each one by its words, and leaves the row out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > fails a row whose heading the file does not have, and leaves it out of the register
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > passes a row whose file is there, has the heading and holds each quoted string under it, and carries the three keys into the regist
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > passes the line of the built water against the kit as it lies, and fails a broken copy of each key
+      x tests/tools/parts-planned.test.mjs > the key planned of a row made by code: looked up in the kit > reads under a heading to the next heading of its depth or a shallower one, across line ends
+      x tests/tools/parts.test.mjs > npm run parts: the gathering > fails on a built part whose file lies on the disk and is not tracked by git, and where git gives no answer (addendum 005, rule 56)
+put back byte for byte: c1375b3e1f67, a6fa032148ef, 647298f0ba7e, 1bc23e43b669, bdbb1ce2872e
+AFTER: 1 failed | 91 passed (92) rc 1
+EVERY COPY CAUGHT (P0, M2, M3, M5, M7, K1 to K21)

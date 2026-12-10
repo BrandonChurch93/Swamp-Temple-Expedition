@@ -1,0 +1,83 @@
+# Scratch (n3645 step 5): the key planned as three keys. In out/work/water-wt: the four test files run as laid; as at
+# step 4's head 51c7abfbd (before); the lib of 51c7abfbd under the tests as laid; each moved line M1 to M7 left as it
+# was; broken copies K1 to K20 of tools/lib/parts-core.mjs. Every file is put back byte for byte.
+import subprocess, re, hashlib, importlib.util
+wt = 'out/work/water-wt/'
+core = 'tools/lib/parts-core.mjs'
+tests = ['tests/tools/parts-planned.test.mjs', 'tests/tools/parts.test.mjs', 'tests/tools/gate-phase2.test.mjs', 'tests/tools/parts-hash.test.mjs']
+paths = [core] + tests
+good = {p: open(wt + p, 'rb').read() for p in paths}
+def old(p):
+    r = subprocess.run(['git', 'show', '51c7abfbd:' + p], cwd=wt, capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+def run(files=tests):
+    r = subprocess.run('NO_COLOR=1 npx vitest run ' + ' '.join(files) + ' --reporter=verbose', shell=True, cwd=wt, capture_output=True, text=True)
+    out = r.stdout + r.stderr
+    red = sorted(set(re.findall(r'^\s+× (?:\|\w+\| )?(.*?)(?: \d+ms)?$', out, re.M)))
+    m = re.search(r'Tests\s+(.*)', out)
+    return red, (m.group(1).strip() if m else 'NO TESTS LINE'), r.returncode
+def show(name, got, base):
+    red, line, rc = got
+    more = [t for t in red if t not in base]
+    print(f'{name}\n    {line}; rc {rc}; red beyond the sparse tree\'s one: {len(more)}')
+    for t in more: print('      x ' + t[:230])
+    return len(more) > 0
+base_red, line, rc = run()
+print('AS LAID:', line, 'rc', rc); [print('      x ' + t[:230]) for t in base_red]
+# Before: the four files as at 51c7abfbd (the new test file is not there).
+try:
+    for p in paths:
+        o = old(p)
+        if o is not None: open(wt + p, 'wb').write(o)
+    b = run(tests[1:])
+finally:
+    for p in paths: open(wt + p, 'wb').write(good[p])
+print('BEFORE (lib and the three old test files as at 51c7abfbd):', b[1], 'rc', b[2]); [print('      x ' + t[:230]) for t in b[0]]
+try:
+    open(wt + core, 'wb').write(old(core)); ok = show('P0 the lib as at 51c7abfbd under the tests as laid', run(), base_red)
+finally: open(wt + core, 'wb').write(good[core])
+allred = ok
+spec = importlib.util.spec_from_file_location('lines', 'out/work/planned/lines.py')
+import sys; sys.argv = ['lines.py', 'none']; lines = importlib.util.module_from_spec(spec)
+MOVES = None
+src = open('out/work/planned/lines.py').read().split('mode = sys.argv[1]')[0]
+ns = {}; exec(src, ns); MOVES = ns['MOVES']
+for n, (p, o, new, why) in enumerate(MOVES, 1):
+    s = good[p].decode(); assert s.count(new) == 1, (n, s.count(new))
+    open(wt + p, 'w').write(s.replace(new, o))
+    try: ok = show(f'M{n} left as it was: {p}', run(), base_red)
+    finally: open(wt + p, 'wb').write(good[p])
+    print('      (M%d: %s)' % (n, 'red' if ok else 'NOT RED')); 
+    if n not in (1, 4, 6): allred = allred and ok
+copies = [
+ ('K1 a file that is not there passes', "  if (text === null || text === undefined) return [`its planned names a file that is not there: ${planned.file}`];", "  if (text === null || text === undefined) return [];"),
+ ('K2 a heading the file does not have passes', "  if (under.length === 0) return [`its planned names a heading that ${planned.file} does not have: \"${planned.heading}\"`];", "  if (under.length === 0) return [];"),
+ ('K3 the quoted strings are not looked up', "  return planned.words.filter((words) => !under.some((body) => body.includes(flat(words)))).map(", "  return [].map("),
+ ('K4 a quoted string is looked up in the whole file, not under the heading', "    under.push(flat(lines.slice(at + 1, end).join('\\n')));", "    under.push(flat(text));"),
+ ('K5 under a heading runs to the end of the file', "    while (end < lines.length && (depthOf(lines[end]) === 0 || depthOf(lines[end]) > depth)) end += 1;", "    end = lines.length;"),
+ ('K6 under a heading ends at a deeper heading too', "(depthOf(lines[end]) === 0 || depthOf(lines[end]) > depth)) end += 1;", "depthOf(lines[end]) === 0) end += 1;"),
+ ('K7 a heading is met by a part of its words', "flat(line.replace(/^#+ /, '')) !== flat(planned.heading)) return;", "!flat(line.replace(/^#+ /, '')).includes(flat(planned.heading))) return;"),
+ ('K8 gathering does not look the line up', "      if (row.madeOf.by === settings.codeMade) {\n        const unplanned", "      if (false) {\n        const unplanned"),
+ ('K9 a row whose line fails stays in the register', "faults.push(`${file}: part (${row.id}): ${fault}`); continue; }\n      }", "faults.push(`${file}: part (${row.id}): ${fault}`); }\n      }"),
+ ('K10 a string in place of the three keys passes, as before', "  if (!isObject(planned)) return [`it is made by code", "  if (named(planned)) return [];\n  if (!isObject(planned)) return [`it is made by code"),
+ ('K11 a file outside kit/ passes the form', "!named(file) || !file.startsWith(`${KIT}/`) || file.split", "!named(file) || file.split"),
+ ('K12 a path that climbs out of kit/ passes the form', "part === '..' || part === '.' || part === ''", "part === '.' || part === ''"),
+ ('K13 an empty list of words passes the form', "planned.words.length === 0 || ", ""),
+ ('K14 an unknown key of planned passes', "  if (unknown.length) faults.push(`its planned has", "  if (false) faults.push(`its planned has"),
+ ('K15 the first quoted string alone is looked up', "  return planned.words.filter((words) => !under", "  return planned.words.slice(0, 1).filter((words) => !under"),
+ ('K16 a heading is met in other letters (case)', "flat(line.replace(/^#+ /, '')) !== flat(planned.heading)) return;", "flat(line.replace(/^#+ /, '')).toLowerCase() !== flat(planned.heading).toLowerCase()) return;"),
+ ('K17 a quoted string is met in other letters (case)', "!under.some((body) => body.includes(flat(words)))", "!under.some((body) => body.toLowerCase().includes(flat(words).toLowerCase()))"),
+ ('K18 the form of planned is not asked of a row made by code', "      if (made.by === settings.codeMade) for (const fault of plannedFormatFaults(made.planned)) say(fault);", "      if (false) for (const fault of plannedFormatFaults(made.planned)) say(fault);"),
+ ('K19 of a heading that stands twice the first alone is read', "    under.push(flat(lines.slice(at + 1, end).join('\\n')));", "    if (under.length === 0) under.push(flat(lines.slice(at + 1, end).join('\\n')));"),
+ ('K20 a planned with no heading passes the form', "  if (!named(planned.heading)) faults.push(", "  if (false) faults.push("),
+ ('K21 a line that is no heading is read as one', "const m = /^(#{1,6}) +\\S/.exec(line); return m ? m[1].length : 0;", "const m = /^(#{0,6}) *\\S/.exec(line); return m ? m[1].length + 1 : 0;"),
+]
+for name, o, new in copies:
+    s = good[core].decode(); assert s.count(o) == 1, (name, s.count(o))
+    open(wt + core, 'w').write(s.replace(o, new))
+    try: ok = show(name, run(), base_red)
+    finally: open(wt + core, 'wb').write(good[core])
+    allred = allred and ok
+for p in paths: assert open(wt + p, 'rb').read() == good[p]
+print('put back byte for byte:', ', '.join(hashlib.sha256(good[p]).hexdigest()[:12] for p in paths)); a = run(); print('AFTER:', a[1], 'rc', a[2])
+print('EVERY COPY CAUGHT (P0, M2, M3, M5, M7, K1 to K21)' if allred else 'A COPY WAS NOT CAUGHT')

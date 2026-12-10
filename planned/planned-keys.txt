@@ -1,0 +1,82 @@
+THE KEY planned AS THREE KEYS, EACH LOOKED UP IN THE KIT (n3645 step 5)
+tools_builder to the deputy, for the lead. Dec 9, 2026, 9:19 PM MT.
+
+The lead's ruling (8:31 PM MT, point 6): "The key planned: three keys (file, heading, words). The tool checks the file
+under kit/, the heading in it, and each quoted string under that heading. For every row made by code, from the first
+(the built water)."
+
+WHERE
+  branch agent/tools-parts-planned, commit 2087eeb1e6f9c1f60ffc275f5527f25713c86c50
+  one commit over step 4's head agent/tools-parts-verdict 51c7abfbd, itself one over main 8b2bb151c.
+  Files: tools/lib/parts-core.mjs (+57 -2); tests/tools/parts-planned.test.mjs (new, 11 cases);
+  the seven moved lines in tests/tools/parts.test.mjs, gate-phase2.test.mjs, parts-hash.test.mjs
+  (named before, planned/planned-test-lines.txt, report commit a7aff89fb; laid as named, word for word).
+
+THE FORM (a row of a list of parts, in madeOf, for a built part made by code)
+  "planned": { "file": "kit/03-METHOD.md", "heading": "Water",
+               "words": ["one real water surface for each body of water"] }
+
+WHAT THE TOOL DOES
+  1. By form, in the list's own check (partsFileFaults, so in npm run parts, the gate and every unit's test that reads
+     its list): a row made by code with no planned, or with a string or a list in its place, is refused, in the words
+     of before plus what the three keys are. file must be a path under kit/ from the root of the repo (no "..", no
+     ".", no empty part, no backslash); heading must be words; words must be a list of at least one string, each not
+     empty; a fourth key is refused. One fault each.
+  2. By content, when the lists are gathered (gatherParts, so in npm run parts and at the gate), for every row made by
+     code, in every list:
+     - the file is read; not there: "its planned names a file that is not there: <file>";
+     - a heading of it must read as heading, whole and letter for letter (a line of one to six # and a space; runs
+       of white space count as one space); none: "its planned names a heading that <file> does not have";
+     - each quoted string must stand under that heading: from the line after it to the next heading of its depth or
+       a shallower one (so a deeper heading inside it counts as under it); line ends count as a space; letter for
+       letter; each string that does not: "its planned quotes words that do not stand under <heading> in <file>".
+     A row that fails is named with its list and its id and LEFT OUT of the register, as a row whose file is not in
+     the repo is today. Nothing else changes: no return code's meaning, no state, no other row.
+
+MEASURED (out/work/water-wt, the sparse tree, Dec 9, 9:15 to 9:18 PM MT)
+  parts-planned 11 of 11; parts-hash 11 of 11; gate-phase2 35 of 35; parts.test.mjs 34 of 35.
+  Before, at 51c7abfbd: 80 passed and 1 not of 81 in the three old files; after: 91 and 1 of 92. The one red is the
+  same before and after ("have no fault: every folder that is there has a list in the format"; it wants a whole tree).
+  gate-phase1 12 of 12, gate-phase3 41 of 41, gate-phase4 45 of 45, gate 16 of 16, status-check 21 of 21,
+  unit-sheet 18 of 18. tsc rc 0.
+  node tools/parts.mjs --check: rc 1 before and after, the same 345 lines byte for byte (the sparse tree's faults;
+  no row on main is made by code, so no line of today's lists is touched by the look-up).
+  The line the built water would name passes against the kit as it lies (kit/03-METHOD.md, heading "Water", the
+  words "one real water surface for each body of water (the open swamp, the crossing, the flooded room), under
+  `src/world/`"), and a broken copy of each key fails there: the last case of the new file.
+
+THE BROKEN COPIES ON A ROW OF THE TEST'S OWN LIST (a built water, made by code, on a made-up repo)
+  no such file: kit/03-METODE.md, kit/addenda/none.md; and a file that is there but does not hold the heading.
+  no such heading: "Waters", "water", "Wat", "### Water", "The water", a run of the text; a line that reads Water and
+    is no heading.
+  a quoted string not under that heading: one that stands under ANOTHER heading of the same file; one under the
+    heading above; the heading's own word; a string with one word changed; one in other letters; of two strings the
+    wrong one alone is named, of two wrong ones both; two right strings run together as one.
+
+RED (planned/planned-red-runs.txt; every file put back byte for byte)
+  P0, the lib as it stood under the tests as laid: 15 cases red.
+  Each moved line M1 to M7 left as it was: red.
+  K1 to K21, broken copies of the lib, each caught: a missing file passes; a missing heading passes; the strings not
+  looked up; looked up in the whole file; under a heading runs to the file's end; ends at a deeper heading; a heading
+  met by a part of its words; the gathering does not look up; a failing row stays in the register; a string in place
+  of the three keys passes as before; a file outside kit/ passes; a path that climbs out passes; an empty list of
+  words passes; an unknown key passes; the first string alone is looked up; heading or string met in other letters;
+  the form not asked; of a heading that stands twice the first alone read; no heading passes; a line that is no
+  heading read as one.
+
+CALLS OF MINE, for the lead to turn over
+  P1. Stacked on step 4's head, not cut from main: both change parts-core.mjs, and step 4's test file holds rows made
+      by code that must name the three keys in the same commit. If step 4 is not taken, I cut it from main again.
+  P2. "Under that heading" ends at the next heading of the same depth or a shallower one. A deeper heading inside
+      counts as under it.
+  P3. Letter for letter, but any run of white space as one space: a quoted string may run over a line end of the kit.
+  P4. A heading that stands twice in a file: a string under either passes.
+  P5. A row that fails the look-up is left out of the register, like a row whose file is missing.
+  P6. The register's own sentence on madeOf (parts-core.mjs line 523) is not changed, so parts/PARTS.json's text does
+      not move and needs no writing again in a whole tree. The register carries the three keys as the row gives them.
+  P7. kit/ is a constant of the tool (KIT), no key of the config: the ruling names it.
+
+NOT RUN, NOT DONE
+  tests/tools whole in a whole tree. No row of any list is changed: no row on main is made by code; the built water's
+  row is the engine's and the scenes' to write. The kit's text and the addendum are not changed (rule 55's words on
+  the form of the line, if any are wanted, are the lead's).

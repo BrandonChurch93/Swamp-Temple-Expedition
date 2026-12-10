@@ -1,0 +1,57 @@
+# Scratch (n3645 step 5): the existing test lines that move for `planned` as three keys.
+# `paper` prints each, before and after, and changes nothing; `apply` lays them in out/work/water-wt.
+import sys
+W = 'out/work/water-wt/'
+MOVES = [
+ ('tests/tools/parts.test.mjs', "'### The places', '### Hero things',", "'### The places', 'In a place the water is made in code.', '### Hero things',",
+  'the made-up method file of the tests gains one sentence under its heading The places, so that a quoted string has a text to stand in; its headings are the same six'),
+ ('tests/tools/parts.test.mjs',
+  "    expect(faultsOfFile(made('kit/03-METHOD.md, The creatures: a creature\\'s gait is built by code'), creature)).toEqual([]);\n",
+  "    expect(faultsOfFile(made('kit/03-METHOD.md, The creatures: a creature\\'s gait is built by code'), creature).join('\\n')).toMatch(/does not give the line of the kit that plans code for it \\(addendum 005, rule 55\\): `planned` is three keys/);\n"
+  "    expect(faultsOfFile(made({ file: 'kit/03-METHOD.md', heading: 'The creatures', words: ['a creature\\'s gait is built by code'] }), creature)).toEqual([]);\n",
+  'the one string, which passed, is now REFUSED (asked harder, not less); the three keys pass in its place. The line before it (made(undefined) is refused, by the same words) does not move'),
+ ('tests/tools/parts.test.mjs',
+  "planned: 'kit/03-METHOD.md, The places: the water is made in code' } });",
+  "planned: { file: settings.methodFile, heading: 'The places', words: ['the water is made in code'] } } });",
+  'the row made by code of the rule 56 case names its line by the three keys; its two expects (tracked: no fault; not tracked: is not tracked by git) stay as they read'),
+ ('tests/tools/gate-phase2.test.mjs',
+  "const methodText = ['# Method', '## The parts register and fallback chain', '### The places'].join('\\n');",
+  "const methodText = ['# Method', '## The parts register and fallback chain', '### The places', 'In a place the water is made in code.'].join('\\n');",
+  'the same one sentence under The places in the made-up method file of the gate tests'),
+ ('tests/tools/gate-phase2.test.mjs',
+  "    expect(coded('kit/03-METHOD.md, The places: made in code').status).toBe(PASS);\n",
+  "    expect(coded('kit/03-METHOD.md, The places: made in code')).toMatchObject({ status: FAIL, evidence: expect.stringMatching(/made by code and does not give the line of the kit/) });\n"
+  "    expect(coded({ file: parts.methodFile, heading: 'The places', words: ['the water is made in code'] }).status).toBe(PASS);\n",
+  'the one string, which passed the gate line, now FAILS it; the three keys pass in its place. The line before it (coded(null) fails) does not move'),
+ ('tests/tools/parts-hash.test.mjs',
+  "const methodText = ['# Method', '## The parts register and fallback chain', '### The places'].join('\\n');",
+  "const methodText = ['# Method', '## The parts register and fallback chain', '### The places', 'In a place the water is made in code.'].join('\\n');",
+  'my own file of step 4 (agent/tools-parts-verdict 51c7abfbd, not on main): the same one sentence'),
+ ('tests/tools/parts-hash.test.mjs',
+  "{ planned: 'kit/03-METHOD.md, The places' }",
+  "{ planned: { file: settings.methodFile, heading: 'The places', words: ['the water is made in code'] } }",
+  'my own file of step 4: its rows made by code name their line by the three keys; no expect of its eleven cases changes'),
+]
+mode = sys.argv[1]
+texts = {}
+for path, old, new, why in MOVES:
+    s = texts.setdefault(path, open(W + path).read())
+    assert s.count(old) == 1, (path, old[:60])
+if mode == 'paper':
+    for n, (path, old, new, why) in enumerate(MOVES, 1):
+        s = texts[path]
+        at = s[:s.index(old)].count('\n') + 1
+        whole_old = [l for l in s.split('\n') if False]
+        lines = s.split('\n')
+        span = old.rstrip('\n').count('\n') + 1
+        print(f'M{n}. {path}, line {at}' + (f' to {at + span - 1}' if span > 1 else '') + f': {why}.')
+        after = s.replace(old, new).split('\n')
+        nspan = new.rstrip('\n').count('\n') + 1
+        for l in lines[at - 1:at - 1 + span]: print('  BEFORE: ' + l.strip())
+        for l in after[at - 1:at - 1 + nspan]: print('  AFTER:  ' + l.strip())
+        print()
+elif mode == 'apply':
+    for path, old, new, why in MOVES:
+        texts[path] = texts[path].replace(old, new)
+    for path, s in texts.items(): open(W + path, 'w').write(s)
+    print('laid', len(MOVES), 'moves in', len(texts), 'files')
