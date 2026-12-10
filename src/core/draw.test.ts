@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from './config-facts.ts';
 import type { Pose as WalkPose, World } from '../walk/contract.ts';
-import { faultsOf, flaggedOf, NO_TURN, standInsOf, turnAboutY, type DrawList, type DrawThing, type FolderDrawing, type StandIn } from './draw.ts';
+import { builtWaterOf, faultsOf, flaggedOf, NO_TURN, standInsOf, turnAboutY, waterSheetsOf, type DrawList, type DrawThing, type FolderDrawing, type StandIn } from './draw.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const units = Object.keys((readRawConfig(ROOT) as { units: Record<string, unknown> }).units);
@@ -120,6 +120,53 @@ describe('the drawing contract', () => {
     expect(faultsOf([{ ...model, files: { rough: 7 } } as never], units)).toEqual(fault);
     expect(faultsOf([{ ...model, files: ['public/models/small/idol-rough.glb'] } as never], units)).toEqual(fault);
     expect(faultsOf([{ ...model, files: null } as never], units)).toEqual(fault);
+  });
+
+  it('takes a built sheet of water beside a stand-in sheet: both are the list\'s water, only the stand-in is a stand-in, and a built sheet that carries the flag, has no water\'s shape or stands twice with a stand-in of its part is named', () => {
+    const list = folder.draw({ swingTicks: 240, taken: false }, 0, world);
+    const pool = standInsOf(list).find((s) => s.shape.kind === 'water')!;
+    const floor = standInsOf(list).find((s) => s.shape.kind === 'floor')!;
+    // The same sheet as built: nothing of it moves but its kind and its flag.
+    const built = builtWaterOf({ ...pool, part: 'small.lake' });
+    expect(built).toEqual({ is: 'water', part: 'small.lake', unit, standIn: false, shape: pool.shape, pose: pool.pose });
+    expect(builtWaterOf({ ...pool, piece: 'north' }).piece).toBe('north');
+    expect(() => builtWaterOf(floor)).toThrow(/"small\.floor" is no stand-in sheet of water/);
+    expect(() => builtWaterOf(built as never)).toThrow(/"small\.lake" is no stand-in sheet of water/);
+    // Beside a stand-in sheet: no fault, both are the list's water, and the stand-ins are the ones they were.
+    const both = [...list, built];
+    expect(faultsOf(both, units)).toEqual([]);
+    expect(waterSheetsOf(both)).toEqual([pool, built]);
+    expect(standInsOf(both)).toEqual(standInsOf(list));
+    // standInsOf never counts a built sheet and always counts a stand-in sheet.
+    expect(standInsOf([built])).toEqual([]);
+    expect(standInsOf([pool])).toEqual([pool]);
+    expect(standInsOf(both)).toContain(pool);
+    expect(standInsOf(both)).not.toContain(built);
+    // Every stand-in sheet of the list handed in as built: it leaves the stand-ins and stays the list's water.
+    const flipped = list.map((thing) => (thing.is === 'standin' && thing.shape.kind === 'water' ? builtWaterOf(thing) : thing));
+    expect(faultsOf(flipped, units)).toEqual([]);
+    expect(standInsOf(flipped)).toEqual(standInsOf(list).filter((s) => s !== pool));
+    expect(waterSheetsOf(flipped)).toEqual([builtWaterOf(pool)]);
+    expect(waterSheetsOf(list)).toEqual([pool]);
+    // What is wrong with a built sheet is named, a line a fault.
+    const broken = [
+      { ...built, standIn: true },
+      { ...built, part: 'small.mere', shape: floor.shape },
+      pool,
+      { ...built, part: pool.part },
+      { ...built, part: 'small.tarn', unit: 'nowhere', shape: { kind: 'water', outline: [[0, 0], [1, 0]], depthM: 0 }, pose: { p: [0, 0], q: NO_TURN } },
+      { ...built, part: 'small.beck', shape: undefined },
+    ];
+    expect(faultsOf(broken as never, units)).toEqual([
+      'thing 0 (small.lake): it is a built sheet of water and carries the flag of a stand-in',
+      'thing 1 (small.mere): it is a built sheet of water and its shape is "floor"',
+      'thing 3 (small.water): the part and piece "small.water" stand twice in the list',
+      'thing 4 (small.tarn): its unit "nowhere" is not a unit of the config',
+      'thing 4 (small.tarn): its place is not three numbers',
+      'thing 4 (small.tarn): its outline has fewer than 3 points',
+      'thing 4 (small.tarn): the depth of its water is neither null nor a number above zero',
+      'thing 5 (small.beck): it has no shape',
+    ]);
   });
 
   it('takes a built model that carries the flag of a stand-in, a file drawn for a part that is still one: no fault, counted with the stand-ins by flaggedOf and never by standInsOf', () => {
