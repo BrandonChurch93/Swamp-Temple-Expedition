@@ -1,6 +1,6 @@
 # hands_builder: report
 
-Written 7:41 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 7:42 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
 ## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
 
@@ -53,7 +53,51 @@ Filesystem     1M-blocks  Used Available Use% Mounted on
 /dev/root          25189 24372       547  98% /
 ```
 
-- The proof: not begun when this was written (7:41 AM MT; 547 MB free).
+### Term b: path by path, and the move (MEASURED)
+
+- The list has one path, `out/work/`. Nothing remakes it (neither git nor one named command): it holds `out/work/hands-bake` alone, the raw output of my bake takes. So it was moved whole, by one `mv --no-copy -T` (a rename that fails rather than copies; both folders lie on one disk by df, stat and findmnt), to `out/work/hands-bake-wt.out-work` in the main clone, a name that did not exist there and that git ignores.
+- Counted before and after, equal: 300 files, 51 folders, 287,017,630 bytes, the same sha256 over the list of paths and sizes and the same sha256 over every file's sha256. After the move `git status --porcelain --ignored` in `hands-bake-wt` gives no line: git holds every file left in it.
+- One thing the list cannot show, named: the worktree's own HEAD log (296 lines, git's own, in the main clone's `.git/worktrees/hands-bake-wt`) goes with the worktree; a copy is kept under `out/work/hands/run/`. The branch's own log stays.
+
+Raw lines (`records/step-b-n3741.txt`):
+
+```
+TERM b (n3741), BEFORE THE MOVE, read 7:42:21 AM MT, Dec 10, in /home/user/workspace/hands-bake-wt
+$ the list of term a, path by path, with what remakes it:
+  !! out/work/   -> NOTHING remakes it: it holds out/work/hands-bake alone, the raw output of my bake takes (run by hand, take by take, Dec 3 to Dec 8). It is MOVED.
+$ what the list cannot show: empty folders outside out/work (find . -path ./.git -prune -o -type d -empty -print | wc -l): 0; the tree's own git folder: /home/user/workspace/Swamp-Temple-Expedition/.git/worktrees/hands-bake-wt (293291 bytes: index, HEAD and its log of 296 lines; git's own, made again by git worktree add, but for that log: a copy of it is kept as out/work/hands/run/hands-bake-wt.HEAD.log.txt)
+$ df -m <the path to move> <the folder it moves into>; stat -c %d (the device number of each)
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 24372       547  98% /
+/dev/root          25189 24372       547  98% /
+  device of out/work here: 65024; device of the main clone's out/work: 65024
+$ the new name: /home/user/workspace/Swamp-Temple-Expedition/out/work/hands-bake-wt.out-work ; there now? no; git check-ignore in the main clone: out/work/hands-bake-wt.out-work/x
+$ counted before (in /home/user/workspace/hands-bake-wt/out/work):
+  files (find -type f): 300; folders below it (find -mindepth 1 -type d): 51; links: 0; other kinds: 0
+  bytes of the files (find -type f -printf %s, summed): 287017630
+  du -sb out/work: 287017630
+  sha256 of the sorted list of path and size: 7c87da4389a2be70650363a32cca627607c5f80f98593d29f6f6354e256b649d
+  sha256 over the sha256 of every file, sorted by path: 90ef6661b6a471b258ebc193bcf9e3787635a993a88525fde938d3863643450c
+$ findmnt -n -o FSTYPE,SOURCE -T <each>: ext4 /dev/vda ; ext4 /dev/vda   (one disk: a rename)
+THE MOVE, 7:42:44 AM MT: one mv that renames and never copies (mv (GNU coreutils) 9.7)
+$ mv --no-copy -T /home/user/workspace/hands-bake-wt/out/work /home/user/workspace/Swamp-Temple-Expedition/out/work/hands-bake-wt.out-work
+rc 0
+AFTER THE MOVE, read 7:42:44 AM MT
+  the old path there? no; the new path there? yes
+$ counted after (in /home/user/workspace/Swamp-Temple-Expedition/out/work/hands-bake-wt.out-work):
+  files (find -type f): 300; folders below it (find -mindepth 1 -type d): 51; links: 0; other kinds: 0
+  bytes of the files (find -type f -printf %s, summed): 287017630
+  du -sb: 287017630
+  sha256 of the sorted list of path and size: 7c87da4389a2be70650363a32cca627607c5f80f98593d29f6f6354e256b649d
+  sha256 over the sha256 of every file, sorted by path: 90ef6661b6a471b258ebc193bcf9e3787635a993a88525fde938d3863643450c
+$ ls /home/user/workspace/Swamp-Temple-Expedition/out/work/hands-bake-wt.out-work
+hands-bake
+$ in hands-bake-wt: git status --porcelain --ignored | wc -l: 0   (0 = git holds every file that is left in it)
+$ in the main clone: git status --porcelain | wc -l: 0   (0 = the moved folder is ignored there)
+$ df -m /home/user/workspace | tail -1: /dev/root          25189 24372       546  98% /
+```
+
+- The proof: not begun when this was written (7:42 AM MT; 546 MB free).
 
 ## The deputy's note n3740 (7:16 AM MT, Dec 10): my old folders read by git and du, and my least need. And slip 360.
 
@@ -348,7 +392,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: term b (what remakes each listed path; the move), then terms c and d, then the proof.
+- Next: term c (git worktree remove of hands-bake-wt, no force), term d, then the proof.
 
 ## Asks
 
