@@ -88,9 +88,9 @@ describe('the word in the records the tools write', () => {
   // a key that comes in with another object (`...rest`, `Object.assign(record, rest)`) or out of a text (`JSON.parse`).
   // The guard for those is the reader, which refuses a record whose proof does not agree (the lead's ruling 7 b (2)
   // of Dec 10, 2026); this scan is the second net, not the first.
-  // What this scan does not look at, though text could: a file that is no .mjs right under tools/ or tools/lib/, and
-  // the name handed in as a quoted argument (`Object.defineProperty(record, 'standIns', ...)`, `Reflect.set`,
-  // `Object.fromEntries`); no line under tools/ holds the name so today.
+  // What this scan does not look at, though text could: a file that is no .mjs right under tools/ or tools/lib/.
+  // The name handed in as a quoted argument (`Object.defineProperty(record, 'standIns', ...)`, `Reflect.set`,
+  // `Object.fromEntries`) is looked at by the last case of this file, on its own.
   /** Whether a line writes the key, in one of the three forms, and is no comment. */
   const writesKey = (line) => (writes.test(line) || byName.test(line) || inBrackets.test(line)) && !/^\s*(\/\/|\*)/.test(line);
 
@@ -178,5 +178,70 @@ describe('the word in the records the tools write', () => {
       '  const record = JSON.parse(text);',
     ];
     for (const line of unseen) expect(writesKey(line), line).toBe(false);
+  });
+
+  // The name handed in as a quoted argument (the lead's ruling of Dec 10, 2026, 2:28 AM MT, point b): the key is
+  // written by a call that takes its name as a text, in either quote or in backticks, with what is written after it:
+  // `Object.defineProperty(record, 'standIns', { value })`, `Reflect.set(record, 'standIns', list)`, a pair of
+  // `Object.fromEntries([['standIns', list]])` or of a Map, on the call's own line or on a line of its own. By its
+  // form, whatever the call is named: the name in quotes after `(`, `,`, `[` or the line's start, and a comma after it.
+  const asArgument = /(^|[(,[])\s*['"`]standIns['"`]\s*,/;
+  /** Whether a line hands the key's name in as a quoted argument with another after it, and is no comment. */
+  const handsInKey = (line) => asArgument.test(line) && !/^\s*(\/\/|\*)/.test(line);
+
+  it('is never handed in by its name in quotes: no file under tools/ names the key `standIns` as a quoted argument with another after it (defineProperty, Reflect.set, a pair of fromEntries)', () => {
+    const caught = [
+      "  Object.defineProperty(record, 'standIns', { value: list, enumerable: true });",
+      '  Object.defineProperty(record, "standIns", { value: list, enumerable: true });',
+      '  Reflect.defineProperty(record, `standIns`, { value: list, enumerable: true });',
+      "  Reflect.set(record, 'standIns', list);",
+      '  Reflect.set( record , "standIns" , list );',
+      "  const record = Object.fromEntries([['made', made], ['standIns', list]]);",
+      '  return { made, ...Object.fromEntries([["standIns", list]]) };',
+      '  const record = Object.fromEntries(new Map([[`standIns`, list]]));',
+      "  const record = Object.fromEntries(new Map().set('standIns', list));",
+      // On a line of its own, where the call is broken over lines.
+      "    'standIns',",
+      "    ['standIns', session.info.standIns ?? []],",
+    ];
+    for (const line of caught) expect(handsInKey(line), line).toBe(true);
+    // Each of them is a line the scan of written keys above does not see: this case alone holds it.
+    for (const line of caught) expect(writesKey(line), line).toBe(false);
+    const passed = [
+      // The name as the last argument or alone: a question asked of a record, a read, no write.
+      "  if (!Object.hasOwn(record, 'standIns')) return null;",
+      "  const list = Reflect.get(record, 'standIns');",
+      "  if ('standIns' in record) return record.standIns;",
+      "const list = record['standIns'];",
+      'const list = record[`standIns`];',
+      // No quote round the name; a template's hole; comments.
+      '  return rowOf(record, standIns, list);',
+      '  say(`${standIns}, of ${parts} parts`);',
+      "// Object.defineProperty(record, 'standIns', { value: list });",
+      " * Reflect.set(record, 'standIns', list) writes the key",
+    ];
+    for (const line of passed) expect(handsInKey(line), line).toBe(false);
+    // What this case does not catch, as no scan of text does (the comment above the scan): the name made of pieces
+    // or held in a variable, and the name as the last of a list that a later line turns into keys.
+    const unseen = [
+      "  Object.defineProperty(record, 'stand' + 'Ins', { value: list });",
+      '  Object.defineProperty(record, key, { value: list });',
+      '  Reflect.set(record, key, list);',
+      '  const record = Object.fromEntries(pairs);',
+      "  const record = Object.fromEntries(['made', 'standIns'].map((key) => [key, values[key]]));",
+    ];
+    for (const line of unseen) expect(handsInKey(line), line).toBe(false);
+
+    // The files the scan above reads, every line: none hands the name in so. A read of that form, if one ever
+    // comes, is named here by its file and its whole text, as the scan's reads are.
+    const files = [...readdirSync(rootPath('tools')).filter((f) => f.endsWith('.mjs')).map((f) => ['tools', f]), ...readdirSync(rootPath('tools', 'lib')).filter((f) => f.endsWith('.mjs')).map((f) => ['tools', 'lib', f])];
+    expect(files.length).toBeGreaterThan(10);
+    const handedIn = [];
+    for (const parts of files) {
+      read(...parts).split('\n').forEach((line, at) => {
+        if (handsInKey(line)) handedIn.push(`${parts.join('/')}:${at + 1}: ${line.trim()}`);
+      });
+    }
+    expect(handedIn).toEqual([]);
   });
 });
