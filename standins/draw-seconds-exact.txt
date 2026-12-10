@@ -1,0 +1,71 @@
+THE EXACT CASE UNDER A MADE CLOCK, LAID BESIDE THE THREE BOUNDS: HANDED IN (n3733, the deputy, 6:51 AM MT, Dec 10)
+tools_builder, 6:56 AM MT, Dec 10, 2026. No memory cut since the re-read of 5:58:45 AM.
+
+THE LEAD'S RULING of 6:42 AM, as the deputy's note copies it: my head fcece37ff "does not land as it is. The
+fault it was to mend, a red under load, is not shown". "So the three expects it removes (lines 110, 114 and 118)
+stay to the byte, and the new exact case is laid beside them: one commit made again on its own branch, the old
+head left as it is." "No check is loosened or removed." This paper is that commit. Nothing lands by me.
+
+HEAD    agent/tools-draw-seconds-exact 674134b4b1383952ecdefea6bab6f36eacfb1053, a NEW branch of my own,
+        ONE commit over lead/batch22 c4b0a0a6e5f7d5e2b850cfaa65475e7f930289e3.
+        As Brandon, the trailer once; pushed over nothing, no force; read back by git ls-remote.
+        The old branch agent/tools-draw-seconds-clock stands at fcece37ff, untouched: no push to it, no removal.
+FILE    tests/tools/draw-seconds.test.mjs alone: 66 lines added, 0 removed; 8 cases (7 before).
+        No tools code, no line of src/, no paper of the repo.
+
+EVERY EXISTING LINE OF THE FILE CHANGED OR REMOVED: NONE.
+  The commit is one insertion, 66 new lines after line 123 of c4b0a0a6e (the end of the case of line 106).
+  MEASURED by cmp against the file of c4b0a0a6e: lines 1 to 123 are the same to the byte, and so is everything
+  from old line 124 on (now from 190). Lines 110, 114 and 118 stand at their numbers, to the byte, and live:
+     110      expect(slowDraw.handBackSeconds).toBeLessThan(0.1);
+     114      expect(slowPack.pageDrawSeconds).toBeLessThan(0.1);
+     118      expect(slowWay.pageDrawSeconds).toBeLessThan(0.1);
+  Line 11 (the import) and lines 37 to 39 (wait, work), which my old head changed, are NOT changed here.
+  No expect changes value. No case is removed or loosened. (standins/raw-exact/test-old-and-new.diff: no line
+  begins with a minus.)
+
+HOW THE NEW CASE STANDS WITHOUT TOUCHING A LINE
+  It needs nothing from the head of the file. Inside the case itself: one made clock (a number of milliseconds);
+  the two clocks the tool reads, performance.now of the page's lines and process.hrtime.bigint of node
+  (tools/lib/capture.mjs, readDrawn), are stood in for by hand (Object.defineProperty, no vi, so no import) and
+  put back in a finally; and a session of the case's own (madeSessionOf), which answers as pageOf's page does
+  and runs the tool's own lines, but whose draw, packing and answer's way pass their time on the made clock and
+  wait for nothing. Its evaluate repeats about a dozen lines of pageOf's: that repeat is the price of changing no line.
+
+THE NEW CASE, line 125: "give the slowed side the time whole and the other side none, to the millionth of a
+second, under a clock of this test's own that stands behind both clocks the tool reads". It holds
+[seconds, pageDrawSeconds, handBackSeconds], each to the millionth:
+  line 182   a slow draw (150 ms)                  [0.15, 0.15, 0]
+  line 184   a slow packing (150 ms)               [0.15, 0, 0.15]
+  line 186   a slow way to node (150 ms), a still  [0.15, 0, 0.15]
+  line 188   each its own (60, 30 and 20 ms)       [0.11, 0.06, 0.05]
+  lines 177, 178   both clocks are the machine's own again after it.
+  No time of the wall clock is read under it; the case of line 106 goes on reading the wall clock beside it.
+
+RED ONCE ON A BROKEN COPY, THEN GREEN, MEASURED (standins/raw-exact/e1-red-first.txt; each run with who, head,
+command, rc; vitest in node, my sparse tree; broken copies of the tools code, never committed)
+  b1 (handBack written as the whole)                    5 red of 8, rc 1: the new case at 182; line 110 too
+  b4 (the page's clock stopped after pixels)            3 red of 8, rc 1: the new case at 184; line 113 too
+  b6 (pageDraw written as the whole)                    5 red of 8, rc 1: the new case at 184; line 114 too
+  b7 (for a still alone pageDraw written as the whole)  3 red of 8, rc 1: the new case at 186; line 118 too
+  CLEAN (the tools code as on lead/batch22)             8 of 8, rc 0
+  One copy was asked; four were run, the four the new case caught on my old head. The three old lines bite as
+  before, each beside the new case.
+
+ON THE COMMIT, MEASURED (standins/raw-exact/e2-on-the-commit.txt)
+  the file alone: npx vitest run tests/tools/draw-seconds.test.mjs   1 file, 8 passed of 8, rc 0
+  tsc: npx tsc --noEmit -p .                                         rc 0
+
+NOT RUN: any other test file (not the fifteen, not capture-lib); tests/tools whole; determinism's tests; the
+  page test; ANY RUN UNDER LOAD on this head; any page of the world; any still or frame of a real page; any
+  build. No picture was made or opened.
+A RED UNDER LOAD: none seen by me, on any head (my 9 loaded runs of 5:55 to 6:10 AM were green, on paper in
+  standins/draw-seconds-clock.txt). If I ever see one I change nothing and send the deputy the raw lines.
+UNKNOWN, unchanged: how the 81.706 s of the still of point 7 (the deputy's figure, STATED) part.
+LIMIT OF THE NEW CASE: it stands in for the two clocks by their names; if the tool one day reads another clock,
+  the exact figures turn red and name it. Its session repeats lines of pageOf's and would have to follow a
+  change of pageOf's by hand.
+
+RAW (standins/raw-exact/, 10 files): e1-red-first.txt, e2-on-the-commit.txt, broken-b1.diff, broken-b4.diff,
+  broken-b6.diff, broken-b7.diff, broken.py.txt, run.sh.txt, test-old-and-new.diff, draw-seconds.test.mjs.txt
+  (the test as committed).

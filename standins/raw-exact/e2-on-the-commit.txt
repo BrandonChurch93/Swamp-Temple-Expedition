@@ -1,0 +1,23 @@
+RUN BY tools_builder, 6:54:48 AM MT, Dec 10, out/work/water-wt (sparse), ON THE COMMIT: the file alone
+HEAD 674134b4b1383952ecdefea6bab6f36eacfb1053 (agent/tools-draw-seconds-exact)
+git status --short:
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/draw-seconds.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/draw-seconds.test.mjs (8 tests) 1149ms
+     ✓ put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's  454ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  13:54:49
+   Duration  1.86s (transform 118ms, setup 0ms, import 543ms, tests 1.15s, environment 0ms)
+
+rc 0
+
+RUN BY tools_builder, 6:54:51 AM MT, Dec 10, out/work/water-wt (sparse), ON THE COMMIT: tsc
+HEAD 674134b4b1383952ecdefea6bab6f36eacfb1053 (agent/tools-draw-seconds-exact)
+git status --short:
+COMMAND: npx tsc --noEmit -p .
+rc 0
+

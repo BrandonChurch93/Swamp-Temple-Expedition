@@ -1,0 +1,77 @@
+diff --git a/tests/tools/draw-seconds.test.mjs b/tests/tools/draw-seconds.test.mjs
+index e60833383..b2cb51dc9 100644
+--- a/tests/tools/draw-seconds.test.mjs
++++ b/tests/tools/draw-seconds.test.mjs
+@@ -122,6 +122,72 @@ describe('the two parts of the seconds of a draw', () => {
+     }
+   });
+ 
++  it('give the slowed side the time whole and the other side none, to the millionth of a second, under a clock of this test\'s own that stands behind both clocks the tool reads', async () => {
++    // The case before holds this by the wall clock, under a bound; this one holds it exactly, beside it. ONE made
++    // clock stands behind the page's `performance.now` and node's `process.hrtime.bigint`, and time passes on it only
++    // where the page below says so: at its draw, at its packing, on its answer's way. Under it no time of the wall
++    // clock is read and nothing is waited for. Both clocks are put back as they were, also where a draw fails.
++    let ms = 5000;
++    const standIn = (on, key, value) => {
++      const was = Object.getOwnPropertyDescriptor(on, key);
++      Object.defineProperty(on, key, { value, configurable: true, writable: true, enumerable: true });
++      return () => { if (was) Object.defineProperty(on, key, was); else delete on[key]; };
++    };
++    /** A session as pageOf's, running the tool's lines: its draw, its packing and its answer's way pass their time on the made clock. */
++    const madeSessionOf = ({ drawMs = 0, packMs = 0, wayMs = 0 }) => {
++      const record = { kind: 'frame', index: 0, tick: 0, samples: 1, standIn: true, listOf: 'opening' };
++      const showcase = {
++        frame: async () => { ms += drawMs; },
++        still: async () => { ms += drawMs; },
++        setFormat: () => undefined, setTier: () => undefined, setDiagnostic: () => undefined,
++        pixels: () => { ms += packMs; return { base64: FRAME.toString('base64'), width: WIDTH, height: HEIGHT, record }; },
++      };
++      const evaluate = async (run, arg) => {
++        const text = String(run);
++        if (/testscene\?\.parts/.test(text)) return [];
++        if (!/\.pixels\(\)/.test(text) && !/setFormat/.test(text)) return RESTING;
++        const had = Object.getOwnPropertyDescriptor(globalThis, 'window');
++        globalThis.window = { showcase };
++        let answer;
++        try {
++          answer = await run(arg === undefined ? undefined : JSON.parse(JSON.stringify(arg)));
++        } finally {
++          if (had) Object.defineProperty(globalThis, 'window', had); else delete globalThis.window;
++        }
++        if (/\.pixels\(\)/.test(text)) ms += wayMs;
++        return answer;
++      };
++      return { page: { evaluate } };
++    };
++    const machines = [performance.now, process.hrtime.bigint];
++    const putBack = [standIn(performance, 'now', () => ms), standIn(process.hrtime, 'bigint', () => BigInt(Math.round(ms * 1e6)))];
++    let drawn;
++    try {
++      drawn = {
++        // The same three draws as the case before, and one more in which each of the three takes its own time.
++        slowDraw: await capture.drawFrame(madeSessionOf({ drawMs: 150 }), 0),
++        slowPack: await capture.drawFrame(madeSessionOf({ packMs: 150 }), 0),
++        slowWay: await capture.drawStill(madeSessionOf({ wayMs: 150 }), { view: 'a.test' }),
++        each: await capture.drawFrame(madeSessionOf({ drawMs: 60, packMs: 30, wayMs: 20 }), 0),
++      };
++    } finally {
++      for (const back of putBack) back();
++    }
++    // The clocks are the machine's own again.
++    expect([performance.now, process.hrtime.bigint]).toEqual(machines);
++    expect(Object.hasOwn(performance, 'now')).toBe(false);
++    /** [seconds, pageDrawSeconds, handBackSeconds], each to the millionth of a second. */
++    const figures = (d) => [d.seconds, d.pageDrawSeconds, d.handBackSeconds].map((s) => Math.round(s * 1e6) / 1e6 + 0);
++    // A slow draw: the whole is the draw's, and the hand-back holds nothing of it.
++    expect(figures(drawn.slowDraw)).toEqual([0.15, 0.15, 0]);
++    // A slow packing: the whole is the hand-back's, and the page's call holds nothing of it: its clock has stopped before the packing.
++    expect(figures(drawn.slowPack)).toEqual([0.15, 0, 0.15]);
++    // A slow way to node: the hand-back's too, and the page's call holds nothing of it.
++    expect(figures(drawn.slowWay)).toEqual([0.15, 0, 0.15]);
++    // Each its own: the draw's 60 ms on the one side, the packing's 30 and the way's 20 on the other.
++    expect(figures(drawn.each)).toEqual([0.11, 0.06, 0.05]);
++  });
++
+   it('are both null, and the seconds stand, where the page answers a draw without running the tool\'s lines (the stand-ins of the other tests)', async () => {
+     const drawn = await capture.drawFrame(pageOf({ runs: false }).session, 0);
+     expect(typeof drawn.seconds).toBe('number');

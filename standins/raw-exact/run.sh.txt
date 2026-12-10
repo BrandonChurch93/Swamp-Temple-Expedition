@@ -1,0 +1,12 @@
+#!/bin/sh
+# usage: run.sh <log> <what> <command...>   (appends to the log; run from out/work/water-wt)
+LOG="$1"; WHAT="$2"; shift 2
+{
+  echo "RUN BY tools_builder, $(TZ=America/Boise date '+%-I:%M:%S %p') MT, Dec 10, out/work/water-wt (sparse), $WHAT"
+  echo "HEAD $(git rev-parse HEAD) ($(git branch --show-current))"
+  echo "git status --short:"; git status --short
+  echo "COMMAND: $*"
+  sh -c "$*" 2>&1
+  echo "rc $?"
+  echo
+} >> "$LOG"
