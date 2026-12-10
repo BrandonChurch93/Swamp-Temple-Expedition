@@ -9,6 +9,12 @@
 //                     in (./setbacklists.ts), writes them into out/work/walk/lists/ and plays each: its report holds
 //                     the list's name, the sha256 of its inputs, the state and the tick it ended in, where it should
 //                     end, and PASS or FAIL
+//   --logs            makes one list for every start of the log run's test (./loglists.ts: from the sill, 0.1 s apart,
+//                     through two whole swings, along the logged line), writes them into out/work/walk/lists/ and
+//                     plays each: its report holds the block `logList`: the list's name, the start's number in the
+//                     order of the starts, untouched or hit, the sha256 of its inputs, and PASS or FAIL. It ends 0
+//                     when at least five starts that follow each other pass untouched and one more, outside that
+//                     row, is hit and ends on the sill (kit/08-BUILD-ORDER.md, Phase 2, step 3)
 // The walk is TypeScript, so it is loaded through Vite's own runner; nothing is drawn and no page is opened.
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,13 +47,35 @@ if (flags['set-backs']) {
   }
 }
 
+if (flags.logs) {
+  try {
+    const held = [];
+    for (const of of module.logListsOf(root)) {
+      const list = relative(root, writeJson(resolve(folder, 'lists', `${of.name}.json`), of.list));
+      const run = module.runLogList(root, list, of);
+      const out = writeJson(resolve(folder, run.name), { record: makeRecord('walk', { inputs: list }), ...run.report, logList: run.logList });
+      writeJson(resolve(folder, run.takeName), { record: makeRecord('walk', { inputs: list }), ...run.take });
+      for (const line of run.lines) console.log(line);
+      console.log(`walk: list in ${list}; report in ${relative(root, out)}.`);
+      held.push(run.logList);
+    }
+    const all = module.logRunHeld(held);
+    console.log(`walk: the log lists: ${held.length} starts, ${held[0]?.apartSeconds} s apart; untouched (o) or hit (x), in their order: ${held.map((h) => (h.run === 'untouched' ? 'o' : 'x')).join('')}.`);
+    console.log(`walk: the log lists: the longest row of starts that follow each other and pass untouched is ${all.inARow.length}, from start ${all.inARow.from}; ${all.hitOutside === null ? 'no start outside it is hit and ends on the sill' : `start ${all.hitOutside}, outside it, is hit and ends on the sill`}; ${all.verdict}${all.why ? ` (${all.why})` : ''}.`);
+    process.exit(all.verdict === 'PASS' ? 0 : 1);
+  } catch (fault) {
+    console.error(`walk: ${fault instanceof Error ? fault.message : fault}`);
+    process.exit(1);
+  }
+}
+
 let file = typeof flags.inputs === 'string' ? flags.inputs : null;
 if (flags['test-list']) {
   file = relative(root, writeJson(resolve(folder, 'lists', 'test-world.json'), module.testListOf(root)));
   console.log(`walk: wrote ${file}.`);
 }
 if (file === null) {
-  console.error('walk: no list. Run: npm run walk -- --inputs <file>   or: npm run walk -- --test-list   or: npm run walk -- --set-backs');
+  console.error('walk: no list. Run: npm run walk -- --inputs <file>   or: npm run walk -- --test-list   or: npm run walk -- --set-backs   or: npm run walk -- --logs');
   process.exit(1);
 }
 try {
