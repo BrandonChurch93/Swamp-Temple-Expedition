@@ -1,0 +1,29 @@
+#!/bin/bash
+# The one run n3762 and n3767 allow: one scratch test laid untracked into src/hands by one mv, run by npx vitest on that one file (node alone), moved out by one mv; the tree shown back raw. Nothing is removed.
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+D=out/work/hands/cross3; T=src/hands/zz-cross3.test.ts; O=$D/records
+[ -z "$(git status --short)" ] || { echo "tree not clean before"; exit 8; }
+[ -e "$T" ] && { echo "scratch already there"; exit 7; }
+[ -e "$O" ] && { echo "records already there"; exit 6; }
+[ -e "$D/run.log" ] && { echo "run log already there"; exit 6; }
+HEAD0=$(git rev-parse HEAD); SHA0=$(sha256sum < $D/zz-cross3.test.ts | cut -d' ' -f1); CFG0=$(sha256sum < config/showcase.json | cut -d' ' -f1)
+mv --no-clobber -T $D/zz-cross3.test.ts $T || exit 5
+DURING="$(git status --short | tr '\n' ' ')"
+CMD="CROSS_OUT=$PWD/$O npx vitest run $T"
+S="$(TZ=America/Boise date '+%-I:%M:%S %p')"
+echo "start $S" > $D/run.start
+CROSS_OUT=$PWD/$O npx vitest run $T > $D/raw.txt 2>&1; RC=$?
+E="$(TZ=America/Boise date '+%-I:%M:%S %p')"
+mv --no-clobber -T $T $D/zz-cross3.test.ts
+SHA1=$(sha256sum < $D/zz-cross3.test.ts | cut -d' ' -f1); CFG1=$(sha256sum < config/showcase.json | cut -d' ' -f1)
+{ echo "WHO: hands_builder"; echo "HEAD: $HEAD0 (branch $(git symbolic-ref --short HEAD))"; echo "COMMAND: $CMD"; echo "RC: $RC"
+  echo "START: $S MT, Dec 10, 2026; END: $E MT (from the clock)"
+  echo "THE SCRATCH TEST: sha256 $SHA0 before it was laid in (one mv), $SHA1 after it was moved out (one mv) to $D/zz-cross3.test.ts"
+  echo "config/showcase.json: sha256 $CFG0 before the run, $CFG1 after it"
+  echo "TREE DURING THE RUN (git status --short): $DURING"
+  echo "--- raw output (colour codes taken out) ---"; sed 's/\x1b\[[0-9;]*m//g' $D/raw.txt
+  echo "--- the tree shown back, raw, $(TZ=America/Boise date '+%-I:%M:%S %p') MT ---"
+  echo '$ git status --short'; git status --short; echo "(lines: $(git status --short | wc -l))"
+  echo '$ git rev-parse HEAD'; git rev-parse HEAD; } > $D/run.log
+echo "end $E rc $RC" > $D/run.done
+head -c 1500 $D/run.log; echo; tail -n 8 $D/run.log | cut -c1-200
