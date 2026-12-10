@@ -1,0 +1,187 @@
+// A scratch probe for n3760 (the deputy's yes of 12:34 PM MT, Dec 10, 2026), never committed, no test of the tree and no
+// line of src/core/letters.test.ts. It asks one thing of the 8 messages' filled pictures (letterPicture, as the test file
+// fills them, the key as laid): by N6's own measure, at which pixel of its 81 the wide picture's byte reads 0.
+//
+// N6's own measure (src/core/letters.test.ts 592 to 596): the strokes are the letters (letter byte data[2k] over 0) laid
+// lower by the drop; a pixel is within a reach r of them when a stroke pixel lies no more than r pixels away across AND
+// no more than r pixels away down or up (a square; the greater of the two differences). Here d of a pixel is the least
+// such r: d = 0 on a lowered stroke pixel, d = 1 on the first pixel past it, and the wide picture reaches d = 81.
+// It is taken at EVERY pixel of the picture (not every third), and is checked against N6's own function within(),
+// copied here from lines 577 to 588, at every pixel and every reach from 0 to 90.
+import { resolve } from 'node:path';
+import { it } from 'vitest';
+import { readRawConfig } from './config-facts.ts';
+import { letterPicture } from './letters.ts';
+import { wordsNumbers } from './words.ts';
+import { wordsFont } from './words-font.ts';
+
+// N6's own function, copied from src/core/letters.test.ts 577 to 588.
+const within = (from: Uint8Array, width: number, height: number, reach: number): Uint8Array => {
+  const pass = (src: Uint8Array, lines: number, length: number, step: number, lineStep: number): Uint8Array => {
+    const out = new Uint8Array(src.length);
+    const sums = new Int32Array(length + 1);
+    for (let line = 0; line < lines; line += 1) {
+      for (let i = 0; i < length; i += 1) sums[i + 1] = sums[i] + src[line * lineStep + i * step];
+      for (let i = 0; i < length; i += 1) out[line * lineStep + i * step] = sums[Math.min(length, i + reach + 1)] - sums[Math.max(0, i - reach)] > 0 ? 1 : 0;
+    }
+    return out;
+  };
+  return pass(pass(from, height, width, 1, width), width, height, width, 1);
+};
+
+// MY COPY of the softening of src/core/letters.ts (soften, lines 186 to 203, and softened, lines 275 to 282): three
+// passes, each a mean along the rows and then along the columns over 2 * reach + 1 pixels, rounded to a whole byte after
+// each. It is used only for the made shapes at the end, and is first held against the pictures' own wide bytes.
+const soften = (from: Uint8Array, width: number, height: number, reach: number, alongRows: boolean): Uint8Array => {
+  const out = new Uint8Array(from.length);
+  const [lines, length, step, lineStep] = alongRows ? [height, width, 1, width] : [width, height, width, 1];
+  const span = 2 * reach + 1;
+  for (let line = 0; line < lines; line += 1) {
+    const start = line * lineStep;
+    let sum = 0;
+    for (let i = 0; i <= reach && i < length; i += 1) sum += from[start + i * step];
+    for (let i = 0; i < length; i += 1) {
+      out[start + i * step] = Math.floor((sum + (span >> 1)) / span);
+      const leaves = i - reach;
+      const enters = i + reach + 1;
+      if (leaves >= 0) sum -= from[start + leaves * step];
+      if (enters < length) sum += from[start + enters * step];
+    }
+  }
+  return out;
+};
+const softened = (lowered: Uint8Array, width: number, height: number, reachPx: number, passes: number): Uint8Array => {
+  let out: Uint8Array = lowered;
+  const reach = reachPx / passes;
+  for (let pass = 0; pass < passes; pass += 1) out = soften(soften(out, width, height, reach, true), width, height, reach, false);
+  return out;
+};
+
+// The least r of N6's measure at every pixel: exact, by two sweeps over the eight neighbours.
+const squareDistance = (on: Uint8Array, W: number, H: number): Int32Array => {
+  const d = new Int32Array(W * H).fill(1 << 28);
+  for (let k = 0; k < W * H; k += 1) if (on[k] !== 0) d[k] = 0;
+  for (let j = 0; j < H; j += 1) for (let i = 0; i < W; i += 1) {
+    const k = j * W + i; let v = d[k];
+    if (i > 0) v = Math.min(v, d[k - 1] + 1);
+    if (j > 0) { v = Math.min(v, d[k - W] + 1); if (i > 0) v = Math.min(v, d[k - W - 1] + 1); if (i < W - 1) v = Math.min(v, d[k - W + 1] + 1); }
+    d[k] = v;
+  }
+  for (let j = H - 1; j >= 0; j -= 1) for (let i = W - 1; i >= 0; i -= 1) {
+    const k = j * W + i; let v = d[k];
+    if (i < W - 1) v = Math.min(v, d[k + 1] + 1);
+    if (j < H - 1) { v = Math.min(v, d[k + W] + 1); if (i < W - 1) v = Math.min(v, d[k + W + 1] + 1); if (i > 0) v = Math.min(v, d[k + W - 1] + 1); }
+    d[k] = v;
+  }
+  return d;
+};
+
+it('probe', () => {
+  const C = readRawConfig(resolve(__dirname, '..', '..')) as any;
+  const look = wordsNumbers(C.engine, C.clock.tickHz);
+  const texts: string[] = [];
+  for (const item of C.messages.items) for (const key of ['take', 'dropped', 'leftBehind']) if (typeof item[key] === 'string') texts.push(item[key]);
+  for (const item of C.messages.neededLater) if (typeof item.dropped === 'string') texts.push(item.dropped);
+  const font = wordsFont();
+  const out = (line: string): void => console.log(line);
+  out(`KEY | the config of this tree has engine.wordsStrongerLeastPx = ${C.engine.wordsStrongerLeastPx}; look.leastReachPx = ${look.leastReachPx}; ${texts.length} messages`);
+  const quart = (sorted: number[], q: number): number => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+  let passesSeen = 0;
+  const all = { zmin: Infinity, nzmax: -1, zminLattice: Infinity };
+  for (const [n, text] of texts.entries()) {
+    const p = letterPicture(font, text, look);
+    const [W, H] = [p.widthPx, p.heightPx];
+    const widePx = Math.round(p.wideLetterHeights * p.pixelsPerLetterHeight);
+    const nearPx = Math.round(p.reachLetterHeights * p.pixelsPerLetterHeight);
+    const dropPx = Math.round(look.shadowDropLetterHeights * p.pixelsPerLetterHeight);
+    // The strokes as N6 takes them (its line 596): the letters, byte over 0, laid lower by the drop.
+    const lowered = new Uint8Array(W * H);
+    for (let j = dropPx; j < H; j += 1) for (let i = 0; i < W; i += 1) lowered[j * W + i] = p.data[2 * ((j - dropPx) * W + i)] > 0 ? 1 : 0;
+    const d = squareDistance(lowered, W, H);
+    // Held against N6's own within(), at every pixel, for every reach from 0 to 90.
+    let unlike = 0;
+    for (let r = 0; r <= 90; r += 1) { const w = within(lowered, W, H, r); for (let k = 0; k < W * H; k += 1) if ((w[k] !== 0) !== (d[k] <= r)) unlike += 1; }
+    // My copy of the softening against the picture's own bytes (the letters' bytes laid lower by the drop, as letters.ts 273 and 274).
+    const low = new Uint8Array(W * H);
+    for (let j = dropPx; j < H; j += 1) for (let i = 0; i < W; i += 1) low[j * W + i] = p.data[2 * ((j - dropPx) * W + i)];
+    let passes = 0;
+    for (const tryPasses of [3, 1, 2, 4]) {
+      if (widePx % tryPasses !== 0) continue;
+      const mine = softened(low, W, H, widePx, tryPasses);
+      let off = 0; for (let k = 0; k < W * H; k += 1) if (mine[k] !== p.wide[k]) off += 1;
+      if (off === 0) { passes = tryPasses; break; }
+    }
+    let nearOff = -1;
+    if (passes > 0 && nearPx % passes === 0) { const mine = softened(low, W, H, nearPx, passes); nearOff = 0; for (let k = 0; k < W * H; k += 1) if (mine[k] !== p.data[2 * k + 1]) nearOff += 1; }
+    passesSeen = passes;
+    out(`627 | picture | ${n + 1} | ${text} | ${W} by ${H} pixels, ${p.pixelsPerLetterHeight} a capital; the wide reach ${widePx}, the near reach ${nearPx}, the drop ${dropPx} | N6's measure against N6's own within(), every pixel, reaches 0 to 90: ${unlike} unlike | my copy of the softening against the picture's wide bytes: ${passes > 0 ? `equal in every byte with ${passes} passes` : 'NOT equal with 1 to 4 passes'}; against its near shadow's bytes: ${nearOff} unlike`);
+    // Every pixel, by d.
+    const top = 100;
+    const [cnt, zero, most] = [new Int32Array(top + 2), new Int32Array(top + 2), new Int32Array(top + 2)];
+    let [zmin, zminAt, nzmax, nzmaxAt, zminLattice] = [Infinity, -1, -1, -1, Infinity];
+    let beyondNonzero = 0;
+    for (let k = 0; k < W * H; k += 1) {
+      const b = Math.min(d[k], top + 1);
+      cnt[b] += 1;
+      if (p.wide[k] === 0) { zero[b] += 1; if (d[k] < zmin) { zmin = d[k]; zminAt = k; } } else { if (d[k] > nzmax) { nzmax = d[k]; nzmaxAt = k; } if (d[k] > widePx) beyondNonzero += 1; }
+      most[b] = Math.max(most[b], p.wide[k]);
+    }
+    for (let j = 1; j < H; j += 3) for (let i = 1; i < W; i += 3) if (p.wide[j * W + i] === 0) zminLattice = Math.min(zminLattice, d[j * W + i]);
+    all.zmin = Math.min(all.zmin, zmin); all.nzmax = Math.max(all.nzmax, nzmax); all.zminLattice = Math.min(all.zminLattice, zminLattice);
+    let [half, allZeroFrom] = [-1, -1];
+    for (let b = 1; b <= top; b += 1) if (cnt[b] > 0 && half < 0 && 2 * zero[b] >= cnt[b]) half = b;
+    for (let b = top; b >= 0; b -= 1) { if (cnt[b] > 0 && zero[b] !== cnt[b]) { allZeroFrom = b + 1; break; } }
+    // The rim of the bytes: the pixels whose byte is 0 with a neighbour (of four) whose byte is over 0.
+    const rim: number[] = [];
+    for (let j = 0; j < H; j += 1) for (let i = 0; i < W; i += 1) {
+      const k = j * W + i;
+      if (p.wide[k] !== 0) continue;
+      if ((i > 0 && p.wide[k - 1] !== 0) || (i < W - 1 && p.wide[k + 1] !== 0) || (j > 0 && p.wide[k - W] !== 0) || (j < H - 1 && p.wide[k + W] !== 0)) rim.push(d[k]);
+    }
+    rim.sort((a, b) => a - b);
+    const mean = rim.reduce((s, v) => s + v, 0) / Math.max(1, rim.length);
+    out(`627 | summary | ${n + 1} | ${text} | every pixel: ${W * H} | the least d with a byte 0: ${zmin} | on every third pixel alone: ${zminLattice} | the greatest d with a byte over 0: ${nzmax} | so every byte reads 0 from d = ${allZeroFrom} on | the first d where half the pixels or more read 0: ${half} | bytes over 0 beyond the reach ${widePx}: ${beyondNonzero} | the rim of the bytes (byte 0 beside a byte over 0): ${rim.length} pixels, d least ${rim[0]}, quarter ${quart(rim, 0.25)}, middle ${quart(rim, 0.5)}, three quarters ${quart(rim, 0.75)}, most ${rim[rim.length - 1]}, mean ${mean.toFixed(2)}`);
+    // Where the two ends lie: the lowered stroke pixels inside the square of the wide reach about the pixel, and how they lie.
+    const about = (k: number, label: string): void => {
+      const [i0, j0] = [k % W, Math.floor(k / W)];
+      let [inside, sum, nearest, minDx, minDy] = [0, 0, 0, Infinity, Infinity];
+      for (let j = Math.max(0, j0 - widePx); j <= Math.min(H - 1, j0 + widePx); j += 1) for (let i = Math.max(0, i0 - widePx); i <= Math.min(W - 1, i0 + widePx); i += 1) {
+        if (lowered[j * W + i] === 0) continue;
+        inside += 1; sum += low[j * W + i];
+        const [dx, dy] = [Math.abs(i - i0), Math.abs(j - j0)];
+        if (Math.max(dx, dy) === d[k]) { nearest += 1; minDx = Math.min(minDx, dx); minDy = Math.min(minDy, dy); }
+      }
+      const span = (2 * widePx + 1) * (2 * widePx + 1);
+      out(`627 | where | ${n + 1} | ${text} | ${label} | pixel ${i0}, ${j0} | d ${d[k]} | its wide byte ${p.wide[k]} | lowered stroke pixels within ${widePx} across and down: ${inside} of ${span} (their letter bytes sum to ${sum}, ${(sum / 255 / span * 100).toFixed(3)} of 100 of the square) | stroke pixels at exactly d: ${nearest}, the least across ${minDx}, the least down or up ${minDy}`);
+    };
+    about(zminAt, 'the nearest pixel whose byte is 0');
+    about(nzmaxAt, 'the farthest pixel whose byte is over 0');
+    // The table by d.
+    for (let b = 0; b <= top; b += 1) if (cnt[b] > 0) out(`627 | by d | ${n + 1} | ${b} | pixels ${cnt[b]} | byte 0: ${zero[b]} | byte over 0: ${cnt[b] - zero[b]} | of 100 at 0: ${(100 * zero[b] / cnt[b]).toFixed(1)} | the greatest byte ${most[b]}`);
+    if (cnt[top + 1] > 0) out(`627 | by d | ${n + 1} | over ${top} | pixels ${cnt[top + 1]} | byte 0: ${zero[top + 1]} | byte over 0: ${cnt[top + 1] - zero[top + 1]} | the greatest byte ${most[top + 1]}`);
+  }
+  out(`627 | all 8 | every pixel | the least d with a byte 0: ${all.zmin} | on every third pixel alone: ${all.zminLattice} | the greatest d with a byte over 0: ${all.nzmax}`);
+
+  // Made shapes, by my copy of the softening (held above against every byte of the 8 pictures): how far a byte over 0
+  // reaches from a made stroke, by N6's measure. Canvas 700 by 700, the shape's edge at 300; whole bytes of 255.
+  const passes = passesSeen > 0 ? passesSeen : 3;
+  const S = 700; const E = 300; const R = 81;
+  const make = (inside: (i: number, j: number) => boolean): Uint8Array => { const a = new Uint8Array(S * S); for (let j = 0; j < S; j += 1) for (let i = 0; i < S; i += 1) if (inside(i, j)) a[j * S + i] = 255; return softened(a, S, S, R, passes); };
+  const firstZero = (w: Uint8Array, at: (dd: number) => number): string => { for (let dd = 1; dd <= 120; dd += 1) if (w[at(dd)] === 0) return `${dd} (the byte at d = ${dd - 1}: ${dd > 1 ? w[at(dd - 1)] : 255})`; return 'none to 120'; };
+  const mid = 350;
+  for (const wdt of [1, 2, 3, 4, 6, 8, 10, 12, 16, 24, 32, 48, 96, 300]) {
+    // A bar: wdt pixels across, the whole canvas high; read across from its right edge at the canvas's middle row.
+    const bar = make((i) => i >= E - wdt && i < E);
+    out(`627 | made | a straight bar ${wdt === 300 ? 'that fills the canvas to its left (a straight edge)' : `${wdt} pixels thick`}, far longer than the reach | read straight across from its edge | the first d whose byte is 0: ${firstZero(bar, (dd) => mid * S + (E - 1 + dd))}`);
+  }
+  for (const wdt of [4, 8, 12, 16, 24, 48, 96, 300]) {
+    // A square of wdt by wdt (300: a quarter of the canvas, one corner): read diagonally out of its corner, and straight across from the middle of its side.
+    const sq = make((i, j) => i >= E - wdt && i < E && j >= E - wdt && j < E);
+    out(`627 | made | ${wdt === 300 ? 'a corner (a quarter of the canvas filled)' : `a square ${wdt} by ${wdt} pixels`} | read diagonally out of its corner (as far across as down) | the first d whose byte is 0: ${firstZero(sq, (dd) => (E - 1 + dd) * S + (E - 1 + dd))} | read straight across from ${wdt === 300 ? 'its side, 150 pixels from the corner' : 'the middle of its side'}: ${firstZero(sq, (dd) => (E - 1 - Math.floor(Math.min(wdt, 300) / 2)) * S + (E - 1 + dd))}`);
+  }
+  for (const [wdt, len] of [[8, 20], [8, 40], [8, 80], [12, 20], [12, 40], [12, 80], [12, 160]]) {
+    // A short bar: wdt thick, len long (down): read straight across from the middle of its long side, and straight down from its end.
+    const sb = make((i, j) => i >= E - wdt && i < E && j >= E - len && j < E);
+    out(`627 | made | a short bar ${wdt} pixels thick, ${len} long | read straight across from the middle of its long side | the first d whose byte is 0: ${firstZero(sb, (dd) => (E - 1 - Math.floor(len / 2)) * S + (E - 1 + dd))} | read straight on from the middle of its end: ${firstZero(sb, (dd) => (E - 1 + dd) * S + (E - 1 - Math.floor(wdt / 2)))} | read diagonally out of its corner: ${firstZero(sb, (dd) => (E - 1 + dd) * S + (E - 1 + dd))}`);
+  }
+});

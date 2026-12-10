@@ -1,0 +1,900 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 40e265dc3d58890fbffe89ad23ea4c9b971b92f6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? src/core/z-probe-627.test.ts;
+when: started 12:38:34 PM MT, Dec 10; ended 12:38:46 PM MT, Dec 10
+what: n3760: the scratch probe src/core/z-probe-627.test.ts (untracked, never committed), the config as laid (the key at 3): by N6's own measure, at which pixel of its 81 the wide picture's byte reads 0, at every pixel of the 8 messages
+command: timeout 280 npx vitest run src/core/z-probe-627.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | src/core/z-probe-627.test.ts > probe
+KEY | the config of this tree has engine.wordsStrongerLeastPx = 3; look.leastReachPx = 3; 8 messages
+627 | picture | 1 | Take the machete. | 1392 by 290 pixels, 96 a capital; the wide reach 81, the near reach 18, the drop 5 | N6's measure against N6's own within(), every pixel, reaches 0 to 90: 0 unlike | my copy of the softening against the picture's wide bytes: equal in every byte with 3 passes; against its near shadow's bytes: 0 unlike
+627 | summary | 1 | Take the machete. | every pixel: 403680 | the least d with a byte 0: 45 | on every third pixel alone: 45 | the greatest d with a byte over 0: 69 | so every byte reads 0 from d = 70 on | the first d where half the pixels or more read 0: 65 | bytes over 0 beyond the reach 81: 0 | the rim of the bytes (byte 0 beside a byte over 0): 2869 pixels, d least 45, quarter 60, middle 65, three quarters 67, most 70, mean 62.81
+627 | where | 1 | Take the machete. | the nearest pixel whose byte is 0 | pixel 928, 48 | d 45 | its wide byte 0 | lowered stroke pixels within 81 across and down: 939 of 26569 (their letter bytes sum to 212000, 3.129 of 100 of the square) | stroke pixels at exactly d: 1, the least across 45, the least down or up 45
+627 | where | 1 | Take the machete. | the farthest pixel whose byte is over 0 | pixel 118, 33 | d 69 | its wide byte 1 | lowered stroke pixels within 81 across and down: 977 of 26569 (their letter bytes sum to 239678, 3.538 of 100 of the square) | stroke pixels at exactly d: 83, the least across 0, the least down or up 69
+627 | by d | 1 | 0 | pixels 41400 | byte 0: 0 | byte over 0: 41400 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 1 | 1 | pixels 7237 | byte 0: 0 | byte over 0: 7237 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 1 | 2 | pixels 7260 | byte 0: 0 | byte over 0: 7260 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 1 | 3 | pixels 7269 | byte 0: 0 | byte over 0: 7269 | of 100 at 0: 0.0 | the greatest byte 98
+627 | by d | 1 | 4 | pixels 7229 | byte 0: 0 | byte over 0: 7229 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 1 | 5 | pixels 7071 | byte 0: 0 | byte over 0: 7071 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 1 | 6 | pixels 6713 | byte 0: 0 | byte over 0: 6713 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 1 | 7 | pixels 6447 | byte 0: 0 | byte over 0: 6447 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 1 | 8 | pixels 6072 | byte 0: 0 | byte over 0: 6072 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 1 | 9 | pixels 5702 | byte 0: 0 | byte over 0: 5702 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 1 | 10 | pixels 5123 | byte 0: 0 | byte over 0: 5123 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 1 | 11 | pixels 4727 | byte 0: 0 | byte over 0: 4727 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 1 | 12 | pixels 4521 | byte 0: 0 | byte over 0: 4521 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 1 | 13 | pixels 4266 | byte 0: 0 | byte over 0: 4266 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 1 | 14 | pixels 4019 | byte 0: 0 | byte over 0: 4019 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 1 | 15 | pixels 3895 | byte 0: 0 | byte over 0: 3895 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 1 | 16 | pixels 3686 | byte 0: 0 | byte over 0: 3686 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 1 | 17 | pixels 3654 | byte 0: 0 | byte over 0: 3654 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 1 | 18 | pixels 3646 | byte 0: 0 | byte over 0: 3646 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 1 | 19 | pixels 3610 | byte 0: 0 | byte over 0: 3610 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 1 | 20 | pixels 3401 | byte 0: 0 | byte over 0: 3401 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 1 | 21 | pixels 3337 | byte 0: 0 | byte over 0: 3337 | of 100 at 0: 0.0 | the greatest byte 81
+627 | by d | 1 | 22 | pixels 3304 | byte 0: 0 | byte over 0: 3304 | of 100 at 0: 0.0 | the greatest byte 52
+627 | by d | 1 | 23 | pixels 3284 | byte 0: 0 | byte over 0: 3284 | of 100 at 0: 0.0 | the greatest byte 52
+627 | by d | 1 | 24 | pixels 3169 | byte 0: 0 | byte over 0: 3169 | of 100 at 0: 0.0 | the greatest byte 51
+627 | by d | 1 | 25 | pixels 3154 | byte 0: 0 | byte over 0: 3154 | of 100 at 0: 0.0 | the greatest byte 41
+627 | by d | 1 | 26 | pixels 3147 | byte 0: 0 | byte over 0: 3147 | of 100 at 0: 0.0 | the greatest byte 39
+627 | by d | 1 | 27 | pixels 3146 | byte 0: 0 | byte over 0: 3146 | of 100 at 0: 0.0 | the greatest byte 36
+627 | by d | 1 | 28 | pixels 3142 | byte 0: 0 | byte over 0: 3142 | of 100 at 0: 0.0 | the greatest byte 35
+627 | by d | 1 | 29 | pixels 3130 | byte 0: 0 | byte over 0: 3130 | of 100 at 0: 0.0 | the greatest byte 30
+627 | by d | 1 | 30 | pixels 3120 | byte 0: 0 | byte over 0: 3120 | of 100 at 0: 0.0 | the greatest byte 28
+627 | by d | 1 | 31 | pixels 3124 | byte 0: 0 | byte over 0: 3124 | of 100 at 0: 0.0 | the greatest byte 27
+627 | by d | 1 | 32 | pixels 3127 | byte 0: 0 | byte over 0: 3127 | of 100 at 0: 0.0 | the greatest byte 25
+627 | by d | 1 | 33 | pixels 3131 | byte 0: 0 | byte over 0: 3131 | of 100 at 0: 0.0 | the greatest byte 24
+627 | by d | 1 | 34 | pixels 3136 | byte 0: 0 | byte over 0: 3136 | of 100 at 0: 0.0 | the greatest byte 22
+627 | by d | 1 | 35 | pixels 3141 | byte 0: 0 | byte over 0: 3141 | of 100 at 0: 0.0 | the greatest byte 21
+627 | by d | 1 | 36 | pixels 3147 | byte 0: 0 | byte over 0: 3147 | of 100 at 0: 0.0 | the greatest byte 20
+627 | by d | 1 | 37 | pixels 3153 | byte 0: 0 | byte over 0: 3153 | of 100 at 0: 0.0 | the greatest byte 18
+627 | by d | 1 | 38 | pixels 3160 | byte 0: 0 | byte over 0: 3160 | of 100 at 0: 0.0 | the greatest byte 17
+627 | by d | 1 | 39 | pixels 3165 | byte 0: 0 | byte over 0: 3165 | of 100 at 0: 0.0 | the greatest byte 16
+627 | by d | 1 | 40 | pixels 3152 | byte 0: 0 | byte over 0: 3152 | of 100 at 0: 0.0 | the greatest byte 15
+627 | by d | 1 | 41 | pixels 3134 | byte 0: 0 | byte over 0: 3134 | of 100 at 0: 0.0 | the greatest byte 13
+627 | by d | 1 | 42 | pixels 3138 | byte 0: 0 | byte over 0: 3138 | of 100 at 0: 0.0 | the greatest byte 12
+627 | by d | 1 | 43 | pixels 3145 | byte 0: 0 | byte over 0: 3145 | of 100 at 0: 0.0 | the greatest byte 11
+627 | by d | 1 | 44 | pixels 3152 | byte 0: 0 | byte over 0: 3152 | of 100 at 0: 0.0 | the greatest byte 10
+627 | by d | 1 | 45 | pixels 3160 | byte 0: 7 | byte over 0: 3153 | of 100 at 0: 0.2 | the greatest byte 9
+627 | by d | 1 | 46 | pixels 3168 | byte 0: 21 | byte over 0: 3147 | of 100 at 0: 0.7 | the greatest byte 9
+627 | by d | 1 | 47 | pixels 3176 | byte 0: 46 | byte over 0: 3130 | of 100 at 0: 1.4 | the greatest byte 8
+627 | by d | 1 | 48 | pixels 3184 | byte 0: 107 | byte over 0: 3077 | of 100 at 0: 3.4 | the greatest byte 7
+627 | by d | 1 | 49 | pixels 3192 | byte 0: 173 | byte over 0: 3019 | of 100 at 0: 5.4 | the greatest byte 7
+627 | by d | 1 | 50 | pixels 3200 | byte 0: 254 | byte over 0: 2946 | of 100 at 0: 7.9 | the greatest byte 6
+627 | by d | 1 | 51 | pixels 3208 | byte 0: 333 | byte over 0: 2875 | of 100 at 0: 10.4 | the greatest byte 6
+627 | by d | 1 | 52 | pixels 3214 | byte 0: 415 | byte over 0: 2799 | of 100 at 0: 12.9 | the greatest byte 5
+627 | by d | 1 | 53 | pixels 3222 | byte 0: 500 | byte over 0: 2722 | of 100 at 0: 15.5 | the greatest byte 5
+627 | by d | 1 | 54 | pixels 3230 | byte 0: 587 | byte over 0: 2643 | of 100 at 0: 18.2 | the greatest byte 4
+627 | by d | 1 | 55 | pixels 3238 | byte 0: 662 | byte over 0: 2576 | of 100 at 0: 20.4 | the greatest byte 4
+627 | by d | 1 | 56 | pixels 3246 | byte 0: 742 | byte over 0: 2504 | of 100 at 0: 22.9 | the greatest byte 4
+627 | by d | 1 | 57 | pixels 3254 | byte 0: 836 | byte over 0: 2418 | of 100 at 0: 25.7 | the greatest byte 3
+627 | by d | 1 | 58 | pixels 3262 | byte 0: 932 | byte over 0: 2330 | of 100 at 0: 28.6 | the greatest byte 3
+627 | by d | 1 | 59 | pixels 3270 | byte 0: 1022 | byte over 0: 2248 | of 100 at 0: 31.3 | the greatest byte 3
+627 | by d | 1 | 60 | pixels 3278 | byte 0: 1107 | byte over 0: 2171 | of 100 at 0: 33.8 | the greatest byte 2
+627 | by d | 1 | 61 | pixels 3286 | byte 0: 1196 | byte over 0: 2090 | of 100 at 0: 36.4 | the greatest byte 2
+627 | by d | 1 | 62 | pixels 3294 | byte 0: 1287 | byte over 0: 2007 | of 100 at 0: 39.1 | the greatest byte 2
+627 | by d | 1 | 63 | pixels 3302 | byte 0: 1469 | byte over 0: 1833 | of 100 at 0: 44.5 | the greatest byte 2
+627 | by d | 1 | 64 | pixels 3310 | byte 0: 1635 | byte over 0: 1675 | of 100 at 0: 49.4 | the greatest byte 1
+627 | by d | 1 | 65 | pixels 3317 | byte 0: 1902 | byte over 0: 1415 | of 100 at 0: 57.3 | the greatest byte 1
+627 | by d | 1 | 66 | pixels 3324 | byte 0: 2250 | byte over 0: 1074 | of 100 at 0: 67.7 | the greatest byte 1
+627 | by d | 1 | 67 | pixels 3332 | byte 0: 2956 | byte over 0: 376 | of 100 at 0: 88.7 | the greatest byte 1
+627 | by d | 1 | 68 | pixels 3340 | byte 0: 3210 | byte over 0: 130 | of 100 at 0: 96.1 | the greatest byte 1
+627 | by d | 1 | 69 | pixels 3346 | byte 0: 3303 | byte over 0: 43 | of 100 at 0: 98.7 | the greatest byte 1
+627 | by d | 1 | 70 | pixels 3352 | byte 0: 3352 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 71 | pixels 3360 | byte 0: 3360 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 72 | pixels 3364 | byte 0: 3364 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 73 | pixels 3366 | byte 0: 3366 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 74 | pixels 3365 | byte 0: 3365 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 75 | pixels 3353 | byte 0: 3353 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 76 | pixels 3356 | byte 0: 3356 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 77 | pixels 3364 | byte 0: 3364 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 78 | pixels 3370 | byte 0: 3370 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 79 | pixels 3378 | byte 0: 3378 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 80 | pixels 3386 | byte 0: 3386 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 81 | pixels 3394 | byte 0: 3394 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 82 | pixels 3402 | byte 0: 3402 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 83 | pixels 3409 | byte 0: 3409 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 84 | pixels 3413 | byte 0: 3413 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 85 | pixels 3413 | byte 0: 3413 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 86 | pixels 3404 | byte 0: 3404 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 87 | pixels 3400 | byte 0: 3400 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 88 | pixels 3408 | byte 0: 3408 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 89 | pixels 3415 | byte 0: 3415 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 90 | pixels 3237 | byte 0: 3237 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 91 | pixels 2184 | byte 0: 2184 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 92 | pixels 2172 | byte 0: 2172 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 93 | pixels 2077 | byte 0: 2077 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 94 | pixels 1246 | byte 0: 1246 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 95 | pixels 1223 | byte 0: 1223 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 96 | pixels 1206 | byte 0: 1206 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 97 | pixels 1187 | byte 0: 1187 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 98 | pixels 1170 | byte 0: 1170 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 99 | pixels 1152 | byte 0: 1152 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | 100 | pixels 1140 | byte 0: 1140 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 1 | over 100 | pixels 13775 | byte 0: 13775 | byte over 0: 0 | the greatest byte 0
+627 | picture | 2 | Pick up your machete. | 1648 by 336 pixels, 96 a capital; the wide reach 81, the near reach 18, the drop 5 | N6's measure against N6's own within(), every pixel, reaches 0 to 90: 0 unlike | my copy of the softening against the picture's wide bytes: equal in every byte with 3 passes; against its near shadow's bytes: 0 unlike
+627 | summary | 2 | Pick up your machete. | every pixel: 553728 | the least d with a byte 0: 45 | on every third pixel alone: 46 | the greatest d with a byte over 0: 68 | so every byte reads 0 from d = 69 on | the first d where half the pixels or more read 0: 65 | bytes over 0 beyond the reach 81: 0 | the rim of the bytes (byte 0 beside a byte over 0): 3398 pixels, d least 45, quarter 61, middle 66, three quarters 67, most 69, mean 63.31
+627 | where | 2 | Pick up your machete. | the nearest pixel whose byte is 0 | pixel 1185, 71 | d 45 | its wide byte 0 | lowered stroke pixels within 81 across and down: 912 of 26569 (their letter bytes sum to 211826, 3.127 of 100 of the square) | stroke pixels at exactly d: 1, the least across 45, the least down or up 45
+627 | where | 2 | Pick up your machete. | the farthest pixel whose byte is over 0 | pixel 106, 57 | d 68 | its wide byte 1 | lowered stroke pixels within 81 across and down: 794 of 26569 (their letter bytes sum to 187851, 2.773 of 100 of the square) | stroke pixels at exactly d: 49, the least across 0, the least down or up 68
+627 | by d | 2 | 0 | pixels 49626 | byte 0: 0 | byte over 0: 49626 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 2 | 1 | pixels 8599 | byte 0: 0 | byte over 0: 8599 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 2 | 2 | pixels 8629 | byte 0: 0 | byte over 0: 8629 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 2 | 3 | pixels 8665 | byte 0: 0 | byte over 0: 8665 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 2 | 4 | pixels 8681 | byte 0: 0 | byte over 0: 8681 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 2 | 5 | pixels 8557 | byte 0: 0 | byte over 0: 8557 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 2 | 6 | pixels 8211 | byte 0: 0 | byte over 0: 8211 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 2 | 7 | pixels 7942 | byte 0: 0 | byte over 0: 7942 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 2 | 8 | pixels 7597 | byte 0: 0 | byte over 0: 7597 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 2 | 9 | pixels 7184 | byte 0: 0 | byte over 0: 7184 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 2 | 10 | pixels 6405 | byte 0: 0 | byte over 0: 6405 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 2 | 11 | pixels 5841 | byte 0: 0 | byte over 0: 5841 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 2 | 12 | pixels 5568 | byte 0: 0 | byte over 0: 5568 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 2 | 13 | pixels 5281 | byte 0: 0 | byte over 0: 5281 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 2 | 14 | pixels 4938 | byte 0: 0 | byte over 0: 4938 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 2 | 15 | pixels 4720 | byte 0: 0 | byte over 0: 4720 | of 100 at 0: 0.0 | the greatest byte 91
+627 | by d | 2 | 16 | pixels 4598 | byte 0: 0 | byte over 0: 4598 | of 100 at 0: 0.0 | the greatest byte 71
+627 | by d | 2 | 17 | pixels 4572 | byte 0: 0 | byte over 0: 4572 | of 100 at 0: 0.0 | the greatest byte 62
+627 | by d | 2 | 18 | pixels 4368 | byte 0: 0 | byte over 0: 4368 | of 100 at 0: 0.0 | the greatest byte 61
+627 | by d | 2 | 19 | pixels 4298 | byte 0: 0 | byte over 0: 4298 | of 100 at 0: 0.0 | the greatest byte 59
+627 | by d | 2 | 20 | pixels 4194 | byte 0: 0 | byte over 0: 4194 | of 100 at 0: 0.0 | the greatest byte 57
+627 | by d | 2 | 21 | pixels 4024 | byte 0: 0 | byte over 0: 4024 | of 100 at 0: 0.0 | the greatest byte 52
+627 | by d | 2 | 22 | pixels 3959 | byte 0: 0 | byte over 0: 3959 | of 100 at 0: 0.0 | the greatest byte 51
+627 | by d | 2 | 23 | pixels 3897 | byte 0: 0 | byte over 0: 3897 | of 100 at 0: 0.0 | the greatest byte 51
+627 | by d | 2 | 24 | pixels 3856 | byte 0: 0 | byte over 0: 3856 | of 100 at 0: 0.0 | the greatest byte 50
+627 | by d | 2 | 25 | pixels 3817 | byte 0: 0 | byte over 0: 3817 | of 100 at 0: 0.0 | the greatest byte 49
+627 | by d | 2 | 26 | pixels 3796 | byte 0: 0 | byte over 0: 3796 | of 100 at 0: 0.0 | the greatest byte 37
+627 | by d | 2 | 27 | pixels 3795 | byte 0: 0 | byte over 0: 3795 | of 100 at 0: 0.0 | the greatest byte 36
+627 | by d | 2 | 28 | pixels 3702 | byte 0: 0 | byte over 0: 3702 | of 100 at 0: 0.0 | the greatest byte 31
+627 | by d | 2 | 29 | pixels 3705 | byte 0: 0 | byte over 0: 3705 | of 100 at 0: 0.0 | the greatest byte 30
+627 | by d | 2 | 30 | pixels 3704 | byte 0: 0 | byte over 0: 3704 | of 100 at 0: 0.0 | the greatest byte 28
+627 | by d | 2 | 31 | pixels 3710 | byte 0: 0 | byte over 0: 3710 | of 100 at 0: 0.0 | the greatest byte 26
+627 | by d | 2 | 32 | pixels 3715 | byte 0: 0 | byte over 0: 3715 | of 100 at 0: 0.0 | the greatest byte 25
+627 | by d | 2 | 33 | pixels 3719 | byte 0: 0 | byte over 0: 3719 | of 100 at 0: 0.0 | the greatest byte 24
+627 | by d | 2 | 34 | pixels 3726 | byte 0: 0 | byte over 0: 3726 | of 100 at 0: 0.0 | the greatest byte 23
+627 | by d | 2 | 35 | pixels 3734 | byte 0: 0 | byte over 0: 3734 | of 100 at 0: 0.0 | the greatest byte 22
+627 | by d | 2 | 36 | pixels 3720 | byte 0: 0 | byte over 0: 3720 | of 100 at 0: 0.0 | the greatest byte 20
+627 | by d | 2 | 37 | pixels 3701 | byte 0: 0 | byte over 0: 3701 | of 100 at 0: 0.0 | the greatest byte 19
+627 | by d | 2 | 38 | pixels 3703 | byte 0: 0 | byte over 0: 3703 | of 100 at 0: 0.0 | the greatest byte 17
+627 | by d | 2 | 39 | pixels 3704 | byte 0: 0 | byte over 0: 3704 | of 100 at 0: 0.0 | the greatest byte 15
+627 | by d | 2 | 40 | pixels 3702 | byte 0: 0 | byte over 0: 3702 | of 100 at 0: 0.0 | the greatest byte 14
+627 | by d | 2 | 41 | pixels 3704 | byte 0: 0 | byte over 0: 3704 | of 100 at 0: 0.0 | the greatest byte 13
+627 | by d | 2 | 42 | pixels 3711 | byte 0: 0 | byte over 0: 3711 | of 100 at 0: 0.0 | the greatest byte 12
+627 | by d | 2 | 43 | pixels 3718 | byte 0: 0 | byte over 0: 3718 | of 100 at 0: 0.0 | the greatest byte 12
+627 | by d | 2 | 44 | pixels 3701 | byte 0: 0 | byte over 0: 3701 | of 100 at 0: 0.0 | the greatest byte 11
+627 | by d | 2 | 45 | pixels 3676 | byte 0: 3 | byte over 0: 3673 | of 100 at 0: 0.1 | the greatest byte 9
+627 | by d | 2 | 46 | pixels 3678 | byte 0: 17 | byte over 0: 3661 | of 100 at 0: 0.5 | the greatest byte 8
+627 | by d | 2 | 47 | pixels 3684 | byte 0: 38 | byte over 0: 3646 | of 100 at 0: 1.0 | the greatest byte 8
+627 | by d | 2 | 48 | pixels 3690 | byte 0: 94 | byte over 0: 3596 | of 100 at 0: 2.5 | the greatest byte 7
+627 | by d | 2 | 49 | pixels 3698 | byte 0: 150 | byte over 0: 3548 | of 100 at 0: 4.1 | the greatest byte 6
+627 | by d | 2 | 50 | pixels 3705 | byte 0: 231 | byte over 0: 3474 | of 100 at 0: 6.2 | the greatest byte 6
+627 | by d | 2 | 51 | pixels 3712 | byte 0: 310 | byte over 0: 3402 | of 100 at 0: 8.4 | the greatest byte 5
+627 | by d | 2 | 52 | pixels 3720 | byte 0: 378 | byte over 0: 3342 | of 100 at 0: 10.2 | the greatest byte 5
+627 | by d | 2 | 53 | pixels 3728 | byte 0: 448 | byte over 0: 3280 | of 100 at 0: 12.0 | the greatest byte 4
+627 | by d | 2 | 54 | pixels 3736 | byte 0: 518 | byte over 0: 3218 | of 100 at 0: 13.9 | the greatest byte 4
+627 | by d | 2 | 55 | pixels 3744 | byte 0: 591 | byte over 0: 3153 | of 100 at 0: 15.8 | the greatest byte 3
+627 | by d | 2 | 56 | pixels 3752 | byte 0: 662 | byte over 0: 3090 | of 100 at 0: 17.6 | the greatest byte 3
+627 | by d | 2 | 57 | pixels 3760 | byte 0: 744 | byte over 0: 3016 | of 100 at 0: 19.8 | the greatest byte 3
+627 | by d | 2 | 58 | pixels 3768 | byte 0: 851 | byte over 0: 2917 | of 100 at 0: 22.6 | the greatest byte 3
+627 | by d | 2 | 59 | pixels 3776 | byte 0: 952 | byte over 0: 2824 | of 100 at 0: 25.2 | the greatest byte 2
+627 | by d | 2 | 60 | pixels 3784 | byte 0: 1035 | byte over 0: 2749 | of 100 at 0: 27.4 | the greatest byte 2
+627 | by d | 2 | 61 | pixels 3792 | byte 0: 1264 | byte over 0: 2528 | of 100 at 0: 33.3 | the greatest byte 2
+627 | by d | 2 | 62 | pixels 3800 | byte 0: 1399 | byte over 0: 2401 | of 100 at 0: 36.8 | the greatest byte 2
+627 | by d | 2 | 63 | pixels 3808 | byte 0: 1533 | byte over 0: 2275 | of 100 at 0: 40.3 | the greatest byte 1
+627 | by d | 2 | 64 | pixels 3816 | byte 0: 1710 | byte over 0: 2106 | of 100 at 0: 44.8 | the greatest byte 1
+627 | by d | 2 | 65 | pixels 3824 | byte 0: 2015 | byte over 0: 1809 | of 100 at 0: 52.7 | the greatest byte 1
+627 | by d | 2 | 66 | pixels 3832 | byte 0: 2552 | byte over 0: 1280 | of 100 at 0: 66.6 | the greatest byte 1
+627 | by d | 2 | 67 | pixels 3840 | byte 0: 3450 | byte over 0: 390 | of 100 at 0: 89.8 | the greatest byte 1
+627 | by d | 2 | 68 | pixels 3848 | byte 0: 3762 | byte over 0: 86 | of 100 at 0: 97.8 | the greatest byte 1
+627 | by d | 2 | 69 | pixels 3854 | byte 0: 3854 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 70 | pixels 3862 | byte 0: 3862 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 71 | pixels 3870 | byte 0: 3870 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 72 | pixels 3876 | byte 0: 3876 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 73 | pixels 3878 | byte 0: 3878 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 74 | pixels 3877 | byte 0: 3877 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 75 | pixels 3867 | byte 0: 3867 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 76 | pixels 3866 | byte 0: 3866 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 77 | pixels 3874 | byte 0: 3874 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 78 | pixels 3881 | byte 0: 3881 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 79 | pixels 3886 | byte 0: 3886 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 80 | pixels 3894 | byte 0: 3894 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 81 | pixels 3902 | byte 0: 3902 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 82 | pixels 3910 | byte 0: 3910 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 83 | pixels 3917 | byte 0: 3917 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 84 | pixels 3743 | byte 0: 3743 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 85 | pixels 3741 | byte 0: 3741 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 86 | pixels 3624 | byte 0: 3624 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 87 | pixels 3627 | byte 0: 3627 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 88 | pixels 3630 | byte 0: 3630 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 89 | pixels 3632 | byte 0: 3632 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 90 | pixels 3635 | byte 0: 3635 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 91 | pixels 3638 | byte 0: 3638 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 92 | pixels 3642 | byte 0: 3642 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 93 | pixels 3645 | byte 0: 3645 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 94 | pixels 3648 | byte 0: 3648 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 95 | pixels 3651 | byte 0: 3651 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 96 | pixels 3655 | byte 0: 3655 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 97 | pixels 3368 | byte 0: 3368 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 98 | pixels 3368 | byte 0: 3368 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 99 | pixels 3367 | byte 0: 3367 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | 100 | pixels 3160 | byte 0: 3160 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 2 | over 100 | pixels 75872 | byte 0: 75872 | byte over 0: 0 | the greatest byte 0
+627 | picture | 3 | Your machete is still in the mooring post. | 2904 by 336 pixels, 96 a capital; the wide reach 81, the near reach 18, the drop 5 | N6's measure against N6's own within(), every pixel, reaches 0 to 90: 0 unlike | my copy of the softening against the picture's wide bytes: equal in every byte with 3 passes; against its near shadow's bytes: 0 unlike
+627 | summary | 3 | Your machete is still in the mooring post. | every pixel: 975744 | the least d with a byte 0: 45 | on every third pixel alone: 45 | the greatest d with a byte over 0: 69 | so every byte reads 0 from d = 70 on | the first d where half the pixels or more read 0: 65 | bytes over 0 beyond the reach 81: 0 | the rim of the bytes (byte 0 beside a byte over 0): 5911 pixels, d least 45, quarter 61, middle 66, three quarters 67, most 70, mean 63.39
+627 | where | 3 | Your machete is still in the mooring post. | the nearest pixel whose byte is 0 | pixel 677, 71 | d 45 | its wide byte 0 | lowered stroke pixels within 81 across and down: 904 of 26569 (their letter bytes sum to 211961, 3.129 of 100 of the square) | stroke pixels at exactly d: 1, the least across 45, the least down or up 45
+627 | where | 3 | Your machete is still in the mooring post. | the farthest pixel whose byte is over 0 | pixel 1349, 289 | d 69 | its wide byte 1 | lowered stroke pixels within 81 across and down: 1535 of 26569 (their letter bytes sum to 369169, 5.449 of 100 of the square) | stroke pixels at exactly d: 110, the least across 0, the least down or up 68
+627 | by d | 3 | 0 | pixels 92338 | byte 0: 0 | byte over 0: 92338 | of 100 at 0: 0.0 | the greatest byte 106
+627 | by d | 3 | 1 | pixels 16068 | byte 0: 0 | byte over 0: 16068 | of 100 at 0: 0.0 | the greatest byte 106
+627 | by d | 3 | 2 | pixels 16192 | byte 0: 0 | byte over 0: 16192 | of 100 at 0: 0.0 | the greatest byte 107
+627 | by d | 3 | 3 | pixels 16293 | byte 0: 0 | byte over 0: 16293 | of 100 at 0: 0.0 | the greatest byte 107
+627 | by d | 3 | 4 | pixels 16336 | byte 0: 0 | byte over 0: 16336 | of 100 at 0: 0.0 | the greatest byte 107
+627 | by d | 3 | 5 | pixels 16055 | byte 0: 0 | byte over 0: 16055 | of 100 at 0: 0.0 | the greatest byte 107
+627 | by d | 3 | 6 | pixels 15175 | byte 0: 0 | byte over 0: 15175 | of 100 at 0: 0.0 | the greatest byte 106
+627 | by d | 3 | 7 | pixels 14470 | byte 0: 0 | byte over 0: 14470 | of 100 at 0: 0.0 | the greatest byte 101
+627 | by d | 3 | 8 | pixels 13723 | byte 0: 0 | byte over 0: 13723 | of 100 at 0: 0.0 | the greatest byte 100
+627 | by d | 3 | 9 | pixels 13074 | byte 0: 0 | byte over 0: 13074 | of 100 at 0: 0.0 | the greatest byte 100
+627 | by d | 3 | 10 | pixels 11864 | byte 0: 0 | byte over 0: 11864 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 3 | 11 | pixels 10876 | byte 0: 0 | byte over 0: 10876 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 3 | 12 | pixels 10356 | byte 0: 0 | byte over 0: 10356 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 3 | 13 | pixels 9904 | byte 0: 0 | byte over 0: 9904 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 3 | 14 | pixels 9420 | byte 0: 0 | byte over 0: 9420 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 3 | 15 | pixels 9062 | byte 0: 0 | byte over 0: 9062 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 3 | 16 | pixels 8489 | byte 0: 0 | byte over 0: 8489 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 3 | 17 | pixels 8395 | byte 0: 0 | byte over 0: 8395 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 3 | 18 | pixels 8269 | byte 0: 0 | byte over 0: 8269 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 3 | 19 | pixels 8006 | byte 0: 0 | byte over 0: 8006 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 3 | 20 | pixels 7613 | byte 0: 0 | byte over 0: 7613 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 3 | 21 | pixels 7403 | byte 0: 0 | byte over 0: 7403 | of 100 at 0: 0.0 | the greatest byte 81
+627 | by d | 3 | 22 | pixels 7287 | byte 0: 0 | byte over 0: 7287 | of 100 at 0: 0.0 | the greatest byte 59
+627 | by d | 3 | 23 | pixels 7117 | byte 0: 0 | byte over 0: 7117 | of 100 at 0: 0.0 | the greatest byte 59
+627 | by d | 3 | 24 | pixels 6856 | byte 0: 0 | byte over 0: 6856 | of 100 at 0: 0.0 | the greatest byte 58
+627 | by d | 3 | 25 | pixels 6716 | byte 0: 0 | byte over 0: 6716 | of 100 at 0: 0.0 | the greatest byte 58
+627 | by d | 3 | 26 | pixels 6635 | byte 0: 0 | byte over 0: 6635 | of 100 at 0: 0.0 | the greatest byte 57
+627 | by d | 3 | 27 | pixels 6580 | byte 0: 0 | byte over 0: 6580 | of 100 at 0: 0.0 | the greatest byte 36
+627 | by d | 3 | 28 | pixels 6442 | byte 0: 0 | byte over 0: 6442 | of 100 at 0: 0.0 | the greatest byte 32
+627 | by d | 3 | 29 | pixels 6434 | byte 0: 0 | byte over 0: 6434 | of 100 at 0: 0.0 | the greatest byte 30
+627 | by d | 3 | 30 | pixels 6433 | byte 0: 0 | byte over 0: 6433 | of 100 at 0: 0.0 | the greatest byte 28
+627 | by d | 3 | 31 | pixels 6430 | byte 0: 0 | byte over 0: 6430 | of 100 at 0: 0.0 | the greatest byte 27
+627 | by d | 3 | 32 | pixels 6428 | byte 0: 0 | byte over 0: 6428 | of 100 at 0: 0.0 | the greatest byte 25
+627 | by d | 3 | 33 | pixels 6429 | byte 0: 0 | byte over 0: 6429 | of 100 at 0: 0.0 | the greatest byte 24
+627 | by d | 3 | 34 | pixels 6432 | byte 0: 0 | byte over 0: 6432 | of 100 at 0: 0.0 | the greatest byte 22
+627 | by d | 3 | 35 | pixels 6438 | byte 0: 0 | byte over 0: 6438 | of 100 at 0: 0.0 | the greatest byte 21
+627 | by d | 3 | 36 | pixels 6444 | byte 0: 0 | byte over 0: 6444 | of 100 at 0: 0.0 | the greatest byte 20
+627 | by d | 3 | 37 | pixels 6452 | byte 0: 0 | byte over 0: 6452 | of 100 at 0: 0.0 | the greatest byte 18
+627 | by d | 3 | 38 | pixels 6458 | byte 0: 0 | byte over 0: 6458 | of 100 at 0: 0.0 | the greatest byte 17
+627 | by d | 3 | 39 | pixels 6465 | byte 0: 0 | byte over 0: 6465 | of 100 at 0: 0.0 | the greatest byte 16
+627 | by d | 3 | 40 | pixels 6472 | byte 0: 0 | byte over 0: 6472 | of 100 at 0: 0.0 | the greatest byte 15
+627 | by d | 3 | 41 | pixels 6480 | byte 0: 0 | byte over 0: 6480 | of 100 at 0: 0.0 | the greatest byte 14
+627 | by d | 3 | 42 | pixels 6488 | byte 0: 0 | byte over 0: 6488 | of 100 at 0: 0.0 | the greatest byte 13
+627 | by d | 3 | 43 | pixels 6496 | byte 0: 0 | byte over 0: 6496 | of 100 at 0: 0.0 | the greatest byte 12
+627 | by d | 3 | 44 | pixels 6502 | byte 0: 0 | byte over 0: 6502 | of 100 at 0: 0.0 | the greatest byte 11
+627 | by d | 3 | 45 | pixels 6510 | byte 0: 10 | byte over 0: 6500 | of 100 at 0: 0.2 | the greatest byte 10
+627 | by d | 3 | 46 | pixels 6518 | byte 0: 28 | byte over 0: 6490 | of 100 at 0: 0.4 | the greatest byte 9
+627 | by d | 3 | 47 | pixels 6526 | byte 0: 82 | byte over 0: 6444 | of 100 at 0: 1.3 | the greatest byte 9
+627 | by d | 3 | 48 | pixels 6534 | byte 0: 206 | byte over 0: 6328 | of 100 at 0: 3.2 | the greatest byte 8
+627 | by d | 3 | 49 | pixels 6542 | byte 0: 318 | byte over 0: 6224 | of 100 at 0: 4.9 | the greatest byte 7
+627 | by d | 3 | 50 | pixels 6550 | byte 0: 451 | byte over 0: 6099 | of 100 at 0: 6.9 | the greatest byte 7
+627 | by d | 3 | 51 | pixels 6558 | byte 0: 571 | byte over 0: 5987 | of 100 at 0: 8.7 | the greatest byte 6
+627 | by d | 3 | 52 | pixels 6564 | byte 0: 691 | byte over 0: 5873 | of 100 at 0: 10.5 | the greatest byte 6
+627 | by d | 3 | 53 | pixels 6570 | byte 0: 819 | byte over 0: 5751 | of 100 at 0: 12.5 | the greatest byte 5
+627 | by d | 3 | 54 | pixels 6577 | byte 0: 966 | byte over 0: 5611 | of 100 at 0: 14.7 | the greatest byte 5
+627 | by d | 3 | 55 | pixels 6584 | byte 0: 1102 | byte over 0: 5482 | of 100 at 0: 16.7 | the greatest byte 4
+627 | by d | 3 | 56 | pixels 6592 | byte 0: 1237 | byte over 0: 5355 | of 100 at 0: 18.8 | the greatest byte 4
+627 | by d | 3 | 57 | pixels 6600 | byte 0: 1411 | byte over 0: 5189 | of 100 at 0: 21.4 | the greatest byte 3
+627 | by d | 3 | 58 | pixels 6608 | byte 0: 1610 | byte over 0: 4998 | of 100 at 0: 24.4 | the greatest byte 3
+627 | by d | 3 | 59 | pixels 6616 | byte 0: 1816 | byte over 0: 4800 | of 100 at 0: 27.4 | the greatest byte 3
+627 | by d | 3 | 60 | pixels 6624 | byte 0: 1957 | byte over 0: 4667 | of 100 at 0: 29.5 | the greatest byte 2
+627 | by d | 3 | 61 | pixels 6632 | byte 0: 2098 | byte over 0: 4534 | of 100 at 0: 31.6 | the greatest byte 2
+627 | by d | 3 | 62 | pixels 6640 | byte 0: 2348 | byte over 0: 4292 | of 100 at 0: 35.4 | the greatest byte 2
+627 | by d | 3 | 63 | pixels 6648 | byte 0: 2536 | byte over 0: 4112 | of 100 at 0: 38.1 | the greatest byte 1
+627 | by d | 3 | 64 | pixels 6656 | byte 0: 2807 | byte over 0: 3849 | of 100 at 0: 42.2 | the greatest byte 1
+627 | by d | 3 | 65 | pixels 6663 | byte 0: 3406 | byte over 0: 3257 | of 100 at 0: 51.1 | the greatest byte 1
+627 | by d | 3 | 66 | pixels 6670 | byte 0: 4333 | byte over 0: 2337 | of 100 at 0: 65.0 | the greatest byte 1
+627 | by d | 3 | 67 | pixels 6678 | byte 0: 5764 | byte over 0: 914 | of 100 at 0: 86.3 | the greatest byte 1
+627 | by d | 3 | 68 | pixels 6686 | byte 0: 6263 | byte over 0: 423 | of 100 at 0: 93.7 | the greatest byte 1
+627 | by d | 3 | 69 | pixels 6670 | byte 0: 6548 | byte over 0: 122 | of 100 at 0: 98.2 | the greatest byte 1
+627 | by d | 3 | 70 | pixels 6654 | byte 0: 6654 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 71 | pixels 6662 | byte 0: 6662 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 72 | pixels 6668 | byte 0: 6668 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 73 | pixels 6671 | byte 0: 6671 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 74 | pixels 6669 | byte 0: 6669 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 75 | pixels 6657 | byte 0: 6657 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 76 | pixels 6638 | byte 0: 6638 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 77 | pixels 6627 | byte 0: 6627 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 78 | pixels 6631 | byte 0: 6631 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 79 | pixels 6638 | byte 0: 6638 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 80 | pixels 6644 | byte 0: 6644 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 81 | pixels 6651 | byte 0: 6651 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 82 | pixels 6653 | byte 0: 6653 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 83 | pixels 6657 | byte 0: 6657 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 84 | pixels 6471 | byte 0: 6471 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 85 | pixels 6461 | byte 0: 6461 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 86 | pixels 6361 | byte 0: 6361 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 87 | pixels 6361 | byte 0: 6361 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 88 | pixels 6363 | byte 0: 6363 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 89 | pixels 6365 | byte 0: 6365 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 90 | pixels 6368 | byte 0: 6368 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 91 | pixels 6180 | byte 0: 6180 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 92 | pixels 6172 | byte 0: 6172 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 93 | pixels 6163 | byte 0: 6163 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 94 | pixels 6142 | byte 0: 6142 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 95 | pixels 6135 | byte 0: 6135 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 96 | pixels 6135 | byte 0: 6135 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 97 | pixels 6131 | byte 0: 6131 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 98 | pixels 6121 | byte 0: 6121 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 99 | pixels 6118 | byte 0: 6118 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | 100 | pixels 5907 | byte 0: 5907 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 3 | over 100 | pixels 121359 | byte 0: 121359 | byte over 0: 0 | the greatest byte 0
+627 | picture | 4 | Take the lantern. | 1320 by 290 pixels, 96 a capital; the wide reach 81, the near reach 18, the drop 5 | N6's measure against N6's own within(), every pixel, reaches 0 to 90: 0 unlike | my copy of the softening against the picture's wide bytes: equal in every byte with 3 passes; against its near shadow's bytes: 0 unlike
+627 | summary | 4 | Take the lantern. | every pixel: 382800 | the least d with a byte 0: 45 | on every third pixel alone: 45 | the greatest d with a byte over 0: 69 | so every byte reads 0 from d = 70 on | the first d where half the pixels or more read 0: 65 | bytes over 0 beyond the reach 81: 0 | the rim of the bytes (byte 0 beside a byte over 0): 2728 pixels, d least 45, quarter 59, middle 66, three quarters 67, most 70, mean 62.71
+627 | where | 4 | Take the lantern. | the nearest pixel whose byte is 0 | pixel 650, 48 | d 45 | its wide byte 0 | lowered stroke pixels within 81 across and down: 809 of 26569 (their letter bytes sum to 191955, 2.833 of 100 of the square) | stroke pixels at exactly d: 1, the least across 45, the least down or up 45
+627 | where | 4 | Take the lantern. | the farthest pixel whose byte is over 0 | pixel 117, 33 | d 69 | its wide byte 1 | lowered stroke pixels within 81 across and down: 981 of 26569 (their letter bytes sum to 239675, 3.538 of 100 of the square) | stroke pixels at exactly d: 83, the least across 0, the least down or up 69
+627 | by d | 4 | 0 | pixels 38596 | byte 0: 0 | byte over 0: 38596 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 4 | 1 | pixels 6717 | byte 0: 0 | byte over 0: 6717 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 4 | 2 | pixels 6752 | byte 0: 0 | byte over 0: 6752 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 4 | 3 | pixels 6745 | byte 0: 0 | byte over 0: 6745 | of 100 at 0: 0.0 | the greatest byte 98
+627 | by d | 4 | 4 | pixels 6673 | byte 0: 0 | byte over 0: 6673 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 4 | 5 | pixels 6492 | byte 0: 0 | byte over 0: 6492 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 4 | 6 | pixels 6211 | byte 0: 0 | byte over 0: 6211 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 4 | 7 | pixels 5976 | byte 0: 0 | byte over 0: 5976 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 4 | 8 | pixels 5616 | byte 0: 0 | byte over 0: 5616 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 4 | 9 | pixels 5247 | byte 0: 0 | byte over 0: 5247 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 4 | 10 | pixels 4934 | byte 0: 0 | byte over 0: 4934 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 4 | 11 | pixels 4598 | byte 0: 0 | byte over 0: 4598 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 4 | 12 | pixels 4386 | byte 0: 0 | byte over 0: 4386 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 4 | 13 | pixels 4159 | byte 0: 0 | byte over 0: 4159 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 4 | 14 | pixels 3974 | byte 0: 0 | byte over 0: 3974 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 4 | 15 | pixels 3773 | byte 0: 0 | byte over 0: 3773 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 4 | 16 | pixels 3553 | byte 0: 0 | byte over 0: 3553 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 4 | 17 | pixels 3517 | byte 0: 0 | byte over 0: 3517 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 4 | 18 | pixels 3504 | byte 0: 0 | byte over 0: 3504 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 4 | 19 | pixels 3385 | byte 0: 0 | byte over 0: 3385 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 4 | 20 | pixels 3297 | byte 0: 0 | byte over 0: 3297 | of 100 at 0: 0.0 | the greatest byte 81
+627 | by d | 4 | 21 | pixels 3240 | byte 0: 0 | byte over 0: 3240 | of 100 at 0: 0.0 | the greatest byte 81
+627 | by d | 4 | 22 | pixels 3215 | byte 0: 0 | byte over 0: 3215 | of 100 at 0: 0.0 | the greatest byte 53
+627 | by d | 4 | 23 | pixels 3198 | byte 0: 0 | byte over 0: 3198 | of 100 at 0: 0.0 | the greatest byte 52
+627 | by d | 4 | 24 | pixels 3084 | byte 0: 0 | byte over 0: 3084 | of 100 at 0: 0.0 | the greatest byte 52
+627 | by d | 4 | 25 | pixels 3032 | byte 0: 0 | byte over 0: 3032 | of 100 at 0: 0.0 | the greatest byte 51
+627 | by d | 4 | 26 | pixels 3002 | byte 0: 0 | byte over 0: 3002 | of 100 at 0: 0.0 | the greatest byte 38
+627 | by d | 4 | 27 | pixels 3002 | byte 0: 0 | byte over 0: 3002 | of 100 at 0: 0.0 | the greatest byte 37
+627 | by d | 4 | 28 | pixels 3001 | byte 0: 0 | byte over 0: 3001 | of 100 at 0: 0.0 | the greatest byte 34
+627 | by d | 4 | 29 | pixels 2992 | byte 0: 0 | byte over 0: 2992 | of 100 at 0: 0.0 | the greatest byte 30
+627 | by d | 4 | 30 | pixels 2978 | byte 0: 0 | byte over 0: 2978 | of 100 at 0: 0.0 | the greatest byte 29
+627 | by d | 4 | 31 | pixels 2982 | byte 0: 0 | byte over 0: 2982 | of 100 at 0: 0.0 | the greatest byte 27
+627 | by d | 4 | 32 | pixels 2986 | byte 0: 0 | byte over 0: 2986 | of 100 at 0: 0.0 | the greatest byte 26
+627 | by d | 4 | 33 | pixels 2992 | byte 0: 0 | byte over 0: 2992 | of 100 at 0: 0.0 | the greatest byte 24
+627 | by d | 4 | 34 | pixels 2998 | byte 0: 0 | byte over 0: 2998 | of 100 at 0: 0.0 | the greatest byte 23
+627 | by d | 4 | 35 | pixels 3005 | byte 0: 0 | byte over 0: 3005 | of 100 at 0: 0.0 | the greatest byte 21
+627 | by d | 4 | 36 | pixels 3010 | byte 0: 0 | byte over 0: 3010 | of 100 at 0: 0.0 | the greatest byte 20
+627 | by d | 4 | 37 | pixels 3016 | byte 0: 0 | byte over 0: 3016 | of 100 at 0: 0.0 | the greatest byte 19
+627 | by d | 4 | 38 | pixels 3022 | byte 0: 0 | byte over 0: 3022 | of 100 at 0: 0.0 | the greatest byte 18
+627 | by d | 4 | 39 | pixels 3022 | byte 0: 0 | byte over 0: 3022 | of 100 at 0: 0.0 | the greatest byte 16
+627 | by d | 4 | 40 | pixels 3005 | byte 0: 0 | byte over 0: 3005 | of 100 at 0: 0.0 | the greatest byte 15
+627 | by d | 4 | 41 | pixels 2992 | byte 0: 0 | byte over 0: 2992 | of 100 at 0: 0.0 | the greatest byte 14
+627 | by d | 4 | 42 | pixels 2998 | byte 0: 0 | byte over 0: 2998 | of 100 at 0: 0.0 | the greatest byte 12
+627 | by d | 4 | 43 | pixels 3005 | byte 0: 0 | byte over 0: 3005 | of 100 at 0: 0.0 | the greatest byte 12
+627 | by d | 4 | 44 | pixels 3012 | byte 0: 0 | byte over 0: 3012 | of 100 at 0: 0.0 | the greatest byte 10
+627 | by d | 4 | 45 | pixels 3020 | byte 0: 9 | byte over 0: 3011 | of 100 at 0: 0.3 | the greatest byte 9
+627 | by d | 4 | 46 | pixels 3028 | byte 0: 20 | byte over 0: 3008 | of 100 at 0: 0.7 | the greatest byte 9
+627 | by d | 4 | 47 | pixels 3036 | byte 0: 43 | byte over 0: 2993 | of 100 at 0: 1.4 | the greatest byte 8
+627 | by d | 4 | 48 | pixels 3044 | byte 0: 108 | byte over 0: 2936 | of 100 at 0: 3.5 | the greatest byte 7
+627 | by d | 4 | 49 | pixels 3052 | byte 0: 174 | byte over 0: 2878 | of 100 at 0: 5.7 | the greatest byte 7
+627 | by d | 4 | 50 | pixels 3060 | byte 0: 253 | byte over 0: 2807 | of 100 at 0: 8.3 | the greatest byte 6
+627 | by d | 4 | 51 | pixels 3068 | byte 0: 335 | byte over 0: 2733 | of 100 at 0: 10.9 | the greatest byte 6
+627 | by d | 4 | 52 | pixels 3076 | byte 0: 420 | byte over 0: 2656 | of 100 at 0: 13.7 | the greatest byte 5
+627 | by d | 4 | 53 | pixels 3084 | byte 0: 500 | byte over 0: 2584 | of 100 at 0: 16.2 | the greatest byte 5
+627 | by d | 4 | 54 | pixels 3092 | byte 0: 576 | byte over 0: 2516 | of 100 at 0: 18.6 | the greatest byte 4
+627 | by d | 4 | 55 | pixels 3100 | byte 0: 652 | byte over 0: 2448 | of 100 at 0: 21.0 | the greatest byte 4
+627 | by d | 4 | 56 | pixels 3108 | byte 0: 739 | byte over 0: 2369 | of 100 at 0: 23.8 | the greatest byte 4
+627 | by d | 4 | 57 | pixels 3114 | byte 0: 832 | byte over 0: 2282 | of 100 at 0: 26.7 | the greatest byte 3
+627 | by d | 4 | 58 | pixels 3122 | byte 0: 928 | byte over 0: 2194 | of 100 at 0: 29.7 | the greatest byte 3
+627 | by d | 4 | 59 | pixels 3129 | byte 0: 1022 | byte over 0: 2107 | of 100 at 0: 32.7 | the greatest byte 3
+627 | by d | 4 | 60 | pixels 3135 | byte 0: 1104 | byte over 0: 2031 | of 100 at 0: 35.2 | the greatest byte 2
+627 | by d | 4 | 61 | pixels 3141 | byte 0: 1187 | byte over 0: 1954 | of 100 at 0: 37.8 | the greatest byte 2
+627 | by d | 4 | 62 | pixels 3148 | byte 0: 1302 | byte over 0: 1846 | of 100 at 0: 41.4 | the greatest byte 2
+627 | by d | 4 | 63 | pixels 3156 | byte 0: 1420 | byte over 0: 1736 | of 100 at 0: 45.0 | the greatest byte 2
+627 | by d | 4 | 64 | pixels 3164 | byte 0: 1563 | byte over 0: 1601 | of 100 at 0: 49.4 | the greatest byte 1
+627 | by d | 4 | 65 | pixels 3172 | byte 0: 1782 | byte over 0: 1390 | of 100 at 0: 56.2 | the greatest byte 1
+627 | by d | 4 | 66 | pixels 3178 | byte 0: 2060 | byte over 0: 1118 | of 100 at 0: 64.8 | the greatest byte 1
+627 | by d | 4 | 67 | pixels 3186 | byte 0: 2787 | byte over 0: 399 | of 100 at 0: 87.5 | the greatest byte 1
+627 | by d | 4 | 68 | pixels 3194 | byte 0: 3103 | byte over 0: 91 | of 100 at 0: 97.2 | the greatest byte 1
+627 | by d | 4 | 69 | pixels 3200 | byte 0: 3156 | byte over 0: 44 | of 100 at 0: 98.6 | the greatest byte 1
+627 | by d | 4 | 70 | pixels 3208 | byte 0: 3208 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 71 | pixels 3216 | byte 0: 3216 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 72 | pixels 3224 | byte 0: 3224 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 73 | pixels 3232 | byte 0: 3232 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 74 | pixels 3240 | byte 0: 3240 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 75 | pixels 3248 | byte 0: 3248 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 76 | pixels 3256 | byte 0: 3256 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 77 | pixels 3264 | byte 0: 3264 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 78 | pixels 3272 | byte 0: 3272 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 79 | pixels 3280 | byte 0: 3280 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 80 | pixels 3288 | byte 0: 3288 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 81 | pixels 3296 | byte 0: 3296 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 82 | pixels 3304 | byte 0: 3304 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 83 | pixels 3247 | byte 0: 3247 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 84 | pixels 3251 | byte 0: 3251 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 85 | pixels 3252 | byte 0: 3252 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 86 | pixels 3248 | byte 0: 3248 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 87 | pixels 3237 | byte 0: 3237 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 88 | pixels 3244 | byte 0: 3244 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 89 | pixels 3252 | byte 0: 3252 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 90 | pixels 3073 | byte 0: 3073 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 91 | pixels 2085 | byte 0: 2085 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 92 | pixels 2076 | byte 0: 2076 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 93 | pixels 1983 | byte 0: 1983 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 94 | pixels 1173 | byte 0: 1173 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 95 | pixels 1159 | byte 0: 1159 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 96 | pixels 1141 | byte 0: 1141 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 97 | pixels 1120 | byte 0: 1120 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 98 | pixels 1096 | byte 0: 1096 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 99 | pixels 1064 | byte 0: 1064 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | 100 | pixels 850 | byte 0: 850 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 4 | over 100 | pixels 12220 | byte 0: 12220 | byte over 0: 0 | the greatest byte 0
+627 | picture | 5 | Pick up your lantern. | 1578 by 336 pixels, 96 a capital; the wide reach 81, the near reach 18, the drop 5 | N6's measure against N6's own within(), every pixel, reaches 0 to 90: 0 unlike | my copy of the softening against the picture's wide bytes: equal in every byte with 3 passes; against its near shadow's bytes: 0 unlike
+627 | summary | 5 | Pick up your lantern. | every pixel: 530208 | the least d with a byte 0: 45 | on every third pixel alone: 46 | the greatest d with a byte over 0: 68 | so every byte reads 0 from d = 69 on | the first d where half the pixels or more read 0: 65 | bytes over 0 beyond the reach 81: 0 | the rim of the bytes (byte 0 beside a byte over 0): 3257 pixels, d least 45, quarter 61, middle 66, three quarters 67, most 69, mean 63.19
+627 | where | 5 | Pick up your lantern. | the nearest pixel whose byte is 0 | pixel 908, 71 | d 45 | its wide byte 0 | lowered stroke pixels within 81 across and down: 899 of 26569 (their letter bytes sum to 203180, 2.999 of 100 of the square) | stroke pixels at exactly d: 1, the least across 45, the least down or up 45
+627 | where | 5 | Pick up your lantern. | the farthest pixel whose byte is over 0 | pixel 107, 57 | d 68 | its wide byte 1 | lowered stroke pixels within 81 across and down: 800 of 26569 (their letter bytes sum to 188805, 2.787 of 100 of the square) | stroke pixels at exactly d: 50, the least across 0, the least down or up 68
+627 | by d | 5 | 0 | pixels 46726 | byte 0: 0 | byte over 0: 46726 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 5 | 1 | pixels 8077 | byte 0: 0 | byte over 0: 8077 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 5 | 2 | pixels 8126 | byte 0: 0 | byte over 0: 8126 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 5 | 3 | pixels 8158 | byte 0: 0 | byte over 0: 8158 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 5 | 4 | pixels 8140 | byte 0: 0 | byte over 0: 8140 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 5 | 5 | pixels 7975 | byte 0: 0 | byte over 0: 7975 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 5 | 6 | pixels 7704 | byte 0: 0 | byte over 0: 7704 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 5 | 7 | pixels 7474 | byte 0: 0 | byte over 0: 7474 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 5 | 8 | pixels 7128 | byte 0: 0 | byte over 0: 7128 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 5 | 9 | pixels 6793 | byte 0: 0 | byte over 0: 6793 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 5 | 10 | pixels 6195 | byte 0: 0 | byte over 0: 6195 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 5 | 11 | pixels 5723 | byte 0: 0 | byte over 0: 5723 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 5 | 12 | pixels 5456 | byte 0: 0 | byte over 0: 5456 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 5 | 13 | pixels 5200 | byte 0: 0 | byte over 0: 5200 | of 100 at 0: 0.0 | the greatest byte 92
+627 | by d | 5 | 14 | pixels 4905 | byte 0: 0 | byte over 0: 4905 | of 100 at 0: 0.0 | the greatest byte 92
+627 | by d | 5 | 15 | pixels 4591 | byte 0: 0 | byte over 0: 4591 | of 100 at 0: 0.0 | the greatest byte 90
+627 | by d | 5 | 16 | pixels 4466 | byte 0: 0 | byte over 0: 4466 | of 100 at 0: 0.0 | the greatest byte 74
+627 | by d | 5 | 17 | pixels 4446 | byte 0: 0 | byte over 0: 4446 | of 100 at 0: 0.0 | the greatest byte 73
+627 | by d | 5 | 18 | pixels 4298 | byte 0: 0 | byte over 0: 4298 | of 100 at 0: 0.0 | the greatest byte 72
+627 | by d | 5 | 19 | pixels 4214 | byte 0: 0 | byte over 0: 4214 | of 100 at 0: 0.0 | the greatest byte 70
+627 | by d | 5 | 20 | pixels 4061 | byte 0: 0 | byte over 0: 4061 | of 100 at 0: 0.0 | the greatest byte 52
+627 | by d | 5 | 21 | pixels 3931 | byte 0: 0 | byte over 0: 3931 | of 100 at 0: 0.0 | the greatest byte 52
+627 | by d | 5 | 22 | pixels 3865 | byte 0: 0 | byte over 0: 3865 | of 100 at 0: 0.0 | the greatest byte 51
+627 | by d | 5 | 23 | pixels 3739 | byte 0: 0 | byte over 0: 3739 | of 100 at 0: 0.0 | the greatest byte 51
+627 | by d | 5 | 24 | pixels 3700 | byte 0: 0 | byte over 0: 3700 | of 100 at 0: 0.0 | the greatest byte 50
+627 | by d | 5 | 25 | pixels 3666 | byte 0: 0 | byte over 0: 3666 | of 100 at 0: 0.0 | the greatest byte 48
+627 | by d | 5 | 26 | pixels 3651 | byte 0: 0 | byte over 0: 3651 | of 100 at 0: 0.0 | the greatest byte 37
+627 | by d | 5 | 27 | pixels 3560 | byte 0: 0 | byte over 0: 3560 | of 100 at 0: 0.0 | the greatest byte 32
+627 | by d | 5 | 28 | pixels 3562 | byte 0: 0 | byte over 0: 3562 | of 100 at 0: 0.0 | the greatest byte 31
+627 | by d | 5 | 29 | pixels 3568 | byte 0: 0 | byte over 0: 3568 | of 100 at 0: 0.0 | the greatest byte 29
+627 | by d | 5 | 30 | pixels 3567 | byte 0: 0 | byte over 0: 3567 | of 100 at 0: 0.0 | the greatest byte 28
+627 | by d | 5 | 31 | pixels 3572 | byte 0: 0 | byte over 0: 3572 | of 100 at 0: 0.0 | the greatest byte 27
+627 | by d | 5 | 32 | pixels 3578 | byte 0: 0 | byte over 0: 3578 | of 100 at 0: 0.0 | the greatest byte 25
+627 | by d | 5 | 33 | pixels 3584 | byte 0: 0 | byte over 0: 3584 | of 100 at 0: 0.0 | the greatest byte 24
+627 | by d | 5 | 34 | pixels 3592 | byte 0: 0 | byte over 0: 3592 | of 100 at 0: 0.0 | the greatest byte 23
+627 | by d | 5 | 35 | pixels 3600 | byte 0: 0 | byte over 0: 3600 | of 100 at 0: 0.0 | the greatest byte 22
+627 | by d | 5 | 36 | pixels 3607 | byte 0: 0 | byte over 0: 3607 | of 100 at 0: 0.0 | the greatest byte 21
+627 | by d | 5 | 37 | pixels 3564 | byte 0: 0 | byte over 0: 3564 | of 100 at 0: 0.0 | the greatest byte 18
+627 | by d | 5 | 38 | pixels 3567 | byte 0: 0 | byte over 0: 3567 | of 100 at 0: 0.0 | the greatest byte 17
+627 | by d | 5 | 39 | pixels 3569 | byte 0: 0 | byte over 0: 3569 | of 100 at 0: 0.0 | the greatest byte 15
+627 | by d | 5 | 40 | pixels 3566 | byte 0: 0 | byte over 0: 3566 | of 100 at 0: 0.0 | the greatest byte 14
+627 | by d | 5 | 41 | pixels 3564 | byte 0: 0 | byte over 0: 3564 | of 100 at 0: 0.0 | the greatest byte 13
+627 | by d | 5 | 42 | pixels 3572 | byte 0: 0 | byte over 0: 3572 | of 100 at 0: 0.0 | the greatest byte 12
+627 | by d | 5 | 43 | pixels 3578 | byte 0: 0 | byte over 0: 3578 | of 100 at 0: 0.0 | the greatest byte 12
+627 | by d | 5 | 44 | pixels 3586 | byte 0: 0 | byte over 0: 3586 | of 100 at 0: 0.0 | the greatest byte 11
+627 | by d | 5 | 45 | pixels 3538 | byte 0: 6 | byte over 0: 3532 | of 100 at 0: 0.2 | the greatest byte 9
+627 | by d | 5 | 46 | pixels 3540 | byte 0: 21 | byte over 0: 3519 | of 100 at 0: 0.6 | the greatest byte 9
+627 | by d | 5 | 47 | pixels 3545 | byte 0: 41 | byte over 0: 3504 | of 100 at 0: 1.2 | the greatest byte 8
+627 | by d | 5 | 48 | pixels 3552 | byte 0: 97 | byte over 0: 3455 | of 100 at 0: 2.7 | the greatest byte 7
+627 | by d | 5 | 49 | pixels 3560 | byte 0: 150 | byte over 0: 3410 | of 100 at 0: 4.2 | the greatest byte 6
+627 | by d | 5 | 50 | pixels 3566 | byte 0: 228 | byte over 0: 3338 | of 100 at 0: 6.4 | the greatest byte 6
+627 | by d | 5 | 51 | pixels 3574 | byte 0: 307 | byte over 0: 3267 | of 100 at 0: 8.6 | the greatest byte 5
+627 | by d | 5 | 52 | pixels 3582 | byte 0: 371 | byte over 0: 3211 | of 100 at 0: 10.4 | the greatest byte 5
+627 | by d | 5 | 53 | pixels 3590 | byte 0: 446 | byte over 0: 3144 | of 100 at 0: 12.4 | the greatest byte 4
+627 | by d | 5 | 54 | pixels 3598 | byte 0: 520 | byte over 0: 3078 | of 100 at 0: 14.5 | the greatest byte 4
+627 | by d | 5 | 55 | pixels 3606 | byte 0: 587 | byte over 0: 3019 | of 100 at 0: 16.3 | the greatest byte 3
+627 | by d | 5 | 56 | pixels 3614 | byte 0: 660 | byte over 0: 2954 | of 100 at 0: 18.3 | the greatest byte 3
+627 | by d | 5 | 57 | pixels 3622 | byte 0: 745 | byte over 0: 2877 | of 100 at 0: 20.6 | the greatest byte 3
+627 | by d | 5 | 58 | pixels 3630 | byte 0: 860 | byte over 0: 2770 | of 100 at 0: 23.7 | the greatest byte 3
+627 | by d | 5 | 59 | pixels 3636 | byte 0: 952 | byte over 0: 2684 | of 100 at 0: 26.2 | the greatest byte 2
+627 | by d | 5 | 60 | pixels 3644 | byte 0: 1075 | byte over 0: 2569 | of 100 at 0: 29.5 | the greatest byte 2
+627 | by d | 5 | 61 | pixels 3652 | byte 0: 1257 | byte over 0: 2395 | of 100 at 0: 34.4 | the greatest byte 2
+627 | by d | 5 | 62 | pixels 3658 | byte 0: 1389 | byte over 0: 2269 | of 100 at 0: 38.0 | the greatest byte 2
+627 | by d | 5 | 63 | pixels 3666 | byte 0: 1525 | byte over 0: 2141 | of 100 at 0: 41.6 | the greatest byte 1
+627 | by d | 5 | 64 | pixels 3674 | byte 0: 1697 | byte over 0: 1977 | of 100 at 0: 46.2 | the greatest byte 1
+627 | by d | 5 | 65 | pixels 3682 | byte 0: 1938 | byte over 0: 1744 | of 100 at 0: 52.6 | the greatest byte 1
+627 | by d | 5 | 66 | pixels 3690 | byte 0: 2373 | byte over 0: 1317 | of 100 at 0: 64.3 | the greatest byte 1
+627 | by d | 5 | 67 | pixels 3698 | byte 0: 3286 | byte over 0: 412 | of 100 at 0: 88.9 | the greatest byte 1
+627 | by d | 5 | 68 | pixels 3706 | byte 0: 3658 | byte over 0: 48 | of 100 at 0: 98.7 | the greatest byte 1
+627 | by d | 5 | 69 | pixels 3714 | byte 0: 3714 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 70 | pixels 3722 | byte 0: 3722 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 71 | pixels 3730 | byte 0: 3730 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 72 | pixels 3738 | byte 0: 3738 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 73 | pixels 3746 | byte 0: 3746 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 74 | pixels 3754 | byte 0: 3754 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 75 | pixels 3762 | byte 0: 3762 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 76 | pixels 3770 | byte 0: 3770 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 77 | pixels 3778 | byte 0: 3778 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 78 | pixels 3786 | byte 0: 3786 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 79 | pixels 3793 | byte 0: 3793 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 80 | pixels 3800 | byte 0: 3800 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 81 | pixels 3808 | byte 0: 3808 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 82 | pixels 3814 | byte 0: 3814 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 83 | pixels 3821 | byte 0: 3821 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 84 | pixels 3647 | byte 0: 3647 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 85 | pixels 3645 | byte 0: 3645 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 86 | pixels 3529 | byte 0: 3529 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 87 | pixels 3531 | byte 0: 3531 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 88 | pixels 3534 | byte 0: 3534 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 89 | pixels 3537 | byte 0: 3537 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 90 | pixels 3540 | byte 0: 3540 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 91 | pixels 3543 | byte 0: 3543 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 92 | pixels 3546 | byte 0: 3546 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 93 | pixels 3549 | byte 0: 3549 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 94 | pixels 3552 | byte 0: 3552 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 95 | pixels 3556 | byte 0: 3556 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 96 | pixels 3555 | byte 0: 3555 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 97 | pixels 3260 | byte 0: 3260 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 98 | pixels 3246 | byte 0: 3246 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 99 | pixels 3227 | byte 0: 3227 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | 100 | pixels 3227 | byte 0: 3227 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 5 | over 100 | pixels 70861 | byte 0: 70861 | byte over 0: 0 | the greatest byte 0
+627 | picture | 6 | Your lantern is still on its hook at the dock. | 3004 by 290 pixels, 96 a capital; the wide reach 81, the near reach 18, the drop 5 | N6's measure against N6's own within(), every pixel, reaches 0 to 90: 0 unlike | my copy of the softening against the picture's wide bytes: equal in every byte with 3 passes; against its near shadow's bytes: 0 unlike
+627 | summary | 6 | Your lantern is still on its hook at the dock. | every pixel: 871160 | the least d with a byte 0: 44 | on every third pixel alone: 46 | the greatest d with a byte over 0: 69 | so every byte reads 0 from d = 70 on | the first d where half the pixels or more read 0: 65 | bytes over 0 beyond the reach 81: 0 | the rim of the bytes (byte 0 beside a byte over 0): 6113 pixels, d least 44, quarter 60, middle 66, three quarters 67, most 70, mean 63.13
+627 | where | 6 | Your lantern is still on its hook at the dock. | the nearest pixel whose byte is 0 | pixel 2909, 84 | d 44 | its wide byte 0 | lowered stroke pixels within 81 across and down: 664 of 26569 (their letter bytes sum to 151920, 2.242 of 100 of the square) | stroke pixels at exactly d: 1, the least across 44, the least down or up 44
+627 | where | 6 | Your lantern is still on its hook at the dock. | the farthest pixel whose byte is over 0 | pixel 1277, 266 | d 69 | its wide byte 1 | lowered stroke pixels within 81 across and down: 1555 of 26569 (their letter bytes sum to 367541, 5.425 of 100 of the square) | stroke pixels at exactly d: 112, the least across 0, the least down or up 68
+627 | by d | 6 | 0 | pixels 94149 | byte 0: 0 | byte over 0: 94149 | of 100 at 0: 0.0 | the greatest byte 101
+627 | by d | 6 | 1 | pixels 16352 | byte 0: 0 | byte over 0: 16352 | of 100 at 0: 0.0 | the greatest byte 100
+627 | by d | 6 | 2 | pixels 16490 | byte 0: 0 | byte over 0: 16490 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 6 | 3 | pixels 16571 | byte 0: 0 | byte over 0: 16571 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 6 | 4 | pixels 16546 | byte 0: 0 | byte over 0: 16546 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 6 | 5 | pixels 16276 | byte 0: 0 | byte over 0: 16276 | of 100 at 0: 0.0 | the greatest byte 99
+627 | by d | 6 | 6 | pixels 15542 | byte 0: 0 | byte over 0: 15542 | of 100 at 0: 0.0 | the greatest byte 98
+627 | by d | 6 | 7 | pixels 14939 | byte 0: 0 | byte over 0: 14939 | of 100 at 0: 0.0 | the greatest byte 98
+627 | by d | 6 | 8 | pixels 14110 | byte 0: 0 | byte over 0: 14110 | of 100 at 0: 0.0 | the greatest byte 98
+627 | by d | 6 | 9 | pixels 13525 | byte 0: 0 | byte over 0: 13525 | of 100 at 0: 0.0 | the greatest byte 98
+627 | by d | 6 | 10 | pixels 12497 | byte 0: 0 | byte over 0: 12497 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 6 | 11 | pixels 11578 | byte 0: 0 | byte over 0: 11578 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 6 | 12 | pixels 11080 | byte 0: 0 | byte over 0: 11080 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 6 | 13 | pixels 10583 | byte 0: 0 | byte over 0: 10583 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 6 | 14 | pixels 10131 | byte 0: 0 | byte over 0: 10131 | of 100 at 0: 0.0 | the greatest byte 92
+627 | by d | 6 | 15 | pixels 9657 | byte 0: 0 | byte over 0: 9657 | of 100 at 0: 0.0 | the greatest byte 91
+627 | by d | 6 | 16 | pixels 9264 | byte 0: 0 | byte over 0: 9264 | of 100 at 0: 0.0 | the greatest byte 87
+627 | by d | 6 | 17 | pixels 9106 | byte 0: 0 | byte over 0: 9106 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 6 | 18 | pixels 9064 | byte 0: 0 | byte over 0: 9064 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 6 | 19 | pixels 8602 | byte 0: 0 | byte over 0: 8602 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 6 | 20 | pixels 8198 | byte 0: 0 | byte over 0: 8198 | of 100 at 0: 0.0 | the greatest byte 81
+627 | by d | 6 | 21 | pixels 7989 | byte 0: 0 | byte over 0: 7989 | of 100 at 0: 0.0 | the greatest byte 81
+627 | by d | 6 | 22 | pixels 7778 | byte 0: 0 | byte over 0: 7778 | of 100 at 0: 0.0 | the greatest byte 57
+627 | by d | 6 | 23 | pixels 7605 | byte 0: 0 | byte over 0: 7605 | of 100 at 0: 0.0 | the greatest byte 56
+627 | by d | 6 | 24 | pixels 7271 | byte 0: 0 | byte over 0: 7271 | of 100 at 0: 0.0 | the greatest byte 56
+627 | by d | 6 | 25 | pixels 7113 | byte 0: 0 | byte over 0: 7113 | of 100 at 0: 0.0 | the greatest byte 54
+627 | by d | 6 | 26 | pixels 7022 | byte 0: 0 | byte over 0: 7022 | of 100 at 0: 0.0 | the greatest byte 49
+627 | by d | 6 | 27 | pixels 6907 | byte 0: 0 | byte over 0: 6907 | of 100 at 0: 0.0 | the greatest byte 33
+627 | by d | 6 | 28 | pixels 6887 | byte 0: 0 | byte over 0: 6887 | of 100 at 0: 0.0 | the greatest byte 31
+627 | by d | 6 | 29 | pixels 6869 | byte 0: 0 | byte over 0: 6869 | of 100 at 0: 0.0 | the greatest byte 30
+627 | by d | 6 | 30 | pixels 6860 | byte 0: 0 | byte over 0: 6860 | of 100 at 0: 0.0 | the greatest byte 28
+627 | by d | 6 | 31 | pixels 6855 | byte 0: 0 | byte over 0: 6855 | of 100 at 0: 0.0 | the greatest byte 26
+627 | by d | 6 | 32 | pixels 6853 | byte 0: 0 | byte over 0: 6853 | of 100 at 0: 0.0 | the greatest byte 25
+627 | by d | 6 | 33 | pixels 6844 | byte 0: 0 | byte over 0: 6844 | of 100 at 0: 0.0 | the greatest byte 23
+627 | by d | 6 | 34 | pixels 6840 | byte 0: 0 | byte over 0: 6840 | of 100 at 0: 0.0 | the greatest byte 22
+627 | by d | 6 | 35 | pixels 6832 | byte 0: 0 | byte over 0: 6832 | of 100 at 0: 0.0 | the greatest byte 20
+627 | by d | 6 | 36 | pixels 6827 | byte 0: 0 | byte over 0: 6827 | of 100 at 0: 0.0 | the greatest byte 19
+627 | by d | 6 | 37 | pixels 6808 | byte 0: 0 | byte over 0: 6808 | of 100 at 0: 0.0 | the greatest byte 18
+627 | by d | 6 | 38 | pixels 6814 | byte 0: 0 | byte over 0: 6814 | of 100 at 0: 0.0 | the greatest byte 16
+627 | by d | 6 | 39 | pixels 6819 | byte 0: 0 | byte over 0: 6819 | of 100 at 0: 0.0 | the greatest byte 15
+627 | by d | 6 | 40 | pixels 6824 | byte 0: 0 | byte over 0: 6824 | of 100 at 0: 0.0 | the greatest byte 14
+627 | by d | 6 | 41 | pixels 6826 | byte 0: 0 | byte over 0: 6826 | of 100 at 0: 0.0 | the greatest byte 13
+627 | by d | 6 | 42 | pixels 6834 | byte 0: 0 | byte over 0: 6834 | of 100 at 0: 0.0 | the greatest byte 12
+627 | by d | 6 | 43 | pixels 6839 | byte 0: 0 | byte over 0: 6839 | of 100 at 0: 0.0 | the greatest byte 11
+627 | by d | 6 | 44 | pixels 6846 | byte 0: 1 | byte over 0: 6845 | of 100 at 0: 0.0 | the greatest byte 10
+627 | by d | 6 | 45 | pixels 6854 | byte 0: 17 | byte over 0: 6837 | of 100 at 0: 0.2 | the greatest byte 9
+627 | by d | 6 | 46 | pixels 6860 | byte 0: 50 | byte over 0: 6810 | of 100 at 0: 0.7 | the greatest byte 9
+627 | by d | 6 | 47 | pixels 6866 | byte 0: 114 | byte over 0: 6752 | of 100 at 0: 1.7 | the greatest byte 8
+627 | by d | 6 | 48 | pixels 6874 | byte 0: 250 | byte over 0: 6624 | of 100 at 0: 3.6 | the greatest byte 7
+627 | by d | 6 | 49 | pixels 6882 | byte 0: 374 | byte over 0: 6508 | of 100 at 0: 5.4 | the greatest byte 7
+627 | by d | 6 | 50 | pixels 6889 | byte 0: 518 | byte over 0: 6371 | of 100 at 0: 7.5 | the greatest byte 6
+627 | by d | 6 | 51 | pixels 6896 | byte 0: 652 | byte over 0: 6244 | of 100 at 0: 9.5 | the greatest byte 5
+627 | by d | 6 | 52 | pixels 6903 | byte 0: 789 | byte over 0: 6114 | of 100 at 0: 11.4 | the greatest byte 5
+627 | by d | 6 | 53 | pixels 6910 | byte 0: 943 | byte over 0: 5967 | of 100 at 0: 13.6 | the greatest byte 4
+627 | by d | 6 | 54 | pixels 6917 | byte 0: 1110 | byte over 0: 5807 | of 100 at 0: 16.0 | the greatest byte 4
+627 | by d | 6 | 55 | pixels 6924 | byte 0: 1271 | byte over 0: 5653 | of 100 at 0: 18.4 | the greatest byte 4
+627 | by d | 6 | 56 | pixels 6932 | byte 0: 1455 | byte over 0: 5477 | of 100 at 0: 21.0 | the greatest byte 3
+627 | by d | 6 | 57 | pixels 6940 | byte 0: 1636 | byte over 0: 5304 | of 100 at 0: 23.6 | the greatest byte 3
+627 | by d | 6 | 58 | pixels 6948 | byte 0: 1842 | byte over 0: 5106 | of 100 at 0: 26.5 | the greatest byte 3
+627 | by d | 6 | 59 | pixels 6954 | byte 0: 2065 | byte over 0: 4889 | of 100 at 0: 29.7 | the greatest byte 2
+627 | by d | 6 | 60 | pixels 6941 | byte 0: 2205 | byte over 0: 4736 | of 100 at 0: 31.8 | the greatest byte 2
+627 | by d | 6 | 61 | pixels 6926 | byte 0: 2337 | byte over 0: 4589 | of 100 at 0: 33.7 | the greatest byte 2
+627 | by d | 6 | 62 | pixels 6932 | byte 0: 2527 | byte over 0: 4405 | of 100 at 0: 36.5 | the greatest byte 2
+627 | by d | 6 | 63 | pixels 6940 | byte 0: 2763 | byte over 0: 4177 | of 100 at 0: 39.8 | the greatest byte 1
+627 | by d | 6 | 64 | pixels 6948 | byte 0: 3084 | byte over 0: 3864 | of 100 at 0: 44.4 | the greatest byte 1
+627 | by d | 6 | 65 | pixels 6956 | byte 0: 3719 | byte over 0: 3237 | of 100 at 0: 53.5 | the greatest byte 1
+627 | by d | 6 | 66 | pixels 6962 | byte 0: 4515 | byte over 0: 2447 | of 100 at 0: 64.9 | the greatest byte 1
+627 | by d | 6 | 67 | pixels 6970 | byte 0: 6126 | byte over 0: 844 | of 100 at 0: 87.9 | the greatest byte 1
+627 | by d | 6 | 68 | pixels 6978 | byte 0: 6734 | byte over 0: 244 | of 100 at 0: 96.5 | the greatest byte 1
+627 | by d | 6 | 69 | pixels 6985 | byte 0: 6935 | byte over 0: 50 | of 100 at 0: 99.3 | the greatest byte 1
+627 | by d | 6 | 70 | pixels 6992 | byte 0: 6992 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 71 | pixels 7000 | byte 0: 7000 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 72 | pixels 7008 | byte 0: 7008 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 73 | pixels 7016 | byte 0: 7016 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 74 | pixels 7024 | byte 0: 7024 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 75 | pixels 7032 | byte 0: 7032 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 76 | pixels 7040 | byte 0: 7040 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 77 | pixels 7048 | byte 0: 7048 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 78 | pixels 7056 | byte 0: 7056 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 79 | pixels 7064 | byte 0: 7064 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 80 | pixels 7071 | byte 0: 7071 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 81 | pixels 7071 | byte 0: 7071 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 82 | pixels 7071 | byte 0: 7071 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 83 | pixels 7073 | byte 0: 7073 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 84 | pixels 7072 | byte 0: 7072 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 85 | pixels 7039 | byte 0: 7039 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 86 | pixels 6993 | byte 0: 6993 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 87 | pixels 6992 | byte 0: 6992 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 88 | pixels 7000 | byte 0: 7000 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 89 | pixels 7007 | byte 0: 7007 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 90 | pixels 6829 | byte 0: 6829 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 91 | pixels 4319 | byte 0: 4319 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 92 | pixels 4066 | byte 0: 4066 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 93 | pixels 3833 | byte 0: 3833 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 94 | pixels 2282 | byte 0: 2282 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 95 | pixels 1835 | byte 0: 1835 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 96 | pixels 1793 | byte 0: 1793 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 97 | pixels 1749 | byte 0: 1749 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 98 | pixels 1702 | byte 0: 1702 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 99 | pixels 1657 | byte 0: 1657 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | 100 | pixels 1625 | byte 0: 1625 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 6 | over 100 | pixels 13492 | byte 0: 13492 | byte over 0: 0 | the greatest byte 0
+627 | picture | 7 | Pick up the stone disc. | 1646 by 332 pixels, 96 a capital; the wide reach 81, the near reach 18, the drop 5 | N6's measure against N6's own within(), every pixel, reaches 0 to 90: 0 unlike | my copy of the softening against the picture's wide bytes: equal in every byte with 3 passes; against its near shadow's bytes: 0 unlike
+627 | summary | 7 | Pick up the stone disc. | every pixel: 546472 | the least d with a byte 0: 45 | on every third pixel alone: 46 | the greatest d with a byte over 0: 68 | so every byte reads 0 from d = 69 on | the first d where half the pixels or more read 0: 65 | bytes over 0 beyond the reach 81: 0 | the rim of the bytes (byte 0 beside a byte over 0): 3400 pixels, d least 45, quarter 60, middle 65, three quarters 67, most 69, mean 62.72
+627 | where | 7 | Pick up the stone disc. | the nearest pixel whose byte is 0 | pixel 1245, 69 | d 45 | its wide byte 0 | lowered stroke pixels within 81 across and down: 933 of 26569 (their letter bytes sum to 211289, 3.119 of 100 of the square) | stroke pixels at exactly d: 1, the least across 45, the least down or up 45
+627 | where | 7 | Pick up the stone disc. | the farthest pixel whose byte is over 0 | pixel 107, 55 | d 68 | its wide byte 1 | lowered stroke pixels within 81 across and down: 800 of 26569 (their letter bytes sum to 188928, 2.789 of 100 of the square) | stroke pixels at exactly d: 50, the least across 0, the least down or up 68
+627 | by d | 7 | 0 | pixels 49708 | byte 0: 0 | byte over 0: 49708 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 7 | 1 | pixels 8611 | byte 0: 0 | byte over 0: 8611 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 7 | 2 | pixels 8678 | byte 0: 0 | byte over 0: 8678 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 7 | 3 | pixels 8748 | byte 0: 0 | byte over 0: 8748 | of 100 at 0: 0.0 | the greatest byte 95
+627 | by d | 7 | 4 | pixels 8777 | byte 0: 0 | byte over 0: 8777 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 7 | 5 | pixels 8564 | byte 0: 0 | byte over 0: 8564 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 7 | 6 | pixels 8291 | byte 0: 0 | byte over 0: 8291 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 7 | 7 | pixels 8000 | byte 0: 0 | byte over 0: 8000 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 7 | 8 | pixels 7596 | byte 0: 0 | byte over 0: 7596 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 7 | 9 | pixels 7201 | byte 0: 0 | byte over 0: 7201 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 7 | 10 | pixels 6614 | byte 0: 0 | byte over 0: 6614 | of 100 at 0: 0.0 | the greatest byte 94
+627 | by d | 7 | 11 | pixels 6038 | byte 0: 0 | byte over 0: 6038 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 7 | 12 | pixels 5738 | byte 0: 0 | byte over 0: 5738 | of 100 at 0: 0.0 | the greatest byte 93
+627 | by d | 7 | 13 | pixels 5427 | byte 0: 0 | byte over 0: 5427 | of 100 at 0: 0.0 | the greatest byte 92
+627 | by d | 7 | 14 | pixels 5110 | byte 0: 0 | byte over 0: 5110 | of 100 at 0: 0.0 | the greatest byte 92
+627 | by d | 7 | 15 | pixels 4860 | byte 0: 0 | byte over 0: 4860 | of 100 at 0: 0.0 | the greatest byte 91
+627 | by d | 7 | 16 | pixels 4685 | byte 0: 0 | byte over 0: 4685 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 7 | 17 | pixels 4670 | byte 0: 0 | byte over 0: 4670 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 7 | 18 | pixels 4598 | byte 0: 0 | byte over 0: 4598 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 7 | 19 | pixels 4550 | byte 0: 0 | byte over 0: 4550 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 7 | 20 | pixels 4243 | byte 0: 0 | byte over 0: 4243 | of 100 at 0: 0.0 | the greatest byte 81
+627 | by d | 7 | 21 | pixels 4034 | byte 0: 0 | byte over 0: 4034 | of 100 at 0: 0.0 | the greatest byte 81
+627 | by d | 7 | 22 | pixels 3974 | byte 0: 0 | byte over 0: 3974 | of 100 at 0: 0.0 | the greatest byte 56
+627 | by d | 7 | 23 | pixels 3940 | byte 0: 0 | byte over 0: 3940 | of 100 at 0: 0.0 | the greatest byte 56
+627 | by d | 7 | 24 | pixels 3883 | byte 0: 0 | byte over 0: 3883 | of 100 at 0: 0.0 | the greatest byte 56
+627 | by d | 7 | 25 | pixels 3808 | byte 0: 0 | byte over 0: 3808 | of 100 at 0: 0.0 | the greatest byte 45
+627 | by d | 7 | 26 | pixels 3785 | byte 0: 0 | byte over 0: 3785 | of 100 at 0: 0.0 | the greatest byte 35
+627 | by d | 7 | 27 | pixels 3778 | byte 0: 0 | byte over 0: 3778 | of 100 at 0: 0.0 | the greatest byte 33
+627 | by d | 7 | 28 | pixels 3765 | byte 0: 0 | byte over 0: 3765 | of 100 at 0: 0.0 | the greatest byte 31
+627 | by d | 7 | 29 | pixels 3759 | byte 0: 0 | byte over 0: 3759 | of 100 at 0: 0.0 | the greatest byte 30
+627 | by d | 7 | 30 | pixels 3753 | byte 0: 0 | byte over 0: 3753 | of 100 at 0: 0.0 | the greatest byte 28
+627 | by d | 7 | 31 | pixels 3753 | byte 0: 0 | byte over 0: 3753 | of 100 at 0: 0.0 | the greatest byte 27
+627 | by d | 7 | 32 | pixels 3748 | byte 0: 0 | byte over 0: 3748 | of 100 at 0: 0.0 | the greatest byte 25
+627 | by d | 7 | 33 | pixels 3748 | byte 0: 0 | byte over 0: 3748 | of 100 at 0: 0.0 | the greatest byte 24
+627 | by d | 7 | 34 | pixels 3750 | byte 0: 0 | byte over 0: 3750 | of 100 at 0: 0.0 | the greatest byte 23
+627 | by d | 7 | 35 | pixels 3753 | byte 0: 0 | byte over 0: 3753 | of 100 at 0: 0.0 | the greatest byte 22
+627 | by d | 7 | 36 | pixels 3758 | byte 0: 0 | byte over 0: 3758 | of 100 at 0: 0.0 | the greatest byte 21
+627 | by d | 7 | 37 | pixels 3759 | byte 0: 0 | byte over 0: 3759 | of 100 at 0: 0.0 | the greatest byte 19
+627 | by d | 7 | 38 | pixels 3765 | byte 0: 0 | byte over 0: 3765 | of 100 at 0: 0.0 | the greatest byte 17
+627 | by d | 7 | 39 | pixels 3767 | byte 0: 0 | byte over 0: 3767 | of 100 at 0: 0.0 | the greatest byte 15
+627 | by d | 7 | 40 | pixels 3757 | byte 0: 0 | byte over 0: 3757 | of 100 at 0: 0.0 | the greatest byte 14
+627 | by d | 7 | 41 | pixels 3756 | byte 0: 0 | byte over 0: 3756 | of 100 at 0: 0.0 | the greatest byte 13
+627 | by d | 7 | 42 | pixels 3763 | byte 0: 0 | byte over 0: 3763 | of 100 at 0: 0.0 | the greatest byte 12
+627 | by d | 7 | 43 | pixels 3767 | byte 0: 0 | byte over 0: 3767 | of 100 at 0: 0.0 | the greatest byte 12
+627 | by d | 7 | 44 | pixels 3774 | byte 0: 0 | byte over 0: 3774 | of 100 at 0: 0.0 | the greatest byte 11
+627 | by d | 7 | 45 | pixels 3727 | byte 0: 7 | byte over 0: 3720 | of 100 at 0: 0.2 | the greatest byte 9
+627 | by d | 7 | 46 | pixels 3728 | byte 0: 29 | byte over 0: 3699 | of 100 at 0: 0.8 | the greatest byte 8
+627 | by d | 7 | 47 | pixels 3733 | byte 0: 55 | byte over 0: 3678 | of 100 at 0: 1.5 | the greatest byte 8
+627 | by d | 7 | 48 | pixels 3740 | byte 0: 124 | byte over 0: 3616 | of 100 at 0: 3.3 | the greatest byte 7
+627 | by d | 7 | 49 | pixels 3748 | byte 0: 199 | byte over 0: 3549 | of 100 at 0: 5.3 | the greatest byte 6
+627 | by d | 7 | 50 | pixels 3754 | byte 0: 286 | byte over 0: 3468 | of 100 at 0: 7.6 | the greatest byte 6
+627 | by d | 7 | 51 | pixels 3762 | byte 0: 365 | byte over 0: 3397 | of 100 at 0: 9.7 | the greatest byte 5
+627 | by d | 7 | 52 | pixels 3770 | byte 0: 446 | byte over 0: 3324 | of 100 at 0: 11.8 | the greatest byte 5
+627 | by d | 7 | 53 | pixels 3778 | byte 0: 532 | byte over 0: 3246 | of 100 at 0: 14.1 | the greatest byte 4
+627 | by d | 7 | 54 | pixels 3786 | byte 0: 617 | byte over 0: 3169 | of 100 at 0: 16.3 | the greatest byte 4
+627 | by d | 7 | 55 | pixels 3794 | byte 0: 700 | byte over 0: 3094 | of 100 at 0: 18.5 | the greatest byte 3
+627 | by d | 7 | 56 | pixels 3802 | byte 0: 784 | byte over 0: 3018 | of 100 at 0: 20.6 | the greatest byte 3
+627 | by d | 7 | 57 | pixels 3810 | byte 0: 887 | byte over 0: 2923 | of 100 at 0: 23.3 | the greatest byte 3
+627 | by d | 7 | 58 | pixels 3818 | byte 0: 991 | byte over 0: 2827 | of 100 at 0: 26.0 | the greatest byte 3
+627 | by d | 7 | 59 | pixels 3826 | byte 0: 1091 | byte over 0: 2735 | of 100 at 0: 28.5 | the greatest byte 2
+627 | by d | 7 | 60 | pixels 3834 | byte 0: 1217 | byte over 0: 2617 | of 100 at 0: 31.7 | the greatest byte 2
+627 | by d | 7 | 61 | pixels 3842 | byte 0: 1410 | byte over 0: 2432 | of 100 at 0: 36.7 | the greatest byte 2
+627 | by d | 7 | 62 | pixels 3850 | byte 0: 1548 | byte over 0: 2302 | of 100 at 0: 40.2 | the greatest byte 2
+627 | by d | 7 | 63 | pixels 3858 | byte 0: 1749 | byte over 0: 2109 | of 100 at 0: 45.3 | the greatest byte 1
+627 | by d | 7 | 64 | pixels 3866 | byte 0: 1925 | byte over 0: 1941 | of 100 at 0: 49.8 | the greatest byte 1
+627 | by d | 7 | 65 | pixels 3874 | byte 0: 2272 | byte over 0: 1602 | of 100 at 0: 58.6 | the greatest byte 1
+627 | by d | 7 | 66 | pixels 3880 | byte 0: 2744 | byte over 0: 1136 | of 100 at 0: 70.7 | the greatest byte 1
+627 | by d | 7 | 67 | pixels 3888 | byte 0: 3637 | byte over 0: 251 | of 100 at 0: 93.5 | the greatest byte 1
+627 | by d | 7 | 68 | pixels 3896 | byte 0: 3874 | byte over 0: 22 | of 100 at 0: 99.4 | the greatest byte 1
+627 | by d | 7 | 69 | pixels 3903 | byte 0: 3903 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 70 | pixels 3910 | byte 0: 3910 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 71 | pixels 3918 | byte 0: 3918 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 72 | pixels 3926 | byte 0: 3926 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 73 | pixels 3933 | byte 0: 3933 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 74 | pixels 3940 | byte 0: 3940 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 75 | pixels 3948 | byte 0: 3948 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 76 | pixels 3956 | byte 0: 3956 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 77 | pixels 3962 | byte 0: 3962 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 78 | pixels 3970 | byte 0: 3970 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 79 | pixels 3978 | byte 0: 3978 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 80 | pixels 3986 | byte 0: 3986 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 81 | pixels 3994 | byte 0: 3994 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 82 | pixels 4002 | byte 0: 4002 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 83 | pixels 4010 | byte 0: 4010 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 84 | pixels 3811 | byte 0: 3811 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 85 | pixels 3815 | byte 0: 3815 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 86 | pixels 3819 | byte 0: 3819 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 87 | pixels 3823 | byte 0: 3823 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 88 | pixels 3827 | byte 0: 3827 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 89 | pixels 3831 | byte 0: 3831 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 90 | pixels 3835 | byte 0: 3835 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 91 | pixels 3839 | byte 0: 3839 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 92 | pixels 3843 | byte 0: 3843 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 93 | pixels 3847 | byte 0: 3847 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 94 | pixels 3851 | byte 0: 3851 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 95 | pixels 3855 | byte 0: 3855 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 96 | pixels 3859 | byte 0: 3859 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 97 | pixels 3573 | byte 0: 3573 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 98 | pixels 3573 | byte 0: 3573 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 99 | pixels 3573 | byte 0: 3573 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | 100 | pixels 3573 | byte 0: 3573 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 7 | over 100 | pixels 59821 | byte 0: 59821 | byte over 0: 0 | the greatest byte 0
+627 | picture | 8 | Pick up the idol. | 1246 by 332 pixels, 96 a capital; the wide reach 81, the near reach 18, the drop 5 | N6's measure against N6's own within(), every pixel, reaches 0 to 90: 0 unlike | my copy of the softening against the picture's wide bytes: equal in every byte with 3 passes; against its near shadow's bytes: 0 unlike
+627 | summary | 8 | Pick up the idol. | every pixel: 413672 | the least d with a byte 0: 45 | on every third pixel alone: 46 | the greatest d with a byte over 0: 68 | so every byte reads 0 from d = 69 on | the first d where half the pixels or more read 0: 63 | bytes over 0 beyond the reach 81: 0 | the rim of the bytes (byte 0 beside a byte over 0): 2631 pixels, d least 45, quarter 60, middle 64, three quarters 67, most 69, mean 62.18
+627 | where | 8 | Pick up the idol. | the nearest pixel whose byte is 0 | pixel 51, 78 | d 45 | its wide byte 0 | lowered stroke pixels within 81 across and down: 837 of 26569 (their letter bytes sum to 200324, 2.957 of 100 of the square) | stroke pixels at exactly d: 1, the least across 45, the least down or up 45
+627 | where | 8 | Pick up the idol. | the farthest pixel whose byte is over 0 | pixel 107, 55 | d 68 | its wide byte 1 | lowered stroke pixels within 81 across and down: 805 of 26569 (their letter bytes sum to 190490, 2.812 of 100 of the square) | stroke pixels at exactly d: 50, the least across 0, the least down or up 68
+627 | by d | 8 | 0 | pixels 37049 | byte 0: 0 | byte over 0: 37049 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 1 | pixels 6209 | byte 0: 0 | byte over 0: 6209 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 2 | pixels 6260 | byte 0: 0 | byte over 0: 6260 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 3 | pixels 6312 | byte 0: 0 | byte over 0: 6312 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 4 | pixels 6337 | byte 0: 0 | byte over 0: 6337 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 5 | pixels 6313 | byte 0: 0 | byte over 0: 6313 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 6 | pixels 6222 | byte 0: 0 | byte over 0: 6222 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 7 | pixels 6113 | byte 0: 0 | byte over 0: 6113 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 8 | pixels 5874 | byte 0: 0 | byte over 0: 5874 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 9 | pixels 5633 | byte 0: 0 | byte over 0: 5633 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 10 | pixels 5153 | byte 0: 0 | byte over 0: 5153 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 11 | pixels 4733 | byte 0: 0 | byte over 0: 4733 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 12 | pixels 4500 | byte 0: 0 | byte over 0: 4500 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 13 | pixels 4289 | byte 0: 0 | byte over 0: 4289 | of 100 at 0: 0.0 | the greatest byte 97
+627 | by d | 8 | 14 | pixels 4077 | byte 0: 0 | byte over 0: 4077 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 8 | 15 | pixels 3865 | byte 0: 0 | byte over 0: 3865 | of 100 at 0: 0.0 | the greatest byte 96
+627 | by d | 8 | 16 | pixels 3783 | byte 0: 0 | byte over 0: 3783 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 8 | 17 | pixels 3739 | byte 0: 0 | byte over 0: 3739 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 8 | 18 | pixels 3705 | byte 0: 0 | byte over 0: 3705 | of 100 at 0: 0.0 | the greatest byte 83
+627 | by d | 8 | 19 | pixels 3575 | byte 0: 0 | byte over 0: 3575 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 8 | 20 | pixels 3339 | byte 0: 0 | byte over 0: 3339 | of 100 at 0: 0.0 | the greatest byte 82
+627 | by d | 8 | 21 | pixels 3234 | byte 0: 0 | byte over 0: 3234 | of 100 at 0: 0.0 | the greatest byte 81
+627 | by d | 8 | 22 | pixels 3187 | byte 0: 0 | byte over 0: 3187 | of 100 at 0: 0.0 | the greatest byte 56
+627 | by d | 8 | 23 | pixels 3155 | byte 0: 0 | byte over 0: 3155 | of 100 at 0: 0.0 | the greatest byte 56
+627 | by d | 8 | 24 | pixels 3120 | byte 0: 0 | byte over 0: 3120 | of 100 at 0: 0.0 | the greatest byte 56
+627 | by d | 8 | 25 | pixels 3027 | byte 0: 0 | byte over 0: 3027 | of 100 at 0: 0.0 | the greatest byte 45
+627 | by d | 8 | 26 | pixels 3008 | byte 0: 0 | byte over 0: 3008 | of 100 at 0: 0.0 | the greatest byte 38
+627 | by d | 8 | 27 | pixels 3003 | byte 0: 0 | byte over 0: 3003 | of 100 at 0: 0.0 | the greatest byte 36
+627 | by d | 8 | 28 | pixels 3004 | byte 0: 0 | byte over 0: 3004 | of 100 at 0: 0.0 | the greatest byte 35
+627 | by d | 8 | 29 | pixels 2980 | byte 0: 0 | byte over 0: 2980 | of 100 at 0: 0.0 | the greatest byte 33
+627 | by d | 8 | 30 | pixels 2951 | byte 0: 0 | byte over 0: 2951 | of 100 at 0: 0.0 | the greatest byte 32
+627 | by d | 8 | 31 | pixels 2952 | byte 0: 0 | byte over 0: 2952 | of 100 at 0: 0.0 | the greatest byte 30
+627 | by d | 8 | 32 | pixels 2950 | byte 0: 0 | byte over 0: 2950 | of 100 at 0: 0.0 | the greatest byte 29
+627 | by d | 8 | 33 | pixels 2953 | byte 0: 0 | byte over 0: 2953 | of 100 at 0: 0.0 | the greatest byte 27
+627 | by d | 8 | 34 | pixels 2955 | byte 0: 0 | byte over 0: 2955 | of 100 at 0: 0.0 | the greatest byte 26
+627 | by d | 8 | 35 | pixels 2962 | byte 0: 0 | byte over 0: 2962 | of 100 at 0: 0.0 | the greatest byte 25
+627 | by d | 8 | 36 | pixels 2968 | byte 0: 0 | byte over 0: 2968 | of 100 at 0: 0.0 | the greatest byte 23
+627 | by d | 8 | 37 | pixels 2975 | byte 0: 0 | byte over 0: 2975 | of 100 at 0: 0.0 | the greatest byte 22
+627 | by d | 8 | 38 | pixels 2980 | byte 0: 0 | byte over 0: 2980 | of 100 at 0: 0.0 | the greatest byte 21
+627 | by d | 8 | 39 | pixels 2985 | byte 0: 0 | byte over 0: 2985 | of 100 at 0: 0.0 | the greatest byte 20
+627 | by d | 8 | 40 | pixels 2980 | byte 0: 0 | byte over 0: 2980 | of 100 at 0: 0.0 | the greatest byte 18
+627 | by d | 8 | 41 | pixels 2982 | byte 0: 0 | byte over 0: 2982 | of 100 at 0: 0.0 | the greatest byte 17
+627 | by d | 8 | 42 | pixels 2990 | byte 0: 0 | byte over 0: 2990 | of 100 at 0: 0.0 | the greatest byte 16
+627 | by d | 8 | 43 | pixels 2994 | byte 0: 0 | byte over 0: 2994 | of 100 at 0: 0.0 | the greatest byte 15
+627 | by d | 8 | 44 | pixels 2977 | byte 0: 0 | byte over 0: 2977 | of 100 at 0: 0.0 | the greatest byte 14
+627 | by d | 8 | 45 | pixels 2953 | byte 0: 4 | byte over 0: 2949 | of 100 at 0: 0.1 | the greatest byte 13
+627 | by d | 8 | 46 | pixels 2955 | byte 0: 19 | byte over 0: 2936 | of 100 at 0: 0.6 | the greatest byte 12
+627 | by d | 8 | 47 | pixels 2960 | byte 0: 48 | byte over 0: 2912 | of 100 at 0: 1.6 | the greatest byte 11
+627 | by d | 8 | 48 | pixels 2964 | byte 0: 117 | byte over 0: 2847 | of 100 at 0: 3.9 | the greatest byte 10
+627 | by d | 8 | 49 | pixels 2972 | byte 0: 179 | byte over 0: 2793 | of 100 at 0: 6.0 | the greatest byte 10
+627 | by d | 8 | 50 | pixels 2916 | byte 0: 242 | byte over 0: 2674 | of 100 at 0: 8.3 | the greatest byte 9
+627 | by d | 8 | 51 | pixels 2920 | byte 0: 306 | byte over 0: 2614 | of 100 at 0: 10.5 | the greatest byte 8
+627 | by d | 8 | 52 | pixels 2928 | byte 0: 370 | byte over 0: 2558 | of 100 at 0: 12.6 | the greatest byte 7
+627 | by d | 8 | 53 | pixels 2936 | byte 0: 446 | byte over 0: 2490 | of 100 at 0: 15.2 | the greatest byte 7
+627 | by d | 8 | 54 | pixels 2944 | byte 0: 519 | byte over 0: 2425 | of 100 at 0: 17.6 | the greatest byte 6
+627 | by d | 8 | 55 | pixels 2952 | byte 0: 584 | byte over 0: 2368 | of 100 at 0: 19.8 | the greatest byte 5
+627 | by d | 8 | 56 | pixels 2960 | byte 0: 657 | byte over 0: 2303 | of 100 at 0: 22.2 | the greatest byte 5
+627 | by d | 8 | 57 | pixels 2968 | byte 0: 742 | byte over 0: 2226 | of 100 at 0: 25.0 | the greatest byte 4
+627 | by d | 8 | 58 | pixels 2976 | byte 0: 827 | byte over 0: 2149 | of 100 at 0: 27.8 | the greatest byte 4
+627 | by d | 8 | 59 | pixels 2984 | byte 0: 901 | byte over 0: 2083 | of 100 at 0: 30.2 | the greatest byte 3
+627 | by d | 8 | 60 | pixels 2991 | byte 0: 1030 | byte over 0: 1961 | of 100 at 0: 34.4 | the greatest byte 3
+627 | by d | 8 | 61 | pixels 2998 | byte 0: 1237 | byte over 0: 1761 | of 100 at 0: 41.3 | the greatest byte 2
+627 | by d | 8 | 62 | pixels 3006 | byte 0: 1401 | byte over 0: 1605 | of 100 at 0: 46.6 | the greatest byte 2
+627 | by d | 8 | 63 | pixels 3013 | byte 0: 1560 | byte over 0: 1453 | of 100 at 0: 51.8 | the greatest byte 2
+627 | by d | 8 | 64 | pixels 3020 | byte 0: 1707 | byte over 0: 1313 | of 100 at 0: 56.5 | the greatest byte 1
+627 | by d | 8 | 65 | pixels 3028 | byte 0: 1983 | byte over 0: 1045 | of 100 at 0: 65.5 | the greatest byte 1
+627 | by d | 8 | 66 | pixels 3034 | byte 0: 2270 | byte over 0: 764 | of 100 at 0: 74.8 | the greatest byte 1
+627 | by d | 8 | 67 | pixels 3042 | byte 0: 2880 | byte over 0: 162 | of 100 at 0: 94.7 | the greatest byte 1
+627 | by d | 8 | 68 | pixels 3050 | byte 0: 3032 | byte over 0: 18 | of 100 at 0: 99.4 | the greatest byte 1
+627 | by d | 8 | 69 | pixels 3056 | byte 0: 3056 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 70 | pixels 3064 | byte 0: 3064 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 71 | pixels 3072 | byte 0: 3072 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 72 | pixels 3080 | byte 0: 3080 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 73 | pixels 3088 | byte 0: 3088 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 74 | pixels 3096 | byte 0: 3096 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 75 | pixels 3104 | byte 0: 3104 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 76 | pixels 3112 | byte 0: 3112 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 77 | pixels 3120 | byte 0: 3120 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 78 | pixels 3128 | byte 0: 3128 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 79 | pixels 3136 | byte 0: 3136 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 80 | pixels 3144 | byte 0: 3144 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 81 | pixels 3152 | byte 0: 3152 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 82 | pixels 3160 | byte 0: 3160 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 83 | pixels 3168 | byte 0: 3168 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 84 | pixels 2968 | byte 0: 2968 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 85 | pixels 2972 | byte 0: 2972 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 86 | pixels 2922 | byte 0: 2922 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 87 | pixels 2921 | byte 0: 2921 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 88 | pixels 2922 | byte 0: 2922 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 89 | pixels 2924 | byte 0: 2924 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 90 | pixels 2928 | byte 0: 2928 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 91 | pixels 2932 | byte 0: 2932 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 92 | pixels 2936 | byte 0: 2936 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 93 | pixels 2940 | byte 0: 2940 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 94 | pixels 2944 | byte 0: 2944 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 95 | pixels 2948 | byte 0: 2948 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 96 | pixels 2952 | byte 0: 2952 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 97 | pixels 2666 | byte 0: 2666 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 98 | pixels 2666 | byte 0: 2666 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 99 | pixels 2666 | byte 0: 2666 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | 100 | pixels 2462 | byte 0: 2462 | byte over 0: 0 | of 100 at 0: 100.0 | the greatest byte 0
+627 | by d | 8 | over 100 | pixels 37501 | byte 0: 37501 | byte over 0: 0 | the greatest byte 0
+627 | all 8 | every pixel | the least d with a byte 0: 44 | on every third pixel alone: 45 | the greatest d with a byte over 0: 69
+627 | made | a straight bar 1 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 58 (the byte at d = 57: 1)
+627 | made | a straight bar 2 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 64 (the byte at d = 63: 1)
+627 | made | a straight bar 3 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 68 (the byte at d = 67: 1)
+627 | made | a straight bar 4 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 69 (the byte at d = 68: 1)
+627 | made | a straight bar 6 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 70 (the byte at d = 69: 1)
+627 | made | a straight bar 8 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 71 (the byte at d = 70: 1)
+627 | made | a straight bar 10 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 71 (the byte at d = 70: 1)
+627 | made | a straight bar 12 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 71 (the byte at d = 70: 1)
+627 | made | a straight bar 16 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 71 (the byte at d = 70: 1)
+627 | made | a straight bar 24 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 71 (the byte at d = 70: 1)
+627 | made | a straight bar 32 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 71 (the byte at d = 70: 1)
+627 | made | a straight bar 48 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 71 (the byte at d = 70: 1)
+627 | made | a straight bar 96 pixels thick, far longer than the reach | read straight across from its edge | the first d whose byte is 0: 71 (the byte at d = 70: 1)
+627 | made | a straight bar that fills the canvas to its left (a straight edge), far longer than the reach | read straight across from its edge | the first d whose byte is 0: 71 (the byte at d = 70: 1)
+627 | made | a square 4 by 4 pixels | read diagonally out of its corner (as far across as down) | the first d whose byte is 0: 26 (the byte at d = 25: 1) | read straight across from the middle of its side: 27 (the byte at d = 26: 1)
+627 | made | a square 8 by 8 pixels | read diagonally out of its corner (as far across as down) | the first d whose byte is 0: 36 (the byte at d = 35: 1) | read straight across from the middle of its side: 53 (the byte at d = 52: 1)
+627 | made | a square 12 by 12 pixels | read diagonally out of its corner (as far across as down) | the first d whose byte is 0: 42 (the byte at d = 41: 1) | read straight across from the middle of its side: 60 (the byte at d = 59: 1)
+627 | made | a square 16 by 16 pixels | read diagonally out of its corner (as far across as down) | the first d whose byte is 0: 45 (the byte at d = 44: 1) | read straight across from the middle of its side: 63 (the byte at d = 62: 1)
+627 | made | a square 24 by 24 pixels | read diagonally out of its corner (as far across as down) | the first d whose byte is 0: 47 (the byte at d = 46: 1) | read straight across from the middle of its side: 65 (the byte at d = 64: 1)
+627 | made | a square 48 by 48 pixels | read diagonally out of its corner (as far across as down) | the first d whose byte is 0: 47 (the byte at d = 46: 1) | read straight across from the middle of its side: 69 (the byte at d = 68: 1)
+627 | made | a square 96 by 96 pixels | read diagonally out of its corner (as far across as down) | the first d whose byte is 0: 47 (the byte at d = 46: 1) | read straight across from the middle of its side: 71 (the byte at d = 70: 1)
+627 | made | a corner (a quarter of the canvas filled) | read diagonally out of its corner (as far across as down) | the first d whose byte is 0: 47 (the byte at d = 46: 1) | read straight across from its side, 150 pixels from the corner: 71 (the byte at d = 70: 1)
+627 | made | a short bar 8 pixels thick, 20 long | read straight across from the middle of its long side | the first d whose byte is 0: 62 (the byte at d = 61: 1) | read straight on from the middle of its end: 57 (the byte at d = 56: 1) | read diagonally out of its corner: 42 (the byte at d = 41: 1)
+627 | made | a short bar 8 pixels thick, 40 long | read straight across from the middle of its long side | the first d whose byte is 0: 68 (the byte at d = 67: 1) | read straight on from the middle of its end: 57 (the byte at d = 56: 1) | read diagonally out of its corner: 43 (the byte at d = 42: 1)
+627 | made | a short bar 8 pixels thick, 80 long | read straight across from the middle of its long side | the first d whose byte is 0: 70 (the byte at d = 69: 1) | read straight on from the middle of its end: 57 (the byte at d = 56: 1) | read diagonally out of its corner: 43 (the byte at d = 42: 1)
+627 | made | a short bar 12 pixels thick, 20 long | read straight across from the middle of its long side | the first d whose byte is 0: 64 (the byte at d = 63: 1) | read straight on from the middle of its end: 60 (the byte at d = 59: 1) | read diagonally out of its corner: 44 (the byte at d = 43: 1)
+627 | made | a short bar 12 pixels thick, 40 long | read straight across from the middle of its long side | the first d whose byte is 0: 68 (the byte at d = 67: 1) | read straight on from the middle of its end: 60 (the byte at d = 59: 1) | read diagonally out of its corner: 45 (the byte at d = 44: 1)
+627 | made | a short bar 12 pixels thick, 80 long | read straight across from the middle of its long side | the first d whose byte is 0: 71 (the byte at d = 70: 1) | read straight on from the middle of its end: 60 (the byte at d = 59: 1) | read diagonally out of its corner: 45 (the byte at d = 44: 1)
+627 | made | a short bar 12 pixels thick, 160 long | read straight across from the middle of its long side | the first d whose byte is 0: 71 (the byte at d = 70: 1) | read straight on from the middle of its end: 60 (the byte at d = 59: 1) | read diagonally out of its corner: 45 (the byte at d = 44: 1)
+
+ ✓ |others| src/core/z-probe-627.test.ts (1 test) 9790ms
+   ✓ probe  9788ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:38:35
+   Duration  10.37s (transform 218ms, setup 0ms, import 376ms, tests 9.79s, environment 0ms)
+
+--- end of output ---

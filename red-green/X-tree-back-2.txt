@@ -1,0 +1,35 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 40e265dc3d58890fbffe89ad23ea4c9b971b92f6
+when: 12:43:35 PM MT, Dec 10
+what: n3760, the tree shown back a SECOND time, raw, after the short re-read of 12:41 to 12:42 PM MT, Dec 10 and after my two times were mailed anew (12:42 PM). The first reading (X-tree-back.txt, 12:39:11 PM) was made between a memory cut and that re-read (SLIP 230); it is kept as it is.
+--- command: git status --short (raw) ---
+?? node_modules
+rc 0
+--- command: git diff --numstat (raw; nothing printed = no difference) ---
+rc 0
+--- command: git diff --cached --numstat (raw; nothing printed = no difference) ---
+rc 0
+--- command: sha256sum src/core/letters.test.ts (before the probe was written, read 12:36 PM MT, Dec 10, STATED from my state file: 5570b3c0562b999bad28cf1a6cb33a412d26cac527dd520e72452878ccd80d3f) ---
+5570b3c0562b999bad28cf1a6cb33a412d26cac527dd520e72452878ccd80d3f  src/core/letters.test.ts
+rc 0
+--- command: git rev-parse HEAD:src/core/letters.test.ts; git hash-object src/core/letters.test.ts ---
+227a3621bf8d8745f3a84b50fcb11ce31c8d78f5
+227a3621bf8d8745f3a84b50fcb11ce31c8d78f5
+--- command: sed -n 79p config/showcase.json ---
+    "wordsStrongerLeastPx": 3,
+--- command: sed -n 624,628p src/core/letters.test.ts (line 627 and the lines about it, as they stand) ---
+      // At the far words' size (9 pixels a capital), at the key's number and at the top of its room, more holds: wherever the
+      // wide picture's own byte is nothing, the widened shadow is nothing, so no pixel is darkened that stood unchanged before.
+      // That does NOT hold at the most the bound allows, nor at 4 pixels a capital: the wide picture's bytes round to nothing
+      // short of its reach (MEASURED Dec 10, 2026, by a probe on this file's pictures: about 66 of its 81 pixels), and there the
+      // widened shadow lies inside the reach where the wide byte is 0. Inside the reach from a stroke; no card.
+--- command: ls src/core/z-probe-627.test.ts (the probe is gone from the tree: rc 2) ---
+ls: cannot access 'src/core/z-probe-627.test.ts': No such file or directory
+rc 2
+--- command: ls -l ../red-green/X-probe-627.test.ts.txt; sha256sum of it (the probe, moved out by mv) ---
+-rw-r--r-- 1 user user 14946 Dec 10 19:38 ../red-green/X-probe-627.test.ts.txt
+eabebf10d50d70f0f7ac1d2e3f6175e4022979fa9945c9e38d5bfe7949c20f88  ../red-green/X-probe-627.test.ts.txt
+--- command: git ls-remote origin agent/core-words-reach ---
+40e265dc3d58890fbffe89ad23ea4c9b971b92f6	refs/heads/agent/core-words-reach
+rc 0
+--- command: df -m . (free MB) ---
+/dev/root          25189 23747      1172  96% /

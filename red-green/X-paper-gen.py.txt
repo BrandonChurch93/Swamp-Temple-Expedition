@@ -1,0 +1,303 @@
+# Writes the paper line627-first-zero.md from the raw log X-probe-627.txt (n3760). Run from the repo's root:
+#   python3 out/work/red-green/X-paper-gen.py.txt "<clock time>"
+# Every table is written from the log by code; the asserts hold what the sentences say.
+import re, sys
+NOW = sys.argv[1]
+R = 'out/work/red-green/'
+log = open(R + 'X-probe-627.txt').read().split('\n')
+back = open(R + 'X-tree-back.txt').read().rstrip('\n').split('\n')
+assert log[0].startswith('who: engine_builder') and 'HEAD 40e265dc3d58890fbffe89ad23ea4c9b971b92f6' in log[0]
+assert log[1].endswith('?? node_modules;?? src/core/z-probe-627.test.ts;')
+assert log[2].startswith('when: started 12:38:34 PM MT, Dec 10; ended 12:38:46 PM MT, Dec 10')
+assert log[4] == 'command: timeout 280 npx vitest run src/core/z-probe-627.test.ts' and log[5] == 'rc 0'
+key = [l for l in log if l.startswith('KEY | ')][0]
+assert 'engine.wordsStrongerLeastPx = 3;' in key and '8 messages' in key
+def cells(prefix):
+    return [[c.strip() for c in l.split(' | ')] for l in log if l.startswith(prefix)]
+pics = cells('627 | picture | '); sums = cells('627 | summary | '); where = cells('627 | where | '); made = cells('627 | made | ')
+assert len(pics) == 8 and len(sums) == 8 and len(where) == 16
+num = lambda s: int(re.findall(r'-?\d+', s)[-1])
+S = []
+for p, s in zip(pics, sums):
+    assert p[2] == s[2] and p[3] == s[3]
+    assert '0 unlike' in p[5] and 'equal in every byte with 3 passes' in p[6] and p[6].endswith('near shadow\'s bytes: 0 unlike')
+    assert 'the wide reach 81, the near reach 18, the drop 5' in p[4] and '96 a capital' in p[4]
+    assert len(s) == 12 and s[10] == 'bytes over 0 beyond the reach 81: 0' and s[11].startswith('the rim of the bytes')
+    rim = [int(x) for x in re.findall(r'\d+', s[11].split('pixels, d least')[1].split('mean')[0])]
+    assert len(rim) == 5
+    S.append(dict(n=int(s[2]), text=s[3], size=p[4].split(' pixels')[0], pixels=num(s[4]), zmin=num(s[5]), zlat=num(s[6]), nzmax=num(s[7]), allzero=num(s[8]), half=num(s[9]), rimn=int(re.findall(r'\d+', s[11].split(':')[1])[0]), rim=rim, mean=float(s[11].split('mean ')[1])))
+allrow = cells('627 | all 8 | ')[0]
+zmin_all, zlat_all, nzmax_all = num(allrow[3]), num(allrow[4]), num(allrow[5])
+assert zmin_all == min(x['zmin'] for x in S) == 44 and nzmax_all == max(x['nzmax'] for x in S) == 69 and zlat_all == min(x['zlat'] for x in S) == 45
+assert sorted(set(x['zmin'] for x in S)) == [44, 45] and sum(1 for x in S if x['zmin'] == 44) == 1 and [x['n'] for x in S if x['zmin'] == 44] == [6]
+assert sorted(set(x['zlat'] for x in S)) == [45, 46] and sorted(set(x['nzmax'] for x in S)) == [68, 69] and sorted(set(x['allzero'] for x in S)) == [69, 70]
+assert all(x['allzero'] == x['nzmax'] + 1 for x in S)
+mids = [x['rim'][2] for x in S]; halves = [x['half'] for x in S]
+assert min(mids) == 64 and max(mids) == 66 and mids.count(66) == 5 and mids.count(65) == 2 and mids.count(64) == 1
+assert min(halves) == 63 and max(halves) == 65 and halves.count(65) == 7
+assert min(x['rim'][0] for x in S) == 44 and max(x['rim'][4] for x in S) == 70 and all(x['rim'][0] == x['zmin'] and x['rim'][4] == x['allzero'] for x in S)
+assert min(x['rim'][1] for x in S) == 59 and max(x['rim'][1] for x in S) == 61 and all(x['rim'][3] == 67 for x in S)
+assert min(x['mean'] for x in S) == 62.18 and max(x['mean'] for x in S) == 63.39
+byd = {}
+for c in cells('627 | by d | 1 | '):
+    if c[3].startswith('over'): continue
+    byd[int(c[3])] = (num(c[4]), int(c[5].split(': ')[1]), int(c[6].split(': ')[1]), c[7].split(': ')[1], num(c[8]))
+assert all(byd[d][1] == 0 for d in range(0, 45)) and byd[45][1] == 7 and byd[69][2] == 43 and all(byd[d][2] == 0 for d in range(70, 101))
+assert byd[66][3] == '67.7' and byd[64][3] == '49.4' and byd[65][3] == '57.3'
+W = {}
+for c in where:
+    W[(int(c[2]), 'near' if 'nearest' in c[4] else 'far')] = dict(pixel=c[5].replace('pixel ', ''), d=num(c[6]), byte=num(c[7]), inside=c[8], exact=int(re.findall(r'\d+', c[9])[0]), across=int(re.findall(r'\d+', c[9])[1]), down=int(re.findall(r'\d+', c[9])[2]))
+for x in S:
+    a, b = W[(x['n'], 'near')], W[(x['n'], 'far')]
+    assert a['d'] == x['zmin'] and a['byte'] == 0 and a['exact'] == 1 and a['across'] == a['d'] and a['down'] == a['d']
+    assert b['d'] == x['nzmax'] and b['byte'] == 1 and b['across'] == 0 and b['down'] in (68, 69) and b['exact'] >= 49
+assert min(W[(n, 'far')]['exact'] for n in range(1, 9)) == 49 and max(W[(n, 'far')]['exact'] for n in range(1, 9)) == 112
+fz = lambda s: int(re.findall(r'\d+', s.split(':')[-2] if s.count(':') > 1 else s)[0])
+def first(s):
+    m = re.search(r'(?:byte is 0|corner|side|end): (\d+) \(the byte at d = (\d+): (\d+)\)', s) or re.search(r'^(\d+) \(the byte at d = (\d+): (\d+)\)', s)
+    return int(m.group(1))
+bars = [(c[2], first(c[4])) for c in made if c[2].startswith('a straight bar')]
+sq = [(c[2], first(c[4]), first(c[5])) for c in made if c[2].startswith('a square') or c[2].startswith('a corner')]
+sb = [(c[2], first(c[4]), first(c[5]), first(c[6])) for c in made if c[2].startswith('a short bar')]
+assert len(bars) == 14 and len(sq) == 8 and len(sb) == 7
+assert [b[1] for b in bars] == [58, 64, 68, 69, 70, 71, 71, 71, 71, 71, 71, 71, 71, 71]
+assert sq[-1][1] == 47 and sq[-1][2] == 71 and [s[1] for s in sq] == [26, 36, 42, 45, 47, 47, 47, 47]
+assert [s[3] for s in sb] == [42, 43, 43, 44, 45, 45, 45] and [s[1] for s in sb] == [62, 68, 70, 64, 68, 71, 71] and [s[2] for s in sb] == [57, 57, 57, 60, 60, 60, 60]
+line627 = [l for l in back if 'about 66 of its 81 pixels' in l]
+assert len(line627) == 1
+i627 = back.index(line627[0]); assert back[i627 - 4].startswith('--- command: sed -n 624,628p')
+assert sum(1 for l in back if l.startswith('5570b3c0562b999bad28cf1a6cb33a412d26cac527dd520e72452878ccd80d3f  src/core/letters.test.ts')) == 1
+mail = open('out/work/send/mail-n3760-times.txt').read().strip()
+assert mail.startswith('Engine, n3760, 12:35 PM MT, Dec 10, before the probe')
+mail2 = open('out/work/send/mail-n3760-times-2.txt').read().strip()
+assert mail2.startswith('Engine, n3760, 12:42 PM MT, Dec 10, my two times anew')
+back2 = open(R + 'X-tree-back-2.txt').read().rstrip('\n').split('\n')
+assert back2[1] == 'when: 12:43:35 PM MT, Dec 10' and back[1] == 'when: 12:39:11 PM MT, Dec 10'
+def body(b):
+    i = b.index('--- command: git status --short (raw) ---'); j = [k for k, l in enumerate(b) if l.startswith('--- command: sha256sum')][0]
+    return b[i:j] + [b[j + 1]]
+assert body(back) == ['--- command: git status --short (raw) ---', '?? node_modules', 'rc 0', '--- command: git diff --numstat (raw; nothing printed = no difference) ---', 'rc 0', '5570b3c0562b999bad28cf1a6cb33a412d26cac527dd520e72452878ccd80d3f  src/core/letters.test.ts']
+b2 = body(back2); assert b2[:5] == body(back)[:5] and b2[-1] == body(back)[-1] and b2[5:7] == ['--- command: git diff --cached --numstat (raw; nothing printed = no difference) ---', 'rc 0']
+assert sum(1 for l in back2 if 'about 66 of its 81 pixels' in l) == 1 and [l for l in back2 if 'about 66 of its 81 pixels' in l] == line627
+assert '    "wordsStrongerLeastPx": 3,' in back and '    "wordsStrongerLeastPx": 3,' in back2
+vt = open('out/work/wt-report/red-green/V-tree-back.txt').read().split('\n')
+assert sum(1 for l in vt if l.startswith('5570b3c0562b999bad28cf1a6cb33a412d26cac527dd520e72452878ccd80d3f  src/core/letters.test.ts')) >= 1
+vwhen = [l for l in vt[:4] if l.startswith('when: ')][0][6:]
+g = open(R + 'X-greps.txt').read().split('\n')
+def after(cmd, k=1):
+    i = [n for n, l in enumerate(g) if l.startswith('--- command: ' + cmd)]; assert len(i) == 1, cmd
+    return g[i[0] + 1:i[0] + 1 + k]
+assert g[2] == 'when: 12:44:10 PM MT, Dec 10'
+assert after('grep -n -i least src/core/letters.ts') == ['rc 1']
+assert after('git log -Sabout 66 of its 81', 2) == ['363e9a48e1d5a1a32281ec0cfc5c8ac91ee94bdb committed 2026-12-10T13:42:49Z', 'rc 0']
+assert after('git show 363e9a48e1d5a1a32281ec0cfc5c8ac91ee94bdb:src/core/letters.test.ts')[0].startswith('627:')
+assert after('grep -n 66 src/core/letters.test.ts', 2)[1] == 'rc 0' and after('grep -n 66 src/core/letters.test.ts', 2)[0].startswith('627:')
+assert after('grep -c  ../wt-report/red-green/W-probe-card.txt') == ['85']
+assert after('grep -n 66 ../wt-report/red-green/W-probe-card.txt') == ['rc 1'] and after('grep -n 66 ../wt-report/red-green/W-probe-card.test.ts.txt') == ['rc 1']
+assert after('sed -n 1,4p ../wt-report/red-green/W-probe-card.txt', 3)[2] == 'when: 6:45 AM MT, Dec 10'
+P = []
+w = P.append
+th = lambda v: f'{v:,}'
+w('# letters.test.ts line 627: at which pixel of its 81 the wide picture\'s byte reads 0')
+w('')
+w(f'Written {NOW}, by engine, on n3760 (the deputy\'s yes of 12:34 PM MT, Dec 10, under lead-1231 point 4). A paper by code;')
+w('no line changed, no tracked file, no test line, no config number, no key moved; the 3.4585 scratch was not laid again.')
+w('No picture drawn or opened, no page run, no look round. Way 3 stays stopped (n3759). Nothing lands by it.')
+w('')
+w('## 0. The two times, and a memory cut during the probe\'s run')
+w('')
+w('My two times NOW (the a/b line): last memory cut between 12:38:34 and 12:39:11 PM MT, Dec 10 (MEASURED bounds: the')
+w('probe run\'s own start line and the probe file\'s time, 12:38:34; my first clock read after it, the first tree-back\'s')
+w('line, 12:39:11). Last re-read 12:41 to 12:42 PM MT, Dec 10, short by n3479: the 38 notes n3760 down to n3311 by direct')
+w('reads, and my state file\'s tail (begun after 12:41:15, the generator\'s file time; ended by the clock read 12:42:20).')
+w('')
+w('What lay between that cut and that re-read (SLIP 230, seven steps; listed, not undone):')
+w('1. the probe run\'s command polled and its output read (the run itself: below);')
+w('2. the log read by grep; git status --short in the scratch tree;')
+w('3. the probe moved out by mv, and the tree read back a first time (red-green/X-tree-back.txt, 12:39:11 PM);')
+w('4. a state note of 12:39 PM in my own state file that said wrongly "No cut since the re-read of 11:54-11:55 AM";')
+w('5. greps of the old probe\'s log and file (red-green/W-probe-card.txt), two readings by git log -S;')
+w('6. the time of commit 363e9a48e read by git log; one sed of W-probe-card.txt;')
+w('7. this paper\'s generator written and run once: it failed in an assert line of its own (IndexError) and wrote no paper.')
+w('No test run was started after the cut; no tracked file changed; no commit, push or mail in those steps.')
+w('')
+w('THE PROBE\'S ONE RUN, 12:38:34 to 12:38:46 PM MT, Dec 10 (the log\'s own head), was started BEFORE that cut and AFTER my')
+w('two times of then were mailed (12:35 PM: cut 11:49 to 11:52 AM, re-read 11:54 to 11:55 AM, between them SLIP 229). It')
+w('ended 12:38:46 PM; whether that was before the cut or after it is UNKNOWN. Its log was written once by the run\'s own')
+w('script and not written again (MEASURED: the file\'s birth time and its last change are the same second, 12:38:46;')
+w('stat, at the end of red-green/X-greps.txt). So the run stands under n3751')
+w('point 5 as "a cut during a run": the re-read came before this paper, its commit and its mail. Whether it counts is the')
+w('lead\'s to rule; to run it again see section 2.')
+w('')
+w('After the re-read: the two times mailed anew (12:42 PM), THEN the tree read back a second time (X-tree-back-2.txt,')
+w('12:43:35 PM), the greps made again into a raw log (X-greps.txt, 12:44:10 PM), the generator mended, this paper written.')
+w('')
+w('The mail of 12:35 PM, before the probe\'s run, word for word (out/work/send/mail-n3760-times.txt):')
+w('')
+w('    ' + mail)
+w('')
+w('The mail of 12:42 PM, after the re-read, word for word (out/work/send/mail-n3760-times-2.txt):')
+w('')
+w('    ' + mail2)
+w('')
+w('## 1. The answer in short')
+w('')
+w('Line 627 of src/core/letters.test.ts on agent/core-words-reach 40e265dc3d58890fbffe89ad23ea4c9b971b92f6, as it stands (a comment')
+w('inside N6; copied by sed, section 7):')
+w('')
+w('    ' + line627[0].strip())
+w('')
+w('By N6\'s own measure, at EVERY pixel of the 8 messages\' pictures (MEASURED; tool and command in section 2):')
+w('')
+w(f'- THE FIRST pixel of the 81 at which a wide byte reads 0: pixel {zmin_all} in one message (the sixth), pixel 45 in the other seven.')
+w(f'  On every third pixel alone (N6b\'s places, and my paper way3-rim-or-card.md): 45 or 46. So my "45 or 46" was the lattice\'s')
+w(f'  figure; over every pixel it is {zmin_all} or 45.')
+w(f'- THE LAST pixel at which any wide byte is over 0: pixel 68 or {nzmax_all}. From pixel 69 or 70 on every byte reads 0.')
+w('- Between them the bytes go out little by little. The middle of the rim of the bytes (the pixels whose byte is 0 beside a')
+w(f'  byte over 0) lies at pixel {min(mids)} to {max(mids)} (66 in 5 of the 8 messages); half the pixels or more read 0 from pixel')
+w(f'  {min(halves)} to {max(halves)} on (65 in 7 of 8).')
+w('')
+w('So NEITHER FIGURE IS WRONG AND NEITHER IS WHOLE: "about 66" is true of the MIDDLE of where the bytes round to nothing; "45 or')
+w('46" is true of the NEAREST such place. The two lines that read against each other are named so: line 627 says "about 66 of')
+w('its 81 pixels" without saying it is a middle; my paper way3-rim-or-card.md, lines 306 to 309, said "has rounded to 0 from')
+w('45 or 46 px on", which reads as if every byte were 0 from there, though it went on to call it "the nearest bare place of')
+w('the lattice". Read as "the first pixel from which a byte reads 0", line 627\'s figure is too high by 21 or 22 pixels;')
+w('read as "the pixel from which every byte reads 0", it is too low by 3 or 4, and my "45 or 46" too low by 23 to 25.')
+w('')
+w('For the lead: the line is src/core/letters.test.ts 627, a comment, on a branch that is stopped and unmerged. I change no')
+w('line and offer no wording. What a sentence there would have to carry to be whole, MEASURED: the bytes round to nothing')
+w(f'between pixel {zmin_all} and pixel {nzmax_all + 1} of the 81, at about 65 in the middle. No expect reads the figure: N6 and N6b hold')
+w('what they hold whichever number the comment gives (MEASURED as far as this: the figure 66 stands in the file at line 627')
+w('alone, grep, red-green/X-greps.txt; that a comment changes no expect is STATED; no test was run for it).')
+w('')
+w('## 2. The measure, the tool, the command')
+w('')
+w('- N6\'s own measure (letters.test.ts 592 to 596): the strokes are the letters (letter byte over 0) laid lower by the drop')
+w('  (5 pixels of the picture); a pixel is within a reach r when a stroke pixel lies no more than r pixels away across AND')
+w('  no more than r pixels away down or up. d of a pixel is the least such r: 0 on a lowered stroke pixel, 1 on the first')
+w('  pixel past it; the wide picture reaches d = 81 (the near shadow 18). The pictures: letterPicture(wordsFont(), text,')
+w('  wordsNumbers(engine, tickHz)), 96 pixels a capital, as the test file fills them; the key as laid (3).')
+w('- d is computed at every pixel by two sweeps over the eight neighbours, and held in the run against N6\'s own function')
+w('  within() (copied from lines 577 to 588) at every pixel for every reach from 0 to 90: 0 unlike, in each of the 8.')
+w('- Tool: vitest in node. Command, in out/work/wt-reclist on 40e265dc3 with the probe at src/core/z-probe-627.test.ts')
+w('  (untracked): "timeout 280 npx vitest run src/core/z-probe-627.test.ts", rc 0. Raw: red-green/X-probe-627.txt (who, head,')
+w('  the tree against the head, when, command and rc at its head); the probe: red-green/X-probe-627.test.ts.txt. To run it')
+w('  again: copy the probe to that path, run the command, move it out.')
+w('- ' + key[6:] + ' (the log\'s first line).')
+w('')
+w('## 3. Every pixel of the 8 messages (the log\'s lines "627 | summary")')
+w('')
+w('| message | the picture, pixels | every pixel | the least d with a byte 0 | on every third pixel alone | the greatest d with a byte over 0 | every byte 0 from d | half the pixels or more read 0 from d | the rim of the bytes: pixels | its d: least, quarter, middle, three quarters, most | its mean d |')
+w('|---|---|---|---|---|---|---|---|---|---|---|')
+for x in S:
+    w(f"| {x['text']} | {x['size']} | {th(x['pixels'])} | {x['zmin']} | {x['zlat']} | {x['nzmax']} | {x['allzero']} | {x['half']} | {th(x['rimn'])} | {', '.join(str(v) for v in x['rim'])} | {x['mean']:.2f} |")
+w(f"| the 8 together | | {th(sum(x['pixels'] for x in S))} | {zmin_all} | {zlat_all} | {nzmax_all} | 69 or 70 | {min(halves)} to {max(halves)} | {th(sum(x['rimn'] for x in S))} | {min(x['rim'][0] for x in S)}; 59 to 61; {min(mids)} to {max(mids)}; 67; 69 or 70 | {min(x['mean'] for x in S):.2f} to {max(x['mean'] for x in S):.2f} |")
+w('')
+w('MEASURED, and held by the asserts of this paper\'s generator (red-green/X-paper-gen.py.txt):')
+w('- No wide byte is over 0 beyond the reach of 81 in any of the 8 (the log: "bytes over 0 beyond the reach 81: 0").')
+w('- "The rim of the bytes": the pixels whose wide byte is 0 with a neighbour (of four) whose byte is over 0.')
+w('')
+w('## 4. The first message, pixel by pixel of the reach (the log\'s lines "627 | by d | 1"; the other seven are in the log)')
+w('')
+w('| d | pixels at that d | byte 0 | byte over 0 | of 100 at 0 | the greatest byte there |')
+w('|---|---|---|---|---|---|')
+for d in list(range(40, 73)):
+    c = byd[d]
+    w(f'| {d} | {th(c[0])} | {th(c[1])} | {th(c[2])} | {c[3]} | {c[4]} |')
+w('')
+w('From d = 0 to 44 no byte is 0; from d = 70 to 100 no byte is over 0 (MEASURED, the same lines).')
+w('')
+w('## 5. Where the two ends lie, and why there is a band')
+w('')
+w('The log\'s lines "627 | where": for the nearest pixel whose byte is 0 and for the farthest whose byte is over 0, the')
+w('lowered stroke pixels that lie at exactly its d, and how they lie.')
+w('')
+w('| message | the nearest byte 0: pixel; d | stroke pixels at exactly d; the least across, the least down or up | the farthest byte over 0: pixel; d; its byte | stroke pixels at exactly d; the least across, the least down or up |')
+w('|---|---|---|---|---|')
+for x in S:
+    a, b = W[(x['n'], 'near')], W[(x['n'], 'far')]
+    w(f"| {x['text']} | {a['pixel']}; {a['d']} | {a['exact']}; {a['across']}, {a['down']} | {b['pixel']}; {b['d']}; {b['byte']} | {b['exact']}; {b['across']}, {b['down']} |")
+w('')
+w('MEASURED:')
+w('- The nearest byte 0 lies, in each of the 8, off ONE stroke pixel that is as far across as down (44 and 44, or 45 and 45):')
+w('  diagonally out of a corner or a tip of a letter.')
+w('- The farthest byte over 0 (its byte is 1 in each) lies, in each of the 8, straight above or below strokes (the least')
+w('  across 0), with 49 to 112 stroke pixels at exactly that d: straight out from a long side.')
+w('')
+w('Made shapes (the log\'s lines "627 | made"), by MY COPY of the softening of src/core/letters.ts (lines 186 to 203 and 275')
+w('to 282: three passes, each a mean along the rows and then the columns, rounded to a whole byte after each). The copy is')
+w('held in the run against the 8 pictures: its bytes equal the pictures\' wide bytes in every byte, and their near')
+w('shadow\'s bytes too (0 unlike). Whole strokes of 255 on a canvas of 700 by 700; "first 0": the first d whose byte is 0.')
+w('')
+w('| the made stroke | read straight across from its side: first 0 | read diagonally out of its corner: first 0 | read straight on from its end: first 0 |')
+w('|---|---|---|---|')
+for name, v in bars:
+    w(f'| {name} | {v} | | |')
+for name, diag, side in sq:
+    w(f'| {name} | {side} | {diag} | |')
+for name, side, end, diag in sb:
+    w(f'| {name} | {side} | {diag} | {end} |')
+w('')
+w('MEASURED there: straight out from a long straight side 4 pixels thick or more the byte goes to 0 at pixel 69 to 71 of')
+w('the 81 (a straight edge: 71); diagonally out of a corner at pixel 47 at the latest, sooner for a small stroke (a short')
+w('bar 8 or 12 thick: 42 to 45). The pictures\' own ends (the first byte 0 at 44 or 45; every byte 0 from 69 or 70) lie')
+w('within those.')
+w('Why (my reading of the code, STATED): the softening is a mean along the rows times a mean along the columns, so')
+w('diagonally the two fallings multiply and the byte rounds to nothing sooner; and each of the six means of the three')
+w('passes rounds to a whole byte, so the last pixels of the reach are lost on every side.')
+w('')
+w('## 6. How "about 66" can have arisen')
+w('')
+w('- UNKNOWN how it was taken. MEASURED around it: the sentence came into the file with commit')
+w('  363e9a48e1d5a1a32281ec0cfc5c8ac91ee94bdb, committed 2026-12-10T13:42:49Z, that is 6:42:49 AM MT, Dec 10 (git log')
+w('  -S"about 66 of its 81" on the file; it stood at line 627 there too). The one kept probe of that hour,')
+w('  red-green/W-probe-card.txt on my report branch, names its time as 6:45 AM MT, Dec 10, after that commit; neither its')
+w('  log (85 lines) nor its probe file holds the figure 66 (grep, rc 1). All of this raw in red-green/X-greps.txt. So the')
+w('  figure came from a run or a reading of which no file is kept that I can find. I hold no memory of it (my memory was')
+w('  cut since); I guess nothing.')
+w('- MEASURED what it agrees with: the middle of the rim of the bytes is 66 in 5 of the 8 messages (65 in two, 64 in one);')
+w('  in the first message 67.7 of 100 of the pixels at d = 66 read 0 and 49.4 of 100 at d = 64. In the made shapes a first')
+w('  0 of 64 to 68 comes straight out from the side of a bar 2 or 3 pixels thick (64, 68), of a square 24 by 24 (65), of a')
+w('  short bar 12 thick and 20 long (64) or 8 or 12 thick and 40 long (68); straight out of a long side 4 thick or more')
+w('  it is 69 to 71. So a reading of where most bytes are gone, or of one row or column out of a small stroke, CAN give')
+w('  about 66; a reading of the first byte 0 cannot. Which it was: UNKNOWN.')
+w('- The same figure stands in my paper words-reach-laid.md ("round to nothing at about 66 of its 81 pixels of')
+w('  reach", its lines 39 and 40), of the same morning; and my paper way3-rim-or-card.md (lines 306 to 309) said of the 45 or')
+w('  46: "likely off a corner of a stroke". That guess is now MEASURED true for the nearest byte 0 of each of the 8')
+w('  (section 5).')
+w('')
+w('## 7. The tree shown back, raw, twice')
+w('')
+w('The probe was moved out (mv, not rm) to out/work/red-green/X-probe-627.test.ts.txt; on the report branch it lies as')
+w('red-green/X-probe-627.test.ts.txt. letters.test.ts: sha256 before (read 12:36 PM MT, Dec 10, before the probe was')
+w('written; STATED from my state file, no raw log of that reading is kept; the same sum stands MEASURED in n3758\'s')
+w('red-green/V-tree-back.txt, ' + vwhen + ') and after, both readings,')
+w('5570b3c0562b999bad28cf1a6cb33a412d26cac527dd520e72452878ccd80d3f; and the file\'s git object equals the head\'s')
+w('(MEASURED, both logs), so it is to the byte as committed at 40e265dc3.')
+w('')
+w('The first reading, 12:39:11 PM, was made between the cut and the re-read (section 0): red-green/X-tree-back.txt, kept')
+w('as it is. Its git status, numstat and sha256 lines equal the second\'s (held by this paper\'s generator). The second')
+w('reading, after the re-read and the mail of 12:42 PM, whole (red-green/X-tree-back-2.txt):')
+w('')
+for l in back2: w('    ' + l)
+w('')
+w('## 8. What is held, what is not, and NOT RUN')
+w('')
+w('- MEASURED: every figure of sections 1 to 5, by the one log of the one run; the commit, its time and the greps of')
+w('  section 6 (red-green/X-greps.txt); the tree back (two logs).')
+w('- The one run was started before a memory cut and read after it (section 0).')
+w('- STATED: the sentences marked so (why a band; that a comment changes no expect; the sha256 before).')
+w('- UNKNOWN: how "about 66" was taken; anything of an eye (no picture was drawn or opened).')
+w('- The made shapes are of my copy of the softening, not of letters.ts itself; the copy equals the 8 pictures in every')
+w('  byte of both shadows, and is held by nothing else.')
+w('- NOT RUN: src/core/letters.test.ts or any other test file; tsc (no tracked file changed); any page, build, draw, still')
+w('  or frame; the 3.4585 scratch. It was not laid again because the figure does not need it: src/core/letters.ts, which')
+w('  fills the wide picture (its line 285), names no "least" in any case of letters (MEASURED: grep -n -i, rc 1,')
+w('  red-green/X-greps.txt); the key enters at src/core/words.ts 93 as leastReachPx (MEASURED, the same log). That it goes')
+w('  to the shader alone, and that the pictures would be equal at 3.4585, is STATED, not run.')
+w('- Changed by me: no line. Chosen: no number. Way 3 stays stopped; agent/core-words-reach stays at 40e265dc3.')
+text = '\n'.join(P) + '\n'
+assert chr(64) not in text
+text.encode('ascii')
+open('out/work/wt-report/line627-first-zero.md', 'w').write(text)
+print('written', len(P), 'lines')

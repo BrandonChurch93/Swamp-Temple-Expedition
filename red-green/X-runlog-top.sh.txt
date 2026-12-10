@@ -1,0 +1,17 @@
+#!/bin/bash
+# runlog-top.sh <log name> <note> <command...>: runs the command in the current folder and writes a raw log whose HEAD
+# carries who, head, the tree against the head, when, command and rc; the raw output follows.
+name="$1"; note="$2"; shift 2
+log=/home/user/workspace/Swamp-Temple-Expedition/out/work/red-green/$name
+tmp="$log.raw.tmp"
+who="who: engine_builder, in out/work/wt-reclist, branch $(git rev-parse --abbrev-ref HEAD), HEAD $(git rev-parse HEAD)"
+tree="tree against that head (git status --short, whole; nothing listed = equal): $(git status --short | tr '\n' ';')"
+when="when: started $(TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d')"
+NO_COLOR=1 "$@" > "$tmp" 2>&1; rc=$?
+{
+  echo "$who"; echo "$tree"; echo "$when; ended $(TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d')"
+  echo "what: $note"; echo "command: $*"; echo "rc $rc"
+  echo "--- output, raw ---"; cat "$tmp"; echo "--- end of output ---"
+} > "$log"
+mv "$tmp" /home/user/workspace/Swamp-Temple-Expedition/out/work/scratch/ 2>/dev/null || true
+echo "$name rc $rc"

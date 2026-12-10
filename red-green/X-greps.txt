@@ -1,0 +1,51 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 40e265dc3d58890fbffe89ad23ea4c9b971b92f6; the report tree out/work/wt-report at c24c1b01204a044efd0e06d1c160488eabf63d2f (agent/core-state-report)
+tree against that head (git status --short, whole): ?? node_modules;
+when: 12:44:10 PM MT, Dec 10
+what: n3760, readings by grep and git for the paper's sections 1, 6 and 8 (no test run): where the figure 66 stands, when it came into the file, and that src/core/letters.ts does not read the key. Made after the short re-read of 12:41 to 12:42 PM and after the two times were mailed anew (12:42 PM).
+--- command: grep -n -i least src/core/letters.ts ---
+rc 1
+--- command: grep -n leastReachPx: src/core/words.ts ---
+45:  leastReachPx: number;
+93:    leastReachPx: e.wordsStrongerLeastPx > 0 ? e.wordsStrongerLeastPx : 0,
+230:function leastReachRead(leastReachPx: number): { uniform: string; top: string; widen: string; shadow: string } {
+rc 0
+--- command: sed -n 285p src/core/letters.ts ---
+  const wide = f.widePx === f.reachPx ? shadow : softened(f.widePx);
+rc 0
+--- command: git log -Sabout 66 of its 81 --format=%H committed %cI -- src/core/letters.test.ts ---
+363e9a48e1d5a1a32281ec0cfc5c8ac91ee94bdb committed 2026-12-10T13:42:49Z
+rc 0
+--- command: git show 363e9a48e1d5a1a32281ec0cfc5c8ac91ee94bdb:src/core/letters.test.ts | grep -n 'about 66 of its 81' ---
+627:      // short of its reach (MEASURED Dec 10, 2026, by a probe on this file's pictures: about 66 of its 81 pixels), and there the
+rc 0
+--- command: grep -n 66 src/core/letters.test.ts ---
+627:      // short of its reach (MEASURED Dec 10, 2026, by a probe on this file's pictures: about 66 of its 81 pixels), and there the
+rc 0
+--- command: grep -c  ../wt-report/red-green/W-probe-card.txt ---
+85
+rc 0
+--- command: sed -n 1,4p ../wt-report/red-green/W-probe-card.txt ---
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 363e9a48e1d5a1a32281ec0cfc5c8ac91ee94bdb
+tree against that head (git status --short -- src tests; nothing listed = equal): ?? src/core/w-probe.test.ts;
+when: 6:45 AM MT, Dec 10
+what: A PROBE on the head 363e9a48e, not a test of the tree (scratch src/core/w-probe.test.ts, untracked, kept as out/work/red-green/W-probe-card.test.ts.txt): for each of the 8 messages, at a capital in pixels and a least, how many sampled places (every third pixel each way) hold a widened shadow where the wide picture's BYTE is 0 (wide0 .. lit .. max of 255) and where the place lies beyond the wide reach from any lowered stroke by geometry (far .. lit). least1000000000 = the most the bound allows.
+rc 0
+--- command: grep -n 66 ../wt-report/red-green/W-probe-card.txt ---
+rc 1
+--- command: grep -n 66 ../wt-report/red-green/W-probe-card.test.ts.txt ---
+rc 1
+--- command: grep -n about 66 ../wt-report/words-reach-laid.md ---
+39:   sampled places lit in the first message). The reason: the wide picture's BYTES round to nothing at about 66 of its
+rc 0
+--- command: grep -n about 66\|45 or 46 ../wt-report/way3-rim-or-card.md ---
+306:Also MEASURED there: the wide picture's byte has rounded to 0 from 45 or 46 px on, of its 81 (letters.test.ts 627 says
+307:"about 66 of its 81 pixels" of the same thing by an older probe: that figure and this one read against each other;
+rc 0
+--- command: grep -rn --include=*.md --include=*.txt -l about 66 of its ../wt-report ---
+../wt-report/red-green/V-paper-gen.py.txt
+../wt-report/way3-rim-or-card.md
+../wt-report/words-reach-laid.md
+rc 0
+--- added 12:45:15 PM MT, Dec 10, from the repo's root; command: TZ=America/Boise stat -c '%w | %y | %n' out/work/red-green/X-probe-627.txt (the log's birth time | its last change) ---
+2026-12-10 12:38:46.310545241 -0700 | 2026-12-10 12:38:46.330545241 -0700 | out/work/red-green/X-probe-627.txt
+rc 0
