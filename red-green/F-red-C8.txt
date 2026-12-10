@@ -1,0 +1,76 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 04ab0220e145ff7836f284e94192afb7e016f9c7
+when: 12:44 AM MT, Dec 10
+what: broken copy C8: the opening copy keeps the rows handed in, uncopied and unsorted
+command: timeout 120 npx vitest run tests/core/frame-list.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| tests/core/frame-list.test.ts (13 tests | 1 failed) 70ms
+     ✓ the text is the JSON of the rows sorted by part, each with part, unit and pieces in that order and no more, without spaces; the list handed in is left as it was 2ms
+     ✓ the sum is the sha256 of that text in hex, and null where the page is given none 2ms
+     ✓ a draw of the opening's own list: the word draw, the counts, the two sums equal, nobody joined and nobody left 2ms
+     ✓ a part gained and one lost: the one row in joined, the one id in left, the draw's sum its own and the opening's sum unmoved 1ms
+     ✓ a part that stands in at both with another count, or under another unit, is told in joined with its row of this draw; joined and left are sorted 2ms
+     ✓ the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay 30ms
+     × the opening copy is the page's own: its rows are sorted and a later change of the list it was made from does not reach it 10ms
+     ✓ a page with no sum: both sums are null and the rest is told as ever 0ms
+     ✓ before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once 11ms
+     ✓ the drawer is read in the step of the draw: a list it is shown while the sums are made does not reach the frame's object 4ms
+     ✓ a page whose run starts again before it is open keeps the copy of the show after that start 3ms
+     ✓ one keeping for the page, made with the page's one way to a sum; every show of the world is told to it, after the drawer was shown 1ms
+     ✓ a frame of a take awaits the object after its draw and lays it into the record it returns 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > the opening copy is the page's own: its rows are sorted and a later change of the list it was made from does not reach it
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+@@ -1,19 +1,24 @@
+  {
+    "rows": [
+      {
++       "part": "fix.pool",
++       "pieces": 9,
++       "unit": "fix",
++     },
++     {
+        "part": "fix.arch",
+        "pieces": 3,
+        "unit": "fix",
+      },
+      {
+        "part": "fix.bank",
+        "pieces": 2,
+        "unit": "fix",
+      },
+      {
+-       "part": "fix.pool",
++       "part": "fix.late",
+        "pieces": 1,
+        "unit": "fix",
+      },
+    ],
+    "sha256": "90bca9b8ee7ec9a7bfa1f5bda83d23fa04859bd035fc16cfcc6c4292c49132a4",
+
+ ❯ tests/core/frame-list.test.ts:155:18
+    153|     handed[0].pieces = 9;
+    154|     handed.push({ part: 'fix.late', unit: 'fix', pieces: 1 });
+    155|     expect(kept).toEqual({ rows: JSON.parse(FIXED_TEXT), sha256: FIXED…
+       |                  ^
+    156|     expect(await standInsOfDraw(FIXED, kept, sha256Hex)).toMatchObject…
+    157|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  07:44:03
+   Duration  613ms (transform 232ms, setup 0ms, import 375ms, tests 70ms, environment 0ms)
+
+--- end of output ---
+rc 1

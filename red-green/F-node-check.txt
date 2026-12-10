@@ -1,0 +1,7 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 04ab0220e145ff7836f284e94192afb7e016f9c7
+when: 12:44 AM MT, Dec 10
+what: the page test's file parses (its lines are text, NOT RUN)
+command: node --check tests/core/page.test.mjs
+--- output, raw ---
+--- end of output ---
+rc 0

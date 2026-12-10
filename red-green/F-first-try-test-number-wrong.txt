@@ -1,0 +1,42 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 04ab0220e145ff7836f284e94192afb7e016f9c7
+when: 12:40 AM MT, Dec 10
+what: the new test file on the new sources
+command: timeout 120 npx vitest run tests/core/frame-list.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| tests/core/frame-list.test.ts (10 tests | 1 failed) 72ms
+     ✓ the text is the JSON of the rows sorted by part, each with part, unit and pieces in that order and no more, without spaces; the list handed in is left as it was 2ms
+     ✓ the sum is the sha256 of that text in hex, and null where the page is given none 3ms
+     ✓ a draw of the opening's own list: the word draw, the counts, the two sums equal, nobody joined and nobody left 2ms
+     ✓ a part gained and one lost: the one row in joined, the one id in left, the draw's sum its own and the opening's sum unmoved 1ms
+     ✓ a part that stands in at both with another count, or under another unit, is told in joined with its row of this draw; joined and left are sorted 7ms
+     × the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay 33ms
+     ✓ a page with no sum: both sums are null and the rest is told as ever 0ms
+     ✓ before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once 13ms
+     ✓ the drawer is read in the step of the draw: a list it is shown while the sums are made does not reach the frame's object 5ms
+     ✓ a page whose run starts again before it is open keeps the copy of the show after that start 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay
+AssertionError: expected 227 to be less than 200
+ ❯ tests/core/frame-list.test.ts:143:26
+    141|     const far = await told(FIXED, gained(400));
+    142|     expect(far).toMatchObject({ parts: 400, pieces: 800, joined: null,…
+    143|     expect(bytesOf(far)).toBeLessThan(200);
+       |                          ^
+    144|     const gone = await told(gained(400), FIXED);
+    145|     expect(gone).toMatchObject({ parts: 3, pieces: 6, sha256: FIXED_SH…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  07:40:59
+   Duration  684ms (transform 242ms, setup 0ms, import 427ms, tests 72ms, environment 0ms)
+
+--- end of output ---
+rc 1

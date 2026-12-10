@@ -1,0 +1,21 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 04ab0220e145ff7836f284e94192afb7e016f9c7
+when: 12:44 AM MT, Dec 10
+what: after every broken copy was put back: the new file beside the files that stood (no existing expect changes value)
+command: timeout 200 npx vitest run tests/core/frame-list.test.ts tests/core/record-list.test.ts tests/core/standins.test.ts src/core/draw.test.ts tests/tools/record-list.test.mjs
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| tests/core/record-list.test.ts (3 tests) 34ms
+ ✓ |others| tests/core/frame-list.test.ts (13 tests) 86ms
+ ✓ |others| tests/core/standins.test.ts (27 tests) 109ms
+ ✓ |others| src/core/draw.test.ts (11 tests) 15ms
+ ✓ |others| tests/tools/record-list.test.mjs (6 tests) 19ms
+
+ Test Files  5 passed (5)
+      Tests  60 passed (60)
+   Start at  07:44:13
+   Duration  1.33s (transform 606ms, setup 0ms, import 1.73s, tests 263ms, environment 0ms)
+
+--- end of output ---
+rc 0

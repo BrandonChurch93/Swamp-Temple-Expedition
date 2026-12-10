@@ -1,0 +1,118 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 04ab0220e145ff7836f284e94192afb7e016f9c7
+when: 12:43 AM MT, Dec 10
+what: broken copy C6: openingSha256 tells the draw's sum, not the opening copy's
+command: timeout 120 npx vitest run tests/core/frame-list.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| tests/core/frame-list.test.ts (13 tests | 4 failed) 44ms
+     ✓ the text is the JSON of the rows sorted by part, each with part, unit and pieces in that order and no more, without spaces; the list handed in is left as it was 2ms
+     ✓ the sum is the sha256 of that text in hex, and null where the page is given none 2ms
+     ✓ a draw of the opening's own list: the word draw, the counts, the two sums equal, nobody joined and nobody left 2ms
+     × a part gained and one lost: the one row in joined, the one id in left, the draw's sum its own and the opening's sum unmoved 9ms
+     ✓ a part that stands in at both with another count, or under another unit, is told in joined with its row of this draw; joined and left are sorted 3ms
+     × the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay 2ms
+     ✓ the opening copy is the page's own: its rows are sorted and a later change of the list it was made from does not reach it 1ms
+     ✓ a page with no sum: both sums are null and the rest is told as ever 0ms
+     × before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once 12ms
+     × the drawer is read in the step of the draw: a list it is shown while the sums are made does not reach the frame's object 5ms
+     ✓ a page whose run starts again before it is open keeps the copy of the show after that start 3ms
+     ✓ one keeping for the page, made with the page's one way to a sum; every show of the world is told to it, after the drawer was shown 1ms
+     ✓ a frame of a take awaits the object after its draw and lays it into the record it returns 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > a part gained and one lost: the one row in joined, the one id in left, the draw's sum its own and the opening's sum unmoved
+AssertionError: expected { listOf: 'draw', parts: 3, …(5) } to deeply equal { listOf: 'draw', parts: 3, …(5) }
+
+- Expected
++ Received
+
+@@ -8,10 +8,10 @@
+    ],
+    "left": [
+      "fix.bank",
+    ],
+    "listOf": "draw",
+-   "openingSha256": "90bca9b8ee7ec9a7bfa1f5bda83d23fa04859bd035fc16cfcc6c4292c49132a4",
++   "openingSha256": "d0c3c62ccb4279cd75a1e3a196b696cb42bf2ba92bfa8726d86df0c87ec208c9",
+    "parts": 3,
+    "pieces": 5,
+    "sha256": "d0c3c62ccb4279cd75a1e3a196b696cb42bf2ba92bfa8726d86df0c87ec208c9",
+  }
+
+ ❯ tests/core/frame-list.test.ts:85:20
+     83|   it('a part gained and one lost: the one row in joined, the one id in…
+     84|     const object = await told(FIXED, MOVED);
+     85|     expect(object).toEqual({
+       |                    ^
+     86|       listOf: LIST_OF.draw, parts: 3, pieces: 5, sha256: MOVED_SHA256,…
+     87|       joined: [{ part: 'fix.idol', unit: 'fix', pieces: 1 }], left: ['…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay
+AssertionError: expected [ 4, 8, …(2) ] to deeply equal [ 4, 8, …(2) ]
+
+- Expected
++ Received
+
+  [
+    4,
+    8,
+    "d23b15c59a967167820fcca08465fa44e73c14ceba811d465e0a6b3c14a0639f",
+-   "90bca9b8ee7ec9a7bfa1f5bda83d23fa04859bd035fc16cfcc6c4292c49132a4",
++   "d23b15c59a967167820fcca08465fa44e73c14ceba811d465e0a6b3c14a0639f",
+  ]
+
+ ❯ tests/core/frame-list.test.ts:127:82
+    125|       const object = await told(FIXED, drawn);
+    126|       expect(bytesOf(object)).toBeLessThanOrEqual(STAND_INS_OF_DRAW_CA…
+    127|       expect([object.parts, object.pieces, object.sha256, object.openi…
+       |                                                                                  ^
+    128|       // The whole object as this test makes it itself: it is told who…
+    129|       const whole = { ...object, joined: gained(n), left: [] };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > the page keeps one copy of its opening list and tells each frame against it > before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once
+AssertionError: expected '4a7b9f5341e0af7bb06f7ffa3302a499f0b8e…' to be '70288ecceea9d36ac05a4dc532b2e755e69c8…' // Object.is equality
+
+Expected: "70288ecceea9d36ac05a4dc532b2e755e69c80e72faa2d9a87645c109ae6fb0b"
+Received: "4a7b9f5341e0af7bb06f7ffa3302a499f0b8e81dc63722afaf575fc7542b6480"
+
+ ❯ tests/core/frame-list.test.ts:220:34
+    218|     const atLater = world.standInParts();
+    219|     const second = (await lists.ofDraw(world))!;
+    220|     expect(second.openingSha256).toBe(openingSum);
+       |                                  ^
+    221|     expect(second.sha256).toBe(sha256OfNode(sumTextOf(atLater)));
+    222|     expect(second.sha256).not.toBe(openingSum);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > the page keeps one copy of its opening list and tells each frame against it > the drawer is read in the step of the draw: a list it is shown while the sums are made does not reach the frame's object
+AssertionError: expected '4a7b9f5341e0af7bb06f7ffa3302a499f0b8e…' to be '70288ecceea9d36ac05a4dc532b2e755e69c8…' // Object.is equality
+
+Expected: "70288ecceea9d36ac05a4dc532b2e755e69c80e72faa2d9a87645c109ae6fb0b"
+Received: "4a7b9f5341e0af7bb06f7ffa3302a499f0b8e81dc63722afaf575fc7542b6480"
+
+ ❯ tests/core/frame-list.test.ts:252:34
+    250|     expect(object.left).toEqual([pool.part]);
+    251|     // Nor does a later change of the drawer's list reach the copy tha…
+    252|     expect(object.openingSha256).toBe(sha256OfNode(sumTextOf(world.sta…
+       |                                  ^
+    253|   });
+    254|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 9 passed (13)
+   Start at  07:44:00
+   Duration  604ms (transform 245ms, setup 0ms, import 390ms, tests 44ms, environment 0ms)
+
+--- end of output ---
+rc 1

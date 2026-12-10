@@ -1,0 +1,10 @@
+import sys
+p='src/capture/interface.ts'; s=open(p).read()
+B={
+ 'I1': ("    frameLists.shown(grey!);\n",""),
+ 'I2': ("      const standIns = drawsWorld ? await frameLists.ofDraw(grey!) : null;\n      if (standIns !== null) record.standInsOfDraw = standIns;\n",""),
+ 'I3': ("      const record = drawAt(index / config.clock.captureFps, { kind: 'frame', index, tick, take: take.id });\n","      const record = drawAt(index / config.clock.captureFps, { kind: 'frame', index, tick, take: take.id });\n      await modelsSettled();\n"),
+}
+a,b=B[sys.argv[1]]
+assert s.count(a)==1, sys.argv[1]
+open(p,'w').write(s.replace(a,b))

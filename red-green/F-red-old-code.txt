@@ -1,0 +1,207 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 04ab0220e145ff7836f284e94192afb7e016f9c7
+when: 12:43 AM MT, Dec 10
+what: the new test file (final, 13 cases) on the old sources (src/capture/record-list.ts and interface.ts as at HEAD)
+command: timeout 120 npx vitest run tests/core/frame-list.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| tests/core/frame-list.test.ts (13 tests | 13 failed) 46ms
+     × the text is the JSON of the rows sorted by part, each with part, unit and pieces in that order and no more, without spaces; the list handed in is left as it was 7ms
+     × the sum is the sha256 of that text in hex, and null where the page is given none 1ms
+     × a draw of the opening's own list: the word draw, the counts, the two sums equal, nobody joined and nobody left 1ms
+     × a part gained and one lost: the one row in joined, the one id in left, the draw's sum its own and the opening's sum unmoved 1ms
+     × a part that stands in at both with another count, or under another unit, is told in joined with its row of this draw; joined and left are sorted 1ms
+     × the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay 5ms
+     × the opening copy is the page's own: its rows are sorted and a later change of the list it was made from does not reach it 1ms
+     × a page with no sum: both sums are null and the rest is told as ever 1ms
+     × before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once 1ms
+     × the drawer is read in the step of the draw: a list it is shown while the sums are made does not reach the frame's object 1ms
+     × a page whose run starts again before it is open keeps the copy of the show after that start 1ms
+     × one keeping for the page, made with the page's one way to a sum; every show of the world is told to it, after the drawer was shown 24ms
+     × a frame of a take awaits the object after its draw and lays it into the record it returns 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > the text and the sum of a list of stand-in parts > the text is the JSON of the rows sorted by part, each with part, unit and pieces in that order and no more, without spaces; the list handed in is left as it was
+TypeError: sumTextOf is not a function
+ ❯ tests/core/frame-list.test.ts:54:12
+     52|   it('the text is the JSON of the rows sorted by part, each with part,…
+     53|     const before = JSON.stringify(FIXED);
+     54|     expect(sumTextOf(FIXED)).toBe(FIXED_TEXT);
+       |            ^
+     55|     expect(JSON.stringify(FIXED)).toBe(before);
+     56|     // The order the rows come in changes nothing, and neither does a …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > the text and the sum of a list of stand-in parts > the sum is the sha256 of that text in hex, and null where the page is given none
+TypeError: sha256Hex is not a function
+ ❯ tests/core/frame-list.test.ts:64:18
+     62|
+     63|   it('the sum is the sha256 of that text in hex, and null where the pa…
+     64|     expect(await sha256Hex(FIXED_TEXT)).toBe(FIXED_SHA256);
+       |                  ^
+     65|     expect(sha256OfNode(FIXED_TEXT)).toBe(FIXED_SHA256);
+     66|     expect(await sha256Hex(sumTextOf(MOVED))).toBe(MOVED_SHA256);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > a draw of the opening's own list: the word draw, the counts, the two sums equal, nobody joined and nobody left
+TypeError: openingListOf is not a function
+ ❯ told tests/core/frame-list.test.ts:47:30
+     45| /** The object of a draw of `rows` on a page that opened with `opening…
+     46| const told = async (opening: readonly ListStandIn[], rows: readonly Li…
+     47|   standInsOfDraw(rows, await openingListOf(opening, sum), sum);
+       |                              ^
+     48|
+     49| afterEach(() => vi.unstubAllGlobals());
+ ❯ tests/core/frame-list.test.ts:77:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > a part gained and one lost: the one row in joined, the one id in left, the draw's sum its own and the opening's sum unmoved
+TypeError: openingListOf is not a function
+ ❯ told tests/core/frame-list.test.ts:47:30
+     45| /** The object of a draw of `rows` on a page that opened with `opening…
+     46| const told = async (opening: readonly ListStandIn[], rows: readonly Li…
+     47|   standInsOfDraw(rows, await openingListOf(opening, sum), sum);
+       |                              ^
+     48|
+     49| afterEach(() => vi.unstubAllGlobals());
+ ❯ tests/core/frame-list.test.ts:84:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > a part that stands in at both with another count, or under another unit, is told in joined with its row of this draw; joined and left are sorted
+TypeError: openingListOf is not a function
+ ❯ told tests/core/frame-list.test.ts:47:30
+     45| /** The object of a draw of `rows` on a page that opened with `opening…
+     46| const told = async (opening: readonly ListStandIn[], rows: readonly Li…
+     47|   standInsOfDraw(rows, await openingListOf(opening, sum), sum);
+       |                              ^
+     48|
+     49| afterEach(() => vi.unstubAllGlobals());
+ ❯ tests/core/frame-list.test.ts:103:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay
+AssertionError: expected undefined to be 2000 // Object.is equality
+
+- Expected:
+2000
+
++ Received:
+undefined
+
+ ❯ tests/core/frame-list.test.ts:119:41
+    117|
+    118|   it('the cap: the object never weighs more than 2,000 bytes; where it…
+    119|     expect(STAND_INS_OF_DRAW_CAP_BYTES).toBe(2000);
+       |                                         ^
+    120|     const gained = (n: number): ListStandIn[] => Array.from({ length: …
+    121|     let lastNamed = -1;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > the opening copy is the page's own: its rows are sorted and a later change of the list it was made from does not reach it
+TypeError: openingListOf is not a function
+ ❯ tests/core/frame-list.test.ts:152:24
+    150|   it('the opening copy is the page\'s own: its rows are sorted and a l…
+    151|     const handed: ListStandIn[] = FIXED.map((row) => ({ ...row }));
+    152|     const kept = await openingListOf(handed, sha256Hex);
+       |                        ^
+    153|     handed[0].pieces = 9;
+    154|     handed.push({ part: 'fix.late', unit: 'fix', pieces: 1 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > what a frame's record tells of the stand-in parts of its own list > a page with no sum: both sums are null and the rest is told as ever
+TypeError: openingListOf is not a function
+ ❯ told tests/core/frame-list.test.ts:47:30
+     45| /** The object of a draw of `rows` on a page that opened with `opening…
+     46| const told = async (opening: readonly ListStandIn[], rows: readonly Li…
+     47|   standInsOfDraw(rows, await openingListOf(opening, sum), sum);
+       |                              ^
+     48|
+     49| afterEach(() => vi.unstubAllGlobals());
+ ❯ tests/core/frame-list.test.ts:161:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > the page keeps one copy of its opening list and tells each frame against it > before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once
+TypeError: FrameLists is not a constructor
+ ❯ tests/core/frame-list.test.ts:202:19
+    200|     const sums: string[] = [];
+    201|     const counted = async (text: string): Promise<string | null> => { …
+    202|     const lists = new FrameLists(counted);
+       |                   ^
+    203|     const world = new StandInWorld(numbers);
+    204|     expect(await lists.ofDraw(world)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > the page keeps one copy of its opening list and tells each frame against it > the drawer is read in the step of the draw: a list it is shown while the sums are made does not reach the frame's object
+TypeError: FrameLists is not a constructor
+ ❯ tests/core/frame-list.test.ts:240:19
+    238|
+    239|   it('the drawer is read in the step of the draw: a list it is shown w…
+    240|     const lists = new FrameLists(sha256Hex);
+       |                   ^
+    241|     const world = new StandInWorld(numbers);
+    242|     world.show(opening);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > the page keeps one copy of its opening list and tells each frame against it > a page whose run starts again before it is open keeps the copy of the show after that start
+TypeError: FrameLists is not a constructor
+ ❯ tests/core/frame-list.test.ts:256:19
+    254|
+    255|   it('a page whose run starts again before it is open keeps the copy o…
+    256|     const lists = new FrameLists(sha256Hex);
+       |                   ^
+    257|     const world = new StandInWorld(numbers);
+    258|     world.show(opening);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > where the page tells its keeping (src/capture/interface.ts, read as text) > one keeping for the page, made with the page's one way to a sum; every show of the world is told to it, after the drawer was shown
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/core/frame-list.test.ts:283:44
+    281|
+    282|   it('one keeping for the page, made with the page\'s one way to a sum…
+    283|     expect(count(text, 'new FrameLists(')).toBe(1);
+       |                                            ^
+    284|     expect(count(text, 'const frameLists = new FrameLists(sha256Hex);'…
+    285|     // The sum is made in one place, src/capture/record-list.ts: the p…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > where the page tells its keeping (src/capture/interface.ts, read as text) > a frame of a take awaits the object after its draw and lays it into the record it returns
+AssertionError: expected -1 to be greater than 0
+ ❯ tests/core/frame-list.test.ts:298:18
+    296|     const asked = frame.indexOf('const standIns = drawsWorld ? await f…
+    297|     const laid = frame.indexOf('if (standIns !== null) record.standIns…
+    298|     expect(draw).toBeGreaterThan(0);
+       |                  ^
+    299|     expect(asked).toBeGreaterThan(draw);
+    300|     expect(laid).toBeGreaterThan(asked);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed (13)
+   Start at  07:43:46
+   Duration  623ms (transform 219ms, setup 0ms, import 369ms, tests 46ms, environment 0ms)
+
+--- end of output ---
+rc 1

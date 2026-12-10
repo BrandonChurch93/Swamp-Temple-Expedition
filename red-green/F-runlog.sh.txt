@@ -1,0 +1,14 @@
+#!/bin/bash
+# runlog.sh <log name> <note> <command...>: runs the command in the current folder and writes a raw log with who, command and rc.
+name="$1"; note="$2"; shift 2
+log=/home/user/workspace/Swamp-Temple-Expedition/out/work/red-green/$name
+{
+  echo "who: engine_builder, in out/work/wt-reclist, branch $(git rev-parse --abbrev-ref HEAD), HEAD $(git rev-parse HEAD)"
+  echo "when: $(TZ=America/Boise date '+%-I:%M %p MT, %b %-d')"
+  echo "what: $note"
+  echo "command: $*"
+  echo "--- output, raw ---"
+} > "$log"
+NO_COLOR=1 "$@" >> "$log" 2>&1; rc=$?
+echo "--- end of output ---" >> "$log"; echo "rc $rc" >> "$log"
+echo "$name rc $rc"

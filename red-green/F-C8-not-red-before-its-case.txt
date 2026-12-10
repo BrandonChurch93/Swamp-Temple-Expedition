@@ -1,0 +1,17 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 04ab0220e145ff7836f284e94192afb7e016f9c7
+when: 12:41 AM MT, Dec 10
+what: broken copy C8: the opening copy keeps the rows handed in, uncopied and unsorted
+command: timeout 120 npx vitest run tests/core/frame-list.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| tests/core/frame-list.test.ts (10 tests) 65ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  07:41:53
+   Duration  682ms (transform 246ms, setup 0ms, import 409ms, tests 65ms, environment 0ms)
+
+--- end of output ---
+rc 0

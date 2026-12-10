@@ -1,0 +1,56 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 04ab0220e145ff7836f284e94192afb7e016f9c7
+when: 12:43 AM MT, Dec 10
+what: broken copy I3: frame() awaits something between its draw and the reading of the drawer
+command: timeout 120 npx vitest run tests/core/frame-list.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| tests/core/frame-list.test.ts (13 tests | 1 failed) 64ms
+     ✓ the text is the JSON of the rows sorted by part, each with part, unit and pieces in that order and no more, without spaces; the list handed in is left as it was 2ms
+     ✓ the sum is the sha256 of that text in hex, and null where the page is given none 2ms
+     ✓ a draw of the opening's own list: the word draw, the counts, the two sums equal, nobody joined and nobody left 2ms
+     ✓ a part gained and one lost: the one row in joined, the one id in left, the draw's sum its own and the opening's sum unmoved 1ms
+     ✓ a part that stands in at both with another count, or under another unit, is told in joined with its row of this draw; joined and left are sorted 2ms
+     ✓ the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay 28ms
+     ✓ the opening copy is the page's own: its rows are sorted and a later change of the list it was made from does not reach it 1ms
+     ✓ a page with no sum: both sums are null and the rest is told as ever 0ms
+     ✓ before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once 11ms
+     ✓ the drawer is read in the step of the draw: a list it is shown while the sums are made does not reach the frame's object 5ms
+     ✓ a page whose run starts again before it is open keeps the copy of the show after that start 2ms
+     ✓ one keeping for the page, made with the page's one way to a sum; every show of the world is told to it, after the drawer was shown 1ms
+     × a frame of a take awaits the object after its draw and lays it into the record it returns 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > where the page tells its keeping (src/capture/interface.ts, read as text) > a frame of a take awaits the object after its draw and lays it into the record it returns
+AssertionError: expected 'const record = drawAt(index / config.…' not to match /\bawait\b/
+
+- Expected:
+/\bawait\b/
+
++ Received:
+"const record = drawAt(index / config.clock.captureFps, { kind: 'frame', index, tick, take: take.id });
+      await modelsSettled();
+      // The stand-in parts of this frame's own list, against the page's copy of its opening list (./record-list.ts,
+      // standInsOfDraw): read from the drawer in the same step as the draw, before the sum is awaited.
+      "
+
+ ❯ tests/core/frame-list.test.ts:303:42
+    301|     expect(frame.indexOf('return record;')).toBeGreaterThan(laid);
+    302|     // Nothing is awaited between the draw and the reading of the draw…
+    303|     expect(frame.slice(draw, asked)).not.toMatch(/\bawait\b/);
+       |                                          ^
+    304|     expect(count(text, 'frameLists.ofDraw(')).toBe(1);
+    305|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  07:43:51
+   Duration  638ms (transform 233ms, setup 0ms, import 384ms, tests 64ms, environment 0ms)
+
+--- end of output ---
+rc 1

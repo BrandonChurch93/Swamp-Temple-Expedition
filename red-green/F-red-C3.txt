@@ -1,0 +1,49 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 04ab0220e145ff7836f284e94192afb7e016f9c7
+when: 12:43 AM MT, Dec 10
+what: broken copy C3: every show replaces the page's copy of its opening list
+command: timeout 120 npx vitest run tests/core/frame-list.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| tests/core/frame-list.test.ts (13 tests | 1 failed) 64ms
+     ✓ the text is the JSON of the rows sorted by part, each with part, unit and pieces in that order and no more, without spaces; the list handed in is left as it was 2ms
+     ✓ the sum is the sha256 of that text in hex, and null where the page is given none 2ms
+     ✓ a draw of the opening's own list: the word draw, the counts, the two sums equal, nobody joined and nobody left 2ms
+     ✓ a part gained and one lost: the one row in joined, the one id in left, the draw's sum its own and the opening's sum unmoved 1ms
+     ✓ a part that stands in at both with another count, or under another unit, is told in joined with its row of this draw; joined and left are sorted 3ms
+     ✓ the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay 28ms
+     ✓ the opening copy is the page's own: its rows are sorted and a later change of the list it was made from does not reach it 1ms
+     ✓ a page with no sum: both sums are null and the rest is told as ever 0ms
+     × before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once 16ms
+     ✓ the drawer is read in the step of the draw: a list it is shown while the sums are made does not reach the frame's object 4ms
+     ✓ a page whose run starts again before it is open keeps the copy of the show after that start 2ms
+     ✓ one keeping for the page, made with the page's one way to a sum; every show of the world is told to it, after the drawer was shown 1ms
+     ✓ a frame of a take awaits the object after its draw and lays it into the record it returns 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > the page keeps one copy of its opening list and tells each frame against it > before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once
+AssertionError: expected '4a7b9f5341e0af7bb06f7ffa3302a499f0b8e…' to be '70288ecceea9d36ac05a4dc532b2e755e69c8…' // Object.is equality
+
+Expected: "70288ecceea9d36ac05a4dc532b2e755e69c80e72faa2d9a87645c109ae6fb0b"
+Received: "4a7b9f5341e0af7bb06f7ffa3302a499f0b8e81dc63722afaf575fc7542b6480"
+
+ ❯ tests/core/frame-list.test.ts:220:34
+    218|     const atLater = world.standInParts();
+    219|     const second = (await lists.ofDraw(world))!;
+    220|     expect(second.openingSha256).toBe(openingSum);
+       |                                  ^
+    221|     expect(second.sha256).toBe(sha256OfNode(sumTextOf(atLater)));
+    222|     expect(second.sha256).not.toBe(openingSum);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  07:43:55
+   Duration  633ms (transform 233ms, setup 0ms, import 400ms, tests 64ms, environment 0ms)
+
+--- end of output ---
+rc 1

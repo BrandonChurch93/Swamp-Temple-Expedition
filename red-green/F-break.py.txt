@@ -1,0 +1,15 @@
+import sys
+p='src/capture/record-list.ts'; s=open(p).read()
+B={
+ 'C1': ("    return before === undefined || before.unit !== row.unit || before.pieces !== row.pieces;\n","    return before === undefined;\n"),
+ 'C2': ("  return new TextEncoder().encode(JSON.stringify(whole)).length > STAND_INS_OF_DRAW_CAP_BYTES ? { ...said, joined: null, left: null } : whole;\n","  return whole;\n"),
+ 'C3': ("    this.opening ??= openingListOf(drawer.standInParts(), this.sum);\n","    this.opening = openingListOf(drawer.standInParts(), this.sum);\n"),
+ 'C4': ("    const rows = drawer.standInParts();\n    return standInsOfDraw(rows, await this.opening, this.sum);\n","    const kept = await this.opening;\n    return standInsOfDraw(drawer.standInParts(), kept, this.sum);\n"),
+ 'C5': ("  rows.map((row) => ({ part: row.part, unit: row.unit, pieces: row.pieces })).sort((a, b) => (a.part < b.part ? -1 : a.part > b.part ? 1 : 0));\n","  rows.map((row) => ({ part: row.part, unit: row.unit, pieces: row.pieces }));\n"),
+ 'C6': ("    openingSha256: opening.sha256,\n","    openingSha256: await sum(sumTextOf(drawn)),\n"),
+ 'C7': ("  const left = opening.rows.map((row) => row.part).filter((part) => !now.has(part)).sort();\n","  const left: string[] = opening.rows.map((row) => row.part).filter((part) => !now.has(part) && false);\n"),
+ 'C8': ("  return { rows: kept, sha256: await sum(sumTextOf(kept)) };\n","  return { rows: rows as ListStandIn[], sha256: await sum(sumTextOf(kept)) };\n"),
+}
+a,b=B[sys.argv[1]]
+assert s.count(a)==1, sys.argv[1]
+open(p,'w').write(s.replace(a,b))
