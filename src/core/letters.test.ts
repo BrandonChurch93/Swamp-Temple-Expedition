@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from './config-facts.ts';
 import { finalSize } from './page-config.ts';
 import { facing, fill, letterPicture, lineSize, lineWidth, type LetterFont, type LetterNumbers, type PathStep } from './letters.ts';
-import { fadeOf, lightOf, sheetRead, strongerShareAt, wordsFragments, wordsNumbers } from './words.ts';
+import { fadeOf, LEAST_REACH_RING, leastReachShortPx, lightOf, sheetRead, strongerShareAt, wordsFragments, widestShadowAt, wordsNumbers } from './words.ts';
 import { wordsFont } from './words-font.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -422,5 +422,255 @@ describe('how sharp the letters\' sheet is read', () => {
     }
     // The number of sizes is a number handed to the shader, not a word of it: 1 and 2 compile the same text.
     expect(wordsFragments(2)).toEqual(wordsFragments(1));
+  });
+});
+
+describe('the least reach of the stronger shadow for a line drawn small', () => {
+  const e = CONFIG.engine;
+  const hz = CONFIG.clock.tickHz;
+  const look = wordsNumbers(e, hz);
+  const font = wordsFont();
+  const KEY = 'wordsStrongerShadowLeastReachPx';
+  /** How often a piece of text stands in a text. */
+  const times = (text: string, piece: string): number => text.split(piece).length - 1;
+  /**
+   * The smallest capital of the 26 desktop readings of the words, in pixels of the screen: a dated measure, by
+   * hands at a desktop of 1280 by 720, Dec 9, 2026 (agent/hands-report 4c4e7b8e0, records/reading.json and
+   * records/places.json: 26 records with capitalPx, the smallest machete.dropped and two more at this number).
+   */
+  const SMALLEST_DESKTOP_CAPITAL_PX = 19.2144;
+  /** The sha256 of the four texts of the words' shaders (among and alone, at 0 and at 1 sharper size) as main 6bb775351 had them before the key, taken there before the change. */
+  const BEFORE_THE_KEY_SHA256 = 'ec4a28a6aa0c2bf33be065398cf915e3ea728189f5c7109d72434249e93c9b72';
+  /** Every message of the config as the page fills it, filled once. */
+  let filled: ReturnType<typeof letterPicture>[] | null = null;
+  const pictures = (): ReturnType<typeof letterPicture>[] => (filled ??= messageTexts().map((text) => letterPicture(font, text, look)));
+  const reachesOf = (p: ReturnType<typeof letterPicture>): { near: number; wide: number } => ({ near: p.reachLetterHeights, wide: p.wideLetterHeights });
+  /** A filled line brought to a number of pixels a capital, each pixel the mean of what it covers: letters, shadow and wide picture, 0 to 1. */
+  const broughtTo = (p: ReturnType<typeof letterPicture>, capitalPx: number): { width: number; height: number; letters: Float64Array; shadow: Float64Array; wide: Float64Array } => {
+    const scale = p.pixelsPerLetterHeight / capitalPx;
+    const [width, height] = [Math.ceil(p.widthPx / scale), Math.ceil(p.heightPx / scale)];
+    const [letters, shadow, wide] = [new Float64Array(width * height), new Float64Array(width * height), new Float64Array(width * height)];
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        let [l, s, w] = [0, 0, 0];
+        for (let j = Math.floor(y * scale); j < Math.min(p.heightPx, (y + 1) * scale); j += 1) {
+          const tall = Math.min(j + 1, (y + 1) * scale) - Math.max(j, y * scale);
+          for (let i = Math.floor(x * scale); i < Math.min(p.widthPx, (x + 1) * scale); i += 1) {
+            const share = tall * (Math.min(i + 1, (x + 1) * scale) - Math.max(i, x * scale));
+            l += share * p.data[2 * (j * p.widthPx + i)];
+            s += share * p.data[2 * (j * p.widthPx + i) + 1];
+            w += share * p.wide[j * p.widthPx + i];
+          }
+        }
+        const whole = 255 * scale * scale;
+        [letters[y * width + x], shadow[y * width + x], wide[y * width + x]] = [l / whole, s / whole, w / whole];
+      }
+    }
+    return { width, height, letters, shadow, wide };
+  };
+
+  it('N1: is the key engine.wordsStrongerShadowLeastReachPx, never under 0', () => {
+    expect(look.leastReachPx).toBe(e[KEY]);
+    expect(e[KEY]).toBeGreaterThanOrEqual(0);
+    expect(typeof e[`${KEY}Note`]).toBe('string');
+    expect(wordsNumbers({ ...e, [KEY]: 0 }, hz).leastReachPx).toBe(0);
+    expect(wordsNumbers({ ...e, [KEY]: -3 }, hz).leastReachPx).toBe(0);
+    expect(wordsNumbers({ ...e, [KEY]: 2.5 }, hz).leastReachPx).toBe(2.5);
+  });
+
+  it('N2: at 0 the two shaders are the shaders of before the key, to the word', () => {
+    for (const steps of [0, 1]) {
+      const before = wordsFragments(steps);
+      for (const none of [0, -2, Number.NaN]) expect(wordsFragments(steps, none)).toEqual(before);
+      // No word of the least reach is compiled.
+      for (const text of [before.among, before.alone]) {
+        for (const word of ['uLeastReach', 'uSheet', 'uReaches', 'shortPx', 'capitalPx', 'pxAcross', 'pxDown', 'nearShadow', 'widest']) expect(text, word).not.toContain(word);
+      }
+    }
+    // And they are the texts main had before the key: their sum was taken there, before the change.
+    const [f0, f1] = [wordsFragments(0, 0), wordsFragments(1, 0)];
+    expect(createHash('sha256').update(JSON.stringify([f0.among, f0.alone, f1.among, f1.alone]), 'utf8').digest('hex')).toBe(BEFORE_THE_KEY_SHA256);
+  });
+
+  it('N3: lacks nothing for a line drawn large: none of the desktop readings is touched', () => {
+    // The capital the config gives at formats.preview from messages.readDistanceM, as the test of the numbers above has it.
+    const final = finalSize(CONFIG as { film: { finalResolution: string } });
+    const perM = final!.width / 2 / Math.tan((CONFIG.formats.captureFovDegrees * Math.PI) / 360);
+    const previewPx = (((perM * e.wordsLetterHeightM) / CONFIG.messages.readDistanceM) * CONFIG.formats.preview.width) / final!.width;
+    expect(previewPx).toBeGreaterThan(SMALLEST_DESKTOP_CAPITAL_PX);
+    expect(pictures().length).toBeGreaterThan(0);
+    for (const p of pictures()) {
+      // Exactly 0, so that the shader's branch is not entered and the near shadow is the sheet's own.
+      for (const capitalPx of [SMALLEST_DESKTOP_CAPITAL_PX, previewPx, 2 * previewPx, p.pixelsPerLetterHeight, 400]) {
+        expect(leastReachShortPx(capitalPx, reachesOf(p), look.leastReachPx), `${p.text} at ${capitalPx} pixels a capital`).toBe(0);
+      }
+      // The reach as a picture is filled is whole pixels: it is the key's reach or a little off it, and here not under it.
+      expect(p.reachLetterHeights).toBeGreaterThanOrEqual(e.wordsShadowReachLetterHeights);
+    }
+    // The room that leaves the desktop untouched: the key stays under the pixels the look's shadow reaches at the smallest capital read there.
+    expect(e[KEY]).toBeLessThan(e.wordsShadowReachLetterHeights * SMALLEST_DESKTOP_CAPITAL_PX);
+  });
+
+  it('N4: for a line drawn small it is the pixels the near shadow lacks, with no step, and never past the wide part', () => {
+    const reaches = { near: e.wordsShadowReachLetterHeights, wide: e.wordsStrongerShadowReachLetterHeights };
+    const least = 3;
+    // The least minus the pixels the near shadow reaches.
+    expect(leastReachShortPx(12, reaches, least)).toBeCloseTo(least - reaches.near * 12, 12);
+    expect(leastReachShortPx(9, reaches, least)).toBeCloseTo(least - reaches.near * 9, 12);
+    // It begins at the size where the near shadow reaches the least, at 0: no step there.
+    const begins = least / reaches.near;
+    expect(leastReachShortPx(begins, reaches, least)).toBeCloseTo(0, 12);
+    expect(leastReachShortPx(begins + 1e-6, reaches, least)).toBe(0);
+    expect(leastReachShortPx(begins - 1e-6, reaches, least)).toBeLessThan(1e-6);
+    // It grows as the line shrinks, down to the size where the wide part's own reach bounds it.
+    const bound = least / reaches.wide;
+    for (let c = begins - 0.25; c - 0.25 > bound; c -= 0.25) expect(leastReachShortPx(c - 0.25, reaches, least), `${c}`).toBeGreaterThan(leastReachShortPx(c, reaches, least));
+    // The widened near shadow never reaches past the wide part, at any size; and no size steps.
+    let last = 0;
+    for (let c = 0.05; c <= 40; c += 0.05) {
+      const short = leastReachShortPx(c, reaches, least);
+      expect(short).toBeGreaterThanOrEqual(0);
+      expect(reaches.near * c + short, `${c}`).toBeLessThanOrEqual(reaches.wide * c + 1e-12);
+      expect(Math.abs(short - last), `${c}`).toBeLessThanOrEqual(0.05 * reaches.wide + 1e-12);
+      last = short;
+    }
+    // Under the bound's size it is the room the wide part leaves.
+    expect(leastReachShortPx(2, reaches, least)).toBeCloseTo((reaches.wide - reaches.near) * 2, 12);
+    // No size, no least: nothing.
+    for (const none of [0, -1, Number.NaN]) {
+      expect(leastReachShortPx(none, reaches, least)).toBe(0);
+      expect(leastReachShortPx(9, reaches, none)).toBe(0);
+    }
+  });
+
+  it('N5: the widened shadow is the darkest of the sheet\'s shadow within the pixels that lack', () => {
+    const p = pictures()[0];
+    const small = broughtTo(p, 9);
+    const read = (x: number, y: number): number => (x >= 0 && y >= 0 && x < small.width && y < small.height ? small.shadow[Math.floor(y) * small.width + Math.floor(x)] : 0);
+    const shortPx = leastReachShortPx(9, reachesOf(p), look.leastReachPx);
+    expect(shortPx).toBeGreaterThan(1);
+    let [beside, wider] = [0, 0];
+    for (let y = 0; y < small.height; y += 1) {
+      for (let x = 0; x < small.width; x += 1) {
+        const [cx, cy] = [x + 0.5, y + 0.5];
+        const widest = widestShadowAt(read, cx, cy, shortPx);
+        // Never under the shadow at the place itself, nor at any of the twelve places.
+        expect(widest).toBeGreaterThanOrEqual(read(cx, cy));
+        for (const [across, down] of LEAST_REACH_RING) expect(widest).toBeGreaterThanOrEqual(read(cx + across * shortPx, cy + down * shortPx));
+        // With nothing lacking it is the shadow at the place.
+        expect(widestShadowAt(read, cx, cy, 0)).toBe(read(cx, cy));
+        // Two pixels from a stroke, in its row: no letter in the pixel, next to none in the pixel beside it, half a letter or more in the one after.
+        const lettersAt = (dx: number): number => (x + dx >= 0 && x + dx < small.width ? small.letters[y * small.width + x + dx] : 0);
+        if (lettersAt(0) === 0 && [-1, 1].some((side) => lettersAt(side) < 0.1 && lettersAt(2 * side) >= 0.5)) {
+          beside += 1;
+          if (widest > read(cx, cy)) wider += 1;
+        }
+      }
+    }
+    // There are such places in the line, and at each the widened shadow is over the shadow there.
+    expect(beside).toBeGreaterThan(0);
+    expect(wider).toBe(beside);
+  });
+
+  it('N6: never a card: beyond the reach from any stroke the widened shadow is nothing, in every message', () => {
+    /** Where a picture's pixels lie no more than `reach` pixels, across and down, from a pixel of `from`: the square a softening of that reach can fill. */
+    const within = (from: Uint8Array, width: number, height: number, reach: number): Uint8Array => {
+      const pass = (src: Uint8Array, lines: number, length: number, step: number, lineStep: number): Uint8Array => {
+        const out = new Uint8Array(src.length);
+        const sums = new Int32Array(length + 1);
+        for (let line = 0; line < lines; line += 1) {
+          for (let i = 0; i < length; i += 1) sums[i + 1] = sums[i] + src[line * lineStep + i * step];
+          for (let i = 0; i < length; i += 1) out[line * lineStep + i * step] = sums[Math.min(length, i + reach + 1)] - sums[Math.max(0, i - reach)] > 0 ? 1 : 0;
+        }
+        return out;
+      };
+      return pass(pass(from, height, width, 1, width), width, height, width, 1);
+    };
+    expect(pictures().length).toBeGreaterThan(0);
+    for (const p of pictures()) {
+      const [W, H] = [p.widthPx, p.heightPx];
+      // The strokes as the shadows are softened from them: the letters, laid lower by the drop.
+      const dropPx = Math.round(look.shadowDropLetterHeights * p.pixelsPerLetterHeight);
+      const lowered = new Uint8Array(W * H);
+      for (let j = dropPx; j < H; j += 1) for (let i = 0; i < W; i += 1) lowered[j * W + i] = p.data[2 * ((j - dropPx) * W + i)] > 0 ? 1 : 0;
+      const inReach = within(lowered, W, H, Math.round(p.wideLetterHeights * p.pixelsPerLetterHeight));
+      /** How many places hold a letter or a widened shadow, of those `beyondAt` names; every third pixel of the picture each way. */
+      const count = (capitalPx: number, shortPx: number, beyondAt: (at: number) => boolean): { beyond: number; lit: number } => {
+        // The shadow of the picture at a place of the screen, in pixels of the screen.
+        const scale = p.pixelsPerLetterHeight / capitalPx;
+        const read = (x: number, y: number): number => {
+          const [i, j] = [Math.floor(x * scale), Math.floor(y * scale)];
+          return i >= 0 && j >= 0 && i < W && j < H ? p.data[2 * (j * W + i) + 1] : 0;
+        };
+        let [beyond, lit] = [0, 0];
+        for (let j = 1; j < H; j += 3) {
+          for (let i = 1; i < W; i += 3) {
+            if (!beyondAt(j * W + i)) continue;
+            beyond += 1;
+            if (p.data[2 * (j * W + i)] !== 0 || widestShadowAt(read, (i + 0.5) / scale, (j + 0.5) / scale, shortPx) !== 0) lit += 1;
+          }
+        }
+        return { beyond, lit };
+      };
+      for (const capitalPx of [9, 4]) {
+        // The most the bound allows at this size: the least set far over what the wide part leaves.
+        const most = leastReachShortPx(capitalPx, reachesOf(p), 1e9);
+        expect(most).toBeCloseTo((p.wideLetterHeights - p.reachLetterHeights) * capitalPx, 9);
+        // Inside the line's box, beyond the wide part's reach from any stroke: no letter and no widened shadow, so the ground stands unchanged.
+        const far = count(capitalPx, most, (at) => inReach[at] === 0);
+        expect(far.beyond, `${p.text}: places beyond the reach from any stroke`).toBeGreaterThan(0);
+        expect(far.lit, `${p.text} at ${capitalPx} pixels a capital: places beyond the reach that hold a letter or a widened shadow`).toBe(0);
+      }
+      // At the far words' size (9 pixels a capital), at the key's number and at the top of its room, more holds: wherever the
+      // wide picture's own byte is nothing, the widened shadow is nothing, so no pixel is darkened that stood unchanged before.
+      // That does NOT hold at the most the bound allows, nor at 4 pixels a capital: the wide picture's bytes round to nothing
+      // short of its reach (MEASURED Dec 10, 2026, by a probe on this file's pictures: about 66 of its 81 pixels), and there the
+      // widened shadow lies inside the reach where the wide byte is 0. Inside the reach from a stroke; no card.
+      for (const least of [look.leastReachPx, 3.4586]) {
+        const bare = count(9, leastReachShortPx(9, reachesOf(p), least), (at) => p.wide[at] === 0);
+        expect(bare.beyond, `${p.text}: places where the wide picture is nothing`).toBeGreaterThan(0);
+        expect(bare.lit, `${p.text} at 9 pixels a capital, least ${least}: places where the wide picture is nothing that hold a letter or a widened shadow`).toBe(0);
+      }
+    }
+    // And where nothing covers a pixel the shader leaves it out, once: the ground stands unchanged there.
+    expect(times(wordsFragments(1, look.leastReachPx > 0 ? look.leastReachPx : 3).alone, 'if (cover <= 0.0) discard;')).toBe(1);
+  });
+
+  it('N7: over 0 the shader of a line alone reads the shadow at the twelve places of the list, and no other shader changes', () => {
+    // Eight on a ring of radius 1 and four on a ring of radius one half; no two the same.
+    expect(LEAST_REACH_RING.length).toBe(12);
+    const far = LEAST_REACH_RING.map(([across, down]) => Math.hypot(across, down));
+    expect(far.filter((r) => Math.abs(r - 1) < 1e-12).length).toBe(8);
+    expect(far.filter((r) => Math.abs(r - 0.5) < 1e-12).length).toBe(4);
+    for (const steps of [0, 1]) {
+      const before = wordsFragments(steps);
+      const after = wordsFragments(steps, 3);
+      expect(after.among).toBe(before.among);
+      expect(after.alone).not.toBe(before.alone);
+      expect(after.alone).not.toContain('undefined');
+      // Each place of the list stands in the text once, as the read of the sheet's shadow at that place.
+      expect(times(after.alone, 'widest = max(widest, textureGrad(uLetters, vUv + shortPx * (')).toBe(12);
+      const written = LEAST_REACH_RING.map(([across, down]) => `(${(across === 0 ? 0 : across).toFixed(8)} * pxAcross + ${(down === 0 ? 0 : down).toFixed(8)} * pxDown)`);
+      expect(new Set(written).size).toBe(12);
+      for (const place of written) expect(times(after.alone, place), place).toBe(1);
+      // The pixels that lack are the sum of leastReachShortPx, and the widened read comes in by the share of the stronger shadow.
+      expect(times(after.alone, 'max(0.0, min(uLeastReach - uReaches.x * capitalPx, (uReaches.y - uReaches.x) * capitalPx))')).toBe(1);
+      expect(times(after.alone, 'if (share > 0.0 && shortPx > 0.0) {')).toBe(1);
+      expect(times(after.alone, 'nearShadow = mix(t.g, widest, share);')).toBe(1);
+      // Every line of the shader of before stands in the new one, in its order, but the one that reads the near shadow: there the widened read stands for the sheet's own.
+      const lines = after.alone.split('\n');
+      const missing: string[] = [];
+      let at = 0;
+      for (const line of before.alone.split('\n')) {
+        const found = lines.indexOf(line, at);
+        if (found < 0) missing.push(line);
+        else at = found + 1;
+      }
+      const near = '  float near = min(1.0, t.g * mix(uSpread, uSpreadStrong, share)) * mix(uShadow, uShadowStrong, share);';
+      expect(missing).toEqual([near]);
+      expect(times(after.alone, near.replace('t.g * mix', 'nearShadow * mix'))).toBe(1);
+      // The least is a number handed to the shader, not a word of it.
+      expect(wordsFragments(steps, 2)).toEqual(after);
+    }
   });
 });
