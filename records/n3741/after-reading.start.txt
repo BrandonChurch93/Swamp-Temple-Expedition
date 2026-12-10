@@ -1,0 +1,1 @@
+start 9:51:53 AM MT | who hands_builder | head 8a5d88116979acbffd4b908a7add6ce32b1fa954 | free 1237 MB | cmd: SHOWCASE_FREE_LEAST_MB=600  npx vitest run tests/hands/reading.test.mjs
