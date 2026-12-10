@@ -1,0 +1,64 @@
+A FRAME'S RECORD TELLS THE STAND-IN PARTS OF ITS OWN LIST, IN AT MOST 2,000 BYTES A FRAME
+tools_builder, 11:27 PM MT, Dec 9, 2026, for n3692 point 4 (the lead's 11:19 PM, 2 c). A PAPER: nothing built, nothing drawn.
+Line numbers as on agent/tools-record-list 37b227ad9 (engine's files as on f1c4ee719). Engine has NOT read this: I reach
+engine only through the deputy. Every line marked ENGINE is mine to propose and engine's to confirm or change.
+
+1. WHY THE ROWS THEMSELVES DO NOT FIT (MEASURED, standins/frame-bytes.txt; 24 states of the world on main 8b2bb151c, in node)
+   The page's row form {part, unit, pieces}: 1,144 bytes for 15 stand-in parts, 1,206 for 16; about 77 bytes a row.
+   2,000 bytes hold about 25 rows. The register reads 31 stand-in rows (STATED, n3410): about 2,390 bytes. A world
+   drawn grey: about 26,000. So the rows fit today and stop fitting as soon as a few more parts stand in.
+
+2. THE FORM PROPOSED: THE DIFFERENCE AGAINST THE OPENING LIST, HELD BY A SUM
+   The tool already keeps the opening list beside every record (record.standIns, listOf opening). A frame's record
+   gains one object of its own, with its own word:
+     standInsOfDraw: { listOf: 'draw', parts: <n>, pieces: <n>, sha256: <of the sorted rows of this draw's list>,
+                       joined: [ {part, unit, pieces} of each part that stands in at this draw and not at the opening ],
+                       left:   [ the id of each part that stood in at the opening and does not at this draw ] }
+   Bytes (MEASURED on the same 24 states): 141 where the list equals the opening's (22 states), 202 with one part
+   joined (the escape at tick 900: the rising water). About 77 bytes more for each part joined, about 40 for each left.
+   THE CAP: where the object would pass 2,000 bytes, joined and left are written null and parts, pieces and sha256
+   stay (141 bytes). The record then says how many and which sum, and names no part: said, never guessed.
+
+3. WHICH SIDE WRITES WHAT
+   ENGINE (the page): src/capture/record-list.ts, listOfDraw, kind 'frame': the object above, from the drawer's
+     standInParts() at that draw and the opening list the page already holds for info(). The frame's flat
+     listOf: 'opening' stays as it is; partsOfList stays out of a frame. Only the page can write it: the drawer holds
+     the list of a frame only at that frame's draw.
+   TOOLS: tools/lib/record-list.mjs: listOfFrame(opening, drawn): the frame's own rows = opening + joined - left, taken
+     only where parts, pieces and the sha256 agree; else null. tools/still.mjs (a frame): where it is taken, the record's
+     standIns is that list and its word draw; else as today (opening). things goes on being asked after the draw (tick).
+     tools/seq.mjs writes one record a take: it keeps, for the take, the frames at which the sum changes, each with
+     its object (a few hundred bytes a change, not a frame). budget and determinism: nothing; they keep no frame's list.
+     tools/lib/parts-core.mjs, the preset kind: reads a frame's record only where its list says draw (it reads an
+     opening list today: the question in standins/record-list-laid.txt).
+
+4. THE WORD
+   No new value. draw, inside the new object: the list is the drawer's at that draw. opening and tick stay as they are.
+   The key's name standInsOfDraw is a proposal; engine may set another, the same in both places, held by the tools' test.
+
+5. EVERY EXISTING EXPECT THAT WOULD CHANGE VALUE
+   ENGINE tests/core/record-list.test.ts 94: expect(listOfDraw('frame', world)).toEqual({ listOf: LIST_OF.opening });
+          it gains the object. (55, 97 stand.) tests/core/page.test.mjs 2301 and 2303 stand (opening; no partsOfList).
+   TOOLS  tests/tools/record-list.test.mjs 27: expect(page).toContain("return { listOf: LIST_OF.opening };")
+          the page's line would read otherwise.
+          tests/tools/still.test.mjs 351: expect(made.record.listOf).toBe('opening'); a frame from a page that tells its
+          list would say draw. It stays opening for a page that tells none: kept as a second case, so 351 stands if the
+          fake page of that case tells none, and the new case is new. I would do it so: then NO tools expect but
+          record-list.test.mjs 27 changes value.
+          If the preset kind is narrowed to draw: tests/tools/parts.test.mjs, the case that begins at 364 (the preset
+          kind): its handed-in record (366, no expect) gains the object. Whether an expect of that case changes value:
+          UNKNOWN until laid; each named before it moves.
+
+6. THE TESTS, RED BEFORE AND GREEN AFTER
+   ENGINE: a frame whose list equals the opening's: parts, pieces, sum, joined [] and left []; one whose list gained a
+     part and lost one: both named; one over the cap: joined and left null; the object's bytes under 2,000 for a list of
+     400 parts. All in node (tests/core/record-list.test.ts); the page test once on a machine that runs it.
+   TOOLS: listOfFrame gives the frame's rows and refuses a sum, a count or a row that does not agree; a still of a frame
+     writes standIns with draw where the page tells, opening where not; seq keeps a change only where the sum changes;
+     parts-core's preset kind (if the lead rules so). Broken copies: a wrong sum taken; joined dropped; the cap passed.
+
+7. WHAT IT COSTS AND WHAT IS NOT KNOWN
+   Bytes a frame: 141 to about 300 on the world as it stands (MEASURED for 24 states, not for every frame of a take).
+   Time a frame: UNKNOWN for this form (engine's 0.04 ms is STATED, for the whole list; I measured none: no page).
+   In my measure a part's unit is taken as its id's first word: UNKNOWN whether that holds for every part; the page
+   reads the unit from the list itself, not from the id. NOT RUN: any page, any draw, any take.

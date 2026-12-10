@@ -1,0 +1,32 @@
+MEASURE for the frame paper (tools_builder): bytes of what a frame's record could tell of the stand-in parts of its own list.
+From standins/lists.json (the node run of n3669: the page's own seam on main 8b2bb151c, 24 states, nothing drawn). Bytes = UTF-8 length of JSON.stringify with no spaces.
+The row form is the page's (src/capture/record-list.ts, ListStandIn): {part, unit, pieces}. pieces is taken as 1 a part here (15 pieces of 15 parts at the start, MEASURED then); the unit is taken as the part id's first word, which is how the ids read; UNKNOWN whether every unit's id equals it.
+  start                    tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  start                    tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  start                    tick 600  stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  setback.boardwalk.end    tick 479  stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  setback.boardwalk.end    tick 479  stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  crossing                 tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  crossing                 tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  causeway                 tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  causeway                 tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  gate                     tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  logrun                   tick 135  stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  roots                    tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  roots                    tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  setback.roots.cutWebs    tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  flooded                  tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  flooded                  tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  sideroom                 tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  heart                    tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  escape                   tick 900  stand-in parts  16: rows  1206 bytes; ids alone   618; count+sha256+joined+left  202 (joined 1, left 0)
+  escape                   tick 900  stand-in parts  16: rows  1206 bytes; ids alone   618; count+sha256+joined+left  202 (joined 1, left 0)
+  setback.boardwalk.end    tick 479  stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  roots.rears              tick 60   stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  roots.rears              tick 60   stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+  boardwalk                tick 0    stand-in parts  15: rows  1144 bytes; ids alone   592; count+sha256+joined+left  141 (joined 0, left 0)
+the largest rows form among the 24 states: 1206 bytes
+mean id length 36.3 characters; about 77 bytes a row in the rows form; 2,000 bytes hold about 25 rows
+  31 stand-in parts: about 2,387 bytes in the rows form
+  54 stand-in parts: about 4,158 bytes in the rows form
+  340 stand-in parts: about 26,180 bytes in the rows form
