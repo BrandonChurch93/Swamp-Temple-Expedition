@@ -2,7 +2,7 @@
 // Everything is read by code: the layout, the config, the table, the drawing.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { faultsOf, standInsOf, type DrawList, type FolderDrawing, type Pose, type StandIn, type WaterShape } from '../../src/core/draw.ts';
+import { faultsOf, standInsOf, waterSheetsOf, type DrawList, type FolderDrawing, type Pose, type StandIn, type WaterShape } from '../../src/core/draw.ts';
 import { Stream } from '../../src/core/random.ts';
 import { foundPose, gripPoint } from '../../src/hands/places.ts';
 import { areaOf, buildOf, partOf, roleOf } from '../../src/scenes/area.ts';
@@ -156,15 +156,15 @@ export function handAt(state: WorldState, hand: 'main' | 'other', p: readonly nu
 const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
 
 /**
- * A built sheet of water, as the plan for the drawing contract words it (agent/core-state-report 271087dba,
- * plan-built-water.md, section 2): a thing that says `is: 'water'`, carries the flag `standIn: false` and lies as a
- * stand-in sheet lies (the same shape, the same pose). src/core/draw.ts does not hold the kind yet, so it is known
- * here by its data alone; once the contract holds it, this reads the contract's own `waterSheetsOf`.
+ * A built sheet of water, as the drawing contract holds it (src/core/draw.ts, BuiltWater): a thing that says
+ * `is: 'water'`, carries the flag `standIn: false` and lies as a stand-in sheet lies (the same shape, the same
+ * pose). It is known by the contract's own `waterSheetsOf`, the one place a sheet of water is taken from, in
+ * either kind; of the sheets it gives, the built ones are those that say `is: 'water'`.
  */
 export interface BuiltSheet { is: 'water'; part: string; unit: string; standIn: false; piece?: string; shape: WaterShape; pose: Pose }
 
 /** Every thing of a list that says it is a built sheet of water, whatever else it carries. */
-export const builtSheetsOf = (list: readonly unknown[]): BuiltSheet[] => list.filter((thing): thing is BuiltSheet => typeof thing === 'object' && thing !== null && (thing as { is?: unknown }).is === 'water');
+export const builtSheetsOf = (list: readonly unknown[]): BuiltSheet[] => waterSheetsOf(list as DrawList).filter((sheet): sheet is BuiltSheet => sheet.is === 'water');
 
 /**
  * The faults of a unit's drawing against the layout: every thing of its area, at its size and place, under its part id.
