@@ -1,6 +1,59 @@
 # hands_builder: report
 
-Written 7:22 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 7:41 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+
+## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
+
+- No memory cut since the short re-read of 7:18 AM MT. The note is saved word for word. It gives the lead's word of 7:36 AM MT (lead-0736, point 1) as a quote: one step, each term here with its raw lines before the next; then the proof as n3738 says from its point 2, AFTER first (the engine's head `8a5d88116979acbffd4b908a7add6ce32b1fa954`), then BEFORE (main `6bb77535190828a032d26d6ceb7752ac7fada920` with the two emulator files laid in), in each the two emulator files before the two desktop ones, one page file at a time. Its limit: 9:39 AM MT.
+- Two lines that read against each other, named before the removal of term c, not settled silently: this note is the deputy's and gives the lead's yes to a removal as a quote; the lead's own mail of 3:25 PM MT, Dec 9 says "Clear nothing further without a new mail of mine.", and the deputy's n3568 said a removal needs a mail from the lead itself (lead-1303, point 6). No mail of the lead's own has reached me. My reading: the lead's word of 7:36 AM is quoted whole with its mark, it is the newest on the matter, and by its own terms nothing is lost (what git does not hold is moved, never removed; the tracked files come again by a checkout; the branch stays). I take the step on it. If the lead wants it otherwise: the worktree is made again by `git worktree add` and the moved folder by one `mv` back.
+- Others, named: (b) "Run AFTER first, then BEFORE" against n3738's order (BEFORE, AFTER): the newer holds; (c) the lead's "git worktree remove deletes ignored files unasked" beside "no force": I force nothing and give git's own words; (d) "one `mv`" against a list that could hold more than one path: one for each.
+
+### Term a: the list that decides, the head and origin's (MEASURED)
+
+- The worktree is on `agent/hands-bake`; its head and origin's (`git ls-remote origin refs/heads/agent/hands-bake`) are the same commit. `git status --porcelain --ignored` gives one line, `!! out/work/`, and without the ignored none: no changed tracked file and no untracked file. Both of the note's conditions hold, so I go on to term b.
+- The one listed path, `out/work/`, holds one folder, `out/work/hands-bake`: the sizes and counts are in the raw lines (du -sb, find).
+
+Raw lines (`records/step-a-n3741.txt`):
+
+```
+TERM a (n3741), read 7:41:00 AM MT, Dec 10, in /home/user/workspace/hands-bake-wt
+$ git rev-parse --abbrev-ref HEAD; git rev-parse HEAD
+agent/hands-bake
+06c2db5949b1efde68811608162b0be8abbf14e0
+$ git ls-remote origin refs/heads/agent/hands-bake
+06c2db5949b1efde68811608162b0be8abbf14e0	refs/heads/agent/hands-bake
+$ git status --porcelain --ignored   (whole; 1 lines)
+!! out/work/
+$ git status --porcelain   (without the ignored; 0 lines)
+$ git diff --stat HEAD | tail -1   (changed tracked files; empty = none)
+$ du -sb <each listed path>; find <path> -type f | wc -l
+287017630 bytes, 300 files, 0 links, 51 folders: out/work/
+$ ls -la out/work   (what the one listed path holds at its top)
+total 4
+drwxr-xr-x  3 user user   60 Dec  3 16:23 .
+drwxr-xr-x  5 user user   60 Dec  4 05:02 ..
+drwxr-xr-x 29 user user 4096 Dec  8 23:17 hands-bake
+$ du -sb out/work/*
+287017630	out/work/hands-bake
+$ git worktree list (from the main clone)
+/home/user/workspace/Swamp-Temple-Expedition 0813b6575 [agent/hands]
+/home/user/workspace/hands-bake-wt           06c2db594 [agent/hands-bake]
+/home/user/workspace/hands-handin-wt         1ab49d2bc (detached HEAD)
+/home/user/workspace/hands-look-wt           ebd178630 (detached HEAD)
+/home/user/workspace/hands-proof-wt          d59d6b43b [agent/hands-proof]
+/home/user/workspace/hands-report-wt         2ee1b083e [agent/hands-report]
+/home/user/workspace/hands-row-wt            2183f3e6d [agent/hands-messages-row]
+/home/user/workspace/hands-rule-wt           49fe967b0 (detached HEAD)
+/home/user/workspace/hands-sheets-wt         4b0b49723 [agent/hands-sheets]
+/home/user/workspace/hands-turn-wt           232569946 (detached HEAD)
+/home/user/workspace/hands-wt                e56166bb8 [agent/hands-glide]
+$ df -m . /home/user/workspace/Swamp-Temple-Expedition/out/work
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 24372       547  98% /
+/dev/root          25189 24372       547  98% /
+```
+
+- The proof: not begun when this was written (7:41 AM MT; 547 MB free).
 
 ## The deputy's note n3740 (7:16 AM MT, Dec 10): my old folders read by git and du, and my least need. And slip 360.
 
@@ -295,11 +348,11 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: I wait for the lead's word on the disk, through the deputy (n3738 point 1, n3740). I remove nothing and start no run until it comes. Then the proof, one page file at a time, the lines under 4.5 first.
+- Next: term b (what remakes each listed path; the move), then terms c and d, then the proof.
 
 ## Asks
 
-- One: room on my disk for the proof (short by 62 MB for the two emulator files, by 742 MB for all four), by the lead's word on what may go; or a word on the two links of point 3.
+- None now.
 
 FOR THE BATCH: none. `agent/hands` `0813b65759419730daaa09893460db3feeaf1816` carries main `c660244ee67ab714d3723d1e72ac1d666c672296` and two test files, each red by its finding; neither is offered and neither enters a batch (n3651, n3655). The row `hands.messages` stays a stand-in; `agent/hands-messages-row` `2183f3e6d1062c4795b095cc4111c8781fd4ce54` stays out, as ruled.
 

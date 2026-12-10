@@ -1,0 +1,35 @@
+TERM a (n3741), read 7:41:00 AM MT, Dec 10, in /home/user/workspace/hands-bake-wt
+$ git rev-parse --abbrev-ref HEAD; git rev-parse HEAD
+agent/hands-bake
+06c2db5949b1efde68811608162b0be8abbf14e0
+$ git ls-remote origin refs/heads/agent/hands-bake
+06c2db5949b1efde68811608162b0be8abbf14e0	refs/heads/agent/hands-bake
+$ git status --porcelain --ignored   (whole; 1 lines)
+!! out/work/
+$ git status --porcelain   (without the ignored; 0 lines)
+$ git diff --stat HEAD | tail -1   (changed tracked files; empty = none)
+$ du -sb <each listed path>; find <path> -type f | wc -l
+287017630 bytes, 300 files, 0 links, 51 folders: out/work/
+$ ls -la out/work   (what the one listed path holds at its top)
+total 4
+drwxr-xr-x  3 user user   60 Dec  3 16:23 .
+drwxr-xr-x  5 user user   60 Dec  4 05:02 ..
+drwxr-xr-x 29 user user 4096 Dec  8 23:17 hands-bake
+$ du -sb out/work/*
+287017630	out/work/hands-bake
+$ git worktree list (from the main clone)
+/home/user/workspace/Swamp-Temple-Expedition 0813b6575 [agent/hands]
+/home/user/workspace/hands-bake-wt           06c2db594 [agent/hands-bake]
+/home/user/workspace/hands-handin-wt         1ab49d2bc (detached HEAD)
+/home/user/workspace/hands-look-wt           ebd178630 (detached HEAD)
+/home/user/workspace/hands-proof-wt          d59d6b43b [agent/hands-proof]
+/home/user/workspace/hands-report-wt         2ee1b083e [agent/hands-report]
+/home/user/workspace/hands-row-wt            2183f3e6d [agent/hands-messages-row]
+/home/user/workspace/hands-rule-wt           49fe967b0 (detached HEAD)
+/home/user/workspace/hands-sheets-wt         4b0b49723 [agent/hands-sheets]
+/home/user/workspace/hands-turn-wt           232569946 (detached HEAD)
+/home/user/workspace/hands-wt                e56166bb8 [agent/hands-glide]
+$ df -m . /home/user/workspace/Swamp-Temple-Expedition/out/work
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 24372       547  98% /
+/dev/root          25189 24372       547  98% /
