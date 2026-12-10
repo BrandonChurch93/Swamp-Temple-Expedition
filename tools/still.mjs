@@ -39,7 +39,7 @@ import { pathToFileURL } from 'node:url';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { mayKeep, mayRecord, viewStill } from './lib/preset-core.mjs';
 import { cameraLine, standInLine, thingsOf } from './lib/still-says.mjs';
-import { LIST_OF, listOfDrawn } from './lib/record-list.mjs';
+import { LIST_OF, frameListOf, listOfDrawn } from './lib/record-list.mjs';
 import { tickWord } from './lib/judge-core.mjs';
 import { readToolState } from './lib/record.mjs';
 import { captureOfHead } from './lib/site-head.mjs';
@@ -176,6 +176,12 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
     const listed = drawsWorld ? listOfDrawn(drawn.record) : null;
     const counted = !drawsWorld ? null : thingsOf(listed !== null ? listed.parts : await session.page.evaluate(() => window.showcase.testscene?.parts?.() ?? null), drawn.record.modelsLeftOut);
     const things = counted === null ? null : { listOf: listed !== null ? LIST_OF.draw : isFrame ? LIST_OF.tick : LIST_OF.opening, ...counted };
+    // A frame of a take whose record tells the stand-in parts of its own list (`standInsOfDraw`, laid in by the page):
+    // the frame's own rows are made from the list the page gave as it opened and that object, and are taken only
+    // where they come out at the object's counts and its sum (tools/lib/record-list.mjs, frameListOf). Where they do
+    // not, or the page told no object, the list beside the record stays the page's as it opened, as before.
+    const framed = drawsWorld && isFrame ? frameListOf(session.info?.standIns, drawn.record.standInsOfDraw) : null;
+    const ownList = listed !== null && listed.standIns !== null ? listed.standIns : framed !== null && framed.rows !== null ? framed.rows : null;
     const stem = `${name}${diagnostic ? `-${diagnostic}` : ''}-${tier}-${width}x${height}`;
     const to = file ?? rootPath('out', 'work', 'stills', `${stem}.png`);
     writeOut(to, drawn.png);
@@ -188,8 +194,9 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
       // The count of what the still holds, stand-in and built, with its own word of the state it is of; left out where the world is not drawn.
       ...(drawsWorld ? { things } : {}),
       // The list of stand-ins beside the record, and its word: the draw's own where the page's record of the still
-      // holds one; else the list recordOf copied as the page opened, and said to be that.
-      ...(drawsWorld ? (listed !== null && listed.standIns !== null ? { standIns: listed.standIns, listOf: LIST_OF.draw } : { listOf: LIST_OF.opening }) : {}),
+      // holds one, or where the record of a frame proves the frame's own rows; else the list recordOf copied as the
+      // page opened, and said to be that.
+      ...(drawsWorld ? (ownList !== null ? { standIns: ownList, listOf: LIST_OF.draw } : { listOf: LIST_OF.opening }) : {}),
       world: drawsWorld ? { address: query, preset: drawn.take?.preset ?? null, presetBuilt: drawn.take?.presetBuilt ?? null, drawings: world.drawings ?? null } : null,
     });
     writeOut(to.replace(/\.png$/, '') + '.json', JSON.stringify(record, null, 1) + '\n');
@@ -205,6 +212,10 @@ export async function runStill({ flags, config = readConfig(), capture, say = co
     // What stands in: grey is said of the whole world only where no built thing is in the list the picture is drawn from.
     const standInSays = standInLine({ drawsWorld, record: drawn.record, things });
     if (standInSays !== null) say(standInSays);
+    // A frame whose record tells the stand-in parts of its own list: whether the list beside the record is that one.
+    if (framed !== null && framed.there) say(framed.rows !== null
+      ? `  the list beside the record is the frame's own: ${framed.rows.length} stand-in parts, held by the counts and the sum the page's record of the frame tells (standInsOfDraw)`
+      : `  the list beside the record is NOT the frame's own, it is the page's as it opened: the page's record of the frame tells its stand-in parts (standInsOfDraw) and the list the page gave as it opened does not come out at it: ${framed.why}`);
     return { file: to, record, drawn };
   } finally {
     await session.close();
