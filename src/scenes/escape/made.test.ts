@@ -19,7 +19,7 @@ import { goesDown, sinkingOf } from './sinking.ts';
 import { drawing, greyDrawing } from './draw.ts';
 import { ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
 import { pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
-import { bake, dressingOf, handedIn, handedInBy, madeOf, type Made } from './made.ts';
+import { bake, dressingOf, handedIn, handedInBy, madeOf, readsStandIn, type Made } from './made.ts';
 import { begun, mechanism, UNIT, type EscapeSlot } from './system.ts';
 import rows from './parts.json';
 import { buildOf as performBuildOf } from '../../perform/numbers.ts';
@@ -185,7 +185,7 @@ describe('the made things of the escape', () => {
           const by = box.pose.p.map((v, k) => v - centre[k]);
           if (by.some((v) => v !== 0)) moved += 1;
           if (files[i].pose.p.some((v, k) => Math.abs(v - by[k]) > 1e-12) || files[i].pose.q.some((v, k) => v !== [0, 0, 0, 1][k])) faults.push(`${slot.at}: ${row.part} is drawn moved by ${files[i].pose.p.join(' ')}, and the escape has it moved by ${by.join(' ')}`);
-          if (files[i].file !== madeOf(sources, row.part)!.file || files[i].unit !== UNIT || files[i].standIn !== false) faults.push(`${slot.at}: ${row.part} is not drawn as its handed-in file`);
+          if (files[i].file !== madeOf(sources, row.part)!.file || files[i].unit !== UNIT || files[i].standIn !== readsStandIn(row.part)) faults.push(`${slot.at}: ${row.part} is not drawn as its handed-in file`);
         });
       }
     }
@@ -252,7 +252,7 @@ describe('the made things of the escape', () => {
           const m = down(d.min.map((v, i) => (v + d.max[i]) / 2)) ? slot.sink?.downM ?? 0 : 0;
           if (m > 0) sunk += 1;
           if (files[0].pose.p.some((v, k) => Math.abs(v - [0, -m, 0][k]) > 1e-12) || files[0].pose.q.some((v, k) => v !== [0, 0, 0, 1][k])) faults.push(`${slot.at}: ${d.part} is drawn moved by ${files[0].pose.p.join(' ')}, and the temple is ${m} m down`);
-          if (files[0].file !== madeOf(sources, d.part)!.file || files[0].unit !== UNIT || files[0].standIn !== false) faults.push(`${slot.at}: ${d.part} is not drawn as its handed-in file`);
+          if (files[0].file !== madeOf(sources, d.part)!.file || files[0].unit !== UNIT || files[0].standIn !== readsStandIn(d.part)) faults.push(`${slot.at}: ${d.part} is not drawn as its handed-in file`);
         }
       }
       if (shown === 0) faults.push('no state has the dressing in the scene: the drawing is not tried');
@@ -413,5 +413,33 @@ describe('the made things of the escape', () => {
     const leftOut = (slot: EscapeSlot): DrawList => drawing.draw(slot, 0, world).filter((t) => !(t.is === 'model' && t.part === others[0]));
     expect(heldFaults(leftOut).length).toBeGreaterThan(0);
     expect(heldFaults(before)).toEqual([]);
+  });
+  it('gives a handed-in file the flag of a stand-in exactly where its row reads stand-in (the torrents), and calls a flag that does not match its row a fault, both ways: a file that carries the flag while its row reads built, and one that carries none while its row reads stand-in', () => {
+    const parts = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }>('config', 'showcase.json').tools.parts;
+    const waits = Object.keys(parts.madeBy)[0];
+    const built = Object.keys(parts.madeBy).find((state) => parts.madeBy[state].includes(parts.scriptMade))!;
+    const stateOf = (part: string): string | undefined => rows.parts.find((row) => row.id === part)?.state;
+    const waiting = handedIn.filter((row) => stateOf(row.part) === waits).map((row) => row.part);
+    const plain = handedIn.find((row) => stateOf(row.part) === built && !isDressing(row.part))!;
+    expect(waiting.length).toBeGreaterThan(0);
+    expect(plain).toBeDefined();
+    // The word is read from the list handed in, and it is the config's first state. Broken copies: a row that reads
+    // stand-in turned to built loses the flag, a built row turned round gains it, and a part with no row has none.
+    for (const row of handedIn) {
+      expect(madeOf(sources, row.part)!.standIn, row.part).toBe(stateOf(row.part) === waits);
+      expect(readsStandIn(row.part), row.part).toBe(stateOf(row.part) === waits);
+      expect(readsStandIn(row.part, { parts: rows.parts.map((r) => (r.id === row.part ? { ...r, state: stateOf(row.part) === waits ? built : waits } : r)) }), row.part).toBe(stateOf(row.part) !== waits);
+    }
+    expect(readsStandIn(`${handedIn[0].part}-never-made`)).toBe(false);
+    /** The parts whose drawn file's flag is not its row's word, over every state of the table: the rule that the two checks above hold the drawn files to. */
+    const flagFaults = (turn: (m: BuiltModel) => BuiltModel): string[] =>
+      [...new Set(slots().flatMap((slot) => modelsOf(drawing.draw(slot, 0, world)).map(turn).filter((m) => m.standIn !== (stateOf(m.part) === waits)).map((m) => m.part)))].sort();
+    // As the page draws them each flag is its row's word, at every state.
+    expect(flagFaults((m) => m)).toEqual([]);
+    // A file of a built row that carries the flag; a file of a row that reads stand-in that carries none.
+    expect(flagFaults((m) => (m.part === plain.part ? { ...m, standIn: true } : m))).toEqual([plain.part]);
+    expect(flagFaults((m) => (m.part === waiting[0] ? { ...m, standIn: false } : m))).toEqual([waiting[0]]);
+    // The check of the placed files itself finds the first of the two.
+    expect(placedFaults((slot) => drawing.draw(slot, 0, world).map((t) => (t.is === 'model' && t.part === plain.part ? { ...t, standIn: true } : t))).some((f) => f.endsWith(`${plain.part} is not drawn as its handed-in file`))).toBe(true);
   });
 });
