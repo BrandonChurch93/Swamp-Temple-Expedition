@@ -11,6 +11,7 @@ import { writeFileSync } from 'node:fs';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { makeRecord, sha256Of, writeJson } from './lib/record.mjs';
 import { readParts } from './lib/parts-run.mjs';
+import { hashLines, hashVerdicts } from './lib/parts-core.mjs';
 
 const { flags } = readFlags();
 let got;
@@ -24,8 +25,13 @@ for (const [unit, body] of Object.entries(register.units)) {
 const counts = Object.entries(register.counts).map(([state, n]) => `${n} ${state}`).join(', ');
 // A part that an addendum ended (addendum 012, rule 7): where its mark stands, the line says what was measured.
 for (const row of ended?.lines ?? []) console.log(`pass  \`${settings.endedMark}\` ${row.id}: ${row.says}`);
+// The hash term, read against the sums the register keeps: a verdict for every row that reads built, and their count.
+// It fails nothing: no return code below reads it (tools/lib/parts-core.mjs, hashVerdicts).
+const hash = hashVerdicts(register, settings);
+for (const line of hashLines(hash)) console.log(line);
 writeJson(rootPath('out', 'work', 'parts', 'record.json'), makeRecord('parts', {
   register: settings.register, registerSha256: sha256Of(text), counts: register.counts, waiting: waits, faults, check: Boolean(flags.check), sameAsOnDisk: same, ended,
+  hashTerm: { built: hash.built, counts: hash.counts, relabels: hash.relabels, rows: hash.rows.map(({ id, verdict, term }) => ({ id, verdict, term })) },
 }));
 if (faults.length) {
   console.log(`parts: ${faults.length} fault(s). The register is not written.`);
