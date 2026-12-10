@@ -1,10 +1,12 @@
 # hands_builder: report
 
-Written 7:43 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 7:50 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
 ## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
 
-- No memory cut since the short re-read of 7:18 AM MT. The note is saved word for word. It gives the lead's word of 7:36 AM MT (lead-0736, point 1) as a quote: one step, each term here with its raw lines before the next; then the proof as n3738 says from its point 2, AFTER first (the engine's head `8a5d88116979acbffd4b908a7add6ce32b1fa954`), then BEFORE (main `6bb77535190828a032d26d6ceb7752ac7fada920` with the two emulator files laid in), in each the two emulator files before the two desktop ones, one page file at a time. Its limit: 9:39 AM MT.
+- Memory cut 361 came between 7:45 and 7:49 AM MT, while the first run of the proof was in flight. The re-read after it was short (n3479), made at 7:50 AM MT: the end of my state file; the notes n3744, n3741, n3740, n3738, n3736, n3732, n3660, n3655, n3651, n3646, n3634, n3615, n3600, n3595, n3591, n3587, n3586, n3577, n3568, n3557, n3538, n3505, n3479, n3427, n3418 and n3311; and the rules block of the lead's mail of 12:41. Slip 361: two calls came before it: one poll of the wait on the run in flight (it changed nothing), and the saving of n3744. Two lines read against each other there: n3744's "As your first step save this brief word for word" and the re-read rule as I hold it (the re-read before any other step); I saved the note first, since the newest note's rules block is part of the re-read.
+- The deputy's note n3744 (7:49 AM MT) holds point 5 of n3738: "point 5 of n3738 (the one more reading at 3.4586) is HELD until I mail you the lead's number. Do not run it at 3.4586 and at no other number of your own choosing." It reads against n3738's point 5 ("one more reading with the number 3.4586 in your tree"); the newer holds. So no reading at 3.4586 is made; where AFTER at 3 reads under 4.5, it is said here and in the mail, and I wait for the number.
+- The note n3741 is saved word for word. It gives the lead's word of 7:36 AM MT (lead-0736, point 1) as a quote: one step, each term here with its raw lines before the next; then the proof as n3738 says from its point 2, AFTER first (the engine's head `8a5d88116979acbffd4b908a7add6ce32b1fa954`), then BEFORE (main `6bb77535190828a032d26d6ceb7752ac7fada920` with the two emulator files laid in), in each the two emulator files before the two desktop ones, one page file at a time. Its limit: 9:39 AM MT.
 - Two lines that read against each other, named before the removal of term c, not settled silently: this note is the deputy's and gives the lead's yes to a removal as a quote; the lead's own mail of 3:25 PM MT, Dec 9 says "Clear nothing further without a new mail of mine.", and the deputy's n3568 said a removal needs a mail from the lead itself (lead-1303, point 6). No mail of the lead's own has reached me. My reading: the lead's word of 7:36 AM is quoted whole with its mark, it is the newest on the matter, and by its own terms nothing is lost (what git does not hold is moved, never removed; the tracked files come again by a checkout; the branch stays). I take the step on it. If the lead wants it otherwise: the worktree is made again by `git worktree add` and the moved folder by one `mv` back.
 - Others, named: (b) "Run AFTER first, then BEFORE" against n3738's order (BEFORE, AFTER): the newer holds; (c) the lead's "git worktree remove deletes ignored files unasked" beside "no force": I force nothing and give git's own words; (d) "one `mv`" against a list that could hold more than one path: one for each.
 
@@ -146,7 +148,109 @@ $ ls -d /home/user/workspace/hands-turn-wt /home/user/workspace/hands-handin-wt 
 $ du -sm of each: 1982 /home/user/workspace/hands-turn-wt;962 /home/user/workspace/hands-handin-wt;783 /tmp;
 ```
 
-- The proof: not begun when this was written (7:43 AM MT; 1,584 MB free).
+### The proof: the runs (MEASURED; one page file at a time, in my main clone, detached, the two emulator files laid in untracked)
+
+| Run | Tree (git rev-parse HEAD) | Command | Start | End | rc | Seconds | Free before / after, MB |
+|---|---|---|---|---|---|---|---|
+| `after-emu1` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator.test.mjs` | 7:44:49 AM | in flight | | | 1581 / |
+
+- Who: hands_builder, on its own machine. Each run's own lines are `records/n3741/<run>.log.txt`; each record a run left is `records/n3741/<tree>/<name>.json`; sha256 of each in `records/n3741/sha256.txt`.
+
+Raw lines, the AFTER tree as laid, with the sha256 of the four before the runs (`records/n3741/after-tree.txt`):
+
+```
+AFTER tree, laid 7:44:34 AM MT, Dec 10: git rev-parse HEAD: 8a5d88116979acbffd4b908a7add6ce32b1fa954
+$ git status --porcelain
+?? tests/hands/reading-emulator-others.test.mjs
+?? tests/hands/reading-emulator.test.mjs
+$ sha256sum of the four, in the tree, before the runs
+58184e0509e9be53bcc0be4edcadfea8c73a2f31b33a100a704bc89ad5a71d36  tests/hands/reading.test.mjs
+150d236613d709024da8f21d1930a2b1d05df109689a4ae0767e07a8ef332712  tests/hands/reading-places.test.mjs
+4ea83b4196f22236107c446772d9c6a56a5f26c5ca482cb37099cc6558a126ac  tests/hands/reading-emulator.test.mjs
+aadac358c09342da0ecffd902eadc9dc741dc82b78a2b4ba177ea237e73443aa  tests/hands/reading-emulator-others.test.mjs
+$ node -e (the key, read from config/showcase.json): engine.wordsStrongerLeastPx = 3
+$ df -m . | tail -1: /dev/root          25189 23337      1581  94% /
+```
+
+### The first emulator file, `tests/hands/reading-emulator.test.mjs`: every line (letters against the shadow round them, to 1; least 4.5)
+
+| Line | Held | Dec 9 (the site of main `c660244ee`, my baseline) | Ground, letters, shadow (the newest reading) |
+|---|---|---|---|
+| `machete.dropped.far` | held | 3.3584 | 0.2984, 0.6957, 0.1721 |
+| `machete.dropped` | beside | 7.9993 | 0.0160, 0.4659, 0.0145 |
+| `lantern.dropped.far` | held | 3.3626 | 0.3009, 0.6941, 0.1713 |
+| `lantern.dropped` | beside | 5.4213 | 0.0420, 0.4599, 0.0440 |
+| `lantern.leftBehind` | held | 8.8652 | 0.0147, 0.6117, 0.0246 |
+| `machete.leftBehind` | held | 8.5318 | 0.0149, 0.6450, 0.0315 |
+
+### The second emulator file, `tests/hands/reading-emulator-others.test.mjs`: every line, by its number in the file's own list
+
+| No. | Line | Dec 9 (the site of main `c660244ee`, my baseline) | Where, from his eyes, ground (the newest reading) |
+|---|---|---|---|
+| 1 | `machete.take` | 4.3303 | landing.boat, tick 716; 1.4810 m; 0.2366 |
+| 2 | `machete.take.past` | 4.2891 | landing.boat, tick 780; 0.7489 m; 0.2395 |
+| 3 | `lantern.take` | 9.1511 | landing.boat, tick 720; 1.4987 m; 0.0231 |
+| 4 | `lantern.take.past` | 10.1807 | landing.boat, tick 766; 1.2085 m; 0.0152 |
+| 5 | `machete.dropped` | 10.3359 | landing.dock, tick 963; 1.6342 m; 0.0173 |
+| 6 | `lantern.dropped` | 10.5870 | landing.dock, tick 963; 1.3894 m; 0.0112 |
+| 7 | `dropped-leftBehind: machete.dropped.shutWay` | 11.7877 | boardwalk.curtain, tick 1653; 0.7072 m; 0.0125 |
+| 8 | `dropped-leftBehind: lantern.leftBehind` | 10.6180 | boardwalk.curtain, tick 1653; 1.4486 m; 0.0114 |
+| 9 | `dropped-dropped: machete.dropped.shutWay` | 9.3945 | boardwalk.curtain, tick 1653; 0.7400 m; 0.0232 |
+| 10 | `dropped-dropped: lantern.dropped.shutWay` | 9.9554 | boardwalk.curtain, tick 1653; 0.7312 m; 0.0214 |
+| 11 | `boardwalk.machete` | 10.9970 | boardwalk.curtain, tick 810; 1.6441 m; 0.0104 |
+| 12 | `boardwalk.lantern` | 10.6594 | boardwalk.curtain, tick 810; 1.4011 m; 0.0093 |
+| 13 | `crossing.machete` | 11.4640 | crossing.climb, tick 810; 0.9978 m; 0.0152 |
+| 14 | `crossing.lantern` | 11.9769 | crossing.climb, tick 810; 0.9978 m; 0.0112 |
+| 15 | `causeway.disc` | 9.8635 | causeway.flight, tick 810; 1.2341 m; 0.0231 |
+| 16 | `gate.disc` | 8.5849 | gate.vines, tick 810; 1.5757 m; 0.0385 |
+| 17 | `roots.machete` | 5.4088 | roots.curtains, tick 810; 1.6441 m; 0.0870 |
+| 18 | `roots.lantern` | 9.3315 | roots.curtains, tick 810; 1.4011 m; 0.0318 |
+| 19 | `flooded.machete` | 12.0729 | flooded.foot, tick 810; 0.8792 m; 0.0138 |
+| 20 | `flooded.lantern` | 12.3836 | flooded.foot, tick 810; 0.8792 m; 0.0105 |
+| 21 | `sideroom.machete` | 7.4847 | sideroom.cell, tick 858; 1.6441 m; 0.0308 |
+| 22 | `heart.machete` | 10.0959 | heart.chamber, tick 810; 1.0065 m; 0.0248 |
+
+- Dec 9 (the site of main `c660244ee`, my baseline): 22 of 22 lines read; sessions failed: []; not taken: []; free disk {"atTheStartMb": 705, "leastSeenMb": 704, "leastMb": 600}.
+
+### The desktop records (`tests/hands/reading.test.mjs`, `tests/hands/reading-places.test.mjs`): 26 lines, each whole record compared field by field
+
+| No. | Line | File | Dec 9 (the site of main `c660244ee`, my baseline) | AFTER's whole record against Dec 9 (the site of main `c660244ee`, my baseline) |
+|---|---|---|---|---|
+| 1 | `machete.take` | `reading.test.mjs` | 8.2902 |  |
+| 2 | `machete.take.past` | `reading.test.mjs` | 9.3106 |  |
+| 3 | `lantern.take` | `reading.test.mjs` | 12.2049 |  |
+| 4 | `lantern.take.past` | `reading.test.mjs` | 13.5639 |  |
+| 5 | `machete.dropped` | `reading.test.mjs` | 13.1966 |  |
+| 6 | `machete.dropped.far` | `reading.test.mjs` | 5.6966 |  |
+| 7 | `lantern.dropped` | `reading.test.mjs` | 13.5521 |  |
+| 8 | `lantern.dropped.far` | `reading.test.mjs` | 5.6086 |  |
+| 9 | `machete.leftBehind` | `reading.test.mjs` | 12.1141 |  |
+| 10 | `lantern.leftBehind` | `reading.test.mjs` | 13.0989 |  |
+| 11 | `pair.dropped-leftBehind.machete.dropped.shutWay` | `reading.test.mjs` | 14.7506 |  |
+| 12 | `pair.dropped-leftBehind.lantern.leftBehind` | `reading.test.mjs` | 12.3044 |  |
+| 13 | `pair.dropped-dropped.machete.dropped.shutWay` | `reading.test.mjs` | 13.0896 |  |
+| 14 | `pair.dropped-dropped.lantern.dropped.shutWay` | `reading.test.mjs` | 13.1878 |  |
+| 15 | `boardwalk.machete` | `reading-places.test.mjs` | 13.0988 |  |
+| 16 | `boardwalk.lantern` | `reading-places.test.mjs` | 14.1464 |  |
+| 17 | `crossing.machete` | `reading-places.test.mjs` | 13.6854 |  |
+| 18 | `crossing.lantern` | `reading-places.test.mjs` | 14.2877 |  |
+| 19 | `causeway.disc` | `reading-places.test.mjs` | 13.6388 |  |
+| 20 | `gate.disc` | `reading-places.test.mjs` | 11.3700 |  |
+| 21 | `roots.machete` | `reading-places.test.mjs` | 10.1631 |  |
+| 22 | `roots.lantern` | `reading-places.test.mjs` | 12.6663 |  |
+| 23 | `flooded.machete` | `reading-places.test.mjs` | 14.5278 |  |
+| 24 | `flooded.lantern` | `reading-places.test.mjs` | 14.8042 |  |
+| 25 | `sideroom.machete` | `reading-places.test.mjs` | 11.5138 |  |
+| 26 | `heart.machete` | `reading-places.test.mjs` | 13.2457 |  |
+
+### Every line under 4.5 in any reading, with each of its figures
+
+| Line | File | Dec 9 (the site of main `c660244ee`, my baseline) |
+|---|---|---|
+| `machete.dropped.far` | first emulator file | 3.3584 UNDER |
+| `lantern.dropped.far` | first emulator file | 3.3626 UNDER |
+| `machete.take` (no. 1) | second emulator file | 4.3303 UNDER |
+| `machete.take.past` (no. 2) | second emulator file | 4.2891 UNDER |
 
 ## The deputy's note n3740 (7:16 AM MT, Dec 10): my old folders read by git and du, and my least need. And slip 360.
 
@@ -441,7 +545,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: the proof: AFTER on the engine's head (first emulator file, second, then the two desktop files), then BEFORE on main; one page file at a time; raw lines pushed as each file ends.
+- Next: the first emulator file's run on the engine's head ends (started 7:44:49 AM MT), then the second emulator file, then the two desktop files; then BEFORE on main in the same order; no reading at 3.4586 (n3744).
 
 ## Asks
 
