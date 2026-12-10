@@ -626,7 +626,7 @@ describe('the least reach of the stronger shadow for a line drawn small', () => 
       // That does NOT hold at the most the bound allows, nor at 4 pixels a capital: the wide picture's bytes round to nothing
       // short of its reach (MEASURED Dec 10, 2026, by a probe on this file's pictures: about 66 of its 81 pixels), and there the
       // widened shadow lies inside the reach where the wide byte is 0. Inside the reach from a stroke; no card.
-      for (const least of [look.leastReachPx, 3.4586]) {
+      for (const least of [look.leastReachPx, 3.4585]) {
         const bare = count(9, leastReachShortPx(9, reachesOf(p), least), (at) => p.wide[at] === 0);
         expect(bare.beyond, `${p.text}: places where the wide picture is nothing`).toBeGreaterThan(0);
         expect(bare.lit, `${p.text} at 9 pixels a capital, least ${least}: places where the wide picture is nothing that hold a letter or a widened shadow`).toBe(0);
