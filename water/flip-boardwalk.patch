@@ -1,0 +1,43 @@
+--- a/src/scenes/boardwalk/draw.ts
++++ b/src/scenes/boardwalk/draw.ts
+@@ -1,6 +1,7 @@
+ // The boardwalk as it is drawn (src/core/draw.ts): the built models of the bake's table, each where the layout has
+ // its thing, the piece of the vine curtain that the unit's slot says stands (from the first swing on its strands one by one: cut and falling where a swing went through them, hanging where none has yet), and a grey stand-in for every thing
+-// of area 2 of world/layout.json that no model stands for yet.
++// of area 2 of world/layout.json that no model stands for yet. The swamp's water is none of them: it is the look's
++// one surface under src/world/ (kit/03-METHOD.md, Water), and no sheet stands in for it here.
+ import type { BuiltModel, DrawThing, FolderDrawing } from '../../core/draw.ts';
+ // The one table of the unit's models. A module names what it imports in its own line, so the path stands here;
+ // `models.test.ts` holds this line to the path the config names (`units.boardwalk.build.models`).
+@@ -17,7 +18,7 @@
+   draw: (slot, tick, world): DrawThing[] => {
+     const models = builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models);
+     const built = new Set(models.map((model) => model.part));
+-    const standIns = [...stillStandIns(world.sources, UNIT), ...cutStandIns(slot.curtain, world, UNIT)].filter((thing) => !built.has(thing.part));
++    const standIns = [...stillStandIns(world.sources, UNIT), ...cutStandIns(slot.curtain, world, UNIT)].filter((thing) => !built.has(thing.part) && thing.shape.kind !== 'water');
+     return [...standIns, ...curtainModels(models, slot.curtain, tick, world)];
+   },
+ };
+--- a/src/scenes/boardwalk/parts.json
++++ b/src/scenes/boardwalk/parts.json
+@@ -5,13 +5,15 @@
+       "id": "boardwalk.swamp-water-boardwalk",
+       "name": "Swamp water, boardwalk",
+       "method": "Water",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
+-          "src/scenes/boardwalk/draw.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/world/outside.ts",
++          "src/world/afloat.ts",
++          "src/scenes/boardwalk/draw.ts"
++        ],
++        "planned": "kit/03-METHOD.md, Water: Planned, the surface: one real water surface for each body of water (the open swamp, the crossing, the flooded room), under `src/world/`. Ripple normals as a function of the tick and the seed. A reflection of the world drawn in a mirrored pass at the film tier, mixed with the look into the water by the view angle. Duckweed, scum and floating leaves ride the surface and part where something passes."
+       }
+     },
+     {
