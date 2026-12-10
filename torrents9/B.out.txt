@@ -1,0 +1,9 @@
+run start 9:10:20 PM MT; free before: 1447 MB (df -m)
+build (npm run build) rc 0 at d35e6bca9fc9a70ef19def275b2a0bca82698b58, 9 s
+head d35e6bca9fc9a70ef19def275b2a0bca82698b58 tree 2628db2b3ce65e8d53cd1e6a91d57a15223c0009 on agent/scenes-far-flag; tracked files changed: 0
+still escape.test.ids: start 9:10:31 PM MT, end 9:10:41 PM MT, 10 s, rc 0, cut 0, least free 1440 MB; kept 111101 B, sha256 c88c886547064422
+still escape.test.standins: start 9:10:41 PM MT, end 9:10:49 PM MT, 8 s, rc 0, cut 0, least free 1440 MB; kept 49760 B, sha256 a98bb479c5bfd83c
+still escape.test.plain: start 9:10:49 PM MT, end 9:13:04 PM MT, 135 s, rc 0, cut 0, least free 1436 MB; kept 6325421 B, sha256 76d44b56ae8f9937
+tracked files changed after: 0
+run end 9:13:04 PM MT, 164 s; free after: 1429 MB
+stills-done

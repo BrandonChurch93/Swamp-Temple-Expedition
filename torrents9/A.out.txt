@@ -1,0 +1,9 @@
+run start 9:23:56 PM MT; free before: 1422 MB (df -m)
+build (npm run build) rc 0 at 8b2bb151cc555c09a03beaac000cc0c3da27921d, 37 s
+head 8b2bb151cc555c09a03beaac000cc0c3da27921d tree 7d0bba30b23d8fad00da9771853413b2198bca9b on HEAD; tracked files changed: 0
+still escape.test.ids: start 9:24:33 PM MT, end 9:24:52 PM MT, 19 s, rc 0, cut 0, least free 1420 MB; kept 111101 B, sha256 c88c886547064422
+still escape.test.standins: start 9:24:52 PM MT, end 9:25:07 PM MT, 15 s, rc 0, cut 0, least free 1420 MB; kept 18910 B, sha256 a1982f1d9822da96
+still escape.test.plain: start 9:25:07 PM MT, end 9:27:38 PM MT, 151 s, rc 0, cut 0, least free 1410 MB; kept 6325421 B, sha256 76d44b56ae8f9937
+tracked files changed after: 0
+run end 9:27:38 PM MT, 222 s; free after: 1409 MB
+stills-done

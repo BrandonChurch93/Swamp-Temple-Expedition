@@ -1,0 +1,336 @@
+{
+ "part": "escape.torrents-through-the-side-walls-of-the-hall",
+ "view": "escape.test",
+ "partsColour255": [
+  183.0,
+  93.8,
+  229.5
+ ],
+ "markStandIn": [
+  1.0,
+  0.12,
+  0.55
+ ],
+ "namesRead": 347,
+ "namesWhoseColourComesWithin6StepsOfAShareOfTheParts": [
+  [
+   "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
+   2.98
+  ]
+ ],
+ "sides": {
+  "before": {
+   "side": "before",
+   "commit": "8b2bb151cc555c09a03beaac000cc0c3da27921d",
+   "files": {
+    "plain": {
+     "file": "out/work/torrents/stills/A/escape.test.plain.png",
+     "bytes": 6325421,
+     "sha256": "76d44b56ae8f9937b2ff3df5d4ec392627f5e990b918f29bb53f2382f97b0b9f",
+     "pixelSha256": "1aed53109f38f0d6df0010616f16adf3f36a1434607a4127675f291969665410",
+     "decodedRgbaSha256 (mine)": "ce1868aa34736e9c97e5ee1b44d00208aa4c55100655306b3525087b53e394ca",
+     "size": [
+      2720,
+      1530
+     ],
+     "tier": "rough",
+     "diagnostic": null,
+     "tick": 900
+    },
+    "ids": {
+     "file": "out/work/torrents/stills/A/escape.test.ids.png",
+     "bytes": 111101,
+     "sha256": "c88c886547064422ccab3e6d43146a0868688210cfe820ca085600ef0f23c55e",
+     "pixelSha256": "f98bccacedc7200f2e6f68cdf01ed3a95f6e4fdca33d3c128b338bd88364b5c3",
+     "decodedRgbaSha256 (mine)": "3596a337f2136b085a35d8525974e68d035572a9a038e87e7de3f58ade772e9e",
+     "size": [
+      2720,
+      1530
+     ],
+     "tier": "rough",
+     "diagnostic": "ids",
+     "tick": 900
+    },
+    "standins": {
+     "file": "out/work/torrents/stills/A/escape.test.standins.png",
+     "bytes": 18910,
+     "sha256": "a1982f1d9822da960ca783ec8299a959c8064fb3ed7c2c3a1e305ada03ab0e1b",
+     "pixelSha256": "73257c0137a2aa79b963fcedef63a56d8dd2bdd11cbfdc0e2c3f7b519477ca3b",
+     "decodedRgbaSha256 (mine)": "6f21b011d9a4664d8260ba7e21e44baab0a084fad382c16195da7537fd3c078e",
+     "size": [
+      2720,
+      1530
+     ],
+     "tier": "rough",
+     "diagnostic": "standins",
+     "tick": 900
+    }
+   },
+   "recordsStandInParts": [
+    "boardwalk.swamp-water-boardwalk",
+    "causeway.bed-beside-the-causeway",
+    "causeway.swamp-water-causeway-left",
+    "causeway.swamp-water-causeway-right",
+    "crossing.swamp-water-crossing",
+    "flooded.floor-joined-where-the-layout-lists-none-1",
+    "flooded.floor-joined-where-the-layout-lists-none-2",
+    "flooded.floor-joined-where-the-layout-lists-none-3",
+    "flooded.water-of-the-flooded-room",
+    "gate.water-round-the-forecourt-left",
+    "gate.water-round-the-forecourt-right",
+    "heart.puddle-in-front-of-the-altar",
+    "heart.water-at-the-foot-of-the-steps",
+    "landing.swamp-water-landing",
+    "sideroom.water-in-the-side-passage"
+   ],
+   "partNamedAmongTheRecordsStandIns": {
+    "plain": false,
+    "ids": false,
+    "standins": false
+   },
+   "things": {
+    "plain": {
+     "standInPieces": 15,
+     "standInParts": 15,
+     "builtModels": 325,
+     "builtParts": 320,
+     "builtLeftOut": 0
+    },
+    "ids": {
+     "standInPieces": 15,
+     "standInParts": 15,
+     "builtModels": 325,
+     "builtParts": 320,
+     "builtLeftOut": 0
+    },
+    "standins": {
+     "standInPieces": 15,
+     "standInParts": 15,
+     "builtModels": 325,
+     "builtParts": 320,
+     "builtLeftOut": 0
+    }
+   },
+   "ids": {
+    "px": 4161600,
+    "partsPx": 1256874,
+    "partsBox_x0y0x1y1": [
+     0,
+     0,
+     2719,
+     1188
+    ],
+    "largestRestAgainstThePartsColour": 0.34,
+    "against heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall": {
+     "pxNearerThePart": 1256874,
+     "pxNearerThatName": 0,
+     "pxEqual": 0
+    }
+   },
+   "standins": {
+    "markPxInTheFrame": 1010204,
+    "markBox_x0y0x1y1": [
+     0,
+     1113,
+     2719,
+     1529
+    ],
+    "markPxOnThePartsPx": 0,
+    "greyPxOnThePartsPx (r, g, b within 1 step)": 1256874,
+    "neitherGreyNorMarkOnThePartsPx": 0,
+    "coloursOnThePartsPx (count, RGB), the five most": [
+     [
+      1256874,
+      [
+       77,
+       77,
+       77
+      ]
+     ]
+    ]
+   }
+  },
+  "after": {
+   "side": "after",
+   "commit": "d35e6bca9fc9a70ef19def275b2a0bca82698b58",
+   "files": {
+    "plain": {
+     "file": "out/work/torrents/stills/B/escape.test.plain.png",
+     "bytes": 6325421,
+     "sha256": "76d44b56ae8f9937b2ff3df5d4ec392627f5e990b918f29bb53f2382f97b0b9f",
+     "pixelSha256": "1aed53109f38f0d6df0010616f16adf3f36a1434607a4127675f291969665410",
+     "decodedRgbaSha256 (mine)": "ce1868aa34736e9c97e5ee1b44d00208aa4c55100655306b3525087b53e394ca",
+     "size": [
+      2720,
+      1530
+     ],
+     "tier": "rough",
+     "diagnostic": null,
+     "tick": 900
+    },
+    "ids": {
+     "file": "out/work/torrents/stills/B/escape.test.ids.png",
+     "bytes": 111101,
+     "sha256": "c88c886547064422ccab3e6d43146a0868688210cfe820ca085600ef0f23c55e",
+     "pixelSha256": "f98bccacedc7200f2e6f68cdf01ed3a95f6e4fdca33d3c128b338bd88364b5c3",
+     "decodedRgbaSha256 (mine)": "3596a337f2136b085a35d8525974e68d035572a9a038e87e7de3f58ade772e9e",
+     "size": [
+      2720,
+      1530
+     ],
+     "tier": "rough",
+     "diagnostic": "ids",
+     "tick": 900
+    },
+    "standins": {
+     "file": "out/work/torrents/stills/B/escape.test.standins.png",
+     "bytes": 49760,
+     "sha256": "a98bb479c5bfd83c0d00b9febc325446c6d4dc68e939d1b4e43bcdafbb2650bb",
+     "pixelSha256": "c85e58e7aaba8bfa2d6d2065b7ae244889a3f260cb03487dd7d7f1338f272373",
+     "decodedRgbaSha256 (mine)": "fd16ff752ad891c9c0b73ba4f803be3c4c24576076b008b26e2228088ecbcd49",
+     "size": [
+      2720,
+      1530
+     ],
+     "tier": "rough",
+     "diagnostic": "standins",
+     "tick": 900
+    }
+   },
+   "recordsStandInParts": [
+    "boardwalk.swamp-water-boardwalk",
+    "causeway.bed-beside-the-causeway",
+    "causeway.swamp-water-causeway-left",
+    "causeway.swamp-water-causeway-right",
+    "crossing.swamp-water-crossing",
+    "flooded.floor-joined-where-the-layout-lists-none-1",
+    "flooded.floor-joined-where-the-layout-lists-none-2",
+    "flooded.floor-joined-where-the-layout-lists-none-3",
+    "flooded.pale-roots-on-the-floor-under-the-water",
+    "flooded.sunken-head-pitted-on-its-side",
+    "flooded.sunken-plank",
+    "flooded.wading-ledge-landing-at-the-foot-of-the-stair",
+    "flooded.water-of-the-flooded-room",
+    "gate.round-stone-door",
+    "gate.water-round-the-forecourt-left",
+    "gate.water-round-the-forecourt-right",
+    "heart.puddle-in-front-of-the-altar",
+    "heart.water-at-the-foot-of-the-steps",
+    "landing.swamp-water-landing",
+    "sideroom.side-passage-landing",
+    "sideroom.side-passage-step-up-3",
+    "sideroom.side-passage-step-up-4",
+    "sideroom.water-in-the-side-passage"
+   ],
+   "partNamedAmongTheRecordsStandIns": {
+    "plain": false,
+    "ids": false,
+    "standins": false
+   },
+   "things": {
+    "plain": {
+     "standInPieces": 15,
+     "standInParts": 15,
+     "builtModels": 325,
+     "builtParts": 320,
+     "builtLeftOut": 0
+    },
+    "ids": {
+     "standInPieces": 15,
+     "standInParts": 15,
+     "builtModels": 325,
+     "builtParts": 320,
+     "builtLeftOut": 0
+    },
+    "standins": {
+     "standInPieces": 15,
+     "standInParts": 15,
+     "builtModels": 325,
+     "builtParts": 320,
+     "builtLeftOut": 0
+    }
+   },
+   "ids": {
+    "px": 4161600,
+    "partsPx": 1256874,
+    "partsBox_x0y0x1y1": [
+     0,
+     0,
+     2719,
+     1188
+    ],
+    "largestRestAgainstThePartsColour": 0.34,
+    "against heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall": {
+     "pxNearerThePart": 1256874,
+     "pxNearerThatName": 0,
+     "pxEqual": 0
+    }
+   },
+   "standins": {
+    "markPxInTheFrame": 2267078,
+    "markBox_x0y0x1y1": [
+     0,
+     0,
+     2719,
+     1529
+    ],
+    "markPxOnThePartsPx": 1256874,
+    "greyPxOnThePartsPx (r, g, b within 1 step)": 0,
+    "neitherGreyNorMarkOnThePartsPx": 0,
+    "coloursOnThePartsPx (count, RGB), the five most": [
+     [
+      1256874,
+      [
+       255,
+       31,
+       140
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "theJudgedView (plain)": {
+  "bytesBefore": 6325421,
+  "bytesAfter": 6325421,
+  "fileBytesTheSame": true,
+  "bytesThatDiffer": 0,
+  "sha256TheSame": true,
+  "pixelSha256TheSame": true,
+  "decodedPxThatDiffer": 0
+ },
+ "theIdsView": {
+  "fileBytesTheSame": true,
+  "partsMaskTheSame": true
+ },
+ "theStandinsView": {
+  "pxThatDifferBeforeToAfter": 1256874,
+  "ofThoseOnThePartsPx (after)": 1256874,
+  "ofThoseOffThePartsPx": 0,
+  "boxOfThePxThatDiffer_x0y0x1y1": [
+   0,
+   0,
+   2719,
+   1188
+  ],
+  "markPxBefore": 1010204,
+  "markPxAfter": 2267078,
+  "markPxGained": 1256874,
+  "markPxLost": 0
+ },
+ "standInPartsInTheRecord": {
+  "onlyAfter": [
+   "flooded.pale-roots-on-the-floor-under-the-water",
+   "flooded.sunken-head-pitted-on-its-side",
+   "flooded.sunken-plank",
+   "flooded.wading-ledge-landing-at-the-foot-of-the-stair",
+   "gate.round-stone-door",
+   "sideroom.side-passage-landing",
+   "sideroom.side-passage-step-up-3",
+   "sideroom.side-passage-step-up-4"
+  ],
+  "onlyBefore": [],
+  "before": 15,
+  "after": 23
+ }
+}

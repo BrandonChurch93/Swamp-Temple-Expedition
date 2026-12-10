@@ -1,0 +1,19 @@
+still escape.test.standins, side B, head d35e6bca9fc9a70ef19def275b2a0bca82698b58
+build: npm run build (in the scratch tree, at that head)
+command: npm run still -- --scene world --view escape.test --tier rough --diagnostic standins --out out/work/torrents-stills/B/escape.test.standins.png
+start: 9:10:41 PM MT
+free before: 1442 MB (df -m)
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --view escape.test --tier rough --diagnostic standins --out out/work/torrents-stills/B/escape.test.standins.png
+
+still: out/work/torrents-stills/B/escape.test.standins.png
+  the world, the view escape.test in the state it names: the preset escape at tick 900; from the camera of S13 in area 9; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  2720x1530, tier rough (1 sample), diagnostic standins, 2.20 s to draw, 2.61 s to load
+  sha256 a98bb479c5bfd83c0d00b9febc325446c6d4dc68e939d1b4e43bcdafbb2650bb
+  STAND-IN in part: the list the picture is drawn from names 325 built models of 320 parts, and 15 stand-in pieces of 15 parts drawn grey beside them, which stand in for what is not built yet.
+end: 9:10:49 PM MT
+seconds by the clock (date +%s): 8
+exit code: 0
+cut for the disk: 0
+least free while drawing: 1440 MB (df -m, read every 2 s)
