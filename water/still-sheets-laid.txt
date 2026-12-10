@@ -1,0 +1,64 @@
+THE STILL'S CHANGE FOR SHEETS, LAID (n3679 point 2, the deputy's word of 10:18 PM MT; n3680, 10:22 PM MT)
+tools_builder, Dec 9, 2026. Every figure below is MEASURED unless marked.
+
+HEAD
+  agent/tools-still-sheets 1fcdb726e07d30f3018aa8d898f9f3b372125327
+  ONE commit over lead/batch20 eaf64e40839f5a9e998dc4611f4f81502ee46428. As Brandon, the trailer once.
+  The flag branch bbf42429e is NOT in it.
+
+WHAT MOVED (four files, 68 lines in, 11 out; no other line moved)
+  tools/lib/still-says.mjs      the 6 places (lines 12, 17, 20, 26 to 28, 42 to 44, 46); byte-equal to
+                                water/still-says.after.mjs of this branch (cmp).
+  tests/tools/still-says.test.mjs
+     7    the handed-in list: part(pieces, models, sheets = 0), each row names `sheets`
+     12   the expect gains  builtSheets: 0, builtSheetParts: 0
+     13   the expect gains  builtSheets: 0, builtSheetParts: 0
+  tests/tools/still.test.mjs
+     263  the two grey rows name  sheets: 0
+     264  the two built rows name  sheets: 0
+     274  the expect gains  builtSheets: 0, builtSheetParts: 0
+     279  the expect gains  builtSheets: 0, builtSheetParts: 0
+     290 to 310  NEW, one case on the tool's own page: a list that names a built sheet (the line, the
+                 record's things); a list whose rows do not say their sheets (things null, the line
+                 "the page flags the world as a stand-in and gave no list")
+  tests/tools/still-sheets.test.mjs   NEW, 4 cases, 30 lines (the 4th is S1)
+  The four expects (12, 13, 274, 279) are word for word as water/four-test-lines.txt has them (checked by
+  code: each laid line is found whole in that file). No expect says less; no case removed or loosened.
+
+RUNS (out/work/water-wt, a sparse tree; the three named files only; no site built, no page, no picture)
+  before, on eaf64e408              still-says.test 8 of 8, still.test 21 of 21           29 of 29
+  RED FIRST: the tests laid, the tool as on eaf64e408                                      7 red of 34
+     still-says.test 12:99; still.test 274:28 and the new case 301:27;
+     still-sheets.test 13:77, 18:22, 22:148, 26:99 (4 of 4)
+  GREEN: the tool's 6 places laid   still-says.test 8, still.test 22, still-sheets.test 4  34 of 34 (twice)
+  tsc --noEmit -p .                                                                         rc 0
+  EACH EXPECT LEFT AS ON eaf64e408, IN TURN (the rest as laid; one red each, put back after):
+     still-says.test 12   red at 12:99    1 of 8
+     still-says.test 13   red at 13:30    1 of 8
+     still.test 274       red at 274:28   1 of 22
+     still.test 279       red at 279:25   1 of 22
+  S1 ALONE: the tool with five of its six places, the refusal (line 17) left as on eaf64e408:
+     2 red of 34: still-sheets.test 26:99 (a row without `sheets`, or with no whole number, must give null)
+     and still.test 306:24 (the tool's own page: things must be null). Green with the refusal.
+
+S1 AND C3 AS THEY STAND IN THE TOOL
+  S1: a row whose `sheets` is no whole number makes the whole list read as not given (thingsOf gives null);
+      it is never read as 0. The still then says the page gave no list; it does not say "drawn grey".
+  C3: a list that holds any stand-in piece still says STAND-IN and their count; a built sheet never takes
+      that word away (still.test 303: "STAND-IN in part: ... 1 built sheet of water of 1 part, and 1 stand-in
+      piece of 1 part drawn grey beside them").
+  S2: the key is `sheets`, the engine's own (src/core/standins.ts 987 to 993 on eaf64e408).
+
+KNOWN LIMIT, NOT MENDED HERE
+  For a view the tool counts the page's start, so a sheet built in a view's state and not at the start is not
+  counted. That is point (b) of standins/record-list-paper.txt, the lead's Q1 to Q4; nothing of it is laid.
+
+HOW IT WAS LAID, PLAINLY
+  A memory cut fell at about 10:19 PM, between the saving of n3679 and the build. The build's three commands
+  (the branch, the tests and the red-first run, the tool and the green run) came BEFORE the re-read: SLIP 58.
+  The re-read came at 10:20:54 PM; mail 121 said so and asked; n3680 said go on. The red runs by expect, the
+  commit and the push came after that word. Nothing was committed or pushed before it.
+
+NOT RUN
+  tests/tools whole; a whole tree; npm run still on a page; the gate. STATED: the deputy runs those in a
+  whole tree. Scratch (not in git): out/work/sheets2/ (apply.py, red.py and the raw runs).
