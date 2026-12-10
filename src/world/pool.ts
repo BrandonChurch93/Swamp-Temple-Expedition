@@ -9,12 +9,15 @@
 // An eye under the surface sees the water's top from below, as the swamp's water shows it: a bright window
 // straight overhead where the room above shows by its own light, and round it the surface as a mirror of the
 // murk (`beginUnder`); the murk itself, and the shafts' light in it, are the air's pass of the room (./air.ts).
+// A sheet that a folder hands as built (../core/draw.ts, `BuiltWater`) is read here as a stand-in sheet of the
+// same shape and place is read: the same room, the same sheets, the same two draws. Nothing else is done for it.
 // Not here yet, and said so: a thing that drops into
 // this water leaves no ring on it; a crest has no glint (no bright bank stands low under a roof); the net of
 // light on the roof.
 import * as THREE from 'three';
+import { waterSheetsOf, type BuiltWater, type StandIn } from '../core/draw.ts';
 import type { SampleContext } from '../core/renderer.ts';
-import type { WorldPicture } from '../core/standins.ts';
+import { trianglesOf, type WorldPicture } from '../core/standins.ts';
 import { BEAM_SHARE, beamOf, gapOf, secondOf, splitOf, type Beam } from './air.ts';
 import type { Shaft } from './inside.ts';
 import type { LookNumbers, Triple } from './look.ts';
@@ -77,9 +80,30 @@ export function sheetReachesPlan(sheet: ArrayLike<number>, box: Box, nearM: numb
 }
 
 /**
+ * The triangles of one sheet of water of a picture in the world's frame, nine numbers each. A stand-in sheet's are
+ * read as the outside reads them (`standInTriangles`). A built sheet's (../core/draw.ts, `BuiltWater`) are laid
+ * the same way from the same shape and pose, so that a sheet lies where it lay when its part was a stand-in.
+ */
+function sheetTriangles(picture: WorldPicture, sheet: StandIn | BuiltWater, roundSides: number): Float32Array {
+  if (sheet.is === 'standin') return standInTriangles({ ...picture, things: [sheet] }, roundSides).water;
+  const own = trianglesOf(sheet.shape, roundSides);
+  const m = new THREE.Matrix4().compose(new THREE.Vector3(...sheet.pose.p), new THREE.Quaternion(...sheet.pose.q), new THREE.Vector3(1, 1, 1));
+  const v = new THREE.Vector3();
+  const out = new Float32Array(own.length);
+  for (let i = 0; i < own.length; i += 3) {
+    v.set(own[i], own[i + 1], own[i + 2]).applyMatrix4(m);
+    out[i] = v.x;
+    out[i + 1] = v.y;
+    out[i + 2] = v.z;
+  }
+  return out;
+}
+
+/**
  * The sheets of water of a picture that are a room's at the height of its water: their triangles in the world's
- * frame, and the parts whose every stand-in is such a sheet (the drawer's own sheets of those parts are hidden
- * while the look draws the water). A sheet is the room's where it stands at the height of the room's water and
+ * frame, and the parts whose every stand-in and every built sheet is such a sheet (the drawer's own sheets of
+ * those parts are hidden while the look draws the water). A built sheet is read as a stand-in sheet is.
+ * A sheet is the room's where it stands at the height of the room's water and
  * lies in the room's plan (sheetInPlan) or reaches into it (sheetReachesPlan): the water of a passage that stands
  * at the room's own height at its doorway is one water with the room's, and wears its look. A sheet that lies
  * outside the room's plan or at another height is not the room's. Which room holds water at all is another
@@ -90,8 +114,8 @@ export function roomSheetsOf(picture: WorldPicture, roundSides: number, room: We
   const own = new Set<string>();
   const other = new Set<string>();
   for (const thing of picture.things) {
-    if (thing.is !== 'standin') continue;
-    const sheet = thing.shape.kind === 'water' ? standInTriangles({ ...picture, things: [thing] }, roundSides).water : null;
+    if (thing.is !== 'standin' && thing.is !== 'water') continue;
+    const sheet = thing.shape.kind === 'water' ? sheetTriangles(picture, thing, roundSides) : null;
     let inRoom = sheet !== null && (sheetInPlan(sheet, room.bounds, nearM) || sheetReachesPlan(sheet, room.bounds, nearM));
     for (let i = 0; sheet !== null && inRoom && i < sheet.length; i += 3) inRoom = Math.abs(sheet[i + 1] - room.waterY) < nearM;
     if (sheet !== null && inRoom) {
@@ -113,9 +137,9 @@ export function roomSheetsOf(picture: WorldPicture, roundSides: number, room: We
 export function wetRoomOf(picture: WorldPicture, roundSides: number, area: { bounds: Box; waterY: number | null; bedY?: number | null; floorY?: number | null }, nearM: number): WetRoom | null {
   const { min, max } = area.bounds;
   let top: { y: number; depthM: number | null } | null = null;
-  for (const thing of picture.things) {
-    if (thing.is !== 'standin' || thing.shape.kind !== 'water') continue;
-    const sheet = standInTriangles({ ...picture, things: [thing] }, roundSides).water;
+  // Every sheet of water of the picture, stand-in or built (the engine's one reader of them).
+  for (const thing of waterSheetsOf(picture.things)) {
+    const sheet = sheetTriangles(picture, thing, roundSides);
     let inRoom = sheetInPlan(sheet, area.bounds, nearM);
     for (let i = 0; inRoom && i < sheet.length; i += 3) inRoom = sheet[i + 1] >= min[1] - nearM && sheet[i + 1] <= max[1] + nearM && Math.abs(sheet[i + 1] - sheet[1]) < nearM;
     if (inRoom && (top === null || sheet[1] > top.y)) top = { y: sheet[1], depthM: thing.shape.depthM };
@@ -501,7 +525,7 @@ export class RoomWater {
 
   /** Takes the room's sheets from a tick's picture. True where the room has water to draw. */
   set(picture: WorldPicture, room: WetRoom): boolean {
-    const key = JSON.stringify([room, picture.things.filter((thing) => thing.is === 'standin' && thing.shape.kind === 'water')]);
+    const key = JSON.stringify([room, waterSheetsOf(picture.things)]);
     if (key !== this.key) {
       this.key = key;
       const { triangles, parts } = roomSheetsOf(picture, this.roundSides, room, this.look.water.mirrorKeepUnderM);
@@ -600,12 +624,16 @@ export class RoomWater {
     };
   }
 
-  /** Hides the drawer's own sheets of the room's water; hands back what it hid. */
+  /**
+   * Hides the drawer's own sheets of the room's water; hands back what it hid: the grey sheet of a stand-in, and
+   * the flat shape the drawer keeps for a built sheet, which it marks as water and as no stand-in
+   * (../core/standins.ts). Nothing else of the part is hidden.
+   */
   private hide(group: THREE.Object3D): THREE.Object3D[] {
     const hidden: THREE.Object3D[] = [];
     group.traverse((o) => {
-      const data = o.userData as { standIn?: unknown; part?: unknown };
-      if (data.standIn === true && typeof data.part === 'string' && this.parts.has(data.part) && o.visible) {
+      const data = o.userData as { standIn?: unknown; water?: unknown; part?: unknown };
+      if ((data.standIn === true || data.water === true) && typeof data.part === 'string' && this.parts.has(data.part) && o.visible) {
         o.visible = false;
         hidden.push(o);
       }
