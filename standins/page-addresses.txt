@@ -1,0 +1,62 @@
+AT WHICH ADDRESS EACH COMMAND OPENS ITS PAGE, and whether it is a safe one for the page's sum (n3700, n3702).
+Tools, Dec 10, 2026, 12:22 AM MT. BY TEXT ONLY, at agent/tools-record-list-flag 1affbd655: nothing run, no page opened.
+
+THE PAGE'S SIDE  MEASURED by reading: src/capture/interface.ts 124 to 126: sha256Hex gives null where
+  globalThis.crypto?.subtle is not there, else the sum. It asks nothing of the address itself.
+THE BROWSER'S RULE  STATED by engine (MDN on secure contexts; not run, not read by me in the browser's own text):
+  a sum at https, file, http at localhost, *.localhost, 127.0.0.0/8, ::1; null at http at any other host, a LAN
+  address, a machine's name, and in a page framed inside an unsafe page. Every "safe" below rests on this rule.
+
+THE ONE DOOR  MEASURED by reading:
+  tools/lib/serve.mjs 51   server.listen(0, '127.0.0.1', done)        the host is a literal; the port is a free one
+  tools/lib/serve.mjs 55   url: `http://127.0.0.1:${port}/`
+  tools/lib/capture.mjs 139  const server = await serveDist();         no argument: dist/ of the tree
+  tools/lib/capture.mjs 151  const url = `${server.url}?${params.toString()}`;   mode, tier and the query only
+  tools/lib/capture.mjs 154  await page.goto(url, ...)                 the top page, in no frame
+  openShowcase takes { mode, width, height, tier, query, before }: no host, no port, no address can be handed in.
+
+COMMAND          OPENS ITS PAGE AT (file line)                         ADDRESS                      SAFE FOR THE SUM
+npm run still    tools/still.mjs 110 openShowcase (through ofHead, 217)  http://127.0.0.1:<port>/?..  yes  MEASURED by reading
+npm run seq      tools/seq.mjs 161 openShowcase (ofHead, 66)             the same                     yes  MEASURED by reading
+npm run budget   tools/budget.mjs 63 openShowcase (ofHead, 142)          the same                     yes  MEASURED by reading
+npm run determinism  tools/determinism.mjs 138 openShowcase (ofHead, 52) the same                     yes  MEASURED by reading
+npm run look     tools/lib/look-run.mjs 79 capture.module.openShowcase   the same, SEE (1)            yes  MEASURED by reading
+npm run probe -- --run  tools/probe.mjs 21 openShowcase, mode probe      the same                     yes  MEASURED by reading
+npm run probe    tools/probe.mjs 35 to 37: serves only, opens no page; a person opens the address it prints,
+                 http://127.0.0.1:<port>/?mode=probe (lib/judge-core.mjs 154). Its words say "or in the headset", but
+                 the server listens at 127.0.0.1 alone: a headset cannot reach it at another host. No record.  yes
+src/creatures/show.mjs 36, src/hands/show.mjs 26 (no tools commands; they use the same door)  the same   yes  MEASURED by reading
+npm run hostcheck  tools/hostcheck.mjs 71 page.goto(address), twice:
+                 94: `${server.url}?mode=capture`                       http://127.0.0.1:<port>/     yes  MEASURED by reading
+                 95: the LIVE address: --address <url>, else the "Live address:" line of kit/PROGRESS.md (86).
+                     ANY address may be given; the world "may sit inside a frame" there (73).   NOT SAFE FOR CERTAIN, SEE (2)
+npm run caps     tools/caps.mjs 102 page.goto('about:blank'): not the showcase; no sum asked.          does not apply
+npm run film     tools/film.mjs 25: DRAW is nothing yet; opens no page today.                          UNKNOWN until it is built
+npm run walk, npm run perform: no browser in their runners (no openShowcase, goto or playwright under src/*.mjs
+                 but the two show files above).                                                        MEASURED by reading
+
+WHERE AN ADDRESS CAN BE ANOTHER THAN 127.0.0.1 (each MEASURED by reading; where a null sum could come from):
+(1) AN ENV NAME: tools/lib/capture-load.mjs 18: SWAMP_CAPTURE_MODULE names another capture module, a path from the
+    repo's root; look alone loads through it (tools/look.mjs 22). Its file says a test's stand-in, "never what a real
+    run uses". Such a module could open any address. still, seq, budget, determinism import tools/lib/capture.mjs
+    itself and do not read that name. look writes no frame's record.
+(2) A FLAG AND A LINE OF A FILE: hostcheck --address, or kit/PROGRESS.md "Live address:". hostcheck reads only
+    info().host there (76); it loads no take, draws no frame, writes no list of stand-ins. So its address reaches
+    no record that would carry the object.
+(3) A SETTING: none. serve.mjs and capture.mjs read no host or port from config/showcase.json, a flag or the
+    environment. The other reads of process.env under tools/: lib/browser.mjs 14 (PLAYWRIGHT_BROWSERS_PATH, the
+    folder the browser is found in: another browser there would bring its own rule), lib/audiomap-run.mjs 37 and 59
+    (a skill's folder), gate.mjs 35 (handed on to a child). None names a host.
+(4) NO TOOLS COMMAND, said so that it is not forgotten: npm run dev (vite.config.ts 217, server host '127.0.0.1') and
+    the published site (https, or framed in a host's page) are opened by people. A page framed inside an unsafe page,
+    or reached at a LAN address, gives a null sum by the rule above. No tool writes a record from such a page.
+
+ONE TRACE THAT THE DOOR GAVE A SUM ONCE  MEASURED by reading a kept record, not by a run of mine:
+  out/keep/batch-15/world-roots-rough-2720x1530.png.record.json (npm run still, Dec 4): drawn.take and take.id hold 64
+  hex digits. That id is made by sha256Hex alone (interface.ts 843, the one call in src/) and handed out at 872. So a
+  page opened through this door gave a sum then. The record holds no address; that it was 127.0.0.1 is by the text above.
+
+SO: every command that writes a record of a frame (still, seq, budget, determinism) opens at http://127.0.0.1:<port>/,
+  a safe address by the STATED rule; no flag, setting or env name can move it. Under 7 b (2) a null sum there would
+  be refused, and by this reading none is expected. NOT SAFE or CANNOT TELL: hostcheck's live address (no record
+  hangs on it); film (not built). UNKNOWN: the browser's rule in Chromium's own run here (NOT RUN, by the lead's word).
