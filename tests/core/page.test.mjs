@@ -39,6 +39,7 @@ import { LOOK_MARK, LOOK_WORD, PART_WORD, WORDS_OFF, WORDS_WORD } from '../../sr
 import { MAKE_LOOK } from '../../src/core/look-hook.ts';
 import { SESSION_PASSES, SESSION_PASSES_LOOK } from '../../src/core/standins.ts';
 import { BOX } from './small-world/system.ts';
+import { madeStandInRows, partAskedLine } from './page-lines.ts';
 
 // The timeouts of this file, in one place. They are constants of the tests, not settings of the world.
 // Sized from the measured time of a frame, not picked: MEASURED Dec 2, 2026 on the lead's machine
@@ -2070,6 +2071,8 @@ part('world.look', 'the world on the page', () => {
     // The row may be a stand-in's or a built thing's, as the register has it today: the list holds it either way. It is said
     // a stand-in where a stand-in piece of it is drawn or a built model of it carries the stand-in flag (partsOfList, flaggedModels).
     const flagged = given.parts.find((p) => p.part === part)?.flaggedModels ?? 0;
+    // What is asked and what the page says of it, as one line of the log (the deputy's note n3723 of Dec 10, 2026, point 1): before the expect, so that a red run holds the line too.
+    console.log(partAskedLine({ where: `the part and the mark of a look at ${view}, the site as it ships`, id: part, row: given.parts.find((p) => p.part === part), from: 'the page\'s list after the still', standIn: listed.standIn }));
     expect(listed).toEqual({ id: part, inList: true, unit, pieces: expect.any(Number), standIn: listed.pieces > 0 || flagged > 0, ...(listed.models === undefined ? {} : { models: expect.any(Number) }) });
     expect(listed.pieces + (listed.models ?? 0)).toBeGreaterThan(0);
     // What info() says of the part is what the list holds; the pixels belong to a picture, so to the still's record.
@@ -2097,6 +2100,61 @@ part('world.look', 'the world on the page', () => {
     expect(other.record.part.why).toMatch(/heavy test scene/);
     expect(other.record.part.ownPixels).toBeUndefined();
   }, 3);
+
+  // The most pages the test below opens, one after the other: each row it tries is a page of the whole world.
+  const FLAGGED_TRIES = 3;
+  test('a part that is still a stand-in and is drawn as its made file says it is one: a row the register has as a stand-in whose made file lies under public/, asked by its id at its unit\'s view, has a flagged model in the list of the draw, and the still\'s record says standIn true', async () => {
+    // The deputy's note n3723 of Dec 10, 2026, 5:17 AM MT, point 2 (the lead's words of 4:59 AM, point 7: "one case
+    // asks a flagged row"). The test above holds `standIn` for the first row of a unit, whatever that row is, by
+    // `pieces > 0 || flagged > 0`, which is green for any count. Here the flag's half is asked by itself.
+    // The row is found by code and no name is typed: the register's rows whose state is the stand-in word (the first
+    // state of tools.parts.madeBy in the config) and that name a file under public/ which is no table
+    // (./page-lines.ts, madeStandInRows), in the register's order; the first of them that the list of the draw holds
+    // at its unit's view is the row asked.
+    const register = JSON.parse(readFileSync(rootPath('parts', 'PARTS.json'), 'utf8'));
+    const rows = madeStandInRows(register, Object.keys(CONFIG.tools.parts.madeBy)[0], Object.keys(CONFIG.views));
+    // The case counts on a row and never ends green without asking (the deputy's note n3725 of Dec 10, 2026): where the register has no such row any more, it fails and says what is then to be done.
+    expect(rows.length, 'the register has no stand-in row with a made file under public/: this case has nothing left to ask, and it is to be taken out on the lead\'s word, never left to end green without asking').toBeGreaterThan(0);
+    const tried = [];
+    let opened = 0;
+    let asked = null;
+    for (const row of rows) {
+      if (asked !== null) break;
+      if (row.view === null) {
+        tried.push(`${row.id}: the config has no view ${row.unit}.test`);
+        continue;
+      }
+      if (opened === FLAGGED_TRIES) {
+        tried.push(`${row.id}: not asked, ${FLAGGED_TRIES} pages were opened before it`);
+        continue;
+      }
+      opened += 1;
+      // Capture and the part, without the mark of a look: the view is drawn whole, from its own camera, in its own state.
+      const { page } = await openAt({ mode: 'capture', tier: 'rough', [PART_WORD]: row.id });
+      const record = await page.evaluate(async (v) => {
+        await window.showcase.ready;
+        return window.showcase.still(v);
+      }, row.view);
+      // One page at a time: closed before the next is opened.
+      await done(page);
+      // The page's list of this very draw, which the still's record carries (src/capture/record-list.ts, listOfDraw):
+      // the counts and the record's word are of one state.
+      const listed = record.partsOfList?.find((p) => p.part === row.id);
+      console.log(partAskedLine({ where: `a flagged row, the part alone at ${row.view}, the site as it ships`, id: row.id, row: listed, from: 'the list of the draw in the still\'s record', standIn: record.part?.standIn }));
+      if (listed === undefined) {
+        tried.push(`${row.id}: the list of the draw at ${row.view} holds no row of it (${record.part?.why ?? 'the record says no why'})`);
+        continue;
+      }
+      asked = { row, record, listed };
+    }
+    expect(asked, `no stand-in row with a made file under public/ could be asked at its unit's view; tried: ${tried.join('; ')}`).not.toBeNull();
+    expect(asked.record.listOf).toBe('draw');
+    // MEASURED in node Dec 10, 2026 on main 6bb775351 (the list the page's seam hands over at each such row's view;
+    // no page): each of the nine such rows has pieces 0, models 1, flaggedModels 1 there. Where the row asked has
+    // pieces 0, as each has today, the record's standIn is held by the flag alone: with the flag gone it reads false.
+    expect(asked.listed.flaggedModels, `${asked.row.id}: its built models that carry the stand-in flag`).toBeGreaterThanOrEqual(1);
+    expect(asked.record.part).toMatchObject({ id: asked.row.id, inList: true, unit: asked.row.unit, standIn: true });
+  }, FLAGGED_TRIES);
 
   test('a look of a part is of that part: with the part and the mark of a look in the address the still\'s camera is turned to the part\'s middle and stands where the part just fills the picture; with the part alone, and for a part the list does not hold, the view is drawn whole', async () => {
     const view = Object.keys(CONFIG.views)[0];
@@ -3024,6 +3082,8 @@ part('world.ships', 'the world on the page', () => {
         const whole = await draw({ [PART_WORD]: thing.part });
         expect(whole.record.look).toBeUndefined();
         expect(whole.record.drawnFrom).toEqual(bare.record.drawnFrom);
+        // The same line of the log for each part asked here (the deputy's note n3723, point 1): the counts are the ones the expect below reads.
+        console.log(partAskedLine({ where: `the part alone at ${view}, the site as it ships`, id: thing.part, row: thing, from: 'the list of the page opened with no part', standIn: whole.record.part?.standIn }));
         expect(whole.record.part).toMatchObject({ id: thing.part, inList: true, unit: sample, pieces: thing.pieces, standIn: thing.pieces > 0 || thing.flaggedModels > 0, ...(thing.models > 0 ? { models: thing.models } : {}) });
         if (whole.record.part.ownPixels > 0) {
           held.push({ kind, thing, whole, hidden });
@@ -3056,6 +3116,7 @@ part('world.ships', 'the world on the page', () => {
       expect(along(line, toPart)).toBeCloseTo(1, 6);
       expect(Math.hypot(...look.record.look.middle.map((v, i) => v - from.p[i]))).toBeLessThanOrEqual(Math.hypot(...look.record.look.middle.map((v, i) => v - camera.p[i])) + 1e-6);
       // More of the picture is the part's own than in the whole view, and not all of it.
+      console.log(partAskedLine({ where: `the part and the mark of a look at ${view}, the site as it ships`, id: thing.part, row: thing, from: 'the list of the page opened with no part', standIn: look.record.part?.standIn }));
       expect(look.record.part).toMatchObject({ id: thing.part, inList: true, unit: sample, standIn: thing.pieces > 0 || thing.flaggedModels > 0 });
       expect(look.record.part.ownPixels, `${thing.part}, ${kind}: its own pixels in the look, over the whole view's ${whole.record.part.ownPixels}`).toBeGreaterThan(whole.record.part.ownPixels);
       expect(look.record.part.ownPixels).toBeLessThan(look.record.part.ofPixels);
