@@ -1,0 +1,1 @@
+start 7:55:15 AM MT | who hands_builder | head 8a5d88116979acbffd4b908a7add6ce32b1fa954 | free 1579 MB | cmd: SHOWCASE_FREE_LEAST_MB=600  npx vitest run tests/hands/reading-emulator-others.test.mjs

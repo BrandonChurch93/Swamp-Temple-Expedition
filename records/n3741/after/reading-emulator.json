@@ -1,0 +1,325 @@
+{
+  "view": "headset emulator",
+  "profile": "metaQuest3 (iwer)",
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "tier": "rough",
+  "contrastRead": "the letters against the shadow round them, in the picture with the words, as (letters + 0.05) / (shadow + 0.05)",
+  "leastContrast": 4.5,
+  "notHeld": "contrastToGround: the letters against the bare ground under the line, by the same sum; a line that shows beside the lines named (held: false)",
+  "readDistanceM": 1.5,
+  "lineComesInTicks": 24,
+  "freeDisk": {
+    "beforeTheBuildMb": 1579,
+    "afterTheBuildMb": 1576,
+    "leastMb": 600
+  },
+  "darkest": {
+    "id": "lantern.leftBehind",
+    "ground": 0.0147,
+    "contrastToShadow": 9.1637,
+    "contrastToGround": 10.234
+  },
+  "brightest": {
+    "id": "lantern.dropped.far",
+    "ground": 0.3001,
+    "contrastToShadow": 4.4246,
+    "contrastToGround": 2.1255
+  },
+  "least": {
+    "id": "lantern.dropped.far",
+    "ground": 0.3001,
+    "contrastToShadow": 4.4246,
+    "contrastToGround": 2.1255
+  },
+  "places": [
+    {
+      "place": "machete.dropped.far: the far words of the machete let go on the landing.dock",
+      "thingLies": [
+        3.4482,
+        -0.694,
+        63.6978
+      ],
+      "id": "machete.dropped.far",
+      "held": true,
+      "thing": "machete",
+      "text": "Pick up your machete.",
+      "floats": "far",
+      "at": [
+        3.3382,
+        0.95,
+        61.1942
+      ],
+      "eyes": [
+        3.2724,
+        0.95,
+        59.6957
+      ],
+      "distanceM": 1.5,
+      "letterHeightM": 0.035,
+      "tick": 1179,
+      "tableAt": "landing.run",
+      "shownTicks": 24,
+      "lookDraws": true,
+      "rows": [
+        349,
+        372
+      ],
+      "columns": [
+        578,
+        716
+      ],
+      "partOfRun": null,
+      "mostLighter": 107,
+      "letterPixels": 290,
+      "shadowPixels": 421,
+      "ground": 0.2978,
+      "groundLow": 0.1699,
+      "groundHigh": 0.3987,
+      "letters": 0.6957,
+      "shadow": 0.116,
+      "contrastToShadow": 4.4912,
+      "contrastToGround": 2.1441
+    },
+    {
+      "place": "machete.dropped.far: the far words of the machete let go on the landing.dock",
+      "thingLies": [
+        3.4482,
+        -0.694,
+        63.6978
+      ],
+      "id": "machete.dropped",
+      "held": false,
+      "thing": "machete",
+      "text": "Pick up your machete.",
+      "floats": "above",
+      "at": [
+        3.4482,
+        -0.5265,
+        63.6978
+      ],
+      "eyes": [
+        3.2724,
+        0.95,
+        59.6957
+      ],
+      "distanceM": 4.2694,
+      "letterHeightM": 0.035,
+      "tick": 1179,
+      "tableAt": "landing.run",
+      "shownTicks": 24,
+      "lookDraws": true,
+      "rows": [
+        488,
+        497
+      ],
+      "columns": [
+        616,
+        669
+      ],
+      "partOfRun": null,
+      "mostLighter": 191,
+      "letterPixels": 123,
+      "shadowPixels": 124,
+      "ground": 0.016,
+      "groundLow": 0.0057,
+      "groundHigh": 0.042,
+      "letters": 0.4659,
+      "shadow": 0.0137,
+      "contrastToShadow": 8.0923,
+      "contrastToGround": 7.8115
+    },
+    {
+      "place": "lantern.dropped.far: the far words of the lantern let go on the landing.dock",
+      "thingLies": [
+        3.4402,
+        -0.55,
+        63.6971
+      ],
+      "id": "lantern.dropped.far",
+      "held": true,
+      "thing": "lantern",
+      "text": "Pick up your lantern.",
+      "floats": "far",
+      "at": [
+        3.3352,
+        0.95,
+        61.1944
+      ],
+      "eyes": [
+        3.2724,
+        0.95,
+        59.6957
+      ],
+      "distanceM": 1.5,
+      "letterHeightM": 0.035,
+      "tick": 1179,
+      "tableAt": "landing.run",
+      "shownTicks": 24,
+      "lookDraws": true,
+      "rows": [
+        349,
+        372
+      ],
+      "columns": [
+        581,
+        713
+      ],
+      "partOfRun": null,
+      "mostLighter": 106,
+      "letterPixels": 274,
+      "shadowPixels": 402,
+      "ground": 0.3001,
+      "groundLow": 0.1716,
+      "groundHigh": 0.399,
+      "letters": 0.6941,
+      "shadow": 0.1182,
+      "contrastToShadow": 4.4246,
+      "contrastToGround": 2.1255
+    },
+    {
+      "place": "lantern.dropped.far: the far words of the lantern let go on the landing.dock",
+      "thingLies": [
+        3.4402,
+        -0.55,
+        63.6971
+      ],
+      "id": "lantern.dropped",
+      "held": false,
+      "thing": "lantern",
+      "text": "Pick up your lantern.",
+      "floats": "above",
+      "at": [
+        3.4402,
+        -0.25,
+        63.6971
+      ],
+      "eyes": [
+        3.2724,
+        0.95,
+        59.6957
+      ],
+      "distanceM": 4.1808,
+      "letterHeightM": 0.035,
+      "tick": 1179,
+      "tableAt": "landing.run",
+      "shownTicks": 24,
+      "lookDraws": true,
+      "rows": [
+        463,
+        473
+      ],
+      "columns": [
+        617,
+        667
+      ],
+      "partOfRun": null,
+      "mostLighter": 169,
+      "letterPixels": 108,
+      "shadowPixels": 120,
+      "ground": 0.0418,
+      "groundLow": 0.0218,
+      "groundHigh": 0.403,
+      "letters": 0.4599,
+      "shadow": 0.0399,
+      "contrastToShadow": 5.674,
+      "contrastToGround": 5.5565
+    },
+    {
+      "place": "lantern.leftBehind: the words at the shut way, before Vine curtain across the boardwalk",
+      "id": "lantern.leftBehind",
+      "held": true,
+      "thing": "lantern",
+      "text": "Your lantern is still on its hook at the dock.",
+      "floats": "shut way",
+      "at": [
+        0.067,
+        1.0322,
+        44.6838
+      ],
+      "eyes": [
+        0.067,
+        0.95,
+        46.1337
+      ],
+      "distanceM": 1.4522,
+      "letterHeightM": 0.03388411050161408,
+      "tick": 1644,
+      "tableAt": "boardwalk.curtain",
+      "shownTicks": 24,
+      "lookDraws": true,
+      "rows": [
+        329,
+        349
+      ],
+      "columns": [
+        519,
+        773
+      ],
+      "partOfRun": [
+        329,
+        372
+      ],
+      "mostLighter": 221,
+      "letterPixels": 810,
+      "shadowPixels": 763,
+      "ground": 0.0147,
+      "groundLow": 0.0019,
+      "groundHigh": 0.4946,
+      "letters": 0.6121,
+      "shadow": 0.0223,
+      "contrastToShadow": 9.1637,
+      "contrastToGround": 10.234
+    },
+    {
+      "place": "machete.leftBehind: the words at the shut way, before Vine curtain across the boardwalk",
+      "id": "machete.leftBehind",
+      "held": true,
+      "thing": "machete",
+      "text": "Your machete is still in the mooring post.",
+      "floats": "shut way",
+      "at": [
+        0.067,
+        0.95,
+        44.6838
+      ],
+      "eyes": [
+        0.067,
+        0.95,
+        46.1337
+      ],
+      "distanceM": 1.4499,
+      "letterHeightM": 0.03382983835026456,
+      "tick": 1644,
+      "tableAt": "boardwalk.curtain",
+      "shownTicks": 24,
+      "lookDraws": true,
+      "rows": [
+        350,
+        372
+      ],
+      "columns": [
+        524,
+        769
+      ],
+      "partOfRun": [
+        329,
+        372
+      ],
+      "mostLighter": 224,
+      "letterPixels": 695,
+      "shadowPixels": 769,
+      "ground": 0.0149,
+      "groundLow": 0.0019,
+      "groundHigh": 0.4172,
+      "letters": 0.645,
+      "shadow": 0.0249,
+      "contrastToShadow": 9.2796,
+      "contrastToGround": 10.7087
+    }
+  ],
+  "linesOutsideThePicture": []
+}
