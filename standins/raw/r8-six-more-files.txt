@@ -1,0 +1,21 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/gate-phase3.test.mjs (41 tests) 833ms
+ ✓ |others| tests/tools/gate.test.mjs (16 tests) 33ms
+ ✓ |others| tests/core/capture-lib.test.mjs (7 tests) 71ms
+ ✓ |others| tests/tools/gate-phase4.test.mjs (50 tests) 2247ms
+ ✓ |others| tests/tools/look.test.mjs (22 tests) 6219ms
+     ✓ gives the same bytes for the same look  429ms
+     ✓ draws 12 looks of a part in a round and then nothing, and says so  1944ms
+     ✓ counts each part and each round by itself  1739ms
+     ✓ says so when the engine drew a stand-in scene in place of the view, and counts the look  324ms
+     ✓ says no, with the reason the engine gives, where nothing of the part is drawn or the camera is not turned  451ms
+     ✓ never reads silence as a yes: a record with no word of the part is UNKNOWN  307ms
+ ✓ |pages| tests/tools/preset.test.mjs (19 tests | 4 skipped) 24ms
+
+ Test Files  6 passed (6)
+      Tests  151 passed | 4 skipped (155)
+   Start at  06:22:36
+   Duration  6.95s (transform 794ms, setup 0ms, import 1.61s, tests 9.43s, environment 1ms)
+

@@ -1,0 +1,88 @@
+RUN BY: tools_builder (/root/tools_builder), on its own machine, in out/work/water-wt (sparse tree), branch agent/tools-record-list over f1c4ee7193102b4aabf0fd3e45d075690ec84964, not yet committed
+WHEN: 11:21:23 PM MT, Dec 9, 2026
+STATE: as A, and the key listOf: 'draw' laid into the expect of line 274 alone; 279 and 303 as they stand
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/still.test.mjs
+---- raw output, whole
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/still.test.mjs (25 tests | 2 failed) 2623ms
+     ✓ opens the page on the world, puts the walker at the preset through a resting take, and writes the first frame with its record 107ms
+     ✓ draws at the tier asked for, the film tier where none is, and takes --frame and --seed into the take 184ms
+     ✓ makes no still of a preset the page says is not built: it throws with the page's line and writes nothing 89ms
+     ✓ makes no still where the preset is built and a hand stands exactly at the head: it throws with one line and writes nothing 225ms
+     ✓ takes no yes from a page of before presetLacks, and none that comes with a line of what is lacking 2ms
+     ✓ refuses a take that was given where its preset is not built, on the world and on the heavy test scene alike 102ms
+     ✓ says what is wrong with a call before it draws: no world asked for, a name that is no preset or no scene, two places at once 3ms
+     ✓ refuses a flag it does not know before a page is opened 2ms
+     ✓ still records the heavy test scene where no place is asked for: a view, and a frame of its own take 177ms
+     ✓ draws the view through the page alone and writes it with the state and the camera of the page's record 97ms
+     ✓ says so where the page has no camera for the view: the still is from the walker's eyes, in the state all the same 96ms
+     ✓ says of a view that names a place that the still is from a walker's eyes at that place, never that the page has no camera 219ms
+     × says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record 230ms
+     × counts a built sheet of water that the page's list names, in the line and in the record; a list whose rows do not say their sheets is refused, never read as one without a sheet 103ms
+     ✓ counts a still of a view from the list in the page's record of its draw, not from what the page answers afterwards, and asks the page nothing after the draw 94ms
+     ✓ asks a page whose record of the draw holds no list once after the draw, as before, and says in both places that the list is of the page as it opened 114ms
+     ✓ still asks the page once after the draw of a frame, as before, and says its counts are of the frame's tick and its list of the page as it opened 88ms
+     ✓ writes no still of a view that names no state, of a page that does not say the state, or of another tick than the state's 3ms
+     ✓ leaves a view of the heavy test scene as it was: its record names no state, and none is asked of it 91ms
+     ✓ hands the tick on as a number and writes a working still: the record, the name and the line say it is not the state 92ms
+     ✓ puts the tick into the file's name, so a working still never lies where the judged one does 291ms
+     ✓ says of the state's own tick, asked for, that it is the state; and asks the page as before where no tick is asked 196ms
+     ✓ refuses, before a page is opened, a tick that is no whole number of 0 or more, and a tick beside a preset, a frame or a take 6ms
+     ✓ refuses a tick on a page that does not draw the world: the heavy test scene has no such state 1ms
+     ✓ writes no still where the page's record does not say the tick asked for, the tick drawn and whether it is the state's 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/still.test.mjs > npm run still -- --scene world --view <view> > says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record
+AssertionError: expected { listOf: 'draw', …(7) } to deeply equal { standInPieces: 3, …(6) }
+
+- Expected
++ Received
+
+@@ -2,8 +2,9 @@
+    "builtLeftOut": 1,
+    "builtModels": 4,
+    "builtParts": 2,
+    "builtSheetParts": 0,
+    "builtSheets": 0,
++   "listOf": "draw",
+    "standInParts": 2,
+    "standInPieces": 3,
+  }
+
+ ❯ tests/tools/still.test.mjs:280:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| tests/tools/still.test.mjs > npm run still -- --scene world --view <view> > counts a built sheet of water that the page's list names, in the line and in the record; a list whose rows do not say their sheets is refused, never read as one without a sheet
+AssertionError: expected { listOf: 'draw', …(7) } to deeply equal { standInPieces: 1, …(6) }
+
+- Expected
++ Received
+
+@@ -2,8 +2,9 @@
+    "builtLeftOut": null,
+    "builtModels": 0,
+    "builtParts": 0,
+    "builtSheetParts": 1,
+    "builtSheets": 1,
++   "listOf": "draw",
+    "standInParts": 1,
+    "standInPieces": 1,
+  }
+
+ ❯ tests/tools/still.test.mjs:304:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 23 passed (25)
+   Start at  06:21:24
+   Duration  2.95s (transform 114ms, setup 0ms, import 155ms, tests 2.62s, environment 0ms)
+
+---- RC: 1

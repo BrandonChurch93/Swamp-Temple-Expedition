@@ -1,0 +1,95 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/still.test.mjs (25 tests | 3 failed) 2873ms
+     ✓ opens the page on the world, puts the walker at the preset through a resting take, and writes the first frame with its record 95ms
+     ✓ draws at the tier asked for, the film tier where none is, and takes --frame and --seed into the take 190ms
+     ✓ makes no still of a preset the page says is not built: it throws with the page's line and writes nothing 90ms
+     ✓ makes no still where the preset is built and a hand stands exactly at the head: it throws with one line and writes nothing 198ms
+     ✓ takes no yes from a page of before presetLacks, and none that comes with a line of what is lacking 3ms
+     ✓ refuses a take that was given where its preset is not built, on the world and on the heavy test scene alike 87ms
+     ✓ says what is wrong with a call before it draws: no world asked for, a name that is no preset or no scene, two places at once 3ms
+     ✓ refuses a flag it does not know before a page is opened 1ms
+     ✓ still records the heavy test scene where no place is asked for: a view, and a frame of its own take 172ms
+     ✓ draws the view through the page alone and writes it with the state and the camera of the page's record 96ms
+     ✓ says so where the page has no camera for the view: the still is from the walker's eyes, in the state all the same 100ms
+     ✓ says of a view that names a place that the still is from a walker's eyes at that place, never that the page has no camera 207ms
+     ✓ says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record  388ms
+     ✓ counts a built sheet of water that the page's list names, in the line and in the record; a list whose rows do not say their sheets is refused, never read as one without a sheet 184ms
+     × counts a still of a view from the list in the page's record of its draw, not from what the page answers afterwards, and asks the page nothing after the draw 139ms
+     × asks a page whose record of the draw holds no list once after the draw, as before, and says in both places that the list is of the page as it opened 104ms
+     × still asks the page once after the draw of a frame, as before, and says its counts are of the frame's tick and its list of the page as it opened 107ms
+     ✓ writes no still of a view that names no state, of a page that does not say the state, or of another tick than the state's 3ms
+     ✓ leaves a view of the heavy test scene as it was: its record names no state, and none is asked of it 108ms
+     ✓ hands the tick on as a number and writes a working still: the record, the name and the line say it is not the state 102ms
+     ✓ puts the tick into the file's name, so a working still never lies where the judged one does 273ms
+     ✓ says of the state's own tick, asked for, that it is the state; and asks the page as before where no tick is asked 206ms
+     ✓ refuses, before a page is opened, a tick that is no whole number of 0 or more, and a tick beside a preset, a frame or a take 3ms
+     ✓ refuses a tick on a page that does not draw the world: the heavy test scene has no such state 1ms
+     ✓ writes no still where the page's record does not say the tick asked for, the tick drawn and whether it is the state's 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/still.test.mjs > npm run still -- --scene world --view <view> > counts a still of a view from the list in the page's record of its draw, not from what the page answers afterwards, and asks the page nothing after the draw
+AssertionError: expected [ { call: 'evaluate', asks: 'parts' } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/tools/still.test.mjs:322:58
+    320|     const lines = [];
+    321|     const made = await runStill({ flags: { out, scene: WORLD_ADDRESS.s…
+    322|     expect(page.calls.filter((c) => c.asks === 'parts')).toHaveLength(…
+       |                                                          ^
+    323|     expect(made.record.things).toMatchObject({ standInPieces: 2, stand…
+    324|     expect(lines.join('\n')).toContain('STAND-IN in part: the list the…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |others| tests/tools/still.test.mjs > npm run still -- --scene world --view <view> > asks a page whose record of the draw holds no list once after the draw, as before, and says in both places that the list is of the page as it opened
+AssertionError: expected undefined to be 'opening' // Object.is equality
+
+- Expected:
+"opening"
+
++ Received:
+undefined
+
+ ❯ tests/tools/still.test.mjs:339:39
+    337|     expect(page.calls.filter((c) => c.asks === 'parts')).toHaveLength(…
+    338|     expect(made.record.things).toMatchObject({ standInPieces: 1, stand…
+    339|     expect(made.record.things.listOf).toBe('opening');
+       |                                       ^
+    340|     expect(made.record.listOf).toBe('opening');
+    341|     expect(Object.hasOwn(made.record, 'standIns')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |others| tests/tools/still.test.mjs > npm run still -- --scene world --view <view> > still asks the page once after the draw of a frame, as before, and says its counts are of the frame's tick and its list of the page as it opened
+AssertionError: expected undefined to be 'tick' // Object.is equality
+
+- Expected:
+"tick"
+
++ Received:
+undefined
+
+ ❯ tests/tools/still.test.mjs:350:39
+    348|     expect(page.calls.filter((c) => c.asks === 'parts')).toHaveLength(…
+    349|     expect(made.record.things).toMatchObject({ standInPieces: 1, stand…
+    350|     expect(made.record.things.listOf).toBe('tick');
+       |                                       ^
+    351|     expect(made.record.listOf).toBe('opening');
+    352|     expect(Object.hasOwn(made.record, 'standIns')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 22 passed (25)
+   Start at  06:16:06
+   Duration  3.20s (transform 97ms, setup 0ms, import 134ms, tests 2.87s, environment 0ms)
+

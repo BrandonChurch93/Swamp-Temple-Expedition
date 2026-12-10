@@ -1,0 +1,18 @@
+RUN BY: tools_builder (/root/tools_builder), on its own machine, in out/work/water-wt (sparse tree), branch agent/tools-record-list over f1c4ee7193102b4aabf0fd3e45d075690ec84964, not yet committed
+WHEN: 11:21:30 PM MT, Dec 9, 2026
+STATE: the key listOf: 'draw' laid into all three expects (274, 279, 303), the rest of each line letter for letter
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/still.test.mjs
+---- raw output, whole
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/still.test.mjs (25 tests) 2947ms
+     ✓ says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record  401ms
+     ✓ puts the tick into the file's name, so a working still never lies where the judged one does  311ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  06:21:31
+   Duration  3.27s (transform 116ms, setup 0ms, import 157ms, tests 2.95s, environment 0ms)
+
+---- RC: 0

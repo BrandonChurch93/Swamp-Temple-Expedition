@@ -1,0 +1,114 @@
+THE STILL'S RECORD COUNTS THE LIST OF ITS OWN DRAW; EVERY RECORD SAYS WHICH STATE ITS LIST IS OF
+tools_builder, 11:24 PM MT, Dec 9, 2026. Notes n3685, n3689, n3690, n3691, n3692 (the lead's rulings of 10:51, 10:59, 11:19 PM MT).
+Labels: MEASURED (run by me, on my machine, sparse tree out/work/water-wt), STATED, UNKNOWN, NOT RUN.
+
+HEAD   agent/tools-record-list 37b227ad9bd5ccd5bfba06db6bb0cead60a5cbba, ONE commit over engine's
+       agent/core-record-list f1c4ee7193102b4aabf0fd3e45d075690ec84964 (not changed under it). Pushed. In no batch.
+       9 files: tools/lib/record-list.mjs (new), tools/still.mjs, tools/lib/capture.mjs, tools/lib/parts-core.mjs,
+       tools/lib/still-says.mjs, tests/tools/record-list.test.mjs (new), tests/tools/still.test.mjs,
+       tests/tools/parts.test.mjs, tests/tools/gate-phase2.test.mjs. 241 lines added, 20 removed.
+
+THE KEY AND ITS WORDS (the deputy's, n3689; the same as src/capture/record-list.ts, held equal by a test)
+  key listOf; values draw, opening, tick; a record (or a place in one) with no such key, or with another word, is read as opening.
+  It stands beside the thing it speaks of, in the same object: record.listOf beside record.standIns; record.things.listOf inside things.
+    a still of a view (the page's record of the draw holds the list):   standIns: draw      things: draw
+    a frame (asked once after the draw, as before):                     standIns: opening   things: tick
+    a still from a page whose record of the draw holds no list
+      (a build from before the word; mail 125, n3690 "true and stands"): standIns: opening  things: opening
+    seq, budget, determinism (recordOf, where the list is copied):      standIns: opening   (no things)
+
+WHAT IS LAID
+  T1 tools/still.mjs: a still of a view takes its counts from the list in the page's record of the draw (partsOfList) and
+     asks the page nothing after the draw. Else (a frame; an old page) it asks once, as before.
+  T2 tools/still.mjs: the record's standIns is the draw's own list where the page's record holds one, with listOf draw;
+     else the list recordOf copied as the page opened stays, and the record says opening.
+  T3 tools/lib/still-says.mjs: the comment no longer says the list is "at the still's tick".
+  Q2 tools/lib/parts-core.mjs: a kept record of a still of a view is read only where its list says draw. One without the
+     word is not read: "a record is missing", whatever its list holds. The fault's sentence gains one sentence saying so.
+  Q4 tools/lib/capture.mjs, recordOf (line 114 on f1c4ee719): listOf: opening beside the copied list, before ...extra,
+     so a tool that hands in the list of a draw with its own word wins.
+       Line 114 itself stands letter for letter (it is line 115 now):  standIns: info.standIns,
+       NEW after it, lines 116 to 118: two comment lines and  listOf: LIST_OF.opening,
+       NEW line 25: import { LIST_OF } from './record-list.mjs';
+
+ONE THING FOR THE LEAD TO READ (not bent, not hidden)
+  parts-core's second kind stays as it was: a still of the world at a unit's own preset, frame 0, tick 0, no tick asked
+  for. Its record is a frame's and says opening (or nothing). The page opens AT the preset, so the list of the page as it
+  opened is the list of that frame. The lead's 10:59 says a list whose word is opening is never read "as a view's or a
+  frame's". If that forbids this kind too, say so: then the one kept record with a list on f1c4ee719
+  (out/keep/batch-15/world-roots-rough, of this kind) would no longer be read, and tests would change. Nothing of it is laid.
+
+EVERY EXISTING LINE OF A TEST FILE CHANGED OR REMOVED (numbers on f1c4ee719; whole text: standins/raw/moved-lines.txt)
+  No line is removed. No case is removed or loosened.
+  still.test.mjs 28   (no expect) pageOf gains one param:  "..., parts = null } = {}) {"  ->  "..., parts = null, after = null } = {}) {"
+  still.test.mjs 40   (comment) reworded: what the page answers when asked after a draw.
+  still.test.mjs 41   (no expect) the fake page answers after ?? parts when asked for its list, and counts the ask where either is handed in.
+  still.test.mjs 60   (comment) gains a sentence; 61 (no expect): the fake drawStill puts listOf: 'draw', standIns and
+                      partsOfList into the record of the still where a test hands parts in, as the page does.
+  still.test.mjs 274  EXPECT, the one key added, the rest letter for letter:
+       OLD expect(allGrey.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+       NEW expect(allGrey.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+  still.test.mjs 275  EXPECT, the value, together with the new expect (the new case N1, below):
+       OLD expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(1);
+       NEW expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(0);
+  still.test.mjs 279  EXPECT, the one key added, the rest letter for letter:
+       OLD expect(both.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+       NEW expect(both.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+  still.test.mjs 303  EXPECT, the one key added, the rest letter for letter:
+       OLD expect(some.things).toEqual({ standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: null });
+       NEW expect(some.things).toEqual({ listOf: 'draw', standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: null });
+  parts.test.mjs 234        (no expect) the handed-in record of a view gains  listOf: 'draw',  before ...more
+  gate-phase2.test.mjs 354  (no expect) the handed-in record of a view gains  , listOf: 'draw'
+  NOT MOVED, though my paper and n3685 named them: still.test.mjs 266 to 271 and 294 (the two helpers). The fake page's
+  record carries the list, so they stand letter for letter.
+  No other expect in any test file changes value.
+
+NEW LINES (named as new)
+  still.test.mjs, 43 lines after line 310 of f1c4ee719: three cases.
+    N1 a still of a view is counted from the list in the page's record of its draw, not from what the page answers
+       afterwards, and asks the page nothing after the draw: asks toHaveLength(0); things as the draw's list; things.listOf
+       'draw'; record.standIns the draw's; record.listOf 'draw'.
+    N2 a page whose record of the draw holds no list: asked once; things.listOf 'opening'; record.listOf 'opening'.
+    N3 a frame at a preset: asked once, as before; things.listOf 'tick'; record.listOf 'opening'.
+  parts.test.mjs, 27 lines after line 336 of f1c4ee719: one case: a kept record of a view is read only where it says draw;
+    without the word, or with opening, tick, another word or a number, it is not read (a record is missing), also where it
+    holds the part; the keep command's form held the same way; a newer one without the word does not hide an older one.
+  tests/tools/record-list.test.mjs, new file, 6 cases: the words equal the page's file; no key reads as opening;
+    listOfDrawn; recordOf writes opening beside the copied list; seq, budget and determinism hand in no list and no word
+    of their own; every standIns a tool writes has listOf beside it (two places, both held).
+
+THE THREE EXPECTS, THE LEAD'S ORDER OF 11:19 PM (raw output whole, each with who ran it, the command and the rc)
+  Command each time: NO_COLOR=1 npx vitest run tests/tools/still.test.mjs. Line numbers in the logs are one higher than on
+  f1c4ee719 (the fake page's record gained a line): 275 = 274, 280 = 279, 304 = 303.
+  A  the word inside things, the three as they stand:   rc 1, 2 of 25 red: 275:28 and 304:25. 279's expect is not reached
+     there: its case stops at 274.                      standins/raw/three-A-as-they-stand-RED.txt
+  B  the key in 274 alone:                              rc 1, 2 red: 280:25 and 304:25.   three-B-274-keyed-RED.txt
+  C  the key in 274 and 279:                            rc 1, 1 red: 304:25.              three-C-274-279-keyed-RED.txt
+  D  the key in all three:                              rc 0, 25 of 25.                   three-D-all-keyed-GREEN.txt
+
+RED BEFORE, GREEN AFTER (MEASURED)
+  Before any change, nine named files (r0-before.txt): 150 of 151. One red that is not mine: parts.test.mjs 432:24
+    ("have no fault: every folder that is there has a list in the format": 329 faults in the sparse tree, before and after).
+  The new expects on the OLD code, before a line of code was laid (r2-new-cases-old-code-RED.txt, still.test.mjs): 3 of 25
+    red: N1's asks toHaveLength(0) (the old code asks once), N2's things.listOf, N3's things.listOf.
+  The tests as laid on the OLD tools code (r6-new-tests-OLD-CODE-RED.txt; still, parts, gate-phase2, record-list): 8 red of
+    102: 275's new value; N1, N2, N3; the new case of parts.test; recordOf's opening; "every standIns has listOf beside
+    it"; and the baseline red.
+  Said plainly of "a frame still asks once": that expect is green on the old code by itself, as it is today. Its red before
+    is by the word (N3's things.listOf) and by broken copy 2 below.
+  After, ten named files (r7-all-laid-keyed.txt): 160 of 161; the one red is the baseline's (459:24 here = 432:24).
+  Six more files that import the changed code (gate, gate-phase3, gate-phase4, look, preset, tests/core/capture-lib;
+    r8-six-more-files.txt): 151 passed, 4 skipped, rc 0. npx tsc --noEmit -p . rc 0.
+  Broken copies, each red on still.test.mjs (raw: standins/raw/broken-*.txt), then restored:
+    1 a still asks the page after the draw and counts that:  276:66 (275's new value), 322:58 (N1)
+    2 the tool never asks after a draw:                      337:58 (N2 asks once), 348:58 (N3 asks once)
+    3 a frame's things says opening:                         350:39
+    4 an old page's still says draw:                         339:39
+    5 another word for tick in tools/lib/record-list.mjs:    record-list.test 22:21, 36:44; still 350:39
+
+NOT RUN
+  tests/tools whole (the sparse tree lacks files; the deputy's whole tree). The page test (tests/core/page.test.mjs, the
+  engine's seven new expects): no page opened. npm run still on a real page: no draw. No picture opened. No film render.
+
+OWED NEXT (n3692): the one paper with engine on a frame's stand-in parts (at most 2,000 bytes a frame), no building; then
+  agent/tools-record-list-flag = this head plus a MERGE of bbf42429e, after this branch is taken as handed in.

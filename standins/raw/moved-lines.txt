@@ -1,0 +1,43 @@
+tests/tools/gate-phase2.test.mjs, f1c4ee719 lines 354 (here 354)
+  OLD 354: const record = (made, ids, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true, ...more }, drawn: {}, standIns: ids.map((part) => ({ part, unit, pieces: 1 })) });
+  NEW 354: const record = (made, ids, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true, ...more }, drawn: {}, standIns: ids.map((part) => ({ part, unit, pieces: 1 })), listOf: 'draw' });
+
+tests/tools/parts.test.mjs, f1c4ee719 lines 234 (here 234)
+  OLD 234: const record = (made, parts, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true }, drawn: { standIn: false }, standIns: parts === null ? undefined : parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 })), ...more });
+  NEW 234: const record = (made, parts, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true }, drawn: { standIn: false }, standIns: parts === null ? undefined : parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 })), listOf: 'draw', ...more });
+
+tests/tools/parts.test.mjs: NEW, 27 lines, after line 336 of f1c4ee719 (lines 337 to 363 here): no existing line changed or removed
+
+tests/tools/still.test.mjs, f1c4ee719 lines 28 (here 28)
+  OLD 28: function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null, parts = null } = {}) {
+  NEW 28: function pageOf({ lacks = {}, answer = null, state = RESTING, stillSays = null, parts = null, after = null } = {}) {
+
+tests/tools/still.test.mjs, f1c4ee719 lines 40 to 41 (here 40 to 41)
+  OLD 40: // What the page says its picture is drawn from (testscene.parts()) where a test hands a list in; the state for every other ask, as before.
+  OLD 41: page: { evaluate: async (fn) => { const list = parts !== null && /testscene\?\.parts/.test(String(fn)); calls.push({ call: 'evaluate', asks: /showcase\.state\(\)/.test(String(fn)) ? 'state' : list ? 'parts' : 'other' }); return list ? parts : state; } },
+  NEW 40: // What the page answers where it is asked for its list after a draw (testscene.parts()): `after` where a test hands one in, the list of the page's own run, else `parts`; the state for every other ask, as before.
+  NEW 41: page: { evaluate: async (fn) => { const list = (parts !== null || after !== null) && /testscene\?\.parts/.test(String(fn)); calls.push({ call: 'evaluate', asks: /showcase\.state\(\)/.test(String(fn)) ? 'state' : list ? 'parts' : 'other' }); return list ? after ?? parts : state; } },
+
+tests/tools/still.test.mjs, f1c4ee719 lines 60 to 61 (here 60 to 62)
+  OLD 60: // state. `tick` is in the call only where the tool handed one on.
+  OLD 61: async drawStill(session, { view, tick }) { calls.push({ call: 'drawStill', view, ...(tick !== undefined ? { tick } : {}) }); const drawn = drawnOf(session); return stillSays ? { ...drawn, record: { ...drawn.record, ...stillSays(view, tick) } } : drawn; },
+  NEW 60: // state. `tick` is in the call only where the tool handed one on. Where a test hands `parts` in, the record of the
+  NEW 61: // still holds them as the page's does (src/capture/record-list.ts): the word `draw`, the stand-in parts, every part.
+  NEW 62: async drawStill(session, { view, tick }) { calls.push({ call: 'drawStill', view, ...(tick !== undefined ? { tick } : {}) }); const drawn = drawnOf(session); const listed = parts !== null ? { listOf: 'draw', standIns: parts.filter((p) => p.pieces > 0).map((p) => ({ part: p.part, unit: p.unit, pieces: p.pieces })), partsOfList: parts } : {}; return { ...drawn, record: { ...drawn.record, ...(stillSays ? stillSays(view, tick) : {}), ...listed } }; },
+
+tests/tools/still.test.mjs, f1c4ee719 lines 274 to 275 (here 275 to 276)
+  OLD 274: expect(allGrey.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+  OLD 275: expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(1);
+  NEW 275: expect(allGrey.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+  NEW 276: expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(0);
+
+tests/tools/still.test.mjs, f1c4ee719 lines 279 (here 280)
+  OLD 279: expect(both.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+  NEW 280: expect(both.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+
+tests/tools/still.test.mjs, f1c4ee719 lines 303 (here 304)
+  OLD 303: expect(some.things).toEqual({ standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: null });
+  NEW 304: expect(some.things).toEqual({ listOf: 'draw', standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: null });
+
+tests/tools/still.test.mjs: NEW, 43 lines, after line 310 of f1c4ee719 (lines 312 to 354 here): no existing line changed or removed
+

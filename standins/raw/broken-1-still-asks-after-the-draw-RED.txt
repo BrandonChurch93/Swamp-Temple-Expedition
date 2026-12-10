@@ -1,0 +1,76 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/still.test.mjs (25 tests | 2 failed) 2599ms
+     ✓ opens the page on the world, puts the walker at the preset through a resting take, and writes the first frame with its record 102ms
+     ✓ draws at the tier asked for, the film tier where none is, and takes --frame and --seed into the take 186ms
+     ✓ makes no still of a preset the page says is not built: it throws with the page's line and writes nothing 82ms
+     ✓ makes no still where the preset is built and a hand stands exactly at the head: it throws with one line and writes nothing 207ms
+     ✓ takes no yes from a page of before presetLacks, and none that comes with a line of what is lacking 2ms
+     ✓ refuses a take that was given where its preset is not built, on the world and on the heavy test scene alike 92ms
+     ✓ says what is wrong with a call before it draws: no world asked for, a name that is no preset or no scene, two places at once 3ms
+     ✓ refuses a flag it does not know before a page is opened 1ms
+     ✓ still records the heavy test scene where no place is asked for: a view, and a frame of its own take 186ms
+     ✓ draws the view through the page alone and writes it with the state and the camera of the page's record 93ms
+     ✓ says so where the page has no camera for the view: the still is from the walker's eyes, in the state all the same 83ms
+     ✓ says of a view that names a place that the still is from a walker's eyes at that place, never that the page has no camera 200ms
+     × says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record 122ms
+     ✓ counts a built sheet of water that the page's list names, in the line and in the record; a list whose rows do not say their sheets is refused, never read as one without a sheet 181ms
+     × counts a still of a view from the list in the page's record of its draw, not from what the page answers afterwards, and asks the page nothing after the draw 104ms
+     ✓ asks a page whose record of the draw holds no list once after the draw, as before, and says in both places that the list is of the page as it opened 94ms
+     ✓ still asks the page once after the draw of a frame, as before, and says its counts are of the frame's tick and its list of the page as it opened 102ms
+     ✓ writes no still of a view that names no state, of a page that does not say the state, or of another tick than the state's 5ms
+     ✓ leaves a view of the heavy test scene as it was: its record names no state, and none is asked of it 99ms
+     ✓ hands the tick on as a number and writes a working still: the record, the name and the line say it is not the state 93ms
+     ✓ puts the tick into the file's name, so a working still never lies where the judged one does 286ms
+     ✓ says of the state's own tick, asked for, that it is the state; and asks the page as before where no tick is asked 257ms
+     ✓ refuses, before a page is opened, a tick that is no whole number of 0 or more, and a tick beside a preset, a frame or a take 6ms
+     ✓ refuses a tick on a page that does not draw the world: the heavy test scene has no such state 1ms
+     ✓ writes no still where the page's record does not say the tick asked for, the tick drawn and whether it is the state's 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/still.test.mjs > npm run still -- --scene world --view <view> > says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record
+AssertionError: expected [ { call: 'evaluate', asks: 'parts' } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/tools/still.test.mjs:276:66
+    274|     expect(allGrey.text).toContain(whole);
+    275|     expect(allGrey.things).toEqual({ listOf: 'draw', standInPieces: 3,…
+    276|     expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHav…
+       |                                                                  ^
+    277|     const both = await ask(mixed, { modelsLeftOut: [{ file: 'a/rope.gl…
+    278|     expect(both.text).not.toContain(whole);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| tests/tools/still.test.mjs > npm run still -- --scene world --view <view> > counts a still of a view from the list in the page's record of its draw, not from what the page answers afterwards, and asks the page nothing after the draw
+AssertionError: expected [ { call: 'evaluate', asks: 'parts' } ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/tools/still.test.mjs:322:58
+    320|     const lines = [];
+    321|     const made = await runStill({ flags: { out, scene: WORLD_ADDRESS.s…
+    322|     expect(page.calls.filter((c) => c.asks === 'parts')).toHaveLength(…
+       |                                                          ^
+    323|     expect(made.record.things).toMatchObject({ standInPieces: 2, stand…
+    324|     expect(lines.join('\n')).toContain('STAND-IN in part: the list the…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 23 passed (25)
+   Start at  06:21:53
+   Duration  3.00s (transform 120ms, setup 0ms, import 164ms, tests 2.60s, environment 0ms)
+
