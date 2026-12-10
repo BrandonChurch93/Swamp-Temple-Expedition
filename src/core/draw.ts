@@ -186,7 +186,13 @@ export interface BuiltModel {
   is: 'model';
   part: string;
   unit: string;
-  standIn: false;
+  /**
+   * False for a part that is built. True where the file is drawn for a part that is still a stand-in (its row in
+   * parts/PARTS.json reads so): the flag is in the data as it is on a `StandIn`, the `standins` view marks the
+   * model, and the flag and the stand-in parts of the picture count it (`flaggedOf`). The picture draws the file
+   * as it draws any other (the lead's ruling of 7:25 PM MT, Dec 9, 2026, note n3635).
+   */
+  standIn: boolean;
   /** A label of the scene's own beside the part (one part in two files, "whole" and "cut"). It names nothing in the file. */
   piece?: string;
   /**
@@ -387,6 +393,14 @@ export function standInsOf(list: DrawList): StandIn[] {
   return list.filter((thing): thing is StandIn => thing.is === 'standin');
 }
 
+/**
+ * Every thing of a list that carries the flag of a stand-in: the stand-ins, and the built models that are drawn
+ * for a part that is still one. What the picture's flag and its stand-in parts are counted from.
+ */
+export function flaggedOf(list: DrawList): (StandIn | BuiltModel)[] {
+  return list.filter((thing): thing is StandIn | BuiltModel => (thing.is === 'standin' || thing.is === 'model') && thing.standIn === true);
+}
+
 const finite = (values: readonly number[]) => values.every((v) => typeof v === 'number' && Number.isFinite(v));
 const positive = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v > 0;
 const named = (v: unknown) => typeof v === 'string' && v.length > 0;
@@ -468,7 +482,7 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
       if (thing.standIn !== true) say('it is a stand-in and does not carry the flag');
       shapeFaults(thing.shape).forEach(say);
     } else {
-      if (thing.standIn !== false) say('it is a built model and carries the flag of a stand-in');
+      if (typeof thing.standIn !== 'boolean') say('it is a built model and its flag is neither true nor false');
       if (!named(thing.file)) say('its model names no file');
       if (thing.files !== undefined && !filesByTier(thing.files)) say('its files by tier are not one path under each name');
     }

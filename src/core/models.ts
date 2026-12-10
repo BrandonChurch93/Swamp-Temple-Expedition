@@ -361,6 +361,9 @@ export class ModelsDrawer {
           this.without.set(key, { file: drawn, node: thing.node!, why: `it holds no node named "${thing.node}"` });
           continue;
         }
+        // `standIn` stays false here whatever the thing's flag: a look that draws the clean picture reads this to tell
+        // the drawer's grey shapes, which it hides, from the files, which it draws. A model that carries the flag is
+        // a file and is drawn; its flag is read from the list (`flaggedOf`, src/core/draw.ts), never from here.
         root.userData = { ...root.userData, part: thing.part, unit: thing.unit, piece: thing.piece ?? null, standIn: false };
         if (this.dressOf) {
           try {
