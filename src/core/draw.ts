@@ -299,8 +299,30 @@ export interface WaterMark {
   speedMps?: number;
 }
 
+/**
+ * A built sheet of water: the water of a part whose surface a look draws (kit/03-METHOD.md, Water). It lies as a
+ * stand-in sheet lies: at the height of its pose, inside its outline, as deep as it says. It says in the data that
+ * it is no stand-in, and it names no file: the surface is code under src/world/. The thing itself draws no water in
+ * the clean picture where a look draws; it says where the water lies and that it is built, and the drawer's views
+ * read it as they read a stand-in sheet. A scene makes one from the sheet it has with `builtWaterOf`.
+ */
+export interface BuiltWater {
+  is: 'water';
+  /** The id of its part (its row in parts/PARTS.json). */
+  part: string;
+  /** Its unit: a key of `units` in config/showcase.json. */
+  unit: string;
+  /** Always false: it is built, and `standInsOf` never gives it. */
+  standIn: false;
+  /** The piece of a water in several sheets, as a stand-in's. Left out where the part is one sheet. */
+  piece?: string;
+  /** The same shape a stand-in sheet has: its outline in plan and how deep the water stands under it. */
+  shape: WaterShape;
+  pose: Pose;
+}
+
 /** One thing to draw. */
-export type DrawThing = StandIn | Words | BuiltModel;
+export type DrawThing = StandIn | Words | BuiltModel | BuiltWater;
 
 /** What stands in the world at a tick, as far as one folder knows. */
 export type DrawList = readonly DrawThing[];
@@ -387,6 +409,25 @@ export function standInsOf(list: DrawList): StandIn[] {
   return list.filter((thing): thing is StandIn => thing.is === 'standin');
 }
 
+/** A sheet of water of a list: a stand-in whose shape is a water, or a built sheet. */
+export type WaterSheet = (StandIn & { shape: WaterShape }) | BuiltWater;
+
+/** Every sheet of water of a list, stand-in or built: the one place the views, a look and the checks take them from. */
+export function waterSheetsOf(list: DrawList): WaterSheet[] {
+  return list.filter((thing): thing is WaterSheet => thing.is === 'water' || (thing.is === 'standin' && thing.shape?.kind === 'water'));
+}
+
+/**
+ * The same sheet as built: its part, unit, piece, shape and pose as they stand, the flag false. It refuses a
+ * stand-in whose shape is no water, in words: nothing but a sheet of water is built this way.
+ */
+export function builtWaterOf(sheet: StandIn): BuiltWater {
+  if (sheet.is !== 'standin' || sheet.shape?.kind !== 'water') {
+    throw new Error(`builtWaterOf: "${String(sheet.part)}" is no stand-in sheet of water (its shape is "${String(sheet.shape?.kind)}")`);
+  }
+  return { is: 'water', part: sheet.part, unit: sheet.unit, standIn: false, ...(sheet.piece === undefined ? {} : { piece: sheet.piece }), shape: sheet.shape, pose: sheet.pose };
+}
+
 const finite = (values: readonly number[]) => values.every((v) => typeof v === 'number' && Number.isFinite(v));
 const positive = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v > 0;
 const named = (v: unknown) => typeof v === 'string' && v.length > 0;
@@ -455,7 +496,7 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
       }
       return undefined;
     }
-    if (thing.is !== 'standin' && thing.is !== 'model') return say(`"${String((thing as { is?: unknown }).is)}" is not a kind of thing of the contract`);
+    if (thing.is !== 'standin' && thing.is !== 'model' && thing.is !== 'water') return say(`"${String((thing as { is?: unknown }).is)}" is not a kind of thing of the contract`);
     if (!named(thing.part)) say('it names no part');
     if (thing.piece !== undefined && !named(thing.piece)) say('its piece has an empty name');
     if (thing.is === 'model' && thing.node !== undefined && !named(thing.node)) say('its node has an empty name');
@@ -467,6 +508,10 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
     if (thing.is === 'standin') {
       if (thing.standIn !== true) say('it is a stand-in and does not carry the flag');
       shapeFaults(thing.shape).forEach(say);
+    } else if (thing.is === 'water') {
+      if (thing.standIn !== false) say('it is a built sheet of water and carries the flag of a stand-in');
+      if (thing.shape && thing.shape.kind !== 'water') say(`it is a built sheet of water and its shape is "${String((thing.shape as { kind?: unknown }).kind)}"`);
+      else shapeFaults(thing.shape).forEach(say);
     } else {
       if (thing.standIn !== false) say('it is a built model and carries the flag of a stand-in');
       if (!named(thing.file)) say('its model names no file');

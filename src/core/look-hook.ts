@@ -10,7 +10,7 @@
 //
 // Every member beside `lights` is the look's to leave out: the drawer does that step itself where it is.
 import type * as THREE from 'three';
-import type { BuiltModel, WorldLook } from './draw.ts';
+import type { BuiltModel, BuiltWater, WorldLook } from './draw.ts';
 import type { Ball } from './moved.ts';
 import type { FrameRenderer, GradeNumbers, SampleContext } from './renderer.ts';
 import type { WorldPicture } from './standins.ts';
@@ -59,6 +59,17 @@ export interface LookHook extends WorldLook {
    * Left out, a mark that draws is a change no ball tells, and the whole frame is gathered anew while one draws.
    */
   marksMoved?(picture: WorldPicture): readonly Ball[] | null;
+  /**
+   * Whether the look draws a surface of water for a built sheet of the list (./draw.ts, BuiltWater) in the clean
+   * picture: true where it does, false where it draws none for it. The answer rests on the sheet alone, as it is
+   * handed (its part, piece, shape and pose), and on what the look was made from; on no camera, no frame and no
+   * state of the look's, so that the same answer is given for the same sheet wherever it is asked. The look hides
+   * the drawer's flat shape of a built sheet (a mesh whose `userData.water` is true) in the sample it draws, and
+   * only for a sheet it answers true for. The drawer names the built sheets a look answers false for in what it
+   * describes (`waterWithout`, ./standins.ts): a built sheet no surface is drawn for.
+   * Left out, the look cannot say, and the drawer says so (null), as with no look.
+   */
+  surfaceOf?(sheet: BuiltWater): boolean;
   /**
    * Once a frame, before its samples (shadow maps and the like). `tier` is the name of the tier the frame is
    * drawn at, as `tiers` of the config has it: in the flat view the page's tier, in a session of a device the
