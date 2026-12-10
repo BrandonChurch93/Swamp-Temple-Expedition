@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { Group } from 'three';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
-import { builtWaterOf, faultsOf, NO_TURN, standInsOf, type PlanPoint, type StandIn, type StandInShape, type WaterMark } from '../../src/core/draw.ts';
+import { builtWaterOf, faultsOf, NO_TURN, standInsOf, type BuiltModel, type PlanPoint, type StandIn, type StandInShape, type WaterMark } from '../../src/core/draw.ts';
 import type { LookHook } from '../../src/core/look-hook.ts';
-import { colourOfName, STANDIN_VIEWS, StandInWorld, trianglesOf, type StandInNumbers, type WorldPicture } from '../../src/core/standins.ts';
+import type { ModelsDrawer } from '../../src/core/models.ts';
+import { colourOfName, modelTintOf, STANDIN_VIEWS, StandInWorld, trianglesOf, type StandInNumbers, type WorldPicture } from '../../src/core/standins.ts';
 import { SMALL_COLLIDERS, SMALL_FLOOR, SMALL_PATH, smallWorld, UNREAD_WORLD } from './small-world/small-world.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -217,7 +219,7 @@ describe('the drawer of stand-ins, on the small world', () => {
     world.show(flipped);
     const was = before.partsOfList().find((part) => part.part === pool.part)!;
     expect(was.ball).not.toBeNull();
-    expect(was).toEqual({ part: pool.part, unit: pool.unit, pieces: 1, models: 0, sheets: 0, ball: was.ball });
+    expect(was).toEqual({ part: pool.part, unit: pool.unit, pieces: 1, models: 0, flaggedModels: 0, sheets: 0, ball: was.ball });
     expect(world.partsOfList().find((part) => part.part === pool.part)).toEqual({ ...was, pieces: 0, sheets: 1 });
     expect(world.partsOfList().map((part) => part.part)).toEqual(before.partsOfList().map((part) => part.part));
     expect(before.describe().waterParts).toEqual([]);
@@ -247,6 +249,47 @@ describe('the drawer of stand-ins, on the small world', () => {
     const silent = new StandInWorld(numbers, null, {} as LookHook);
     silent.show(flipped);
     expect(silent.describe().waterWithout).toBeNull();
+  });
+
+  it('marks a built model that carries the flag in the `standins` view as it marks a stand-in, leaves a built one dim, and counts the flagged one in the picture\'s flag and its stand-in parts', () => {
+    const model = { is: 'model' as const, unit, file: 'public/models/small/idol.glb', pose: { p: [0, 0, 0] as [number, number, number], q: NO_TURN } };
+    const flagged: BuiltModel = { ...model, part: 'small.idol', standIn: true };
+    const built: BuiltModel = { ...model, part: 'small.urn', standIn: false };
+    const p = picture(0);
+    const plain = new StandInWorld(numbers);
+    plain.show(p);
+    const mark = plain.tintOf(standInsOf(p.things)[0], 'standins').tint;
+    const dim = modelTintOf(built, 'standins');
+    // The view: the stand-in's own mark on the flagged model, and only there; every other view reads both alike.
+    expect(modelTintOf(flagged, 'standins')).toEqual(mark);
+    expect(dim).not.toEqual(mark);
+    for (const view of STANDIN_VIEWS.filter((v) => v !== 'standins')) expect(modelTintOf({ ...flagged, part: built.part }, view)).toEqual(modelTintOf(built, view));
+    expect(modelTintOf(flagged, 'ids')).toEqual(colourOfName('small.idol'));
+    expect(modelTintOf(flagged, 'colliders')).toBeNull();
+    // The drawer hands that colour to the drawer of the models in the view, and the files' own materials in the picture.
+    const handed: (((thing: BuiltModel) => unknown) | null)[] = [];
+    const models = { group: new Group(), show: () => undefined, describe: () => ({}), rootsOf: () => [], dress: (flat: ((thing: BuiltModel) => unknown) | null) => handed.push(flat) } as unknown as ModelsDrawer;
+    const world = new StandInWorld(numbers, models);
+    world.show({ ...p, things: [flagged, built] });
+    const dress = (view: string | null) => (world as unknown as { dress(view: string | null): void }).dress(view);
+    dress('standins');
+    expect(handed[0]!(flagged)).toEqual(mark);
+    expect(handed[0]!(built)).toEqual(dim);
+    dress(null);
+    expect(handed[1]).toBeNull();
+    // The counts: a list of files alone carries the flag while one of them does, and names the part as a stand-in.
+    expect(world.standIn).toBe(true);
+    expect(world.describe().standIn).toBe(true);
+    expect(world.describe().standIns).toBe(1);
+    expect(world.describe().standInParts).toEqual(['small.idol']);
+    expect(world.standInParts()).toEqual([{ part: 'small.idol', unit, pieces: 1 }]);
+    expect(world.partsOfList().map((part) => [part.part, part.pieces, part.models, part.flaggedModels])).toEqual([['small.idol', 0, 1, 1], ['small.urn', 0, 1, 0]]);
+    world.show({ ...p, things: [built] });
+    expect(world.standIn).toBe(false);
+    expect(world.standInParts()).toEqual([]);
+    // Beside the stand-ins of the small world the flagged model is one more, and the built one none.
+    plain.show({ ...p, things: [...p.things, flagged, built] });
+    expect(plain.describe().standIns).toBe(standInsOf(p.things).length + 1);
   });
 
   it('shows in `colliders` the shapes that stop and the walker\'s round shape, walk.bodyWidthM across, from the floor to the head', () => {

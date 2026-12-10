@@ -7,11 +7,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
+import { flaggedOf } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { makeWorld } from '../../walk/state.ts';
 import { thingsOf } from '../logrun/blockout.ts';
 import { drawing } from './draw.ts';
 import { bake, builtOf, greyOf, handedIn, handedInBy, madeBuildOf, madeFaults, withMade } from './made.ts';
+import { readsStandIn } from './made.ts';
 import { system, UNIT } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
@@ -178,5 +180,43 @@ describe('the made shapes of the side room', () => {
     expect(rowFaults(file.parts.map((row, i, all) => (i === all.findIndex((x) => x.state === built && handedIn.some((r) => r.part === x.id)) ? { ...row, madeOf: { ...row.madeOf, script: {} } } : row)))).not.toEqual([]);
     const grey = file.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id));
     expect(rowFaults(file.parts.map((row, i) => (i === grey ? { ...row, state: built } : row)))).not.toEqual([]);
+  });
+  it('flags each made file whose row reads stand-in and no made file of a row that reads built, as the page draws the room and as the grey reading gives it back; a row whose word is turned turns the flag', () => {
+    const stateOf = (part: string): string | undefined => file.parts.find((row) => row.id === part)?.state;
+    const waiting = file.parts.filter((row) => row.state === waits && handedIn.some((m) => m.part === row.id)).map((row) => row.id).sort();
+    const lists = [drawing.draw(undefined, 0, world), withMade(sources, greyOf(sources, drawing.draw(undefined, 0, world)))];
+    for (const list of lists) {
+      const made = models(list);
+      expect(made.length).toBeGreaterThan(0);
+      for (const m of made) expect(m.standIn, m.part).toBe(stateOf(m.part) === waits);
+      expect(made.filter((m) => stateOf(m.part) === built && m.standIn !== false).map((m) => m.part)).toEqual([]);
+      expect(flaggedOf(list).flatMap((t) => (t.is === 'model' ? [t.part] : [])).sort()).toEqual(waiting.filter((id) => made.some((m) => m.part === id)));
+      // The flag makes no stand-in and takes none away: the grey shapes of the list are counted as before.
+      expect(flaggedOf(list).filter((t) => t.is === 'standin')).toEqual(standInsOf(list));
+    }
+    // Every file of a row that reads stand-in is drawn at rest, so each carries the flag there.
+    expect(flaggedOf(lists[0]).flatMap((t) => (t.is === 'model' ? [t.part] : [])).sort()).toEqual(waiting);
+    for (const row of handedIn) expect(builtOf(sources, row.part)!.standIn, row.part).toBe(stateOf(row.part) === waits);
+    // The word is read from the list handed in, and it is the config's first state. Broken copies: a row that reads
+    // stand-in turned to built loses the flag, a built row turned round gains it, and a part with no row has none.
+    for (const row of handedIn) {
+      expect(readsStandIn(row.part, file), row.part).toBe(stateOf(row.part) === waits);
+      expect(readsStandIn(row.part, { parts: file.parts.map((r) => (r.id === row.part ? { ...r, state: stateOf(row.part) === waits ? built : waits } : r)) }), row.part).toBe(stateOf(row.part) !== waits);
+    }
+    expect(readsStandIn(`${handedIn[0].part}-never-made`, file)).toBe(false);
+  });
+  it('calls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in', () => {
+    const list = drawing.draw(undefined, 0, world);
+    const stateOf = (part: string): string | undefined => file.parts.find((row) => row.id === part)?.state;
+    const flagged = models(list).find((m) => stateOf(m.part) === waits)!;
+    const plain = models(list).find((m) => stateOf(m.part) === built)!;
+    expect(flagged?.standIn).toBe(true);
+    expect(plain?.standIn).toBe(false);
+    const fault = (part: string): string[] => [`${part}: it is not drawn as its made file`];
+    // As the page draws them each flag is its row's word, and the check finds nothing.
+    expect(madeFaults(sources, list)).toEqual([]);
+    // A file of a built row that carries the flag; a file of a row that reads stand-in that carries none.
+    expect(madeFaults(sources, list.map((t) => (t === plain ? { ...plain, standIn: true } : t)))).toEqual(fault(plain.part));
+    expect(madeFaults(sources, list.map((t) => (t === flagged ? { ...flagged, standIn: false } : t)))).toEqual(fault(flagged.part));
   });
 });

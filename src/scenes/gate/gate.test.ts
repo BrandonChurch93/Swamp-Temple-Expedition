@@ -78,7 +78,7 @@ describe('the gate', () => {
     const models = modelsOf(list);
     expect(faultsOf(list, Object.keys(sources.config.units))).toEqual([]);
     expect(models.length).toBeGreaterThan(0);
-    expect(models.every((m) => m.unit === UNIT && m.standIn === false)).toBe(true);
+    expect(models.every((m) => m.unit === UNIT && m.standIn === partsFile.parts.some((row) => row.id === m.part && row.state === Object.keys(partsOf.madeBy)[0]))).toBe(true);
     expect(standInsOf(list).filter((s) => models.some((m) => m.part === s.part)).map((s) => s.part)).toEqual([]);
     // The things of the layout a model is built for: a tree and nothing else (the roof tree; `models.test.ts` holds
     // its model to the layout's cylinder). Its stand-in is made here, to count it among the things of the layout

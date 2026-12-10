@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from './config-facts.ts';
 import type { Pose as WalkPose, World } from '../walk/contract.ts';
-import { builtWaterOf, faultsOf, NO_TURN, standInsOf, turnAboutY, waterSheetsOf, type DrawList, type DrawThing, type FolderDrawing, type StandIn } from './draw.ts';
+import { builtWaterOf, faultsOf, flaggedOf, NO_TURN, standInsOf, turnAboutY, waterSheetsOf, type DrawList, type DrawThing, type FolderDrawing, type StandIn } from './draw.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const units = Object.keys((readRawConfig(ROOT) as { units: Record<string, unknown> }).units);
@@ -81,7 +81,7 @@ describe('the drawing contract', () => {
     broken[4].shape.size = [0.75, 0, 0.05];
     broken[5].letterHeightM = 0;
     broken[5].why = '';
-    broken.push({ is: 'model', part: 'small.idol', unit, standIn: true, file: '', pose: { p: [0, 0, Number.NaN], q: NO_TURN } });
+    broken.push({ is: 'model', part: 'small.idol', unit, standIn: 'yes', file: '', pose: { p: [0, 0, Number.NaN], q: NO_TURN } });
     broken.push({ is: 'sprite', unit });
     expect(faultsOf(broken, units)).toEqual([
       'thing 0 (small.floor): it is a stand-in and does not carry the flag',
@@ -93,7 +93,7 @@ describe('the drawing contract', () => {
       'thing 5: the height of its letters is not a number above zero',
       'thing 5: its reason is empty',
       'thing 6 (small.idol): its place is not three numbers',
-      'thing 6 (small.idol): it is a built model and carries the flag of a stand-in',
+      'thing 6 (small.idol): it is a built model and its flag is neither true nor false',
       'thing 6 (small.idol): its model names no file',
       'thing 7: "sprite" is not a kind of thing of the contract',
     ]);
@@ -167,6 +167,19 @@ describe('the drawing contract', () => {
       'thing 4 (small.tarn): the depth of its water is neither null nor a number above zero',
       'thing 5 (small.beck): it has no shape',
     ]);
+  });
+
+  it('takes a built model that carries the flag of a stand-in, a file drawn for a part that is still one: no fault, counted with the stand-ins by flaggedOf and never by standInsOf', () => {
+    const list = folder.draw({ swingTicks: 240, taken: false }, 0, world);
+    const model = { is: 'model' as const, part: 'small.idol', unit, file: 'public/models/small/idol.glb', pose: { p: [0, 0, 0] as [number, number, number], q: NO_TURN } };
+    const flagged = { ...model, standIn: true };
+    const built = { ...model, part: 'small.urn', standIn: false };
+    expect(faultsOf([...list, flagged, built], units)).toEqual([]);
+    expect(flaggedOf([...list, flagged, built]).map((t) => t.part)).toEqual([...standInsOf(list).map((s) => s.part), 'small.idol']);
+    expect(flaggedOf([built])).toEqual([]);
+    expect(flaggedOf([flagged])).toEqual([flagged]);
+    expect(standInsOf([...list, flagged, built])).toEqual(standInsOf(list));
+    expect(faultsOf([{ ...model, standIn: undefined } as never], units)).toEqual(['thing 0 (small.idol): it is a built model and its flag is neither true nor false']);
   });
 
   it('carries no three.js type across the line between two folders, and reads no clock and no random number', () => {

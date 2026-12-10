@@ -17,6 +17,7 @@ import { marchStepsOf } from './look.ts';
 import { airOfTheRun } from './over-air.ts';
 import type { LookNumbers, Triple } from './look.ts';
 import { cutCards, cutOfSample } from './maps.ts';
+import { leafMeanCover } from './afloat.ts';
 import { shoreMap, type ShoreFoot } from './shore.ts';
 import { COAT_ATTRIBUTE, FIELD_ATTRIBUTE, THIN_ATTRIBUTE, TINT_ATTRIBUTE, TONE_ATTRIBUTE, coatOf, grainFrom, lampThroughOf, leastDecayOf, glowUniforms, surfaceMaterial, thrownUniforms, wornName } from './surfaces.ts';
 import type { Glow, RoomSoft, SidePlace, SoftPlace, Thrown } from './surfaces.ts';
@@ -282,7 +283,23 @@ uniform vec2 uWakeCrest;
 uniform vec4 uWakeGlint;
 uniform vec4 uUnder;
 uniform vec3 uMurk;
+uniform vec4 uScum;
+uniform vec4 uScumShape;
+uniform vec4 uLeaf;
+uniform vec4 uLeafSize;
+uniform vec3 uLeafDrift;
+uniform vec3 uLeafColor;
+uniform int uLeafSeed;
+uniform float uPart;
 varying vec3 vWorld;
+// Three whole numbers from three, for the leaves' places: the same steps as leafHash of ./afloat.ts, bit for bit.
+uvec3 leafHash(uvec3 v) {
+  v = v * 1664525u + 1013904223u;
+  v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+  v ^= v >> 16u;
+  v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+  return v;
+}
 void main() {
   vec3 toEye = cameraPosition - vWorld;
   float dist = length(toEye);
@@ -300,6 +317,8 @@ void main() {
   }
   float calm = texture(tNoise, vec3(vWorld.xz * uCalm.x, 0.31) + vec3(uTime * uCalm.y, 0.0, 0.0)).r;
   g *= uCalm.z + uCalm.w * calm;
+  // The parting (./afloat.ts, partOpen): how far the water lies open here, where a ring or a wake has passed.
+  float open = 0.0;
   // Rings: from each place where something met the water a band of crests runs outward and fades.
   for (int i = 0; i < ${rings}; i++) {
     vec4 ring = uRings[i];
@@ -308,6 +327,8 @@ void main() {
     vec2 off = vWorld.xz - ring.xy;
     float d = max(length(off), 0.0001);
     float u = d - uRing.x * age;
+    // Inside the round the ring has run over, what rides the water is pushed aside; it closes again as the ring dies.
+    open = max(open, uPart * min(ring.w, 1.0) * exp(-age / uRing.w) * (1.0 - smoothstep(-uRing.z, uRing.z, u)));
     float band = exp(-(u * u) / (uRing.z * uRing.z)) * exp(-age / uRing.w) / (1.0 + d);
     float fine = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 / uRing.y;
     g += (off / d) * (uRingSlope.x * ring.w * band * cos(6.2831853 * u / uRing.y) * (1.0 - smoothstep(uFade.x, uFade.y, fine)));
@@ -327,6 +348,8 @@ void main() {
     // Out from the arm, square to it: the arm lies where the way aside is the way behind times the opening's tangent.
     vec2 out2 = side * aside * uWake.z + wake.zw * uWake.w;
     float u = dot(off, out2);
+    // Inside the V behind the thing that moves, what rides the water is pushed aside; it closes again with the way it has come.
+    open = max(open, uPart * run.y * exp(-behind / run.x) * (1.0 - smoothstep(-uWakeCrest.y, uWakeCrest.y, u)) * smoothstep(0.0, uWakeCrest.x, behind));
     // The crests lie side by side across the arm, uWakeCrest.x apart, over a band uWakeCrest.y to either side.
     float band = exp(-(u * u) / (uWakeCrest.y * uWakeCrest.y)) * exp(-behind / run.x) * smoothstep(0.0, uWakeCrest.x, behind);
     float fine = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 6.2831853 / uWakeCrest.x;
@@ -359,6 +382,12 @@ void main() {
   vec3 deepLit = uSkyColor + uSunColor * (lit * max(uSunDir.y, 0.0) * uDeepSun);
   vec3 col = uDeep * deepLit * (1.0 - fres) + refl * fres;
   col = mix(col, uWakeGlint.rgb, glint);
+  // Scum (./afloat.ts, scumShare): a thin pale skin in patches, drawn to every waterline by the shore, open where
+  // something has passed. It lies under the duckweed and hides the black water and its mirror by the look file's share.
+  float shoreHere = texture(tShore, (vWorld.xz - uShore.xy) * uShore.zw).r;
+  float scumAt = texture(tNoise, vec3(vWorld.xz * uScumShape.x, 0.41 + dot(vWorld.xz, uWeedSlant) * uScumShape.x)).r + uScumShape.w * shoreHere;
+  float scum = smoothstep(uScumShape.y - uScumShape.z, uScumShape.y + uScumShape.z, scumAt) * uScum.a * (1.0 - open);
+  col = mix(col, uScum.rgb * light, scum);
   // Duckweed in drifts, with loose specks near a drift.
   // Each field crosses the noise's cube on a slanted plane (the look file's slant): read flat, the cube came back
   // after one field's length and the drifts stood as a regular net of squares on the water.
@@ -376,10 +405,41 @@ void main() {
   // Flecks finer than the picture can hold go over into the share a drift covers, so far duckweed lies calm.
   float flecks = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * uWeedSpeck.y * uWeedFleck.w;
   float weed = mix(fleck, drift * uWeedSpeck.z, smoothstep(uFade.x, uFade.y, flecks));
+  // The duckweed parts where something has passed.
+  weed *= 1.0 - open;
   vec3 weedCol = uWeed * (0.75 + 0.5 * b) * light;
   col = mix(col, weedCol + refl * uWeedSpeck.w, weed);
+  // Floating leaves (./afloat.ts, leafCover): one at the most in a cell, placed by the seed and the cell, thick where
+  // the shore gathers them, each on its own small round with the time. The four nearest cells are asked.
+  float leaves = 0.0;
+  float leafShade = 1.0;
+  float pixelM = (abs(dx.x) + abs(dx.y) + abs(dy.x) + abs(dy.y)) * 0.5;
+  ivec2 leafBase = ivec2(floor(vWorld.xz * uLeaf.x - 0.5));
+  for (int j = 0; j < 2; j++) {
+    for (int i = 0; i < 2; i++) {
+      ivec2 cell = leafBase + ivec2(i, j);
+      vec3 r0 = vec3(leafHash(uvec3(uint(cell.x), uint(cell.y), uint(uLeafSeed))) >> 8u) / 16777216.0;
+      vec2 home = (vec2(cell) + r0.xy) * uLeaf.y;
+      if (r0.z >= uLeaf.z + uLeaf.w * texture(tShore, (home - uShore.xy) * uShore.zw).r) continue;
+      vec3 r1 = vec3(leafHash(uvec3(uint(cell.x), uint(cell.y), uint(uLeafSeed + 1))) >> 8u) / 16777216.0;
+      vec3 r2 = vec3(leafHash(uvec3(uint(cell.x), uint(cell.y), uint(uLeafSeed + 2))) >> 8u) / 16777216.0;
+      float swing = 6.2831853 * r1.y + uTime * uLeafDrift.y;
+      vec2 leafOff = vWorld.xz - home - uLeafDrift.x * vec2(cos(swing), sin(swing));
+      vec2 along = vec2(cos(6.2831853 * r1.x), sin(6.2831853 * r1.x));
+      float halfLength = 0.5 * uLeafSize.x * (1.0 - uLeafSize.z * r1.z);
+      float s = dot(leafOff, along) / halfLength;
+      // A leaf's outline: widest at the middle, a point at either end.
+      float t = abs(dot(leafOff, vec2(-along.y, along.x))) - halfLength * uLeafSize.y * (1.0 - s * s);
+      float one = 1.0 - smoothstep(-pixelM, pixelM, t);
+      if (one > leaves) { leaves = one; leafShade = 1.0 - uLeafSize.w * r2.x; }
+    }
+  }
+  // Leaves finer than the picture can hold go over into the share of the water they cover, so far water lies calm.
+  float leafFine = smoothstep(uFade.x, uFade.y, 2.0 * pixelM / (uLeafSize.x * uLeafSize.y));
+  leaves = mix(leaves, uLeafDrift.z, leafFine) * (1.0 - open);
+  col = mix(col, uLeafColor * mix(leafShade, 1.0 - 0.5 * uLeafSize.w, leafFine) * light, leaves);
   // What stands in the water shows through where the surface mirrors least: the drawer blends by this share.
-  gl_FragColor = vec4(col, 1.0 - (1.0 - fres) * (1.0 - weed) * (1.0 - glint));
+  gl_FragColor = vec4(col, 1.0 - (1.0 - fres) * (1.0 - weed) * (1.0 - glint) * (1.0 - scum) * (1.0 - leaves));
 }
 `;
 
@@ -1052,6 +1112,13 @@ export class OutsideLook implements DrawableScene {
         // What a crest's steep face mirrors: the sky low at the horizon, as the dome shows it, and the look file's share of it.
         uWakeGlint: { value: new THREE.Vector4(look.skySeen.horizonColour[0] * look.skySeen.strength, look.skySeen.horizonColour[1] * look.skySeen.strength, look.skySeen.horizonColour[2] * look.skySeen.strength, w.wakeGlint01) },
         uUnder: { value: new THREE.Vector4(w.underWindowCos, w.underWindowSoft, w.underWindowLight, w.underMirror01) }, uMurk: { value: new THREE.Vector3() },
+        // What rides the water beside the duckweed (./afloat.ts): the scum, the floating leaves, and the parting of all three.
+        uScum: { value: new THREE.Vector4(w.scumColour[0] * w.weedLight, w.scumColour[1] * w.weedLight, w.scumColour[2] * w.weedLight, w.scumFilm01) },
+        uScumShape: { value: new THREE.Vector4(1 / w.scumPatchM, 1 - w.scumCover01, w.scumEdge01, w.scumShore01) },
+        uLeaf: { value: new THREE.Vector4(1 / w.leafCellM, w.leafCellM, w.leafShare01, w.leafShore01) },
+        uLeafSize: { value: new THREE.Vector4(w.leafLengthM, w.leafWidth01, w.leafSmall01, w.leafShade01) },
+        uLeafDrift: { value: new THREE.Vector3(w.leafDriftM, w.leafDriftM > 0 ? w.leafDriftMps / w.leafDriftM : 0, leafMeanCover(w)) },
+        uLeafColor: { value: vec(w.leafColour, w.weedLight) }, uLeafSeed: { value: facts.seed | 0 }, uPart: { value: w.partShare01 },
       },
     });
     this.water = new THREE.Mesh(new THREE.BufferGeometry(), this.waterMaterial);
