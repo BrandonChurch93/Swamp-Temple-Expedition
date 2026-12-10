@@ -423,3 +423,48 @@ and goes red when the key moves, and the figures are then measured anew or the m
 
 Any page; a build; a draw, a still or a frame; tests/core/page.test.mjs; hands' tests; the whole npm test; the ten
 files beside (not asked by this note; no source file changed); the parts check; every other test file of the tree.
+
+## 12. n3748 (the lead's word of 8:17 AM MT, Dec 10, lead-0817 point 4): the written figure at line 629 is 3.4585
+
+Written 8:20 AM MT, Dec 10. ONE commit over 60f06a79752f0c90c8ca7189da5302d042eb4106 on agent/core-words-reach: head
+40e265dc3d58890fbffe89ad23ea4c9b971b92f6 (MEASURED, git ls-remote after the push and git rev-parse HEAD^).
+In no batch. Nothing else in this paper moves: the sections above stand as written, and where they tell of a scratch run
+with the key at 3.4586 they tell what was run then.
+
+### 12.1 The one line, before and after, copied by git (git diff -U0; red-green/Z-C-diff-U0.txt)
+
+    (git's hunk line: -629 +629, in describe('the least reach of the stronger shadow for a line drawn small'); its at-signs left out here, whole in the log)
+    -      for (const least of [look.leastReachPx, 3.4586]) {
+    +      for (const least of [look.leastReachPx, 3.4585]) {
+
+git diff --numstat (red-green/Z-C-numstat.txt): 1 file, 1 line added, 1 removed:
+
+    1 1 src/core/letters.test.ts
+
+The written figure alone: no other character of the line, no other line, no comment, no expect, no other file (MEASURED: the
+two lines differ in one character, the last digit). The line stands in the case N6 (the file's line 575).
+N3's bound is not touched. After the change the figure 3.4586 stands nowhere under src/, tools/, kit/shared/ or config/ on
+this head (MEASURED, rg; its rc 1 for 3.4586).
+
+### 12.2 The runs on the new head, each alone, raw
+
+Free disk read first: 1,174 MB (df -m); the need: no file of size is written (vitest's cache; tsc with --noEmit writes
+none); the floor is 600 MB.
+
+| log (red-green/) | who | head | command | rc | counts, word for word |
+|---|---|---|---|---|---|
+| Z-C-head-letters.txt | engine_builder, out/work/wt-reclist | 40e265dc3 | timeout 280 npx vitest run src/core/letters.test.ts | 0 | "Test Files  1 passed (1)", "Tests  26 passed (26)" |
+| Z-C-head-tsc.txt | engine_builder, out/work/wt-reclist | 40e265dc3 | timeout 280 npx tsc --noEmit | 0 | no output |
+
+Each log carries who, head, the tree against the head (nothing listed: equal), when, command, rc. Green at 3.4585: no stop.
+
+### 12.3 Named, not acted on
+
+- origin main read b90d0c04da26e09f779881274a01ca986765873a by git ls-remote at the push (it was 6bb775351 at 7:55 AM MT). This
+  branch still stands on 6bb775351; nothing was merged, by no word.
+- The lead's word of 8:02 AM MT (lead-0802) did not come to me as a note; I hold it by n3748's words alone (STATED).
+
+### 12.4 NOT RUN
+
+Any page; a build; a draw, a still or a frame; src/core/page-config.test.ts and the ten files beside (not asked by this
+note; no source file changed); the whole npm test; the parts check; every other test file of the tree.

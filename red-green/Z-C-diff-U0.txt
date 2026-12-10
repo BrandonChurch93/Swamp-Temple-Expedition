@@ -1,0 +1,7 @@
+diff --git a/src/core/letters.test.ts b/src/core/letters.test.ts
+index 14adfad95..227a3621b 100644
+--- a/src/core/letters.test.ts
++++ b/src/core/letters.test.ts
+@@ -629 +629 @@ describe('the least reach of the stronger shadow for a line drawn small', () =>
+-      for (const least of [look.leastReachPx, 3.4586]) {
++      for (const least of [look.leastReachPx, 3.4585]) {

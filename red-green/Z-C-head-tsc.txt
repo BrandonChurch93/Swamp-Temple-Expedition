@@ -1,8 +1,8 @@
-who: engine_builder, in out/work/wt-reclist, branch agent/core-look-part, HEAD 2467560978cd824b284e6eae75b6c93c855678c1
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 40e265dc3d58890fbffe89ad23ea4c9b971b92f6
 tree against that head (git status --short -- src tests; nothing listed = equal): 
-when: 7:43 AM MT, Dec 10
-what: n3743: on the head 246756097 (one commit over dd2259c20), tsc
-command: timeout 280 npx tsc --noEmit -p tsconfig.json
+when: 8:20 AM MT, Dec 10
+what: n3748: on the head 40e265dc3: tsc, alone. It writes no file (--noEmit)
+command: timeout 280 npx tsc --noEmit
 --- output, raw ---
 --- end of output ---
 rc 0

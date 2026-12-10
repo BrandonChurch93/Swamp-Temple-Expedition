@@ -1,0 +1,22 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 40e265dc3d58890fbffe89ad23ea4c9b971b92f6
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 8:19 AM MT, Dec 10
+what: n3748: on the head 40e265dc3 (one commit over 60f06a797): src/core/letters.test.ts whole, alone. Free disk read just before: 1,175 MB; the need: no file of size is written (vitest's cache alone); floor 600 MB
+command: timeout 280 npx vitest run src/core/letters.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| src/core/letters.test.ts (26 tests) 2108ms
+     ✓ N3: lacks nothing for a line drawn large: none of the desktop readings is touched  461ms
+     ✓ N5: the widened shadow is the darkest of the sheet's shadow within the pixels that lack  577ms
+     ✓ N6: never a card: beyond the reach from any stroke the widened shadow is nothing, in every message  542ms
+     ✓ N6b: inside the reach, where the wide picture is nothing, a line drawn very small is darkened no more than was measured  390ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  15:19:58
+   Duration  2.92s (transform 357ms, setup 0ms, import 596ms, tests 2.11s, environment 0ms)
+
+--- end of output ---
+rc 0
