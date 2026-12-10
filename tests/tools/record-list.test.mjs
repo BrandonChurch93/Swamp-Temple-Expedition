@@ -80,6 +80,9 @@ describe('the word in the records the tools write', () => {
     // The same key written by its bare name inside an object, first or after a comma: the shorthand `{ standIns }`,
     // `, standIns,`, on a line of its own too, alone or spread (`...standIns`). Never a template's `${standIns}`.
     const byName = /(^|,|(?<!\$)\{)\s*(\.\.\.)?standIns\s*(,|\}|$)/;
+    // The same key in brackets inside an object, in either quote: `{ ['standIns']: <anything> }`, `{ ["standIns"]: <anything> }`.
+    const inBrackets = /\[\s*['"]standIns['"]\s*\]\s*:/;
+    // A key made of pieces or held in a variable cannot be caught by text: the guard for it is the reader, which refuses a record whose proof does not agree (the lead's ruling 7 b (2) of Dec 10, 2026); this scan is the second net, not the first.
     // The lines that hold the bare name so and are reads, one by one, each by its file and its whole text: the gate's
     // answer to "does a stand-in show at this stop", held in a variable of that name and spread into a row of the gate.
     const readsByName = [
@@ -100,12 +103,12 @@ describe('the word in the records the tools write', () => {
     for (const parts of files) {
       const lines = read(...parts).split('\n');
       lines.forEach((line, at) => {
-        // A written key of any right-hand side or by its bare name, not a read (`record.standIns`) and not a comment.
-        if (!(writes.test(line) || byName.test(line)) || /^\s*(\/\/|\*)/.test(line)) return;
+        // A written key of any right-hand side, by its bare name or in brackets, not a read (`record.standIns`) and not a comment.
+        if (!(writes.test(line) || byName.test(line) || inBrackets.test(line)) || /^\s*(\/\/|\*)/.test(line)) return;
         const named = noRecordWrites.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
         if (named !== -1) { passedOver.push(named); return; }
-        const read = readsByName.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
-        if (read !== -1) { readOver.push(read); return; }
+        const namedRead = readsByName.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
+        if (namedRead !== -1) { readOver.push(namedRead); return; }
         written += 1;
         if (!/listOf/.test(lines.slice(at, at + 4).join('\n'))) bare.push(`${parts.join('/')}:${at + 1}`);
       });
