@@ -1,0 +1,85 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-look-part, HEAD dd2259c202b2daceeffd3a5402e81e05c81d7897
+tree against that head (git status --short -- src tests; nothing listed = equal):  M src/core/standins.ts;
+when: 7:19 AM MT, Dec 10
+what: n3739, on the head dd2259c20 with src/core/standins.ts broken in one place (copy C1: a part's id written into the field named file): tests/core/standins.test.ts. EXPECTED RED
+command: timeout 250 npx vitest run tests/core/standins.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| tests/core/standins.test.ts (28 tests | 1 failed) 150ms
+     ✓ a box has its sizes, twelve triangles, and every face looks out 4ms
+     ✓ a cylinder has its sizes about each of the three axes, and every face looks out 9ms
+     ✓ a floor from an outline has its top at its height, its body below, and the area of its outline, whichever way the outline runs 3ms
+     ✓ a wall from an outline stands from its height up, as thick as it says, and fills its corner 1ms
+     ✓ a sheet of water is flat at its height and has the area of its outline 0ms
+     ✓ is handed a list the contract finds no fault in 1ms
+     ✓ builds one shape a stand-in, and only moves it at the next tick 10ms
+     ✓ puts the camera at the walker's eyes 3ms
+     ✓ finds every stand-in for the `standins` view in the list the picture is drawn from, and colours a part by its id in `ids` 3ms
+     ✓ shows a built sheet of water wherever a stand-in sheet is shown: by its depth in water, by its part in ids, dim in path and messages, grey in the plain picture; and in standins without the mark 5ms
+     ✓ names a built sheet's part among the parts of the list with its ball and among the water parts, never among the stand-in parts 9ms
+     ✓ marks a built model that carries the flag in the `standins` view as it marks a stand-in, leaves a built one dim, and counts the flagged one in the picture's flag and its stand-in parts 2ms
+     × copies the rows of the look's without into `modelsDrawn.lookWithout` as they are: a row with a part, and one with a part and its piece, hold no field named file 46ms
+     ✓ shows in `colliders` the shapes that stop and the walker's round shape, walk.bodyWidthM across, from the floor to the head 1ms
+     ✓ shows the water alone in `water`, by its depth, the path and the allowed floor in `path`, and where each message floats in `messages` 2ms
+     ✓ gives a rig that moves by itself a set of greys of its own, in the plain picture alone, and names its parts 2ms
+     ✓ keeps the rig's greys apart from the room's: its lightest face is darker than the darkest face of a room and than the water 0ms
+     ✓ draws the six views a blockout can show and refuses a view it cannot 2ms
+     ✓ is plain and unlit: no light, shadow, mirror, fog or surface in its code, and no clock or random number 1ms
+     ✓ a mark that stands, born at the picture's own tick, draws nothing: the drawer still tells what moved 1ms
+     ✓ a ring that spreads (a mark born before the picture's tick) and a wake (a mark that moves) are changes no ball tells 2ms
+     ✓ a picture that names no tick cannot say how old its marks are: any mark is a change no ball tells 1ms
+     ✓ where the look tells what it draws for the marks, a ring is told by its ball, and once more after it has left 3ms
+     ✓ a ring past the life the look gives it draws nothing, though the walk still keeps its mark: the page is at rest 2ms
+     ✓ where the look cannot say, or hands what is no ball, the marks are a change no ball tells, as without the hook 3ms
+     ✓ a sheet of water that rises is told as boxes, from its face down as deep as it is: where it lay and where it lies 11ms
+     ✓ a ring over a built sheet of water is told by the sheet's box, and a built sheet that rises is told as boxes, as a stand-in sheet is 6ms
+     ✓ with no look that says where a mark draws, the water of the picture is told whole, a box round each sheet 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/standins.test.ts > the drawer of stand-ins, on the small world > copies the rows of the look's without into `modelsDrawn.lookWithout` as they are: a row with a part, and one with a part and its piece, hold no field named file
+AssertionError: expected { named: 1, drawn: +0, …(4) } to deeply equal { named: 1, drawn: +0, …(4) }
+
+- Expected
++ Received
+
+@@ -7,16 +7,15 @@
+      {
+        "file": "small/idol.png",
+        "why": "the sheet is not there",
+      },
+      {
+-       "part": "small.pool",
++       "file": "small.pool",
+        "why": "no surface is drawn for this sheet",
+      },
+      {
+-       "part": "small.pool",
+-       "piece": "east",
++       "file": "small.pool",
+        "why": "no surface is drawn for this sheet",
+      },
+    ],
+    "named": 1,
+  }
+
+ ❯ tests/core/standins.test.ts:321:19
+    319|     expect([own.named, own.drawn, own.loading, own.failed, asked]).toE…
+    320|     const drawn = world.describe().modelsDrawn as ReturnType<typeof mo…
+    321|     expect(drawn).toEqual({ ...own, lookWithout: [file, part, piece] }…
+       |                   ^
+    322|     // As they are: the same fields in the same order and nothing adde…
+    323|     expect(drawn.lookWithout.map((row) => Object.keys(row))).toEqual([…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+   Start at  14:19:42
+   Duration  773ms (transform 276ms, setup 0ms, import 418ms, tests 150ms, environment 0ms)
+
+--- end of output ---
+rc 1

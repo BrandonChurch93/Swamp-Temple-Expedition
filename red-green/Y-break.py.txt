@@ -1,0 +1,28 @@
+# n3739: broken copies for the new case of tests/core/standins.test.ts, ONE place each. Run from the scratch tree:
+#   python3 ../red-green/Y-break.py.txt C1
+# Each asserts that the old text stands once. The tree is put back by cp from out/work/red-green/y-keep/*.tree.keep and checked by cmp.
+import sys
+which = sys.argv[1]
+COPY = "lookWithout: [...(this.look?.without ?? [])] }"
+TYPE = "export type LookWithout = { file: string; why: string; part?: never; piece?: never } | { part: string; piece?: string; why: string; file?: never };"
+breaks = {
+    # C1: the copy writes a part's id into the field named file (what the lead's ruling 5, point 4 forbids).
+    'C1': ('src/core/standins.ts', COPY, "lookWithout: (this.look?.without ?? []).map((row) => ({ file: (row as { file?: string }).file ?? (row as { part?: string }).part, why: row.why })) }"),
+    # C2: the copy keeps the rows of a file alone and drops a row with a part.
+    'C2': ('src/core/standins.ts', COPY, "lookWithout: (this.look?.without ?? []).filter((row) => 'file' in row) }"),
+    # C3: the copy drops the piece of a row.
+    'C3': ('src/core/standins.ts', COPY, "lookWithout: (this.look?.without ?? []).map((row) => { const { piece: _piece, ...rest } = row as Record<string, unknown>; return rest; }) }"),
+    # C4: the copy is no copy: the look's own list is handed on.
+    'C4': ('src/core/standins.ts', COPY, "lookWithout: this.look?.without ?? [] }"),
+    # C5: the copy adds a field file (null) to a row that has none.
+    'C5': ('src/core/standins.ts', COPY, "lookWithout: (this.look?.without ?? []).map((row) => ({ file: null, ...row })) }"),
+    # C6 (for tsc): the type lets a row name a file and a part, and a piece beside a file.
+    'C6': ('src/core/look-hook.ts', TYPE, "export type LookWithout = { file: string; why: string; part?: string; piece?: string } | { part: string; piece?: string; why: string; file?: string };"),
+    # C7 (for tsc): the type has no piece.
+    'C7': ('src/core/look-hook.ts', TYPE, "export type LookWithout = { file: string; why: string; part?: never } | { part: string; why: string; file?: never };"),
+}
+f, old, new = breaks[which]
+s = open(f, encoding='utf-8').read()
+assert s.count(old) == 1, (which, f, s.count(old))
+open(f, 'w', encoding='utf-8').write(s.replace(old, new))
+print(which, 'broken in', f)

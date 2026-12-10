@@ -1,0 +1,18 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-look-part, HEAD dd2259c202b2daceeffd3a5402e81e05c81d7897
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:19 AM MT, Dec 10
+what: n3739, on the head dd2259c20 of agent/core-look-part: tests/core/standins.test.ts alone
+command: timeout 250 npx vitest run tests/core/standins.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| tests/core/standins.test.ts (28 tests) 145ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  14:19:27
+   Duration  804ms (transform 301ms, setup 0ms, import 453ms, tests 145ms, environment 0ms)
+
+--- end of output ---
+rc 0

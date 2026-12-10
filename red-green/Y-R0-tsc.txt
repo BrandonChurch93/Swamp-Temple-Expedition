@@ -1,0 +1,11 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-look-part, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal):  M tests/core/standins.test.ts;
+when: 7:18 AM MT, Dec 10
+what: n3739 RED FIRST, before the commit: the NEW test file over MAIN's own three sources (as Y-R0-vitest): tsc. EXPECTED RED (main exports no LookWithout)
+command: timeout 280 npx tsc --noEmit -p tsconfig.json
+--- output, raw ---
+tests/core/standins.test.ts(8,15): error TS2305: Module '"../../src/core/look-hook.ts"' has no exported member 'LookWithout'.
+tests/core/standins.test.ts(303,5): error TS2578: Unused '@ts-expect-error' directive.
+tests/core/standins.test.ts(305,5): error TS2578: Unused '@ts-expect-error' directive.
+--- end of output ---
+rc 1

@@ -1,0 +1,20 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-look-part, HEAD dd2259c202b2daceeffd3a5402e81e05c81d7897
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:20 AM MT, Dec 10
+what: n3739, on the head dd2259c20 of agent/core-look-part: tests/core/world-run.test.ts alone, a THIRD time, for a true what-line. The first run (Y-head-world-run.txt, rc 1) failed on the key pictures missing in my scratch tree, which holds no references/. The second (Y-head-world-run-2.txt, rc 0) ran with the link, but its what-line's count of pictures is WRONG (my loop split the names at their spaces). For this run alone an untracked link references -> the main tree's references/ stands; its 27 files of references/approved are the head's own blobs, 0 not equal, by git hash-object just before; the link is taken away after
+command: timeout 250 npx vitest run tests/core/world-run.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| tests/core/world-run.test.ts (23 tests) 1497ms
+     ✓ keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`)  491ms
+     ✓ hands over, as presets of their own names, the states the walk starts the world in by their names: each is built, makes its state, and every view of the config that names one finds it  325ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  14:20:43
+   Duration  3.94s (transform 1.45s, setup 0ms, import 2.27s, tests 1.50s, environment 0ms)
+
+--- end of output ---
+rc 0

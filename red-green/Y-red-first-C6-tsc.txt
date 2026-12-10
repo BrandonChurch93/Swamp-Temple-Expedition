@@ -1,0 +1,10 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-look-part, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal):  M src/capture/interface.ts; M src/core/look-hook.ts; M src/core/standins.ts; M tests/core/standins.test.ts;
+when: 7:18 AM MT, Dec 10
+what: n3739 RED FIRST, before the commit: the tree of the three lines and the new case over main 6bb775351, with the type LookWithout of src/core/look-hook.ts broken in one place (copy C6 of Y-break.py.txt): tsc. EXPECTED RED
+command: timeout 280 npx tsc --noEmit -p tsconfig.json
+--- output, raw ---
+tests/core/standins.test.ts(303,5): error TS2578: Unused '@ts-expect-error' directive.
+tests/core/standins.test.ts(305,5): error TS2578: Unused '@ts-expect-error' directive.
+--- end of output ---
+rc 1

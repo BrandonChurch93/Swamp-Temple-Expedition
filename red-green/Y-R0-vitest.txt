@@ -1,0 +1,18 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-look-part, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal):  M tests/core/standins.test.ts;
+when: 7:18 AM MT, Dec 10
+what: n3739, before the commit: the NEW test file over MAIN's own three sources (src/core/look-hook.ts, src/core/standins.ts, src/capture/interface.ts put back from keep copies of main 6bb775351): tests/core/standins.test.ts by vitest. vitest reads no types and the code of standins.ts 942 is main's: EXPECTED GREEN, said plainly
+command: timeout 250 npx vitest run tests/core/standins.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| tests/core/standins.test.ts (28 tests) 152ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  14:18:14
+   Duration  841ms (transform 291ms, setup 0ms, import 431ms, tests 152ms, environment 0ms)
+
+--- end of output ---
+rc 0

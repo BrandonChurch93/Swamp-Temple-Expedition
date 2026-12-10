@@ -1,0 +1,61 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-look-part, HEAD dd2259c202b2daceeffd3a5402e81e05c81d7897
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:19 AM MT, Dec 10
+what: n3739, on the head dd2259c20 of agent/core-look-part: tests/core/world-run.test.ts alone
+command: timeout 250 npx vitest run tests/core/world-run.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| tests/core/world-run.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/world-run.test.ts [ tests/core/world-run.test.ts ]
+ConfigError: config/showcase.json failed its startup check (26):
+- [key-picture] The picture `LOOK` is missing: references/approved/Swamp Temple Expedition - R2 A2 - 2720x1530.png.
+- [key-picture] The picture `S01` is missing: references/approved/Swamp Temple Expedition - SR1 01 Landing - 2720x1530.png.
+- [key-picture] The picture `S02` is missing: references/approved/Swamp Temple Expedition - SR2 02 Break - 2720x1530.png.
+- [key-picture] The picture `S03` is missing: references/approved/Swamp Temple Expedition - SR2 03 Crossing - 2720x1530.png.
+- [key-picture] The picture `S04` is missing: references/approved/Swamp Temple Expedition - SR1 04 Causeway Steps - 2720x1530.png.
+- [key-picture] The picture `S05` is missing: references/approved/Swamp Temple Expedition - SR1 05 Gate - 2720x1530.png.
+- [key-picture] The picture `S06` is missing: references/approved/Swamp Temple Expedition - SR1 06 Log Run - 2480x1395.png.
+- [key-picture] The picture `S07` is missing: references/approved/Swamp Temple Expedition - SR1 07 Hall of Roots - 2720x1530.png.
+- [key-picture] The picture `S08` is missing: references/approved/Swamp Temple Expedition - SR1 08 Spider - 2720x1530.png.
+- [key-picture] The picture `S09` is missing: references/approved/Swamp Temple Expedition - SR3 09 Flooded Room - 2720x1530.png.
+- [key-picture] The picture `S10` is missing: references/approved/Swamp Temple Expedition - SR2 10 Under the Water - 2720x1530.png.
+- [key-picture] The picture `S11` is missing: references/approved/Swamp Temple Expedition - SR1 11 Explorer Camp - 2720x1530.png.
+- [key-picture] The picture `S12` is missing: references/approved/Swamp Temple Expedition - SR3 12 Heart Fix - 2720x1530.png.
+- [key-picture] The picture `S12b` is missing: references/approved/Swamp Temple Expedition - SR3 12b Idol Close - 2720x1530.png.
+- [key-picture] The picture `S13` is missing: references/approved/Swamp Temple Expedition - SR3 13 Escape Inside - 2720x1530.png.
+- [key-picture] The picture `S14` is missing: references/approved/Swamp Temple Expedition - SR3 14 Escape Outside - 2720x1530.png.
+- [key-picture] The picture `T-A` is missing: references/approved/Swamp Temple Expedition - DS M1 - 2720x1530.png.
+- [key-picture] The picture `T-B` is missing: references/approved/Swamp Temple Expedition - DS L1 - 2720x1530.png.
+- [key-picture] The picture `T-C` is missing: references/approved/Swamp Temple Expedition - DS K1 - 2720x1530.png.
+- [key-picture] The picture `T-D` is missing: references/approved/Swamp Temple Expedition - SR3 12 Idol Anchor - 2720x1530.png.
+- [key-picture] The picture `T-E` is missing: references/approved/Swamp Temple Expedition - DS S1 - 2720x1530.png.
+- [key-picture] The picture `T-F` is missing: references/approved/Swamp Temple Expedition - DS G2 - 2720x1530.png.
+- [key-picture] The picture `T-G` is missing: references/approved/Swamp Temple Expedition - DS H1 - 2720x1530.png.
+- [key-picture] The picture `T-H` is missing: references/approved/Swamp Temple Expedition - DS H2 - 2720x1530.png.
+- [key-picture] The picture `T-I` is missing: references/approved/Swamp Temple Expedition - DS H3 - 2720x1530.png.
+- [key-picture] The picture `T-J` is missing: references/approved/Swamp Temple Expedition - DS T1 - 2720x1530.png.
+ ❯ loadConfig src/core/config.ts:300:34
+    298|   if (!facts.soundPacks) warn('silent-world', 'No sound packs stand in…
+    299|
+    300|   if (failures.length > 0) throw new ConfigError(failures);
+       |                                  ^
+    301|   return {
+    302|     config: raw as ShowcaseConfig,
+ ❯ readWalkSources src/walk/sources-node.ts:11:18
+ ❯ tests/core/world-run.test.ts:20:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  14:19:33
+   Duration  2.16s (transform 1.48s, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+--- end of output ---
+rc 1
