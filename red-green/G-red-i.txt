@@ -1,0 +1,49 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 93090e87d1661ae65a44535f9bcbaf27bd381709
+tree against that head (git status --short -- src tests; nothing listed = equal):  M src/capture/interface.ts;
+when: 12:58 AM MT, Dec 10
+what: the deputy's broken copy i: the line frameLists.reopened(); taken out of interface.ts; the committed test file on it
+command: timeout 120 npx vitest run tests/core/frame-list.test.ts tests/core/record-list.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| tests/core/record-list.test.ts (3 tests) 31ms
+ ❯ |others| tests/core/frame-list.test.ts (15 tests | 1 failed) 72ms
+     ✓ the text is the JSON of the rows sorted by part, each with part, unit and pieces in that order and no more, without spaces; the list handed in is left as it was 2ms
+     ✓ the sum is the sha256 of that text in hex, and null where the page is given none 2ms
+     ✓ a draw of the opening's own list: the word draw, the counts, the two sums equal, nobody joined and nobody left 2ms
+     ✓ a part gained and one lost: the one row in joined, the one id in left, the draw's sum its own and the opening's sum unmoved 3ms
+     ✓ a part that stands in at both with another count, or under another unit, is told in joined with its row of this draw; joined and left are sorted 2ms
+     ✓ the cap: the object never weighs more than 2,000 bytes; where it would, joined and left are null and the counts and both sums stay 34ms
+     ✓ the cap is of bytes, not of letters: an object of fewer than 2,000 letters that weighs more than 2,000 bytes names no part 1ms
+     ✓ the opening copy is the page's own: its rows are sorted and a later change of the list it was made from does not reach it 1ms
+     ✓ a page with no sum: both sums are null and the rest is told as ever 0ms
+     ✓ before any show there is nothing to tell; the copy is of the first show and no later show replaces it; its sum is made once 11ms
+     ✓ the drawer is read in the step of the draw: a list it is shown while the sums are made does not reach the frame's object 4ms
+     ✓ a page whose run starts again before it is open keeps the copy of the show after that start 3ms
+     ✓ one keeping for the page, made with the page's one way to a sum; every show of the world is told to it, after the drawer was shown 1ms
+     ✓ a frame of a take awaits the object after its draw and lays it into the record it returns 1ms
+     × where a page asked with part= and no preset= starts its run again, the keeping is told to take its copy anew (the line is there; its effect is not held here) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/frame-list.test.ts > where the page tells its keeping (src/capture/interface.ts, read as text) > where a page asked with part= and no preset= starts its run again, the keeping is told to take its copy anew (the line is there; its effect is not held here)
+AssertionError: expected -1 to be greater than 356
+ ❯ tests/core/frame-list.test.ts:341:18
+    339|     expect(moved).toBeGreaterThan(shown);
+    340|     expect(started).toBeGreaterThan(moved);
+    341|     expect(anew).toBeGreaterThan(started);
+       |                  ^
+    342|     // Nothing is shown between that start and the call, and the call …
+    343|     expect(path.slice(started, anew)).not.toContain('showWorld(');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 17 passed (18)
+   Start at  07:58:24
+   Duration  700ms (transform 489ms, setup 0ms, import 874ms, tests 103ms, environment 0ms)
+
+--- end of output ---
+rc 1

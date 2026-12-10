@@ -1,0 +1,8 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 93090e87d1661ae65a44535f9bcbaf27bd381709
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 12:58 AM MT, Dec 10
+what: the types of the whole tree on the committed head (thin tree, the 15 JSON files written from git objects)
+command: timeout 280 npx tsc --noEmit -p tsconfig.json
+--- output, raw ---
+--- end of output ---
+rc 0

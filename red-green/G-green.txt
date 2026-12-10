@@ -1,0 +1,19 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-frame-list, HEAD 93090e87d1661ae65a44535f9bcbaf27bd381709
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 12:58 AM MT, Dec 10
+what: the committed head, clean: the two files
+command: timeout 120 npx vitest run tests/core/frame-list.test.ts tests/core/record-list.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| tests/core/record-list.test.ts (3 tests) 27ms
+ ✓ |others| tests/core/frame-list.test.ts (15 tests) 75ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  07:58:26
+   Duration  671ms (transform 453ms, setup 0ms, import 831ms, tests 102ms, environment 0ms)
+
+--- end of output ---
+rc 0
