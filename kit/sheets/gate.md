@@ -6,6 +6,8 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 
 The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56 PM MT).
 
+A second reader has read the copied lines of this sheet (`reading-n3615.md` on `agent/hands-report`, commit `cd9a4c78d`). By the lead's ruling of Dec 9, 2026, 7:18 PM MT, a copied line that the reading found not to hold for the unit is taken out, and a row that begins "Not settled:" stands under a copied line and names what reads against it; such a row is no line of the kit and settles nothing. Taken out of this sheet: `kit/02-SUBJECT.md`, line 240.
+
 ## The unit in the config
 
 `config/showcase.json`, `units.gate` (without `build`, the build's own numbers):
@@ -136,12 +138,6 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 | What the walker does | With | What answers |
 | --- | --- | --- |
 | Finds, carries, fits and turns the stone disc | Both hands | The round door rolls aside |
-
-`kit/02-SUBJECT.md`, What the walker can do, line 240:
-
-| What the walker does | With | What answers |
-| --- | --- | --- |
-| Comes near small life | Nothing | Frogs jump, bats burst out, the snake moves off, fish scatter from the hand |
 
 `kit/02-SUBJECT.md`, What the walker can do, line 244:
 
@@ -414,6 +410,8 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 | --- | --- | --- |
 | Small life: frogs, bats, the snake, fireflies, insects, the things under the water | the unit of its area | The creatures |
 
+Not settled: no row of the Creatures table (`kit/02-SUBJECT.md`, lines 120 to 126) places small life in area 4; only the insects could come there, "round the lantern (outline)" (line 125). Whether that makes a part of this unit, no kit line says.
+
 ## Hero things
 
 `kit/03-METHOD.md`, Hero things, line 153:
@@ -431,6 +429,8 @@ The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56
 `kit/03-METHOD.md`, The creatures, line 214:
 
 > The spider (`T-E`) is fought in the hall of roots. The alligator (`T-F`) is a presence and is never fought (settled point SP6). Small life: fish, frogs, bats, the snake, fireflies, insects, and the things under the water of the crossing. What each does, how many hits it takes and what it never does: `creatures` and `kit/02-SUBJECT.md`, Creatures.
+
+Not settled: the spider is of area 6 (`kit/02-SUBJECT.md`, line 119) and the alligator of areas 1, 2, 2a and 9 (line 118); and no row of the Creatures table (`kit/02-SUBJECT.md`, lines 120 to 126) places small life in area 4; only the insects could come there, "round the lantern (outline)" (line 125). Whether that makes a part of this unit, no kit line says.
 
 ## 2. What sells the subject
 
