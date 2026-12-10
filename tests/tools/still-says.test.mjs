@@ -4,14 +4,27 @@
 import { describe, expect, it } from 'vitest';
 import { cameraLine, placeOf, standInLine, thingsOf } from '../../tools/lib/still-says.mjs';
 
-const part = (pieces, models) => ({ part: `p${pieces}.${models}`, unit: 'a unit', pieces, models, ball: null });
+const part = (pieces, models, flaggedModels = 0) => ({ part: `p${pieces}.${models}.${flaggedModels}`, unit: 'a unit', pieces, models, flaggedModels, ball: null });
 const WHOLE = '  STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet.';
 
 describe('what a still of the world holds', () => {
   it('is counted from the page\'s list: stand-in pieces and their parts, built models and their parts, and the models left out', () => {
-    expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
-    expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, builtModels: 0, builtParts: 0, builtLeftOut: 0 });
+    expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, flaggedModels: 0, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
+    expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, flaggedModels: 0, builtModels: 0, builtParts: 0, builtLeftOut: 0 });
     expect(thingsOf([part(1, 0)], undefined).builtLeftOut).toBe(null);
+  });
+  it('counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says how many such files there are', () => {
+    // One part drawn grey; one part of two files, one of them under the flag; one part whose only file is under the flag; one part built.
+    expect(thingsOf([part(2, 0), part(0, 2, 1), part(0, 1, 1), part(0, 3)], [])).toEqual({ standInPieces: 4, standInParts: 3, flaggedModels: 2, builtModels: 4, builtParts: 2, builtLeftOut: 0 });
+    expect(thingsOf([part(0, 1, 1)], [])).toEqual({ standInPieces: 1, standInParts: 1, flaggedModels: 1, builtModels: 0, builtParts: 0, builtLeftOut: 0 });
+    // The broken copy of the count: read as the list was read before, the flagged file is a built model and no stand-in.
+    expect(thingsOf([part(0, 1, 1)], []).builtModels).not.toBe(1);
+    expect(thingsOf([part(0, 1, 1)], []).standInPieces).not.toBe(0);
+  });
+  it('is not counted from a row that does not say how many of its models carry the flag, or says more than it has models', () => {
+    const row = { part: 'x', unit: 'a unit', pieces: 1, models: 1, ball: null };
+    for (const broken of [[row], [{ ...row, flaggedModels: '0' }], [{ ...row, flaggedModels: 1.5 }], [{ ...row, flaggedModels: -1 }], [{ ...row, flaggedModels: 2 }], [part(1, 0), row]]) expect(thingsOf(broken, [])).toBe(null);
+    expect(thingsOf([{ ...row, flaggedModels: 1 }], [])).not.toBe(null);
   });
   it('is not counted from what is no such list: nothing, an object, a list with a row that has no counts', () => {
     for (const broken of [null, undefined, { tick: 0 }, 'parts', [part(1, 0), { part: 'x' }], [{ part: 'x', pieces: '2', models: 0 }]]) expect(thingsOf(broken, [])).toBe(null);
@@ -34,6 +47,21 @@ describe('the line that says what stands in', () => {
     expect(standInLine({ drawsWorld: true, record, things: null })).toMatch(/^  STAND-IN: the page flags the world as a stand-in and gave no list/);
     expect(standInLine({ drawsWorld: true, record: { standIn: false }, things: null })).toBe(null);
     expect(standInLine({ drawsWorld: true, record: { standIn: false }, things: thingsOf([], []) })).toBe(null);
+  });
+  it('names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it that it is drawn grey or built', () => {
+    // Beside built things: the flagged file is among the stand-in pieces; the built count does not hold it.
+    expect(standInLine({ drawsWorld: true, record, things: thingsOf([part(2, 0), part(0, 1, 1), part(0, 3)], []) })).toBe('  STAND-IN in part: the list the picture is drawn from names 3 built models of 1 part, and 3 stand-in pieces of 2 parts beside them (2 drawn grey, 1 a made file that carries the flag of a stand-in), which stand in for what is not built yet.');
+    expect(standInLine({ drawsWorld: true, record, things: thingsOf([part(1, 0), part(0, 2, 2), part(0, 1)], [{}]) })).toBe('  STAND-IN in part: the list the picture is drawn from names 1 built model of 1 part, and 3 stand-in pieces of 2 parts beside them (1 drawn grey, 2 made files that carry the flag of a stand-in), which stand in for what is not built yet. 1 model the list names is left out of the picture (modelsLeftOut in the record, which does not say whether a model left out carries the flag).');
+    // With no built thing: every thing stands in, and the whole world is NOT said to be drawn grey.
+    expect(standInLine({ drawsWorld: true, record, things: thingsOf([part(2, 0), part(0, 1, 1)], []) })).toBe('  STAND-IN: every thing in the list the picture is drawn from stands in for what is not built yet: 3 stand-in pieces of 2 parts (2 drawn grey, 1 a made file that carries the flag of a stand-in).');
+    expect(standInLine({ drawsWorld: true, record, things: thingsOf([part(2, 0), part(0, 1, 1)], []) })).not.toBe(WHOLE);
+    // A list of flagged files alone is no list without stand-ins: the line of a wholly built world is not said of it.
+    for (const list of [[part(0, 1, 1)], [part(0, 2, 2), part(0, 1, 1)], [part(0, 2, 1)]]) {
+      const line = standInLine({ drawsWorld: true, record, things: thingsOf(list, []) });
+      expect(line).toMatch(/^  STAND-IN/);
+      expect(line).not.toMatch(/No stand-in piece/);
+    }
+    expect(standInLine({ drawsWorld: true, record, things: thingsOf([part(0, 1, 1)], []) })).toBe('  STAND-IN: every thing in the list the picture is drawn from stands in for what is not built yet: 1 stand-in piece of 1 part (0 drawn grey, 1 a made file that carries the flag of a stand-in).');
   });
   it('keeps the heavy test scene\'s line as it was', () => {
     expect(standInLine({ drawsWorld: false, record: { standIn: true, standsInFor: null }, things: null })).toBe('  STAND-IN: this is the heavy test scene.');
