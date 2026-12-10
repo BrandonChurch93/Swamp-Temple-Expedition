@@ -114,6 +114,7 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | `npm run audiomap` | Maps the music file: tempo, bars, hits and sections. With no file, the marked grid of the config. |
 | `npm run cut` | Checks the cut list against the music map and `film`. |
 | `npm run animatic -- --number 02` | Makes the rough cut from the pictures on the cut list, with no 3D. |
+| `npm run film -- --tier preview --takes <list> --plan` | The film command. With `--plan` it says what stands and what would be drawn, and draws and writes nothing. Without `--plan` it stops before anything is written, because the film of the page is not built. |
 | `npm run sound` | The one command that buys sound. With no flag it is a dry run: it makes no call and prints every call it would make. |
 
 With `dev`, `build` and `test` above, these are all the commands of `package.json`.

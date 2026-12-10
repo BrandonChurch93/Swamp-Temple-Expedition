@@ -1173,7 +1173,7 @@ export function comparisonsLine(ctx) {
 // the head, else it reads not there. 4.5: a kept still for each such view. 4.6, 4.8: the walk tool's kept report for those
 // lists." So each of the three reads the records of `npm run keep` that git holds under out/keep, and a record made from
 // another config, layout, code or models than the head's is no record of this head: the line then waits, it does not fail.
-const KEPT_RECORDS = 'out/keep';
+export const KEPT_RECORDS = 'out/keep';
 
 /** The records of `npm run keep` that git holds under out/keep: [{ file, record }]. */
 function keptUnderKeep(ctx, committed) {
@@ -1308,9 +1308,9 @@ function keptWalkReports(ctx, committed) {
 /**
  * The lists of one test of the walk, read from the walk tool's kept reports. A report belongs to the test where it carries
  * the block `block`, as a report of `npm run walk -- --set-backs` carries `setBackList`: the list's `name`, the tool's own
- * `verdict` (PASS or FAIL) with its `why`, and `inputsSha256`, the hash of the list it was played from. THE WALK TOOL
- * WRITES NO SUCH BLOCK FOR THESE TWO TESTS YET (run-walk.mjs has --inputs, --test-list, --test-world and --set-backs): until
- * it does, the line reads not there. A report played on a stand-in world, or by another code, config or layout than the
+ * `verdict` (PASS or FAIL) with its `why`, and `inputsSha256`, the hash of the list it was played from. Where the walk
+ * tool of the head writes no such block (walk's `--logs` writes `logList` once its log lists are merged; nothing writes
+ * `escapeList` yet), or no report with it is kept, the line reads not there. A report played on a stand-in world, or by another code, config or layout than the
  * head's, is no record of this head. `judge(lists)` gives { faults, missing, numbers } for the lists that count.
  */
 function keptListsLine(ctx, { block, what, judge }) {
@@ -1380,31 +1380,65 @@ export function escapeTestLine(ctx) {
 }
 
 /**
- * "the log lists green again on the built `logrun`" (kit/08-BUILD-ORDER.md, Phase 2, step 3, and Phase 4): "At least five
- * starts in a row reach the far side of the third log untouched. One more list starts outside that run, is hit, and ends on
- * the sill." The block is `logList`: beside the name, the verdict and the hash it gives `run`: untouched, or hit. The
- * tool's verdict is held against the report's own counts: an untouched list with a touch or a set-back is a fault, and so
- * is a hit list that no log set back. That `logrun` is built is the line of the stand-ins' own (no stand-in left); this
- * line holds that no report was played on a stand-in world.
+ * "the log lists green again on the built `logrun`" (kit/08-BUILD-ORDER.md, Phase 2, step 3, and Phase 4): "Scripted walkers
+ * start from the sill 0.1 s apart through two whole swings ... At least five starts in a row reach the far side of the third
+ * log untouched. One more list starts outside that run, is hit, and ends on the sill. Five and 0.1 s are the test's numbers."
+ * The block is `logList`, as `npm run walk -- --logs` writes it for every start (src/walk/loglists.ts): beside the name, the
+ * verdict and the hash it gives `run` (untouched, or hit), `start` (the start's number in the order of the starts, a whole
+ * number from 0), `starts` (how many starts the run has) and `apartSeconds`. The line is met by five lists whose start
+ * numbers follow each other, each untouched, and one more that starts outside that row and is hit: A COUNT OF FIVE PASSES
+ * THAT DO NOT FOLLOW EACH OTHER IS NOT THE LINE. Until the tool writes the number the line reads not there. The lists are of
+ * one run, 0.1 s apart, one report a start. The tool's verdict is held against the report's own counts: an untouched list
+ * with a touch or a set-back is a fault, and so is a hit list that no log set back. That `logrun` is built is the line of
+ * the stand-ins' own (no stand-in left); this line holds that no report was played on a stand-in world.
  */
 export function logListsLine(ctx) {
   const causes = ctx.config.danger?.causes ?? [];
   const logs = causes.map((c, i) => ({ c, i })).filter(({ c }) => c?.unit === 'logrun').map(({ i }) => i);
   if (logs.length === 0) return fail('danger.causes names no cause of the unit `logrun`: the set-back of a log cannot be read');
-  const least = 5;
+  const least = 5; const apart = 0.1;
+  const given = (v) => v !== undefined && v !== null;
+  const place = (v) => Number.isInteger(v) && v >= 0;
   return keptListsLine(ctx, { block: 'logList', what: 'the log lists', judge(lists) {
     const faults = []; const missing = [];
+    const names = (rows) => short(rows.map((r) => r.list.name).join(', '), 80);
     for (const r of lists) {
-      const { run, name } = r.list;
+      const { run, name, start, starts, apartSeconds } = r.list;
       const touches = r.report.counts?.touches;
       if (!['untouched', 'hit'].includes(run)) faults.push(`${name}: logList.run names neither untouched nor hit`);
       else if (run === 'untouched' && (touches !== 0 || r.report.setBacks.length > 0)) faults.push(`${name}: a list that is to pass untouched has ${touches ?? 'no count of'} touch(es) and ${r.report.setBacks.length} set-back(s), by the report's own counts`);
       else if (run === 'hit' && !logs.some((i) => setBacksOf(r, i) > 0)) faults.push(`${name}: the list that is to be hit was set back by no log, by the report's own set-backs`);
+      if (given(start) && !place(start)) faults.push(`${name}: logList.start is no whole number from 0`);
+      if (given(starts) && !(Number.isInteger(starts) && starts > 0)) faults.push(`${name}: logList.starts is no whole number over 0`);
+      else if (place(start) && given(starts) && start >= starts) faults.push(`${name}: logList.start (${start}) is no start of a run of ${starts} starts`);
+      if (given(apartSeconds) && !(typeof apartSeconds === 'number' && apartSeconds > 0)) faults.push(`${name}: logList.apartSeconds is no number over 0`);
     }
+    // Until the tool writes the start's number, and the run it is a start of, a row of starts cannot be read.
+    const unnumbered = lists.filter((r) => !given(r.list.start));
+    if (unnumbered.length) missing.push(`${unnumbered.length} of the ${lists.length} lists give no start number (logList.start): ${names(unnumbered)}`);
+    const unsized = lists.filter((r) => !given(r.list.starts) || !given(r.list.apartSeconds));
+    if (unsized.length) missing.push(`${unsized.length} of the ${lists.length} lists do not say how many starts their run has and how far apart they are (logList.starts, logList.apartSeconds): ${names(unsized)}`);
+    // One run, the kit's 0.1 s apart, one report a start: else a start's number is no place in one order.
+    const runs = [...new Set(lists.filter((r) => given(r.list.starts) && given(r.list.apartSeconds)).map((r) => `${r.list.starts} starts ${r.list.apartSeconds} s apart`))];
+    const other = lists.find((r) => typeof r.list.apartSeconds === 'number' && r.list.apartSeconds !== apart);
+    if (runs.length > 1) faults.push(`the lists are not of one run: ${short(runs.join('; '), 120)}`);
+    else if (other) faults.push(`the lists start ${other.list.apartSeconds} s apart, and the kit's test starts them ${apart} s apart`);
+    const numbered = lists.filter((r) => place(r.list.start)).sort((x, y) => x.list.start - y.list.start);
+    numbered.forEach((r, i) => { if (i > 0 && r.list.start === numbered[i - 1].list.start) faults.push(`start ${r.list.start} is carried by two kept reports (${numbered[i - 1].kept}, ${r.kept}): one report a start`); });
+    // The longest row of starts whose numbers follow each other, each untouched; and a hit start outside it.
+    let row = { from: 0, length: 0 };
+    for (let i = 0; i < numbered.length;) {
+      if (numbered[i].list.run !== 'untouched') { i += 1; continue; }
+      let j = i + 1;
+      while (j < numbered.length && numbered[j].list.run === 'untouched' && numbered[j].list.start === numbered[j - 1].list.start + 1) j += 1;
+      if (j - i > row.length) row = { from: numbered[i].list.start, length: j - i };
+      i = j;
+    }
+    const outside = numbered.find((r) => r.list.run === 'hit' && (r.list.start < row.from || r.list.start >= row.from + row.length));
     const passed = lists.filter((r) => r.list.run === 'untouched').length; const hit = lists.filter((r) => r.list.run === 'hit').length;
-    if (passed < least) missing.push(`${passed} of at least ${least} lists that pass the three logs untouched`);
-    if (hit < 1) missing.push('no list that is hit and ends on the sill');
-    return { faults, missing, numbers: `the log lists: ${passed} pass the three logs untouched (the kit asks at least ${least} starts in a row) and ${hit} ${hit === 1 ? 'is' : 'are'} hit and set back, by the walk tool's verdict and by each report's own counts` };
+    if (row.length < least) missing.push(`${row.length} of at least ${least} lists that pass the three logs untouched and follow each other by their start numbers (${passed} untouched in all)`);
+    if (!outside) missing.push('no list that is hit and ends on the sill, starting outside that row');
+    return { faults, missing, numbers: `the log lists: ${passed} pass the three logs untouched (the kit asks at least ${least} starts in a row) and ${hit} ${hit === 1 ? 'is' : 'are'} hit and set back, by the walk tool's verdict and by each report's own counts; in a row: starts ${row.from} to ${row.from + row.length - 1} of ${numbered[0]?.list.starts}, ${row.length} that follow each other ${apart} s apart; outside that row start ${outside?.list.start} is hit` };
   } });
 }
 

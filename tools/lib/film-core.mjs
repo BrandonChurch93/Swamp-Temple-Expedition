@@ -54,6 +54,11 @@ export function filmSettings(given) {
   if (!Array.isArray(s.file?.plain) || !s.file.plain.every(isWord)) wrong.push('file.plain');
   if (typeof s.proof?.maxMeanDifference !== 'number' || !(s.proof.maxMeanDifference > 0)) wrong.push('proof.maxMeanDifference');
   if (!isCount(s.proof?.everyFrames)) wrong.push('proof.everyFrames');
+  // The second proof is named whole or not at all: its equal parts and its limit.
+  const second = s.proof?.parts !== undefined || s.proof?.maxPartDifference !== undefined;
+  if (second && (!isCount(s.proof.parts?.across) || !isCount(s.proof.parts?.down))) wrong.push('proof.parts.across and proof.parts.down');
+  else if (second && isCount(s.width) && isCount(s.height) && (s.width % s.proof.parts.across || s.height % s.proof.parts.down)) wrong.push('proof.parts (equal parts: across divides the width and down the height)');
+  if (second && (typeof s.proof.maxPartDifference !== 'number' || !(s.proof.maxPartDifference > 0))) wrong.push('proof.maxPartDifference');
   if (s.sound !== undefined && (!isWord(s.sound?.encoder) || !isWord(s.sound?.bitrate))) wrong.push('sound.encoder and sound.bitrate');
   if (wrong.length) throw new Error(`the settings of the film do not hold ${wrong.join(', ')}`);
   // One matrix: the filter makes of every frame what the tags then say of the file. A filter that names another matrix or
@@ -66,7 +71,7 @@ export function filmSettings(given) {
     folder: s.folder.replace(/\/+$/, ''), fps: s.fps, width: s.width, height: s.height, tier: s.tier, quality: s.quality, processes: s.processes, freeDiskGb: s.freeDiskGb,
     encoder: { threads: s.encoder.threads, aqMode: s.encoder.aqMode, preset: s.encoder.preset, filter: s.encoder.filter },
     file: { encoder: s.file.encoder, codec: s.file.codec, pixelFormat: s.file.pixelFormat, colour: { ...s.file.colour }, plain: [...s.file.plain], start: s.file.start },
-    proof: { maxMeanDifference: s.proof.maxMeanDifference, everyFrames: s.proof.everyFrames },
+    proof: { maxMeanDifference: s.proof.maxMeanDifference, everyFrames: s.proof.everyFrames, ...(second ? { parts: { across: s.proof.parts.across, down: s.proof.parts.down }, maxPartDifference: s.proof.maxPartDifference } : {}) },
     ...(s.sound ? { sound: { encoder: s.sound.encoder, bitrate: s.sound.bitrate } } : {}),
   };
 }
@@ -130,7 +135,7 @@ const PART_WORDS = { take: 'its take', from: 'the frame of the take it starts on
  * A chunk is reused only where its key is the record's, its file is the one the record names and its proof passed; each
  * chunk to draw says why. Nothing unchanged is drawn again, and nothing changed is passed over.
  */
-export function reuse({ chunks, records = {}, files = {} }) {
+export function reuse({ chunks, records = {}, files = {}, second = null }) {
   return chunks.map((chunk) => {
     const was = records[chunk.id];
     const draw = (why) => ({ ...chunk, reused: false, why });
@@ -143,6 +148,7 @@ export function reuse({ chunks, records = {}, files = {} }) {
     if (files[chunk.file] === undefined) return draw('its file is not there');
     if (files[chunk.file] !== was.sha256) return draw('its file is not the one its record names (sha256)');
     if (was.proof?.pass !== true) return draw('its record holds no proof that passed');
+    if (second && !secondHeld(was.proof.parts, second)) return draw(`its record holds no second proof that passes by ${second.across} by ${second.down} equal parts and the limit ${second.limit}`);
     return { ...chunk, reused: true, why: 'its key has not changed, its file is the one its record names, its proof passed' };
   });
 }
@@ -275,6 +281,65 @@ export function proofVerdict({ frames, limit, from = 'the drawn frame' }) {
   return { pass, limit, worst, why: pass ? `no channel of the ${frames.length} proven frame(s) lies beyond ${limit} of 255` : `frame ${worst.frame}: ${worst.channel} lies ${Number.isFinite(worst.value) ? `${worst.value >= 0 ? '+' : ''}${worst.value.toFixed(2)}` : 'at no number'} from ${from}, beyond ${limit} of 255` };
 }
 
+/**
+ * The second proof's reading (the lead's ruling of Dec 9, 2026, 6:10 PM MT, on finding 3; it stands beside the first,
+ * which stays as it is): two frames of the same size as R, G, B bytes, the frame taken as `across` by `down` equal parts.
+ * For each part the signed mean difference of each channel, the first less the second, of 255; `worst` names the part
+ * (counted from 1, across and down), the channel and the value that lies furthest from 0. The parts are counted here;
+ * nothing is drawn on a frame. A frame whose colours balance each other reads near 0 over the whole frame whatever the
+ * matrix (frameDifference); over its parts it does not.
+ */
+export function partDifference(a, b, { width, height, across, down }) {
+  if (![width, height, across, down].every(isCount)) throw new Error('the second proof takes a frame of a whole width and height as whole counts of parts across and down');
+  if (width % across || height % down) throw new Error(`equal parts: ${across} across does not divide the width ${width}, or ${down} down the height ${height}`);
+  if (!a || !b || a.length !== b.length || a.length !== width * height * 3) throw new Error(`two frames of ${width}x${height}, as R, G, B bytes, are compared: these hold ${a?.length ?? 0} and ${b?.length ?? 0} bytes`);
+  const sums = new Float64Array(across * down * 3);
+  const partWidth = width / across; const partHeight = height / down;
+  for (let y = 0; y < height; y += 1) {
+    const row = Math.floor(y / partHeight) * across;
+    for (let x = 0; x < width; x += 1) {
+      const p = (y * width + x) * 3; const at = (row + Math.floor(x / partWidth)) * 3;
+      sums[at] += a[p] - b[p]; sums[at + 1] += a[p + 1] - b[p + 1]; sums[at + 2] += a[p + 2] - b[p + 2];
+    }
+  }
+  let worst = null;
+  for (let i = 0; i < sums.length; i += 1) {
+    const value = sums[i] / (partWidth * partHeight); const part = Math.floor(i / 3);
+    if (worst === null || Math.abs(value) > Math.abs(worst.value)) worst = { across: (part % across) + 1, down: Math.floor(part / across) + 1, channel: 'RGB'[i % 3], value };
+  }
+  return { parts: across * down, worst };
+}
+
+/**
+ * The verdict of the second proof: `frames` holds for each proven frame its `frame` and its `worst` (partDifference). It
+ * passes only where no channel of any part of any proven frame lies beyond `limit` of 255, by its amount. No frame
+ * proven is no proof.
+ */
+export function partVerdict({ frames, limit, across, down, from = 'the drawn frame' }) {
+  if (typeof limit !== 'number' || !(limit >= 0)) throw new Error('the second proof is held to a limit, a number of 255 that is not negative');
+  if (!Array.isArray(frames) || frames.length === 0) return { pass: false, limit, across, down, worst: null, why: 'no frame was proven by its parts' };
+  let worst = null;
+  for (const f of frames) {
+    if (!Number.isFinite(f.worst?.value)) { worst = { frame: f.frame, ...f.worst, value: NaN }; break; }
+    if (worst === null || Math.abs(f.worst.value) > Math.abs(worst.value)) worst = { frame: f.frame, ...f.worst };
+  }
+  const pass = Number.isFinite(worst.value) && Math.abs(worst.value) <= limit;
+  const why = pass
+    ? `no channel of any of the ${across} by ${down} equal parts of the ${frames.length} proven frame(s) lies beyond ${limit} of 255`
+    : `frame ${worst.frame}, part ${worst.across} across and ${worst.down} down of ${across} by ${down}: ${worst.channel} lies ${Number.isFinite(worst.value) ? `${worst.value >= 0 ? '+' : ''}${worst.value.toFixed(2)}` : 'no number'} of 255 from ${from} over that part, beyond ${limit}`;
+  return { pass, limit, across, down, worst, why };
+}
+
+/** The second proof the settings name: its parts and its limit; null where they name none. */
+export function secondProof(settings) {
+  return settings?.proof?.parts ? { across: settings.proof.parts.across, down: settings.proof.parts.down, limit: settings.proof.maxPartDifference } : null;
+}
+
+/** Whether a record's second proof holds by the parts and the limit asked now: read from its worst value, not from its word. */
+function secondHeld(got, want) {
+  return Boolean(got) && got.across === want.across && got.down === want.down && Number.isFinite(got.worst?.value) && Math.abs(got.worst.value) <= want.limit;
+}
+
 /** The record written beside a chunk once it is encoded and proven: what a later run reads to reuse it. */
 export function chunkRecord({ chunk, sha256: fileSha256, bytes, stream, proof }) {
   return { id: chunk.id, key: chunk.key, parts: chunk.parts, file: chunk.file, sha256: fileSha256, bytes, frames: chunk.frames, first: chunk.first, last: chunk.last, stream, proof };
@@ -285,6 +350,6 @@ export function chunkRecord({ chunk, sha256: fileSha256, bytes, stream, proof })
  * proof that passed. An empty list where the film can be joined. (The same reading as `reuse`: a chunk that would be
  * drawn again is no chunk to join.)
  */
-export function joinFaults({ chunks, records, files }) {
-  return reuse({ chunks, records, files }).filter((c) => !c.reused).map((c) => `chunk ${c.id}: ${c.why}`);
+export function joinFaults({ chunks, records, files, second = null }) {
+  return reuse({ chunks, records, files, second }).filter((c) => !c.reused).map((c) => `chunk ${c.id}: ${c.why}`);
 }
