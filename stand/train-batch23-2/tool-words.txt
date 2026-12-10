@@ -1,0 +1,4 @@
+The words the machine's command tool gave back with the end of the re-run's command (copied by me from its answer; the script's
+own lines are in outer.out, these two came on the error stream and are in no log):
+Terminated                 "$@" > "$G/$n.log" 2>&1
+asi_exec: stopped background processes this command left running; run long-lived work in the foreground instead

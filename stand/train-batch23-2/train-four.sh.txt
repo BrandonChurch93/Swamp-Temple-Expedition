@@ -1,0 +1,43 @@
+#!/bin/bash
+# The four on the train's head (the deputy's note n3547, the lead's word of 2:34 PM MT, Dec 9), ONCE, alone, in the
+# one scratch worktree, the head detached as it is: no merge, no commit, no tracked file edited, nothing pushed to it.
+# Then tests/tools/kept-take.test.mjs alone, then npm run parts -- --check. Each raw log kept under gates/<name>/.
+# tests/hands/reading.test.mjs is left out of the whole test, as in every run of mine (the lead's word of Dec 3), and said so.
+#   bash train-four.sh <commit> <name of the run>
+set -u
+H=$1; N=$2
+P=/home/user/workspace/ste/out/work/perform; W=$P/wt; G=$P/gates/$N; mkdir -p "$G"
+C=/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup | head -1)
+now() { TZ=America/Boise date +%H:%M:%S; }
+sample() {
+  local ps; ps=$(ps -eo rss,comm | awk '/chrome|headless/{n++; s+=$1; if ($1>m) m=$1} END{printf "%d procs %d MB rss, largest %d MB", n, s/1024, m/1024}')
+  echo "$(now) avail $(awk '/MemAvailable/{printf "%d", $2/1024}' /proc/meminfo) MB, group $(( $(cat $C/memory.current) / 1048576 )) MB, $(grep '^oom_kill ' $C/memory.events), disk $(df -m $P | tail -1 | awk '{print $4}') MB, browser: $ps"
+}
+cd "$W" || exit 1
+F=$(df -m $P | tail -1 | awk '{print $4}')
+echo "TRAIN-FOUR $N START $(now) free disk $F MB"
+[ "$F" -ge 2400 ] || { echo "UNDER 2,400 MB FREE: $F: not started"; exit 2; }
+[ "$(git status --porcelain | wc -l)" = 0 ] || { echo "TREE NOT CLEAN: stop"; exit 3; }
+git -c gc.auto=0 checkout -q --detach "$H" || exit 4
+echo "HEAD $(git rev-parse HEAD) tree $(git rev-parse HEAD^{tree}) status lines $(git status --porcelain | wc -l)"
+touch "$G/running"; : > "$G/memory-5s.txt"
+( while [ -e "$G/running" ]; do L=$(sample); echo "$L" >> "$G/memory-5s.txt"; D=$(echo "$L" | sed 's/.*disk \([0-9]*\) MB.*/\1/'); [ "$D" -lt 300 ] && touch "$G/UNDER300"; sleep 5; done ) &
+step() { # name, then the command: its whole output to its own raw log, one line here
+  local n=$1; shift; local s=$(now) t=$(date +%s)
+  "$@" > "$G/$n.log" 2>&1; local x=$?
+  echo "$n RC $x  began $s ended $(now) ($(( $(date +%s) - t )) s)  disk $(df -m $P | tail -1 | awk '{print $4}') MB  status lines $(git status --porcelain | wc -l)"
+  return $x
+}
+RED=none
+for line in "npm-ci|npm ci --no-audit --no-fund" "build|npm run build" "tsc|npx tsc --noEmit -p ." "pre-take|npm run perform -- --take whole" \
+            "test|npm test -- --exclude tests/hands/reading.test.mjs --maxWorkers=1" "determinism|npm run determinism" \
+            "kept-take|npx vitest run tests/tools/kept-take.test.mjs --maxWorkers=1" "parts-check|npm run parts -- --check"; do
+  n=${line%%|*}; c=${line#*|}
+  step $n $c || { RED=$n; echo "RED AT $n: stopped here; nothing mended, no second way (n3547, point 5)"; break; }
+  [ "$n" = pre-take ] && echo "the take: $(sha256sum out/work/takes/whole.take.json | cut -c1-64)"
+done
+echo "FIRST RED: $RED"
+rm -f "$G/running"; wait
+echo "TRAIN-FOUR $N END $(now)"
+echo "least disk: $(sed 's/.*disk \([0-9]*\) MB.*/\1/' "$G/memory-5s.txt" | sort -n | head -1) MB; least avail: $(awk -F'[ ,]+' '{print $3}' "$G/memory-5s.txt" | sort -n | head -1) MB; $(tail -1 "$G/memory-5s.txt" | grep -o 'oom_kill [0-9]*'); under 300: $([ -e "$G/UNDER300" ] && echo YES || echo no)"
+echo "status lines at the end: $(git status --porcelain | wc -l); head $(git rev-parse HEAD)"

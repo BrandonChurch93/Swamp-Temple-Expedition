@@ -1,0 +1,28 @@
+LINE 4, written 10:06:37 MT, Dec 10, before the start: last memory cut about 8:27 AM, Dec 10 (STATED); last whole re-read 10:04:02 to 10:04:15 (file dated Dec 10 10:04:02, MEASURED); no cut since.
+LINE 1: my re-read of 08:28:58 to 08:29:10 was short (n3479). Read then: n3749, n3747, n3727, n3720, n3719, n3716, n3715, n3714, n3682, n3672, n3670, n3660, n3500, n3491, n3479's head, my state file's end; the rest (n3479's end, n3389, n3365, n3311, n3048, n3045 with the rules) I had read at 8:27, after the cut, not again then. The list held n3747 and the rule notes, not n3750, n3752, n3753 (not yet sent). Read now whole, afresh: all 23, 10:04:02 to 10:04:15.
+
+PERFORM: THE RE-RUN OF THE FOUR ON BATCH 23'S HEAD (the deputy's notes n3750 and n3753). Written 10:09 AM MT, Dec 10, 2026 (the clock). MEASURED where not said otherwise.
+IT STOPPED AT ITS SECOND STEP, THE BUILD, 40 SECONDS IN. NO TEST RAN. It proves nothing of the batch either way; the lead rules what follows.
+Head: lead/batch23 15084426ccb41c76ecc197211ff9751f09368792 (tree c8a84a8ebcf52d7d2fe5f197698373d49678c252); ls-remote agreed at 10:06 AM.
+Before the start: free disk 3,290 MB (the lead's floor 800; my script's 2,400); the tree's status 0 lines; no node, test, browser or modelling process alive
+(pgrep rc 1); the script's blob 408d877650e13539b958e0b3b3cd284f3a620076, not a byte changed; the first run's processes gone (its folder: train-batch23-1-uncounted).
+
+step          rc   began     ended     raw log
+npm ci         0   10:06:41  10:06:52  npm-ci.log   (11 s)
+build        143   10:06:52  10:07:21  build.log    (29 s; npm run build)
+The script's lines after it (outer.out): "RED AT build: stopped here; nothing mended, no second way (n3547, point 5)"; "FIRST RED: build";
+"TRAIN-FOUR train-batch23-2 END 10:07:22"; "least disk: 3290 MB; least avail: 6968 MB; oom_kill 5; under 300: no"; "status lines at the end: 0".
+tsc, the take, npm test, determinism, kept-take, the parts check: NOT RUN.
+
+THE RED, raw. rc 143 is 128 + 15: the step's command was ended by a TERM signal (the shell's own line, in tool-words.txt: Terminated "$@" > "$G/$n.log" 2>&1).
+build.log, whole, is 8 lines; its last: "✓ 196 modules transformed." The first run's build.log on the same head has 30 lines and ended rc 0 in 12 s.
+memory-5s.txt (8 lines): oom_kill 5 on every line; least available 6,968 MB; disk 3,522 to 3,526 MB during the build, 3,845 MB at its end
+(the built site's folder had been emptied by the build and was not written again: dist/ in the tree is PARTIAL now; after-the-stop-ps-and-ports.txt lists it).
+WHAT I DID IN THOSE SECONDS (STATED, from my own record): after the start I ran two one-line commands that each added a line to my state file, and sent
+the start's mail to the deputy. I sent no kill and no signal; no other run, draw or build of mine was alive. The machine's tool gave back, with the end of
+the command, the line "asi_exec: stopped background processes this command left running; run long-lived work in the foreground instead" (tool-words.txt).
+The command ran in the foreground, as every run before it. Whether that tool, the machine or something else sent the signal: UNKNOWN. CAUSE UNKNOWN.
+After it: no node, browser or modelling process alive; listening ports: 22 alone (after-the-stop-ps-and-ports.txt).
+out/work/point7: its listing before and after the same, byte for byte (point7-ls-before-batch23-2.txt, point7-ls-after-batch23-2.txt). No file of it opened.
+Told to the deputy at 10:08 AM MT with outer.out and build.log. Nothing mended, nothing loosened, nothing started again, no second way.
+I judge nothing by this: these are the figures and the logs.
