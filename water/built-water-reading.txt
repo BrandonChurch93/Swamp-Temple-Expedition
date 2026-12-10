@@ -1,0 +1,116 @@
+A READING OF ENGINE'S PLAN FOR A BUILT SHEET OF WATER (n3624), by tools
+The plan: agent/core-state-report 271087dba, plan-built-water.md (214 lines), read whole.
+Every line below is read by git at lead/batch18 3835531634199eb34c2609532ad5dd9f0af83bd9. Nothing was written to a
+tracked file; nothing was drawn; no check is loosened or removed by anything proposed here.
+Labels: MEASURED (read or run here), STATED (another's word), UNKNOWN, FORECAST.
+
+1. THE PLAN'S LINES OF MINE: RIGHT OR WRONG BY THE FILE (all MEASURED)
+
+tests/scenes/checks.ts
+  162  RIGHT. `things = standInsOf(list)`.
+  163  RIGHT. Every thing of the list handed in must be a stand-in of the unit.
+  175  RIGHT. `found`: the stand-ins of the layout's part.
+  221  RIGHT. Every row not ended must read stand-in.
+  225  RIGHT. `drawnParts` is taken from standInsOf.
+  Riding on them and not named in the plan: 170 (carried), 177 ("is drawn N times"), 178 (`as [StandIn]`),
+  183 to 194 (the water's branch: `t.shape.kind === 'water'`, its size, its place). They change with 162 and 175.
+tools/lib/still-says.mjs
+  16 to 28  RIGHT (thingsOf: counts stand-in pieces and parts, built models and parts, models left out).
+  34 to 43  RIGHT (standInLine: the still's sentence).
+tests/tools/still-says.test.mjs 12, 13 and tests/tools/still.test.mjs 274, 279
+  RIGHT. Each holds the counted object by toEqual.
+The plan's own figures: 347 rows, 11 of the method Water, all stand-in made by stand-in; 0 rows made by code. RIGHT.
+The 11 lie in boardwalk, causeway, crossing, flooded, gate, heart, landing, sideroom.
+tools/lib/parts-core.mjs 34 to 39, 232, 429: RIGHT as the plan cites them.
+
+One line of the plan is not as the file has it:
+  Section 5, view 5, "partsFaults BEFORE: every row a stand-in, every row drawn (221, 225 to 232)" is right of the
+  helper, but the boardwalk's test does NOT call my partsFaults. It calls layoutFaults (line 37) and holds its rows
+  by its own lines 64 to 66. Callers of my partsFaults: causeway.test.ts 61, crossing.test.ts 42, landing.test.ts 62
+  (each filters out the faults of rows that have a model). So for the boardwalk's flip, 221 and 225 are not in play.
+
+2. WHAT THE PLAN MISSES IN tools/ AND tests/ (all MEASURED)
+
+a. THE GATE READS THIS VERY ROW. tools/lib/gate-core.mjs 1043 to 1057 (stopStandIns): every row of the unit that
+   carries the look's sample (config: boardwalk) must not read stand-in, else the review stop's line fails with
+   "N of the M parts of `boardwalk` read `stand-in`". Today boardwalk has 19 rows and ONE stand-in: this water.
+   So the row's flip alone turns a gate line from fail toward met. The gate reads the register, not the drawing.
+b. A second helper of the same name: src/scenes/logrun/checks.ts 146, `partsFaults(sources, unit, file, list, own,
+   others)`, with standInsOf at 40, 151, 221 and the water's branch at 54 and 64. Used by the tests of escape,
+   flooded, heart, logrun, roots, sideroom. Flooded, heart and sideroom hold Water rows. The scenes' file, not
+   mine; it moves before any of those rooms' water flips.
+c. The callers of layoutFaults hand it `standInsOf(list)` plus stand-ins made for replaced models: boardwalk 37,
+   causeway 49 to 53, crossing 31 and 35 (35 counts the faults: `toBe(replaced.length)`), gate 94 and 96,
+   landing 49 and 54. A built sheet is not in standInsOf. Either each caller's line moves when its water flips,
+   or layoutFaults takes the list's water sheets itself (waterSheetsOf) and no caller moves. I would do the second.
+d. Kept records. The still's record carries the list `standIns` (tools/lib/capture.mjs 114). Readers:
+   tools/lib/parts-core.mjs 312 to 331 and 368 to 370 (an ended row: the newest kept record of its unit must not
+   hold the part). The flag `standIn` / `drawn.standIn` is read by gate-core.mjs 798, 799, 1256, 1257,
+   judge-core.mjs 26 to 37 and compare.mjs 60, 61. These read the flag or a part's name, never the thing's kind:
+   they follow the data with no line changed. Kept records are held to the head and made again there.
+   Tracked records that name stand-ins: out/keep/batch-15/world-roots-rough-2720x1530.png.record.json (the only
+   one under out/keep; of roots, not boardwalk) and 15 more JSON files under out/. kit/sheets/boardwalk.md 833
+   names the water by `"kind": "water"` in a layout line: words, read by no check of the drawing.
+   No reader under tools/ reads a sheet by `is` or by `shape.kind`: the plan's own search is confirmed.
+e. tools/lib/still-says.mjs, run here on lists of the test's kind with an added key `sheets`:
+   - a stand-in post and a built sheet, no built model: it says "STAND-IN: the world is drawn grey; every thing in
+     it stands in for what is not built yet." UNTRUE of that list.
+   - a built sheet and two built models: "No stand-in piece is in the list ...: it names 2 built models of 1 part."
+     The sheet is not counted.
+   - a row with `sheets` and neither `pieces` nor `models`: thingsOf gives null (the record says nothing at all).
+   So C3 cannot be left as it is without an untrue sentence: line 40 must at least learn of a built sheet.
+f. tools/still.mjs 133 to 136 (`--pieces`) and 167 (`testscene.parts()`) pass the page's lists through unread.
+   tests/core/small-world/small-world.ts 69 holds a stand-in water sheet (engine's own).
+   tests/scenes/water.test.ts reads the walk's ground (`world.ground.waters`), not the drawn list: not touched.
+
+3. C3, MY ANSWER
+Name built sheets. thingsOf gains two counts (built sheets, their parts); line 40 says "grey ... every thing" only
+where the list names no built model and no built sheet. The four toEqual lines (still-says.test 12, 13; still.test
+274, 279) each gain the new keys; no key and no expect is removed. New cases for the three lists of 2e, each seen
+red on a broken copy first.
+
+4. THE TEST OF MINE THAT FAILS IF A VIEW GOES BLIND
+View 5 (parts faults): NO test of mine alone today. Through my helper, the scenes' test
+  src/scenes/boardwalk/boardwalk.test.ts 25, "draws every thing of its area of the layout once: as the built model
+  of its part, or as a stand-in at its size and place where no model stands for it", fails with "is drawn 0 times".
+  My own case (plan, section 6, "Owed by others") would lie in a NEW file tests/scenes/checks.test.ts, beside the
+  helper: a sheet moved, a sheet taken out, a row of the wrong state, a part drawn as both kinds; each a fault.
+View 6 (the still's record):
+  tests/tools/still.test.mjs 261, "says the world is drawn grey only where the page's list names no built thing;
+  where it names some, it counts both, in the line and in the record", and
+  tests/tools/still-says.test.mjs 11, "is counted from the page's list: stand-in pieces and their parts, built
+  models and their parts, and the models left out".
+  Both run on a page of the test's own. Today NO test of mine fails if the real page's list goes blind to a built
+  sheet; the cases of point 3 would be the first.
+View 7 (the parts check): tests/tools/parts.test.mjs
+  63, "does not let a row read as built over a part that is a stand-in or staging in code (addendum 005, rules 54
+  and 55)", and 77, "asks a built part made by code for the line of the kit that plans code for it (addendum 005,
+  rule 55)".
+
+5. WHAT THE PARTS CHECK SAYS OF THAT ROW TODAY (section 9's unknown; MEASURED)
+Run by water/parts-scratch.mjs (beside this paper; its whole output water/parts-scratch.txt): the tree is read
+from git into memory, one row changed there, tools/lib/parts-core.mjs asked. No file of the clone is edited.
+  0. the row as it stands: 0 faults; counts 27 stand-in, 318 built, 0 fallback, 2 ended; register the same.
+  A. look's patch (agent/look-pairs 66c4c3e25: built, by code, files src/world/outside.ts, src/world/afloat.ts,
+     src/scenes/boardwalk/draw.ts, `planned` given): 0 FAULTS. Counts 26 and 319.
+  B. the plan's row (the same and src/scenes/standins.ts kept): 0 FAULTS. The same counts.
+     In A and B the register on disk no longer agrees until npm run parts is run; the gate then says "is not as
+     the folders' lists now stand: run npm run parts". The stand-in's hashes are kept in the row (standInSha256).
+  C. built by code, no `planned`: "it is made by code and does not give the line of the kit that plans code for it
+     (addendum 005, rule 55)".
+  D. built, still made by "stand-in": "a part in state "built" is made by one of: script, code; this one says
+     "stand-in"".
+  F. a file not in the repo: "its file is not in the repo: src/world/no-such-water.ts".
+  E. built by code, `planned: "x"`: 0 FAULTS.
+  G. built by code under another heading of the kit ("Hero things"), `planned` as in A: 0 FAULTS.
+WHAT THAT MEANS. The check takes the row as built. But rule 54 ("made by the method the kit plans for it") is held
+by nothing but the presence of words in `planned`: E and G show that the words are held against no line of the kit
+and the method's heading is not asked whether it plans code. And this would be the first row made by code in the
+register (0 today), so that hole has never carried a row. With 2a, the row's flip then moves a gate line.
+I change nothing for it now. If the lead wants it closed: the check reads `planned` as file, heading and words,
+and wants the words to stand under that heading in the kit at the head. That asks more, loosens nothing.
+
+6. NOT DONE, NOT KNOWN
+No test was run for this paper but the scratch above and the three lists of 2e. No page was opened. Who owns
+src/scenes/boardwalk/ and src/scenes/standins.ts: UNKNOWN to me too. The kit's line 202 of kit/03-METHOD.md was
+not read against look's surface: the lead's, as the plan says.

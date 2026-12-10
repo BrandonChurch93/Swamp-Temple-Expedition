@@ -1,0 +1,22 @@
+1 RED rc 1 the starts of a row need not follow each other (the old count, in sorted order) :: Tests  2 failed | 47 passed (49) :: reads not there on five untouched lists that do not follow each other: a count of five p | reads not there until the walk tool writes each start's number, how many starts the run 
+2 RED rc 1 a hit start does not end a row :: Tests  2 failed | 47 passed (49) :: reads not there on five untouched lists that do not follow each other: a count of five p | finds the longest row of starts that follow each other wherever it lies, in whatever ord
+3 RED rc 1 five untouched in all are enough (the count ruled out) :: Tests  2 failed | 47 passed (49) :: reads not there on five untouched lists that do not follow each other: a count of five p | reads not there until the walk tool writes each start's number, how many starts the run 
+4 RED rc 1 the reports are not put in the order of their starts :: Tests  2 failed | 47 passed (49) :: finds the longest row of starts that follow each other wherever it lies, in whatever ord | fails on a start number that is no place in the run's order, on two reports of one start
+5 RED rc 1 a later row of the same length is taken for the first :: Tests  1 failed | 48 passed (49) :: finds the longest row of starts that follow each other wherever it lies, in whatever ord
+6 RED rc 1 a row may begin at a hit start :: Tests  2 failed | 47 passed (49) :: reads not there on five untouched lists that do not follow each other: a count of five p | finds the longest row of starts that follow each other wherever it lies, in whatever ord
+7 RED rc 1 a list with no start number is not waited for :: Tests  1 failed | 48 passed (49) :: reads not there until the walk tool writes each start's number, how many starts the run 
+8 RED rc 1 a list that does not say its run is not waited for :: Tests  1 failed | 48 passed (49) :: reads not there until the walk tool writes each start's number, how many starts the run 
+9 RED rc 1 a start under 0 is a place :: Tests  1 failed | 48 passed (49) :: fails on a start number that is no place in the run's order, on two reports of one start
+10 RED rc 1 a start between two whole numbers is a place :: Tests  1 failed | 48 passed (49) :: fails on a start number that is no place in the run's order, on two reports of one start
+11 RED rc 1 a start number in words is not named :: Tests  1 failed | 48 passed (49) :: fails on a start number that is no place in the run's order, on two reports of one start
+12 RED rc 1 a start that is null is taken as written :: Tests  1 failed | 48 passed (49) :: reads not there until the walk tool writes each start's number, how many starts the run 
+13 RED rc 1 the start after the last is a start of the run :: Tests  1 failed | 48 passed (49) :: fails on a start number that is no place in the run's order, on two reports of one start
+14 RED rc 1 a run of no starts is a run :: Tests  1 failed | 48 passed (49) :: fails on a start number that is no place in the run's order, on two reports of one start
+15 RED rc 1 seconds apart in words pass :: Tests  1 failed | 48 passed (49) :: fails on a start number that is no place in the run's order, on two reports of one start
+16 RED rc 1 two reports of one start are both taken :: Tests  1 failed | 48 passed (49) :: fails on a start number that is no place in the run's order, on two reports of one start
+17 RED rc 1 lists of two runs are read as one :: Tests  1 failed | 48 passed (49) :: fails on a start number that is no place in the run's order, on two reports of one start
+18 RED rc 1 starts further apart than the kit's 0.1 s pass :: Tests  1 failed | 48 passed (49) :: fails on a start number that is no place in the run's order, on two reports of one start
+19 RED rc 1 no hit list is waited for :: Tests  1 failed | 48 passed (49) :: waits for the fifth untouched list and for the list that is hit 29ms
+20 RED rc 1 the row's last start is named one too far :: Tests  1 failed | 48 passed (49) :: finds the longest row of starts that follow each other wherever it lies, in whatever ord
+21 RED rc 1 the hit start named is the first hit of all, not one outside the row... the row is not named from its first start :: Tests  3 failed | 46 passed (49) :: reads the eight lines as met when every record is there, whole and of the head 22ms | passes with five lists that pass untouched and one that is hit, and gives the counts 8ms | finds the longest row of starts that follow each other wherever it lies, in whatever ord
+ALL ENDED, the file is as it was

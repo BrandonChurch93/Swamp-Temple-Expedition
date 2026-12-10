@@ -1,0 +1,87 @@
+the tree: origin/lead/batch18 3835531634199eb34c2609532ad5dd9f0af83bd9; the row today: state stand-in, madeOf.by stand-in, files src/scenes/boardwalk/draw.ts, src/scenes/standins.ts
+
+0. the row as it stands today (nothing changed)
+  faults: 0 (none)
+  counts: {"stand-in":27,"built":318,"fallback":0,"ended":2}
+  the register on disk is the same as what the lists give
+  the row in the register it would write: state stand-in, madeOf.by stand-in, planned null, files src/scenes/boardwalk/draw.ts, src/scenes/standins.ts, standInSha256 null
+
+A. the row as look's patch has it (agent/look-pairs 66c4c3e25, water/flip-boardwalk.patch): built, by code, files src/world/outside.ts, src/world/afloat.ts, src/scenes/boardwalk/draw.ts, planned given
+  faults: 0 (none)
+  counts: {"stand-in":26,"built":319,"fallback":0,"ended":2}
+  the register on disk is NOT what the lists give (npm run parts -- --check fails until npm run parts is run; the gate: "is not as the folders' lists now stand: run npm run parts")
+  the row in the register it would write: state built, madeOf.by code, planned "kit/03-METHOD.md, Water: Planned, the surface: one real wate...", files src/world/outside.ts, src/world/afloat.ts, src/scenes/boardwalk/draw.ts, standInSha256 kept for src/scenes/boardwalk/draw.ts, src/scenes/standins.ts
+
+B. the row as engine's plan has it (section 4): the same, and src/scenes/standins.ts stays among its files
+  faults: 0 (none)
+  counts: {"stand-in":26,"built":319,"fallback":0,"ended":2}
+  the register on disk is NOT what the lists give (npm run parts -- --check fails until npm run parts is run; the gate: "is not as the folders' lists now stand: run npm run parts")
+  the row in the register it would write: state built, madeOf.by code, planned "kit/03-METHOD.md, Water: Planned, the surface: one real wate...", files src/world/outside.ts, src/world/afloat.ts, src/scenes/boardwalk/draw.ts, src/scenes/standins.ts, standInSha256 kept for src/scenes/boardwalk/draw.ts, src/scenes/standins.ts
+
+C. built by code and no line of the kit given (no `planned`)
+  faults: 20
+    src/scenes/boardwalk/parts.json: part 1 (boardwalk.swamp-water-boardwalk): it is made by code and does not give the line of the kit that plans code for it (addendum 005, rule 55)
+    the part "boardwalk.swamp-water-boardwalk" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.bed-under-the-boardwalk" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.boardwalk-bend-1" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.boardwalk-bend-2" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.boardwalk-last-run-to-the-break" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.vine-curtain-across-the-boardwalk" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.fallen-branch-across-the-planks" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.loose-plank-standing-on-end-at-the-break" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.snapped-posts-at-the-break" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.near-trunk-left-of-the-break" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.near-trunk-right-of-the-break" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.trunk-boardwalk-left" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.trunk-boardwalk-right" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.canopy" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.lianas" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.hanging-moss" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.reeds" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.bracket-fungus" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.torn-planks-at-the-break" stands in the register and in no folder's list: nothing is removed from the register
+  counts: {"stand-in":26,"built":300,"fallback":0,"ended":2}
+  the register on disk is NOT what the lists give (npm run parts -- --check fails until npm run parts is run; the gate: "is not as the folders' lists now stand: run npm run parts")
+
+D. built, and still made by "stand-in"
+  faults: 20
+    src/scenes/boardwalk/parts.json: part 1 (boardwalk.swamp-water-boardwalk): a part in state "built" is made by one of: script, code; this one says "stand-in"
+    the part "boardwalk.swamp-water-boardwalk" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.bed-under-the-boardwalk" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.boardwalk-bend-1" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.boardwalk-bend-2" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.boardwalk-last-run-to-the-break" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.vine-curtain-across-the-boardwalk" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.fallen-branch-across-the-planks" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.loose-plank-standing-on-end-at-the-break" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.snapped-posts-at-the-break" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.near-trunk-left-of-the-break" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.near-trunk-right-of-the-break" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.trunk-boardwalk-left" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.trunk-boardwalk-right" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.canopy" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.lianas" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.hanging-moss" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.reeds" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.bracket-fungus" stands in the register and in no folder's list: nothing is removed from the register
+    the part "boardwalk.torn-planks-at-the-break" stands in the register and in no folder's list: nothing is removed from the register
+  counts: {"stand-in":26,"built":300,"fallback":0,"ended":2}
+  the register on disk is NOT what the lists give (npm run parts -- --check fails until npm run parts is run; the gate: "is not as the folders' lists now stand: run npm run parts")
+
+E. built by code, `planned` holds words that stand nowhere in the kit ("x")
+  faults: 0 (none)
+  counts: {"stand-in":26,"built":319,"fallback":0,"ended":2}
+  the register on disk is NOT what the lists give (npm run parts -- --check fails until npm run parts is run; the gate: "is not as the folders' lists now stand: run npm run parts")
+  the row in the register it would write: state built, madeOf.by code, planned "x...", files src/world/outside.ts, src/scenes/boardwalk/draw.ts, standInSha256 kept for src/scenes/boardwalk/draw.ts, src/scenes/standins.ts
+
+F. built by code, a file of it not in the repo (src/world/no-such-water.ts)
+  faults: 1
+    src/scenes/boardwalk/parts.json: part (boardwalk.swamp-water-boardwalk): its file is not in the repo: src/world/no-such-water.ts
+  counts: {"stand-in":26,"built":318,"fallback":0,"ended":2}
+  the register on disk is NOT what the lists give (npm run parts -- --check fails until npm run parts is run; the gate: "is not as the folders' lists now stand: run npm run parts")
+
+G. the method named is another heading of the kit ("Hero things"), built by code, planned as in A
+  faults: 0 (none)
+  counts: {"stand-in":26,"built":319,"fallback":0,"ended":2}
+  the register on disk is NOT what the lists give (npm run parts -- --check fails until npm run parts is run; the gate: "is not as the folders' lists now stand: run npm run parts")
+  the row in the register it would write: state built, madeOf.by code, planned "kit/03-METHOD.md, Water: Planned, the surface: one real wate...", files src/world/outside.ts, standInSha256 kept for src/scenes/boardwalk/draw.ts, src/scenes/standins.ts
