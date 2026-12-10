@@ -1,0 +1,113 @@
+// Scratch, never committed. By code and without a draw: when the dropped words show above a thing a hand let go
+// at the start of every unit, how much of that thing lies behind the line of words as the walker sees it, from
+// where he stands and from further back. The line is taken as the engine draws it: upright, turned to his eyes
+// about its middle, as long as its letters, one letter high. The file it writes is named by CROSS_OUT.
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { expect, it } from 'vitest';
+import { handHeld } from '../capture/hand-rest.ts';
+import { worldOf } from '../perform/perform-node.ts';
+import type { TickInputs } from '../walk/contract.ts';
+import { makeState, slotOf, stepState } from '../walk/state.ts';
+import { lineLengthM } from './messages.ts';
+import { HANDS, HAND_NAMES, type HandName } from './numbers.ts';
+import { bladeEnds, kindOf, sizeOf, waterOver } from './places.ts';
+import type { HandsSlot } from './slot.ts';
+
+type V = [number, number, number];
+const root = resolve(import.meta.dirname, '..', '..');
+const world = worldOf(root);
+const out = process.env.CROSS_OUT ?? '';
+const NO_CLOCK = 0;
+const LET_GO_PITCH_DEG = -35;
+const LET_GO_TICKS = { out: 6, open: 26, back: 30 };
+/** How far back from where he stands the measure is made again, in metres, and how many points of a thing are tried along each side. The file's own. */
+const BACK_M = [0, 0.5, 1, 2];
+const STEPS = 40;
+
+const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a: V, b: V): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = (a: V): V => { const n = Math.hypot(a[0], a[1], a[2]); return [a[0] / n, a[1] / n, a[2] / n]; };
+const r3 = (n: number): number => Math.round(n * 1000) / 1000;
+
+it('writes how much of a thing that was let go lies behind its dropped words in his view', () => {
+  expect(out).not.toBe('');
+  const config = world.sources.config;
+  const eye = config.walk.eyeHeightM;
+  const head = { p: [0, eye, 0] as V, q: [0, 0, 0, 1] as [number, number, number, number] };
+  const held = (hold: { yawDeg: number; pitchDeg: number; reachM: number }) => Object.fromEntries(HAND_NAMES.map((h) => [h, handHeld(h, head.p, 0, config.engine, hold)])) as TickInputs['hands'];
+  const atRest = () => held({ yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM });
+  const heldOut = () => held({ yawDeg: 0, pitchDeg: LET_GO_PITCH_DEG, reachM: config.engine.desktopHandFarM });
+  const grips = (open: HandName[]) => Object.fromEntries(HAND_NAMES.map((h) => [h, !open.includes(h)])) as TickInputs['grip'];
+  const inputs = (hands: TickInputs['hands'], grip: TickInputs['grip']): TickInputs => ({ head, hands, grip, move: { forward: 0, right: 0, run: false }, turnDeg: 0 });
+  const dropTicks = Math.ceil(config.messages.dropSeconds * config.clock.tickHz);
+  const lines: string[] = ['where\tthing\tkind\tunderWater\tbackM\teyes\twordsAt\tlineLongM\tletterM\tpointsOfThing\tbehindTheLine\tshare'];
+  let cases = 0;
+  for (const preset of Object.keys(config.units)) {
+    let start;
+    try { start = makeState(world, config.seed, preset); } catch { continue; }
+    let first = start;
+    for (let i = 0; i < 4; i += 1) first = stepState(world, first, inputs(atRest(), grips([]))).state;
+    const inHand = Object.entries(slotOf<HandsSlot>(first, HANDS).things).filter(([, t]) => t.place === 'hand');
+    if (inHand.length === 0) continue;
+    for (const hand of HAND_NAMES) {
+      let state = first;
+      const t0 = first.tick;
+      const bound = t0 + LET_GO_TICKS.back + dropTicks + 2 * config.clock.tickHz;
+      const shows = (): boolean => slotOf<HandsSlot>(state, HANDS).messages.some((m) => m.id.endsWith('.dropped') && m.showing);
+      while (!shows() && state.tick < bound) {
+        const t = state.tick + 1 - t0;
+        const now = t >= LET_GO_TICKS.back ? inputs(atRest(), grips([hand])) : t >= LET_GO_TICKS.open ? inputs(heldOut(), grips([hand])) : t >= LET_GO_TICKS.out ? inputs(heldOut(), grips([])) : inputs(atRest(), grips([]));
+        state = stepState(world, state, now).state;
+      }
+      const slot = slotOf<HandsSlot>(state, HANDS);
+      const m = slot.messages.find((x) => x.id.endsWith('.dropped') && x.showing);
+      if (!m || m.at === null) continue;
+      const tool = world.table.tools.find((t) => m.id === t.id + '.dropped');
+      if (!tool) continue;
+      const pose = slot.things[tool.id].pose;
+      if (!pose) continue;
+      cases += 1;
+      const kind = kindOf(world, tool.id);
+      // The points of the thing that are tried.
+      const points: V[] = [];
+      if (kind === 'blade') {
+        const ends = bladeEnds(world, pose);
+        const back: V = [2 * pose.p[0] - ends.from[0], 2 * pose.p[1] - ends.from[1], 2 * pose.p[2] - ends.from[2]];
+        for (let i = 0; i <= STEPS; i += 1) { const s = i / STEPS; points.push([back[0] + (ends.tip[0] - back[0]) * s, back[1] + (ends.tip[1] - back[1]) * s, back[2] + (ends.tip[2] - back[2]) * s]); }
+      } else {
+        const size = sizeOf(world, tool);
+        const n = 6;
+        for (let i = 0; i <= n; i += 1) for (let j = 0; j <= n; j += 1) for (let k = 0; k <= n; k += 1) points.push([pose.p[0] + (i / n - 0.5) * size[0], pose.p[1] + (j / n - 0.5) * size[1], pose.p[2] + (k / n - 0.5) * size[2]]);
+      }
+      const surface = waterOver(world, pose.p[0], pose.p[2]);
+      const under = surface !== null && surface > pose.p[1];
+      const at = m.at as V;
+      const letterM = m.letterHeightM;
+      const half = lineLengthM(world, m.text, letterM) / 2;
+      const eyes0 = state.walker.head.p as V;
+      const away = unit([eyes0[0] - at[0], 0, eyes0[2] - at[2]]);
+      for (const backM of BACK_M) {
+        const eyes: V = [eyes0[0] + away[0] * backM, eyes0[1], eyes0[2] + away[2] * backM];
+        const f = unit(sub(at, eyes));
+        const r = unit(cross(f, [0, 1, 0]));
+        const u = cross(r, f);
+        const seen = (p: V): [number, number, number] => { const d = sub(p, eyes); const z = dot(d, f); return [dot(d, r) / z, dot(d, u) / z, z]; };
+        // The line stands upright and across his sight: its four corners as he sees them.
+        const flat = unit([f[0], 0, f[2]]);
+        const acrossWay: V = [-flat[2], 0, flat[0]];
+        const corner = (s: number, v: number): [number, number, number] => seen([at[0] + acrossWay[0] * half * s, at[1] + (letterM / 2) * v, at[2] + acrossWay[2] * half * s]);
+        const xs = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
+        const [x0, x1] = [Math.min(...xs.map((c) => c[0])), Math.max(...xs.map((c) => c[0]))];
+        const [y0, y1] = [Math.min(...xs.map((c) => c[1])), Math.max(...xs.map((c) => c[1]))];
+        const far = Math.min(...xs.map((c) => c[2]));
+        const behind = points.filter((p) => { const s = seen(p); return s[2] > far && s[0] >= x0 && s[0] <= x1 && s[1] >= y0 && s[1] <= y1; }).length;
+        lines.push(['cross:' + preset + '.' + hand, tool.id, kind, under, backM, JSON.stringify(eyes.map(r3)), JSON.stringify(at.map(r3)), r3(half * 2), r3(letterM), points.length, behind, r3(behind / points.length)].join('\t'));
+      }
+    }
+  }
+  lines.push('# cases: ' + cases);
+  writeFileSync(out, lines.join('\n') + '\n');
+  expect(cases).toBeGreaterThan(0);
+}, NO_CLOCK);

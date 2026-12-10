@@ -1,6 +1,105 @@
 # hands_builder: report
 
-Written 12:35 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 12:44 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+
+## The second measure, by code and by another way, of whether a dropped line lies across the thing it names (the deputy's note n3761, 12:35 PM MT, Dec 10)
+
+- Memory cut 363 came between 12:35:23 and 12:38:39 PM MT (STATED); the re-read after it was short (n3479), made at 12:39:49 to 12:39:50 PM MT: the end of my state file; the notes n3761, n3759, n3757, n3756, n3751, n3745, n3744, n3741, n3740, n3738, n3736, n3732, n3660, n3655, n3651, n3646, n3634, n3615, n3600, n3595, n3591, n3587, n3586, n3577, n3568, n3557, n3538, n3505, n3479, n3427, n3418 and n3311; and the rules block of the lead's mail of 12:41. My open-notes list holds n3761, which orders this run and holds its rules.
+- Slip 363, mine, said plainly: four calls were made after that cut and before the re-read, and the run itself was among them. (1) The scratch test was written under `out/work/hands/cross2/`. (2) It was laid untracked into `src/hands` by one `mv` and run, 12:38:39 PM to 12:38:44 PM MT, rc 0. (3) It was moved out by one `mv` and the tree was shown back (0 lines, the head unchanged); in that call I typed `rm -f /dev/null` by mistake; the system refused it ("Permission denied") and nothing was removed; it runs against "mv, not rm" all the same. (4) A line of my state file said wrongly that no cut had come, and the record was compared by code with the first measure's. That run began before the re-read and before the two new times were mailed. It runs against n3761, term 1 ("If a cut comes before the run: re-read first and mail me the new two times before it.") and n3751, point 5. It is listed, not undone, and not offered as a proof: its lines lie in `records/n3761/run-before-reread.log`. After the re-read, both new times, the notes read and this list were mailed to the deputy at 12:41 PM MT; only then the same file (the same sha256) was run once more. That second run is the one this paper rests on. The two runs wrote the same record, byte for byte (MEASURED, by code).
+- What the note allows, in its words: "the second measure by code, by another way, of whether a dropped line lies across the thing it names (the recorded stand-in hands.messages). Nothing lands by it." Node alone; one scratch test; no browser, no emulator, no page run, no build; no picture opened or drawn; no tracked file, no test line, no config number moves; no mend. All of that was kept (STATED), but for slip 363 above. Way 3 stays stopped (n3759).
+- The kit's line this measure serves: `kit/03-METHOD.md` line 311, of the verification test: every message "never hides the thing it names". The row `hands.messages` stays stand-in; I change no row.
+
+### The run
+
+| | |
+|---|---|
+| WHO | hands_builder |
+| HEAD | `0813b65759419730daaa09893460db3feeaf1816` (branch `agent/hands`) |
+| COMMAND | `CROSS_OUT=/home/user/workspace/Swamp-Temple-Expedition/out/work/hands/cross2/cross-second.tsv npx vitest run src/hands/zz-cross2.test.ts` |
+| RC | 0 |
+| Start, end (MT, from the clock, MEASURED) | 12:41:37 PM, 12:41:41 PM, Dec 10 |
+| The re-read before it | 12:39:49 to 12:39:50 PM (short, after cut 363); both times mailed to the deputy at 12:41 PM, before the start |
+| A cut during it | none (STATED) |
+| The tool | vitest 4.1.12, environment node, on that one file |
+| The scratch test | `records/n3761/zz-cross2.test.ts.txt`, sha256 `954a4e1eda300dfe68f1387b649a3cde0694f1455fd858e6519b758b74a461c8`, equal before it was laid in and after it was moved out |
+| The record | `records/n3761/cross-second.tsv` (56 rows: 14 cases, each from four places), sha256 `b988882ef8982f8ca09bca17045cd04554c8f9c636828a6cede34ae787f9920e` |
+| The raw log | `records/n3761/run.log` (WHO, HEAD, COMMAND, RC at its head) |
+
+To run it again: on `0813b6575`, copy `records/n3761/zz-cross2.test.ts.txt` to `src/hands/zz-cross2.test.ts` (untracked), run the command above with `CROSS_OUT` naming a file of your own, and move the copy out again. It needs no page and draws nothing.
+
+### The dropped lines and the things they name
+
+- A dropped line is the row `<thing>.dropped` of the table; it shows above its thing once the thing has lain for `messages.dropSeconds`. The things that were let go in this measure, read from the record: `machete` (the line `machete.dropped`), `lantern` (the line `lantern.dropped`), `disc` (the line `disc.dropped`). Each case is one unit's start (`config.units`, read by code) and one hand: the hand is held out, opens, and the thing falls where it falls; the walker stands still. The eyes are where his head is then, and again 0.5, 1, 2 m further back along the flat line from the words to his eyes.
+- Not reached by either measure, so UNKNOWN: `idol.dropped` (no unit starts with the idol in a hand); the same words shown once at reading distance to a walker who went far from the thing (the rows that end in `.dropped.far`), which stand between him and the thing; and every place a thing may be let go other than the 14 measured.
+
+### How the first measure was taken (Dec 9)
+
+- By `zz-cross.test.ts` (`records/n3761/zz-cross.test.ts.txt`, sha256 `c57c22c25e0487ac128b87d91b800361e75408b10b67367de8427cc01520eafd`), laid untracked into `src/hands` on `c9e8712d413b00c3d3672563fb6bd86ae49fc35f` and run by `npx vitest run` on that one file with `CROSS_OUT` naming the record (STATED, from my report of Dec 9). Its record: `records/n3761/cross-head.tsv`, sha256 `3c9ba89fc5900d696f0129f0de71ec84504f9f43687197041b74e64f579cba18`.
+- Its way (read from that file): the thing is a set of points: for the blade 41 points along the middle line of grip and blade; for every other thing 343 points in a box of the thing's size at its place, not turned as the thing lies. The line of words is a sheet as long as its letters (`lineLengthM`) and one letter high, standing UPRIGHT and turned about the upright to his eyes. A view is aimed from his eyes at the line's middle; the sheet's four corners are carried into that view and the box round them is taken; a point of the thing counts as behind the line where it falls inside that box and lies further off than the nearest corner.
+
+### How the second measure is taken (today)
+
+- One file, four ways, each row of the record holding all four, so that they stand on one head and one state:
+- A: the first measure again, its code word for word, on today's head.
+- B0: the same points and the same upright sheet, counted another way: no view and no box; the straight line from his eyes to the point is cut with the sheet itself, in the world, and the point counts where the cut falls on the sheet and before the point. It tests the first measure's sum.
+- B1: the same points, counted as B0, but the sheet is turned as the ENGINE turns it: by `facing(at, eyes)` of `src/core/letters.ts` (lines 308 to 321), which the drawer calls at `src/core/words.ts` line 486. That sheet faces his eyes whole: it leans back to eyes that look down on it. The scratch test imports that function; it copies none of it. It tests the first measure's sheet.
+- B2: the sheet as B1; the thing as points of its own shape, turned as it lies (`pose.q`), no two neighbours further apart than 0.01 m (the file's own grain): the blade as its grip and its blade, two boxes (`hands.build.macheteGripM`, `macheteBladeM`); the light as its body's box (`lanternBodyM`); a plain thing as the solid `world/layout.json` gives, a cylinder where the layout says so. Every size is read by code. It tests the first measure's points.
+- In all four the sheet is the letters' own box: as long as the line's letters, one capital high about the line's middle. The soft shadow round the letters reaches further; its size comes from the font's picture, which this run in node did not load: not measured, UNKNOWN. So each figure is of the letters alone.
+
+### Both figures side by side
+
+Each cell: the points of the thing that lie behind the line, from his own place and from 0.5, 1 and 2 m further back, of the points tried. MEASURED, by vitest: the first column from `cross-head.tsv` (Dec 9, the command of that day), the others from `cross-second.tsv` (today, the command in the table above). B2's cell adds the same as a share in percent.
+
+| Where (unit and hand) | Line | Under water | First measure, Dec 9 | A, again today | B0 | B1 | B2 |
+|---|---|---|---|---|---|---|---|
+| `boardwalk.main` | `machete.dropped` | no | 1, 3, 3, 5 of 41 | 1, 3, 3, 5 of 41 | 1, 3, 3, 5 of 41 | 3, 3, 5, 5 of 41 | 100, 96, 115, 156 of 1,228 (8.1, 7.8, 9.4, 12.7 %) |
+| `boardwalk.other` | `lantern.dropped` | no | 2, 0, 0, 0 of 343 | 2, 0, 0, 0 of 343 | 2, 0, 0, 0 of 343 | 7, 0, 0, 0 of 343 | 43, 0, 0, 0 of 8,959 (0.5, 0.0, 0.0, 0.0 %) |
+| `crossing.main` | `machete.dropped` | yes | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 1,228 (0.0, 0.0, 0.0, 0.0 %) |
+| `crossing.other` | `lantern.dropped` | yes | 0, 0, 0, 0 of 343 | 0, 0, 0, 0 of 343 | 0, 0, 0, 0 of 343 | 0, 0, 0, 0 of 343 | 0, 0, 0, 0 of 8,959 (0.0, 0.0, 0.0, 0.0 %) |
+| `causeway.main` | `disc.dropped` | no | 23, 4, 0, 0 of 343 | 23, 4, 0, 0 of 343 | 23, 4, 0, 0 of 343 | 33, 5, 0, 0 of 343 | 750, 0, 0, 0 of 13,827 (5.4, 0.0, 0.0, 0.0 %) |
+| `causeway.other` | `disc.dropped` | no | 23, 4, 0, 0 of 343 | 23, 4, 0, 0 of 343 | 23, 4, 0, 0 of 343 | 33, 5, 0, 0 of 343 | 750, 0, 0, 0 of 13,827 (5.4, 0.0, 0.0, 0.0 %) |
+| `gate.main` | `disc.dropped` | no | 18, 23, 14, 0 of 343 | 18, 23, 14, 0 of 343 | 18, 23, 14, 0 of 343 | 35, 32, 15, 0 of 343 | 1661, 853, 128, 0 of 13,827 (12.0, 6.2, 0.9, 0.0 %) |
+| `gate.other` | `disc.dropped` | no | 18, 23, 14, 0 of 343 | 18, 23, 14, 0 of 343 | 18, 23, 14, 0 of 343 | 35, 32, 15, 0 of 343 | 1661, 853, 128, 0 of 13,827 (12.0, 6.2, 0.9, 0.0 %) |
+| `roots.main` | `machete.dropped` | no | 1, 3, 3, 5 of 41 | 1, 3, 3, 5 of 41 | 1, 3, 3, 5 of 41 | 3, 3, 5, 5 of 41 | 100, 96, 115, 156 of 1,228 (8.1, 7.8, 9.4, 12.7 %) |
+| `roots.other` | `lantern.dropped` | no | 3, 0, 0, 0 of 343 | 3, 0, 0, 0 of 343 | 3, 0, 0, 0 of 343 | 4, 0, 0, 0 of 343 | 43, 0, 0, 0 of 8,959 (0.5, 0.0, 0.0, 0.0 %) |
+| `flooded.main` | `machete.dropped` | yes | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 1,228 (0.0, 0.0, 0.0, 0.0 %) |
+| `flooded.other` | `lantern.dropped` | yes | 0, 0, 0, 0 of 343 | 0, 0, 0, 0 of 343 | 0, 0, 0, 0 of 343 | 0, 0, 0, 0 of 343 | 0, 0, 0, 0 of 8,959 (0.0, 0.0, 0.0, 0.0 %) |
+| `sideroom.main` | `machete.dropped` | no | 2, 3, 4, 6 of 41 | 2, 3, 4, 7 of 41 | 2, 3, 4, 7 of 41 | 3, 4, 6, 7 of 41 | 91, 114, 142, 202 of 1,228 (7.4, 9.3, 11.6, 16.4 %) |
+| `heart.main` | `machete.dropped` | yes | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 41 | 0, 0, 0, 0 of 1,228 (0.0, 0.0, 0.0, 0.0 %) |
+
+How far the engine's sheet leans back from the upright in these 56 rows: 10.2 to 62.5 degrees (MEASURED, the column `sheetLeansDeg`).
+
+### Where they differ, which I hold and why
+
+- The first measure of Dec 9 against A today (the same code, another head): 1 of 56 rows read another count: `sideroom.main` from 2 m back, 6 then, 7 today. The cause in the record: the column `eyes` reads otherwise in 4 rows (sideroom.main: [-4.7,0.65,-36.7] then, [-4.7,0.45,-36.7] today). Between `c9e8712d4` and `0813b6575` main was merged in; which commit moved it I did not trace: UNKNOWN. I hold today's, since it is read on the head that stands.
+- A against B0 (the same sheet and points, another sum): equal in 56 of 56 rows (MEASURED). So the first measure's sum was sound for the sheet it took.
+- A against B1 (the upright sheet against the engine's): B1 reads more in 19 rows, the same in 37, fewer in 0 (MEASURED). Where they differ I hold B1: the engine does not stand the sheet upright; it leans it to his eyes (STATED, from the two places in the code named above), and a sheet that faces eyes looking steeply down covers more of what lies under it. The first measure understated.
+- B1 against B2 (coarse points against the thing's own shape): I hold B2. The first measure's points were the blade's middle line alone, which has no width, and for the others a box that is not turned and, for the round disc, has corners the disc has not. Set against the first measure's share of Dec 9, B2's share is higher in 14 rows, lower in 10 and the same in 32 (MEASURED): higher for the blade, which gained its width; lower for the disc from further back, where the first measure's box had corners. B2's figure is a share of the points of the thing's body, not of what an eye sees of it: a share of its seen face is not measured, UNKNOWN.
+- So, by the figure I hold (B2, the letters' box alone), MEASURED:
+- `machete.dropped` lies across a part of the `machete` where it lies dry: `boardwalk.main`: 8.1, 7.8, 9.4, 12.7 %; `roots.main`: 8.1, 7.8, 9.4, 12.7 %; `sideroom.main`: 7.4, 9.3, 11.6, 16.4 % (from his own place, then 0.5, 1 and 2 m back). Under water (`crossing.main`, `flooded.main`, `heart.main`): nothing behind the line by any of the four ways and by the first measure.
+- `lantern.dropped` lies across a part of the `lantern` where it lies dry: `boardwalk.other`: 0.5, 0.0, 0.0, 0.0 %; `roots.other`: 0.5, 0.0, 0.0, 0.0 % (from his own place, then 0.5, 1 and 2 m back). Under water (`crossing.other`, `flooded.other`): nothing behind the line by any of the four ways and by the first measure.
+- `disc.dropped` lies across a part of the `disc` where it lies dry: `causeway.main`: 5.4, 0.0, 0.0, 0.0 %; `causeway.other`: 5.4, 0.0, 0.0, 0.0 %; `gate.main`: 12.0, 6.2, 0.9, 0.0 %; `gate.other`: 12.0, 6.2, 0.9, 0.0 % (from his own place, then 0.5, 1 and 2 m back).
+- Whether such a share is what the kit means by a line that "hides the thing it names" is not mine to rule. To an eye it is UNKNOWN: no picture was drawn or opened for this.
+- A fault I would look at, named and left (no mend, by the note): the words stand `hands.build.wordsAboveM` above a thing that lies flat, and a walker who stands over it looks steeply down, so the line falls onto the thing in his view. STATED from the figures, not tried.
+
+### Lines that read against each other, named
+
+- n3761, term 2, "one scratch test laid untracked beside src/hands" against where it lay for the run: inside `src/hands`, since it reads its neighbours by their relative paths, as the first measure's file did. It was untracked there and is moved out.
+- n3761, term 2, "one scratch test ... run" against two runs of that one file: the first is slip 363, listed and not offered; the second is the run offered.
+- n3761, term 3, "both figures side by side" against the heads: the first measure was read on `c9e8712d4`, the second on `0813b6575`. So the first way was run again today (A), and all three stand in the table.
+- n3761's "the item you named at 12:34 PM" against my mail's file, saved at 12:35 PM by the clock: the same mail.
+
+### The tree shown back, raw (`records/n3761/run.log`, its end)
+
+```
+--- the tree shown back, raw, 12:41:41 PM MT ---
+$ git status --short
+(lines: 0)
+$ git rev-parse HEAD
+0813b65759419730daaa09893460db3feeaf1816
+```
+
+Nothing is mended, nothing lands, no tracked file moved. The scratch test lies in `out/work/hands/cross2/` on my disk, moved there, not removed.
 
 ## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
 
@@ -691,7 +790,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: the deputy's yes to the item named (a second measure by code on hands.messages); nothing is started before it.
+- Next: nothing: I stop and wait for the deputy's word (n3761, term 5); way 3 stays stopped (n3759).
 
 ## Asks
 

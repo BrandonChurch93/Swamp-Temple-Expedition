@@ -1,0 +1,178 @@
+// Scratch, never committed (the deputy's note n3761). By code and without a draw: when the dropped words show
+// above a thing a hand let go at the start of every unit, how much of that thing lies behind the line of words
+// as the walker sees it, from where he stands and from further back. Measured four ways in one run:
+//   A   the first measure of Dec 9, word for word as /tmp/next/zz-cross.test.ts took it: the thing as points on
+//       its middle line (the blade) or in a box at its place that is not turned (the others); the line as a
+//       sheet that stands UPRIGHT, turned about the upright to his eyes; a point counts where, in a view aimed
+//       at the line's middle, it falls inside the box round the sheet's four corners and lies further off than
+//       the nearest corner.
+//   B0  the same points and the same upright sheet, counted another way: the straight line from his eyes to
+//       the point is cut with the sheet itself, in the world; it counts where the cut falls on the sheet and
+//       before the point.
+//   B1  the same points; the sheet turned as the ENGINE turns it (src/core/letters.ts, facing: out to his eyes,
+//       up as upright as that allows, so the sheet leans back to eyes that look down on it); counted as B0.
+//   B2  the sheet as B1; the thing as points of its own shape, turned as it lies: the blade as its grip and its
+//       blade (two boxes), the light as its body's box, a round plain thing as a cylinder, another as a box.
+// The sheet is as long as the line's letters and one letter high (a capital's height) about the line's middle;
+// the soft shadow round the letters is not counted. The file it writes is named by CROSS_OUT.
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { expect, it } from 'vitest';
+import { handHeld } from '../capture/hand-rest.ts';
+import { facing } from '../core/letters.ts';
+import { worldOf } from '../perform/perform-node.ts';
+import type { TickInputs } from '../walk/contract.ts';
+import { turnedBy } from '../walk/geometry.ts';
+import { makeState, slotOf, stepState } from '../walk/state.ts';
+import { lineLengthM } from './messages.ts';
+import { HANDS, HAND_NAMES, buildOf, type HandName } from './numbers.ts';
+import { bladeEnds, isRound, kindOf, sizeOf, waterOver } from './places.ts';
+import type { HandsSlot } from './slot.ts';
+
+type V = [number, number, number];
+const root = resolve(import.meta.dirname, '..', '..');
+const world = worldOf(root);
+const out = process.env.CROSS_OUT ?? '';
+const NO_CLOCK = 0;
+const LET_GO_PITCH_DEG = -35;
+const LET_GO_TICKS = { out: 6, open: 26, back: 30 };
+/** How far back from where he stands the measure is made again, in metres, and how many points of a thing are tried along each side (A). The file's own, as on Dec 9. */
+const BACK_M = [0, 0.5, 1, 2];
+const STEPS = 40;
+/** B2: how far apart the points of a thing's own shape stand at most, in metres. The file's own. */
+const GRAIN_M = 0.01;
+
+const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a: V, b: V): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const unit = (a: V): V => { const n = Math.hypot(a[0], a[1], a[2]); return [a[0] / n, a[1] / n, a[2] / n]; };
+const r3 = (n: number): number => Math.round(n * 1000) / 1000;
+const r4 = (n: number): number => Math.round(n * 10000) / 10000;
+
+/** Whether the straight line from the eyes to a point is cut by a sheet (its middle, its two ways of length one, its half sizes) before the point. */
+function cutBy(eyes: V, p: V, at: V, right: V, up: V, halfW: number, halfH: number): boolean {
+  const n = cross(right, up);
+  const d = sub(p, eyes);
+  const den = dot(n, d);
+  if (Math.abs(den) < 1e-12) return false;
+  const t = dot(n, sub(at, eyes)) / den;
+  if (!(t > 0 && t < 1)) return false;
+  const x: V = [eyes[0] + d[0] * t - at[0], eyes[1] + d[1] * t - at[1], eyes[2] + d[2] * t - at[2]];
+  return Math.abs(dot(x, right)) <= halfW && Math.abs(dot(x, up)) <= halfH;
+}
+
+/** The points of a box: its middle, its three ways of length one, its three sizes; no two neighbours further apart than the grain. */
+function boxPoints(mid: V, ways: [V, V, V], size: V): V[] {
+  const n = size.map((s) => Math.max(1, Math.ceil(s / GRAIN_M)));
+  const points: V[] = [];
+  for (let i = 0; i <= n[0]; i += 1) for (let j = 0; j <= n[1]; j += 1) for (let k = 0; k <= n[2]; k += 1) {
+    const [a, b, c] = [(i / n[0] - 0.5) * size[0], (j / n[1] - 0.5) * size[1], (k / n[2] - 0.5) * size[2]];
+    points.push([mid[0] + ways[0][0] * a + ways[1][0] * b + ways[2][0] * c, mid[1] + ways[0][1] * a + ways[1][1] * b + ways[2][1] * c, mid[2] + ways[0][2] * a + ways[1][2] * b + ways[2][2] * c]);
+  }
+  return points;
+}
+
+it('writes, four ways, how much of a thing that was let go lies behind its dropped words in his view', () => {
+  expect(out).not.toBe('');
+  const config = world.sources.config;
+  const build = buildOf(world);
+  const eye = config.walk.eyeHeightM;
+  const head = { p: [0, eye, 0] as V, q: [0, 0, 0, 1] as [number, number, number, number] };
+  const held = (hold: { yawDeg: number; pitchDeg: number; reachM: number }) => Object.fromEntries(HAND_NAMES.map((h) => [h, handHeld(h, head.p, 0, config.engine, hold)])) as TickInputs['hands'];
+  const atRest = () => held({ yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM });
+  const heldOut = () => held({ yawDeg: 0, pitchDeg: LET_GO_PITCH_DEG, reachM: config.engine.desktopHandFarM });
+  const grips = (open: HandName[]) => Object.fromEntries(HAND_NAMES.map((h) => [h, !open.includes(h)])) as TickInputs['grip'];
+  const inputs = (hands: TickInputs['hands'], grip: TickInputs['grip']): TickInputs => ({ head, hands, grip, move: { forward: 0, right: 0, run: false }, turnDeg: 0 });
+  const dropTicks = Math.ceil(config.messages.dropSeconds * config.clock.tickHz);
+  const lines: string[] = ['where\tthing\tkind\tunderWater\tbackM\teyes\twordsAt\tlineLongM\tletterM\tsheetLeansDeg\tpointsA\tbehindA\tshareA\tbehindB0\tshareB0\tbehindB1\tshareB1\tpointsB2\tbehindB2\tshareB2'];
+  let cases = 0;
+  for (const preset of Object.keys(config.units)) {
+    let start;
+    try { start = makeState(world, config.seed, preset); } catch { continue; }
+    let first = start;
+    for (let i = 0; i < 4; i += 1) first = stepState(world, first, inputs(atRest(), grips([]))).state;
+    const inHand = Object.entries(slotOf<HandsSlot>(first, HANDS).things).filter(([, t]) => t.place === 'hand');
+    if (inHand.length === 0) continue;
+    for (const hand of HAND_NAMES) {
+      let state = first;
+      const t0 = first.tick;
+      const bound = t0 + LET_GO_TICKS.back + dropTicks + 2 * config.clock.tickHz;
+      const shows = (): boolean => slotOf<HandsSlot>(state, HANDS).messages.some((m) => m.id.endsWith('.dropped') && m.showing);
+      while (!shows() && state.tick < bound) {
+        const t = state.tick + 1 - t0;
+        const now = t >= LET_GO_TICKS.back ? inputs(atRest(), grips([hand])) : t >= LET_GO_TICKS.open ? inputs(heldOut(), grips([hand])) : t >= LET_GO_TICKS.out ? inputs(heldOut(), grips([])) : inputs(atRest(), grips([]));
+        state = stepState(world, state, now).state;
+      }
+      const slot = slotOf<HandsSlot>(state, HANDS);
+      const m = slot.messages.find((x) => x.id.endsWith('.dropped') && x.showing);
+      if (!m || m.at === null) continue;
+      const tool = world.table.tools.find((t) => m.id === t.id + '.dropped');
+      if (!tool) continue;
+      const pose = slot.things[tool.id].pose;
+      if (!pose) continue;
+      cases += 1;
+      const kind = kindOf(world, tool.id);
+      // A, B0, B1: the points of the thing as the first measure tried them.
+      const points: V[] = [];
+      if (kind === 'blade') {
+        const ends = bladeEnds(world, pose);
+        const back: V = [2 * pose.p[0] - ends.from[0], 2 * pose.p[1] - ends.from[1], 2 * pose.p[2] - ends.from[2]];
+        for (let i = 0; i <= STEPS; i += 1) { const s = i / STEPS; points.push([back[0] + (ends.tip[0] - back[0]) * s, back[1] + (ends.tip[1] - back[1]) * s, back[2] + (ends.tip[2] - back[2]) * s]); }
+      } else {
+        const size = sizeOf(world, tool);
+        const n = 6;
+        for (let i = 0; i <= n; i += 1) for (let j = 0; j <= n; j += 1) for (let k = 0; k <= n; k += 1) points.push([pose.p[0] + (i / n - 0.5) * size[0], pose.p[1] + (j / n - 0.5) * size[1], pose.p[2] + (k / n - 0.5) * size[2]]);
+      }
+      // B2: the points of the thing's own shape, turned as it lies.
+      const ways: [V, V, V] = [turnedBy([1, 0, 0], pose.q) as V, turnedBy([0, 1, 0], pose.q) as V, turnedBy([0, 0, -1], pose.q) as V];
+      const mid = pose.p as V;
+      let shape: V[];
+      if (kind === 'blade') {
+        const [g, b] = [build.macheteGripM as V, build.macheteBladeM as V];
+        const f = ways[2];
+        const along = g[2] / 2 + b[2] / 2;
+        shape = [...boxPoints(mid, ways, g), ...boxPoints([mid[0] + f[0] * along, mid[1] + f[1] * along, mid[2] + f[2] * along], ways, b)];
+      } else if (isRound(world, tool)) {
+        const size = sizeOf(world, tool);
+        const r = Math.max(size[0], size[2]) / 2;
+        shape = boxPoints(mid, [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [2 * r, size[1], 2 * r]).filter((p) => Math.hypot(p[0] - mid[0], p[2] - mid[2]) <= r + 1e-9);
+      } else {
+        shape = boxPoints(mid, ways, sizeOf(world, tool));
+      }
+      const surface = waterOver(world, pose.p[0], pose.p[2]);
+      const under = surface !== null && surface > pose.p[1];
+      const at = m.at as V;
+      const letterM = m.letterHeightM;
+      const half = lineLengthM(world, m.text, letterM) / 2;
+      const eyes0 = state.walker.head.p as V;
+      const away = unit([eyes0[0] - at[0], 0, eyes0[2] - at[2]]);
+      for (const backM of BACK_M) {
+        const eyes: V = [eyes0[0] + away[0] * backM, eyes0[1], eyes0[2] + away[2] * backM];
+        // A, as on Dec 9.
+        const f = unit(sub(at, eyes));
+        const r = unit(cross(f, [0, 1, 0]));
+        const u = cross(r, f);
+        const seen = (p: V): [number, number, number] => { const d = sub(p, eyes); const z = dot(d, f); return [dot(d, r) / z, dot(d, u) / z, z]; };
+        const flat = unit([f[0], 0, f[2]]);
+        const acrossWay: V = [-flat[2], 0, flat[0]];
+        const corner = (s: number, v: number): [number, number, number] => seen([at[0] + acrossWay[0] * half * s, at[1] + (letterM / 2) * v, at[2] + acrossWay[2] * half * s]);
+        const xs = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
+        const [x0, x1] = [Math.min(...xs.map((c) => c[0])), Math.max(...xs.map((c) => c[0]))];
+        const [y0, y1] = [Math.min(...xs.map((c) => c[1])), Math.max(...xs.map((c) => c[1]))];
+        const far = Math.min(...xs.map((c) => c[2]));
+        const behindA = points.filter((p) => { const s = seen(p); return s[2] > far && s[0] >= x0 && s[0] <= x1 && s[1] >= y0 && s[1] <= y1; }).length;
+        // B0: the same upright sheet, cut in the world.
+        const behindB0 = points.filter((p) => cutBy(eyes, p, at, acrossWay, [0, 1, 0], half, letterM / 2)).length;
+        // B1, B2: the sheet as the engine turns it.
+        const turn = facing(at, eyes);
+        const leans = (Math.acos(Math.max(-1, Math.min(1, turn.up[1]))) * 180) / Math.PI;
+        const behindB1 = points.filter((p) => cutBy(eyes, p, at, turn.right as V, turn.up as V, half, letterM / 2)).length;
+        const behindB2 = shape.filter((p) => cutBy(eyes, p, at, turn.right as V, turn.up as V, half, letterM / 2)).length;
+        lines.push(['cross:' + preset + '.' + hand, tool.id, kind, under, backM, JSON.stringify(eyes.map(r3)), JSON.stringify(at.map(r3)), r3(half * 2), r3(letterM), r3(leans), points.length, behindA, r3(behindA / points.length), behindB0, r3(behindB0 / points.length), behindB1, r3(behindB1 / points.length), shape.length, behindB2, r4(behindB2 / shape.length)].join('\t'));
+      }
+    }
+  }
+  lines.push('# cases: ' + cases);
+  writeFileSync(out, lines.join('\n') + '\n');
+  expect(cases).toBeGreaterThan(0);
+}, NO_CLOCK);
