@@ -1,0 +1,1 @@
+start 11:02:56 AM MT | who hands_builder | head 6bb77535190828a032d26d6ceb7752ac7fada920 | free 896 MB | cmd: SHOWCASE_FREE_LEAST_MB=600  npx vitest run tests/hands/reading-places.test.mjs

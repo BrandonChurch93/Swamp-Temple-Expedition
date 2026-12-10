@@ -1,6 +1,6 @@
 # hands_builder: report
 
-Written 10:52 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 11:03 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
 ## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
 
@@ -161,7 +161,8 @@ $ du -sm of each: 1982 /home/user/workspace/hands-turn-wt;962 /home/user/workspa
 | `after-places` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-places.test.mjs` | 9:45:47 AM | 9:51:44 AM | 0 | 357 | 1577 / 1237 |
 | `after-reading` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading.test.mjs` | 9:51:53 AM | 10:00:18 AM | 0 | 505 | 1237 / 898 |
 | `before-emu1` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator.test.mjs` | 10:01:22 AM | 10:12:18 AM | 1 | 656 | 897 / 897 |
-| `before-emu2` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator-others.test.mjs` | 10:12:35 AM | in flight | | | 897 / |
+| `before-emu2` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator-others.test.mjs` | 10:12:35 AM | 11:02:41 AM | 1 | 3006 | 897 / 896 |
+| `before-places` | `6bb77535190828a032d26d6ceb7752ac7fada920` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-places.test.mjs` | 11:02:56 AM | in flight | | | 896 / |
 
 - Who: hands_builder, on its own machine. Each run's own lines are `records/n3741/<run>.log.txt`; each record a run left is `records/n3741/<tree>/<name>.json`; sha256 of each in `records/n3741/sha256.txt`.
 
@@ -256,32 +257,34 @@ $ df -m . | tail -1: /dev/root          25189 24021       897  97% /
 
 ### The second emulator file, `tests/hands/reading-emulator-others.test.mjs`: every line, by its number in the file's own list
 
-| No. | Line | Dec 9 (the site of main `c660244ee`, my baseline) | AFTER at 3 (`8a5d88116`) | AFTER at 3.4585 (`8a5d88116`, the key alone moved, uncommitted) | Where, from his eyes, ground (the newest reading) |
-|---|---|---|---|---|---|
-| 1 | `machete.take` | 4.3303 | 5.8686 | 6.3813 | landing.boat, tick 716; 1.4810 m; 0.2366 |
-| 2 | `machete.take.past` | 4.2891 | 5.9250 | 6.6064 | landing.boat, tick 780; 0.7489 m; 0.2395 |
-| 3 | `lantern.take` | 9.1511 | 9.2982 | 9.3376 | landing.boat, tick 720; 1.4987 m; 0.0231 |
-| 4 | `lantern.take.past` | 10.1807 | 10.2650 | 10.3310 | landing.boat, tick 766; 1.2085 m; 0.0152 |
-| 5 | `machete.dropped` | 10.3359 | 10.4506 | 10.5200 | landing.dock, tick 963; 1.6342 m; 0.0173 |
-| 6 | `lantern.dropped` | 10.5870 | 10.6361 | 10.6653 | landing.dock, tick 963; 1.3894 m; 0.0112 |
-| 7 | `dropped-leftBehind: machete.dropped.shutWay` | 11.7877 | 11.7922 | 11.7922 | boardwalk.curtain, tick 1653; 0.7072 m; 0.0125 |
-| 8 | `dropped-leftBehind: lantern.leftBehind` | 10.6180 | 10.8590 | 11.0223 | boardwalk.curtain, tick 1653; 1.4486 m; 0.0114 |
-| 9 | `dropped-dropped: machete.dropped.shutWay` | 9.3945 | 9.6064 | 9.6442 | boardwalk.curtain, tick 1653; 0.7400 m; 0.0232 |
-| 10 | `dropped-dropped: lantern.dropped.shutWay` | 9.9554 | 10.0612 | 10.0780 | boardwalk.curtain, tick 1653; 0.7312 m; 0.0214 |
-| 11 | `boardwalk.machete` | 10.9970 | 11.0625 | 11.0935 | boardwalk.curtain, tick 810; 1.6441 m; 0.0104 |
-| 12 | `boardwalk.lantern` | 10.6594 | 10.7076 | 10.7329 | boardwalk.curtain, tick 810; 1.4011 m; 0.0093 |
-| 13 | `crossing.machete` | 11.4640 | 11.4743 | 11.4969 | crossing.climb, tick 810; 0.9978 m; 0.0152 |
-| 14 | `crossing.lantern` | 11.9769 | 12.0160 | 12.0638 | crossing.climb, tick 810; 0.9978 m; 0.0113 |
-| 15 | `causeway.disc` | 9.8635 | 9.9034 | 9.9783 | causeway.flight, tick 810; 1.2341 m; 0.0231 |
-| 16 | `gate.disc` | 8.5849 | 8.7184 | 8.7546 | gate.vines, tick 810; 1.5757 m; 0.0385 |
-| 17 | `roots.machete` | 5.4088 | 6.6103 | 7.0114 | roots.curtains, tick 810; 1.6441 m; 0.0870 |
-| 18 | `roots.lantern` | 9.3315 | 9.4259 | 9.4935 | roots.curtains, tick 810; 1.4011 m; 0.0318 |
-| 19 | `flooded.machete` | 12.0729 | 12.0729 | 12.0773 | flooded.foot, tick 810; 0.8792 m; 0.0138 |
-| 20 | `flooded.lantern` | 12.3836 | 12.3882 | 12.4121 | flooded.foot, tick 810; 0.8792 m; 0.0105 |
-| 21 | `sideroom.machete` | 7.4847 | 7.9890 | 8.2208 | sideroom.cell, tick 858; 1.6441 m; 0.0308 |
-| 22 | `heart.machete` | 10.0959 | 10.0959 | 10.1037 | heart.chamber, tick 810; 1.0065 m; 0.0248 |
+| No. | Line | Dec 9 (the site of main `c660244ee`, my baseline) | BEFORE (main `6bb775351`) | AFTER at 3 (`8a5d88116`) | AFTER at 3.4585 (`8a5d88116`, the key alone moved, uncommitted) | Where, from his eyes, ground (the newest reading) |
+|---|---|---|---|---|---|---|
+| 1 | `machete.take` | 4.3303 | 4.3303 | 5.8686 | 6.3813 | landing.boat, tick 716; 1.4810 m; 0.2366 |
+| 2 | `machete.take.past` | 4.2891 | 4.2891 | 5.9250 | 6.6064 | landing.boat, tick 780; 0.7489 m; 0.2395 |
+| 3 | `lantern.take` | 9.1511 | 9.1655 | 9.2982 | 9.3376 | landing.boat, tick 720; 1.4987 m; 0.0231 |
+| 4 | `lantern.take.past` | 10.1807 | 10.2182 | 10.2650 | 10.3310 | landing.boat, tick 766; 1.2085 m; 0.0152 |
+| 5 | `machete.dropped` | 10.3359 | 10.3359 | 10.4506 | 10.5200 | landing.dock, tick 963; 1.6342 m; 0.0173 |
+| 6 | `lantern.dropped` | 10.5870 | 10.5870 | 10.6361 | 10.6653 | landing.dock, tick 963; 1.3894 m; 0.0112 |
+| 7 | `dropped-leftBehind: machete.dropped.shutWay` | 11.7877 | 11.7877 | 11.7922 | 11.7922 | boardwalk.curtain, tick 1653; 0.7072 m; 0.0125 |
+| 8 | `dropped-leftBehind: lantern.leftBehind` | 10.6180 | 10.6180 | 10.8590 | 11.0223 | boardwalk.curtain, tick 1653; 1.4486 m; 0.0114 |
+| 9 | `dropped-dropped: machete.dropped.shutWay` | 9.3945 | 9.3945 | 9.6064 | 9.6442 | boardwalk.curtain, tick 1653; 0.7400 m; 0.0232 |
+| 10 | `dropped-dropped: lantern.dropped.shutWay` | 9.9554 | 9.9554 | 10.0612 | 10.0780 | boardwalk.curtain, tick 1653; 0.7312 m; 0.0214 |
+| 11 | `boardwalk.machete` | 10.9970 | 10.9970 | 11.0625 | 11.0935 | boardwalk.curtain, tick 810; 1.6441 m; 0.0104 |
+| 12 | `boardwalk.lantern` | 10.6594 | 10.6594 | 10.7076 | 10.7329 | boardwalk.curtain, tick 810; 1.4011 m; 0.0093 |
+| 13 | `crossing.machete` | 11.4640 | 11.4640 | 11.4743 | 11.4969 | crossing.climb, tick 810; 0.9978 m; 0.0152 |
+| 14 | `crossing.lantern` | 11.9769 | 11.9769 | 12.0160 | 12.0638 | crossing.climb, tick 810; 0.9978 m; 0.0113 |
+| 15 | `causeway.disc` | 9.8635 | 9.8635 | 9.9034 | 9.9783 | causeway.flight, tick 810; 1.2341 m; 0.0231 |
+| 16 | `gate.disc` | 8.5849 | 8.5849 | 8.7184 | 8.7546 | gate.vines, tick 810; 1.5757 m; 0.0385 |
+| 17 | `roots.machete` | 5.4088 | 5.4088 | 6.6103 | 7.0114 | roots.curtains, tick 810; 1.6441 m; 0.0870 |
+| 18 | `roots.lantern` | 9.3315 | 9.3315 | 9.4259 | 9.4935 | roots.curtains, tick 810; 1.4011 m; 0.0318 |
+| 19 | `flooded.machete` | 12.0729 | 12.0729 | 12.0729 | 12.0773 | flooded.foot, tick 810; 0.8792 m; 0.0138 |
+| 20 | `flooded.lantern` | 12.3836 | 12.3836 | 12.3882 | 12.4121 | flooded.foot, tick 810; 0.8792 m; 0.0105 |
+| 21 | `sideroom.machete` | 7.4847 | 7.4847 | 7.9890 | 8.2208 | sideroom.cell, tick 858; 1.6441 m; 0.0308 |
+| 22 | `heart.machete` | 10.0959 | 10.0959 | 10.0959 | 10.1037 | heart.chamber, tick 810; 1.0065 m; 0.0248 |
 
 - Dec 9 (the site of main `c660244ee`, my baseline): 22 of 22 lines read; sessions failed: []; not taken: []; free disk {"atTheStartMb": 705, "leastSeenMb": 704, "leastMb": 600}.
+
+- BEFORE (main `6bb775351`): 22 of 22 lines read; sessions failed: []; not taken: []; free disk {"atTheStartMb": 894, "leastSeenMb": 888, "leastMb": 600}.
 
 - AFTER at 3 (`8a5d88116`): 22 of 22 lines read; sessions failed: []; not taken: []; free disk {"atTheStartMb": 1576, "leastSeenMb": 1569, "leastMb": 600}.
 
@@ -326,15 +329,15 @@ $ df -m . | tail -1: /dev/root          25189 24021       897  97% /
 |---|---|---|---|---|---|
 | `machete.dropped.far` | first emulator file | 3.3584 UNDER | 3.3584 UNDER | 4.4912 UNDER | 5.3434 |
 | `lantern.dropped.far` | first emulator file | 3.3626 UNDER | 3.3626 UNDER | 4.4246 UNDER | 5.2720 |
-| `machete.take` (no. 1) | second emulator file | 4.3303 UNDER | — | 5.8686 | 6.3813 |
-| `machete.take.past` (no. 2) | second emulator file | 4.2891 UNDER | — | 5.9250 | 6.6064 |
+| `machete.take` (no. 1) | second emulator file | 4.3303 UNDER | 4.3303 UNDER | 5.8686 | 6.3813 |
+| `machete.take.past` (no. 2) | second emulator file | 4.2891 UNDER | 4.2891 UNDER | 5.9250 | 6.6064 |
 
-### What stands, and what is not yet run (written 10:12 AM MT from the clock)
+### What stands, and what is not yet run (written 11:03 AM MT from the clock)
 
 - Run and ended on `8a5d88116979acbffd4b908a7add6ce32b1fa954`: AFTER at 3, all four files (`after-emu1` rc 1 by its known finding, `after-emu2` rc 0, `after-places` rc 0, `after-reading` rc 0); the reading at 3.4585, both emulator files (rc 0, rc 0); the key back at 3.
-- Run and ended on main `6bb77535190828a032d26d6ceb7752ac7fada920`: BEFORE, the first emulator file (`before-emu1` rc 1 by its known finding).
-- In flight: BEFORE, the second emulator file (`before-emu2`).
-- NOT YET RUN: BEFORE, the two desktop files. So the 26 desktop records AFTER are not yet compared with BEFORE's (UNKNOWN whether equal): the table sets them beside my baseline of Dec 9 only, which was read on another tree (the site of main `c660244ee` with my branch), so a line that differs there says nothing yet about the engine's change.
+- Run and ended on main `6bb77535190828a032d26d6ceb7752ac7fada920`: BEFORE, both emulator files (`before-emu1` rc 1 and `before-emu2` rc 1, each by its known finding alone: a held line under 4.5).
+- In flight: BEFORE, the first desktop file (`before-places`).
+- NOT YET RUN: BEFORE, `tests/hands/reading.test.mjs`. Until both desktop files of BEFORE have ended, the 26 desktop records are not compared with BEFORE's (UNKNOWN whether equal).
 - The sha256 of the four test files: read at each change of the tree (raw lines above, equal each time); read again when all runs are over.
 
 ## The deputy's note n3740 (7:16 AM MT, Dec 10): my old folders read by git and du, and my least need. And slip 360.
@@ -630,7 +633,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: BEFORE on main: the second emulator file is in flight since 10:12 AM MT (about 50 minutes), then the two desktop files; then the 26 desktop records are compared, the sha256 of the four read again, and my tree put back on my branch.
+- Next: BEFORE on main: the first desktop file is in flight since 11:02 AM MT, then the second; then the 26 desktop records are compared, the sha256 of the four read again, and my tree put back on my branch.
 
 ## Asks
 
