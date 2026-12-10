@@ -1,0 +1,76 @@
+THE ONE LINE THAT READS THE CONTRACT; WHETHER A COMMIT HOLDS THE STILL'S CHANGE FOR SHEETS; THE FILM COMMAND
+tools_builder, 10:16 PM MT, Dec 9, 2026, for note n3677 (the deputy, 10:09 PM MT). No memory cut since the reading of
+9:56:40 PM. Nothing drawn, no page opened, no picture opened, no site built.
+MEASURED = read or run by me here. STATED = another's word. UNKNOWN = not measured.
+
+1. THE ONE LINE (MEASURED)
+
+Head: agent/tools-sheet-contract 3963c627008cca75df9d1acdc3701ccd708e703e, ONE commit over lead/batch20 d4b502630.
+File: tests/scenes/checks.ts alone, 6 lines for 6.
+  line 5      the import from src/core/draw.ts gains waterSheetsOf.
+  159 to 162  the comment: the contract holds the kind (BuiltWater); a sheet is known by the contract's own
+              waterSheetsOf; of the sheets it gives, the built ones are those that say is: 'water'.
+  167  BEFORE export const builtSheetsOf = (list: readonly unknown[]): BuiltSheet[] => list.filter((thing): thing is BuiltSheet => typeof thing === 'object' && thing !== null && (thing as { is?: unknown }).is === 'water');
+       AFTER  export const builtSheetsOf = (list: readonly unknown[]): BuiltSheet[] => waterSheetsOf(list as DrawList).filter((sheet): sheet is BuiltSheet => sheet.is === 'water');
+Lines 181 and 256 call it as before. The contract's waterSheetsOf (src/core/draw.ts 422 to 424) gives both kinds
+of sheet, the stand-in sheet and the built one; the checks want the built ones apart, so the line keeps those.
+Left as it is, and said here: line 164, the interface BuiltSheet. It is field for field the contract's BuiltWater
+(draw.ts 315 to 328); tsc holds the two together through line 167. One difference of the new line: a list that
+holds a thing that is no object (null) now throws where the old line passed it by. A DrawList holds none, and no
+test hands one in.
+
+NO TEST LINE MOVES.
+
+Runs, in out/work/water-wt (sparse; it lacks the made files under public/), named files only:
+  free before 1,427 MB; the switch changed 34 text files, need under 5 MB; free after 1,427 MB.
+  tests/scenes/checks.test.ts 8 of 8; tests/scenes/checks-parts.test.ts 10 of 10; src/core/draw.test.ts 11 of 11.
+  the eleven scene files that call the two checks (landing, crossing, causeway, roots, boardwalk, escape, flooded,
+  gate, heart, logrun, sideroom): 195 of 203. The eight reds are the same before and after, by name: each wants a
+  made file the sparse tree lacks (boardwalk 2, gate 2, causeway 1, crossing 1, landing 1, roots 1).
+  all 14 files: before 224 of 232, after 224 of 232. tsc rc 0 after.
+  RED: with the contract's waterSheetsOf broken (it gives no built sheet), the two checks files: the new line 12 of
+  18 red; the old line 18 of 18 green, since it did not read the contract. Both files put back; the tree clean.
+NOT RUN: tests/core, tests/tools, the parts check, a whole tree, any folder.
+At the switch git took the 27 link names under references/approved a sixth time; laid again (27, none opened).
+
+2. THE STILL'S CHANGE FOR SHEETS (S1, S2): NO COMMIT HOLDS IT (MEASURED)
+
+- No branch of mine holds a tools/lib/still-says.mjs that names a sheet. Two blobs exist: main's (the same on
+  c660244ee, 8b2bb151c and lead/batch20 d4b502630) and the flag branch's (agent/tools-still-flag bbf42429e), which
+  stays out.
+- It lies as paper on agent/tools-report (since 82da438be): water/four-test-lines.txt (the four lines before and
+  after, the runs R0 to R7), water/still-says.after.mjs (the whole after-version, 6 places changed),
+  water/still-sheets.test.new.mjs (4 new cases), water/still-lines.py and .txt (the measure).
+- The names against the engine's key on d4b502630: the page's list names a part's built sheets `sheets`
+  (src/core/standins.ts 987 to 993). My after-version reads `p.sheets`: THE SAME KEY. The record's two new keys,
+  builtSheets and builtSheetParts, and the words "built sheet of water" are tools' own, as S2 allowed.
+- The four files it touches or tests read on d4b502630 byte for byte as on c660244ee, where the paper was
+  measured: tools/still.mjs, tools/lib/still-says.mjs, tests/tools/still.test.mjs, tests/tools/still-says.test.mjs.
+  So the after-version applies as written.
+- On d4b502630 no file under src/ outside src/core/draw.ts calls builtWaterOf: no scene hands a built sheet yet.
+  So no still's sentence is untrue of a real list today. With the first scene that does, the still on batch20
+  would not count the sheet, and of a list with a sheet and no model it would say the world is drawn grey.
+- What it needs, on the deputy's word: a branch cut from d4b502630; tools/lib/still-says.mjs (the 6 places); the
+  four expects as named in the paper (still-says.test.mjs 12, 13; still.test.mjs 274, 279); the three handed-in
+  lists (still-says.test.mjs 7; still.test.mjs 263, 264); the 4 new cases, and one more on the tool's own page
+  beside still.test.mjs 261. FORECAST 30 minutes with the red runs.
+- Two things the deputy should know before the word. (a) The flag branch changes the same lines (the keys of
+  `things`, 274, 279): whichever lands second merges by hand. (b) The finding of n3669 bears on it: for a view the
+  tool counts the page's start, so a sheet built in a view's state and not at the start would not be counted.
+Nothing of it is built.
+
+3. WAS npm run film EVER RUN HERE WITHOUT --plan
+
+Through npm: NO, by what lies on disk. From memory I cannot vouch; my memory was cut many times.
+- out/work/STATE.md names no run of the command, with or without --plan.
+- The tree where tools/film.mjs lay (out/work/film-wt, now at e758e1a7c) has no "film" line in package.json. The
+  line lies on my machine in one tree alone, out/work/water-wt, since tonight's switch to batch20 (10:11 PM);
+  nothing ran it there.
+In the letter, the entry itself: YES, by its own test file, and only so. tests/tools/film-command.test.mjs 305 to
+340 starts `node tools/film.mjs` with no flag, with `--tier preview`, with one bare word, and with `--tier film
+--takes <a list that is not there>`. Each stops with rc 1 before a list or a take is read. First about 6:20 PM MT,
+Dec 9, uncommitted on agent/tools-film over 8cb80e37e; then at e0a2000ea and e758e1a7c.
+The command's function was also run by the tests without a plan, with a drawer made by code handed in (frames of
+96 by 54 made by code, a commit of forty 1s): small chunks under out/work/film-wt/out/work/tests/ (49 MB, 287
+files, ignored by git).
+No frame of the world was drawn by it at any time: DRAW is null in tools/film.mjs, and the test holds that line.
