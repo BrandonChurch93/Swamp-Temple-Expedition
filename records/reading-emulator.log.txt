@@ -1,0 +1,29 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/reading-emulator.test.mjs > the pick-up messages read in a session of the headset emulator, at the brightest and at the darkest place a message shows > stand at 4.5 to 1 or more against the shadow round them: the far words of each thing let go, and the words of each thing left behind at the shut way
+machete.dropped.far | held | 1.5 | 0.2984 | 0.6957 | 0.1721 | 293 | 3.3584 | 2.1408
+machete.dropped | beside | 4.2694 | 0.016 | 0.4659 | 0.0145 | 123 | 7.9993 | 7.8115
+lantern.dropped.far | held | 1.5 | 0.3009 | 0.6941 | 0.1713 | 275 | 3.3626 | 2.1207
+lantern.dropped | beside | 4.1808 | 0.042 | 0.4599 | 0.044 | 108 | 5.4213 | 5.5421
+lantern.leftBehind | held | 1.4522 | 0.0147 | 0.6117 | 0.0246 | 812 | 8.8652 | 10.2278
+machete.leftBehind | held | 1.4499 | 0.0149 | 0.645 | 0.0315 | 697 | 8.5318 | 10.7087
+
+ ❯  others  tests/hands/reading-emulator.test.mjs (1 test | 1 failed) 564839ms
+     × stand at 4.5 to 1 or more against the shadow round them: the far words of each thing let go, and the words of each thing left behind at the shut way 556093ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/hands/reading-emulator.test.mjs > the pick-up messages read in a session of the headset emulator, at the brightest and at the darkest place a message shows > stand at 4.5 to 1 or more against the shadow round them: the far words of each thing let go, and the words of each thing left behind at the shut way
+AssertionError: machete.dropped.far: letters 0.6957 against 0.1721 round them (ground 0.2984), in the emulator: expected 3.3584 to be greater than or equal to 4.5
+ ❯ tests/hands/reading-emulator.test.mjs:515:192
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:50:36
+   Duration  567.07s (transform 404ms, setup 0ms, import 2.05s, tests 564.84s, environment 0ms)
+
