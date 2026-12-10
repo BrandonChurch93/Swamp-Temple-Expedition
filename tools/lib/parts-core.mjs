@@ -313,7 +313,11 @@ export function endedFaults({ settings, repo, rows, lists }) {
   //     of the page as it opened, which for a view is not the view's state: it is never read as the view's;
   //   - a still of the world at the preset of the unit's own name, with no view and no tick asked for: its
   //     `standIns` is the list of the whole world that the `standins` view flags from, and a part that is not in
-  //     that list has no pixel in any view.
+  //     that list has no pixel in any view. Such a record is a frame's (the first frame of a resting take), and
+  //     the list in it is of the page as it opened, not of the frame's own draw (`listOf: opening`, or no word).
+  //     This kind alone reads such a list as a frame's, as it stands on main, and the line of a row read from
+  //     it says so (the lead's ruling of Dec 9, 2026, 11:44 PM MT). Whether the list of a page opened at a
+  //     unit's preset is the same as its first frame's is UNKNOWN until the real page proves it.
   // A kept file is the still's own record, or the record of `npm run keep` that holds it (`madeWith.record`).
   let kept = null;
   const keptOf = (unit) => {
@@ -331,7 +335,7 @@ export function endedFaults({ settings, repo, rows, lists }) {
           if (named(view)) {
             if (named(settings.views[view]) && record.view.ofState === true && listOfSaid(record) === LIST_OF.draw) kept.push({ file, unit: settings.views[view], kind: `a still of the view ${view}, drawn in the state the view names`, made: record.made, standIns: record.standIns, drawnAt });
           } else if ((record.view === undefined || record.view === null) && record.drawn.scene === WORLD_ADDRESS.scene && settings.units.includes(record.drawn.preset) && (record.drawn.tick ?? 0) === 0 && (record.drawn.index ?? 0) === 0) {
-            kept.push({ file, unit: record.drawn.preset, kind: `a still of the world at the preset ${record.drawn.preset}, no tick asked for`, made: record.made, standIns: record.standIns, drawnAt });
+            kept.push({ file, unit: record.drawn.preset, kind: `a still of the world at the preset ${record.drawn.preset}, no tick asked for`, listSays: 'the list read is of the page as it opened, not of the frame\'s own draw', made: record.made, standIns: record.standIns, drawnAt });
           }
         }
       }
@@ -376,7 +380,7 @@ export function endedFaults({ settings, repo, rows, lists }) {
       if (within === false) say(`the newest kept record that lists the stand-ins of \`${row.unit}\` (${record.file}, ${record.kind}) was drawn at the commit ${record.drawnAt}, and the commit ${commit} that ends the part is not in it: the record is of the tree before the part was ended`);
       drawn = record.drawnAt === null ? 'the record names no commit it was drawn at' : within === true ? `it was drawn at ${record.drawnAt}, which holds the commit ${commit}` : `it was drawn at ${record.drawnAt}, of which git could not tell whether it holds the commit ${commit}`;
     }
-    if (faults.length === before) lines.push({ id: row.id, says: `ended by rule ${rule} of ${file} at ${commit}, which lies behind the head; its id stands in none of the ${sourceFiles.length} tracked files under ${source} but its own list; ${measured.says} (${settings.layout}); the record read: ${record.file}, ${record.kind}, made ${record.made}: it holds ${record.standIns.length} stand-ins and the part is not among them; ${drawn}` });
+    if (faults.length === before) lines.push({ id: row.id, says: `ended by rule ${rule} of ${file} at ${commit}, which lies behind the head; its id stands in none of the ${sourceFiles.length} tracked files under ${source} but its own list; ${measured.says} (${settings.layout}); the record read: ${record.file}, ${record.kind}, made ${record.made}: ${record.listSays ? `${record.listSays}; ` : ''}it holds ${record.standIns.length} stand-ins and the part is not among them; ${drawn}` });
   }
   return { faults, lines };
 }

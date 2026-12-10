@@ -368,7 +368,7 @@ describe('a part that an addendum ends (addendum 012, rule 7)', () => {
     const alone = (text) => after(web(), { [kept]: null, [world]: text });
     const clean = alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor']));
     expect(clean.faults).toEqual([]);
-    expect(clean.ended.lines[0].says).toMatch(new RegExp(`the record read: ${world}, a still of the world at the preset ${sceneUnit}, no tick asked for, made 2026-12-03T19:00:00\\.000Z: it holds 1 stand-ins and the part is not among them`));
+    expect(clean.ended.lines[0].says).toMatch(new RegExp(`the record read: ${world}, a still of the world at the preset ${sceneUnit}, no tick asked for, made 2026-12-03T19:00:00\\.000Z: the list read is of the page as it opened, not of the frame's own draw; it holds 1 stand-ins and the part is not among them`));
     expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor', 'a.web'])).faults.join('\n')).toMatch(new RegExp(`\\(${world}, a still of the world at the preset ${sceneUnit}, no tick asked for\\) holds the part among the stand-ins`));
     // The still's own record writes `view: null` where no view was asked for: taken as well.
     expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor'], {}, { view: null })).faults).toEqual([]);
