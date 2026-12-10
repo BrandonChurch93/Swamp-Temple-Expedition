@@ -213,7 +213,7 @@ describe('the made stone of the gate', () => {
     }
     for (const m of models) {
       expect(m.unit).toBe(UNIT);
-      expect(m.standIn).toBe(false);
+      expect(m.standIn, m.part).toBe(rows.parts.some((row) => row.id === m.part && row.state === waits));
       expect(m.pose).toEqual({ p: [0, 0, 0], q: [0, 0, 0, 1] });
       expect(existsSync(resolve(ROOT, m.file)), m.file).toBe(true);
     }
@@ -301,5 +301,22 @@ describe('the made stone of the gate', () => {
       expect(readsStandIn(row.part, { parts: rows.parts.map((r) => (r.id === row.part ? { ...r, state: stateOf(row.part) === waits ? built : waits } : r)) }), row.part).toBe(stateOf(row.part) !== waits);
     }
     expect(readsStandIn(`${handedIn[0].part}-never-made`, rows)).toBe(false);
+  });
+  it('calls a flag that does not match its row a fault, both ways: a handed-in file that carries the flag while its row reads built, and one that carries none while its row reads stand-in', () => {
+    /** The files whose flag is not their row's word: the rule that the drawn files are held to above. */
+    const flagFaults = (models: readonly BuiltModel[]): string[] => models.filter((m) => m.standIn !== rows.parts.some((row) => row.id === m.part && row.state === waits)).map((m) => m.part);
+    const models = stoneOf(sources);
+    const stateOf = (part: string): string | undefined => rows.parts.find((row) => row.id === part)?.state;
+    const flagged = models.find((m) => stateOf(m.part) === waits)!;
+    const plain = models.find((m) => stateOf(m.part) === built)!;
+    expect(flagged).toBeDefined();
+    expect(plain).toBeDefined();
+    // As the page draws them each flag is its row's word, at rest and at every state of the route.
+    expect(flagFaults(models)).toEqual([]);
+    const files = new Set(models.map((m) => m.file));
+    for (const state of wayStates()) expect(flagFaults(modelsOf(drawn(UNIT, stateIn(UNIT, state))).filter((m) => files.has(m.file))), state).toEqual([]);
+    // A file of a built row that carries the flag; a file of a row that reads stand-in that carries none.
+    expect(flagFaults(models.map((m) => (m === plain ? { ...plain, standIn: true } : m)))).toEqual([plain.part]);
+    expect(flagFaults(models.map((m) => (m === flagged ? { ...flagged, standIn: false } : m)))).toEqual([flagged.part]);
   });
 });
