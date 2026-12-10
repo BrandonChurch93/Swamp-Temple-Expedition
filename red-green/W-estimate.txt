@@ -1,0 +1,47 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal):  M src/core/letters.test.ts; M src/core/letters.ts; M src/core/page-config.ts; M src/core/words.ts;?? src/core/w-estimate.test.ts;
+when: 6:42 AM MT, Dec 10
+what: AN ESTIMATE in node, NOT a reading of the page: the shader's sum of a line alone two pixels from a face at 9 pixels a capital, today and with the least reach at 3 and at 3.4586, from the pictures of the 8 messages and hands' three numbers. Scratch file src/core/w-estimate.test.ts over the laid tree (uncommitted); moved out of the tree after the run, kept as out/work/red-green/W-estimate.test.ts.txt. (A first run of this file read four keys by wrong names and printed NaN; this is the second, with the numbers taken from wordsNumbers.)
+command: timeout 250 npx vitest run src/core/w-estimate.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | src/core/w-estimate.test.ts > estimate
+keys: spread 2.4 2.4; strength 0.85 1; soft 12; stronger 1 wholeAt 0.55; sharper 1
+hands: shade today 1 - shadow/ground = 0.4233 (ratio 3.3575); needed for 4.5: shade 0.6122
+
+sheet read over 1 of a pixel's span; 4173 places two pixels from a face in the 8 messages at 9 pixels a capital
+  near shadow there (quarter / median / three quarters): 0.000 / 0.007 / 0.041; wide picture: 0.102 / 0.145 / 0.181; widened at 3: 0.098 / 0.256 / 0.442; at 3.4586: 0.224 / 0.432 / 0.588
+  share fitted to hands' reading of today: share 0.4869; today's median shade 0.4233 (ratio 3.357)
+    least 3: median shade 0.5711, ratio at the median 4.189; places at 4.5 or over 1775 of 4173
+    least 3.4586: median shade 0.6888, ratio at the median 5.220; places at 4.5 or over 2557 of 4173
+  share 1 (a ground as light as the letters' whole-at): share 1.0000; today's median shade 0.8358 (ratio 7.533)
+    least 3: median shade 0.9410, ratio at the median 11.028; places at 4.5 or over 3803 of 4173
+    least 3.4586: median shade 1.0000, ratio at the median 14.914; places at 4.5 or over 3961 of 4173
+  share by the ground as hands read it: share 0.6360; today's median shade 0.5445 (ratio 4.011)
+    least 3: median shade 0.7044, ratio at the median 5.395; places at 4.5 or over 2722 of 4173
+    least 3.4586: median shade 0.8276, ratio at the median 7.351; places at 4.5 or over 3233 of 4173
+
+sheet read over 0.5 of a pixel's span; 4173 places two pixels from a face in the 8 messages at 9 pixels a capital
+  near shadow there (quarter / median / three quarters): 0.000 / 0.003 / 0.031; wide picture: 0.102 / 0.144 / 0.180; widened at 3: 0.098 / 0.256 / 0.442; at 3.4586: 0.224 / 0.432 / 0.588
+  share fitted to hands' reading of today: share 0.4921; today's median shade 0.4233 (ratio 3.357)
+    least 3: median shade 0.5745, ratio at the median 4.213; places at 4.5 or over 1799 of 4173
+    least 3.4586: median shade 0.6920, ratio at the median 5.254; places at 4.5 or over 2581 of 4173
+  share 1 (a ground as light as the letters' whole-at): share 1.0000; today's median shade 0.8329 (ratio 7.468)
+    least 3: median shade 0.9409, ratio at the median 11.027; places at 4.5 or over 3801 of 4173
+    least 3.4586: median shade 1.0000, ratio at the median 14.914; places at 4.5 or over 3961 of 4173
+  share by the ground as hands read it: share 0.6360; today's median shade 0.5404 (ratio 3.985)
+    least 3: median shade 0.7032, ratio at the median 5.382; places at 4.5 or over 2721 of 4173
+    least 3.4586: median shade 0.8258, ratio at the median 7.312; places at 4.5 or over 3231 of 4173
+
+ ✓ |others| src/core/w-estimate.test.ts (1 test) 1432ms
+   ✓ estimate  1431ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:42:01
+   Duration  1.90s (transform 167ms, setup 0ms, import 299ms, tests 1.43s, environment 0ms)
+
+--- end of output ---
+rc 0

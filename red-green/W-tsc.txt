@@ -1,0 +1,8 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 363e9a48e1d5a1a32281ec0cfc5c8ac91ee94bdb
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 6:45 AM MT, Dec 10
+what: On the head 363e9a48e: the types of the whole tree (tsc, no output written).
+command: timeout 280 npx tsc --noEmit -p tsconfig.json
+--- output, raw ---
+--- end of output ---
+rc 0

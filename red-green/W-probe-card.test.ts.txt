@@ -1,0 +1,40 @@
+import { it } from 'vitest';
+import { resolve } from 'node:path';
+import { readRawConfig } from './config-facts.ts';
+import { letterPicture } from './letters.ts';
+import { leastReachShortPx, widestShadowAt, wordsNumbers } from './words.ts';
+import { wordsFont } from './words-font.ts';
+it('probe', () => {
+  const C = readRawConfig(resolve(__dirname, '..', '..')) as any;
+  const look = wordsNumbers(C.engine, C.clock.tickHz);
+  const texts: string[] = [];
+  for (const item of C.messages.items) for (const key of ['take', 'dropped', 'leftBehind']) if (typeof item[key] === 'string') texts.push(item[key]);
+  for (const item of C.messages.neededLater) if (typeof item.dropped === 'string') texts.push(item.dropped);
+  for (const text of texts) {
+    const p = letterPicture(wordsFont(), text, look);
+    const [W, H] = [p.widthPx, p.heightPx];
+    const widePx = Math.round(p.wideLetterHeights * p.pixelsPerLetterHeight);
+    const dropPx = Math.round(look.shadowDropLetterHeights * p.pixelsPerLetterHeight);
+    // within the wide reach (Chebyshev) of a lowered letter pixel
+    const low = new Uint8Array(W * H);
+    for (let j = dropPx; j < H; j += 1) for (let i = 0; i < W; i += 1) if (p.data[2 * ((j - dropPx) * W + i)] > 0) low[j * W + i] = 1;
+    const rowMax = new Uint8Array(W * H);
+    for (let j = 0; j < H; j += 1) { let last = -1e9; const next = new Int32Array(W).fill(1e9); let n = 1e9; for (let i = W - 1; i >= 0; i -= 1) { if (low[j * W + i]) n = i; next[i] = n; } for (let i = 0; i < W; i += 1) { if (low[j * W + i]) last = i; if (i - last <= widePx || next[i] - i <= widePx) rowMax[j * W + i] = 1; } }
+    const within = new Uint8Array(W * H);
+    for (let i = 0; i < W; i += 1) { let last = -1e9; const next = new Int32Array(H).fill(1e9); let n = 1e9; for (let j = H - 1; j >= 0; j -= 1) { if (rowMax[j * W + i]) n = j; next[j] = n; } for (let j = 0; j < H; j += 1) { if (rowMax[j * W + i]) last = j; if (j - last <= widePx || next[j] - j <= widePx) within[j * W + i] = 1; } }
+    const out: string[] = [];
+    for (const [capitalPx, least] of [[9, 1e9], [4, 1e9], [9, 3], [9, 3.45], [4, 3], [3, 3], [3.5, 3.45]]) {
+      const shortPx = leastReachShortPx(capitalPx, { near: p.reachLetterHeights, wide: p.wideLetterHeights }, least);
+      const scale = p.pixelsPerLetterHeight / capitalPx;
+      const read = (x: number, y: number): number => { const [i, j] = [Math.floor(x * scale), Math.floor(y * scale)]; return i >= 0 && j >= 0 && i < W && j < H ? p.data[2 * (j * W + i) + 1] : 0; };
+      let [zero, litZero, maxZero, far, litFar] = [0, 0, 0, 0, 0];
+      for (let j = 1; j < H; j += 3) for (let i = 1; i < W; i += 3) {
+        const w = widestShadowAt(read, (i + 0.5) / scale, (j + 0.5) / scale, shortPx);
+        if (p.wide[j * W + i] === 0) { zero += 1; if (w !== 0) { litZero += 1; maxZero = Math.max(maxZero, w); } }
+        if (!within[j * W + i]) { far += 1; if (w !== 0 || p.data[2 * (j * W + i)] !== 0) litFar += 1; }
+      }
+      out.push(`c${capitalPx}/least${least}: short ${shortPx.toFixed(2)}px=${(shortPx * scale).toFixed(1)}pic; wide0 ${zero} lit ${litZero} max ${maxZero}; far ${far} lit ${litFar}`);
+    }
+    console.log(text, W, H, widePx, dropPx, '\n  ' + out.join('\n  '));
+  }
+});

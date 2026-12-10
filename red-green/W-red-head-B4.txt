@@ -1,0 +1,70 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 363e9a48e1d5a1a32281ec0cfc5c8ac91ee94bdb
+tree against that head (git status --short -- src tests; nothing listed = equal):  M src/core/words.ts;
+when: 6:43 AM MT, Dec 10
+what: RED on the head 363e9a48e with ONE broken place, copy B4 of out/work/red-green/W-break.py.txt (the tree differs from the head by that one line; B10 is in config/showcase.json, which the line above does not list).
+command: timeout 250 npx vitest run src/core/letters.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| src/core/letters.test.ts (25 tests | 2 failed) 1029ms
+     ✓ fills a shape by how much of each pixel it covers, with no sample taken 3ms
+     ✓ fills a slanted edge to the share of each pixel under it 1ms
+     ✓ sets a line as wide as its letters, one after another, in heights of a capital 4ms
+     ✓ fills a line into two channels: the letters whole, and their shadow lower and soft 10ms
+     ✓ fills the stronger shadow as a third picture: the same lowered letters softened further, with no step in it, and a line that names no wider reach is filled as before 18ms
+     ✓ moves two letters together or apart where the font says so: the line is shorter, and the second letter stands nearer 1ms
+     ✓ fills a line that would be too wide smaller, and never wider than allowed 1ms
+     ✓ turns a line to the eyes about its own place, upright, and never with the head 1ms
+     ✓ holds every letter of every message of the config 2ms
+     ✓ sets the longest message inside the widest picture at the size of the config 2ms
+     ✓ fills the same text into the same bytes, on every machine 25ms
+     ✓ shows whole where the list says neither how long it has stood nor when it goes, as before the fade was built 0ms
+     ✓ comes from nothing at its first tick to whole after engine.wordsFadeInSeconds, never falling on the way, and stays whole 1ms
+     ✓ goes from whole to nothing over engine.wordsFadeOutSeconds before the tick it is gone, and the two meet as a product 0ms
+     ✓ are the keys of engine, and the stronger shadow of the fallback is one key 2ms
+     ✓ is the key engine.wordsSheetSharperSteps, never under 0 0ms
+     ✓ at 0 reads the sheet as before the key: the drawer's own choice of size, and no word of the read changes 1ms
+     ✓ over 0 changes the read alone: the same shader with the sheet read that many sizes sharper 1ms
+     ✓ N1: is the key engine.wordsStrongerShadowLeastReachPx, never under 0 0ms
+     ✓ N2: at 0 the two shaders are the shaders of before the key, to the word 1ms
+     ✓ N3: lacks nothing for a line drawn large: none of the desktop readings is touched  371ms
+     × N4: for a line drawn small it is the pixels the near shadow lacks, with no step, and never past the wide part 6ms
+     ✓ N5: the widened shadow is the darkest of the sheet's shadow within the pixels that lack  560ms
+     × N6: never a card: beyond the reach from any stroke the widened shadow is nothing, in every message 15ms
+     ✓ N7: over 0 the shader of a line alone reads the shadow at the twelve places of the list, and no other shader changes 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/core/letters.test.ts > the least reach of the stronger shadow for a line drawn small > N4: for a line drawn small it is the pixels the near shadow lacks, with no step, and never past the wide part
+AssertionError: 0.05: expected 3 to be less than or equal to 0.042500000001
+ ❯ src/core/letters.test.ts:533:48
+    531|       const short = leastReachShortPx(c, reaches, least);
+    532|       expect(short).toBeGreaterThanOrEqual(0);
+    533|       expect(reaches.near * c + short, `${c}`).toBeLessThanOrEqual(rea…
+       |                                                ^
+    534|       expect(Math.abs(short - last), `${c}`).toBeLessThanOrEqual(0.05 …
+    535|       last = short;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| src/core/letters.test.ts > the least reach of the stronger shadow for a line drawn small > N6: never a card: beyond the reach from any stroke the widened shadow is nothing, in every message
+AssertionError: expected 999999998.3125 to be close to 5.90625, received difference is 999999992.40625, but expected 5e-10
+ ❯ src/core/letters.test.ts:618:22
+    616|         // The most the bound allows at this size: the least set far o…
+    617|         const most = leastReachShortPx(capitalPx, reachesOf(p), 1e9);
+    618|         expect(most).toBeCloseTo((p.wideLetterHeights - p.reachLetterH…
+       |                      ^
+    619|         // Inside the line's box, beyond the wide part's reach from an…
+    620|         const far = count(capitalPx, most, (at) => inReach[at] === 0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 23 passed (25)
+   Start at  13:43:15
+   Duration  1.58s (transform 235ms, setup 0ms, import 384ms, tests 1.03s, environment 0ms)
+
+--- end of output ---
+rc 1

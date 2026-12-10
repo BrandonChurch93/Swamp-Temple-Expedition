@@ -1,0 +1,11 @@
+// Scratch, never committed (note n3731, N2): the sha256 of the four texts of the words' shaders as main has them.
+import { createHash } from 'node:crypto';
+import { it } from 'vitest';
+import { wordsFragments } from './words.ts';
+
+it('prints the sha256 of the four shader texts', () => {
+  const [f0, f1] = [wordsFragments(0), wordsFragments(1)];
+  const texts = [f0.among, f0.alone, f1.among, f1.alone];
+  console.log(`sha256 of JSON.stringify([among at 0, alone at 0, among at 1, alone at 1]): ${createHash('sha256').update(JSON.stringify(texts), 'utf8').digest('hex')}`);
+  console.log(`lengths: ${texts.map((t) => t.length).join(', ')}`);
+});

@@ -1,0 +1,10 @@
+// A scratch measure for n3731, never committed: the length of the cut of the config the page carries.
+import { resolve } from 'node:path';
+import { it } from 'vitest';
+import { readRawConfig } from './config-facts.ts';
+import { cutForPage } from './page-config.ts';
+it('measure', () => {
+  const whole = readRawConfig(resolve(__dirname, '..', '..')) as Record<string, any>;
+  const text = JSON.stringify(cutForPage(whole));
+  console.log(`the cut of the config the page carries: ${text.length} characters; a tenth of the whole config: ${(JSON.stringify(whole).length / 10).toFixed(1)}; holds the key of the least reach: ${text.includes('"wordsStrongerShadowLeastReachPx":')}`);
+});

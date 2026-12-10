@@ -1,0 +1,85 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 363e9a48e1d5a1a32281ec0cfc5c8ac91ee94bdb
+tree against that head (git status --short -- src tests; nothing listed = equal): ?? src/core/w-probe.test.ts;
+when: 6:45 AM MT, Dec 10
+what: A PROBE on the head 363e9a48e, not a test of the tree (scratch src/core/w-probe.test.ts, untracked, kept as out/work/red-green/W-probe-card.test.ts.txt): for each of the 8 messages, at a capital in pixels and a least, how many sampled places (every third pixel each way) hold a widened shadow where the wide picture's BYTE is 0 (wide0 .. lit .. max of 255) and where the place lies beyond the wide reach from any lowered stroke by geometry (far .. lit). least1000000000 = the most the bound allows.
+command: timeout 200 npx vitest run src/core/w-probe.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | src/core/w-probe.test.ts > probe
+Take the machete. 1392 290 81 5 
+  c9/least1000000000: short 5.91px=63.0pic; wide0 14133 lit 3242 max 100; far 6596 lit 0
+  c4/least1000000000: short 2.63px=63.0pic; wide0 14133 lit 3242 max 100; far 6596 lit 0
+  c9/least3: short 1.31px=14.0pic; wide0 14133 lit 0 max 0; far 6596 lit 0
+  c9/least3.45: short 1.76px=18.8pic; wide0 14133 lit 0 max 0; far 6596 lit 0
+  c4/least3: short 2.25px=54.0pic; wide0 14133 lit 689 max 18; far 6596 lit 0
+  c3/least3: short 1.97px=63.0pic; wide0 14133 lit 3242 max 100; far 6596 lit 0
+  c3.5/least3.45: short 2.30px=63.0pic; wide0 14133 lit 3242 max 100; far 6596 lit 0
+Pick up your machete. 1648 336 81 5 
+  c9/least1000000000: short 5.91px=63.0pic; wide0 24411 lit 3936 max 95; far 16216 lit 0
+  c4/least1000000000: short 2.63px=63.0pic; wide0 24411 lit 3936 max 95; far 16216 lit 0
+  c9/least3: short 1.31px=14.0pic; wide0 24411 lit 0 max 0; far 16216 lit 0
+  c9/least3.45: short 1.76px=18.8pic; wide0 24411 lit 0 max 0; far 16216 lit 0
+  c4/least3: short 2.25px=54.0pic; wide0 24411 lit 905 max 23; far 16216 lit 0
+  c3/least3: short 1.97px=63.0pic; wide0 24411 lit 3936 max 95; far 16216 lit 0
+  c3.5/least3.45: short 2.30px=63.0pic; wide0 24411 lit 3936 max 95; far 16216 lit 0
+Your machete is still in the mooring post. 2904 336 81 5 
+  c9/least1000000000: short 5.91px=63.0pic; wide0 41183 lit 6916 max 105; far 27003 lit 0
+  c4/least1000000000: short 2.63px=63.0pic; wide0 41183 lit 6916 max 105; far 27003 lit 0
+  c9/least3: short 1.31px=14.0pic; wide0 41183 lit 0 max 0; far 27003 lit 0
+  c9/least3.45: short 1.76px=18.8pic; wide0 41183 lit 0 max 0; far 27003 lit 0
+  c4/least3: short 2.25px=54.0pic; wide0 41183 lit 1634 max 26; far 27003 lit 0
+  c3/least3: short 1.97px=63.0pic; wide0 41183 lit 6916 max 105; far 27003 lit 0
+  c3.5/least3.45: short 2.30px=63.0pic; wide0 41183 lit 6916 max 105; far 27003 lit 0
+Take the lantern. 1320 290 81 5 
+  c9/least1000000000: short 5.91px=63.0pic; wide0 13449 lit 3114 max 103; far 6170 lit 0
+  c4/least1000000000: short 2.63px=63.0pic; wide0 13449 lit 3114 max 103; far 6170 lit 0
+  c9/least3: short 1.31px=14.0pic; wide0 13449 lit 0 max 0; far 6170 lit 0
+  c9/least3.45: short 1.76px=18.8pic; wide0 13449 lit 0 max 0; far 6170 lit 0
+  c4/least3: short 2.25px=54.0pic; wide0 13449 lit 673 max 20; far 6170 lit 0
+  c3/least3: short 1.97px=63.0pic; wide0 13449 lit 3114 max 103; far 6170 lit 0
+  c3.5/least3.45: short 2.30px=63.0pic; wide0 13449 lit 3114 max 103; far 6170 lit 0
+Pick up your lantern. 1578 336 81 5 
+  c9/least1000000000: short 5.91px=63.0pic; wide0 23471 lit 3775 max 98; far 15430 lit 0
+  c4/least1000000000: short 2.63px=63.0pic; wide0 23471 lit 3775 max 98; far 15430 lit 0
+  c9/least3: short 1.31px=14.0pic; wide0 23471 lit 0 max 0; far 15430 lit 0
+  c9/least3.45: short 1.76px=18.8pic; wide0 23471 lit 0 max 0; far 15430 lit 0
+  c4/least3: short 2.25px=54.0pic; wide0 23471 lit 851 max 23; far 15430 lit 0
+  c3/least3: short 1.97px=63.0pic; wide0 23471 lit 3775 max 98; far 15430 lit 0
+  c3.5/least3.45: short 2.30px=63.0pic; wide0 23471 lit 3775 max 98; far 15430 lit 0
+Your lantern is still on its hook at the dock. 3004 290 81 5 
+  c9/least1000000000: short 5.91px=63.0pic; wide0 26847 lit 6947 max 103; far 11319 lit 0
+  c4/least1000000000: short 2.63px=63.0pic; wide0 26847 lit 6947 max 103; far 11319 lit 0
+  c9/least3: short 1.31px=14.0pic; wide0 26847 lit 0 max 0; far 11319 lit 0
+  c9/least3.45: short 1.76px=18.8pic; wide0 26847 lit 0 max 0; far 11319 lit 0
+  c4/least3: short 2.25px=54.0pic; wide0 26847 lit 1528 max 25; far 11319 lit 0
+  c3/least3: short 1.97px=63.0pic; wide0 26847 lit 6947 max 103; far 11319 lit 0
+  c3.5/least3.45: short 2.30px=63.0pic; wide0 26847 lit 6947 max 103; far 11319 lit 0
+Pick up the stone disc. 1646 332 81 5 
+  c9/least1000000000: short 5.91px=63.0pic; wide0 23560 lit 3800 max 102; far 14769 lit 0
+  c4/least1000000000: short 2.63px=63.0pic; wide0 23560 lit 3800 max 102; far 14769 lit 0
+  c9/least3: short 1.31px=14.0pic; wide0 23560 lit 0 max 0; far 14769 lit 0
+  c9/least3.45: short 1.76px=18.8pic; wide0 23560 lit 0 max 0; far 14769 lit 0
+  c4/least3: short 2.25px=54.0pic; wide0 23560 lit 841 max 18; far 14769 lit 0
+  c3/least3: short 1.97px=63.0pic; wide0 23560 lit 3800 max 102; far 14769 lit 0
+  c3.5/least3.45: short 2.30px=63.0pic; wide0 23560 lit 3800 max 102; far 14769 lit 0
+Pick up the idol. 1246 332 81 5 
+  c9/least1000000000: short 5.91px=63.0pic; wide0 17380 lit 2964 max 102; far 10296 lit 0
+  c4/least1000000000: short 2.63px=63.0pic; wide0 17380 lit 2964 max 102; far 10296 lit 0
+  c9/least3: short 1.31px=14.0pic; wide0 17380 lit 0 max 0; far 10296 lit 0
+  c9/least3.45: short 1.76px=18.8pic; wide0 17380 lit 0 max 0; far 10296 lit 0
+  c4/least3: short 2.25px=54.0pic; wide0 17380 lit 688 max 17; far 10296 lit 0
+  c3/least3: short 1.97px=63.0pic; wide0 17380 lit 2964 max 102; far 10296 lit 0
+  c3.5/least3.45: short 2.30px=63.0pic; wide0 17380 lit 2964 max 102; far 10296 lit 0
+
+ ✓ |others| src/core/w-probe.test.ts (1 test) 2561ms
+   ✓ probe  2560ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:45:55
+   Duration  3.09s (transform 202ms, setup 0ms, import 341ms, tests 2.56s, environment 0ms)
+
+--- end of output ---
+rc 0

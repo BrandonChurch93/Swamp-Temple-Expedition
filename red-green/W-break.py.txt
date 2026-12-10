@@ -1,0 +1,19 @@
+# W-break.py.txt: the broken copies of n3731 (way 3). python3 W-break.py.txt <name>: patches ONE place of the working tree
+# (asserting the old text stands there once). Each copy is restored after its run by cp from the keep copy and checked by cmp.
+import sys
+W='src/core/words.ts'; C='config/showcase.json'
+B={
+ 'B1':(W,"    leastReachPx: e.wordsStrongerShadowLeastReachPx > 0 ? e.wordsStrongerShadowLeastReachPx : 0,","    leastReachPx: e.wordsStrongerShadowLeastReachPx,"),
+ 'B2':(W,"  if (!(leastReachPx > 0)) return { uniform: '', top: '', widen: '', shadow: 't.g' };","  if (!(leastReachPx > 0)) return { uniform: '', top: '  vec2 pxAcross = dFdx(vUv);\\n', widen: '', shadow: 't.g' };"),
+ 'B3':(W,"  return Math.max(0, Math.min(leastPx - reaches.near * capitalPx, (reaches.wide - reaches.near) * capitalPx));","  return Math.min(leastPx - reaches.near * capitalPx, (reaches.wide - reaches.near) * capitalPx);"),
+ 'B4':(W,"  return Math.max(0, Math.min(leastPx - reaches.near * capitalPx, (reaches.wide - reaches.near) * capitalPx));","  return Math.max(0, leastPx - reaches.near * capitalPx);"),
+ 'B5':(W,"  for (const [across, down] of LEAST_REACH_RING) widest = Math.max(widest, read(x + across * shortPx, y + down * shortPx));\n",""),
+ 'B6':(W,"widest = Math.max(widest, read(x + across * shortPx, y + down * shortPx));","widest = Math.max(widest, read(x + 2 * across * shortPx, y + 2 * down * shortPx));"),
+ 'B7':(W,"  const places = LEAST_REACH_RING.map(","  const places = LEAST_REACH_RING.slice(1).map("),
+ 'B8':(W,"max(0.0, min(uLeastReach - uReaches.x * capitalPx, (uReaches.y - uReaches.x) * capitalPx)) : 0.0;","max(0.0, uLeastReach - uReaches.x * capitalPx) : 0.0;"),
+ 'B9':(W,"    shadow: 'nearShadow',","    shadow: 't.g',"),
+ 'B10':(C,'    "wordsStrongerShadowLeastReachPx": 3,','    "wordsStrongerShadowLeastReachPx": 3.6,'),
+}
+f,old,new=B[sys.argv[1]]
+s=open(f,encoding='utf-8').read(); assert s.count(old)==1, (sys.argv[1], s.count(old))
+open(f,'w',encoding='utf-8').write(s.replace(old,new)); print(sys.argv[1],'laid in',f)

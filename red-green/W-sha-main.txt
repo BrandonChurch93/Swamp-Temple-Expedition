@@ -1,0 +1,22 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal): ?? src/core/w-sha-main.test.ts;
+when: 6:30 AM MT, Dec 10
+what: n3731, N2, BEFORE the change: the sha256 of the four texts of the words' shaders on main 6bb775351 (src/core/words.ts as main has it; the one file listed in the tree line is the scratch test that prints it, out/work/red-green/W-sha-main.test.ts.txt, never committed).
+command: timeout 250 npx vitest run src/core/w-sha-main.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | src/core/w-sha-main.test.ts > prints the sha256 of the four shader texts
+sha256 of JSON.stringify([among at 0, alone at 0, among at 1, alone at 1]): ec4a28a6aa0c2bf33be065398cf915e3ea728189f5c7109d72434249e93c9b72
+lengths: 1395, 2050, 1973, 2628
+
+ ✓ |others| src/core/w-sha-main.test.ts (1 test) 5ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:30:21
+   Duration  448ms (transform 164ms, setup 0ms, import 244ms, tests 5ms, environment 0ms)
+
+--- end of output ---
+rc 0

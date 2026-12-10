@@ -1,0 +1,40 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 363e9a48e1d5a1a32281ec0cfc5c8ac91ee94bdb
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 6:44 AM MT, Dec 10
+what: RED on the head 363e9a48e, found by running the files beside: src/core/page-config.test.ts alone. Its line 62 holds the page's cut of the config under 2700 characters; with the new key the cut is 2704. An existing line of a sixth file: NOT touched, named to the deputy.
+command: timeout 200 npx vitest run src/core/page-config.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| src/core/page-config.test.ts (7 tests | 1 failed) 20ms
+     ✓ holds the keys the page reads, with the whole config's values 6ms
+     ✓ carries the two caps of the window, which the page reads, and not their note 1ms
+     ✓ carries the name of the browser feature a headset needs, which the page asks about, and nothing else of the host 0ms
+     × holds no note, no quoted words, no address and no name of a service 5ms
+     ✓ fails loudly when the config lacks a key of the cut 4ms
+     ✓ answers the keys that are there, at any depth 2ms
+     ✓ throws on a key the cut lacks, with its path: never a silent undefined 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/core/page-config.test.ts > the cut of the config that the page carries > holds no note, no quoted words, no address and no name of a service
+AssertionError: expected 2704 to be less than 2700
+ ❯ src/core/page-config.test.ts:62:25
+     60|     // shadow's wide part (Dec 4, 2026; 2,500 was the bound before the…
+     61|     // letters' sheet (Dec 5, 2026; 2,600 was the bound before it).
+     62|     expect(text.length).toBeLessThan(2700);
+       |                         ^
+     63|     expect(text.length).toBeLessThan(JSON.stringify(whole).length / 10…
+     64|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  13:44:18
+   Duration  257ms (transform 46ms, setup 0ms, import 65ms, tests 20ms, environment 0ms)
+
+--- end of output ---
+rc 1
