@@ -1,0 +1,399 @@
+// A scratch measure for note n3772 (the deputy to far, Dec 10, 2026, 4:37 PM MT; the lead's ruling lead-1635, point 1):
+// the six holes beside the flooded room's three joined floors. Can a walker's feet come to stand over one, under the
+// walk's own code, and how near do they come. The case is named in plan-n3772.md before this file is run.
+// The walker is moved by the walk's own step alone: stepState (src/walk/state.ts). Nothing is drawn; no page is opened.
+// This file is no part of the repo: it lies untracked while it runs and is moved out after.
+import { describe, expect, it, vi } from 'vitest';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { passNow } from '../src/creatures/alligator/pass.ts';
+import { alligatorNumbers } from '../src/creatures/alligator/rig.ts';
+import { buildOf } from '../src/perform/numbers.ts';
+import { perform } from '../src/perform/take.ts';
+import { joinsOf } from '../src/scenes/logrun/blockout.ts';
+import { boatLists } from '../src/walk/boats.ts';
+import type { Floor, Shape, TickEvent, TickInputs, WorldState } from '../src/walk/contract.ts';
+import { awayFrom, moveToward } from '../src/walk/drive.ts';
+import { edgeLists } from '../src/walk/edges.ts';
+import { behindLists, cornerLists, crossingLists, dropList, passLists, playFree, type Animal, type FreeList } from '../src/walk/free.ts';
+import { bottomOf, gapOrDepth, inside, topOf, turned } from '../src/walk/geometry.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { floorAt, floorsIn, makeWorld, movingOf, noFloorBoxes, setBackPresets, standAt, stepState, stillInputs } from '../src/walk/state.ts';
+import { floorUnder } from '../src/walk/steps.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+import { allStates } from '../src/walk/table.ts';
+import { speedInWaterMps } from '../src/walk/timing.ts';
+
+const LONG_MS = 60 * 60 * 1000;
+vi.setConfig({ testTimeout: LONG_MS, hookTimeout: LONG_MS });
+
+const UNIT = 'flooded';
+/** Deeper than this inside a hole's box counts as over it, in metres: the hair the walk's own driving counts as reached (src/walk/drive.ts, REACHED_M). */
+const OVER_M = 1e-6;
+/** The hair of the walk's own sums (src/walk/state.ts, line 18: EPS_M, not exported). */
+const HAIR_M = 1e-9;
+/** How far before and after a hole the walker is stood to press at it, in metres: half a tread of the stair. */
+const OFF_M = 0.15;
+const PRESS_SECONDS = 5;
+const OUT = process.env.N3772_OUT ?? resolve(__dirname, '..', 'out', 'work', 'n3772');
+
+const lines: string[] = [];
+const say = (line: string): void => { lines.push(line); console.log(line); };
+const r6 = (v: number): number => Math.round(v * 1e6) / 1e6;
+const at2 = (p: readonly number[]): string => `x ${p[0].toFixed(6)}, z ${p[p.length === 3 ? 2 : 1].toFixed(6)}`;
+
+interface Rect { x0: number; x1: number; z0: number; z1: number; by: string }
+interface Hole { n: number; join: string; joinTopY: number; joinX: number; side: -1 | 1; rects: Rect[] }
+
+const rectOf = (s: Shape): { x0: number; x1: number; z0: number; z1: number } | null =>
+  s.kind === 'box' && s.turnYDeg === 0 ? { x0: s.centre[0] - s.size[0] / 2, x1: s.centre[0] + s.size[0] / 2, z0: s.centre[2] - s.size[2] / 2, z1: s.centre[2] + s.size[2] / 2 } : null;
+
+/** How far a point of the plan lies from a box of the plan: 0 on its edge, less than 0 inside it by as much as the nearest edge is away. */
+const signedTo = (r: Rect, x: number, z: number): number => {
+  if (x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1) return -Math.min(x - r.x0, r.x1 - x, z - r.z0, r.z1 - z);
+  return Math.hypot(Math.max(r.x0 - x, 0, x - r.x1), Math.max(r.z0 - z, 0, z - r.z1));
+};
+const signed = (h: Hole, x: number, z: number): number => Math.min(...h.rects.map((r) => signedTo(r, x, z)));
+
+const sorted = (list: number[]): number[] => {
+  const out: number[] = [];
+  for (const v of [...list].sort((a, b) => a - b)) if (out.length === 0 || v - out[out.length - 1] > 1e-7) out.push(v);
+  return out;
+};
+
+describe('n3772: the six holes beside the flooded room\'s joined floors', () => {
+  it('measures, by the walk\'s own step, whether the feet come over a hole and how near they come', () => {
+    const root = resolve(__dirname, '..');
+    const sources = readWalkSources(root);
+    const cfg = sources.config;
+    const world = makeWorld(sources, gatherSystems());
+    const halfM = cfg.walk.bodyWidthM / 2;
+    const riseM = cfg.walk.build.stepRiseM;
+    const eyeM = cfg.walk.eyeHeightM;
+    say(`N3772 FIGURES tickHz ${cfg.clock.tickHz}; bodyWidthM ${cfg.walk.bodyWidthM}; stepRiseM ${riseM}; walkSpeedMps ${cfg.walk.walkSpeedMps}; runSpeedMps ${cfg.walk.runSpeedMps}; eyeHeightM ${eyeM}; systems ${world.systems.map((s) => s.name).join(', ')}`);
+    say(`N3772 GROUND floors ${world.ground.floors.length}; solids ${world.ground.solids.length}; waters ${world.ground.waters.length}; boxes with no floor of the walk ${noFloorBoxes(world).length}`);
+
+    // ----- 1. The joins and the holes beside them, from the ground the walk is given (world/layout.json through the systems) and joinsOf.
+    const joins = joinsOf(sources, UNIT);
+    const holes: Hole[] = [];
+    joins.forEach((join, j) => {
+      const box = rectOf(join.shape);
+      say(`N3772 JOIN ${j + 1} "${join.name}" part ${join.part}: ${box ? `x ${box.x0.toFixed(6)} to ${box.x1.toFixed(6)}, z ${box.z0.toFixed(6)} to ${box.z1.toFixed(6)}, top y ${topOf(join.shape).toFixed(6)}, bottom y ${bottomOf(join.shape).toFixed(6)}` : 'no box that lies straight: its holes are UNKNOWN'}`);
+      if (!box) return;
+      const top = topOf(join.shape);
+      const others = [...world.ground.floors.filter((f) => f.id !== join.id), ...world.ground.solids].map((x) => rectOf(x.shape)).filter((x): x is NonNullable<ReturnType<typeof rectOf>> => x !== null);
+      const zs = sorted([box.z0, box.z1, ...others.flatMap((o) => [o.z0, o.z1]).filter((z) => z > box.z0 && z < box.z1)]);
+      for (const side of [-1, 1] as const) {
+        const edge = side < 0 ? box.x0 : box.x1;
+        const cells: Rect[] = [];
+        for (let k = 0; k + 1 < zs.length; k += 1) {
+          const [za, zb] = [zs[k], zs[k + 1]];
+          if (zb - za <= 1e-6) continue;
+          const zm = (za + zb) / 2;
+          const cap = edge + side * 3;
+          const faces = others.filter((o) => zm > o.z0 && zm < o.z1).flatMap((o) => [o.x0, o.x1]).filter((x) => (side < 0 ? x < edge - 1e-7 && x > cap : x > edge + 1e-7 && x < cap));
+          const xs = side < 0 ? sorted([cap, ...faces, edge]).reverse() : sorted([edge, ...faces, cap]);
+          let reach = edge;
+          let by = 'nothing within 3 m';
+          for (let i = 0; i + 1 < xs.length; i += 1) {
+            const xm = (xs[i] + xs[i + 1]) / 2;
+            const floor = world.ground.floors.find((f) => f.id !== join.id && inside(f.shape, xm, zm));
+            if (floor) { by = `the floor "${floor.id}"`; break; }
+            const solid = world.ground.solids.find((s) => inside(s.shape, xm, zm) && topOf(s.shape) > top + riseM + HAIR_M && bottomOf(s.shape) < top + eyeM);
+            if (solid) { by = `the solid "${solid.id}"`; break; }
+            reach = xs[i + 1];
+          }
+          if (Math.abs(reach - edge) <= 1e-6) continue;
+          const cell: Rect = { x0: Math.min(edge, reach), x1: Math.max(edge, reach), z0: za, z1: zb, by };
+          const last = cells[cells.length - 1];
+          if (last && Math.abs(last.z1 - cell.z0) <= 1e-7 && Math.abs(last.x0 - cell.x0) <= 1e-7 && Math.abs(last.x1 - cell.x1) <= 1e-7 && last.by === cell.by) last.z1 = cell.z1;
+          else cells.push(cell);
+        }
+        const n = 2 * j + (side < 0 ? 1 : 2);
+        holes.push({ n, join: join.name, joinTopY: top, joinX: (box.x0 + box.x1) / 2, side, rects: cells });
+        say(`N3772 HOLE ${n} beside join ${j + 1}, ${side < 0 ? 'lesser x' : 'greater x'}: ${cells.length === 0 ? 'none found' : cells.map((c) => `x ${c.x0.toFixed(6)} to ${c.x1.toFixed(6)}, z ${c.z0.toFixed(6)} to ${c.z1.toFixed(6)}, shut on its far side by ${c.by}`).join(' | ')}`);
+        // The middle of each box: no floor of the ground at any height there.
+        for (const c of cells) say(`N3772 HOLE ${n} middle (${at2([(c.x0 + c.x1) / 2, (c.z0 + c.z1) / 2])}): floorAt of the ground gives ${String(floorAt(world.ground, (c.x0 + c.x1) / 2, (c.z0 + c.z1) / 2))}`);
+      }
+    });
+    const live = holes.filter((h) => h.rects.length > 0);
+
+    // ----- What is kept of every tick of every part.
+    interface Near { d: number; tick: number; feet: number[]; at: string; part: string }
+    const nearest = new Map<number, Near>();
+    const overTicks = new Map<number, number>();
+    const firstOver = new Map<number, { state: WorldState; part: string }>();
+    let ticksInAll = 0;
+    const see = (state: WorldState, part: string): void => {
+      ticksInAll += 1;
+      const [x, , z] = state.walker.feet;
+      for (const h of live) {
+        const d = signed(h, x, z);
+        const was = nearest.get(h.n);
+        if (!was || d < was.d) nearest.set(h.n, { d, tick: state.tick, feet: [...state.walker.feet], at: state.walker.table.at, part });
+        if (d < -OVER_M) {
+          overTicks.set(h.n, (overTicks.get(h.n) ?? 0) + 1);
+          if (!firstOver.has(h.n)) firstOver.set(h.n, { state, part });
+        }
+      }
+    };
+
+    // ----- 2. The performer's whole take: every tick of it, and his states on each join beside its holes (the first and the last).
+    interface Kept { state: WorldState; inputs: TickInputs; feet: number[] }
+    const first = new Map<number, Kept>();
+    const last = new Map<number, Kept>();
+    const zOf = (j: number): [number, number] | null => {
+      const rects = live.filter((h) => Math.ceil(h.n / 2) === j + 1).flatMap((h) => h.rects);
+      return rects.length === 0 ? null : [Math.min(...rects.map((r) => r.z0)), Math.max(...rects.map((r) => r.z1))];
+    };
+    const takeName = buildOf(world).wholeTake;
+    let takeTicks = 0;
+    let takeEnd: WorldState | null = null;
+    const performed = perform(world, takeName, cfg.seed, (_was, inputs, state) => {
+      takeTicks += 1;
+      takeEnd = state;
+      see(state, `the performer's take "${takeName}"`);
+      const [x, , z] = state.walker.feet;
+      joins.forEach((join, j) => {
+        const zr = zOf(j);
+        if (!zr || !inside(join.shape, x, z) || z < zr[0] || z > zr[1]) return;
+        const kept: Kept = { state, inputs, feet: [...state.walker.feet] };
+        if (!first.has(j)) first.set(j, kept);
+        last.set(j, kept);
+      });
+    });
+    say(`N3772 TAKE "${takeName}": ${performed.list.what} Ticks watched ${takeTicks}; last state \`${(takeEnd as WorldState | null)?.walker.table.at ?? '?'}\`.`);
+    for (const h of live) {
+      const n = nearest.get(h.n);
+      say(`N3772 TAKE hole ${h.n}: nearest ${n ? `${n.d.toFixed(6)} m at tick ${n.tick}, feet ${at2(n.feet)}, y ${n.feet[1].toFixed(6)}, state \`${n.at}\`` : 'never seen'}; ticks over it ${overTicks.get(h.n) ?? 0}`);
+    }
+    const afterTake = new Map([...nearest].map(([n, v]) => [n, { ...v }]));
+
+    // ----- 3. The presses, each from a state of the performer's own take.
+    interface Trial {
+      hole: number; from: string; start: string; press: string; gait: string; ticks: number; startFeet: number[]; startReached: boolean;
+      nearestM: number; nearestFeet: number[]; overTicks: number; endFeet: number[]; endM: number; endState: string; movedLastTickM: number; stop: string; events: Record<string, number>;
+    }
+    const trials: Trial[] = [];
+    const still = (inputs: TickInputs): TickInputs => ({ ...inputs, turnDeg: 0, move: { forward: 0, right: 0, run: false } });
+    const floorsOf = (state: WorldState): Floor[] => [...floorsIn(world, state.walker.table.at), ...movingOf(world, state).flatMap((m) => m.moving.floors)];
+    const stopsOf = (state: WorldState): { id: string; shape: Shape }[] => [...world.ground.solids, ...movingOf(world, state).flatMap((m) => m.moving.shapes.filter((x) => x.solid).map((x) => ({ id: `${m.system}: ${x.id}`, shape: x.shape })))];
+    const boxes = noFloorBoxes(world).map((b) => b.shape);
+
+    /** What holds the feet at the end of a press toward `to`: read beside the walk's code, by its own standAt and by the condition of its stopOf (state.ts, lines 270 to 277). */
+    const stopAt = (state: WorldState, pose: TickInputs, to: readonly [number, number], share: number, run: boolean): string => {
+      const [x, y, z] = state.walker.feet;
+      const away = Math.hypot(to[0] - x, to[1] - z);
+      if (away <= OVER_M) return 'none: he stands on the place he pressed to';
+      const reach = Math.min(away, share * speedInWaterMps(world, run ? cfg.walk.runSpeedMps : cfg.walk.walkSpeedMps, state.walker.depthM) * world.tickSeconds);
+      const q: [number, number] = [x + ((to[0] - x) / away) * reach, z + ((to[1] - z) / away) * reach];
+      const body = { riseM, headM: pose.head.p[1] };
+      const stand = standAt(floorsOf(state), q[0], q[1], y, body, boxes);
+      if (stand === null) return `the floor rule: standAt gives no place to stand at the asked point (${at2(q)})`;
+      const solid = stopsOf(state).find((s) => !(topOf(s.shape) <= stand + riseM + HAIR_M || bottomOf(s.shape) >= stand + pose.head.p[1]) && gapOrDepth(s.shape, q[0], q[1]) < halfM && gapOrDepth(s.shape, q[0], q[1]) < gapOrDepth(s.shape, x, z));
+      if (solid) return `the solid "${solid.id}": the asked point (${at2(q)}) lies ${gapOrDepth(solid.shape, q[0], q[1]).toFixed(6)} m from it, under half a body (${halfM} m)`;
+      return `none found at the asked point (${at2(q)}): standAt gives y ${stand.toFixed(6)} and no solid stands within half a body`;
+    };
+
+    const count = (into: Record<string, number>, events: readonly TickEvent[]): void => {
+      for (const e of events) { const key = e.kind === 'setBack' ? `setBack ${e.id}` : e.kind === 'refused' ? `refused ${e.what}` : e.kind; into[key] = (into[key] ?? 0) + 1; }
+    };
+
+    /** Walks toward a place by the walk's own step till he stands on it or stands still for three ticks. */
+    const goTo = (from: WorldState, pose: TickInputs, to: readonly [number, number], run: boolean, most: number, part: string, events: Record<string, number>): { state: WorldState; reached: boolean; ticks: number } => {
+      let state = from;
+      let stoodFor = 0;
+      let ticks = 0;
+      while (ticks < most && awayFrom(state, to) > OVER_M && stoodFor < 3) {
+        const stepped = stepState(world, state, { ...pose, move: moveToward(world, state, pose, to, 1, run) });
+        stoodFor = Math.hypot(stepped.state.walker.feet[0] - state.walker.feet[0], stepped.state.walker.feet[2] - state.walker.feet[2]) <= HAIR_M ? stoodFor + 1 : 0;
+        state = stepped.state;
+        ticks += 1;
+        count(events, stepped.events);
+        see(state, part);
+      }
+      return { state, reached: awayFrom(state, to) <= OVER_M, ticks };
+    };
+
+    const pressTicks = Math.round(PRESS_SECONDS * cfg.clock.tickHz);
+
+    for (const [which, keptOf] of [['on the way in', first], ['on his last crossing', last]] as const) {
+      for (const h of live) {
+        const j = Math.ceil(h.n / 2) - 1;
+        const kept = keptOf.get(j);
+        if (!kept) { say(`N3772 PRESS hole ${h.n}, ${which}: the performer's take never stands on join ${j + 1} beside the hole: UNKNOWN from there`); continue; }
+        if (which === 'on his last crossing' && kept.state.tick - (first.get(j)?.state.tick ?? 0) < 10 * cfg.clock.tickHz) { say(`N3772 PRESS hole ${h.n}, ${which}: the same crossing as the first (tick ${kept.state.tick}): not pressed twice`); continue; }
+        const same = kept.feet.every((v, i) => v === kept.state.walker.feet[i]);
+        const pose = still(kept.inputs);
+        const moving = movingOf(world, kept.state);
+        say(`N3772 PRESS hole ${h.n}, ${which}: from the performer's state at tick ${kept.state.tick}, \`${kept.state.walker.table.at}\`, feet ${at2(kept.state.walker.feet)}, y ${kept.state.walker.feet[1].toFixed(6)}; the state kept as it was: ${same ? 'yes' : 'NO'}; moving floors ${moving.flatMap((m) => m.moving.floors).length}; moving solids ${moving.flatMap((m) => m.moving.shapes.filter((x) => x.solid)).length}`);
+        const [xa, xb, za, zb] = [Math.min(...h.rects.map((c) => c.x0)), Math.max(...h.rects.map((c) => c.x1)), Math.min(...h.rects.map((c) => c.z0)), Math.max(...h.rects.map((c) => c.z1))];
+        const [xc, zc] = [(xa + xb) / 2, (za + zb) / 2];
+        const outer = h.side < 0 ? xa : xb;
+        const starts: { name: string; legs: [number, number][] }[] = [
+          { name: 'J: on the join, beside the hole', legs: [[h.joinX, zc]] },
+          { name: 'B: on the floor before it (toward the way in)', legs: [[h.joinX, zc], [h.joinX, zb + OFF_M], [xc, zb + OFF_M]] },
+          { name: 'A: on the floor after it (toward the way on)', legs: [[h.joinX, zc], [h.joinX, za - OFF_M], [xc, za - OFF_M]] },
+        ];
+        for (const start of starts) {
+          const events: Record<string, number> = {};
+          let state = kept.state;
+          let reached = true;
+          let legTicks = 0;
+          for (const leg of start.legs) {
+            const went = goTo(state, pose, leg, false, 40 * cfg.clock.tickHz, `the way to start ${start.name[0]} of hole ${h.n}, ${which}`, events);
+            state = went.state;
+            legTicks += went.ticks;
+            if (!went.reached) { reached = false; break; }
+          }
+          const sf = state.walker.feet;
+          say(`N3772 START hole ${h.n}, ${which}, ${start.name}: asked (${at2(start.legs[start.legs.length - 1])}); ${reached ? 'reached' : 'NOT reached'} in ${legTicks} ticks; he stands at ${at2(sf)}, y ${sf[1].toFixed(6)}, \`${state.walker.table.at}\`, ${signed(h, sf[0], sf[2]).toFixed(6)} m from the hole; on the floor "${floorUnder(floorsOf(state), sf[0], sf[2], sf[1], HAIR_M)?.id ?? 'none'}"; events ${JSON.stringify(events)}`);
+          const kind = start.name[0];
+          // Straight at the hole and on: 1 m past its middle. Straight across: square to the side he stands on.
+          const through = (p: readonly number[]): [number, number] => { const m = Math.hypot(xc - p[0], zc - p[2]) || 1; return [xc + (xc - p[0]) / m, zc + (zc - p[2]) / m]; };
+          const presses: { name: string; to: [number, number] }[] = [
+            { name: 'straight at its middle and 1 m on', to: through(sf) },
+            kind === 'J' ? { name: 'straight sideways, 3 m', to: [sf[0] + h.side * 3, sf[2]] } : { name: 'straight on along z, 3 m', to: [sf[0], sf[2] + (kind === 'B' ? -3 : 3)] },
+            ...(kind === 'J'
+              ? [{ name: 'aslant, outward and toward the way in', to: [sf[0] + h.side * 3, sf[2] + 3] as [number, number] }, { name: 'aslant, outward and toward the way on', to: [sf[0] + h.side * 3, sf[2] - 3] as [number, number] }]
+              : [{ name: 'aslant into the wall beside it and across it', to: [outer + h.side * 1, kind === 'B' ? za - 1 : zb + 1] as [number, number] }]),
+          ];
+          const run1 = (press: string, gait: string, play: (each: (stepped: { state: WorldState; events: TickEvent[] }) => void, from: WorldState) => { state: WorldState; stop: string }): void => {
+            const ev: Record<string, number> = {};
+            let best = Infinity;
+            let bestFeet: number[] = [...sf];
+            let over = 0;
+            let n = 0;
+            let before = state;
+            let movedLast = 0;
+            const part = `press "${press}" (${gait}) from start ${kind} of hole ${h.n}, ${which}`;
+            const done = play((stepped) => {
+              n += 1;
+              count(ev, stepped.events);
+              see(stepped.state, part);
+              const f = stepped.state.walker.feet;
+              const d = signed(h, f[0], f[2]);
+              if (d < best) { best = d; bestFeet = [...f]; }
+              if (d < -OVER_M) over += 1;
+              movedLast = Math.hypot(f[0] - before.walker.feet[0], f[2] - before.walker.feet[2]);
+              before = stepped.state;
+            }, state);
+            const ef = done.state.walker.feet;
+            trials.push({ hole: h.n, from: which, start: start.name, press, gait, ticks: n, startFeet: [...sf], startReached: reached, nearestM: best, nearestFeet: bestFeet, overTicks: over, endFeet: [...ef], endM: signed(h, ef[0], ef[2]), endState: done.state.walker.table.at, movedLastTickM: movedLast, stop: done.stop, events: ev });
+            say(`N3772 TRIAL hole ${h.n} | ${which} | ${kind} | ${press} | ${gait} | ticks ${n} | nearest ${best.toFixed(6)} m at (${at2(bestFeet)}) | ticks over ${over} | ends (${at2(ef)}), y ${ef[1].toFixed(6)}, ${signed(h, ef[0], ef[2]).toFixed(6)} m, \`${done.state.walker.table.at}\`, moved ${movedLast.toFixed(9)} m in the last tick | held by ${done.stop} | events ${JSON.stringify(ev)}`);
+          };
+          for (const press of presses) {
+            for (const run of [false, true]) {
+              run1(press.name, run ? 'run' : 'walk', (each, from) => {
+                let s = from;
+                for (let t = 0; t < pressTicks; t += 1) { const stepped = stepState(world, s, { ...pose, move: moveToward(world, s, pose, press.to, 1, run) }); s = stepped.state; each(stepped); }
+                return { state: s, stop: stopAt(s, pose, press.to, 1, run) };
+              });
+            }
+          }
+          // Crept: to the nearest point of the hole's edge, the last step as short as the way left; then pressed at its middle with less and less of the stick.
+          const edgeAt: [number, number] = [Math.min(xb, Math.max(xa, sf[0])), Math.min(zb, Math.max(za, sf[2]))];
+          run1('crept to the nearest point of its edge, then pressed at its middle at shares 1, 0.5, 0.1, 0.01, 0.001', 'walk', (each, from) => {
+            let s = from;
+            let stoodFor = 0;
+            for (let t = 0; t < 20 * cfg.clock.tickHz && awayFrom(s, edgeAt) > HAIR_M && stoodFor < 3; t += 1) {
+              const stepped = stepState(world, s, { ...pose, move: moveToward(world, s, pose, edgeAt, 1, false) });
+              stoodFor = Math.hypot(stepped.state.walker.feet[0] - s.walker.feet[0], stepped.state.walker.feet[2] - s.walker.feet[2]) <= HAIR_M ? stoodFor + 1 : 0;
+              s = stepped.state; each(stepped);
+            }
+            for (const share of [1, 0.5, 0.1, 0.01, 0.001]) {
+              for (let t = 0; t < cfg.clock.tickHz; t += 1) { const stepped = stepState(world, s, { ...pose, move: moveToward(world, s, pose, [xc, zc], share, false) }); s = stepped.state; each(stepped); }
+            }
+            return { state: s, stop: stopAt(s, pose, [xc, zc], 0.001, false) };
+          });
+          // A step of his own in a headset: no stick; the head moves inside the rig toward the hole's middle, 1 cm a tick, for 1.5 m.
+          run1('his own steps in a headset toward its middle, 1 cm a tick, 150 ticks, no stick', 'own steps', (each, from) => {
+            let s = from;
+            const m = Math.hypot(xc - sf[0], zc - sf[2]) || 1;
+            const [ux, uz] = [(xc - sf[0]) / m, (zc - sf[2]) / m];
+            for (let t = 1; t <= 150; t += 1) {
+              const [lx, lz] = turned(ux * 0.01 * t, uz * 0.01 * t, -s.walker.rig.yawDeg);
+              const head = { ...pose.head, p: [pose.head.p[0] + lx, pose.head.p[1], pose.head.p[2] + lz] as [number, number, number] };
+              const stepped = stepState(world, s, { ...pose, head });
+              s = stepped.state; each(stepped);
+            }
+            return { state: s, stop: stopAt(s, pose, [xc, zc], 1, false) };
+          });
+        }
+      }
+    }
+
+    // ----- 4. The walk's own lists of free walkers (src/walk/free.ts, edges.ts, boats.ts): all named; of each group, kind and gait the first and the last are played whole.
+    const of: Animal = { passNow, line: alligatorNumbers(world).lines[0].points };
+    const made: FreeList[] = [...passLists(world, of), ...crossingLists(world, of), dropList(world, of), ...behindLists(world, of), ...cornerLists(world), ...edgeLists(world), ...boatLists(world)];
+    const groups = new Map<string, FreeList[]>();
+    for (const list of made) { const key = `${list.group}/${list.kind}/${list.gait}`; groups.set(key, [...(groups.get(key) ?? []), list]); }
+    const listRows: { name: string; group: string; kind: string; gait: string; preset: string; ticks: number; played: boolean; why?: string; nearest?: Record<string, number> }[] = [];
+    for (const [key, lists] of groups) {
+      const pick = new Set<FreeList>([lists[0], lists[lists.length - 1]]);
+      for (const list of lists) {
+        if (!pick.has(list) || list.leavesAtTick !== undefined) {
+          listRows.push({ name: list.name, group: list.group, kind: list.kind, gait: list.gait, preset: list.preset, ticks: list.inputs.length, played: false, why: list.leavesAtTick !== undefined ? `it leaves the performer's list at tick ${list.leavesAtTick}` : 'neither the first nor the last of its group, kind and gait' });
+          continue;
+        }
+        const near: Record<string, number> = {};
+        playFree(world, list, (state) => {
+          see(state, `the walk's list "${list.name}"`);
+          for (const h of live) { const d = signed(h, state.walker.feet[0], state.walker.feet[2]); if (near[h.n] === undefined || d < near[h.n]) near[h.n] = d; }
+        });
+        listRows.push({ name: list.name, group: list.group, kind: list.kind, gait: list.gait, preset: list.preset, ticks: list.inputs.length, played: true, nearest: near });
+      }
+      const played = listRows.filter((row) => row.played && `${row.group}/${row.kind}/${row.gait}` === key);
+      say(`N3772 LISTS ${key}: ${lists.length} made, presets ${[...new Set(lists.map((l) => l.preset))].join(', ')}; played ${played.length}; nearest to any hole among the played ${played.length === 0 ? 'UNKNOWN' : `${Math.min(...played.flatMap((row) => Object.values(row.nearest ?? {}))).toFixed(3)} m`}`);
+    }
+    const backs = setBackPresets(world).map((x) => ({ name: x.name, to: x.row.to, unit: allStates(world.table).find((s) => s.id === x.row.to)?.unit ?? '?' }));
+    say(`N3772 SETBACKS presets ${backs.length}; of them in \`${UNIT}\`: ${backs.filter((b) => b.unit === UNIT).map((b) => b.name).join(', ') || 'none'}`);
+
+    // ----- 5. Where the feet came over a hole: what the state shows in the ticks after, standing still.
+    const after: { hole: number; part: string; rows: string[] }[] = [];
+    for (const [n, got] of firstOver) {
+      const rows: string[] = [];
+      let s = got.state;
+      const show = (x: WorldState): string => `tick ${x.tick}: feet ${at2(x.walker.feet)}, y ${x.walker.feet[1].toFixed(6)}, gait ${x.walker.gait}, waterYM ${String(x.walker.waterYM)}, depthM ${x.walker.depthM}, state \`${x.walker.table.at}\`, floor under "${floorUnder(floorsOf(x), x.walker.feet[0], x.walker.feet[2], x.walker.feet[1], HAIR_M)?.id ?? 'none'}", standAt there ${String(standAt(floorsOf(x), x.walker.feet[0], x.walker.feet[2], x.walker.feet[1], { riseM, headM: eyeM }, boxes))}`;
+      rows.push(`first over, in ${got.part}: ${show(s)}`);
+      // Then he stands still for two seconds: the head stays where it is over the rig, no stick.
+      const rest = stillInputs(world);
+      const [lx, lz] = turned(s.walker.feet[0] - s.walker.rig.p[0], s.walker.feet[2] - s.walker.rig.p[2], -s.walker.rig.yawDeg);
+      const pose: TickInputs = { ...rest, head: { ...rest.head, p: [lx, rest.head.p[1], lz] } };
+      const ev: Record<string, number> = {};
+      for (let t = 1; t <= 2 * cfg.clock.tickHz; t += 1) {
+        const stepped = stepState(world, s, pose);
+        s = stepped.state;
+        count(ev, stepped.events);
+        if (t % 20 === 0) rows.push(`standing still, ${show(s)}`);
+      }
+      rows.push(`events of those ticks: ${JSON.stringify(ev)}`);
+      after.push({ hole: n, part: got.part, rows });
+      for (const row of rows) say(`N3772 OVER hole ${n}: ${row}`);
+    }
+
+    // ----- 6. The table of six rows.
+    const table = holes.map((h) => {
+      const all = nearest.get(h.n);
+      const take = afterTake.get(h.n);
+      const mine = trials.filter((t) => t.hole === h.n);
+      const best = mine.reduce<Trial | null>((a, t) => (a === null || t.nearestM < a.nearestM ? t : a), null);
+      const over = (overTicks.get(h.n) ?? 0) > 0;
+      return {
+        hole: h.n, join: h.join, joinTopY: r6(h.joinTopY), rects: h.rects.map((c) => ({ x0: r6(c.x0), x1: r6(c.x1), z0: r6(c.z0), z1: r6(c.z1), shutBy: c.by })),
+        feetOver: h.rects.length === 0 ? 'UNKNOWN' : over ? 'yes' : 'no', ticksOver: overTicks.get(h.n) ?? 0,
+        nearestM: all ? all.d : null, nearestFeet: all ? all.feet : null, nearestIn: all ? all.part : null, nearestState: all ? all.at : null,
+        nearestInTheTakeM: take ? take.d : null, nearestInTheTakeTick: take ? take.tick : null,
+        nearestTrial: best ? { from: best.from, start: best.start, press: best.press, gait: best.gait, nearestM: best.nearestM, heldBy: best.stop } : null,
+        trials: mine.length, heldBy: [...new Set(mine.map((t) => t.stop.replace(/\(x [^)]*\)/g, '(…)').replace(/lies [0-9.]+ m/, 'lies … m')))],
+      };
+    });
+    for (const row of table) say(`N3772 ROW hole ${row.hole} | over: ${row.feetOver} (ticks over ${row.ticksOver}) | nearest ${row.nearestM === null ? 'UNKNOWN' : `${row.nearestM.toFixed(6)} m`} at (${row.nearestFeet ? at2(row.nearestFeet) : '?'}) in ${row.nearestIn ?? '?'} | in the performer's take ${row.nearestInTheTakeM === null ? 'UNKNOWN' : `${row.nearestInTheTakeM.toFixed(6)} m`} | trials ${row.trials} | held by: ${row.heldBy.join(' ; ')}`);
+    say(`N3772 TICKS stepped and read in all: ${ticksInAll}; trials ${trials.length}; lists made ${made.length}, played ${listRows.filter((row) => row.played).length}`);
+
+    mkdirSync(OUT, { recursive: true });
+    writeFileSync(resolve(OUT, 'result.json'), `${JSON.stringify({ note: 'n3772', overM: OVER_M, offM: OFF_M, pressSeconds: PRESS_SECONDS, table, trials, lists: listRows, setBacks: backs, after }, null, 1)}\n`);
+    writeFileSync(resolve(OUT, 'lines.txt'), `${lines.join('\n')}\n`);
+    expect(table.length).toBe(holes.length);
+  });
+});

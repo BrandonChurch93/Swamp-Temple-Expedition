@@ -1,0 +1,5 @@
+RC: 0
+END: 4:53:41 PM MT, Dec 10, 2026
+free after: 1392 MB
+the scratch file moved out; it is the file that ran: same bytes
+head after: 81c3348cf290024eb99796db264380b8de686f48; tracked files changed after: 0; git status --short after: ?? node_modules 

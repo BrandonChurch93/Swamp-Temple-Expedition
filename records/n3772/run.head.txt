@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores, Intel(R) Xeon(R) Processor @ 2.90GHz
+HEAD: 81c3348cf290024eb99796db264380b8de686f48 (origin/main: 81c3348cf290024eb99796db264380b8de686f48), detached, in out/work/wt-far2
+COMMAND: N3772_OUT=/home/user/workspace/ste/out/work/n3772 npx vitest run tests/zz-n3772-holes.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n3772/raw.log 2>&1
+processes of earlier starts alive before the start (pgrep -fc over blender, still.mjs, vitest, vite build, node vite, chrome, chromium, headless_shell): 0
+free before: 1392 MB; the need stated: under 50 MB
+tracked files changed before: 0; untracked: ?? node_modules ?? tests/zz-n3772-holes.test.ts 
+the scratch file's sha256: b92218e09a66f390dcee11515bd725fdc4fa163f3512adb17d8213f656bb1c9f
+START: 4:49:59 PM MT, Dec 10, 2026
