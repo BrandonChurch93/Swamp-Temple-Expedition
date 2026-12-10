@@ -45,7 +45,7 @@ S1 AND C3 AS THEY STAND IN THE TOOL
   S1: a row whose `sheets` is no whole number makes the whole list read as not given (thingsOf gives null);
       it is never read as 0. The still then says the page gave no list; it does not say "drawn grey".
   C3: a list that holds any stand-in piece still says STAND-IN and their count; a built sheet never takes
-      that word away (still.test 303: "STAND-IN in part: ... 1 built sheet of water of 1 part, and 1 stand-in
+      that word away (still.test 302: "STAND-IN in part: ... 1 built sheet of water of 1 part, and 1 stand-in
       piece of 1 part drawn grey beside them").
   S2: the key is `sheets`, the engine's own (src/core/standins.ts 987 to 993 on eaf64e408).
 
