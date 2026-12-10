@@ -1,7 +1,9 @@
 // npm run seq: draws a run of frames of a take to PNGs in out/work/seq/, with its record.
 //
 //   npm run seq -- --from 0 --count 60                    frames 0 to 59 of the take (the stand-in take until takes exist)
-//   npm run seq -- --take <file> --from 300 --seconds 4   a take: { preset, seed, inputs: [{ tick, ... }], frames }
+//   npm run seq -- --take <file> --from 300 --seconds 4   a take: { preset, seed, inputs: [{ tick, ... }], frames }, or the file
+//                                                         `npm run perform` and `npm run walk` write, which holds that take under
+//                                                         `take`: it is read as --walk reads it, held to the walk's format name
 //   --tier rough|preview|film    --name <folder under out/work/seq/>
 //   npm run seq -- --scene world --take <file> --from 0 --count 60   the same run where the page draws the world: the take is
 //                                                         played through the walk's state, and the run is refused where the page
@@ -55,7 +57,7 @@ import { measureFilm } from './lib/animatic-page.mjs';
 import { previewName } from './lib/cut-core.mjs';
 import { readToolState, sha256OfFile } from './lib/record.mjs';
 import { ofHead } from './lib/site-head.mjs';
-import { blockoutPlan, diskFigure, encodeArgs, frameName, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
+import { blockoutPlan, diskFigure, encodeArgs, frameName, holdsWalkTake, motionPlan, motionSettings, routeAreas, runOf, seqSettings, takeFaults, takeFormatOf, takeGiven, walkTakeOf, worldFaults } from './lib/seq-core.mjs';
 
 // The address that asks the page for the world stands once, in tools/lib/preset-core.mjs.
 const WORLD = WORLD_ADDRESS;
@@ -122,7 +124,15 @@ async function main() {
     plan = motionPlan({ settings, entries: read.entries, takeFrames: take.frames });
     runs = plan.runs;
   } else {
-    take = typeof flags.take === 'string' ? JSON.parse(readFileSync(resolve(flags.take), 'utf8')) : standInTake(config);
+    if (typeof flags.take === 'string') {
+      // The take itself, or the file the walk and the performer write, which holds the take under `take`. That file was handed
+      // to the page whole, and none of its inputs was read (kit/PROGRESS.md, Open items); it is read as --walk reads it.
+      const file = JSON.parse(readFileSync(resolve(flags.take), 'utf8'));
+      const format = holdsWalkTake(file) ? await walkTakeFormat() : null;
+      const given = takeGiven(file, { format, name: flags.take });
+      take = given.take;
+      if (given.walk) console.log(`seq: read ${flags.take} (${format}), the take under \`take\`: preset ${take.preset}, seed ${take.seed}, ${take.inputs.length} inputs, ${take.frames} frames.`);
+    } else take = standInTake(config);
     const from = flags.from !== undefined ? Number(flags.from) : 0;
     const count = flags.seconds !== undefined ? Math.round(Number(flags.seconds) * settings.fps) : Number(flags.count);
     if (flags.count === undefined && flags.seconds === undefined) throw new Error('give --count <frames> or --seconds <s>. Example: npm run seq -- --from 0 --count 60');

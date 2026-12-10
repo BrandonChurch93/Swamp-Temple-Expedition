@@ -94,7 +94,9 @@
     },
     "byAreaNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. One number an area, by the area id of world/layout.json: what linear light is multiplied by before the tone curve.",
     "easeSeconds": 1.5,
-    "easeSecondsNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How long the exposure takes to ease from one area to the next, in seconds."
+    "easeSecondsNote": "The build's starting number, set by the quality team on Dec 3, 2026, before any patch of a frame was measured against LOOK; it is tuned by measuring, and every change is logged. How long the exposure takes to ease from one area to the next, in seconds.",
+    "blendM": 0,
+    "blendMNote": "The build's starting number, in a key added by the quality team at 8:35 PM MT, Dec 8, 2026, on the lead's ruling of 7:27 PM MT that day (note n3270, D), and laid on a branch off main at 0 on the lead's word of 12:00 AM MT, Dec 9, 2026 (note n3345, item f). The width in metres of the stretch astride an area's side walls over which the exposure goes from one area's number to the next, by the place alone and not by time (src/world/index.ts, exposureAt): a frame drawn alone has the exposure of the same frame in a run. 0: the exposure is the number of the area the eyes stand in and switches at that area's wall, as before the key. exposure.easeSeconds stays as it was."
   },
   "inside": {
     "note": "The first light of the inside (src/world/inside.ts; kit/04-LOOK.md, 3. The light). Daylight comes in through the openings world/layout.json gives, in the group openings of lightGroups: one narrow cone for each, and a small share of it from all round as the light the room throws back. The air of a room (src/world/air.ts) is the thin mist with each shaft in it, the low mist on the floor and the dust in the shafts. No shadow and no heart's sun yet.",

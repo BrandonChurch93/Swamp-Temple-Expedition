@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch17 is being built.
+- Open step: batches: batch17 is on `main`; batch18 and batch19 wait for the lead's word.
 - Open step: `lead_deputy` does the lead's work since Dec 7, kept (Brandon); it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -850,6 +850,7 @@ none
 - Dec 6, 2026, 4:21 AM MT: Addendum 016, the lead's: the stone disc in `world/layout.json` is 0.40 m across and 0.10 m thick, as ruled in note n2620; it holds from the merge of batch 55, whose layout lands unedited; `settled` and `world.stillOpenNote` name it there. Brandon's word overturns it.
 - Dec 9, 2026, 11:19 AM MT: Brandon, in this chat, whole, as the lead's mail of 11:28 AM MT gives it: "Everything's coming along pretty well I think at this point I'm kind of ready to see a brand new low resolution video of the whole experience even if we haven't made the person influent yet. I just wanna get an idea of the environment start to finish. is that something you could work on putting together and have for me ready tonight? That doesn't mean you have to stop working on anything else as long as it doesn't get in the way." The lead's reading (11:28 and 11:54 AM MT): it lifts one thing, a preview recording of the whole walk, at the rough tier, the walk alone, stand-ins named, no score. The final film stays unrendered, and nothing else of the stop list is lifted.
 - Dec 9, 2026, 12:10 PM MT: Brandon, in Partner's chat (house rule 23; https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1), whole, as the lead's mail of 12:22 PM MT gives it: "For both chats, I think it's fine to move past the quality for now to move on to further phases. I do wanna note though that we're probably going to come back and do another quality round before the final render but I think we have enough of the world built out in both projects to finish the build and then come back and make everything look better if that contradicts anything doesn't make sense from a building perspective and they flag it please let me know here otherwise they're welcome to continue building out the rest of the game and then come back to do quality once everything's pretty much done" The lead's reading: the quality check of Dec 8, 10:07 PM MT is answered, move on for now. It is not rule 26 whole: he names a further quality round before the final render, so no unit gets `Accepted by Brandon`. He named no hours: the quality clock stays stopped and quality stays off. Sound stays held by his words of Dec 3. No final render; the build is not marked complete. The check was set by `npm run clock -- --check answered`, 12:34 PM MT.
+- Dec 9, 2026, 5:23 PM MT: Brandon, in Partner's chat (house rule 23; https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1), relayed by Partner at 5:25 PM MT, whole, as the lead's mail of 5:27 PM MT to its deputy gives it: "Go with your recommendations all around" Partner's lines, as that mail gives them: the answer to the lead's Decision is yes. Review stop 1 may wait for the later quality round, with the film's shots and the whole preview built before it. Partner's reading, which the lead follows: no go to render a final film; no answer on the two light questions, the fallen spider's place, the two unbuilt waters or sound. What changes: the film's shots and the whole preview become open work once the lead has ruled the offers; until that ruling nobody starts a film step and no render of any kind starts. Nothing else on the stop list moves.
 
 ## Calls by the manager
 
@@ -987,6 +988,7 @@ Later calls:
 - Dec 8, 2026, 1:55 PM MT, in this chat: "I'll go with your recommendations on everything that is open. Please continue working until you are finished." Applied: the lead's reading, the layout's line under Status; the helper stays; one status an hour.
 - Dec 9, 2026, 11:19 AM MT, in this chat (whole: Decisions): "I'm kind of ready to see a brand new low resolution video of the whole experience even if we haven't made the person influent yet." Applied: the lead's reading: a preview recording of the whole walk, stand-ins named; no final film.
 - Dec 9, 2026, 12:10 PM MT, in Partner's chat, house rule 23 (whole: Decisions): "I think it's fine to move past the quality for now to move on to further phases." "we're probably going to come back and do another quality round before the final render" Applied: the lead's reading: the quality check is answered; no unit accepted, no hours, sound held, no final render.
+- Dec 9, 2026, 5:23 PM MT, in Partner's chat, house rule 23 (whole: Decisions): "Go with your recommendations all around". Applied: Partner's reading, the lead's too: review stop 1 may wait for the later quality round; no final film.
 
 ## Blocked turns
 
@@ -1015,7 +1017,7 @@ none
 
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
-- Disk: 1755 MB free (MEASURED Dec 9, 3:41 PM MT), under `work.freeDiskGb`. Whole-world page tests: on builders' machines.
+- Disk: 1119 MB free (MEASURED Dec 9, 7:20 PM MT), under `work.freeDiskGb`. Whole-world page tests: on builders' machines.
 - Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read the page; the page refuses the lead's own fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world: how they read to the eye in the brightest and darkest place is UNKNOWN, an open point of `hands`.
@@ -1028,8 +1030,7 @@ none
 - The sound test: 1,937 of 3,000 credits charged (MEASURED, the ledger on `main`). Row 1's 60 takes (the sound repo's `c8d73c4`) are test material, none approved; three loops fail one machine check.
 - M19 is held until Brandon's answer to the sound test (addendum 007, Part C). The build's own words are in line on `main`.
 - The cue list of addendum 006 is in line on `main`. Left: the places where its rules read two ways, as `walk_builder` named them, beyond H23, F14 and P06.
-- Stand-ins on `main` (the register, MEASURED Dec 9): 31 rows of 347: 15 waters, two beds, the round door, ten of the flooded and side rooms, the spider's fangs and legs, the hands' messages.
-- Fault, open: `npm run seq -- --take` reads no inputs from the performer's take file; the mend is owed.
+- Stand-ins on `main` (the register, MEASURED Dec 9): 27 rows of 347: 14 waters, one bed, the round door, ten of the flooded and side rooms, the hands' messages.
 - The trunk the sixth pass moved (addendum 008): whether its shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then the lead's call.
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand.
@@ -2895,6 +2896,30 @@ none
 - Dec 9, 2026, 4:11 PM MT: compaction, the five-hundred-and-first; picture check pass, 26 of 26 (4:11 PM). late, the fifty-fifth: a merge and push on lead/batch17, notes n3588 and n3589 and one mail to the lead went first; no picture opened.
 - Dec 9, 2026, 4:11 PM MT: Fault 55: 4:08 to 4:11 PM MT, the deputy's: the 501st reading came after near's report section merged and pushed on lead/batch17, notes n3588, n3589, one mail to the lead. Nothing on main; no removal.
 - Dec 9, 2026, 4:25 PM MT: Landed on `main`: batch16 `0dedd700` (the gate's stone disc mended by far, the register, `causeway-1` listed). On it: build 0, tsc 0, test 0, determinism 0 (perform), reading test 0 (far); here: ten tests and parts check 0.
+- Dec 9, 2026, 4:33 PM MT: compaction, the five-hundred-and-second; picture check pass, 26 of 26 (4:33 PM). late, the fifty-sixth: a merge and a push on lead/batch17 and five saved mails went first; no picture opened.
+- Dec 9, 2026, 4:33 PM MT: Fault 56: the deputy's: the 502nd reading came after the engine's papers were merged and pushed on lead/batch17. Nothing on main; no note sent; no removal.
+- Dec 9, 2026, 4:35 PM MT: Removed, on the lead's word of 4:29 PM MT: the scratch worktree /tmp/p2wt, by git worktree remove; free 1304 MB before, 1310 MB after.
+- Dec 9, 2026, 4:53 PM MT: Removed, on the lead's word of 4:29 PM MT: the scratch worktree /tmp/wavewt, by git worktree remove, after the wave's four terms lay under out/work/in/root/wave; free 895 MB before, 1645 MB after.
+- Dec 9, 2026, 4:57 PM MT: compaction, the five-hundred-and-third; picture check pass, 26 of 26 (4:57 PM). late, the fifty-seventh: two notes, three mails and a removal went first; no picture opened.
+- Dec 9, 2026, 4:57 PM MT: Fault 57: the deputy's: the 503rd reading came after notes n3604 and n3605, three mails to the lead and /tmp/wavewt removed before the removal rule was read; read after, it fits. Nothing on main.
+- Dec 9, 2026, 5:03 PM MT: Removed: /tmp/drawwt, a whole-checkout scratch tree the deputy began and stopped at 109 MB free; free 109 MB before, 1,625 MB after. No draw.
+- Dec 9, 2026, 5:15 PM MT: compaction, the five-hundred-and-fourth; picture check pass, 26 of 26 (5:15 PM). late, the fifty-eighth: a saved mail, the parts command and a scratch reader's rerun went first; no picture opened.
+- Dec 9, 2026, 5:15 PM MT: Fault 58: the deputy's: the 504th reading came after one saved mail, npm run parts on lead/batch18 and the gate's scratch reader. No commit, push, note, mail or removal before it.
+- Dec 9, 2026, 5:25 PM MT: Fault 59: 5:02 PM MT, the deputy's: a whole checkout begun as a scratch tree took the disk to 109 MB free; removed 5:03 PM, no draw made. Since: lean trees only; floor 600 MB.
+- Dec 9, 2026, 5:32 PM MT: Removed with force, on the lead's word of 5:29 PM MT: the scratch worktree /tmp/drawwt, after its paper and its links unlinked; free 697 MB before, 1612 MB after.
+- Dec 9, 2026, 5:53 PM MT: compaction, the five-hundred-and-fifth; picture check pass, 26 of 26 (5:53 PM). late, the fifty-ninth: one mail to the lead, a saved mail and five scratch sheet checks went first; no picture opened.
+- Dec 9, 2026, 5:53 PM MT: Fault 60: the deputy's: the 505th reading came after one mail to the lead, hero's mail saved, its branch fetched, five scratch sheet checks. No commit, push, merge, note or removal before it.
+- Dec 9, 2026, 6:28 PM MT: compaction, the five-hundred-and-sixth; picture check pass, 26 of 26 (6:28 PM). late, the sixtieth: three notes, one mail to the lead, a paper's first part and a scratch build went first; no picture opened.
+- Dec 9, 2026, 6:28 PM MT: Fault 61: the deputy's: the 506th reading came after notes n3619 to n3621, one mail to the lead, walk's mail saved, the scratch tree re-pointed and its build begun. No commit, push, merge or removal before it.
+- Dec 9, 2026, 6:48 PM MT: Removed, on the lead's word of 6:45 PM MT: /tmp/drawwt/dist and /tmp/drawwt/out/work/takes, the scratch tree's build and take, after a kept list of each; free 657 MB before, 1057 MB after.
+- Dec 9, 2026, 7:05 PM MT: Fault 62: a trace command of the deputy's own, begun 6:48 PM, ran on over a cut and wrote 1,335 packs, 383 MB, into the clone's .git; stopped 7:05 PM, 661 MB free; nothing removed.
+- Dec 9, 2026, 7:13 PM MT: compaction, the five-hundred-and-seventh; picture check pass, 26 of 26 (7:13 PM). late, the sixty-first: mails, five notes, batch19's merges and its push to its own branch went first; no picture opened.
+- Dec 9, 2026, 7:13 PM MT: Fault 63: the deputy's: the 507th reading came some fifty steps late: seven mails to the lead, notes n3628 to n3632, lead/batch19 cut, merged and pushed. Nothing on main; no removal after the cut.
+- Dec 9, 2026, 7:16 PM MT: compaction, the five-hundred-and-eighth; picture check pass, 26 of 26 (7:16 PM). late, the sixty-second: one mail to the lead and a line in the deputy's own list went first; no picture opened.
+- Dec 9, 2026, 7:16 PM MT: Fault 64: the deputy's: the 508th reading came after one mail to the lead (Fault 63 and the token slip) and a line in its own list. No commit, push, merge, note or removal before it.
+- Dec 9, 2026, 7:17 PM MT: Removed, on the lead's word of 7:15 PM MT: 5,320 files of 1,330 blob packs the runaway trace fetched (fault 62), by his list, each by name; free 656 MB before, 1049 MB after.
+- Dec 9, 2026, 7:18 PM MT: Removed, on the lead's word of 7:15 PM MT: 1,255 loose objects each also held in a pack, by git prune-packed; free 1049 MB before, 1119 MB after.
+- Dec 9, 2026, 7:21 PM MT: Landed, on the lead's word of 7:16 PM MT: lead/batch17 3d9f7ba87 merged into main: the wave, the gate's Phase 4 checks, the hands' words, the seq mend, seven sheets; parts check rc 0; the seq fault's line leaves Open items.
 
 ## From planning (Dec 1, 2026)
 

@@ -13,7 +13,7 @@ import type { LayoutSolid } from '../walk/sources.ts';
 import { insideSolid } from './sight.ts';
 import { lineLengthM as engineLineLengthM } from '../core/words-length.ts';
 import { buildOf, fadeTicksOf, letterHeightOf } from './numbers.ts';
-import { foundPose, gripPoint, topOfThing } from './places.ts';
+import { foundPose, gripPoint, topOverThing } from './places.ts';
 import { before, foundRound, readPlace } from './sight.ts';
 import type { ThingPart } from './slot.ts';
 
@@ -482,8 +482,8 @@ export function wordsMade(world: World, table: Walker, things: Record<string, Th
     } else if (row.kind === 'dropped') {
       const lies = place === 'down' && thing?.pose ? thing.pose : null;
       const count = lies !== null && showing.includes(row.id);
-      // Above the thing.
-      messages.push({ ...base, id: row.id, floats: 'above', at: lies ? [lies.p[0], topOfThing(world, tool, lies) + n.wordsAboveM, lies.p[2]] : null, showing: count, why: count ? `the ${tool.name} has lain for ${numbers.dropSeconds} s` : lies ? `the ${tool.name} has not lain for ${numbers.dropSeconds} s yet` : `the ${tool.name} does not lie on the ground` });
+      // Above the thing, and above the water where the thing lies under it.
+      messages.push({ ...base, id: row.id, floats: 'above', at: lies ? [lies.p[0], topOverThing(world, tool, lies) + n.wordsAboveM, lies.p[2]] : null, showing: count, why: count ? `the ${tool.name} has lain for ${numbers.dropSeconds} s` : lies ? `the ${tool.name} has not lain for ${numbers.dropSeconds} s yet` : `the ${tool.name} does not lie on the ground` });
       // At the shut way forward: at once, toward the thing, placed where it first shows.
       const shutId = `${row.id}.shutWay`;
       const shutShows = missing && lies !== null && (within || was(shutId)?.showing === true);

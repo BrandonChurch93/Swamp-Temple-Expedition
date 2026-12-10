@@ -4,7 +4,7 @@
 // read from the config (hands.build) and from world/layout.json; none is written here.
 import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
 import type { Pose, Quat, Vec3, World } from '../walk/contract.ts';
-import { facing, headingOf, quatOfYaw, quatTimes, turned, turnedBy, yawOf } from '../walk/geometry.ts';
+import { facing, headingOf, inside, quatOfYaw, quatTimes, topOf, turned, turnedBy, yawOf } from '../walk/geometry.ts';
 import type { ToolRow } from '../walk/types.ts';
 import { allActs } from '../walk/table.ts';
 import { hangRiseM } from './built.ts';
@@ -216,6 +216,34 @@ export function topOfThing(world: World, tool: ToolRow, pose: Pose): number {
     return pose.p[1] + Math.max(n.macheteGripM[2] / 2 * Math.abs(along), n.macheteGripM[1] / 2, along > 0 ? along * (n.macheteGripM[2] / 2 + n.macheteBladeM[2]) : 0);
   }
   return pose.p[1] + sizeOf(world, tool)[1] / 2;
+}
+
+/**
+ * The surface of the water that stands at a place of the floor plan: the highest top of the ground's waters the
+ * place lies in, seen from above (the top of a water's shape is its surface, src/walk/contract.ts); null where
+ * no water stands.
+ */
+export function waterOver(world: World, x: number, z: number): number | null {
+  let surface: number | null = null;
+  for (const water of world.ground.waters) {
+    if (!inside(water.shape, x, z)) continue;
+    const top = topOf(water.shape);
+    if (surface === null || top > surface) surface = top;
+  }
+  return surface;
+}
+
+/**
+ * What a line that floats above a lying thing stands over: the thing's highest point, or, where the thing lies
+ * under water, the water's surface. The water of the crossing and of the flooded hall is not seen through, and
+ * the engine hides a letter behind what stands more than an arm before it: words left under the surface with
+ * their thing would show to nobody, and the thing they name could not be found (kit/02-SUBJECT.md: a tool
+ * dropped in the crossing is within reach; kit/03-METHOD.md: every message appears where `messages` says).
+ */
+export function topOverThing(world: World, tool: ToolRow, pose: Pose): number {
+  const top = topOfThing(world, tool, pose);
+  const surface = waterOver(world, pose.p[0], pose.p[2]);
+  return surface !== null && surface > top ? surface : top;
 }
 
 /** The two ends of the blade in a hand: where it leaves the grip, and its tip. */

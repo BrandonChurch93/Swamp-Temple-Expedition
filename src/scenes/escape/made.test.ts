@@ -22,6 +22,13 @@ import { pointsOf, readGlb, type Glb } from '../../../tests/scenes/glb.ts';
 import { bake, dressingOf, handedIn, handedInBy, madeOf, type Made } from './made.ts';
 import { begun, mechanism, UNIT, type EscapeSlot } from './system.ts';
 import rows from './parts.json';
+import { buildOf as performBuildOf } from '../../perform/numbers.ts';
+import { perform } from '../../perform/take.ts';
+import { makeWorld } from '../../walk/state.ts';
+import { gatherSystems } from '../../walk/systems.ts';
+import { SLOW_TEST_MS } from '../../walk/testworld.ts';
+import { travellers } from './system.ts';
+import { poseOf, thingsOf } from '../logrun/blockout.ts'; // where a thing's stand-in stands at rest: its solid's centre, or for water the middle of its surface (the deputy's note n3581 of Dec 9, 2026, 3:49 PM MT)
 
 interface Solid { name: string; kind: string; centre: number[]; size?: number[]; turn_y_deg?: number }
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
@@ -166,7 +173,7 @@ describe('the made things of the escape', () => {
     for (const slot of slots()) {
       const [grey, list] = [standInsOf(greyDrawing(slot, world)), draw(slot)];
       for (const row of handedIn.filter((r) => !isDressing(r.part))) {
-        const centre = solidOfPart(row.part)!.centre;
+        const centre = poseOf(thingsOf(sources, UNIT).find((thing) => thing.part === row.part)!.solid).p;
         const boxes = grey.filter((s) => s.part === row.part);
         const files = modelsOf(list).filter((m) => m.part === row.part);
         if (standInsOf(list).some((s) => s.part === row.part)) faults.push(`${slot.at}: ${row.part} is drawn as a grey box`);
@@ -278,4 +285,56 @@ describe('the made things of the escape', () => {
       for (const m of handedIn.map((row) => madeOf(sources, row.part)!)) expect(m.files?.[tier], `${tier}: ${m.part}`).toBe(`${dirname(path)}/${m.file.slice(m.file.lastIndexOf('/') + 1)}`);
     }
   });
+
+  // The wave as its made file (the deputy's note n3567 of Dec 9, 2026, 3:17 PM MT, point 3: "A row whose state has no
+  // model does not read built: your test holds that the wave's file is handed in and no stand-in of it is drawn at
+  // any tick of the kept take where it shows"). The take is the performer's whole take, played here once in the site
+  // as built: the take whose count and sum the repo keeps and `npm run determinism` holds. The wave shows at a tick
+  // where the escape as stand-ins has the wave's grey box in the scene. Each drawing is asked at the tick itself.
+  it('hands in the wave\'s file, in the full set and in each smaller set, and at every tick of the performer\'s whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught', () => {
+    const waves = travellers(world).filter((t) => t.inRoom < 0).map((t) => t.thing.part);
+    expect(waves.length).toBe(1);
+    const wave = waves[0];
+    const row = handedIn.find((r) => r.part === wave);
+    expect(row, wave).toBeDefined();
+    expect(existsSync(resolve(ROOT, dirname(stone.models), row!.file)), row!.file).toBe(true);
+    for (const [tier, path] of Object.entries(stone.files)) expect(existsSync(resolve(ROOT, dirname(path), row!.file)), `${tier}: ${row!.file}`).toBe(true);
+    const built = makeWorld(sources, gatherSystems());
+    /** What is wrong with how one tick's drawing has the wave: its file once, as the handed-in file, and no stand-in of it. */
+    const tickFaults = (list: DrawList, tick: number): string[] => {
+      const out: string[] = [];
+      const files = modelsOf(list).filter((m) => m.part === wave);
+      if (standInsOf(list).some((s) => s.part === wave)) out.push(`tick ${tick}: the wave is drawn as a stand-in`);
+      if (files.length !== 1) out.push(`tick ${tick}: ${files.length} files of the wave are drawn`);
+      else if (files[0].file !== madeOf(sources, wave)!.file || files[0].unit !== UNIT || files[0].standIn !== false) out.push(`tick ${tick}: the wave is not drawn as its handed-in file`);
+      return out;
+    };
+    // The page's own drawing, and the broken copies: the grey box kept; the grey box beside the file; the wave left out.
+    const drawings: Record<string, (slot: EscapeSlot, tick: number) => DrawList> = {
+      own: (slot, tick) => drawing.draw(slot, tick, built),
+      grey: (slot) => greyDrawing(slot, built),
+      beside: (slot, tick) => [...drawing.draw(slot, tick, built), ...greyDrawing(slot, built)],
+      leftOut: (slot, tick) => drawing.draw(slot, tick, built).filter((t) => !(t.is === 'model' && t.part === wave)),
+    };
+    const faults: Record<string, string[]> = Object.fromEntries(Object.keys(drawings).map((name) => [name, []]));
+    let [ticks, shown] = [0, 0];
+    perform(built, performBuildOf(built).wholeTake, SEED, (_was, _inputs, state) => {
+      ticks += 1;
+      const slot = state.slots[UNIT] as EscapeSlot | undefined;
+      if (!slot || !standInsOf(greyDrawing(slot, built)).some((s) => s.part === wave)) return;
+      shown += 1;
+      for (const [name, draw] of Object.entries(drawings)) faults[name].push(...tickFaults(draw(slot, state.tick), state.tick));
+    });
+    // The wave shows in the take, and not at every tick of it: before the boat leaves the flight it is not in the scene.
+    expect(shown).toBeGreaterThan(0);
+    expect(shown).toBeLessThan(ticks);
+    expect(faults.own).toEqual([]);
+    expect(faults.grey.length).toBeGreaterThanOrEqual(shown);
+    expect(faults.beside.length).toBeGreaterThanOrEqual(shown);
+    expect(faults.leftOut.length).toBe(shown);
+    // Red on a broken copy: a row that no longer names the wave's file hands nothing in for the wave.
+    const without = { parts: rows.parts.map((r) => (r.id === wave ? { ...r, madeOf: { ...r.madeOf, files: r.madeOf.files.filter((f) => !f.endsWith(`/${row!.file}`)) } } : r)) };
+    expect(handedInBy(without).some((r) => r.part === wave)).toBe(false);
+    expect(handedInBy(rows).some((r) => r.part === wave)).toBe(true);
+  }, SLOW_TEST_MS);
 });

@@ -12,7 +12,7 @@
 // in the scene from the escape's first state on, where they stand in the layout's frame, and lower with the temple once it goes down.
 import type { DrawList, FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
-import { drawThings, standIn, thingsOf } from '../logrun/blockout.ts';
+import { drawThings, poseOf, standIn, thingsOf } from '../logrun/blockout.ts';
 import { goesDown, lowered, swampOver } from './sinking.ts';
 import { bake, dressingOf, madeOf } from './made.ts';
 import { begun, boatBy, boatLeftLanding, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
@@ -59,7 +59,7 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
     // note n2500 of Dec 4, 2026, 2:38 PM MT, a first built pass): the file stands at its thing's place in the
     // layout, so it is moved by what the escape has moved its stand-in from that place (into the roof's hole,
     // along its fall, down with the room). A thing the table holds no file for stays a grey stand-in.
-    const places = new Map(thingsOf(world.sources, UNIT).map((thing) => [thing.part, thing.solid.centre]));
+    const places = new Map(thingsOf(world.sources, UNIT).map((thing) => [thing.part, poseOf(thing.solid).p]));
     const things = greyDrawing(part, world).map((thing) => {
       if (thing.is !== 'standin') return thing;
       const [at, p] = [places.get(thing.part), thing.pose.p];
