@@ -273,4 +273,18 @@ describe('the made shapes of the flooded room', () => {
     }
     expect(readsStandIn(`${handedIn[0].part}-never-made`, file)).toBe(false);
   });
+  it('calls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in', () => {
+    const list = drawing.draw(undefined, 0, world);
+    const stateOf = (part: string): string | undefined => file.parts.find((row) => row.id === part)?.state;
+    const flagged = models(list).find((m) => stateOf(m.part) === waits)!;
+    const plain = models(list).find((m) => stateOf(m.part) === built)!;
+    expect(flagged?.standIn).toBe(true);
+    expect(plain?.standIn).toBe(false);
+    const fault = (part: string): string[] => [`${part}: it is not drawn as its made file`];
+    // As the page draws them each flag is its row's word, and the check finds nothing.
+    expect(madeFaults(sources, list)).toEqual([]);
+    // A file of a built row that carries the flag; a file of a row that reads stand-in that carries none.
+    expect(madeFaults(sources, list.map((t) => (t === plain ? { ...plain, standIn: true } : t)))).toEqual(fault(plain.part));
+    expect(madeFaults(sources, list.map((t) => (t === flagged ? { ...flagged, standIn: false } : t)))).toEqual(fault(flagged.part));
+  });
 });
