@@ -1,0 +1,31 @@
+checks.ts as laid, sha256 b1a5a160e2594ca1
+  as laid: ([], 1, '10 passed (10)', 0)
+B0 the check as it stood before (every row a stand-in; the drawn parts from the stand-ins alone; no word of a sheet), the file a test names read
+    red: cases [2, 3, 4, 5, 6, 7, 8, 10] of 10; 8 failed | 2 passed (10); rc 1
+B1 one way left out: a row drawn built is not asked to read built, by code
+    red: cases [2, 5, 7, 8] of 10; 4 failed | 6 passed (10); rc 1
+B2 the other way left out: a row drawn as a stand-in sheet is not named by its kind
+    red: cases [3, 7] of 10; 2 failed | 8 passed (10); rc 1
+B3 every row is asked to be a stand-in, as before (no leave for a row drawn built)
+    red: cases [4, 5, 8] of 10; 3 failed | 7 passed (10); rc 1
+B4 a row drawn built is never asked to be a stand-in, though it is drawn as a stand-in too
+    red: cases [7] of 10; 1 failed | 9 passed (10); rc 1
+B5 a row that reads built, by code, is never asked to be a stand-in, whatever kind it is drawn in
+    red: cases [3, 6, 7, 9] of 10; 4 failed | 6 passed (10); rc 1
+B6 the drawn parts are the stand-ins alone
+    red: cases [2, 4, 5, 6, 8, 10] of 10; 6 failed | 4 passed (10); rc 1
+B7 a sheet with the flag of a stand-in is not named
+    red: cases [8] of 10; 1 failed | 9 passed (10); rc 1
+B8 a part drawn in both kinds is not named as such
+    red: cases [7] of 10; 1 failed | 9 passed (10); rc 1
+B9 one way reads the state alone, not the maker
+    red: cases [5] of 10; 1 failed | 9 passed (10); rc 1
+B10 the other way reads the state alone, not the maker
+    red: cases [3] of 10; 1 failed | 9 passed (10); rc 1
+B11 the file a test names is not read (the folder's own always)
+    red: cases [3, 4, 5, 6, 7, 8, 9, 10] of 10; 8 failed | 2 passed (10); rc 1
+B12 an ended row drawn as a built sheet is not named (the ended rows read the stand-ins alone)
+    red: cases [10] of 10; 1 failed | 9 passed (10); rc 1
+put back byte for byte: b1a5a160e2594ca1
+  after: ([], 1, '10 passed (10)', 0)
+EVERY COPY CAUGHT

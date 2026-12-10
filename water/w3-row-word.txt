@@ -1,0 +1,71 @@
+W3 (n3645, step 3): THE ROW'S WORD AGAINST THE KIND DRAWN, FOR WATER, BOTH WAYS
+tools_builder, 9:03 PM MT, Dec 9, 2026. Labels: MEASURED = read or run by code in my sparse tree; STATED; UNKNOWN.
+
+Branch  agent/tools-water-cases  13b4ddf82e34b16863d61f5dc267f32c954f6980
+        over the merge 5a6447bbc of main 8b2bb151c (batch 18) into d03bc6718, as n3660 asks (merge, no rebase).
+        Pushed to my own branch only. Files: tests/scenes/checks.ts (the helper), tests/scenes/checks-parts.test.ts (new).
+        NO EXISTING TEST LINE MOVES: the ten cases lie in a file of their own; tests/scenes/checks.test.ts and the
+        three callers (causeway.test.ts 61, crossing.test.ts 42, landing.test.ts 62) are as on main.
+
+1. WHAT partsFaults HOLDS NOW (tests/scenes/checks.ts)
+   It reads, from the lists a test hands in, the stand-ins as before and the built sheets of water (builtSheetsOf).
+   a. ONE WAY. A row whose part is drawn as a built sheet must read built, made by code (the words of
+      config tools.parts.madeBy and codeMade). Else:
+        "<id> is drawn as a built sheet of water and its row reads "<state>", made by "<by>", not "built", made by "code""
+   b. THE OTHER WAY. A row whose part is drawn as a stand-in sheet of water must read stand-in, made by stand-in. Else
+      the old word AND a new one:
+        "<id> is not a stand-in"
+        "<id> is drawn as a stand-in sheet of water and its row reads "<state>", made by "<by>""
+   c. A part drawn in both kinds (in one list or across the lists): "<id> is drawn as a built sheet of water and as a
+      stand-in", whatever its row reads (and a or b names it as well).
+   d. A sheet that says it is built and carries no flag false: "<id> is drawn as a sheet of water that says it is
+      built and carries no flag false", whatever its row reads.
+   e. Drawn in neither kind: "<id> is in parts.json and is never drawn", as before. A built sheet with no row:
+      "<id> is drawn and is not in parts.json". An ended row drawn as a built sheet: "<id> is ended in parts.json and
+      is drawn" (before, the drawn parts were the stand-ins alone).
+   f. A third argument, `file`: the unit's parts.json or the copy a test names; with none, the folder's own.
+
+2. THE ONE LINE OF THE HELPER THAT CHANGES (no test line; named all the same)
+   BEFORE (main 8b2bb151c, tests/scenes/checks.ts 244):
+     if (!isEnded(p) && (p.state !== 'stand-in' || p.madeOf.by !== 'stand-in')) faults.push(`${p.id} is not a stand-in`);
+   AFTER:
+     const builtAlone = asBuilt.has(p.id) && !asStandIn.has(p.id);
+     if (!isEnded(p) && !builtAlone && (p.state !== 'stand-in' || p.madeOf.by !== 'stand-in')) faults.push(`${p.id} is not a stand-in`);
+   What it gives up: a row whose part is drawn as a built sheet and NOWHERE as a stand-in is no longer asked to be a
+   stand-in; it is asked to read built, by code (a). This is the plan's AFTER (section 5, view 5) and the lead's W3.
+   No list of main holds a built sheet today (MEASURED on the boardwalk; STATED by the plan for the rest), so on
+   main's lists the line reads as it did for every row.
+
+3. THE CASES (tests/scenes/checks-parts.test.ts; the boardwalk's REAL drawing at its start and its REAL parts.json;
+   the water's sheet turned built in a copy of the list, the row turned in a copy of the file; nothing drawn)
+    1  reads the list and the file whole: one water, one stand-in sheet, its row stand-in by stand-in under Water;
+       nothing named of it; every other fault is of a part a model stands for
+    2  one way: drawn built, the row still stand-in: named
+    3  the other way: drawn as a stand-in sheet, the row built by code (or stand-in "staging in code"): named twice
+    4  the two agree (drawn built, row built by code): nothing named; the other rows' faults as they stood
+    5  both words wanted of a row drawn built: built by script, stand-in staged in code, fallback: each named
+    6  a row nothing draws is never drawn, whatever it reads; a built sheet with no row is named
+    7  drawn in both kinds, in one list or in two: named, whatever the row reads
+    8  a sheet that says built and carries the flag true: named, whatever the row reads
+    9  another row (no water; the test's own row and grey box, since the boardwalk's one stand-in row is its water)
+       that reads built by code and is drawn grey: "is not a stand-in" as before, no word of water
+   10  an ended row drawn as a built sheet, or as a stand-in: named; drawn in neither: not named
+
+4. MEASURED (out/work/water-wt, sparse, at 13b4ddf82)
+   tests/scenes/checks-parts.test.ts 10 of 10. tests/scenes/checks.test.ts 8 of 8.
+   The five caller files (causeway, crossing, landing, boardwalk, gate): 42 passed, 7 not passed of 49, the SAME
+   seven before and after the change, at the merged head (they want model files the sparse tree lacks).
+   npx tsc --noEmit -p . rc 0.
+   RED BEFORE: the check as it stood (copy B0: the old line 244, the drawn parts from the stand-ins alone, no word
+   of a sheet; only the file argument kept so that the cases can run) fails cases 2, 3, 4, 5, 6, 7, 8, 10 of 10.
+   Twelve more broken copies, B1 to B12, each caught (water/w3-red-runs.txt, made by water/w3-red-runs.py: each laid,
+   run, put back byte for byte).
+
+5. NOT HELD, NOT RUN
+   - The row's method is not held against the kind (a built sheet under a row of another method passes here; the
+     layout check names it where the layout has no water there). Not asked; say if wanted.
+   - What a row made by code must carry besides the two words (its planned key, its files tracked): the parts
+     tool's, steps 4 and 5.
+   - NOT RUN: a whole tree; npm test whole; any scene with a real built sheet (none exists on main).
+   - W1 stands as listed: the three callers hand every state's list, so they read a built sheet in any state; the
+     boardwalk's and the gate's tests do not call partsFaults.
