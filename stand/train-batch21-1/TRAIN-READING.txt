@@ -1,0 +1,69 @@
+PERFORM: THE FOUR AND THE WHOLE SUITE ON BATCH 21'S HEAD (the deputy's note n3714, points 1 to 3). Written 4:25 AM MT, Dec 10, 2026 (the clock). MEASURED where not said otherwise.
+Head: lead/batch21 cf4bbb0a54955d9a0dcd43d5b02eb639341d03b6 (tree 764b20435d7b99f5c05123f276db4bc48e340d7d), fetched and the hash checked by git (fetch and ls-remote agree);
+main 43a1ad9421a60fcf1554cd347f566dd7971d1455 and lead/batch20 442f07f1ff9ff6c8258a07e0ef919f52a449c03b are its ancestors; 20 files differ from main, 21 from 442f07f1f (git diff --name-only).
+Checked out detached in my one scratch worktree; no merge, no commit, no tracked file edited, nothing pushed to it.
+git status of the tree: 0 lines before the run, after every step and at the end.
+One run, alone on the machine, 02:42:42 to 04:24:12 MT, Dec 10 (outer.out; the script: train-four.sh.txt). FIRST RED: none.
+Free disk before the start: 3,318 MB (the need: 2,400 MB). No draw ran beside it; text and git only (a report push, the taking and reading of tools' paper, two mails).
+
+step          rc  began     ended     raw log
+npm ci         0  02:42:42  02:42:49  npm-ci.log
+build          0  02:42:49  02:43:00  build.log        (npm run build)
+tsc            0  02:43:01  02:43:03  tsc.log          (npx tsc --noEmit -p .)
+the take       0  02:43:03  02:44:04  pre-take.log     (npm run perform -- --take whole; written under out/work/ only)
+                  sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322 (the same as on batch17's to batch20's trees)
+npm test       0  02:44:04  04:22:58  test.log         (npm test -- --exclude tests/hands/reading.test.mjs --maxWorkers=1; 5,934 s)
+determinism    0  04:22:58  04:23:52  determinism.log
+kept-take      0  04:23:52  04:23:56  kept-take.log    (tests/tools/kept-take.test.mjs alone)
+parts check    0  04:23:56  04:24:10  parts-check.log  (npm run parts -- --check)
+
+LEFT OUT, as before (n3573; n3714 point 2): tests/hands/reading.test.mjs. Nothing else is left out.
+
+The raw test log: test.log, git blob abd4d0c68a8d7d80c027fecec3266eb288eef17b, sha256 a6a5d87a236bc49c88ea974ae0fb31e6a09faf6edece61b5496602bb0e879f87.
+Line numbers below are of that log with its colour codes stripped (sed 's/\x1b\[[0-9;]*m//g'), 1,385 lines.
+The test log's two lines, word for word (the log's lines 1381 and 1382):
+ Test Files  277 passed (277)
+      Tests  3069 passed | 1 expected fail | 2 skipped (3072)
+EVERY RED OF THE RUN: NONE. Lines beginning FAIL, with the cross or with the mark of a failed file: 0. Lines "has been closed": 0. Green file lines: 277.
+The 2 skipped stand in tests/tools/audiomap.test.mjs (19 tests | 2 skipped, line 720), as before.
+tests/tools: 43 green file lines (your figure in node: 43 files). tests/world: 31 green file lines, their tests summed 346.
+The test files the batch touches or adds, each a green file line: tests/tools/parts.test.mjs (38 tests, line 589); tests/tools/still.test.mjs (26, line 658);
+tests/tools/gate-phase2.test.mjs (35, line 676); tests/tools/frame-list.test.mjs (11, line 729); tests/core/frame-list.test.ts (16, line 837);
+tests/tools/record-list.test.mjs (7, line 1000); tests/tools/still-says.test.mjs (12, line 1017); tests/tools/page-door.test.mjs (4, line 1119);
+tests/core/record-list.test.ts (3, line 1125); tests/tools/still-sheets.test.mjs (4, line 1213); tests/core/page.test.mjs (80 tests, line 1281).
+
+THE PAGE TEST (n3714 point 3), as tests/core/page.test.mjs reads on cf4bbb0a5.
+git diff 442f07f1f cf4bbb0a5 -- tests/core/page.test.mjs: one hunk, 13 lines added at 2293 to 2305, none changed, none taken out.
+They all lie in ONE case, the test that begins at line 2186. It ran and read green, the log's line 1323:
+    "✓ a built model is drawn: its .glb is loaded with its colour and normal maps and stands under the light groups, the same picture on every load  9277ms"
+    Lines 2293 to 2305 stand on its one straight way (READ: no branch and no loop of the test's own holds them or stands before them; the case's last
+    brace is line 2335). So they ran, and their eight expects held: looked.record.listOf 'draw'; the built part a row of partsOfList with pieces 0,
+    models 1, flaggedModels 0, sheets 0; no row with a key 'ball'; the built part not among standIns; frame.listOf 'opening'; frame.standIns and
+    frame.partsOfList not there; frame.standInsOfDraw with listOf 'draw' and two sums of 64 hex digits (sha256, openingSha256).
+    The log prints no line of this case's own beyond the green one: the values themselves (the two sums, the rows) are not in the log.
+Batch 20's four places on this head: 2061, 2072-2073, 3027 and 3059, as you name them. Their two cases hold no line the chain added or changed; both ran and read green:
+ A. the test that begins at line 2049 (lines 2061, 2072-2073), the log's line 1321:
+    "✓ a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part  77068ms"
+ B. the test that begins at line 2970 (lines 3027, 3059), the log's line 1334:
+    "✓ on the site as it ships, a look is of the part it is given: ... and with the part alone the view is whole"
+    Its own two lines in the log (1272 and 1273), word for word:
+    "The look of boardwalk.loose-plank-standing-on-end-at-the-break (built: 0 stand-in, 1 built) at boardwalk.test on the site as it ships: 3513 of 57600 pixels are the part's own (1517 in the whole view); moved true, turned true."
+    "The parts of boardwalk before the camera of boardwalk.test as the list stands: 0 stand-in, 1 built; a look held of built."
+WHAT THE RUN DOES NOT SHOW, said plainly: as on batch 20, whether a flagged model was tried in a browser by cases A and B is UNKNOWN from the log.
+The new lines try a frame of a take given by the test (window.showcase.loadTake, frame 0) and a still of a built model given by the test; no preset of the world
+and no still by tools/still.mjs on the built site is in this run. That is the step of point 7, which is NOT run (see below).
+
+The determinism line, word for word:
+determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order
+kept-take alone: Test Files 1 passed (1); Tests 10 passed (10).
+The parts check's last line, word for word:
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+
+The machine during the run (memory-5s.txt, every 5 s, 1,202 lines): least free disk 2,278 MB (never under 300); least memory available 4,356 MB;
+the kernel's oom_kill count 5 on the first line (02:42:42) and 5 on the last (04:24:07); it reads 5 on every line. No gap over 12 s in the 5 s lines.
+No notice of the filter. Nothing mended, nothing loosened, no second way. Mends 10 and 11 are not in this run and stay unoffered.
+
+POINT 7 (the still at a preset; n3714 point 4, n3715, n3716): NOT RUN. By n3716 it waits for one more note of the deputy with the lead's word.
+No folder out/work/point7 was made (none is there). The tree stands as the run left it: detached at cf4bbb0a5, dist/ built from that head, the take
+under out/work/, git status 0 lines. Nothing is started in it.
+I judge nothing by this: these are the figures and the logs.
