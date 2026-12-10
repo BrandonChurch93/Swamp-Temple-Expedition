@@ -1,0 +1,83 @@
+// SCRATCH (n3695, point 3): the cost for each frame of the object tools proposes for a frame's record (the stand-in
+// parts of the frame's own list as a difference against the opening list, with counts and a sha256). By code in
+// node, nothing drawn, no page, no take. The sum is made as a page can make it: crypto.subtle.digest, which is
+// asynchronous. Run from the worktree's root:
+//   npx vitest run --config out/work/frame-cost/vitest.scratch.config.ts frame-sum
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { performance } from 'node:perf_hooks';
+import { Group } from 'three';
+import { it } from 'vitest';
+import { gatherDrawings, gatherFolders, gatherHandsSlots, gatherRigSlots, WorldRun } from '../../../src/capture/world.ts';
+import { walkSeam } from '../../../src/capture/walked.ts';
+import { START_PRESET } from '../../../src/capture/presets.ts';
+import { readRawConfig } from '../../../src/core/config-facts.ts';
+import { StandInWorld, type StandInNumbers } from '../../../src/core/standins.ts';
+import { makeWorld } from '../../../src/walk/state.ts';
+import { gatherSystems } from '../../../src/walk/systems.ts';
+
+type Row = { part: string; unit: string; pieces: number };
+const ROOT = resolve(__dirname, '..', '..', '..');
+const ROUNDS = 7;
+const CALLS = 2000;
+const CAP = 2000;
+const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+// The scratch form of the object: what the page would do at a frame's draw.
+async function standInsOfDraw(drawer: { standInParts(): Row[] }, opening: Map<string, Row>) {
+  const rows = drawer.standInParts();
+  const sorted = [...rows].sort((a, b) => (a.part < b.part ? -1 : a.part > b.part ? 1 : 0));
+  const sha256 = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(sorted))));
+  const now = new Set(rows.map((r) => r.part));
+  const joined = sorted.filter((r) => { const was = opening.get(r.part); return !was || was.pieces !== r.pieces || was.unit !== r.unit; });
+  const left = [...opening.keys()].filter((part) => !now.has(part)).sort();
+  const whole = { listOf: 'draw', parts: rows.length, pieces: rows.reduce((n, r) => n + r.pieces, 0), sha256, joined, left };
+  return new TextEncoder().encode(JSON.stringify(whole)).length > CAP ? { ...whole, joined: null, left: null } : whole;
+}
+it('the cost of the difference and its sum for each frame', async () => {
+  const config = readRawConfig(ROOT) as any;
+  const read = (path: string) => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'));
+  const sources = { config, layout: read(config.world.layout.path), inventory: read(config.world.inventory.path), cues: read(config.elevenlabs.list.file).cues } as any;
+  const e = config.engine;
+  const numbers: StandInNumbers = {
+    fovWidthDegrees: config.formats.captureFovDegrees, nearM: e.cameraNearM, farM: e.cameraFarM,
+    greyMiddle01: e.standInGreyMiddle01, greyUp01: e.standInGreyUp01, greyRight01: e.standInGreyRight01, greyBack01: e.standInGreyBack01,
+    greyWater01: e.standInGreyWater01, rigGreyShare01: e.standInRigGreyShare01, roundSides: e.standInRoundSidesCount,
+  };
+  const seam = walkSeam(makeWorld(sources, gatherSystems()), gatherDrawings(), { roundSides: e.standInRoundSidesCount, rigSlots: gatherRigSlots(), handsSlots: gatherHandsSlots(), folders: gatherFolders() });
+  const models = { group: new Group(), show: () => undefined, describe: () => ({}), rootsOf: () => [], dress: () => undefined } as any;
+  const drawer = new StandInWorld(numbers, models);
+  const show = (preset: string, tick: number) => {
+    const run = new WorldRun(seam as any, config.seed, preset, config.clock.tickHz);
+    run.goTo(tick);
+    drawer.show((seam as any).picture(run.state, undefined));
+  };
+  const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+  const timed = async (f: () => Promise<unknown>) => {
+    const rounds: number[] = [];
+    for (let r = 0; r < ROUNDS; r += 1) {
+      const t0 = performance.now();
+      for (let i = 0; i < CALLS; i += 1) await f();
+      rounds.push((performance.now() - t0) / CALLS);
+    }
+    return { medianMs: median(rounds), leastMs: Math.min(...rounds), mostMs: Math.max(...rounds) };
+  };
+  show(START_PRESET, 0);
+  const opening = new Map(drawer.standInParts().map((r) => [r.part, r] as const));
+  const at = async (preset: string, tick: number) => {
+    show(preset, tick);
+    const made = await standInsOfDraw(drawer, opening);
+    return { preset, tick, standInParts: made.parts, pieces: made.pieces, joined: made.joined?.length ?? null, left: made.left?.length ?? null, bytesOfJson: Buffer.byteLength(JSON.stringify(made)), theCall: await timed(() => standInsOfDraw(drawer, opening)) };
+  };
+  const out: any = { node: process.version, rounds: ROUNDS, callsARound: CALLS, capBytes: CAP, openingStandInParts: opening.size, rows: [] };
+  out.rows.push(await at(START_PRESET, 0));
+  for (const [id, v] of Object.entries(config.views as Record<string, any>)) {
+    if (id !== 'escape.test' || !v || !v.state) continue;
+    out.rows.push({ view: id, ...(await at(v.state.preset, v.state.tick)) });
+  }
+  // A world drawn grey: every part of the list a stand-in part that the opening lacked (the cap's case), 400 parts.
+  const many: Row[] = Array.from({ length: 400 }, (_, i) => ({ part: `unit.part-number-${i}-of-a-world-drawn-grey`, unit: 'unit', pieces: 1 }));
+  const grey = { standInParts: () => many };
+  const capped = await standInsOfDraw(grey, opening);
+  out.rows.push({ list: '400 stand-in parts, none at the opening', joined: capped.joined, left: capped.left, bytesOfJson: Buffer.byteLength(JSON.stringify(capped)), theCall: await timed(() => standInsOfDraw(grey, opening)) });
+  writeFileSync(resolve(__dirname, 'frame-sum.json'), JSON.stringify(out, null, 1) + '\n');
+});

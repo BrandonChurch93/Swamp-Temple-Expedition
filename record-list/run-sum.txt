@@ -1,0 +1,14 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (out/work/frame-cost/vitest.scratch.config.ts:5:57). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ out/work/frame-cost/frame-sum.scratch.test.ts (1 test) 7415ms
+   ✓ the cost of the difference and its sum for each frame  7413ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  06:31:50
+   Duration  9.08s (transform 1.09s, setup 0ms, import 1.46s, tests 7.42s, environment 0ms)
+

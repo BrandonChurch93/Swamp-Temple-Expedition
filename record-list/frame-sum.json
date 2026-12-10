@@ -1,0 +1,49 @@
+{
+ "node": "v20.20.2",
+ "rounds": 7,
+ "callsARound": 2000,
+ "capBytes": 2000,
+ "openingStandInParts": 23,
+ "rows": [
+  {
+   "preset": "start",
+   "tick": 0,
+   "standInParts": 23,
+   "pieces": 23,
+   "joined": 0,
+   "left": 0,
+   "bytesOfJson": 138,
+   "theCall": {
+    "medianMs": 0.04856231600000001,
+    "leastMs": 0.04685487249999994,
+    "mostMs": 0.06142995650000012
+   }
+  },
+  {
+   "view": "escape.test",
+   "preset": "escape",
+   "tick": 900,
+   "standInParts": 25,
+   "pieces": 25,
+   "joined": 2,
+   "left": 0,
+   "bytesOfJson": 288,
+   "theCall": {
+    "medianMs": 0.058245114000000056,
+    "leastMs": 0.04884232250000014,
+    "mostMs": 0.07525243950000003
+   }
+  },
+  {
+   "list": "400 stand-in parts, none at the opening",
+   "joined": null,
+   "left": null,
+   "bytesOfJson": 144,
+   "theCall": {
+    "medianMs": 0.3833162175000002,
+    "leastMs": 0.3386582464999997,
+    "mostMs": 0.4084162825000003
+   }
+  }
+ ]
+}
