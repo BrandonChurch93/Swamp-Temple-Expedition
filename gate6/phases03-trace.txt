@@ -1,0 +1,107 @@
+PHASE 0: 21 lines; exit 1; 3292 asks of the disk or of a command
+  [pass] the start check logged
+  [pass] a push succeeded
+  [pass] `kit/shared/` copied with its commit
+  [pass] the wake-up set, or why it could not be set recorded, and the opener recorded, with what the ope
+  [fail] the private sound repo created and cloned at `audio/private/`, and a test push to it succeeded, 
+  [fail] every version pinned
+  [pass] the rows of Terms of the tools written
+  [pass] records, delivery test, PSNR and the cross-machine take hash logged
+  [fail] the picture hashes match, or the warning for a picture of `keysPending` is logged and sent to th
+  [pass] the two world files match `world.inventory.sha256` and `world.layout.sha256`
+  [pass] `npm run world` green, or its mismatches sent to the manager
+  [pass] the timing and the bake of step 14 logged
+  [pass] deployed or reason logged
+  [not there] config validation and its failure tests green
+  [fail] machine check: the approved pictures match `references/approved/MANIFEST.sha256`
+  [pass] machine check: `npm run build` ends 0
+  [not there] machine check: the tests end 0, the report kept
+  [pass] machine check: `npm run caps`, its record in `kit/PROGRESS.md`
+  [pass] machine check: `npm run budget`, its record in `kit/PROGRESS.md`
+  [pass] machine check: the commands Phase 0 must have are built
+  [pass] machine check: no tracked file over `repo.maxFileMb`
+PHASE 1: 10 lines; exit 1; 3271 asks of the disk or of a command
+  [not there] the state table tests of step 2 green
+  [fail] the cut list adds up to at most `film.bodySeconds` and names a picture for every shot
+  [pass] the rough cut is attached to a delivered status, with its measured length
+  [pass] the question for the prompt text asked once
+  [fail] machine check: the approved pictures match `references/approved/MANIFEST.sha256`
+  [pass] machine check: the two world files match the config
+  [pass] machine check: `npm run world` green
+  [pass] machine check: `npm run build` ends 0
+  [not there] machine check: the tests end 0, the report kept
+  [pass] machine check: no tracked file over `repo.maxFileMb`
+PHASE 2: 19 lines; exit 1; 5105 asks of the disk or of a command
+  [pass] build green
+  [not there] tests green
+  [pass] `determinism` green
+  [pass] `hostcheck` green
+  [not there] the world's `determinism` run green
+  [not there] `npm run walk` ends in the last state from inputs, and every set-back list ends where it should
+  [not there] the lists of step 3 that show the three logs can be passed green, with the builder's line and th
+  [not there] the pick-up message tests green, with stills of the messages in both views kept and the letter s
+  [not there] the creature checks of step 5 green
+  [pass] the length of the performer's first whole take recorded beside `walk.minPlayMinutes`, and, if it
+  [not there] the blockout plays from the deployed address
+  [fail] every part registered
+  [fail] judged list written
+  [fail] machine check: the approved pictures match `references/approved/MANIFEST.sha256`
+  [pass] machine check: the two world files match the config
+  [pass] machine check: `npm run world` green
+  [pass] machine check: `npm run build` ends 0
+  [not there] machine check: the tests end 0, the report kept
+  [pass] machine check: no tracked file over `repo.maxFileMb`
+PHASE 3: 22 lines; exit 1; 3226 asks of the disk or of a command
+  [not there] comparison images committed
+  [not there] "Look lock" written
+  [not there] the sample's number and faults in `kit/FAULTS.md`
+  [not there] method test, The place (The places): its result recorded, or its fallback logged
+  [pass] method test, Scenery from the pictures (Scenery from the pictures): its result recorded, or its 
+  [not there] method test, One hero thing (Hero things): its result recorded, or its fallback logged
+  [not there] method test, The carried light (Light and the carried light): its result recorded, or its fallba
+  [not there] method test, Fog and sun shafts (Fog and sun shafts): its result recorded, or its fallback logge
+  [not there] method test, Water (Water): its result recorded, or its fallback logged
+  [not there] method test, Creature motion (The creatures): its result recorded, or its fallback logged
+  [not there] method test, The performer (The performer): its result recorded, or its fallback logged
+  [not there] the test views the builder places recorded with their place and tick
+  [pass] the sheet of the look-sample unit written
+  [pass] `config/look.json` created
+  [fail] no stand-in is left in the look-sample unit or shows in anything the stop shows
+  [not there] the `REVIEW` block of stop 1 delivered
+  [fail] machine check: the approved pictures match `references/approved/MANIFEST.sha256`
+  [pass] machine check: the two world files match the config
+  [pass] machine check: `npm run world` green
+  [pass] machine check: `npm run build` ends 0
+  [not there] machine check: the tests end 0, the report kept
+  [pass] machine check: no tracked file over `repo.maxFileMb`
+
+EVERY ASK WHOSE PATH OR COMMAND NAMES out/work (phase, how, what, the lines of gate-core.mjs it came through, innermost first):
+  (asks that name out/ but not out/work, all from the check of tracked files' sizes or of kept records: 1886)
+  phase 2: list out/work/walk (x1) from 479<543<640<1468<1474
+  phase 2: list out/work/walk (x1) from 479<507<1468<1474
+
+EVERY COMMAND THE CHECKS ASKED FOR (not run here but git), by phase:
+  phase 0: git rev-parse --short --verify origin/main (x1) from 1468
+  phase 0: node tools/world.mjs (x1) from 320
+  phase 0: npm run --silent build (x1) from 351
+  phase 0: git ls-files -z (x1) from 1468
+  phase 1: node tools/world.mjs (x1) from 375
+  phase 1: npm run --silent build (x1) from 376
+  phase 1: git ls-files -z (x1) from 1468
+  phase 2: npm run --silent build (x1) from 636
+  phase 2: node tools/determinism.mjs (x1) from 638
+  phase 2: node tools/hostcheck.mjs (x1) from 639
+  phase 2: git ls-files -z (x1) from 577
+  phase 2: git merge-base --is-ancestor 1dac84b^{commit} HEAD (x2) from 599
+  phase 2: node tools/world.mjs (x1) from 375
+  phase 2: npm run --silent build (x1) from 376
+  phase 2: git ls-files -z (x1) from 1468
+  phase 3: git ls-tree -r --name-only -z HEAD -- out cut deliver (x1) from 819
+  phase 3: git log -1 --format=%ct -- kit/sheets/boardwalk.md (x1) from 996
+  phase 3: git log -1 --format=%ct -- kit/addenda/008-the-layouts-sixth-pass.md (x1) from 1002
+  phase 3: git log -1 --format=%ct -- kit/addenda/009-the-layouts-seventh-pass.md (x1) from 1002
+  phase 3: git log -1 --format=%ct -- kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md (x1) from 1002
+  phase 3: git log -1 --format=%ct -- kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md (x1) from 1002
+  phase 3: node tools/world.mjs (x1) from 375
+  phase 3: npm run --silent build (x1) from 376
+  phase 3: git ls-files -z (x1) from 1468
