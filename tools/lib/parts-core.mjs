@@ -17,7 +17,9 @@
 //           "by": "<how it is made as it stands: one of tools.parts.madeBy[state]>",
 //           "files": ["<each file it is made of, from the root of the repo>"],
 //           "script": { "branch": "...", "commit": "...", "path": "..." },   only for a part made by script
-//           "planned": "<the line of the kit that plans code for it>",        only for a built part made by code
+//           "planned": { "file": "kit/...", "heading": "...", "words": ["..."] },   only for a built part made by code:
+//                      the line of the kit that plans code for it, as the file under kit/, the heading in it, and
+//                      the words quoted from under that heading (each is looked up when the lists are gathered)
 //           "assets": ["<the row of ASSETS.md for what came from outside>"]   where there is one
 //         },
 //         "usedBy": ["<another unit that uses the part>"],                    where there is one
@@ -187,6 +189,54 @@ export function layoutSaysOf(row, layout, area) {
   return { faults, says: said.join('; ') };
 }
 
+/** The keys of `planned`: the file under the kit, the heading in it, the words quoted from under that heading. */
+export const PLANNED_KEYS = ['file', 'heading', 'words'];
+/** Where the kit lies. A path of the kit: no key of the config holds it. */
+export const KIT = 'kit';
+
+/**
+ * What is wrong with the `planned` of a row made by code, by its form alone (addendum 005, rule 55; the lead's
+ * ruling of Dec 9, 2026, 8:31 PM MT, point 6: three keys, file, heading, words). Whether the file is there, has
+ * the heading and holds the words under it is read when the lists are gathered (`plannedFaults`).
+ */
+export function plannedFormatFaults(planned) {
+  const three = `\`planned\` is three keys: \`file\`, a file under ${KIT}/; \`heading\`, a heading in it; \`words\`, the words quoted from under that heading`;
+  if (!isObject(planned)) return [`it is made by code and does not give the line of the kit that plans code for it (addendum 005, rule 55): ${three}`];
+  const faults = [];
+  const unknown = Object.keys(planned).filter((key) => !PLANNED_KEYS.includes(key));
+  if (unknown.length) faults.push(`its planned has a key the format does not know: ${unknown.map((key) => `"${key}"`).join(', ')}`);
+  const file = planned.file;
+  if (!named(file) || !file.startsWith(`${KIT}/`) || file.split('/').some((part) => part === '..' || part === '.' || part === '') || file.includes('\\')) faults.push(`its planned.file ${named(file) ? `"${file}" ` : ''}is not a file under ${KIT}/, from the root of the repo`);
+  if (!named(planned.heading)) faults.push('its planned.heading is not the words of a heading');
+  if (!Array.isArray(planned.words) || planned.words.length === 0 || !planned.words.every(named)) faults.push('its planned.words is not a list of at least one quoted string');
+  return faults;
+}
+
+/** A text with every run of white space as one space: a quoted string is looked up so. */
+const flat = (text) => String(text).replace(/\s+/g, ' ').trim();
+
+/**
+ * What is wrong with a well-formed `planned` against the kit as it lies: the file is there, a heading of it reads
+ * as `heading`, and each of `words` stands under that heading (from its line to the next heading of its own depth
+ * or a shallower one; a heading that stands twice gives both texts). `read(path)` gives a file's text, or null.
+ */
+export function plannedFaults(planned, read) {
+  const text = read(planned.file);
+  if (text === null || text === undefined) return [`its planned names a file that is not there: ${planned.file}`];
+  const lines = String(text).split('\n');
+  const depthOf = (line) => { const m = /^(#{1,6}) +\S/.exec(line); return m ? m[1].length : 0; };
+  const under = [];
+  lines.forEach((line, at) => {
+    const depth = depthOf(line);
+    if (depth === 0 || flat(line.replace(/^#+ /, '')) !== flat(planned.heading)) return;
+    let end = at + 1;
+    while (end < lines.length && (depthOf(lines[end]) === 0 || depthOf(lines[end]) > depth)) end += 1;
+    under.push(flat(lines.slice(at + 1, end).join('\n')));
+  });
+  if (under.length === 0) return [`its planned names a heading that ${planned.file} does not have: "${planned.heading}"`];
+  return planned.words.filter((words) => !under.some((body) => body.includes(flat(words)))).map((words) => `its planned quotes words that do not stand under "${planned.heading}" in ${planned.file}: "${words}"`);
+}
+
 /** The headings of the method file, as a row's `method` names them. */
 export function headingsOf(methodText) {
   return (methodText || '').split('\n').filter((line) => /^#{2,4} /.test(line)).map((line) => line.replace(/^#+ /, '').trim());
@@ -229,7 +279,7 @@ export function partsFileFaults(data, { settings, unit, headings }) {
         const script = made.script;
         if (!isObject(script) || !named(script.branch) || !named(script.path) || !COMMIT.test(String(script.commit ?? ''))) say('it is made by a script and does not name the script\'s branch, commit and path (addendum 005, rule 56)');
       } else if (made.script !== undefined && made.script !== null) say('it names a script and is not made by one');
-      if (made.by === settings.codeMade && !named(made.planned)) say('it is made by code and does not give the line of the kit that plans code for it (addendum 005, rule 55)');
+      if (made.by === settings.codeMade) for (const fault of plannedFormatFaults(made.planned)) say(fault);
       if (made.assets !== undefined && (!Array.isArray(made.assets) || !made.assets.every(named))) say('its assets are not a list of rows');
     }
     if (row.usedBy !== undefined && (!Array.isArray(row.usedBy) || row.usedBy.some((u) => !settings.units.includes(u) || u === unit))) say('its usedBy is not a list of other units of the config');
@@ -426,6 +476,11 @@ export function gatherParts({ settings, repo, before = null, head = {} }) {
       }
       const missing = row.madeOf.files.filter((path) => !repo.exists(path));
       if (missing.length) { faults.push(`${file}: part (${row.id}): its file is not in the repo: ${missing.join(', ')}`); continue; }
+      // A row made by code: the line of the kit it gives is looked up, from the first such row on.
+      if (row.madeOf.by === settings.codeMade) {
+        const unplanned = plannedFaults(row.madeOf.planned, (path) => repo.read(path));
+        if (unplanned.length) { for (const fault of unplanned) faults.push(`${file}: part (${row.id}): ${fault}`); continue; }
+      }
       if (row.state === builtState(settings) && typeof repo.tracked === 'function') {
         const answers = row.madeOf.files.map((path) => [path, repo.tracked(path)]);
         const unknown = answers.filter(([, tracked]) => tracked !== true && tracked !== false).map(([path]) => path);

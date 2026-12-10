@@ -9,7 +9,7 @@ const config = readConfig();
 const settings = partsSettings(config);
 const [standIn, built, fallback] = statesOf(settings);
 const [plain, staging] = settings.madeBy[standIn];
-const methodText = ['# Method', '## The parts register and fallback chain', '### The places', '### Hero things', '### The creatures', '### The hands and the tools'].join('\n');
+const methodText = ['# Method', '## The parts register and fallback chain', '### The places', 'In a place the water is made in code.', '### Hero things', '### The creatures', '### The hands and the tools'].join('\n');
 const headings = headingsOf(methodText);
 const sceneUnit = settings.units.find((u) => u !== settings.handsUnit && !settings.creatures.includes(u));
 const otherScene = settings.units.find((u) => u !== sceneUnit && u !== settings.handsUnit && !settings.creatures.includes(u));
@@ -77,7 +77,8 @@ describe('the format of a folder\'s list of parts', () => {
   it('asks a built part made by code for the line of the kit that plans code for it (addendum 005, rule 55)', () => {
     const made = (planned) => ({ unit: creature, parts: [row(creature, 'c.gait', { state: built, method: 'The creatures', madeOf: { by: settings.codeMade, files: [drawOf(creature)], planned } })] });
     expect(faultsOfFile(made(undefined), creature).join('\n')).toMatch(/does not give the line of the kit that plans code for it/);
-    expect(faultsOfFile(made('kit/03-METHOD.md, The creatures: a creature\'s gait is built by code'), creature)).toEqual([]);
+    expect(faultsOfFile(made('kit/03-METHOD.md, The creatures: a creature\'s gait is built by code'), creature).join('\n')).toMatch(/does not give the line of the kit that plans code for it \(addendum 005, rule 55\): `planned` is three keys/);
+    expect(faultsOfFile(made({ file: 'kit/03-METHOD.md', heading: 'The creatures', words: ['a creature\'s gait is built by code'] }), creature)).toEqual([]);
   });
 
   it('asks a fallback for which one was taken and where it is logged', () => {
@@ -173,7 +174,7 @@ describe('npm run parts: the gathering', () => {
     expect(silent.faults[0]).toMatch(/git gave no answer on whether its files are tracked/);
     expect(silent.register.units[sceneUnit].parts).toEqual([]);
     // A built part made by code is asked of git as one made by script is; a stand-in is not asked.
-    const coded = row(sceneUnit, 'a.water', { state: built, madeOf: { by: settings.codeMade, files: [drawOf(sceneUnit)], planned: 'kit/03-METHOD.md, The places: the water is made in code' } });
+    const coded = row(sceneUnit, 'a.water', { state: built, madeOf: { by: settings.codeMade, files: [drawOf(sceneUnit)], planned: { file: settings.methodFile, heading: 'The places', words: ['the water is made in code'] } } });
     expect(made([coded], () => true).faults).toEqual([]);
     expect(made([coded], () => false).faults.join('\n')).toMatch(/part \(a\.water\): .* is not tracked by git/);
     expect(made([row(sceneUnit, 'a.floor')], () => false).faults).toEqual([]);
