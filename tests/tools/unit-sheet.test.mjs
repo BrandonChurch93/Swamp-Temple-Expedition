@@ -3,8 +3,8 @@
 import { describe, it, expect } from 'vitest';
 import { CONFIG_FILE, readConfig } from '../../tools/lib/config.mjs';
 import { lookSampleUnit } from '../../tools/lib/gate-core.mjs';
-import { AREA_LISTS, oneLine, overLines, readRaw, sheetAgain } from '../../tools/lib/unit-sheet-core.mjs';
-import { SHEETS, repoFiles, runUnitSheet } from '../../tools/lib/unit-sheet-run.mjs';
+import { AREA_LISTS, oneLine, overLines, readRaw, sheetAgain, tight, unitAreas } from '../../tools/lib/unit-sheet-core.mjs';
+import { SHEETS, partLine, repoFiles, runUnitSheet } from '../../tools/lib/unit-sheet-run.mjs';
 
 const LAYOUT = 'place/plan.json';
 const WORDS = 'kit/words.md';
@@ -171,10 +171,241 @@ describe('a unit\'s sheet made again', () => {
   });
 });
 
+// The forms beside the first ones: a creature's block, a unit whose area is a list, a unit whose area is `all`.
+describe('a sheet of a creature, of a unit with a list of areas, of a unit whose area is all', () => {
+  const FILE = `${SHEETS}/${unit}.md`;
+  const sun = `The sun (\`${LAYOUT}\`, \`sun\`):`;
+  // The made-up unit as a creature's unit: a creature of the config names it, and its sheet holds that creature's block.
+  const creature = (r, id = unit) => {
+    setConfig(r, (c) => { c.creatures = { [unit]: { unit, does: 'glides past the end', hitsToFall: 0, build: { rig: 'later' } }, moth: { unit: 'far', does: 'flies' }, note: 'Two creatures.' }; });
+    const block = [`\`${CONFIG_FILE}\`, \`creatures.${id}\` (without \`build\`, which is the builder's):`, '', ...fence(pretty({ unit, does: 'glides past the end', hitsToFall: 0 })), ''];
+    r.files.set(FILE, r.sheet.replace('## The route\n', `${block.join('\n')}\n## The route\n`));
+    return r;
+  };
+  // The made-up unit with another area: its sheet without the blocks of the one area, which such a unit does not have.
+  const areas = (r, area) => {
+    setConfig(r, (c) => { c.units[unit].area = area; });
+    const rows = r.sheet.split('\n');
+    r.files.set(FILE, [...rows.slice(0, rows.indexOf('The area:')), ...rows.slice(rows.indexOf(sun))].join('\n').replace('  "area": 3,', `  "area": ${JSON.stringify(area)},`));
+    return r;
+  };
+
+  it('reads the ids of a unit\'s area as the config writes them', () => {
+    const lay = { areas: [{ id: '1' }, { id: '2' }, { id: '2a' }, { id: '9' }] };
+    expect(unitAreas({ area: '2a' }, lay)).toEqual(['2a']);
+    expect(unitAreas({ area: 3 }, lay)).toEqual(['3']);
+    expect(unitAreas({ area: '1, 2, 2a, 9' }, lay)).toEqual(['1', '2', '2a', '9']);
+    expect(unitAreas({ area: 'all' }, lay)).toEqual(['1', '2', '2a', '9']);
+    expect(unitAreas({}, lay)).toEqual([]);
+  });
+
+  it('reads the block of the creature that names the unit, and writes it again as the config has it, without `build`', () => {
+    const r = creature(repo());
+    const first = again(r);
+    expect(first.faults).toEqual([]);
+    expect(first.moved).toEqual([]);
+    expect(first.text).toBe(r.files.get(FILE));
+    setConfig(r, (c) => { c.creatures[unit].hitsToFall = 3; c.creatures[unit].build.rig = 'now'; });
+    const got = again(r);
+    expect(got.faults).toEqual([]);
+    expect(got.moved).toEqual([`creatures.${unit}`]);
+    expect(got.text).toContain('  "hitsToFall": 3');
+    expect(got.text).not.toContain('rig');
+    expect(runUnitSheet({ unit, check: true, files: r.io }).code).toBe(1);
+    expect(r.written).toEqual([]);
+  });
+
+  it('names a creature\'s block that is another unit\'s creature, or no creature of the config', () => {
+    const at = (r) => r.files.get(FILE).split('\n').findIndex((row) => row.includes('`creatures.')) + 1;
+    const other = creature(repo(), 'moth');
+    expect(again(other).faults).toEqual([`line ${at(other)}: creatures.moth is a creature of the unit \`far\`, not of \`${unit}\``, `line ${at(other) + 2}: a block under "${`\`${CONFIG_FILE}\`, \`creatures.moth\` (without \`build\`, which is the builder's):`.slice(0, 60)}" that this reader does not know how to read again`]);
+    const none = creature(repo(), 'newt');
+    expect(again(none).faults[0]).toBe(`line ${at(none)}: creatures has no creature newt`);
+    const word = creature(repo(), 'note');
+    expect(again(word).faults[0]).toBe(`line ${at(word)}: creatures has no creature note`);
+    const gone = creature(repo()); setConfig(gone, (c) => { delete c.creatures; });
+    expect(again(gone).faults[0]).toBe(`line ${at(gone)}: creatures has no creature ${unit}`);
+    expect(runUnitSheet({ unit, files: gone.io }).code).toBe(1);
+    expect(gone.written).toEqual([]);
+  });
+
+  it('takes a unit whose area is a list of areas, and demands every area of the list', () => {
+    const r = areas(repo(), '3, 4');
+    const got = again(r);
+    expect(got.faults).toEqual([]);
+    expect(got.moved).toEqual([]);
+    expect(got.text).toBe(r.files.get(FILE));
+    setLayout(r, '{"id": "4"', '{"id": "5"');
+    expect(again(r).faults).toEqual([`${LAYOUT} has no area 4, an area of \`${unit}\``]);
+    setLayout(r, '{"id": "3"', '{"id": "7"');
+    expect(again(r).faults).toEqual([`${LAYOUT} has no area 3, an area of \`${unit}\``, `${LAYOUT} has no area 4, an area of \`${unit}\``]);
+    expect(runUnitSheet({ unit, files: r.io }).code).toBe(1);
+    expect(r.written).toEqual([]);
+  });
+
+  it('takes a unit whose area is `all`, and demands no one area', () => {
+    const r = areas(repo(), 'all');
+    const got = again(r);
+    expect(got.faults).toEqual([]);
+    expect(got.moved).toEqual([]);
+    expect(got.text).toBe(r.files.get(FILE));
+    setLayout(r, '{"id": "3"', '{"id": "7"');
+    expect(again(r).faults).toEqual([]);
+  });
+
+  it('still fails a sheet of these forms that lacks what is demanded, and passes no block by silence', () => {
+    for (const area of ['3, 4', 'all']) {
+      const view = areas(repo(), area); setConfig(view, (c) => { c.views['deck.look'] = { unit }; });
+      expect(again(view).faults, area).toEqual([`views["deck.look"] is a view of \`${unit}\` and the sheet holds no block of it`]);
+      const key = areas(repo(), area); setConfig(key, (c) => { c.units[unit].pending = ['K2']; c.keys.K2 = { file: 'k2.png' }; });
+      expect(again(key).faults, area).toEqual([`keys.K2 is a picture of \`${unit}\` and the sheet holds no block of it`]);
+      expect(runUnitSheet({ unit, check: true, files: key.io }).code, area).toBe(1);
+      const line = areas(repo(), area); line.files.set(WORDS, `A new first line.\n${line.files.get(WORDS)}`);
+      expect(again(line).faults.length, area).toBe(2);
+      // The blocks of one area are not this unit's: where its sheet holds them they are named, each one.
+      const one = repo(); setConfig(one, (c) => { c.units[unit].area = area; });
+      expect(again(one).faults.filter((f) => f.includes('that this reader does not know how to read again')).length, area).toBe(3);
+      // A part of an area is a form of a unit with a list; single solids with their area, of a unit whose area is `all`. In the other's sheet each is named and not read.
+      const part = areas(repo(), area); part.files.set(FILE, `${part.files.get(FILE)}\nArea 3:\n\n\`\`\`json\n{\n  "id": "3",\n  "name": "Deck"\n}\n\`\`\`\n`);
+      expect(again(part).faults, area).toEqual(area === 'all' ? [`line ${part.files.get(FILE).split('\n').indexOf('Area 3:') + 3}: a block under "Area 3:" that this reader does not know how to read again`] : []);
+      const solids = areas(repo(), area); solids.files.set(FILE, `${solids.files.get(FILE)}\n\`${CONFIG_FILE}\`, \`units.${unit}.area\`: \`${JSON.stringify(area)}\`. The solids:\n\n\`\`\`json\n{"area":"3","name":"Post","size":[0.15,1.3,0.15],"turn_y_deg":0}\n\`\`\`\n`);
+      expect(again(solids).faults.filter((f) => f.includes('that this reader does not know how to read again')).length, area).toBe(area === 'all' ? 0 : 1);
+      expect(again(solids).faults.length, area).toBe(area === 'all' ? 0 : 1);
+    }
+    // A unit of one area, as before: its area is demanded of the layout.
+    const gone = repo(); setLayout(gone, '{"id": "3"', '{"id": "7"');
+    expect(again(gone).faults[0]).toBe(`${LAYOUT} has no area 3, the area of \`${unit}\``);
+  });
+
+  // PART 2 OF THE OFFER, on the lead's ruling alone: the kit has no line for these two forms.
+  it('holds a part of an area under "Area <id>:" to the layout in what the block names', () => {
+    const r = areas(repo(), '3, 4');
+    const block = (v) => `\nArea 3:\n\n\`\`\`json\n${overLines(readRaw(JSON.stringify(v)))}\n\`\`\`\n`;
+    const base = r.files.get(FILE);
+    r.files.set(FILE, `${base}${block({ id: '3', name: 'Deck', note: 'Laid.', solids: [{ name: 'Post', size: [0.15, 1.3, 0.15], turn_y_deg: 0 }] })}\nArea 4:\n\n\`\`\`json\n{\n  "id": "4",\n  "solids": []\n}\n\`\`\`\n`);
+    const first = again(r);
+    expect(first.faults).toEqual([]);
+    expect(first.moved).toEqual([]);
+    expect(first.text).toBe(r.files.get(FILE));
+    // The layout moves: the key and the named solid are written again, whole, and the solid the block does not name is not added.
+    setLayout(r, '"note": "Laid."', '"note": "Laid again."');
+    setLayout(r, '{"name": "Post", "size": [0.15, 1.3, 0.15], "turn_y_deg": 0}', '{"name": "Post", "size": [0.15, 1.30, 0.15], "turn_y_deg": 0, "moves": false}');
+    const got = again(r);
+    expect(got.faults).toEqual([]);
+    expect(got.moved).toEqual(['area 3, what the sheet names of it']);
+    expect(got.text).toContain('  "note": "Laid again.",');
+    expect(got.text).toContain('      "size": [\n        0.15,\n        1.30,\n        0.15\n      ],');
+    expect(got.text).toContain('      "moves": false');
+    expect(got.text).not.toContain('Plank"');
+    expect(runUnitSheet({ unit, check: true, files: r.io }).code).toBe(1);
+    expect(runUnitSheet({ unit, files: r.io }).code).toBe(0);
+    expect(again(r).moved).toEqual([]);
+    // What the block names and the area has not is a fault by name; so is an area that is not the unit's.
+    const at = (x) => x.files.get(FILE).split('\n').indexOf('Area 3:') + 3;
+    const key = areas(repo(), '3, 4'); key.files.set(FILE, `${key.files.get(FILE)}${block({ id: '3', water: 'still' })}`);
+    expect(again(key).faults).toEqual([`line ${at(key)}: the block under "Area 3:": area 3 of ${LAYOUT} has no \`water\``]);
+    const solid = areas(repo(), '3, 4'); solid.files.set(FILE, `${solid.files.get(FILE)}${block({ id: '3', solids: [{ name: 'Rail' }] })}`);
+    expect(again(solid).faults).toEqual([`line ${at(solid)}: the block under "Area 3:": \`solids\` of area 3 of ${LAYOUT} has not one thing named "Rail"`]);
+    const list = areas(repo(), '3, 4'); list.files.set(FILE, `${list.files.get(FILE)}${block({ id: '3', solids: [] })}`);
+    expect(again(list).moved).toEqual([]);
+    const text = areas(repo(), '3, 4'); text.files.set(FILE, `${text.files.get(FILE)}${block({ id: '3', solids: 'the post' })}`);
+    expect(again(text).faults[0]).toContain('`solids` of the block is no list of named things');
+    const bad = areas(repo(), '3, 4'); bad.files.set(FILE, `${bad.files.get(FILE)}\nArea 3:\n\n\`\`\`json\n{"id": "3",}\n\`\`\`\n`);
+    expect(again(bad).faults[0]).toContain('the block under "Area 3:": it is no JSON');
+    const other = areas(repo(), '3'); other.files.set(FILE, `${other.files.get(FILE)}${block({ id: '3' })}`);
+    expect(again(other).faults.join(' ')).toContain('a block under "Area 3:" that this reader does not know how to read again');
+    const far = areas(repo(), '3, 4'); far.files.set(FILE, `${far.files.get(FILE)}${block({ id: '3' }).replace('Area 3:', 'Area 9:')}`);
+    expect(again(far).faults[0]).toContain(`area 9 is no area of \`${unit}\``);
+    const bare = areas(repo(), '3, 4'); bare.files.set(FILE, `${bare.files.get(FILE)}\nArea 3:\n\nNo block.\n`);
+    expect(again(bare).faults[0]).toContain('"Area 3:" is followed by no fenced block');
+  });
+
+  it('holds the single solids of a unit whose area is `all` to the layout, each row with its area', () => {
+    const label = `\`${CONFIG_FILE}\`, \`units.${unit}.area\`: \`"all"\`. The unit has no area of its own. The solids it carries, with the area of each:`;
+    const rowsOf = (rows) => `\n${label}\n\n\`\`\`json\n${rows.join('\n')}\n\`\`\`\n`;
+    const post = '{"area":"3","name":"Post","size":[0.15,1.3,0.15],"turn_y_deg":0}';
+    expect(tight(readRaw('{"a": [1.0, -2.50, "x y"], "b": {"c": true, "d": null}}'))).toBe('{"a":[1.0,-2.50,"x y"],"b":{"c":true,"d":null}}');
+    const r = areas(repo(), 'all'); r.files.set(FILE, `${r.files.get(FILE)}${rowsOf([post])}`);
+    const first = again(r);
+    expect(first.faults).toEqual([]);
+    expect(first.moved).toEqual([]);
+    expect(first.text).toBe(r.files.get(FILE));
+    setLayout(r, '{"name": "Post", "size": [0.15, 1.3, 0.15], "turn_y_deg": 0}', '{"name": "Post", "size": [0.4, 0.10, 0.4], "turn_y_deg": 0}');
+    const got = again(r);
+    expect(got.faults).toEqual([]);
+    expect(got.moved).toEqual(['the solids the sheet names, each with its area']);
+    expect(got.text).toContain('{"area":"3","name":"Post","size":[0.4,0.10,0.4],"turn_y_deg":0}\n```');
+    expect(runUnitSheet({ unit, check: true, files: r.io }).code).toBe(1);
+    const at = (x) => x.files.get(FILE).split('\n').indexOf(label) + 3;
+    const gone = areas(repo(), 'all'); gone.files.set(FILE, `${gone.files.get(FILE)}${rowsOf([post, '{"area":"3","name":"Rail"}'])}`);
+    expect(again(gone).faults).toEqual([`line ${at(gone)}: the block under "${label.slice(0, 60)}": \`solids\` of area 3 of ${LAYOUT} has not one thing named "Rail"`]);
+    const where = areas(repo(), 'all'); where.files.set(FILE, `${where.files.get(FILE)}${rowsOf([post.replace('"area":"3"', '"area":"4"')])}`);
+    expect(again(where).faults[0]).toContain(`\`solids\` of area 4 of ${LAYOUT} has not one thing named "Post"`);
+    const nowhere = areas(repo(), 'all'); nowhere.files.set(FILE, `${nowhere.files.get(FILE)}${rowsOf([post.replace('"area":"3"', '"area":"9"')])}`);
+    expect(again(nowhere).faults[0]).toContain(`${LAYOUT} has no area 9, the area of "Post"`);
+    const bare = areas(repo(), 'all'); bare.files.set(FILE, `${bare.files.get(FILE)}${rowsOf(['{"name":"Post"}'])}`);
+    expect(again(bare).faults[0]).toContain('names no area and no solid');
+    const list = areas(repo(), '3, 4'); list.files.set(FILE, `${list.files.get(FILE)}${rowsOf([post])}`);
+    expect(again(list).faults.join(' ')).toContain('that this reader does not know how to read again');
+  });
+
+  it('with --check says in one line that a sheet copies a part of an area or single solids, with the reader\'s limit, and says it of no other sheet', () => {
+    const said = (ran) => ran.lines.filter((l) => l.includes('by its writer\'s choice'));
+    const check = (r) => runUnitSheet({ unit, check: true, files: r.io });
+    const block = (id, v) => `\nArea ${id}:\n\n\`\`\`json\n${overLines(readRaw(JSON.stringify(v)))}\n\`\`\`\n`;
+    const label = `\`${CONFIG_FILE}\`, \`units.${unit}.area\`: \`"all"\`. The unit has no area of its own. The solids it carries, with the area of each:`;
+    const post = '{"area":"3","name":"Post","size":[0.15,1.3,0.15],"turn_y_deg":0}';
+    const solids = (rows) => `\n${label}\n\n\`\`\`json\n${rows.join('\n')}\n\`\`\`\n`;
+    // Two blocks under "Area <id>:" in one sheet: one line, which names both and says what the reader cannot know.
+    const r = areas(repo(), '3, 4'); r.files.set(FILE, `${r.files.get(FILE)}${block('3', { id: '3', note: 'Laid.' })}${block('4', { id: '4', solids: [] })}`);
+    const whole = check(r);
+    expect(whole.code).toBe(0);
+    expect(whole.lines).toHaveLength(2);
+    expect(said(whole)).toEqual([partLine(FILE, [{ area: '3' }, { area: '4' }])]);
+    expect(said(whole)[0]).toContain(`${FILE} copies a part of 2 area(s) (Area 3, Area 4), by its writer's choice`);
+    expect(said(whole)[0]).toContain('held to the layout only in what it names');
+    expect(said(whole)[0]).toContain('What it should name and does not (a solid laid later, a key left out) this command cannot know');
+    // The line stands where the sheet is behind the tree and where a block has a fault: still one line, and nothing is written.
+    setLayout(r, '"note": "Laid."', '"note": "Laid again."');
+    const behind = check(r);
+    expect(behind.code).toBe(1);
+    expect(behind.lines[0]).toContain('is behind the tree in 1 block(s)');
+    expect(said(behind)).toEqual(said(whole));
+    const bad = areas(repo(), '3, 4'); bad.files.set(FILE, `${bad.files.get(FILE)}${block('3', { id: '3', water: 'still' })}`);
+    const faulty = check(bad);
+    expect(faulty.code).toBe(1);
+    expect(faulty.faults).toHaveLength(1);
+    expect(said(faulty)).toEqual([partLine(FILE, [{ area: '3' }])]);
+    expect(faulty.lines[faulty.lines.length - 1]).toBe(said(faulty)[0]);
+    expect(r.written).toEqual([]);
+    expect(bad.written).toEqual([]);
+    // Single solids, each with its area: one line, which says so.
+    const all = areas(repo(), 'all'); all.files.set(FILE, `${all.files.get(FILE)}${solids([post])}`);
+    expect(check(all).code).toBe(0);
+    expect(said(check(all))).toEqual([partLine(FILE, [{ solids: true }])]);
+    expect(said(check(all))[0]).toContain(`${FILE} copies single solids, each with its area, by its writer's choice`);
+    expect(partLine(FILE, [{ area: '3' }, { solids: true }])).toContain('copies a part of 1 area(s) (Area 3) and single solids, each with its area, by');
+    // No such line for a sheet that copies no part: one whole area, a list of areas with no part of one, a creature's block.
+    for (const other of [repo(), areas(repo(), '3, 4'), areas(repo(), 'all'), creature(repo())]) {
+      const ran = check(other);
+      expect(ran.code).toBe(0);
+      expect(ran.lines).toHaveLength(1);
+      expect(said(ran)).toEqual([]);
+    }
+    // The line is --check's: where the sheet is made again and written, it is not printed.
+    expect(said(runUnitSheet({ unit, files: r.io }))).toEqual([]);
+    expect(r.written).toEqual([FILE]);
+    const after = runUnitSheet({ unit, files: r.io });
+    expect(after.lines[0]).toContain('made again holds the same bytes');
+    expect(said(after)).toEqual([]);
+    expect(said(check(r))).toEqual(said(whole));
+  });
+});
+
 describe('the sheet of the look sample as it is committed', () => {
   const config = readConfig();
   const disk = repoFiles();
-  // The sheet the phase's gate holds is the look sample's; a sheet of another form (a creature's, the hands') is named as not read, by its blocks.
+  // The sheet the phase's gate holds is the look sample's; a sheet that copies a part of an area or single solids (the alligator's, the hands') is named as not read, by its blocks.
   const units = [lookSampleUnit(config)];
 
   it('of the look sample is read whole by the tool: no block it does not know, every kit line at its number, and what it makes holds its bytes when made again', () => {
