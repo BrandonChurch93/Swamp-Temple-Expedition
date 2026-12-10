@@ -1,0 +1,51 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-alligator-view, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:48 AM MT, Dec 10
+what: n3742 B: the same tree, NOT YET COMMITTED, second run of tests/creatures/alligator-judged.test.ts: the first (Z-B-tree-alligator-judged.txt, rc 1, no case run) stopped on the config's check of the 26 key pictures, which my scratch tree lacks (no references/ folder). For this run alone an untracked link references -> the main tree's references/ stands (its 115 files are this head's own blobs, missing 0, not equal 0, by git hash-object just before: Z-refs-equal.py.txt) and is taken away after
+command: timeout 280 npx vitest run tests/creatures/alligator-judged.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| tests/creatures/alligator-judged.test.ts (2 tests | 2 failed) 26ms
+     × is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look 21ms
+     × lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look
+Error: ENOENT: no such file or directory, open '/home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist/public/models/alligator/alligator.glb'
+ ❯ judged tests/creatures/alligator-judged.test.ts:127:40
+    125|   const corners = [-1, 1].flatMap((i) => [-1, 1].map((k) => turnedY((i…
+    126|   const rightOfX = Math.max(...corners);
+    127|   const skin = readSkin(new Uint8Array(readFileSync(resolve(ROOT, mode…
+       |                                        ^
+    128|   const pointsAt = (state: WorldState): Vec3[] => {
+    129|     const animal = slotOf<AlligatorSlot>(state, ALLIGATOR).animals[0];
+ ❯ play tests/creatures/alligator-judged.test.ts:179:40
+ ❯ tests/creatures/alligator-judged.test.ts:183:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under
+Error: ENOENT: no such file or directory, open '/home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist/public/models/alligator/alligator.glb'
+ ❯ judged tests/creatures/alligator-judged.test.ts:127:40
+    125|   const corners = [-1, 1].flatMap((i) => [-1, 1].map((k) => turnedY((i…
+    126|   const rightOfX = Math.max(...corners);
+    127|   const skin = readSkin(new Uint8Array(readFileSync(resolve(ROOT, mode…
+       |                                        ^
+    128|   const pointsAt = (state: WorldState): Vec3[] => {
+    129|     const animal = slotOf<AlligatorSlot>(state, ALLIGATOR).animals[0];
+ ❯ play tests/creatures/alligator-judged.test.ts:179:40
+ ❯ tests/creatures/alligator-judged.test.ts:202:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  14:48:53
+   Duration  1.52s (transform 480ms, setup 0ms, import 1.31s, tests 26ms, environment 0ms)
+
+--- end of output ---
+rc 1

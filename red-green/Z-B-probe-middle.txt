@@ -1,0 +1,24 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-alligator-view, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal): ?? tests/core/z-probe-alligator.test.ts;
+when: 7:50 AM MT, Dec 10
+what: n3742 B: A PROBE, not a test of the tree: the tree of the five config lines, NOT YET COMMITTED, with ONE scratch file, untracked, never committed (tests/core/z-probe-alligator.test.ts, kept as out/work/red-green/Z-B-probe-middle.test.ts.txt): the animal's middle at tick 404 and at tick 479 by the world's own run, against the view's lookAt. The untracked link references -> the main tree's references/ stands for this run alone
+command: timeout 250 npx vitest run tests/core/z-probe-alligator.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | tests/core/z-probe-alligator.test.ts > probe
+the view's state in this tree: preset setback.boardwalk.end, tick 404; its lookAt [-0.96,-1.35,38.63]
+tick 404 (the state's own tick 404): the animal's middle [-0.9595,-1.35,38.6266]; to the centimetre [-0.96,-1.35,38.63]; equal to the view's lookAt: true; the walker null
+tick 479 (the state's own tick 479): the animal's middle [1.303,-1.35,37.0634]; to the centimetre [1.3,-1.35,37.06]; equal to the view's lookAt: false; the walker null
+
+ ✓ |others| tests/core/z-probe-alligator.test.ts (1 test) 736ms
+   ✓ probe  734ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:50:32
+   Duration  1.71s (transform 666ms, setup 0ms, import 806ms, tests 736ms, environment 0ms)
+
+--- end of output ---
+rc 0

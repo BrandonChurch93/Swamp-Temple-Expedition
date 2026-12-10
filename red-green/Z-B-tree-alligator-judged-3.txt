@@ -1,0 +1,26 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-alligator-view, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:49 AM MT, Dec 10
+what: n3742 B: the same tree, NOT YET COMMITTED, third run of tests/creatures/alligator-judged.test.ts: the second (Z-B-tree-alligator-judged-2.txt, rc 1) stopped at line 127 on the built file public/models/alligator/alligator.glb, which my scratch tree lacks (thinned to spare the disk; the file is tracked and unchanged). For this run alone: that one file written from this head's own blob (git show; its hash equal, checked just before) and the untracked link references -> the main tree's references/ (115 files, the head's own blobs); both taken away after
+command: timeout 280 npx vitest run tests/creatures/alligator-judged.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look
+alligator, judged tick: 479 (7.983 s after the preset); the row is ticks 472 to 493, the walker's stop ticks 0 to 479, both ticks 472 to 479; of the skin's points 0.73732 show from S02 and 0.62009 show from LOOK.
+
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under
+alligator, judged: dry points 1076; all of them show right of the deck (x over 0.7000000000000003) from the cameras of S02 and LOOK (views boardwalk.test, boardwalk.look) from tick 472 (7.87 s) to tick 493 (8.22 s) after the preset; of the whole skin 83.1 and 76.2 percent show at the last of them.
+
+ ✓ |others| tests/creatures/alligator-judged.test.ts (2 tests) 30785ms
+     ✓ is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look  12488ms
+     ✓ lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under  18288ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:49:14
+   Duration  31.93s (transform 470ms, setup 0ms, import 965ms, tests 30.79s, environment 0ms)
+
+--- end of output ---
+rc 0

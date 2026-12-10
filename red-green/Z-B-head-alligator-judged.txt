@@ -1,0 +1,26 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-alligator-view, HEAD b5f8b78057af4171281a8402b6969dfc81ce3f50
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:51 AM MT, Dec 10
+what: n3742 B: on the head b5f8b7805 (one commit over main 6bb775351): tests/creatures/alligator-judged.test.ts. My scratch tree is thinned to spare the disk: for this run alone the built file public/models/alligator/alligator.glb is written from this head's own blob (hash equal, checked just before) and an untracked link references -> the main tree's references/ stands (115 files, this head's own blobs: missing 0, not equal 0, just before); both are taken away after
+command: timeout 280 npx vitest run tests/creatures/alligator-judged.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look
+alligator, judged tick: 479 (7.983 s after the preset); the row is ticks 472 to 493, the walker's stop ticks 0 to 479, both ticks 472 to 479; of the skin's points 0.73732 show from S02 and 0.62009 show from LOOK.
+
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under
+alligator, judged: dry points 1076; all of them show right of the deck (x over 0.7000000000000003) from the cameras of S02 and LOOK (views boardwalk.test, boardwalk.look) from tick 472 (7.87 s) to tick 493 (8.22 s) after the preset; of the whole skin 83.1 and 76.2 percent show at the last of them.
+
+ ✓ |others| tests/creatures/alligator-judged.test.ts (2 tests) 30796ms
+     ✓ is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look  12597ms
+     ✓ lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under  18197ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:51:08
+   Duration  31.84s (transform 462ms, setup 0ms, import 853ms, tests 30.80s, environment 0ms)
+
+--- end of output ---
+rc 0

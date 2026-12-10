@@ -1,0 +1,35 @@
+# n3742 B: the five lines of config/showcase.json for the view alligator.test, each read at its number on main first.
+# The old texts of the two notes are taken from the creatures builder's paper (agent/creatures-report e78c75418,
+# papers/alligator-view/alligator-view.md; a copy lies at out/work/in-alligator-view.md) and must equal the lines.
+import io, json, re
+path = 'config/showcase.json'
+text = io.open(path, encoding='utf-8').read()
+lines = text.split('\n')
+quotes = re.findall(r'^> (.*)$', io.open('../in-alligator-view.md', encoding='utf-8').read(), re.M)
+assert len(quotes) == 4
+old_state, offered_state, old_place, offered_place = quotes
+cover = ("At this tick the tool the walker carries, the machete, covers 1 of the 8 eye points and 181 of the 1,076 skin points "
+         "of the animal over the water, by the creatures builder's rays from the walker's eyes (the same paper alligator-view); "
+         "no solid of the scene covers any of them. Whether that spoils the view is decided by a frame once the stop lifts. "
+         "These words added, and the lines laid, by engine_builder on the lead's word of 7:36 AM MT, Dec 10, 2026 (the deputy's note n3742). ")
+last = "Whether the eyes shine in the lantern is not yet seen: no still has been drawn at this tick."
+assert offered_state.count(last) == 1 and offered_state.endswith(last)
+new_state = offered_state[:-len(last)] + cover + last
+note = lambda words: '        "note": ' + json.dumps(words, ensure_ascii=False)
+moves = [
+    (1245, '        "tick": 479,', '        "tick": 404,'),
+    (1246, note(old_state), note(new_state)),
+    (1250, '          1.3,', '          -0.96,'),
+    (1252, '          37.06', '          38.63'),
+    (1254, note(old_place), note(offered_place)),
+]
+for n, old, new in moves:
+    assert lines[n - 1] == old, n
+    assert all(ord(c) < 128 for c in new), n
+    lines[n - 1] = new
+out = '\n'.join(lines)
+view = json.loads(out)['views']['alligator.test']
+assert view['state'] == {'preset': 'setback.boardwalk.end', 'tick': 404, 'note': new_state}
+assert view['place'] == {'lookAt': [-0.96, -1.35, 38.63], 'note': offered_place}
+io.open(path, 'w', encoding='utf-8', newline='').write(out)
+print('laid; state note', len(new_state), 'letters; place note', len(offered_place), 'letters')

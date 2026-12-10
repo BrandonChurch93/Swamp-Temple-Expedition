@@ -1,0 +1,13 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-alligator-view, HEAD b5f8b78057af4171281a8402b6969dfc81ce3f50
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:50 AM MT, Dec 10
+what: n3742 B: on the head b5f8b7805 (one commit over main 6bb775351): the sheet's check; must end 0
+command: timeout 250 npm run sheet -- --unit boardwalk --check
+--- output, raw ---
+
+> swamp-temple-expedition@0.0.0 sheet
+> node tools/sheet.mjs --unit boardwalk --check
+
+sheet: kit/sheets/boardwalk.md made again holds the same bytes: every block copied from config/showcase.json and world/layout.json is as the tree has it; 104 line(s) copied from the kit's files stand there at their line numbers
+--- end of output ---
+rc 0

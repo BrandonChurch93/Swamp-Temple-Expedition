@@ -1,0 +1,13 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-alligator-view, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:48 AM MT, Dec 10
+what: n3742 B: the five config lines laid, NOT YET COMMITTED, the sheet NOT yet made again (git status: config/showcase.json alone changed): the sheet's check; expected rc 1, behind the tree in the view's block
+command: timeout 250 npm run sheet -- --unit boardwalk --check
+--- output, raw ---
+
+> swamp-temple-expedition@0.0.0 sheet
+> node tools/sheet.mjs --unit boardwalk --check
+
+sheet: kit/sheets/boardwalk.md is behind the tree in 1 block(s): views["alligator.test"]. Nothing is written (--check); `npm run sheet -- --unit boardwalk` makes it again
+--- end of output ---
+rc 1

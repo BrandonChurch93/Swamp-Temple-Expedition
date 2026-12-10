@@ -1,0 +1,209 @@
+# Makes alligator-view-laid.md for n3742 B: every changed line copied from git by code, whole.
+import subprocess, sys, re
+WT = 'out/work/wt-reclist'; OUT = 'out/work/wt-report/alligator-view-laid.md'
+now = sys.argv[1]
+def git(*a): return subprocess.run(['git', '-C', WT, *a], capture_output=True, text=True, check=True).stdout
+head = git('rev-parse', 'HEAD').strip(); base = git('rev-parse', 'HEAD^').strip()
+assert base == '6bb77535190828a032d26d6ceb7752ac7fada920'
+old = git('show', base + ':config/showcase.json').split('\n'); new = git('show', head + ':config/showcase.json').split('\n')
+assert len(old) == len(new)
+changed = [i + 1 for i, (a, b) in enumerate(zip(old, new)) if a != b]
+assert changed == [1245, 1246, 1250, 1252, 1254], changed
+so = git('show', base + ':kit/sheets/boardwalk.md').split('\n'); sn = git('show', head + ':kit/sheets/boardwalk.md').split('\n')
+assert len(so) == len(sn)
+sheet = [i + 1 for i, (a, b) in enumerate(zip(so, sn)) if a != b]
+numstat = git('diff', '--numstat', base, head).strip().split('\n')
+files = git('diff', '--name-only', base, head).strip().split('\n')
+assert files == ['config/showcase.json', 'kit/sheets/boardwalk.md'], files
+L = []
+w = L.append
+w('# The alligator\'s view at tick 404: the five config lines, laid')
+w('')
+w(f'Written {now}, by engine, on the deputy\'s note n3742, part B (the lead\'s word of 7:36 AM MT, Dec 10, lead-0736 point 3).')
+w(f'Branch agent/core-alligator-view, head {head}, ONE commit over today\'s main')
+w(f'{base} (MEASURED, git ls-remote and git rev-parse HEAD^). A branch of its own: not on agent/core-words-reach,')
+w('not on agent/core-look-part, and carrying neither. Nothing lands by it; it goes into no batch before the lead\'s word.')
+w('No frame, no still, no picture drawn or opened; no page, no build. No test line moves: the commit holds two files,')
+w('config/showcase.json and kit/sheets/boardwalk.md, and no third (MEASURED, git diff --name-only).')
+w('Each claim is MEASURED (run or read by code by me, with its log), STATED (said by a note or a paper) or UNKNOWN.')
+w('Raw logs: this branch, red-green/Z-B-*.txt (each carries who, head, when, command, rc). The lines below are copied')
+w('from git by code, whole (red-green/Z-B-paper-gen.py.txt).')
+w('')
+w('## 0. Said first')
+w('')
+w('1. Every asked run is green on the head: the sheet\'s check rc 0; tests/core/papers.test.ts 7 of 7; tests/creatures/alligator-judged.test.ts')
+w('   2 of 2; tests/core/view-cameras.test.mjs 17 of 17; tsc rc 0 (MEASURED, section 3). No red other than those in section 4,')
+w('   which are of my thinned scratch tree and not of the change.')
+w('2. tests/creatures/alligator-judged.test.ts cannot run in my scratch tree as it lies: the tree is thinned to spare the disk')
+w('   (no references/, the built files under public/models/ left out). For that run alone two things were put in and taken out')
+w('   again, both equal to the head\'s own blobs by code (section 4). The deputy\'s rerun on a whole tree is the cleaner reading.')
+w('3. The words I chose in the state\'s note beyond the ordered ones are named in section 2, each apart. One thing of the creatures')
+w('   builder\'s paper is NOT in the note and is named for the lead: besides 1 of the 8 eye rays, that paper counts 27 of the 154')
+w('   eye points over the water behind the machete (its line 12). The note says what n3742 orders, "1 of the 8 eye points", and no more.')
+w('4. The memory was cut during this work. Four steps ran before the short re-read (SLIP 227, report.md): the creatures builder\'s tool')
+w('   read, the probe of section 5, the local commit, the five runs on the head. Nothing was pushed and no mail sent before the re-read.')
+w('   The re-read was short: the notes n3743 down to n3311 (33), the state file\'s tail, the creatures builder\'s paper. The commit was')
+w('   read against n3742 after it; no line was found against the note.')
+w('')
+w('## 1. Read on main before a line moved')
+w('')
+w('n3742: "Read each line again on main before you move it; if a line number or an old text is not as said here, stop and mail me."')
+w('MEASURED (red-green/Z-B-edit.py.txt, which asserts each old line at its number before it writes): on main ' + base[:9] + ' line 1245 is')
+w('`"tick": 479,`, line 1250 `1.3,`, line 1252 `37.06`; the old texts of lines 1246 and 1254 equal, letter for letter, the old texts')
+w('in the creatures builder\'s paper (agent/creatures-report e78c75418309b340df7b5b23e7c44358f8bc2904, papers/alligator-view/alligator-view.md,')
+w('its lines 150 and 158). Nothing was otherwise than said; no stop.')
+w('')
+w('## 2. Every changed line of config/showcase.json, before and after, whole')
+w('')
+w(f'git diff --numstat: {numstat[0].split()[0]} added, {numstat[0].split()[1]} removed. The changed lines by number: {", ".join(map(str, changed))} (MEASURED: the two')
+w('files compared line by line; the line count is unchanged, ' + str(len(new) - 1) + ').')
+w('')
+for n in changed:
+    w(f'Line {n}, before:')
+    w('')
+    w('    ' + old[n - 1].strip())
+    w('')
+    w(f'Line {n}, after:')
+    w('')
+    w('    ' + new[n - 1].strip())
+    w('')
+w('What each is:')
+w('- 1245: the state\'s tick, 479 to 404, as ordered.')
+w('- 1250 and 1252: the look point\'s x 1.3 to -0.96 and z 37.06 to 38.63, as ordered. Line 1251 (its height, -1.35) stays.')
+w('- 1254, the place\'s note: the creatures builder\'s offered text, letter for letter (its paper\'s line 162; 929 letters). No word of mine.')
+w('- 1246, the state\'s note: the creatures builder\'s offered text (its paper\'s line 154), with three sentences of mine set in before its')
+w('  last sentence ("Whether the eyes shine in the lantern is not yet seen: no still has been drawn at this tick."). 1,406 letters.')
+w('')
+w('The three sentences set in, whole:')
+w('')
+m = re.search(r'(At this tick the tool.*?\(the deputy\'s note n3742\)\. )', new[1245])
+assert m
+w('    ' + m.group(1).strip())
+w('')
+w('My choices in them, each apart (STATED by me; the lead may strike any):')
+w('- "the machete" is named. n3742 says "the tool the walker carries"; the creatures builder\'s paper names the cutter hands.machete (its lines 12, 57, 96).')
+w('- "1 of the 8 eye points": the order\'s words. In the creatures builder\'s paper these are 8 rays from the walker\'s eyes to 8 points of the')
+w('  animal\'s eyes (its table of (b), the eight rows "eyes"); one is cut, the skin\'s eye on the file\'s +x side at its highest point.')
+w('- "181 of the 1,076 skin points of the animal over the water": the order\'s figures; "of the animal" is mine, for plainness.')
+w('- "by the creatures builder\'s rays from the walker\'s eyes (the same paper alligator-view)": where the figures come from.')
+w('- "no solid of the scene covers any of them": mine, not ordered. It is the lead\'s "Deck or plank meant the scene\'s solids; that is met",')
+w('  and the creatures builder\'s paper lines 11 and 96 (0 of the 1,076 cut by the scene; no eye ray cut by the scene). STATED, not measured by me.')
+w('- "Whether that spoils the view is decided by a frame once the stop lifts.": the order\'s words.')
+w('- "These words added, and the lines laid, by engine_builder on the lead\'s word of 7:36 AM MT, Dec 10, 2026 (the deputy\'s note n3742).": who and on whose word, as the notes of this file say it elsewhere.')
+w('- Not written: a second rule; the number 384 (MEASURED: the note holds neither "384" nor "second rule").')
+w('')
+w('The cover figures (1 of 8; 181 of 1,076) are STATED: they are the creatures builder\'s, by its rays. I ran no ray.')
+w('')
+w('## 3. The sheet, and each run raw')
+w('')
+w('kit/sheets/boardwalk.md was made again by its command, never by hand, and is in the same commit.')
+w(f'Its changed lines by count: {numstat[1].split()[0]} added, {numstat[1].split()[1]} removed (git diff --numstat); by number in the sheet: {", ".join(map(str, sheet))};')
+w('the sheet\'s line count is unchanged. They are the copy of the view\'s five lines and no other line (MEASURED; the command\'s own')
+w('words: "1 block(s) moved to what the tree has: views["alligator.test"]; ... no other line moved").')
+w('')
+w('Who for every run: engine_builder, in out/work/wt-reclist, branch agent/core-alligator-view. One at a time.')
+w('')
+w('| log (red-green/) | head | the tree | command | rc | what it read |')
+w('|---|---|---|---|---|---|')
+B = base[:9]; H = head[:9]
+rows = [
+ ('Z-B-main-sheet-check.txt', B, 'main itself', 'npm run sheet -- --unit boardwalk --check', '0', 'the same bytes'),
+ ('Z-B-tree-sheet-check-before.txt', B, 'the five lines laid, the sheet old', 'npm run sheet -- --unit boardwalk --check', '1', 'behind the tree in 1 block(s): views["alligator.test"] (the red the creatures builder foretold)'),
+ ('Z-B-tree-sheet-make.txt', B, 'the same', 'npm run sheet -- --unit boardwalk', '0', '1 block(s) moved; no other line moved'),
+ ('Z-B-tree-sheet-check-after.txt', B, 'the five lines and the new sheet, not committed', 'npm run sheet -- --unit boardwalk --check', '0', 'the same bytes'),
+ ('Z-B-tree-papers.txt', B, 'the same', 'npx vitest run tests/core/papers.test.ts', '0', '7 of 7'),
+ ('Z-B-tree-alligator-judged.txt', B, 'the same, thin', 'npx vitest run tests/creatures/alligator-judged.test.ts', '1', 'no case run (section 4, first)'),
+ ('Z-B-tree-alligator-judged-2.txt', B, 'the same, with the references link', 'the same', '1', '2 of 2 failed (section 4, second)'),
+ ('Z-B-tree-alligator-judged-3.txt', B, 'the same, with the link and the built file', 'the same', '0', '2 of 2'),
+ ('Z-B-tree-view-cameras.txt', B, 'the five lines and the new sheet, not committed', 'npx vitest run tests/core/view-cameras.test.mjs', '0', '17 of 17'),
+ ('Z-B-tree-tsc.txt', B, 'the same', 'npx tsc --noEmit -p tsconfig.json', '0', ''),
+ ('Z-B-head-sheet-check.txt', H, 'the head, clean', 'npm run sheet -- --unit boardwalk --check', '0', 'the same bytes'),
+ ('Z-B-head-papers.txt', H, 'the head, clean', 'npx vitest run tests/core/papers.test.ts', '0', '7 of 7'),
+ ('Z-B-head-alligator-judged.txt', H, 'the head, with the link and the built file for this run alone', 'npx vitest run tests/creatures/alligator-judged.test.ts', '0', '2 of 2'),
+ ('Z-B-head-view-cameras.txt', H, 'the head, clean', 'npx vitest run tests/core/view-cameras.test.mjs', '0', '17 of 17'),
+ ('Z-B-head-tsc.txt', H, 'the head, clean', 'npx tsc --noEmit -p tsconfig.json', '0', ''),
+]
+import os
+for r in rows:
+    p = 'out/work/red-green/' + r[0]; t = open(p).read()
+    assert t.rstrip().endswith('rc ' + r[4]), (r[0], t[-40:])
+    full = base if r[1] == B else head
+    assert ('HEAD ' + full) in t.split('\n')[0], r[0]
+    w('| ' + ' | '.join(r) + ' |')
+w('')
+w('Each command ran under `timeout`, as the log\'s own command line has it. Where the head is ' + B + ' the branch stood at main and the change')
+w('lay in the tree, not committed: the log\'s second line lists only src and tests, so it does not show that; the log\'s what-line says it.')
+w('The asked ones, on the head ' + H + ': all five rc 0 (MEASURED).')
+w('')
+w('## 4. The reds, named; none mended')
+w('')
+w('Two reds, both of tests/creatures/alligator-judged.test.ts in my thinned scratch tree, before the change was committed. No test line, no source line and no')
+w('config line was moved for them.')
+w('')
+w('First (Z-B-tree-alligator-judged.txt, rc 1, no case run). Raw:')
+w('')
+w('    ConfigError: config/showcase.json failed its startup check (26):')
+w('    - [key-picture] The picture `LOOK` is missing: references/approved/Swamp Temple Expedition - R2 A2 - 2720x1530.png.')
+w('')
+w('and 25 more lines of the same kind. Why: my scratch tree holds no references/ (thinned for the disk). Not of the change: the 26 are')
+w('key pictures, none is the view.')
+w('')
+w('Second (Z-B-tree-alligator-judged-2.txt, rc 1, 2 of 2 failed), with an untracked link references -> the main tree\'s references/. Raw, for both cases:')
+w('')
+w('    Error: ENOENT: no such file or directory, open \'/home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist/public/models/alligator/alligator.glb\'')
+w('     > judged tests/creatures/alligator-judged.test.ts:127:40')
+w('')
+w('Why: the built file is tracked but left out of my scratch tree (skip-worktree, for the disk). Not of the change.')
+w('')
+w('Third run and the head\'s run, green (2 of 2): for those runs alone (a) public/models/alligator/alligator.glb was written from the head\'s own blob')
+w('by git show, its hash read equal to git rev-parse HEAD:<path> before the run; (b) the untracked link references stood, its 115 files equal')
+w('to the head\'s own blobs (missing 0, not equal 0; red-green/Z-refs-equal.py.txt). Both were taken away after; git status then showed nothing')
+w('but the untracked node_modules link (MEASURED).')
+w('')
+w('## 5. The look point, by a run of my own')
+w('')
+w('Not asked; cheap, so done. A scratch file, never committed (kept as red-green/Z-B-probe-middle.test.ts.txt; its log red-green/Z-B-probe-middle.txt, rc 0):')
+w('the world made as the creatures builder\'s tool makes it, the view\'s preset with the config\'s seed, stepped with no inputs; the rig\'s middle of the animal.')
+pr = [l for l in open('out/work/red-green/Z-B-probe-middle.txt').read().split('\n') if l.startswith('tick ') or l.startswith("the view's state")]
+assert len(pr) == 3
+w('Raw:')
+w('')
+for l in pr: w('    ' + l)
+w('')
+w('So: at tick 404 the middle to the centimetre is [-0.96, -1.35, 38.63], equal to the laid look point; at tick 479 it is [1.3, -1.35, 37.06], the old point:')
+w('the rule is the old one (MEASURED by me; it agrees with the creatures builder\'s table of (b)). "the walker null" is my probe reading a field that')
+w('is not there; the walker\'s feet and eyes are STATED by the creatures builder\'s paper, not read by me.')
+w('')
+w('## 6. NOT RUN')
+w('')
+w('- Any page, any build, any draw; no still, no frame, no picture made or opened.')
+w('- The whole npm test; the gate; the parts check.')
+w('- tests/tools/unit-sheet.test.mjs (the creatures builder\'s paper reads it by code as unmoved; STATED) and every test other than the four files named.')
+w('- No ray, no projection: the frame fractions and the cover are the creatures builder\'s.')
+w('')
+w('## 7. MEASURED, STATED, UNKNOWN')
+w('')
+w('- MEASURED: the branch, its head, its one parent; two files, 5 and 5 lines each; each old line at its number on main; the sheet made by its command and its check 0;')
+w('  the four asked runs green on the head; the look point by the old rule at tick 404; parts/PARTS.json names neither file in a row and holds the view\'s name nowhere')
+w('  (read by code; no row changed).')
+w('- STATED: the cover (1 of 8, 181 of 1,076) and that no solid of the scene covers a point over the water; the walker\'s feet and eyes at tick 404 as at 479; that no test')
+w('  line pins the view to the two boardwalk views\' tick (the creatures builder\'s paper).')
+w('- MEASURED by reading, not by a run: tools/lib/gate-core.mjs lines 805 to 809 hold a kept still to the preset and tick its view names; so a kept still of alligator.test')
+w('  drawn at tick 479 would no longer count. The creatures builder\'s paper counts 0 committed records that name the view (STATED). A new kept still waits for the stop.')
+w('- UNKNOWN: whether the tool spoils the view (a frame decides, once the stop lifts); whether the eyes shine in the lantern; whether any test other than the four named turns')
+w('  red (the whole suite was not run by me); whether a finger of the right hand crosses a ray (the creatures builder\'s UNKNOWN).')
+w('')
+w('## 8. Lines that read against each other (named, not settled)')
+w('')
+w('- n3742 "1 of the 8 eye points" against the creatures builder\'s paper, line 12: "it cuts 1 of the 8 eye rays ..., 27 of the 154 eye points over the water". Both are true')
+w('  of different counts (8 rays to 8 named points; 154 points of the eyes\' material over the water). The note carries the first, as ordered; the second is in no config line.')
+w('- The held sheets head e10deab62 also changes kit/sheets/boardwalk.md (38 lines; the lead\'s measure, STATED). Whichever lands second has the sheet made again by its')
+w('  command after the merge, never joined by hand (his word). I merged nothing.')
+w('')
+text = '\n'.join(L)
+assert text.isascii(), [c for c in text if ord(c) > 127][:5]
+assert '@' not in text
+for bad in (r'\bgame', r'\blevel', r'\bplayer'):
+    assert not re.search(bad, text, re.I), bad
+open(OUT, 'w').write(text)
+print('written', OUT, len(L), 'lines')

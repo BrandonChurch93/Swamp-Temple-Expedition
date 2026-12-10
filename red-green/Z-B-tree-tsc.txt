@@ -1,0 +1,8 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-alligator-view, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:48 AM MT, Dec 10
+what: n3742 B: the tree of the five config lines and the sheet made again, NOT YET COMMITTED (over main 6bb775351: config/showcase.json 5/5, kit/sheets/boardwalk.md 5/5; the status line above lists src and tests only): tsc
+command: timeout 280 npx tsc --noEmit -p tsconfig.json
+--- output, raw ---
+--- end of output ---
+rc 0

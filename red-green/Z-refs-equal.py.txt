@@ -1,0 +1,19 @@
+# Are the files of the main tree's references/ the blobs of this scratch tree's HEAD? (file names hold spaces: -z)
+import subprocess, os, sys
+main_tree = '/home/user/workspace/Swamp-Temple-Expedition'
+out = subprocess.run(['git', 'ls-tree', '-r', '-z', 'HEAD', '--', 'references'], capture_output=True, check=True).stdout.decode('utf-8')
+rows = [r for r in out.split('\0') if r]
+bad = missing = 0
+for r in rows:
+    meta, name = r.split('\t', 1)
+    blob = meta.split()[2]
+    p = os.path.join(main_tree, name)
+    if not os.path.isfile(p):
+        missing += 1
+        continue
+    h = subprocess.run(['git', 'hash-object', '--no-filters', p], capture_output=True, check=True).stdout.decode().strip()
+    if h != blob:
+        bad += 1
+approved = sum(1 for r in rows if r.split('\t', 1)[1].startswith('references/approved/'))
+print(f'references/ of HEAD: {len(rows)} files ({approved} under references/approved); in the main tree missing {missing}, not equal {bad}')
+sys.exit(1 if bad or missing else 0)

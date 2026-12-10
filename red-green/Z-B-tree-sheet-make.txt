@@ -1,0 +1,13 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-alligator-view, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:48 AM MT, Dec 10
+what: n3742 B: the same tree: the sheet made again by its command, never by hand
+command: timeout 250 npm run sheet -- --unit boardwalk
+--- output, raw ---
+
+> swamp-temple-expedition@0.0.0 sheet
+> node tools/sheet.mjs --unit boardwalk
+
+sheet: kit/sheets/boardwalk.md is made again: 1 block(s) moved to what the tree has: views["alligator.test"]; 104 line(s) copied from the kit's files stand there at their line numbers; no other line moved
+--- end of output ---
+rc 0

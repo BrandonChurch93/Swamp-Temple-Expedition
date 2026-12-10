@@ -1,0 +1,18 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-alligator-view, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:48 AM MT, Dec 10
+what: n3742 B: the tree of the five config lines and the sheet made again, NOT YET COMMITTED (over main 6bb775351: config/showcase.json 5/5, kit/sheets/boardwalk.md 5/5; the status line above lists src and tests only): tests/core/view-cameras.test.mjs
+command: timeout 280 npx vitest run tests/core/view-cameras.test.mjs
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| tests/core/view-cameras.test.mjs (17 tests) 137ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  14:48:25
+   Duration  504ms (transform 103ms, setup 0ms, import 137ms, tests 137ms, environment 0ms)
+
+--- end of output ---
+rc 0

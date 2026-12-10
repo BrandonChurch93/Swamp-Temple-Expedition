@@ -1,0 +1,31 @@
+// A scratch probe for n3742 B, never committed: the middle of the alligator at the view's own tick, by the world's own run,
+// against the look point the config holds for the view alligator.test. The world is made as the creatures builder's tool
+// makes it (every system the folders hand in), from the view's preset with the config's seed, stepped with no inputs.
+// The middle is the rig's: the point on its line half its length behind its nose, lifted by liftM and lowered by deepM.
+import { fileURLToPath } from 'node:url';
+import { it } from 'vitest';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+import { ALLIGATOR, alligatorNumbers, onLine, type AlligatorSlot } from '../../src/creatures/alligator/rig.ts';
+it('probe', () => {
+  const sources = readWalkSources(fileURLToPath(new URL('../..', import.meta.url)));
+  const config = sources.config as any;
+  const view = config.views['alligator.test'];
+  const world = makeWorld(sources, gatherSystems());
+  const n = alligatorNumbers(world);
+  let state = makeState(world, config.seed, view.state.preset);
+  const cm = (v: number): number => Math.round(v * 100) / 100 + 0;
+  const want = [view.state.tick, 479];
+  console.log(`the view's state in this tree: preset ${view.state.preset}, tick ${view.state.tick}; its lookAt ${JSON.stringify(view.place.lookAt)}`);
+  for (let tick = 0; tick <= Math.max(...want); tick += 1) {
+    if (want.includes(tick)) {
+      const a = slotOf<AlligatorSlot>(state, ALLIGATOR).animals[0];
+      const on = onLine(n.lines[a.line], a.alongM - n.size[2] / 2);
+      const middle = [on.p[0], on.p[1] + n.liftM - a.deepM, on.p[2]];
+      const fitted = middle.map(cm);
+      console.log(`tick ${tick} (the state's own tick ${(state as any).tick}): the animal's middle ${JSON.stringify(middle.map((v) => Number(v.toFixed(4))))}; to the centimetre ${JSON.stringify(fitted)}; equal to the view's lookAt: ${JSON.stringify(fitted) === JSON.stringify(view.place.lookAt)}; the walker ${JSON.stringify((state as any).walker?.p ?? null)}`);
+    }
+    state = stepState(world, state, stillInputs(world)).state;
+  }
+});
