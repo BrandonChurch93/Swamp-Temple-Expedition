@@ -4,6 +4,8 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing to the gate, `scenes_near_builder`) by `hero_second_builder`, Dec 9, 2026, 2:30 PM MT. The gathering changes no ownership and no folder.
 
+The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56 PM MT).
+
 ## The unit in the config
 
 `config/showcase.json`, `units.gate` (without `build`, the build's own numbers):
@@ -71,6 +73,14 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 
 > Two creatures are units of their own, the big alligator (`alligator`) and the giant spider (`spider`). What each does, the hits it takes to fall and what it never does are in `creatures`. The alligator is a presence: it is seen, and it never touches the walker. There is one on the way in, the big one. In the escape there are two, the big one and one more, the two pairs of eyes of `S14`: they scatter from the wave in the water of the crossing as the boat passes (cue C05). The 3 or 4 dark shapes in the wave are logs and wreckage, not animals. The small life (the snake, the fish, frogs, fireflies, bats, insects, snails, the wading bird) belongs to the unit of the area it lives in. How a creature is made to move like an animal: `kit/03-METHOD.md`, The creatures.
 
+## Things the walker holds or picks up
+
+`kit/02-SUBJECT.md`, Things the walker holds or picks up, line 147:
+
+| Thing | Where it is found | Picture | What it is for |
+|---|---|---|---|
+| Stone disc | Area 2a: in the shallows by the causeway steps (outline). No scene picture shows it. | Thing C | Carried from the crossing to the gate, fitted into the socket of the round door (four lugs into four keyways) and turned with both hands; the door rolls aside. Its size against the socket: not settled. Settled (SP3): the disc is sized to be carried in two hands, as its thing sheet shows it, and the socket's inner seat is made to fit it. Ruled (the manager's call, Dec 2, 2026): the disc is carried in two hands from the crossing to the gate. The machete is needed twice on the way: at the thick vines on the causeway and at the vines on the door. The walker sets the disc down within reach, on the stone, while the machete works, and picks it up again. |
+
 ## Light by area
 
 `kit/02-SUBJECT.md`, Light by area, line 167:
@@ -112,6 +122,30 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 `kit/02-SUBJECT.md`, Materials, line 220:
 
 > The picture and the crop that show each material best are in `world/inventory.json`.
+
+## What the walker can do
+
+`kit/02-SUBJECT.md`, What the walker can do, line 229:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Cuts vines, hanging roots, webs, reeds and the log ropes | The machete, swung | Cut pieces fall, and float where there is water. A cut rope drops its log |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 234:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Finds, carries, fits and turns the stone disc | Both hands | The round door rolls aside |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 240:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Comes near small life | Nothing | Frogs jump, bats burst out, the snake moves off, fish scatter from the hand |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 244:
+
+> - Both hands are needed for a few things only. For those, each tool has a place to ride (`hands`): the lantern on the belt hook, where it keeps lighting, and the machete in the sheath on the hip. Turning the stone disc is one such moment. The stone disc is carried in two hands from the crossing to the gate, and the machete is needed twice on the way: at the thick vines on the causeway and at the vines on the door. The walker sets the disc down within reach, on the stone, while the machete works, and picks it up again. The performer does it this way in the film (the manager's call, Dec 2, 2026).
 
 ## The units
 
@@ -351,6 +385,172 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 `world/layout.json`, `differences`:
 
 > 13 (weak pass): look target only for the camera height and for where the round door is. The solve puts it 0.3 m over the floor with a wide lens; held at eye height it does not pass. Same camera as 07. The picture shows the round door at the end of the hall; the door is at the gate, behind this camera, and the glare of the closing door is seen from the log run.
+
+## The nine moments
+
+`kit/01-BRIEF.md`, The nine moments, line 99:
+
+| # | Moment (the outline's words) | Units | Pictures |
+| --- | --- | --- | --- |
+| 4 | The stone door rolls aside. | `gate` | `S05`, `T-C`, `T-J` |
+
+## The parts register and fallback chain
+
+`kit/03-METHOD.md`, The parts register and fallback chain, line 80:
+
+| Part or group | Unit | Method section |
+| --- | --- | --- |
+| The causeway heads, the temple front and round door, the ring heads, the stone disc, the idol | `causeway`, `gate`, `flooded`, `heart` | Hero things |
+
+`kit/03-METHOD.md`, The parts register and fallback chain, line 84:
+
+| Part or group | Unit | Method section |
+| --- | --- | --- |
+| Vines, root curtains, webs, the spiked logs and their ropes, the door and socket, the rings | `causeway`, `gate`, `logrun`, `roots`, `flooded` | The hands and the tools; Determinism and simulation caching |
+
+`kit/03-METHOD.md`, The parts register and fallback chain, line 87:
+
+| Part or group | Unit | Method section |
+| --- | --- | --- |
+| Small life: frogs, bats, the snake, fireflies, insects, the things under the water | the unit of its area | The creatures |
+
+## Hero things
+
+`kit/03-METHOD.md`, Hero things, line 153:
+
+> The things the eye rests on: the causeway heads (`T-G`, `T-H`), the temple front and its round door (`T-J`), the ring heads (`T-I`), the stone disc (`T-C`) and the idol (`T-D`). The creatures have their own section.
+
+## Fog and sun shafts
+
+`kit/03-METHOD.md`, Fog and sun shafts, line 191:
+
+> - Planned, the canopy: the canopy is not in the layout. The builder builds it over areas 1 to 4 and places its gaps so that shafts fall where `LOOK` and `S02` show them. Of the outdoor areas only area 1 holds a sun-shaft point in the layout. For areas 2, 2a, 3 and 4 the builder places the gaps from the pictures and logs each in `kit/PROGRESS.md`.
+
+## The creatures
+
+`kit/03-METHOD.md`, The creatures, line 214:
+
+> The spider (`T-E`) is fought in the hall of roots. The alligator (`T-F`) is a presence and is never fought (settled point SP6). Small life: fish, frogs, bats, the snake, fireflies, insects, and the things under the water of the crossing. What each does, how many hits it takes and what it never does: `creatures` and `kit/02-SUBJECT.md`, Creatures.
+
+## 2. What sells the subject
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 31:
+
+> 5. Nothing twice. Every plank, post, vine, root, trunk and carved head differs from its neighbour, and some are broken, fallen or half sunk. Gives it away: two heads with the same face and tilt; a row of matching planks; one trunk copied round the frame.
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 32:
+
+> 6. Vines and roots that are wood. Woody stems with bark, hair roots and hanging moss, in many thicknesses, layered deep. A cut end is pale, fibrous and splintered, and chips lie where it fell. Gives it away: smooth green tubes; a clean flat cut; a root that could pass for a snake.
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 33:
+
+> 7. Size. Buttressed trunks many times the walker's width, carved heads taller than the walker, a temple front under a tree bigger than the temple. Gives it away: a place that reads as a tabletop model; a door or a step sized for nobody.
+
+## The frame interface
+
+`kit/05-ARCHITECTURE.md`, The frame interface, line 170:
+
+> - `fires`: no fire stands in this project but the lantern, and the `fires` lists of `world/layout.json` hold the sun-shaft points. So this view shows which sun shafts are on and how far each one's light reaches. Outside, only area 1 holds a point; the shafts of areas 2, 2a, 3 and 4 come from the gaps of the canopy the builder builds (`kit/03-METHOD.md`, Fog and sun shafts). Inside, areas 5, 7, 7a and 8 hold one each and area 6 holds three. The direction of the sun outside is the layout's top-level key `sun`.
+
+## The approved images
+
+`kit/06-ASSETS.md`, The approved images, line 13:
+
+| File | Key | Target for |
+| --- | --- | --- |
+| `references/approved/Swamp Temple Expedition - R2 A2 - 2720x1530.png` | `LOOK` | `boardwalk`, the look-sample unit, and the look of every outside unit: the fog, the sun rays, the colour and the contrast. Not its alligator, vine stems or carved heads (settled point SP14; `kit/04-LOOK.md`, 1. The bar) |
+
+## Machine checks
+
+`kit/07-QUALITY-BAR.md`, Machine checks, line 53:
+
+| Check | From | What it reads | What fails it |
+| --- | --- | --- | --- |
+| Places start in the state before the walker acts | Phase 2 on stand-ins, then for each unit as it lands | The state at the tick the walker first enters each area, from the route list of `npm run walk` (settled point SP1) | Any of these is not so at first entry: the machete is in the mooring post and the lantern on its hook, the vine curtain closes the boardwalk, the vines close the causeway and cover the door, the round door is shut, the roots cover the murals, the webs are whole, the idol is held in the roots; a picture's state that cannot be reached by doing what the route asks |
+
+## Judged views
+
+`kit/07-QUALITY-BAR.md`, Judged views, line 150:
+
+| Unit | Views | Beside | The clip, along the performer's path |
+| --- | --- | --- | --- |
+| `gate` | `gate.test`, the camera of `S05` | `S05`; `T-J`, `T-C` | The vines hacked off the door, the disc fitted and turned with both hands, the door rolling aside |
+
+## 8. In the world
+
+`kit/12-SOUND.md`, 8. In the world, line 155:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A01 Swamp at dusk | Frogs and insects in chorus, steady and wide, no single call standing out. Outside, all the way to the gate. Two takes joined into one long bed. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 156:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A02 Insect layer | Crickets and katydids, higher and closer. Outside, over A01. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 157:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A03 Canopy air | Light wind through leaves and hanging moss. Outside. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 188:
+
+| Row | Surface | Where (the list's words) |
+|---|---|---|
+| F09 | Wet stone | Causeway and temple floors. |
+
+## Part C · The cue list of Swamp Temple Expedition, and three readings
+
+`kit/addenda/006-a-status-and-its-turn-cue-list.md`, Part C · The cue list of Swamp Temple Expedition, and three readings, line 54:
+
+> - The walker's body in the last gap of the round door: F14, with no cue of its own.
+
+## Part B · What the build found, ruled in words
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words, line 81:
+
+> Rule 11. The round door and the gap. Both stand.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words, line 83:
+
+> - "Round stone door" is 2.6 m across in an opening 3.0 m wide, as picture 05 shows it: a round stone in a square frame, dark at the corners. Shut means centred in the opening. The 0.2 m left on each side lets no walker through.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words, line 84:
+
+> - The gap's point, [-1.2, 0, 0], lies on the line of the corridor's left wall. That is ruled already: it marks the gap and is not a rail, and the walker steps to the side between the end of the walls and the door (`kit/02-SUBJECT.md`, line 310).
+
+## Part B · Rules in words (no data changed)
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 108:
+
+> - Round door's 0.5 m gap behind the Left wall's corner (reported 9:02 AM MT): stays as laid. The performer sliding along the door through the closing gap is acceptable for the squeeze.
+
+## Part A · Two lines of the kit that differ
+
+`kit/addenda/015-one-skin-the-rig-in-code-no-action-played.md`, Part A · Two lines of the kit that differ, line 34:
+
+> - The pieces of the escape and the round door (`kit/03-METHOD.md`, lines 247 and 255), the spiked logs and the boat follow the same reading when they are built. Which of them bends is the builder's to say.
+
+## Part A · The entry and its new value
+
+`kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A · The entry and its new value, line 10:
+
+> - The entry: `areas[2]` (id `2a`, "The crossing"), `solids[8]`, "Stone disc in the shallows by the steps".
+
+`kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A · The entry and its new value, line 11:
+
+> - Before (as the ninth pass, addendum 014, left it): `centre` `[1.3, -1.53, 23.0]`, `size` `[0.85, 0.12, 0.85]`; its note said "Size UNKNOWN: 0.85 is the socket hole it has to fit (picture 05)."
+
+`kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A · The entry and its new value, line 12:
+
+> - Now: `centre` `[1.3, -1.54, 23.0]`, `size` `[0.4, 0.1, 0.4]`. The disc is 0.40 m across and 0.10 m thick. Its underside lies where it lay, at y -1.59, 0.01 m over the eighth step's top, so its middle is 0.01 m lower.
+
+`kit/addenda/016-the-stone-disc-in-the-layout.md`, Part A · The entry and its new value, line 13:
+
+> - Its note, from "Size" on, now reads: "Size RULED (the lead's note n2620 of Dec 4, 2026, points 1 and 2): 0.40 m across and 0.10 m thick, one thing of one size in the shallows, in his two hands and in the socket; before, 0.85 by 0.12 m, the socket hole of picture 05, which stays the carved surround at the door. Its underside lies where it lay (0.01 m over the eighth step's top), so its middle is 0.01 m lower; at 0.40 m it lies on that step whole or overhangs less: not measured again here. Picked up here and carried to the gate, about 23 m."
 
 ## Its area in `world/layout.json`
 
