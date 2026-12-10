@@ -1,0 +1,16 @@
+RUN BY tools_builder, 2:45:09 AM MT, Dec 10, out/work/water-wt (sparse), tests/tools/record-list.test.mjs on the commit
+HEAD 6d034e02199e709f2d1802fac1ba6452601f44c9 (agent/tools-frame-list)
+git status --short:
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/record-list.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/record-list.test.mjs (8 tests) 30ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  09:45:10
+   Duration  719ms (transform 80ms, setup 0ms, import 496ms, tests 30ms, environment 0ms)
+
+rc 0
+

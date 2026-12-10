@@ -1,0 +1,13 @@
+diff --git a/tools/lib/capture.mjs b/tools/lib/capture.mjs
+index 7ad2974e9..7d34a6a3e 100644
+--- a/tools/lib/capture.mjs
++++ b/tools/lib/capture.mjs
+@@ -247,3 +247,8 @@ export function startPreset() {
+ export function standInTake(config = readConfig(), frames) {
+   return { preset: startPreset(), seed: config.seed, inputs: [], ...(frames ? { frames } : {}) };
+ }
++
++/** BROKEN COPY q for n3711 point 3 (never committed): a record written with the key's name handed in as a quoted argument, three ways, and no word. */
++export const definedRecordOf = (session) => { const record = { made: new Date().toISOString() }; Object.defineProperty(record, 'standIns', { value: session.info.standIns ?? [], enumerable: true }); return record; };
++export const setRecordOf = (session) => { const record = { made: new Date().toISOString() }; Reflect.set(record, "standIns", session.info.standIns ?? []); return record; };
++export const pairedRecordOf = (session) => Object.fromEntries([['made', new Date().toISOString()], [`standIns`, session.info.standIns ?? []]]);

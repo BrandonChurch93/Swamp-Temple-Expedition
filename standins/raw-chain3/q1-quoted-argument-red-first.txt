@@ -1,0 +1,90 @@
+RUN BY tools_builder, 2:44:04 AM MT, Dec 10, out/work/water-wt (sparse), 1 of 3: COPY q (tools/lib/capture.mjs gains three lines that write the key by its name handed in as a quoted argument: Object.defineProperty, Reflect.set, a pair of Object.fromEntries; no word; never committed; diff broken-q.diff) under the test file AS IT STANDS ON THE HEAD 761e1f03b: blind
+HEAD 761e1f03b2efd630c7dbbc278065556379b42c07 (agent/tools-frame-list)
+git status --short:
+ M tools/lib/capture.mjs
+COMMAND: git diff -- tools/lib/capture.mjs | grep '^[-+][^-+]'; NO_COLOR=1 npx vitest run tests/tools/record-list.test.mjs
++/** BROKEN COPY q for n3711 point 3 (never committed): a record written with the key's name handed in as a quoted argument, three ways, and no word. */
++export const definedRecordOf = (session) => { const record = { made: new Date().toISOString() }; Object.defineProperty(record, 'standIns', { value: session.info.standIns ?? [], enumerable: true }); return record; };
++export const setRecordOf = (session) => { const record = { made: new Date().toISOString() }; Reflect.set(record, "standIns", session.info.standIns ?? []); return record; };
++export const pairedRecordOf = (session) => Object.fromEntries([['made', new Date().toISOString()], [`standIns`, session.info.standIns ?? []]]);
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/record-list.test.mjs (7 tests) 43ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  09:44:06
+   Duration  994ms (transform 101ms, setup 0ms, import 723ms, tests 43ms, environment 0ms)
+
+rc 0
+
+RUN BY tools_builder, 2:44:07 AM MT, Dec 10, out/work/water-wt (sparse), 2 of 3: COPY q under the NEW test file: the new case is red and names the three lines
+HEAD 761e1f03b2efd630c7dbbc278065556379b42c07 (agent/tools-frame-list)
+git status --short:
+ M tests/tools/record-list.test.mjs
+ M tools/lib/capture.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/record-list.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/record-list.test.mjs (8 tests | 1 failed) 70ms
+     ✓ is the page's own: the same key and the same three values as src/capture/record-list.ts 5ms
+     ✓ reads a record without the word, or with a word that is none of the three, as the page as it opened 1ms
+     ✓ takes the list of a draw from the page's record only where the record says draw and holds its rows 1ms
+     ✓ stands beside the list recordOf copies from the page as it opened, and says opening: the records of seq, budget and determinism 4ms
+     ✓ is written by recordOf alone for seq, budget and determinism: each calls it and hands in no list and no word of its own 2ms
+     ✓ is beside every list of stand-ins a tool writes into a record: no file under tools/ writes `standIns:` with no `listOf` on the same line or the three after it 26ms
+     ✓ takes for a written key the name in backticks inside brackets too, beside the forms of before; never a read, a comment or a template's hole; and what no scan of text catches it does not catch 1ms
+     × is never handed in by its name in quotes: no file under tools/ names the key `standIns` as a quoted argument with another after it (defineProperty, Reflect.set, a pair of fromEntries) 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/record-list.test.mjs > the word in the records the tools write > is never handed in by its name in quotes: no file under tools/ names the key `standIns` as a quoted argument with another after it (defineProperty, Reflect.set, a pair of fromEntries)
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tools/lib/capture.mjs:252: export const definedRecordOf = (session) => { const record = { made: new Date().toISOString() }; Object.defineProperty(record, 'standIns', { value: session.info.standIns ?? [], enumerable: true }); return record; };",
++   "tools/lib/capture.mjs:253: export const setRecordOf = (session) => { const record = { made: new Date().toISOString() }; Reflect.set(record, \"standIns\", session.info.standIns ?? []); return record; };",
++   "tools/lib/capture.mjs:254: export const pairedRecordOf = (session) => Object.fromEntries([['made', new Date().toISOString()], [`standIns`, session.info.standIns ?? []]]);",
++ ]
+
+ ❯ tests/tools/record-list.test.mjs:245:22
+    243|       });
+    244|     }
+    245|     expect(handedIn).toEqual([]);
+       |                      ^
+    246|   });
+    247| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  09:44:08
+   Duration  857ms (transform 83ms, setup 0ms, import 543ms, tests 70ms, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 2:44:09 AM MT, Dec 10, out/work/water-wt (sparse), 3 of 3: the tree clean of copy q (git checkout -- tools/lib/capture.mjs), the NEW test file: green
+HEAD 761e1f03b2efd630c7dbbc278065556379b42c07 (agent/tools-frame-list)
+git status --short:
+ M tests/tools/record-list.test.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/record-list.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/record-list.test.mjs (8 tests) 33ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  09:44:10
+   Duration  708ms (transform 64ms, setup 0ms, import 479ms, tests 33ms, environment 0ms)
+
+rc 0
+

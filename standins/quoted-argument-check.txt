@@ -1,0 +1,68 @@
+THE KEY'S NAME HANDED IN AS A QUOTED ARGUMENT: THE CHECK, HANDED IN (n3711, point 3; the lead's point b of 2:28 AM)
+tools_builder, 2:46 AM MT, Dec 10, 2026. Told to the deputy before it was begun (mail 139, 2:41 AM).
+
+HEAD    agent/tools-frame-list 6d034e02199e709f2d1802fac1ba6452601f44c9,
+        ONE commit over 761e1f03b2efd630c7dbbc278065556379b42c07.
+        As Brandon, the trailer once; a new commit, nothing rewritten; pushed, read back by git ls-remote.
+FILES   tests/tools/record-list.test.mjs alone: 68 lines added, 3 removed. NO tools code, no other file.
+
+EVERY EXISTING LINE OF A TEST FILE CHANGED OR REMOVED (three, all comment; line numbers of 761e1f03b):
+  91 old:   // What this scan does not look at, though text could: a file that is no .mjs right under tools/ or tools/lib/, and
+  91 new:   // What this scan does not look at, though text could: a file that is no .mjs right under tools/ or tools/lib/.
+  92 old:   // the name handed in as a quoted argument (`Object.defineProperty(record, 'standIns', ...)`, `Reflect.set`,
+  92 new:   // The name handed in as a quoted argument (`Object.defineProperty(record, 'standIns', ...)`, `Reflect.set`,
+  93 old:   // `Object.fromEntries`); no line under tools/ holds the name so today.
+  93 new:   // `Object.fromEntries`) is looked at by the last case of this file, on its own.
+  Why: the old words said the scan does not look at that form; with this commit a case does, and the comment would
+  have said an untrue thing. NO EXPECT CHANGES VALUE. No existing case, pattern or expect is touched: the three
+  patterns writes, byName, inBrackets and writesKey stand letter for letter. (raw-chain3/record-list-old-91-93.txt)
+  A MISS OF MINE, small: the commit's message says "92 to 94 of 761e1f03b". The three lines are 91 to 93 (read by
+  grep -n on both heads after the push). The message stays as pushed, nothing is rewritten; this paper corrects it.
+  The rest of the 68 lines is new: the last brace of the file is followed by one new case and its two constants.
+
+THE NEW CASE (its own; the last of the file)
+  Title: "is never handed in by its name in quotes: no file under tools/ names the key `standIns` as a quoted
+  argument with another after it (defineProperty, Reflect.set, a pair of fromEntries)".
+  The pattern, by form, whatever the call is named: the name in either quote or in backticks, after ( , [ or the
+  line's start, and a comma after it; never a comment line.
+    asArgument = /(^|[(,[])\s*['"`]standIns['"`]\s*,/
+  It holds, on lines of its own:
+  caught (11): Object.defineProperty in either quote; Reflect.defineProperty in backticks; Reflect.set, also with
+    spaces; a pair of Object.fromEntries in each of the three quotes, also spread into an object and through a Map;
+    new Map().set('standIns', list); and, where a call is broken over lines, the name on a line of its own and a
+    pair on a line of its own. Each of the eleven is also held as a line the older scan (writesKey) does NOT see.
+  passed (9): the name as the last argument or alone, a read: Object.hasOwn, Reflect.get, 'standIns' in record,
+    record['standIns'], record[`standIns`]; the bare name as an argument; a template's hole; two comment lines.
+  unseen (5), as no scan of text sees them (the comment above the scan says so, and names the reader as the guard,
+    7 b (2)): the name made of pieces; the name in a variable (defineProperty, Reflect.set); fromEntries(pairs); and
+    the name as the LAST of a list that a later line turns into keys (['made', 'standIns'].map(...)).
+  Then the tree: every .mjs right under tools/ and tools/lib/ (the files the scan above reads), every line: the
+    list of such lines is held equal to []. MEASURED on the head: none.
+
+RED FIRST (raw-chain3/q1-quoted-argument-red-first.txt; who, head, command and rc in each of its three runs)
+  Broken copy q, never committed (raw-chain3/broken-q.diff): tools/lib/capture.mjs gains three lines that write the
+  key with no word: Object.defineProperty(record, 'standIns', ...), Reflect.set(record, "standIns", ...), and
+  Object.fromEntries([[...], [`standIns`, ...]]).
+  1. copy q under the test file as it stands on 761e1f03b: 7 passed of 7, rc 0. BLIND.
+  2. copy q under the new test file: 1 failed, 7 passed of 8, rc 1; the red is the new case and it names the three
+     lines, tools/lib/capture.mjs 252, 253 and 254, each with its whole text.
+  3. the tree clean of copy q, the new test file: 8 passed of 8, rc 0.
+
+RUNS (MEASURED, mine, in the sparse tree out/work/water-wt; named files only)
+  raw-chain3/h6-fifteen-files-and-tsc.txt, before the commit, the new file laid: fifteen named files, 237 passed,
+    4 skipped (seq.test.mjs's own), 1 failed, rc 1: the sparse tree's baseline alone (parts.test.mjs 603:24, 329
+    faults, the same as on 761e1f03b, green on the deputy's tree by n3709 point 7). One more passed than on
+    761e1f03b (236): the new case. tsc --noEmit: rc 0.
+  raw-chain3/h7-on-the-commit.txt, on 6d034e021: tests/tools/record-list.test.mjs 8 passed of 8, rc 0.
+  raw-chain3/record-list.test.mjs.txt: the test file as on the commit, whole.
+
+WHAT IT DOES NOT HOLD (said plainly)
+  1. A read of that form would be caught as well as a write, where another argument follows the name: there is none
+     under tools/ today; if one ever comes, it is to be named in the case by its file and whole text, as the scan's
+     reads are. That is the stricter side, yours and the lead's to strike.
+  2. A call broken so that the name ends its line with no comma after it (the comma opening the next line) is not
+     seen. No such style stands under tools/.
+  3. Files that are no .mjs right under tools/ or tools/lib/ are not read, as in the scan above.
+  4. The five unseen forms above. The first net stays the reader's refusal, 7 b (2).
+
+NOT RUN: tests/tools whole (the deputy's, on a whole tree); any page, any still, any frame.

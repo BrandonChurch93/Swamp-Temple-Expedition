@@ -1,0 +1,3 @@
+  // What this scan does not look at, though text could: a file that is no .mjs right under tools/ or tools/lib/, and
+  // the name handed in as a quoted argument (`Object.defineProperty(record, 'standIns', ...)`, `Reflect.set`,
+  // `Object.fromEntries`); no line under tools/ holds the name so today.
