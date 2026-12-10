@@ -18,6 +18,7 @@ import { ModelsDrawer } from '../core/models.ts';
 import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
+import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
 import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
@@ -120,12 +121,6 @@ function toBase64(bytes: Uint8Array): string {
   return btoa(out);
 }
 
-async function sha256Hex(text: string): Promise<string | null> {
-  if (!globalThis.crypto?.subtle) return null;
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
 export async function startShowcase(o: StartOptions): Promise<void> {
   const config = o.config;
   const params = new URLSearchParams(location.search);
@@ -214,6 +209,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     : null;
   /** The run of the world: the state at a tick. It keeps the state once a second of ticks, so that a tick out of order is near. */
   let run: WorldRun<unknown, unknown> | null = null;
+  /**
+   * The page's one copy of the stand-in parts of its list as it opened, with its sum: taken at the first show and
+   * made once (./record-list.ts, FrameLists). A frame of a take tells its own stand-in parts against it.
+   */
+  const frameLists = new FrameLists(sha256Hex);
   const startRun = (withSeed: number, withPreset: string): void => {
     run = new WorldRun(seam!, withSeed, withPreset, config.clock.tickHz);
     grey!.seed = withSeed;
@@ -296,6 +296,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     const picture = seam!.picture(run!.state, leaves());
     // From the camera of the judged view; or from the eyes of a walker at the view's place, turned to the point the place names; or from the walker's eyes.
     grey!.show(viewCamera ? { ...picture, eyes: eyesLookingAt(viewCamera.p, viewCamera.lookAt), viewHeightDegrees: viewCamera.vfovDeg } : placeLook ? { ...picture, eyes: eyesLookingAt(picture.eyes.p, placeLook) } : picture);
+    frameLists.shown(grey!);
   };
   /**
    * A drawing that was refused, as state() names it beside the walk's state: the refusal's words, its tick, and
@@ -461,6 +462,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // failed, a node, a skin or a bone its file lacks, a surface the look does not dress (ModelsDrawer.describe, `failed`).
       // In the record of a still and of a frame of a take: a page that follows a clock, and the probe, are not asked each frame.
       ...(drawsWorld && (what.kind === 'still' || what.kind === 'frame') ? { modelsLeftOut: modelsLeftOut(), lookLeftOut: lookLeftOut() } : {}),
+      // The list this picture was drawn from, as the drawer holds it now, in the record of a still: its stand-in parts
+      // and every part with its counts, with the word that says the list is this draw's (./record-list.ts, `listOf`).
+      // A still of a view puts the page's own run back before it returns, so no later call can tell this list. The
+      // record of a frame of a take says by the same word that its list is of the page as it opened, and carries none.
+      ...listOfDraw(what.kind, drawsWorld ? grey : null),
     };
     return lastRecord;
   };
@@ -574,6 +580,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       if (unitOfPart !== undefined && unitOfPart !== preset && presets.some((p) => p.name === unitOfPart) && seam!.presetLacks(unitOfPart) === null) {
         preset = unitOfPart;
         startRun(seed, preset);
+        // The page opens where the part's unit starts: the show above was made to find that unit, and is not the opening's.
+        frameLists.reopened();
       }
     }
     // The clock beats the ticks; the state is made by the run. A tick is made from the list of inputs, or
@@ -863,7 +871,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       // The world's frame is drawn from the state at its tick, reached from the take's start by its inputs: in any order, the same state.
       if (run) run.goTo(tick);
       await modelsSettled();
-      return drawAt(index / config.clock.captureFps, { kind: 'frame', index, tick, take: take.id });
+      const record = drawAt(index / config.clock.captureFps, { kind: 'frame', index, tick, take: take.id });
+      // The stand-in parts of this frame's own list, against the page's copy of its opening list (./record-list.ts,
+      // standInsOfDraw): read from the drawer in the same step as the draw, before the sum is awaited.
+      const standIns = drawsWorld ? await frameLists.ofDraw(grey!) : null;
+      if (standIns !== null) record.standInsOfDraw = standIns;
+      return record;
     },
 
     /**

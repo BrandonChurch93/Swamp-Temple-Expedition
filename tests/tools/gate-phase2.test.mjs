@@ -351,7 +351,7 @@ describe('every part registered', () => {
     const list = `${folderOfUnit(parts, unit)}/${parts.file}`;
     const web = (more = {}) => partsRow(unit, { id: `${unit}.web`, name: `the web of ${unit}`, ...more });
     const view = Object.keys(parts.views).find((id) => parts.views[id] === unit);
-    const record = (made, ids, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true, ...more }, drawn: {}, standIns: ids.map((part) => ({ part, unit, pieces: 1 })) });
+    const record = (made, ids, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true, ...more }, drawn: {}, standIns: ids.map((part) => ({ part, unit, pieces: 1 })), listOf: 'draw' });
     const kept = `${parts.keptFolders[0]}/keep/${view}.json`;
     const layout = JSON.stringify({ areas: [{ id: parts.areas[unit], solids: [] }] });
     /** The files of a repo whose first unit had a body and a web, and whose web is then ended; `git` answers as git would. */

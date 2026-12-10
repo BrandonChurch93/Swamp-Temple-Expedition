@@ -28,8 +28,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 017 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch20 is on `main`; batch21 is not cut.
-- Open step: `lead_deputy` does the lead's work since Dec 7, kept (Brandon); it mails the lead before lifting a stop or a second way.
+- Open step: batches: batch21 is on `main`; batch22 is not cut.
+- Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
 
@@ -989,6 +989,7 @@ Later calls:
 - Dec 9, 2026, 11:19 AM MT, in this chat (whole: Decisions): "I'm kind of ready to see a brand new low resolution video of the whole experience even if we haven't made the person influent yet." Applied: the lead's reading: a preview recording of the whole walk, stand-ins named; no final film.
 - Dec 9, 2026, 12:10 PM MT, in Partner's chat, house rule 23 (whole: Decisions): "I think it's fine to move past the quality for now to move on to further phases." "we're probably going to come back and do another quality round before the final render" Applied: the lead's reading: the quality check is answered; no unit accepted, no hours, sound held, no final render.
 - Dec 9, 2026, 5:23 PM MT, in Partner's chat, house rule 23 (whole: Decisions): "Go with your recommendations all around". Applied: Partner's reading, the lead's too: review stop 1 may wait for the later quality round; no final film.
+- Dec 10, 2026, between 1:07 and 1:35 AM MT, in the Desert Tomb chat, relayed by Partner's mail of 2:13 AM MT, house rule 23 (https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1): "Can you fix your rules so this doesn’t keep happening?? Please fix yourself and continue the work. Send the update for the jungle chat as well it probably has the same issue" Applied: no stop is lifted by them.
 
 ## Blocked turns
 
@@ -1073,7 +1074,7 @@ Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a
 | `look_a_photoreal_artist` | Dec 8, 2026, 2:32 PM MT | 120 min | none | Note n3153 | waits: quality stopped |
 | `room_waters_builder` | Dec 9, 2026, 9:52 PM MT | 120 min | `agent/roomwater` | Room waters | Waits |
 
-- `agent/pipeline` at `eef57a3`: the bake scripts that import `bpy`; never merged into `main` (addendum 004, rule 13), read from the branch.
+- `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
 - `agent/index-a`, `agent/index-b`: two readers' indexes and checks of the kit; never merged, read from the branch.
 
@@ -2952,6 +2953,11 @@ none
 - Dec 10, 2026, 1:48 AM MT: compaction, the five-hundred-and-nineteenth; picture check pass, 26 of 26 (1:48 AM).
 - Dec 10, 2026, 2:34 AM MT: Landed, on the lead's word of 2:28 AM MT: lead/batch20 442f07f1f merged into main: far's flag, the built sheet's step 1, the still's sheets; parts check rc 0.
 - Dec 10, 2026, 2:34 AM MT: At batch 19's landing six lines of this file were changed in place; git keeps the old text at 8b2bb151c.
+- Dec 10, 2026, 2:43 AM MT: compaction, the five-hundred-and-twentieth; picture check pass, 26 of 26 (2:43 AM). late, the seventy-third.
+- Dec 10, 2026, 2:43 AM MT: Fault 77: the deputy's: the 520th reading came late: a cover edit, two notes sent, one mail saved, one paper read went first. No commit, push, merge or mail sent.
+- Dec 10, 2026, 3:01 AM MT: compaction, the five-hundred-and-twenty-first; picture check pass, 26 of 26 (3:01 AM). late, the seventy-fourth.
+- Dec 10, 2026, 3:01 AM MT: Fault 78: the deputy's: the 521st reading came late: one note sent to far, a cover edit and one mail to the lead went first. No commit, push, merge or removal.
+- Dec 10, 2026, 5:00 AM MT: Landed, on the lead's word of 4:59 AM MT: lead/batch21 cf4bbb0a5 merged into main: a frame's own list of stand-in parts in the still's record; two lines here shortened; parts check rc 0.
 
 ## From planning (Dec 1, 2026)
 

@@ -4,6 +4,12 @@ import { describe, it, expect } from 'vitest';
 import { readConfig } from '../../tools/lib/config.mjs';
 import { ADDENDA, builtState, folderOfUnit, gatherParts, headingsOf, layoutSaysOf, partsFileFaults, partsSettings, registerText, ruleText, sourceFolder, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
 import { commitBehindHead, commitWithin, readParts, repoOnDisk, trackedFiles } from '../../tools/lib/parts-run.mjs';
+import { sumOfRows } from '../../tools/lib/record-list.mjs';
+import { recordOf } from '../../tools/lib/capture.mjs';
+import { WORLD_ADDRESS } from '../../tools/lib/preset-core.mjs';
+import { runStill } from '../../tools/still.mjs';
+import { START_PRESET } from '../../src/capture/presets.ts';
+import { openingListOf, sha256Hex, standInsOfDraw } from '../../src/capture/record-list.ts';
 
 const config = readConfig();
 const settings = partsSettings(config);
@@ -231,7 +237,7 @@ describe('a part that an addendum ends (addendum 012, rule 7)', () => {
   const three = { addendum, rule: 7, commit };
   const web = (more = {}) => row(sceneUnit, 'a.web', { mark: ended, ended: three, ...more });
   const view = Object.keys(settings.views).find((id) => settings.views[id] === sceneUnit);
-  const record = (made, parts, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true }, drawn: { standIn: false }, standIns: parts === null ? undefined : parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 })), ...more });
+  const record = (made, parts, more = {}) => JSON.stringify({ made, view: { id: view, ofState: true }, drawn: { standIn: false }, standIns: parts === null ? undefined : parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 })), listOf: 'draw', ...more });
   // What stands beside the lists where the mark stands: the layout with the unit's area and no solid of the web's name, and a kept record of a still of a view of the unit, without the web.
   const [keptFolder] = settings.keptFolders;
   const kept = `${keptFolder}/keep/still.json`;
@@ -334,6 +340,33 @@ describe('a part that an addendum ends (addendum 012, rule 7)', () => {
     expect(after(web(), { [`${keptFolder}/keep/working.json`]: record('2026-12-03T21:30:00.000Z', ['a.web'], { view: { id: view, tick: 100, tickAsked: 100, ofState: false } }) }).faults).toEqual([]);
   });
 
+  it('reads a kept record of a still of a view only where it says its list is of the still\'s own draw: one without the word, or whose word is another, is never read as the view\'s', () => {
+    // The lead's ruling of Dec 9, 2026, 10:51 PM MT (Q2): every record says in one word which state its list is of
+    // (`listOf`, tools/lib/record-list.mjs). A record without the word is read as the page as it opened, which for a
+    // view is not the state the view names: the record is missing, whatever its list holds.
+    const made = '2026-12-03T19:00:00.000Z';
+    const alone = (text) => after(web(), { [kept]: text });
+    expect(alone(record(made, ['a.floor'])).faults).toEqual([]);
+    expect(alone(record(made, ['a.floor', 'a.web'])).faults.join('\n')).toMatch(/holds the part among the stand-ins/);
+    for (const listOf of [undefined, 'opening', 'tick', 'no such word', 7]) {
+      const clean = alone(record(made, ['a.floor'], { listOf }));
+      expect(clean.faults, String(listOf)).toHaveLength(1);
+      expect(clean.faults[0], String(listOf)).toMatch(/a record is missing: no kept record lists the stand-ins of /);
+      expect(clean.faults[0], String(listOf)).toContain('A record of a view is read only where it says its list is of the still\'s own draw (`listOf`: draw); one without that word holds the list of the page as it opened');
+      expect(clean.ended, String(listOf)).toEqual({ rows: 1, lines: [] });
+      // Its list is not held against the part either: what it holds says nothing of the view.
+      const held = alone(record(made, ['a.floor', 'a.web'], { listOf })).faults.join('\n');
+      expect(held, String(listOf)).toMatch(/a record is missing/);
+      expect(held, String(listOf)).not.toMatch(/holds the part among the stand-ins/);
+    }
+    // The record as npm run keep holds it (`madeWith.record`) is held the same way.
+    const byKeep = (more) => ({ [kept]: null, [`${keptFolder}/keep/still.png.record.json`]: JSON.stringify({ made: '2026-12-03T22:00:00.000Z', kept: `${keptFolder}/keep/still.png`, madeWith: { file: 'still.json', record: JSON.parse(record(made, ['a.floor'], more)) } }) });
+    expect(after(web(), byKeep({})).faults).toEqual([]);
+    expect(after(web(), byKeep({ listOf: undefined })).faults.join('\n')).toMatch(/a record is missing/);
+    // A newer record without the word does not hide an older one that says draw, and does not fail the mark by what it holds.
+    expect(after(web(), { [`${keptFolder}/keep/newer.json`]: record('2026-12-04T09:00:00.000Z', ['a.floor', 'a.web'], { listOf: undefined }) }).faults).toEqual([]);
+  });
+
   it('takes a kept still of the world at the unit\'s own preset as well, says which of the two kinds it read, and holds the record to the commit that ends the part', () => {
     // The lead's ruling of Dec 3, 2026, 7:22 PM MT: such a record holds the list of the whole world that the standins view flags from.
     const atPreset = (made, parts, drawn = {}, more = {}) => JSON.stringify({ made, drawn: { kind: 'frame', index: 0, tick: 0, scene: 'world', preset: sceneUnit, ...drawn }, standIns: parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 })), ...more });
@@ -341,7 +374,7 @@ describe('a part that an addendum ends (addendum 012, rule 7)', () => {
     const alone = (text) => after(web(), { [kept]: null, [world]: text });
     const clean = alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor']));
     expect(clean.faults).toEqual([]);
-    expect(clean.ended.lines[0].says).toMatch(new RegExp(`the record read: ${world}, a still of the world at the preset ${sceneUnit}, no tick asked for, made 2026-12-03T19:00:00\\.000Z: it holds 1 stand-ins and the part is not among them`));
+    expect(clean.ended.lines[0].says).toMatch(new RegExp(`the record read: ${world}, a still of the world at the preset ${sceneUnit}, no tick asked for, made 2026-12-03T19:00:00\\.000Z: the list read is of the page as it opened, not of the frame's own draw; it holds 1 stand-ins and the part is not among them`));
     expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor', 'a.web'])).faults.join('\n')).toMatch(new RegExp(`\\(${world}, a still of the world at the preset ${sceneUnit}, no tick asked for\\) holds the part among the stand-ins`));
     // The still's own record writes `view: null` where no view was asked for: taken as well.
     expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor'], {}, { view: null })).faults).toEqual([]);
@@ -364,6 +397,144 @@ describe('a part that an addendum ends (addendum 012, rule 7)', () => {
     const plain = withGit({ [sceneUnit]: [row(sceneUnit, 'a.floor'), web()] }, { [drawOf(sceneUnit)]: '// the drawing', ...beside(), [kept]: null, [world]: atPreset('2026-12-03T19:00:00.000Z', ['a.floor'], {}, { code: { commit: 'before1' } }) });
     delete plain.within;
     expect(gatherParts({ settings, repo: plain, before: before() }).ended.lines[0].says).toMatch(/git could not tell/);
+  });
+
+  it('reads the frame\'s own rows of a kept still of the world at a preset where its record proves them, refuses the record where the proof does not agree and never reads an older one in its place, and reads a record that tells nothing of the frame as before', () => {
+    // The lead's ruling of Dec 10, 2026, 12:17 AM MT, 7 b (1) to (3). The object is the one the page lays into the
+    // record of a frame (src/capture/record-list.ts, standInsOfDraw); made here by hand, with the sum of this side.
+    const rowsOf = (parts) => parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 }));
+    const told = (opening, drawn, more = {}) => ({
+      listOf: 'draw', parts: drawn.length, pieces: drawn.length, sha256: sumOfRows(rowsOf(drawn)), openingSha256: sumOfRows(rowsOf(opening)),
+      joined: rowsOf(drawn.filter((part) => !opening.includes(part))), left: opening.filter((part) => !drawn.includes(part)).sort(), ...more,
+    });
+    const atPreset = (made, parts, object, more = {}) => JSON.stringify({ made, drawn: { kind: 'frame', index: 0, tick: 0, scene: 'world', preset: sceneUnit, ...(object === undefined ? {} : { standInsOfDraw: object }) }, standIns: rowsOf(parts), listOf: 'opening', ...more });
+    const world = `${keptFolder}/keep/world.json`;
+    const older = `${keptFolder}/keep/older.json`;
+    const alone = (text, more = {}) => after(web(), { [kept]: null, [world]: text, ...more });
+    const kind = `a still of the world at the preset ${sceneUnit}, no tick asked for`;
+
+    // (1) The page opened with the web among its stand-ins, and the frame's own list holds it no more: the frame's
+    // rows are read, the web is not among them, and the line says the frame's own draw.
+    const proven = alone(atPreset('2026-12-10T09:00:00.000Z', ['a.floor', 'a.web'], told(['a.floor', 'a.web'], ['a.floor'])));
+    expect(proven.faults).toEqual([]);
+    expect(proven.ended.lines[0].says).toContain(`the record read: ${world}, ${kind}, made 2026-12-10T09:00:00.000Z: the list read is of the frame's own draw, held by the counts and the sum the page's record of the frame tells (\`standInsOfDraw\`); it holds 1 stand-ins and the part is not among them`);
+    expect(proven.ended.lines[0].says).not.toContain('the list read is of the page as it opened');
+    // The other way round: the page opened without the web and the frame's own list holds it. The frame's rows are read.
+    expect(alone(atPreset('2026-12-10T09:00:00.000Z', ['a.floor'], told(['a.floor'], ['a.floor', 'a.web']))).faults.join('\n')).toContain(`(${world}, ${kind}) holds the part among the stand-ins of the list it was drawn from`);
+    // A record whose list beside it is the frame's own already (the still's word `draw`) is read the same way.
+    expect(alone(atPreset('2026-12-10T09:00:00.000Z', ['a.floor'], told(['a.floor', 'a.web'], ['a.floor']), { listOf: 'draw' })).faults).toEqual([]);
+
+    // (2) The object is there and the rows do not come out at it: refused, by a fault that names the record and
+    // what did not agree, whatever the cause.
+    const refusals = [
+      [told(['a.floor', 'a.web'], ['a.floor'], { sha256: 'f'.repeat(64) }), /the object's sum of the frame's list is f{64} and the rows come to [0-9a-f]{64}; the list beside the record is the page's copy of its opening list \(both sums are [0-9a-f]{64}\), so the side that is off is what the object tells of the draw/],
+      [told(['a.floor', 'a.web'], ['a.floor'], { parts: 2 }), /the object says 2 stand-in parts and the rows come to 1/],
+      [told(['a.floor', 'a.web'], ['a.floor'], { pieces: 5 }), /the object says 5 pieces and the rows come to 1/],
+      [told(['a.floor', 'a.web'], ['a.floor'], { left: [] }), /the object says 1 stand-in parts and the rows come to 2/],
+      [told(['a.floor', 'a.web'], ['a.floor'], { sha256: null, openingSha256: null }), /the page had no sum for the frame's list \(`sha256` is null\): it was not opened at a safe address/],
+      [told(['a.floor', 'a.web'], ['a.floor'], { joined: null, left: null }), /`joined` and `left` are null, as the page writes them where the object would weigh more than 2000 bytes \(the cap\)/],
+      [told(['a.floor', 'a.web'], ['a.floor'], { listOf: 'opening' }), /the object does not say that it is of the frame's own draw/],
+      // The list beside the record is not the one the page told the difference against: said by the opening's sum.
+      [told(['a.floor'], ['a.floor']), /the object says 1 stand-in parts and the rows come to 2; the object says 1 pieces and the rows come to 2; the object's sum of the frame's list is [0-9a-f]{64} and the rows come to [0-9a-f]{64}; the list beside the record is not the page's copy of its opening list \(its sum is [0-9a-f]{64}, the page's `openingSha256` is [0-9a-f]{64}\), so the side that is off is the list beside the record/],
+    ];
+    for (const [object, why] of refusals) {
+      const refused = alone(atPreset('2026-12-10T09:00:00.000Z', ['a.floor', 'a.web'], object));
+      expect(refused.faults, JSON.stringify(object)).toHaveLength(1);
+      expect(refused.faults[0], JSON.stringify(object)).toContain(`part (a.web): the mark \`${ended}\` does not stand: the newest kept record that lists the stand-ins of \`${sceneUnit}\` (${world}, ${kind}) is refused: the page's record of the frame tells the stand-in parts of the frame's own list (\`standInsOfDraw\`) and the list beside the record does not come out at it: `);
+      expect(refused.faults[0], JSON.stringify(object)).toMatch(why);
+      expect(refused.faults[0], JSON.stringify(object)).toContain('No older record is read in its place');
+      // An older record that would pass, of either kind, is not read in its place.
+      const withOlder = alone(atPreset('2026-12-10T09:00:00.000Z', ['a.floor', 'a.web'], object), { [older]: atPreset('2026-12-09T09:00:00.000Z', ['a.floor']), [kept]: record('2026-12-08T12:00:00.000Z', ['a.floor']) });
+      expect(withOlder.faults, JSON.stringify(object)).toHaveLength(1);
+      expect(withOlder.faults[0], JSON.stringify(object)).toContain(`(${world}, ${kind}) is refused`);
+    }
+    // A refused record that is the older one does not stand in the way of a newer one.
+    expect(alone(atPreset('2026-12-10T09:00:00.000Z', ['a.floor']), { [older]: atPreset('2026-12-09T09:00:00.000Z', ['a.floor', 'a.web'], told(['a.floor', 'a.web'], ['a.floor'], { parts: 2 })) }).faults).toEqual([]);
+
+    // (3) No object: read as before, with the sentence of before, also where a newer record tells one that is proven.
+    const asBefore = alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor']));
+    expect(asBefore.faults).toEqual([]);
+    expect(asBefore.ended.lines[0].says).toContain(`the record read: ${world}, ${kind}, made 2026-12-03T19:00:00.000Z: the list read is of the page as it opened, not of the frame's own draw; it holds 1 stand-ins and the part is not among them`);
+    expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor', 'a.web'])).faults.join('\n')).toContain(`(${world}, ${kind}) holds the part among the stand-ins of the list it was drawn from`);
+    expect(alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor', 'a.web'], null)).faults.join('\n')).toContain('holds the part among the stand-ins of the list it was drawn from');
+    // The kept record of before stays the one read until a newer one comes; then the newer is read.
+    const newer = alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor', 'a.web']), { [`${keptFolder}/keep/newer.json`]: atPreset('2026-12-10T09:00:00.000Z', ['a.floor', 'a.web'], told(['a.floor', 'a.web'], ['a.floor'])) });
+    expect(newer.faults).toEqual([]);
+    expect(newer.ended.lines[0].says).toContain(`${keptFolder}/keep/newer.json, ${kind}, made 2026-12-10T09:00:00.000Z: the list read is of the frame's own draw`);
+  });
+
+  it('reads the still\'s own written record of a frame at a preset by the word that lies beside its list: with the word draw the rows come out as themselves; with the word draw and a proof that does not agree the refusal says that the opening\'s sum tells nothing of that list; with the word opening it says by the opening\'s sum which side is off', async () => {
+    // The lead's ruling of Dec 10, 2026, 1:32 AM MT, point 5. The record is the one tools/still.mjs writes (runStill,
+    // with recordOf of tools/lib/capture.mjs) of a page that is a stand-in of this test's own: no browser is started,
+    // nothing is drawn and nothing is written to disk. The page's record of the frame holds what the page's own holds
+    // (src/capture/interface.ts, frame: kind, index, tick, preset, scene), and the object in it is made by the page's
+    // own function, in node (src/capture/record-list.ts, standInsOfDraw).
+    const rowsOf = (parts) => parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 }));
+    const world = `${keptFolder}/keep/world.json`;
+    const kind = `a still of the world at the preset ${sceneUnit}, no tick asked for`;
+    const resting = { tick: 0, walker: { head: { p: [1.5, 0.95, 49] }, hands: { main: { p: [1.7, 0.7, 48.6] }, other: { p: [1.3, 0.7, 48.6] } } } };
+    /** The record the still writes of frame 0 at the unit's preset: `opening` is the list the page gives as it opened, `told` the object in its record of the frame. */
+    const stillOf = async (opening, told) => {
+      const written = {};
+      const page = {
+        async openShowcase({ width, height }) {
+          return {
+            scene: WORLD_ADDRESS.scene, width, height, loadSeconds: 0, browser: 'no browser: a stand-in of this test',
+            page: { evaluate: async (fn) => (/testscene\?\.parts/.test(String(fn)) ? opening.map((row) => ({ ...row, models: 0, flaggedModels: 0, sheets: 0, ball: null })) : resting) },
+            info: { hashes: {}, versions: {}, graphics: {}, seed: config.seed, scene: { name: WORLD_ADDRESS.scene }, standIns: opening, presets: [START_PRESET, ...settings.units].map((name) => ({ name })), world: { drawn: true, state: true, drawings: [], reachedBy: { world: 'scene=world', testscene: 'scene=testscene' } } },
+            async close() {},
+          };
+        },
+        async loadTake(session, take) { return { id: 'c'.repeat(64), preset: take.preset, presetBuilt: true, presetLacks: null, seed: config.seed, inputs: 0, inputsHandled: 0, frames: take.frames ?? null, standIn: true, scene: session.scene }; },
+        async drawFrame(session, index) { return { png: Buffer.from('pixels made by code'), sha256: 'a'.repeat(64), pixelSha256: 'b'.repeat(64), seconds: 0, width: session.width, height: session.height, record: { kind: 'frame', index, tick: 0, samples: 1, seed: config.seed, preset: sceneUnit, scene: WORLD_ADDRESS.scene, standIn: true, listOf: 'opening', standInsOfDraw: told } }; },
+        async drawStill() { throw new Error('a frame is asked for, never a still of a view'); },
+        recordOf,
+        standInTake: (c) => ({ preset: START_PRESET, seed: c.seed, inputs: [] }),
+        writeOut(file, data) { written[file] = data; return file; },
+      };
+      const made = await runStill({ flags: { scene: WORLD_ADDRESS.scene, preset: sceneUnit, tier: 'rough' }, config, capture: page, say: () => {} });
+      const texts = Object.entries(written).filter(([file]) => file.endsWith('.json')).map(([, text]) => text);
+      expect(texts).toHaveLength(1);
+      expect(JSON.parse(texts[0])).toEqual(JSON.parse(JSON.stringify(made.record)));
+      return { text: texts[0], record: made.record };
+    };
+    const read = (text) => after(web(), { [kept]: null, [world]: text });
+    const refusal = (why) => [`part (a.web): the mark \`${ended}\` does not stand: the newest kept record that lists the stand-ins of \`${sceneUnit}\` (${world}, ${kind}) is refused: the page's record of the frame tells the stand-in parts of the frame's own list (\`standInsOfDraw\`) and the list beside the record does not come out at it: ${why}. No older record is read in its place (addendum 012, rule 7)`];
+    const [floor, both] = [rowsOf(['a.floor']), rowsOf(['a.floor', 'a.web'])];
+    // The page opened with the web among its stand-ins and the frame's own list holds it no more.
+    const told = await standInsOfDraw(floor, await openingListOf(both, sha256Hex), sha256Hex);
+    expect(told).toMatchObject({ listOf: 'draw', parts: 1, pieces: 1, sha256: sumOfRows(floor), openingSha256: sumOfRows(both), joined: [], left: ['a.web'] });
+
+    // THE WORD DRAW, PASSING. The still lays the frame's own rows beside its record with the word draw; read back,
+    // they come out as themselves at the object, and the line says the frame's own draw.
+    const proven = await stillOf(both, told);
+    expect(proven.record).toMatchObject({ listOf: 'draw', standIns: floor, view: null, drawn: { kind: 'frame', index: 0, tick: 0, scene: WORLD_ADDRESS.scene, preset: sceneUnit, standInsOfDraw: told } });
+    const passed = read(proven.text);
+    expect(passed.faults).toEqual([]);
+    expect(passed.ended.lines[0].says).toContain(`the record read: ${world}, ${kind}, made ${proven.record.made}: the list read is of the frame's own draw, held by the counts and the sum the page's record of the frame tells (\`standInsOfDraw\`); it holds 1 stand-ins and the part is not among them`);
+
+    // THE WORD DRAW, FAILING. The still never writes the word draw where the gate fails (frame-list.test.mjs), so
+    // this is its written record with one thing changed after it was written. The list beside it says it is the
+    // frame's own: it is not the list the page's opening sum is of, and the refusal says so and blames neither side.
+    const ofDraw = 'the list beside the record says it is the frame\'s own (`listOf`: draw), so the opening\'s sum tells nothing of it';
+    const changed = (change) => { const record = JSON.parse(proven.text); change(record); return JSON.stringify(record, null, 1); };
+    // The object's count of pieces, changed.
+    expect(read(changed((record) => { record.drawn.standInsOfDraw.pieces = 6; })).faults).toEqual(refusal(`the object says 6 pieces and the rows come to 1; ${ofDraw}`));
+    // A row laid into the list beside the record that the object knows nothing of.
+    const more = rowsOf(['a.floor', 'a.wall']);
+    expect(read(changed((record) => { record.standIns = more; })).faults).toEqual(refusal(`the object says 1 stand-in parts and the rows come to 2; the object says 1 pieces and the rows come to 2; the object's sum of the frame's list is ${sumOfRows(floor)} and the rows come to ${sumOfRows(more)}; ${ofDraw}`));
+
+    // THE WORD OPENING, FAILING. The page's object does not come out at the list the page gave as it opened: the
+    // still keeps that list with the word opening, and the refusal says by the opening's sum which side is off.
+    // The list beside the record is the page's copy of its opening list: what the object tells of the draw is off.
+    const offDraw = await stillOf(both, { ...told, parts: 9 });
+    expect(offDraw.record).toMatchObject({ listOf: 'opening', standIns: both, drawn: { standInsOfDraw: { ...told, parts: 9 } } });
+    expect(read(offDraw.text).faults).toEqual(refusal(`the object says 9 stand-in parts and the rows come to 1; the list beside the record is the page's copy of its opening list (both sums are ${sumOfRows(both)}), so the side that is off is what the object tells of the draw`));
+    // The list the tool was given as the page opened is another than the page's copy: that list is off.
+    const other = rowsOf(['a.floor', 'a.wall', 'a.web']);
+    const offList = await stillOf(other, told);
+    expect(offList.record).toMatchObject({ listOf: 'opening', standIns: other, drawn: { standInsOfDraw: told } });
+    expect(read(offList.text).faults).toEqual(refusal(`the object says 1 stand-in parts and the rows come to 2; the object says 1 pieces and the rows come to 2; the object's sum of the frame's list is ${sumOfRows(floor)} and the rows come to ${sumOfRows(more)}; the list beside the record is not the page's copy of its opening list (its sum is ${sumOfRows(other)}, the page's \`openingSha256\` is ${sumOfRows(both)}), so the side that is off is the list beside the record`));
   });
 
   it('measures the layout by code, with no browser: fails on a solid of the part\'s name, on room left between the solids its name names, and on a layout it cannot read', () => {
