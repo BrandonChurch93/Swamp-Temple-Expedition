@@ -1,0 +1,150 @@
+AS CHANGED:
+  rc 0; still-says.test.mjs 11 of 11; still.test.mjs 22 of 22
+
+AS ON MAIN c660244ee (the three files):
+  rc 0; still-says.test.mjs 8 of 8; still.test.mjs 21 of 21
+  THE NEW CASES (not on main):
+    still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says how many such files there are
+    still-says.test.mjs: is not counted from a row that does not say how many of its models carry the flag, or says more than it has models
+    still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it that it is drawn grey or built
+    still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is counted with the stand-in pieces and never 
+
+M0. still-says.mjs AS ON MAIN, the tests as changed (what the tests hold that main does not do):
+  rc 1; still-says.test.mjs 7 of 11; still.test.mjs 20 of 22
+  RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models
+       at tests/tools/still-says.test.mjs:12:99
+  RED: still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says 
+       at tests/tools/still-says.test.mjs:18:82
+  RED: still-says.test.mjs: is not counted from a row that does not say how many of its models carry the flag, or says more than it has mo
+       at tests/tools/still-says.test.mjs:26:216
+  RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+       at tests/tools/still-says.test.mjs:53:118
+  RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+       at tests/tools/still.test.mjs:274:28
+  RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+       at tests/tools/still.test.mjs:301:23
+
+M1. As changed, but the line still-says.test.mjs 12 left AS ON MAIN:
+  rc 1; still-says.test.mjs 10 of 11; still.test.mjs 22 of 22
+  RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models
+       at tests/tools/still-says.test.mjs:12:99
+
+M1. As changed, but the line still-says.test.mjs 13 left AS ON MAIN:
+  rc 1; still-says.test.mjs 10 of 11; still.test.mjs 22 of 22
+  RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models
+       at tests/tools/still-says.test.mjs:13:30
+
+M1. As changed, but the line still.test.mjs 274 left AS ON MAIN:
+  rc 1; still-says.test.mjs 11 of 11; still.test.mjs 21 of 22
+  RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+       at tests/tools/still.test.mjs:274:28
+
+M1. As changed, but the line still.test.mjs 279 left AS ON MAIN:
+  rc 1; still-says.test.mjs 11 of 11; still.test.mjs 21 of 22
+  RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+       at tests/tools/still.test.mjs:279:25
+
+M2. As changed, but the rows of still-says.test.mjs 7 left AS ON MAIN (they do not say how many models carry the flag):
+  rc 1; still-says.test.mjs 5 of 11; still.test.mjs 22 of 22
+  RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models
+       at tests/tools/still-says.test.mjs:12:99
+  RED: still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says 
+       at tests/tools/still-says.test.mjs:18:82
+  RED: still-says.test.mjs: says the whole world is drawn grey only where the list names no built thing
+       at tests/tools/still-says.test.mjs:37:103
+  RED: still-says.test.mjs: counts both where the list names stand-ins and built things, each one and many in their own words, and names w
+       at tests/tools/still-says.test.mjs:42:103
+  RED: still-says.test.mjs: claims no stand-in where the list holds none, and nothing of what is built where the page gave no list
+       at tests/tools/still-says.test.mjs:46:91
+  RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+       at tests/tools/still-says.test.mjs:53:118
+
+M2. As changed, but the rows of still.test.mjs 263 left AS ON MAIN (they do not say how many models carry the flag):
+  rc 1; still-says.test.mjs 11 of 11; still.test.mjs 21 of 22
+  RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+       at tests/tools/still.test.mjs:273:26
+
+M2. As changed, but the rows of still.test.mjs 264 left AS ON MAIN (they do not say how many models carry the flag):
+  rc 1; still-says.test.mjs 11 of 11; still.test.mjs 21 of 22
+  RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+       at tests/tools/still.test.mjs:278:23
+
+L1: a flagged model is counted as a built model, as before (the count reads models, not models less the flagged)
+  rc 1; still-says.test.mjs 9 of 11; still.test.mjs 21 of 22
+  RED: still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says 
+       at tests/tools/still-says.test.mjs:18:82
+  RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+       at tests/tools/still-says.test.mjs:53:118
+  RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+       at tests/tools/still.test.mjs:301:23
+
+L2: a flagged model is not counted among the stand-in pieces
+  rc 1; still-says.test.mjs 9 of 11; still.test.mjs 21 of 22
+  RED: still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says 
+       at tests/tools/still-says.test.mjs:18:82
+  RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+       at tests/tools/still-says.test.mjs:53:118
+  RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+       at tests/tools/still.test.mjs:301:23
+
+L3: a row that does not say how many of its models carry the flag is read as none
+  rc 1; still-says.test.mjs 10 of 11; still.test.mjs 21 of 22
+  RED: still-says.test.mjs: is not counted from a row that does not say how many of its models carry the flag, or says more than it has mo
+       at tests/tools/still-says.test.mjs:26:216
+  RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+       at tests/tools/still.test.mjs:311:24
+
+L4: a row may say that more of its models carry the flag than it has models
+  rc 1; still-says.test.mjs 10 of 11; still.test.mjs 22 of 22
+  RED: still-says.test.mjs: is not counted from a row that does not say how many of its models carry the flag, or says more than it has mo
+       at tests/tools/still-says.test.mjs:26:216
+
+L5: the whole world is said to be drawn grey where no thing is built, also with a made file among the stand-ins
+  rc 1; still-says.test.mjs 10 of 11; still.test.mjs 21 of 22
+  RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+       at tests/tools/still-says.test.mjs:56:106
+  RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+       at tests/tools/still.test.mjs:305:22
+
+L6: the line beside built things says of every stand-in piece that it is drawn grey, the flagged files among them
+  rc 1; still-says.test.mjs 10 of 11; still.test.mjs 21 of 22
+  RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+       at tests/tools/still-says.test.mjs:53:118
+  RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+       at tests/tools/still.test.mjs:301:23
+
+L7: the record does not say how many of the stand-in pieces are made files
+  rc 1; still-says.test.mjs 8 of 11; still.test.mjs 20 of 22
+  RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models
+       at tests/tools/still-says.test.mjs:12:99
+  RED: still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says 
+       at tests/tools/still-says.test.mjs:18:82
+  RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+       at tests/tools/still-says.test.mjs:53:118
+  RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+       at tests/tools/still.test.mjs:274:28
+  RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+       at tests/tools/still.test.mjs:301:23
+
+L8: the words name one flagged file as many
+  rc 1; still-says.test.mjs 10 of 11; still.test.mjs 21 of 22
+  RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+       at tests/tools/still-says.test.mjs:53:118
+  RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+       at tests/tools/still.test.mjs:301:23
+
+L9: a model left out is called built also where the list holds a flagged model
+  rc 1; still-says.test.mjs 10 of 11; still.test.mjs 22 of 22
+  RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+       at tests/tools/still-says.test.mjs:54:120
+
+L10: the count drawn grey is the whole count of stand-in pieces, the flagged files among them
+  rc 1; still-says.test.mjs 10 of 11; still.test.mjs 21 of 22
+  RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+       at tests/tools/still-says.test.mjs:53:118
+  RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+       at tests/tools/still.test.mjs:301:23
+
+PUT BACK byte for byte: True
+AS CHANGED, AFTER:
+  rc 0; still-says.test.mjs 11 of 11; still.test.mjs 22 of 22

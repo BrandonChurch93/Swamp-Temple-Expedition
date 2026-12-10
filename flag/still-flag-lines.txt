@@ -1,0 +1,280 @@
+THE STILL'S SENTENCE FOR A MADE MODEL THAT CARRIES THE STAND-IN FLAG: THE TEST LINES, BEFORE AND AFTER
+tools_builder, 8:46 PM MT, Dec 9, 2026; note n3645, step 1; for the deputy and the lead.
+
+STATE OF IT: NOTHING IS COMMITTED. The change lies uncommitted in my sparse tree (branch agent/tools-still-flag,
+cut from main c660244ee) and was run there; this paper names every existing test line that moves, before and
+after, and goes to the deputy before the branch is committed and pushed. MEASURED is what I ran; STATED is what
+another wrote; MY CALL is a choice of mine, for the lead to strike.
+
+1. THE RULING AND WHAT IT RESTS ON
+  The lead (in n3645): "4. The still's sentence: YES, a flagged model is named as a stand-in, in the words used
+  for a stand-in piece (rule 54). Tools, with test lines before and after; none says less." And under C3: "a
+  still whose list holds any stand-in piece or flagged model still says STAND-IN and their count; a built sheet
+  never takes that word away."
+  How the page's list names a flagged model (READ at engine's agent/core-model-flag 057efa0db, one commit over
+  main; src/core/standins.ts, partsOfList, lines 958 to 976): each row is { part, unit, pieces, models,
+  flaggedModels, ball }. `models` counts EVERY made model of the part, the flagged ones among them;
+  `flaggedModels` is how many of them carry the flag ("a file drawn for a part that is still one"). At main
+  c660244ee a row has no `flaggedModels`.
+  What the still does at main with such a list (READ, tools/lib/still-says.mjs lines 16 to 43): it counts every
+  model as built. A list of flagged files alone would read "No stand-in piece is in the list the picture is
+  drawn from: it names N built models of N parts." That is the sentence the ruling ends.
+
+2. WHAT CHANGES, IN ONE FILE OF THE TOOL (tools/lib/still-says.mjs; tools/still.mjs is NOT changed)
+  thingsOf: a flagged model is counted with the stand-in pieces and taken out of the built models. standInPieces
+  = pieces + flaggedModels, summed; standInParts = the rows where that is over 0; builtModels = models less
+  flaggedModels, summed; builtParts = the rows where that is over 0; a NEW key flaggedModels = how many of the
+  stand-in pieces are made files. builtLeftOut is unchanged.
+  standInLine: where no model of the list is flagged, every sentence is byte for byte main's (MEASURED: the 8
+  and the 21 cases of main read the same sentences). Where some are flagged, two sentences are new (section 4).
+
+3. THE EXISTING TEST LINES THAT MOVE: SEVEN, EACH BEFORE AND AFTER. NO OTHER EXISTING LINE CHANGES.
+  Three are rows handed IN (they gain `flaggedModels: 0`, as engine's page writes it), four are what the count
+  is held EQUAL to (they gain the key `flaggedModels: 0`). No expect is removed, no number in them changes, no
+  sentence held by an existing line changes. Each line, left as on main while the rest is changed, is RED
+  (MEASURED, section 6).
+
+still-says.test.mjs, line 7 (the same number before and after)
+  BEFORE: const part = (pieces, models) => ({ part: `p${pieces}.${models}`, unit: 'a unit', pieces, models, ball: null });
+  AFTER:  const part = (pieces, models, flaggedModels = 0) => ({ part: `p${pieces}.${models}.${flaggedModels}`, unit: 'a unit', pieces, models, flaggedModels, ball: null });
+  What moves: the helper that makes a row for every case of this file names how many of its models carry the
+  flag, 0 unless said. It holds nothing itself; with main's helper 6 of the 11 cases are red, since a row that
+  does not say it is refused (call F1).
+
+still-says.test.mjs, line 12 (the same number before and after)
+  BEFORE: expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
+  AFTER:  expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, flaggedModels: 0, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
+  What moves: the object the count is held equal to gains flaggedModels: 0. The five numbers of main stand; it
+  says one thing more.
+
+still-says.test.mjs, line 13 (the same number before and after)
+  BEFORE: expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, builtModels: 0, builtParts: 0, builtLeftOut: 0 });
+  AFTER:  expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, flaggedModels: 0, builtModels: 0, builtParts: 0, builtLeftOut: 0 });
+  What moves: the same key, for the empty list.
+
+still.test.mjs, line 263 (the same number before and after)
+  BEFORE: const grey = [{ part: 'a.plank', unit, pieces: 2, models: 0, ball: null }, { part: 'a.post', unit, pieces: 1, models: 0, ball: null }];
+  AFTER:  const grey = [{ part: 'a.plank', unit, pieces: 2, models: 0, flaggedModels: 0, ball: null }, { part: 'a.post', unit, pieces: 1, models: 0, flaggedModels: 0, ball: null }];
+  What moves: the two grey rows the test's page hands to the still name flaggedModels: 0.
+
+still.test.mjs, line 264 (the same number before and after)
+  BEFORE: const mixed = [...grey, { part: 'a.rail', unit, pieces: 0, models: 1, ball: null }, { part: 'a.rope', unit, pieces: 0, models: 3, ball: null }];
+  AFTER:  const mixed = [...grey, { part: 'a.rail', unit, pieces: 0, models: 1, flaggedModels: 0, ball: null }, { part: 'a.rope', unit, pieces: 0, models: 3, flaggedModels: 0, ball: null }];
+  What moves: the two built rows the test's page hands to the still name flaggedModels: 0.
+
+still.test.mjs, line 274 (the same number before and after)
+  BEFORE: expect(allGrey.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtLeftOut: null });
+  AFTER:  expect(allGrey.things).toEqual({ standInPieces: 3, standInParts: 2, flaggedModels: 0, builtModels: 0, builtParts: 0, builtLeftOut: null });
+  What moves: the record's `things` is held equal to the same five numbers and flaggedModels: 0.
+
+still.test.mjs, line 279 (the same number before and after)
+  BEFORE: expect(both.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
+  AFTER:  expect(both.things).toEqual({ standInPieces: 3, standInParts: 2, flaggedModels: 0, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
+  What moves: the same, for the list that holds both kinds.
+
+4. THE SENTENCES, BEFORE AND AFTER
+  Unchanged, byte for byte (no model of the list flagged):
+    "  STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet."
+    "  No stand-in piece is in the list the picture is drawn from: it names 4 built models of 2 parts."
+    "  STAND-IN in part: the list the picture is drawn from names 4 built models of 2 parts, and 3 stand-in pieces of 2 parts drawn grey beside them, which stand in for what is not built yet."
+    "  STAND-IN: the page flags the world as a stand-in and gave no list of what its picture is drawn from: which of its things are built is not said here."
+  New, where the list holds a flagged model (the flagged file is one of the "stand-in pieces"; that count is the whole count):
+    beside built things:
+    "  STAND-IN in part: the list the picture is drawn from names 3 built models of 1 part, and 3 stand-in pieces of 2 parts beside them (2 drawn grey, 1 a made file that carries the flag of a stand-in), which stand in for what is not built yet."
+    with no built thing:
+    "  STAND-IN: every thing in the list the picture is drawn from stands in for what is not built yet: 4 stand-in pieces of 2 parts (0 drawn grey, 4 made files that carry the flag of a stand-in)."
+    a model left out of the picture, in such a list:
+    "... 1 model the list names is left out of the picture (modelsLeftOut in the record, which does not say whether a model left out carries the flag)."
+
+5. MY CALLS, FOR THE LEAD TO STRIKE
+  F1. A row that does not say how many of its models carry the flag is REFUSED (thingsOf gives null), never read
+  as 0; so is a count that is no whole number, is under 0, or is over the row's models. It follows the lead's S1
+  ("a row that does not name its sheets is refused, never read as 0"). WHAT FOLLOWS: against a page of main
+  c660244ee, which writes no `flaggedModels`, this still counts nothing and says the "gave no list" sentence
+  where the page flags the world. So this branch lands ONLY in the batch that carries engine's 057efa0db, never
+  before it.
+  F2. The words. A flagged file is counted among the "stand-in pieces", the word used for a stand-in piece, and
+  the sentence says STAND-IN and the count. But the sentence of main says of the stand-in pieces that they are
+  "drawn grey", and a made file is not drawn grey: so where a file is flagged the sentence splits the count in
+  two ("2 drawn grey, 1 a made file that carries the flag of a stand-in") and, with no built thing, does not say
+  "the world is drawn grey". If the lead wants the flagged file called a stand-in piece and nothing more, the
+  bracket falls and L5, L6, L8 and L10 of section 6 fall with it.
+  F3. The record of a still gains `things.flaggedModels`, so that a reader of the record can tell how many of
+  its standInPieces are made files. No tool reads `things` today but the still itself (MEASURED by grep at
+  c660244ee: tools/lib/still-says.mjs and its two test files alone name the keys under tools/ and tests/tools/).
+  F4. A model left out. The record's modelsLeftOut names a file, a node and a why (READ,
+  src/capture/interface.ts line 414 at 057efa0db), not a flag. Main's sentence calls each "built model". Where
+  the list holds a flagged model I cannot tell whether a model left out is one, so the sentence there says
+  "model" and says why. If the engine adds the flag to modelsLeftOut, the count can be split; that is the
+  engine's file, not mine.
+  F5. NOT CHANGED, and named so that it is not read as done: the sentence of a wholly grey world ("the world is
+  drawn grey; every thing in it stands in for what is not built yet") names no count today. C3's term asks
+  STAND-IN "and their count". That line belongs to the four lines and the six places, which wait with the plan
+  and land in the batch of the engine's step; I change it here only on the lead's word.
+
+6. MEASURED (the sparse tree, vitest, the two files; out/work/flag/red-runs.py writes red-runs.txt, beside this paper)
+  AS CHANGED:
+    rc 0; still-says.test.mjs 11 of 11; still.test.mjs 22 of 22
+  
+  AS ON MAIN c660244ee (the three files):
+    rc 0; still-says.test.mjs 8 of 8; still.test.mjs 21 of 21
+    THE NEW CASES (not on main):
+      still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says how many such files there are
+      still-says.test.mjs: is not counted from a row that does not say how many of its models carry the flag, or says more than it has models
+      still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it that it is drawn grey or built
+      still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is counted with the stand-in pieces and never 
+  
+  M0. still-says.mjs AS ON MAIN, the tests as changed (what the tests hold that main does not do):
+    rc 1; still-says.test.mjs 7 of 11; still.test.mjs 20 of 22
+    RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models
+         at tests/tools/still-says.test.mjs:12:99
+    RED: still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says 
+         at tests/tools/still-says.test.mjs:18:82
+    RED: still-says.test.mjs: is not counted from a row that does not say how many of its models carry the flag, or says more than it has mo
+         at tests/tools/still-says.test.mjs:26:216
+    RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+         at tests/tools/still-says.test.mjs:53:118
+    RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+         at tests/tools/still.test.mjs:274:28
+    RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+         at tests/tools/still.test.mjs:301:23
+  
+  M1. As changed, but the line still-says.test.mjs 12 left AS ON MAIN:
+    rc 1; still-says.test.mjs 10 of 11; still.test.mjs 22 of 22
+    RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models
+         at tests/tools/still-says.test.mjs:12:99
+  
+  M1. As changed, but the line still-says.test.mjs 13 left AS ON MAIN:
+    rc 1; still-says.test.mjs 10 of 11; still.test.mjs 22 of 22
+    RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models
+         at tests/tools/still-says.test.mjs:13:30
+  
+  M1. As changed, but the line still.test.mjs 274 left AS ON MAIN:
+    rc 1; still-says.test.mjs 11 of 11; still.test.mjs 21 of 22
+    RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+         at tests/tools/still.test.mjs:274:28
+  
+  M1. As changed, but the line still.test.mjs 279 left AS ON MAIN:
+    rc 1; still-says.test.mjs 11 of 11; still.test.mjs 21 of 22
+    RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+         at tests/tools/still.test.mjs:279:25
+  
+  M2. As changed, but the rows of still-says.test.mjs 7 left AS ON MAIN (they do not say how many models carry the flag):
+    rc 1; still-says.test.mjs 5 of 11; still.test.mjs 22 of 22
+    RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models
+         at tests/tools/still-says.test.mjs:12:99
+    RED: still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says 
+         at tests/tools/still-says.test.mjs:18:82
+    RED: still-says.test.mjs: says the whole world is drawn grey only where the list names no built thing
+         at tests/tools/still-says.test.mjs:37:103
+    RED: still-says.test.mjs: counts both where the list names stand-ins and built things, each one and many in their own words, and names w
+         at tests/tools/still-says.test.mjs:42:103
+    RED: still-says.test.mjs: claims no stand-in where the list holds none, and nothing of what is built where the page gave no list
+         at tests/tools/still-says.test.mjs:46:91
+    RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+         at tests/tools/still-says.test.mjs:53:118
+  
+  M2. As changed, but the rows of still.test.mjs 263 left AS ON MAIN (they do not say how many models carry the flag):
+    rc 1; still-says.test.mjs 11 of 11; still.test.mjs 21 of 22
+    RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+         at tests/tools/still.test.mjs:273:26
+  
+  M2. As changed, but the rows of still.test.mjs 264 left AS ON MAIN (they do not say how many models carry the flag):
+    rc 1; still-says.test.mjs 11 of 11; still.test.mjs 21 of 22
+    RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+         at tests/tools/still.test.mjs:278:23
+  
+  L1: a flagged model is counted as a built model, as before (the count reads models, not models less the flagged)
+    rc 1; still-says.test.mjs 9 of 11; still.test.mjs 21 of 22
+    RED: still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says 
+         at tests/tools/still-says.test.mjs:18:82
+    RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+         at tests/tools/still-says.test.mjs:53:118
+    RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+         at tests/tools/still.test.mjs:301:23
+  
+  L2: a flagged model is not counted among the stand-in pieces
+    rc 1; still-says.test.mjs 9 of 11; still.test.mjs 21 of 22
+    RED: still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says 
+         at tests/tools/still-says.test.mjs:18:82
+    RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+         at tests/tools/still-says.test.mjs:53:118
+    RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+         at tests/tools/still.test.mjs:301:23
+  
+  L3: a row that does not say how many of its models carry the flag is read as none
+    rc 1; still-says.test.mjs 10 of 11; still.test.mjs 21 of 22
+    RED: still-says.test.mjs: is not counted from a row that does not say how many of its models carry the flag, or says more than it has mo
+         at tests/tools/still-says.test.mjs:26:216
+    RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+         at tests/tools/still.test.mjs:311:24
+  
+  L4: a row may say that more of its models carry the flag than it has models
+    rc 1; still-says.test.mjs 10 of 11; still.test.mjs 22 of 22
+    RED: still-says.test.mjs: is not counted from a row that does not say how many of its models carry the flag, or says more than it has mo
+         at tests/tools/still-says.test.mjs:26:216
+  
+  L5: the whole world is said to be drawn grey where no thing is built, also with a made file among the stand-ins
+    rc 1; still-says.test.mjs 10 of 11; still.test.mjs 21 of 22
+    RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+         at tests/tools/still-says.test.mjs:56:106
+    RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+         at tests/tools/still.test.mjs:305:22
+  
+  L6: the line beside built things says of every stand-in piece that it is drawn grey, the flagged files among them
+    rc 1; still-says.test.mjs 10 of 11; still.test.mjs 21 of 22
+    RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+         at tests/tools/still-says.test.mjs:53:118
+    RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+         at tests/tools/still.test.mjs:301:23
+  
+  L7: the record does not say how many of the stand-in pieces are made files
+    rc 1; still-says.test.mjs 8 of 11; still.test.mjs 20 of 22
+    RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models
+         at tests/tools/still-says.test.mjs:12:99
+    RED: still-says.test.mjs: counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says 
+         at tests/tools/still-says.test.mjs:18:82
+    RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+         at tests/tools/still-says.test.mjs:53:118
+    RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts b
+         at tests/tools/still.test.mjs:274:28
+    RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+         at tests/tools/still.test.mjs:301:23
+  
+  L8: the words name one flagged file as many
+    rc 1; still-says.test.mjs 10 of 11; still.test.mjs 21 of 22
+    RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+         at tests/tools/still-says.test.mjs:53:118
+    RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+         at tests/tools/still.test.mjs:301:23
+  
+  L9: a model left out is called built also where the list holds a flagged model
+    rc 1; still-says.test.mjs 10 of 11; still.test.mjs 22 of 22
+    RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+         at tests/tools/still-says.test.mjs:54:120
+  
+  L10: the count drawn grey is the whole count of stand-in pieces, the flagged files among them
+    rc 1; still-says.test.mjs 10 of 11; still.test.mjs 21 of 22
+    RED: still-says.test.mjs: names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it
+         at tests/tools/still-says.test.mjs:53:118
+    RED: still.test.mjs: names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is cou
+         at tests/tools/still.test.mjs:301:23
+  
+  PUT BACK byte for byte: True
+  AS CHANGED, AFTER:
+    rc 0; still-says.test.mjs 11 of 11; still.test.mjs 22 of 22
+  
+
+  tsc --noEmit in the sparse tree with the change laid: rc 0 (MEASURED).
+
+7. NOT RUN, AND WHAT IS UNKNOWN
+  NOT RUN: the whole of tests/tools; a whole tree; the still command on a real page (no page is opened, nothing
+  is drawn: the tests hand the tool a page made by code). NOT RUN: this branch merged with engine's 057efa0db;
+  the two touch no file in common (MEASURED by the files each names: engine src/core/draw.ts, standins.ts,
+  models.ts and their tests; mine tools/lib/still-says.mjs and two files under tests/tools/). UNKNOWN: whether
+  any list on main hands a flagged model today; I read no scene for it.
+
+8. FILES BESIDE THIS PAPER
+  flag/apply.py      the change as text replacements on main's three files (what the branch's commit will hold)
+  flag/red-runs.py   the broken copies; flag/red-runs.txt its output, as printed above
+  flag/paper.py      writes this paper from main, the tree and red-runs.txt
