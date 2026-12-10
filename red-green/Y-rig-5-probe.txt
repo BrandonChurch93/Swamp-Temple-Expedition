@@ -1,0 +1,97 @@
+==================================================================
+who: engine_builder, in out/work/wt-rig, agent/core-session-rig, HEAD 3269e95f1693b46d81fc357f88ab124095692b9e
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;?? tests/core/X-rig-probe.test.ts;
+when: started 4:50:37 PM MT, Dec 10; ended 4:50:41 PM MT, Dec 10
+what: a scratch probe, never committed (tests/core/X-rig-probe.test.ts, untracked, moved out after): n3773 C 5, every ceiling of the ground against the floors under its plan, and every preset's state and picture; it asserts nothing
+command: npx vitest run tests/core/X-rig-probe.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-rig
+
+stdout | tests/core/X-rig-probe.test.ts > probe
+ceilings of the ground 19 eye 1.65 room 0.05 margin 0.5 still head {"p":[0,1.65,0],"q":[0,0,0,1]}
+start rig {"p":[3.1,-1.1,75.611],"yawDeg":-5.026273299318888} head [3.1,0.5499999999999998,75.611] sunkM undefined pic.rig {"p":[3.1,-1.1,75.611],"q":[0,-0.04384844578441724,0,0.9990381943661069]} eyes [3.1,0.5499999999999998,75.611] roofs near 
+landing rig {"p":[3.1,-1.1,75.611],"yawDeg":-5.026273299318888} head [3.1,0.5499999999999998,75.611] sunkM undefined pic.rig {"p":[3.1,-1.1,75.611],"q":[0,-0.04384844578441724,0,0.9990381943661069]} eyes [3.1,0.5499999999999998,75.611] roofs near 
+boardwalk rig {"p":[1.5,-0.7,49],"yawDeg":26.56505117707799} head [1.5,0.95,49] sunkM undefined pic.rig {"p":[1.5,-0.7,49],"q":[0,0.2297529205473612,0,0.9732489894677302]} eyes [1.5,0.95,49] roofs near 
+crossing rig {"p":[0,-2.0125,39.4],"yawDeg":5.355825042855191} head [0,-0.36250000000000027,39.4] sunkM undefined pic.rig {"p":[0,-2.0125,39.4],"q":[0,0.04672137594673279,0,0.9989079602394026]} eyes [0,-0.36250000000000027,39.4] roofs near 
+causeway rig {"p":[0,-1.2,21.75],"yawDeg":0} head [0,0.44999999999999996,21.75] sunkM undefined pic.rig {"p":[0,-1.2,21.75],"q":[0,0,0,1]} eyes [0,0.44999999999999996,21.75] roofs near 
+gate rig {"p":[0,0,1.2],"yawDeg":0} head [0,1.65,1.2] sunkM undefined pic.rig {"p":[0,0,1.2],"q":[0,0,0,1]} eyes [0,1.65,1.2] roofs near 
+logrun rig {"p":[0,0,-0.6],"yawDeg":0} head [0,1.65,-0.6] sunkM undefined pic.rig {"p":[0,0,-0.6],"q":[0,0,0,1]} eyes [0,1.65,-0.6] roofs near Roof slabs, near under 3.2 gap 0.400
+roots rig {"p":[0,0,-14.6],"yawDeg":-29.744881296942214} head [0,1.65,-14.6] sunkM undefined pic.rig {"p":[0,0,-14.6],"q":[0,-0.2566679351570242,0,0.9664996487646695]} eyes [0,1.65,-14.6] roofs near Vault crown, entry end under 6.5 gap 0.000
+flooded rig {"p":[0,-2.2,-32.2],"yawDeg":-21.80140948635181} head [0,-0.5500000000000003,-32.2] sunkM undefined pic.rig {"p":[0,-2.2,-32.2],"q":[0,-0.18910752115495127,0,0.9819563867314218]} eyes [0,-0.5500000000000003,-32.2] roofs near Stair roof under 3.4 gap 0.300 | Roof slabs, main under 1.5 gap 0.000
+sideroom rig {"p":[-4.7,-1,-36.7],"yawDeg":80.53767779197457} head [-4.7,0.44999999999999996,-36.7] sunkM 0.19999999999999996 pic.rig {"p":[-4.7,-1.2,-36.7],"q":[0,0.6463748961301969,0,0.7630199824727246]} eyes [-4.7,0.44999999999999996,-36.7] roofs near Side passage roof under 0.49999999999999994 gap 0.000 | Cell roof, edge under 1.2 gap 0.500
+heart rig {"p":[0,-2,-39.5],"yawDeg":0} head [0,-0.3500000000000001,-39.5] sunkM undefined pic.rig {"p":[0,-2,-39.5],"q":[0,0,0,1]} eyes [0,-0.3500000000000001,-39.5] roofs near Roof slabs, back strip under 1.5 gap 0.000 | Passage roof under 0.9000000000000001 gap 0.000
+escape rig {"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035} head [-0.1,0.65,-45.9] sunkM undefined pic.rig {"p":[-0.1,-0.9999999999999999,-45.9],"q":[0,-0.9999324210157519,0,0.011625549517209899]} eyes [-0.1,0.65,-45.9] roofs near 
+alligator rig {"p":[3.1,-1.1,75.611],"yawDeg":-5.026273299318888} head [3.1,0.5499999999999998,75.611] sunkM undefined pic.rig {"p":[3.1,-1.1,75.611],"q":[0,-0.04384844578441724,0,0.9990381943661069]} eyes [3.1,0.5499999999999998,75.611] roofs near 
+spider rig {"p":[3.1,-1.1,75.611],"yawDeg":-5.026273299318888} head [3.1,0.5499999999999998,75.611] sunkM undefined pic.rig {"p":[3.1,-1.1,75.611],"q":[0,-0.04384844578441724,0,0.9990381943661069]} eyes [3.1,0.5499999999999998,75.611] roofs near 
+hands rig {"p":[3.1,-1.1,75.611],"yawDeg":-5.026273299318888} head [3.1,0.5499999999999998,75.611] sunkM undefined pic.rig {"p":[3.1,-1.1,75.611],"q":[0,-0.04384844578441724,0,0.9990381943661069]} eyes [3.1,0.5499999999999998,75.611] roofs near 
+escape.start rig {"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035} head [-0.1,0.65,-45.9] sunkM undefined pic.rig {"p":[-0.1,-0.9999999999999999,-45.9],"q":[0,-0.9999324210157519,0,0.011625549517209899]} eyes [-0.1,0.65,-45.9] roofs near 
+setback.boardwalk.end rig {"p":[0,-0.7,40.6],"yawDeg":0} head [0,0.95,40.6] sunkM undefined pic.rig {"p":[0,-0.7,40.6],"q":[0,0,0,1]} eyes [0,0.95,40.6] roofs near 
+setback.logrun.sill rig {"p":[0,0,-0.6],"yawDeg":0} head [0,1.65,-0.6] sunkM undefined pic.rig {"p":[0,0,-0.6],"q":[0,0,0,1]} eyes [0,1.65,-0.6] roofs near Roof slabs, near under 3.2 gap 0.400
+setback.logrun.cut1 rig {"p":[0,0,-0.6],"yawDeg":0} head [0,1.65,-0.6] sunkM undefined pic.rig {"p":[0,0,-0.6],"q":[0,0,0,1]} eyes [0,1.65,-0.6] roofs near Roof slabs, near under 3.2 gap 0.400
+setback.logrun.cut2 rig {"p":[0,0,-0.6],"yawDeg":0} head [0,1.65,-0.6] sunkM undefined pic.rig {"p":[0,0,-0.6],"q":[0,0,0,1]} eyes [0,1.65,-0.6] roofs near Roof slabs, near under 3.2 gap 0.400
+setback.roots.cutWebs rig {"p":[0,0,-25.6],"yawDeg":0} head [0,1.65,-25.6] sunkM undefined pic.rig {"p":[0,0,-25.6],"q":[0,0,0,1]} eyes [0,1.65,-25.6] roofs near Vault crown, middle under 6.5 gap 0.000
+setback.escape.altar rig {"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-180} head [-0.1,0.65,-45.9] sunkM undefined pic.rig {"p":[-0.1,-0.9999999999999999,-45.9],"q":[0,-1,0,6.123233995736766e-17]} eyes [-0.1,0.65,-45.9] roofs near 
+setback.escape.farDoor rig {"p":[0,-2.2,-38.95],"yawDeg":-180} head [0,-0.5500000000000003,-38.95] sunkM undefined pic.rig {"p":[0,-2.2,-38.95],"q":[0,-1,0,6.123233995736766e-17]} eyes [0,-0.5500000000000003,-38.95] roofs near Roof slabs, back strip under 1.5 gap 0.000
+setback.escape.stairTop rig {"p":[0,0,-28.6],"yawDeg":-180} head [0,1.65,-28.6] sunkM undefined pic.rig {"p":[0,0,-28.6],"q":[0,-1,0,6.123233995736766e-17]} eyes [0,1.65,-28.6] roofs near Stair roof under 3.4 gap 0.000
+setback.escape.hallDoor rig {"p":[0,0,-13],"yawDeg":-180} head [0,1.65,-13] sunkM undefined pic.rig {"p":[0,0,-13],"q":[0,-1,0,6.123233995736766e-17]} eyes [0,1.65,-13] roofs near Roof slabs, far under 3.2 gap 0.000 | Vault crown, entry end under 6.5 gap 0.000
+roots.rears rig {"p":[0,0,-16],"yawDeg":0} head [0,1.65,-16] sunkM undefined pic.rig {"p":[0,0,-16],"q":[0,0,0,1]} eyes [0,1.65,-16] roofs near Vault crown, entry end under 6.5 gap 0.000
+CEILING Stair roof underside 3.4 :: Step down 1 top -0.20000000000000018 headroom 3.600 ; Step down 2 top -0.3999999999999999 headroom 3.800 ; Step down 3 top -0.6000000000000001 headroom 4.000 ; Step down 4 top -0.7999999999999999 headroom 4.200 ; Step down 5 top -1 headroom 4.400 ; Step down 6 top -1.2000000000000002 headroom 4.600 ; Step down 7 top -1.4 headroom 4.800 ; Step down 8 top -1.5999999999999999 headroom 5.000 ; Step down 9 top -1.7999999999999998 headroom 5.200 ; Step down 10 top -2 headroom 5.400 ; Floor joined where the layout lists none, 1 top 0 headroom 3.400 ; Floor joined where the layout lists none, 2 top -2 headroom 5.400
+LEAST Stair roof least headroom over a floor under its plan 3.4 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Roof slabs, main underside 1.5 :: Wading ledge: landing at the foot of the stair top -2.2 headroom 3.700 ; Wading ledge: along the right wall top -2.2 headroom 3.700 ; Wading ledge: back ledge widened at the left end to the side doorway top -2.2 headroom 3.700 ; Floor of the deep pool, main part top -3.2 headroom 4.700 ; Floor of the deep pool, far part top -3.2 headroom 4.700 ; Kerb along the landing top -2.05 headroom 3.550 ; Kerb along the right ledge top -2.05 headroom 3.550 ; Kerb along the widened left end, side top -2.05 headroom 3.550 ; Kerb along the widened left end, front top -2.05 headroom 3.550 ; Side passage floor, wet end top -2.2 headroom 3.700
+LEAST Roof slabs, main least headroom over a floor under its plan 3.55 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Roof slabs, back strip underside 1.5 :: Wading ledge: along the right wall top -2.2 headroom 3.700 ; Wading ledge: in front of the back wall top -2.2 headroom 3.700 ; Floor of the deep pool, far part top -3.2 headroom 4.700 ; Kerb along the right ledge top -2.05 headroom 3.550 ; Kerb along the back ledge top -2.05 headroom 3.550 ; Floor joined where the layout lists none, 3 top -2.2 headroom 3.700
+LEAST Roof slabs, back strip least headroom over a floor under its plan 3.55 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Roof slabs, back left edge underside 1.5 :: Wading ledge: in front of the back wall top -2.2 headroom 3.700 ; Wading ledge: back ledge widened at the left end to the side doorway top -2.2 headroom 3.700 ; Side passage floor, wet end top -2.2 headroom 3.700
+LEAST Roof slabs, back left edge least headroom over a floor under its plan 3.7 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Passage roof underside 0.9000000000000001 :: Floor joined where the layout lists none, 3 top -2.2 headroom 3.100 ; Step up to the heart 1 top -2 headroom 2.900 ; Step up to the heart 2 top -1.7999999999999998 headroom 2.700 ; Step up to the heart 3 top -1.5999999999999999 headroom 2.500 ; Step up to the heart 4 top -1.4 headroom 2.300 ; Step up to the heart 5 top -1.2000000000000002 headroom 2.100 ; Step up to the heart 6 top -1 headroom 1.900 ; Chamber paving top -0.9999999999999999 headroom 1.900
+LEAST Passage roof least headroom over a floor under its plan 1.9 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Roof slabs, near underside 3.2 :: Floor slabs top 0 headroom 3.200
+LEAST Roof slabs, near least headroom over a floor under its plan 3.2 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Roof slabs, far underside 3.2 :: Floor slabs top 0 headroom 3.200
+LEAST Roof slabs, far least headroom over a floor under its plan 3.2 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Beam between the piers underside 2.9 :: Floor slabs top 0 headroom 2.900
+LEAST Beam between the piers least headroom over a floor under its plan 2.9 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Stepped vault, course 1, left underside 4 :: Floor slabs top 0 headroom 4.000
+LEAST Stepped vault, course 1, left least headroom over a floor under its plan 4 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Stepped vault, course 1, right underside 4 :: Floor slabs top 0 headroom 4.000
+LEAST Stepped vault, course 1, right least headroom over a floor under its plan 4 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Stepped vault, course 2, left underside 4.83 :: Floor slabs top 0 headroom 4.830
+LEAST Stepped vault, course 2, left least headroom over a floor under its plan 4.83 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Stepped vault, course 2, right underside 4.83 :: Floor slabs top 0 headroom 4.830
+LEAST Stepped vault, course 2, right least headroom over a floor under its plan 4.83 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Stepped vault, course 3, left underside 5.66 :: Floor slabs top 0 headroom 5.660
+LEAST Stepped vault, course 3, left least headroom over a floor under its plan 5.66 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Stepped vault, course 3, right underside 5.66 :: Floor slabs top 0 headroom 5.660
+LEAST Stepped vault, course 3, right least headroom over a floor under its plan 5.66 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Vault crown, entry end underside 6.5 :: Floor slabs top 0 headroom 6.500
+LEAST Vault crown, entry end least headroom over a floor under its plan 6.5 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Vault crown, middle underside 6.5 :: Floor slabs top 0 headroom 6.500
+LEAST Vault crown, middle least headroom over a floor under its plan 6.5 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Side passage roof underside 0.49999999999999994 :: Side passage step up 1 top -2 headroom 2.500 ; Side passage step up 2 top -1.7999999999999998 headroom 2.300 ; Side passage step up 3 top -1.5999999999999999 headroom 2.100 ; Side passage step up 4 top -1.4 headroom 1.900 ; Side passage step up 5 top -1.2000000000000002 headroom 1.700 ; Side passage step up 6 top -1 headroom 1.500 ; Side passage floor, wet end top -2.2 headroom 2.700 ; Side passage landing top -1 headroom 1.500 ; Raised slab top -0.8450000000000001 headroom 1.345
+LEAST Side passage roof least headroom over a floor under its plan 1.345 LOWER than eyeHeightM + cameraNearM (1.7): holds an upright head
+CEILING Cell roof, main underside 1.2 :: Cell floor top -0.9999999999999999 headroom 2.200 ; Raised slab top -0.8450000000000001 headroom 2.045
+LEAST Cell roof, main least headroom over a floor under its plan 2.045 not lower than eyeHeightM + cameraNearM (1.7)
+CEILING Cell roof, edge underside 1.2 :: Cell floor top -0.9999999999999999 headroom 2.200 ; Raised slab top -0.8450000000000001 headroom 2.045
+LEAST Cell roof, edge least headroom over a floor under its plan 2.045 not lower than eyeHeightM + cameraNearM (1.7)
+
+ ✓ |others| tests/core/X-rig-probe.test.ts (1 test) 665ms
+   ✓ probe  663ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:50:38
+   Duration  2.78s (transform 1.15s, setup 0ms, import 1.94s, tests 665ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-rig, agent/core-session-rig, HEAD 3269e95f1693b46d81fc357f88ab124095692b9e
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:50:41 PM MT, Dec 10; ended 4:50:41 PM MT, Dec 10
+what: world/layout.json itself: how many things of kind ceiling, by name
+command: node -e const L=JSON.parse(require("fs").readFileSync("world/layout.json","utf8"));let n=0;const by={};const walk=(o)=>{if(Array.isArray(o))return o.forEach(walk);if(o&&typeof o==="object"){if((o.kind==="ceiling"||(o.solid&&o.solid.kind==="ceiling"))&&o.name){n++;by[o.name]=1;}for(const k in o)walk(o[k]);}};walk(L);console.log("layout: things of kind ceiling",n,"names",Object.keys(by).length);
+rc 0
+--- output, raw ---
+layout: things of kind ceiling 19 names 19
+--- end of output ---

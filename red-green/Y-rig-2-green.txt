@@ -1,0 +1,19 @@
+==================================================================
+who: engine_builder, in out/work/wt-rig, agent/core-session-rig, HEAD 3269e95f1693b46d81fc357f88ab124095692b9e
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:46:37 PM MT, Dec 10; ended 4:46:41 PM MT, Dec 10
+what: GREEN wanted: the same case, the same command, on the line's commit; the need: n3773 C 2.
+command: npx vitest run tests/core/session-rig.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-rig
+
+ ✓ |others| tests/core/session-rig.test.ts (6 tests) 604ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:46:38
+   Duration  2.66s (transform 1.10s, setup 0ms, import 1.83s, tests 604ms, environment 0ms)
+
+--- end of output ---

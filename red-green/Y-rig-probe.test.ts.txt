@@ -1,0 +1,47 @@
+import { resolve } from 'node:path';
+import { it } from 'vitest';
+import { walkSeam } from '../../src/capture/walked.ts';
+import { ESCAPE_START_PRESET, START_PRESET } from '../../src/capture/presets.ts';
+import { bottomOf, gapTo, topOf } from '../../src/walk/geometry.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { enterPresets, makeState, makeWorld, setBackPresets, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const sources = readWalkSources(ROOT);
+const world = makeWorld(sources, gatherSystems());
+const config = sources.config;
+it('probe', () => {
+  const seam = walkSeam(world, [], { roundSides: config.engine.standInRoundSidesCount });
+  const names = [START_PRESET, ...Object.keys(config.units), ESCAPE_START_PRESET, ...setBackPresets(world).map((p) => p.name), ...enterPresets(world).map((p) => p.name)];
+  console.info('ceilings of the ground', world.ground.ceilings?.length, 'eye', config.walk.eyeHeightM, 'room', config.engine.cameraNearM, 'margin', config.walk.build.lowRoofMarginM, 'still head', JSON.stringify(stillInputs(world).head));
+  for (const name of names) {
+    let state;
+    try { state = makeState(world, config.seed, name); } catch (e) { console.info(name, 'NOT MADE', String(e).slice(0, 120)); continue; }
+    const w = state.walker;
+    const pic = seam.picture(state);
+    const over = (world.ground.ceilings ?? []).filter((c) => gapTo(c.shape, w.head.p[0], w.head.p[2]) < config.walk.build.lowRoofMarginM && bottomOf(c.shape) > w.rig.p[1]).map((c) => `${c.id} under ${bottomOf(c.shape)} gap ${gapTo(c.shape, w.head.p[0], w.head.p[2]).toFixed(3)}`);
+    console.info(name, 'rig', JSON.stringify(w.rig), 'head', JSON.stringify(w.head.p), 'sunkM', w.sunkM, 'pic.rig', JSON.stringify(pic.rig), 'eyes', JSON.stringify(pic.eyes.p), 'roofs near', over.join(' | '));
+  }
+  // every ceiling: the floors under its plan, and what a standing head of each height would be held by
+  for (const c of world.ground.ceilings ?? []) {
+    const under = bottomOf(c.shape);
+    const rows: string[] = [];
+    for (const f of world.ground.floors) {
+      const top = topOf(f.shape);
+      if (!(under > top)) continue;
+      const cx = f.shape.centre[0], cz = f.shape.centre[2];
+      // any point of the floor inside the roof's plan: a lattice over the floor's own bounds
+      const r = f.shape.kind === 'box' ? Math.hypot(f.shape.size[0], f.shape.size[2]) / 2 : f.shape.radiusM;
+      let hit = false;
+      for (let x = cx - r; x <= cx + r && !hit; x += 0.1) for (let z = cz - r; z <= cz + r && !hit; z += 0.1) {
+        if (gapTo(f.shape, x, z) === 0 && gapTo(c.shape, x, z) === 0) hit = true;
+      }
+      if (hit) rows.push(`${f.id} top ${top} headroom ${(under - top).toFixed(3)}`);
+    }
+    console.info('CEILING', c.id, 'underside', under, '::', rows.join(' ; '));
+    const least = rows.map((r) => Number(r.split(' headroom ')[1])).sort((p, q) => p - q)[0];
+    const need = config.walk.eyeHeightM + config.engine.cameraNearM;
+    console.info('LEAST', c.id, 'least headroom over a floor under its plan', least, least < need ? `LOWER than eyeHeightM + cameraNearM (${need}): holds an upright head` : `not lower than eyeHeightM + cameraNearM (${need})`);
+  }
+});

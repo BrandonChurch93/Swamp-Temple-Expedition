@@ -1,0 +1,100 @@
+==================================================================
+who: engine_builder, in out/work/wt-rig, agent/core-session-rig, HEAD 3269e95f1693b46d81fc357f88ab124095692b9e
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:46:56 PM MT, Dec 10; ended 4:47:01 PM MT, Dec 10
+what: my case under tests/core that asks the seam for a picture or reads a picture's rig, alone, on the line's commit (n3773 C 3): carried-light
+command: npx vitest run tests/core/carried-light.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-rig
+
+ ✓ |others| tests/core/carried-light.test.ts (5 tests) 10ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  23:46:57
+   Duration  3.85s (transform 1.06s, setup 0ms, import 3.67s, tests 10ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-rig, agent/core-session-rig, HEAD 3269e95f1693b46d81fc357f88ab124095692b9e
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:47:01 PM MT, Dec 10; ended 4:47:02 PM MT, Dec 10
+what: my case under tests/core that asks the seam for a picture or reads a picture's rig, alone, on the line's commit (n3773 C 3): standins
+command: npx vitest run tests/core/standins.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-rig
+
+ ✓ |others| tests/core/standins.test.ts (27 tests) 71ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  23:47:02
+   Duration  649ms (transform 263ms, setup 0ms, import 406ms, tests 71ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-rig, agent/core-session-rig, HEAD 3269e95f1693b46d81fc357f88ab124095692b9e
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:47:02 PM MT, Dec 10; ended 4:47:05 PM MT, Dec 10
+what: my case under tests/core that asks the seam for a picture or reads a picture's rig, alone, on the line's commit (n3773 C 3): water-marks
+command: npx vitest run tests/core/water-marks.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-rig
+
+ ✓ |others| tests/core/water-marks.test.ts (4 tests) 269ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  23:47:03
+   Duration  2.20s (transform 1.07s, setup 0ms, import 1.77s, tests 269ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-rig, agent/core-session-rig, HEAD 3269e95f1693b46d81fc357f88ab124095692b9e
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:47:05 PM MT, Dec 10; ended 4:47:10 PM MT, Dec 10
+what: my case under tests/core that asks the seam for a picture or reads a picture's rig, alone, on the line's commit (n3773 C 3): world-run
+command: npx vitest run tests/core/world-run.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-rig
+
+ ✓ |others| tests/core/world-run.test.ts (23 tests) 1412ms
+     ✓ says a preset is built only where a folder hands in the floor it stands on, and says why where it is not  303ms
+     ✓ keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`)  446ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  23:47:06
+   Duration  3.52s (transform 1.23s, setup 0ms, import 1.93s, tests 1.41s, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-rig, agent/core-session-rig, HEAD 3269e95f1693b46d81fc357f88ab124095692b9e
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:47:16 PM MT, Dec 10; ended 4:49:22 PM MT, Dec 10
+what: my case under tests/core that asks the page's seam for a picture at every tick of the whole take, alone, on the line's commit (n3773 C 3): whole-take-draws
+command: npx vitest run tests/core/whole-take-draws.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-rig
+
+stdout | tests/core/whole-take-draws.test.ts > the list the page draws, through the performer's whole take > is asked for at the state before the first tick and after every tick, to the take's last
+the whole take: 41152 ticks; 41153 pictures asked (ticks 0 to 41152); 122.9 s in all, 83.6 s of it the asking
+
+ ✓ |others| tests/core/whole-take-draws.test.ts (3 tests) 122881ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  23:47:16
+   Duration  124.97s (transform 1.16s, setup 0ms, import 1.91s, tests 122.88s, environment 0ms)
+
+--- end of output ---

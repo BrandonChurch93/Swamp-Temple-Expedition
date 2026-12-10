@@ -1,0 +1,40 @@
+==================================================================
+who: engine_builder, in out/work/wt-rig, agent/core-session-rig, HEAD 4369111cf4652a8dd46f7f732d7025dc8b7b86cc
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 4:46:13 PM MT, Dec 10; ended 4:46:17 PM MT, Dec 10
+what: RED wanted: the case alone (4369111cf) on main's code (81c3348cf's src, no line of src moved); the need: n3773 C 2, the proof of the gap. The tree is thin: references is a symlink to the main tree's references/ (the config's startup check reads the approved pictures' sha256), node_modules a symlink.
+command: npx vitest run tests/core/session-rig.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-rig
+
+ ❯ |others| tests/core/session-rig.test.ts (6 tests | 1 failed) 598ms
+     ✓ the side room's start is such a place: a roof of the layout lies over the head, an upright head would stand too high under it, and the state names the amount 53ms
+     × in a session at the side room's start the eyes stand under the roof's underside by the walk's own room: the picture's rig (walkSeam.picture(state).rig) is the state's walker.rig lowered by walker.sunkM 35ms
+     ✓ the state is not touched by the picture: walker.rig.p stays the point on the floor, there and after the picture is asked 13ms
+     ✓ a desktop's camera is unchanged: the picture's eyes are the head of the state, at the side room's start and at every preset 250ms
+     ✓ where sunkM is absent the picture's rig holds the same values as today, the state's floor point and heading, and the eyes of a session and of a desktop are the same as today 238ms
+     ✓ sunkM 0 changes nothing: a state that names the amount as 0 gives the picture the rig and the eyes of the same state without it 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/session-rig.test.ts > the rig a session stands its eyes on, under a low roof > in a session at the side room's start the eyes stand under the roof's underside by the walk's own room: the picture's rig (walkSeam.picture(state).rig) is the state's walker.rig lowered by walker.sunkM
+AssertionError: expected 0.6499999999999999 to be less than 0.49999999999999994
+ ❯ tests/core/session-rig.test.ts:97:21
+     95|     expect(roofs.length).toBeGreaterThan(0);
+     96|     // Under the stone: lower than the lowest underside over them.
+     97|     expect(eyes[1]).toBeLessThan(roofs[0]);
+       |                     ^
+     98|     // And by the walk's own margin and room: the walk's function find…
+     99|     expect(sunkOf(world, eyes, floorY)).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  23:46:14
+   Duration  2.72s (transform 1.08s, setup 0ms, import 1.94s, tests 598ms, environment 0ms)
+
+--- end of output ---

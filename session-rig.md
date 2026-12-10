@@ -1,0 +1,40 @@
+# The rig of a session under a low roof: the engine reads walker.sunkM (n3773 C, n3774)
+
+Each line is MEASURED (a log or git names it), STATED or UNKNOWN. No page run, no emulator, no picture, no draw. Not in batch 24. Nothing lands without the lead's word.
+
+## The branch
+1. agent/core-session-rig, head 3269e95f1693b46d81fc357f88ab124095692b9e (git ls-remote, equal to the tree's head). Cut on main 81c3348cf290024eb99796db264380b8de686f48; two commits. MEASURED.
+2. 4369111cf4652a8dd46f7f732d7025dc8b7b86cc: the case alone, tests/core/session-rig.test.ts (new, 155 lines), no line of src. 3269e95f1693b46d81fc357f88ab124095692b9e: src/capture/walked.ts, 2 lines in and 2 out in one place (line 302 and its comment 301), by the yes of n3774. The file list against main is these two files. MEASURED (git diff).
+3. No line of src/walk, src/hands, world/, config/ or any scene moves; the side room's start is not moved; no new number; no existing test line moves. MEASURED (the file list).
+
+## Red, then green
+4. RED on main's code, 4:46:13 PM MT, Dec 10 to 4:46:17 PM MT, Dec 10: `npx vitest run tests/core/session-rig.test.ts` on 4369111cf, rc 1, 1 failed | 5 passed (6). The one that fails is the case of the session's eyes: "expected 0.6499999999999999 to be less than 0.49999999999999994": the eyes of a session stand at y 0.65, the underside of the Side passage roof at 0.50. Raw: red-green/Y-rig-1-red.txt. MEASURED.
+5. GREEN on the line's commit, 4:46:37 PM MT, Dec 10 to 4:46:41 PM MT, Dec 10: the same command on 3269e95f1, rc 0, 6 passed (6). Raw: red-green/Y-rig-2-green.txt. MEASURED.
+6. What the failing case reads, in its own words: the state's fields walker.rig, walker.sunkM and walker.head; the engine's function walkSeam(...).picture(state) of src/capture/walked.ts, its rig. The eyes are made as three makes them: a group at the picture's rig with a child at the device's head pose (stillInputs(world).head, upright at walk.eyeHeightM). They are wanted lower than the lowest underside over them, and such that the walk's own sunkOf (its margin walk.build.lowRoofMarginM, its room engine.cameraNearM) finds nothing left to lower, and at the head the state holds. No number is written in the case: where two heights are held equal the walk's own SUNK_LEAST_M is the measure.
+7. The other five cases, green before and after: the side room's start is such a place (a roof over the head, an upright head too high, the state names the amount); the state is not touched by the picture (walker.rig.p stays the floor point); a desktop's camera is unchanged (picture.eyes equals the state's head at every preset); where sunkM is absent the picture's rig equals the state's floor point and heading, and the eyes of both kinds are as today (term 3c); sunkM 0 changes nothing. MEASURED (both logs).
+
+## My own cases that this touches, and tsc, each alone
+- `npx vitest run tests/core/carried-light.test.ts`: rc 0, 5 passed (5), 4:46:56 PM MT, Dec 10 to 4:47:01 PM MT, Dec 10.
+- `npx vitest run tests/core/standins.test.ts`: rc 0, 27 passed (27), 4:47:01 PM MT, Dec 10 to 4:47:02 PM MT, Dec 10.
+- `npx vitest run tests/core/water-marks.test.ts`: rc 0, 4 passed (4), 4:47:02 PM MT, Dec 10 to 4:47:05 PM MT, Dec 10.
+- `npx vitest run tests/core/world-run.test.ts`: rc 0, 23 passed (23), 4:47:05 PM MT, Dec 10 to 4:47:10 PM MT, Dec 10.
+- `npx vitest run tests/core/whole-take-draws.test.ts`: rc 0, 3 passed (3), 4:47:16 PM MT, Dec 10 to 4:49:22 PM MT, Dec 10.
+- `npx tsc --noEmit`: rc 0, 4:49:29 PM MT, Dec 10 to 4:49:31 PM MT, Dec 10; run again with the list of files since it ended in two seconds: 1,355 files read, the new case and walked.ts among them, rc 0.
+8. All on the head, the tree equal to it but for two untracked links (node_modules; references, a link to the main tree's references/, since the config's startup check reads the approved pictures' sums). Raw: red-green/Y-rig-3-own.txt, Y-rig-4-tsc.txt. MEASURED. These five are the node cases under tests/core that ask the seam for a picture or name a picture's rig (git grep).
+
+## n3774, term 3
+9. (a) Every reader of picture.rig, by git grep over src, tools and tests: src/core/standins.ts 521 and 748, and no other. 521 lays the session's rig (a group that holds the session's camera and nothing else) at the picture's rig: with a lowered rig the group, and so both eyes three lays on it, stand lower by sunkM; the flat view's camera does not read it. 748 only asks that a rig is named before a session is drawn: unchanged. The whole picture is also handed to the drawer at src/capture/interface.ts 296 (which ends in 521) and to the look's hook; src/world reads no rig of it. MEASURED (grep).
+10. (b) picture.rig enters no recorded take, no frame list, no kept sum and no sha256. The take is made by src/perform and the tools, which never call the seam (git grep: no walkSeam, no .picture( there); the frame lists read the drawer's standInParts() alone (src/capture/record-list.ts 166); the state is not changed by the line (case 3 of the file). So I did not stop. MEASURED (grep). One live reading does follow the rig: headsetEyes() (src/capture/interface.ts 624 on) reads where each eye stood; it is kept nowhere; tests/core/page.test.mjs, whose emulator cases read it (3807 on), names neither sideroom nor sunkM in any line (grep: 0), so by reading no line of it stands under a roof. STATED by reading, NOT RUN: no page run.
+11. (c) is case 5 of the file (line 7 above), with case 6 for sunkM 0. Where sunkM is absent the line hands on the state's own p, the same array as before the change.
+12. Term 4, the emulator's test, in one line, none written: at the preset sideroom with the emulator's head at 1.45, 1.65 and 1.85 m, headsetEyes() gives both eyes at or under the underside less engine.cameraNearM (y 0.45), the hands keep their height under the eyes, and at the start both eyes stand where they stand today.
+
+## n3773 C, point 5
+13. Other ceilings. The layout has 19 things of kind ceiling and the ground hands in 19. For each, the floors under its plan (flat tops, a lattice of 0.1 m) against walk.eyeHeightM + engine.cameraNearM (1.70 m): ONE holds an upright head, the Side passage roof: over the Raised slab (headroom 1.345 m), the Side passage landing and Side passage step up 6 (1.50 m each); step up 5 has 1.70 m, the limit itself. The next lowest is the heart's Passage roof, 1.90 m at the least: it holds no head of 1.65 m; it would hold a tracked head above 1.85 m. Of the 26 presets one state names sunkM: sideroom (0.20 m). MEASURED (red-green/Y-rig-5-probe.txt; the probe is scratch, never committed).
+14. The hands' own session code: src/hands has none that moves the rig. It names no sunkM, no xr, no reference space and no session rig; src/hands/testing.ts 105 to 107 and 159 READ state.walker.rig (a world pose turned into the rig's frame for a test's inputs); rig.ts there is the hand's skeleton. Nothing changed there. MEASURED (git grep).
+
+## What a session does now that it did not
+15. Where the state names walker.sunkM, the group a session's eyes stand on is that much lower than the state's floor point. At the side room's start a wearer whose device gives his head at 1.65 m sees from y 0.45, under the roof (0.50) by the room of 0.05, where before he saw from y 0.65, inside the stone. His eyes now stand where the state holds his head, so the hands the walk already laid lower by the same amount keep their height under his eyes. Everywhere else nothing changes; a desktop's camera never read the rig.
+16. STATED by reading, not measured: sunkM is the state's, made each tick from the device's head of that tick; the eyes follow the device each display frame, so between two ticks a head that moves is lowered by the last tick's amount. Comfort on a real headset: UNKNOWN.
+
+## NOT RUN
+17. No page test, no emulator, the whole npm test, the five, perform, determinism, a build, any draw. The case covers the upright head of walk.eyeHeightM at the presets; other head heights in a session are the emulator's test (line 12).
