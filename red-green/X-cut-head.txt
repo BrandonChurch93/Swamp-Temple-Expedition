@@ -1,0 +1,22 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 8a5d88116979acbffd4b908a7add6ce32b1fa954
+tree against that head (git status --short -- src tests; nothing listed = equal): ?? src/core/x-cut.test.ts;
+when: 7:04 AM MT, Dec 10
+what: n3737: on the head 8a5d88116, a scratch measure, no test of the tree (scratch src/core/x-cut.test.ts, untracked, kept as out/work/red-green/X-cut.test.ts.txt): the length of the page's cut of the config at the key's number 3, and in memory alone (no file changed) at 3.4586
+command: timeout 200 npx vitest run src/core/x-cut.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | src/core/x-cut.test.ts > measure
+the cut of the config the page carries, the key at 3: 2693 characters; a tenth of the whole config: 35407.4; holds "wordsStrongerLeastPx": true; holds the old name: false
+the same cut with the key at 3.4586, in memory alone: 2698 characters; holds "wordsStrongerLeastPx":3.4586: true
+
+ ✓ |others| src/core/x-cut.test.ts (1 test) 15ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:04:19
+   Duration  308ms (transform 50ms, setup 0ms, import 69ms, tests 15ms, environment 0ms)
+
+--- end of output ---
+rc 0

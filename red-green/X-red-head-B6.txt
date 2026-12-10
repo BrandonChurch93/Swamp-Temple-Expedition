@@ -1,0 +1,90 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 8a5d88116979acbffd4b908a7add6ce32b1fa954
+tree against that head (git status --short -- src tests; nothing listed = equal):  M src/core/words.ts;
+when: 7:04 AM MT, Dec 10
+what: n3737: on the head 8a5d88116 with ONE place broken (B6 of X-break.py.txt: the twelve places read twice as far, src/core/words.ts); src/core/letters.test.ts; expected red: N5, N6, N6b
+command: timeout 250 npx vitest run src/core/letters.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ❯ |others| src/core/letters.test.ts (26 tests | 3 failed) 784ms
+     ✓ fills a shape by how much of each pixel it covers, with no sample taken 3ms
+     ✓ fills a slanted edge to the share of each pixel under it 1ms
+     ✓ sets a line as wide as its letters, one after another, in heights of a capital 1ms
+     ✓ fills a line into two channels: the letters whole, and their shadow lower and soft 12ms
+     ✓ fills the stronger shadow as a third picture: the same lowered letters softened further, with no step in it, and a line that names no wider reach is filled as before 21ms
+     ✓ moves two letters together or apart where the font says so: the line is shorter, and the second letter stands nearer 1ms
+     ✓ fills a line that would be too wide smaller, and never wider than allowed 1ms
+     ✓ turns a line to the eyes about its own place, upright, and never with the head 2ms
+     ✓ holds every letter of every message of the config 2ms
+     ✓ sets the longest message inside the widest picture at the size of the config 2ms
+     ✓ fills the same text into the same bytes, on every machine 25ms
+     ✓ shows whole where the list says neither how long it has stood nor when it goes, as before the fade was built 0ms
+     ✓ comes from nothing at its first tick to whole after engine.wordsFadeInSeconds, never falling on the way, and stays whole 1ms
+     ✓ goes from whole to nothing over engine.wordsFadeOutSeconds before the tick it is gone, and the two meet as a product 0ms
+     ✓ are the keys of engine, and the stronger shadow of the fallback is one key 2ms
+     ✓ is the key engine.wordsSheetSharperSteps, never under 0 0ms
+     ✓ at 0 reads the sheet as before the key: the drawer's own choice of size, and no word of the read changes 1ms
+     ✓ over 0 changes the read alone: the same shader with the sheet read that many sizes sharper 1ms
+     ✓ N1: is the key engine.wordsStrongerLeastPx, never under 0 0ms
+     ✓ N2: at 0 the two shaders are the shaders of before the key, to the word 1ms
+     ✓ N3: lacks nothing for a line drawn large: none of the desktop readings is touched  425ms
+     ✓ N4: for a line drawn small it is the pixels the near shadow lacks, with no step, and never past the wide part 28ms
+     × N5: the widened shadow is the darkest of the sheet's shadow within the pixels that lack 180ms
+     × N6: never a card: beyond the reach from any stroke the widened shadow is nothing, in every message 32ms
+     × N6b: inside the reach, where the wide picture is nothing, a line drawn very small is darkened no more than was measured 36ms
+     ✓ N7: over 0 the shader of a line alone reads the shadow at the twelve places of the list, and no other shader changes 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/core/letters.test.ts > the least reach of the stronger shadow for a line drawn small > N5: the widened shadow is the darkest of the sheet's shadow within the pixels that lack
+AssertionError: expected 0.5926432291666642 to be greater than or equal to 0.6681525735294087
+ ❯ src/core/letters.test.ts:559:71
+    557|         // Never under the shadow at the place itself, nor at any of t…
+    558|         expect(widest).toBeGreaterThanOrEqual(read(cx, cy));
+    559|         for (const [across, down] of LEAST_REACH_RING) expect(widest).…
+       |                                                                       ^
+    560|         // With nothing lacking it is the shadow at the place.
+    561|         expect(widestShadowAt(read, cx, cy, 0)).toBe(read(cx, cy));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |others| src/core/letters.test.ts > the least reach of the stronger shadow for a line drawn small > N6: never a card: beyond the reach from any stroke the widened shadow is nothing, in every message
+AssertionError: Take the machete. at 9 pixels a capital: places beyond the reach that hold a letter or a widened shadow: expected 5762 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 5762
+
+ ❯ src/core/letters.test.ts:622:135
+    620|         const far = count(capitalPx, most, (at) => inReach[at] === 0);
+    621|         expect(far.beyond, `${p.text}: places beyond the reach from an…
+    622|         expect(far.lit, `${p.text} at ${capitalPx} pixels a capital: p…
+       |                                                                                                                                       ^
+    623|       }
+    624|       // At the far words' size (9 pixels a capital), at the key's num…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |others| src/core/letters.test.ts > the least reach of the stronger shadow for a line drawn small > N6b: inside the reach, where the wide picture is nothing, a line drawn very small is darkened no more than was measured
+AssertionError: Take the machete. at 4 pixels a capital, least 3: places where the wide picture is nothing that the widened shadow darkens: expected 12142 to be less than or equal to 1634
+ ❯ src/core/letters.test.ts:674:107
+    672|         const where = `${p.text} at ${capitalPx} pixels a capital, lea…
+    673|         expect(bare, `${where}: places where the wide picture is nothi…
+    674|         expect(lit, `${where}: places where the wide picture is nothin…
+       |                                                                                                           ^
+    675|         expect(darkest, `${where}: the widened shadow where the wide p…
+    676|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 23 passed (26)
+   Start at  14:04:20
+   Duration  1.47s (transform 248ms, setup 0ms, import 438ms, tests 784ms, environment 0ms)
+
+--- end of output ---
+rc 1

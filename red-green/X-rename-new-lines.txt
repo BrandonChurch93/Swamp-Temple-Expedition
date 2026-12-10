@@ -1,0 +1,9 @@
+config/showcase.json:79:    "wordsStrongerLeastPx": 3,
+config/showcase.json:80:    "wordsStrongerLeastPxNote": "The least the near part of the stronger shadow of the fallback reaches past a letter, in pixels of the screen, for a line drawn small: where engine.wordsShadowReachLetterHeights comes to fewer pixels than this at the size a line is drawn, the stronger shadow is read that many pixels wider, and never past its own wide part (engine.wordsStrongerShadowReachLetterHeights). A line drawn so large that its shadow already reaches this far is drawn as before, to the byte. 0: never, and the shader is the one of before this key. The same letters with a stronger shadow, never a card. Starting number 3: under the 3.46 pixels the shadow reaches at the smallest capital of the 26 desktop readings (19.2144 pixels), so none of them is touched; whether it holds 4.5 to 1 in the headset emulator is read by tests/hands/reading-emulator.test.mjs.",
+src/core/words.ts:63:  wordsStrongerLeastPx: number;
+src/core/words.ts:93:    leastReachPx: e.wordsStrongerLeastPx > 0 ? e.wordsStrongerLeastPx : 0,
+src/core/words.ts:181: * letter (engine.wordsStrongerLeastPx). Every reach of a shadow is a number of heights of a capital, so
+src/core/page-config.ts:64:    wordsStrongerLeastPx: number;
+src/core/page-config.ts:163:  'engine.wordsStrongerLeastPx': 'number',
+src/core/letters.test.ts:433:  const KEY = 'wordsStrongerLeastPx';
+src/core/letters.test.ts:472:  it('N1: is the key engine.wordsStrongerLeastPx, never under 0', () => {

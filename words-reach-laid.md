@@ -6,6 +6,11 @@ Branch agent/core-words-reach, head 363e9a48e1d5a1a32281ec0cfc5c8ac91ee94bdb, ON
 Each figure is MEASURED (run or read by code by me, with its log), STATED (said by a note or a paper) or UNKNOWN.
 Raw logs: this branch, red-green/W-*.txt (each carries who, head, the tree against the head, when, command, rc).
 
+ADDED 7:06 AM MT, Dec 10, on the deputy's note n3737 (the lead's word of 6:57 AM MT, Dec 10): section 10. The head
+is now 8a5d88116979acbffd4b908a7add6ce32b1fa954, ONE commit over 363e9a48e: the key renamed to
+engine.wordsStrongerLeastPx, and one case N6b. Sections 0 to 9 describe 363e9a48e and keep the key's old name; two
+sentences in them are corrected, each named old and new in section 10.3. Raw logs of section 10: red-green/X-*.txt.
+
 ## 0. Three things to rule, before anything else
 
 A. BLOCKED: one existing test line in a SIXTH file is red on the head. It is NOT touched.
@@ -25,6 +30,8 @@ A. BLOCKED: one existing test line in a SIXTH file is red on the head. It is NOT
    key and the mend is off there, so it is no way. Line 63 (under a tenth of the whole config) stays green.
    TWO LINES THAT READ AGAINST EACH OTHER: my paper hands-words-way3.md, section 5, said "No other existing test
    line moves." That was wrong: I had not run the test beside. This line must move, or the head stays red there.
+   RULED (the lead, 6:57 AM MT, Dec 10): no. Line 62 and its comment stay to the byte; the key is renamed shorter
+   (section 10.1). On the new head the cut is 2,693 characters and the line is green, untouched.
 
 B. N6 is NOT word for word as section 4 of my paper had it. The paper's N6: "at every pixel inside the line's box
    where the wide picture is 0 (beyond the reach from any stroke) the letters are 0 and widestShadowAt is 0", at the
@@ -32,14 +39,18 @@ B. N6 is NOT word for word as section 4 of my paper had it. The paper's N6: "at 
    sampled places lit in the first message). The reason: the wide picture's BYTES round to nothing at about 66 of its
    81 pixels of reach, so "the wide picture is 0" is not the same as "beyond the reach from any stroke". The laid N6
    holds two things (section 3). The lead's own words of the term (n3648: "inside the line's box, beyond the reach
-   from any stroke, the ground stands unchanged") are held, by geometry. What is NOT held, said plainly: a place
+   from any stroke, the ground stands unchanged") are held OF THE REACH, by geometry: beyond the wide part's reach
+   from any stroke N6 finds no letter and no widened shadow (corrected Dec 10; section 10.3; that the wide picture's
+   own byte is nothing there too is MEASURED by a probe and held by no case). What is NOT held, said plainly: a place
    inside the wide part's reach where the wide byte is 0 can be darkened by the widened shadow where a line is drawn
    very small (section 5). My paper's sentence in section 3 ("way (3) darkens no pixel the wide part could not
    already reach") is true of the reach and not of the bytes. Yours and the lead's to rule whether that is enough.
+   RULED (the lead, 6:57 AM MT, Dec 10): enough to go to proof; N6 stays as laid; one case more, N6b (section 10.2).
 
 C. By an estimate in node, 3 probably does NOT reach 4.5 at the far words; 3.4586 probably does (section 6). It is
    an estimate from the pictures and hands' three numbers, not a reading of the page: UNKNOWN until hands reads it.
    The number is laid at 3, as ordered, and I have not raised it. No second way, no other key.
+   RULED (the lead, by the deputy's note n3737): "the number stays 3 as laid."
 
 ## 1. Files and counts (git diff --numstat 6bb775351 363e9a48e; five files, no others)
 
@@ -141,8 +152,10 @@ For each of the 8 messages, every third pixel each way:
   2,964 to 6,947 places lit a message, up to 95 to 105 of 255.
   So for the lines above a thing seen from 4.2 m (about 3 pixels a capital, STATED in my first paper, not measured)
   the widened shadow lies up to the wide part's full reach (0.84 of a capital, about 2.5 pixels there), where the
-  wide picture's bytes have already rounded to nothing. Inside the reach from a stroke; a shadow about the letters,
-  no card. Whether it reads well there is UNKNOWN until hands reads those lines.
+  wide picture's bytes have already rounded to nothing. Inside the reach from a stroke: a shadow about the letters.
+  That it is no card is held of the reach (N6 a), not of the bytes: there a place is darkened that no shadow darkened
+  before (corrected Dec 10; old and new in section 10.3). Whether it reads well there is UNKNOWN until hands reads
+  those lines.
 
 ## 6. The estimate for the number (MEASURED in node as an ESTIMATE; red-green/W-estimate.txt, rc 0; UNKNOWN for the page)
 
@@ -193,3 +206,156 @@ My reading: at 3 the far words are likely still short of 4.5; near 3.45 they lik
   beside run again).
 - Section 0 B: whether N6 as laid is taken.
 - Section 0 C: the number.
+- All three are ruled by n3737 (the lead's word of 6:57 AM MT, Dec 10): section 10.
+
+## 10. n3737 (the lead's word of 6:57 AM MT, Dec 10): the rename, the case N6b, the corrected sentences, the runs
+
+Head: agent/core-words-reach 8a5d88116979acbffd4b908a7add6ce32b1fa954, ONE commit over 363e9a48e (MEASURED, git
+ls-remote). git diff --numstat 363e9a48e 8a5d88116: config/showcase.json 2 2; src/core/letters.test.ts 43 2;
+src/core/page-config.ts 2 2; src/core/words.ts 3 3. Four of the five files; src/core/letters.ts holds no word of the
+name and is not touched. NO SIXTH FILE: src/core/page-config.test.ts on the head is the same bytes as main's
+(MEASURED, cmp against git show 6bb775351). Against main the head is: config 2 0; letters.test.ts 292 1; letters.ts
+5 0; page-config.ts 2 0; words.ts 103 8. The number stays 3. Nothing lands by it. No page, no build, no draw.
+
+### 10.1 The rename: every line, old and new
+
+Nine lines; in each the one word wordsStrongerShadowLeastReachPx becomes wordsStrongerLeastPx and nothing else moves
+(MEASURED, grep before and after: red-green/X-rename-old-lines.txt, X-rename-new-lines.txt; no place of the old name
+is left in the five files).
+- config/showcase.json 79. Old:     "wordsStrongerShadowLeastReachPx": 3,
+  New:     "wordsStrongerLeastPx": 3,
+- config/showcase.json 80. Old:     "wordsStrongerShadowLeastReachPxNote": "The least the near part of ...
+  New:     "wordsStrongerLeastPxNote": "The least the near part of ...
+  The Note's own text after the key is the same bytes (MEASURED, by code).
+- src/core/words.ts 63. Old:   wordsStrongerShadowLeastReachPx: number;
+  New:   wordsStrongerLeastPx: number;
+- src/core/words.ts 93. Old:     leastReachPx: e.wordsStrongerShadowLeastReachPx > 0 ? e.wordsStrongerShadowLeastReachPx : 0,
+  New:     leastReachPx: e.wordsStrongerLeastPx > 0 ? e.wordsStrongerLeastPx : 0,
+- src/core/words.ts 181 (a comment). Old:  * letter (engine.wordsStrongerShadowLeastReachPx). Every reach of a shadow is a number of heights of a capital, so
+  New:  * letter (engine.wordsStrongerLeastPx). Every reach of a shadow is a number of heights of a capital, so
+- src/core/page-config.ts 64. Old:     wordsStrongerShadowLeastReachPx: number;
+  New:     wordsStrongerLeastPx: number;
+- src/core/page-config.ts 163. Old:   'engine.wordsStrongerShadowLeastReachPx': 'number',
+  New:   'engine.wordsStrongerLeastPx': 'number',
+- src/core/letters.test.ts 433 (a test line; a line of my own commit 363e9a48e, no standing line of main). Old:
+    const KEY = 'wordsStrongerShadowLeastReachPx';
+  New:
+    const KEY = 'wordsStrongerLeastPx';
+- src/core/letters.test.ts 472 (a test line, the title of N1; a line of my own commit 363e9a48e). Old:
+    it('N1: is the key engine.wordsStrongerShadowLeastReachPx, never under 0', () => {
+  New:
+    it('N1: is the key engine.wordsStrongerLeastPx, never under 0', () => {
+No other existing test line is changed or removed: git diff 363e9a48e 8a5d88116 removes 2 lines in the test file,
+these two. No expect changes value. Line 62 of src/core/page-config.test.ts and its comment: untouched.
+Names inside the code are NOT renamed (leastReachPx, leastReachShortPx, LEAST_REACH_RING, uLeastReach): the lead's
+word names the key. The shader's text is the same, so N2's sha256 from main stands as it was.
+
+The cut's length, MEASURED (red-green/X-cut-head.txt, a scratch run on the head, rc 0; its file X-cut.test.ts.txt;
+the same before the commit, X-cut-tree.txt):
+- at the key's number 3: 2,693 characters (2,704 with the long name; 2,668 on main; the bound is 2,700);
+- at 3.4586, in memory alone, no file changed: 2,698 characters.
+Both equal the lead's sums. src/core/page-config.test.ts on the head: 7 of 7, rc 0 (X-page-config.txt).
+
+### 10.2 The new case, named apart: N6b (src/core/letters.test.ts 639 to 678, additions only; N6 stays as laid)
+
+Title: N6b: inside the reach, where the wide picture is nothing, a line drawn very small is darkened no more than
+was measured.
+It costs ONE case and no more: no helper is added, no line of N6 or of any other case moves (the diff's third piece
+is 41 added lines after 636, the case and one empty line).
+What it holds, for each of the 8 messages, every third pixel each way, at the places where the wide picture's own
+byte is 0: such places are there; and the count of them that the widened shadow darkens, and the darkest there of
+255, are not over the highest figures of my probe (red-green/W-probe-card.txt):
+- at 4 pixels a capital and the least 3: at most 1,634 places and 26 of 255;
+- at the most the bound allows, at 9 and at 4 pixels a capital: at most 6,947 places and 105 of 255.
+One choice of mine, to rule if you see it otherwise: the first ceiling is taken at the least 3 as a written number,
+as the probe took it, not at the key's number. So if the lead moves the key inside its room (up to 3.4586) the case
+stays what was measured; it does not then say what the key's own number gives at 4 pixels a capital. The second
+ceiling bounds every number.
+Red first (MEASURED, each rc 1, before the commit, the tree restored by cp and checked by cmp):
+- X-red-first-B6.txt: src/core/words.ts broken in one place (the twelve places read twice as far): N5, N6 and N6b
+  red, 3 of 26.
+- X-red-first-T1.txt to T4.txt: each ceiling lowered by one in the test (1634 to 1633; 26 to 25; 6947 to 6946 at 9
+  pixels; 105 to 104 at 4 pixels): N6b red, 1 of 26 each. So each of the four numbers is the measured highest.
+- On the head: X-red-head-B6.txt, rc 1, N5, N6, N6b red; the tree put back by git.
+The broken copies: red-green/X-break.py.txt.
+What N6b does NOT hold, said plainly:
+- Its comment says of the second ceiling "no number of the key gives more". That is MEASURED by a probe and held
+  by no case: red-green/X-probe-scan.txt (rc 0): for every whole number of pixels of the picture that can lack, 0 to
+  63, places and darkest never fall from one pixel to the next in any message, and the highest stand at 63 (6,947;
+  105). Between whole pixels it is not measured.
+- By the same scan, at the places where the wide byte is 0 nothing is darkened while 36 pixels of the picture or
+  fewer lack, and 0 to 15 places a message, at most 1 of 255, at 45. In pixels a capital (my sum from the bound, not a
+  run): at the least 3 nothing down to about 5.3 pixels a capital, a first trace by about 4.6; at 3.4586, about
+  6.1 and 5.3. The far words (about 9 pixels a capital) are clear of it: N6 (b) holds that at 9.
+- Whether a line so darkened reads well: UNKNOWN until hands reads the lines seen from 4.2 m.
+
+### 10.3 The corrected sentences: true of the reach, not of the bytes (papers only; each old and new)
+
+What is held (the lead's bar): beyond the wide part's reach from any stroke, no letter and no widened shadow (N6 a;
+the probe W-probe-card.txt: 0 places in 56 rows). MEASURED besides, by a probe on every pixel, held by no case
+(red-green/X-probe-wide.txt, rc 0): beyond that reach no letter, no near shadow and no byte of the wide picture, 0 of
+55,075 to 240,623 pixels a message; inside the reach the wide byte is 0 at 63,413 to 138,454 pixels a message.
+What is NOT held, and taken by the lead as what way 3 is: inside that reach, where the wide picture's byte is 0, a
+line drawn very small is darkened (at 4 pixels a capital and least 3: 673 to 1,634 places a message).
+
+In hands-words-way3.md (this branch):
+1. Section 2, the function. Old: "The second term is the bound: the widened near shadow never reaches past the wide
+   part." New: "The second term is the bound: the widened near shadow never reaches past the wide part's reach from
+   a stroke (corrected Dec 10: of the reach, not of the wide picture's bytes)."
+2. Section 3, never a card. Old: "So way (3) darkens no pixel the wide part could not already reach; the sheet's
+   edge keeps its two pixels of nothing (src/core/letters.ts 229 to 234); the discard stays. The case: section 4,
+   N6." New: "So way (3) darkens no pixel beyond the wide part's reach from a stroke. That is true of the reach and
+   NOT of the bytes: inside that reach, where the wide picture's own byte has rounded to nothing, a line drawn very
+   small is darkened where no shadow lay before (corrected Dec 10, 2026; the old sentence and the measure:
+   words-reach-laid.md, section 10.3). The sheet's edge keeps its two pixels of nothing (src/core/letters.ts 229 to
+   234); the discard stays. The cases: section 4, N6, and N6b of Dec 10."
+3. Section 4, N6. Old: "at every pixel inside the line's box where the wide picture is 0 (beyond the reach from any
+   stroke) the letters are 0 and widestShadowAt is 0". New: "at every sampled pixel inside the line's box beyond the
+   wide part's reach from any stroke the letters are 0 and widestShadowAt is 0", and after the entry's last sentence
+   a bracket that says so: the two are not the same; by the bytes the case holds only at 9 pixels a capital, at the
+   key's number and at 3.4586.
+   A note of five lines stands at the head of that paper and says what was corrected and that the key was renamed.
+In this paper:
+4. Section 0 B. Old: "are held, by geometry." New: "are held OF THE REACH, by geometry: beyond the wide part's reach
+   from any stroke N6 finds no letter and no widened shadow (corrected Dec 10; section 10.3; that the wide picture's
+   own byte is nothing there too is MEASURED by a probe and held by no case)."
+5. Section 5, its last lines. Old: "Inside the reach from a stroke; a shadow about the letters, no card. Whether it
+   reads well there is UNKNOWN until hands reads those lines." New: "Inside the reach from a stroke: a shadow about
+   the letters. That it is no card is held of the reach (N6 a), not of the bytes: there a place is darkened that no
+   shadow darkened before (corrected Dec 10; old and new in section 10.3). Whether it reads well there is UNKNOWN
+   until hands reads those lines."
+Besides, added and marked RULED, nothing taken out: one line each under sections 0 A, 0 B, 0 C and 9, and the note
+at the head.
+My quote of n3648 in section 0 B, checked again against my saved note: n3648 has "never a card, proved by a case
+(inside the line's box, beyond the reach from any stroke, the ground stands unchanged)"; my quote is the words inside
+the brackets, letter for letter.
+
+Read and LEFT, because they are no papers (the word was: in the papers only). Each is true of the reach as worded,
+and can be read as more:
+- config/showcase.json 80, the Note: "the stronger shadow is read that many pixels wider, and never past its own
+  wide part".
+- src/core/words.ts 187 to 188, a comment: "so the widened shadow never lies where the wide part could not".
+- src/core/letters.test.ts 628, N6's own comment: "Inside the reach from a stroke; no card."
+TWO LINES THAT READ AGAINST EACH OTHER: the first two of these against section 10.3's "NOT held". If you want them
+turned, name them: it is three lines in two of the five files and one comment line of N6.
+
+### 10.4 The runs on the head 8a5d88116 (MEASURED; each log carries who, head, the tree against the head, when, command, rc)
+
+- red-green/X-page-config.txt: src/core/page-config.test.ts, 7 of 7, rc 0. The cut: 2,693 characters (X-cut-head.txt).
+- red-green/X-green.txt: src/core/letters.test.ts, 26 of 26, rc 0.
+- red-green/X-beside-head.txt: the same ten node test files beside as in section 4, one call: 10 files, 94 of 94,
+  rc 0. As before, for this run alone an untracked link to the main tree's references/ stood in my scratch tree (its
+  27 pictures of references/approved are the head's own blobs, 0 not equal, by git hash-object just before) and was
+  taken away after.
+- red-green/X-tsc.txt: tsc, rc 0.
+- Before the commit, on the tree that became the head: X-green-letters.txt 26 of 26; X-page-config-tree.txt 7 of 7;
+  X-cut-tree.txt 2,693 and 2,698.
+
+### 10.5 NOT RUN, and not proved (as section 8; nothing of it is run since)
+
+- NOT RUN: any page; a build; a draw, a still or a frame; tests/core/page.test.mjs; hands' three tests; the whole
+  npm test; tests/core/types.test.mjs; the parts check; every other test file of the tree.
+- NOT PROVED: that a graphics card compiles the shader's text; that the card computes the sum as widestShadowAt
+  does; that the 26 desktop records are equal before and after; that any line reads 4.5 (my estimate of section 6
+  says 3 is likely short at the far words; the number stays 3 by the lead's word).
+- For hands: the key it reads in the config is now engine.wordsStrongerLeastPx.

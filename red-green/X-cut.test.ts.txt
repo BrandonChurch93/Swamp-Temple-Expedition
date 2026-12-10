@@ -1,0 +1,15 @@
+// A scratch measure for n3737, never committed: the length of the cut of the config the page carries, at the key's
+// number as the config has it and, in memory alone (no file changed), at 3.4586.
+import { resolve } from 'node:path';
+import { it } from 'vitest';
+import { readRawConfig } from './config-facts.ts';
+import { cutForPage } from './page-config.ts';
+it('measure', () => {
+  const whole = readRawConfig(resolve(__dirname, '..', '..')) as Record<string, any>;
+  const text = JSON.stringify(cutForPage(whole));
+  console.log(`the cut of the config the page carries, the key at ${whole.engine.wordsStrongerLeastPx}: ${text.length} characters; a tenth of the whole config: ${(JSON.stringify(whole).length / 10).toFixed(1)}; holds "wordsStrongerLeastPx": ${text.includes('"wordsStrongerLeastPx":')}; holds the old name: ${text.includes('wordsStrongerShadowLeastReachPx')}`);
+  const other = JSON.parse(JSON.stringify(whole)) as Record<string, any>;
+  other.engine.wordsStrongerLeastPx = 3.4586;
+  const text2 = JSON.stringify(cutForPage(other));
+  console.log(`the same cut with the key at 3.4586, in memory alone: ${text2.length} characters; holds "wordsStrongerLeastPx":3.4586: ${text2.includes('"wordsStrongerLeastPx":3.4586')}`);
+});

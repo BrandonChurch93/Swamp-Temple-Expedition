@@ -1,0 +1,41 @@
+// A scratch probe for n3737, never committed: beyond the wide part's reach from any lowered stroke (the square of N6),
+// at EVERY pixel of each message's picture: how many hold a letter, a near shadow, or a byte of the wide picture.
+import { resolve } from 'node:path';
+import { it } from 'vitest';
+import { readRawConfig } from './config-facts.ts';
+import { letterPicture } from './letters.ts';
+import { wordsNumbers } from './words.ts';
+import { wordsFont } from './words-font.ts';
+it('probe', () => {
+  const C = readRawConfig(resolve(__dirname, '..', '..')) as any;
+  const look = wordsNumbers(C.engine, C.clock.tickHz);
+  const texts: string[] = [];
+  for (const item of C.messages.items) for (const key of ['take', 'dropped', 'leftBehind']) if (typeof item[key] === 'string') texts.push(item[key]);
+  for (const item of C.messages.neededLater) if (typeof item.dropped === 'string') texts.push(item.dropped);
+  const within = (from: Uint8Array, width: number, height: number, reach: number): Uint8Array => {
+    const pass = (src: Uint8Array, lines: number, length: number, step: number, lineStep: number): Uint8Array => {
+      const out = new Uint8Array(src.length);
+      const sums = new Int32Array(length + 1);
+      for (let line = 0; line < lines; line += 1) {
+        for (let i = 0; i < length; i += 1) sums[i + 1] = sums[i] + src[line * lineStep + i * step];
+        for (let i = 0; i < length; i += 1) out[line * lineStep + i * step] = sums[Math.min(length, i + reach + 1)] - sums[Math.max(0, i - reach)] > 0 ? 1 : 0;
+      }
+      return out;
+    };
+    return pass(pass(from, height, width, 1, width), width, height, width, 1);
+  };
+  for (const text of texts) {
+    const p = letterPicture(wordsFont(), text, look);
+    const [W, H] = [p.widthPx, p.heightPx];
+    const dropPx = Math.round(look.shadowDropLetterHeights * p.pixelsPerLetterHeight);
+    const lowered = new Uint8Array(W * H);
+    for (let j = dropPx; j < H; j += 1) for (let i = 0; i < W; i += 1) lowered[j * W + i] = p.data[2 * ((j - dropPx) * W + i)] > 0 ? 1 : 0;
+    const inReach = within(lowered, W, H, Math.round(p.wideLetterHeights * p.pixelsPerLetterHeight));
+    let [beyond, letter, near, wide, wideZeroInside, inside] = [0, 0, 0, 0, 0, 0];
+    for (let at = 0; at < W * H; at += 1) {
+      if (inReach[at] === 0) { beyond += 1; if (p.data[2 * at] !== 0) letter += 1; if (p.data[2 * at + 1] !== 0) near += 1; if (p.wide[at] !== 0) wide += 1; }
+      else { inside += 1; if (p.wide[at] === 0) wideZeroInside += 1; }
+    }
+    console.log(`${text} | ${W} x ${H} | beyond the wide reach: ${beyond} pixels; of them a letter ${letter}, a near shadow ${near}, a byte of the wide picture ${wide} | inside the reach: ${inside} pixels; of them the wide byte 0: ${wideZeroInside}`);
+  }
+});

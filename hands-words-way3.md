@@ -8,6 +8,12 @@ same bytes there as on my flag head 1937a260b; config/showcase.json is main's).
 Read for it: agent/hands-report 4c4e7b8e0, report.md (first section) and records/reading.json, records/places.json,
 records/reading-emulator.json; agent/hands fec728586, tests/hands/reading-emulator.test.mjs (136 to 215).
 
+CORRECTED 7:06 AM MT, Dec 10, on the deputy's note n3737 (the lead's word of 6:57 AM MT, Dec 10): three sentences
+that claimed more than is held, true of the reach and not of the bytes (in sections 2, 3 and 4; each named old and
+new in words-reach-laid.md, section 10.3). The key was renamed by the same word to engine.wordsStrongerLeastPx (its
+Note key wordsStrongerLeastPxNote); this paper keeps the name it was written with. Its section 5's "No other
+existing test line moves" was wrong (words-reach-laid.md, section 0 A). Nothing else of this paper is changed.
+
 ## 1. What is short, and where it is made
 
 - MEASURED by hands: the far words on the landing read 3.3584 and 3.3626 to 1 in the emulator, under 4.5. Letters
@@ -45,7 +51,8 @@ reads the near shadow as the darkest it is within the pixels that lack, so that 
   else max(0, min(leastPx - reaches.near * capitalPx, (reaches.wide - reaches.near) * capitalPx)).
   reaches.near and reaches.wide are the two reaches as the line's picture has them, in heights of a capital
   (its reachPx and widePx over its pixels a capital: the rounded ones of frameOf, src/core/letters.ts 231 to 232).
-  The second term is the bound: the widened near shadow never reaches past the wide part.
+  The second term is the bound: the widened near shadow never reaches past the wide part's reach from a stroke
+  (corrected Dec 10: of the reach, not of the wide picture's bytes).
 - One list, src/core/words.ts, new and exported: LEAST_REACH_RING, twelve places about a pixel (eight on a ring of
   radius 1, four on a ring of radius one half, turned by an eighth). A pattern of the reading and no number of the
   world, as the four places of the sharper read are (160 to 170). The shader's text is written FROM this list, so the
@@ -82,9 +89,11 @@ reads the near shadow as the darkest it is within the pixels that lack, so that 
   named. NOT PROVED by me: hands runs tests/hands/reading.test.mjs and reading-places.test.mjs on its machine and
   compares the 26.
 - Never a card: the widened shadow is the near shadow moved outward by at most shortPx, and shortPx is bound so that
-  near reach plus shortPx is never over the wide reach. So way (3) darkens no pixel the wide part could not already
-  reach; the sheet's edge keeps its two pixels of nothing (src/core/letters.ts 229 to 234); the discard stays. The
-  case: section 4, N6.
+  near reach plus shortPx is never over the wide reach. So way (3) darkens no pixel beyond the wide part's reach from
+  a stroke. That is true of the reach and NOT of the bytes: inside that reach, where the wide picture's own byte has
+  rounded to nothing, a line drawn very small is darkened where no shadow lay before (corrected Dec 10, 2026; the
+  old sentence and the measure: words-reach-laid.md, section 10.3). The sheet's edge keeps its two pixels of nothing
+  (src/core/letters.ts 229 to 234); the discard stays. The cases: section 4, N6, and N6b of Dec 10.
 - No step as he walks: shortPx grows from 0 as the line shrinks, and the widening is mixed in by the share of the
   ground's light, which is 0 over a dark ground. Over a dark ground a small line is drawn as today.
 
@@ -104,9 +113,12 @@ Title of the describe: the least reach of the stronger shadow for a line drawn s
   the config brought to 9 pixels a capital, widestShadowAt is never under the shadow at the place itself and never
   under it at any of the twelve places; two pixels from a stroke it is over the shadow there.
 - N6 never a card: for every message of the config, at 9 and at 4 pixels a capital and at the largest shortPx the
-  bound allows, at every pixel inside the line's box where the wide picture is 0 (beyond the reach from any stroke)
+  bound allows, at every sampled pixel inside the line's box beyond the wide part's reach from any stroke
   the letters are 0 and widestShadowAt is 0; such pixels are there (their count is over 0); and the shader's text
-  holds the discard at cover 0 once. So the ground stands unchanged there.
+  holds the discard at cover 0 once. So the ground stands unchanged there. (Corrected Dec 10, 2026. The sentence of
+  Dec 9 read "where the wide picture is 0 (beyond the reach from any stroke)": the two are not the same. The wide
+  picture's bytes round to nothing short of its reach, and by the bytes the case holds only at 9 pixels a capital,
+  at the key's number and at 3.4586. Old and new: words-reach-laid.md, section 10.3.)
 - N7 over 0 the shader's text holds the twelve places of LEAST_REACH_RING, each once, and only fragAlone changes.
 What node cannot prove, said plainly: that the graphics card computes the sum as the helper does. N5 and N6 hold the
 function and the list; hands' two tests hold the page.

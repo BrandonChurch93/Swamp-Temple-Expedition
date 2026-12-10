@@ -1,0 +1,30 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 8a5d88116979acbffd4b908a7add6ce32b1fa954
+tree against that head (git status --short -- src tests; nothing listed = equal): ?? src/core/x-probe-scan.test.ts;
+when: 7:06 AM MT, Dec 10
+what: n3737: on the head 8a5d88116, A PROBE, not a test of the tree (scratch src/core/x-probe-scan.test.ts, untracked, kept as out/work/red-green/X-probe-scan.test.ts.txt): for every whole number of pixels of the picture that can lack (0 to the most the bound allows) and each of the 8 messages, the places where the wide picture's byte is 0 that the widened shadow darkens, and the darkest there; to see whether the most the bound allows gives the highest figures
+command: timeout 250 npx vitest run src/core/x-probe-scan.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | src/core/x-probe-scan.test.ts > probe
+Take the machete. | most 63 | highest places 3242 first at 63; darkest 100 first at 63 | pixels that lack: places/darkest  0: 0/0  9: 0/0  18: 0/0  27: 0/0  36: 0/0  45: 6/1  54: 689/18  63: 3242/100
+Pick up your machete. | most 63 | highest places 3936 first at 63; darkest 95 first at 63 | pixels that lack: places/darkest  0: 0/0  9: 0/0  18: 0/0  27: 0/0  36: 0/0  45: 4/1  54: 905/23  63: 3936/95
+Your machete is still in the mooring post. | most 63 | highest places 6916 first at 63; darkest 105 first at 63 | pixels that lack: places/darkest  0: 0/0  9: 0/0  18: 0/0  27: 0/0  36: 0/0  45: 15/1  54: 1634/26  63: 6916/105
+Take the lantern. | most 63 | highest places 3114 first at 63; darkest 103 first at 63 | pixels that lack: places/darkest  0: 0/0  9: 0/0  18: 0/0  27: 0/0  36: 0/0  45: 6/1  54: 673/20  63: 3114/103
+Pick up your lantern. | most 63 | highest places 3775 first at 63; darkest 98 first at 63 | pixels that lack: places/darkest  0: 0/0  9: 0/0  18: 0/0  27: 0/0  36: 0/0  45: 4/1  54: 851/23  63: 3775/98
+Your lantern is still on its hook at the dock. | most 63 | highest places 6947 first at 63; darkest 103 first at 63 | pixels that lack: places/darkest  0: 0/0  9: 0/0  18: 0/0  27: 0/0  36: 0/0  45: 11/1  54: 1528/25  63: 6947/103
+Pick up the stone disc. | most 63 | highest places 3800 first at 63; darkest 102 first at 63 | pixels that lack: places/darkest  0: 0/0  9: 0/0  18: 0/0  27: 0/0  36: 0/0  45: 2/1  54: 841/18  63: 3800/102
+Pick up the idol. | most 63 | highest places 2964 first at 63; darkest 102 first at 63 | pixels that lack: places/darkest  0: 0/0  9: 0/0  18: 0/0  27: 0/0  36: 0/0  45: 0/0  54: 688/17  63: 2964/102
+over the 8 messages: highest places 6947 (first at 63 pixels of the picture), darkest 105 of 255 (first at 63); steps of one pixel at which places or darkest FELL: 0
+
+ ✓ |others| src/core/x-probe-scan.test.ts (1 test) 5406ms
+   ✓ probe  5405ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:06:23
+   Duration  5.93s (transform 178ms, setup 0ms, import 353ms, tests 5.41s, environment 0ms)
+
+--- end of output ---
+rc 0

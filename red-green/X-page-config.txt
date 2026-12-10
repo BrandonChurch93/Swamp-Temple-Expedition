@@ -1,0 +1,18 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 8a5d88116979acbffd4b908a7add6ce32b1fa954
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 7:04 AM MT, Dec 10
+what: n3737: on the head 8a5d88116, src/core/page-config.test.ts (line 62 and its comment untouched, the same bytes as main's); expected 7 of 7
+command: timeout 250 npx vitest run src/core/page-config.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+ ✓ |others| src/core/page-config.test.ts (7 tests) 24ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  14:04:17
+   Duration  312ms (transform 59ms, setup 0ms, import 82ms, tests 24ms, environment 0ms)
+
+--- end of output ---
+rc 0
