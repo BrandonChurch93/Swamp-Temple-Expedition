@@ -1,0 +1,174 @@
+who: room waters' builder (/root/room_waters_builder)
+when: 2026-12-10 02:41:36 AM MT
+head: 43a1ad9421a60fcf1554cd347f566dd7971d1455 (branch agent/roomwater); tree: the new file tests/world/pool-built.test.ts alone, src/ as the head has it
+git status --short:
+?? tests/world/pool-built.test.ts
+sha256 of the test file: 868e752c683b96126a73513abf07ce3176537ce8f93a5db0577e54955605f4c3
+command: NO_COLOR=1 npx vitest run tests/world/pool-built.test.ts --project others --reporter=verbose
+----
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > is the engine's kind: no stand-in, no fault of the contract, a sheet of water of its list 3ms
+ × |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > is the room's where a stand-in sheet of the same shape and place is: the same triangles, the same part, and no other sheet 10ms
+   → expected [] to deeply equal [ 'room.water' ]
+ × |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > names no part that holds anything else: a part with a box beside its built sheet keeps the drawer's own drawing 1ms
+   → expected [] to deeply equal [ 'room.water' ]
+ × |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > makes the room wet as a stand-in sheet does: the room's own line and bed where it stands there; risen water by the highest sheet; a dry room by the sheet that stands in it; none where it only reaches in 2ms
+   → expected null to deeply equal { Object (bounds, waterY, ...) }
+ × |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > is taken anew when the built sheet of a tick's picture is another: a sheet that has gone from the room leaves no water to draw 3ms
+   → expected false to be true // Object.is equality
+ ✓ |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > the eyes of these cases stand in the room that holds the water 0ms
+ × |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn twice for an eye over the water, as with a stand-in sheet: the room turned over into the mirror, then the room with the look's sheets where the drawer's flat shape lay; what else is built of the part stays; afterwards the group stands as it stood 274ms
+   → expected [ { turned: 1, lift: +0, …(8) } ] to have a length of 2 but got 1
+ ✓ |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > stands as it stood also where the draw breaks 283ms
+ × |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's flat shape lay; in the view of the light the drawer's flat shape stays 112ms
+   → expected [ { turned: 1, lift: +0, …(7) } ] to deeply equal [ { turned: 1, lift: +0, …(7) } ]
+ ✓ |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn once, with the drawer's flat shape as it stands, where the room has no built sheet to draw: no sheet in the picture, a part with a box beside its sheet, a dry room 325ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > is the room's where a stand-in sheet of the same shape and place is: the same triangles, the same part, and no other sheet
+AssertionError: expected [] to deeply equal [ 'room.water' ]
+
+- Expected
++ Received
+
+- [
+-   "room.water",
+- ]
++ []
+
+ ❯ tests/world/pool-built.test.ts:66:23
+     64|     expect(asStandIn.triangles.length).toBeGreaterThanOrEqual(18);
+     65|     const got = roomSheetsOf(pictureOf([builtAt('room.water', mid[0], …
+     66|     expect(got.parts).toEqual(['room.water']);
+       |                       ^
+     67|     expect(got.triangles).toEqual(asStandIn.triangles);
+     68|     for (let i = 0; i < got.triangles.length; i += 3) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > names no part that holds anything else: a part with a box beside its built sheet keeps the drawer's own drawing
+AssertionError: expected [] to deeply equal [ 'room.water' ]
+
+- Expected
++ Received
+
+- [
+-   "room.water",
+- ]
++ []
+
+ ❯ tests/world/pool-built.test.ts:88:23
+     86|   it('names no part that holds anything else: a part with a box beside…
+     87|     const got = roomSheetsOf(pictureOf([builtAt('mixed', mid[0], room.…
+     88|     expect(got.parts).toEqual(['room.water']);
+       |                       ^
+     89|     // And a part whose one sheet is the room's and whose other, built…
+     90|     const split = roomSheetsOf(pictureOf([builtAt('split', mid[0], roo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > makes the room wet as a stand-in sheet does: the room's own line and bed where it stands there; risen water by the highest sheet; a dry room by the sheet that stands in it; none where it only reaches in
+AssertionError: expected null to deeply equal { Object (bounds, waterY, ...) }
+
+- Expected:
+{
+  "bedY": -2.2,
+  "bounds": {
+    "max": [
+      2.65,
+      3.4,
+      -28.6,
+    ],
+    "min": [
+      -2.65,
+      -2.5,
+      -39.5,
+    ],
+  },
+  "waterY": -1.2,
+}
+
++ Received:
+null
+
+ ❯ tests/world/pool-built.test.ts:98:77
+     96|     expect(wetRoomOf(pictureOf([sheetAt('room.water', mid[0], room.wat…
+     97|     const inRoom = builtAt('room.water', mid[0], room.waterY, mid[2]);
+     98|     expect(wetRoomOf(pictureOf([inRoom], overWater), sides, wetArea, n…
+       |                                                                             ^
+     99|     // Water that has risen over the room's own, built: the higher she…
+    100|     const riseM = 8 * near;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > is taken anew when the built sheet of a tick's picture is another: a sheet that has gone from the room leaves no water to draw
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/world/pool-built.test.ts:139:105
+    137|   it('is taken anew when the built sheet of a tick\'s picture is anoth…
+    138|     const water = new RoomWater(look, sides, 2);
+    139|     expect(water.set(pictureOf([builtAt('room.water', mid[0], room.wat…
+       |                                                                                                         ^
+    140|     // The next tick's built sheet lies outside the room: the room's s…
+    141|     expect(water.set(pictureOf([builtAt('room.water', wet.bounds.max[0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn twice for an eye over the water, as with a stand-in sheet: the room turned over into the mirror, then the room with the look's sheets where the drawer's flat shape lay; what else is built of the part stays; afterwards the group stands as it stood
+AssertionError: expected [ { turned: 1, lift: +0, …(8) } ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/world/pool-built.test.ts:212:18
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's flat shape lay; in the view of the light the drawer's flat shape stays
+AssertionError: expected [ { turned: 1, lift: +0, …(7) } ] to deeply equal [ { turned: 1, lift: +0, …(7) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "box": true,
+      "keeps": null,
+-     "lid": true,
++     "lid": false,
+      "lift": 0,
+      "model": true,
+      "planes": 0,
+-     "sheet": false,
++     "sheet": true,
+      "turned": 1,
+      "water": false,
+    },
+  ]
+
+ ❯ tests/world/pool-built.test.ts:236:66
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 4 passed (10)
+   Start at  09:41:37
+   Duration  1.82s (transform 404ms, setup 0ms, import 623ms, tests 1.02s, environment 0ms)
+
+----
+rc: 1

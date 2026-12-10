@@ -1,0 +1,32 @@
+who: room waters' builder (/root/room_waters_builder)
+when: 2026-12-10 02:43:04 AM MT
+head: 43a1ad9421a60fcf1554cd347f566dd7971d1455 with the working tree's two files; for each case below ONE of the four changed places of src/world/pool.ts is put back as the head has it, the new test file is run, and pool.ts is restored
+command each time: NO_COLOR=1 npx vitest run tests/world/pool-built.test.ts --project others --reporter=verbose
+----
+broken copy 1 roomSheetsOf reads stand-ins alone
+rc: 1
+Tests  6 failed | 4 passed (10)
+× |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > is the room's where a stand-in sheet of t
+× |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > names no part that holds anything else: a
+× |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > makes the room wet as a stand-in sheet do
+× |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > is taken anew when the built sheet of a t
+× |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn twice for an eye over the water, as with a stan
+× |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn once for an eye under the surface, with no mirr
+----
+broken copy 2 wetRoomOf reads stand-ins alone
+rc: 1
+Tests  3 failed | 7 passed (10)
+× |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > makes the room wet as a stand-in sheet do
+× |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn twice for an eye over the water, as with a stan
+× |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn once for an eye under the surface, with no mirr
+----
+broken copy 3 the key of set() holds stand-in sheets alone
+rc: 1
+Tests  1 failed | 9 passed (10)
+× |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > is taken anew when the built sheet of a t
+----
+broken copy 4 hide() hides stand-ins alone
+rc: 1
+Tests  2 failed | 8 passed (10)
+× |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn twice for an eye over the water, as with a stan
+× |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn once for an eye under the surface, with no mirr

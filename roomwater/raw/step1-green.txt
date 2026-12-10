@@ -1,0 +1,52 @@
+who: room waters' builder (/root/room_waters_builder)
+when: 2026-12-10 02:42:44 AM MT
+head: 43a1ad9421a60fcf1554cd347f566dd7971d1455 (branch agent/roomwater) with the working tree's two files, not yet committed
+git status --short:
+ M src/world/pool.ts
+?? tests/world/pool-built.test.ts
+sha256 tests/world/pool-built.test.ts: 868e752c683b96126a73513abf07ce3176537ce8f93a5db0577e54955605f4c3 (the same file as in the red run)
+sha256 src/world/pool.ts: 1bcbea5bcd4ef93ff098e8c73e38ec0e57009ce89c7959ae293a49b26ef53fac
+command: NO_COLOR=1 npx vitest run tests/world/pool-built.test.ts tests/world/pool.test.ts --project others --reporter=verbose
+----
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/world/pool.test.ts > the sheets of a room's water > the layout has a room that holds water, with its bed under its water 2ms
+ ✓ |others| tests/world/pool.test.ts > the sheets of a room's water > are the picture's sheets that lie in the room's box at the height of its water, and no other 4ms
+ ✓ |others| tests/world/pool.test.ts > the sheets of a room's water > name no part that holds anything else: a part with a box beside its sheet keeps the drawer's own drawing 0ms
+ ✓ |others| tests/world/pool.test.ts > the sheets of a room's water > takes a room's water from the tick's picture: the room's own line and bed where its sheet stands there; where water rises in a room the highest sheet at its own height, with its bed the sheet's own depth under it and never under the room's floor; one sheet over many rooms is each room's; none where no sheet is the room's or the water has not come over its floor 9ms
+ ✓ |others| tests/world/pool.test.ts > what the water lets through > wears the water's own hue: its dark colour over its largest share, so that one share is whole 0ms
+ ✓ |others| tests/world/pool.test.ts > what the water lets through > at the room's own depth shows the bed through clear amber water: over a third of its red and under four fifths, less of the green, less again of the blue 1ms
+ ✓ |others| tests/world/pool.test.ts > what the water lets through > gives the eye over a room's water a sight of its own (`water.roomSightOverM`, with its note): what comes through and the sheets' fade follow it and not the sight of the eye under the water's top (`water.roomSightM`); the look file's reader refuses it at nought or without its note; and no file of the build but the pool's and the reader's names it, so no other water can move by it 46ms
+ ✓ |others| tests/world/pool.test.ts > what the water lets through > is laid by two sheets with the look file's numbers: the first multiplies what stands under it and writes no depth, the second adds the mirror and writes it; both before every other thing that lets light through 2ms
+ ✓ |others| tests/world/pool.test.ts > what the water lets through > lets the mirror on a room's water waver by the top's own small ripples for an eye over it, by the look file's slope (`water.roomRippleSlope`; beside S09, whose water mirrors and ripples): the ripples an eye under the water sees, with a slope of their own; 0 leaves the long swells alone 37ms
+ ✓ |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > is the engine's kind: no stand-in, no fault of the contract, a sheet of water of its list 3ms
+ ✓ |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > is the room's where a stand-in sheet of the same shape and place is: the same triangles, the same part, and no other sheet 5ms
+ ✓ |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > names no part that holds anything else: a part with a box beside its built sheet keeps the drawer's own drawing 1ms
+ ✓ |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > makes the room wet as a stand-in sheet does: the room's own line and bed where it stands there; risen water by the highest sheet; a dry room by the sheet that stands in it; none where it only reaches in 3ms
+ ✓ |others| tests/world/pool-built.test.ts > a built sheet of a room's water, as the room's readers find it > is taken anew when the built sheet of a tick's picture is another: a sheet that has gone from the room leaves no water to draw 2ms
+ ✓ |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > the eyes of these cases stand in the room that holds the water 0ms
+ ✓ |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn twice for an eye over the water, as with a stand-in sheet: the room turned over into the mirror, then the room with the look's sheets where the drawer's flat shape lay; what else is built of the part stays; afterwards the group stands as it stood 296ms
+ ✓ |others| tests/world/pool.test.ts > what the water lets through > lets the rim of a shaft's lit pool on a room's water waver with those ripples (`water.roomRippleShiftM`): the shaft's share is read at the place the ripples shift, by a length of the look file that stays under half a ripple; 0 leaves the rim as the opening cuts it 32ms
+ ✓ |others| tests/world/pool.test.ts > what the water lets through > lays a second pattern of those ripples over the first for an eye over a room's water (`water.roomRippleSecond`: a length's multiple, a turn, a share), so that the ripples stand in no rows and no zigzags (note n3047, line 3, beside S09); a share of 0 leaves the first alone, and the eye under the water keeps the first alone 37ms
+ ✓ |others| tests/world/pool.test.ts > what the water lets through > draws behind what moves through a room's water the same V of crests as the swamp's water: the tick's wakes by the look file's numbers, the strongest first, and none of a mark that stands still (the lead's note n2940 of Dec 5, 2026, point 6: rings and wakes) 2ms
+ ✓ |others| tests/world/pool.test.ts > a sample of a room that holds water > the eyes of these cases stand in the room that holds the water, and in a dry room 0ms
+ ✓ |others| tests/world/pool.test.ts > a sample of a room that holds water > is drawn twice for an eye over the water: first the room turned over at the water's line into the mirror, cut a little under that line, then the room with the look's sheets where the drawer's sheet lay; afterwards the group stands as it stood 278ms
+ ✓ |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > stands as it stood also where the draw breaks 289ms
+ ✓ |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's flat shape lay; in the view of the light the drawer's flat shape stays 204ms
+ ✓ |others| tests/world/pool.test.ts > a sample of a room that holds water > stands as it stood also where the draw breaks 407ms
+ ✓ |others| tests/world/pool-built.test.ts > a sample of a room whose water is a built sheet > is drawn once, with the drawer's flat shape as it stands, where the room has no built sheet to draw: no sheet in the picture, a part with a box beside its sheet, a dry room 329ms
+ ✓ |others| tests/world/pool.test.ts > a sample of a room that holds water > is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays 449ms
+ ✓ |others| tests/world/pool.test.ts > a sample of a room that holds water > is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room 406ms
+ ✓ |others| tests/world/pool.test.ts > a sample of a room that holds water > shows an eye under the surface the water's top by the look file's numbers: a window overhead with the light that falls on the water, the murk mirrored round it; a sheet that hides what stands over it 2ms
+ ✓ |others| tests/world/pool.test.ts > a sample of a room that holds water > lays a shaft's light on a room's water by the shaft's own cut, as the air and the walls have it: the outline of its opening with its soft rim and its gaps, not the lamp's round disc 109ms
+ ✓ |others| tests/world/pool.test.ts > a sample of a room that holds water > carries a shaft's light on through the silt round its lit pool: a glow that stands at the beam's rim and between its streaks and dies away from the rim over the look file's length 129ms
+ ✓ |others| tests/world/pool.test.ts > a sample of a room that holds water > hands the sheets the depth of the room's bed, the size of the picture and the time of the sample 3ms
+
+ Test Files  2 passed (2)
+      Tests  31 passed (31)
+   Start at  09:42:45
+   Duration  2.85s (transform 897ms, setup 0ms, import 1.40s, tests 3.10s, environment 0ms)
+
+----
+rc: 0
