@@ -72,17 +72,31 @@ describe('the word in the records the tools write', () => {
     }
   });
 
+  // What the scan takes for a written key `standIns` on a line of a tool: three forms, read by the scan below and
+  // held one by one, on lines of this test's own, by the case after it.
+  // A written key `standIns`, whatever stands to its right: `standIns: <anything>`, bare or in quotes, `.standIns = <anything>`,
+  // and the name in brackets, in either quote or in backticks: `record['standIns'] = <anything>`, `` record[`standIns`] = <anything> ``.
+  const writes = /(^|[\s{(,])['"]?standIns['"]?\s*:|(\.standIns|\[\s*['"`]standIns['"`]\s*\])\s*=(?!=)/;
+  // The same key written by its bare name inside an object, first or after a comma: the shorthand `{ standIns }`,
+  // `, standIns,`, on a line of its own too, alone or spread (`...standIns`). Never a template's `${standIns}`.
+  const byName = /(^|,|(?<!\$)\{)\s*(\.\.\.)?standIns\s*(,|\}|$)/;
+  // The same key in brackets inside an object, in either quote or in backticks: `{ ['standIns']: <anything> }`,
+  // `{ ["standIns"]: <anything> }`, `` { [`standIns`]: <anything> } `` (the lead's ruling of Dec 10, 2026, 1:32 AM MT, point 3).
+  const inBrackets = /\[\s*['"`]standIns['"`]\s*\]\s*:/;
+  // WHAT NO SCAN OF TEXT CATCHES, this one or another: a key made of pieces (`['stand' + 'Ins']`; a template with a
+  // hole, `` [`stand${rest}`] ``); a key held in a variable or handed in (`[key]`, `Object.defineProperty(record, key, ...)`);
+  // a key that comes in with another object (`...rest`, `Object.assign(record, rest)`) or out of a text (`JSON.parse`).
+  // The guard for those is the reader, which refuses a record whose proof does not agree (the lead's ruling 7 b (2)
+  // of Dec 10, 2026); this scan is the second net, not the first.
+  // What this scan does not look at, though text could: a file that is no .mjs right under tools/ or tools/lib/, and
+  // the name handed in as a quoted argument (`Object.defineProperty(record, 'standIns', ...)`, `Reflect.set`,
+  // `Object.fromEntries`); no line under tools/ holds the name so today.
+  /** Whether a line writes the key, in one of the three forms, and is no comment. */
+  const writesKey = (line) => (writes.test(line) || byName.test(line) || inBrackets.test(line)) && !/^\s*(\/\/|\*)/.test(line);
+
   it('is beside every list of stand-ins a tool writes into a record: no file under tools/ writes `standIns:` with no `listOf` on the same line or the three after it', () => {
     const files = [...readdirSync(rootPath('tools')).filter((f) => f.endsWith('.mjs')).map((f) => ['tools', f]), ...readdirSync(rootPath('tools', 'lib')).filter((f) => f.endsWith('.mjs')).map((f) => ['tools', 'lib', f])];
     expect(files.length).toBeGreaterThan(10);
-    // A written key `standIns`, whatever stands to its right: `standIns: <anything>`, bare or in quotes, and `.standIns = <anything>`.
-    const writes = /(^|[\s{(,])['"]?standIns['"]?\s*:|(\.standIns|\[['"]standIns['"]\])\s*=(?!=)/;
-    // The same key written by its bare name inside an object, first or after a comma: the shorthand `{ standIns }`,
-    // `, standIns,`, on a line of its own too, alone or spread (`...standIns`). Never a template's `${standIns}`.
-    const byName = /(^|,|(?<!\$)\{)\s*(\.\.\.)?standIns\s*(,|\}|$)/;
-    // The same key in brackets inside an object, in either quote: `{ ['standIns']: <anything> }`, `{ ["standIns"]: <anything> }`.
-    const inBrackets = /\[\s*['"]standIns['"]\s*\]\s*:/;
-    // A key made of pieces or held in a variable cannot be caught by text: the guard for it is the reader, which refuses a record whose proof does not agree (the lead's ruling 7 b (2) of Dec 10, 2026); this scan is the second net, not the first.
     // The lines that hold the bare name so and are reads, one by one, each by its file and its whole text: the gate's
     // answer to "does a stand-in show at this stop", held in a variable of that name and spread into a row of the gate.
     const readsByName = [
@@ -104,7 +118,7 @@ describe('the word in the records the tools write', () => {
       const lines = read(...parts).split('\n');
       lines.forEach((line, at) => {
         // A written key of any right-hand side, by its bare name or in brackets, not a read (`record.standIns`) and not a comment.
-        if (!(writes.test(line) || byName.test(line) || inBrackets.test(line)) || /^\s*(\/\/|\*)/.test(line)) return;
+        if (!writesKey(line)) return;
         const named = noRecordWrites.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
         if (named !== -1) { passedOver.push(named); return; }
         const namedRead = readsByName.findIndex(([file, text]) => file === parts.join('/') && text === line.trim());
@@ -118,5 +132,51 @@ describe('the word in the records the tools write', () => {
     expect(readOver.sort((a, b) => a - b)).toEqual([0]);
     expect(written).toBe(2);
     expect(bare).toEqual([]);
+  });
+
+  it('takes for a written key the name in backticks inside brackets too, beside the forms of before; never a read, a comment or a template\'s hole; and what no scan of text catches it does not catch', () => {
+    const caught = [
+      // In backticks inside brackets: a key of an object, on one line or on a line of its own, and an assignment.
+      'export const rowOf = (list) => ({ [`standIns`]: list });',
+      '    [`standIns`]: session.info.standIns ?? [],',
+      '  return { made, [ `standIns` ] : list };',
+      'record[`standIns`] = list;',
+      // The forms of before.
+      "  return { made, ['standIns']: list };",
+      '  return { made, ["standIns"]: list };',
+      "record['standIns'] = list;",
+      'record["standIns"] = list;',
+      'record.standIns = list;',
+      '    standIns: info.standIns,',
+      "  const record = { 'standIns': list };",
+      '  return { made, standIns };',
+      '    standIns,',
+      '  return { made, ...standIns };',
+    ];
+    for (const line of caught) expect(writesKey(line), line).toBe(true);
+    const passed = [
+      // Reads, in each way of naming the key; a comparison; a template's hole; comments.
+      'const list = record[`standIns`];',
+      'if (record[`standIns`] === null) return null;',
+      'if (record[`standIns`] == null) return null;',
+      "const list = record['standIns'];",
+      '  const n = record.standIns.length;',
+      '  if (record.standIns === undefined) return;',
+      '  say(`${standIns} stand-in parts`);',
+      '// return { made, [`standIns`]: list };',
+      ' * { [`standIns`]: list } is a written key',
+    ];
+    for (const line of passed) expect(writesKey(line), line).toBe(false);
+    // What no scan of text catches (the comment above): each of these may write the key, and none is seen.
+    const unseen = [
+      "  return { made, ['stand' + 'Ins']: list };",
+      '  return { made, [`stand${rest}`]: list };',
+      '  return { made, [key]: list };',
+      '  Object.defineProperty(record, key, { value: list });',
+      '  return { made, ...rest };',
+      '  Object.assign(record, rest);',
+      '  const record = JSON.parse(text);',
+    ];
+    for (const line of unseen) expect(writesKey(line), line).toBe(false);
   });
 });

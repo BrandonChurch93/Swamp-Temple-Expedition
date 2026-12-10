@@ -8,6 +8,7 @@
 //
 // The tools' library is read as a whole (`lists`), so that on a tree from before this work every case is red by
 // itself, and none by a name that cannot be loaded.
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
@@ -27,6 +28,12 @@ const FIXED = [
 ];
 const FIXED_TEXT = '[{"part":"fix.arch","unit":"fix","pieces":3},{"part":"fix.bank","unit":"fix","pieces":2},{"part":"fix.pool","unit":"fix","pieces":1}]';
 const FIXED_SHA256 = '90bca9b8ee7ec9a7bfa1f5bda83d23fa04859bd035fc16cfcc6c4292c49132a4';
+// The same list with one more row, whose id holds a letter of more than one byte (e with an acute accent, two bytes
+// in UTF-8, written by its number): the text is 177 letters and 178 bytes, and its sum is over the bytes. The page's
+// own test holds the same two lines, letter for letter (the lead's ruling of Dec 10, 2026, 1:32 AM MT, point 4).
+const ACCENT = [...FIXED, { part: 'fix.caf\u00e9', unit: 'fix', pieces: 1 }];
+const ACCENT_TEXT = '[{"part":"fix.arch","unit":"fix","pieces":3},{"part":"fix.bank","unit":"fix","pieces":2},{"part":"fix.caf\u00e9","unit":"fix","pieces":1},{"part":"fix.pool","unit":"fix","pieces":1}]';
+const ACCENT_SHA256 = 'f8020a87b6b1e4ebd8bc28a003ddf2033efd824d30ba2833271c8819d0ee635c';
 // The same list after one part left (fix.bank) and one joined (fix.idol): its sum, a literal too.
 const MOVED = [
   { part: 'fix.idol', unit: 'fix', pieces: 1 },
@@ -56,6 +63,32 @@ describe('the sum of a list of stand-in parts, the same in the page and in the t
     // And the page's test holds these very literals: read as text.
     const pages = readFileSync(rootPath('tests', 'core', 'frame-list.test.ts'), 'utf8');
     for (const literal of [`const FIXED_TEXT = '${FIXED_TEXT}';`, `const FIXED_SHA256 = '${FIXED_SHA256}';`, `const MOVED_SHA256 = '${MOVED_SHA256}';`]) expect(pages, literal).toContain(literal);
+  });
+
+  it('is taken over the bytes of the text in UTF-8: an id with a letter of two bytes comes to the same text and the same sum as the page\'s, held as the same two lines in both tests', async () => {
+    expect(ACCENT_TEXT).toHaveLength(177);
+    expect(Buffer.byteLength(ACCENT_TEXT, 'utf8')).toBe(178);
+    expect(lists.sumTextOf(ACCENT)).toBe(ACCENT_TEXT);
+    expect(lists.sumOfRows(ACCENT)).toBe(ACCENT_SHA256);
+    // The page's own, in node: the same text and the same sum.
+    expect(sumTextOf(ACCENT)).toBe(ACCENT_TEXT);
+    expect(await sha256Hex(ACCENT_TEXT)).toBe(ACCENT_SHA256);
+    // The literal is the sum over the bytes: a sum that takes one byte for each letter comes to another.
+    expect(createHash('sha256').update(ACCENT_TEXT, 'utf8').digest('hex')).toBe(ACCENT_SHA256);
+    expect(createHash('sha256').update(ACCENT_TEXT, 'latin1').digest('hex')).not.toBe(ACCENT_SHA256);
+    // Through the gate: the page's object for a frame whose own list holds that part is read, and its sum is the literal.
+    const object = await toldBy(FIXED, ACCENT);
+    expect(object).toMatchObject({ parts: 4, pieces: 7, sha256: ACCENT_SHA256, openingSha256: FIXED_SHA256, joined: [{ part: 'fix.caf\u00e9', unit: 'fix', pieces: 1 }], left: [] });
+    expect(lists.frameListOf(FIXED, object)).toEqual({ there: true, rows: byPart(ACCENT), why: null });
+    // The two lines stand in this file once each, the letter written by its number, and the page's test holds each
+    // of them letter for letter: both read as text.
+    const own = readFileSync(rootPath('tests', 'tools', 'frame-list.test.mjs'), 'utf8').split('\n');
+    const pages = readFileSync(rootPath('tests', 'core', 'frame-list.test.ts'), 'utf8').split('\n');
+    const lines = { ACCENT_TEXT: `const ACCENT_TEXT = '${ACCENT_TEXT.replace('\u00e9', '\\u00e9')}';`, ACCENT_SHA256: `const ACCENT_SHA256 = '${ACCENT_SHA256}';` };
+    for (const [name, line] of Object.entries(lines)) {
+      expect(own.filter((text) => text.startsWith(`const ${name} = `)), name).toEqual([line]);
+      expect(pages.filter((text) => text.startsWith(`const ${name} = `)), name).toEqual([line]);
+    }
   });
 });
 

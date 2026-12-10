@@ -5,6 +5,11 @@ import { readConfig } from '../../tools/lib/config.mjs';
 import { ADDENDA, builtState, folderOfUnit, gatherParts, headingsOf, layoutSaysOf, partsFileFaults, partsSettings, registerText, ruleText, sourceFolder, standInState, statesOf } from '../../tools/lib/parts-core.mjs';
 import { commitBehindHead, commitWithin, readParts, repoOnDisk, trackedFiles } from '../../tools/lib/parts-run.mjs';
 import { sumOfRows } from '../../tools/lib/record-list.mjs';
+import { recordOf } from '../../tools/lib/capture.mjs';
+import { WORLD_ADDRESS } from '../../tools/lib/preset-core.mjs';
+import { runStill } from '../../tools/still.mjs';
+import { START_PRESET } from '../../src/capture/presets.ts';
+import { openingListOf, sha256Hex, standInsOfDraw } from '../../src/capture/record-list.ts';
 
 const config = readConfig();
 const settings = partsSettings(config);
@@ -456,6 +461,80 @@ describe('a part that an addendum ends (addendum 012, rule 7)', () => {
     const newer = alone(atPreset('2026-12-03T19:00:00.000Z', ['a.floor', 'a.web']), { [`${keptFolder}/keep/newer.json`]: atPreset('2026-12-10T09:00:00.000Z', ['a.floor', 'a.web'], told(['a.floor', 'a.web'], ['a.floor'])) });
     expect(newer.faults).toEqual([]);
     expect(newer.ended.lines[0].says).toContain(`${keptFolder}/keep/newer.json, ${kind}, made 2026-12-10T09:00:00.000Z: the list read is of the frame's own draw`);
+  });
+
+  it('reads the still\'s own written record of a frame at a preset by the word that lies beside its list: with the word draw the rows come out as themselves; with the word draw and a proof that does not agree the refusal says that the opening\'s sum tells nothing of that list; with the word opening it says by the opening\'s sum which side is off', async () => {
+    // The lead's ruling of Dec 10, 2026, 1:32 AM MT, point 5. The record is the one tools/still.mjs writes (runStill,
+    // with recordOf of tools/lib/capture.mjs) of a page that is a stand-in of this test's own: no browser is started,
+    // nothing is drawn and nothing is written to disk. The page's record of the frame holds what the page's own holds
+    // (src/capture/interface.ts, frame: kind, index, tick, preset, scene), and the object in it is made by the page's
+    // own function, in node (src/capture/record-list.ts, standInsOfDraw).
+    const rowsOf = (parts) => parts.map((part) => ({ part, unit: sceneUnit, pieces: 1 }));
+    const world = `${keptFolder}/keep/world.json`;
+    const kind = `a still of the world at the preset ${sceneUnit}, no tick asked for`;
+    const resting = { tick: 0, walker: { head: { p: [1.5, 0.95, 49] }, hands: { main: { p: [1.7, 0.7, 48.6] }, other: { p: [1.3, 0.7, 48.6] } } } };
+    /** The record the still writes of frame 0 at the unit's preset: `opening` is the list the page gives as it opened, `told` the object in its record of the frame. */
+    const stillOf = async (opening, told) => {
+      const written = {};
+      const page = {
+        async openShowcase({ width, height }) {
+          return {
+            scene: WORLD_ADDRESS.scene, width, height, loadSeconds: 0, browser: 'no browser: a stand-in of this test',
+            page: { evaluate: async (fn) => (/testscene\?\.parts/.test(String(fn)) ? opening.map((row) => ({ ...row, models: 0, flaggedModels: 0, sheets: 0, ball: null })) : resting) },
+            info: { hashes: {}, versions: {}, graphics: {}, seed: config.seed, scene: { name: WORLD_ADDRESS.scene }, standIns: opening, presets: [START_PRESET, ...settings.units].map((name) => ({ name })), world: { drawn: true, state: true, drawings: [], reachedBy: { world: 'scene=world', testscene: 'scene=testscene' } } },
+            async close() {},
+          };
+        },
+        async loadTake(session, take) { return { id: 'c'.repeat(64), preset: take.preset, presetBuilt: true, presetLacks: null, seed: config.seed, inputs: 0, inputsHandled: 0, frames: take.frames ?? null, standIn: true, scene: session.scene }; },
+        async drawFrame(session, index) { return { png: Buffer.from('pixels made by code'), sha256: 'a'.repeat(64), pixelSha256: 'b'.repeat(64), seconds: 0, width: session.width, height: session.height, record: { kind: 'frame', index, tick: 0, samples: 1, seed: config.seed, preset: sceneUnit, scene: WORLD_ADDRESS.scene, standIn: true, listOf: 'opening', standInsOfDraw: told } }; },
+        async drawStill() { throw new Error('a frame is asked for, never a still of a view'); },
+        recordOf,
+        standInTake: (c) => ({ preset: START_PRESET, seed: c.seed, inputs: [] }),
+        writeOut(file, data) { written[file] = data; return file; },
+      };
+      const made = await runStill({ flags: { scene: WORLD_ADDRESS.scene, preset: sceneUnit, tier: 'rough' }, config, capture: page, say: () => {} });
+      const texts = Object.entries(written).filter(([file]) => file.endsWith('.json')).map(([, text]) => text);
+      expect(texts).toHaveLength(1);
+      expect(JSON.parse(texts[0])).toEqual(JSON.parse(JSON.stringify(made.record)));
+      return { text: texts[0], record: made.record };
+    };
+    const read = (text) => after(web(), { [kept]: null, [world]: text });
+    const refusal = (why) => [`part (a.web): the mark \`${ended}\` does not stand: the newest kept record that lists the stand-ins of \`${sceneUnit}\` (${world}, ${kind}) is refused: the page's record of the frame tells the stand-in parts of the frame's own list (\`standInsOfDraw\`) and the list beside the record does not come out at it: ${why}. No older record is read in its place (addendum 012, rule 7)`];
+    const [floor, both] = [rowsOf(['a.floor']), rowsOf(['a.floor', 'a.web'])];
+    // The page opened with the web among its stand-ins and the frame's own list holds it no more.
+    const told = await standInsOfDraw(floor, await openingListOf(both, sha256Hex), sha256Hex);
+    expect(told).toMatchObject({ listOf: 'draw', parts: 1, pieces: 1, sha256: sumOfRows(floor), openingSha256: sumOfRows(both), joined: [], left: ['a.web'] });
+
+    // THE WORD DRAW, PASSING. The still lays the frame's own rows beside its record with the word draw; read back,
+    // they come out as themselves at the object, and the line says the frame's own draw.
+    const proven = await stillOf(both, told);
+    expect(proven.record).toMatchObject({ listOf: 'draw', standIns: floor, view: null, drawn: { kind: 'frame', index: 0, tick: 0, scene: WORLD_ADDRESS.scene, preset: sceneUnit, standInsOfDraw: told } });
+    const passed = read(proven.text);
+    expect(passed.faults).toEqual([]);
+    expect(passed.ended.lines[0].says).toContain(`the record read: ${world}, ${kind}, made ${proven.record.made}: the list read is of the frame's own draw, held by the counts and the sum the page's record of the frame tells (\`standInsOfDraw\`); it holds 1 stand-ins and the part is not among them`);
+
+    // THE WORD DRAW, FAILING. The still never writes the word draw where the gate fails (frame-list.test.mjs), so
+    // this is its written record with one thing changed after it was written. The list beside it says it is the
+    // frame's own: it is not the list the page's opening sum is of, and the refusal says so and blames neither side.
+    const ofDraw = 'the list beside the record says it is the frame\'s own (`listOf`: draw), so the opening\'s sum tells nothing of it';
+    const changed = (change) => { const record = JSON.parse(proven.text); change(record); return JSON.stringify(record, null, 1); };
+    // The object's count of pieces, changed.
+    expect(read(changed((record) => { record.drawn.standInsOfDraw.pieces = 6; })).faults).toEqual(refusal(`the object says 6 pieces and the rows come to 1; ${ofDraw}`));
+    // A row laid into the list beside the record that the object knows nothing of.
+    const more = rowsOf(['a.floor', 'a.wall']);
+    expect(read(changed((record) => { record.standIns = more; })).faults).toEqual(refusal(`the object says 1 stand-in parts and the rows come to 2; the object says 1 pieces and the rows come to 2; the object's sum of the frame's list is ${sumOfRows(floor)} and the rows come to ${sumOfRows(more)}; ${ofDraw}`));
+
+    // THE WORD OPENING, FAILING. The page's object does not come out at the list the page gave as it opened: the
+    // still keeps that list with the word opening, and the refusal says by the opening's sum which side is off.
+    // The list beside the record is the page's copy of its opening list: what the object tells of the draw is off.
+    const offDraw = await stillOf(both, { ...told, parts: 9 });
+    expect(offDraw.record).toMatchObject({ listOf: 'opening', standIns: both, drawn: { standInsOfDraw: { ...told, parts: 9 } } });
+    expect(read(offDraw.text).faults).toEqual(refusal(`the object says 9 stand-in parts and the rows come to 1; the list beside the record is the page's copy of its opening list (both sums are ${sumOfRows(both)}), so the side that is off is what the object tells of the draw`));
+    // The list the tool was given as the page opened is another than the page's copy: that list is off.
+    const other = rowsOf(['a.floor', 'a.wall', 'a.web']);
+    const offList = await stillOf(other, told);
+    expect(offList.record).toMatchObject({ listOf: 'opening', standIns: other, drawn: { standInsOfDraw: told } });
+    expect(read(offList.text).faults).toEqual(refusal(`the object says 1 stand-in parts and the rows come to 2; the object says 1 pieces and the rows come to 2; the object's sum of the frame's list is ${sumOfRows(floor)} and the rows come to ${sumOfRows(more)}; the list beside the record is not the page's copy of its opening list (its sum is ${sumOfRows(other)}, the page's \`openingSha256\` is ${sumOfRows(both)}), so the side that is off is the list beside the record`));
   });
 
   it('measures the layout by code, with no browser: fails on a solid of the part\'s name, on room left between the solids its name names, and on a layout it cannot read', () => {
