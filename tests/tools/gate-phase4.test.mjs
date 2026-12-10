@@ -157,7 +157,12 @@ const escapeLists = () => [
   ...rooms.slice(1).map((room) => ({ name: `escape-doorway-${room}`, walker: 'doorway', room, setBacks: [room] })),
   ...[0, 1, 2].map((n) => ({ name: `escape-round-door-${n}`, walker: 'round door' })),
 ];
-const logLists = () => [...[0, 1, 2, 3, 4].map((n) => ({ name: `logs-start-${n}`, run: 'untouched' })), { name: 'logs-hit', run: 'hit', setBacks: [logCause], touches: 1 }];
+// The log lists as the walk tool writes them (src/walk/loglists.ts): each start's number in the order of the starts, from 0,
+// how many starts the run has and how far apart they are. `logStart(n)` passes untouched; `hitStart(n)` is hit by a log.
+const LOG_RUN = { starts: 60, apartSeconds: 0.1 };
+const logStart = (n, more = {}) => ({ name: `logs-start-${n}`, run: 'untouched', start: n, ...LOG_RUN, ...more });
+const hitStart = (n, more = {}) => ({ name: `logs-start-${n}`, run: 'hit', start: n, ...LOG_RUN, setBacks: [logCause], touches: 1, ...more });
+const logLists = () => [...[0, 1, 2, 3, 4].map((n) => logStart(n)), hitStart(7, { name: 'logs-hit' })];
 // The lists of a test with one of them changed, or left out (null).
 const changed = (lists, name, change) => lists.flatMap((list) => (list.name !== name ? [list] : change === null ? [] : [{ ...list, ...change }]));
 // The files of a made-up repo whose name the pattern finds.
@@ -606,5 +611,50 @@ describe('the log lists green again on the built logrun', () => {
     fails(change('logs-hit', { setBacks: [] }), /the list that is to be hit was set back by no log/);
     fails(change('logs-hit', { setBacks: [rooms[0]] }), /the list that is to be hit was set back by no log/);
     fails(change('logs-start-2', { run: 'lucky' }), /logList\.run names neither untouched nor hit/);
+  });
+
+  // kit/08-BUILD-ORDER.md, line 97: "At least five starts in a row reach the far side of the third log untouched."
+  const failsWith = (got, words) => { expect(got.status).toBe(FAIL); expect(got.evidence).toMatch(words); };
+  const waitsWith = (got, words) => { expect(got.status).toBe(NOT_THERE); expect(got.evidence).toMatch(words); };
+  it('reads not there on five untouched lists that do not follow each other: a count of five passes is not the kit\'s line', () => {
+    waitsWith(line([...[0, 1, 2, 3, 5].map((n) => logStart(n)), hitStart(7)]), /4 of at least 5 lists that pass the three logs untouched and follow each other by their start numbers \(5 untouched in all\)/);
+    waitsWith(line([...[0, 2, 4, 6, 8].map((n) => logStart(n)), hitStart(7)]), /1 of at least 5 lists that pass the three logs untouched and follow each other/);
+    waitsWith(line([...[0, 1, 2, 3, 10, 11, 12, 13].map((n) => logStart(n)), hitStart(7)]), /4 of at least 5 lists that pass the three logs untouched and follow each other by their start numbers \(8 untouched in all\)/);
+    // A hit start in the middle cuts the row in two.
+    waitsWith(line([...[0, 1, 3, 4, 5, 6].map((n) => logStart(n)), hitStart(2)]), /4 of at least 5 lists that pass the three logs untouched and follow each other/);
+  });
+  it('finds the longest row of starts that follow each other wherever it lies, in whatever order the reports are read, and names it with the hit start outside it', () => {
+    // The run as walk states it: 60 starts, 1 to 6 and 31 to 36 untouched, the others hit.
+    const all = Array.from({ length: 60 }, (_, n) => ((n >= 1 && n <= 6) || (n >= 31 && n <= 36) ? logStart(n) : hitStart(n)));
+    const got = line(all);
+    expect(got.status).toBe(PASS);
+    expect(got.evidence).toMatch(/^the log lists: 12 pass the three logs untouched \(the kit asks at least 5 starts in a row\) and 48 are hit and set back/);
+    expect(got.evidence).toMatch(/in a row: starts 1 to 6 of 60, 6 that follow each other 0\.1 s apart; outside that row start 0 is hit/);
+    expect(line([...all].reverse()).evidence).toBe(got.evidence);
+    const late = line([hitStart(3), ...[59, 57, 55, 58, 56].map((n) => logStart(n))]);
+    expect(late.status).toBe(PASS);
+    expect(late.evidence).toMatch(/in a row: starts 55 to 59 of 60, 5 that follow each other 0\.1 s apart; outside that row start 3 is hit/);
+    expect(line(logLists()).evidence).toMatch(/in a row: starts 0 to 4 of 60, 5 that follow each other 0\.1 s apart; outside that row start 7 is hit/);
+  });
+  it('reads not there until the walk tool writes each start\'s number, how many starts the run has and how far apart they are', () => {
+    waitsWith(line(logLists().map(({ start, ...rest }) => rest)), /6 of the 6 lists give no start number \(logList\.start\)/);
+    waitsWith(change('logs-start-2', { start: undefined }), /1 of the 6 lists give no start number \(logList\.start\): logs-start-2/);
+    waitsWith(change('logs-start-2', { start: null }), /1 of the 6 lists give no start number \(logList\.start\): logs-start-2/);
+    waitsWith(change('logs-start-2', { starts: undefined }), /1 of the 6 lists do not say how many starts their run has and how far apart they are \(logList\.starts, logList\.apartSeconds\): logs-start-2/);
+    waitsWith(change('logs-hit', { apartSeconds: undefined }), /1 of the 6 lists do not say how many starts their run has and how far apart they are/);
+    // A list with no number is in no row: the four that are numbered do not make five.
+    waitsWith(change('logs-start-2', { start: undefined }), /2 of at least 5 lists that pass the three logs untouched and follow each other/);
+  });
+  it('fails on a start number that is no place in the run\'s order, on two reports of one start, on lists of more than one run and on starts that are not 0.1 s apart', () => {
+    failsWith(change('logs-start-2', { start: 2.5 }), /logs-start-2: logList\.start is no whole number from 0/);
+    failsWith(change('logs-start-2', { start: -1 }), /logs-start-2: logList\.start is no whole number from 0/);
+    failsWith(change('logs-start-2', { start: '2' }), /logs-start-2: logList\.start is no whole number from 0/);
+    failsWith(change('logs-start-2', { start: 60 }), /logs-start-2: logList\.start \(60\) is no start of a run of 60 starts/);
+    failsWith(change('logs-start-2', { starts: 0 }), /logs-start-2: logList\.starts is no whole number over 0/);
+    failsWith(change('logs-start-2', { apartSeconds: '0.1' }), /logs-start-2: logList\.apartSeconds is no number over 0/);
+    failsWith(change('logs-hit', { start: 3 }), /start 3 is carried by two kept reports/);
+    failsWith(change('logs-start-2', { starts: 61 }), /the lists are not of one run: /);
+    failsWith(change('logs-start-2', { apartSeconds: 0.2 }), /the lists are not of one run: /);
+    failsWith(line(logLists().map((list) => ({ ...list, apartSeconds: 0.2 }))), /the lists start 0\.2 s apart, and the kit's test starts them 0\.1 s apart/);
   });
 });
