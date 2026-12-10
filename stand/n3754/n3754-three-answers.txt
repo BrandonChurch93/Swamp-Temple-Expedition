@@ -1,0 +1,55 @@
+PERFORM, on the deputy's note n3754. Written 10:13 AM MT, Dec 10, 2026 (the clock). By reading only: no run, no build, no kill.
+My two times: last memory cut about 8:27 AM MT, Dec 10 (STATED); last whole re-read 10:04:02 to 10:04:15 MT (the re-read file's date Dec 10 10:04:02, MEASURED). No cut since.
+
+1. THE TWO START COMMANDS.
+THE RE-RUN (10:06:41), word for word as I gave it to the machine's command tool (from this stretch of my memory, no cut since):
+  cd /home/user/workspace/ste/out/work/perform && bash probe/train-four.sh 15084426ccb41c76ecc197211ff9751f09368792 train-batch23-2 | tee gates/train-batch23-2.out
+  with the tool's first wait set to 20 seconds, no input kept open. In the FOREGROUND of that one command, kept open and waited on by its id (88742).
+  No ampersand, no nohup, no setsid, no set -m, no new session.
+THE FIRST RUN (08:11:50): its start lies before my cut of about 8:27 AM, so I hold it only as my state file wrote it at the start (STATE-0847.md line 1302), word for word:
+  bash probe/train-four.sh 15084426ccb41c76ecc197211ff9751f09368792 train-batch23-1 | tee gates/train-batch23-1.out
+  Whether "cd ... &&" stood before it, and the tool's wait: UNKNOWN to me now. Foreground: MEASURED in this, that the tool held it as one running command under
+  one id (11305, state file line 1303) for 110 minutes and gave its lines back at its end; no ampersand, nohup, setsid or set -m in the line as written.
+INSIDE THE SCRIPT, the same in both (blob 408d877650e13539b958e0b3b3cd284f3a620076, line 24): one background subshell, the 5-second memory sampler
+  "( while [ -e "$G/running" ]; do ... sleep 5; done ) &", which the script itself ends at line 40 ("rm -f "$G/running"; wait").
+WHAT DIFFERS between the two: the run's name (train-batch23-1, train-batch23-2); and, of the circumstances, MEASURED from the two outer files:
+  first run: npm ci 08:11:51 to 08:11:58, build 08:11:58 to 08:12:10 (12 s): the build had ended 20 s after the start.
+  re-run:    npm ci 10:06:41 to 10:06:52 (11 s), build began 10:06:52 and was still going when the start command's first wait of 20 s ended (about 10:07:01);
+             it was ended by the signal at 10:07:21, 29 s in. So in the re-run other commands of mine ran while the BUILD was alive; in the first run
+             (and, STATED from my record, in the runs before) the build was over before my next command, and my later commands ran beside the test step.
+  Nothing else that I know of differs. Whether that difference bears on the signal: UNKNOWN.
+
+2. WHICH COMMAND OF MINE ENDED AT OR NEAR 10:07:21. After the start I gave, in this order:
+ (a) cd /home/user/workspace/ste/out/work/perform && echo "STATE: batch23 RE-RUN command_id 88742, begun 10:06:41 (train-batch23-2). DO NOT START AGAIN." >> STATE-0847.md; TZ=America/Boise date "+%-I:%M %p"
+     the tool's answer: stdout "10:07 AM", exit_code 0, no error line.
+ (b) the mail of the start to the deputy (no command of the machine).
+ (c) cd /home/user/workspace/ste/out/work/perform && echo "STATE $(TZ=America/Boise date '+%-I:%M %p') Dec 10: START MAIL SENT 10:07 AM (high) ..." >> STATE-0847.md
+     the tool's answer: exit_code 0, nothing printed, no error line.
+ (d) the wait on the start command (id 88742). It answered at once with the run's end.
+ The second of each: UNKNOWN (my state lines carry the minute only; (a) printed 10:07 AM). By their order, (c) is the command of mine that ended nearest
+ before I learned of the stop; that it ended at 10:07:21 is not measured.
+ THE TOOL'S LINE did not stand in the answer to (a) or to (c). It stood in the answer to (d), on the error stream of the start command itself, whose
+ error stream held two lines and no more, raw:
+Terminated                 "$@" > "$G/$n.log" 2>&1
+asi_exec: stopped background processes this command left running; run long-lived work in the foreground instead
+ The line before it: the first of these two (the shell's). The line after it: none; the tool's answer then closes with "exit_code":0.
+ The output stream of the same answer ended with the script's own lines (outer.out, from "build RC 143" to "status lines at the end: 0; head 15084426c...").
+
+3. THE RE-RUN'S FOLDER, as it is, named red: agent/perform-proof 5381d1c2f8c7047f43f352117b0827db30a8a98f, stand/train-batch23-2-red/ (git blobs):
+  bfd43bab935356f9b6abc5f314f0798c6515a760 RED.txt
+  ee936431d7ba2504c424acedf4e03d187d806e9f TRAIN-READING.txt
+  3eff8a1267ab90f406a65ac288dc73b81427ced2 after-the-stop-ps-and-ports.txt
+  41f4d76e2e0ca238c448b958952a3e0fc57a7b26 build.log
+  f54a2232d30b2d641656e5ab3220dd817dff33ac memory-5s.txt
+  b72aa10d0e74dcedec1fbd9c5b1dfd3a2c01891f now-ps-and-ports-n3754.txt
+  be0fe84c848238014bcd09a0e4c6e14defacebcf npm-ci.log
+  f08a489c8f925534c73926e5f038861f75cc958c outer.out
+  360bd737e75ab6571221a0c3b5fb133a6bc4bbaf point7-ls-after-batch23-2.txt
+  360bd737e75ab6571221a0c3b5fb133a6bc4bbaf point7-ls-before-batch23-2.txt
+  c08bf3aa1033342563539461a70e1106cc67746c tool-words.txt
+  408d877650e13539b958e0b3b3cd284f3a620076 train-four.sh.txt
+  Each log byte for byte as the run wrote it (cmp). now-ps-and-ports-n3754.txt: the raw listing of processes and ports made on your note:
+  no node, npm, vite, test, browser or modelling process alive (pgrep rc 1); listening ports: 22 alone.
+  The same logs lie also under stand/train-batch23-2/ (commit c0a5037548ce39f282037cf70adbd005ae0d102e), a push in flight when your note came; nothing was deleted.
+HOLD kept: nothing started, nothing mended; dist/ and the tree as they lie (dist/ holds models/ only; the tree's status 0 lines; HEAD 15084426c).
+CAUSE of the signal: UNKNOWN. I judge nothing by this.
