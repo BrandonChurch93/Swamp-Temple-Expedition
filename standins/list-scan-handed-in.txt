@@ -1,0 +1,48 @@
+THE SCAN COMMIT (n3698; the lead's word of Dec 9, 11:51 PM MT), handed in. Tools, Dec 9, 2026, 11:59 PM MT.
+
+COMMIT  agent/tools-record-list-flag 1affbd65581b1b1ea096d887b475e28c032f5258, one over 8b160c0c5, pushed.
+FILE    tests/tools/record-list.test.mjs alone (19 lines added, 2 changed). No file under tools/ or src/ is touched.
+
+EXISTING LINES CHANGED (numbers on 8b160c0c5): two, both in the scan; neither is an expect.
+  81 old:         // A written key (`standIns: <a list>`), not a read (`record.standIns`), a comment, or a row the parts tool keeps of a record it has read.
+     new:         // A written key of any right-hand side, not a read (`record.standIns`) and not a comment.
+  82 old:         if (!/(^|[\s{(,])standIns: (info\.standIns|listed\.standIns)/.test(line) || /^\s*(\/\/|\*)/.test(line)) return;
+     new:         if (!writes.test(line) || /^\s*(\/\/|\*)/.test(line)) return;
+EXISTING EXPECTS THAT CHANGE VALUE: none. Removed: none. 87 (written is 2) and 88 (bare is []) stand as they were.
+
+ADDED (numbers on the new file):
+  b. 70, 71: a comment and  expect(source, tool).not.toMatch(/listOf/);  the whole source of seq, budget, determinism.
+     Lines 64 to 69 stand untouched (the calls are still counted and read; `standIns\s*:` is still refused).
+  a. 78, 79: the key as it is caught:
+       /(^|[\s{(,])['"]?standIns['"]?\s*:|(\.standIns|\[['"]standIns['"]\])\s*=(?!=)/
+     that is `standIns: <anything>`, bare or in quotes, and `.standIns = <anything>`.
+     80 to 87: the lines that are no record writes, one by one, each by its file and its WHOLE text (trimmed):
+       tools/lib/record-list.mjs  return { parts: drawn.partsOfList, standIns: Array.isArray(drawn.standIns) ? drawn.standIns : null };
+       tools/lib/parts-core.mjs   if (named(settings.views[view]) && ... kept.push({ file, unit: settings.views[view], ... });   (line 336 today)
+       tools/lib/parts-core.mjs   kept.push({ file, unit: record.drawn.preset, ... listSays: ..., ... });                        (line 338 today)
+     (the two long ones stand whole in the test; here shortened; no line number is in the test)
+     89, 96, 97: a line that is one of the named is passed over and noted.
+     102, 103: expect(passedOver.sort((a, b) => a - b)).toEqual([0, 1, 2]);  each named line stands once; a stale name is red.
+
+RED FIRST, raw under raw-flag/ (each broken copy was laid in the tree, run, and taken out; none is committed):
+  a. s-broken-a.diff.txt: tools/lib/capture.mjs gains a function that writes  standIns: session.info.standIns ?? []  with no word.
+     the test as on 8b160c0c5:  s-a1-present-test-on-broken-a.txt   6 passed of 6  (the fault goes unseen)
+     the new test:              s-a2-RED-new-test-on-broken-a.txt   1 failed, 5 passed: 104:21 expected 3 to be 2
+     SAID PLAINLY: the red is the pinned count of writes (3 for 2). The line after it (bare is []) is not reached in that run;
+     that it too would be red there is NOT RUN.
+  b. s-broken-b.diff.txt: tools/seq.mjs 206 broken in two, the second line  listOf: 'draw' });
+     the test as on 8b160c0c5:  s-b1-present-test-on-broken-b.txt   6 passed of 6  (the fault goes unseen)
+     the new test:              s-b2-RED-new-test-on-broken-b.txt   1 failed, 5 passed: 71:32 seq.mjs ... not to match /listOf/
+GREEN: s-g-GREEN-new-test-clean.txt  6 passed of 6 on the clean tree at the commit.
+
+RUNS at 1affbd655, my sparse tree: the ten files 165 of 166 (s-h3-ten-files.txt; the one red parts.test.mjs 459:24, the
+  baseline's, green on the deputy's whole tree by n3698); tsc 0 (s-h3-tsc.txt, empty). The whole tree: NOT RUN by me.
+THE DIFF whole: raw-flag/s-test-diff.txt.
+
+WHAT THE SCAN STILL DOES NOT HOLD (UNKNOWN to it, said so that nobody reads more into it):
+  - a key written by its bare name (`{ standIns }` or `standIns,` with a variable of that name): not caught. None stands today
+    by my grep (the only variables of that name: gate-core.mjs 1071, status-run.mjs 109 and 110, neither in a record).
+  - a key put together from pieces (`['stand' + 'Ins']`), or a list spread in from another object: not caught.
+  - the word is looked for on the same line or the three after it, as before; a word further off reads as bare.
+  - the two parts-core lines are named by their whole text: any edit of either turns this test red until the name is brought
+    after it. That is meant (the lead's "by their text"), and it is a cost.

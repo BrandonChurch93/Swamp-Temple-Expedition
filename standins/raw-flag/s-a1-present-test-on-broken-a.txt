@@ -1,0 +1,10 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/record-list.test.mjs (6 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  06:57:30
+   Duration  681ms (transform 60ms, setup 0ms, import 462ms, tests 16ms, environment 0ms)
+

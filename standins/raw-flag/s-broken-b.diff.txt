@@ -1,0 +1,14 @@
+diff --git a/tools/seq.mjs b/tools/seq.mjs
+index 4759140fc..5cad2035f 100644
+--- a/tools/seq.mjs
++++ b/tools/seq.mjs
+@@ -203,7 +203,8 @@ async function main() {
+         drawSeconds += drawn.seconds; place += 1;
+       }
+     }
+-    record = recordOf(session, { tool: 'seq', drawnBy: readToolState(), tier, width: settings.width, height: settings.height, fps: settings.fps });
++    record = recordOf(session, { tool: 'seq', drawnBy: readToolState(), tier, width: settings.width, height: settings.height, fps: settings.fps,
++      listOf: 'draw' });
+   } catch (error) {
+     // A take that was refused, by the page or at the door, leaves no folder of frames behind it, not even an empty one.
+     // A take that brings a hand to the head at a later frame leaves none of the frames written before it.

@@ -1,0 +1,38 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/record-list.test.mjs (6 tests | 1 failed) 25ms
+     ✓ is the page's own: the same key and the same three values as src/capture/record-list.ts 3ms
+     ✓ reads a record without the word, or with a word that is none of the three, as the page as it opened 1ms
+     ✓ takes the list of a draw from the page's record only where the record says draw and holds its rows 1ms
+     ✓ stands beside the list recordOf copies from the page as it opened, and says opening: the records of seq, budget and determinism 2ms
+     ✓ is written by recordOf alone for seq, budget and determinism: each calls it and hands in no list and no word of its own 1ms
+     × is beside every list of stand-ins a tool writes into a record: no file under tools/ writes `standIns:` with no `listOf` on the same line or the three after it 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/record-list.test.mjs > the word in the records the tools write > is beside every list of stand-ins a tool writes into a record: no file under tools/ writes `standIns:` with no `listOf` on the same line or the three after it
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ tests/tools/record-list.test.mjs:104:21
+    102|     // Each named line stands in its file, once; a name that fits no l…
+    103|     expect(passedOver.sort((a, b) => a - b)).toEqual([0, 1, 2]);
+    104|     expect(written).toBe(2);
+       |                     ^
+    105|     expect(bare).toEqual([]);
+    106|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  06:57:54
+   Duration  738ms (transform 77ms, setup 0ms, import 509ms, tests 25ms, environment 0ms)
+
