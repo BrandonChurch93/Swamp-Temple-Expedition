@@ -1,6 +1,6 @@
 # hands_builder: report
 
-Written 9:14 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 9:34 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
 ## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
 
@@ -286,6 +286,13 @@ $ df -m . | tail -1: /dev/root          25189 23341      1578  94% /
 | `lantern.dropped.far` | first emulator file | 3.3626 UNDER | 4.4246 UNDER | 5.2720 |
 | `machete.take` (no. 1) | second emulator file | 4.3303 UNDER | 5.8686 | — |
 | `machete.take.past` (no. 2) | second emulator file | 4.2891 UNDER | 5.9250 | — |
+
+### What stands at the limit of n3741 (9:39 AM MT), written 9:34 AM MT from the clock, and what is not yet run
+
+- Run and ended: AFTER at 3, both emulator files (`after-emu1` rc 1 by its known finding, `after-emu2` rc 0); the reading at 3.4585, its first emulator file (`after3.4585-emu1` rc 0).
+- In flight: the reading at 3.4585, its second emulator file (`after3.4585-emu2`, since 8:55:39 AM MT). The key in my tree still reads 3.4585, uncommitted; it goes back to 3 when that run ends.
+- NOT YET RUN: AFTER at 3, the two desktop files (`tests/hands/reading-places.test.mjs`, `tests/hands/reading.test.mjs`); all four files BEFORE on main `6bb77535190828a032d26d6ceb7752ac7fada920`. So the 26 desktop records are not yet compared (UNKNOWN whether equal), and the figures BEFORE in the tables are my baseline of Dec 9 (read on the site of main `c660244ee`), not a reading of today on `6bb775351`. They come next, in that order, and stand here as each ends.
+- The sha256 of the four test files after the runs: not yet read (the runs are not over).
 
 ## The deputy's note n3740 (7:16 AM MT, Dec 10): my old folders read by git and du, and my least need. And slip 360.
 
@@ -580,7 +587,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: the one more reading at 3.4585 (n3745): its first emulator file is green (5.3434 and 5.2720); its second is in flight since 8:55:39 AM MT (about 50 minutes), then the key goes back to 3; then the two desktop files at 3; then BEFORE on main.
+- Next: the second emulator file at 3.4585 ends (in flight since 8:55:39 AM MT), then the key goes back to 3; then the two desktop files at 3; then BEFORE on main. At the limit of n3741 (9:39 AM MT) what stands is said under the proof, with what is not yet run.
 
 ## Asks
 
