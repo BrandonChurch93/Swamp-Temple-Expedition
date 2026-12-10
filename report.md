@@ -1,6 +1,6 @@
 # hands_builder: report
 
-Written 8:45 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 8:55 AM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
 ## The lead's word on my disk (the deputy's note n3741, 7:38 AM MT, Dec 10): one step on `hands-bake-wt`, then the proof of way 3
 
@@ -156,7 +156,8 @@ $ du -sm of each: 1982 /home/user/workspace/hands-turn-wt;962 /home/user/workspa
 |---|---|---|---|---|---|---|---|
 | `after-emu1` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator.test.mjs` | 7:44:49 AM | 7:55:00 AM | 1 | 611 | 1581 / 1579 |
 | `after-emu2` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator-others.test.mjs` | 7:55:15 AM | 8:45:06 AM | 0 | 2991 | 1579 / 1578 |
-| `after3.4585-emu1` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator.test.mjs` | 8:45:26 AM | in flight | | | 1578 / |
+| `after3.4585-emu1` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator.test.mjs` | 8:45:26 AM | 8:55:32 AM | 0 | 606 | 1578 / 1577 |
+| `after3.4585-emu2` | `8a5d88116979acbffd4b908a7add6ce32b1fa954` | `SHOWCASE_FREE_LEAST_MB=600 npx vitest run tests/hands/reading-emulator-others.test.mjs` | 8:55:39 AM | in flight | | | 1577 / |
 
 - Who: hands_builder, on its own machine. Each run's own lines are `records/n3741/<run>.log.txt`; each record a run left is `records/n3741/<tree>/<name>.json`; sha256 of each in `records/n3741/sha256.txt`.
 
@@ -206,14 +207,14 @@ $ df -m . | tail -1: /dev/root          25189 23341      1578  94% /
 
 ### The first emulator file, `tests/hands/reading-emulator.test.mjs`: every line (letters against the shadow round them, to 1; least 4.5)
 
-| Line | Held | Dec 9 (the site of main `c660244ee`, my baseline) | AFTER at 3 (`8a5d88116`) | Ground, letters, shadow (the newest reading) |
-|---|---|---|---|---|
-| `machete.dropped.far` | held | 3.3584 | 4.4912 | 0.2978, 0.6957, 0.1160 |
-| `machete.dropped` | beside | 7.9993 | 8.0923 | 0.0160, 0.4659, 0.0137 |
-| `lantern.dropped.far` | held | 3.3626 | 4.4246 | 0.3001, 0.6941, 0.1182 |
-| `lantern.dropped` | beside | 5.4213 | 5.6740 | 0.0418, 0.4599, 0.0399 |
-| `lantern.leftBehind` | held | 8.8652 | 9.1637 | 0.0147, 0.6121, 0.0223 |
-| `machete.leftBehind` | held | 8.5318 | 9.2796 | 0.0149, 0.6450, 0.0249 |
+| Line | Held | Dec 9 (the site of main `c660244ee`, my baseline) | AFTER at 3 (`8a5d88116`) | AFTER at 3.4585 (`8a5d88116`, the key alone moved, uncommitted) | Ground, letters, shadow (the newest reading) |
+|---|---|---|---|---|---|
+| `machete.dropped.far` | held | 3.3584 | 4.4912 | 5.3434 | 0.2978, 0.6957, 0.0896 |
+| `machete.dropped` | beside | 7.9993 | 8.0923 | 8.0923 | 0.0160, 0.4659, 0.0137 |
+| `lantern.dropped.far` | held | 3.3626 | 4.4246 | 5.2720 | 0.3001, 0.6941, 0.0911 |
+| `lantern.dropped` | beside | 5.4213 | 5.6740 | 5.6740 | 0.0418, 0.4599, 0.0399 |
+| `lantern.leftBehind` | held | 8.8652 | 9.1637 | 9.3389 | 0.0147, 0.6121, 0.0209 |
+| `machete.leftBehind` | held | 8.5318 | 9.2796 | 9.4895 | 0.0149, 0.6450, 0.0232 |
 
 ### The second emulator file, `tests/hands/reading-emulator-others.test.mjs`: every line, by its number in the file's own list
 
@@ -279,12 +280,12 @@ $ df -m . | tail -1: /dev/root          25189 23341      1578  94% /
 
 ### Every line under 4.5 in any reading, with each of its figures
 
-| Line | File | Dec 9 (the site of main `c660244ee`, my baseline) | AFTER at 3 (`8a5d88116`) |
-|---|---|---|---|
-| `machete.dropped.far` | first emulator file | 3.3584 UNDER | 4.4912 UNDER |
-| `lantern.dropped.far` | first emulator file | 3.3626 UNDER | 4.4246 UNDER |
-| `machete.take` (no. 1) | second emulator file | 4.3303 UNDER | 5.8686 |
-| `machete.take.past` (no. 2) | second emulator file | 4.2891 UNDER | 5.9250 |
+| Line | File | Dec 9 (the site of main `c660244ee`, my baseline) | AFTER at 3 (`8a5d88116`) | AFTER at 3.4585 (`8a5d88116`, the key alone moved, uncommitted) |
+|---|---|---|---|---|
+| `machete.dropped.far` | first emulator file | 3.3584 UNDER | 4.4912 UNDER | 5.3434 |
+| `lantern.dropped.far` | first emulator file | 3.3626 UNDER | 4.4246 UNDER | 5.2720 |
+| `machete.take` (no. 1) | second emulator file | 4.3303 UNDER | 5.8686 | — |
+| `machete.take.past` (no. 2) | second emulator file | 4.2891 UNDER | 5.9250 | — |
 
 ## The deputy's note n3740 (7:16 AM MT, Dec 10): my old folders read by git and du, and my least need. And slip 360.
 
@@ -579,7 +580,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: the one more reading at 3.4585 (n3745): its first emulator file is in flight since 8:45:26 AM MT (about 10 minutes), then its second (about 50 minutes), then the key back to 3; then the two desktop files at 3; then BEFORE on main.
+- Next: the one more reading at 3.4585 (n3745): its first emulator file is green (5.3434 and 5.2720); its second is in flight since 8:55:39 AM MT (about 50 minutes), then the key goes back to 3; then the two desktop files at 3; then BEFORE on main.
 
 ## Asks
 
