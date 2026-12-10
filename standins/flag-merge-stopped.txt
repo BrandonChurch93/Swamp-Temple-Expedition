@@ -1,0 +1,65 @@
+THE FLAG MERGE: STOPPED BEFORE THE COMMIT (n3694: "If the merge needs an expect to change value beyond those
+ruled, stop and mail me first."). tools_builder, 11:37 PM MT, Dec 9, 2026. Nothing committed, nothing pushed of it.
+
+WHERE IT LIES. out/work/water-wt (sparse), local branch agent/tools-record-list-flag at 37b227ad9, with
+git merge --no-commit --no-ff bbf42429e run by hand (merge-base c660244ee; bbf42429e is one commit, three files).
+The trial as it lies, readable by git on this branch: standins/raw-flag/trial-diff-against-37b227ad9.txt.
+
+WHY EXPECTS MUST CHANGE VALUE. Each side added keys to what thingsOf returns: 37b227ad9 has builtSheets and
+builtSheetParts (and listOf beside things in a still's record), bbf42429e has flaggedModels. Each side's toEqual
+lines name its own keys only. One function answers both, so every toEqual of things gains the other side's keys.
+Every key gained says 0 or 'draw'. NO COUNT CHANGES. NO SENTENCE EXPECT (toBe, toContain of a line) CHANGES.
+
+THE EXPECTS, by the number on their own parent (old and new text of each, whole: standins/raw-flag/moved-lines-flag.txt)
+ A. The clashed lines, where git gave two texts and the trial takes both sides' keys together:
+    tests/tools/still-says.test.mjs 12, 13 (the same numbers on both parents);
+    tests/tools/still.test.mjs 275, 280 on 37b227ad9 = 274, 279 on bbf42429e.
+    On 37b227ad9 they gain flaggedModels: 0; on bbf42429e they gain builtSheets: 0, builtSheetParts: 0 and, in
+    still.test.mjs, listOf: 'draw'. still.test.mjs 276 on 37b227ad9 (toHaveLength(0), ruled at 10:51 PM) is kept;
+    bbf42429e's 275 read toHaveLength(1).
+ B. Lines of 37b227ad9 outside any clash, each gains flaggedModels: 0:
+    tests/tools/still.test.mjs 304; tests/tools/still-sheets.test.mjs 13, 14.
+ C. Lines of bbf42429e outside any clash:
+    tests/tools/still-says.test.mjs 18, 19 gain builtSheets: 0, builtSheetParts: 0;
+    tests/tools/still.test.mjs 302, 308 gain listOf: 'draw', builtSheets: 0, builtSheetParts: 0.
+ That is 7 expect lines of the first parent and 8 of the second (4 of them the same lines).
+ MEASURED, RED FIRST (t3): the code and rows merged, each expect as it stands on its own parent (37b227ad9's text
+ at A): 6 of 41 red, rc 1: still-says.test 12:99, 18:82; still-sheets.test 13:77; still.test 275:28, 304:25,
+ 367:25 (a case stops at its first red line). GREEN with the keys (t4): 41 of 41, rc 0.
+
+LINES THAT ARE NO EXPECT (rows handed in; each row now names both keys, since thingsOf refuses a row that lacks one)
+ On 37b227ad9: still-says.test.mjs 7 (the helper part gains a third argument flaggedModels = 0, sheets moves to
+ the fourth; no call of that side hands a third); still-sheets.test.mjs 7, 26; still.test.mjs 264, 265, 293,
+ 306, 335, 346 (each gains flaggedModels: 0).
+ On bbf42429e: still-says.test.mjs 7, 25; still.test.mjs 263, 264, 292, 310 (each gains sheets: 0).
+ still-sheets.test.mjs 26 and still.test.mjs 306 (37b227ad9), 310 (bbf42429e) are not needed for green: they keep
+ each case proving its own key (a row that lacks only its sheets, or only its flag, is refused). Say if they go.
+ NOT TOUCHED: tests/tools/record-list.test.mjs, parts.test.mjs, gate-phase2.test.mjs, every other test file.
+
+THE CLASHES AND HOW THE TRIAL SETTLES EACH (8 places in 3 files)
+ tools/lib/still-says.mjs, 2: (1) thingsOf: both checks kept (pieces, models, flaggedModels whole and flaggedModels
+ at most models, from bbf42429e; sheets a whole number, from 37b227ad9); a stand-in part is one with pieces or
+ flagged models, a built part one with models beyond the flagged, sheets counted as on 37b227ad9; the comment
+ joined. (2) standInLine: bbf42429e's words for the flag kept, 37b227ad9's words for sheets kept; "every thing in
+ the list ... stands in" and "the world is drawn grey" only where the list holds no built model AND no built
+ sheet (C3: a built sheet never takes STAND-IN away; a list with a flagged model and a sheet says STAND-IN in part).
+ tests/tools/still-says.test.mjs, 2: the helper (line 7) and the two lines of A.
+ tests/tools/still.test.mjs, 4: the rows at 264, 265; the lines of A; then, where git cut the two new cases at
+ their common inner lines: 37b227ad9's sheets case whole, its N1 to N3 whole, then bbf42429e's flag case whole
+ as its own case (its text letter for letter but for the lines named above).
+
+RUN ON THE TRIAL (tools_builder, water-wt, sparse; raw under standins/raw-flag/)
+ MEASURED: the ten named files 164 of 165, rc 1; the one red is the baseline's, tests/tools/parts.test.mjs 459:24
+ (sparse tree; red before any change of mine, green on the deputy's tree by its word). tsc rc 0.
+ MEASURED, broken copies of the merged still-says.mjs, three files: a row without sheets read as 0: 2 red;
+ a row without the flag read as 0: 2 red; a flagged model counted as built: 3 red; no sheet counted: 4 red.
+ NOT HELD BY ANY TEST: a list with a flagged model AND a built sheet (broken copy fb4, a sheet takes "in part"
+ away there: 0 red). A case for it would be a new expect; it is not in the merge. FORECAST: one case, on your word.
+ NOT RUN: the page test; the whole of tests/tools; anything drawn.
+
+ANOTHER WAY, NOT LAID, for the lead to refuse or take: thingsOf leaves a key out where it is 0. Then B and C keep
+their text but for listOf at 302, 308, and the four lines of A lose a key on each side instead. It bends the code
+to the tests and makes a reader tell "0" from "not said"; I do not propose it.
+
+ASKED: yes or no to A, B and C as listed, and to the rows. On yes: the merge commit (two parents, nothing else
+in it), red first then green in raw logs, pushed as agent/tools-record-list-flag, handed in as n3694 says.

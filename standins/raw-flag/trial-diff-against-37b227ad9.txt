@@ -1,0 +1,259 @@
+diff --git a/tests/tools/still-says.test.mjs b/tests/tools/still-says.test.mjs
+index 76990e6bf..f844ab336 100644
+--- a/tests/tools/still-says.test.mjs
++++ b/tests/tools/still-says.test.mjs
+@@ -4,15 +4,28 @@
+ import { describe, expect, it } from 'vitest';
+ import { cameraLine, placeOf, standInLine, thingsOf } from '../../tools/lib/still-says.mjs';
+ 
+-const part = (pieces, models, sheets = 0) => ({ part: `p${pieces}.${models}.${sheets}`, unit: 'a unit', pieces, models, sheets, ball: null });
++const part = (pieces, models, flaggedModels = 0, sheets = 0) => ({ part: `p${pieces}.${models}.${flaggedModels}.${sheets}`, unit: 'a unit', pieces, models, flaggedModels, sheets, ball: null });
+ const WHOLE = '  STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet.';
+ 
+ describe('what a still of the world holds', () => {
+   it('is counted from the page\'s list: stand-in pieces and their parts, built models and their parts, and the models left out', () => {
+-    expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+-    expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 0 });
++    expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, flaggedModels: 0, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
++    expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, flaggedModels: 0, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 0 });
+     expect(thingsOf([part(1, 0)], undefined).builtLeftOut).toBe(null);
+   });
++  it('counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says how many such files there are', () => {
++    // One part drawn grey; one part of two files, one of them under the flag; one part whose only file is under the flag; one part built.
++    expect(thingsOf([part(2, 0), part(0, 2, 1), part(0, 1, 1), part(0, 3)], [])).toEqual({ standInPieces: 4, standInParts: 3, flaggedModels: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 0 });
++    expect(thingsOf([part(0, 1, 1)], [])).toEqual({ standInPieces: 1, standInParts: 1, flaggedModels: 1, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 0 });
++    // The broken copy of the count: read as the list was read before, the flagged file is a built model and no stand-in.
++    expect(thingsOf([part(0, 1, 1)], []).builtModels).not.toBe(1);
++    expect(thingsOf([part(0, 1, 1)], []).standInPieces).not.toBe(0);
++  });
++  it('is not counted from a row that does not say how many of its models carry the flag, or says more than it has models', () => {
++    const row = { part: 'x', unit: 'a unit', pieces: 1, models: 1, sheets: 0, ball: null };
++    for (const broken of [[row], [{ ...row, flaggedModels: '0' }], [{ ...row, flaggedModels: 1.5 }], [{ ...row, flaggedModels: -1 }], [{ ...row, flaggedModels: 2 }], [part(1, 0), row]]) expect(thingsOf(broken, [])).toBe(null);
++    expect(thingsOf([{ ...row, flaggedModels: 1 }], [])).not.toBe(null);
++  });
+   it('is not counted from what is no such list: nothing, an object, a list with a row that has no counts', () => {
+     for (const broken of [null, undefined, { tick: 0 }, 'parts', [part(1, 0), { part: 'x' }], [{ part: 'x', pieces: '2', models: 0 }]]) expect(thingsOf(broken, [])).toBe(null);
+   });
+@@ -35,6 +48,21 @@ describe('the line that says what stands in', () => {
+     expect(standInLine({ drawsWorld: true, record: { standIn: false }, things: null })).toBe(null);
+     expect(standInLine({ drawsWorld: true, record: { standIn: false }, things: thingsOf([], []) })).toBe(null);
+   });
++  it('names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it that it is drawn grey or built', () => {
++    // Beside built things: the flagged file is among the stand-in pieces; the built count does not hold it.
++    expect(standInLine({ drawsWorld: true, record, things: thingsOf([part(2, 0), part(0, 1, 1), part(0, 3)], []) })).toBe('  STAND-IN in part: the list the picture is drawn from names 3 built models of 1 part, and 3 stand-in pieces of 2 parts beside them (2 drawn grey, 1 a made file that carries the flag of a stand-in), which stand in for what is not built yet.');
++    expect(standInLine({ drawsWorld: true, record, things: thingsOf([part(1, 0), part(0, 2, 2), part(0, 1)], [{}]) })).toBe('  STAND-IN in part: the list the picture is drawn from names 1 built model of 1 part, and 3 stand-in pieces of 2 parts beside them (1 drawn grey, 2 made files that carry the flag of a stand-in), which stand in for what is not built yet. 1 model the list names is left out of the picture (modelsLeftOut in the record, which does not say whether a model left out carries the flag).');
++    // With no built thing: every thing stands in, and the whole world is NOT said to be drawn grey.
++    expect(standInLine({ drawsWorld: true, record, things: thingsOf([part(2, 0), part(0, 1, 1)], []) })).toBe('  STAND-IN: every thing in the list the picture is drawn from stands in for what is not built yet: 3 stand-in pieces of 2 parts (2 drawn grey, 1 a made file that carries the flag of a stand-in).');
++    expect(standInLine({ drawsWorld: true, record, things: thingsOf([part(2, 0), part(0, 1, 1)], []) })).not.toBe(WHOLE);
++    // A list of flagged files alone is no list without stand-ins: the line of a wholly built world is not said of it.
++    for (const list of [[part(0, 1, 1)], [part(0, 2, 2), part(0, 1, 1)], [part(0, 2, 1)]]) {
++      const line = standInLine({ drawsWorld: true, record, things: thingsOf(list, []) });
++      expect(line).toMatch(/^  STAND-IN/);
++      expect(line).not.toMatch(/No stand-in piece/);
++    }
++    expect(standInLine({ drawsWorld: true, record, things: thingsOf([part(0, 1, 1)], []) })).toBe('  STAND-IN: every thing in the list the picture is drawn from stands in for what is not built yet: 1 stand-in piece of 1 part (0 drawn grey, 1 a made file that carries the flag of a stand-in).');
++  });
+   it('keeps the heavy test scene\'s line as it was', () => {
+     expect(standInLine({ drawsWorld: false, record: { standIn: true, standsInFor: null }, things: null })).toBe('  STAND-IN: this is the heavy test scene.');
+     expect(standInLine({ drawsWorld: false, record: { standIn: true, standsInFor: 'a.view' }, things: null })).toBe('  STAND-IN: this is the heavy test scene, standing in for the view a.view, which is not built.');
+diff --git a/tests/tools/still-sheets.test.mjs b/tests/tools/still-sheets.test.mjs
+index 5680fd7b8..5ef7e6d58 100644
+--- a/tests/tools/still-sheets.test.mjs
++++ b/tests/tools/still-sheets.test.mjs
+@@ -4,14 +4,14 @@
+ import { describe, expect, it } from 'vitest';
+ import { standInLine, thingsOf } from '../../tools/lib/still-says.mjs';
+ 
+-const row = (part, pieces, models, sheets) => ({ part, unit: 'a unit', pieces, models, sheets, ball: null });
++const row = (part, pieces, models, sheets) => ({ part, unit: 'a unit', pieces, models, flaggedModels: 0, sheets, ball: null });
+ const WHOLE = '  STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet.';
+ const record = { standIn: true };
+ 
+ describe('a built sheet of water in what a still of the world holds', () => {
+   it('is counted beside the stand-in pieces and the built models: the sheets and the parts they are of', () => {
+-    expect(thingsOf([row('a.post', 1, 0, 0), row('a.water', 0, 0, 1)], [])).toEqual({ standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: 0 });
+-    expect(thingsOf([row('a.water', 0, 0, 2), row('a.pool', 0, 0, 1), row('a.rail', 0, 2, 0)], [])).toEqual({ standInPieces: 0, standInParts: 0, builtModels: 2, builtParts: 1, builtSheets: 3, builtSheetParts: 2, builtLeftOut: 0 });
++    expect(thingsOf([row('a.post', 1, 0, 0), row('a.water', 0, 0, 1)], [])).toEqual({ standInPieces: 1, standInParts: 1, flaggedModels: 0, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: 0 });
++    expect(thingsOf([row('a.water', 0, 0, 2), row('a.pool', 0, 0, 1), row('a.rail', 0, 2, 0)], [])).toEqual({ standInPieces: 0, standInParts: 0, flaggedModels: 0, builtModels: 2, builtParts: 1, builtSheets: 3, builtSheetParts: 2, builtLeftOut: 0 });
+   });
+   it('does not say the whole world is drawn grey of a list that names a built sheet and no built model', () => {
+     const line = standInLine({ drawsWorld: true, record, things: thingsOf([row('a.post', 1, 0, 0), row('a.water', 0, 0, 1)], []) });
+@@ -23,7 +23,7 @@ describe('a built sheet of water in what a still of the world holds', () => {
+     expect(standInLine({ drawsWorld: true, record: { standIn: false }, things: thingsOf([row('a.water', 0, 0, 2)], []) })).toBe('  No stand-in piece is in the list the picture is drawn from: it names 2 built sheets of water of 1 part.');
+   });
+   it('is not counted from a row that does not say how many sheets it has, or says it in no whole number', () => {
+-    expect(thingsOf([{ part: 'a.water', unit: 'a unit', pieces: 0, models: 0, ball: null }], [])).toBe(null);
++    expect(thingsOf([{ part: 'a.water', unit: 'a unit', pieces: 0, models: 0, flaggedModels: 0, ball: null }], [])).toBe(null);
+     expect(thingsOf([{ part: 'a.water', unit: 'a unit', sheets: 1, ball: null }], [])).toBe(null);
+     expect(thingsOf([row('a.water', 0, 0, '1')], [])).toBe(null);
+   });
+diff --git a/tests/tools/still.test.mjs b/tests/tools/still.test.mjs
+index 311e29643..d7848d416 100644
+--- a/tests/tools/still.test.mjs
++++ b/tests/tools/still.test.mjs
+@@ -261,8 +261,8 @@ describe('npm run still -- --scene world --view <view>', () => {
+ 
+   it('says the world is drawn grey only where the page\'s list names no built thing; where it names some, it counts both, in the line and in the record', async () => {
+     const unit = units[0];
+-    const grey = [{ part: 'a.plank', unit, pieces: 2, models: 0, sheets: 0, ball: null }, { part: 'a.post', unit, pieces: 1, models: 0, sheets: 0, ball: null }];
+-    const mixed = [...grey, { part: 'a.rail', unit, pieces: 0, models: 1, sheets: 0, ball: null }, { part: 'a.rope', unit, pieces: 0, models: 3, sheets: 0, ball: null }];
++    const grey = [{ part: 'a.plank', unit, pieces: 2, models: 0, flaggedModels: 0, sheets: 0, ball: null }, { part: 'a.post', unit, pieces: 1, models: 0, flaggedModels: 0, sheets: 0, ball: null }];
++    const mixed = [...grey, { part: 'a.rail', unit, pieces: 0, models: 1, flaggedModels: 0, sheets: 0, ball: null }, { part: 'a.rope', unit, pieces: 0, models: 3, flaggedModels: 0, sheets: 0, ball: null }];
+     const whole = 'STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet.';
+     const ask = async (parts, more = {}) => {
+       const page = pageOf({ stillSays: says({ standIn: true, ...more }), parts });
+@@ -272,12 +272,12 @@ describe('npm run still -- --scene world --view <view>', () => {
+     };
+     const allGrey = await ask(grey);
+     expect(allGrey.text).toContain(whole);
+-    expect(allGrey.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
++    expect(allGrey.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, flaggedModels: 0, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+     expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(0);
+     const both = await ask(mixed, { modelsLeftOut: [{ file: 'a/rope.glb', why: 'a file that failed' }] });
+     expect(both.text).not.toContain(whole);
+     expect(both.text).toContain('STAND-IN in part: the list the picture is drawn from names 4 built models of 2 parts, and 3 stand-in pieces of 2 parts drawn grey beside them, which stand in for what is not built yet. 1 built model the list names is left out of the picture (modelsLeftOut in the record).');
+-    expect(both.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
++    expect(both.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, flaggedModels: 0, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+     const allBuilt = await ask(mixed.slice(2), { modelsLeftOut: [] });
+     expect(allBuilt.text).not.toContain('STAND-IN');
+     expect(allBuilt.text).toContain('No stand-in piece is in the list the picture is drawn from: it names 4 built models of 2 parts.');
+@@ -290,7 +290,7 @@ describe('npm run still -- --scene world --view <view>', () => {
+ 
+   it('counts a built sheet of water that the page\'s list names, in the line and in the record; a list whose rows do not say their sheets is refused, never read as one without a sheet', async () => {
+     const unit = units[0];
+-    const row = (part, pieces, models, sheets) => ({ part, unit, pieces, models, sheets, ball: null });
++    const row = (part, pieces, models, sheets) => ({ part, unit, pieces, models, flaggedModels: 0, sheets, ball: null });
+     const ask = async (parts) => {
+       const page = pageOf({ stillSays: says({ standIn: true }), parts });
+       const lines = [];
+@@ -301,9 +301,9 @@ describe('npm run still -- --scene world --view <view>', () => {
+     const some = await ask([row('a.post', 1, 0, 0), row('a.water', 0, 0, 1)]);
+     expect(some.text).not.toContain('the world is drawn grey');
+     expect(some.text).toContain('STAND-IN in part: the list the picture is drawn from names 1 built sheet of water of 1 part, and 1 stand-in piece of 1 part drawn grey beside them, which stand in for what is not built yet.');
+-    expect(some.things).toEqual({ listOf: 'draw', standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: null });
++    expect(some.things).toEqual({ listOf: 'draw', standInPieces: 1, standInParts: 1, flaggedModels: 0, builtModels: 0, builtParts: 0, builtSheets: 1, builtSheetParts: 1, builtLeftOut: null });
+     // A page whose rows do not say their sheets (a build from before the key): the list is refused.
+-    const old = await ask([{ part: 'a.post', unit, pieces: 1, models: 0, ball: null }]);
++    const old = await ask([{ part: 'a.post', unit, pieces: 1, models: 0, flaggedModels: 0, ball: null }]);
+     expect(old.things).toBe(null);
+     expect(old.text).not.toContain('the world is drawn grey');
+     expect(old.text).toContain('STAND-IN: the page flags the world as a stand-in and gave no list of what its picture is drawn from');
+@@ -332,7 +332,7 @@ describe('npm run still -- --scene world --view <view>', () => {
+     const unit = units[0];
+     // A build from before the word: the record of its still names no list, so the page is asked, and what it answers
+     // after a still of a view is of its own run again. Never said by silence, never said of the draw.
+-    const page = pageOf({ stillSays: says({ standIn: true }), after: [{ part: 'a.post', unit, pieces: 1, models: 0, sheets: 0, ball: null }] });
++    const page = pageOf({ stillSays: says({ standIn: true }), after: [{ part: 'a.post', unit, pieces: 1, models: 0, flaggedModels: 0, sheets: 0, ball: null }] });
+     const made = await runStill({ flags: { out, scene: WORLD_ADDRESS.scene, view: judged }, config, capture: page, say: () => undefined });
+     expect(page.calls.filter((c) => c.asks === 'parts')).toHaveLength(1);
+     expect(made.record.things).toMatchObject({ standInPieces: 1, standInParts: 1, builtModels: 0, builtParts: 0 });
+@@ -343,7 +343,7 @@ describe('npm run still -- --scene world --view <view>', () => {
+ 
+   it('still asks the page once after the draw of a frame, as before, and says its counts are of the frame\'s tick and its list of the page as it opened', async () => {
+     const unit = units[0];
+-    const page = pageOf({ after: [{ part: 'a.post', unit, pieces: 1, models: 0, sheets: 0, ball: null }, { part: 'a.rail', unit, pieces: 0, models: 2, sheets: 0, ball: null }] });
++    const page = pageOf({ after: [{ part: 'a.post', unit, pieces: 1, models: 0, flaggedModels: 0, sheets: 0, ball: null }, { part: 'a.rail', unit, pieces: 0, models: 2, flaggedModels: 0, sheets: 0, ball: null }] });
+     const made = await still(page, { scene: WORLD_ADDRESS.scene, preset: unit, tier: 'rough' });
+     expect(page.calls.filter((c) => c.asks === 'parts')).toHaveLength(1);
+     expect(made.record.things).toMatchObject({ standInPieces: 1, standInParts: 1, builtModels: 2, builtParts: 1 });
+@@ -352,6 +352,31 @@ describe('npm run still -- --scene world --view <view>', () => {
+     expect(Object.hasOwn(made.record, 'standIns')).toBe(false);
+   });
+ 
++  it('names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is counted with the stand-in pieces and never as built', async () => {
++    const unit = units[0];
++    const row = (part, pieces, models, flaggedModels) => ({ part, unit, pieces, models, flaggedModels, sheets: 0, ball: null });
++    const ask = async (parts) => {
++      const page = pageOf({ stillSays: says({ standIn: true }), parts });
++      const lines = [];
++      const made = await runStill({ flags: { out, scene: WORLD_ADDRESS.scene, view: judged }, config, capture: page, say: (line) => lines.push(line) });
++      return { text: lines.join('\n'), things: made.record.things };
++    };
++    // A plank drawn grey, a rail whose file is drawn under the flag, a rope that is built.
++    const some = await ask([row('a.plank', 2, 0, 0), row('a.rail', 0, 1, 1), row('a.rope', 0, 3, 0)]);
++    expect(some.text).toContain('STAND-IN in part: the list the picture is drawn from names 3 built models of 1 part, and 3 stand-in pieces of 2 parts beside them (2 drawn grey, 1 a made file that carries the flag of a stand-in), which stand in for what is not built yet.');
++    expect(some.things).toEqual({ listOf: 'draw', standInPieces: 3, standInParts: 2, flaggedModels: 1, builtModels: 3, builtParts: 1, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
++    // Every model of the list under the flag: the still says STAND-IN, and not that no stand-in piece is in the list.
++    const all = await ask([row('a.rail', 0, 1, 1), row('a.rope', 0, 3, 3)]);
++    expect(all.text).toContain('STAND-IN: every thing in the list the picture is drawn from stands in for what is not built yet: 4 stand-in pieces of 2 parts (0 drawn grey, 4 made files that carry the flag of a stand-in).');
++    expect(all.text).not.toContain('No stand-in piece');
++    expect(all.text).not.toContain('the world is drawn grey');
++    expect(all.things).toEqual({ listOf: 'draw', standInPieces: 4, standInParts: 2, flaggedModels: 4, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
++    // A page of a build that does not say which models carry the flag: nothing is counted, and the line says so.
++    const old = await ask([{ part: 'a.rail', unit, pieces: 0, models: 1, sheets: 0, ball: null }]);
++    expect(old.things).toBe(null);
++    expect(old.text).toContain('STAND-IN: the page flags the world as a stand-in and gave no list of what its picture is drawn from');
++  });
++
+   it('writes no still of a view that names no state, of a page that does not say the state, or of another tick than the state\'s', async () => {
+     const cases = [
+       [says({ state: null, tick: 0, note: 'The view names no state: this is the world at the tick it stands at.' }), /names no state \(views\.[\w.]+\.state of the config: \{ preset, tick \}\), so the page drew the world as it happens to stand, at tick 0.*No still is written\. The page's line: The view names no state/],
+diff --git a/tools/lib/still-says.mjs b/tools/lib/still-says.mjs
+index 804651740..6c69588cf 100644
+--- a/tools/lib/still-says.mjs
++++ b/tools/lib/still-says.mjs
+@@ -9,21 +9,29 @@ const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+ 
+ /**
+  * What a still of the world holds, counted from the list the page says its picture is drawn from (each part with its
+- * stand-in `pieces`, its built `models` and its built `sheets` of water, src/core/standins.ts, partsOfList) and from the record's `modelsLeftOut`.
++ * stand-in `pieces`, its `models`, how many of those carry the flag of a stand-in, `flaggedModels`, and its built
++ * `sheets` of water; src/core/standins.ts, partsOfList) and from the record's `modelsLeftOut`. A model that carries
++ * the flag is a made file drawn for a part that is still a stand-in: it is counted as a stand-in piece, never as a
++ * built model (kit/addenda, addendum 005, rule 54; the lead's ruling of Dec 9, 2026, note n3645), and `flaggedModels`
++ * says how many of the stand-in pieces are such files. A row that does not say how many of its models carry the
++ * flag, or does not name its sheets, is no row of such a list: it is refused, never read as none.
+  * Null where the page gave no such list: then nothing is said of what is built. The list is the whole world's, not
+  * only what lies inside the picture's edges, and the lines say "the list", never "the picture". Which state it is of
+  * is the caller's to say (tools/still.mjs; tools/lib/record-list.mjs): the still's own draw where the page's record
+  * of the draw holds the list.
+  */
+ export function thingsOf(parts, modelsLeftOut) {
+-  if (!Array.isArray(parts) || parts.some((p) => !isObject(p) || !Number.isInteger(p.pieces) || !Number.isInteger(p.models) || !Number.isInteger(p.sheets))) return null;
+-  const standIn = parts.filter((p) => p.pieces > 0);
+-  const built = parts.filter((p) => p.models > 0);
++  const whole = (n) => Number.isInteger(n) && n >= 0;
++  if (!Array.isArray(parts) || parts.some((p) => !isObject(p) || !whole(p.pieces) || !whole(p.models) || !whole(p.flaggedModels) || p.flaggedModels > p.models || !Number.isInteger(p.sheets))) return null;
++  const standIn = parts.filter((p) => p.pieces + p.flaggedModels > 0);
++  const built = parts.filter((p) => p.models - p.flaggedModels > 0);
+   const sheets = parts.filter((p) => p.sheets > 0);
+   return {
+-    standInPieces: standIn.reduce((n, p) => n + p.pieces, 0),
++    standInPieces: standIn.reduce((n, p) => n + p.pieces + p.flaggedModels, 0),
+     standInParts: standIn.length,
+-    builtModels: built.reduce((n, p) => n + p.models, 0),
++    // How many of the stand-in pieces are made files that carry the flag: these are not drawn grey.
++    flaggedModels: parts.reduce((n, p) => n + p.flaggedModels, 0),
++    builtModels: built.reduce((n, p) => n + p.models - p.flaggedModels, 0),
+     builtParts: built.length,
+     // The built sheets of water (a thing that says it is water and is no stand-in) and the parts they are of.
+     builtSheets: sheets.reduce((n, p) => n + p.sheets, 0),
+@@ -35,19 +43,25 @@ export function thingsOf(parts, modelsLeftOut) {
+ 
+ /**
+  * The line that says what stands in, or null where nothing does. `record` is the page's record of the still,
+- * `things` what thingsOf made of the page's list. Grey is said of the whole world only where no built thing is drawn.
++ * `things` what thingsOf made of the page's list. Grey is said of the whole world only where no built thing is drawn
++ * and no stand-in piece is a made file; a made file that carries the flag is named among the stand-in pieces, and
++ * the line says how many of the stand-in pieces are drawn grey and how many are such files. The record's
++ * `modelsLeftOut` names files and not their flags: where the list holds a flagged model, the models left out are
++ * not called built.
+  */
+ export function standInLine({ drawsWorld, record, things }) {
+   if (!drawsWorld) return record?.standIn ? `  STAND-IN: this is the heavy test scene${record.standsInFor ? `, standing in for the view ${record.standsInFor}, which is not built` : ''}.` : null;
+   if (things === null || things === undefined) return record?.standIn ? '  STAND-IN: the page flags the world as a stand-in and gave no list of what its picture is drawn from: which of its things are built is not said here.' : null;
+-  const leftOut = things.builtLeftOut ? ` ${count(things.builtLeftOut, 'built model')} the list names ${things.builtLeftOut === 1 ? 'is' : 'are'} left out of the picture (modelsLeftOut in the record).` : '';
++  const leftOut = things.builtLeftOut ? ` ${count(things.builtLeftOut, things.flaggedModels ? 'model' : 'built model')} the list names ${things.builtLeftOut === 1 ? 'is' : 'are'} left out of the picture (modelsLeftOut in the record${things.flaggedModels ? ', which does not say whether a model left out carries the flag' : ''}).` : '';
+   const models = `${count(things.builtModels, 'built model')} of ${count(things.builtParts, 'part')}`;
+   const sheets = `${count(things.builtSheets, 'built sheet of water', 'built sheets of water')} of ${count(things.builtSheetParts, 'part')}`;
+   const built = things.builtSheets === 0 ? models : things.builtModels === 0 ? sheets : `${models} and ${sheets}`;
+   const grey = `${count(things.standInPieces, 'stand-in piece')} of ${count(things.standInParts, 'part')}`;
++  const flagged = things.flaggedModels ? ` (${things.standInPieces - things.flaggedModels} drawn grey, ${things.flaggedModels} ${things.flaggedModels === 1 ? 'a made file that carries' : 'made files that carry'} the flag of a stand-in)` : '';
++  if (things.builtModels === 0 && things.builtSheets === 0 && flagged) return `  STAND-IN: every thing in the list the picture is drawn from stands in for what is not built yet: ${grey}${flagged}.${leftOut}`;
+   if (things.builtModels === 0 && things.builtSheets === 0) return things.standInPieces > 0 || record?.standIn ? '  STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet.' : null;
+   if (things.standInPieces === 0) return `  No stand-in piece is in the list the picture is drawn from: it names ${built}.${leftOut}`;
+-  return `  STAND-IN in part: the list the picture is drawn from names ${built}, and ${grey} drawn grey beside them, which stand in for what is not built yet.${leftOut}`;
++  return `  STAND-IN in part: the list the picture is drawn from names ${built}, and ${grey}${flagged ? ` beside them${flagged}` : ' drawn grey beside them'}, which stand in for what is not built yet.${leftOut}`;
+ }
+ 
+ /** The place a view names, as the page's record of the still has it (`place`), or null: where the walker stands and what he looks at. */

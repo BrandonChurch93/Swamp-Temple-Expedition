@@ -1,0 +1,107 @@
+RUN BY tools_builder, 11:35:15 PM MT, Dec 9, out/work/water-wt, the trial merge of bbf42429e into 37b227ad9 (uncommitted), a BROKEN COPY of tools/lib/still-says.mjs: '!whole(p.flaggedModels) || p.flaggedModels > p.models || ' replaced by '!whole(p.flaggedModels ?? 0) || (p.flaggedModels ?? 0) > p.models || '
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/still.test.mjs tests/tools/still-says.test.mjs tests/tools/still-sheets.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/still-sheets.test.mjs (4 tests) 5ms
+ ❯ |others| tests/tools/still-says.test.mjs (11 tests | 1 failed) 16ms
+     ✓ is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models left out 3ms
+     ✓ counts a made model that carries the flag of a stand-in as a stand-in piece, never as a built model, and says how many such files there are 1ms
+     × is not counted from a row that does not say how many of its models carry the flag, or says more than it has models 8ms
+     ✓ is not counted from what is no such list: nothing, an object, a list with a row that has no counts 0ms
+     ✓ says the whole world is drawn grey only where the list names no built thing 1ms
+     ✓ counts both where the list names stand-ins and built things, each one and many in their own words, and names what is left out 0ms
+     ✓ claims no stand-in where the list holds none, and nothing of what is built where the page gave no list 0ms
+     ✓ names a made model that carries the flag as a stand-in, in the words of a stand-in piece, and never says of it that it is drawn grey or built 1ms
+     ✓ keeps the heavy test scene's line as it was 0ms
+     ✓ goes by what the view names: its camera; its place; and only with neither, the walker's eyes with no camera 1ms
+     ✓ reads a place only from a record that says where the walker stands 0ms
+ ❯ |others| tests/tools/still.test.mjs (26 tests | 1 failed) 3070ms
+     ✓ opens the page on the world, puts the walker at the preset through a resting take, and writes the first frame with its record 92ms
+     ✓ draws at the tier asked for, the film tier where none is, and takes --frame and --seed into the take 196ms
+     ✓ makes no still of a preset the page says is not built: it throws with the page's line and writes nothing 92ms
+     ✓ makes no still where the preset is built and a hand stands exactly at the head: it throws with one line and writes nothing 186ms
+     ✓ takes no yes from a page of before presetLacks, and none that comes with a line of what is lacking 2ms
+     ✓ refuses a take that was given where its preset is not built, on the world and on the heavy test scene alike 95ms
+     ✓ says what is wrong with a call before it draws: no world asked for, a name that is no preset or no scene, two places at once 3ms
+     ✓ refuses a flag it does not know before a page is opened 2ms
+     ✓ still records the heavy test scene where no place is asked for: a view, and a frame of its own take 208ms
+     ✓ draws the view through the page alone and writes it with the state and the camera of the page's record 89ms
+     ✓ says so where the page has no camera for the view: the still is from the walker's eyes, in the state all the same 82ms
+     ✓ says of a view that names a place that the still is from a walker's eyes at that place, never that the page has no camera 195ms
+     ✓ says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record  395ms
+     ✓ counts a built sheet of water that the page's list names, in the line and in the record; a list whose rows do not say their sheets is refused, never read as one without a sheet 192ms
+     ✓ counts a still of a view from the list in the page's record of its draw, not from what the page answers afterwards, and asks the page nothing after the draw 81ms
+     ✓ asks a page whose record of the draw holds no list once after the draw, as before, and says in both places that the list is of the page as it opened 89ms
+     ✓ still asks the page once after the draw of a frame, as before, and says its counts are of the frame's tick and its list of the page as it opened 99ms
+     × names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is counted with the stand-in pieces and never as built 314ms
+     ✓ writes no still of a view that names no state, of a page that does not say the state, or of another tick than the state's 3ms
+     ✓ leaves a view of the heavy test scene as it was: its record names no state, and none is asked of it 83ms
+     ✓ hands the tick on as a number and writes a working still: the record, the name and the line say it is not the state 88ms
+     ✓ puts the tick into the file's name, so a working still never lies where the judged one does 295ms
+     ✓ says of the state's own tick, asked for, that it is the state; and asks the page as before where no tick is asked 174ms
+     ✓ refuses, before a page is opened, a tick that is no whole number of 0 or more, and a tick beside a preset, a frame or a take 3ms
+     ✓ refuses a tick on a page that does not draw the world: the heavy test scene has no such state 1ms
+     ✓ writes no still where the page's record does not say the tick asked for, the tick drawn and whether it is the state's 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/still-says.test.mjs > what a still of the world holds > is not counted from a row that does not say how many of its models carry the flag, or says more than it has models
+AssertionError: expected { standInPieces: +0, …(7) } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "builtLeftOut": 0,
+  "builtModels": 0,
+  "builtParts": 0,
+  "builtSheetParts": 0,
+  "builtSheets": 0,
+  "flaggedModels": NaN,
+  "standInParts": 0,
+  "standInPieces": 0,
+}
+
+ ❯ tests/tools/still-says.test.mjs:26:216
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| tests/tools/still.test.mjs > npm run still -- --scene world --view <view> > names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is counted with the stand-in pieces and never as built
+AssertionError: expected { listOf: 'draw', …(8) } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "builtLeftOut": null,
+  "builtModels": 0,
+  "builtParts": 0,
+  "builtSheetParts": 0,
+  "builtSheets": 0,
+  "flaggedModels": NaN,
+  "listOf": "draw",
+  "standInParts": 0,
+  "standInPieces": 0,
+}
+
+ ❯ tests/tools/still.test.mjs:376:24
+    374|     // A page of a build that does not say which models carry the flag…
+    375|     const old = await ask([{ part: 'a.rail', unit, pieces: 0, models: …
+    376|     expect(old.things).toBe(null);
+       |                        ^
+    377|     expect(old.text).toContain('STAND-IN: the page flags the world as …
+    378|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 39 passed (41)
+   Start at  06:35:16
+   Duration  3.41s (transform 252ms, setup 0ms, import 322ms, tests 3.09s, environment 0ms)
+
+rc 1
