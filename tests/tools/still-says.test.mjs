@@ -4,13 +4,13 @@
 import { describe, expect, it } from 'vitest';
 import { cameraLine, placeOf, standInLine, thingsOf } from '../../tools/lib/still-says.mjs';
 
-const part = (pieces, models) => ({ part: `p${pieces}.${models}`, unit: 'a unit', pieces, models, ball: null });
+const part = (pieces, models, sheets = 0) => ({ part: `p${pieces}.${models}.${sheets}`, unit: 'a unit', pieces, models, sheets, ball: null });
 const WHOLE = '  STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet.';
 
 describe('what a still of the world holds', () => {
   it('is counted from the page\'s list: stand-in pieces and their parts, built models and their parts, and the models left out', () => {
-    expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
-    expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, builtModels: 0, builtParts: 0, builtLeftOut: 0 });
+    expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+    expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 0 });
     expect(thingsOf([part(1, 0)], undefined).builtLeftOut).toBe(null);
   });
   it('is not counted from what is no such list: nothing, an object, a list with a row that has no counts', () => {
