@@ -1,0 +1,201 @@
+THE STILL'S FOUR TEST LINES BEFORE AND AFTER, AND THE LAYOUT CHECK'S CASES FOR A BUILT SHEET OF WATER
+tools_builder, Dec 9, 2026, written 8:05 PM MT. On n3637, B (the lead, 7:27 PM MT, on the plan for built water:
+C3; tools' lines 2b, 2c, 4). Point 5 of that ruling is part (iv) of parts-hash/hash-term-paper.txt (mail 107).
+
+Labels: MEASURED = read or run by code here; STATED = said by a note or a paper; UNKNOWN = not known to me.
+Everything is read at origin main c660244ee67ab714d3723d1e72ac1d666c672296, in a sparse tree of it (29 MB; it leaves
+out public/models/*.glb and the reference pictures). No picture was opened, made or marked. No whole test run and no
+whole tree: NOT RUN. Nothing here is offered for a batch: it waits for the lead's ruling on the whole plan.
+
+=====================================================================================================================
+PART 1. C3: THE FOUR TEST LINES (a paper; no line of tools/ or tests/tools/ is changed on any branch)
+=====================================================================================================================
+
+"C3. The still's sentence names built sheets. Tools shows each of the four test lines before and after; none says less."
+
+1.1 The four lines, word for word (MEASURED: git show c660244ee:<file>, the line by its number)
+
+tests/tools/still-says.test.mjs 12
+  BEFORE  expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
+  AFTER   expect(thingsOf([part(2, 0), part(1, 0), part(0, 3), part(1, 1)], [{ file: 'f', why: 'w' }])).toEqual({ standInPieces: 4, standInParts: 3, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+
+tests/tools/still-says.test.mjs 13
+  BEFORE  expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, builtModels: 0, builtParts: 0, builtLeftOut: 0 });
+  AFTER   expect(thingsOf([], [])).toEqual({ standInPieces: 0, standInParts: 0, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 0 });
+
+tests/tools/still.test.mjs 274
+  BEFORE  expect(allGrey.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtLeftOut: null });
+  AFTER   expect(allGrey.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 0, builtParts: 0, builtSheets: 0, builtSheetParts: 0, builtLeftOut: null });
+
+tests/tools/still.test.mjs 279
+  BEFORE  expect(both.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtLeftOut: 1 });
+  AFTER   expect(both.things).toEqual({ standInPieces: 3, standInParts: 2, builtModels: 4, builtParts: 2, builtSheets: 0, builtSheetParts: 0, builtLeftOut: 1 });
+
+None says less (MEASURED on the lines): each keeps its five keys with the same five values and its list handed in;
+each gains two keys, builtSheets and builtSheetParts, held by toEqual, so that a count of sheets that is wrong or
+missing fails the line. No key, no value and no expect is taken out or changed. No other line under tools/, tests/,
+src/ or kit/ names one of the five keys but still-says.test.mjs 14 (builtLeftOut alone; it stays as it is)
+(MEASURED: grep at c660244ee).
+
+1.2 What else moves so that the four lines run (MEASURED)
+
+The page's list (src/core/standins.ts 949, partsOfList; the engine's) gains a count `sheets` beside `pieces` and
+`models` (STATED: the plan, section 3). The lists the two test files hand in are made by the tests themselves:
+  tests/tools/still-says.test.mjs 7
+    BEFORE  const part = (pieces, models) => ({ part: `p${pieces}.${models}`, unit: 'a unit', pieces, models, ball: null });
+    AFTER   const part = (pieces, models, sheets = 0) => ({ part: `p${pieces}.${models}.${sheets}`, unit: 'a unit', pieces, models, sheets, ball: null });
+  tests/tools/still.test.mjs 263 and 264: each of the four rows gains `sheets: 0` (", models: 0, sheets: 0, ball: null").
+These three are lists handed IN, not expects. With them, every other expect of the two files, each sentence they
+hold word for word among them, passes as it stands, unchanged: run R3 below.
+
+1.3 The change in tools/lib/still-says.mjs (NOT LAID; the after-version lies beside this paper as
+    water/still-says.after.mjs; the diff against c660244ee is 6 places)
+
+  12  the comment names the sheets;
+  17  the list is refused (null) also where a row does not say its `sheets` in a whole number;
+  20  + const sheets = parts.filter((p) => p.sheets > 0);
+  26  + builtSheets: the sum of the rows' sheets;  + builtSheetParts: how many rows have one;
+  42  the words of what is built: "N built model(s) of N part(s)", and where the list names a sheet,
+      "N built sheet(s) of water of N part(s)"; both joined by "and" where both stand;
+  46  "STAND-IN: the world is drawn grey; every thing in it stands in for what is not built yet." is said only
+      where the list names no built model AND no built sheet (today: no built model).
+The three sentences as they would read for the three lists of my reading (water/built-water-reading.txt, 2e):
+  a stand-in post and a built sheet, no model:
+    BEFORE (MEASURED, R6)  "STAND-IN: the world is drawn grey; every thing in it stands in ..." (untrue of that list)
+    AFTER  (MEASURED, R5)  "  STAND-IN in part: the list the picture is drawn from names 1 built sheet of water of 1 part, and 1 stand-in piece of 1 part drawn grey beside them, which stand in for what is not built yet."
+  a built sheet and two built models:
+    AFTER  "  No stand-in piece is in the list the picture is drawn from: it names 2 built models of 1 part and 1 built sheet of water of 1 part."
+  two built sheets alone:
+    AFTER  "  No stand-in piece is in the list the picture is drawn from: it names 2 built sheets of water of 1 part."
+  a row with `sheets` and no `pieces` or `models`, or with no `sheets`: null, and the line says, where the page
+    flags a stand-in, "the page flags the world as a stand-in and gave no list ...", as today for a broken list.
+
+1.4 The measure (MEASURED: water/still-lines.py, its output water/still-lines.txt; the after-version and the changed
+    lines laid in the sparse tree for the length of each run and put back byte for byte; git status there empty after)
+
+  R0  as on main                                              still-says.test 8 of 8, still.test 21 of 21
+  R1  the after-version, the tests as on main                 4 of 8 and 20 of 21: line 12 red, and every sentence
+                                                              that reads a list whose rows name no sheets
+  R2  + the four lines changed, the lists as on main          the same reds (the rows name no sheets: null)
+  R3  + the rows of 1.2 naming their sheets                   8 of 8, 21 of 21
+  R4  as R3, one of the four lines left as on main, in turn   that line red, at its own line number, each of the
+                                                              four: 12:99, 13:30, 274:28, 279:25; nothing else red
+  R5  the NEW cases (water/still-sheets.test.new.mjs, 4)      4 of 4 on the after-version
+  R6  the NEW cases on still-says.mjs as on main              0 of 4: each seen red
+  R7  after the putting back                                  8 of 8, 21 of 21
+The new cases would stand in tests/tools/still-says.test.mjs; one more on the tool's own page would stand in
+tests/tools/still.test.mjs beside 261 (a page whose list names a sheet): NOT WRITTEN, it needs the engine's key.
+
+1.5 Two calls of mine in it, for the lead
+  S1. A row that does not name its sheets: REFUSED (null), not read as 0. Reason: read as 0, a page that lost the
+      key would again say "the world is drawn grey" of a list with a built sheet, silently. The price: the three
+      input lines of 1.2 move. The other way (a missing key reads 0; the three lines stay): NOT RUN.
+  S2. The names builtSheets and builtSheetParts, and the words "built sheet of water". The engine's key `sheets`
+      is the plan's word (section 3), not laid: if the engine names it otherwise, line 17 and 20 follow.
+  Kept records: the record's `things` gains the two keys from the day the tool is changed; a record kept before
+  has five. No line under tools/ reads the record's `things` or one of its keys but still.mjs, which writes it
+  (MEASURED: grep): nothing follows for a kept record.
+
+=====================================================================================================================
+PART 2. 2b: THE SECOND HELPER
+=====================================================================================================================
+
+"2b: the second helper, src/scenes/logrun/checks.ts 146, reads both kinds as the first does, or the two become one;
+its owner says which, on paper."
+
+It is the scenes' file, not mine (MEASURED: last changed at 111d7d90a, Dec 3; imported by test files alone: those of
+escape, flooded, heart (two), logrun (two), roots and sideroom, by grep). I wrote nothing in it. What it reads today (MEASURED at c660244ee): standInsOf at
+lines 40, 151 and 221; the water's branch at 64 (`s.shape.kind === 'water' && want.kind === 'water'`). So a built
+sheet is in none of its counts, as it was in none of mine. Which of the two ways: its owner's word, on paper, STATED
+by the ruling. What I can offer its owner: `builtSheetsOf` and the type `BuiltSheet` are exported from
+tests/scenes/checks.ts on my branch (below), and the scenes' tests import that file already (boardwalk.test.ts 12).
+Whether the second helper reads them from there, or the two become one file: the owner's and the lead's call.
+
+=====================================================================================================================
+PART 3. 2c AND 4: THE LAYOUT CHECK AND THE CASE FOR VIEW 5 ON THE REAL LIST (laid on a branch of my own)
+=====================================================================================================================
+
+"2c: yes, layoutFaults takes the list's water sheets itself, with a case that a list handing no sheet still fails.
+4: tools owes the case for view 5 on the real list."
+
+Branch  agent/tools-water-cases  d03bc67186f34091fffc5bd8ec50f1206ea405b2  (one commit over main c660244ee; pushed
+        to my own branch only; OFFERED FOR NO BATCH)
+Files   tests/scenes/checks.ts       (git diff --stat: 29 lines in, 6 out; the 6 stand again, changed)
+        tests/scenes/checks.test.ts  (NEW, 122 lines, 8 cases)
+
+3.1 What layoutFaults does now (MEASURED: the diff)
+
+  layoutFaults(unit, list, drawnAs = what the unit draws as it starts)
+- `list` is read as before, by every line that stood. The line that every thing handed in is a stand-in of the
+  unit (163 on main) is NOT changed: a built sheet put among the stand-ins is named there, as a model is.
+- The built sheets are taken by the check itself from `drawnAs`: by default the unit's own drawing at its start
+  (drawn(unit, makeState(world, SEED, unit))), or the drawing a test names. So NO CALLER'S LINE MOVES when its water
+  turns built: the callers hand in the stand-ins of their list (boardwalk 37, causeway 49 to 53, crossing 31 and 35,
+  gate 94 and 96, landing 49 and 54), and a built sheet is not among them.
+- A built sheet is known by its data: is 'water', standIn false, the unit, a water's shape, a pose (the plan's
+  BuiltWater, section 2). src/core/draw.ts does not hold the kind at main, so the type (BuiltSheet) and the reader
+  (builtSheetsOf) stand in checks.ts for now; once the contract is laid, the reader is the contract's waterSheetsOf.
+- A water of the layout is found ONCE, as a stand-in sheet of `list` or as a built sheet of `drawnAs`, and is held to
+  the same sums in either kind (turn; drawn as water; the outline's size and middle; the place and the height).
+  Found in neither kind: "is drawn 0 times". In both, or twice built: "is drawn 2 times".
+- A thing that says it is a sheet and is of another unit, carries the flag true, or has no water's shape or pose, is
+  named and does not count as the water's sheet. A built sheet over a thing that is no water: "is drawn as water and
+  is none". A thing the hands carry, drawn as a built sheet: named as it is for a stand-in (no case of its own).
+
+Three calls of mine in it, for the lead:
+  W1. Where the sheets are taken from. The callers do not hand the whole drawing, so "the list's sheets" are read
+      from the unit's own drawing at its START. A caller that checks another state (landing 49 runs in a loop)
+      names that state's drawing as the third argument when its water turns built; until then nothing moves.
+  W2. The sheet is read by its data, not by a type of the contract (not laid). One line changes when it is.
+  W3. Not done: partsFaults (the row's word against the kind drawn; the plan's view 5, second half). The
+      boardwalk's test does not call it (it holds its rows by its own lines 64 to 66; my reading, section 1), and
+      the ruling names layoutFaults. It follows on the lead's word.
+
+3.2 The cases (tests/scenes/checks.test.ts), all on the boardwalk's REAL list: the scene's own drawing at its
+    start and the list its own test hands in (MEASURED: 8 of 8 green; the area has one water, "Swamp water,
+    boardwalk", drawn today as one stand-in sheet)
+
+  1  reads the real list whole: one water, one stand-in sheet, no built sheet, and the check names nothing
+  2  takes a built sheet of the water from the drawing itself: the sheet turned built, no stand-in of it handed in: nothing named
+  3  still fails a drawing that hands no sheet of the water, in either kind: "is drawn 0 times" (three ways)
+  4  names a water that is drawn in both kinds, and one whose built sheet stands twice: "is drawn 2 times"
+  5  holds a built sheet to the layout's place, height, size and turn (moved 1 cm in x, up, down, in z; 1 per cent
+     wider; its outline shifted 1 cm; turned 10 degrees), and names the stand-in sheet alike
+  6  names a built sheet that lies where the layout has no water, and a thing that says it is one and is not
+  7  reads, where a test names no drawing, what the unit itself draws as it starts: with the scene handing its water
+     built, the list the boardwalk's test hands in today names the water twice, and the same list without the
+     water's stand-in names nothing (the scene's draw is turned for the length of the case and put back)
+  8  takes no thing that is not a stand-in in the list handed in
+
+3.3 Each case seen red (MEASURED: water/red-runs.py, its output water/red-runs.txt; 13 broken copies of checks.ts,
+    each laid, run and put back byte for byte; every copy caught; 8 of 8 after)
+
+  B1  the built sheets are not taken (the check as on main)        red: cases 2, 4, 5, 6, 7
+  B2  a water found in no kind is passed over                      red: 3, 6, 8
+  B3  a water in both kinds is read as its first sheet alone       red: 4, 7
+  B4  a built sheet's place is not held                            red: 5
+  B5  a built sheet's size is not held                             red: 5
+  B6  a built sheet's turn is not held                             red: 5
+  B7  a built sheet over a thing that is no water is not named     red: 6
+  B8  a sheet is not asked for its unit and its flag               red: 6
+  B9  a sheet with no water's shape is not named                   red: 6
+  B10 a built sheet is let into the list handed in                 red: 8
+  B11 every thing with a water's shape is read as a built sheet    red: 1, 3, 4, 7
+  B12 where a test names no drawing, none is read                  red: 7
+  B13 a built sheet at the wrong height alone is let through       red: 5
+  Each case, the copies that turned it red: 1 (B11); 2 (B1); 3 (B2, B11); 4 (B1, B3, B11); 5 (B1, B4, B5, B6, B13);
+  6 (B1, B2, B7, B8, B9); 7 (B1, B3, B11, B12); 8 (B2, B10).
+
+3.4 No caller moved (MEASURED: water/callers.py, its output water/callers.txt)
+
+The five test files of the scenes that call layoutFaults, run with checks.ts as on main and as changed: the same
+49 cases with the same outcome in both, 42 passed and 7 not passed. The five cases that hand a list to
+layoutFaults are green in both. The 7 that do not pass are the same on main in this tree: the boardwalk's two say
+"public/models/boardwalk/... .glb is not in the repo" (the sparse tree leaves the models out; MEASURED); why the
+other five fail I did not read line by line: UNKNOWN, the same in both runs. tsc --noEmit: rc 0 in the sparse tree.
+
+3.5 What was NOT run
+The whole test run; a whole tree; tests/core; the page tests; npm run gate; npm run parts. The plan's other lines
+(the engine's T1 to T5, the look's, the scenes') are not mine and not laid: on main no scene hands a built sheet,
+so cases 2 to 7 build theirs from the real stand-in sheet (part, unit, shape and pose unchanged, the kind and the
+flag turned), as the plan's builtWaterOf would.

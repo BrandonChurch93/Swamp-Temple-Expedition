@@ -1,0 +1,30 @@
+AS ON MAIN (checks.ts db3a76dbe1c8d8ae): rc 1; 42 passed, 7 not passed, of 49
+AS CHANGED (checks.ts 0d10e23d8d3455da): rc 1; 42 passed, 7 not passed, of 49
+THE SAME CASES WITH THE SAME OUTCOME: True
+  src/scenes/boardwalk/boardwalk.test.ts: 7 of 9 passed; before 7
+  src/scenes/causeway/causeway.test.ts: 6 of 7 passed; before 6
+  src/scenes/crossing/crossing.test.ts: 5 of 6 passed; before 5
+  src/scenes/gate/gate.test.ts: 13 of 15 passed; before 13
+  src/scenes/landing/landing.test.ts: 11 of 12 passed; before 11
+NOT PASSED IN BOTH (each wants a file the sparse tree leaves out, or stands so on main in this tree):
+  src/scenes/boardwalk/boardwalk.test.ts: lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins
+  src/scenes/boardwalk/boardwalk.test.ts: draws in both states of the curtain the built files of its table by name, leaves no stand-in for a thing that has a built file, and hands in the same 
+  src/scenes/causeway/causeway.test.ts: lists in parts.json every part it draws under a heading of the kit: each built head as made by the script of its bake, with its files; the rest as sta
+  src/scenes/crossing/crossing.test.ts: lists in parts.json every part it draws under a heading of the kit: the built way of steps as made by the script of the bake, with its files; the rest
+  src/scenes/gate/gate.test.ts: lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit
+  src/scenes/gate/gate.test.ts: poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that ha
+  src/scenes/landing/landing.test.ts: lists in parts.json every part it draws under a heading of the kit: the built things as made by the script of the bake, with their files; the rest as 
+THE CASES THAT CALL layoutFaults:
+  passed: src/scenes/boardwalk/boardwalk.test.ts: draws every thing of its area of the layout once: as the built model of its part, or as a stand-in at its size and place where no 
+  passed: src/scenes/boardwalk/boardwalk.test.ts: holds the walker on its floors along the path of the layout, from its entry to its exit
+  passed: src/scenes/boardwalk/boardwalk.test.ts: draws each thing its build names as stopping no body where the layout has it, hands in no solid for it and a solid for every other
+  passed: src/scenes/causeway/causeway.test.ts: draws every thing of its area of the layout once: every head that has a built form as its model where the layout has its thing, wi
+  passed: src/scenes/causeway/causeway.test.ts: holds the walker on its floors along the path of the layout, from its entry to its exit
+  passed: src/scenes/crossing/crossing.test.ts: draws every thing of its area of the layout at its size and place, as a stand-in under its part id, and beside them only the built
+  passed: src/scenes/crossing/crossing.test.ts: holds the walker down the steps off the broken end and along the wade of the layout, from its entry to its exit
+  passed: src/scenes/gate/gate.test.ts: draws every thing of its area of the layout at its size and place, as a stand-in under its part id or, where a model is built for 
+  failed: src/scenes/gate/gate.test.ts: poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at
+  passed: src/scenes/landing/landing.test.ts: draws every thing of its area of the layout at its size and place, as a stand-in under its part id or as its built file, once the 
+  passed: src/scenes/landing/landing.test.ts: stands the walker in the boat at the height the layout gives, and holds him from the boat to the first run
+  passed: src/scenes/landing/landing.test.ts: glides the boat in along the layout's line with the walker on it: at tick 0 its floor lies at the line's start under him, it slows
+PUT BACK: True

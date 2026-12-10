@@ -1,0 +1,99 @@
+AS WRITTEN (checks.ts sha256 0d10e23d8d3455da): rc 0; passed 8, failed 0
+
+B1: the built sheets of the drawing are not taken (the check as it stands on main)
+  rc 1; passed 3, failed 5
+  RED: takes a built sheet of the water from the drawing itself: the same list with the water's sheet turned built, a
+       AssertionError: expected [ Array(1) ] to deeply equal []
+  RED: names a water that is drawn in both kinds, and one whose built sheet stands twice
+       AssertionError: expected [] to deeply equal [ Array(1) ]
+  RED: holds a built sheet to the layout's place, height, size and turn, by the sums a stand-in sheet is held to
+       AssertionError: 0.01 0 0: expected [ Array(1) ] to deeply equal [ Array(1) ]
+  RED: names a built sheet that lies where the layout has no water, and a thing that says it is one and is not
+       AssertionError: expected [ Array(1) ] to include '"Fallen branch across the planks" is …'
+  RED: reads, where a test names no drawing, what the unit itself draws as it starts: with the scene handing its wate
+       AssertionError: expected [ Array(1) ] to deeply equal []
+
+B2: a water that is found in no kind is passed over
+  rc 1; passed 5, failed 3
+  RED: still fails a drawing that hands no sheet of the water, in either kind
+       AssertionError: expected [] to deeply equal [ Array(1) ]
+  RED: names a built sheet that lies where the layout has no water, and a thing that says it is one and is not
+       AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]
+  RED: takes no thing that is not a stand-in in the list handed in: a built sheet put among the stand-ins is named th
+       AssertionError: expected [ …(2) ] to include '"Swamp water, boardwalk" is drawn 0 t…'
+
+B3: a water drawn in both kinds, or twice built, is read as its first sheet alone
+  rc 1; passed 6, failed 2
+  RED: names a water that is drawn in both kinds, and one whose built sheet stands twice
+       AssertionError: expected [] to deeply equal [ Array(1) ]
+  RED: reads, where a test names no drawing, what the unit itself draws as it starts: with the scene handing its wate
+       AssertionError: expected [] to deeply equal [ Array(1) ]
+
+B4: a built sheet's place is not held
+  rc 1; passed 7, failed 1
+  RED: holds a built sheet to the layout's place, height, size and turn, by the sums a stand-in sheet is held to
+       AssertionError: 0.01 0 0: expected [] to deeply equal [ Array(1) ]
+
+B5: a built sheet's size is not held
+  rc 1; passed 7, failed 1
+  RED: holds a built sheet to the layout's place, height, size and turn, by the sums a stand-in sheet is held to
+       AssertionError: expected [] to deeply equal [ Array(1) ]
+
+B6: a built sheet's turn is not held
+  rc 1; passed 7, failed 1
+  RED: holds a built sheet to the layout's place, height, size and turn, by the sums a stand-in sheet is held to
+       AssertionError: expected [] to deeply equal [ Array(1) ]
+
+B7: a built sheet over a thing that is no water is not named
+  rc 1; passed 7, failed 1
+  RED: names a built sheet that lies where the layout has no water, and a thing that says it is one and is not
+       AssertionError: expected [ …(3) ] to include '"Fallen branch across the planks" is …'
+
+B8: a thing that says it is a built sheet is not asked for its unit and its flag
+  rc 1; passed 7, failed 1
+  RED: names a built sheet that lies where the layout has no water, and a thing that says it is one and is not
+       AssertionError: expected [] to deeply equal [ Array(1) ]
+
+B9: a thing that says it is a built sheet and has no water's shape is not named
+  rc 1; passed 7, failed 1
+  RED: names a built sheet that lies where the layout has no water, and a thing that says it is one and is not
+       AssertionError: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+B10: a built sheet is let into the list handed in
+  rc 1; passed 7, failed 1
+  RED: takes no thing that is not a stand-in in the list handed in: a built sheet put among the stand-ins is named th
+       AssertionError: expected [ …(2) ] to include 'a thing of the list is no stand-in of…'
+
+B11: every thing with a water's shape is read as a built sheet
+  rc 1; passed 4, failed 4
+  RED: reads the real list whole: the area has one water, the scene draws it as one stand-in sheet and no built sheet
+       AssertionError: expected [ { is: 'standin', …(5) } ] to deeply equal []
+  RED: still fails a drawing that hands no sheet of the water, in either kind
+       AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+  RED: names a water that is drawn in both kinds, and one whose built sheet stands twice
+       AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+  RED: reads, where a test names no drawing, what the unit itself draws as it starts: with the scene handing its wate
+       AssertionError: expected [ { is: 'standin', …(5) } ] to deeply equal []
+
+B12: where a test names no drawing, no drawing is read (the unit's own start is not drawn)
+  rc 1; passed 7, failed 1
+  RED: reads, where a test names no drawing, what the unit itself draws as it starts: with the scene handing its wate
+       AssertionError: expected [ Array(1) ] to deeply equal []
+
+B13: a built sheet at the wrong height alone is let through
+  rc 1; passed 7, failed 1
+  RED: holds a built sheet to the layout's place, height, size and turn, by the sums a stand-in sheet is held to
+       AssertionError: 0 0.01 0: expected [] to deeply equal [ Array(1) ]
+
+EACH CASE, THE BROKEN COPIES THAT TURNED IT RED:
+  1 (B11): reads the real list whole: the area has one water, the scene draws it as one stand-in sheet and no built sheet, and the 
+  1 (B1): takes a built sheet of the water from the drawing itself: the same list with the water's sheet turned built, and no stan
+  2 (B2, B11): still fails a drawing that hands no sheet of the water, in either kind
+  3 (B1, B3, B11): names a water that is drawn in both kinds, and one whose built sheet stands twice
+  5 (B1, B4, B5, B6, B13): holds a built sheet to the layout's place, height, size and turn, by the sums a stand-in sheet is held to
+  5 (B1, B2, B7, B8, B9): names a built sheet that lies where the layout has no water, and a thing that says it is one and is not
+  4 (B1, B3, B11, B12): reads, where a test names no drawing, what the unit itself draws as it starts: with the scene handing its water built, t
+  2 (B2, B10): takes no thing that is not a stand-in in the list handed in: a built sheet put among the stand-ins is named there, as a 
+
+PUT BACK: checks.ts sha256 0d10e23d8d3455da (the same: True)
+AFTER: rc 0; passed 8, failed 0

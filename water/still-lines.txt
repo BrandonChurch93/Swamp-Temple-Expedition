@@ -1,0 +1,70 @@
+R0. AS ON MAIN c660244ee (nothing changed):
+  rc 0; still-says.test.mjs 8 of 8; still.test.mjs 21 of 21
+
+R1. The after-version of still-says.mjs, the tests AS ON MAIN (what goes red when the object gains its keys):
+  rc 1; still-says.test.mjs 4 of 8; still.test.mjs 20 of 21
+  RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models left out
+       at tests/tools/still-says.test.mjs:12:99
+  RED: still-says.test.mjs: says the whole world is drawn grey only where the list names no built thing
+       at tests/tools/still-says.test.mjs:24:103
+  RED: still-says.test.mjs: counts both where the list names stand-ins and built things, each one and many in their own words, and names what is lef
+       at tests/tools/still-says.test.mjs:29:103
+  RED: still-says.test.mjs: claims no stand-in where the list holds none, and nothing of what is built where the page gave no list
+       at tests/tools/still-says.test.mjs:33:91
+  RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in th
+       at tests/tools/still.test.mjs:273:26
+
+R2. The after-version, the FOUR LINES changed, the lists handed in as on main (rows that name no sheets):
+  rc 1; still-says.test.mjs 4 of 8; still.test.mjs 20 of 21
+  RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models left out
+       at tests/tools/still-says.test.mjs:12:99
+  RED: still-says.test.mjs: says the whole world is drawn grey only where the list names no built thing
+       at tests/tools/still-says.test.mjs:24:103
+  RED: still-says.test.mjs: counts both where the list names stand-ins and built things, each one and many in their own words, and names what is lef
+       at tests/tools/still-says.test.mjs:29:103
+  RED: still-says.test.mjs: claims no stand-in where the list holds none, and nothing of what is built where the page gave no list
+       at tests/tools/still-says.test.mjs:33:91
+  RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in th
+       at tests/tools/still.test.mjs:273:26
+
+R3. The after-version, the FOUR LINES changed, and every row the tests hand in naming its sheets (0):
+  rc 0; still-says.test.mjs 8 of 8; still.test.mjs 21 of 21
+
+R4. As R3, but the line still-says.test.mjs 12 left AS ON MAIN (the line seen red):
+  rc 1; still-says.test.mjs 7 of 8; still.test.mjs 21 of 21
+  RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models left out
+       at tests/tools/still-says.test.mjs:12:99
+
+R4. As R3, but the line still-says.test.mjs 13 left AS ON MAIN (the line seen red):
+  rc 1; still-says.test.mjs 7 of 8; still.test.mjs 21 of 21
+  RED: still-says.test.mjs: is counted from the page's list: stand-in pieces and their parts, built models and their parts, and the models left out
+       at tests/tools/still-says.test.mjs:13:30
+
+R4. As R3, but the line still.test.mjs 274 left AS ON MAIN (the line seen red):
+  rc 1; still-says.test.mjs 8 of 8; still.test.mjs 20 of 21
+  RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in th
+       at tests/tools/still.test.mjs:274:28
+
+R4. As R3, but the line still.test.mjs 279 left AS ON MAIN (the line seen red):
+  rc 1; still-says.test.mjs 8 of 8; still.test.mjs 20 of 21
+  RED: still.test.mjs: says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in th
+       at tests/tools/still.test.mjs:279:25
+
+R5. The NEW cases (still-sheets.test.new.mjs) on the after-version:
+  rc 0; zz-still-sheets.test.mjs 4 of 4
+
+R6. The NEW cases on still-says.mjs AS ON MAIN (each seen red):
+  rc 1; zz-still-sheets.test.mjs 0 of 4
+  RED: zz-still-sheets.test.mjs: is counted beside the stand-in pieces and the built models: the sheets and the parts they are of
+       at tests/tools/zz-still-sheets.test.mjs:12:77
+  RED: zz-still-sheets.test.mjs: does not say the whole world is drawn grey of a list that names a built sheet and no built model
+       at tests/tools/zz-still-sheets.test.mjs:17:22
+  RED: zz-still-sheets.test.mjs: names the sheets beside the models where no stand-in piece is in the list
+       at tests/tools/zz-still-sheets.test.mjs:21:148
+  RED: zz-still-sheets.test.mjs: is not counted from a row that does not say how many sheets it has, or says it in no whole number
+       at tests/tools/zz-still-sheets.test.mjs:25:99
+
+PUT BACK byte for byte: True ; the new test file removed: True
+git status --porcelain in the tree: ''
+R7. AFTER THE PUTTING BACK:
+  rc 0; still-says.test.mjs 8 of 8; still.test.mjs 21 of 21
