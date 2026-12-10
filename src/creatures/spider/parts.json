@@ -19,7 +19,7 @@
         ],
         "script": {
           "branch": "agent/creatures-bake",
-          "commit": "1f6a8532a16d5a6e81350af3699a8e776fa5f107",
+          "commit": "71785dba067c50fbb24e643e56f29ae1fadac198",
           "path": "pipeline/blender/spider/build.py"
         }
       }
@@ -28,26 +28,46 @@
       "id": "spider.fangs",
       "name": "the spider's two fangs",
       "method": "The creatures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/creatures/spider/draw.ts",
-          "src/creatures/spider/rig.ts"
-        ]
+          "src/creatures/spider/rig.ts",
+          "src/creatures/spider/skin.ts",
+          "src/creatures/spider/body.json",
+          "src/creatures/spider/model.json",
+          "public/models/spider/spider.glb",
+          "public/models/spider/spider.rough.glb"
+        ],
+        "script": {
+          "branch": "agent/creatures-bake",
+          "commit": "71785dba067c50fbb24e643e56f29ae1fadac198",
+          "path": "pipeline/blender/spider/build.py"
+        }
       }
     },
     {
       "id": "spider.legs",
       "name": "the spider's eight legs, two bones each",
       "method": "The creatures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/creatures/spider/draw.ts",
-          "src/creatures/spider/rig.ts"
-        ]
+          "src/creatures/spider/rig.ts",
+          "src/creatures/spider/skin.ts",
+          "src/creatures/spider/body.json",
+          "src/creatures/spider/model.json",
+          "public/models/spider/spider.glb",
+          "public/models/spider/spider.rough.glb"
+        ],
+        "script": {
+          "branch": "agent/creatures-bake",
+          "commit": "71785dba067c50fbb24e643e56f29ae1fadac198",
+          "path": "pipeline/blender/spider/build.py"
+        }
       }
     }
   ]

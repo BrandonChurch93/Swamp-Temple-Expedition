@@ -156,6 +156,15 @@
    ],
    "triangles": 8200,
    "bytes": 555996
+  },
+  {
+   "part": "crossing.bed-under-the-crossing",
+   "file": "crossing-bed-under-the-crossing.glb",
+   "materials": [
+    "silt-floor"
+   ],
+   "triangles": 3200,
+   "bytes": 114876
   }
  ],
  "maps": {}

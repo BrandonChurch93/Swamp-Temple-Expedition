@@ -25,12 +25,20 @@
       "id": "escape.the-wave",
       "name": "The wave",
       "method": "Rooms that break",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
-          "src/scenes/escape/draw.ts"
-        ]
+          "public/models/escape/made/the-wave.glb",
+          "public/models/escape/made/models.json",
+          "src/scenes/escape/draw.ts",
+          "src/scenes/escape/made.ts"
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "09422472",
+          "path": "pipeline/blender/escape/stone.py"
+        }
       }
     },
     {

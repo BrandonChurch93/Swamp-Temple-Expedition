@@ -14,9 +14,9 @@
     "startedAt": "2026-12-04T21:27:55.980Z",
     "running": false,
     "buildTeamDone": false,
-    "check": "waiting"
+    "check": "answered"
   },
-  "lastTickAt": "2026-12-09T05:25:06.073Z",
+  "lastTickAt": "2026-12-09T19:34:14.918Z",
   "lastStatusAt": "2026-12-09T04:56:07.265Z",
   "log": [
     {
@@ -170,6 +170,14 @@
     {
       "at": "2026-12-09T05:25:06.073Z",
       "what": "quality check: not reached -> waiting"
+    },
+    {
+      "at": "2026-12-09T19:34:14.918Z",
+      "what": "no time added: a gap of 849 minutes, longer than a working task leaves (120 minutes)"
+    },
+    {
+      "at": "2026-12-09T19:34:14.918Z",
+      "what": "quality check: waiting -> answered"
     }
   ],
   "build": {
@@ -181,8 +189,8 @@
     }
   },
   "task": {
-    "number": 32,
-    "startedAt": "2026-12-09T05:25:06.073Z",
+    "number": 33,
+    "startedAt": "2026-12-09T19:34:14.918Z",
     "bootId": "b47d8f81-432d-4038-b75b-cc342f60ac59"
   }
 }

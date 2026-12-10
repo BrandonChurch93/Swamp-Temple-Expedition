@@ -30,7 +30,8 @@ export interface LookNumbers {
   lightGroups: Record<string, GroupNumbers>;
   sky: GroupNumbers & { groundColour: Triple; awayFromSunColour: Triple };
   lantern: GroupNumbers & { reachM: number; flickerShare01: number; flickerHz: number; fogScatter: number; nearM: number; leastM: number };
-  exposure: { byArea: Record<string, number>; easeSeconds: number };
+  /** `blendM`: the width in metres of the stretch astride an area's side walls over which the exposure goes from one area's number to the next (./index.ts, `exposureAt`); 0, or a file without the key: a switch at the wall. */
+  exposure: { byArea: Record<string, number>; easeSeconds: number; blendM: number };
   /** The first light of the inside (./inside.ts): the daylight through the openings world/layout.json gives. */
   inside: {
     shaftState: string; openingKind: string; shaftAlong: Triple; shaftAlongByFire: Record<string, Triple>; shaftFromMByFire: Record<string, number>; shaftTintByFire: Record<string, Triple>;
@@ -318,6 +319,8 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
   if (!sameSet(Object.keys(byArea), areaIds)) {
     throw new Error(`The look file gives an exposure to the areas ${Object.keys(byArea).join(', ') || 'none'}; world/layout.json has the areas ${areaIds.join(', ')}. Each area has one, and no other id.`);
   }
+  const blendM = exposure.has('blendM') ? exposure.number('blendM') : 0;
+  if (!(blendM >= 0)) throw new Error('`exposure.blendM` of the look file is a width in metres: 0 or more.');
   const inside = top.child('inside');
   const alongByFire = inside.child('shaftAlongByFire');
   const fromByFire = inside.child('shaftFromMByFire');
@@ -567,7 +570,7 @@ export function readLook(raw: unknown, lightGroups: readonly string[], areaIds: 
     lightGroups: Object.fromEntries(lightGroups.map((name) => [name, group(name)])),
     sky: { ...group('sky'), groundColour: sky.triple('groundColour'), awayFromSunColour: sky.triple('awayFromSunColour') },
     lantern: { ...group('lantern'), reachM: lantern.number('reachM'), flickerShare01: lantern.number('flickerShare01'), flickerHz: lantern.number('flickerHz'), fogScatter: lantern.number('fogScatter'), nearM: lantern.number('nearM'), leastM: lantern.number('leastM') },
-    exposure: { byArea, easeSeconds: exposure.number('easeSeconds') },
+    exposure: { byArea, easeSeconds: exposure.number('easeSeconds'), blendM },
     inside: {
       shaftState: inside.text('shaftState'), openingKind: inside.text('openingKind'), shaftAlong: inside.triple('shaftAlong'),
       shaftAlongByFire: Object.fromEntries(alongByFire.names().map((name) => [name, alongByFire.child(name).triple('along')])),

@@ -572,27 +572,34 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 `config/showcase.json`, `views`, the views of the unit (`hands.test`):
 
+`views["hands.test"]`:
+
 ```json
 {
-  "hands.test": {
-    "unit": "hands",
-    "camera": "the walker's own view, at walk.eyeHeightM, of both hands with the machete and the lantern held up, taken in the look-sample unit (boardwalk) on the performer's path, in that unit's light: on the boardwalk in the shadow of the trunks, where the lantern's light shows",
-    "fovDegrees": "formats.captureFovDegrees",
-    "tier": "film",
-    "format": "formats.sceneStill",
-    "beside": "none",
-    "lookTargets": [
-      "T-A",
-      "T-B"
-    ],
-    "note": "No scene picture shows the walker's hands, so its still has no picture at its camera (beside is \"none\"); at a review stop it is shown beside its look targets; lookTargets names the sheets the critics read for the look of the two things held up. It is taken in the look-sample unit because that unit is built first and the hands are among the things Brandon checks at Review stop 1, with no question of their own. The builder places the view and records the place and the tick in kit/PROGRESS.md under Decisions made by the Builder. The manager's call (Dec 2, 2026)."
-  }
+  "unit": "hands",
+  "camera": "the walker's own view, at walk.eyeHeightM, of both hands with the machete and the lantern held up, taken in the look-sample unit (boardwalk) on the performer's path, in that unit's light: on the boardwalk in the shadow of the trunks, where the lantern's light shows",
+  "fovDegrees": "formats.captureFovDegrees",
+  "tier": "film",
+  "format": "formats.sceneStill",
+  "beside": "none",
+  "state": {
+    "preset": "boardwalk",
+    "tick": 0,
+    "note": "The world made anew from the preset, with the config's seed and no inputs, at this tick. The preset `boardwalk` puts the walker where the performer's path enters the boardwalk (world/layout.json, area 2, path point 0), in the look-sample unit, with the machete in the main hand and the lantern in the other: the moment the hands first carry both things in that unit's light. In the performer's whole take the walker enters the boardwalk at tick 2573 (MEASURED from out/work/walk/whole.inputs.take.json, the take of his newer list with batch 20 on main, Dec 4, 2026, 3:32 AM MT; 2503 in the take before it; the lead's note n2300, D). Proposed by engine_builder on the lead's note n2160, point 1b (Dec 4, 2026, 12:30 AM MT): it stands unless the lead's next note overrules it."
+  },
+  "lookTargets": [
+    "T-A",
+    "T-B"
+  ],
+  "note": "No scene picture shows the walker's hands, so its still has no picture at its camera (beside is \"none\"); at a review stop it is shown beside its look targets; lookTargets names the sheets the critics read for the look of the two things held up. It is taken in the look-sample unit because that unit is built first and the hands are among the things Brandon checks at Review stop 1, with no question of their own. The builder places the view and records the place and the tick in kit/PROGRESS.md under Decisions made by the Builder. The manager's call (Dec 2, 2026)."
 }
 ```
 
 ## Its keys
 
-`config/showcase.json`, `keys.T-A`:
+`config/showcase.json`, `units.hands.keys`: `T-A`, `T-B`. `units.hands.pending`: []. `keysPending`: {}.
+
+`keys.T-A`:
 
 ```json
 {
@@ -606,7 +613,7 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 }
 ```
 
-`config/showcase.json`, `keys.T-B`:
+`keys.T-B`:
 
 ```json
 {
@@ -660,7 +667,7 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 ```json
 {"area":"1","name":"Near mooring post (machete stuck in its top, iron hook with the lantern)","kind":"pillar","shape":"box","centre":[3.79,-0.95,64.38],"size":[0.2,2.5,0.2],"turn_y_deg":0,"moves":false,"basis":"CHOSEN","note":"0.2 thick (ESTIMATED). Top 1.0 above the deck (CHOSEN, low end of 1.0 to 1.5). Position read from picture 01."}
-{"area":"2a","name":"Stone disc in the shallows by the steps","kind":"prop","shape":"cylinder","centre":[1.3,-1.53,23],"size":[0.85,0.12,0.85],"turn_y_deg":0,"moves":true,"basis":"CHOSEN","note":"Not pictured in place. Sixth pass: lifted 0.41 m. As a level solid it lies on the eighth step of the flight (0.01 m over its top) and overhangs the two steps below, under 0.27 m of water; dressed, it may lie tilted on the steps. Size UNKNOWN: 0.85 is the socket hole it has to fit (picture 05). Picked up here and carried to the gate, about 23 m.","axis":"y"}
+{"area":"2a","name":"Stone disc in the shallows by the steps","kind":"prop","shape":"cylinder","centre":[1.3,-1.54,23.0],"size":[0.4,0.1,0.4],"turn_y_deg":0,"moves":true,"basis":"CHOSEN","note":"Not pictured in place. Sixth pass: lifted 0.41 m. As a level solid it lies on the eighth step of the flight (0.01 m over its top) and overhangs the two steps below, under 0.27 m of water; dressed, it may lie tilted on the steps. Size RULED (the lead's note n2620 of Dec 4, 2026, points 1 and 2): 0.40 m across and 0.10 m thick, one thing of one size in the shallows, in his two hands and in the socket; before, 0.85 by 0.12 m, the socket hole of picture 05, which stays the carved surround at the door. Its underside lies where it lay (0.01 m over the eighth step's top), so its middle is 0.01 m lower; at 0.40 m it lies on that step whole or overhangs less: not measured again here. Picked up here and carried to the gate, about 23 m.","axis":"y"}
 {"area":"8","name":"Idol","kind":"prop","shape":"box","centre":[-0.1,0.25,-46.9],"size":[0.3,0.3,0.3],"turn_y_deg":0,"moves":true,"basis":"STATED","note":"0.3 tall (STATED). Held 1.1 above the paving in the roots at the front of the trunk. Its form is open with Brandon. Travel: lifted out and carried all the way back to the boat."}
 ```
 
