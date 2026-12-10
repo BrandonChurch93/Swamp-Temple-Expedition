@@ -985,10 +985,18 @@ export class StandInWorld implements DrawableScene {
    * part that is still one).
    */
   partsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; ball: { middle: [number, number, number]; radiusM: number } | null }[] {
-    const out = new Map<string, { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; ball: { middle: [number, number, number]; radiusM: number } | null }>();
+    return this.countsOfList().map((have) => ({ ...have, ball: this.ballOfPart(have.part) }));
+  }
+
+  /**
+   * The same parts in the same order with their counts alone: what `partsOfList` tells without the ball, so with
+   * nothing measured of what is drawn. What a record of a draw keeps of the list (src/capture/record-list.ts).
+   */
+  countsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number }[] {
+    const out = new Map<string, { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number }>();
     for (const thing of this.picture.things) {
       if (thing.is !== 'standin' && thing.is !== 'model' && thing.is !== 'water') continue;
-      const have = out.get(thing.part) ?? { part: thing.part, unit: thing.unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, ball: null };
+      const have = out.get(thing.part) ?? { part: thing.part, unit: thing.unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0 };
       if (thing.is === 'standin') have.pieces += 1;
       else if (thing.is === 'water') have.sheets += 1;
       else {
@@ -997,7 +1005,6 @@ export class StandInWorld implements DrawableScene {
       }
       out.set(thing.part, have);
     }
-    for (const have of out.values()) have.ball = this.ballOfPart(have.part);
     return [...out.values()];
   }
 

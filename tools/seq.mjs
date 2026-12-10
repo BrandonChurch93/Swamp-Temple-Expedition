@@ -51,6 +51,7 @@ import { relative, resolve } from 'node:path';
 import { runnerImport } from 'vite';
 import { readConfig, readFlags, rootPath } from './lib/config.mjs';
 import { checkFreeDisk, drawFrame, freeDiskGb, loadTake, openShowcase as openSite, recordOf, standInTake, writeOut } from './lib/capture.mjs';
+import { framesOfStandIns } from './lib/record-list.mjs';
 import { HandsAtHead, WORLD_ADDRESS, mayKeep, mayRecord } from './lib/preset-core.mjs';
 import { roughCutNumbers } from './lib/animatic-core.mjs';
 import { measureFilm } from './lib/animatic-page.mjs';
@@ -160,6 +161,9 @@ async function main() {
   const query = inWorld ? WORLD : {};
   const session = await openShowcase({ mode: 'capture', width: settings.width, height: settings.height, tier, query });
   const frames = []; let drawSeconds = 0; let loaded; let record; let world = null;
+  // What each frame's record tells of the stand-in parts of its own draw (the page's object standInsOfDraw): kept
+  // for the record at the frames where its sum changes, never for every frame (tools/lib/record-list.mjs).
+  const standInsSeen = framesOfStandIns();
   try {
     rmSync(framesDir, { recursive: true, force: true });
     mkdirSync(framesDir, { recursive: true });
@@ -200,6 +204,7 @@ async function main() {
           if (state.tick !== index * settings.ticksPerFrame) throw new Error(`frame ${index} of the take is tick ${index * settings.ticksPerFrame}; the page stands at tick ${state.tick}`);
         }
         frames.push(row);
+        standInsSeen.see(index, drawn.record);
         drawSeconds += drawn.seconds; place += 1;
       }
     }
@@ -218,6 +223,8 @@ async function main() {
     disk: { neededGb: disk.need, freeGb: disk.free, figure: disk.handed ? 'handed in by --free-disk-gb, in the place of the machine\'s own' : 'the machine\'s own, read before the run' },
     runs, framesSeenTwice: plan && !check ? plan.shared : null, shorterParts: plan && !check ? plan.short ?? [] : null, framesDrawn: frames.length, drawSeconds: +drawSeconds.toFixed(2),
     nothingDrawnAcross: 'each PNG is the drawing buffer of the page as it was read back; this tool draws nothing on a frame',
+    // The frames at which the stand-in parts of the draw change, each with the page's object; null where no frame told one.
+    standInsOfFrames: standInsSeen.said(),
     frames,
   };
   console.log(`seq: ${frames.length} frames at the ${tier} tier, ${settings.width}x${settings.height}, drawn in ${out.drawSeconds} s${check ? '' : ` -> ${relative(rootPath(), framesDir)}/`}`);
