@@ -1,0 +1,141 @@
+RUN BY tools_builder, 1:41:31 AM MT, Dec 10, out/work/water-wt (sparse), 1 of 4: COPY m (tools/lib/record-list.mjs, sumOfRows: 'utf8' made 'latin1'; never committed; diff broken-m.diff) under the test file AS IT STANDS ON THE HEAD: green, the test is blind to it
+HEAD 86adb7e52cce7d9a5b21d5b41ae2f591383e7b57 (agent/tools-frame-list)
+git status --short:
+ M tools/lib/record-list.mjs
+COMMAND: git diff | grep '^[-+] ' ; NO_COLOR=1 npx vitest run tests/tools/frame-list.test.mjs
+-  return createHash('sha256').update(sumTextOf(rows), 'utf8').digest('hex');
++  return createHash('sha256').update(sumTextOf(rows), 'latin1').digest('hex');
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/frame-list.test.mjs (10 tests) 971ms
+     ✓ keeps the list as the page opened, with the word opening, and says so, where the object does not agree: never the word draw without the gate  610ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  08:41:32
+   Duration  1.41s (transform 163ms, setup 0ms, import 210ms, tests 971ms, environment 0ms)
+
+rc 0
+
+RUN BY tools_builder, 1:41:34 AM MT, Dec 10, out/work/water-wt (sparse), 2 of 4: COPY m under the NEW test file (the accent case): red
+HEAD 86adb7e52cce7d9a5b21d5b41ae2f591383e7b57 (agent/tools-frame-list)
+git status --short:
+ M tests/tools/frame-list.test.mjs
+ M tools/lib/record-list.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/frame-list.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/frame-list.test.mjs (11 tests | 1 failed) 1038ms
+     ✓ is taken over the same text and comes to the same sums as the page's, held as the same literals in both tests 8ms
+     × is taken over the bytes of the text in UTF-8: an id with a letter of two bytes comes to the same text and the same sum as the page's, held as the same two lines in both tests 18ms
+     ✓ gives the rows where they come out at the object's count of parts, its count of pieces and its sum 6ms
+     ✓ gives null and says what did not agree: a sum, a count, a row, a null sum, the cap, an object that is not of the draw 12ms
+     ✓ says by the sum of the page's opening copy which side is off, and never takes that sum for a gate 2ms
+     ✓ reads nothing and refuses nothing where the record holds no object 1ms
+     ✓ lays the frame's own rows beside the record with the word draw where they come out at the object, and still asks the page once 115ms
+     ✓ keeps the list as the page opened, with the word opening, and says so, where the object does not agree: never the word draw without the gate  657ms
+     ✓ writes and says what it did before where the page's record of the frame tells no object 202ms
+     ✓ keeps the first frame that tells an object and then each frame whose sum is another than the last kept one's, each with its object 9ms
+     ✓ is handed the record of every frame seq draws, and what it kept is written into the record of the take: by the text of tools/seq.mjs 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/frame-list.test.mjs > the sum of a list of stand-in parts, the same in the page and in the tools > is taken over the bytes of the text in UTF-8: an id with a letter of two bytes comes to the same text and the same sum as the page's, held as the same two lines in both tests
+AssertionError: expected 'eb67f4027f9d95fcc1d78efd4b7110171d3b7…' to be 'f8020a87b6b1e4ebd8bc28a003ddf2033efd8…' // Object.is equality
+
+Expected: "f8020a87b6b1e4ebd8bc28a003ddf2033efd824d30ba2833271c8819d0ee635c"
+Received: "eb67f4027f9d95fcc1d78efd4b7110171d3b7757ae4f13393d8205f5f2af6e05"
+
+ ❯ tests/tools/frame-list.test.mjs:72:37
+     70|     expect(Buffer.byteLength(ACCENT_TEXT, 'utf8')).toBe(178);
+     71|     expect(lists.sumTextOf(ACCENT)).toBe(ACCENT_TEXT);
+     72|     expect(lists.sumOfRows(ACCENT)).toBe(ACCENT_SHA256);
+       |                                     ^
+     73|     // The page's own, in node: the same text and the same sum.
+     74|     expect(sumTextOf(ACCENT)).toBe(ACCENT_TEXT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  08:41:34
+   Duration  1.44s (transform 170ms, setup 0ms, import 217ms, tests 1.04s, environment 0ms)
+
+rc 1
+
+RUN BY tools_builder, 1:41:36 AM MT, Dec 10, out/work/water-wt (sparse), 3 of 4: the tools code of the head, clean, under the NEW test file: green
+HEAD 86adb7e52cce7d9a5b21d5b41ae2f591383e7b57 (agent/tools-frame-list)
+git status --short:
+ M tests/tools/frame-list.test.mjs
+COMMAND: NO_COLOR=1 npx vitest run tests/tools/frame-list.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓ |others| tests/tools/frame-list.test.mjs (11 tests) 995ms
+     ✓ keeps the list as the page opened, with the word opening, and says so, where the object does not agree: never the word draw without the gate  612ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  08:41:37
+   Duration  1.40s (transform 156ms, setup 0ms, import 202ms, tests 995ms, environment 0ms)
+
+rc 0
+
+RUN BY tools_builder, 1:41:51 AM MT, Dec 10, out/work/water-wt (sparse), 4 of 4: the look for the two lines in the page's test: the page's test file as it stood on the join 669bed33c (before engine's 86adb7e52: no ACCENT line), never committed, under the NEW test file: red
+HEAD 86adb7e52cce7d9a5b21d5b41ae2f591383e7b57 (agent/tools-frame-list)
+git status --short:
+ M tests/core/frame-list.test.ts
+ M tests/tools/frame-list.test.mjs
+COMMAND: git diff --stat -- tests/core/frame-list.test.ts; NO_COLOR=1 npx vitest run tests/tools/frame-list.test.mjs
+ tests/core/frame-list.test.ts | 17 -----------------
+ 1 file changed, 17 deletions(-)
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯ |others| tests/tools/frame-list.test.mjs (11 tests | 1 failed) 1045ms
+     ✓ is taken over the same text and comes to the same sums as the page's, held as the same literals in both tests 5ms
+     × is taken over the bytes of the text in UTF-8: an id with a letter of two bytes comes to the same text and the same sum as the page's, held as the same two lines in both tests 14ms
+     ✓ gives the rows where they come out at the object's count of parts, its count of pieces and its sum 3ms
+     ✓ gives null and says what did not agree: a sum, a count, a row, a null sum, the cap, an object that is not of the draw 8ms
+     ✓ says by the sum of the page's opening copy which side is off, and never takes that sum for a gate 1ms
+     ✓ reads nothing and refuses nothing where the record holds no object 0ms
+     ✓ lays the frame's own rows beside the record with the word draw where they come out at the object, and still asks the page once 103ms
+     ✓ keeps the list as the page opened, with the word opening, and says so, where the object does not agree: never the word draw without the gate  653ms
+     ✓ writes and says what it did before where the page's record of the frame tells no object 217ms
+     ✓ keeps the first frame that tells an object and then each frame whose sum is another than the last kept one's, each with its object 30ms
+     ✓ is handed the record of every frame seq draws, and what it kept is written into the record of the take: by the text of tools/seq.mjs 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/frame-list.test.mjs > the sum of a list of stand-in parts, the same in the page and in the tools > is taken over the bytes of the text in UTF-8: an id with a letter of two bytes comes to the same text and the same sum as the page's, held as the same two lines in both tests
+AssertionError: ACCENT_TEXT: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "const ACCENT_TEXT = '[{\"part\":\"fix.arch\",\"unit\":\"fix\",\"pieces\":3},{\"part\":\"fix.bank\",\"unit\":\"fix\",\"pieces\":2},{\"part\":\"fix.caf\\u00e9\",\"unit\":\"fix\",\"pieces\":1},{\"part\":\"fix.pool\",\"unit\":\"fix\",\"pieces\":1}]';",
+- ]
++ []
+
+ ❯ tests/tools/frame-list.test.mjs:90:81
+     88|     for (const [name, line] of Object.entries(lines)) {
+     89|       expect(own.filter((text) => text.startsWith(`const ${name} = `))…
+     90|       expect(pages.filter((text) => text.startsWith(`const ${name} = `…
+       |                                                                                 ^
+     91|     }
+     92|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  08:41:52
+   Duration  1.40s (transform 126ms, setup 0ms, import 174ms, tests 1.04s, environment 0ms)
+
+rc 1
+

@@ -1,0 +1,13 @@
+diff --git a/tools/lib/record-list.mjs b/tools/lib/record-list.mjs
+index 23c0c6b0a..cb80ae63f 100644
+--- a/tools/lib/record-list.mjs
++++ b/tools/lib/record-list.mjs
+@@ -72,7 +72,7 @@ export function sumTextOf(rows) {
+ 
+ /** The sha256 of that text, in hex. */
+ export function sumOfRows(rows) {
+-  return createHash('sha256').update(sumTextOf(rows), 'utf8').digest('hex');
++  return createHash('sha256').update(sumTextOf(rows), 'latin1').digest('hex');
+ }
+ 
+ /**

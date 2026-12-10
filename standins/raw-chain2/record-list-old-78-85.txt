@@ -1,0 +1,8 @@
+    // A written key `standIns`, whatever stands to its right: `standIns: <anything>`, bare or in quotes, and `.standIns = <anything>`.
+    const writes = /(^|[\s{(,])['"]?standIns['"]?\s*:|(\.standIns|\[['"]standIns['"]\])\s*=(?!=)/;
+    // The same key written by its bare name inside an object, first or after a comma: the shorthand `{ standIns }`,
+    // `, standIns,`, on a line of its own too, alone or spread (`...standIns`). Never a template's `${standIns}`.
+    const byName = /(^|,|(?<!\$)\{)\s*(\.\.\.)?standIns\s*(,|\}|$)/;
+    // The same key in brackets inside an object, in either quote: `{ ['standIns']: <anything> }`, `{ ["standIns"]: <anything> }`.
+    const inBrackets = /\[\s*['"]standIns['"]\s*\]\s*:/;
+    // A key made of pieces or held in a variable cannot be caught by text: the guard for it is the reader, which refuses a record whose proof does not agree (the lead's ruling 7 b (2) of Dec 10, 2026); this scan is the second net, not the first.

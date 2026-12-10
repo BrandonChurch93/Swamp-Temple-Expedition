@@ -1,0 +1,126 @@
+THE FRAME CHAIN, POINTS 3, 4 AND 5 OF n3709: HANDED IN (tools_builder, 1:46 AM MT, Dec 10, 2026)
+
+Branch agent/tools-frame-list, head 761e1f03b2efd630c7dbbc278065556379b42c07: ONE commit over engine's
+86adb7e52cce7d9a5b21d5b41ae2f591383e7b57 (agent/core-frame-list), which is one over the join 669bed33c. My branch
+was brought to engine's head by git merge --ff-only from e2b0d6849 (a fast-forward; never a rebase). As Brandon,
+the trailer once, never amended. Three test files; NO tools code; no page opened, no still, no frame of a real page.
+
+FILES (git show --stat): tests/tools/record-list.test.mjs 69 added, 9 removed; tests/tools/frame-list.test.mjs 33
+added, 0 removed; tests/tools/parts.test.mjs 79 added, 0 removed. 181 insertions, 9 deletions.
+
+MEASURED, the fifteen named files on the commit (raw-chain2/h5-...): 236 passed, 4 skipped (seq.test.mjs's own),
+1 red: the sparse tree's baseline, parts.test.mjs 'have no fault' at 603:24 (was 524:24; 329 faults, the same
+count; green on the deputy's whole tree, n3709 point 7). tsc rc 0. tests/tools whole: NOT RUN by me (the deputy's).
+
+NO EXISTING EXPECT CHANGES VALUE. EVERY EXISTING LINE OF A TEST FILE CHANGED OR REMOVED, old text and new:
+all nine are in tests/tools/record-list.test.mjs; none is an expect. Line numbers: old on e2b0d6849 (= 86adb7e52),
+new on 761e1f03b. Lines 78 to 85 stood inside the scan's case (4 spaces in); they now stand at the describe's own
+level (2 spaces in), before that case, so that the new case can hold the same three patterns.
+
+  78 -> 77, 78 (the comment of writes: reworded, one line became two)
+  OLD 78:     // A written key `standIns`, whatever stands to its right: `standIns: <anything>`, bare or in quotes, and `.standIns = <anything>`.
+  NEW 77:   // A written key `standIns`, whatever stands to its right: `standIns: <anything>`, bare or in quotes, `.standIns = <anything>`,
+  NEW 78:   // and the name in brackets, in either quote or in backticks: `record['standIns'] = <anything>`, `` record[`standIns`] = <anything> ``.
+
+  79 -> 79 (writes: the assignment in brackets takes backticks, and spaces inside the brackets, too)
+  OLD 79:     const writes = /(^|[\s{(,])['"]?standIns['"]?\s*:|(\.standIns|\[['"]standIns['"]\])\s*=(?!=)/;
+  NEW 79:   const writes = /(^|[\s{(,])['"]?standIns['"]?\s*:|(\.standIns|\[\s*['"`]standIns['"`]\s*\])\s*=(?!=)/;
+
+  80 -> 80 (indent alone)
+  OLD 80:     // The same key written by its bare name inside an object, first or after a comma: the shorthand `{ standIns }`,
+  NEW 80:   // The same key written by its bare name inside an object, first or after a comma: the shorthand `{ standIns }`,
+
+  81 -> 81 (indent alone)
+  OLD 81:     // `, standIns,`, on a line of its own too, alone or spread (`...standIns`). Never a template's `${standIns}`.
+  NEW 81:   // `, standIns,`, on a line of its own too, alone or spread (`...standIns`). Never a template's `${standIns}`.
+
+  82 -> 82 (byName: indent alone, the pattern letter for letter)
+  OLD 82:     const byName = /(^|,|(?<!\$)\{)\s*(\.\.\.)?standIns\s*(,|\}|$)/;
+  NEW 82:   const byName = /(^|,|(?<!\$)\{)\s*(\.\.\.)?standIns\s*(,|\}|$)/;
+
+  83 -> 83, 84 (the comment of inBrackets: backticks named, one line became two)
+  OLD 83:     // The same key in brackets inside an object, in either quote: `{ ['standIns']: <anything> }`, `{ ["standIns"]: <anything> }`.
+  NEW 83:   // The same key in brackets inside an object, in either quote or in backticks: `{ ['standIns']: <anything> }`,
+  NEW 84:   // `{ ["standIns"]: <anything> }`, `` { [`standIns`]: <anything> } `` (the lead's ruling of Dec 10, 2026, 1:32 AM MT, point 3).
+
+  84 -> 85 (inBrackets: backticks too)
+  OLD 84:     const inBrackets = /\[\s*['"]standIns['"]\s*\]\s*:/;
+  NEW 85:   const inBrackets = /\[\s*['"`]standIns['"`]\s*\]\s*:/;
+
+  85 -> 86, 87, 88, 89, 90, 91, 92, 93 (the one line of comment of n3704 point 4, replaced by the comment that says what no scan of text catches and what this scan does not look at)
+  OLD 85:     // A key made of pieces or held in a variable cannot be caught by text: the guard for it is the reader, which refuses a record whose proof does not agree (the lead's ruling 7 b (2) of Dec 10, 2026); this scan is the second net, not the first.
+  NEW 86:   // WHAT NO SCAN OF TEXT CATCHES, this one or another: a key made of pieces (`['stand' + 'Ins']`; a template with a
+  NEW 87:   // hole, `` [`stand${rest}`] ``); a key held in a variable or handed in (`[key]`, `Object.defineProperty(record, key, ...)`);
+  NEW 88:   // a key that comes in with another object (`...rest`, `Object.assign(record, rest)`) or out of a text (`JSON.parse`).
+  NEW 89:   // The guard for those is the reader, which refuses a record whose proof does not agree (the lead's ruling 7 b (2)
+  NEW 90:   // of Dec 10, 2026); this scan is the second net, not the first.
+  NEW 91:   // What this scan does not look at, though text could: a file that is no .mjs right under tools/ or tools/lib/, and
+  NEW 92:   // the name handed in as a quoted argument (`Object.defineProperty(record, 'standIns', ...)`, `Reflect.set`,
+  NEW 93:   // `Object.fromEntries`); no line under tools/ holds the name so today.
+
+  107 -> 121 (the if of the scan: the same test, now by the function writesKey (new line 95), which the new case calls too)
+  OLD 107:         if (!(writes.test(line) || byName.test(line) || inBrackets.test(line)) || /^\s*(\/\/|\*)/.test(line)) return;
+  NEW 121:         if (!writesKey(line)) return;
+
+  Line 106 of before (the comment above the if) stands unchanged at 120. New lines that are no change of an old
+  one: 75, 76 (a comment), 94, 95 (writesKey: const writesKey = (line) => (writes.test(line) || byName.test(line) || inBrackets.test(line)) && !/^\s*(\/\/|\*)/.test(line);), 96 (empty), 136 to 181 (the new case).
+
+POINT 3, the key in backticks inside brackets (tests/tools/record-list.test.mjs).
+  The scan now takes { [`standIns`]: x } and record[`standIns`] = x for written keys. The new case (137) holds the
+  patterns on lines of its own: 14 lines caught (4 in backticks, 10 of the forms of before), 9 passed over (reads,
+  comparisons, a template's hole, comments), 7 that no scan of text catches and this one does not (a key of pieces,
+  a template with a hole, [key], defineProperty by a variable, ...rest, Object.assign, JSON.parse).
+  The comment (86 to 93) says what no scan of text catches, where the guard for it stands (7 b (2); the scan is the
+  second net), and what this scan does not look at though text could: a file that is no .mjs right under tools/ or
+  tools/lib/, and the name handed in as a quoted argument (defineProperty(record, 'standIns', ...), Reflect.set,
+  Object.fromEntries). MEASURED by rg on the head: under tools/ the name in quotes or backticks stands on two
+  comment lines alone (tools/lib/record-list.mjs 49, tools/lib/parts-core.mjs 315). NOT LAID: a check for the
+  quoted argument; it is the lead's to ask for.
+  BEYOND THE WORDS, the lead's to strike: the assignment form in backticks (record[`standIns`] = x) and spaces
+  inside the brackets of an assignment are caught too; his words name the key inside brackets.
+  RED FIRST, raw-chain2/p1-backtick-key-red-first.txt: (1) copy p (tools/lib/capture.mjs gains two lines that
+  write the key in backticks, never committed, raw-chain2/broken-p.diff) under the test of the head: 6 of 6, rc 0,
+  blind. (2) copy p under the new test: the scan red, written 4 for 2, rc 1. (3) clean code, the new test with the
+  two patterns set back to the head's values: the new case red, rc 1. (4) clean: 7 of 7, rc 0.
+
+POINT 4, copy m (tests/tools/frame-list.test.mjs).
+  Lines 35 and 36 are ACCENT_TEXT and ACCENT_SHA256, letter for letter engine's tests/core/frame-list.test.ts 31
+  and 32 (by diff). The sum computed by me before laying, two ways (node, and printf | sha256sum):
+  f8020a87b6b1e4ebd8bc28a003ddf2033efd824d30ba2833271c8819d0ee635c, the deputy's; 177 letters, 178 bytes.
+  One new case (68): sumTextOf and sumOfRows of the rows equal the two literals; the page's own sumTextOf and
+  sha256Hex too; a latin1 sum is another; the page's object for a frame that holds the part passes frameListOf;
+  each of the two lines stands once in this file and once in the page's test, read as text. The loop of the first
+  case (the other three literals) is untouched: the look for the two new lines is in the new case.
+  RED FIRST, raw-chain2/m1-accent-red-first.txt: (1) copy m (tools/lib/record-list.mjs, sumOfRows, 'utf8' made
+  'latin1'; raw-chain2/broken-m.diff) under the test of the head: 10 of 10, rc 0, blind. (2) copy m under the new
+  test: 1 red of 11 (eb67f402... for f8020a87...), rc 1. (3) clean: 11 of 11, rc 0. (4) the page's test file as on
+  the join 669bed33c (no ACCENT line) under the new test: the look red, rc 1.
+
+POINT 5, copy l (tests/tools/parts.test.mjs).
+  Five import lines (8 to 12) and one new case (466). The record fed to keptOf is the text tools/still.mjs writes
+  (runStill with recordOf of tools/lib/capture.mjs) of a page that is a stand-in of the test's own; its record of
+  the frame holds the keys the page's own holds (kind, index, tick, preset, scene) and the object is made by the
+  page's own standInsOfDraw, in node. Nothing is written to disk; no browser.
+  Three ways. (a) The word draw, passing: no fault, and the line says the frame's own draw. (b) The word draw,
+  failing: THE STILL NEVER WRITES THE WORD DRAW WHERE THE GATE FAILS (held in frame-list.test.mjs), so this is its
+  written record with one thing changed afterwards (the object's count of pieces; a row laid into the list). The
+  whole fault is held by toEqual, ending '...; the list beside the record says it is the frame's own (`listOf`:
+  draw), so the opening's sum tells nothing of it. No older record is read in its place (addendum 012, rule 7)'.
+  (c) The word opening, failing: the object off (the words name the page's copy, both sums) and the tool's opening
+  list off (the words name both sums and the list beside the record); each whole fault held by toEqual.
+  FOUND while writing (b), no fault: a row that the object says left, laid back by hand into a list with the word
+  draw, is taken out again by the object and the record passes; a row the object knows nothing of is refused.
+  RED FIRST, raw-chain2/l1-still-record-red-first.txt: (1) copy l (tools/lib/parts-core.mjs, keptOf: frameListOf
+  without its third argument; raw-chain2/broken-l.diff) under the test of the head: 36 of 37, the baseline alone,
+  rc 1, blind. (2) copy l under the new test: the new case red (the words blame the list beside the record), and
+  the baseline, rc 1. (3) clean: 37 of 38, the baseline alone, rc 1.
+
+LOGS, each with who, head, git status, command, rc: standins/raw-chain2/ (p1, m1, l1, h4 before the commit, h5 on
+it; the three broken-*.diff; the three test files as on the head (*.head.txt) and record-list-old-78-85.txt).
+
+SLIP 63 (mine): my memory was cut at about 1:35 AM and I took two steps before the re-read, both reads only (sed,
+rg, cat of test files and one diff in out/work/water-wt); nothing written, nothing run. The short re-read then, at
+1:36:38 AM, its middle read whole from the saved files.
+
+UNKNOWN, unchanged: whether the tool's opening copy equals the page's own copy on a real page; sameness at the
+preset; the page test's lines are no proof until run. NOT RUN: tests/tools whole; any page.

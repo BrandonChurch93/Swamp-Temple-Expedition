@@ -1,0 +1,13 @@
+diff --git a/tools/lib/parts-core.mjs b/tools/lib/parts-core.mjs
+index b9ba0e9e9..b44b9b647 100644
+--- a/tools/lib/parts-core.mjs
++++ b/tools/lib/parts-core.mjs
+@@ -344,7 +344,7 @@ export function endedFaults({ settings, repo, rows, lists }) {
+             // its counts and its sum: those rows are read. (2) It does, and they do not: the record is refused, and
+             // it stays the newest of its unit, so that no older record is read in its place. (3) It tells none:
+             // read as before, by the line below, letter for letter.
+-            const framed = frameListOf(record.standIns, record.drawn.standInsOfDraw, { listOf: listOfSaid(record) });
++            const framed = frameListOf(record.standIns, record.drawn.standInsOfDraw);
+             if (framed.there) kept.push({ file, unit: record.drawn.preset, kind: `a still of the world at the preset ${record.drawn.preset}, no tick asked for`, ...(framed.rows !== null ? { listSays: 'the list read is of the frame\'s own draw, held by the counts and the sum the page\'s record of the frame tells (`standInsOfDraw`)', rows: framed.rows } : { refused: framed.why }), made: record.made, drawnAt });
+             else
+               kept.push({ file, unit: record.drawn.preset, kind: `a still of the world at the preset ${record.drawn.preset}, no tick asked for`, listSays: 'the list read is of the page as it opened, not of the frame\'s own draw', made: record.made, standIns: record.standIns, drawnAt });
