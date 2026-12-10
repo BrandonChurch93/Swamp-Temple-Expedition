@@ -2113,11 +2113,8 @@ part('world.look', 'the world on the page', () => {
     // at its unit's view is the row asked.
     const register = JSON.parse(readFileSync(rootPath('parts', 'PARTS.json'), 'utf8'));
     const rows = madeStandInRows(register, Object.keys(CONFIG.tools.parts.madeBy)[0], Object.keys(CONFIG.views));
-    // A register with no such row leaves nothing to ask: no stand-in is drawn as a made file any more. That is said in the log and held by nothing.
-    if (rows.length === 0) {
-      console.log('A part asked of the page, a flagged row: the register has no stand-in row with a made file under public/; nothing is asked.');
-      return;
-    }
+    // The case counts on a row and never ends green without asking (the deputy's note n3725 of Dec 10, 2026): where the register has no such row any more, it fails and says what is then to be done.
+    expect(rows.length, 'the register has no stand-in row with a made file under public/: this case has nothing left to ask, and it is to be taken out on the lead\'s word, never left to end green without asking').toBeGreaterThan(0);
     const tried = [];
     let opened = 0;
     let asked = null;

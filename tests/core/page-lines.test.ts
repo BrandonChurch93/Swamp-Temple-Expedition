@@ -104,4 +104,27 @@ describe('tests/core/page.test.mjs, by text: the presence of the lines, not thei
     expect(/expect\(asked\.listed\.flaggedModels[^\n]*\)\.toBeGreaterThanOrEqual\(1\);/.test(page), 'the expect of a flagged model').toBe(true);
     expect(/expect\(asked\.record\.part\)\.toMatchObject\(\{ id: asked\.row\.id, inList: true, unit: asked\.row\.unit, standIn: true \}\);/.test(page), 'the expect of the record\'s standIn true').toBe(true);
   });
+
+  it('holds that the case of a flagged row never ends green without asking: it counts on a row of the register, and no line of it leaves the case before its expects', () => {
+    // The deputy's note n3725 of Dec 10, 2026 (his broken copy c6: an early end whose condition is always true, so
+    // that the case says "nothing is asked" and is green on any page). The case has no early end: where the register
+    // has no such row it fails. Held here by text, the presence of the lines and not their effect.
+    const lines = page.split('\n');
+    const first = lines.findIndex((line) => line.startsWith("  test('a part that is still a stand-in and is drawn as its made file says it is one:"));
+    const last = lines.findIndex((line, at) => at > first && line === '  }, FLAGGED_TRIES);');
+    expect(first >= 0 && last > first, 'the case, from its title to its end').toBe(true);
+    const body = lines.slice(first, last + 1);
+    // It fails where the register has no row to ask, and says what is then to be done.
+    const counts = body.filter((line) => /^    expect\(rows\.length, '[^\n]*nothing left to ask[^\n]*the lead\\'s word[^\n]*'\)\.toBeGreaterThan\(0\);$/.test(line));
+    expect(counts.length, 'the expect that the register has a row to ask').toBe(1);
+    // The one line of the case that returns is the page's own, which hands the still's record back; nothing else
+    // ends the case, so every run reaches its expects or fails before them.
+    expect(body.filter((line) => /\breturn\b/.test(line)).map((line) => line.trim())).toEqual(['return window.showcase.still(v);']);
+    // The count of rows is asked before any page is opened, and the four expects of the row asked stand after the last page.
+    const at = (text: string): number => body.findIndex((line) => line.includes(text));
+    expect(at('expect(rows.length, ') > 0 && at('expect(rows.length, ') < at('await openAt('), 'the count before the first page').toBe(true);
+    for (const text of ['expect(asked, ', "expect(asked.record.listOf).toBe('draw');", 'expect(asked.listed.flaggedModels, ', 'expect(asked.record.part).toMatchObject(']) {
+      expect(at(text) > at('await done(page);'), text).toBe(true);
+    }
+  });
 });
