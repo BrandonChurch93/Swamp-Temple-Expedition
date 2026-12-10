@@ -10,7 +10,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildOf, partOf, thingOf, type UnitBuild } from '../../src/scenes/area.ts';
+import { areaOf, buildOf, partOf, solidOf, thingOf, type UnitBuild } from '../../src/scenes/area.ts';
 import { builtModels, modelsFolder, PIECES, type FallRow, type ModelRow, type ModelTable, type NodeRow } from '../../src/scenes/boardwalk/models.ts';
 import { poseOfNode } from '../../src/scenes/boardwalk/moves.ts';
 import { UNIT as BOARDWALK } from '../../src/scenes/boardwalk/system.ts';
@@ -180,6 +180,67 @@ function placedPoints(row: ModelRow, poseOf?: (node: NodeRow) => { p: readonly n
 /** The lowest point of some points over the floor under the layout's solid. */
 const lowestOver = (points: Float32Array, floor: number): number => { let low = Infinity; for (let i = 1; i < points.length; i += 3) low = Math.min(low, points[i]); return low - floor; };
 
+// The lengths on the water (the deputy's notes n3584 and n3588 of Dec 9, 2026; kit/02-SUBJECT.md, line 229: "Cut pieces fall, and float where there is water"):
+// the lengths the stroke of the cut sent over a kerb in the bake's take 168, each by the name of its node, with the kerb of the layout it lies beyond. Every
+// other length is held to the floor between the solid's edges as before. They lie still: the drift on the water is owed.
+const ON_WATER: Readonly<Record<string, string>> = { 'length-12': 'Kerb, left', 'length-14': 'Kerb, left' };
+/** A row without the lengths on the water: what still hangs and what ends on the floor. */
+const onFloorOf = (row: ModelRow): ModelRow => ({ ...row, nodes: row.nodes?.filter((node) => ON_WATER[node.node] === undefined) });
+/** A row with one of its nodes alone. */
+const aloneOf = (row: ModelRow, name: string): ModelRow => ({ ...row, nodes: (row.nodes ?? []).filter((node) => node.node === name) });
+const area = areaOf(sources, UNIT);
+/** The level of the water beside the way, as the layout has it for the area. */
+const waterY = (area as unknown as { water_level_y: number }).water_level_y;
+/** A solid of the layout in the vines' own frame: from where to where it reaches across the way and along it, and its top. */
+interface Box { name: string; kind: string; across: number[]; along: number[]; top: number }
+function boxIn(solid: { name: string; kind: string; centre: readonly number[]; size?: readonly number[] }): Box {
+  const a = ((vines.turn_y_deg ?? 0) * Math.PI) / 180; const dx = solid.centre[0] - vines.centre[0]; const dz = solid.centre[2] - vines.centre[2]; const size = solid.size ?? [0, 0, 0];
+  const x = dx * Math.cos(a) - dz * Math.sin(a); const z = dx * Math.sin(a) + dz * Math.cos(a);
+  return { name: solid.name, kind: solid.kind, across: [x - size[0] / 2, x + size[0] / 2], along: [z - size[2] / 2, z + size[2] / 2], top: solid.centre[1] + size[1] / 2 };
+}
+/** The kerb a length lies beyond: its box, the side of the way it stands at, and its outer face across. */
+function kerbOf(name: string): { box: Box; side: number; outer: number } {
+  const box = boxIn(solidOf(area, name)); const side = Math.sign(box.across[0] + box.across[1]);
+  return { box, side, outer: side > 0 ? box.across[1] : box.across[0] };
+}
+/**
+ * What is wrong with a length on the water, read from its points at rest: a point of it not beyond the outer face of its kerb; its lowest point not under
+ * the level of the water, or its highest not over it (it floats, part of it under the surface); or it lies where the layout has no water, or where a solid
+ * of the layout stands higher than its lowest point.
+ */
+function waterFaults(points: Float32Array, kerbName: string): string[] {
+  const out: string[] = []; const kerb = kerbOf(kerbName); const reach = reachOf(points, vines);
+  const low = reach.min[1] + vines.centre[1]; const high = reach.max[1] + vines.centre[1];
+  if (kerb.side > 0 ? reach.min[0] < kerb.outer : reach.max[0] > kerb.outer) out.push(`does not lie whole beyond the outer face of ${kerbName}: from ${reach.min[0].toFixed(3)} to ${reach.max[0].toFixed(3)} across, the face at ${kerb.outer}`);
+  if (low >= waterY) out.push(`lies over the water: its lowest point ${(low - waterY).toFixed(3)} over the water's level`);
+  if (high <= waterY) out.push(`is sunk: its highest point ${(waterY - high).toFixed(3)} under the water's level`);
+  const boxes = area.solids.map(boxIn); const inside = (b: Box): boolean => reach.min[0] >= b.across[0] && reach.max[0] <= b.across[1] && reach.min[2] >= b.along[0] && reach.max[2] <= b.along[1];
+  const meets = (b: Box): boolean => reach.max[0] > b.across[0] && reach.min[0] < b.across[1] && reach.max[2] > b.along[0] && reach.min[2] < b.along[1];
+  if (!boxes.some((b) => b.kind === 'water' && inside(b))) out.push('lies where the layout has no water');
+  for (const b of boxes) if (b.kind !== 'water' && meets(b) && b.top > low) out.push(`lies where ${b.name} stands`);
+  return out;
+}
+/** What is wrong with the drop of a length on the water: its lowest point is not taken to beyond the outer face of its kerb, higher than the kerb's top, at the place along the way where it hung. */
+function dropFaults(m: FallRow, kerbName: string): string[] {
+  const out: string[] = []; const kerb = kerbOf(kerbName); const to = reachOf(new Float32Array(m.drop), vines).min; const from = reachOf(new Float32Array(m.from), vines).min;
+  if (kerb.side * to[0] < kerb.side * kerb.outer) out.push(`drops ${to[0].toFixed(3)} across, not beyond the outer face of ${kerbName} at ${kerb.outer}`);
+  if (m.drop[1] <= kerb.box.top) out.push(`drops to ${m.drop[1].toFixed(3)}, not over the top of ${kerbName} at ${kerb.box.top}`);
+  if (Math.abs(to[2] - from[2]) > 1e-6) out.push('drops to another place along the way than where it hung');
+  return out;
+}
+/** What is wrong with a length on the water on its way: points of it under the floor between the kerbs, or under the kerb's top over the kerb, by more than `slack`: it goes over its kerb, not through it. */
+function throughFaults(points: Float32Array, kerbName: string, floor: number, slack: number): string[] {
+  const kerb = kerbOf(kerbName); const inner = kerb.side > 0 ? kerb.box.across[0] : kerb.box.across[1]; const a = ((vines.turn_y_deg ?? 0) * Math.PI) / 180; let through = 0;
+  for (let i = 0; i < points.length; i += 3) {
+    const across = kerb.side * ((points[i] - vines.centre[0]) * Math.cos(a) - (points[i + 2] - vines.centre[2]) * Math.sin(a));
+    if (across >= kerb.side * kerb.outer) continue;
+    if (points[i + 1] < (across >= kerb.side * inner ? kerb.box.top : floor) - slack) through += 1;
+  }
+  return through > 0 ? [`${through} points pass through the deck or through ${kerbName}`] : [];
+}
+/** Points moved by a way. */
+const movedBy = (points: Float32Array, by: readonly number[]): Float32Array => points.map((v, i) => v + by[i % 3]);
+
 // The working view: how near to the vines and how far from them its walker stands, and how far over the solid's top he looks at most, as shares of the solid's height.
 const VIEW_NEAR = 0.4; const VIEW_FAR = 1.0; const VIEW_UP = 0.6;
 
@@ -258,17 +319,34 @@ describe('the causeway\'s thick vines, cut', () => {
   it('leave the walker\'s way open, hang at both sides of it from what the whole vines hang from, and have what was cut lying on the floor', () => {
     const size = vines.size as number[]; const half = config.walk.bodyWidthM / 2; const eye = config.walk.eyeHeightM;
     // The cut file is a file of nodes: its points are read at the rest the file itself holds.
-    const points = placedPoints(cutRow()); const whole = placedPoints(wholeRow());
+    const points = placedPoints(onFloorOf(cutRow())); const whole = placedPoints(wholeRow());
     const faults = (of: Float32Array, solid: typeof vines = vines): string[] => cutFaults(of, solid, size, half, eye, LIE_SHARE, OUT_SHARE);
     expect(faults(points)).toEqual([]);
     // As wide as the whole vines stand, still inside the layout's solid in depth where they hang, and risen over its top to the same height.
     const hang = reachOf(points, vines); const was = reachOf(whole, vines);
     expect(hangFaults(hang, size, RISE_SHARE)).toEqual([]);
     expect(hang.max[1]).toBeCloseTo(was.max[1], 3);
-    // What lies on the floor lies between the edges of the solid across the way: nothing is thrown past them.
+    // What lies on the floor lies between the edges of the solid across the way: nothing but the lengths on the water (ON_WATER, held below) is thrown past them.
     const lying = reachOf(points, vines, -size[1] / 2 + size[1] * LIE_SHARE);
     expect(lying.min[0]).toBeGreaterThanOrEqual(-size[0] / 2);
     expect(lying.max[0]).toBeLessThanOrEqual(size[0] / 2);
+    // The lengths on the water are held to where they lie, each by its name: whole beyond the outer face of its kerb, where the layout has water and nothing
+    // of the layout stands, its lowest point under the level of the water and its highest over it.
+    for (const [name, kerbName] of Object.entries(ON_WATER)) {
+      expect((cutRow().nodes ?? []).map((node) => node.node), name).toContain(name);
+      const length = placedPoints(aloneOf(cutRow(), name)); const reach = reachOf(length, vines); const kerb = kerbOf(kerbName);
+      expect(waterFaults(length, kerbName), name).toEqual([]);
+      // Each broken copy is found: the length back on the way's middle line, lifted off the water by a share of the solid's height, sunk as deep, and laid
+      // where the nearest platform of its side stands.
+      const turned = (vines.turn_y_deg ?? 0) === 0;
+      expect(turned, 'the broken copies move a length along the layout\'s own x and z').toBe(true);
+      expect(waterFaults(movedBy(length, [-(reach.min[0] + reach.max[0]) / 2, 0, 0]), kerbName), name).not.toEqual([]);
+      expect(waterFaults(movedBy(length, [0, size[1] * LIE_SHARE, 0]), kerbName), name).toContain(waterFaults(movedBy(length, [0, size[1] * LIE_SHARE, 0]), kerbName).find((f) => f.startsWith('lies over the water')) ?? 'no fault of the water\'s level');
+      expect(waterFaults(movedBy(length, [0, -size[1] * LIE_SHARE, 0]), kerbName), name).toContain(waterFaults(movedBy(length, [0, -size[1] * LIE_SHARE, 0]), kerbName).find((f) => f.startsWith('is sunk')) ?? 'no fault of the water\'s level');
+      const wing = area.solids.map(boxIn).find((b) => b.kind === 'platform' && Math.sign(b.across[0] + b.across[1]) === kerb.side)!;
+      const onWing = movedBy(length, [(wing.across[0] + wing.across[1]) / 2 - (reach.min[0] + reach.max[0]) / 2, 0, (wing.along[0] + wing.along[1]) / 2 - (reach.min[2] + reach.max[2]) / 2]);
+      expect(waterFaults(onWing, kerbName), name).toContain(`lies where ${wing.name} stands`);
+    }
     // Each broken copy is found: the whole vines (they close the way); the cut ones lifted off the floor by a share of the solid's height, sunk under it,
     // and moved across the way by half the solid's width (nothing hangs at one side, and what hung at the other stands in the way).
     expect(faults(whole)).toContain(faults(whole).find((f) => f.endsWith('in the walker\'s way')) ?? 'no fault of the way');
@@ -298,9 +376,15 @@ describe('the causeway\'s thick vines, cut', () => {
       const m = node.moves as FallRow;
       expect(m.startShare, node.node).toBeGreaterThanOrEqual(0); expect(m.startShare, node.node).toBeLessThan(1);
       expect(m.dropShare, node.node).toBeGreaterThan(0); expect(m.dropShare, node.node).toBeLessThan(1);
-      // It drops on its lowest point, straight down, onto the floor or to where it stood on it.
+      // It drops on its lowest point, straight down, onto the floor or to where it stood on it; a length on the water drops to over its kerb instead.
       expect(m.from[1], node.node).toBeGreaterThanOrEqual(m.drop[1]); expect(m.drop[1], node.node).toBeGreaterThanOrEqual(floor);
-      expect([m.drop[0], m.drop[2]], node.node).toEqual([m.from[0], m.from[2]]);
+      if (ON_WATER[node.node] === undefined) expect([m.drop[0], m.drop[2]], node.node).toEqual([m.from[0], m.from[2]]);
+      else {
+        expect(dropFaults(m, ON_WATER[node.node]), node.node).toEqual([]);
+        // Each broken copy is found: a drop straight down, and a drop to the kerb's own top.
+        expect(dropFaults({ ...m, drop: [m.from[0], m.drop[1], m.from[2]] }, ON_WATER[node.node]), node.node).not.toEqual([]);
+        expect(dropFaults({ ...m, drop: [m.drop[0], kerbOf(ON_WATER[node.node]).box.top, m.drop[2]] }, ON_WATER[node.node]), node.node).not.toEqual([]);
+      }
       expect(poseOfNode(node, 1), node.node).toEqual({ p: node.at.p, q: node.at.q });
     }
     // The fall begins with the tick after the cut: one length at least waits less than one tick of the fall's time.
@@ -318,11 +402,19 @@ describe('the causeway\'s thick vines, cut', () => {
     let far = 0; for (let i = 0; i < rest.length; i += 1) far = Math.max(far, Math.abs(rest[i] - ended[i]));
     expect(far).toBeLessThan(1e-3);
     expect(way(ended)).toEqual([]);
-    // On the way down nothing goes under the floor by more than a lump of skin, and nothing is thrown past the edges of the solid across the way.
+    // On the way down nothing that ends on the floor goes under it by more than a lump of skin or is thrown past the edges of the solid across the way; a length
+    // on the water goes over its kerb, never through the deck or through the kerb.
     for (const share of [0.1, 0.25, 0.4, 0.55, 0.7, 0.85]) {
-      const points = at(share); const reach = reachOf(points, vines, -size[1] / 2 + size[1] * LIE_SHARE);
+      const points = placedPoints(onFloorOf(row), (node) => poseOfNode(node, share)); const reach = reachOf(points, vines, -size[1] / 2 + size[1] * LIE_SHARE);
       expect(lowestOver(points, floor), `share ${share}`).toBeGreaterThanOrEqual(-slack);
       expect(reach.min[0], `share ${share}`).toBeGreaterThanOrEqual(-size[0] / 2); expect(reach.max[0], `share ${share}`).toBeLessThanOrEqual(size[0] / 2);
+      for (const [name, kerbName] of Object.entries(ON_WATER)) expect(throughFaults(placedPoints(aloneOf(row, name), (node) => poseOfNode(node, share)), kerbName, floor, slack), `${name}, share ${share}`).toEqual([]);
+    }
+    // A broken copy is found: a length on the water, half way through its drop to over its kerb, lowered by the solid's height.
+    for (const [name, kerbName] of Object.entries(ON_WATER)) {
+      const m = nodes.find((n) => n.node === name)!.moves as FallRow; const half = m.startShare + (1 - m.startShare) * m.dropShare / 2;
+      const low = placedPoints(aloneOf(row, name), (node) => { const pose = poseOfNode(node, half); return { p: [pose.p[0], pose.p[1] - size[1], pose.p[2]], q: pose.q }; });
+      expect(throughFaults(low, kerbName, floor, slack), name).not.toEqual([]);
     }
     // Each broken copy is found: the lengths hung a solid's width aside (they did not hang there), and the lengths hung under the floor.
     const aside = placedPoints(row, (node) => { const pose = poseOfNode(node, 0); return node.moves === undefined ? pose : { p: [pose.p[0] + size[0], pose.p[1], pose.p[2]], q: pose.q }; });
