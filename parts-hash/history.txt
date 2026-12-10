@@ -1,0 +1,504 @@
+# at c660244ee67ab714d3723d1e72ac1d666c672296: 54 built rows whose every file stands at the sum kept in standInSha256 (tool: out/work/parts-hash/history.py; times Mountain)
+
+## The files that rows share: the commit that last changed each (git log -1 <main> -- <path>; then the same with --first-parent: where main's own line took it)
+  src/scenes/flooded/draw.ts: 5709554e3 Dec 04 13:46; on main's line 39d263654 Dec 07 01:04
+  public/models/flooded/models.json: e708fcbd8 Dec 08 13:59; on main's line 84ccf40d5 Dec 09 02:50
+  src/scenes/flooded/made.ts: 5709554e3 Dec 04 13:46; on main's line 39d263654 Dec 07 01:04
+  src/scenes/sideroom/draw.ts: f2807bb16 Dec 04 21:24; on main's line 39d263654 Dec 07 01:04
+  public/models/sideroom/models.json: 17529a51c Dec 08 11:18; on main's line dd9ed6cb6 Dec 08 18:17
+  src/scenes/sideroom/made.ts: 4373571f9 Dec 04 23:06; on main's line 39d263654 Dec 07 01:04
+  public/models/heart/stone/models.json: 13a822208 Dec 07 07:06; on main's line e2dcc7cff Dec 07 12:48
+  src/scenes/heart/draw.ts: ee23dcd92 Dec 04 20:22; on main's line 39d263654 Dec 07 01:04
+  src/scenes/heart/roots.ts: a48d60142 Dec 04 22:07; on main's line 39d263654 Dec 07 01:04
+  src/scenes/heart/stone.ts: ee23dcd92 Dec 04 20:22; on main's line 39d263654 Dec 07 01:04
+
+## The rows
+
+1. flooded.wading-ledge-along-the-right-wall  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file wading-ledge-along-the-right-wall.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+2. flooded.wading-ledge-in-front-of-the-back-wall  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file wading-ledge-in-front-of-the-back-wall.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+3. flooded.wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+4. flooded.floor-of-the-deep-pool-main-part  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file floor-of-the-deep-pool-main-part.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+5. flooded.floor-of-the-deep-pool-far-part  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file floor-of-the-deep-pool-far-part.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+6. flooded.kerb-along-the-landing  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file kerb-along-the-landing.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+7. flooded.kerb-along-the-right-ledge  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file kerb-along-the-right-ledge.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+8. flooded.kerb-along-the-back-ledge  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file kerb-along-the-back-ledge.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+9. flooded.kerb-along-the-widened-left-end-side  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file kerb-along-the-widened-left-end-side.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+10. flooded.kerb-along-the-widened-left-end-front  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file kerb-along-the-widened-left-end-front.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+11. flooded.left-wall-near-part  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file left-wall-near-part.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+12. flooded.left-wall-beyond-the-doorway  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file left-wall-beyond-the-doorway.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+13. flooded.left-wall-above-the-doorway  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file left-wall-above-the-doorway.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+14. flooded.right-wall  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file right-wall.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+15. flooded.roof-slabs-back-left-edge  (flooded; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/flooded/build.py)
+   made file roof-slabs-back-left-edge.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 03976d3cb Dec 05 00:04, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+16. flooded.carved-head-on-the-back-wall-left-ring  (flooded; made by script, script agent/walk-rooms-bake ce8aca2b pipeline/blender/flooded/build.py)
+   made file carved-head-on-the-back-wall-left-ring.glb: last changed 916f94680 Dec 07 15:54; on main's line 703fad97f Dec 07 21:42
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 9bcb48ad8 Dec 07 08:48, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 22645da61 Dec 07 14:04
+   register on main's line: last written as stand-in with NO made file at e2dcc7cff Dec 07 12:48: src/scenes/flooded/draw.ts 425c82b86255
+
+17. flooded.carved-head-on-the-back-wall-middle-no-ring  (flooded; made by script, script agent/walk-rooms-bake ce8aca2b pipeline/blender/flooded/build.py)
+   made file carved-head-on-the-back-wall-middle-no-ring.glb: last changed 916f94680 Dec 07 15:54; on main's line 703fad97f Dec 07 21:42
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 9bcb48ad8 Dec 07 08:48, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 22645da61 Dec 07 14:04
+   register on main's line: last written as stand-in with NO made file at e2dcc7cff Dec 07 12:48: src/scenes/flooded/draw.ts 425c82b86255
+
+18. flooded.carved-head-on-the-back-wall-right-ring  (flooded; made by script, script agent/walk-rooms-bake ce8aca2b pipeline/blender/flooded/build.py)
+   made file carved-head-on-the-back-wall-right-ring.glb: last changed 916f94680 Dec 07 15:54; on main's line 703fad97f Dec 07 21:42
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 9bcb48ad8 Dec 07 08:48, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 22645da61 Dec 07 14:04
+   register on main's line: last written as stand-in with NO made file at e2dcc7cff Dec 07 12:48: src/scenes/flooded/draw.ts 425c82b86255
+
+19. flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water  (flooded; made by script, script agent/walk-rooms-bake 60aa94bd pipeline/blender/flooded/build.py)
+   made file carved-head-on-the-right-wall-far-ring-half-in-the-water.glb: last changed 60f5139f7 Dec 07 22:27; on main's line 7b4781a7d Dec 08 04:29
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 4a1ada5ea Dec 05 01:25, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+20. flooded.carved-head-on-the-right-wall-near-no-ring  (flooded; made by script, script agent/walk-rooms-bake 4430843d pipeline/blender/flooded/build.py)
+   made file carved-head-on-the-right-wall-near-no-ring.glb: last changed e708fcbd8 Dec 08 13:59; on main's line 84ccf40d5 Dec 09 02:50
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 4a1ada5ea Dec 05 01:25, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+21. flooded.ring-head-under-the-surface-in-the-pool  (flooded; made by script, script agent/walk-rooms-bake 4430843d pipeline/blender/flooded/build.py)
+   made file ring-head-under-the-surface-in-the-pool.glb: last changed e708fcbd8 Dec 08 13:59; on main's line 84ccf40d5 Dec 09 02:50
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at db2705b2f Dec 05 02:30, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+22. flooded.ring-back-wall-left-head  (flooded; made by script, script agent/walk-rooms-bake d15ebf6d pipeline/blender/flooded/build.py)
+   made file ring-back-wall-left-head.glb: last changed 1fb45542a Dec 07 13:37; on main's line cdf819e0f Dec 07 20:06
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 16ee7ae1a Dec 05 03:53, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+23. flooded.ring-back-wall-right-head  (flooded; made by script, script agent/walk-rooms-bake d15ebf6d pipeline/blender/flooded/build.py)
+   made file ring-back-wall-right-head.glb: last changed 1fb45542a Dec 07 13:37; on main's line cdf819e0f Dec 07 20:06
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 16ee7ae1a Dec 05 03:53, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+24. flooded.ring-right-wall-far-head-half-in-the-water  (flooded; made by script, script agent/walk-rooms-bake d15ebf6d pipeline/blender/flooded/build.py)
+   made file ring-right-wall-far-head-half-in-the-water.glb: last changed 1fb45542a Dec 07 13:37; on main's line cdf819e0f Dec 07 20:06
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 16ee7ae1a Dec 05 03:53, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+25. flooded.ring-under-the-surface  (flooded; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/flooded/build.py)
+   made file ring-under-the-surface.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 16ee7ae1a Dec 05 03:53, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+26. flooded.sunken-head-toppled-wrapped-in-roots  (flooded; made by script, script agent/walk-rooms-bake 9f177531 pipeline/blender/flooded/build.py)
+   made file sunken-head-toppled-wrapped-in-roots.glb: last changed 5787731df Dec 07 14:51; on main's line cdf819e0f Dec 07 20:06
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 4a1ada5ea Dec 05 01:25, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+27. flooded.sunken-boulder-or-broken-piece  (flooded; made by script, script agent/walk-rooms-bake eea254fa pipeline/blender/flooded/build.py)
+   made file sunken-boulder-or-broken-piece.glb: last changed 9bcb48ad8 Dec 07 08:48; on main's line 22645da61 Dec 07 14:04
+   newest change to any of its 4 files: e708fcbd8 Dec 08 13:59
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums NOT the same as now
+   a made file first stands in its row of the folder's list at 4a1ada5ea Dec 05 01:25, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/flooded/draw.ts fbc79d36a99f
+
+28. sideroom.side-passage-step-up-1  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file side-passage-step-up-1.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 3588aad56 Dec 08 23:35; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+29. sideroom.side-passage-step-up-2  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file side-passage-step-up-2.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 9142d57ad Dec 08 23:29; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+30. sideroom.side-passage-step-up-5  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file side-passage-step-up-5.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 9142d57ad Dec 08 23:29; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+31. sideroom.side-passage-step-up-6  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file side-passage-step-up-6.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 9142d57ad Dec 08 23:29; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+32. sideroom.side-passage-floor-wet-end  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file side-passage-floor-wet-end.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at c82c35802 Dec 08 23:10; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+33. sideroom.side-passage-wall-north  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file side-passage-wall-north.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+34. sideroom.side-passage-wall-south  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file side-passage-wall-south.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+35. sideroom.side-passage-roof  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file side-passage-roof.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 9142d57ad Dec 08 23:29; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+36. sideroom.cell-floor  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file cell-floor.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+37. sideroom.cell-back-wall  (sideroom; made by script, script agent/walk-rooms-bake 6f9f4fc9 pipeline/blender/sideroom/build.py)
+   made file cell-back-wall.glb: last changed 17529a51c Dec 08 11:18; on main's line dd9ed6cb6 Dec 08 18:17
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+38. sideroom.cell-wall-left-of-the-camera  (sideroom; made by script, script agent/walk-rooms-bake 6f9f4fc9 pipeline/blender/sideroom/build.py)
+   made file cell-wall-left-of-the-camera.glb: last changed 17529a51c Dec 08 11:18; on main's line dd9ed6cb6 Dec 08 18:17
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+39. sideroom.cell-wall-right-of-the-camera  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file cell-wall-right-of-the-camera.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 9142d57ad Dec 08 23:29; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+40. sideroom.jamb-left-of-the-camera  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file jamb-left-of-the-camera.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+41. sideroom.jamb-right-of-the-camera  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file jamb-right-of-the-camera.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+42. sideroom.cell-roof-main  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file cell-roof-main.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 9142d57ad Dec 08 23:29; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+43. sideroom.cell-roof-edge  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file cell-roof-edge.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 9142d57ad Dec 08 23:29; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+44. sideroom.skeleton-sitting-against-the-back-wall  (sideroom; made by script, script agent/walk-rooms-bake 6f9f4fc9 pipeline/blender/sideroom/build.py)
+   made file skeleton-sitting-against-the-back-wall.glb: last changed 17529a51c Dec 08 11:18; on main's line dd9ed6cb6 Dec 08 18:17
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at 669801bca Dec 05 00:03, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+45. sideroom.bedroll  (sideroom; made by script, script agent/walk-rooms-bake 309039df pipeline/blender/sideroom/build.py)
+   made file bedroll.glb: last changed 253e13cf0 Dec 08 08:28; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at 669801bca Dec 05 00:03, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+46. sideroom.raised-slab  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file raised-slab.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+47. sideroom.journal-on-the-raised-slab  (sideroom; made by script, script agent/walk-rooms-bake 8a3c43c1 pipeline/blender/sideroom/build.py)
+   made file journal-on-the-raised-slab.glb: last changed 37b8f1b39 Dec 08 09:55; on main's line cdde6ee4a Dec 08 13:09
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at 669801bca Dec 05 00:03, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+48. sideroom.rusted-lantern-on-its-side  (sideroom; made by script, script agent/walk-rooms-bake 0b932f39 pipeline/blender/sideroom/build.py)
+   made file rusted-lantern-on-its-side.glb: last changed e726b7c69 Dec 07 15:57; on main's line 703fad97f Dec 07 21:42
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+49. sideroom.cans-mug-and-candle-stub  (sideroom; made by script, script agent/walk-rooms-bake 9a3ca101 pipeline/blender/sideroom/build.py)
+   made file cans-mug-and-candle-stub.glb: last changed 0ac71f2dc Dec 07 12:09; on main's line c905b033f Dec 07 15:31
+   newest change to any of its 4 files: 17529a51c Dec 08 11:18
+   state in the folder's list: stand-in to built at 5a5ccceff Dec 08 22:50; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at f2807bb16 Dec 04 21:24, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/sideroom/draw.ts 75669dceaf2e
+
+50. heart.roots-round-the-idol  (heart; made by script, script agent/scenes-far-bake 2e33eed2 pipeline/blender/heart/stone.py)
+   made file roots-round-the-idol.whole.glb: last changed 13a822208 Dec 07 07:06; on main's line e2dcc7cff Dec 07 12:48
+   made file roots-round-the-idol.cut.glb: last changed 13a822208 Dec 07 07:06; on main's line e2dcc7cff Dec 07 12:48
+   newest change to any of its 5 files: 13a822208 Dec 07 07:06
+   state in the folder's list: stand-in to built at 385664dfb Dec 04 18:10; its files in the list changed with it: public/models/heart/stone/models.json, public/models/heart/stone/roots-round-the-idol.glb, src/scenes/heart/stone.ts; by before: stand-in
+   state in the folder's list: stand-in to built at 0a160e495 Dec 08 22:52; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at 385664dfb Dec 04 18:10, the row then in state built
+   a made file first stands in its row of the folder's list at ee23dcd92 Dec 04 20:22, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: last written as stand-in with NO made file at 4459daf28 Dec 04 14:18: src/scenes/heart/draw.ts 90cccdd947bf
+
+51. heart.orchids-at-the-foot-of-the-tree  (heart; made by script, script agent/scenes-far-bake 04487d39 pipeline/blender/heart/stone.py)
+   made file orchids-at-the-foot-of-the-tree.glb: last changed 018be84c6 Dec 06 14:57; on main's line 39d263654 Dec 07 01:04
+   newest change to any of its 4 files: 13a822208 Dec 07 07:06
+   state in the folder's list: stand-in to built at 0a160e495 Dec 08 22:52; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at 76df1ce82 Dec 05 06:59, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: NEVER written as stand-in with no made file
+
+52. heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall  (heart; made by script, script agent/scenes-far-bake 2e33eed2 pipeline/blender/heart/stone.py)
+   made file fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb: last changed 13a822208 Dec 07 07:06; on main's line e2dcc7cff Dec 07 12:48
+   newest change to any of its 4 files: 13a822208 Dec 07 07:06
+   state in the folder's list: stand-in to built at 0a160e495 Dec 08 22:52; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at 38fa0be59 Dec 05 16:02, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: NEVER written as stand-in with no made file
+
+53. heart.moss-on-the-chamber-wall-and-roots-down-it  (heart; made by script, script agent/scenes-far-bake a1d09af6 pipeline/blender/heart/stone.py)
+   made file moss-on-the-chamber-wall-and-roots-down-it.glb: last changed e8febe5ed Dec 05 23:54; on main's line 39d263654 Dec 07 01:04
+   newest change to any of its 4 files: 13a822208 Dec 07 07:06
+   state in the folder's list: stand-in to built at 0a160e495 Dec 08 22:52; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at 28eb706fd Dec 04 20:29, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: NEVER written as stand-in with no made file
+
+54. heart.roots-that-clasp-the-pier-at-the-near-right  (heart; made by script, script agent/scenes-far-bake 39fc2754 pipeline/blender/heart/stone.py)
+   made file roots-that-clasp-the-pier-at-the-near-right.glb: last changed 25aa4ce79 Dec 07 02:46; on main's line 90aa2b344 Dec 07 05:24
+   newest change to any of its 4 files: 13a822208 Dec 07 07:06
+   state in the folder's list: stand-in to built at 0a160e495 Dec 08 22:52; its files in the list the same before and after; by before: stand-in
+   state in the register on main's line: built from 84ccf40d5 Dec 09 02:50; the row just before: state stand-in, by stand-in, files and sums THE SAME as now
+   a made file first stands in its row of the folder's list at c2bf5ce19 Dec 04 20:40, the row then in state stand-in
+   register on main's line: first written as stand-in WITH a made file at 39d263654 Dec 07 01:04
+   register on main's line: NEVER written as stand-in with no made file

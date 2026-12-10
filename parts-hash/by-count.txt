@@ -1,0 +1,6 @@
+# 347 rows at c660244ee (tool: by-count.py)
+  318 rows: state built, made by script
+  1 rows: state stand-in, made by staging in code
+  26 rows: state stand-in, made by stand-in
+  2 rows: state stand-in, made by stand-in, mark ended
+  rows that carry `planned`: 0

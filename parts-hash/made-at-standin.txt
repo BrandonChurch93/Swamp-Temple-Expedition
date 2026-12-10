@@ -1,0 +1,6 @@
+# built rows at c660244ee (tool: out/work/parts-hash/made-at-standin.py)
+  54 rows: 1. no file new or changed since the kept sums (the 54)
+  5 rows: 2. every made file (.glb) at its kept sum; only other files new or changed
+      gate.leafy-vines-and-hanging-roots-over-the-door, gate.roots-and-moss-over-the-tiers-of-the-temple-front, gate.stone-in-the-corners-of-the-round-door-opening, gate.ferns-on-the-steps-of-the-temple-front, gate.leafy-vines-and-thin-roots-that-hang-over-the-left-of-the-temple-front
+  217 rows: 3. a made file (.glb) new or changed since the kept sums
+  42 rows: N. no stand-in sums kept (null): the register never wrote the row as a stand-in

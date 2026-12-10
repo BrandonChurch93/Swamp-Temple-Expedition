@@ -1,0 +1,23 @@
+# at c660244ee: 97 tracked .json under ['out', 'cut', 'deliver']; 3 are records that list the stand-ins of a unit (tool: out/work/parts-hash/kept-records.py)
+  landing: 0 record(s)
+  boardwalk: 1 record(s); the newest: out/look/boardwalk-preset-through-the-hook-scratch-merge-core-27cf7c3-sheets-bound-far-trunks-in-the-fog-preview-1280x720.json (the world at the preset), made 2026-12-03T17:16:24.637Z, drawn at commit e0af88663ee293c2754a3e62f3cf68c88b303f75, 273 stand-in parts listed
+  crossing: 0 record(s)
+  causeway: 0 record(s)
+  gate: 0 record(s)
+  logrun: 0 record(s)
+  roots: 2 record(s); the newest: out/look/hall-of-roots-roots.test-film-2720x1530-on-e3d298a9.png.record.json (view roots.test in its state), made 2026-12-05T01:00:27.764Z, drawn at commit e3d298a9cb283de1c7a892f361c9ac516b4fcc54, 223 stand-in parts listed
+  flooded: 0 record(s)
+  sideroom: 0 record(s)
+  heart: 0 record(s)
+  escape: 0 record(s)
+  alligator: 0 record(s)
+  spider: 0 record(s)
+  hands: 0 record(s)
+
+# every row of the register against the newest record of its unit
+  72 rows, built: its id is NOT among the record's stand-ins
+  192 rows, built: no kept record of its unit
+  2 rows, ended: its id is NOT among the record's stand-ins
+  1 rows, stand-in: its id IS among the record's stand-ins
+  26 rows, stand-in: no kept record of its unit
+  54 rows, the 54: no kept record of its unit

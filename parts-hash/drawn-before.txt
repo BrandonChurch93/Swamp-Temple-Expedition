@@ -1,0 +1,222 @@
+# 54 rows at c660244ee (tool: out/work/parts-hash/drawn-before.py; times Mountain; a commit is named by its short hash and the time it was written)
+#   25 rows of flooded: at the tree before the state changed the row read stand-in; the table hands its made file in: True; the .ts files of the row byte for byte main's: True; its made file(s) byte for byte main's: True
+#   2 rows of flooded: at the tree before the state changed the row read stand-in; the table hands its made file in: True; the .ts files of the row byte for byte main's: True; its made file(s) byte for byte main's: False
+#   22 rows of sideroom: at the tree before the state changed the row read stand-in; the table hands its made file in: True; the .ts files of the row byte for byte main's: True; its made file(s) byte for byte main's: True
+#   5 rows of heart: at the tree before the state changed the row read stand-in; the table hands its made file in: True; the .ts files of the row byte for byte main's: True; its made file(s) byte for byte main's: True
+
+ 1. flooded.wading-ledge-along-the-right-wall
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; wading-ledge-along-the-right-wall.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named wading-ledge-along-the-right-wall.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+ 2. flooded.wading-ledge-in-front-of-the-back-wall
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; wading-ledge-in-front-of-the-back-wall.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named wading-ledge-in-front-of-the-back-wall.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+ 3. flooded.wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+ 4. flooded.floor-of-the-deep-pool-main-part
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; floor-of-the-deep-pool-main-part.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named floor-of-the-deep-pool-main-part.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+ 5. flooded.floor-of-the-deep-pool-far-part
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; floor-of-the-deep-pool-far-part.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named floor-of-the-deep-pool-far-part.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+ 6. flooded.kerb-along-the-landing
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; kerb-along-the-landing.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named kerb-along-the-landing.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+ 7. flooded.kerb-along-the-right-ledge
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; kerb-along-the-right-ledge.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named kerb-along-the-right-ledge.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+ 8. flooded.kerb-along-the-back-ledge
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; kerb-along-the-back-ledge.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named kerb-along-the-back-ledge.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+ 9. flooded.kerb-along-the-widened-left-end-side
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; kerb-along-the-widened-left-end-side.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named kerb-along-the-widened-left-end-side.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+10. flooded.kerb-along-the-widened-left-end-front
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; kerb-along-the-widened-left-end-front.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named kerb-along-the-widened-left-end-front.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+11. flooded.left-wall-near-part
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; left-wall-near-part.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named left-wall-near-part.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+12. flooded.left-wall-beyond-the-doorway
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; left-wall-beyond-the-doorway.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named left-wall-beyond-the-doorway.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+13. flooded.left-wall-above-the-doorway
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; left-wall-above-the-doorway.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named left-wall-above-the-doorway.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+14. flooded.right-wall
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; right-wall.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named right-wall.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+15. flooded.roof-slabs-back-left-edge
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; roof-slabs-back-left-edge.glb 253e13cf0 Dec 08 08:28; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named roof-slabs-back-left-edge.glb; drawn as the made file, standIn false; a made file stands in its row since 03976d3cb Dec 05 00:04
+16. flooded.carved-head-on-the-back-wall-left-ring
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; carved-head-on-the-back-wall-left-ring.glb 916f94680 Dec 07 15:54; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named carved-head-on-the-back-wall-left-ring.glb; drawn as the made file, standIn false; a made file stands in its row since 9bcb48ad8 Dec 07 08:48
+17. flooded.carved-head-on-the-back-wall-middle-no-ring
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; carved-head-on-the-back-wall-middle-no-ring.glb 916f94680 Dec 07 15:54; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named carved-head-on-the-back-wall-middle-no-ring.glb; drawn as the made file, standIn false; a made file stands in its row since 9bcb48ad8 Dec 07 08:48
+18. flooded.carved-head-on-the-back-wall-right-ring
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; carved-head-on-the-back-wall-right-ring.glb 916f94680 Dec 07 15:54; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named carved-head-on-the-back-wall-right-ring.glb; drawn as the made file, standIn false; a made file stands in its row since 9bcb48ad8 Dec 07 08:48
+19. flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; carved-head-on-the-right-wall-far-ring-half-in-the-water.glb 60f5139f7 Dec 07 22:27; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named carved-head-on-the-right-wall-far-ring-half-in-the-water.glb; drawn as the made file, standIn false; a made file stands in its row since 4a1ada5ea Dec 05 01:25
+20. flooded.carved-head-on-the-right-wall-near-no-ring
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; carved-head-on-the-right-wall-near-no-ring.glb e708fcbd8 Dec 08 13:59; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named carved-head-on-the-right-wall-near-no-ring.glb; drawn as the made file, standIn false; a made file stands in its row since 4a1ada5ea Dec 05 01:25; the made file's bytes at that tree are NOT main's
+21. flooded.ring-head-under-the-surface-in-the-pool
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; ring-head-under-the-surface-in-the-pool.glb e708fcbd8 Dec 08 13:59; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named ring-head-under-the-surface-in-the-pool.glb; drawn as the made file, standIn false; a made file stands in its row since db2705b2f Dec 05 02:30; the made file's bytes at that tree are NOT main's
+22. flooded.ring-back-wall-left-head
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; ring-back-wall-left-head.glb 1fb45542a Dec 07 13:37; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named ring-back-wall-left-head.glb; drawn as the made file, standIn false; a made file stands in its row since 16ee7ae1a Dec 05 03:53
+23. flooded.ring-back-wall-right-head
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; ring-back-wall-right-head.glb 1fb45542a Dec 07 13:37; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named ring-back-wall-right-head.glb; drawn as the made file, standIn false; a made file stands in its row since 16ee7ae1a Dec 05 03:53
+24. flooded.ring-right-wall-far-head-half-in-the-water
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; ring-right-wall-far-head-half-in-the-water.glb 1fb45542a Dec 07 13:37; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named ring-right-wall-far-head-half-in-the-water.glb; drawn as the made file, standIn false; a made file stands in its row since 16ee7ae1a Dec 05 03:53
+25. flooded.ring-under-the-surface
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; ring-under-the-surface.glb 37b8f1b39 Dec 08 09:55; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named ring-under-the-surface.glb; drawn as the made file, standIn false; a made file stands in its row since 16ee7ae1a Dec 05 03:53
+26. flooded.sunken-head-toppled-wrapped-in-roots
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; sunken-head-toppled-wrapped-in-roots.glb 5787731df Dec 07 14:51; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named sunken-head-toppled-wrapped-in-roots.glb; drawn as the made file, standIn false; a made file stands in its row since 4a1ada5ea Dec 05 01:25
+27. flooded.sunken-boulder-or-broken-piece
+    files, each with the commit that last changed it: draw.ts 5709554e3 Dec 04 13:46; sunken-boulder-or-broken-piece.glb 9bcb48ad8 Dec 07 08:48; models.json e708fcbd8 Dec 08 13:59; made.ts 5709554e3 Dec 04 13:46
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named sunken-boulder-or-broken-piece.glb; drawn as the made file, standIn false; a made file stands in its row since 4a1ada5ea Dec 05 01:25
+28. sideroom.side-passage-step-up-1
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; side-passage-step-up-1.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 3588aad56 Dec 08 23:35; the register e13d5b16b Dec 09 01:37
+    before (the tree 9142d57ad Dec 08 23:29): the row read stand-in and named side-passage-step-up-1.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+29. sideroom.side-passage-step-up-2
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; side-passage-step-up-2.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 9142d57ad Dec 08 23:29; the register e13d5b16b Dec 09 01:37
+    before (the tree c82c35802 Dec 08 23:10): the row read stand-in and named side-passage-step-up-2.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+30. sideroom.side-passage-step-up-5
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; side-passage-step-up-5.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 9142d57ad Dec 08 23:29; the register e13d5b16b Dec 09 01:37
+    before (the tree c82c35802 Dec 08 23:10): the row read stand-in and named side-passage-step-up-5.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+31. sideroom.side-passage-step-up-6
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; side-passage-step-up-6.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 9142d57ad Dec 08 23:29; the register e13d5b16b Dec 09 01:37
+    before (the tree c82c35802 Dec 08 23:10): the row read stand-in and named side-passage-step-up-6.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+32. sideroom.side-passage-floor-wet-end
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; side-passage-floor-wet-end.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list c82c35802 Dec 08 23:10; the register e13d5b16b Dec 09 01:37
+    before (the tree 5b68d355b Dec 08 23:04): the row read stand-in and named side-passage-floor-wet-end.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+33. sideroom.side-passage-wall-north
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; side-passage-wall-north.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named side-passage-wall-north.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+34. sideroom.side-passage-wall-south
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; side-passage-wall-south.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named side-passage-wall-south.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+35. sideroom.side-passage-roof
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; side-passage-roof.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 9142d57ad Dec 08 23:29; the register e13d5b16b Dec 09 01:37
+    before (the tree c82c35802 Dec 08 23:10): the row read stand-in and named side-passage-roof.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+36. sideroom.cell-floor
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; cell-floor.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named cell-floor.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+37. sideroom.cell-back-wall
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; cell-back-wall.glb 17529a51c Dec 08 11:18; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named cell-back-wall.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+38. sideroom.cell-wall-left-of-the-camera
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; cell-wall-left-of-the-camera.glb 17529a51c Dec 08 11:18; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named cell-wall-left-of-the-camera.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+39. sideroom.cell-wall-right-of-the-camera
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; cell-wall-right-of-the-camera.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 9142d57ad Dec 08 23:29; the register e13d5b16b Dec 09 01:37
+    before (the tree c82c35802 Dec 08 23:10): the row read stand-in and named cell-wall-right-of-the-camera.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+40. sideroom.jamb-left-of-the-camera
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; jamb-left-of-the-camera.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named jamb-left-of-the-camera.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+41. sideroom.jamb-right-of-the-camera
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; jamb-right-of-the-camera.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named jamb-right-of-the-camera.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+42. sideroom.cell-roof-main
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; cell-roof-main.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 9142d57ad Dec 08 23:29; the register e13d5b16b Dec 09 01:37
+    before (the tree c82c35802 Dec 08 23:10): the row read stand-in and named cell-roof-main.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+43. sideroom.cell-roof-edge
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; cell-roof-edge.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 9142d57ad Dec 08 23:29; the register e13d5b16b Dec 09 01:37
+    before (the tree c82c35802 Dec 08 23:10): the row read stand-in and named cell-roof-edge.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+44. sideroom.skeleton-sitting-against-the-back-wall
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; skeleton-sitting-against-the-back-wall.glb 17529a51c Dec 08 11:18; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named skeleton-sitting-against-the-back-wall.glb; drawn as the made file, standIn false; a made file stands in its row since 669801bca Dec 05 00:03
+45. sideroom.bedroll
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; bedroll.glb 253e13cf0 Dec 08 08:28; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named bedroll.glb; drawn as the made file, standIn false; a made file stands in its row since 669801bca Dec 05 00:03
+46. sideroom.raised-slab
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; raised-slab.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named raised-slab.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+47. sideroom.journal-on-the-raised-slab
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; journal-on-the-raised-slab.glb 37b8f1b39 Dec 08 09:55; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named journal-on-the-raised-slab.glb; drawn as the made file, standIn false; a made file stands in its row since 669801bca Dec 05 00:03
+48. sideroom.rusted-lantern-on-its-side
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; rusted-lantern-on-its-side.glb e726b7c69 Dec 07 15:57; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named rusted-lantern-on-its-side.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+49. sideroom.cans-mug-and-candle-stub
+    files, each with the commit that last changed it: draw.ts f2807bb16 Dec 04 21:24; cans-mug-and-candle-stub.glb 0ac71f2dc Dec 07 12:09; models.json 17529a51c Dec 08 11:18; made.ts 4373571f9 Dec 04 23:06
+    state: the folder's list 5a5ccceff Dec 08 22:50; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named cans-mug-and-candle-stub.glb; drawn as the made file, standIn false; a made file stands in its row since f2807bb16 Dec 04 21:24
+50. heart.roots-round-the-idol
+    files, each with the commit that last changed it: roots-round-the-idol.whole.glb 13a822208 Dec 07 07:06; roots-round-the-idol.cut.glb 13a822208 Dec 07 07:06; models.json 13a822208 Dec 07 07:06; draw.ts ee23dcd92 Dec 04 20:22; roots.ts a48d60142 Dec 04 22:07
+    state: the folder's list 0a160e495 Dec 08 22:52; the register e13d5b16b Dec 09 01:37 (the list read built once before, 385664dfb Dec 04 18:10, and stand-in again from ee23dcd92 Dec 04 20:22)
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named roots-round-the-idol.cut.glb, roots-round-the-idol.whole.glb; drawn as the made file, standIn false; a made file stands in its row since 385664dfb Dec 04 18:10
+51. heart.orchids-at-the-foot-of-the-tree
+    files, each with the commit that last changed it: orchids-at-the-foot-of-the-tree.glb 018be84c6 Dec 06 14:57; models.json 13a822208 Dec 07 07:06; draw.ts ee23dcd92 Dec 04 20:22; stone.ts ee23dcd92 Dec 04 20:22
+    state: the folder's list 0a160e495 Dec 08 22:52; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named orchids-at-the-foot-of-the-tree.glb; drawn as the made file, standIn false; a made file stands in its row since 76df1ce82 Dec 05 06:59
+52. heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall
+    files, each with the commit that last changed it: fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb 13a822208 Dec 07 07:06; models.json 13a822208 Dec 07 07:06; draw.ts ee23dcd92 Dec 04 20:22; stone.ts ee23dcd92 Dec 04 20:22
+    state: the folder's list 0a160e495 Dec 08 22:52; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named fallen-block-carved-with-ripple-rings-before-the-passage-wall.glb; drawn as the made file, standIn false; a made file stands in its row since 38fa0be59 Dec 05 16:02
+53. heart.moss-on-the-chamber-wall-and-roots-down-it
+    files, each with the commit that last changed it: moss-on-the-chamber-wall-and-roots-down-it.glb e8febe5ed Dec 05 23:54; models.json 13a822208 Dec 07 07:06; draw.ts ee23dcd92 Dec 04 20:22; stone.ts ee23dcd92 Dec 04 20:22
+    state: the folder's list 0a160e495 Dec 08 22:52; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named moss-on-the-chamber-wall-and-roots-down-it.glb; drawn as the made file, standIn false; a made file stands in its row since 28eb706fd Dec 04 20:29
+54. heart.roots-that-clasp-the-pier-at-the-near-right
+    files, each with the commit that last changed it: roots-that-clasp-the-pier-at-the-near-right.glb 25aa4ce79 Dec 07 02:46; models.json 13a822208 Dec 07 07:06; draw.ts ee23dcd92 Dec 04 20:22; stone.ts ee23dcd92 Dec 04 20:22
+    state: the folder's list 0a160e495 Dec 08 22:52; the register e13d5b16b Dec 09 01:37
+    before (the tree b6fffeeb9 Dec 08 22:25): the row read stand-in and named roots-that-clasp-the-pier-at-the-near-right.glb; drawn as the made file, standIn false; a made file stands in its row since c2bf5ce19 Dec 04 20:40

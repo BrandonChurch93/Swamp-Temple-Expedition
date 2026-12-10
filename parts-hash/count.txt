@@ -1,0 +1,14 @@
+register at c660244ee67ab714d3723d1e72ac1d666c672296: 347 rows; counts in the file: {"stand-in": 27, "built": 318, "fallback": 0, "ended": 2}
+rows by state (ended apart): {'stand-in': 27, 'built': 318, 'ended': 2}
+built rows, not ended: 318
+    54  A same paths, every sum the stand-in's (nothing added, nothing gone)
+     3  B every stand-in file still listed with its stand-in sum; files added
+     1  D every file in both lists at its stand-in sum; files added and files gone
+    12  F no path in both lists (all files new)
+     7  G some files in both lists changed, some not
+   199  H every file in both lists changed
+    42  N no stand-in sums kept (standInSha256 null)
+built rows whose EVERY file now listed stands at the sum kept for it in standInSha256: 54
+    27  flooded  made by script
+     5  heart  made by script
+    22  sideroom  made by script

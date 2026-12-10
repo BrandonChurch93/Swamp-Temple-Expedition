@@ -1,0 +1,14 @@
+# 54 rows; 279 commits change parts/PARTS.json in the history of c660244ee (tool: out/work/parts-hash/register-lines.py)
+27 rows of flooded
+    state stand-in -> built in the register at e13d5b16b Dec 09 01:37 "The record batch: the register written again by npm run parts": the row at its parent: by stand-in, WITH made file, files and sums the same as after; after: the sums of main
+    standInSha256 took the value it has at main at e13d5b16b Dec 09 01:37 "The record batch: the register written again by npm run parts": the row at its parent: state stand-in, its sums the same as main's
+22 rows of sideroom
+    state stand-in -> built in the register at e13d5b16b Dec 09 01:37 "The record batch: the register written again by npm run parts": the row at its parent: by stand-in, WITH made file, files and sums the same as after; after: the sums of main
+    standInSha256 took the value it has at main at e13d5b16b Dec 09 01:37 "The record batch: the register written again by npm run parts": the row at its parent: state stand-in, its sums the same as main's
+1 rows of heart
+    state stand-in -> built in the register at ee58b14f2 Dec 04 19:13 "parts: the register written again on batch 32's eight heads": the row at its parent: by stand-in, with NO made file, files and sums NOT the same as after; after: NOT the sums of main
+    state stand-in -> built in the register at e13d5b16b Dec 09 01:37 "The record batch: the register written again by npm run parts": the row at its parent: by stand-in, WITH made file, files and sums the same as after; after: the sums of main
+    standInSha256 took the value it has at main at e13d5b16b Dec 09 01:37 "The record batch: the register written again by npm run parts": the row at its parent: state stand-in, its sums the same as main's
+4 rows of heart
+    state stand-in -> built in the register at e13d5b16b Dec 09 01:37 "The record batch: the register written again by npm run parts": the row at its parent: by stand-in, WITH made file, files and sums the same as after; after: the sums of main
+    standInSha256 took the value it has at main at e13d5b16b Dec 09 01:37 "The record batch: the register written again by npm run parts": the row at its parent: state stand-in, its sums the same as main's
