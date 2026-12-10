@@ -1,0 +1,52 @@
+#!/bin/bash
+# The pair for fault causeway-1 (the deputy's note n3623, point 2): in the one scratch worktree the tree asked for is
+# checked out detached and built, the whole take is played on that tree, and two plain stills of that take are drawn,
+# one at tick 10,336 and one at tick 38,784 (a frame of the take stands at tick 2 x its index: frames 5168 and 19392),
+# rough tier, 1280 by 720. The command lines are the same for both trees; only the tree differs. No tracked file is
+# edited; nothing is drawn on a picture; none is opened.
+#   bash causeway-pair.sh <a|b> <commit>
+set -u
+H=$1; C=$2
+W=/home/user/workspace/ste/out/work/perform/wt
+G=/home/user/workspace/ste/out/work/perform/gates/pair-causeway-1; mkdir -p "$G"
+D=/home/user/workspace/ste/out/work/perform/proof-stand/pair-causeway-1; mkdir -p "$D"
+cd "$W" || exit 1
+now() { TZ=America/Boise date +%H:%M:%S; }
+disk() { df -m . | tail -1 | awk '{print $4}'; }
+[ "$(git status --porcelain | wc -l)" = 0 ] || { echo "TREE NOT CLEAN: stop"; git status --short | head; exit 3; }
+git -c gc.auto=0 checkout -q --detach "$C" || exit 4
+echo "PAIR $H START $(now) head $(git rev-parse HEAD) tree $(git rev-parse HEAD^{tree}) status lines $(git status --porcelain | wc -l) disk $(disk) MB"
+t0=$(date +%s)
+npm run build > "$G/$H-build.log" 2>&1; B=$?
+echo "BUILD RC $B $(now) $(( $(date +%s) - t0 )) s disk $(disk) MB status lines $(git status --porcelain | wc -l)"
+[ "$B" = 0 ] || exit 5
+t0=$(date +%s)
+rm -f out/work/takes/whole.take.json out/work/takes/whole.inputs.json out/work/takes/whole.take.record.json
+npm run perform -- --take whole > "$G/$H-take.log" 2>&1; B=$?
+echo "TAKE RC $B $(now) $(( $(date +%s) - t0 )) s; npm run perform -- --take whole; sha256 $(sha256sum out/work/takes/whole.take.json | cut -c1-64) $(stat -c %s out/work/takes/whole.take.json) bytes"
+[ "$B" = 0 ] || exit 7
+cp out/work/takes/whole.take.record.json "$D/take-$H.record.json"
+mkdir -p out/work/pair-causeway-1
+# The still tool hands the file it is given to the page as it is; the performer's file holds the take one step in
+# (its member `take`: preset, seed, inputs, frames). That member is written out, its content unchanged, and given.
+node -e "const fs=require('fs');const f=JSON.parse(fs.readFileSync('out/work/takes/whole.take.json','utf8'));fs.writeFileSync('out/work/pair-causeway-1/whole.page.json',JSON.stringify(f.take));console.log('PAGE FORM: the member take of whole.take.json: preset '+f.take.preset+', seed '+f.take.seed+', '+f.take.inputs.length+' inputs, '+f.take.frames+' frames')" || exit 8
+echo "page form file: out/work/pair-causeway-1/whole.page.json sha256 $(sha256sum out/work/pair-causeway-1/whole.page.json | cut -c1-64) $(stat -c %s out/work/pair-causeway-1/whole.page.json) bytes"
+touch "$G/running"; : > "$G/$H-disk-5s.txt"
+( while [ -e "$G/running" ]; do f=$(disk); echo "$(now) disk $f MB avail $(awk '/MemAvailable/{printf "%d", $2/1024}' /proc/meminfo) MB" >> "$G/$H-disk-5s.txt"
+    if [ "$f" -lt 300 ]; then echo "$(now) UNDER 300 MB: the draw is stopped" >> "$G/$H-disk-5s.txt"; pkill -f "tools/still.mjs"; fi; sleep 5; done ) &
+for T in 10336 38784; do
+  FR=$(( T / 2 )); O=out/work/pair-causeway-1/t$T.png; rm -f $O out/work/pair-causeway-1/t$T.json
+  CMD="npm run still -- --scene world --take out/work/pair-causeway-1/whole.page.json --frame $FR --tier rough --width 1280 --height 720 --out $O"
+  echo "COMMAND: $CMD"
+  t1=$(date +%s); S=$(now)
+  F=$(disk); echo "free before the draw: $F MB" && [ "$F" -ge 600 ] && $CMD > "$G/$H-t$T-still.log" 2> "$G/$H-t$T-still.err"; X=$?
+  echo "DRAW $H t$T BEGAN $S RC $X $(now) $(( $(date +%s) - t1 )) s disk now $(disk) MB; status lines $(git status --porcelain | wc -l)"
+  [ "$X" = 0 ] || { rm -f "$G/running"; wait; tail -5 "$G/$H-t$T-still.log" "$G/$H-t$T-still.err" | cut -c1-300; exit 6; }
+  cp $O "$D/t$T-$H.png"; cp out/work/pair-causeway-1/t$T.json "$D/t$T-$H.json" 2>/dev/null
+  cp "$G/$H-t$T-still.log" "$D/t$T-$H.log"
+  echo "drawn file: $(sha256sum $O | cut -c1-64) $(stat -c %s $O) bytes; in place: $(sha256sum "$D/t$T-$H.png" | cut -c1-64) $D/t$T-$H.png"
+done
+rm -f "$G/running"; wait
+echo "least disk: $(awk '{print $3}' "$G/$H-disk-5s.txt" | sort -n | head -1) MB"
+cp "$G/$H-build.log" "$D/build-$H.log"; cp "$G/$H-take.log" "$D/take-$H.log"
+echo "PAIR $H END $(now) status lines $(git status --porcelain | wc -l)"

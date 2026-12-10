@@ -1,0 +1,58 @@
+{
+  "record": {
+    "tool": "perform",
+    "when": "Dec 9, 2026, 8:39 PM MT",
+    "code": {
+      "commit": "3835531634199eb34c2609532ad5dd9f0af83bd9",
+      "short": "3835531",
+      "branch": "HEAD",
+      "changed": false,
+      "hashes": {
+        "tools": {
+          "files": 75,
+          "sha256": "02a32f9705043fd5abdb752d2b834f92ee7ff9695b6e9a90d12dc1b1126396b5"
+        },
+        "src": {
+          "files": 390,
+          "sha256": "b804c64b433381dfb8b0c1b39da11420e8b0605db08683b98d83f6685b0033d3"
+        }
+      }
+    },
+    "machine": {
+      "platform": "linux 6.1.155 x64",
+      "cpus": 4,
+      "cpuModel": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "memoryMb": 7957,
+      "node": "v20.20.2"
+    },
+    "take": "whole"
+  },
+  "list": "out/work/takes/whole.inputs.json",
+  "take": "out/work/takes/whole.take.json",
+  "length": {
+    "ticks": 41152,
+    "seconds": 685.8666666666667,
+    "minutes": 11.431111111111111,
+    "tickHz": 60
+  },
+  "endedIn": {
+    "tableState": "escape.away",
+    "feet": [
+      6.220827281686316,
+      -1.1,
+      50.2427224596668
+    ],
+    "headingDeg": -5.161233299319091,
+    "gait": "still",
+    "waterYM": null,
+    "setBackPoint": null,
+    "flashTicks": 0
+  },
+  "counts": {
+    "cues": 519,
+    "tableSteps": 209,
+    "setBacks": 0,
+    "touches": 159,
+    "refused": 0
+  }
+}

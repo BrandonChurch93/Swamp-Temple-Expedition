@@ -1,0 +1,9 @@
+
+> swamp-temple-expedition@0.0.0 still
+> node tools/still.mjs --scene world --take out/work/pair-causeway-1/whole.page.json --frame 19392 --tier rough --width 1280 --height 720 --out out/work/pair-causeway-1/t38784.png
+
+still: out/work/pair-causeway-1/t38784.png
+  the world, the walker at the preset start, which the page says is built; 15 drawings handed in: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+  1280x720, tier rough (1 sample), 56.37 s to draw, 3.28 s to load
+  sha256 5d82ae2d6258c408769aa14ddc55ee8f76e931cb4fdfe6aeb6cb4d273d540dac
+  STAND-IN in part: the list the picture is drawn from names 319 built models of 316 parts, and 29 stand-in pieces of 18 parts drawn grey beside them, which stand in for what is not built yet.

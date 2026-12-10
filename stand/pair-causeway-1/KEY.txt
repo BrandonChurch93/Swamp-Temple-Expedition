@@ -1,0 +1,31 @@
+PERFORM: FOUR PLAIN STILLS OF THE WHOLE WALK FOR THE FAULT causeway-1 (the deputy's note n3623, point 2). Written 8:43 PM MT, Dec 9, 2026 (the clock). MEASURED.
+Nothing is drawn on any of them; none is cropped or scaled; no checking view. I opened none of them and judge nothing: the reviewer does.
+
+KEY: a = main 6a982c0a5d9754f4ce3ad686bcec05f833703f8f (tree 870af7134d96933d49c189a1ce7ca6a5e42ebc4d)
+     b = lead/batch18 3835531634199eb34c2609532ad5dd9f0af83bd9 (tree a03cc631ddd78a8f177eae79b2b784805ff613d5): the head I drew on
+Each tree in turn in my one scratch worktree, detached, no tracked file edited, status 0 lines throughout; npm run build; then the whole take
+played on that tree (npm run perform -- --take whole); then the two stills. Tier rough, 1280 by 720, for all four (my choice: the tier and the
+size of the pair for sideroom-1, and the tier walk measured the fault in). A frame of the take stands at tick 2 x its index: frames 5168 and 19392.
+The command, the same for both trees:
+  npm run still -- --scene world --take out/work/pair-causeway-1/whole.page.json --frame <5168|19392> --tier rough --width 1280 --height 720 --out out/work/pair-causeway-1/t<tick>.png
+Free room read by df in the same command that starts each draw (the outer files): 3,357, 3,355, 3,341, 3,339 MB; least while drawing 3,335 MB.
+
+The take on each tree: out/work/takes/whole.take.json sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322, 20,458,159 bytes: the same on a and on b.
+What the still tool was given: the take's member `take` (preset start, seed 1936, 41,152 inputs, 20,577 frames) written out with its content
+unchanged: whole.page.json sha256 3edf579243db69751a40d6746c543b6a2825a06c381770adfae12de9b0f24a77, 20,457,733 bytes, the same on a and on b.
+Why: the still tool hands the file to the page as it is, and the performer's file holds the take one step in. See SET ASIDE below.
+
+file            sha256 of the png                                                 bytes     drawn (MT)            record: tick, tier, size, inputs handled of inputs, pixelSha256
+t10336-a.png   2bba94891e8ca653b0969c06015250ed5aab1b4971a2d96430127d2dd35c60b5  1,467,172  20:34:50 to 20:36:16  tick 10336, rough, 1280 by 720, 41152 of 41152, 36a48f08d0ef47c292e8ec7472b8ad0c66a8e9dc46c821b0eec0540ba5a50993
+t10336-b.png   a5ce8e736fc5705001dc37410fc680ab31804b1dd8afd9b097c6ef969408c201  1,609,110  20:39:22 to 20:41:03  tick 10336, rough, 1280 by 720, 41152 of 41152, d87d379227e4abba19ae4aa280a205c9af4f19bb96cb0c6dc2eeebb1f666d008
+t38784-a.png   5d82ae2d6258c408769aa14ddc55ee8f76e931cb4fdfe6aeb6cb4d273d540dac  1,528,404  20:36:16 to 20:37:42  tick 38784, rough, 1280 by 720, 41152 of 41152, 6bce720cd66dc1205dc183e34eb9a08f4c4195d09d573ee4f7526bd1b67436d7
+t38784-b.png   2d06eab98996c1c8e2df180de534be147d6be82439cc557ae910a1d7b8ecaf8f  1,577,954  20:41:04 to 20:42:23  tick 38784, rough, 1280 by 720, 41152 of 41152, 407814b939e046344927f0658b8bbab17256acc266f0d1776a806bc16ff9cb79
+Beside each png: its record (tN-x.json, the tool's own) and the draw's log (tN-x.log). Also here: build-a.log, build-b.log, take-a.log, take-b.log,
+take-a.record.json, take-b.record.json, outer-a.out, outer-b.out, disk-5s-a.txt, disk-5s-b.txt, causeway-pair.sh.txt (the script).
+Checked by code for each of the four: the record's sha256 is the file's; its tick is the tick asked; its commit is the tree's; 41,152 of 41,152 inputs handled.
+
+SET ASIDE, not part of the pair, not pushed: my first two stills on a (drawn 18:41:52 to 18:45:47 MT) were given whole.take.json as it lies.
+Their records read inputs 0, inputsHandled 0: the page played no inputs and refused nothing, so they do not show the whole walk.
+Their sums, so that they are known if met: t10336 fe250bf390877a431ff928df66645a7dde76fcedb999e6e0a13f0a6c5258a838; t38784 103acd7b3da0d41dccf83785a350944b18d0415ec47d136eca66abcc9bec1a71.
+Caught by me in the records before any mail; b's first start was stopped after its build, and a's second start in its take step when n3626 came
+(no still was being drawn); the four on batch18 ran between (18:48:10 to 20:31:33), then both trees were drawn whole as above.

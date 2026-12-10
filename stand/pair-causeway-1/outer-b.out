@@ -1,0 +1,15 @@
+PAIR b START 20:38:03 head 3835531634199eb34c2609532ad5dd9f0af83bd9 tree a03cc631ddd78a8f177eae79b2b784805ff613d5 status lines 0 disk 3343 MB
+BUILD RC 0 20:38:24 20 s disk 3339 MB status lines 0
+TAKE RC 0 20:39:21 57 s; npm run perform -- --take whole; sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322 20458159 bytes
+PAGE FORM: the member take of whole.take.json: preset start, seed 1936, 41152 inputs, 20577 frames
+page form file: out/work/pair-causeway-1/whole.page.json sha256 3edf579243db69751a40d6746c543b6a2825a06c381770adfae12de9b0f24a77 20457733 bytes
+COMMAND: npm run still -- --scene world --take out/work/pair-causeway-1/whole.page.json --frame 5168 --tier rough --width 1280 --height 720 --out out/work/pair-causeway-1/t10336.png
+free before the draw: 3341 MB
+DRAW b t10336 BEGAN 20:39:22 RC 0 20:41:03 101 s disk now 3339 MB; status lines 0
+drawn file: a5ce8e736fc5705001dc37410fc680ab31804b1dd8afd9b097c6ef969408c201 1609110 bytes; in place: a5ce8e736fc5705001dc37410fc680ab31804b1dd8afd9b097c6ef969408c201 /home/user/workspace/ste/out/work/perform/proof-stand/pair-causeway-1/t10336-b.png
+COMMAND: npm run still -- --scene world --take out/work/pair-causeway-1/whole.page.json --frame 19392 --tier rough --width 1280 --height 720 --out out/work/pair-causeway-1/t38784.png
+free before the draw: 3339 MB
+DRAW b t38784 BEGAN 20:41:04 RC 0 20:42:23 79 s disk now 3338 MB; status lines 0
+drawn file: 2d06eab98996c1c8e2df180de534be147d6be82439cc557ae910a1d7b8ecaf8f 1577954 bytes; in place: 2d06eab98996c1c8e2df180de534be147d6be82439cc557ae910a1d7b8ecaf8f /home/user/workspace/ste/out/work/perform/proof-stand/pair-causeway-1/t38784-b.png
+least disk: 3335 MB
+PAIR b END 20:42:25 status lines 0
