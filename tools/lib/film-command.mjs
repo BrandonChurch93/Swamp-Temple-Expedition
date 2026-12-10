@@ -14,7 +14,7 @@
 // so that a preview run and the final never write over each other's chunks; the takes of the shots are named in a list
 // that is handed in (`--takes`), because nothing in the kit or the config says yet where the performer's takes of the
 // shots lie.
-import { chunkPlan, filmSettings, lanes, reuse, shotsOf } from './film-core.mjs';
+import { chunkPlan, filmSettings, lanes, reuse, secondProof, shotsOf } from './film-core.mjs';
 
 const isCount = (n) => Number.isInteger(n) && n > 0;
 const isWord = (s) => typeof s === 'string' && s.trim() !== '';
@@ -49,6 +49,8 @@ export function filmRunSettings({ config, tier, sound = false }) {
   }
   if (sound && (!isWord(block.sound?.encoder) || !isWord(block.sound?.bitrate))) throw new Error('tools.film.sound.encoder and tools.film.sound.bitrate are not named (they read null): a join with sound is refused until the lead names them');
   if (!isWord(block.folder)) throw new Error('tools.film.folder is not named');
+  // The second proof (the lead's ruling of Dec 9, 2026, 6:10 PM MT): no chunk is proven by the first alone.
+  if (!isBlock(block.proof?.parts) || !isCount(block.proof.parts.across) || !isCount(block.proof.parts.down) || typeof block.proof.maxPartDifference !== 'number') throw new Error('tools.film.proof.parts (across, down) and tools.film.proof.maxPartDifference are not named: no chunk is proven without the second proof, and the lead names its limit');
   return filmSettings({
     folder: `${block.folder.replace(/\/+$/, '')}/${tier}`, fps, width: size.width, height: size.height, tier, quality,
     processes: config.work?.renderProcessesPerMachine, freeDiskGb: config.work?.freeDiskGb,
@@ -112,7 +114,7 @@ export async function filmCommand({ flags, config, cutList, takesList, code, sha
   const shots = shotsOf(cutList);
   const takes = takesOfShots({ list: takesList, shots, sha256OfTake });
   const chunks = chunkPlan({ shots, takes, settings, commit: code.commit });
-  const plan = reuse({ chunks, ...standing(chunks) });
+  const plan = reuse({ chunks, ...standing(chunks), second: secondProof(settings) });
   const lines = planLines({ plan, settings });
   if (flags.plan === true) return { lines: [...lines, 'film: --plan: nothing is drawn, encoded, joined or written'], plan, settings, drawn: [], reused: [], film: null };
   if (typeof draw !== 'function') throw new Error('nothing draws the frames of a chunk yet: the film of the page is not built (src/film/). With --plan the film says what it would draw and writes nothing');

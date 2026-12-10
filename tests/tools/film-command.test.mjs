@@ -17,7 +17,9 @@ const real = JSON.parse(readFileSync(rootPath('config', 'showcase.json'), 'utf8'
 const FILTER = 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p';
 const { threads, aqMode, preset } = real.film.roughCut.encoder;
 /** The block as the lead ruled it, in a folder of the test's own. */
-const block = (over = {}) => ({ folder: 'out/work/tests/filmcmd-none', proof: { maxMeanDifference: 0.5, everyFrames: 30 }, encoder: { threads, aqMode, preset, filter: FILTER }, quality: null, sound: { encoder: null, bitrate: null }, ...over });
+// The second proof, as the tests name it: frames this small are read over 2 by 2 equal parts.
+const SECOND = { parts: { across: 2, down: 2 }, maxPartDifference: 3 };
+const block = (over = {}) => ({ folder: 'out/work/tests/filmcmd-none', proof: { maxMeanDifference: 0.5, everyFrames: 30, ...SECOND }, encoder: { threads, aqMode, preset, filter: FILTER }, quality: null, sound: { encoder: null, bitrate: null }, ...over });
 /** The repo's config with the block laid over it (null: with no block); `over` changes a part of it for one test. */
 const { film: _blockOfTheRepo, ...toolsWithoutFilm } = real.tools;
 const configWith = (film = block(), over = {}) => ({ ...real, ...over, tools: { ...toolsWithoutFilm, ...(film === null ? {} : { film }) } });
@@ -102,9 +104,25 @@ describe('the settings of a run, read from the config', () => {
     expect(s.freeDiskGb).toBe(real.work.freeDiskGb);
     expect(s.file.colour).toEqual(real.tools.animatic.file.colour);
     expect(s.encoder).toEqual({ threads, aqMode, preset, filter: FILTER });
-    expect(s.proof).toEqual({ maxMeanDifference: 0.5, everyFrames: 30 });
-    expect(() => filmRunSettings({ config: configWith(block({ proof: { everyFrames: 30 } })), tier: 'preview' })).toThrow(/proof\.maxMeanDifference/);
+    expect(s.proof).toEqual({ maxMeanDifference: 0.5, everyFrames: 30, ...SECOND });
+    expect(() => filmRunSettings({ config: configWith(block({ proof: { everyFrames: 30, ...SECOND } })), tier: 'preview' })).toThrow(/proof\.maxMeanDifference/);
     expect(() => filmRunSettings({ config: configWith(block({ folder: undefined })), tier: 'preview' })).toThrow(/tools\.film\.folder is not named/);
+  });
+});
+
+describe('the second proof, read from the config', () => {
+  it('is wanted whole: a run is refused while its parts or its limit are not named', () => {
+    const not = /tools\.film\.proof\.parts \(across, down\) and tools\.film\.proof\.maxPartDifference are not named: no chunk is proven without the second proof/;
+    for (const proof of [{ maxMeanDifference: 0.5, everyFrames: 30 }, { maxMeanDifference: 0.5, everyFrames: 30, parts: SECOND.parts, maxPartDifference: null }, { maxMeanDifference: 0.5, everyFrames: 30, maxPartDifference: 3 }, { maxMeanDifference: 0.5, everyFrames: 30, parts: { across: 2 }, maxPartDifference: 3 }, { maxMeanDifference: 0.5, everyFrames: 30, parts: { across: 2, down: 0 }, maxPartDifference: 3 }]) {
+      expect(() => filmRunSettings({ config: configWith(block({ proof })), tier: 'preview' })).toThrow(not);
+    }
+  });
+
+  it('holds the parts to the size of the run: equal parts only', () => {
+    const sized = (parts) => configWith(block({ proof: { maxMeanDifference: 0.5, everyFrames: 30, parts, maxPartDifference: 3 } }), { formats: { ...real.formats, film: FILM_SIZE } });
+    expect(filmRunSettings({ config: sized({ across: 8, down: 6 }), tier: 'preview' }).proof).toEqual({ maxMeanDifference: 0.5, everyFrames: 30, parts: { across: 8, down: 6 }, maxPartDifference: 3 });
+    expect(() => filmRunSettings({ config: sized({ across: 7, down: 6 }), tier: 'preview' })).toThrow(/proof\.parts \(equal parts: across divides the width and down the height\)/);
+    expect(() => filmRunSettings({ config: sized({ across: 8, down: 7 }), tier: 'preview' })).toThrow(/proof\.parts \(equal parts/);
   });
 });
 
@@ -156,7 +174,7 @@ describe('the command, on frames made by code', () => {
   // the proof at the repo's own (MEASURED: +0.74 in red on a frame of 96 by 54 at quality 29).
   const QUALITY = 12;
   const small = { formats: { ...real.formats, preview: { width: 96, height: 54, fps: 30 }, film: { width: 192, height: 108 } }, film: { ...real.film, roughCut: { ...real.film.roughCut, quality: QUALITY } } };
-  const config = configWith(block({ folder, proof: { maxMeanDifference: 0.5, everyFrames: 1 } }), small);
+  const config = configWith(block({ folder, proof: { maxMeanDifference: 0.5, everyFrames: 1, ...SECOND } }), small);
   const command = (over = {}) => filmCommand({
     flags: { tier: 'preview', takes: 'takes.json' }, config, cutList, takesList, code: { commit: COMMIT, changed: false },
     sha256OfTake: (path) => sums[path], standing: readStanding, run: runFilm, freeGb: () => 50, when: () => 'Dec 9, 2026, 6:30 PM MT', ...over,
@@ -178,6 +196,26 @@ describe('the command, on frames made by code', () => {
     ]);
     expect(d.calls).toEqual([]);
     expect([got.drawn, got.reused, got.film]).toEqual([[], [], null]);
+    expect(written()).toBe(false);
+  });
+
+  it('with --plan draws again a chunk whose record holds no second proof, and reuses the one whose record holds it', async () => {
+    const d = drawer();
+    const sha = 'f'.repeat(64);
+    const within = { pass: true, limit: 3, across: 2, down: 2, worst: { frame: 0, across: 1, down: 1, channel: 'R', value: -1.2 } };
+    const standing = (chunks) => ({
+      records: Object.fromEntries(chunks.map((c) => [c.id, { id: c.id, key: c.key, parts: c.parts, file: c.file, sha256: sha, frames: c.frames, proof: { pass: true, ...(c.id === 's02' ? { parts: within } : {}) } }])),
+      files: Object.fromEntries(chunks.map((c) => [c.file, sha])),
+    });
+    const got = await command({ flags: { tier: 'preview', takes: 'takes.json', plan: true }, draw: d.draw, standing });
+    const why = 'its record holds no second proof that passes by 2 by 2 equal parts and the limit 3';
+    expect(got.lines.slice(1, 5)).toEqual([
+      'film: 3 chunks, one a shot; 18 frames, 0.6 s; 1 stand and are reused, 2 are drawn',
+      `film: s01, frames 0 to 5 (6): drawn (${why})`,
+      'film: s02, frames 6 to 9 (4): reused',
+      `film: s03, frames 10 to 17 (8): drawn (${why})`,
+    ]);
+    expect(d.calls).toEqual([]);
     expect(written()).toBe(false);
   });
 
@@ -211,7 +249,7 @@ describe('the command, on frames made by code', () => {
   it('hands the file of the sound to the join only where --sound is given and its encoder is named', async () => {
     const seen = [];
     const run = async (args) => { seen.push(args); return { drawn: [], reused: ['s01', 's02', 's03'], film: { file: 'f', bytes: 1, frames: 18, seconds: 0.6, sha256: 'x' } }; };
-    const named = configWith(block({ folder, proof: { maxMeanDifference: 0.5, everyFrames: 1 }, sound: { encoder: 'aac', bitrate: '256k' } }), small);
+    const named = configWith(block({ folder, proof: { maxMeanDifference: 0.5, everyFrames: 1, ...SECOND }, sound: { encoder: 'aac', bitrate: '256k' } }), small);
     const d = drawer();
     await command({ config: named, flags: { tier: 'preview', takes: 'takes.json', sound: 'out/work/sound/mix.wav' }, draw: d.draw, run });
     await command({ config: named, draw: d.draw, run });
@@ -299,6 +337,11 @@ describe('the entry, tools/film.mjs', () => {
   });
 
   it('reads, in the repo as it stands, the preview\'s size and the rough cut\'s quality, and no sound while its encoder is null', () => {
+    // Until the second proof's parts and limit stand in the config (the lead names the limit), every run is refused.
+    if (typeof real.tools.film.proof.maxPartDifference !== 'number') {
+      expect(() => filmRunSettings({ config: real, tier: 'preview' })).toThrow(/tools\.film\.proof\.parts \(across, down\) and tools\.film\.proof\.maxPartDifference are not named/);
+      return;
+    }
     const settings = filmRunSettings({ config: real, tier: 'preview' });
     expect([settings.width, settings.height, settings.fps]).toEqual([real.formats.preview.width, real.formats.preview.height, real.film.fps]);
     expect(settings.quality).toBe(real.film.roughCut.quality);
