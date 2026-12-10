@@ -1,0 +1,296 @@
+// A scratch probe for n3758 (the lead's point 2, a to d), never committed, no test of the tree and no line of
+// src/core/letters.test.ts: it counts what N6b counts, with N6b's own lines copied (the places, every third pixel each
+// way, where the wide picture's byte is 0 that the widened shadow darkens, and the darkest there of 255), and then says
+// where those places lie. The key is read from the config of the tree it runs in (look.leastReachPx); for (b) and (c)
+// the least is handed to the function by its number, so those parts are the same whatever the key is.
+//
+// "The nearest stroke" for (c): the picture is the line's own filled picture (letterPicture, data[2k] = how much of
+// the pixel a letter covers, of 255). A STROKE PIXEL is a pixel of that picture whose letter byte is 128 or more (half
+// covered or more); the second reading, printed beside it, takes every pixel whose letter byte is over 0. The distance
+// of a place is from the middle of its picture pixel to the middle of the nearest stroke pixel (exact, by the squared
+// distance transform of Felzenszwalb and Huttenlocher, checked below against a plain search), divided by the picture
+// pixels a screen pixel holds (pixelsPerLetterHeight / capitalPx): so it is in pixels of the screen.
+import { resolve } from 'node:path';
+import { it } from 'vitest';
+import { readRawConfig } from './config-facts.ts';
+import { letterPicture } from './letters.ts';
+import { leastReachShortPx, widestShadowAt, wordsNumbers } from './words.ts';
+import { wordsFont } from './words-font.ts';
+
+const edt = (on: (k: number) => boolean, W: number, H: number): Float64Array => {
+  const INF = 1e20;
+  const g = new Float64Array(W * H);
+  for (let k = 0; k < W * H; k += 1) g[k] = on(k) ? 0 : INF;
+  const n = Math.max(W, H);
+  const [f, d, v, z] = [new Float64Array(n), new Float64Array(n), new Int32Array(n), new Float64Array(n + 1)];
+  const pass = (len: number): void => {
+    let k = 0;
+    v[0] = 0; z[0] = -INF; z[1] = INF;
+    for (let q = 1; q < len; q += 1) {
+      let s = 0;
+      for (;;) {
+        const p = v[k];
+        s = (f[q] + q * q - (f[p] + p * p)) / (2 * q - 2 * p);
+        if (s <= z[k] && k > 0) k -= 1; else break;
+      }
+      k += 1; v[k] = q; z[k] = s; z[k + 1] = INF;
+    }
+    k = 0;
+    for (let q = 0; q < len; q += 1) {
+      while (z[k + 1] < q) k += 1;
+      const p = v[k];
+      d[q] = (q - p) * (q - p) + f[p];
+    }
+  };
+  for (let x = 0; x < W; x += 1) { for (let y = 0; y < H; y += 1) f[y] = g[y * W + x]; pass(H); for (let y = 0; y < H; y += 1) g[y * W + x] = d[y]; }
+  for (let y = 0; y < H; y += 1) { for (let x = 0; x < W; x += 1) f[x] = g[y * W + x]; pass(W); for (let x = 0; x < W; x += 1) g[y * W + x] = d[x]; }
+  return g;
+};
+
+it('probe', () => {
+  const C = readRawConfig(resolve(__dirname, '..', '..')) as any;
+  const look = wordsNumbers(C.engine, C.clock.tickHz);
+  const texts: string[] = [];
+  for (const item of C.messages.items) for (const key of ['take', 'dropped', 'leftBehind']) if (typeof item[key] === 'string') texts.push(item[key]);
+  for (const item of C.messages.neededLater) if (typeof item.dropped === 'string') texts.push(item.dropped);
+  const font = wordsFont();
+  const pics = texts.map((text) => letterPicture(font, text, look));
+  const out = (line: string): void => console.log(line);
+  const f = (v: number, n = 3): string => v.toFixed(n);
+  out(`KEY: the config of this tree has engine.wordsStrongerLeastPx = ${C.engine.wordsStrongerLeastPx}; look.leastReachPx = ${look.leastReachPx}; ${texts.length} messages`);
+
+  /** N6b's own count, its lines copied: the lattice of every third pixel from 1, the places whose wide byte is 0. */
+  const count = (p: (typeof pics)[number], capitalPx: number, least: number): { shortPx: number; bare: number; lit: number; darkest: number } => {
+    const [W, H] = [p.widthPx, p.heightPx];
+    const shortPx = leastReachShortPx(capitalPx, { near: p.reachLetterHeights, wide: p.wideLetterHeights }, least);
+    const scale = p.pixelsPerLetterHeight / capitalPx;
+    const read = (x: number, y: number): number => {
+      const [i, j] = [Math.floor(x * scale), Math.floor(y * scale)];
+      return i >= 0 && j >= 0 && i < W && j < H ? p.data[2 * (j * W + i) + 1] : 0;
+    };
+    let [bare, lit, darkest] = [0, 0, 0];
+    for (let j = 1; j < H; j += 3) {
+      for (let i = 1; i < W; i += 3) {
+        if (p.wide[j * W + i] !== 0) continue;
+        bare += 1;
+        const widened = widestShadowAt(read, (i + 0.5) / scale, (j + 0.5) / scale, shortPx);
+        if (widened !== 0) lit += 1;
+        darkest = Math.max(darkest, widened);
+      }
+    }
+    return { shortPx, bare, lit, darkest };
+  };
+
+  // (a) N6b's two figures for each message at each row of CEILINGS, the first row at the key of this tree.
+  out('');
+  out(`(a) N6b's two figures, each message, each row of CEILINGS; row 1 reads the key of this tree (${look.leastReachPx})`);
+  const ROWS = [
+    { row: 1, capitalPx: 4, least: look.leastReachPx, places: 1634, shadow: 26 },
+    { row: 2, capitalPx: 9, least: 1e9, places: 6947, shadow: 105 },
+    { row: 3, capitalPx: 4, least: 1e9, places: 6947, shadow: 105 },
+  ];
+  for (const r of ROWS) {
+    let [topLit, topDark] = [0, 0];
+    for (const p of pics) {
+      const c = count(p, r.capitalPx, r.least);
+      topLit = Math.max(topLit, c.lit); topDark = Math.max(topDark, c.darkest);
+      out(`a | row ${r.row} | ${r.capitalPx} px a capital | least ${r.least} | lacks ${f(c.shortPx, 4)} px | ${p.text} | places ${c.lit} of ${c.bare} bare (ceiling ${r.places}: ${c.lit <= r.places ? 'under or at' : 'OVER'}) | shadow ${c.darkest} of 255 (ceiling ${r.shadow}: ${c.darkest <= r.shadow ? 'under or at' : 'OVER'})`);
+    }
+    out(`a | row ${r.row} | highest over the ${pics.length} messages: places ${topLit}, shadow ${topDark} of 255`);
+  }
+
+  // (b) The first row (4 pixels a capital) at numbers of the least from 3 to 3.4585.
+  out('');
+  out('(b) row 1 (4 pixels a capital) by the number of the least, handed in by its number');
+  const p0 = pics[0];
+  const cap = (p0.wideLetterHeights - p0.reachLetterHeights) * 4;
+  out(`b | the reaches of the picture: near ${p0.reachLetterHeights} and wide ${p0.wideLetterHeights} heights of a capital; at 4 pixels a capital the near reach is ${f(p0.reachLetterHeights * 4, 4)} px, the wide reach ${f(p0.wideLetterHeights * 4, 4)} px; the widening is capped at ${f(cap, 4)} px, reached at a least of ${f(p0.reachLetterHeights * 4 + cap, 4)}`);
+  const asked = [3, 3.1, 3.2, 3.3, 3.4, 3.4585];
+  const fine: number[] = [];
+  for (let k = 0; k <= 20; k += 1) fine.push(Math.round((3 + k * 0.025) * 1000) / 1000);
+  for (const least of asked) {
+    let [topLit, topDark] = [0, 0];
+    const cells: string[] = [];
+    for (const p of pics) { const c = count(p, 4, least); topLit = Math.max(topLit, c.lit); topDark = Math.max(topDark, c.darkest); cells.push(`${c.lit}/${c.darkest}`); }
+    out(`b | asked | least ${least} | lacks ${f(leastReachShortPx(4, { near: p0.reachLetterHeights, wide: p0.wideLetterHeights }, least), 4)} px | places/shadow for each message in the config's order: ${cells.join(', ')} | highest ${topLit} places, ${topDark} of 255`);
+  }
+  for (const least of fine) {
+    let [topLit, topDark, sum] = [0, 0, 0];
+    for (const p of pics) { const c = count(p, 4, least); topLit = Math.max(topLit, c.lit); topDark = Math.max(topDark, c.darkest); sum += c.lit; }
+    const c0 = count(p0, 4, least);
+    out(`b | fine | least ${f(least)} | lacks ${f(c0.shortPx, 4)} px | ${p0.text} places ${c0.lit}, shadow ${c0.darkest} | all ${pics.length} messages: sum of places ${sum}, highest ${topLit}, darkest ${topDark}`);
+  }
+
+  // (c) Where the places lie: the distance of each from the nearest stroke.
+  out('');
+  out('(c) where the places lie, by their distance from the nearest stroke, in pixels of the screen at 4 pixels a capital');
+  const capitalPx = 4;
+  for (const [n, p] of pics.entries()) {
+    const [W, H] = [p.widthPx, p.heightPx];
+    const scale = p.pixelsPerLetterHeight / capitalPx;
+    const half = edt((k) => p.data[2 * k] >= 128, W, H);
+    const any = edt((k) => p.data[2 * k] > 0, W, H);
+    // N6's own measure of the reach: pixels across and down (the greater of the two) from the strokes as the shadows are
+    // softened from them, the letters (byte over 0) laid lower by the drop. Exact, by two sweeps over the eight neighbours.
+    const dropPx = Math.round(look.shadowDropLetterHeights * p.pixelsPerLetterHeight);
+    const square = new Int32Array(W * H).fill(1 << 28);
+    for (let j = dropPx; j < H; j += 1) for (let i = 0; i < W; i += 1) if (p.data[2 * ((j - dropPx) * W + i)] > 0) square[j * W + i] = 0;
+    for (let j = 0; j < H; j += 1) for (let i = 0; i < W; i += 1) {
+      const k = j * W + i; let v = square[k];
+      if (i > 0) v = Math.min(v, square[k - 1] + 1);
+      if (j > 0) { v = Math.min(v, square[k - W] + 1); if (i > 0) v = Math.min(v, square[k - W - 1] + 1); if (i < W - 1) v = Math.min(v, square[k - W + 1] + 1); }
+      square[k] = v;
+    }
+    for (let j = H - 1; j >= 0; j -= 1) for (let i = W - 1; i >= 0; i -= 1) {
+      const k = j * W + i; let v = square[k];
+      if (i < W - 1) v = Math.min(v, square[k + 1] + 1);
+      if (j < H - 1) { v = Math.min(v, square[k + W] + 1); if (i < W - 1) v = Math.min(v, square[k + W + 1] + 1); if (i > 0) v = Math.min(v, square[k + W - 1] + 1); }
+      square[k] = v;
+    }
+    const widePx = Math.round(p.wideLetterHeights * p.pixelsPerLetterHeight);
+    const nearPx = Math.round(p.reachLetterHeights * p.pixelsPerLetterHeight);
+    if (n === 0) {
+      // The transform against a plain search, at 300 places spread over the picture.
+      let worst = 0;
+      for (let t = 0; t < 300; t += 1) {
+        const [i, j] = [(t * 7919) % W, (t * 104729) % H];
+        let best = Infinity;
+        for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) if (p.data[2 * (y * W + x)] >= 128) best = Math.min(best, (x - i) * (x - i) + (y - j) * (y - j));
+        worst = Math.max(worst, Math.abs(best - half[j * W + i]));
+      }
+      out(`c | the distance transform against a plain search at 300 places of "${p.text}": the greatest difference of the squared distance ${worst}`);
+    }
+    const read = (x: number, y: number): number => {
+      const [i, j] = [Math.floor(x * scale), Math.floor(y * scale)];
+      return i >= 0 && j >= 0 && i < W && j < H ? p.data[2 * (j * W + i) + 1] : 0;
+    };
+    const reaches = { near: p.reachLetterHeights, wide: p.wideLetterHeights };
+    const LEASTS = [3, 3.4585];
+    const shorts = LEASTS.map((least) => leastReachShortPx(capitalPx, reaches, least));
+    const [LW, LH] = [Math.floor((W - 2) / 3) + 1, Math.floor((H - 2) / 3) + 1];
+    const BIN = 0.125;
+    const bins = new Map<number, { all: number; bare: number; lit: number[]; sumBare: number[]; maxBare: number[]; letters: number; near: number; wide: number; sumAll: number[] }>();
+    const litAt = LEASTS.map(() => new Uint8Array(LW * LH));
+    const stat = LEASTS.map(() => ({ n: 0, min: Infinity, max: 0, minAny: Infinity, maxAny: 0, dist: [] as number[], sqMin: 1 << 28, sqMax: 0, sqBeyond: 0 }));
+    let [bareSqMin, bareBeyond] = [1 << 28, 0];
+    let [places, bareAll] = [0, 0];
+    const bareFar = LEASTS.map(() => 0);
+    for (let j = 1, lj = 0; j < H; j += 3, lj += 1) {
+      for (let i = 1, li = 0; i < W; i += 3, li += 1) {
+        const k = j * W + i;
+        const dist = Math.sqrt(half[k]) / scale;
+        const distAny = Math.sqrt(any[k]) / scale;
+        const b = Math.floor(dist / BIN);
+        const bin = bins.get(b) ?? { all: 0, bare: 0, lit: [0, 0], sumBare: [0, 0], maxBare: [0, 0], letters: 0, near: 0, wide: 0, sumAll: [0, 0] };
+        bins.set(b, bin);
+        places += 1;
+        bin.all += 1; bin.letters += p.data[2 * k]; bin.near += p.data[2 * k + 1]; bin.wide += p.wide[k];
+        const bare = p.wide[k] === 0;
+        if (bare) { bin.bare += 1; bareAll += 1; bareSqMin = Math.min(bareSqMin, square[k]); if (square[k] > widePx) bareBeyond += 1; }
+        for (const [s, shortPx] of shorts.entries()) {
+          const widened = widestShadowAt(read, (i + 0.5) / scale, (j + 0.5) / scale, shortPx);
+          bin.sumAll[s] += widened;
+          if (!bare) continue;
+          bin.sumBare[s] += widened; bin.maxBare[s] = Math.max(bin.maxBare[s], widened);
+          if (widened === 0) continue;
+          bin.lit[s] += 1; litAt[s][lj * LW + li] = 1;
+          const st = stat[s];
+          st.sqMin = Math.min(st.sqMin, square[k]); st.sqMax = Math.max(st.sqMax, square[k]); if (square[k] > widePx) st.sqBeyond += 1;
+          st.n += 1; st.min = Math.min(st.min, dist); st.max = Math.max(st.max, dist); st.minAny = Math.min(st.minAny, distAny); st.maxAny = Math.max(st.maxAny, distAny); st.dist.push(dist);
+        }
+      }
+    }
+    // The joined fields of the darkened places: neighbours on the lattice, the eight around a place.
+    const fields = (lit: Uint8Array): { count: number; largest: number } => {
+      const seen = new Uint8Array(lit.length);
+      let [fieldsN, largest] = [0, 0];
+      for (let start = 0; start < lit.length; start += 1) {
+        if (!lit[start] || seen[start]) continue;
+        fieldsN += 1;
+        let size = 0;
+        const stack = [start];
+        seen[start] = 1;
+        while (stack.length) {
+          const at = stack.pop() as number;
+          size += 1;
+          const [x, y] = [at % LW, Math.floor(at / LW)];
+          for (let dy = -1; dy <= 1; dy += 1) for (let dx = -1; dx <= 1; dx += 1) {
+            const [nx, ny] = [x + dx, y + dy];
+            if (nx < 0 || ny < 0 || nx >= LW || ny >= LH) continue;
+            const to = ny * LW + nx;
+            if (lit[to] && !seen[to]) { seen[to] = 1; stack.push(to); }
+          }
+        }
+        largest = Math.max(largest, size);
+      }
+      return { count: fieldsN, largest };
+    };
+    // How much of the ring round the line is darkened: for each lattice column and row that crosses the picture, whether
+    // its first and last bare-and-darkened places stand on both sides of the strokes is not asked; the plain share is.
+    for (const [s, least] of LEASTS.entries()) {
+      const st = stat[s];
+      const sorted = st.dist.slice().sort((a, b) => a - b);
+      const q = (t: number): number => (sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(t * sorted.length))] : NaN);
+      const fl = fields(litAt[s]);
+      // Of the bare places no farther from a stroke than the farthest darkened one, how many are darkened.
+      let bareWithin = 0;
+      for (let j = 1; j < H; j += 3) for (let i = 1; i < W; i += 3) { const k = j * W + i; if (p.wide[k] === 0 && Math.sqrt(half[k]) / scale <= st.max) bareWithin += 1; }
+      // Is the darkened field a closed ring round the line: the places NOT darkened-and-bare, joined by their four
+      // neighbours on the lattice; a closed ring leaves a field inside it that does not touch the picture's edge.
+      const ring = ((): { fields: number; outer: number; inner: number; innerHoldsStroke: boolean } => {
+        const lit = litAt[s];
+        const seen = new Uint8Array(lit.length);
+        let [fieldsN, outer, inner, innerHoldsStroke] = [0, 0, 0, false];
+        for (let start = 0; start < lit.length; start += 1) {
+          if (lit[start] || seen[start]) continue;
+          fieldsN += 1;
+          let [size, edge, stroke] = [0, false, false];
+          const stack = [start];
+          seen[start] = 1;
+          while (stack.length) {
+            const at = stack.pop() as number;
+            size += 1;
+            const [x, y] = [at % LW, Math.floor(at / LW)];
+            if (x === 0 || y === 0 || x === LW - 1 || y === LH - 1) edge = true;
+            if (p.data[2 * ((1 + 3 * y) * W + 1 + 3 * x)] >= 128) stroke = true;
+            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+              const [nx, ny] = [x + dx, y + dy];
+              if (nx < 0 || ny < 0 || nx >= LW || ny >= LH) continue;
+              const to = ny * LW + nx;
+              if (!lit[to] && !seen[to]) { seen[to] = 1; stack.push(to); }
+            }
+          }
+          if (edge) outer += size; else { if (size > inner) { inner = size; innerHoldsStroke = stroke; } }
+        }
+        return { fields: fieldsN, outer, inner, innerHoldsStroke };
+      })();
+      out(`c | ring | ${p.text} | least ${least} | the places that are not darkened-and-bare, joined by their four neighbours: ${ring.fields} fields; those touching the picture's edge hold ${ring.outer} places; the largest that does not touch the edge holds ${ring.inner} places and ${ring.innerHoldsStroke ? 'holds stroke pixels' : 'holds no stroke pixel'}`);
+      // The line's own box (the smallest upright box round the stroke pixels) and the whole picture: how much of each
+      // the letters, the near shadow, the wide picture and the widened shadow cover, on the same lattice.
+      {
+        let [x0, y0, x1, y1] = [W, H, -1, -1];
+        for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) if (p.data[2 * (y * W + x)] >= 128) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+        const tally = (): { n: number; over: number[]; sum: number; min: number } => ({ n: 0, over: [0, 0, 0], sum: 0, min: 255 });
+        const T = { box: { letters: tally(), near: tally(), wide: tally(), widened: tally() }, all: { letters: tally(), near: tally(), wide: tally(), widened: tally() } };
+        const put = (t: ReturnType<typeof tally>, v: number): void => { t.n += 1; t.sum += v; t.min = Math.min(t.min, v); if (v > 0) t.over[0] += 1; if (v >= 64) t.over[1] += 1; if (v >= 128) t.over[2] += 1; };
+        for (let j = 1; j < H; j += 3) for (let i = 1; i < W; i += 3) {
+          const k = j * W + i;
+          const widened = widestShadowAt(read, (i + 0.5) / scale, (j + 0.5) / scale, shorts[s]);
+          for (const where of i >= x0 && i <= x1 && j >= y0 && j <= y1 ? [T.box, T.all] : [T.all]) { put(where.letters, p.data[2 * k]); put(where.near, p.data[2 * k + 1]); put(where.wide, p.wide[k]); put(where.widened, widened); }
+        }
+        const say = (t: ReturnType<typeof tally>): string => `over 0: ${t.over[0]}, 64 or more: ${t.over[1]}, 128 or more: ${t.over[2]}, mean ${f(t.sum / t.n, 1)}, least ${t.min}`;
+        out(`c | box | ${p.text} | least ${least} | the line's own box (round the stroke pixels): ${f((x1 - x0 + 1) / scale, 2)} by ${f((y1 - y0 + 1) / scale, 2)} screen px, ${T.box.letters.n} lattice places | letters ${say(T.box.letters)} | near shadow ${say(T.box.near)} | wide picture ${say(T.box.wide)} | widened shadow ${say(T.box.widened)}`);
+        out(`c | whole | ${p.text} | least ${least} | the whole picture: ${T.all.letters.n} lattice places | letters ${say(T.all.letters)} | near shadow ${say(T.all.near)} | wide picture ${say(T.all.wide)} | widened shadow ${say(T.all.widened)}`);
+      }
+      out(`c | reach | ${p.text} | least ${least} | by N6's own measure (pixels of the picture across and down, the greater, from the letters laid lower by the drop of ${dropPx} px; the near shadow reaches ${nearPx} px, the wide picture ${widePx} px, a screen pixel is ${f(scale, 0)}): the bare places begin at ${bareSqMin} px (${f(bareSqMin / scale)} screen px) and ${bareBeyond} of the ${bareAll} lie beyond ${widePx}; the darkened bare places lie from ${st.sqMin} to ${st.sqMax} px (${f(st.sqMin / scale)} to ${f(st.sqMax / scale)} screen px); darkened beyond ${widePx} px: ${st.sqBeyond}`);
+      out(`c | summary | ${p.text} | picture ${W} by ${H} px, ${p.pixelsPerLetterHeight} px a capital, ${f(scale, 4)} picture px a screen px, so ${f(W / scale, 2)} by ${f(H / scale, 2)} screen px | least ${least}, lacks ${f(shorts[s], 4)} px | lattice places ${places}, bare ${bareAll}, darkened ${st.n} | their distance from the nearest stroke pixel (byte 128 or more): least ${f(st.min)}, quarter ${f(q(0.25))}, middle ${f(q(0.5))}, three quarters ${f(q(0.75))}, most ${f(st.max)} px; from the nearest pixel with any letter in it (byte over 0): least ${f(st.minAny)}, most ${f(st.maxAny)} px | joined fields of darkened places (the eight neighbours on the lattice): ${fl.count}, the largest ${fl.largest} places | bare places no farther from a stroke than the farthest darkened one: ${bareWithin}, darkened of them ${st.n}`);
+    }
+    if (n !== 0) continue;
+    out(`c | bins | "${p.text}", bins of ${BIN} px of the screen from the nearest stroke pixel (byte 128 or more). Columns: from to | lattice places | bare (wide byte 0) | darkened at 3 | darkened at 3.4585 | over the bare places, the widened shadow of 255 at 3: mean, most | at 3.4585: mean, most | over ALL places of the bin, means of 255: letters, shadow (near), wide picture, widened at 3, widened at 3.4585`);
+    for (const b of [...bins.keys()].sort((x, y) => x - y)) {
+      const bin = bins.get(b)!;
+      const m = (sum: number, cnt: number): string => (cnt ? f(sum / cnt, 1) : '-');
+      out(`c | bin | ${f(b * BIN)} to ${f((b + 1) * BIN)} | ${bin.all} | ${bin.bare} | ${bin.lit[0]} | ${bin.lit[1]} | ${m(bin.sumBare[0], bin.bare)}, ${bin.maxBare[0]} | ${m(bin.sumBare[1], bin.bare)}, ${bin.maxBare[1]} | ${m(bin.letters, bin.all)}, ${m(bin.near, bin.all)}, ${m(bin.wide, bin.all)}, ${m(bin.sumAll[0], bin.all)}, ${m(bin.sumAll[1], bin.all)}`);
+    }
+  }
+});

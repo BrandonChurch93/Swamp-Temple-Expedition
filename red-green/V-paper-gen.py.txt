@@ -1,0 +1,421 @@
+# n3758: writes out/work/wt-report/way3-rim-or-card.md from the raw logs, so that each figure of the paper is the log's own.
+# Run from the repo root: python3 out/work/red-green/V-paper-gen.py.txt "<the clock, read in the step before>"
+import re, sys, subprocess
+NOW = sys.argv[1]
+RG = 'out/work/red-green/'
+k3 = open(RG + 'V-probe-way3-key3.txt').read().split('\n')
+k34 = open(RG + 'V-probe-way3-key34585.txt').read().split('\n')
+red = open(RG + 'V-letters-key34585.txt').read().split('\n')
+back = open(RG + 'V-tree-back.txt').read().rstrip('\n').split('\n')
+mail1 = open('out/work/send/mail-n3758-times.txt').read().strip()
+mail2 = open('out/work/send/mail-n3758-times2.txt').read().strip()
+def when(lines): return [l for l in lines if l.startswith('when: ')][0][6:]
+def rc(lines): return [l for l in lines if l.startswith('rc ')][-1]
+def cmd(lines): return [l for l in lines if l.startswith('command: ')][0][9:]
+head = re.search(r'HEAD ([0-9a-f]{40})', k3[0]).group(1)
+assert all(head in x[0] for x in (k34, red)) and head in back[0]
+
+# (a)
+ra = re.compile(r'^a \| row (\d) \| (\d+) px a capital \| least (\S+) \| lacks (\S+) px \| (.*) \| places (\d+) of (\d+) bare \(ceiling (\d+): (.*?)\) \| shadow (\d+) of 255 \(ceiling (\d+): (.*?)\)$')
+def rows_a(lines):
+    out = {}
+    for l in lines:
+        m = ra.match(l)
+        if m: out[(int(m.group(1)), m.group(5))] = dict(least=m.group(3), short=m.group(4), places=int(m.group(6)), bare=int(m.group(7)), shadow=int(m.group(10)), over=(m.group(9) == 'OVER', m.group(12) == 'OVER'))
+    return out
+A3, A34 = rows_a(k3), rows_a(k34)
+texts = []
+for (r, t) in A3:
+    if t not in texts: texts.append(t)
+assert len(texts) == 8 and len(A3) == 24 and len(A34) == 24
+for t in texts:
+    for r in (2, 3): assert A3[(r, t)] == A34[(r, t)]
+    assert A34[(1, t)]['places'] == A3[(3, t)]['places'] and A34[(1, t)]['shadow'] == A3[(3, t)]['shadow']
+    assert A3[(2, t)]['places'] == A3[(3, t)]['places'] and A3[(2, t)]['shadow'] == A3[(3, t)]['shadow']
+def n(v): return f'{v:,}'
+ta = ['| message | bare places | row 1 (4 px), key 3: places, shadow | row 1 (4 px), key 3.4585: places, shadow | row 2 (9 px, least 1e9): places, shadow | row 3 (4 px, least 1e9): places, shadow |', '|---|---|---|---|---|---|']
+for t in texts:
+    a, b, c, d = A3[(1, t)], A34[(1, t)], A3[(2, t)], A3[(3, t)]
+    ta.append(f"| {t} | {n(a['bare'])} | {n(a['places'])}, {a['shadow']} | {n(b['places'])}, {b['shadow']} | {n(c['places'])}, {c['shadow']} | {n(d['places'])}, {d['shadow']} |")
+def span(vals): return f'{n(min(vals))} to {n(max(vals))}'
+p3 = [A3[(1, t)]['places'] for t in texts]; s3 = [A3[(1, t)]['shadow'] for t in texts]
+p34 = [A34[(1, t)]['places'] for t in texts]; s34 = [A34[(1, t)]['shadow'] for t in texts]
+ta.append(f"| the 8 together | | {span(p3)}; {span(s3)} | {span(p34)}; {span(s34)} | {span(p34)}; {span(s34)} | {span(p34)}; {span(s34)} |")
+ta.append('| the ceiling as laid | | 1,634; 26 | 1,634; 26 | 6,947; 105 | 6,947; 105 |')
+over34 = sum(1 for t in texts if A34[(1, t)]['over'][0]), sum(1 for t in texts if A34[(1, t)]['over'][1])
+assert not any(A3[(r, t)]['over'][0] or A3[(r, t)]['over'][1] for r in (1, 2, 3) for t in texts)
+
+# (b)
+rb = re.compile(r'^b \| asked \| least (\S+) \| lacks (\S+) px \| .*?: (.*) \| highest (\d+) places, (\d+) of 255$')
+tb = ['| the least | the near shadow lacks, px of the screen | ' + ' | '.join(f'{i + 1}' for i in range(8)) + ' | highest places | darkest of 255 |', '|---|---|' + '---|' * 8 + '---|---|']
+B = {}
+for l in k3:
+    m = rb.match(l)
+    if m:
+        cells = m.group(3).split(', ')
+        B[m.group(1)] = [int(c.split('/')[0]) for c in cells]
+        tb.append(f"| {m.group(1)} | {m.group(2)} | " + ' | '.join(f"{n(int(c.split('/')[0]))} / {c.split('/')[1]}" for c in cells) + f" | {n(int(m.group(4)))} | {m.group(5)} |")
+assert list(B) == ['3', '3.1', '3.2', '3.3', '3.4', '3.4585'] and B['3.4'] == B['3.4585']
+rf = re.compile(r'^b \| fine \| least (\S+) \| lacks (\S+) px \| Take the machete\. places (\d+), shadow (\d+) \| all 8 messages: sum of places (\d+), highest (\d+), darkest (\d+)$')
+tf = ['| the least | lacks, px | Take the machete.: places, shadow | all 8: sum of places | highest | darkest |', '|---|---|---|---|---|---|']
+F = []
+for l in k3:
+    m = rf.match(l)
+    if m:
+        F.append((float(m.group(1)), int(m.group(3)), int(m.group(5))))
+        tf.append(f"| {m.group(1)} | {m.group(2)} | {n(int(m.group(3)))}, {m.group(4)} | {n(int(m.group(5)))} | {n(int(m.group(6)))} | {m.group(7)} |")
+assert len(F) == 21
+assert all(F[i + 1][1] >= F[i][1] and F[i + 1][2] >= F[i][2] for i in range(20))          # never falls
+flat = [x for x in F if x[0] >= 3.375]; assert len(set((x[1], x[2]) for x in flat)) == 1  # flat from 3.375
+climb = [x for x in F if x[0] <= 3.375]
+stairs = [climb[i + 1][1] - climb[i][1] for i in range(len(climb) - 1)]
+breach = [l for l in k3 if l.startswith('b | the reaches')][0][4:]
+per01 = [B[b][0] - B[a][0] for a, b in (('3', '3.1'), ('3.1', '3.2'), ('3.2', '3.3'), ('3.3', '3.4'))]
+
+# (c)
+rs = re.compile(r'^c \| summary \| (.*) \| picture (\d+) by (\d+) px, .*? so (\S+) by (\S+) screen px \| least (\S+), lacks (\S+) px \| lattice places (\d+), bare (\d+), darkened (\d+) \| .*?: least (\S+), quarter (\S+), middle (\S+), three quarters (\S+), most (\S+) px; .*?: least (\S+), most (\S+) px \| .*?: (\d+), the largest (\d+) places \| .*?: (\d+), darkened of them (\d+)$')
+rr = re.compile(r'^c \| ring \| (.*) \| least (\S+) \| .*?: (\d+) fields; .*? hold (\d+) places; .*? holds (\d+) places and (.*)$')
+rq = re.compile(r'^c \| reach \| (.*) \| least (\S+) \| .*?drop of (\d+) px; the near shadow reaches (\d+) px, the wide picture (\d+) px, a screen pixel is (\d+)\): the bare places begin at (\d+) px \((\S+) screen px\) and (\d+) of the (\d+) lie beyond \d+; the darkened bare places lie from (\d+) to (\d+) px \((\S+) to (\S+) screen px\); darkened beyond \d+ px: (\d+)$')
+rx = re.compile(r'^c \| box \| (.*) \| least (\S+) \| .*?: (\S+) by (\S+) screen px, (\d+) lattice places \| letters (.*) \| near shadow (.*) \| wide picture (.*) \| widened shadow (.*)$')
+rt = re.compile(r'over 0: (\d+), 64 or more: (\d+), 128 or more: (\d+), mean (\S+), least (\d+)')
+S, R, Q, X = {}, {}, {}, {}
+for l in k3:
+    m = rs.match(l)
+    if m: S[(m.group(1), m.group(6))] = m.groups()
+    m = rr.match(l)
+    if m: R[(m.group(1), m.group(2))] = m.groups()
+    m = rq.match(l)
+    if m: Q[(m.group(1), m.group(2))] = m.groups()
+    m = rx.match(l)
+    if m: X[(m.group(1), m.group(2))] = (m.group(3), m.group(4), int(m.group(5))) + tuple(rt.match(m.group(i)).groups() for i in (6, 7, 8, 9))
+assert len(S) == 16 and len(R) == 16 and len(Q) == 16 and len(X) == 16
+for key in S:
+    assert int(S[key][9]) == (A3 if key[1] == '3' else A34)[(1, key[0])]['places']       # the same count as N6b's
+    assert R[key][2] == '1' and R[key][4] == '0'                                           # no closed ring
+    assert Q[key][14] == '0'                                                               # none beyond N6's reach
+def tc(least):
+    t = ['| message | the picture, px of the screen | bare | darkened | of the bare places no farther out | share | least, middle, most distance, px | joined fields | the largest, places |', '|---|---|---|---|---|---|---|---|---|']
+    for x in texts:
+        s = S[(x, least)]
+        t.append(f"| {x} | {s[3]} by {s[4]} | {n(int(s[8]))} | {n(int(s[9]))} | {n(int(s[19]))} | {100 * int(s[20]) / int(s[19]):.0f} of 100 | {s[10]}, {s[12]}, {s[14]} | {s[17]} | {s[18]} |")
+    return t
+def col(least, i, f=float): return [f(S[(x, least)][i]) for x in texts]
+shares = {L: [100 * int(S[(x, L)][20]) / int(S[(x, L)][19]) for x in texts] for L in ('3', '3.4585')}
+tq = ['| message | the bare places begin at | darkened bare places, key 3 | darkened bare places, key 3.4585 | darkened beyond 81 px (N6\'s reach), at 3; at 3.4585 |', '|---|---|---|---|---|']
+for x in texts:
+    a, b = Q[(x, '3')], Q[(x, '3.4585')]
+    tq.append(f"| {x} | {a[6]} px ({a[7]}) | {a[10]} to {a[11]} px ({a[12]} to {a[13]}) | {b[10]} to {b[11]} px ({b[12]} to {b[13]}) | {a[14]}; {b[14]} |")
+q0 = Q[(texts[0], '3')]
+tx = ['| message | the line\'s own box, px of the screen | lattice places | wide picture: over 0; 128 or more; mean; least | widened shadow at 3: over 0; 128 or more; mean; least | widened shadow at 3.4585: over 0; 128 or more; mean; least |', '|---|---|---|---|---|---|']
+for x in texts:
+    a, b = X[(x, '3')], X[(x, '3.4585')]
+    assert a[5] == b[5]
+    tx.append(f"| {x} | {a[0]} by {a[1]} | {n(a[2])} | {n(int(a[5][0]))}; {a[5][2]}; {a[5][3]}; {a[5][4]} | {n(int(a[6][0]))}; {n(int(a[6][2]))}; {a[6][3]}; {a[6][4]} | {n(int(b[6][0]))}; {n(int(b[6][2]))}; {b[6][3]}; {b[6][4]} |")
+    assert int(a[6][0]) == a[2] and int(b[6][0]) == a[2] and int(a[5][0]) == a[2]          # the whole box is covered, three times
+def xs(least, part, i, f=float): return [f(X[(x, least)][part][i]) for x in texts]
+share128 = {L: [100 * int(X[(x, L)][6][2]) / X[(x, L)][2] for x in texts] for L in ('3', '3.4585')}
+# the bins of the first message
+rbn = re.compile(r'^c \| bin \| (\S+) to (\S+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\S+), (\d+) \| (\S+), (\d+) \| (\S+), (\S+), (\S+), (\S+), (\S+)$')
+bins = [rbn.match(l).groups() for l in k3 if rbn.match(l)]
+assert sum(int(b[4]) for b in bins) == int(S[(texts[0], '3')][9]) and sum(int(b[5]) for b in bins) == int(S[(texts[0], '3.4585')][9])
+firstBare = [b for b in bins if int(b[3]) > 0][0]; lastLit = [b for b in bins if int(b[5]) > 0][-1]; lastLit3 = [b for b in bins if int(b[4]) > 0][-1]
+assert all(int(b[3]) == 0 for b in bins if float(b[1]) <= float(firstBare[0]))
+tbn = ['| from, to (px) | lattice places | bare | darkened at 3 | darkened at 3.4585 | bare places at 3: mean, darkest | bare places at 3.4585: mean, darkest | ALL places: letters | near shadow | wide picture | widened at 3 | widened at 3.4585 |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
+for b in bins:
+    if float(b[0]) >= 4.0: break
+    tbn.append(f"| {b[0]} to {b[1]} | {n(int(b[2]))} | {n(int(b[3]))} | {b[4]} | {b[5]} | {b[6]}, {b[7]} | {b[8]}, {b[9]} | {b[10]} | {b[11]} | {b[12]} | {b[13]} | {b[14]} |")
+farBins = [b for b in bins if float(b[0]) >= 4.0]
+assert all(int(b[4]) == 0 and int(b[5]) == 0 and int(b[2]) == int(b[3]) for b in farBins)
+edt = [l for l in k3 if l.startswith('c | the distance transform')][0][4:]
+dmin = max(abs(float(S[k][10]) - float(S[k][15])) for k in S); dmax = max(abs(float(S[k][14]) - float(S[k][16])) for k in S)
+# the figures written out by hand in the paper's sentences, each held against the logs
+B0 = {b[0]: b for b in bins}
+assert max(float(b[6]) for b in bins if b[6] != '-') == 3.9 and max(float(b[8]) for b in bins if b[8] != '-') == 24.8
+assert max(int(b[7]) for b in bins) == 18 and max(int(b[9]) for b in bins) == 100
+assert A3[(1, texts[0])]['shadow'] == 18 and A34[(1, texts[0])]['shadow'] == 100 and A3[(1, texts[0])]['places'] == 689 and A34[(1, texts[0])]['places'] == 3242
+assert (B0['2.000'][13], B0['2.000'][14]) == ('89.7', '117.0') and (B0['2.500'][13], B0['2.500'][14]) == ('25.8', '71.6') and (B0['2.875'][13], B0['2.875'][14]) == ('2.6', '25.4')
+assert 175 <= float(B0['0.000'][13]) <= 185 and 175 <= float(B0['0.000'][14]) <= 185
+assert float(B0['3.250'][13]) == 0 and float(B0['3.125'][13]) == 0 and float(B0['3.625'][14]) == 0 and float(B0['3.500'][14]) > 0 and float(B0['3.000'][13]) > 0
+assert lastLit3[1] == '3.250' and lastLit[1] == '3.625' and firstBare[0] == '2.250'
+assert abs((float(S[(texts[0], '3')][14]) - float(S[(texts[0], '3')][10])) - 0.9) < 0.05 and abs((float(S[(texts[0], '3.4585')][14]) - float(S[(texts[0], '3.4585')][10])) - 1.3) < 0.05
+assert set(Q[k][6] for k in Q) == {'45', '46'} and max(int(Q[k][11]) for k in Q) == 80 and all(Q[k][2] == '5' and Q[k][3] == '18' and Q[k][4] == '81' and Q[k][5] == '24' for k in Q)
+assert '2.2500' in [l for l in k3 if l.startswith('b | asked | least 3 |')][0] and '2.6250' in [l for l in k3 if l.startswith('b | asked | least 3.4585 |')][0]
+assert all(float(x) == 0 for x in xs('3', 5, 2))  # the wide picture is nowhere 128 or more in the box
+redline = [l for l in red if l.startswith('AssertionError')][0]
+redcount = [l.strip() for l in red if l.strip().startswith('Tests ')][0]
+status = '\n'.join('    ' + l for l in back)
+
+P = []
+w = P.append
+w('# Way 3 at a line drawn very small: what N6b counts at 3 and at 3.4585, and where those places lie')
+w('')
+w(f'Written {NOW}, by engine, on n3758 (the deputy, 11:40 AM MT, Dec 10; the lead\'s point 2 of lead-1133, a to d).')
+w('One paper, by code, node cases only, scratch and uncommitted. NOTHING is committed for it on agent/core-words-reach:')
+w(f'its head stays {head} (MEASURED, git ls-remote, section 6). No number is chosen here, no')
+w('ceiling moved, no second way begun, no test line changed, no page run, no picture drawn or opened, no build of the site.')
+w('The deputy takes this paper and its raw into out/work/in/root/engine-way3/.')
+w('')
+w('## 0. The two times: the newest first, then both lines as mailed before any run, word for word')
+w('')
+w('THE NEWEST TWO TIMES (after the runs, before this paper\'s commit and its mail):')
+w('- Last memory cut: between 11:49 and 11:52 AM MT, Dec 10; the minute is UNKNOWN. Bounded, MEASURED, by two file times:')
+w('  my state file written 11:49:10 AM (its note: the runs done) and this paper first written 11:52:43 AM. That it was a')
+w('  cut I hold from the summary my memory was cut to (STATED). It came after every run, while this paper was written.')
+w('- Last re-read: 11:54 to 11:55 AM MT, Dec 10: the SHORT re-read of n3479, made whole: the 36 open notes n3758 down to')
+w('  n3311 by direct reads, and the tail of my state file. It is not every brief.')
+w('- Between that cut and the re-read, listed, not undone (SLIP 229): SIX steps, 11:52 to 11:54 AM, none a run of a test:')
+w('  five line numbers of src/core/letters.test.ts read by grep; this paper\'s generator mended and run four times, so')
+w('  the paper was first written and read (untracked, on no branch); six raw files copied beside it (untracked); a section')
+w('  and the line of SLIP 228 put into my git-ignored report file. No test run, no commit, no push, no mail; no tracked')
+w('  file changed; the scratch tree out/work/wt-reclist untouched.')
+w('- By n3751 point 5 the re-read stands before this paper\'s commit and its mail. After it the generator was mended once')
+w('  more (this section, and one line of section 5) and run again; the paper was then read against the logs.')
+w('')
+w('THE TWO TIMES BEFORE THE RUNS:')
+w('')
+w('First line, mailed 11:41 AM MT, Dec 10 (out/work/send/mail-n3758-times.txt):')
+w('')
+w('    ' + mail1)
+w('')
+w('A memory cut came after that line and before any run. So, by n3751 point 5, a second line, mailed 11:45 AM MT, Dec 10,')
+w('before any run (out/work/send/mail-n3758-times2.txt):')
+w('')
+w('    ' + mail2)
+w('')
+w('- The cut before the runs: between 11:41 and 11:43 AM MT, Dec 10; the minute is UNKNOWN. Bounded, MEASURED, by two file times:')
+w('  my state file written 11:41:01 AM and the scratch probe file first written 11:43:58 AM. That it was a cut I hold from')
+w('  the summary my memory was cut to (STATED).')
+w('- The re-read before the runs: 11:44 to 11:45 AM MT, Dec 10: the SHORT re-read of n3479, made whole: the 36 open notes')
+w('  n3758 down to n3311 by direct reads, the tail of my state file, words-reach-laid.md sections 10 to 12.')
+w('- Between that cut and the re-read, listed, not undone (SLIP 228): ONE step: lines 28 to 34 and 223 to 226 of')
+w('  src/core/letters.test.ts read; the untracked scratch probe file written in my scratch tree, NOT run; git status read.')
+w('  No run, no commit, no push, no mail.')
+assert when(k3) == when(k34) == when(red) == when(back)
+w(f'- Every run of this paper began after the second line was sent and before the cut of 11:49 to 11:52 AM. MEASURED by')
+w(f'  file times: the second line\'s file written 11:45:22 AM; the four logs first written 11:46:18, 11:48:16, 11:48:25 and')
+w(f'  11:48:49 AM and last written 11:48:08, 11:48:25, 11:48:36 and 11:48:51 AM; the four logs\' own when-lines all read')
+w(f'  {when(k3)}. No cut between the re-read of 11:44 to 11:45 AM and the last run that I can tell (STATED).')
+w('- TWO LINES THAT READ AGAINST EACH OTHER, named: my state note stamped 11:45 AM says the second line was "MAILED')
+w('  11:46 AM"; this paper says 11:45 AM, by the note\'s own stamp. Either way it was sent before 11:46:18 AM, when the')
+w('  first run began: the note that says it was mailed was written before that run (STATED, by their order in my state file).')
+w('- Said plainly, MEASURED by file times: the log V-probe-way3-key3.txt was first written 11:46:18 AM and written again')
+w('  at 11:48 AM, and the probe file was last changed 11:47:59 AM. So the probe ran once in an earlier form, after the')
+w('  second line was sent, and that run\'s log was overwritten under the same name; its figures are not kept. What the')
+w('  probe lacked then I cannot now say (UNKNOWN: my memory was cut since). A sentence of my draft, written between the')
+w('  cut of 11:49 to 11:52 AM and its re-read, said: the measure of section 4.3 was lacking, the figures of a, b and c')
+w('  were the same, and V-letters-key34585.txt was first written by a call of mine that by mistake named the command')
+w('  "true" and ran no test. No kept file holds that sentence (that log\'s times, 11:48:25 to 11:48:36 AM, show one')
+w('  write); I name it as STATED and unproven, and rest nothing on it. Every figure below is of the kept logs alone.')
+w('- The probe file was begun before the re-read of 11:44 AM (SLIP 228); by my draft\'s words, written before the last cut')
+w('  (STATED), it was read against N6b\'s own lines after that re-read, measures were added then, and it ran only after.')
+w('')
+w('## 1. d. My own word, in one line')
+w('')
+w('A WIDER RIM, not a card: the 3,242 places are the outer edge, 2.3 to 3.5 pixels from the strokes, of the shadow that way 3')
+w('already lays at 3, pushed 0.375 pixel further out and made darker there (the darkest 18 to 100 of 255 in that message).')
+w('')
+w('What stands behind that word, and what it does not say (each MEASURED below unless marked):')
+w('- By the lead\'s own bar for a card (n3648: beyond the reach from any stroke the ground stands unchanged) it is none, at 3')
+w('  and at 3.4585: 0 darkened places beyond N6\'s reach in each of the 8 messages (section 4.3), and N6 is green in the')
+w('  scratch run of the whole test file at 3.4585 (section 2).')
+w('- The counted places are no joined field round the line: a broken rim, in separate pieces (section 4.2).')
+w('- NOT said by that word, and named plainly: at 4 pixels a capital the widened shadow as a whole (which N6b does not count,')
+w('  because the wide picture\'s byte is over 0 there) covers every place of the line\'s own box, at 3 as at 3.4585, and')
+w('  strongly (section 4.4). That is so at the laid number 3 already; 3.4585 does not make it. Whether an eye reads that')
+w('  band as a card is UNKNOWN: no picture was drawn; hands reads it.')
+w('')
+w('## 2. a. N6b\'s two figures for each message, at each row of CEILINGS, at 3 and at 3.4585')
+w('')
+w('Tool: vitest in node (npx vitest run), the scratch probe V-probe-way3.test.ts.txt, which holds N6b\'s own counting lines')
+w('copied (the lattice of every third pixel each way from 1, the places whose wide byte is 0; letters.test.ts 662 to 671).')
+w('Commands, each in out/work/wt-reclist with the probe copied to src/core/z-probe-way3.test.ts (untracked):')
+w(f'- the key at 3 (the config as laid): "{cmd(k3)}", {rc(k3)}; raw red-green/V-probe-way3-key3.txt, its lines "a | ...".')
+w(f'- the key at 3.4585 (scratch: config/showcase.json line 79 alone, never committed): the same command, {rc(k34)}; raw')
+w('  red-green/V-probe-way3-key34585.txt, its lines "a | ...".')
+w('In each cell: the places that the widened shadow darkens, then the darkest there of 255. "Bare places": the places of the')
+w('lattice where the wide picture\'s byte is 0.')
+w('')
+P.extend(ta)
+w('')
+w('MEASURED, and checked by the generator of this paper (red-green/V-paper-gen.py.txt, its asserts):')
+w('- Rows 2 and 3 do not read the key (their least is 1e9): their 16 lines are the same in both logs.')
+w('- Row 1 at 3: every message under or at both ceilings (the highest 1,634 and 26, as laid).')
+w(f'- Row 1 at 3.4585: OVER the first ceiling of places in {over34[0]} of 8 messages and OVER the first ceiling of shadow in {over34[1]} of 8.')
+w('  Each message reads there exactly what it reads in row 3: at 4 pixels a capital 3.4585 IS the most the bound allows.')
+w('- Row 2 equals row 3 in each message: at the most the bound allows the near shadow lacks the same 63 pixels of the')
+w('  picture at 9 as at 4 pixels a capital (5.9063 and 2.6250 pixels of the screen).')
+w('')
+w('The deputy\'s red, seen by me once (scratch, the key at 3.4585, the whole file):')
+w(f'"{cmd(red)}", {rc(red)}, "{redcount}"; raw red-green/V-letters-key34585.txt. Its words:')
+w('')
+w('    ' + redline)
+w('')
+w('N3 and N6 are green in that run. The test stops at its first red expect, so it names one message and one figure; the')
+w('table above names all.')
+w('')
+w('## 3. b. The first row at 3.1, 3.2, 3.3 and 3.4: the count CLIMBS, by small stairs, and is flat from 3.375')
+w('')
+w('Tool and command: the same probe, the config as laid, the least handed to the function by its number (so no file moves);')
+w('raw red-green/V-probe-way3-key3.txt, its lines "b | ...". Columns 1 to 8 are the messages in the table\'s order above;')
+w('in each cell places / darkest of 255.')
+w('')
+P.extend(tb)
+w('')
+w('The reaches, from the log: ' + breach + '.')
+w('')
+w('A finer scan, every 0.025 of the least, from 3 to 3.5 (the same log, lines "b | fine"):')
+w('')
+P.extend(tf)
+w('')
+w('Read from it (MEASURED; the asserts of the generator hold the first two):')
+w('- It never falls from one number to the next, in the first message and in the sum of the 8.')
+w('- From 3.375 on it is flat: 3.375, 3.4, 3.425, 3.45, 3.475 and 3.5 read the same. So 3.4 and 3.4585 read the same.')
+w(f'- Between 3 and 3.375 it climbs with no single step: in the first message {n(climb[0][1])} to {n(climb[-1][1])} places over 15 stairs of')
+w(f'  0.025 ({sum(1 for x in stairs if x == 0)} of them change nothing, the greatest is {max(stairs)} places); for each 0.1 of the least {per01[0]}, {per01[1]}, {per01[2]} and {per01[3]} places')
+w('  (the last of them to 3.4, where the cap already stands). The darkest climbs with it.')
+w('- Why stairs (my reading of the code, STATED, not measured): the picture has 24 pixels to a pixel of the screen at this')
+w('  size, the twelve places of the ring are read at whole pixels of the picture, and the count moves when one of them')
+w('  passes a pixel.')
+w('')
+w('## 4. c. What the 3,242 places are')
+w('')
+w('### 4.1 How "the nearest stroke" is measured, so that it can be run again')
+w('')
+w('- Which picture: the line\'s own filled picture, letterPicture(wordsFont(), text, wordsNumbers(engine, tickHz)) of')
+w('  src/core/letters.ts, the same that N6b reads: 96 pixels a capital, two bytes a pixel in data (data[2k] how much of')
+w('  the pixel a letter covers, data[2k+1] the near shadow), one byte a pixel in wide.')
+w('- Which threshold: a STROKE PIXEL is a pixel whose letter byte data[2k] is 128 or more (half covered or more). A second')
+w(f'  reading beside it takes every pixel whose letter byte is over 0; over the 8 messages and both numbers the two differ')
+w(f'  by at most {dmin:.3f} pixel at the least distance and {dmax:.3f} at the most (the log\'s lines "c | summary").')
+w('- The distance: straight, from the middle of the place\'s pixel to the middle of the nearest stroke pixel, in pixels of')
+w('  the picture, divided by the pixels of the picture in one pixel of the screen (pixelsPerLetterHeight / capitalPx =')
+w('  96 / 4 = 24). Exact, by the squared distance transform of Felzenszwalb and Huttenlocher (two sweeps of lower')
+w('  envelopes), written out in the probe; checked in the run against a plain search: ' + edt + '.')
+w('- The places: N6b\'s own lattice (every third pixel each way from 1), the bare ones (wide byte 0) that')
+w('  widestShadowAt darkens (not 0), at 4 pixels a capital; the least handed in by its number, 3 and 3.4585.')
+w('- The strokes are the letters as drawn, NOT laid lower by the shadow\'s drop. N6\'s own reach is another measure (the')
+w('  greater of across and down, from the letters laid 5 pixels lower); it is given apart in 4.3.')
+w(f'- Command: "{cmd(k3)}", {rc(k3)}; raw red-green/V-probe-way3-key3.txt, its lines "c | ...".')
+w('')
+w('### 4.2 The count by distance, and whether it is one field')
+w('')
+w('"Take the machete.", 4 pixels a capital, bins of 0.125 pixel of the screen from the nearest stroke pixel. The last five')
+w('columns are means of 255 over ALL lattice places of the bin (bare or not), to show the whole shadow beside the counted')
+w('part.')
+w('')
+P.extend(tbn)
+w('')
+w(f'From 4.000 to the picture\'s edge (the farthest place {bins[-1][1]} px): {n(sum(int(b[2]) for b in farBins))} places, all bare, none darkened at either number (the log has each bin).')
+w('')
+w('Read from it (MEASURED):')
+w(f'- No bare place lies in a bin nearer a stroke than {firstBare[0]} px: nearer, the wide picture\'s byte is over 0 and N6b counts nothing.')
+w(f'- At 3.4585 the 3,242 lie between {S[(texts[0], "3.4585")][10]} and {S[(texts[0], "3.4585")][14]} px from the nearest stroke pixel (quarter {S[(texts[0], "3.4585")][11]}, middle {S[(texts[0], "3.4585")][12]}, three quarters {S[(texts[0], "3.4585")][13]});')
+w(f'  at 3 the 689 lie between {S[(texts[0], "3")][10]} and {S[(texts[0], "3")][14]} px (middle {S[(texts[0], "3")][12]}). The last bin with a darkened place: {lastLit3[0]} to {lastLit3[1]} at 3,')
+w(f'  {lastLit[0]} to {lastLit[1]} at 3.4585. So the band is about 0.9 px deep at 3 and about 1.3 px deep at 3.4585.')
+w('- It is darker as well as wider: over the bare places of a bin the mean is at most 3.9 of 255 at 3 and at most 24.8 at')
+w('  3.4585; the darkest bare place 18 against 100.')
+w('- Over all places, the whole widened shadow falls from about 180 of 255 at the strokes to a mean under 0.05 from')
+w('  3.125 px on at 3 and to nothing from 3.625 px on at 3.4585; between 2 and 3 px it is darker at 3.4585 than at 3 (means')
+w('  of 255, at 3 and at 3.4585: 89.7 and 117.0 at 2.0 px; 25.8 and 71.6 at 2.5 px; 2.6 and 25.4 at 2.875 px).')
+w('')
+w('All 8 messages, the key at 3.4585 ("of the bare places no farther out": the bare places no farther from a stroke than')
+w('the farthest darkened one; "joined fields": darkened bare places joined by their eight neighbours on the lattice):')
+w('')
+P.extend(tc('3.4585'))
+w('')
+w('The same at 3:')
+w('')
+P.extend(tc('3'))
+w('')
+w('Read from them (MEASURED):')
+w(f'- A RIM, and a broken one. At 3.4585 the darkened bare places of a message stand in {min(col("3.4585", 17, int))} to {max(col("3.4585", 17, int))} separate fields, the largest')
+w(f'  {min(col("3.4585", 18, int))} to {max(col("3.4585", 18, int))} places; at 3 in {min(col("3", 17, int))} to {max(col("3", 17, int))} fields, the largest {min(col("3", 18, int))} to {max(col("3", 18, int))}. They are {min(shares["3.4585"]):.0f} to {max(shares["3.4585"]):.0f} of 100 of the bare')
+w(f'  places that near at 3.4585 and {min(shares["3"]):.0f} to {max(shares["3"]):.0f} of 100 at 3.')
+w('- NOT one joined field round the line: in each of the 8 messages, at both numbers, the places that are not')
+w('  darkened-and-bare make ONE field joined by their four neighbours, which touches the picture\'s edge and holds the')
+w('  strokes (log lines "c | ring"): the rim closes nowhere round the line or round a word.')
+w(f'- The distances are alike in all 8: at 3.4585 the least {min(col("3.4585", 10))} to {max(col("3.4585", 10))} px, the middle {min(col("3.4585", 12))} to {max(col("3.4585", 12))}, the most')
+w(f'  {min(col("3.4585", 14))} to {max(col("3.4585", 14))}; at 3 the least {min(col("3", 10))} to {max(col("3", 10))}, the middle {min(col("3", 12))} to {max(col("3", 12))}, the most {min(col("3", 14))} to {max(col("3", 14))}.')
+w('- Why broken (my reading of the code, STATED, not measured): the widened shadow is the greatest of the near shadow at')
+w('  the place and at twelve places about it (LEAST_REACH_RING: eight ways at the whole distance, four at half), so it')
+w('  reaches farthest along those eight ways and leaves gaps between them at its outer edge.')
+w('')
+w('### 4.3 None of them lies beyond the reach: N6\'s own measure')
+w('')
+w(f'N6 measures the reach in pixels of the picture across and down (the greater of the two) from the letters laid lower by')
+w(f'the drop ({q0[2]} px here); the near shadow reaches {q0[3]} px, the wide picture {q0[4]} px ({int(q0[4]) / int(q0[5]):.3f} px of the screen at this size). The probe')
+w('measures the same (two sweeps over the eight neighbours, exact for that measure); log lines "c | reach". In brackets:')
+w('pixels of the screen.')
+w('')
+P.extend(tq)
+w('')
+w('TWO LINES THAT READ AGAINST EACH OTHER, named: by the straight distance of 4.2 a darkened place lies up to 3.542 px')
+w('from the nearest stroke, which is over the wide reach of 3.375 px. Both are true: the reach is a square (across and')
+w('down) about the letters laid lower, the straight distance is taken to the letters as drawn; a place off a corner of a')
+w('stroke is farther by the straight line than by the square. By N6\'s measure the farthest is 80 of 81 px.')
+w('Also MEASURED there: the wide picture\'s byte has rounded to 0 from 45 or 46 px on, of its 81 (letters.test.ts 627 says')
+w('"about 66 of its 81 pixels" of the same thing by an older probe: that figure and this one read against each other;')
+w('this one is the nearest bare place of the lattice, likely off a corner of a stroke; how that one was taken I cannot')
+w('now say, UNKNOWN; I change no line).')
+w('')
+w('### 4.4 Beside it: the whole widened shadow over the line\'s own box (not counted by N6b)')
+w('')
+w('The line\'s own box: the smallest upright box round the stroke pixels. Over its lattice places: how many the wide picture')
+w('and the widened shadow cover at all, how many at 128 of 255 or more, the mean and the least (log lines "c | box").')
+w('')
+P.extend(tx)
+w('')
+w('Read from it (MEASURED):')
+w('- At 4 pixels a capital every place of the line\'s own box is darkened by the widened shadow, at 3 as at 3.4585, in all')
+w(f'  8 messages; its mean there is {min(xs("3", 6, 3))} to {max(xs("3", 6, 3))} of 255 at 3 and {min(xs("3.4585", 6, 3))} to {max(xs("3.4585", 6, 3))} at 3.4585, and {min(share128["3"]):.0f} to {max(share128["3"]):.0f} of 100 of the')
+w(f'  places are at 128 or more at 3 ({min(share128["3.4585"]):.0f} to {max(share128["3.4585"]):.0f} of 100 at 3.4585). So over the letters themselves 3.4585 changes little;')
+w('  what it changes is the outer edge (4.2).')
+w(f'- The wide picture, which stood before way 3, also covers every place of that box, but softly: mean {min(xs("3", 5, 3))} to {max(xs("3", 5, 3))} of 255,')
+w('  nowhere 128 or more.')
+w('- So one joined field over the whole line is there at the laid 3, at this size (my reading of why, STATED: the box is')
+w('  4.5 to 5.7 pixels high and the near shadow is read 2.25 pixels wider, which closes every gap between letters and')
+w('  words). I name it because the word "rim" in section 1 is true of the counted places and of the change from 3 to')
+w('  3.4585, not of the whole shadow.')
+w('')
+w('## 5. What is held, what is not, and NOT RUN')
+w('')
+w('- MEASURED: every figure of sections 2 to 4, by the three logs named; the paper\'s tables are written from the logs by')
+w('  code (red-green/V-paper-gen.py.txt), whose asserts hold what the "Read from it" lines say of sameness and order.')
+w('- STATED: the two reasons marked "my reading of the code"; that the two cuts of section 0 were cuts; what section 0 marks so.')
+w('- UNKNOWN: whether a line so darkened reads well, or reads as a card, to an eye; what a graphics card draws (the probe')
+w('  reads the function widestShadowAt in node, as N6b does, not the shader); any size other than 4 and 9 pixels a capital;')
+w('  between the numbers of the scan (steps of 0.025).')
+w('- The scan is on the lattice of every third pixel, as N6b counts; "places" are lattice places, about one in nine pixels')
+w('  of the picture.')
+w('- NOT RUN: any page; a build; a draw, a still or a frame; tests/core/page.test.mjs; hands\' tests; npx tsc (no tracked')
+w('  file changed); src/core/page-config.test.ts and the files beside; the whole npm test; every other test file.')
+w('- Chosen by me: no number. Moved: no ceiling, no key, no test line. Begun: no second way. No other red was met.')
+w('')
+w('## 6. The tree put back and shown, raw (red-green/V-tree-back.txt, whole)')
+w('')
+w('src/core/letters.test.ts stayed to the byte: its sha256 before the runs (read 11:45 AM MT, Dec 10, after the re-read)')
+w('and after is 5570b3c0562b999bad28cf1a6cb33a412d26cac527dd520e72452878ccd80d3f, MEASURED; its git blob equals the')
+w('head\'s. The config was copied back from its keep copy and git diff --numstat against the head prints nothing; the')
+w('probe was moved out of the tree. node_modules is the untracked link that always stands there.')
+w('')
+P.append(status)
+w('')
+w('## 7. The raw, on this branch (agent/core-state-report)')
+w('')
+w('- way3-rim-or-card.md: this paper.')
+w(f'- red-green/V-probe-way3-key3.txt: the probe, the config as laid; {rc(k3)}; a, b, c.')
+w(f'- red-green/V-probe-way3-key34585.txt: the probe, scratch, line 79 at 3.4585; {rc(k34)}; row 1 of a at the key 3.4585.')
+w(f'- red-green/V-letters-key34585.txt: src/core/letters.test.ts whole, scratch, line 79 at 3.4585; {rc(red)}; N6b red.')
+w('- red-green/V-tree-back.txt: the tree put back: git status, git diff --numstat, the sums.')
+w('- red-green/V-probe-way3.test.ts.txt: the probe\'s text, never committed to a source branch. To run it again: copy it to')
+w('  src/core/z-probe-way3.test.ts in a tree at the head and run the command of section 2; it changes no file.')
+w('- red-green/V-paper-gen.py.txt: the code that wrote this paper\'s tables from the logs.')
+w('Each log carries who, head, the tree against the head, when, command and rc. Their "tree against the head" line lists')
+w('the probe file alone (it reads src and tests); the scratch change of config/showcase.json line 79 is named in the two')
+w('logs\' what-lines and was read by git diff --numstat before the runs: 1 added, 1 removed, config/showcase.json.')
+text = '\n'.join(P) + '\n'
+assert chr(64) not in text, [l for l in P if chr(64) in l]
+text.encode('ascii')
+for bad in ('game', 'level', 'player'): assert bad not in text.lower(), bad
+open('out/work/wt-report/way3-rim-or-card.md', 'w').write(text)
+print('written', len(P), 'lines', max(len(l) for l in P), 'widest')

@@ -1,0 +1,31 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-words-reach, HEAD 40e265dc3d58890fbffe89ad23ea4c9b971b92f6
+when: 11:48 AM MT, Dec 10
+what: n3758, the tree put back and shown, raw: the config copied back from its keep copy, the scratch probe moved out to out/work/red-green/V-probe-way3.test.ts.txt
+--- command: git status --short (raw) ---
+?? node_modules
+rc 0
+--- command: git status (raw) ---
+On branch agent/core-words-reach
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	node_modules
+
+nothing added to commit but untracked files present (use "git add" to track)
+rc 0
+--- command: git diff --numstat (raw; nothing printed = no difference) ---
+rc 0
+--- command: git diff --numstat HEAD (raw) ---
+rc 0
+--- command: cmp config/showcase.json ../red-green/V-keep-showcase.json ---
+rc 0
+--- command: sed -n 79p config/showcase.json ---
+    "wordsStrongerLeastPx": 3,
+--- command: sha256sum src/core/letters.test.ts (before the runs, read 11:45 AM MT: 5570b3c0562b999bad28cf1a6cb33a412d26cac527dd520e72452878ccd80d3f) ---
+5570b3c0562b999bad28cf1a6cb33a412d26cac527dd520e72452878ccd80d3f  src/core/letters.test.ts
+--- command: git hash-object src/core/letters.test.ts ; git rev-parse HEAD:src/core/letters.test.ts ---
+227a3621bf8d8745f3a84b50fcb11ce31c8d78f5
+227a3621bf8d8745f3a84b50fcb11ce31c8d78f5
+--- command: git ls-remote origin agent/core-words-reach ---
+40e265dc3d58890fbffe89ad23ea4c9b971b92f6	refs/heads/agent/core-words-reach
+--- command: df -m . ---
+/dev/root          25189 23746      1173  96% /
