@@ -1,0 +1,46 @@
+PERFORM: THE FOUR ON BATCH19'S FIRST HEAD: A RED RUN, KEPT (the deputy's notes n3652 and n3670; the lead's word of 9:49 PM MT, Dec 9). Written 10:25 PM MT, Dec 9, 2026 (the clock). MEASURED.
+Head: lead/batch19 as it stood at 8:44 PM MT: e31ebf3e0f6f9ea08d9f50dc16757b67220f98fc (tree 26fb6c0319596abb052c56e551a9f7189952c64d), fetched and the hash checked by git;
+6a982c0a5 and lead/batch18 3835531634199eb34c2609532ad5dd9f0af83bd9 are its ancestors; 14 files differ from batch18 (git diff --name-only).
+Checked out detached in my one scratch worktree; no merge, no commit, no tracked file edited, nothing pushed to it.
+git status of the tree: 0 lines before the run, after every step and at the end.
+One run, alone on the machine, 20:44:13 to 22:24:36 MT (outer.out; the script: train-four.sh.txt). It stopped at the first red step: FIRST RED: test.
+Free disk before the start: 3,327 MB (the line: 2,400 MB). No draw ran beside it.
+
+step          rc  began     ended     raw log
+npm ci         0  20:44:14  20:44:20  npm-ci.log
+build          0  20:44:20  20:44:45  build.log        (npm run build)
+tsc            0  20:44:45  20:44:49  tsc.log          (npx tsc --noEmit -p .)
+the take       0  20:44:49  20:45:45  pre-take.log     (npm run perform -- --take whole; written under out/work/ only)
+                  sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322 (the same as on batch17's and batch18's heads)
+npm test       1  20:45:45  22:24:33  test.log         (npm test -- --exclude tests/hands/reading.test.mjs --maxWorkers=1; 5,928 s)
+determinism    NOT RUN (the script stops at the first red step)
+kept-take      NOT RUN
+parts check    NOT RUN
+
+The raw test log: test.log, git blob 07a81f06997400deab3b3a88ee387782bfcd9604, sha256 5ddee6d370f36c6f065801b7ca1fa04f31d3de707d752a0969982b222446a671.
+Line numbers below are of that log with its colour codes stripped (sed 's/\x1b\[[0-9;]*m//g'), 1,421 lines.
+
+EVERY RED OF THE RUN: ONE.
+ file: tests/core/papers.test.ts, at 42:111 (the log's line 1406: "❯ tests/core/papers.test.ts:42:111")
+ log line 1161: " ❯  others  tests/core/papers.test.ts (7 tests | 1 failed) 99ms"
+ log line 1164: "     × README.md names every command of package.json, and says which planned ones are not there 8ms"
+ log line 1397: " FAIL   others  tests/core/papers.test.ts > the papers at the root of the repo > README.md names every command of package.json, and says which planned ones are not there"
+ log line 1398: "AssertionError: film: expected false to be true // Object.is equality"
+ Read by code on that head: package.json holds the script "film" (new over batch18); README.md holds no "npm run film"; it is the only script not named there.
+No other file line carries a mark other than the tick; no other line begins FAIL or with the cross. Lines "has been closed": 0.
+
+The test log's two lines, word for word:
+ Test Files  1 failed | 268 passed (269)
+      Tests  1 failed | 2980 passed | 1 expected fail | 2 skipped (2984)
+Green file lines: 268. The 2 skipped stand in tests/tools/audiomap.test.mjs (19 tests | 2 skipped), as before.
+tests/tools: 39 green file lines. tests/world: 31 green file lines, their tests summed 346.
+src/scenes/escape/site-config.test.ts, the log's line 1179: 4 tests, green.
+
+LEFT OUT, as before (n3573): tests/hands/reading.test.mjs. Nothing else is left out.
+
+The machine during the run (memory-5s.txt, every 5 s, 1,188 lines): least free disk 2,218 MB (never under 300); least memory available 4,503 MB;
+the kernel's oom_kill count 5 on the first line and 5 on the last (it did not move).
+No notice of the filter. Nothing mended by me, nothing loosened, no second way. The red was mailed at 9:43 PM MT (a miscount of mine in that mail,
+618 for 260 green file lines at that minute, corrected at 9:45 PM MT). By n3670 the test step was left to run to its end.
+The mend is not mine: the deputy's commit dc420ff78 on lead/batch19 (README.md alone). The four run again, whole, on that head: stand/train-batch19-2/ when it ends.
+I judge nothing by this: these are the figures and the logs.
