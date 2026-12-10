@@ -1,0 +1,6320 @@
+{
+ "view": "alligator.test",
+ "unit": "alligator",
+ "preset": "setback.boardwalk.end",
+ "viewTickToday": 479,
+ "ticksTried": [
+  404,
+  384,
+  365
+ ],
+ "rule": "eyes",
+ "seed": 1936,
+ "tickSeconds": 0.016666666666666666,
+ "frame": {
+  "fovKey": "formats.captureFovDegrees",
+  "fovWideDeg": 70,
+  "formatKey": "formats.sceneStill",
+  "width": 2720,
+  "height": 1530,
+  "aspect": 1.7777777777777777,
+  "fovHighDeg": 42.99566141876367,
+  "tier": "film"
+ },
+ "place": {
+  "at": null,
+  "lookAtToday": [
+   1.3,
+   -1.35,
+   37.06
+  ],
+  "eyeHeightM": 1.65,
+  "showsOwnUnit": "alligator",
+  "handsSlots": [
+   "hands"
+  ],
+  "handsLeftOutOfTheView": false
+ },
+ "area": {
+  "id": "2",
+  "stop": [
+   0,
+   -0.7,
+   40.6
+  ],
+  "waterY": -1.2,
+  "deck": {
+   "name": "Boardwalk, last run to the break",
+   "centre": [
+    0,
+    -0.75,
+    43
+   ],
+   "size": [
+    1.4,
+    0.1,
+    6
+   ],
+   "turnYDeg": 180
+  },
+  "solids": [
+   {
+    "name": "Swamp water, boardwalk",
+    "shape": "box",
+    "centre": [
+     1,
+     -1.21,
+     47
+    ],
+    "size": [
+     26,
+     0.02,
+     18
+    ],
+    "turnYDeg": 0,
+    "moves": false,
+    "overWater": false
+   },
+   {
+    "name": "Bed under the boardwalk",
+    "shape": "box",
+    "centre": [
+     1,
+     -2.3,
+     47
+    ],
+    "size": [
+     26,
+     0.2,
+     18
+    ],
+    "turnYDeg": 0,
+    "moves": false,
+    "overWater": false
+   },
+   {
+    "name": "Boardwalk, bend 1",
+    "shape": "box",
+    "centre": [
+     2.2,
+     -0.75,
+     51.5
+    ],
+    "size": [
+     1.4,
+     0.1,
+     5.192
+    ],
+    "turnYDeg": -164.4,
+    "moves": false,
+    "overWater": true
+   },
+   {
+    "name": "Boardwalk, bend 2",
+    "shape": "box",
+    "centre": [
+     0.75,
+     -0.75,
+     47.5
+    ],
+    "size": [
+     1.4,
+     0.1,
+     3.354
+    ],
+    "turnYDeg": -153.4,
+    "moves": false,
+    "overWater": true
+   },
+   {
+    "name": "Boardwalk, last run to the break",
+    "shape": "box",
+    "centre": [
+     0,
+     -0.75,
+     43
+    ],
+    "size": [
+     1.4,
+     0.1,
+     6
+    ],
+    "turnYDeg": 180,
+    "moves": false,
+    "overWater": true
+   },
+   {
+    "name": "Vine curtain across the boardwalk",
+    "shape": "box",
+    "centre": [
+     0,
+     1.05,
+     44.5
+    ],
+    "size": [
+     1.8,
+     3.5,
+     0.3
+    ],
+    "turnYDeg": 0,
+    "moves": true,
+    "overWater": true
+   },
+   {
+    "name": "Fallen branch across the planks",
+    "shape": "box",
+    "centre": [
+     -0.19,
+     -0.64,
+     40.36
+    ],
+    "size": [
+     1.13,
+     0.12,
+     0.12
+    ],
+    "turnYDeg": 33.4,
+    "moves": false,
+    "overWater": true
+   },
+   {
+    "name": "Loose plank standing on end at the break",
+    "shape": "box",
+    "centre": [
+     0.625,
+     -0.5,
+     40.05
+    ],
+    "size": [
+     0.25,
+     1.2,
+     0.1
+    ],
+    "turnYDeg": 0,
+    "moves": false,
+    "overWater": true
+   },
+   {
+    "name": "Snapped posts at the break",
+    "shape": "box",
+    "centre": [
+     -0.675,
+     -1.55,
+     39.475
+    ],
+    "size": [
+     0.15,
+     1.3,
+     0.15
+    ],
+    "turnYDeg": 0,
+    "moves": false,
+    "overWater": true
+   },
+   {
+    "name": "Near trunk left of the break",
+    "shape": "cylinder",
+    "centre": [
+     -4.6,
+     6.9,
+     37.6
+    ],
+    "size": [
+     2.8,
+     18.2,
+     2.8
+    ],
+    "turnYDeg": 0,
+    "moves": false,
+    "overWater": true
+   },
+   {
+    "name": "Near trunk right of the break",
+    "shape": "cylinder",
+    "centre": [
+     4.7,
+     6.9,
+     38
+    ],
+    "size": [
+     2.8,
+     18.2,
+     2.8
+    ],
+    "turnYDeg": 0,
+    "moves": false,
+    "overWater": true
+   },
+   {
+    "name": "Trunk, boardwalk left",
+    "shape": "cylinder",
+    "centre": [
+     -5.5,
+     6.9,
+     47
+    ],
+    "size": [
+     2.4,
+     18.2,
+     2.4
+    ],
+    "turnYDeg": 0,
+    "moves": false,
+    "overWater": true
+   },
+   {
+    "name": "Trunk, boardwalk right",
+    "shape": "cylinder",
+    "centre": [
+     8.8,
+     6.9,
+     47.5
+    ],
+    "size": [
+     2.6,
+     18.2,
+     2.6
+    ],
+    "turnYDeg": 0,
+    "moves": false,
+    "overWater": true
+   }
+  ]
+ },
+ "animal": {
+  "size": [
+   0.9,
+   0.4,
+   3.8
+  ],
+  "eyeBumpM": 0.09,
+  "liftM": -0.15000000000000013,
+  "skinPoints": 14527,
+  "eyePoints": 260,
+  "eyeMaterial": "alligator-eye",
+  "tailRootBone": "tail-1",
+  "tailRootJoint": 4,
+  "modelFile": "public/models/alligator/alligator.glb"
+ },
+ "walkerSame": {
+  "365": {
+   "feetSame": true,
+   "eyesSame": true,
+   "eyesTurnSame": true,
+   "cameraEyeSame": true
+  },
+  "384": {
+   "feetSame": true,
+   "eyesSame": true,
+   "eyesTurnSame": true,
+   "cameraEyeSame": true
+  },
+  "404": {
+   "feetSame": true,
+   "eyesSame": true,
+   "eyesTurnSame": true,
+   "cameraEyeSame": true
+  }
+ },
+ "today": {
+  "tick": 479,
+  "seconds": 7.983333333333333,
+  "walker": {
+   "feet": [
+    0,
+    -0.7,
+    40.6
+   ],
+   "eyes": [
+    0,
+    0.95,
+    40.6
+   ],
+   "eyesTurn": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "table": "boardwalk.end"
+  },
+  "animal": {
+   "beat": "pass",
+   "line": 0,
+   "alongM": 26.16565860037566,
+   "deepM": 0,
+   "shows": true,
+   "middle": [
+    1.3029764904478522,
+    -1.35,
+    37.06339806114512
+   ],
+   "drawnPose": [
+    1.3029764904478522,
+    -1.31,
+    37.06339806114512
+   ],
+   "drawnPoseInThePicture": [
+    1.3029764904478522,
+    -1.31,
+    37.06339806114512
+   ],
+   "drawnOverRigM": 0.040000000000000036
+  },
+  "lookAt": {
+   "rule": "eyes",
+   "fittedByTheRule": [
+    2.28,
+    -1.1,
+    36.39
+   ],
+   "used": [
+    1.3,
+    -1.35,
+    37.06
+   ],
+   "usedIsFitted": false,
+   "fittedFromItsPointM": 0.005134432367250952
+  },
+  "camera": {
+   "stood": {
+    "x": 0,
+    "z": 40.6,
+    "yawDeg": -20.1648324447351
+   },
+   "stoodAt": [
+    0,
+    -0.7,
+    40.6
+   ],
+   "eye": [
+    0,
+    0.95,
+    40.6
+   ],
+   "eyeIsTheStatesOwn": true,
+   "q": [
+    -0.2662455342339062,
+    -0.1685420194226122,
+    -0.04734125558618812,
+    0.9478743106071463
+   ],
+   "lookAtInFrame": {
+    "p": [
+     1.3,
+     -1.35,
+     37.06
+    ],
+    "aheadM": 4.417193679249303,
+    "fromEyeM": 4.417193679249303,
+    "acrossWidth01": 0.49999999999999994,
+    "downHeight01": 0.5,
+    "inFrame": true
+   },
+   "downDeg": 31.378720274816363,
+   "toLookAtM": 4.417193679249303
+  },
+  "tried": {
+   "layoutOverWater": 193,
+   "layoutAtOrUnderWater": 81,
+   "layoutNotTried": [
+    {
+     "name": "Round stone door",
+     "area": "4",
+     "axis": "z",
+     "fromEyeM": 40.75306736921775
+    },
+    {
+     "name": "Spiked log 1",
+     "area": "5",
+     "axis": "z",
+     "fromEyeM": 43.000029069757616
+    },
+    {
+     "name": "Spiked log 2",
+     "area": "5",
+     "axis": "z",
+     "fromEyeM": 45.00024999930556
+    },
+    {
+     "name": "Spiked log 3",
+     "area": "5",
+     "axis": "z",
+     "fromEyeM": 47.000664888914066
+    }
+   ],
+   "ground": 329,
+   "groundOfAKindNotRead": [],
+   "movingLeftOut": [
+    "hands: 1 shapes"
+   ],
+   "placeModels": 314,
+   "carriedModels": [
+    "hands.sheath",
+    "hands.machete",
+    "hands.beltHook",
+    "hands.postHook",
+    "hands.lantern",
+    "hands.disc",
+    "hands.idol"
+   ],
+   "files": 321
+  },
+  "skinned": [
+   {
+    "slot": "spider",
+    "part": "spider.body",
+    "file": "public/models/spider/spider.glb",
+    "pose": [
+     0,
+     4.5,
+     -27
+    ],
+    "inFrame": {
+     "p": [
+      0,
+      4.5,
+      -27
+     ],
+     "aheadM": 52.327114630681464,
+     "fromEyeM": 67.69314957955494,
+     "acrossWidth01": 0.1819962414838623,
+     "downHeight01": -0.37511521507345746,
+     "inFrame": false
+    }
+   },
+   {
+    "slot": "hands",
+    "part": "hands.main",
+    "file": "public/models/hands/hand-right.glb",
+    "pose": [
+     0.3331571834176887,
+     0.7128751596479775,
+     40.41945676115701
+    ],
+    "inFrame": {
+     "p": [
+      0.3331571834176887,
+      0.7128751596479775,
+      40.41945676115701
+     ],
+     "aheadM": 0.3662086506090798,
+     "fromEyeM": 0.4470097984012183,
+     "acrossWidth01": 0.9884505668043828,
+     "downHeight01": 0.6885740254947704,
+     "inFrame": true
+    }
+   },
+   {
+    "slot": "hands",
+    "part": "hands.other",
+    "file": "public/models/hands/hand-left.glb",
+    "pose": [
+     -0.16567240170228725,
+     0.7242820434728597,
+     40.30193465152952
+    ],
+    "inFrame": {
+     "p": [
+      -0.16567240170228725,
+      0.7242820434728597,
+      40.30193465152952
+     ],
+     "aheadM": 0.3076452177700067,
+     "fromEyeM": 0.408948520651953,
+     "acrossWidth01": -0.09946286976577401,
+     "downHeight01": 0.8167223773670728,
+     "inFrame": false
+    }
+   }
+  ],
+  "notModels": [
+   {
+    "slot": "boardwalk",
+    "is": "standin",
+    "part": "boardwalk.swamp-water-boardwalk",
+    "shape": "water"
+   },
+   {
+    "slot": "causeway",
+    "is": "standin",
+    "part": "causeway.swamp-water-causeway-left",
+    "shape": "water"
+   },
+   {
+    "slot": "causeway",
+    "is": "standin",
+    "part": "causeway.swamp-water-causeway-right",
+    "shape": "water"
+   },
+   {
+    "slot": "causeway",
+    "is": "standin",
+    "part": "causeway.bed-beside-the-causeway",
+    "shape": "box"
+   },
+   {
+    "slot": "crossing",
+    "is": "standin",
+    "part": "crossing.swamp-water-crossing",
+    "shape": "water"
+   },
+   {
+    "slot": "flooded",
+    "is": "standin",
+    "part": "flooded.water-of-the-flooded-room",
+    "shape": "water"
+   },
+   {
+    "slot": "flooded",
+    "is": "standin",
+    "part": "flooded.floor-joined-where-the-layout-lists-none-1",
+    "shape": "box"
+   },
+   {
+    "slot": "flooded",
+    "is": "standin",
+    "part": "flooded.floor-joined-where-the-layout-lists-none-2",
+    "shape": "box"
+   },
+   {
+    "slot": "flooded",
+    "is": "standin",
+    "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+    "shape": "box"
+   },
+   {
+    "slot": "gate",
+    "is": "standin",
+    "part": "gate.water-round-the-forecourt-left",
+    "shape": "water"
+   },
+   {
+    "slot": "gate",
+    "is": "standin",
+    "part": "gate.water-round-the-forecourt-right",
+    "shape": "water"
+   },
+   {
+    "slot": "heart",
+    "is": "standin",
+    "part": "heart.water-at-the-foot-of-the-steps",
+    "shape": "water"
+   },
+   {
+    "slot": "heart",
+    "is": "standin",
+    "part": "heart.puddle-in-front-of-the-altar",
+    "shape": "water"
+   },
+   {
+    "slot": "landing",
+    "is": "standin",
+    "part": "landing.swamp-water-landing",
+    "shape": "water"
+   },
+   {
+    "slot": "sideroom",
+    "is": "standin",
+    "part": "sideroom.water-in-the-side-passage",
+    "shape": "water"
+   }
+  ],
+  "carried": [
+   {
+    "part": "hands.sheath",
+    "file": "public/models/hands/sheath.glb",
+    "pose": [
+     0.1877409572833884,
+     0.25,
+     40.66894441934136
+    ],
+    "corners": 25296,
+    "cornersBefore": 25296,
+    "cornersInFrame": 0,
+    "nearestFromEyeM": 0.6385441636382903,
+    "acrossWidth01": [
+     0.7194065381928724,
+     0.9308160670341714
+    ],
+    "downHeight01": [
+     2.3933773082878256,
+     2.9604149456361037
+    ]
+   },
+   {
+    "part": "hands.machete",
+    "file": "public/models/hands/machete.glb",
+    "pose": [
+     0.30993168202376326,
+     0.6499999999999999,
+     40.39422742535041
+    ],
+    "corners": 49380,
+    "cornersBefore": 49380,
+    "cornersInFrame": 45384,
+    "nearestFromEyeM": 0.42591898348690965,
+    "acrossWidth01": [
+     0.6852278366872634,
+     0.9760115025486857
+    ],
+    "downHeight01": [
+     0.21432931580926468,
+     1.1184437180147162
+    ]
+   },
+   {
+    "part": "hands.beltHook",
+    "file": "public/models/hands/belt-hook.glb",
+    "pose": [
+     -0.1877409572833884,
+     0.334,
+     40.531055580658645
+    ],
+    "corners": 4260,
+    "cornersBefore": 4260,
+    "cornersInFrame": 0,
+    "nearestFromEyeM": 0.6158008200792633,
+    "acrossWidth01": [
+     -0.010930213697914137,
+     0.10601679426961846
+    ],
+    "downHeight01": [
+     2.473222518007011,
+     2.6985651825999035
+    ]
+   },
+   {
+    "part": "hands.postHook",
+    "file": "public/models/hands/post-hook.glb",
+    "pose": [
+     3.63110710771242,
+     0.16000000000000006,
+     64.3066648189442
+    ],
+    "corners": 4656,
+    "cornersBefore": 0,
+    "cornersInFrame": 0,
+    "nearestFromEyeM": null,
+    "acrossWidth01": null,
+    "downHeight01": null
+   },
+   {
+    "part": "hands.lantern",
+    "file": "public/models/hands/lantern.glb",
+    "pose": [
+     -0.10309842399969123,
+     0.6249999999999999,
+     40.24254970279942
+    ],
+    "corners": 191976,
+    "cornersBefore": 191976,
+    "cornersInFrame": 58760,
+    "nearestFromEyeM": 0.43052080068669407,
+    "acrossWidth01": [
+     -0.007208939650450885,
+     0.3439690033882745
+    ],
+    "downHeight01": [
+     0.6191873508181807,
+     1.4974815420579688
+    ]
+   },
+   {
+    "part": "hands.disc",
+    "file": "public/models/hands/disc.glb",
+    "pose": [
+     1.3,
+     -1.54,
+     23
+    ],
+    "corners": 149748,
+    "cornersBefore": 149748,
+    "cornersInFrame": 0,
+    "nearestFromEyeM": 17.618842391620124,
+    "acrossWidth01": [
+     0.27103130590939456,
+     0.2903478055113028
+    ],
+    "downHeight01": [
+     -0.04629578882456675,
+     -0.03284744885858981
+    ]
+   },
+   {
+    "part": "hands.idol",
+    "file": "public/models/hands/idol.glb",
+    "pose": [
+     -0.1,
+     0.25,
+     -46.9
+    ],
+    "corners": 45072,
+    "cornersBefore": 45072,
+    "cornersInFrame": 0,
+    "nearestFromEyeM": 87.36262232399434,
+    "acrossWidth01": [
+     0.19214301697266883,
+     0.1944671017295001
+    ],
+    "downHeight01": [
+     -0.26243647137460424,
+     -0.25638097401017723
+    ]
+   }
+  ],
+  "rayStraightDownThroughTheDeck": {
+   "lengthM": 3.3,
+   "cuts": [
+    {
+     "kind": "scene",
+     "name": "world/layout.json: Boardwalk, last run to the break (area 2)",
+     "atM": 1.65
+    },
+    {
+     "kind": "ground",
+     "name": "floor boardwalk.boardwalk-last-run-to-the-break",
+     "atM": 1.65
+    },
+    {
+     "kind": "water",
+     "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+     "atM": 2.1500000000000004
+    },
+    {
+     "kind": "water",
+     "name": "world/layout.json: Bed under the boardwalk (area 2)",
+     "atM": 3.15
+    },
+    {
+     "kind": "scene",
+     "name": "boardwalk.bed-under-the-boardwalk: public/models/boardwalk/bed-under-the-boardwalk.glb",
+     "atM": 3.1546574115753176
+    }
+   ]
+  },
+  "rays": [
+   {
+    "group": "eyes",
+    "name": "the rig's eye bump 1, its middle",
+    "p": [
+     2.178844092989447,
+     -1.105,
+     36.242020555917115
+    ],
+    "aheadM": 5.20381179139199,
+    "fromEyeM": 5.287945859840472,
+    "acrossWidth01": 0.5745111258038278,
+    "downHeight01": 0.31295841028245874,
+    "inFrame": true,
+    "overWaterM": 0.09499999999999997,
+    "lengthM": 5.287945859840472,
+    "cuts": [],
+    "nearDeck": {
+     "leastM": 1.2364935169242057,
+     "atM": 1.3669340047687621
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.5195140855338065,
+      "atM": 1.031149442668892
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 1.1585103209171461,
+      "atM": 1.1924317913940266
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.2364935169242057,
+      "atM": 1.3669340047687621
+     },
+     {
+      "name": "Near trunk right of the break",
+      "leastM": 1.6411709267887136,
+      "atM": 4.804098813665069
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 63.52728980978645
+     },
+     {
+      "part": "hands.main",
+      "m": 0.23826330290775413
+     },
+     {
+      "part": "hands.other",
+      "m": 0.3113847351786466
+     }
+    ]
+   },
+   {
+    "group": "eyes",
+    "name": "the rig's eye bump 1, its top",
+    "p": [
+     2.178844092989447,
+     -1.06,
+     36.242020555917115
+    ],
+    "aheadM": 5.180380625019048,
+    "fromEyeM": 5.270621065548537,
+    "acrossWidth01": 0.5748481440099636,
+    "downHeight01": 0.30269786536185883,
+    "inFrame": true,
+    "overWaterM": 0.1399999999999999,
+    "lengthM": 5.270621065548537,
+    "cuts": [],
+    "nearDeck": {
+     "leastM": 1.2470196577730246,
+     "atM": 1.3571849243787482
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.527121107472493,
+      "atM": 1.0277711077819647
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 1.167847779533346,
+      "atM": 1.1832544292156464
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.2470196577730246,
+      "atM": 1.3571849243787482
+     },
+     {
+      "name": "Near trunk right of the break",
+      "leastM": 1.6411709267887136,
+      "atM": 4.7883592380508455
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 63.52333528378841
+     },
+     {
+      "part": "hands.main",
+      "m": 0.2394990900081
+     },
+     {
+      "part": "hands.other",
+      "m": 0.31228048665609665
+     }
+    ]
+   },
+   {
+    "group": "eyes",
+    "name": "the rig's eye bump 2, its middle",
+    "p": [
+     2.3834795661733725,
+     -1.105,
+     36.538203477630695
+    ],
+    "aheadM": 5.026671850392177,
+    "fromEyeM": 5.138306222044128,
+    "acrossWidth01": 0.6189290915770204,
+    "downHeight01": 0.33365120333121784,
+    "inFrame": true,
+    "overWaterM": 0.09499999999999997,
+    "lengthM": 5.138306222044128,
+    "cuts": [],
+    "nearDeck": {
+     "leastM": 1.2014277541220995,
+     "atM": 1.4438640483944
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.4878709612006142,
+      "atM": 1.04564531618598
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 1.1481482741666138,
+      "atM": 1.202363655958326
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.2014277541220995,
+      "atM": 1.4438640483944
+     },
+     {
+      "name": "Near trunk right of the break",
+      "leastM": 1.3377562560140763,
+      "atM": 5.040678403825289
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 63.8294626407521
+     },
+     {
+      "part": "hands.main",
+      "m": 0.21466416630229504
+     },
+     {
+      "part": "hands.other",
+      "m": 0.32437160856291625
+     }
+    ]
+   },
+   {
+    "group": "eyes",
+    "name": "the rig's eye bump 2, its top",
+    "p": [
+     2.3834795661733725,
+     -1.06,
+     36.538203477630695
+    ],
+    "aheadM": 5.003240684019235,
+    "fromEyeM": 5.120475156808926,
+    "acrossWidth01": 0.6194860600515183,
+    "downHeight01": 0.32312429184355046,
+    "inFrame": true,
+    "overWaterM": 0.1399999999999999,
+    "lengthM": 5.120475156808926,
+    "cuts": [],
+    "nearDeck": {
+     "leastM": 1.2127235389946918,
+     "atM": 1.4337330439064992
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.4959944444765094,
+      "atM": 1.0420166944106164
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 1.1577671472598443,
+      "atM": 1.1930707115364798
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.2127235389946918,
+      "atM": 1.4337330439064992
+     },
+     {
+      "name": "Near trunk right of the break",
+      "leastM": 1.3377562560140763,
+      "atM": 5.023186128829556
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 63.82552683689471
+     },
+     {
+      "part": "hands.main",
+      "m": 0.2159713960227237
+     },
+     {
+      "part": "hands.other",
+      "m": 0.3252257173895072
+     }
+    ]
+   },
+   {
+    "group": "eyes",
+    "name": "the skin's eye on the file's -x side, the mean of its 130 points",
+    "p": [
+     2.316347127190717,
+     -1.194176064805796,
+     36.111595703831576
+    ],
+    "aheadM": 5.395237146786752,
+    "fromEyeM": 5.4871420736476235,
+    "acrossWidth01": 0.5830002072421692,
+    "downHeight01": 0.31670154031803943,
+    "inFrame": true,
+    "overWaterM": 0.0058239351942039885,
+    "lengthM": 5.4871420736476235,
+    "cuts": [],
+    "nearDeck": {
+     "leastM": 1.2302056617481627,
+     "atM": 1.3827598025592012
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.5131482730055882,
+      "atM": 1.034326280882577
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 1.1563496012303007,
+      "atM": 1.1934534010183582
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.2302056617481627,
+      "atM": 1.3827598025592012
+     },
+     {
+      "name": "Near trunk right of the break",
+      "leastM": 1.5842410045705515,
+      "atM": 4.850633593104499
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 63.410272175370324
+     },
+     {
+      "part": "hands.main",
+      "m": 0.2338190312899162
+     },
+     {
+      "part": "hands.other",
+      "m": 0.31393270814705027
+     }
+    ]
+   },
+   {
+    "group": "eyes",
+    "name": "the skin's eye on the file's -x side, its highest point",
+    "p": [
+     2.319221815134185,
+     -1.1531220603537191,
+     36.10382856675625
+    ],
+    "aheadM": 5.380931355541177,
+    "fromEyeM": 5.478820108897349,
+    "acrossWidth01": 0.5832236564023228,
+    "downHeight01": 0.30692796964797064,
+    "inFrame": true,
+    "overWaterM": 0.04687793964628084,
+    "lengthM": 5.478820108897349,
+    "cuts": [],
+    "nearDeck": {
+     "leastM": 1.2403581511005026,
+     "atM": 1.3724444372787858
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.5205090441387424,
+      "atM": 1.0300181804727015
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 1.1652363072175065,
+      "atM": 1.186164553576276
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.2403581511005026,
+      "atM": 1.3724444372787858
+     },
+     {
+      "name": "Near trunk right of the break",
+      "leastM": 1.5851302205161844,
+      "atM": 4.83505874610191
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 63.398972851613415
+     },
+     {
+      "part": "hands.main",
+      "m": 0.2350648246381965
+     },
+     {
+      "part": "hands.other",
+      "m": 0.3147296999947652
+     }
+    ]
+   },
+   {
+    "group": "eyes",
+    "name": "the skin's eye on the file's +x side, the mean of its 130 points",
+    "p": [
+     2.56833740250881,
+     -1.194176064805796,
+     36.46300015579251
+    ],
+    "aheadM": 5.187778640646737,
+    "fromEyeM": 5.320584152232216,
+    "acrossWidth01": 0.6355525762702284,
+    "downHeight01": 0.34033311286877144,
+    "inFrame": true,
+    "overWaterM": 0.0058239351942039885,
+    "lengthM": 5.320584152232216,
+    "cuts": [],
+    "nearDeck": {
+     "leastM": 1.1888825133736614,
+     "atM": 1.4684812260160918
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.478566891576079,
+      "atM": 1.056135954218095
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 1.1464859226801052,
+      "atM": 1.205112310480597
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.1888825133736614,
+      "atM": 1.4684812260160918
+     },
+     {
+      "name": "Near trunk right of the break",
+      "leastM": 1.2217202881843527,
+      "atM": 5.1210622465235085
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 63.769682348622794
+     },
+     {
+      "part": "hands.main",
+      "m": 0.2059072460719993
+     },
+     {
+      "part": "hands.other",
+      "m": 0.3291067408922785
+     }
+    ]
+   },
+   {
+    "group": "eyes",
+    "name": "the skin's eye on the file's +x side, its highest point",
+    "p": [
+     2.576616224577352,
+     -1.1531220603537191,
+     36.46276916981726
+    ],
+    "aheadM": 5.169023734882142,
+    "fromEyeM": 5.308366275203353,
+    "acrossWidth01": 0.6371069800781,
+    "downHeight01": 0.33075324803464046,
+    "inFrame": true,
+    "overWaterM": 0.04687793964628084,
+    "lengthM": 5.308366275203353,
+    "cuts": [],
+    "nearDeck": {
+     "leastM": 1.1990210458974275,
+     "atM": 1.4598007256809222
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.48582861286976603,
+      "atM": 1.051056522490264
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 1.155499270832335,
+      "atM": 1.1943824119207544
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.1990210458974275,
+      "atM": 1.4598007256809222
+     },
+     {
+      "name": "Near trunk right of the break",
+      "leastM": 1.215069523083932,
+      "atM": 5.1093025398832275
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 63.76613373021389
+     },
+     {
+      "part": "hands.main",
+      "m": 0.20666322365741094
+     },
+     {
+      "part": "hands.other",
+      "m": 0.3301584520178446
+     }
+    ]
+   },
+   {
+    "group": "nose",
+    "name": "the rig's nose point (on its line, at the body's middle height)",
+    "p": [
+     2.8661641328250624,
+     -1.35,
+     35.98337750822996
+    ],
+    "aheadM": 5.740942968533869,
+    "fromEyeM": 5.9006864064962725,
+    "acrossWidth01": 0.6367003474278456,
+    "downHeight01": 0.32147591766908284,
+    "inFrame": true,
+    "overWaterM": -0.15000000000000013,
+    "lengthM": 5.9006864064962725,
+    "cuts": [
+     {
+      "kind": "water",
+      "name": "world/layout.json: Swamp water, crossing (area 2a)",
+      "atM": 5.515859032159559
+     }
+    ],
+    "nearDeck": {
+     "leastM": 1.2093296724996503,
+     "atM": 1.451568855998083
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.4932561008907684,
+      "atM": 1.0473718371530882
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 1.1636221064928416,
+      "atM": 1.1860379677057509
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.2093296724996503,
+      "atM": 1.451568855998083
+     },
+     {
+      "name": "Near trunk right of the break",
+      "leastM": 1.2216713387839766,
+      "atM": 5.0893420256030355
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 63.31937491147951
+     },
+     {
+      "part": "hands.main",
+      "m": 0.20830498615407908
+     },
+     {
+      "part": "hands.other",
+      "m": 0.33060087429582136
+     }
+    ]
+   },
+   {
+    "group": "nose",
+    "name": "the top of the rig's first piece over the nose point",
+    "p": [
+     2.8661641328250624,
+     -1.1500000000000001,
+     35.98337750822996
+    ],
+    "aheadM": 5.636804451320792,
+    "fromEyeM": 5.8256416013869154,
+    "acrossWidth01": 0.6392258513027073,
+    "downHeight01": 0.2797233778836914,
+    "inFrame": true,
+    "overWaterM": 0.04999999999999982,
+    "lengthM": 5.8256416013869154,
+    "cuts": [],
+    "nearDeck": {
+     "leastM": 1.2534843337386858,
+     "atM": 1.412718088336327
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.5252824162183969,
+      "atM": 1.031138563445484
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 1.200435768514728,
+      "atM": 1.1505642162739158
+     },
+     {
+      "name": "Near trunk right of the break",
+      "leastM": 1.2216713387839766,
+      "atM": 5.0246158811962145
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.2534843337386858,
+      "atM": 1.412718088336327
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 63.301210408494555
+     },
+     {
+      "part": "hands.main",
+      "m": 0.21398836601003568
+     },
+     {
+      "part": "hands.other",
+      "m": 0.33393583016827466
+     }
+    ]
+   },
+   {
+    "group": "nose",
+    "name": "the skin's first joint (the nose)",
+    "p": [
+     2.8661641328250624,
+     -1.0429,
+     35.98337750822996
+    ],
+    "aheadM": 5.581038275353189,
+    "fromEyeM": 5.787896895920823,
+    "acrossWidth01": 0.6406170070231891,
+    "downHeight01": 0.2567242903965352,
+    "inFrame": true,
+    "overWaterM": 0.15710000000000002,
+    "lengthM": 5.787896895920823,
+    "cuts": [],
+    "nearDeck": {
+     "leastM": 1.277082498101087,
+     "atM": 1.386201306573037
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.5425954230336371,
+      "atM": 1.021563802130025
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 1.2200355127588491,
+      "atM": 1.1286398947045604
+     },
+     {
+      "name": "Near trunk right of the break",
+      "leastM": 1.2216713387839766,
+      "atM": 4.99206107273171
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.277082498101087,
+      "atM": 1.386201306573037
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 63.29174100615735
+     },
+     {
+      "part": "hands.main",
+      "m": 0.21730818670732246
+     },
+     {
+      "part": "hands.other",
+      "m": 0.33578461656528713
+     }
+    ]
+   },
+   {
+    "group": "tail root",
+    "name": "the skin's joint at which bone tail-1 begins",
+    "p": [
+     1.022353220778783,
+     -1.5197,
+     37.242008767093246
+    ],
+    "aheadM": 4.277978174304051,
+    "fromEyeM": 4.291937711374127,
+    "acrossWidth01": 0.46696916556229223,
+    "downHeight01": 0.5841797879238388,
+    "inFrame": true,
+    "overWaterM": -0.3197000000000001,
+    "lengthM": 4.291937711374127,
+    "cuts": [
+     {
+      "kind": "water",
+      "name": "world/layout.json: Swamp water, crossing (area 2a)",
+      "atM": 3.7363510059741554
+     }
+    ],
+    "nearDeck": {
+     "leastM": 0.9737236531495725,
+     "atM": 1.5043241678366313
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.41372183894036124,
+      "atM": 1.0772763655549058
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 0.8809808285008262,
+      "atM": 1.4099015381864006
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 0.9737236531495725,
+      "atM": 1.5043241678366313
+     },
+     {
+      "name": "Snapped posts at the break",
+      "leastM": 1.3270507344754106,
+      "atM": 1.860554997880684
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 64.53152473504188
+     },
+     {
+      "part": "hands.main",
+      "m": 0.268930180175559
+     },
+     {
+      "part": "hands.other",
+      "m": 0.2500107770464143
+     }
+    ]
+   },
+   {
+    "group": "tail root",
+    "name": "the top of the rig's body over that joint",
+    "p": [
+     1.022353220778783,
+     -1.1500000000000001,
+     37.242008767093246
+    ],
+    "aheadM": 4.085478125235678,
+    "fromEyeM": 4.090392551860442,
+    "acrossWidth01": 0.46541281473746404,
+    "downHeight01": 0.4900719202858975,
+    "inFrame": true,
+    "overWaterM": 0.04999999999999982,
+    "lengthM": 4.090392551860442,
+    "cuts": [],
+    "nearDeck": {
+     "leastM": 1.0808261372150583,
+     "atM": 1.4295921968752245
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.47089304498342427,
+      "atM": 1.0532760821040639
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 0.9825671203630721,
+      "atM": 1.3416487570102251
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.0808261372150583,
+      "atM": 1.4295921968752245
+     },
+     {
+      "name": "Snapped posts at the break",
+      "leastM": 1.4270341184540767,
+      "atM": 1.785456348887083
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 64.49808831693635
+     },
+     {
+      "part": "hands.main",
+      "m": 0.2739522343787471
+     },
+     {
+      "part": "hands.other",
+      "m": 0.2556737284241376
+     }
+    ]
+   },
+   {
+    "group": "beside",
+    "name": "the rig's middle (the look point's rule)",
+    "p": [
+     1.3029764904478522,
+     -1.35,
+     37.06339806114512
+    ],
+    "aheadM": 4.415346420681074,
+    "fromEyeM": 4.415348345099387,
+    "acrossWidth01": 0.5006413114752175,
+    "downHeight01": 0.5003239195857181,
+    "inFrame": true,
+    "overWaterM": -0.15000000000000013,
+    "lengthM": 4.415348345099387,
+    "cuts": [
+     {
+      "kind": "water",
+      "name": "world/layout.json: Swamp water, crossing (area 2a)",
+      "atM": 4.127390844332036
+     }
+    ],
+    "nearDeck": {
+     "leastM": 1.056102066817335,
+     "atM": 1.4681033247455464
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.4308684042662612,
+      "atM": 1.0707219736866014
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 0.9677639191420302,
+      "atM": 1.3510965936004125
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 1.056102066817335,
+      "atM": 1.4681033247455464
+     },
+     {
+      "name": "Snapped posts at the break",
+      "leastM": 1.4723121505079528,
+      "atM": 1.7484779446593575
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 64.34313653277553
+     },
+     {
+      "part": "hands.main",
+      "m": 0.255996295091477
+     },
+     {
+      "part": "hands.other",
+      "m": 0.2696739070607571
+     }
+    ]
+   },
+   {
+    "group": "beside",
+    "name": "the skin's last joint (the tip of the tail)",
+    "p": [
+     -0.1703250443868498,
+     -1.7664,
+     38.09523614178203
+    ],
+    "aheadM": 3.3716342505768915,
+    "fromEyeM": 3.6988757165090522,
+    "acrossWidth01": 0.28326977439818757,
+    "downHeight01": 0.9237329581122125,
+    "inFrame": true,
+    "overWaterM": -0.5664,
+    "lengthM": 3.6988757165090522,
+    "cuts": [
+     {
+      "kind": "water",
+      "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+      "atM": 2.9276184621169428
+     },
+     {
+      "kind": "water",
+      "name": "world/layout.json: Swamp water, crossing (area 2a)",
+      "atM": 2.9276184621169428
+     }
+    ],
+    "nearDeck": {
+     "leastM": 0.6774163606701323,
+     "atM": 1.6219570016892193
+    },
+    "nearestOfTheArea": [
+     {
+      "name": "Loose plank standing on end at the break",
+      "leastM": 0.5634126904470816,
+      "atM": 1.0079436327487168
+     },
+     {
+      "name": "Snapped posts at the break",
+      "leastM": 0.622562379833968,
+      "atM": 2.198981613464632
+     },
+     {
+      "name": "Fallen branch across the planks",
+      "leastM": 0.674539933989609,
+      "atM": 1.5072918544774387
+     },
+     {
+      "name": "Boardwalk, last run to the break",
+      "leastM": 0.6774163606701323,
+      "atM": 1.6219570016892193
+     }
+    ],
+    "skinnedPosePointsFromRayM": [
+     {
+      "part": "spider.body",
+      "m": 65.39638023572185
+     },
+     {
+      "part": "hands.main",
+      "m": 0.3475975958988711
+     },
+     {
+      "part": "hands.other",
+      "m": 0.1626000755555613
+     }
+    ]
+   }
+  ],
+  "clearOfScene": {
+   "eyes": true,
+   "nose": true,
+   "tail root": true
+  },
+  "clearOfSceneAndCarried": {
+   "eyes": true,
+   "nose": true,
+   "tail root": true
+  },
+  "clearScene": true,
+  "clearSceneAndCarried": true,
+  "skin": {
+   "whole": {
+    "points": 14527,
+    "inFrame": 14527,
+    "cutByScene": 0,
+    "cutByCarried": 0,
+    "cutBySceneOrCarried": 0,
+    "inFrameAndCutByNeither": 14527,
+    "cutByGround": 0,
+    "sceneBy": {},
+    "carriedBy": {},
+    "groundBy": {}
+   },
+   "wholeAcrossWidth01": [
+    0.26085228565589413,
+    0.6656992935899667
+   ],
+   "wholeDownHeight01": [
+    0.28057975255234496,
+    0.9801428515067185
+   ],
+   "overTheWater": {
+    "points": 1076,
+    "inFrame": 1076,
+    "cutByScene": 0,
+    "cutByCarried": 0,
+    "cutBySceneOrCarried": 0,
+    "inFrameAndCutByNeither": 1076,
+    "cutByGround": 0,
+    "sceneBy": {},
+    "carriedBy": {},
+    "groundBy": {}
+   },
+   "overTheWaterAcrossWidth01": [
+    0.5078792385432899,
+    0.6559064515291593
+   ],
+   "overTheWaterDownHeight01": [
+    0.28057975255234496,
+    0.45707060916160497
+   ],
+   "eyesOverTheWater": {
+    "points": 154,
+    "inFrame": 154,
+    "cutByScene": 0,
+    "cutByCarried": 0,
+    "cutBySceneOrCarried": 0,
+    "inFrameAndCutByNeither": 154,
+    "cutByGround": 0,
+    "sceneBy": {},
+    "carriedBy": {},
+    "groundBy": {}
+   },
+   "overTheWaterByPart": {
+    "head": {
+     "points": 828,
+     "inFrame": 828,
+     "cutByScene": 0,
+     "cutByCarried": 0,
+     "cutBySceneOrCarried": 0,
+     "inFrameAndCutByNeither": 828,
+     "cutByGround": 0,
+     "sceneBy": {},
+     "carriedBy": {},
+     "groundBy": {}
+    },
+    "trunk": {
+     "points": 248,
+     "inFrame": 248,
+     "cutByScene": 0,
+     "cutByCarried": 0,
+     "cutBySceneOrCarried": 0,
+     "inFrameAndCutByNeither": 248,
+     "cutByGround": 0,
+     "sceneBy": {},
+     "carriedBy": {},
+     "groundBy": {}
+    },
+    "tail": {
+     "points": 0,
+     "inFrame": 0,
+     "cutByScene": 0,
+     "cutByCarried": 0,
+     "cutBySceneOrCarried": 0,
+     "inFrameAndCutByNeither": 0,
+     "cutByGround": 0,
+     "sceneBy": {},
+     "carriedBy": {},
+     "groundBy": {}
+    }
+   }
+  }
+ },
+ "todayFitted": {
+  "lookAt": {
+   "rule": "eyes",
+   "fittedByTheRule": [
+    2.28,
+    -1.1,
+    36.39
+   ],
+   "used": [
+    2.28,
+    -1.1,
+    36.39
+   ],
+   "usedIsFitted": true,
+   "fittedFromItsPointM": 0.005134432367250952
+  },
+  "fittedIsTheConfigs": false
+ },
+ "tries": [
+  {
+   "tick": 404,
+   "seconds": 6.733333333333333,
+   "walker": {
+    "feet": [
+     0,
+     -0.7,
+     40.6
+    ],
+    "eyes": [
+     0,
+     0.95,
+     40.6
+    ],
+    "eyesTurn": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "table": "boardwalk.end"
+   },
+   "animal": {
+    "beat": "pass",
+    "line": 0,
+    "alongM": 23.415658600375764,
+    "deepM": 0,
+    "shows": true,
+    "middle": [
+     -0.9595319393085529,
+     -1.35,
+     38.626585703522274
+    ],
+    "drawnPose": [
+     -0.9595319393085529,
+     -1.31,
+     38.626585703522274
+    ],
+    "drawnPoseInThePicture": [
+     -0.9595319393085529,
+     -1.31,
+     38.626585703522274
+    ],
+    "drawnOverRigM": 0.040000000000000036
+   },
+   "lookAt": {
+    "rule": "eyes",
+    "fittedByTheRule": [
+     0.01,
+     -1.1,
+     37.94
+    ],
+    "used": [
+     0.01,
+     -1.1,
+     37.94
+    ],
+    "usedIsFitted": true,
+    "fittedFromItsPointM": 0.007026404630929619
+   },
+   "camera": {
+    "stood": {
+     "x": 0,
+     "z": 40.6,
+     "yawDeg": -0.21539665260707602
+    },
+    "stoodAt": [
+     0,
+     -0.7,
+     40.6
+    ],
+    "eye": [
+     0,
+     0.95,
+     40.6
+    ],
+    "eyeIsTheStatesOwn": true,
+    "q": [
+     -0.32243370978351016,
+     -0.0017792985635914237,
+     -0.0006060762604256464,
+     0.9465901803649938
+    ],
+    "lookAtInFrame": {
+     "p": [
+      0.01,
+      -1.1,
+      37.94
+     ],
+     "aheadM": 3.3583031429577677,
+     "fromEyeM": 3.358303142957767,
+     "acrossWidth01": 0.5,
+     "downHeight01": 0.49999999999999983,
+     "inFrame": true
+    },
+    "downDeg": 37.620407673174014,
+    "toLookAtM": 3.358303142957767
+   },
+   "tried": {
+    "layoutOverWater": 193,
+    "layoutAtOrUnderWater": 81,
+    "layoutNotTried": [
+     {
+      "name": "Round stone door",
+      "area": "4",
+      "axis": "z",
+      "fromEyeM": 40.75306736921775
+     },
+     {
+      "name": "Spiked log 1",
+      "area": "5",
+      "axis": "z",
+      "fromEyeM": 43.000029069757616
+     },
+     {
+      "name": "Spiked log 2",
+      "area": "5",
+      "axis": "z",
+      "fromEyeM": 45.00024999930556
+     },
+     {
+      "name": "Spiked log 3",
+      "area": "5",
+      "axis": "z",
+      "fromEyeM": 47.000664888914066
+     }
+    ],
+    "ground": 329,
+    "groundOfAKindNotRead": [],
+    "movingLeftOut": [
+     "hands: 1 shapes"
+    ],
+    "placeModels": 314,
+    "carriedModels": [
+     "hands.sheath",
+     "hands.machete",
+     "hands.beltHook",
+     "hands.postHook",
+     "hands.lantern",
+     "hands.disc",
+     "hands.idol"
+    ],
+    "files": 321
+   },
+   "skinned": [
+    {
+     "slot": "spider",
+     "part": "spider.body",
+     "file": "public/models/spider/spider.glb",
+     "pose": [
+      0,
+      4.5,
+      -27
+     ],
+     "inFrame": {
+      "p": [
+       0,
+       4.5,
+       -27
+      ],
+      "aheadM": 51.37669014835865,
+      "fromEyeM": 67.69314957955494,
+      "acrossWidth01": 0.4964678503896349,
+      "downHeight01": -0.5890835592970567,
+      "inFrame": false
+     }
+    },
+    {
+     "slot": "hands",
+     "part": "hands.main",
+     "file": "public/models/hands/hand-right.glb",
+     "pose": [
+      0.25156610630042825,
+      0.7128751596479775,
+      40.316620282808444
+     ],
+     "inFrame": {
+      "p": [
+       0.25156610630042825,
+       0.7128751596479775,
+       40.316620282808444
+      ],
+      "aheadM": 0.3699521986630314,
+      "fromEyeM": 0.4470097984012182,
+      "acrossWidth01": 0.9835079332008532,
+      "downHeight01": 0.5489363404466665,
+      "inFrame": true
+     }
+    },
+    {
+     "slot": "hands",
+     "part": "hands.other",
+     "file": "public/models/hands/hand-left.glb",
+     "pose": [
+      -0.2574282096983084,
+      0.7242820434728597,
+      40.37634621958001
+     ],
+     "inFrame": {
+      "p": [
+       -0.2574282096983084,
+       0.7242820434728597,
+       40.37634621958001
+      ],
+      "aheadM": 0.31416657156554595,
+      "fromEyeM": 0.4089485206519509,
+      "acrossWidth01": -0.08701944065887823,
+      "downHeight01": 0.6731548194458352,
+      "inFrame": false
+     }
+    }
+   ],
+   "notModels": [
+    {
+     "slot": "boardwalk",
+     "is": "standin",
+     "part": "boardwalk.swamp-water-boardwalk",
+     "shape": "water"
+    },
+    {
+     "slot": "causeway",
+     "is": "standin",
+     "part": "causeway.swamp-water-causeway-left",
+     "shape": "water"
+    },
+    {
+     "slot": "causeway",
+     "is": "standin",
+     "part": "causeway.swamp-water-causeway-right",
+     "shape": "water"
+    },
+    {
+     "slot": "causeway",
+     "is": "standin",
+     "part": "causeway.bed-beside-the-causeway",
+     "shape": "box"
+    },
+    {
+     "slot": "crossing",
+     "is": "standin",
+     "part": "crossing.swamp-water-crossing",
+     "shape": "water"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.water-of-the-flooded-room",
+     "shape": "water"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.floor-joined-where-the-layout-lists-none-1",
+     "shape": "box"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.floor-joined-where-the-layout-lists-none-2",
+     "shape": "box"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+     "shape": "box"
+    },
+    {
+     "slot": "gate",
+     "is": "standin",
+     "part": "gate.water-round-the-forecourt-left",
+     "shape": "water"
+    },
+    {
+     "slot": "gate",
+     "is": "standin",
+     "part": "gate.water-round-the-forecourt-right",
+     "shape": "water"
+    },
+    {
+     "slot": "heart",
+     "is": "standin",
+     "part": "heart.water-at-the-foot-of-the-steps",
+     "shape": "water"
+    },
+    {
+     "slot": "heart",
+     "is": "standin",
+     "part": "heart.puddle-in-front-of-the-altar",
+     "shape": "water"
+    },
+    {
+     "slot": "landing",
+     "is": "standin",
+     "part": "landing.swamp-water-landing",
+     "shape": "water"
+    },
+    {
+     "slot": "sideroom",
+     "is": "standin",
+     "part": "sideroom.water-in-the-side-passage",
+     "shape": "water"
+    }
+   ],
+   "carried": [
+    {
+     "part": "hands.sheath",
+     "file": "public/models/hands/sheath.glb",
+     "pose": [
+      0.19999858670727527,
+      0.25,
+      40.60075187438612
+     ],
+     "corners": 25296,
+     "cornersBefore": 25296,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 0.6385441636382904,
+     "acrossWidth01": [
+      0.6885194768395497,
+      0.8633034421403276
+     ],
+     "downHeight01": [
+      2.008467062454986,
+      2.4155242317604197
+     ]
+    },
+    {
+     "part": "hands.machete",
+     "file": "public/models/hands/machete.glb",
+     "pose": [
+      0.22112625695717913,
+      0.6499999999999999,
+      40.30082918176382
+     ],
+     "corners": 49380,
+     "cornersBefore": 49380,
+     "cornersInFrame": 49380,
+     "nearestFromEyeM": 0.4259189834869101,
+     "acrossWidth01": [
+      0.6910341266332409,
+      0.9587496995941074
+     ],
+     "downHeight01": [
+      0.06477491619230336,
+      0.9553396157716982
+     ]
+    },
+    {
+     "part": "hands.beltHook",
+     "file": "public/models/hands/belt-hook.glb",
+     "pose": [
+      -0.19999858670727527,
+      0.334,
+      40.59924812561388
+     ],
+     "corners": 4260,
+     "cornersBefore": 4260,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 0.6158008200792634,
+     "acrossWidth01": [
+      0.06658380645073603,
+      0.16384520338262237
+     ],
+     "downHeight01": [
+      2.0678415456195793,
+      2.2317065031911554
+     ]
+    },
+    {
+     "part": "hands.postHook",
+     "file": "public/models/hands/post-hook.glb",
+     "pose": [
+      3.63110710771242,
+      0.16000000000000006,
+      64.3066648189442
+     ],
+     "corners": 4656,
+     "cornersBefore": 0,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": null,
+     "acrossWidth01": null,
+     "downHeight01": null
+    },
+    {
+     "part": "hands.lantern",
+     "file": "public/models/hands/lantern.glb",
+     "pose": [
+      -0.21887063379882643,
+      0.6249999999999999,
+      40.29917505811436
+     ],
+     "corners": 191976,
+     "cornersBefore": 191976,
+     "cornersInFrame": 113196,
+     "nearestFromEyeM": 0.43052080068668913,
+     "acrossWidth01": [
+      0.0025324454061997903,
+      0.3515133816911963
+     ],
+     "downHeight01": [
+      0.48054449740359906,
+      1.2906885464519606
+     ]
+    },
+    {
+     "part": "hands.disc",
+     "file": "public/models/hands/disc.glb",
+     "pose": [
+      1.3,
+      -1.54,
+      23
+     ],
+     "corners": 149748,
+     "cornersBefore": 149748,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 17.618842391620124,
+     "acrossWidth01": [
+      0.5476460579432666,
+      0.5663431780395078
+     ],
+     "downHeight01": [
+      -0.22743029552157945,
+      -0.21300839289701456
+     ]
+    },
+    {
+     "part": "hands.idol",
+     "file": "public/models/hands/idol.glb",
+     "pose": [
+      -0.1,
+      0.25,
+      -46.9
+     ],
+     "corners": 45072,
+     "cornersBefore": 45072,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 87.36262232399434,
+     "acrossWidth01": [
+      0.4945312038080907,
+      0.49668225905680796
+     ],
+     "downHeight01": [
+      -0.46548511597491204,
+      -0.45889738860815266
+     ]
+    }
+   ],
+   "rayStraightDownThroughTheDeck": {
+    "lengthM": 3.3,
+    "cuts": [
+     {
+      "kind": "scene",
+      "name": "world/layout.json: Boardwalk, last run to the break (area 2)",
+      "atM": 1.65
+     },
+     {
+      "kind": "ground",
+      "name": "floor boardwalk.boardwalk-last-run-to-the-break",
+      "atM": 1.65
+     },
+     {
+      "kind": "water",
+      "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+      "atM": 2.1500000000000004
+     },
+     {
+      "kind": "water",
+      "name": "world/layout.json: Bed under the boardwalk (area 2)",
+      "atM": 3.15
+     },
+     {
+      "kind": "scene",
+      "name": "boardwalk.bed-under-the-boardwalk: public/models/boardwalk/bed-under-the-boardwalk.glb",
+      "atM": 3.1546574115753176
+     }
+    ]
+   },
+   "rays": [
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 1, its middle",
+     "p": [
+      -0.08988523365284498,
+      -1.105,
+      37.79620426859101
+     ],
+     "aheadM": 3.4749536585709437,
+     "fromEyeM": 3.477409216456426,
+     "acrossWidth01": 0.4793634773316103,
+     "downHeight01": 0.4694642521105704,
+     "inFrame": true,
+     "overWaterM": 0.09499999999999997,
+     "lengthM": 3.477409216456426,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.9761284127518738,
+      "atM": 1.4605118709116989
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.6208499726915894,
+       "atM": 0.9736745806077993
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.9235898986505889,
+       "atM": 1.3822701635414294
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.9546567056598512,
+       "atM": 2.076013302224486
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.9761284127518738,
+       "atM": 1.4605118709116989
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.03823638423938
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2620901812821937
+      },
+      {
+       "part": "hands.other",
+       "m": 0.25416504461441436
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 1, its top",
+     "p": [
+      -0.08988523365284498,
+      -1.06,
+      37.79620426859101
+     ],
+     "aheadM": 3.447484429000812,
+     "fromEyeM": 3.451007078911328,
+     "acrossWidth01": 0.4791990474725691,
+     "downHeight01": 0.4560960551498058,
+     "inFrame": true,
+     "overWaterM": 0.1399999999999999,
+     "lengthM": 3.451007078911328,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.9914276111655819,
+      "atM": 1.4494229731427577
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.6265164804838241,
+       "atM": 0.9697329891740832
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.9374696771288544,
+       "atM": 1.3735008174067085
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.9723749385585447,
+       "atM": 2.0688787438073413
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.9914276111655819,
+       "atM": 1.4494229731427577
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.03437373398933
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2625340200384211
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2547842952653197
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 2, its middle",
+     "p": [
+      0.11475023953108071,
+      -1.105,
+      38.09238719030459
+     ],
+     "aheadM": 3.2409663788120935,
+     "fromEyeM": 3.244120007154628,
+     "acrossWidth01": 0.5232054160219617,
+     "downHeight01": 0.5378926571912394,
+     "inFrame": true,
+     "overWaterM": 0.09499999999999997,
+     "lengthM": 3.244120007154628,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.8958919055591912,
+      "atM": 1.5101378633304794
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.5406429649153683,
+       "atM": 1.0202757422501305
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8263826047168725,
+       "atM": 1.4420113431802322
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.8958919055591912,
+       "atM": 1.5101378633304794
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.9505000442735643,
+       "atM": 2.0778588645825393
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.33336102444143
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2383694616738292
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2704454373319883
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 2, its top",
+     "p": [
+      0.11475023953108071,
+      -1.06,
+      38.09238719030459
+     ],
+     "aheadM": 3.213497149241962,
+     "fromEyeM": 3.215803106662618,
+     "acrossWidth01": 0.5234037777663088,
+     "downHeight01": 0.5241360010485068,
+     "inFrame": true,
+     "overWaterM": 0.1399999999999999,
+     "lengthM": 3.215803106662618,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.912192079517777,
+      "atM": 1.5017800508114427
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.5461043387928494,
+       "atM": 1.0161937817053872
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8413996848952854,
+       "atM": 1.4342481855715277
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.912192079517777,
+       "atM": 1.5017800508114427
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.9669183999827435,
+       "atM": 2.070977200690726
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.32951582363062
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2383509955255327
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2709633879203623
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's -x side, the mean of its 130 points",
+     "p": [
+      0.051380614332640726,
+      -1.194176064805796,
+      37.66374395297216
+     ],
+     "aheadM": 3.634727213261217,
+     "fromEyeM": 3.636169762005457,
+     "acrossWidth01": 0.5079254946621987,
+     "downHeight01": 0.46712284138639504,
+     "inFrame": true,
+     "overWaterM": 0.0058239351942039885,
+     "lengthM": 3.636169762005457,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.9786870727943229,
+      "atM": 1.4581040745641884
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.588936206121048,
+       "atM": 0.9926743450274899
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.9103981205313648,
+       "atM": 1.3908349339670874
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.9786870727943229,
+       "atM": 1.4581040745641884
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 1.0070110226514062,
+       "atM": 2.050799745771078
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 64.91398973287716
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2475347345953903
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2666406243663469
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's -x side, its highest point",
+     "p": [
+      0.05441031296172283,
+      -1.1531220603537191,
+      37.65603595871435
+     ],
+     "aheadM": 3.61578099408261,
+     "fromEyeM": 3.618426061050028,
+     "acrossWidth01": 0.5085596259955052,
+     "downHeight01": 0.45387954542994996,
+     "inFrame": true,
+     "overWaterM": 0.04687793964628084,
+     "lengthM": 3.618426061050028,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.9938227250655356,
+      "atM": 1.4473704244200114
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.5940955932122844,
+       "atM": 0.9896395276971828
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.924077197351375,
+       "atM": 1.3822387553211108
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.9938227250655356,
+       "atM": 1.4473704244200114
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 1.024895168365305,
+       "atM": 2.042601511462741
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 64.90272517703688
+      },
+      {
+       "part": "hands.main",
+       "m": 0.24761117584722506
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2675445127374509
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's +x side, the mean of its 130 points",
+     "p": [
+      0.2962811649452753,
+      -1.194176064805796,
+      38.02012564165204
+     ],
+     "aheadM": 3.3531783934755244,
+     "fromEyeM": 3.3676438693022046,
+     "acrossWidth01": 0.5610285418259635,
+     "downHeight01": 0.5465084098858711,
+     "inFrame": true,
+     "overWaterM": 0.0058239351942039885,
+     "lengthM": 3.3676438693022046,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.8854409221995191,
+      "atM": 1.5221750289245966
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.49074561055619054,
+       "atM": 1.0456534214183346
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8016252924299522,
+       "atM": 1.4565059734732035
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.8854409221995191,
+       "atM": 1.5221750289245966
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 1.021241703266708,
+       "atM": 2.044159828666438
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.26965728454475
+      },
+      {
+       "part": "hands.main",
+       "m": 0.21808589362743522
+      },
+      {
+       "part": "hands.other",
+       "m": 0.28590178536498995
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's +x side, its highest point",
+     "p": [
+      0.30456295285099433,
+      -1.1531220603537191,
+      38.020060539338836
+     ],
+     "aheadM": 3.3281941334123637,
+     "fromEyeM": 3.3424494930622988,
+     "acrossWidth01": 0.5632634913367437,
+     "downHeight01": 0.5344319736348876,
+     "inFrame": true,
+     "overWaterM": 0.04687793964628084,
+     "lengthM": 3.3424494930622988,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.8998007281882058,
+      "atM": 1.5141296203572214
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.4935333793743475,
+       "atM": 1.0428442418354371
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8145452619589768,
+       "atM": 1.4489518552425065
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.8998007281882058,
+       "atM": 1.5141296203572214
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 1.0386245919741879,
+       "atM": 2.03555174127494
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.26606177915743
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2169052319570557
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2871258201464641
+      }
+     ]
+    },
+    {
+     "group": "nose",
+     "name": "the rig's nose point (on its line, at the body's middle height)",
+     "p": [
+      0.6036557030686573,
+      -1.35,
+      37.54656515060711
+     ],
+     "aheadM": 3.824304331593005,
+     "fromEyeM": 3.870124621680071,
+     "acrossWidth01": 0.6105704223092016,
+     "downHeight01": 0.4855583461967717,
+     "inFrame": true,
+     "overWaterM": -0.15000000000000013,
+     "lengthM": 3.870124621680071,
+     "cuts": [
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, crossing (area 2a)",
+       "atM": 3.617725189831371
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.9569450648965909,
+      "atM": 1.4899979793468274
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.46502903805094103,
+       "atM": 1.0565440217186595
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8608533902578355,
+       "atM": 1.422270798467426
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.9569450648965909,
+       "atM": 1.4899979793468274
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 1.187320127946682,
+       "atM": 1.9524778716375957
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 64.81393347845365
+      },
+      {
+       "part": "hands.main",
+       "m": 0.191861855815959
+      },
+      {
+       "part": "hands.other",
+       "m": 0.3067524093415016
+      }
+     ]
+    },
+    {
+     "group": "nose",
+     "name": "the top of the rig's first piece over the nose point",
+     "p": [
+      0.6036557030686573,
+      -1.1500000000000001,
+      37.54656515060711
+     ],
+     "aheadM": 3.7022188668368665,
+     "fromEyeM": 3.7547123175197212,
+     "acrossWidth01": 0.6142166252705719,
+     "downHeight01": 0.4307629081783654,
+     "inFrame": true,
+     "overWaterM": 0.04999999999999982,
+     "lengthM": 3.7547123175197212,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 1.0195094965092286,
+      "atM": 1.4474415984038527
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.49308945999380843,
+       "atM": 1.0438100242704826
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.9203846814840951,
+       "atM": 1.3836114890060172
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 1.0195094965092286,
+       "atM": 1.4474415984038527
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 1.2484741141836988,
+       "atM": 1.9149032819350578
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 64.79618795075382
+      },
+      {
+       "part": "hands.main",
+       "m": 0.19232538488351025
+      },
+      {
+       "part": "hands.other",
+       "m": 0.30998401219637933
+      }
+     ]
+    },
+    {
+     "group": "nose",
+     "name": "the skin's first joint (the nose)",
+     "p": [
+      0.6036557030686571,
+      -1.0429,
+      37.54656515060711
+     ],
+     "aheadM": 3.6368421004599547,
+     "fromEyeM": 3.6958781091013155,
+     "acrossWidth01": 0.616269811364554,
+     "downHeight01": 0.39990745867514366,
+     "inFrame": true,
+     "overWaterM": 0.15710000000000002,
+     "lengthM": 3.6958781091013155,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 1.0538036056363589,
+      "atM": 1.4229130720040064
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.5097135171209145,
+       "atM": 1.0348458705483685
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.9530742446409417,
+       "atM": 1.3619310832038347
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 1.0538036056363589,
+       "atM": 1.4229130720040064
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 1.283251338238207,
+       "atM": 1.8904416528053227
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 64.78693705801669
+      },
+      {
+       "part": "hands.main",
+       "m": 0.1932622603505224
+      },
+      {
+       "part": "hands.other",
+       "m": 0.31194392525332276
+      }
+     ]
+    },
+    {
+     "group": "tail root",
+     "name": "the skin's joint at which bone tail-1 begins",
+     "p": [
+      -1.2160063517713873,
+      -1.5197,
+      38.84315986455667
+     ],
+     "aheadM": 2.8954859888548907,
+     "fromEyeM": 3.265666363707859,
+     "acrossWidth01": 0.19848634205861615,
+     "downHeight01": 0.8886917164333215,
+     "inFrame": true,
+     "overWaterM": -0.3197000000000001,
+     "lengthM": 3.265666363707859,
+     "cuts": [
+      {
+       "kind": "carried",
+       "name": "hands.lantern: public/models/hands/lantern.glb",
+       "atM": 0.5112076637338818
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+       "atM": 2.842929376836011
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, crossing (area 2a)",
+       "atM": 2.842929376836011
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.4675183651518054,
+      "atM": 1.8238746641308392
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.1561440971388381,
+       "atM": 2.3235216177781415
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.4675183651518054,
+       "atM": 1.8238746641308392
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.7248546647157552,
+       "atM": 1.3960723704851097
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.8342440428252105,
+       "atM": 0.7249779327431447
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.12894343997273
+      },
+      {
+       "part": "hands.main",
+       "m": 0.378316519315105
+      },
+      {
+       "part": "hands.other",
+       "m": 0.13253089421752104
+      }
+     ]
+    },
+    {
+     "group": "tail root",
+     "name": "the top of the rig's body over that joint",
+     "p": [
+      -1.2160063517713873,
+      -1.1500000000000001,
+      38.84315986455667
+     ],
+     "aheadM": 2.669811007253169,
+     "fromEyeM": 2.9958569239956887,
+     "acrossWidth01": 0.17299986042237603,
+     "downHeight01": 0.7823102948682856,
+     "inFrame": true,
+     "overWaterM": 0.04999999999999982,
+     "lengthM": 2.9958569239956887,
+     "cuts": [
+      {
+       "kind": "carried",
+       "name": "hands.lantern: public/models/hands/lantern.glb",
+       "atM": 0.4849074158652969
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.5993018740711539,
+      "atM": 1.7930203690114197
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.3351720103354451,
+       "atM": 2.3053119030146823
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.5993018740711539,
+       "atM": 1.7930203690114197
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8351944193735824,
+       "atM": 1.3331563311780814
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.8670555699611001,
+       "atM": 0.6860512355950127
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.09631511965787
+      },
+      {
+       "part": "hands.main",
+       "m": 0.3831257348112832
+      },
+      {
+       "part": "hands.other",
+       "m": 0.11003871493812412
+      }
+     ]
+    },
+    {
+     "group": "beside",
+     "name": "the rig's middle (the look point's rule)",
+     "p": [
+      -0.9595319393085529,
+      -1.35,
+      38.626585703522274
+     ],
+     "aheadM": 2.9642013497537505,
+     "fromEyeM": 3.178846571965359,
+     "acrossWidth01": 0.2670638863460538,
+     "downHeight01": 0.7652464722927242,
+     "inFrame": true,
+     "overWaterM": -0.15000000000000013,
+     "lengthM": 3.178846571965359,
+     "cuts": [
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+       "atM": 2.9715304911850096
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, crossing (area 2a)",
+       "atM": 2.9715304911850096
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.6190693365204282,
+      "atM": 1.7229348420052248
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.29394363402434176,
+       "atM": 2.291948378387024
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.6190693365204282,
+       "atM": 1.7229348420052248
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.786296946882427,
+       "atM": 1.3684934492310872
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.7891050104945168,
+       "atM": 0.774049140273565
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.89379297509217
+      },
+      {
+       "part": "hands.main",
+       "m": 0.35507244451012865
+      },
+      {
+       "part": "hands.other",
+       "m": 0.1514716086206769
+      }
+     ]
+    },
+    {
+     "group": "beside",
+     "name": "the skin's last joint (the tip of the tail)",
+     "p": [
+      -2.477659544977028,
+      -1.7664,
+      39.60173613168463
+     ],
+     "aheadM": 2.441478611441786,
+     "fromEyeM": 3.8097449431162373,
+     "acrossWidth01": -0.22574855619235823,
+     "downHeight01": 1.3048460638659964,
+     "inFrame": false,
+     "overWaterM": -0.5664,
+     "lengthM": 3.8097449431162373,
+     "cuts": [
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+       "atM": 3.0153702060447327
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, crossing (area 2a)",
+       "atM": 3.0153702060447327
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.5947450447506158,
+      "atM": 1.7524826738334693
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.5947450447506158,
+       "atM": 1.7524826738334693
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.6788818892728559,
+       "atM": 1.537232084547402
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.8677067973184976,
+       "atM": 2.0820256114130236
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 1.0260783668239182,
+       "atM": 0.4114524538565536
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.9417494657509
+      },
+      {
+       "part": "hands.main",
+       "m": 0.4398434339184911
+      },
+      {
+       "part": "hands.other",
+       "m": 0.13228594244778893
+      }
+     ]
+    }
+   ],
+   "clearOfScene": {
+    "eyes": true,
+    "nose": true,
+    "tail root": true
+   },
+   "clearOfSceneAndCarried": {
+    "eyes": true,
+    "nose": true,
+    "tail root": false
+   },
+   "clearScene": true,
+   "clearSceneAndCarried": false,
+   "skin": {
+    "whole": {
+     "points": 14527,
+     "inFrame": 11000,
+     "cutByScene": 1305,
+     "cutByCarried": 3172,
+     "cutBySceneOrCarried": 3259,
+     "inFrameAndCutByNeither": 8495,
+     "cutByGround": 645,
+     "sceneBy": {
+      "boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb": 645,
+      "world/layout.json: Snapped posts at the break (area 2)": 614,
+      "boardwalk.snapped-posts-at-the-break: public/models/boardwalk/snapped-posts-at-the-break.glb": 46
+     },
+     "carriedBy": {
+      "hands.lantern: public/models/hands/lantern.glb": 3172
+     },
+     "groundBy": {
+      "solid boardwalk.snapped-posts-at-the-break": 645
+     }
+    },
+    "wholeAcrossWidth01": [
+     -0.1647443083580239,
+     0.6401496494637592
+    ],
+    "wholeDownHeight01": [
+     0.4208467013704019,
+     1.4931135852610877
+    ],
+    "overTheWater": {
+     "points": 1076,
+     "inFrame": 1076,
+     "cutByScene": 0,
+     "cutByCarried": 0,
+     "cutBySceneOrCarried": 0,
+     "inFrameAndCutByNeither": 1076,
+     "cutByGround": 0,
+     "sceneBy": {},
+     "carriedBy": {},
+     "groundBy": {}
+    },
+    "overTheWaterAcrossWidth01": [
+     0.28163067107957296,
+     0.6292957541199562
+    ],
+    "overTheWaterDownHeight01": [
+     0.4208467013704019,
+     0.7317694479025967
+    ],
+    "eyesOverTheWater": {
+     "points": 154,
+     "inFrame": 154,
+     "cutByScene": 0,
+     "cutByCarried": 0,
+     "cutBySceneOrCarried": 0,
+     "inFrameAndCutByNeither": 154,
+     "cutByGround": 0,
+     "sceneBy": {},
+     "carriedBy": {},
+     "groundBy": {}
+    },
+    "overTheWaterByPart": {
+     "head": {
+      "points": 828,
+      "inFrame": 828,
+      "cutByScene": 0,
+      "cutByCarried": 0,
+      "cutBySceneOrCarried": 0,
+      "inFrameAndCutByNeither": 828,
+      "cutByGround": 0,
+      "sceneBy": {},
+      "carriedBy": {},
+      "groundBy": {}
+     },
+     "trunk": {
+      "points": 248,
+      "inFrame": 248,
+      "cutByScene": 0,
+      "cutByCarried": 0,
+      "cutBySceneOrCarried": 0,
+      "inFrameAndCutByNeither": 248,
+      "cutByGround": 0,
+      "sceneBy": {},
+      "carriedBy": {},
+      "groundBy": {}
+     },
+     "tail": {
+      "points": 0,
+      "inFrame": 0,
+      "cutByScene": 0,
+      "cutByCarried": 0,
+      "cutBySceneOrCarried": 0,
+      "inFrameAndCutByNeither": 0,
+      "cutByGround": 0,
+      "sceneBy": {},
+      "carriedBy": {},
+      "groundBy": {}
+     }
+    }
+   }
+  },
+  {
+   "tick": 384,
+   "seconds": 6.4,
+   "walker": {
+    "feet": [
+     0,
+     -0.7,
+     40.6
+    ],
+    "eyes": [
+     0,
+     0.95,
+     40.6
+    ],
+    "eyesTurn": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "table": "boardwalk.end"
+   },
+   "animal": {
+    "beat": "pass",
+    "line": 0,
+    "alongM": 22.682325267042458,
+    "deepM": 0,
+    "shows": true,
+    "middle": [
+     -1.5628675205769271,
+     -1.35,
+     39.04343574148951
+    ],
+    "drawnPose": [
+     -1.5628675205769271,
+     -1.31,
+     39.04343574148951
+    ],
+    "drawnPoseInThePicture": [
+     -1.5628675205769271,
+     -1.31,
+     39.04343574148951
+    ],
+    "drawnOverRigM": 0.040000000000000036
+   },
+   "lookAt": {
+    "rule": "eyes",
+    "fittedByTheRule": [
+     -0.57,
+     -1.1,
+     38.38
+    ],
+    "used": [
+     -0.57,
+     -1.1,
+     38.38
+    ],
+    "usedIsFitted": true,
+    "fittedFromItsPointM": 0.008210613008775241
+   },
+   "camera": {
+    "stood": {
+     "x": 0,
+     "z": 40.6,
+     "yawDeg": 14.400021306791057
+    },
+    "stoodAt": [
+     0,
+     -0.7,
+     40.6
+    ],
+    "eye": [
+     0,
+     0.95,
+     40.6
+    ],
+    "eyeIsTheStatesOwn": true,
+    "q": [
+     -0.3540045972691787,
+     0.11708319985488858,
+     0.04472124761304236,
+     0.9268075741144759
+    ],
+    "lookAtInFrame": {
+     "p": [
+      -0.57,
+      -1.1,
+      38.38
+     ],
+     "aheadM": 3.0750284551528937,
+     "fromEyeM": 3.075028455152894,
+     "acrossWidth01": 0.5,
+     "downHeight01": 0.4999999999999999,
+     "inFrame": true
+    },
+    "downDeg": 41.8098406780315,
+    "toLookAtM": 3.075028455152894
+   },
+   "tried": {
+    "layoutOverWater": 193,
+    "layoutAtOrUnderWater": 81,
+    "layoutNotTried": [
+     {
+      "name": "Round stone door",
+      "area": "4",
+      "axis": "z",
+      "fromEyeM": 40.75306736921775
+     },
+     {
+      "name": "Spiked log 1",
+      "area": "5",
+      "axis": "z",
+      "fromEyeM": 43.000029069757616
+     },
+     {
+      "name": "Spiked log 2",
+      "area": "5",
+      "axis": "z",
+      "fromEyeM": 45.00024999930556
+     },
+     {
+      "name": "Spiked log 3",
+      "area": "5",
+      "axis": "z",
+      "fromEyeM": 47.000664888914066
+     }
+    ],
+    "ground": 329,
+    "groundOfAKindNotRead": [],
+    "movingLeftOut": [
+     "hands: 1 shapes"
+    ],
+    "placeModels": 314,
+    "carriedModels": [
+     "hands.sheath",
+     "hands.machete",
+     "hands.beltHook",
+     "hands.postHook",
+     "hands.lantern",
+     "hands.disc",
+     "hands.idol"
+    ],
+    "files": 321
+   },
+   "skinned": [
+    {
+     "slot": "spider",
+     "part": "spider.body",
+     "file": "public/models/spider/spider.glb",
+     "pose": [
+      0,
+      4.5,
+      -27
+     ],
+     "inFrame": {
+      "p": [
+       0,
+       4.5,
+       -27
+      ],
+      "aheadM": 46.43680605970198,
+      "fromEyeM": 67.69314957955494,
+      "acrossWidth01": 0.7585153475948918,
+      "downHeight01": -0.7656276341623085,
+      "inFrame": false
+     }
+    },
+    {
+     "slot": "hands",
+     "part": "hands.main",
+     "file": "public/models/hands/hand-right.glb",
+     "pose": [
+      0.17192062108188486,
+      0.7128751596479775,
+      40.262312466914246
+     ],
+     "inFrame": {
+      "p": [
+       0.17192062108188486,
+       0.7128751596479775,
+       40.262312466914246
+      ],
+      "aheadM": 0.3700055166152202,
+      "fromEyeM": 0.4470097984012169,
+      "acrossWidth01": 0.9834382595021981,
+      "downHeight01": 0.45607209046852015,
+      "inFrame": true
+     }
+    },
+    {
+     "slot": "hands",
+     "part": "hands.other",
+     "file": "public/models/hands/hand-left.glb",
+     "pose": [
+      -0.3055326721839924,
+      0.7242820434728597,
+      40.44854016085859
+     ],
+     "inFrame": {
+      "p": [
+       -0.3055326721839924,
+       0.7242820434728597,
+       40.44854016085859
+      ],
+      "aheadM": 0.31645764945321714,
+      "fromEyeM": 0.40894852065195275,
+      "acrossWidth01": -0.08276955994829649,
+      "downHeight01": 0.5793734869690209,
+      "inFrame": false
+     }
+    }
+   ],
+   "notModels": [
+    {
+     "slot": "boardwalk",
+     "is": "standin",
+     "part": "boardwalk.swamp-water-boardwalk",
+     "shape": "water"
+    },
+    {
+     "slot": "causeway",
+     "is": "standin",
+     "part": "causeway.swamp-water-causeway-left",
+     "shape": "water"
+    },
+    {
+     "slot": "causeway",
+     "is": "standin",
+     "part": "causeway.swamp-water-causeway-right",
+     "shape": "water"
+    },
+    {
+     "slot": "causeway",
+     "is": "standin",
+     "part": "causeway.bed-beside-the-causeway",
+     "shape": "box"
+    },
+    {
+     "slot": "crossing",
+     "is": "standin",
+     "part": "crossing.swamp-water-crossing",
+     "shape": "water"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.water-of-the-flooded-room",
+     "shape": "water"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.floor-joined-where-the-layout-lists-none-1",
+     "shape": "box"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.floor-joined-where-the-layout-lists-none-2",
+     "shape": "box"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+     "shape": "box"
+    },
+    {
+     "slot": "gate",
+     "is": "standin",
+     "part": "gate.water-round-the-forecourt-left",
+     "shape": "water"
+    },
+    {
+     "slot": "gate",
+     "is": "standin",
+     "part": "gate.water-round-the-forecourt-right",
+     "shape": "water"
+    },
+    {
+     "slot": "heart",
+     "is": "standin",
+     "part": "heart.water-at-the-foot-of-the-steps",
+     "shape": "water"
+    },
+    {
+     "slot": "heart",
+     "is": "standin",
+     "part": "heart.puddle-in-front-of-the-altar",
+     "shape": "water"
+    },
+    {
+     "slot": "landing",
+     "is": "standin",
+     "part": "landing.swamp-water-landing",
+     "shape": "water"
+    },
+    {
+     "slot": "sideroom",
+     "is": "standin",
+     "part": "sideroom.water-in-the-side-passage",
+     "shape": "water"
+    }
+   ],
+   "carried": [
+    {
+     "part": "hands.sheath",
+     "file": "public/models/hands/sheath.glb",
+     "pose": [
+      0.19371661372946927,
+      0.25,
+      40.55026195052892
+     ],
+     "corners": 25296,
+     "cornersBefore": 25296,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 0.6385441636382906,
+     "acrossWidth01": [
+      0.6732817027820661,
+      0.8306839595169446
+     ],
+     "downHeight01": [
+      1.8021395510140883,
+      2.141142791242561
+     ]
+    },
+    {
+     "part": "hands.machete",
+     "file": "public/models/hands/machete.glb",
+     "pose": [
+      0.13848120089579627,
+      0.6499999999999999,
+      40.25471322498761
+     ],
+     "corners": 49380,
+     "cornersBefore": 49380,
+     "cornersInFrame": 48822,
+     "nearestFromEyeM": 0.42591898348690593,
+     "acrossWidth01": [
+      0.6964801751062458,
+      0.951468156133153
+     ],
+     "downHeight01": [
+      -0.04182017145737782,
+      0.8530747244498522
+     ]
+    },
+    {
+     "part": "hands.beltHook",
+     "file": "public/models/hands/belt-hook.glb",
+     "pose": [
+      -0.19371661372946927,
+      0.334,
+      40.64973804947108
+     ],
+     "corners": 4260,
+     "cornersBefore": 4260,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 0.6158008200792636,
+     "acrossWidth01": [
+      0.10426270241897595,
+      0.19220004242256283
+     ],
+     "downHeight01": [
+      1.852497215985535,
+      1.9898494636043542
+     ]
+    },
+    {
+     "part": "hands.postHook",
+     "file": "public/models/hands/post-hook.glb",
+     "pose": [
+      3.63110710771242,
+      0.16000000000000006,
+      64.3066648189442
+     ],
+     "corners": 4656,
+     "cornersBefore": 0,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": null,
+     "acrossWidth01": null,
+     "downHeight01": null
+    },
+    {
+     "part": "hands.lantern",
+     "file": "public/models/hands/lantern.glb",
+     "pose": [
+      -0.2876953493090362,
+      0.6249999999999999,
+      40.364136933823985
+     ],
+     "corners": 191976,
+     "cornersBefore": 191976,
+     "cornersInFrame": 186914,
+     "nearestFromEyeM": 0.4305208006866889,
+     "acrossWidth01": [
+      0.00535079269706179,
+      0.3552570176876352
+     ],
+     "downHeight01": [
+      0.3874298357314561,
+      1.1672573798146157
+     ]
+    },
+    {
+     "part": "hands.disc",
+     "file": "public/models/hands/disc.glb",
+     "pose": [
+      1.3,
+      -1.54,
+      23
+     ],
+     "corners": 149748,
+     "cornersBefore": 149748,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 17.618842391620124,
+     "acrossWidth01": [
+      0.7738640057233694,
+      0.7960918175557796
+     ],
+     "downHeight01": [
+      -0.3434588078705134,
+      -0.3267653365004326
+     ]
+    },
+    {
+     "part": "hands.idol",
+     "file": "public/models/hands/idol.glb",
+     "pose": [
+      -0.1,
+      0.25,
+      -46.9
+     ],
+     "corners": 45072,
+     "cornersBefore": 45072,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 87.36262232399434,
+     "acrossWidth01": [
+      0.7418141880924232,
+      0.7443262553522695
+     ],
+     "downHeight01": [
+      -0.6204565333847476,
+      -0.612796080776516
+     ]
+    }
+   ],
+   "rayStraightDownThroughTheDeck": {
+    "lengthM": 3.3,
+    "cuts": [
+     {
+      "kind": "scene",
+      "name": "world/layout.json: Boardwalk, last run to the break (area 2)",
+      "atM": 1.65
+     },
+     {
+      "kind": "ground",
+      "name": "floor boardwalk.boardwalk-last-run-to-the-break",
+      "atM": 1.65
+     },
+     {
+      "kind": "water",
+      "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+      "atM": 2.1500000000000004
+     },
+     {
+      "kind": "water",
+      "name": "world/layout.json: Bed under the boardwalk (area 2)",
+      "atM": 3.15
+     },
+     {
+      "kind": "scene",
+      "name": "boardwalk.bed-under-the-boardwalk: public/models/boardwalk/bed-under-the-boardwalk.glb",
+      "atM": 3.1546574115753176
+     }
+    ]
+   },
+   "rays": [
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 1, its middle",
+     "p": [
+      -0.6772806184437987,
+      -1.105,
+      38.23612564356504
+     ],
+     "aheadM": 3.2021170429491175,
+     "fromEyeM": 3.204627280844127,
+     "acrossWidth01": 0.4848069602987828,
+     "downHeight01": 0.45759561796383563,
+     "inFrame": true,
+     "overWaterM": 0.09499999999999997,
+     "lengthM": 3.204627280844127,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.8515928866753981,
+      "atM": 1.5702673676136223
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.6244425368400884,
+       "atM": 2.198374314659071
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.7447162920461692,
+       "atM": 0.8812725022321349
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.8515928866753981,
+       "atM": 1.5702673676136223
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.9105046514489765,
+       "atM": 1.317101812426936
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.47997268645675
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2583137441788656
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2533222488871812
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 1, its top",
+     "p": [
+      -0.6772806184437987,
+      -1.06,
+      38.23612564356504
+     ],
+     "aheadM": 3.1721173205577964,
+     "fromEyeM": 3.1759582820198418,
+     "acrossWidth01": 0.48466327489018746,
+     "downHeight01": 0.4437715448087818,
+     "inFrame": true,
+     "overWaterM": 0.1399999999999999,
+     "lengthM": 3.1759582820198418,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.8683462728403245,
+      "atM": 1.562571474753762
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.646443211055104,
+       "atM": 2.191411214593691
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.7495237363035148,
+       "atM": 0.8781524649784863
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.8683462728403245,
+       "atM": 1.562571474753762
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.924503161348921,
+       "atM": 1.3084948121921747
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.47613609567324
+      },
+      {
+       "part": "hands.main",
+       "m": 0.25840784369826264
+      },
+      {
+       "part": "hands.other",
+       "m": 0.25370223029562927
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 2, its middle",
+     "p": [
+      -0.472645145259873,
+      -1.105,
+      38.53230856527862
+     ],
+     "aheadM": 2.950357321954766,
+     "fromEyeM": 2.953263669664105,
+     "acrossWidth01": 0.5136549772533897,
+     "downHeight01": 0.5508651910091696,
+     "inFrame": true,
+     "overWaterM": 0.09499999999999997,
+     "lengthM": 2.953263669664105,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.7473563428327444,
+      "atM": 1.6095286999669371
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.5277976651726953,
+       "atM": 2.2238075432570708
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.6817324360349616,
+       "atM": 0.931754687779025
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.7473563428327444,
+       "atM": 1.6095286999669371
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8009481166013697,
+       "atM": 1.3983703475859535
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.77326876724484
+      },
+      {
+       "part": "hands.main",
+       "m": 0.24496082333266633
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2643712742609579
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 2, its top",
+     "p": [
+      -0.472645145259873,
+      -1.06,
+      38.53230856527862
+     ],
+     "aheadM": 2.9203575995634448,
+     "fromEyeM": 2.9221295834644114,
+     "acrossWidth01": 0.5137952496388409,
+     "downHeight01": 0.5368074877323434,
+     "inFrame": true,
+     "overWaterM": 0.1399999999999999,
+     "lengthM": 2.9221295834644114,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.7648950055043596,
+      "atM": 1.6013270117384977
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.547621328180193,
+       "atM": 2.2193574186412204
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.6860360544804768,
+       "atM": 0.9277761427499507
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.7648950055043596,
+       "atM": 1.6013270117384977
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.815881011298085,
+       "atM": 1.3909336817290598
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.76944928557808
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2444529236054049
+      },
+      {
+       "part": "hands.other",
+       "m": 0.26455022301627396
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's -x side, the mean of its 130 points",
+     "p": [
+      -0.5465780120352842,
+      -1.194176064805796,
+      38.10356181379655
+     ],
+     "aheadM": 3.333043359617966,
+     "fromEyeM": 3.335931974375568,
+     "acrossWidth01": 0.5195888157985289,
+     "downHeight01": 0.46022844959544207,
+     "inFrame": true,
+     "overWaterM": 0.0058239351942039885,
+     "lengthM": 3.335931974375568,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.8607555045755595,
+      "atM": 1.5512083680846394
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.6681751633230094,
+       "atM": 2.1850354432159973
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.7058011126475296,
+       "atM": 0.9140453609789058
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.8607555045755595,
+       "atM": 1.5512083680846394
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8938026222487514,
+       "atM": 1.3460485516605418
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.35438890711988
+      },
+      {
+       "part": "hands.main",
+       "m": 0.24026054740864375
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2684689844379951
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's -x side, its highest point",
+     "p": [
+      -0.5438729427969822,
+      -1.1531220603537191,
+      38.09573398846819
+     ],
+     "aheadM": 3.310824109500417,
+     "fromEyeM": 3.315157377134088,
+     "acrossWidth01": 0.5207052367629063,
+     "downHeight01": 0.44646249215156597,
+     "inFrame": true,
+     "overWaterM": 0.04687793964628084,
+     "lengthM": 3.315157377134088,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.8776620544483463,
+      "atM": 1.541548180367351
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.6902484249694889,
+       "atM": 2.178058396777096
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.7096375576955031,
+       "atM": 0.9100107000233073
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.8776620544483463,
+       "atM": 1.541548180367351
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.9075353422089841,
+       "atM": 1.3376660016736046
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.34300398898552
+      },
+      {
+       "part": "hands.main",
+       "m": 0.23968954720372632
+      },
+      {
+       "part": "hands.other",
+       "m": 0.26933265427731623
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's +x side, the mean of its 130 points",
+     "p": [
+      -0.2870041481371212,
+      -1.194176064805796,
+      38.44940223491305
+     ],
+     "aheadM": 3.0352500706595884,
+     "fromEyeM": 3.0503988468937906,
+     "acrossWidth01": 0.560425523414793,
+     "downHeight01": 0.5677247807052879,
+     "inFrame": true,
+     "overWaterM": 0.0058239351942039885,
+     "lengthM": 3.0503988468937906,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.7448401975907366,
+      "atM": 1.5968837963488993
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.608148516720958,
+       "atM": 2.202387967457317
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.6204015784818133,
+       "atM": 0.9730772321591192
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.7448401975907366,
+       "atM": 1.5968837963488993
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.760606772405722,
+       "atM": 1.4474142528511036
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.69726223630249
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2209591583728301
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2840616702420108
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's +x side, its highest point",
+     "p": [
+      -0.27873230861731346,
+      -1.1531220603537191,
+      38.44899123556825
+     ],
+     "aheadM": 3.0066444039509803,
+     "fromEyeM": 3.021200556943517,
+     "acrossWidth01": 0.5629275266337747,
+     "downHeight01": 0.5559161477617818,
+     "inFrame": true,
+     "overWaterM": 0.04687793964628084,
+     "lengthM": 3.021200556943517,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.7603229802713738,
+      "atM": 1.58915149295229
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.6214857636526663,
+       "atM": 0.9728265793358125
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.6271314702232572,
+       "atM": 2.1979234051764087
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.7603229802713738,
+       "atM": 1.58915149295229
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.7723594755085934,
+       "atM": 1.444133866219001
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.69327160739229
+      },
+      {
+       "part": "hands.main",
+       "m": 0.21910256433680234
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2851347516907868
+      }
+     ]
+    },
+    {
+     "group": "nose",
+     "name": "the rig's nose point (on its line, at the body's middle height)",
+     "p": [
+      0.0003201218002830686,
+      -1.35,
+      37.96341518857435
+     ],
+     "aheadM": 3.436727811162099,
+     "fromEyeM": 3.498796874686839,
+     "acrossWidth01": 0.6363025265655579,
+     "downHeight01": 0.5043954088655425,
+     "inFrame": true,
+     "overWaterM": -0.15000000000000013,
+     "lengthM": 3.498796874686839,
+     "cuts": [
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+       "atM": 3.2706144698159583
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, crossing (area 2a)",
+       "atM": 3.2706144698159583
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.8489679369461729,
+      "atM": 1.5359718279875223
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.5572062809138674,
+       "atM": 1.0111522967844964
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.7975201910842139,
+       "atM": 1.4589982967444117
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.8489679369461729,
+       "atM": 1.5359718279875223
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.8523922559016743,
+       "atM": 2.1202709060602243
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.2262816130551
+      },
+      {
+       "part": "hands.main",
+       "m": 0.17725201683656083
+      },
+      {
+       "part": "hands.other",
+       "m": 0.31359088161143633
+      }
+     ]
+    },
+    {
+     "group": "nose",
+     "name": "the top of the rig's first piece over the nose point",
+     "p": [
+      0.0003201218002830686,
+      -1.1500000000000001,
+      37.96341518857435
+     ],
+     "aheadM": 3.3033957116451163,
+     "fromEyeM": 3.3706942267607714,
+     "acrossWidth01": 0.641803987372203,
+     "downHeight01": 0.4472856885574429,
+     "inFrame": true,
+     "overWaterM": 0.04999999999999982,
+     "lengthM": 3.3706942267607714,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.91683365036663,
+      "atM": 1.4965882366817824
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.5784680039221628,
+       "atM": 0.9994108382345687
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8590121001305001,
+       "atM": 1.424118310806426
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.91683365036663,
+       "atM": 1.4965882366817824
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.9216775293324089,
+       "atM": 2.091515767705059
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.20864829963561
+      },
+      {
+       "part": "hands.main",
+       "m": 0.1736763223378811
+      },
+      {
+       "part": "hands.other",
+       "m": 0.3164198090801901
+      }
+     ]
+    },
+    {
+     "group": "nose",
+     "name": "the skin's first joint (the nose)",
+     "p": [
+      0.00032012180028284654,
+      -1.0429,
+      37.96341518857435
+     ],
+     "aheadM": 3.231996372353772,
+     "fromEyeM": 3.3050310104926997,
+     "acrossWidth01": 0.6449366366207786,
+     "downHeight01": 0.4147661944271855,
+     "inFrame": true,
+     "overWaterM": 0.15710000000000002,
+     "lengthM": 3.3050310104926997,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.9544918979779226,
+      "atM": 1.474043830679744
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.5915616025194133,
+       "atM": 0.9915093031478098
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.893356228472552,
+       "atM": 1.4013331484489047
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.9544918979779226,
+       "atM": 1.474043830679744
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.9623501464341369,
+       "atM": 2.0722544435789225
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.19945592929108
+      },
+      {
+       "part": "hands.main",
+       "m": 0.17248752203664475
+      },
+      {
+       "part": "hands.other",
+       "m": 0.3181819705409071
+      }
+     ]
+    },
+    {
+     "group": "tail root",
+     "name": "the skin's joint at which bone tail-1 begins",
+     "p": [
+      -1.8800341829253921,
+      -1.5197,
+      39.165353499065674
+     ],
+     "aheadM": 3.030677553804394,
+     "fromEyeM": 3.419379651575861,
+     "acrossWidth01": 0.15501521386241368,
+     "downHeight01": 0.7524750776385403,
+     "inFrame": true,
+     "overWaterM": -0.3197000000000001,
+     "lengthM": 3.419379651575861,
+     "cuts": [
+      {
+       "kind": "carried",
+       "name": "hands.lantern: public/models/hands/lantern.glb",
+       "atM": 0.5008369111463756
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+       "atM": 2.9767446454581936
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, crossing (area 2a)",
+       "atM": 2.9767446454581936
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.4792109391335037,
+      "atM": 1.8276584237672977
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.4792109391335037,
+       "atM": 1.8276584237672977
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.5434705851430938,
+       "atM": 2.188402977008551
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.7552999818833939,
+       "atM": 1.4173328655781943
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.959854140227758,
+       "atM": 0.5488104340779257
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.4652188763062
+      },
+      {
+       "part": "hands.main",
+       "m": 0.3900114641222941
+      },
+      {
+       "part": "hands.other",
+       "m": 0.10751446826995789
+      }
+     ]
+    },
+    {
+     "group": "tail root",
+     "name": "the top of the rig's body over that joint",
+     "p": [
+      -1.8800341829253921,
+      -1.1500000000000001,
+      39.165353499065674
+     ],
+     "aheadM": 2.784213167847251,
+     "fromEyeM": 3.162710722088104,
+     "acrossWidth01": 0.12447643742752634,
+     "downHeight01": 0.6491827630898528,
+     "inFrame": true,
+     "overWaterM": 0.04999999999999982,
+     "lengthM": 3.162710722088104,
+     "cuts": [
+      {
+       "kind": "carried",
+       "name": "hands.lantern: public/models/hands/lantern.glb",
+       "atM": 0.5065169643918107
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.6247940122766765,
+      "atM": 1.7837688472576905
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.6247940122766765,
+       "atM": 1.7837688472576905
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.6803355754999385,
+       "atM": 2.150643291019911
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8644258975588472,
+       "atM": 1.3552215444147526
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.9891850875396249,
+       "atM": 0.49338287264574426
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.43275571723102
+      },
+      {
+       "part": "hands.main",
+       "m": 0.39544174376937224
+      },
+      {
+       "part": "hands.other",
+       "m": 0.08414482952113884
+      }
+     ]
+    },
+    {
+     "group": "beside",
+     "name": "the rig's middle (the look point's rule)",
+     "p": [
+      -1.5628675205769271,
+      -1.35,
+      39.04343574148951
+     ],
+     "aheadM": 2.9467718015544646,
+     "fromEyeM": 3.1867612363882216,
+     "acrossWidth01": 0.2269819298985576,
+     "downHeight01": 0.693911903715605,
+     "inFrame": true,
+     "overWaterM": -0.15000000000000013,
+     "lengthM": 3.1867612363882216,
+     "cuts": [
+      {
+       "kind": "carried",
+       "name": "hands.lantern: public/models/hands/lantern.glb",
+       "atM": 0.5049771509171009
+      },
+      {
+       "kind": "scene",
+       "name": "boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb",
+       "atM": 1.5747888904771292
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+       "atM": 2.9789289818411637
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, crossing (area 2a)",
+       "atM": 2.9789289818411637
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.4834568972916463,
+      "atM": 1.827607569068645
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.4194216009025816,
+       "atM": 2.2371063879445314
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.4834568972916463,
+       "atM": 1.827607569068645
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.7813100465816203,
+       "atM": 1.3782742347379058
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.9205219340554625,
+       "atM": 0.6118581573865386
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.3204377204126
+      },
+      {
+       "part": "hands.main",
+       "m": 0.36936393231352044
+      },
+      {
+       "part": "hands.other",
+       "m": 0.13296238737529173
+      }
+     ]
+    },
+    {
+     "group": "beside",
+     "name": "the skin's last joint (the tip of the tail)",
+     "p": [
+      -2.9669014923009174,
+      -1.7664,
+      40.166586142119364
+     ],
+     "aheadM": 2.6737744820958844,
+     "fromEyeM": 4.045884451788063,
+     "acrossWidth01": -0.238678857404507,
+     "downHeight01": 1.0948800642830743,
+     "inFrame": false,
+     "overWaterM": -0.5664,
+     "lengthM": 4.045884451788063,
+     "cuts": [
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+       "atM": 3.2022719670683024
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.7442714983322539,
+      "atM": 1.6406061452000598
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.6851686392400778,
+       "atM": 1.5354131494535699
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.7442714983322539,
+       "atM": 1.6406061452000598
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 1.0752421656825644,
+       "atM": 0.256913662688542
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 1.2083788558145114,
+       "atM": 1.9035886345662836
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 67.52348160019416
+      },
+      {
+       "part": "hands.main",
+       "m": 0.441604051369201
+      },
+      {
+       "part": "hands.other",
+       "m": 0.11710536469773475
+      }
+     ]
+    }
+   ],
+   "clearOfScene": {
+    "eyes": true,
+    "nose": true,
+    "tail root": true
+   },
+   "clearOfSceneAndCarried": {
+    "eyes": true,
+    "nose": true,
+    "tail root": false
+   },
+   "clearScene": true,
+   "clearSceneAndCarried": false,
+   "skin": {
+    "whole": {
+     "points": 14527,
+     "inFrame": 12130,
+     "cutByScene": 1447,
+     "cutByCarried": 3656,
+     "cutBySceneOrCarried": 4341,
+     "inFrameAndCutByNeither": 7845,
+     "cutByGround": 310,
+     "sceneBy": {
+      "boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb": 1106,
+      "world/layout.json: Snapped posts at the break (area 2)": 266,
+      "boardwalk.snapped-posts-at-the-break: public/models/boardwalk/snapped-posts-at-the-break.glb": 75
+     },
+     "carriedBy": {
+      "hands.lantern: public/models/hands/lantern.glb": 3656
+     },
+     "groundBy": {
+      "solid boardwalk.snapped-posts-at-the-break": 310
+     }
+    },
+    "wholeAcrossWidth01": [
+     -0.1782296994969843,
+     0.6631376391973676
+    ],
+    "wholeDownHeight01": [
+     0.4269965384812323,
+     1.1451553451723817
+    ],
+    "overTheWater": {
+     "points": 1076,
+     "inFrame": 1076,
+     "cutByScene": 4,
+     "cutByCarried": 6,
+     "cutBySceneOrCarried": 10,
+     "inFrameAndCutByNeither": 1066,
+     "cutByGround": 0,
+     "sceneBy": {
+      "boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb": 4
+     },
+     "carriedBy": {
+      "hands.lantern: public/models/hands/lantern.glb": 6
+     },
+     "groundBy": {}
+    },
+    "overTheWaterAcrossWidth01": [
+     0.2408182586562973,
+     0.6528940411508355
+    ],
+    "overTheWaterDownHeight01": [
+     0.4269965384812323,
+     0.6592636380784174
+    ],
+    "eyesOverTheWater": {
+     "points": 154,
+     "inFrame": 154,
+     "cutByScene": 0,
+     "cutByCarried": 0,
+     "cutBySceneOrCarried": 0,
+     "inFrameAndCutByNeither": 154,
+     "cutByGround": 0,
+     "sceneBy": {},
+     "carriedBy": {},
+     "groundBy": {}
+    },
+    "overTheWaterByPart": {
+     "head": {
+      "points": 828,
+      "inFrame": 828,
+      "cutByScene": 0,
+      "cutByCarried": 0,
+      "cutBySceneOrCarried": 0,
+      "inFrameAndCutByNeither": 828,
+      "cutByGround": 0,
+      "sceneBy": {},
+      "carriedBy": {},
+      "groundBy": {}
+     },
+     "trunk": {
+      "points": 248,
+      "inFrame": 248,
+      "cutByScene": 4,
+      "cutByCarried": 6,
+      "cutBySceneOrCarried": 10,
+      "inFrameAndCutByNeither": 238,
+      "cutByGround": 0,
+      "sceneBy": {
+       "boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb": 4
+      },
+      "carriedBy": {
+       "hands.lantern: public/models/hands/lantern.glb": 6
+      },
+      "groundBy": {}
+     },
+     "tail": {
+      "points": 0,
+      "inFrame": 0,
+      "cutByScene": 0,
+      "cutByCarried": 0,
+      "cutBySceneOrCarried": 0,
+      "inFrameAndCutByNeither": 0,
+      "cutByGround": 0,
+      "sceneBy": {},
+      "carriedBy": {},
+      "groundBy": {}
+     }
+    }
+   }
+  },
+  {
+   "tick": 365,
+   "seconds": 6.083333333333333,
+   "walker": {
+    "feet": [
+     0,
+     -0.7,
+     40.6
+    ],
+    "eyes": [
+     0,
+     0.95,
+     40.6
+    ],
+    "eyesTurn": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "table": "boardwalk.end"
+   },
+   "animal": {
+    "beat": "pass",
+    "line": 0,
+    "alongM": 21.985658600375817,
+    "deepM": 0,
+    "shows": true,
+    "middle": [
+     -2.1360363227818837,
+     -1.35,
+     39.43944327755839
+    ],
+    "drawnPose": [
+     -2.1360363227818837,
+     -1.31,
+     39.43944327755839
+    ],
+    "drawnPoseInThePicture": [
+     -2.1360363227818837,
+     -1.31,
+     39.43944327755839
+    ],
+    "drawnOverRigM": 0.040000000000000036
+   },
+   "lookAt": {
+    "rule": "eyes",
+    "fittedByTheRule": [
+     -1.15,
+     -1.1,
+     38.77
+    ],
+    "used": [
+     -1.15,
+     -1.1,
+     38.77
+    ],
+    "usedIsFitted": true,
+    "fittedFromItsPointM": 0.0068412404427095844
+   },
+   "camera": {
+    "stood": {
+     "x": 0,
+     "z": 40.6,
+     "yawDeg": 32.145882631011084
+    },
+    "stoodAt": [
+     0,
+     -0.7,
+     40.6
+    ],
+    "eye": [
+     0,
+     0.95,
+     40.6
+    ],
+    "eyeIsTheStatesOwn": true,
+    "q": [
+     -0.355959649509558,
+     0.25716398457668677,
+     0.10256038668874698,
+     0.8925473545083918
+    ],
+    "lookAtInFrame": {
+     "p": [
+      -1.15,
+      -1.1,
+      38.77
+     ],
+     "aheadM": 2.978909196333449,
+     "fromEyeM": 2.9789091963334484,
+     "acrossWidth01": 0.5,
+     "downHeight01": 0.5,
+     "inFrame": true
+    },
+    "downDeg": 43.48553010234886,
+    "toLookAtM": 2.9789091963334484
+   },
+   "tried": {
+    "layoutOverWater": 193,
+    "layoutAtOrUnderWater": 81,
+    "layoutNotTried": [
+     {
+      "name": "Round stone door",
+      "area": "4",
+      "axis": "z",
+      "fromEyeM": 40.75306736921775
+     },
+     {
+      "name": "Spiked log 1",
+      "area": "5",
+      "axis": "z",
+      "fromEyeM": 43.000029069757616
+     },
+     {
+      "name": "Spiked log 2",
+      "area": "5",
+      "axis": "z",
+      "fromEyeM": 45.00024999930556
+     },
+     {
+      "name": "Spiked log 3",
+      "area": "5",
+      "axis": "z",
+      "fromEyeM": 47.000664888914066
+     }
+    ],
+    "ground": 329,
+    "groundOfAKindNotRead": [],
+    "movingLeftOut": [
+     "hands: 1 shapes"
+    ],
+    "placeModels": 314,
+    "carriedModels": [
+     "hands.sheath",
+     "hands.machete",
+     "hands.beltHook",
+     "hands.postHook",
+     "hands.lantern",
+     "hands.disc",
+     "hands.idol"
+    ],
+    "files": 321
+   },
+   "skinned": [
+    {
+     "slot": "spider",
+     "part": "spider.body",
+     "file": "public/models/spider/spider.glb",
+     "pose": [
+      0,
+      4.5,
+      -27
+     ],
+     "inFrame": {
+      "p": [
+       0,
+       4.5,
+       -27
+      ],
+      "aheadM": 39.08494429548468,
+      "fromEyeM": 67.69314957955494,
+      "acrossWidth01": 1.1571352030382103,
+      "downHeight01": -0.8629861110693562,
+      "inFrame": false
+     }
+    },
+    {
+     "slot": "hands",
+     "part": "hands.main",
+     "file": "public/models/hands/hand-right.glb",
+     "pose": [
+      0.06081462128366592,
+      0.7128751596479775,
+      40.22597974414098
+     ],
+     "inFrame": {
+      "p": [
+       0.06081462128366592,
+       0.7128751596479775,
+       40.22597974414098
+      ],
+      "aheadM": 0.3694728855186765,
+      "fromEyeM": 0.44700979840121696,
+      "acrossWidth01": 0.9841351827687274,
+      "downHeight01": 0.41885220617446567,
+      "inFrame": true
+     }
+    },
+    {
+     "slot": "hands",
+     "part": "hands.other",
+     "file": "public/models/hands/hand-left.glb",
+     "pose": [
+      -0.33715903905210265,
+      0.7242820434728597,
+      40.54887193500539
+     ],
+     "inFrame": {
+      "p": [
+       -0.33715903905210265,
+       0.7242820434728597,
+       40.54887193500539
+      ],
+      "aheadM": 0.3169009199382893,
+      "fromEyeM": 0.4089485206519505,
+      "acrossWidth01": -0.08195440123695474,
+      "downHeight01": 0.5421586350976783,
+      "inFrame": false
+     }
+    }
+   ],
+   "notModels": [
+    {
+     "slot": "boardwalk",
+     "is": "standin",
+     "part": "boardwalk.swamp-water-boardwalk",
+     "shape": "water"
+    },
+    {
+     "slot": "causeway",
+     "is": "standin",
+     "part": "causeway.swamp-water-causeway-left",
+     "shape": "water"
+    },
+    {
+     "slot": "causeway",
+     "is": "standin",
+     "part": "causeway.swamp-water-causeway-right",
+     "shape": "water"
+    },
+    {
+     "slot": "causeway",
+     "is": "standin",
+     "part": "causeway.bed-beside-the-causeway",
+     "shape": "box"
+    },
+    {
+     "slot": "crossing",
+     "is": "standin",
+     "part": "crossing.swamp-water-crossing",
+     "shape": "water"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.water-of-the-flooded-room",
+     "shape": "water"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.floor-joined-where-the-layout-lists-none-1",
+     "shape": "box"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.floor-joined-where-the-layout-lists-none-2",
+     "shape": "box"
+    },
+    {
+     "slot": "flooded",
+     "is": "standin",
+     "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+     "shape": "box"
+    },
+    {
+     "slot": "gate",
+     "is": "standin",
+     "part": "gate.water-round-the-forecourt-left",
+     "shape": "water"
+    },
+    {
+     "slot": "gate",
+     "is": "standin",
+     "part": "gate.water-round-the-forecourt-right",
+     "shape": "water"
+    },
+    {
+     "slot": "heart",
+     "is": "standin",
+     "part": "heart.water-at-the-foot-of-the-steps",
+     "shape": "water"
+    },
+    {
+     "slot": "heart",
+     "is": "standin",
+     "part": "heart.puddle-in-front-of-the-altar",
+     "shape": "water"
+    },
+    {
+     "slot": "landing",
+     "is": "standin",
+     "part": "landing.swamp-water-landing",
+     "shape": "water"
+    },
+    {
+     "slot": "sideroom",
+     "is": "standin",
+     "part": "sideroom.water-in-the-side-passage",
+     "shape": "water"
+    }
+   ],
+   "carried": [
+    {
+     "part": "hands.sheath",
+     "file": "public/models/hands/sheath.glb",
+     "pose": [
+      0.16933922084755854,
+      0.25,
+      40.49358464263678
+     ],
+     "corners": 25296,
+     "cornersBefore": 25296,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 0.6385441636382904,
+     "acrossWidth01": [
+      0.6680948254563109,
+      0.819673690981892
+     ],
+     "downHeight01": [
+      1.728148012389402,
+      2.045552410517046
+     ]
+    },
+    {
+     "part": "hands.machete",
+     "file": "public/models/hands/machete.glb",
+     "pose": [
+      0.02665010688748448,
+      0.6499999999999999,
+      40.22893427562912
+     ],
+     "corners": 49380,
+     "cornersBefore": 49380,
+     "cornersInFrame": 48390,
+     "nearestFromEyeM": 0.4259189834869069,
+     "acrossWidth01": [
+      0.6990496013420943,
+      0.9492863010625432
+     ],
+     "downHeight01": [
+      -0.08627827866496107,
+      0.8133870950755533
+     ]
+    },
+    {
+     "part": "hands.beltHook",
+     "file": "public/models/hands/belt-hook.glb",
+     "pose": [
+      -0.16933922084755854,
+      0.334,
+      40.70641535736322
+     ],
+     "corners": 4260,
+     "cornersBefore": 4260,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 0.6158008200792626,
+     "acrossWidth01": [
+      0.1170164275390414,
+      0.20182125543522011
+     ],
+     "downHeight01": [
+      1.775601397484276,
+      1.9044908226519333
+     ]
+    },
+    {
+     "part": "hands.postHook",
+     "file": "public/models/hands/post-hook.glb",
+     "pose": [
+      3.63110710771242,
+      0.16000000000000006,
+      64.3066648189442
+     ],
+     "corners": 4656,
+     "cornersBefore": 0,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": null,
+     "acrossWidth01": null,
+     "downHeight01": null
+    },
+    {
+     "part": "hands.lantern",
+     "file": "public/models/hands/lantern.glb",
+     "pose": [
+      -0.34589617897714425,
+      0.6249999999999999,
+      40.46304806182821
+     ],
+     "corners": 191976,
+     "cornersBefore": 191976,
+     "cornersInFrame": 189154,
+     "nearestFromEyeM": 0.4305208006866876,
+     "acrossWidth01": [
+      0.005696859058573922,
+      0.35649372700278537
+     ],
+     "downHeight01": [
+      0.34990272147516316,
+      1.120577119898925
+     ]
+    },
+    {
+     "part": "hands.disc",
+     "file": "public/models/hands/disc.glb",
+     "pose": [
+      1.3,
+      -1.54,
+      23
+     ],
+     "corners": 149748,
+     "cornersBefore": 149748,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 17.618842391620124,
+     "acrossWidth01": [
+      1.10611397087504,
+      1.1372004842892522
+     ],
+     "downHeight01": [
+      -0.3516777455912411,
+      -0.3311998765775568
+     ]
+    },
+    {
+     "part": "hands.idol",
+     "file": "public/models/hands/idol.glb",
+     "pose": [
+      -0.1,
+      0.25,
+      -46.9
+     ],
+     "corners": 45072,
+     "cornersBefore": 45072,
+     "cornersInFrame": 0,
+     "nearestFromEyeM": 87.36262232399434,
+     "acrossWidth01": [
+      1.1093821234925478,
+      1.113581763412999
+     ],
+     "downHeight01": [
+      -0.6860269134658954,
+      -0.6768082210412836
+     ]
+    }
+   ],
+   "rayStraightDownThroughTheDeck": {
+    "lengthM": 3.3,
+    "cuts": [
+     {
+      "kind": "scene",
+      "name": "world/layout.json: Boardwalk, last run to the break (area 2)",
+      "atM": 1.65
+     },
+     {
+      "kind": "ground",
+      "name": "floor boardwalk.boardwalk-last-run-to-the-break",
+      "atM": 1.65
+     },
+     {
+      "kind": "water",
+      "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+      "atM": 2.1500000000000004
+     },
+     {
+      "kind": "water",
+      "name": "world/layout.json: Bed under the boardwalk (area 2)",
+      "atM": 3.15
+     },
+     {
+      "kind": "scene",
+      "name": "boardwalk.bed-under-the-boardwalk: public/models/boardwalk/bed-under-the-boardwalk.glb",
+      "atM": 3.1546574115753176
+     }
+    ]
+   },
+   "rays": [
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 1, its middle",
+     "p": [
+      -1.2547671543251884,
+      -1.105,
+      38.625883828260136
+     ],
+     "aheadM": 3.111328412818276,
+     "fromEyeM": 3.113615305572959,
+     "acrossWidth01": 0.49724015274367667,
+     "downHeight01": 0.45156620877037507,
+     "inFrame": true,
+     "overWaterM": 0.09499999999999997,
+     "lengthM": 3.113615305572959,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.7104089083560722,
+      "atM": 1.7514086093847896
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.4560172479519961,
+       "atM": 2.2838368266377658
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.7104089083560722,
+       "atM": 1.7514086093847896
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.874540177914627,
+       "atM": 0.6772113289621187
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.9084692856583572,
+       "atM": 1.2843663135488457
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.8767568559038
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2521061071230515
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2580352803575295
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 1, its top",
+     "p": [
+      -1.2547671543251884,
+      -1.06,
+      38.625883828260136
+     ],
+     "aheadM": 3.0803607015118875,
+     "fromEyeM": 3.084100398997768,
+     "acrossWidth01": 0.4972124072419757,
+     "downHeight01": 0.43762385075453525,
+     "inFrame": true,
+     "overWaterM": 0.1399999999999999,
+     "lengthM": 3.084100398997768,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.7281793203884491,
+      "atM": 1.7440587756332377
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.48102055877074623,
+       "atM": 2.2791501948593504
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.7281793203884491,
+       "atM": 1.7440587756332377
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.8790937248130584,
+       "atM": 0.6707918367820145
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.9224902768450703,
+       "atM": 1.273733464786078
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.87294337474125
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2519995610341225
+      },
+      {
+       "part": "hands.other",
+       "m": 0.25835121560719293
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 2, its middle",
+     "p": [
+      -1.0501316811412629,
+      -1.105,
+      38.922066749973716
+     ],
+     "aheadM": 2.850378686034341,
+     "fromEyeM": 2.853289599616615,
+     "acrossWidth01": 0.5009136249389965,
+     "downHeight01": 0.5573635341008506,
+     "inFrame": true,
+     "overWaterM": 0.09499999999999997,
+     "lengthM": 2.853289599616615,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.5788097807588181,
+      "atM": 1.7833059997603846
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.26424555420574475,
+       "atM": 2.3140178652890753
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.5788097807588181,
+       "atM": 1.7833059997603846
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.7983899689807048,
+       "atM": 1.3553125598178921
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.8372124658292455,
+       "atM": 0.7218822687030036
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.1682528569081
+      },
+      {
+       "part": "hands.main",
+       "m": 0.25325094472746307
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2587000079290081
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the rig's eye bump 2, its top",
+     "p": [
+      -1.0501316811412629,
+      -1.06,
+      38.922066749973716
+     ],
+     "aheadM": 2.8194109747279525,
+     "fromEyeM": 2.821052381520121,
+     "acrossWidth01": 0.5009236599688687,
+     "downHeight01": 0.5432927969695219,
+     "inFrame": true,
+     "overWaterM": 0.1399999999999999,
+     "lengthM": 2.821052381520121,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.5967928286754989,
+      "atM": 1.7786735265484364
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.2898385910994562,
+       "atM": 2.310441900464979
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.5967928286754989,
+       "atM": 1.7786735265484364
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8133385434180026,
+       "atM": 1.3470525121758579
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.8417603231748432,
+       "atM": 0.7165473049061107
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.16445617652825
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2526290798454052
+      },
+      {
+       "part": "hands.other",
+       "m": 0.25867702813748367
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's -x side, the mean of its 130 points",
+     "p": [
+      -1.1238289856872692,
+      -1.194176064805796,
+      38.48254603095945
+     ],
+     "aheadM": 3.2102036012063837,
+     "fromEyeM": 3.21622354586284,
+     "acrossWidth01": 0.538950484383854,
+     "downHeight01": 0.4645761362369453,
+     "inFrame": true,
+     "overWaterM": 0.0058239351942039885,
+     "lengthM": 3.21622354586284,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.7324715868703604,
+      "atM": 1.7029903675343738
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.44909256137266207,
+       "atM": 2.285126829335548
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.7324715868703604,
+       "atM": 1.7029903675343738
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.8381235073811076,
+       "atM": 0.7204340742732762
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8941725683526338,
+       "atM": 1.2977462007556562
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.7392612321039
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2303679564182506
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2757953384257363
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's -x side, its highest point",
+     "p": [
+      -1.1208825241906424,
+      -1.1531220603537191,
+      38.47480583626976
+     ],
+     "aheadM": 3.185568884694691,
+     "fromEyeM": 3.19310981134936,
+     "acrossWidth01": 0.5407340911459225,
+     "downHeight01": 0.4510647477612459,
+     "inFrame": true,
+     "overWaterM": 0.04687793964628084,
+     "lengthM": 3.19310981134936,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.7507571724952121,
+      "atM": 1.6955413098265102
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.4739503149780705,
+       "atM": 2.2798804053034427
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.7507571724952121,
+       "atM": 1.6955413098265102
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.8415782465407725,
+       "atM": 0.7168531526479313
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.907845993888746,
+       "atM": 1.2884198088794667
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.72795726294495
+      },
+      {
+       "part": "hands.main",
+       "m": 0.2292217043315958
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2767813119873048
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's +x side, the mean of its 130 points",
+     "p": [
+      -0.8751022911663157,
+      -1.194176064805796,
+      38.83626798270772
+     ],
+     "aheadM": 2.8968852659086086,
+     "fromEyeM": 2.9110214093531694,
+     "acrossWidth01": 0.5486819978474513,
+     "downHeight01": 0.5909731502236577,
+     "inFrame": true,
+     "overWaterM": 0.0058239351942039885,
+     "lengthM": 2.9110214093531694,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.5848111179193064,
+      "atM": 1.7364242706791657
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.24848772835922314,
+       "atM": 2.296795891979651
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.5848111179193064,
+       "atM": 1.7364242706791657
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.7608741707897282,
+       "atM": 1.381279658738079
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.784919366258015,
+       "atM": 0.7786982270019729
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.0878478009983
+      },
+      {
+       "part": "hands.main",
+       "m": 0.23051463673626113
+      },
+      {
+       "part": "hands.other",
+       "m": 0.2794324464250451
+      }
+     ]
+    },
+    {
+     "group": "eyes",
+     "name": "the skin's eye on the file's +x side, its highest point",
+     "p": [
+      -0.8668216856596449,
+      -1.1531220603537191,
+      38.83611363976493
+     ],
+     "aheadM": 2.865531185700627,
+     "fromEyeM": 2.878506092975942,
+     "acrossWidth01": 0.5509822712595547,
+     "downHeight01": 0.5800760950755829,
+     "inFrame": true,
+     "overWaterM": 0.04687793964628084,
+     "lengthM": 2.878506092975942,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.600584971034607,
+      "atM": 1.729982161878541
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.2693894992479449,
+       "atM": 2.2956086091483137
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.600584971034607,
+       "atM": 1.729982161878541
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.7725501561743318,
+       "atM": 1.3759259124425
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.7867618046921322,
+       "atM": 0.7771966451035044
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.08406031753823
+      },
+      {
+       "part": "hands.main",
+       "m": 0.22861111506500625
+      },
+      {
+       "part": "hands.other",
+       "m": 0.28029925915158593
+      }
+     ]
+    },
+    {
+     "group": "nose",
+     "name": "the rig's nose point (on its line, at the body's middle height)",
+     "p": [
+      -0.5728486804046735,
+      -1.35,
+      38.35942272464323
+     ],
+     "aheadM": 3.180369649410344,
+     "fromEyeM": 3.261647150978558,
+     "acrossWidth01": 0.6587687908459363,
+     "downHeight01": 0.5612644766793683,
+     "inFrame": true,
+     "overWaterM": -0.15000000000000013,
+     "lengthM": 3.261647150978558,
+     "cuts": [
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+       "atM": 3.0489310324364784
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, crossing (area 2a)",
+       "atM": 3.0489310324364784
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.7215789795457496,
+      "atM": 1.625931104762811
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.4801410558189657,
+       "atM": 2.2342282984203123
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.6922429611722483,
+       "atM": 0.9230461437269318
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.7215789795457496,
+       "atM": 1.625931104762811
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.7894696068670647,
+       "atM": 1.3992466277698015
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.62320317166215
+      },
+      {
+       "part": "hands.main",
+       "m": 0.16989996828010537
+      },
+      {
+       "part": "hands.other",
+       "m": 0.3208945950632022
+      }
+     ]
+    },
+    {
+     "group": "nose",
+     "name": "the top of the rig's first piece over the nose point",
+     "p": [
+      -0.5728486804046735,
+      -1.1500000000000001,
+      38.35942272464323
+     ],
+     "aheadM": 3.0427353769375065,
+     "fromEyeM": 3.123834524664606,
+     "acrossWidth01": 0.6659504955663338,
+     "downHeight01": 0.5034942541986958,
+     "inFrame": true,
+     "overWaterM": 0.04999999999999982,
+     "lengthM": 3.123834524664606,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.79357307358181,
+      "atM": 1.593155607578949
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.5647629900927449,
+       "atM": 2.2147986779872055
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.7101160096140662,
+       "atM": 0.9105977639397326
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.79357307358181,
+       "atM": 1.593155607578949
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8504911008049733,
+       "atM": 1.3635537700161005
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.60567654181497
+      },
+      {
+       "part": "hands.main",
+       "m": 0.16225647728390782
+      },
+      {
+       "part": "hands.other",
+       "m": 0.3234491302619684
+      }
+     ]
+    },
+    {
+     "group": "nose",
+     "name": "the skin's first joint (the nose)",
+     "p": [
+      -0.5728486804046737,
+      -1.0429,
+      38.35942272464323
+     ],
+     "aheadM": 2.969032224028302,
+     "fromEyeM": 3.0528662839185317,
+     "acrossWidth01": 0.6700700449100889,
+     "downHeight01": 0.4703562610098484,
+     "inFrame": true,
+     "overWaterM": 0.15710000000000002,
+     "lengthM": 3.0528662839185317,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.8341160862879182,
+      "atM": 1.5722261362180439
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.6150051384455872,
+       "atM": 2.2011165907052614
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 0.7210817203776086,
+       "atM": 0.9021219868979261
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.8341160862879182,
+       "atM": 1.5722261362180439
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8847489874615818,
+       "atM": 1.3417347317821946
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 65.59653980904214
+      },
+      {
+       "part": "hands.main",
+       "m": 0.1587108258692428
+      },
+      {
+       "part": "hands.other",
+       "m": 0.32506405715552694
+      }
+     ]
+    },
+    {
+     "group": "tail root",
+     "name": "the skin's joint at which bone tail-1 begins",
+     "p": [
+      -2.436065604600679,
+      -1.5197,
+      39.593286849192616
+     ],
+     "aheadM": 3.2584563246223115,
+     "fromEyeM": 3.612105353935154,
+     "acrossWidth01": 0.16537485782745714,
+     "downHeight01": 0.6220638856813907,
+     "inFrame": true,
+     "overWaterM": -0.3197000000000001,
+     "lengthM": 3.612105353935154,
+     "cuts": [
+      {
+       "kind": "carried",
+       "name": "hands.lantern: public/models/hands/lantern.glb",
+       "atM": 0.4917557513943145
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+       "atM": 3.1445222136132247
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, crossing (area 2a)",
+       "atM": 3.1445222136132247
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.660343395892115,
+      "atM": 1.7356166225658416
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.660343395892115,
+       "atM": 1.7356166225658416
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.739926485796783,
+       "atM": 1.5080539852679269
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.9110879643037705,
+       "atM": 2.0625121570969727
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 1.0370973628691005,
+       "atM": 0.3828831675171263
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.90917020183983
+      },
+      {
+       "part": "hands.main",
+       "m": 0.38604714065105866
+      },
+      {
+       "part": "hands.other",
+       "m": 0.10222697207879884
+      }
+     ]
+    },
+    {
+     "group": "tail root",
+     "name": "the top of the rig's body over that joint",
+     "p": [
+      -2.436065604600679,
+      -1.1500000000000001,
+      39.593286849192616
+     ],
+     "aheadM": 3.0040393719562712,
+     "fromEyeM": 3.370146435680059,
+     "acrossWidth01": 0.13703491336742896,
+     "downHeight01": 0.5190492555547446,
+     "inFrame": true,
+     "overWaterM": 0.04999999999999982,
+     "lengthM": 3.370146435680059,
+     "cuts": [],
+     "nearDeck": {
+      "leastM": 0.7926903457587603,
+      "atM": 1.6850732178400294
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.7926903457587603,
+       "atM": 1.6850732178400294
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.8506116890293816,
+       "atM": 1.4491629673424253
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 1.0262740169136657,
+       "atM": 2.008607275665315
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 1.0590738501966015,
+       "atM": 0.3167937649539255
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.87692254439322
+      },
+      {
+       "part": "hands.main",
+       "m": 0.39162162137576406
+      },
+      {
+       "part": "hands.other",
+       "m": 0.0867907807630278
+      }
+     ]
+    },
+    {
+     "group": "beside",
+     "name": "the rig's middle (the look point's rule)",
+     "p": [
+      -2.1360363227818837,
+      -1.35,
+      39.43944327755839
+     ],
+     "aheadM": 3.1203571376758523,
+     "fromEyeM": 3.346571839696254,
+     "acrossWidth01": 0.2274315403096417,
+     "downHeight01": 0.585600082855791,
+     "inFrame": true,
+     "overWaterM": -0.15000000000000013,
+     "lengthM": 3.346571839696254,
+     "cuts": [
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+       "atM": 3.128317154498672
+      },
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, crossing (area 2a)",
+       "atM": 3.128317154498672
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.6103017284906692,
+      "atM": 1.7887426483176476
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.6103017284906692,
+       "atM": 1.7887426483176476
+      },
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.7765306756367911,
+       "atM": 1.4557587502678704
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 0.7856799465840926,
+       "atM": 2.1150334026880326
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 1.0150237368704211,
+       "atM": 0.4384009110002093
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 66.73068839899781
+      },
+      {
+       "part": "hands.main",
+       "m": 0.36793135791383347
+      },
+      {
+       "part": "hands.other",
+       "m": 0.12902696084903553
+      }
+     ]
+    },
+    {
+     "group": "beside",
+     "name": "the skin's last joint (the tip of the tail)",
+     "p": [
+      -3.5752749731793623,
+      -1.7664,
+      40.5298208212294
+     ],
+     "aheadM": 3.2926865069869438,
+     "fromEyeM": 4.490695403940864,
+     "acrossWidth01": -0.14839466439656457,
+     "downHeight01": 0.739368751536456,
+     "inFrame": false,
+     "overWaterM": -0.5664,
+     "lengthM": 4.490695403940864,
+     "cuts": [
+      {
+       "kind": "water",
+       "name": "world/layout.json: Swamp water, boardwalk (area 2)",
+       "atM": 3.5543348249421514
+      }
+     ],
+     "nearDeck": {
+      "leastM": 0.8903325166322164,
+      "atM": 1.5560259574655093
+     },
+     "nearestOfTheArea": [
+      {
+       "name": "Fallen branch across the planks",
+       "leastM": 0.7991927764794352,
+       "atM": 1.4774387878965445
+      },
+      {
+       "name": "Boardwalk, last run to the break",
+       "leastM": 0.8903325166322164,
+       "atM": 1.5560259574655093
+      },
+      {
+       "name": "Loose plank standing on end at the break",
+       "leastM": 1.0987034326477936,
+       "atM": 0.12349412360837377
+      },
+      {
+       "name": "Snapped posts at the break",
+       "leastM": 1.4441851817797557,
+       "atM": 1.7334084259211737
+      }
+     ],
+     "skinnedPosePointsFromRayM": [
+      {
+       "part": "spider.body",
+       "m": 67.69314957955494
+      },
+      {
+       "part": "hands.main",
+       "m": 0.4354818015973562
+      },
+      {
+       "part": "hands.other",
+       "m": 0.050932155307738036
+      }
+     ]
+    }
+   ],
+   "clearOfScene": {
+    "eyes": true,
+    "nose": true,
+    "tail root": true
+   },
+   "clearOfSceneAndCarried": {
+    "eyes": true,
+    "nose": true,
+    "tail root": false
+   },
+   "clearScene": true,
+   "clearSceneAndCarried": false,
+   "skin": {
+    "whole": {
+     "points": 14527,
+     "inFrame": 12703,
+     "cutByScene": 1210,
+     "cutByCarried": 3044,
+     "cutBySceneOrCarried": 4254,
+     "inFrameAndCutByNeither": 9030,
+     "cutByGround": 69,
+     "sceneBy": {
+      "boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb": 1129,
+      "world/layout.json: Snapped posts at the break (area 2)": 67,
+      "boardwalk.snapped-posts-at-the-break: public/models/boardwalk/snapped-posts-at-the-break.glb": 14
+     },
+     "carriedBy": {
+      "hands.lantern: public/models/hands/lantern.glb": 3044
+     },
+     "groundBy": {
+      "solid boardwalk.snapped-posts-at-the-break": 69
+     }
+    },
+    "wholeAcrossWidth01": [
+     -0.11506020227325053,
+     0.6803502689291586
+    ],
+    "wholeDownHeight01": [
+     0.42000991895766826,
+     0.9248968415442935
+    ],
+    "overTheWater": {
+     "points": 1076,
+     "inFrame": 1076,
+     "cutByScene": 57,
+     "cutByCarried": 2,
+     "cutBySceneOrCarried": 59,
+     "inFrameAndCutByNeither": 1017,
+     "cutByGround": 0,
+     "sceneBy": {
+      "boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb": 57
+     },
+     "carriedBy": {
+      "hands.lantern: public/models/hands/lantern.glb": 2
+     },
+     "groundBy": {}
+    },
+    "overTheWaterAcrossWidth01": [
+     0.24649794398807523,
+     0.6685359743641812
+    ],
+    "overTheWaterDownHeight01": [
+     0.44333966159035315,
+     0.6064700936036277
+    ],
+    "eyesOverTheWater": {
+     "points": 154,
+     "inFrame": 154,
+     "cutByScene": 0,
+     "cutByCarried": 0,
+     "cutBySceneOrCarried": 0,
+     "inFrameAndCutByNeither": 154,
+     "cutByGround": 0,
+     "sceneBy": {},
+     "carriedBy": {},
+     "groundBy": {}
+    },
+    "overTheWaterByPart": {
+     "head": {
+      "points": 828,
+      "inFrame": 828,
+      "cutByScene": 0,
+      "cutByCarried": 0,
+      "cutBySceneOrCarried": 0,
+      "inFrameAndCutByNeither": 828,
+      "cutByGround": 0,
+      "sceneBy": {},
+      "carriedBy": {},
+      "groundBy": {}
+     },
+     "trunk": {
+      "points": 248,
+      "inFrame": 248,
+      "cutByScene": 57,
+      "cutByCarried": 2,
+      "cutBySceneOrCarried": 59,
+      "inFrameAndCutByNeither": 189,
+      "cutByGround": 0,
+      "sceneBy": {
+       "boardwalk.torn-planks-at-the-break: public/models/boardwalk/torn-planks-at-the-break.glb": 57
+      },
+      "carriedBy": {
+       "hands.lantern: public/models/hands/lantern.glb": 2
+      },
+      "groundBy": {}
+     },
+     "tail": {
+      "points": 0,
+      "inFrame": 0,
+      "cutByScene": 0,
+      "cutByCarried": 0,
+      "cutBySceneOrCarried": 0,
+      "inFrameAndCutByNeither": 0,
+      "cutByGround": 0,
+      "sceneBy": {},
+      "carriedBy": {},
+      "groundBy": {}
+     }
+    }
+   }
+  }
+ ],
+ "firstClearOfTheScene": 404,
+ "firstClearOfTheSceneAndTheCarriedThings": null
+}
