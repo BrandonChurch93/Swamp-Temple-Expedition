@@ -642,10 +642,10 @@ describe('the least reach of the stronger shadow for a line drawn small', () => 
     // shadow. How much: a dated measure, a probe of Dec 10, 2026 on these pictures (the 8 messages of the config, every third
     // pixel each way; agent/core-state-report, red-green/W-probe-card.txt). Its highest figures stand here as ceilings, so
     // that it grows by no change unseen: the places of one message, and the widened shadow there of 255. At 4 pixels a capital
-    // and the least 3 (the number the key started at): 673 to 1,634 places, 17 to 26 of 255. At the most the bound allows, at
+    // and the key's own number, look.leastReachPx (these were measured at 3, where the key started): 673 to 1,634 places, 17 to 26 of 255. At the most the bound allows, at
     // 9 and at 4 pixels a capital (no number of the key gives more): 2,964 to 6,947 places, 95 to 105 of 255.
     const CEILINGS = [
-      { capitalPx: 4, least: 3, places: 1634, shadow: 26 },
+      { capitalPx: 4, least: look.leastReachPx, places: 1634, shadow: 26 },
       { capitalPx: 9, least: 1e9, places: 6947, shadow: 105 },
       { capitalPx: 4, least: 1e9, places: 6947, shadow: 105 },
     ];
