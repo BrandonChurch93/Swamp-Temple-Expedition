@@ -1,0 +1,59 @@
+MEASURE for n3669 (tools_builder). Nothing drawn: far's six records read as text from agent/scenes-far-proof adea5ebcb torrents9/{A,B}/escape.test.{plain,ids,standins}.json;
+the lists made in node by the page's own seam (walkSeam, WorldRun, seam.picture) on a tree whose src, world and config are main 8b2bb151c.
+
+1. The list in node, the page's own start (preset start, tick 0): 15 stand-in pieces of 15 parts; 325 models of 320 parts; parts of the escape in it: 0
+2. The list in node, the state of escape.test (preset escape, tick 900): 16 stand-in pieces of 16 parts; 321 models of 318 parts; parts of the escape in it:
+     escape.falling-blocks-in-the-hall pieces 0 models 1
+     escape.flat-boat-waiting pieces 0 models 1
+     escape.the-rising-water pieces 1 models 0
+     escape.torrents-through-the-side-walls-of-the-hall pieces 0 models 1
+   stand-in names at the view's state and not at the start: ['escape.the-rising-water'] ; at the start and not at the view's state: []
+
+3. record A plain    (before, main 8b2bb151c): commit 8b2bb151c; address {"scene": "world"}; view escape.test state {"preset": "escape", "tick": 900} tick 900 ofState True; drawn.tick 900 drawn.preset start drawn.standIn True
+     standIns: 15 names, pieces 15; the torrents among them: False; escape.the-rising-water among them: False; names equal to the start's stand-in names in node: True; names not in the start's: 0
+     things: {"standInPieces": 15, "standInParts": 15, "builtModels": 325, "builtParts": 320, "builtLeftOut": 0}
+     things equal to the start's list in node: True; equal to the list at the view's state in node: False
+3. record A ids      (before, main 8b2bb151c): commit 8b2bb151c; address {"scene": "world"}; view escape.test state {"preset": "escape", "tick": 900} tick 900 ofState True; drawn.tick 900 drawn.preset start drawn.standIn True
+     standIns: 15 names, pieces 15; the torrents among them: False; escape.the-rising-water among them: False; names equal to the start's stand-in names in node: True; names not in the start's: 0
+     things: {"standInPieces": 15, "standInParts": 15, "builtModels": 325, "builtParts": 320, "builtLeftOut": 0}
+     things equal to the start's list in node: True; equal to the list at the view's state in node: False
+3. record A standins (before, main 8b2bb151c): commit 8b2bb151c; address {"scene": "world"}; view escape.test state {"preset": "escape", "tick": 900} tick 900 ofState True; drawn.tick 900 drawn.preset start drawn.standIn True
+     standIns: 15 names, pieces 15; the torrents among them: False; escape.the-rising-water among them: False; names equal to the start's stand-in names in node: True; names not in the start's: 0
+     things: {"standInPieces": 15, "standInParts": 15, "builtModels": 325, "builtParts": 320, "builtLeftOut": 0}
+     things equal to the start's list in node: True; equal to the list at the view's state in node: False
+3. record B plain    (after, agent/scenes-far-flag d35e6bca9): commit d35e6bca9; address {"scene": "world"}; view escape.test state {"preset": "escape", "tick": 900} tick 900 ofState True; drawn.tick 900 drawn.preset start drawn.standIn True
+     standIns: 23 names, pieces 23; the torrents among them: False; escape.the-rising-water among them: False; names equal to the start's stand-in names in node: False; names not in the start's: 8
+     things: {"standInPieces": 15, "standInParts": 15, "builtModels": 325, "builtParts": 320, "builtLeftOut": 0}
+     things equal to the start's list in node: True; equal to the list at the view's state in node: False
+3. record B ids      (after, agent/scenes-far-flag d35e6bca9): commit d35e6bca9; address {"scene": "world"}; view escape.test state {"preset": "escape", "tick": 900} tick 900 ofState True; drawn.tick 900 drawn.preset start drawn.standIn True
+     standIns: 23 names, pieces 23; the torrents among them: False; escape.the-rising-water among them: False; names equal to the start's stand-in names in node: False; names not in the start's: 8
+     things: {"standInPieces": 15, "standInParts": 15, "builtModels": 325, "builtParts": 320, "builtLeftOut": 0}
+     things equal to the start's list in node: True; equal to the list at the view's state in node: False
+3. record B standins (after, agent/scenes-far-flag d35e6bca9): commit d35e6bca9; address {"scene": "world"}; view escape.test state {"preset": "escape", "tick": 900} tick 900 ofState True; drawn.tick 900 drawn.preset start drawn.standIn True
+     standIns: 23 names, pieces 23; the torrents among them: False; escape.the-rising-water among them: False; names equal to the start's stand-in names in node: False; names not in the start's: 8
+     things: {"standInPieces": 15, "standInParts": 15, "builtModels": 325, "builtParts": 320, "builtLeftOut": 0}
+     things equal to the start's list in node: True; equal to the list at the view's state in node: False
+
+4. Every view of the config that names a state, the list in node at that state (pieces, parts, models, model parts; stand-in names beside the start's):
+   landing.test     start                  tick 600 : 15 of 15; 325 of 320; + []
+   boardwalk.test   setback.boardwalk.end  tick 479 : 15 of 15; 325 of 320; + []
+   boardwalk.look   setback.boardwalk.end  tick 479 : 15 of 15; 325 of 320; + []
+   crossing.test    crossing               tick 0   : 15 of 15; 324 of 319; + []
+   crossing.walker  crossing               tick 0   : 15 of 15; 324 of 319; + []
+   causeway.test    causeway               tick 0   : 15 of 15; 325 of 320; + []
+   causeway.head    causeway               tick 0   : 15 of 15; 325 of 320; + []
+   gate.test        gate                   tick 0   : 15 of 15; 325 of 320; + []
+   logrun.test      logrun                 tick 135 : 15 of 15; 325 of 320; + []
+   roots.test       roots                  tick 0   : 15 of 15; 324 of 320; + []
+   roots.walker     roots                  tick 0   : 15 of 15; 324 of 320; + []
+   roots.murals     setback.roots.cutWebs  tick 0   : 15 of 15; 321 of 317; + []
+   flooded.test     flooded                tick 0   : 15 of 15; 320 of 316; + []
+   flooded.under    flooded                tick 0   : 15 of 15; 320 of 316; + []
+   sideroom.test    sideroom               tick 0   : 15 of 15; 320 of 316; + []
+   heart.test       heart                  tick 0   : 15 of 15; 320 of 316; + []
+   escape.test      escape                 tick 900 : 16 of 16; 321 of 318; + ['escape.the-rising-water']
+   escape.walker    escape                 tick 900 : 16 of 16; 321 of 318; + ['escape.the-rising-water']
+   alligator.test   setback.boardwalk.end  tick 479 : 15 of 15; 325 of 320; + []
+   spider.test      roots.rears            tick 60  : 15 of 15; 321 of 317; + []
+   spider.walker    roots.rears            tick 60  : 15 of 15; 321 of 317; + []
+   hands.test       boardwalk              tick 0   : 15 of 15; 325 of 320; + []

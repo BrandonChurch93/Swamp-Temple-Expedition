@@ -1,0 +1,47 @@
+// SCRATCH (n3669): the world's list as the page's seam makes it, at the page's own start and at a view's state. Nothing is drawn.
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { it } from 'vitest';
+import { gatherDrawings, gatherFolders, gatherHandsSlots, gatherRigSlots, WorldRun } from '../../../src/capture/world.ts';
+import { walkSeam } from '../../../src/capture/walked.ts';
+import { START_PRESET } from '../../../src/capture/presets.ts';
+import { readWalkSources } from '../../../src/walk/sources-node.ts';
+import { makeWorld } from '../../../src/walk/state.ts';
+import { gatherSystems } from '../../../src/walk/systems.ts';
+
+const ROOT = resolve(__dirname, '..', '..', '..');
+it('lists', () => {
+  const sources = readWalkSources(ROOT);
+  const config = sources.config as any;
+  const world = makeWorld(sources, gatherSystems());
+  const seam = walkSeam(world, gatherDrawings(), { roundSides: config.engine.standInRoundSidesCount, rigSlots: gatherRigSlots(), handsSlots: gatherHandsSlots(), folders: gatherFolders() });
+  const at = (preset: string, tick: number, leave?: any) => {
+    const run = new WorldRun(seam as any, config.seed, preset, config.clock.tickHz);
+    run.goTo(tick);
+    const things = (seam as any).picture(run.state, leave).things as any[];
+    const parts = new Map<string, { pieces: number; models: number }>();
+    for (const t of things) {
+      if (t.is !== 'standin' && t.is !== 'model') continue;
+      const have = parts.get(t.part) ?? { pieces: 0, models: 0 };
+      if (t.is === 'standin') have.pieces += 1; else have.models += 1;
+      parts.set(t.part, have);
+    }
+    const rows = [...parts.entries()];
+    return {
+      preset, tick, leave: leave ?? null, things: things.length,
+      standInPieces: rows.reduce((n, [, p]) => n + p.pieces, 0), standInParts: rows.filter(([, p]) => p.pieces > 0).length,
+      builtModels: rows.reduce((n, [, p]) => n + p.models, 0), builtParts: rows.filter(([, p]) => p.models > 0).length,
+      standInNames: rows.filter(([, p]) => p.pieces > 0).map(([n]) => n).sort(),
+      escapeParts: rows.filter(([n]) => n.startsWith('escape.')).map(([n, p]) => `${n} pieces ${p.pieces} models ${p.models}`).sort(),
+    };
+  };
+  const views = config.views as Record<string, any>;
+  const out: any = { startPreset: START_PRESET, seed: config.seed, rows: [] };
+  out.rows.push(at(START_PRESET, 0));
+  out.rows.push(at(START_PRESET, 0, { hands: true }));
+  for (const [id, v] of Object.entries(views)) {
+    if (!v || !v.state || typeof v.state.preset !== 'string') continue;
+    try { out.rows.push({ view: id, ...at(v.state.preset, v.state.tick) }); } catch (e) { out.rows.push({ view: id, error: (e as Error).message }); }
+  }
+  writeFileSync(resolve(__dirname, 'lists.json'), JSON.stringify(out, null, 1) + '\n');
+});

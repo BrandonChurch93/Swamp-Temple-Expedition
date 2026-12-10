@@ -1,0 +1,165 @@
+THE LIST standIns IN A STILL'S RECORD: how it is made, whether far read it right, what would have to move
+tools_builder, 10:00 PM MT, Dec 9, 2026, for note n3669 (the deputy, 9:47 PM MT). A paper and no more.
+NOTHING LAID: no code, no test, no tracked file changed, nothing drawn, no page opened, no picture opened.
+Every line number is as it reads on main 8b2bb151c.
+MEASURED = read by me in the code by git, or counted by a node run that draws nothing. STATED = another's word.
+UNKNOWN = not measured. Beside this paper: measure.txt (the counts), lists.json (the node run's raw lists), the three
+scratch files of the run as .txt.
+
+IN SHORT
+1. The list is the page's info().standIns, asked as the page opens and before any draw, held in the tool's session,
+   and copied into every record by one line (tools/lib/capture.mjs 114). It is the list of the page's OWN run: the
+   preset the address names, or `start` where it names none, at tick 0. A still of a view names no preset in its
+   address, so its list is the start's at tick 0, whatever state the view names.
+2. Far read it right. MEASURED both ways. And it reaches further than far read:
+   a. asking the page later would not mend it: the page puts its own run back before still() returns;
+   b. the record's count `things`, and the sentence the still prints, are asked after that, so they are of the
+      start too. Far's six records all read 15, 15, 325, 320: the start's counts. The view's state holds 16, 16, 321, 318;
+   c. on main today, with no flag at all, the judged still of escape.test names 15 stand-in parts where its state
+      holds 16. The rising water (escape.the-rising-water, a stand-in piece) is named in no still's record.
+3. Tools alone cannot mend it. One place of the engine's (the page's record of a draw carries the list as the
+   drawer holds it at that draw) and two of tools' (still.mjs 167 and 171 to 180). Six existing test lines of
+   tests/tools/still.test.mjs move; one expect changes its value (line 275). All named in part 3.
+4. The sentence of my flag branch does not rest on info().standIns. It rests on another call, testscene.parts(),
+   which is read at the same wrong state: the page's own run after the still. So it has the same fault.
+
+1. HOW THE LIST IS MADE TODAY, AND WHEN (MEASURED by reading)
+
+In the tool:
+- tools/lib/capture.mjs 103 to 117, recordOf: line 104 `const info = session.info;`, line 114 `standIns: info.standIns,`.
+  Line 115 `...extra` comes after it, so a caller that hands in `standIns` already wins over 114.
+- tools/lib/capture.mjs 152 to 157, openShowcase: `await window.showcase.ready; return window.showcase.info();`.
+  161 to 164: in capture mode setFormat, then info() once more. 166 to 168: held as session.info. No line reads
+  info() again after that.
+- tools/lib/capture.mjs 187 to 200 (readDrawn) and 206 to 216 (drawStill): they return `record: got.record`, the
+  page's own record of the draw. They do not touch session.info.
+- tools/still.mjs 105: the address holds seed, scene, preset and nothing else. A still of a view (--view) hands no
+  preset: the address is { scene: world }. 109: the page is opened. 158: the still is drawn. 167: `things` is made
+  from `window.showcase.testscene?.parts?.()`, asked AFTER the draw. 171 to 180: recordOf(session, { ... drawn:
+  drawn.record, view, things ... }). 192: the printed sentence, standInLine({ drawsWorld, record: drawn.record, things }).
+- The same line 114 serves three more tools through recordOf: tools/budget.mjs 70, tools/determinism.mjs 142,
+  tools/seq.mjs 206. Their records are of runs, not of one state.
+
+In the page:
+- src/capture/interface.ts 745 to 747, info(): `standIns: drawsWorld ? (showWorld(), grey!.standInParts().map(...))`.
+- 295 to 299, showWorld: hands the drawer `seam!.picture(run!.state, leaves())`, the list at the tick `run` stands at.
+- 176 `let preset = presetAsked.value;` (174: `start` where the address names none; src/capture/presets.ts 23).
+  566 to 567: `if (drawsWorld) { startRun(seed, preset);`. That is the page's own run.
+- src/core/standins.ts 963 to 971, standInParts: each part of `standInsOf(this.picture.things)`, once, with its
+  count of pieces. On main it names stand-in PIECES only. Engine's mend agent/core-model-flag 057efa0db makes it
+  read `flaggedOf`, which names a flagged made file too. That mend is NOT in main (git merge-base, MEASURED).
+
+So the moment is: the page's opening, before the first draw. The state is: the address's preset, or the start,
+at tick 0.
+
+2. IS FAR'S READING RIGHT: YES (MEASURED)
+
+2a. By reading. src/capture/interface.ts, still(view), 883 to 993:
+- 918 `const pageRun = run;`
+- 925 to 928 `if (state) { startRun(config.seed, state.preset); run!.goTo(asked ?? state.tick); }`
+- the draw is drawAt, 428 to 466: line 430 hands the drawer the list at the tick; the page's record of the draw is
+  made at 441 to 464 and holds `standIn` (455) and `modelsLeftOut` (463) of that draw, and no list of parts.
+- finally, 988 to 992: "The page's own run stands again": `run = pageRun;`.
+So after a still of a view the page stands at its own start again. Whoever asks info() or testscene.parts() then
+(1136: `showWorld(), grey!.partsOfList()`) gets the start's list. tools/still.mjs 167 asks exactly then.
+A frame is otherwise: loadTake 826 `startRun(wantSeed, wantPreset)`, frame 863 `run.goTo(tick)`, and nothing is put
+back. So after a frame parts() is of the frame's tick, and only info's list, taken at the opening, is of tick 0.
+
+2b. By a node run that draws nothing (4 s; the page's own seam in node: walkSeam, WorldRun, seam.picture; on a tree
+whose src, world and config equal main's; scratch only, the tree clean after). Whole in measure.txt.
+- The page's start (preset start, tick 0): 15 stand-in pieces of 15 parts; 325 models of 320 parts; no part of the
+  escape in the list.
+- The state of escape.test (preset escape, tick 900): 16 pieces of 16 parts; 321 models of 318 parts. The escape's
+  parts in it: the rising water 1 piece; the torrents through the side walls 1 model; the falling blocks 1 model;
+  the flat boat 1 model.
+- Stand-in names at the view's state and not at the start: escape.the-rising-water. The other way: none.
+- Of the 22 views of the config that name a state, 2 differ from the start in stand-in names (escape.test,
+  escape.walker) and 13 differ in the count of models.
+The node list holds the walker's hands. A judged still leaves them out, so I claim no exact model count of a still
+here; the stand-in names do not hang on the hands.
+
+2c. Far's six records, read as text by git (agent/scenes-far-proof adea5ebcb, torrents9/A and B; no picture opened):
+- all six: address { scene: world }; view escape.test, state escape at 900, ofState true; drawn.tick 900.
+- A (main 8b2bb151c): standIns 15 names, equal name for name to the start's list in node. The torrents: not among
+  them. The rising water: not among them.
+- B (agent/scenes-far-flag d35e6bca9): standIns 23 names; 8 are not in main's start list. The torrents: not among
+  them. The rising water: not among them. 23 less 15 is 8: far's nine flags less the one whose part the start's
+  list does not hold.
+- `things` in all six: 15, 15, 325, 320: equal to the start's list in node, not to the view's state.
+- `drawn.preset` in all six reads `start` (interface.ts 453 writes the page's own preset there). The state is right
+  in `view.state` alone.
+Far's pixel counts (1,256,874 after) are STATED by far. Which part its mark pixels of before belong to: UNKNOWN.
+
+2d. Which stills are right today (MEASURED by reading: still.mjs 95 to 105, 143 to 158):
+  --view V            list: the start, tick 0.   things: the start, tick 0.     WRONG wherever V's state is not the start's.
+  --view V --tick n   the same.
+  --preset P          list: P, tick 0.           things: P, tick 0.             RIGHT: the address names P; frame 0 is drawn.
+  --preset P --frame N  list: P, tick 0.         things: P at N's tick.         The two can differ inside one record.
+  --take F --frame N  list: the start, tick 0.   things: the take at N's tick.  The two can differ inside one record.
+
+2e. Who reads the list. tools/lib/parts-core.mjs 307 to 332 and 365 to 370 (a part that is ended): a kept record of a
+view with ofState true is read as "the stand-ins of the list it was drawn from". For a view that list is the
+start's. On main one kept record holds a list (out/keep/batch-15/world-roots-rough-2720x1530.png.record.json): a
+still at the preset roots, tick 0, no view. It is of the right kind. So no kept record is wrong today (MEASURED).
+Two comments say what is not so for a view: tools/still.mjs 165 to 166 ("as the page's own list has it once the
+still is drawn") and tools/lib/still-says.mjs 13 to 14 ("the whole world's at the still's tick"). A third,
+tests/core/page.test.mjs 2989, speaks of "the list as it stands at the view's state"; whether its test asks the
+page inside a still or after one I did not read: UNKNOWN.
+
+NOT TRIED: no page opened, nothing drawn. The page's behaviour is read from its code and counted through its seam.
+
+3. WHAT A STILL'S RECORD WOULD HAVE TO DO
+
+The list has to be taken inside the draw, by the page, because the page puts its run back before the tool can ask.
+
+E. The engine's, one place: src/capture/interface.ts 441 to 464, the page's record of a draw, beside
+   `modelsLeftOut` (463). For a still or a frame of the world it carries the list as the drawer holds it at that
+   draw: the flagged parts (grey.standInParts()) and the parts with their counts (grey.partsOfList(), or its
+   counts alone). Line 430 has just handed the drawer the list of the tick, so no new call is needed.
+   Two things only the engine can say: the cost for each frame of a take (partsOfList measures a ball a part, 958),
+   and its own test lines in tests/core/page.test.mjs. Tools writes none of it.
+   Without the mend 057efa0db this still names no flagged made file: on main standInParts reads pieces alone.
+   So the mend lands before it or with it.
+
+T1. tools/still.mjs 171 to 180: hands `standIns: drawn.record.standIns` to recordOf where the page's record holds a
+    list. capture.mjs 114 need not change (115 lets the caller win). Where the page's record holds none (an older
+    build), the record says in a word that its list is of the page as it opened, never by silence.
+    The shape stays [{ part, unit, pieces }], so parts-core's readers and every fixture stand.
+T2. tools/still.mjs 167: `things` is counted from the list in the page's record of the draw; the page is not asked
+    after the draw. 165 to 166: the comment.
+T3. tools/lib/still-says.mjs 11 to 14: the comment alone; "at the still's tick" becomes true.
+
+Existing test lines that would move, all in tests/tools/still.test.mjs (main's numbers):
+- 41: the fake page answers a list when the tool asks `testscene?.parts`. After: the list lies in the fake record.
+- 61: the fake drawStill's record gains the list.
+- 266 to 271: the helper `ask` hands `parts` to the fake page. After: into the fake record.
+- 275: `expect(allGrey.page.calls.filter((c) => c.asks === 'parts')).toHaveLength(1);`. THE ONE EXPECT WHOSE VALUE
+  CHANGES. After: the page is asked no such thing after the draw (0), and a new expect holds more: a fake page
+  whose list after the draw differs from the list in the draw's record, and the record and the sentence follow
+  the draw's.
+- 263, 264 (the lists) and the expects 274, 279: stay in value.
+- On my flag branch bbf42429e the same lines, and its new 292 to 298 (the helper); its expects 301 to 308 stay.
+Not moving: tests/tools/still-says.test.mjs (thingsOf takes a list); tests/tools/record.test.mjs; the fixtures at
+parts.test.mjs 234 and 339, gate-phase2.test.mjs 354, pictures.test.mjs 371; page.test.mjs 348, 1075 to 1084, 1856
+to 1897 (info().standIns itself does not change).
+None is moved now. Each is named again to the deputy, before and after, before it moves.
+
+4. THE SENTENCE OF MY FLAG BRANCH (agent/tools-still-flag bbf42429e)
+
+It changes tools/lib/still-says.mjs and two test files, nothing else. It does not read info().standIns. It counts
+`flaggedModels` from the list of testscene.parts(), handed in by tools/still.mjs 167. That is another call than the
+record's list, read at the same state: the page's own run, after the still.
+- For --view at a state that is not the start's: it counts the start's list. At escape.test it would count none of
+  the flagged torrents and would miss the rising water. The word STAND-IN is still said; the count is the start's.
+- For --preset and for --take --frame: the list is of the frame's tick. Right.
+So the lead's term under C3 ("a still whose list holds any stand-in piece or flagged model still says STAND-IN and
+their count") is not met by the flag branch at escape.test until E and T2 are laid.
+
+FOR THE LEAD TO RULE
+Q1. E for a still alone, or for each frame of a take too (the cost is the engine's to measure).
+Q2. Whether a record written before the change is told apart by a word, so that parts-core never reads a start's
+    list as a view's.
+Q3. The order: E and T1, T2 in the batch of the flag, or after it with the flag branch's count known to be the
+    start's at escape.test.
+Q4. Whether the records of seq, budget and determinism say in a word which state their list is of. Not needed for
+    far's finding.
