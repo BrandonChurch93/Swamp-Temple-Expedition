@@ -4,6 +4,8 @@ This sheet gathers what the kit says of this one unit, each line with its file a
 
 Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing to the gate, `scenes_near_builder`) by `hero_second_builder`, Dec 9, 2026, 2:29 PM MT. The gathering changes no ownership and no folder.
 
+The unit's owner has not read this sheet (the lead's ruling of Dec 9, 2026, 3:56 PM MT).
+
 ## The unit in the config
 
 `config/showcase.json`, `units.landing` (without `build`, the build's own numbers):
@@ -97,6 +99,20 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 
 > - The fireflies are glow, not lights: each is a small bright point that lights nothing round it, so none belongs to a light group (`look.lightGroups`).
 
+## Things the walker holds or picks up
+
+`kit/02-SUBJECT.md`, Things the walker holds or picks up, line 144:
+
+| Thing | Where it is found | Picture | What it is for |
+|---|---|---|---|
+| Machete | Area 1: stuck in the top of the near mooring post, blade down, wooden grip with a cord loop. | Thing A; scene 01 | Main hand. Cuts vines, hanging roots, webs, reeds and the log ropes; the weapon against the spider. Plan Inputs (manager's reading, to be settled): a start message says to pick it up, and the way forward stays shut until it is held. |
+
+`kit/02-SUBJECT.md`, Things the walker holds or picks up, line 145:
+
+| Thing | Where it is found | Picture | What it is for |
+|---|---|---|---|
+| Lantern | Area 1: lit, hanging on the iron hook of the same mooring post. Tin hurricane lantern with a belt hook. | Thing B; scene 01 | Other hand. Lights dark places, draws insects, makes the spider flinch and the alligator's eyes shine. Clips to the belt to free a hand. Plan Inputs (manager's reading, to be settled): start message; way forward shut until held. |
+
 ## Light by area
 
 `kit/02-SUBJECT.md`, Light by area, line 163:
@@ -134,6 +150,20 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 `kit/02-SUBJECT.md`, Materials, line 220:
 
 > The picture and the crop that show each material best are in `world/inventory.json`.
+
+## What the walker can do
+
+`kit/02-SUBJECT.md`, What the walker can do, line 228:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Pulls the machete out of the mooring post, lifts the lantern off its hook | A hand | Its pick-up message goes |
+
+`kit/02-SUBJECT.md`, What the walker can do, line 240:
+
+| What the walker does | With | What answers |
+| --- | --- | --- |
+| Comes near small life | Nothing | Frogs jump, bats burst out, the snake moves off, fish scatter from the hand |
 
 ## The units
 
@@ -295,6 +325,282 @@ Gathered for the unit's owner (`kit/PROGRESS.md`: `src/scenes/` from the landing
 `kit/02-SUBJECT.md`, Settled differences and rejected directions, line 568:
 
 > - Dry, clean planks; vines as a few smooth green tubes with clean cuts; water as an empty black mirror with nothing on it and nothing under it (Look Round 1).
+
+## The nine moments
+
+`kit/01-BRIEF.md`, The nine moments, line 96:
+
+| # | Moment (the outline's words) | Units | Pictures |
+| --- | --- | --- | --- |
+| 1 | The boat arrives through fog and a wake crosses behind it. | `landing`, `alligator` | `S01` |
+
+## The parts register and fallback chain
+
+`kit/03-METHOD.md`, The parts register and fallback chain, line 87:
+
+| Part or group | Unit | Method section |
+| --- | --- | --- |
+| Small life: frogs, bats, the snake, fireflies, insects, the things under the water | the unit of its area | The creatures |
+
+## Fog and sun shafts
+
+`kit/03-METHOD.md`, Fog and sun shafts, line 191:
+
+> - Planned, the canopy: the canopy is not in the layout. The builder builds it over areas 1 to 4 and places its gaps so that shafts fall where `LOOK` and `S02` show them. Of the outdoor areas only area 1 holds a sun-shaft point in the layout. For areas 2, 2a, 3 and 4 the builder places the gaps from the pictures and logs each in `kit/PROGRESS.md`.
+
+## The creatures
+
+`kit/03-METHOD.md`, The creatures, line 214:
+
+> The spider (`T-E`) is fought in the hall of roots. The alligator (`T-F`) is a presence and is never fought (settled point SP6). Small life: fish, frogs, bats, the snake, fireflies, insects, and the things under the water of the crossing. What each does, how many hits it takes and what it never does: `creatures` and `kit/02-SUBJECT.md`, Creatures.
+
+## 2. What sells the subject
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 31:
+
+> 5. Nothing twice. Every plank, post, vine, root, trunk and carved head differs from its neighbour, and some are broken, fallen or half sunk. Gives it away: two heads with the same face and tilt; a row of matching planks; one trunk copied round the frame.
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 32:
+
+> 6. Vines and roots that are wood. Woody stems with bark, hair roots and hanging moss, in many thicknesses, layered deep. A cut end is pale, fibrous and splintered, and chips lie where it fell. Gives it away: smooth green tubes; a clean flat cut; a root that could pass for a snake.
+
+`kit/04-LOOK.md`, 2. What sells the subject, line 33:
+
+> 7. Size. Buttressed trunks many times the walker's width, carved heads taller than the walker, a temple front under a tree bigger than the temple. Gives it away: a place that reads as a tabletop model; a door or a step sized for nobody.
+
+## The frame interface
+
+`kit/05-ARCHITECTURE.md`, The frame interface, line 170:
+
+> - `fires`: no fire stands in this project but the lantern, and the `fires` lists of `world/layout.json` hold the sun-shaft points. So this view shows which sun shafts are on and how far each one's light reaches. Outside, only area 1 holds a point; the shafts of areas 2, 2a, 3 and 4 come from the gaps of the canopy the builder builds (`kit/03-METHOD.md`, Fog and sun shafts). Inside, areas 5, 7, 7a and 8 hold one each and area 6 holds three. The direction of the sun outside is the layout's top-level key `sun`.
+
+## The approved images
+
+`kit/06-ASSETS.md`, The approved images, line 13:
+
+| File | Key | Target for |
+| --- | --- | --- |
+| `references/approved/Swamp Temple Expedition - R2 A2 - 2720x1530.png` | `LOOK` | `boardwalk`, the look-sample unit, and the look of every outside unit: the fog, the sun rays, the colour and the contrast. Not its alligator, vine stems or carved heads (settled point SP14; `kit/04-LOOK.md`, 1. The bar) |
+
+## Machine checks
+
+`kit/07-QUALITY-BAR.md`, Machine checks, line 53:
+
+| Check | From | What it reads | What fails it |
+| --- | --- | --- | --- |
+| Places start in the state before the walker acts | Phase 2 on stand-ins, then for each unit as it lands | The state at the tick the walker first enters each area, from the route list of `npm run walk` (settled point SP1) | Any of these is not so at first entry: the machete is in the mooring post and the lantern on its hook, the vine curtain closes the boardwalk, the vines close the causeway and cover the door, the round door is shut, the roots cover the murals, the webs are whole, the idol is held in the roots; a picture's state that cannot be reached by doing what the route asks |
+
+## Judged views
+
+`kit/07-QUALITY-BAR.md`, Judged views, line 146:
+
+| Unit | Views | Beside | The clip, along the performer's path |
+| --- | --- | --- | --- |
+| `landing` | `landing.test`, the camera of `S01` | `S01` | The boat nudges the dock; the walker steps off, pulls the machete out of the post and lifts the lantern off its hook |
+
+## R9 · Alive (the creatures and the performer)
+
+`kit/07-QUALITY-BAR.md`, R9 · Alive (the creatures and the performer), line 301:
+
+> - The alligator, which is seen and never fought, and was not in the planning test: does its wake come before it; does it glide with body and tail working, or slide like a log; do its eyes shine only when the lantern is on them; does it go under without a pop. The small ones: do the fish turn together and scatter from the hand, each a little differently; does the snake pour off the statue; do frogs, bats, fireflies and insects each keep their own time.
+
+## 8. In the world
+
+`kit/12-SOUND.md`, 8. In the world, line 155:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A01 Swamp at dusk | Frogs and insects in chorus, steady and wide, no single call standing out. Outside, all the way to the gate. Two takes joined into one long bed. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 156:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A02 Insect layer | Crickets and katydids, higher and closer. Outside, over A01. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 157:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A03 Canopy air | Light wind through leaves and hanging moss. Outside. Units: `landing`, `boardwalk`, `crossing`, `causeway`, `gate` |
+
+`kit/12-SOUND.md`, 8. In the world, line 158:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A04 Water on wood | Slow lapping against posts, planks and roots. Placed at the dock, the boardwalk and the causeway edge. Units: `landing`, `boardwalk`, `causeway` |
+
+`kit/12-SOUND.md`, 8. In the world, line 160:
+
+| Bed | Where it plays (the list's words, with the units) |
+|---|---|
+| A06 Boat hull | Water slapping under a flat wooden hull. Placed at the boat. Units: `landing`, and `escape` at the causeway, where the walker reaches it |
+
+`kit/12-SOUND.md`, 8. In the world, line 180:
+
+| Row | Surface | Where (the list's words) |
+|---|---|---|
+| F01 | Boat deck | A hollow knock and the hull rocking. Landing and ending. |
+
+`kit/12-SOUND.md`, 8. In the world, line 181:
+
+| Row | Surface | Where (the list's words) |
+|---|---|---|
+| F02 | Old planks | Steps on wet boards. Dock and boardwalk. |
+
+## Part A · Six entries of `world/layout.json`
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 16:
+
+> Rule 2. The step onto the boardwalk. Area 1, "The landing"; `path`, the third point (index 2, counted from 0), whose note began "Onto the boardwalk". New value: `p` is [3.28, -0.7, 60.4]. It was [3.0, -0.7, 60.4]. Its `note` reads "Onto the boardwalk at the left of the platform, between the leaning dock post and the centre far post."
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 18:
+
+> - Before, the walker's body cut "Dock post, leaning, left": by 0.16 m on the leg to this point and by 0.10 m on the leg after it.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 19:
+
+> - Now the leg to the point clears that post by 0.11 m. The leg after it clears "Dock post, centre far" by 0.11 m, the leaning post by 0.13 m and "Giant trunk beside the dock (left of the boardwalk)" by 0.23 m, where that was 0.06 m. The 0.10 m at the near mooring post is as it was: there the walker stops, pulls the machete and lifts the lantern.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 20:
+
+> - 0.11 m is less than the aim. More is not to be had without moving a post, and no post moves: each stands where picture 01 has it.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 21:
+
+> - `units.landing.build.noStop` in `config/showcase.json` names the leaning post because the path ran into it, as the note beside it says. The builder empties that list and mends its note in the build's next commit to `main`. With the list emptied the build's own tests pass (rule 8).
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 22:
+
+> - The way in is 0.009 m shorter: 138.842 m, where it was 138.850 m. To one decimal that reads 138.8 where it read 138.9, so `walk.measured.wayInM` is 138.8 now. No other key of `walk.measured` changed, and no time: `wayInSeconds` 273, `escapeM` 72.6, `escapeSeconds` 95, `wholeSeconds` 368, `sideRoomM` 8.2, `wadedM` 36.2, `boatLegM` 36.2. The whole walk on foot stays 211.5 m.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 23:
+
+> - Kit lines that say 138.9 m are read as 138.8 m and are not rewritten: `kit/01-BRIEF.md`, line 76; `kit/02-SUBJECT.md`, lines 22, 86 and 480; the line of Dec 2, 2026, 1:33 AM MT in `kit/PROGRESS.md`.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 25:
+
+> Rule 3. The alligator's line on the way in. Area 1, "The landing"; the solid "Alligator (wake)"; `line`. New value: [[-4.0, -1.2, 55.0], [-9.0, -1.2, 48.0], [-7.0, -1.2, 42.8], [4.0, -1.2, 35.2], [4.4, -1.2, 28.5]]. It had six corners and has five; the first two are as they were. Its length is 34.26 m.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 27:
+
+> - It clears "Snapped posts at the break" by 0.31 m, "Trunk, crossing right 1" by 0.67 m, "Near trunk right of the break" by 0.85 m, and every other trunk and post by more than 1 m.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 28:
+
+> - The way: from where it lies at the first sight, away from the landing and round the left of the boardwalk; then across the axis at z 37.96, which is 2.04 m past the end of the deck (z 40.0); then down the right of the crossing to where it lies at the end. The pass is the stretch from the second corner to the fourth: 18.94 m, which is 8.6 s at 2.2 m/s, the build's own speed for it. From the second corner the animal is at the axis after 14.08 m, 6.4 s. When the pass starts against the walker's 8 s stop at the broken end is the builder's, as it was: the pass was 8.4 s before.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 29:
+
+> - At the end it lies 3.83 m to the right of the walker's wading path and of his stop at [0.6, -2.2, 28.0].
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 30:
+
+> - From the two cameras of the look sample, MEASURED with each camera's frame and the deck's last run as a plain slab: the frame of the camera of `S02` takes the line in from x -1.96 to its end, the crossing of the axis with it, and the deck hides none of that. The frame of the camera of `LOOK` takes it in from x -3.03 to its end, and the deck hides it between x -0.97 and x 0.53, where it crosses beyond the deck's end. The first three corners lie outside both frames. What trunks hide was not measured.
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part A · Six entries of `world/layout.json`, line 31:
+
+> - `kit/02-SUBJECT.md`, line 504, is read with this. From the camera of `S02` the line is no longer hidden under the planks, and it crosses the axis 2.04 m past the end of the deck, not half a metre. `alligator.test` stays the view that line makes it, and looks at the water where the line crosses. In line 503 the sentence "From neither camera is the alligator's line whole." still holds, for both. The rest of both lines stands, and the tick is still the builder's to pick.
+
+## Part B · What the build found, ruled in words
+
+`kit/addenda/008-the-layouts-sixth-pass.md`, Part B · What the build found, ruled in words, line 88:
+
+> Rule 13. The boat's top. The box of "Flat boat, waiting" is the hull, and its top (y -0.9) is the rim. The floor inside is at y -1.1, as path point 14 has it. The walker steps over the bow from the flight. How the walk takes that step is the builder's, as at the landing, where the bow is one step (`units.landing.build.stairs`).
+
+## Part A · The entries of `world/layout.json` that change
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change, line 52:
+
+> Rule 6. The landing's arrival. Area 1, "The landing".
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change, line 54:
+
+> - `bounds.max` is [24, 16, 90] (was [24, 16, 72]).
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change, line 55:
+
+> - "Swamp water, landing": `centre` [3.0, -1.21, 67.0], `size` [42, 0.02, 46] (was centre [3.0, -1.21, 58.0], size [42, 0.02, 28]).
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change, line 56:
+
+> - "Bed under the landing": `centre` [3.0, -2.3, 67.0], `size` [42, 0.2, 46] (was centre [3.0, -2.3, 58.0], size [42, 0.2, 28]).
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change, line 57:
+
+> - "Flat boat": new field `line_in` is [[3.1, -1.2, 75.2], [3.1, -1.2, 67.2]], an 8.0 m glide along -z slowing to nudge the dock (not more than about 10 to 12 s; dressing extends past z 90 to the fog's end). Its `note` is updated.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change, line 58:
+
+> - The boat's clearance along `line_in`, MEASURED by the manager, by script, with the boat as its box (1.2 by 4.5 m): the least is +0.47 m from "Near mooring post (machete stuck in its top, iron hook with the lantern)" and +0.55 m from "Landing platform of the dock". Both are least at the rest. The rest did not move in this pass, so both figures at the rest are as they were before it.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change, line 59:
+
+> - "Alligator (wake)": new field `line_before` is [[8.5, -1.2, 82.3], [-6.0, -1.2, 84.0]], a 14.6 m crossing behind the boat as it glides in, clear of every solid by more than 3 m (MEASURED). Its `note` is updated.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change, line 60:
+
+> - The animal of the arrival crosses behind the boat on `line_before` and goes under at that line's end. Between there and its rest [-4.0, -1.35, 55.0], a distance of 29.1 m (MEASURED), it is under water and not drawn.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change, line 61:
+
+> - It is afloat at its rest by the time the walker stands on the landing platform and first faces the boardwalk (area 1, `path`, index 1, "Step off onto the platform"). There the walker sees it again, ahead and left, as picture 01 shows. How it comes up is the builder's, logged.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part A · The entries of `world/layout.json` that change, line 62:
+
+> - The rest is 12.2 m from the bow of the boat at its own rest (MEASURED). The entry's `note` read 15 m and now reads 12.2 m.
+
+## Part B · Rules in words (no data changed)
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 117:
+
+> Rule 12. One flat boat, and the escape's other solids on the way in. Area 1, "The landing", the solid "Flat boat"; area 9, "The escape", its four solids.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 119:
+
+> - The finding, STATED by the build (the lead's mail of 2:16 PM MT, Dec 3, 2026): its part `escape.flat-boat-waiting` stands in both judged boardwalk stills (13,160 and 10,765 px), where `LOOK` and S02 show open water.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 120:
+
+> - Ruled, as in the manager's mail to the lead of 2:20 PM MT, Dec 3, 2026: there is one flat boat. The layout says so itself. The note of "Flat boat, waiting" begins: "The same boat as at the landing." The note of "Flat boat" ends: "At the end it waits at the foot of the causeway flight (area 9), about 43 m from here in a straight line. RULED: the flood lifts it off its mooring and the water running in toward the temple carries it there."
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 121:
+
+> - On the way in the boat lies at the landing, and "Flat boat, waiting" is not in the scene. The judged views of the way in show open water at the foot of the flight, as `LOOK` and S02 do.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 122:
+
+> - While the walker is inside the temple, at a moment when neither place can be seen, the boat leaves the landing and stands where "Flat boat, waiting" has it. From then the landing has no boat.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 123:
+
+> - Where a play starts past that moment (a set-back, a preset, a test of the escape from its start), the boat stands at the foot of the flight and the landing has none.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 124:
+
+> - The moment, and whether it is one thing moved or two things switched, are the builder's. The builder writes the trigger into `kit/PROGRESS.md`, under "Decisions made by the Builder". No number of the layout changes.
+
+`kit/addenda/009-the-layouts-seventh-pass.md`, Part B · Rules in words (no data changed), line 130:
+
+> - MEASURED the same way: at the end of its line (z 56.8) the boat's box stands 7.13 m from the box of the landing's "Flat boat" at rest, and no point of the escape's path or of the boat's line comes nearer to that box than 8.33 m.
+
+## The rules
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 36:
+
+> Rule 3. The boat is not left on the water, and the water beside the boardwalk and the causeway is not walked. Names: `world/layout.json`, area 1, "The landing": the solids "Flat boat" and "Bed under the landing", and the `path`. Area 2, "The boardwalk": the solid "Bed under the boardwalk". Area 2a, "The crossing": its `note` and the solid "Bed under the crossing". Area 3, "The causeway": the solid "Bed beside the causeway". Area 9, "The escape": the `path`. Also rule 6 of addendum 009; `kit/02-SUBJECT.md`, line 328; `kit/05-ARCHITECTURE.md`, line 290; `kit/07-QUALITY-BAR.md`, line 54. In `config/showcase.json`: `messages.unreachable`, `units.landing.build`, `units.boardwalk.build` and `units.causeway.build`.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 38:
+
+> - The landing's water is no floor of the walk. No walker stands in it, on the way in or in the escape.
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 44:
+
+> - "Bed under the landing", "Bed under the boardwalk" and "Bed beside the causeway" keep their kind in the layout. They are the bottom that is seen through the water. How the build keeps them off the walk is the builder's, with its note: `kinds` under the unit's `build` where that serves, and a key by the solid's name where it does not. At the causeway `kinds` does not serve: the paved way is a `floor` too. At the boardwalk it does not serve alone: the build reads the fall's floor off that unit's bed today (`fallsNote` under `units.crossing.build`). This file changes nothing of the fall (rule 2).
+
+`kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md`, The rules, line 50:
+
+> - The way off is over the bow onto the platform, once the boat lies at its rest (`path`, index 1; `stairs` under `units.landing.build`). No set-back and no words are added.
 
 ## Its area in `world/layout.json`
 
