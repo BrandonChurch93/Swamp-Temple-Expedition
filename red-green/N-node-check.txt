@@ -1,0 +1,8 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-page-lines, HEAD ac4068f9d1d8c7a8eb1f371997b869b03186ebc3
+tree against that head (git status --short -- src tests; nothing listed = equal): 
+when: 5:27 AM MT, Dec 10
+what: n3723: the syntax of tests/core/page.test.mjs, by node --check. This parses the file; it runs no line of it.
+command: node --check tests/core/page.test.mjs
+--- output, raw ---
+--- end of output ---
+rc 0

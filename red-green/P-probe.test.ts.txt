@@ -1,0 +1,47 @@
+// A scratch probe of note n3723, never committed: what the page's seam lists of the register's flagged rows, in node.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { viewCameras } from '../../src/build/view-cameras.ts';
+import { walkSeam } from '../../src/capture/walked.ts';
+import { gatherDrawings, gatherHandsSlots, gatherRigSlots, WorldRun } from '../../src/capture/world.ts';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { makeWorld } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const CONFIG = JSON.parse(readFileSync(resolve(ROOT, 'config', 'showcase.json'), 'utf8'));
+const LAYOUT = JSON.parse(readFileSync(resolve(ROOT, ...CONFIG.world.layout.path.split('/')), 'utf8'));
+const REGISTER = JSON.parse(readFileSync(resolve(ROOT, 'parts', 'PARTS.json'), 'utf8'));
+
+describe('probe', () => {
+  it('lists', () => {
+    // The config is taken as it lies, without the startup check: this thin tree lacks references' pictures, which the check asks for.
+    const raw = readRawConfig(ROOT) as never as { world: { layout: { path: string }; inventory: { path: string } }; elevenlabs: { list: { file: string } } };
+    const read = (path: string) => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'));
+    const sources = { config: raw, layout: read(raw.world.layout.path), inventory: read(raw.world.inventory.path), cues: read(raw.elevenlabs.list.file).cues };
+    const world = makeWorld(sources as never, gatherSystems());
+    const seam = walkSeam(world, gatherDrawings(), { roundSides: CONFIG.engine.standInRoundSidesCount, rigSlots: gatherRigSlots(), handsSlots: gatherHandsSlots(), viewCameras: viewCameras(CONFIG, LAYOUT) });
+    const counts = (preset: string, tick: number, part: string) => {
+      const run = new WorldRun(seam as never, CONFIG.seed, preset, CONFIG.clock.tickHz);
+      const state = tick > 0 ? run.goTo(tick) : (run as unknown as { state: unknown }).state;
+      const things = (seam.picture(state as never) as { things: { is: string; part?: string; standIn?: boolean }[] }).things.filter((t) => t.part === part);
+      return { units: [...new Set(things.map((t) => (t as { unit?: string }).unit))].join('+'), pieces: things.filter((t) => t.is === 'standin').length, models: things.filter((t) => t.is === 'model').length, flaggedModels: things.filter((t) => t.is === 'model' && t.standIn === true).length, sheets: things.filter((t) => t.is === 'water').length };
+    };
+    const out: string[] = [];
+    for (const [unit, u] of Object.entries(REGISTER.units) as [string, { parts: { id: string; state: string; files: { path: string }[] }[] }][]) {
+      for (const row of u.parts) {
+        if (row.state !== 'stand-in' || !row.files.some((f) => f.path.startsWith('public/') && !f.path.endsWith('.json'))) continue;
+        const view = CONFIG.views[`${unit}.test`];
+        const at = view?.state ?? null;
+        let line = `${row.id} (unit ${unit}; view ${unit}.test ${view ? 'is in the config' : 'is NOT in the config'}; its state ${JSON.stringify(at ? { preset: at.preset, tick: at.tick } : null)})`;
+        try { line += `; at preset ${unit} tick 0: ${JSON.stringify(counts(unit, 0, row.id))}`; } catch (e) { line += `; at preset ${unit}: THROWS ${(e as Error).message.slice(0, 160)}`; }
+        if (at) { try { line += `; at the view's state: ${JSON.stringify(counts(at.preset, at.tick ?? 0, row.id))}`; } catch (e) { line += `; at the view's state: THROWS ${(e as Error).message.slice(0, 160)}`; } }
+        try { line += `; at the start preset tick 0: ${JSON.stringify(counts(CONFIG.views['landing.test'].state?.preset ?? 'landing', 0, row.id))}`; } catch (e) { line += `; at the start: THROWS ${(e as Error).message.slice(0, 160)}`; }
+        out.push(line);
+      }
+    }
+    console.log(out.join('\n'));
+    expect(out.length).toBeGreaterThan(0);
+  });
+});

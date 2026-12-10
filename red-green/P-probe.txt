@@ -1,0 +1,30 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-page-lines, HEAD 6bb77535190828a032d26d6ceb7752ac7fada920
+tree against that head (git status --short -- src tests; nothing listed = equal): ?? tests/core/page-lines.test.ts;?? tests/core/page-lines.ts;?? tests/core/zz-n3723-probe.test.ts;
+when: 5:25 AM MT, Dec 10
+what: n3723, a scratch probe in node (never committed; its text beside this log as P-probe.test.ts.txt; the untracked files tests/core/page-lines.ts and page-lines.test.ts of the work in hand lie in the tree and are not read by it): what the page's seam (walkSeam over every folder's drawing, as tests/core/whole-take-draws.test.ts makes it) lists of the register's stand-in rows with a made file under public/, with the unit its things name. The config is read without its startup check (this thin tree lacks references' pictures). No page opened, nothing drawn.
+command: timeout 280 npx vitest run tests/core/zz-n3723-probe.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | tests/core/zz-n3723-probe.test.ts > probe > lists
+gate.round-stone-door (unit gate; view gate.test is in the config; its state {"preset":"gate","tick":0}); at preset gate tick 0: {"units":"gate","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the view's state: {"units":"gate","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the start preset tick 0: {"units":"gate","pieces":0,"models":1,"flaggedModels":1,"sheets":0}
+flooded.wading-ledge-landing-at-the-foot-of-the-stair (unit flooded; view flooded.test is in the config; its state {"preset":"flooded","tick":0}); at preset flooded tick 0: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the view's state: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the start preset tick 0: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}
+flooded.sunken-head-pitted-on-its-side (unit flooded; view flooded.test is in the config; its state {"preset":"flooded","tick":0}); at preset flooded tick 0: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the view's state: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the start preset tick 0: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}
+flooded.sunken-plank (unit flooded; view flooded.test is in the config; its state {"preset":"flooded","tick":0}); at preset flooded tick 0: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the view's state: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the start preset tick 0: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}
+flooded.pale-roots-on-the-floor-under-the-water (unit flooded; view flooded.test is in the config; its state {"preset":"flooded","tick":0}); at preset flooded tick 0: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the view's state: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the start preset tick 0: {"units":"flooded","pieces":0,"models":1,"flaggedModels":1,"sheets":0}
+sideroom.side-passage-step-up-3 (unit sideroom; view sideroom.test is in the config; its state {"preset":"sideroom","tick":0}); at preset sideroom tick 0: {"units":"sideroom","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the view's state: {"units":"sideroom","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the start preset tick 0: {"units":"sideroom","pieces":0,"models":1,"flaggedModels":1,"sheets":0}
+sideroom.side-passage-step-up-4 (unit sideroom; view sideroom.test is in the config; its state {"preset":"sideroom","tick":0}); at preset sideroom tick 0: {"units":"sideroom","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the view's state: {"units":"sideroom","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the start preset tick 0: {"units":"sideroom","pieces":0,"models":1,"flaggedModels":1,"sheets":0}
+sideroom.side-passage-landing (unit sideroom; view sideroom.test is in the config; its state {"preset":"sideroom","tick":0}); at preset sideroom tick 0: {"units":"sideroom","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the view's state: {"units":"sideroom","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the start preset tick 0: {"units":"sideroom","pieces":0,"models":1,"flaggedModels":1,"sheets":0}
+escape.torrents-through-the-side-walls-of-the-hall (unit escape; view escape.test is in the config; its state {"preset":"escape","tick":900}); at preset escape tick 0: {"units":"escape","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the view's state: {"units":"escape","pieces":0,"models":1,"flaggedModels":1,"sheets":0}; at the start preset tick 0: {"units":"","pieces":0,"models":0,"flaggedModels":0,"sheets":0}
+
+ ✓ |others| tests/core/zz-n3723-probe.test.ts (1 test) 867ms
+     ✓ lists  865ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:25:22
+   Duration  2.67s (transform 1.21s, setup 0ms, import 1.61s, tests 867ms, environment 0ms)
+
+--- end of output ---
+rc 0

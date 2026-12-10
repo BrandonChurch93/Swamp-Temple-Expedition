@@ -1,0 +1,84 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-page-lines, HEAD ac4068f9d1d8c7a8eb1f371997b869b03186ebc3
+tree against that head (git status --short -- src tests; nothing listed = equal):  M tests/core/page.test.mjs;
+when: 5:27 AM MT, Dec 10
+what: n3723, RED FIRST, broken copy T1: tests/core/page.test.mjs as main 6bb775351 has it (none of the added lines), the helper and its test as committed: the three cases by text must be red.
+command: timeout 250 npx vitest run tests/core/page-lines.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | tests/core/page-lines.test.ts > the rows the register has as a stand-in whose made file lies under public/ > on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held
+The register's stand-in rows with a made file under public/ as it lies: 9 (9 with a view of their unit): gate.round-stone-door, flooded.wading-ledge-landing-at-the-foot-of-the-stair, flooded.sunken-head-pitted-on-its-side, flooded.sunken-plank, flooded.pale-roots-on-the-floor-under-the-water, sideroom.side-passage-step-up-3, sideroom.side-passage-step-up-4, sideroom.side-passage-landing, escape.torrents-through-the-side-walls-of-the-hall.
+
+ ❯ |others| tests/core/page-lines.test.ts (8 tests | 3 failed) 33ms
+     ✓ names the part, its pieces and its flagged models with the list they are read from, and the record's word 2ms
+     ✓ says so where the list holds no row of the part, and where the record says no word 0ms
+     ✓ are the stand-in rows with a file under public/ that is no table, in the register's order, each with the view of its unit 1ms
+     ✓ reads the word of a stand-in as it is handed over, and gives nothing where no row has it 0ms
+     ✓ on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held 19ms
+     × takes the two functions from tests/core/page-lines.ts 6ms
+     × prints the line at each of the four places where a part is asked and the record's standIn is held 1ms
+     × holds the case that asks a flagged row: its row comes from the register by madeStandInRows, and it expects a flagged model and the record's standIn true 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/page-lines.test.ts > tests/core/page.test.mjs, by text: the presence of the lines, not their effect (the page test is not run here) > takes the two functions from tests/core/page-lines.ts
+AssertionError: the import of the two functions: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/core/page-lines.test.ts:93:135
+     91|
+     92|   it('takes the two functions from tests/core/page-lines.ts', () => {
+     93|     expect(/^import \{ madeStandInRows, partAskedLine \} from '\.\/pag…
+       |                                                                                                                                       ^
+     94|   });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |others| tests/core/page-lines.test.ts > tests/core/page.test.mjs, by text: the presence of the lines, not their effect (the page test is not run here) > prints the line at each of the four places where a part is asked and the record's standIn is held
+AssertionError: expected +0 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ tests/core/page-lines.test.ts:97:26
+     95|
+     96|   it('prints the line at each of the four places where a part is asked…
+     97|     expect(calls.length).toBe(4);
+       |                          ^
+     98|     // Each call hands over the four things the line names.
+     99|     for (const line of calls) for (const key of ['where:', 'id:', 'row…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |others| tests/core/page-lines.test.ts > tests/core/page.test.mjs, by text: the presence of the lines, not their effect (the page test is not run here) > holds the case that asks a flagged row: its row comes from the register by madeStandInRows, and it expects a flagged model and the record's standIn true
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/core/page-lines.test.ts:103:55
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  12:27:20
+   Duration  356ms (transform 92ms, setup 0ms, import 118ms, tests 33ms, environment 0ms)
+
+--- end of output ---
+rc 1

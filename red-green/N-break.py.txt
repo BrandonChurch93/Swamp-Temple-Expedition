@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+# N-break.py <name>: lays one broken copy for note n3723 into the working tree of out/work/wt-reclist.
+# H1..H7 break tests/core/page-lines.ts; T2..T4 break tests/core/page.test.mjs. Each patch must match once.
+import sys
+H='tests/core/page-lines.ts'; T='tests/core/page.test.mjs'
+B={
+ 'H1':(H,"`pieces ${asked.row.pieces}, flaggedModels ${asked.row.flaggedModels}`","`pieces ${asked.row.flaggedModels}, flaggedModels ${asked.row.pieces}`"),
+ 'H2':(H,"const counts = asked.row ? ","const counts = asked.row && asked.row.pieces + asked.row.flaggedModels > 0 ? "),
+ 'H3':(H,"      if (row.state !== standInWord) continue;\n",""),
+ 'H4':(H,"path.startsWith(under) && !path.endsWith('.json')","path.startsWith(under)"),
+ 'H5':(H,"path.startsWith(under) && ","path.includes(under) && "),
+ 'H6':(H,"view: views.includes(view) ? view : null","view"),
+ 'H7':(H,"asked.standIn === undefined ? 'not said' : String(asked.standIn)","String(asked.standIn)"),
+ 'T2':(T,"    console.log(partAskedLine({ where: `the part and the mark of a look at ${view}, the site as it ships`, id: part, row: given.parts.find((p) => p.part === part), from: 'the page\\'s list after the still', standIn: listed.standIn }));\n",""),
+ 'T3':(T,"expect(asked.listed.flaggedModels, `${asked.row.id}: its built models that carry the stand-in flag`).toBeGreaterThanOrEqual(1);","expect(asked.listed.flaggedModels, `${asked.row.id}: its built models that carry the stand-in flag`).toBeGreaterThanOrEqual(0);"),
+ 'T4':(T,"unit: asked.row.unit, standIn: true });","unit: asked.row.unit, standIn: asked.listed.pieces > 0 || asked.listed.flaggedModels > 0 });"),
+}
+f,old,new=B[sys.argv[1]]
+s=open(f,encoding='utf-8').read()
+assert s.count(old)==1,(sys.argv[1],s.count(old))
+open(f,'w',encoding='utf-8').write(s.replace(old,new))
+print(sys.argv[1],'laid in',f)

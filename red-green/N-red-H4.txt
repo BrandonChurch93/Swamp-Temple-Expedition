@@ -1,0 +1,69 @@
+who: engine_builder, in out/work/wt-reclist, branch agent/core-page-lines, HEAD ac4068f9d1d8c7a8eb1f371997b869b03186ebc3
+tree against that head (git status --short -- src tests; nothing listed = equal):  M tests/core/page-lines.ts;
+when: 5:27 AM MT, Dec 10
+what: n3723, broken copy H4 (out/work/red-green/N-break.py H4; the file changed is named in the tree line above): the helper's own test must be red.
+command: timeout 250 npx vitest run tests/core/page-lines.test.ts
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-reclist
+
+stdout | tests/core/page-lines.test.ts > the rows the register has as a stand-in whose made file lies under public/ > on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held
+The register's stand-in rows with a made file under public/ as it lies: 9 (9 with a view of their unit): gate.round-stone-door, flooded.wading-ledge-landing-at-the-foot-of-the-stair, flooded.sunken-head-pitted-on-its-side, flooded.sunken-plank, flooded.pale-roots-on-the-floor-under-the-water, sideroom.side-passage-step-up-3, sideroom.side-passage-step-up-4, sideroom.side-passage-landing, escape.torrents-through-the-side-walls-of-the-hall.
+
+ ❯ |others| tests/core/page-lines.test.ts (8 tests | 1 failed) 27ms
+     ✓ names the part, its pieces and its flagged models with the list they are read from, and the record's word 2ms
+     ✓ says so where the list holds no row of the part, and where the record says no word 0ms
+     × are the stand-in rows with a file under public/ that is no table, in the register's order, each with the view of its unit 8ms
+     ✓ reads the word of a stand-in as it is handed over, and gives nothing where no row has it 0ms
+     ✓ on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held 13ms
+     ✓ takes the two functions from tests/core/page-lines.ts 0ms
+     ✓ prints the line at each of the four places where a part is asked and the record's standIn is held 1ms
+     ✓ holds the case that asks a flagged row: its row comes from the register by madeStandInRows, and it expects a flagged model and the record's standIn true 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/page-lines.test.ts > the rows the register has as a stand-in whose made file lies under public/ > are the stand-in rows with a file under public/ that is no table, in the register's order, each with the view of its unit
+AssertionError: expected [ { id: 'fix.made', …(3) }, …(2) ] to deeply equal [ { id: 'fix.made', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,19 @@
+  [
+    {
+      "id": "fix.made",
+      "made": [
+        "public/models/fix/made.glb",
++       "public/models/fix/models.json",
++     ],
++     "unit": "fix",
++     "view": "fix.test",
++   },
++   {
++     "id": "fix.table",
++     "made": [
++       "public/models/fix/models.json",
+      ],
+      "unit": "fix",
+      "view": "fix.test",
+    },
+    {
+
+ ❯ tests/core/page-lines.test.ts:50:76
+     48| describe('the rows the register has as a stand-in whose made file lies…
+     49|   it('are the stand-in rows with a file under public/ that is no table…
+     50|     expect(madeStandInRows(FIXED, 'stand-in', ['fix.test', 'far.walker…
+       |                                                                            ^
+     51|       { id: 'fix.made', unit: 'fix', view: 'fix.test', made: ['public/…
+     52|       { id: 'far.made', unit: 'far', view: null, made: ['public/models…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  12:27:26
+   Duration  289ms (transform 42ms, setup 0ms, import 58ms, tests 27ms, environment 0ms)
+
+--- end of output ---
+rc 1
