@@ -67,6 +67,8 @@ export interface LookHook extends WorldLook {
    * the drawer's flat shape of a built sheet (a mesh whose `userData.water` is true) in the sample it draws, and
    * only for a sheet it answers true for. The drawer names the built sheets a look answers false for in what it
    * describes (`waterWithout`, ./standins.ts): a built sheet no surface is drawn for.
+   * The answer is asked of a picture whose eyes stand where the sheet's own part of the world is drawn: outside
+   * for an outdoor sheet, in its room for a room's.
    * Left out, the look cannot say, and the drawer says so (null), as with no look.
    */
   surfaceOf?(sheet: BuiltWater): boolean;
