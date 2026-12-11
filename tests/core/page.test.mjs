@@ -4720,7 +4720,7 @@ part('world.particles', 'the world on the page', () => {
 });
 
 part('world.sound', 'the world on the page', () => {
-  test('a walk page of a repo that holds no pack index is silent: it asks for no address under audio/ and warns of nothing of sound', async () => {
+  test('a walk page of a repo that holds no pack index is silent: it asks for no address under audio/ and warns of nothing but the config\'s own line that the world is silent', async () => {
     // The deputy's note n4122 of Dec 11, 2026, point 3. A sound at a cue is a slice of a pack that the index names
     // (src/capture/cue-sound.ts); the index is audio/packs.json, taken into the code at build time (src/main.ts).
     // The repo holds none today, and the case stands on that: it never ends green without asking. Once an index is
@@ -4765,10 +4765,11 @@ part('world.sound', 'the world on the page', () => {
     expect(packs).toMatch(/\/audio\/$/);
     const under = (address) => new URL(address, got.here).pathname.startsWith(packs);
     expect([...got.files, ...got.fetched, ...after].filter(under)).toEqual([]);
-    // Nothing is said of sound: no wrong index, no pack that could not be played. The config's own line that the world
-    // is silent is no fault and is the one line let by, as in the tests above.
+    // Nothing else is said: no wrong index, no pack that could not be played, no fault of the page. The config's own
+    // line that the world is silent (`silent-world`) is no fault; it is the one line let by, as in the tests above, and
+    // it is said once at the most.
     expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
-    expect(said.filter((line) => /sound pack|packs\.json|audio\//.test(line))).toEqual([]);
+    expect(said.length).toBeLessThanOrEqual(1);
   });
 });
 
