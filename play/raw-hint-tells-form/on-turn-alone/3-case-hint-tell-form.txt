@@ -1,0 +1,17 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch trial/tools-tells-on-turn-alone)
+HEAD: fb5a0930bc7650e0d1ecf2bd29a5b6bd71384728
+TIME: 7:49:27 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/core/hint-tell-form.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/core/hint-tell-form.test.ts (6 tests) 11ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  02:49:28
+   Duration  285ms (transform 84ms, setup 0ms, import 108ms, tests 11ms, environment 0ms)
+
+---- end of output
+RC: 0

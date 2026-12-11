@@ -1,0 +1,17 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch trial/tools-tells-on-turn-alone)
+HEAD: fb5a0930bc7650e0d1ecf2bd29a5b6bd71384728
+TIME: 7:50:14 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/core/turn-keys.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/core/turn-keys.test.ts (7 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  02:50:15
+   Duration  322ms (transform 70ms, setup 0ms, import 91ms, tests 16ms, environment 0ms)
+
+---- end of output
+RC: 0

@@ -1,0 +1,84 @@
+THE TELLS AFTER THE LEAD'S RULING: A CASE OF THEIR OWN, AND NO KEYS' TELL IN A HEADSET
+tools_builder, for the deputy's note n3856 (7:44 PM MT, Dec 10, 2026; the lead's ruling of 7:43 PM). Written
+7:53 PM MT. Labels: MEASURED (read from a run of mine, raw log beside this paper in play/raw-hint-tells-form/),
+STATED (read in a file, or reasoned), UNKNOWN, NOT RUN. The paper before this one is play/hint-tells.txt.
+
+FIRST LINE OF THE HAND-IN
+One test of the new case is RED on the branch's own head and on main, by the ruling's own order: "every key a
+tell names is named on the page's list of keys" is green only once the engine's keys are on main. Nothing else
+bends a kit sentence or changes what a landed test proves: no landed test is changed (src/core/hint-line.test.ts
+is main's, byte for byte, 5 of 5).
+
+THE HAND-IN
+One branch, as allowed: agent/tools-hint-keys, head 866723b1ea4196783a85d358d8073272b9eb0543, pushed. It holds
+the logs' tell, the keys' tell and the new case; main 930c193f2 merged in, never rebased. 5 files against main.
+(agent/tools-hint-logrun f121e0938 is its older part and is not needed apart.)
+The run with the engine's keys: trial/tools-tells-on-turn-alone, head fb5a0930bc7650e0d1ecf2bd29a5b6bd71384728,
+pushed, NOT for landing: the branch above merged with agent/core-turn-alone 863fdbed0, no conflict.
+Nothing lands by me. To land once agent/core-turn-alone is on main, or with it.
+
+THE ONE LINE FOR THE LEAD: WHEN EACH IS SHOWN AND WHEN HIDDEN
+Logs' tell "The logs hang still now. Walk through.": shown on a desktop in mode live while he stands in the log
+run before the logs are passed (logrun.sill to logrun.logs2), from the tick slots.logrun.backs reaches 2
+(config's mercySetBacks), at once and before any row's sentence; hidden below 2, from logrun.past on, by H with
+the keys list, in capture, under a take, in the film, and where the device is a headset.
+Keys' tell "Left and Right arrows turn, I and K look up and down.": shown on a desktop in mode live in
+landing.boat from the first tick until he steps off (and again when the walk is started again); hidden from
+landing.dock on, by H, in capture, under a take, in the film, where the device is a headset, and while a
+session in a headset runs.
+
+WHAT THE RULING ASKED, AND WHERE IT IS HELD
+1. "the 33 rows' case stays unchanged and green": src/core/hint-line.test.ts is main's bytes; 5 of 5.
+2. "the tells get a case of their own": tests/core/hint-tell-form.test.ts, new, 6 tests. Of every tell:
+   - a stand-in;
+   - at most two sentences;
+   - a length bound: at most 12 words (twice a row's six) and at most 60 characters (my numbers; the two
+     ordered sentences are 7 words, 38 characters and 12 words, 53 characters);
+   - the same look as a message: each sentence opens with a capital, is words of letters with single spaces (a
+     comma may close a word) and ends in one full stop; the test holds every message of config/showcase.json
+     and every one of the 33 rows to the same rule, and 11 things that are no message fail it;
+   - no key named but the keys it lists (its new field keys): a word of the rows' own list (key, keys, press,
+     click, mouse, wheel, button), arrow, arrows, shift, or a capital letter standing alone, fails;
+   - every key it lists stands in its sentence, and on the page's list of keys (DESKTOP_KEYS of
+     src/capture/desktop.ts, which the test ties line by line to keyLines(), the list the page shows): a row of
+     the list names a key where it is that key or opens with it and a comma ("I and K, held").
+   - it fails on broken copies (three sentences, 13 words, 79 characters, "!", a small first letter, two
+     spaces, not a stand-in, "Press W.", "Hold W.", a key not listed, a listed key not in the sentence, a key
+     not on the list, the list as it stood before the keys).
+3. "the keys' tell is never shown in a headset": tellLine(hints, state, inHeadset) and
+   HintWatch.shown(state, tick, tickHz, inHeadset) pass over every tell that lists keys; the page gives
+   session !== null (one line of src/capture/interface.ts). Where the device asked is a headset the page makes
+   no line at all, as before. Held by the case (every tell that lists keys, in each of its states; the watcher
+   at 5 ticks; another tell that lists a key) and on a page by code (below).
+MY READING of "the same look as a message", say if another is meant: the form of the sentence, as the config's
+messages have it. The look on the page is the line's own (#hint), one element for rows and tells: MEASURED by
+code, the computed font, colours, padding and place are the same at the tell as at a row's sentence. It is NOT
+the look of the messages in the world (floating words, no panel); the line was landed with its panel.
+
+MEASURED (each command's raw log: WHO, HEAD, TIME, COMMAND, output whole, RC)
+                                        on-turn-alone/ fb5a0930b     own-head/ 866723b1e
+npx tsc --noEmit -p .                   RC 0                          RC 0
+node tools/parts.mjs --check            RC 1 on both: the 2 faults of my sparse tree (it leaves /out/ out; see
+                                        the correction in play/hint-tells.txt), the same bytes as before my work
+tests/core/hint-tell-form.test.ts       RC 0, 6 of 6                  RC 1, 5 of 6: the page's list (as ordered)
+tests/core/hint-tell.test.ts            RC 0, 12 of 12                RC 0, 12 of 12
+src/core/hint-line.test.ts              RC 0, 5 of 5                  RC 0, 5 of 5
+tests/core/ending.test.ts               RC 0, 9 of 9                  RC 0, 9 of 9
+tests/tools/site-head.test.mjs          RC 0, 10 of 10                RC 0, 10 of 10
+tests/core/papers.test.ts               RC 0, 7 of 7                  RC 0, 7 of 7
+tests/core/turn-keys.test.ts (engine's) RC 0, 7 of 7                  not there
+tests/core/look-keys.test.ts (engine's) RC 0, 6 of 6                  not there
+npm run build -- --mode working         RC 0                          RC 0
+node ../play/tell-page.mjs              RC 0, 11 hold, 0 fail         RC 0, 11 hold, 0 fail
+node ../play/tell-keys-page.mjs         RC 0, 13 hold, 0 fail         RC 0, 13 hold, 0 fail
+The keys' page, by code, no picture taken or opened: mode live desktop from the start: the line reads the
+sentence at tick 5 in landing.boat; its box and the keys' box apart, within the page; H hides and shows; still
+there at tick 600; W off the boat: hidden in landing.dock; 12 s on "Take the machete."; the look the same at
+both; mode capture: never shows; mode live with device headset: hidden and empty at the start and 12 s on; no
+page error.
+
+NOT RUN
+A session in a real headset (none here): that the page gives session !== null to the watcher is read in its
+line and held by tsc, not played. That the four keys turn the view: the engine's two cases above passed on the
+trial head; no page proof of mine. npm run hostcheck, npm run determinism, the whole npx vitest run,
+node tools/gate.mjs, the page test files. No paid call, no publish, no look round, no picture, no film render.
