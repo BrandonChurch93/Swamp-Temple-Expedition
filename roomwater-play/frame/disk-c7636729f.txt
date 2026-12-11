@@ -1,0 +1,2 @@
+free disk 3182 MB MEASURED before the build (08:32 AM MT, Dec 11); the build needs about 355 MB + 600 MB (RECKONED from the last build's 354,851,458 bytes); dist/ held the working build of the five-heads trial (342 MB), which the build replaces; the build of 24469526b is kept under out/work/dist-24469526b
+free disk 3182 MB after the build
