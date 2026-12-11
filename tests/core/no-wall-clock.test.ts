@@ -9,6 +9,10 @@ import { describe, expect, it } from 'vitest';
 const SRC = resolve(__dirname, '..', '..', 'src');
 const ALLOWED = new Set(['capture/realtime.ts']);
 const BANNED = [/Math\s*\.\s*random/, /Date\s*\.\s*now/, /performance\s*\.\s*now/, /new\s+Date\s*\(/];
+// The lead's order of Dec 10, 2026: the other counters of real time a file under src/ could reach are
+// banned as well, process.hrtime (and its bigint), process.uptime, and console.time with its fellows
+// (timeEnd, timeLog, timeStamp). No file is allowed them: ALLOWED gains no entry without the lead's word.
+BANNED.push(/process\s*\.\s*hrtime/, /process\s*\.\s*uptime/, /console\s*\.\s*time/);
 
 function filesUnder(dir: string): string[] {
   const out: string[] = [];

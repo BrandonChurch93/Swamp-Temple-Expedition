@@ -51,6 +51,7 @@ src/scenes/escape/sinking.test.ts
 src/scenes/escape/torrents-top.test.ts
 src/scenes/flooded/flooded.test.ts
 src/scenes/flooded/made.test.ts
+src/scenes/flooded/throat.test.ts
 src/scenes/gate/gate.test.ts
 src/scenes/gate/models.test.ts
 src/scenes/gate/stone.test.ts
@@ -75,6 +76,7 @@ src/scenes/logrun/sidestep.test.ts
 src/scenes/logrun/stone.test.ts
 src/scenes/logrun/words.test.ts
 src/scenes/roots/dressing.test.ts
+src/scenes/roots/lit.test.ts
 src/scenes/roots/roots.test.ts
 src/scenes/sideroom/made.test.ts
 src/scenes/sideroom/sideroom.test.ts
@@ -135,6 +137,8 @@ tests/core/frame-list.test.ts
 tests/core/hand-rest.test.ts
 tests/core/headset-quiet.test.ts
 tests/core/headset.test.ts
+tests/core/hint-again.test.ts
+tests/core/hint-once.test.ts
 tests/core/hint-tell-form.test.ts
 tests/core/hint-tell.test.ts
 tests/core/lines-readable.test.ts
@@ -158,6 +162,8 @@ tests/core/view-cameras.test.mjs
 tests/core/water-marks.test.ts
 tests/core/words-length.test.mjs
 tests/core/world-run.test.ts
+tests/creatures/all-drawn.test.ts
+tests/creatures/alligator-gives-way-path.test.ts
 tests/creatures/alligator-marks.test.ts
 tests/creatures/alligator-model.test.ts
 tests/creatures/alligator-skin.test.ts
@@ -174,6 +180,7 @@ tests/creatures/spider-rows.test.ts
 tests/creatures/spider-skin.test.ts
 tests/creatures/spider-table.test.ts
 tests/creatures/spider-wait.test.ts
+tests/hands/all-drawn.test.ts
 tests/hands/lines.test.mjs
 tests/hands/once-more.test.mjs
 tests/hands/sheets.test.mjs
@@ -184,7 +191,9 @@ tests/scenes/ground-kinds.test.ts
 tests/scenes/hands-on-back.test.ts
 tests/scenes/hands-on-desk.test.ts
 tests/scenes/hands-on-strays.test.ts
+tests/scenes/hero-fallen.test.ts
 tests/scenes/hero-files.test.ts
+tests/scenes/hero-heart-water.test.ts
 tests/scenes/hero-waters.test.ts
 tests/scenes/near.test.ts
 tests/scenes/room-water-flooded.test.ts
@@ -243,15 +252,18 @@ tests/tools/working-review.test.mjs
 tests/tools/world.test.mjs
 tests/world/afloat.test.ts
 tests/world/air.test.ts
+tests/world/built-rooms.test.ts
 tests/world/by-place.test.ts
 tests/world/coat-mirror.test.ts
 tests/world/exposure-blend.test.ts
 tests/world/flood.test.ts
 tests/world/glow.test.ts
+tests/world/heart-way.test.ts
 tests/world/hollow.test.ts
 tests/world/index.test.ts
 tests/world/inside.test.ts
 tests/world/laid.test.ts
+tests/world/lamp-follow.test.ts
 tests/world/look.test.ts
 tests/world/low-mist.test.ts
 tests/world/maps.test.ts

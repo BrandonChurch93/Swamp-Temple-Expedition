@@ -20,7 +20,7 @@ import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, placeShare, skyDomeOf, type Ring, type Wake } from './outside.ts';
-import { RoomWater, coneFactsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
+import { RoomWater, coneFactsOf, roomPartsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
 import { surfaceOf as sheetHasSurface, waterDrawnOf, type SheetDrawn, type WaterFacts } from './water-drawn.ts';
@@ -192,6 +192,23 @@ export function areaAt(areas: readonly AreaIn[], p: readonly number[]): AreaIn |
 }
 
 /**
+ * The area the carried light burns by, at the place of its flame: the area the flame stands in. A box that holds
+ * another area's box whole (the escape's, which spans the swamp and the rooms alike) is no room of its own: where
+ * that box alone holds the flame, the light burns by the nearest of the other areas, by the distance from the flame
+ * to their boxes. So a flame held over the side of an outdoor area burns as outside, and one in the strip between
+ * two rooms as inside. Null where no box holds the flame.
+ */
+export function flameAreaAt(areas: readonly AreaIn[], p: readonly number[]): AreaIn | null {
+  const found = areaAt(areas, p);
+  if (found === null) return null;
+  const within = (outer: Box, inner: Box) => [0, 1, 2].every((i) => outer.min[i] <= inner.min[i] && outer.max[i] >= inner.max[i]);
+  const others = areas.filter((a) => a !== found);
+  if (!others.some((a) => within(found.bounds, a.bounds))) return found;
+  const away = (b: Box) => Math.hypot(...[0, 1, 2].map((i) => Math.max(b.min[i] - p[i], 0, p[i] - b.max[i])));
+  return others.reduce((near, a) => (away(a.bounds) < away(near.bounds) ? a : near));
+}
+
+/**
  * The exposure where the eyes stand in the outside area `area`: a function of the place alone, so a frame drawn alone
  * has the exposure of the same frame in a run. With `exposure.blendM` of the look file at 0 it is that area's own
  * number, as it was before the key: a switch at the area's wall. Over 0 the switch is a stretch of that width astride
@@ -330,13 +347,21 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     [sky]: { kind: 'dome', above: look.sky.colour, below: look.sky.groundColour, strength: look.sky.strength },
   };
 
+  // The word on one built sheet (the hook's `surfaceOf`) rests on the sheet alone: for a sheet whose own place
+  // stands in a room, the parts of that room's water as the sheet alone makes it (a picture of nothing else).
+  const roomPartsAlone = (sheet: BuiltWater): string[] => {
+    const at = areaAt(areas, sheet.pose.p);
+    return at && !at.outside ? roomPartsOf({ things: [sheet] } as unknown as WorldPicture, roundSides, at, look.water.mirrorKeepUnderM) : [];
+  };
+
   return {
     views: [LIGHT_VIEW],
     get grade(): GradeNumbers | undefined {
       return area?.outside ? { ...outside.grade, exposure } : undefined;
     },
-    // The flame is inside where it stands in an area of the layout that is not outside; between areas it burns as outside.
-    lights: (_tick: number, _world: unknown, carriedLight?: Triple | null) => carriedLight ? { ...lights, [lantern]: carriedLightOf(look, carriedLight, areaAt(areas, carriedLight)?.outside === false, areaAt(areas, carriedLight)?.id ?? null) } : lights,
+    // The flame is inside where it stands in an area of the layout that is not outside; where only the box that
+    // spans other areas holds it, it burns by the nearest of them (`flameAreaAt`); in no box it burns as outside.
+    lights: (_tick: number, _world: unknown, carriedLight?: Triple | null) => carriedLight ? { ...lights, [lantern]: carriedLightOf(look, carriedLight, flameAreaAt(areas, carriedLight)?.outside === false, flameAreaAt(areas, carriedLight)?.id ?? null) } : lights,
     setPicture(picture: WorldPicture): void {
       // The carried light moves with the walker, tick by tick, while the list of stand-ins stays: its place is
       // taken before anything below returns early. A picture without the field is one where no light is carried.
@@ -355,7 +380,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // The outside's air and sky by place: a function of where the eyes stand (`fog.byArea`, `sky.byArea`).
       outside.setPlace(outsideAtOf(look, areas, picture.eyes.p));
       builtSheets = picture.things.filter((thing): thing is BuiltWater => thing.is === 'water');
-      builtDrawn = builtSheets.length > 0 ? waterDrawnOf(builtSheets, picture.eyes.p, waterFacts) : [];
+      // For an eye in a room the record takes the parts of that room's water, as the room's own drawing takes them.
+      builtDrawn = builtSheets.length > 0 ? waterDrawnOf(builtSheets, picture.eyes.p, waterFacts, area && !area.outside ? roomPartsOf(picture, roundSides, area, look.water.mirrorKeepUnderM) : []) : [];
       if (!area?.outside) return;
       // The look lays the stand-ins out itself, once for each list that differs: the things move at ticks, not at frames.
       // A built sheet of water is laid as a stand-in sheet is, so the key holds it too.
@@ -468,14 +494,14 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       return sheets ? sheets.settled() : Promise.resolve();
     },
     surfaceOf(sheet: BuiltWater): boolean {
-      return sheetHasSurface(sheet, waterFacts);
+      return sheetHasSurface(sheet, waterFacts, roomPartsAlone(sheet));
     },
     get without(): readonly LookWithout[] {
       // The files the look could not load, and the built sheets of the picture set last that it draws no surface
       // for: each asked as `surfaceOf` asks it, with the function's own reason.
       const dry: LookWithout[] = [];
       for (const sheet of builtSheets) {
-        const [row] = waterDrawnOf([sheet], sheet.pose.p, waterFacts);
+        const [row] = waterDrawnOf([sheet], sheet.pose.p, waterFacts, roomPartsAlone(sheet));
         if (row.by === null) dry.push({ part: sheet.part, ...(sheet.piece === undefined ? {} : { piece: sheet.piece }), why: row.why });
       }
       return [...(sheets ? sheets.without : []), ...dry];

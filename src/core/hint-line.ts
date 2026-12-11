@@ -21,6 +21,12 @@ export interface HintRow {
   standIn: boolean;
   /** Where the sentence is one the config already has: where. */
   wordsFrom?: string;
+  /**
+   * Said once: the act leaves no mark on the table's state, so nothing tells the watcher it is done. The line
+   * (`HintWatch.shown`) gives its sentence in one telling and not again until the walk is started again. The rule
+   * (`hintLine`) and the count (`HintWatch.after`) do not read it.
+   */
+  once?: boolean;
 }
 
 /**
@@ -120,6 +126,9 @@ export function tellLine(hints: Hints, state: unknown, inHeadset = false): strin
 export class HintWatch {
   private mark: string | null = null;
   private sinceTick = 0;
+  /** For `shown` alone: the acts said once (./hints.json, `once`) already told, each with the tick its telling began, and the last tick shown. */
+  private readonly toldAt = new Map<string, number>();
+  private shownTick = 0;
 
   constructor(private readonly hints: Hints = HINTS) {}
 
@@ -139,9 +148,26 @@ export class HintWatch {
   /**
    * What the line shows after a tick: the state's tell where it has one, else the sentence of the next owed act
    * (`after`, which counts on either way). `inHeadset`: a session in a headset runs, so no tell that names keys.
+   * A sentence said once is given in one telling and no more while the table stands in the row's state
+   * (tests/core/hint-once.test.ts); once the table has left that state it is told again on coming back.
    */
   shown(state: unknown, tick: number, tickHz: number, inHeadset = false): string | null {
-    const owed = this.after(state, tick, tickHz);
+    let owed = this.after(state, tick, tickHz);
+    // A tick before the last one shown: the walk was started again, and what was told is forgotten.
+    if (tick < this.shownTick) this.toldAt.clear();
+    this.shownTick = tick;
+    // A sentence said once (the lead's ruling of Dec 10, 2026, 10:51 PM MT): one telling, as long as the wait
+    // before it (`afterSeconds`), from the tick it first shows; after that not again, however long he stands.
+    const at = tableOf(state)?.at;
+    // The table has left the row's state: its telling is forgotten, so one who walks out and in again is told once more
+    // (the deputy's note n3972 of Dec 10, 2026, 11:39 PM MT; tests/core/hint-again.test.ts).
+    if (at !== undefined) for (const act of [...this.toldAt.keys()]) if (!this.hints.rows.some((row) => row.act === act && row.states.includes(at))) this.toldAt.delete(act);
+    const once = owed === null || at === undefined ? undefined : this.hints.rows.find((row) => row.once === true && row.words === owed && row.states.includes(at));
+    if (once !== undefined) {
+      const began = this.toldAt.get(once.act);
+      if (began === undefined) this.toldAt.set(once.act, tick);
+      else if ((tick - began) / tickHz >= this.hints.afterSeconds) owed = null;
+    }
     return tellLine(this.hints, state, inHeadset) ?? owed;
   }
 }

@@ -185,3 +185,43 @@ describe('the list of the keys, inside its panel', () => {
     expect(bandBottom).toBeLessThanOrEqual(HEIGHT / 5);
   });
 });
+
+// The deputy's note n3935 of Dec 10, 2026: tests/core/page.test.mjs, "a desktop walks the world ...", holds that
+// the list on the page, line by line, is what the page tells of the desktop's keys (info().world.device.keys);
+// it got 21 lines for 13 once the list was laid inside its panel. So what the page tells is the list as the panel
+// lays it, the very lines of `#keys`: no row lost, none added, the rows of the device's own list in their order.
+describe('what the page tells of the desktop\'s keys is the list as its panel lays it', () => {
+  const rows = keyLines();
+  const told = listInPanel(rows);
+
+  it('the page tells the laid lines, by the same laying as the list it shows', () => {
+    expect(page).toMatch(/\{ name: 'desktop', used: desktop\.touched, keys: listInPanel\(keyLines\(\)\) \}/);
+    // The rows as they come are told nowhere on that line any more.
+    expect(page).not.toMatch(/keys: keyLines\(\)/);
+  });
+
+  it('the lines told are the first lines of the list shown, one for one, with the pause line after them on a visitor\'s page', () => {
+    const shownLive = listInPanel([...rows, PAUSE_LINE]);
+    const shownOther = listInPanel([...rows]);
+    expect(shownOther).toEqual(told);
+    expect(shownLive.slice(0, told.length)).toEqual(told);
+    expect(shownLive.slice(told.length)).toEqual(listInPanel([PAUSE_LINE]));
+    // More lines than rows: at least one row is broken, and the count the page case met is this one.
+    expect(rows.length).toBe(13);
+    expect(told.length).toBe(21);
+  });
+
+  it('every row of the device\'s own list is told whole and in its order: a line that begins a row begins at the edge, a line that carries one on is indented', () => {
+    const words = (text: string): string[] => text.split(/\s+/).filter((w) => w !== '');
+    let at = 0;
+    for (const row of rows) {
+      expect(told[at], row).toMatch(/^\S/);
+      const got: string[] = [told[at]];
+      at += 1;
+      while (at < told.length && /^\s/.test(told[at])) { got.push(told[at]); at += 1; }
+      expect(words(got.join(' ')), row).toEqual(words(row));
+      if (row.length <= KEY_LIST_WIDTH) expect(got).toEqual([row]);
+    }
+    expect(at).toBe(told.length);
+  });
+});
