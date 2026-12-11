@@ -1,0 +1,44 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 33a1592db3fee0c5bf4a4e69d833be65bec45fa0
+tree against that head (git status --short, whole; nothing listed = equal): ?? audio/ALLOW-LIST.csv;?? audio/packs.json;?? dist;?? node_modules;?? references;
+when: started 1:33:22 PM MT, Dec 11; ended 1:33:58 PM MT, Dec 11
+what: n4196 mend, red e: the index's placing names another head than the list
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (1 test | 1 failed) 30020ms
+     × a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent 216ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent
+AssertionError: expected { status: 'placeholder', …(4) } to deeply equal { status: 'placeholder', …(4) }
+
+- Expected
++ Received
+
+  {
+    "allowList": "audio/ALLOW-LIST.csv",
+    "allowListSha256": "ad0ab12f3b60c80531ed479d2911bb7c555821a7bd9b2daca712eb5e232cf579",
+-   "head": "c8d73c4453fb1e4f0c8ab2c2c0152dbcff73b688",
++   "head": "0000000000000000000000000000000000000000",
+    "repo": "Swamp-Temple-Expedition-Sound",
+    "status": "placeholder",
+  }
+
+ ❯ tests/core/page.test.mjs:4859:27
+
+ ❯ tests/core/page.test.mjs:102:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  20:33:24
+   Duration  33.63s (transform 1.47s, setup 0ms, import 3.44s, tests 30.02s, environment 0ms)
+
+--- end of output ---

@@ -1,0 +1,49 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 33a1592db3fee0c5bf4a4e69d833be65bec45fa0
+tree against that head (git status --short, whole; nothing listed = equal): ?? audio/ALLOW-LIST.csv;?? audio/packs.json;?? dist;?? node_modules;?? references;
+when: started 1:32:46 PM MT, Dec 11; ended 1:33:22 PM MT, Dec 11
+what: n4196 mend, red d: the index's silentCues lacks a cue that has no sound
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (1 test | 1 failed) 30514ms
+     × a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent 153ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent
+AssertionError: expected [ 'A02', 'A03', 'A04', 'A05', …(155) ] to deeply equal [ 'A01', 'A02', 'A03', 'A04', …(156) ]
+
+- Expected
++ Received
+
+(hunk -1,7 +1,6)
+  [
+-   "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+
+ ❯ tests/core/page.test.mjs:4888:42
+    4886|     // or stands in the index's list of the silent takes with its reas…
+    4887|     // both or twice. (The placing may name there a kept take that the…
+    4888|     expect([...index.silentCues].sort()).toEqual([...silentCues].sort(…
+       |                                          ^
+    4889|     for (const entry of index.silent) expect(typeof entry.why === 'str…
+    4890|     const told = [...placed.map((sound) => sound.id), ...index.silent.…
+ ❯ tests/core/page.test.mjs:102:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  20:32:47
+   Duration  34.53s (transform 1.61s, setup 0ms, import 3.82s, tests 30.51s, environment 0ms)
+
+--- end of output ---

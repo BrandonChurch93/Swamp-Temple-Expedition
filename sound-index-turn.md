@@ -130,3 +130,78 @@ Each: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs, in out/
         expect(lying.length).toBeGreaterThan(0);
         expect(lying.filter(begins)).toEqual([]);
         expect(Math.max(...indexText.split('\n').map((line) => line.length))).toBeLessThan(400);
+
+## The mend of the deputy's note n4196 (1:35 PM MT, Dec 11, 2026): the allow list in the form of batch S1
+
+A new commit on the same branch: agent/core-sound-index-turn 33a1592db3fee0c5bf4a4e69d833be65bec45fa0, on b1781df7699a4ab90f43eae1403f4e4dfc3502c8. It changes what a test proves and waits on its branch for batch S2 and the lead's ruling.
+
+- Against b1781df76: 32 lines in, 4 out, all inside the same case. Against main d67d85690: 98 in, the same 6 out as before. Nothing else in the file changes: lines 1 to 4821 and the file's last 49 lines are main's.
+- The reader takes ONE sum a line: the column sha256, the take's own, the first of the line's sums. The column ship_sha256 is read and held to nothing.
+- What it asks more than b1781df76: the list's columns by name; no take on the list twice; the list's two head lines (repo, head of 40 hex digits); the index's placing equal to { status placeholder, repo, head, allowList audio/ALLOW-LIST.csv, allowListSha256 the sum of the file as it lies }; each placed sound's row and takeSha256 equal to its line's; status placeholder; fix one of "unfixed", "mended before the placing"; the index's silentCues equal to the cues with no sound; every take of the list placed or among the index's silent takes with a reason, its row and its cue; none twice.
+- What it asks less: nothing. The 4 lines out are two lines of comment, the old reader of the list and the old question of a sound's line (a line of the list with the take's name and exactly one sum); the new question holds the same sound to one line of the list with its row, its cue and its sum.
+- One thing it lets by, by design: a kept take that the list lacks may stand in the index's silent takes (tools' placing writes "it is not on the allow list" there). It is in no pack: the case holds every placed sound to a line of the list.
+
+### Runs of the mend (MEASURED; out/work/wt-play at 33a1592db, then put back to 609b3e776; raw: red-green/T-sound-mend-1.txt to 9.txt)
+
+Each: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs. The index is SCRATCH, in the new form (6 takes placed, 51 silent, 160 silent cues); the allow list is tools' own text from agent/tools-sound-placing 8164ac8cada5ce47e23f932bd179f17bb9927e7c (sha256 ad0ab12f3b60c80531ed479d2911bb7c555821a7bd9b2daca712eb5e232cf579, 57 lines of takes, ten with two sums). Both were laid in the tree for a run and moved to out/work/moved/sound-turn-tree/ after it; neither is committed.
+
+| Run | The tree | RC | What it says |
+|---|---|---|---|
+| 1 | as it is: no index, no list | 1 | red by name: "the repo holds no pack index (audio/packs.json)" |
+| 2 | scratch index, tools' list | 0 | 1 of 1 green |
+| 3 | a: C01.1's takeSha256 is another sum | 1 | "C01.1: its row and its hash, as the index says them" |
+| 4 | b: C05.1's status is approved | 1 | "C05.1: what the index names it: expected 'approved' to be 'placeholder'" |
+| 5 | c: L01.1 neither placed nor among the silent takes | 1 | "takes of the allow list that the index does not tell of: expected [ 'L01.1' ]" |
+| 6 | d: silentCues lacks A01 | 1 | the two lists of cues differ: A01 is missing from the index's |
+| 7 | e: placing names another head | 1 | the placing differs from the list's |
+| 8 | f: the list without H02.1's line | 1 | the placing differs (the list's sum is no longer the index's); the case stops there, before H02.1's own line is asked |
+| 9 | scratch index, tools' list | 0 | 1 of 1 green |
+
+- NOT RUN: the case on the real index (there is none before S2); the whole page file on this head.
+- Merges, by git merge-tree, nothing pushed: with tools' S1 branch 8164ac8ca no conflict (tree 64aea1f7959d9bb5e9166d3cb94ed3bccf0d41c5); with near's band branch 98357acf5 no conflict (tree 7d9813da14a6b0414b39b3ec720dd944687448d6).
+
+### Lines out (4), of b1781df76
+
+```
+    // before any piece was placed) names it on one line of its own, with one sha256 on that line: its hash. A take
+    // that is not on the list is in no pack.
+    const allowed = readFileSync(rootPath(...ALLOWED), 'utf8').split('\n').map((line) => ({ words: line.split(/[^A-Za-z0-9._/-]+/), sums: line.match(/\b[0-9a-f]{64}\b/g) ?? [] })).filter((line) => line.sums.length === 1);
+      expect(allowed.filter((line) => line.words.includes(sound.id)).map((line) => line.sums.length), `${sound.id}: its line of the allow list, with its one hash`).toEqual([1]);
+```
+
+### Lines in (32)
+
+```
+    // before any piece was placed; its form is the one of batch S1, the deputy's note n4196: head lines begin with #,
+    // two of them name the private repo and its head; then the columns, then one line a take) names it on one line,
+    // with the same row and cue and with its hash: the sum of the take as it was bought, the first of the line's sums.
+    // The index says the same row and the same hash of the sound, and names it a placeholder, mended or not: nothing
+    // else is said of a sound. A take that is not on the list is in no pack.
+    const allowLines = readFileSync(rootPath(...ALLOWED), 'utf8').split('\n').filter((line) => line.trim() !== '');
+    const headLine = (word) => allowLines.filter((line) => line.startsWith(`# ${word}: `)).map((line) => line.slice(`# ${word}: `.length).trim());
+    const [columns, ...lines] = allowLines.filter((line) => !line.startsWith('#')).map((line) => line.split(','));
+    expect(columns).toEqual(['ledger_row', 'cue', 'take', 'sha256', 'ship_sha256']);
+    const allowed = lines.map(([row, cue, take, sha256, shipSha256]) => ({ row: Number(row), cue, take, sha256, shipSha256 }));
+    expect(allowed.length).toBeGreaterThan(0);
+    expect(new Set(allowed.map((line) => line.take)).size, 'a take stands on the allow list twice').toBe(allowed.length);
+    for (const line of allowed) expect(line.sha256, `${line.take}: its sum on the allow list`).toMatch(/^[0-9a-f]{64}$/);
+    // The index names the list it was placed by: this file, by its own sum, and the private repo and head the list names.
+    expect(headLine('repo').length).toBe(1);
+    expect(headLine('head').map((head) => /^[0-9a-f]{40}$/.test(head))).toEqual([true]);
+    expect(index.placing).toEqual({ status: 'placeholder', repo: headLine('repo')[0], head: headLine('head')[0], allowList: ALLOWED.join('/'), allowListSha256: createHash('sha256').update(readFileSync(rootPath(...ALLOWED))).digest('hex') });
+      const row = rows.findIndex((line) => line.cue_file === sound.id) + 1;
+      const onList = allowed.filter((line) => line.take === sound.id);
+      expect(onList.map((line) => [line.row, line.cue]), `${sound.id}: its one line of the allow list, with its row and its cue`).toEqual([[row, sound.cue]]);
+      expect([sound.row, sound.takeSha256], `${sound.id}: its row and its hash, as the index says them`).toEqual([row, onList[0].sha256]);
+      expect(sound.status, `${sound.id}: what the index names it`).toBe('placeholder');
+      expect(['unfixed', 'mended before the placing'], `${sound.id}: its fix`).toContain(sound.fix);
+    // Silent, listed: the index's own list of the silent cues is this one, and every take of the allow list is placed
+    // or stands in the index's list of the silent takes with its reason, its row and its cue, and no take stands in
+    // both or twice. (The placing may name there a kept take that the list lacks: it is in no pack, as asked above.)
+    expect([...index.silentCues].sort()).toEqual([...silentCues].sort());
+    for (const entry of index.silent) expect(typeof entry.why === 'string' && entry.why !== '', `${entry.take}: why it stays silent`).toBe(true);
+    const told = [...placed.map((sound) => sound.id), ...index.silent.map((entry) => entry.take)];
+    expect(new Set(told).size, 'a take is placed and silent, or named twice').toBe(told.length);
+    expect(allowed.filter((line) => !told.includes(line.take)).map((line) => line.take), 'takes of the allow list that the index does not tell of').toEqual([]);
+    for (const entry of index.silent) for (const line of allowed.filter((one) => one.take === entry.take)) expect([entry.row, entry.cue], `${entry.take}: silent, with its row and its cue`).toEqual([line.row, line.cue]);
+```

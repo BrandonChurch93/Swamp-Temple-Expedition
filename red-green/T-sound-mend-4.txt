@@ -1,0 +1,40 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 33a1592db3fee0c5bf4a4e69d833be65bec45fa0
+tree against that head (git status --short, whole; nothing listed = equal): ?? audio/ALLOW-LIST.csv;?? audio/packs.json;?? dist;?? node_modules;?? references;
+when: started 1:31:27 PM MT, Dec 11; ended 1:32:06 PM MT, Dec 11
+what: n4196 mend, red b: one sound's status is approved, not placeholder
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (1 test | 1 failed) 32779ms
+     × a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent 222ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent
+AssertionError: C05.1: what the index names it: expected 'approved' to be 'placeholder' // Object.is equality
+
+Expected: "placeholder"
+Received: "approved"
+
+ ❯ tests/core/page.test.mjs:4872:68
+    4870|       expect(onList.map((line) => [line.row, line.cue]), `${sound.id}:…
+    4871|       expect([sound.row, sound.takeSha256], `${sound.id}: its row and …
+    4872|       expect(sound.status, `${sound.id}: what the index names it`).toB…
+       |                                                                    ^
+    4873|       expect(['unfixed', 'mended before the placing'], `${sound.id}: i…
+    4874|       expect(slices.get(sound.cue).some((slice) => slice.file === soun…
+ ❯ tests/core/page.test.mjs:102:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  20:31:29
+   Duration  36.79s (transform 1.69s, setup 0ms, import 3.82s, tests 32.78s, environment 0ms)
+
+--- end of output ---

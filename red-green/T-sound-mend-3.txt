@@ -1,0 +1,46 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 33a1592db3fee0c5bf4a4e69d833be65bec45fa0
+tree against that head (git status --short, whole; nothing listed = equal): ?? audio/ALLOW-LIST.csv;?? audio/packs.json;?? dist;?? node_modules;?? references;
+when: started 1:30:44 PM MT, Dec 11; ended 1:31:27 PM MT, Dec 11
+what: n4196 mend, red a: C01.1's takeSha256 in the index is another sum than the list's first
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (1 test | 1 failed) 36146ms
+     × a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent 261ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent
+AssertionError: C01.1: its row and its hash, as the index says them: expected [ 17, …(1) ] to deeply equal [ 17, …(1) ]
+
+- Expected
++ Received
+
+  [
+    17,
+-   "08cb65764b026cd7127054473f9d7e3e6d35c42f2a8170452ee9e68bb1ad7736",
++   "ae448ac86c4e8e4dec645729708ef41873ae79c6dff84eff73360989487f08e5",
+  ]
+
+ ❯ tests/core/page.test.mjs:4871:106
+    4869|       const onList = allowed.filter((line) => line.take === sound.id);
+    4870|       expect(onList.map((line) => [line.row, line.cue]), `${sound.id}:…
+    4871|       expect([sound.row, sound.takeSha256], `${sound.id}: its row and …
+       |                                                                                                          ^
+    4872|       expect(sound.status, `${sound.id}: what the index names it`).toB…
+    4873|       expect(['unfixed', 'mended before the placing'], `${sound.id}: i…
+ ❯ tests/core/page.test.mjs:102:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  20:30:46
+   Duration  40.60s (transform 1.81s, setup 0ms, import 4.25s, tests 36.15s, environment 0ms)
+
+--- end of output ---

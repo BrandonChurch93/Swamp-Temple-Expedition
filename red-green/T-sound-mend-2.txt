@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 33a1592db3fee0c5bf4a4e69d833be65bec45fa0
+tree against that head (git status --short, whole; nothing listed = equal): ?? audio/ALLOW-LIST.csv;?? audio/packs.json;?? dist;?? node_modules;?? references;
+when: started 1:29:49 PM MT, Dec 11; ended 1:30:44 PM MT, Dec 11
+what: n4196 mend, SCRATCH index in the new form (6 takes placed, 51 silent) and tools' own allow list (sha256 ad0ab12f...) laid in the tree, never committed
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/core/page.test.mjs (1 test) 47552ms
+     ✓ a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent  11319ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:29:52
+   Duration  51.95s (transform 1.90s, setup 0ms, import 4.10s, tests 47.55s, environment 0ms)
+
+--- end of output ---
