@@ -69,6 +69,8 @@ export function lighterFiles(world: World): Record<string, string> {
 export const drawing: FolderDrawing<SpiderSlot> = {
   slot: SPIDER,
   draw(slot, tick, world): DrawList {
+    // The flood of the escape has taken the fallen spider (./rig.ts, `taken`): nothing of it is drawn.
+    if (slot.taken) return [];
     const n = spiderNumbers(world);
     const skin = spiderSkin(spiderPose(slot, tick, world), n, body, world);
     const model: BuiltModel = { is: 'model', part: SPIDER_PART, unit: n.unit, standIn: false, file: modelFile(world), files: lighterFiles(world), pose: skin.pose, bones: skin.bones };
@@ -78,6 +80,7 @@ export const drawing: FolderDrawing<SpiderSlot> = {
 
 /** The spider's measured boxes at a tick: what the fight and its tests measure it by. None is drawn. */
 export function boxes(slot: SpiderSlot, tick: number, world: World): MeasuredBox[] {
+  if (slot.taken) return [];
   const n = spiderNumbers(world);
   const pose = spiderPose(slot, tick, world);
   const out: MeasuredBox[] = [];

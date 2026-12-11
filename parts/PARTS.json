@@ -13845,11 +13845,11 @@
           "files": [
             {
               "path": "src/creatures/spider/draw.ts",
-              "sha256": "7bf3899a1cb17e46141dfdafbd97c80bd5d6fb07fda1d027291bad3b9c402c5e"
+              "sha256": "3a59bb06834b74420776c8a7f5dc358a2f91e432df11bf291b689fe97828e45d"
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "833fa4a1235c2a855a8907e4a91a21d32e5b98f53fe8550f140071d720ad96ea"
+              "sha256": "5751929959c9f5138b400690e5171953fdf32d9308d7187a07bdd399ed2a1926"
             },
             {
               "path": "src/creatures/spider/skin.ts",
@@ -13900,11 +13900,11 @@
           "files": [
             {
               "path": "src/creatures/spider/draw.ts",
-              "sha256": "7bf3899a1cb17e46141dfdafbd97c80bd5d6fb07fda1d027291bad3b9c402c5e"
+              "sha256": "3a59bb06834b74420776c8a7f5dc358a2f91e432df11bf291b689fe97828e45d"
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "833fa4a1235c2a855a8907e4a91a21d32e5b98f53fe8550f140071d720ad96ea"
+              "sha256": "5751929959c9f5138b400690e5171953fdf32d9308d7187a07bdd399ed2a1926"
             },
             {
               "path": "src/creatures/spider/skin.ts",
@@ -13955,11 +13955,11 @@
           "files": [
             {
               "path": "src/creatures/spider/draw.ts",
-              "sha256": "7bf3899a1cb17e46141dfdafbd97c80bd5d6fb07fda1d027291bad3b9c402c5e"
+              "sha256": "3a59bb06834b74420776c8a7f5dc358a2f91e432df11bf291b689fe97828e45d"
             },
             {
               "path": "src/creatures/spider/rig.ts",
-              "sha256": "833fa4a1235c2a855a8907e4a91a21d32e5b98f53fe8550f140071d720ad96ea"
+              "sha256": "5751929959c9f5138b400690e5171953fdf32d9308d7187a07bdd399ed2a1926"
             },
             {
               "path": "src/creatures/spider/skin.ts",
@@ -14469,7 +14469,7 @@
             },
             {
               "path": "src/hands/messages.ts",
-              "sha256": "b9eed8b267a49086d280fed4fd6b5a333fd3915ac760fc0cc805364374acd96f"
+              "sha256": "54c4a72189bb236f8939da146a5ac0281899f9114c130494fe93e5095a02d56a"
             }
           ],
           "standInSha256": null,
