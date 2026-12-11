@@ -1,0 +1,20 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-10 09:26:01 PM MT
+HEAD: 9ebc9653a46d672a27dee1a620725b76a4645480 (branch ); git status --short: 0 lines
+COMMAND: NO_COLOR=1 npx vitest run src/scenes/escape/site-config.test.ts --reporter=verbose
+----
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| src/scenes/escape/site-config.test.ts > the boat's speed in the config of the page > is in the cut the build makes from every folder's list, and the temple goes down from it as from the whole config 26ms
+ ✓ |others| src/scenes/escape/site-config.test.ts > the boat's speed in the config of the page > fails on a broken copy: the lists without every path that carries the key, which leave the walk's one key of that object 10ms
+ ✓ |others| src/scenes/escape/site-config.test.ts > the boat's speed in the config of the page > is named by the escape's own list, whole or as the key itself 0ms
+ ✓ |others| src/scenes/escape/site-config.test.ts > the boat's speed in the config of the page > is in the site as it is built, and a copy of that site's config without the key is caught 317ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  04:26:02
+   Duration  1.25s (transform 539ms, setup 0ms, import 739ms, tests 356ms, environment 0ms)
+
+----
+RC: 0
