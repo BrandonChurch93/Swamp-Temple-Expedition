@@ -490,12 +490,13 @@ export function wordsMade(world: World, table: Walker, things: Record<string, Th
       const stood = was(shutId)?.showing ? (was(shutId) as Message).at : null;
       const shutAt = shutShows ? shutLine(shutId, tool.id, text, stood, () => wordsPlace(numbers, lies.p, eyes, true).p) : null;
       messages.push({ ...base, id: shutId, floats: 'shut way', at: shutAt, letterHeightM: shutAt ? heightAt(shutAt) : base.letterHeightM, showing: shutShows, why: shutShows ? `the way forward is shut: the ${tool.name} was let go on the way` : 'the walker is not at the shut way forward without it' });
-      // Once at reading distance for a walker who went far, unless the shut way already shows them.
+      // Once at reading distance for a walker who went far, unless the shut way already shows them: over the height of
+      // his eyes by hands.build.wordsFarAboveEyesM, so that they do not lie across the thing where his eyes stand at its height.
       const farId = `${row.id}.far`;
       let state: FarWords | undefined = lies ? farBefore[tool.id] : undefined;
       if (count && !shutShows) {
         const spot = wordsPlace(numbers, lies.p, eyes, false);
-        if (state === undefined && spot.awayM > numbers.dropFarM) state = { state: 'showing', ticksLeft: farTicks, at: lineUp(spot.p) };
+        if (state === undefined && spot.awayM > numbers.dropFarM) state = { state: 'showing', ticksLeft: farTicks, at: lineUp([spot.p[0], spot.p[1] + n.wordsFarAboveEyesM, spot.p[2]]) };
         else if (state?.state === 'showing') { if (!sameTick) state = state.ticksLeft > 1 ? { ...state, ticksLeft: state.ticksLeft - 1 } : { ...state, state: 'shown', ticksLeft: 0 }; if (state.state === 'showing') lines += 1; }
       } else if (state?.state === 'showing') state = { ...state, state: 'shown', ticksLeft: 0 };
       if (state) far[tool.id] = state;

@@ -10,6 +10,8 @@
 // draws the drawer's own plain pass and hands in no grade, and lights it with the inside's first light
 // (./inside.ts) in the place of the drawer's own lights: the daylight through the openings the layout gives.
 import type * as THREE from 'three';
+import type { BuiltWater } from '../core/draw.ts';
+import type { LookWithout } from '../core/look-hook.ts';
 import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/renderer.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
@@ -21,6 +23,7 @@ import { LIGHT_VIEW, OutsideLook, outsideAtOf, placeShare, skyDomeOf, type Ring,
 import { RoomWater, coneFactsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
+import { surfaceOf as sheetHasSurface, waterDrawnOf, type SheetDrawn, type WaterFacts } from './water-drawn.ts';
 
 /** What the page hands the look at its start. */
 export interface LookFactsIn {
@@ -115,8 +118,16 @@ export interface LookOut {
   dressModel(thing: unknown, object: THREE.Object3D): void;
   /** Resolves once no sheet of a dressed model is on its way (./maps.ts). It never rejects. */
   settled(): Promise<void>;
-  /** Every sheet or table of sheets that could not be read, with why: its surface keeps the look's own made grain. */
-  readonly without: readonly { file: string; why: string }[];
+  /**
+   * Whether the look draws a surface of water for a built sheet (src/core/look-hook.ts, `surfaceOf`): a word on the
+   * sheet alone, asked with the eyes at the sheet's own place (./water-drawn.ts).
+   */
+  surfaceOf(sheet: BuiltWater): boolean;
+  /**
+   * Every sheet or table of sheets that could not be read, with why: its surface keeps the look's own made grain.
+   * And every built sheet of water of the picture set last that the look draws no surface for, by its part.
+   */
+  readonly without: readonly LookWithout[];
 }
 
 type Box = { min: Triple; max: Triple };
@@ -134,6 +145,29 @@ function configAt(config: Record<string, unknown>, path: string): unknown {
     at = at[key];
   }
   return at;
+}
+
+/**
+ * What ./water-drawn.ts needs to say which sheet of water has a surface: the areas, the height of the open swamp's
+ * water, the middle it is laid about (the box that the areas of the outside fill) and the two numbers of the look file.
+ */
+export function waterFactsOf(areas: readonly AreaIn[], look: Pick<LookNumbers, 'water'>): WaterFacts {
+  const outsideAreas = areas.filter((a) => a.outside);
+  const wet = outsideAreas.find((a) => a.waterY !== null);
+  if (!wet || wet.waterY === null) throw new Error('No area of world/layout.json has a fog and a water line: the look of the outside has nowhere to stand.');
+  const middle = (i: number) => (Math.min(...outsideAreas.map((a) => a.bounds.min[i])) + Math.max(...outsideAreas.map((a) => a.bounds.max[i]))) / 2;
+  return { areas, waterY: wet.waterY, middle: [middle(0), middle(2)], reachM: look.water.reachM, nearM: look.water.mirrorKeepUnderM };
+}
+
+/**
+ * Whether the look hides a shape of the drawer's in the sample it draws because it is the flat shape of a built
+ * sheet of water (`userData.water`, src/core/standins.ts) that the look draws a surface for: `drawn` is the record
+ * of the picture's built sheets (./water-drawn.ts). A built sheet without a surface keeps its flat shape in sight.
+ */
+export function hidesBuiltWater(userData: unknown, drawn: readonly SheetDrawn[]): boolean {
+  if (!isRecord(userData) || userData.water !== true || typeof userData.part !== 'string') return false;
+  const piece = typeof userData.piece === 'string' ? userData.piece : null;
+  return drawn.some((row) => row.built && row.by !== null && row.part === userData.part && row.piece === piece);
 }
 
 /** The areas of world/layout.json, as the look needs them: the box, whether the area has a fog (the outside), and its water. */
@@ -265,6 +299,11 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   // The groups the outside draws are found by their place in the config's list, as ./look.ts finds them.
   const [sun, sky, openings, lantern] = groups as string[];
   const inside = new InsideLook({ look, layout: facts.layout, openings });
+  // The record of the waters (./water-drawn.ts): the built sheets of the picture set last, and for each whether a
+  // surface is drawn for it from that picture's eyes.
+  const waterFacts = waterFactsOf(areas, look);
+  let builtSheets: BuiltWater[] = [];
+  let builtDrawn: SheetDrawn[] = [];
   const outside = new OutsideLook({ seed, look, groups: { sun, sky, lantern }, directionToSun, waterY: wet.waterY, covers, around, roundSides, exposure: look.exposure.byArea[wet.id], shore: shoreFeet(facts.layout, look.water.weedShoreUnderM, look.water.weedShoreRiseM), soft: softPlacesOf(facts.layout, look.surround.softLightByPlace), rooms: roomSoftOf(facts.layout, look.inside.bounceTimesByArea, look.inside.wetFloorByArea, look.inside.bounceTintByArea, look.inside.bounceRoofByArea), side: sidePlacesOf(facts.layout, look.surround.sideLightByPlace) });
   outside.shadowWithSample = true;
   // The rooms that stand open to the sky (`inside.openSkyByArea` of the look file): each has the sky's dome over it,
@@ -315,9 +354,12 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       if (area?.outside) exposure = exposureAt(look, areas, area, picture.eyes.p);
       // The outside's air and sky by place: a function of where the eyes stand (`fog.byArea`, `sky.byArea`).
       outside.setPlace(outsideAtOf(look, areas, picture.eyes.p));
+      builtSheets = picture.things.filter((thing): thing is BuiltWater => thing.is === 'water');
+      builtDrawn = builtSheets.length > 0 ? waterDrawnOf(builtSheets, picture.eyes.p, waterFacts) : [];
       if (!area?.outside) return;
       // The look lays the stand-ins out itself, once for each list that differs: the things move at ticks, not at frames.
-      const key = JSON.stringify(picture.things.filter((thing) => thing.is === 'standin'));
+      // A built sheet of water is laid as a stand-in sheet is, so the key holds it too.
+      const key = JSON.stringify(picture.things.filter((thing) => thing.is === 'standin' || thing.is === 'water'));
       if (key === thingsKey) return;
       thingsKey = key;
       outside.setPicture(picture);
@@ -395,7 +437,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // (the look draws the stand-ins from the picture and lights everything itself), its built models are drawn.
       const hidden: THREE.Object3D[] = [];
       scene.group.traverse((o) => {
-        const own = (o.userData as { standIn?: unknown }).standIn === true || (o as THREE.Light).isLight === true;
+        // The flat shape of a built sheet of water is hidden too, where the look draws a surface for that sheet.
+        const own = (o.userData as { standIn?: unknown }).standIn === true || (o as THREE.Light).isLight === true || hidesBuiltWater(o.userData, builtDrawn);
         if (own && o.visible) {
           o.visible = false;
           hidden.push(o);
@@ -424,8 +467,18 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     settled(): Promise<void> {
       return sheets ? sheets.settled() : Promise.resolve();
     },
-    get without() {
-      return sheets ? sheets.without : [];
+    surfaceOf(sheet: BuiltWater): boolean {
+      return sheetHasSurface(sheet, waterFacts);
+    },
+    get without(): readonly LookWithout[] {
+      // The files the look could not load, and the built sheets of the picture set last that it draws no surface
+      // for: each asked as `surfaceOf` asks it, with the function's own reason.
+      const dry: LookWithout[] = [];
+      for (const sheet of builtSheets) {
+        const [row] = waterDrawnOf([sheet], sheet.pose.p, waterFacts);
+        if (row.by === null) dry.push({ part: sheet.part, ...(sheet.piece === undefined ? {} : { piece: sheet.piece }), why: row.why });
+      }
+      return [...(sheets ? sheets.without : []), ...dry];
     },
   };
 }
