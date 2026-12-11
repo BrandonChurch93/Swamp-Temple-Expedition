@@ -1,0 +1,10 @@
+far, n4073, 3:11 AM MT Dec 11. HAND-IN agent/scenes-far-site-word. FIRST LINE: one test line moves, src/scenes/roots/lit.test.ts line 190: yes, a case pins the row's name by its last words, so they change with the mend. It is the second commit, to be read alone. No kit sentence bent; the walk's ground unchanged.
+Head 328a65d5c053a73184ac886676f1af61cd6c6923, off main 524329c65.
+- 6afd89669: draw.ts line 29 and the row's name in src/scenes/roots/parts.json end "if the project's owner says no"; parts/PARTS.json written by the tool. Lines in/out: draw.ts 1/1, parts.json 1/1, PARTS.json 56/56 (the name, and 55 lines of the file's own sum).
+- 328a65d5c: lit.test.ts 1/1. At the first commit alone that case is red: STATED, not run.
+What a visitor gains: nothing seen; the page's scripts no longer carry the name. The row stays a stand-in.
+MEASURED, all RC 0, run on the tree's bytes before the commits: npm run parts; parts check; tsc; lit 8 of 8, roots 24 of 24, dressing 11 of 11.
+The proof: NOT the test itself, 912 MB free against its 1,000. I built the site's scripts with the project's own config and no copy of the public folder, and searched all 9 built files by code as line 235 does. Main's draw.ts: 1 match, assets/world-*.js. Mended: 0.
+tests/core/site.test.mjs and page.test.mjs run beside it; neither was run here; whether my machine can run page.test.mjs: UNKNOWN.
+Raw logs: proof branch, n4073/.
+Now back to the second way's list: all green so far, doorrolls still to run.

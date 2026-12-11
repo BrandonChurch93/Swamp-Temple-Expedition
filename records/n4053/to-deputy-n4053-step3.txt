@@ -1,0 +1,12 @@
+far, n4053, 3:28 AM MT Dec 11. HAND-IN agent/scenes-far-steps: step up 3 of the side passage, made anew with the hewn skin. FIRST LINES: the walk's ground does NOT change: no solid, no floor, drawn only; so head.test.ts is not named. No kit sentence bent, no test line moved. One row's word turns: sideroom.side-passage-step-up-3 reads built by script. If that word is the lead's alone, the row goes back and the rest stands.
+Head 8634f962af662534c7378bd5a8a4b5ff2cd61499 (main 9828fd4f8 merged in). Bake: agent/scenes-far-bake 85e588b161d8ba2f62220f1f814859530dac01df, pipeline/blender/sideroom/step-up-3.sh.
+What a visitor gains: the third step shows pitted, hewn stone like step up 4, where it was plain faces. A first pass, unjudged; no render, no picture. The unit stays at 4; nothing marked complete.
+MEASURED:
+- Film 450,344 bytes, 11,876 triangles (was 19,160; 356). Rough 29,596 bytes, 616 (was 7,544; 84).
+- Both lie inside the step's box of world/layout.json, nowhere proud.
+- Walk's script, unchanged; without my row it writes main's bytes again.
+- The parts tool's verdict for the row: passes.
+- All RC 0 on the head: parts check; tsc; sideroom made 9 of 9; sideroom 11 of 11. Before the merge also tests/scenes checks 8 of 8, checks-parts 10 of 10.
+tests/core/page.test.mjs runs beside it; not run here.
+parts/PARTS.json is also written on agent/scenes-far-site-word: after both, npm run parts.
+Reading test on main 524329c65: green (read18). Raw logs: proof branch, n4053/.

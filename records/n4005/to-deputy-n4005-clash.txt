@@ -1,0 +1,12 @@
+far, plan A (n4005 ruling a, n4027), 2:23 AM MT Dec 11: a clash in the ruling's own conditions. One ruling asked.
+
+DONE: bake branch agent/scenes-far-bake d43eef658, pushed: pipeline/blender/flooded/joined.py + joined-shapes.json. Headless, no render, no picture; 3 files a set, 12 triangles each, one surface (wet-wall-block-stone). MEASURED: three bakes, same bytes.
+
+CLASH (READ in src/scenes/flooded/made.test.ts, main 3be963e78; not run): "existing cases stay word for word" cannot stay green once a joined floor is drawn as a made file.
+- line 99, expect(down.length).toBe(handedIn.length), and line 254, const waiting = ...handedIn.some... (used at 261 and 266), count every made shape drawn against the rows of models.json.
+- line 238 holds handedIn to models.json's rows; line 147, the test's own code and not made.ts, faults each row of models.json that is no thing of the layout; line 167 would throw.
+So an existing test line moves either way:
+A. the three files in a table of their own (public/models/flooded/joined.json): lines 99 and 254 change, each gaining the joined rows; all else additions. My choice.
+B. the three rows in models.json: lines 137, 147 and 167 change.
+C. the floors stay grey.
+Which? Until your word I write A's additions only on a local branch (files, table, made.ts, a new test file, red first), move no existing test line and hand nothing in. The walk's ground is unchanged under A, B and C (drawn only); src/scenes/causeway/sample/head.test.ts is not touched.

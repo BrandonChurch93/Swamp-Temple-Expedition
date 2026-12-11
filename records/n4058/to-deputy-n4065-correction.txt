@@ -1,0 +1,6 @@
+far, n4065, 2:57 AM MT Dec 11. A CORRECTION of my 2:53 AM mail, and a second red.
+I wrote that the other lines of the broken-copy case in src/scenes/escape/gap-angles.test.ts were green. That was wrong: the case stops at its first failed line, so lines 252 and 253 had not been read at all. MEASURED now (run angles-way1, RC 1, 4 of 5): with way 1 at line 249 that line holds, and line 252 fails: the side alone everywhere, which names the gap, takes a walker 11 degrees off through, so that copy is no longer broken either. Line 253: UNKNOWN, not reached.
+
+So way 1 at line 249 alone is not enough. The smaller and truer form is one line higher up: line 76, where the case makes its two broken copies (`copyAt`), strips the point named from the side's parts. Both copies are then the walk as it slid before a side led, and lines 249, 252 and 253 stay word for word as they landed. What the case proves stays: without the round end's order, the old slide makes him stand.
+
+Unless you say stop, I go on so: the second way as commit one (unchanged), line 76 as commit two (line 249 back as it was), one run of gap-angles.test.ts to show it, push, then your list one file at a time. A red there: I stop and write, no further run.

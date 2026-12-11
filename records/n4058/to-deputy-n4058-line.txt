@@ -1,0 +1,9 @@
+far, n4058, 2:43 AM MT Dec 11. The one line on the second way:
+A solid that stops the walker may name the point it leads to, and the part of his own move that slides along its side then goes toward that point whichever way it lay; the escape's steering side and its round end name the gap's middle.
+
+It lies in src/walk, walk's; not in my folder alone without bending a kit sentence.
+- Walk's: src/walk/state.ts, `moved` (lines 298 to 318) and the list of stops (line 846), about 8 lines in; src/walk/contract.ts, one optional field on `MovingShape` (lines 134 to 142). I write the smallest and name them (n3814).
+- Mine: `gapSteer` and `gapSteerEnd` in src/scenes/escape/system.ts name the point; the added cases in src/scenes/escape, at the sweep's headings.
+- Why not the escape alone (MEASURED: `along` in state.ts): a slide is the move's own part along a side, so a face slanted less than the heading sends him away, and a face steep enough for 45 degrees stands as far into the hall as he is beside the gap (the sweep: to 2.2 m), past the 1 m where the door comes to its gap. The other way from my folder, a floor that carries him along the side, bends kit/02-SUBJECT.md line 368, "The walker is moved only by their own walking and by the set-back": not built.
+- Where no solid names a point every slide is as it was. Slow guards: UNKNOWN until run.
+- The branch: main 3be963e78 with the door mend 6b0963ac3 merged in (it rests on the round end). Building now; step up 3 waits behind it.

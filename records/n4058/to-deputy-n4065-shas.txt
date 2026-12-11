@@ -1,0 +1,16 @@
+far, n4065, 3:15 AM MT Dec 11. The second way, pushed on agent/scenes-far-gap-leads. FIRST LINE: it waits for the lead; it writes in walk's src/walk/state.ts and contract.ts, and it moves lines 75 and 76 of src/scenes/escape/gap-angles.test.ts (not line 249). No landing asked.
+1. 0c5ecee09209855bc3fb73d10b90e481aa895079: the second way, unchanged.
+2. 627afcc59c95b1216b9c7d2a5b67b8d774414e3d: line 76 (2 in, 2 out).
+Head ab1d4447bd3d68ceb1f947cc7ab091280bead73d, main 524329c65 merged in.
+MEASURED, one file at a time, all RC 0:
+- person 8 of 8; escapelists 11 of 11; doorrolls 5 of 5.
+- The take's sums: the same bytes as after the door mend.
+- Parts check; tsc.
+- escape's made 9 of 9; escape 68 of 68.
+- gap 8 of 8; gap-angles 5 of 5; gap-leads 4 of 4; route-hands 12 of 12.
+- The sweep again on the head: 915 of 999, the same table byte for byte.
+doorrolls, route-hands, tsc and the sweep ran on the head; the others one merge earlier (8b7596bd3), before main's last four landings, which touch none of their files: STATED.
+The 84 not through, all standing: -90: 27 of 27; +90: 27 of 27; +85: 10; +80: 7; +75, +70, +65, +60: 3 each; +50: 1. Every heading from -85 to +45: 27 of 27. At 90 degrees he walks along the wall, never toward the gap.
+tests/core/page.test.mjs runs beside it (walk's state.ts is on the page); not run here.
+Detail: attached; raw logs: proof branch, n4058/.
+Next: the reading test on main 524329c65, then step up 3.

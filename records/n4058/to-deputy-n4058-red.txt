@@ -1,0 +1,11 @@
+far, n4058, 2:53 AM MT Dec 11. A STANDING CASE WOULD MOVE: I stopped and wait (no run after the red).
+The case: src/scenes/escape/gap-angles.test.ts line 249, in "fails on a broken copy: the round end asked first everywhere" (my file of the door mend 6b0963ac3, not on main). It holds that a copy asking the round end first everywhere makes a straight walker stand. With a round that names the gap, that copy is no longer broken: nobody stands. The case's other lines and the four other cases are green.
+
+The second way itself, MEASURED by node on main + door mend + change (local, not committed, not pushed):
+- The hands' sweep: through 915 of 999 (487 before the door mend, 508 with it). Every heading from -85 to +45: 27 of 27. Within 10: 135 of 135; within 30: 351 of 351; within 45: 513 of 513. +50 to +85: 186 of 216. None that passed before fails.
+- New cases src/scenes/escape/gap-leads.test.ts: red without the change (RC 1), 4 of 4 with it. One pins that with no key held nothing moves him.
+- gap.test.ts 8 of 8, tests/hands/route-hands.test.ts 12 of 12, tsc RC 0.
+- Walk's lines: src/walk/state.ts 20 in, 4 out; src/walk/contract.ts 7 in. Mine: system.ts 3 in, 3 out.
+NOT RUN: person, escapelists, the take's sums, parts check, page.test.mjs.
+
+Ways on: (1) line 249 breaks the copy the old way, the round first with no point named: one test line changes, proving the same; (2) line 249 goes; (3) the second way waits. I advise 1. Detail: out/work/n4058/STATE-second-way.md, attached.

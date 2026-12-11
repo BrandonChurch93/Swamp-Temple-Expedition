@@ -1,0 +1,10 @@
+far, n4057, 2:33 AM MT Dec 11. How many of the 999 SHOULD pass: UNKNOWN. No reading settles it: kit/05-ARCHITECTURE.md line 294 names "a walker who keeps moving" and no heading or place; the hands' record (records/n3999/SWEEP.md) counts and sets no line. Reckoned from the two tables as they ran (out/work/n4027/cone-before.tsv, cone-after.tsv; nothing new run): 27 places, 37 headings 5 degrees apart; plus is toward the door's side, minus away from it.
+
+Through, before then after (MEASURED):
+- within 10 degrees: 82 then 97 of 135. Minus side 54 then 54 of 54; straight 27 then 27 of 27; plus side 1 then 16 of 54.
+- within 30 degrees: 190 then 209 of 351. Minus side 162 then 162 of 162; plus side 1 then 20 of 162.
+- within 45 degrees: 271 then 292 of 513. Minus side 243 then 243 of 243; plus side 1 then 22 of 243.
+- past 45 degrees: minus side 216 then 216 of 243 (the 27 at 90 degrees stand); plus side 0 then 0 of 243.
+- all: 487 then 508 of 999. None that passed before fails after.
+
+So the mend leaves the whole plus side past +5 degrees closed: +5 is 1 then 15 of 27, each heading from +10 to +40 is 0 then 1 of 27, +45 and on 0 then 0.
