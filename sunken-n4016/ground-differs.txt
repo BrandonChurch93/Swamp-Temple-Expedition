@@ -1,0 +1,2 @@
+solids is a list: 142 -> 143
+today alone: {"id":"Unseen side across the throat between Carved head on the back wall, right (ring) and Carved head on the right wall, far (ring half in the water)","shape":{"kind":"box","centre":[1.6654737237792903,-2.1,-38.39578798801339],"size":[0.3848376280978849,0.7,0.1],"turnYDeg":-65.43282867939922}}

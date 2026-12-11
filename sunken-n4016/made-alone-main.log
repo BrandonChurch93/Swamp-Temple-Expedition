@@ -1,0 +1,19 @@
+WHO: hero_second_builder
+HEAD: 3be963e789e60591a30eec339371a38d32f0c140 (local branch HEAD; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run src/scenes/flooded/made.test.ts --reporter=default
+started: 1:56:15 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/scenes/flooded/made.test.ts (10 tests) 5431ms
+     ✓ has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught  2697ms
+     ✓ holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds  1983ms
+     ✓ lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout  681ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  08:56:16
+   Duration  8.92s (transform 453ms, setup 0ms, import 3.28s, tests 5.43s, environment 0ms)
+
+RC: 0
+ended: 1:56:26 AM MT, Dec 11, 2026

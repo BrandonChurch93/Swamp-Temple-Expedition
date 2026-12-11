@@ -1,0 +1,43 @@
+WHO: hero_second_builder
+HEAD: 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (local branch hero-sunken; tree 11 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run src/scenes/flooded tests/scenes/hero-files.test.ts tests/world/surfaces.test.ts tests/core/water-marks.test.ts --reporter=default
+started: 1:23:22 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/surfaces.test.ts (71 tests) 439ms
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > the layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner
+THROAT "Carved head on the back wall, right (ring)" to "Carved head on the right wall, far (ring half in the water)": 0.3848 m, from [1.54, -38.550000000000004] to [1.7, -38.199999999999996]; a body is 0.4 m wide
+THROAT sides of the ground that the layout does not list: 1: "Unseen side across the throat between Carved head on the back wall, right (ring) and Carved head on the right wall, far (ring half in the water)" {"kind":"box","centre":[1.6654737237792903,-2.1,-38.39578798801339],"size":[0.3848376280978849,0.7,0.1],"turnYDeg":-65.43282867939922}
+
+ ✓  others  src/scenes/flooded/flooded.test.ts (24 tests) 1513ms
+ ✓  others  tests/core/water-marks.test.ts (4 tests) 375ms
+ ✓  others  src/scenes/flooded/made.test.ts (10 tests) 3698ms
+     ✓ has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught  425ms
+     ✓ holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds  2410ms
+     ✓ lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout  788ms
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > W from the side room's start at the three headings: where he stands, a sidestep and W free him
+THROAT with the side, heading 275: stands true at [1.495, -2.200, -38.167] in flooded.open; freed by KeyA
+THROAT with the side, heading 280: stands true at [1.490, -2.200, -38.177] in flooded.open; freed by KeyA
+THROAT with the side, heading 285: stands true at [1.406, -2.200, -38.348] in flooded.open; freed by KeyA
+
+stdout | tests/scenes/hero-files.test.ts > the causeway's made files on the route, from 'public' > serves every model the scenes ask for, its table and every sheet the table names for it
+public: 61 model files asked on the route; 121 addresses load, 0 stop
+
+ ✓  others  tests/scenes/hero-files.test.ts (2 tests) 261ms
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > fails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him
+THROAT without the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+
+ ✓  others  src/scenes/flooded/throat.test.ts (5 tests) 4773ms
+     ✓ W from the side room's start at the three headings: where he stands, a sidestep and W free him  2898ms
+     ✓ fails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him  1864ms
+
+ Test Files  6 passed (6)
+      Tests  116 passed (116)
+   Start at  08:23:22
+   Duration  7.56s (transform 2.64s, setup 0ms, import 6.88s, tests 11.06s, environment 1ms)
+
+RC: 0
+ended: 1:23:30 AM MT, Dec 11, 2026
