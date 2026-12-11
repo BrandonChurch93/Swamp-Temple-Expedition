@@ -1,0 +1,36 @@
+WHO: /root/tools_builder
+HEAD: c7636729f50b7cee7ba66a73c1c8f55e42f00fb2
+TREE: 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5
+BUILD MODE: working (npm run build -- --mode working, once, RC 0)
+PROOF SWITCH: not on: the file's own text does not ask the address word catchup (0 lines); none set by me
+FREE MB AT START: 716
+TIME: 8:37:19 AM MT, Dec 11, 2026
+COMMAND: npm test -- src/scenes/escape/gap-angles.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/escape/gap-angles.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+[90mstdout[2m | src/scenes/escape/gap-angles.test.ts[2m > [22m[2mthe round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006)[2m > [22m[2mtakes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+[22m[39mN4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+[90mstdout[2m | src/scenes/escape/gap-angles.test.ts[2m > [22m[2mthe round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006)[2m > [22m[2mtakes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+[22m[39mN4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/gap-angles.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 33012[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap [33m 12547[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line [33m 2231[2mms[22m[39m
+     [33m[2m✓[22m[39m takes one who walks straight at the door from the hall through, as before [33m 486[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: the round end asked first everywhere; the side alone everywhere [33m 17741[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 15:37:20
+[2m   Duration [22m 34.87s[2m (transform 422ms, setup 0ms, import 1.68s, tests 33.01s, environment 0ms)[22m
+
+---- end of output
+WALL SECONDS: 36
+RC: 0

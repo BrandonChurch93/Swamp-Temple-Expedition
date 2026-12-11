@@ -1,0 +1,13 @@
+FREE BEFORE BUILD: 720
+00-build-working RC 0 seconds 9 free 716
+FREE AFTER BUILD: 716
+51-src-scenes-escape-site-config RC 0 seconds 2 free 716
+52-tests-scenes-near-held RC 0 seconds 143 free 716
+54-src-scenes-heart-held RC 0 seconds 51 free 716
+57-tests-hands-route-hands RC 0 seconds 47 free 716
+58-src-scenes-escape-gap-angles RC 0 seconds 36 free 716
+59-src-scenes-escape-gap-leads RC 0 seconds 54 free 716
+60-src-walk-person-coarse RC 0 seconds 304 free 716
+FREE LEAST: 552
+FREE AT END: 716
+DONE

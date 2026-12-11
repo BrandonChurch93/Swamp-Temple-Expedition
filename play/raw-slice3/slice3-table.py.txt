@@ -1,0 +1,21 @@
+# The table of the slice (n4144, n4147): from the raw logs alone. Prints lines of at most 120 characters.
+import re, glob, os
+R = '/home/user/workspace/Swamp-Temple-Expedition/out/work/play/slice3-raw'
+rows = []; cases = 0; red = 0
+for p in sorted(glob.glob(R + '/[0-9][0-9]-*.txt')):
+    t = re.sub(r'\x1b\[[0-9;]*m', '', open(p).read()); name = os.path.basename(p)
+    if name.startswith('00-'): continue
+    place = name[:2]
+    cmd = re.search(r'^COMMAND: npm test -- (\S+)$', t, re.M).group(1)
+    rc = re.search(r'^RC: (\d+)$', t, re.M).group(1)
+    wall = re.search(r'^WALL SECONDS: (\d+)$', t, re.M).group(1)
+    files = re.search(r'Test Files\s+(.*)', t); tests = re.search(r'^\s+Tests\s+(.*)', t, re.M); dur = re.search(r'Duration\s+([\d.]+)s', t)
+    f = re.sub(r'\x1b\[[0-9;]*m', '', files.group(1)).strip() if files else 'no count line'
+    c = re.sub(r'\x1b\[[0-9;]*m', '', tests.group(1)).strip() if tests else ''
+    m = re.fullmatch(r'(\d+) passed \((\d+)\)', c)
+    if m: cases += int(m.group(2))
+    if rc != '0': red += 1
+    rows.append((place, cmd, rc, f'{f}; {c}', f"{dur.group(1) if dur else '?'} / {wall}"))
+print('  place  file                                    RC  count line (files; cases)           seconds (vitest / wall)')
+for r in rows: print(f'  {r[0]:<5}  {r[1]:<38}  {r[2]:<2}  {r[3]:<34}  {r[4]}')
+print(f'  {len(rows)} files, {cases} cases counted green, {red} files with RC not 0.')
