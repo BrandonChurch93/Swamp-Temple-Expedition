@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { World } from './contract.ts';
+import { doorRollList, doorRollVerdictOf, type DoorRollVerdict } from './doorrolls.ts';
 import { escapeLists, escapeRunVerdictOf, escapeVerdictOf, escapeWayOf, type EscapeList, type EscapeRunVerdict, type EscapeVerdict } from './escapelists.ts';
 import { logRunOf } from './logline.ts';
 import { logLists, logRunVerdictOf, logVerdictOf, logWorldOf, type LogList, type LogRunVerdict, type LogVerdict } from './loglists.ts';
@@ -157,6 +158,31 @@ export function runEscapeList(root: string, file: string, of: EscapeList): WalkR
 export function escapeRunHeld(root: string, held: readonly EscapeVerdict[]): EscapeRunVerdict & { door: ReturnType<typeof escapeWayOf>['door'] } {
   const way = escapeWayOf(escapeWorld(root));
   return { ...escapeRunVerdictOf(way, held), door: way.door };
+}
+
+/** The list of the door's roll (./doorrolls.ts): one list more of the escape's test, beside the escape lists and not among them. */
+export function doorRollListsOf(root: string): EscapeList[] {
+  return [doorRollList(escapeWorld(root))];
+}
+
+/**
+ * Plays the list of the door's roll, from its file. Its report holds the block `escapeList` as an escape list's
+ * does, with the walker `round door`, and in it the block `doorRolls`: the ticks in which the door moved while
+ * his feet were in the log run, the first and the last of them and where his feet stood, and how far it moved.
+ */
+export function runDoorRollList(root: string, file: string, of: EscapeList): WalkRun & { escapeList: DoorRollVerdict & { inputsSha256: string } } {
+  const world = escapeWorld(root);
+  const bytes = readFileSync(resolve(root, file));
+  const list = readList(JSON.parse(bytes.toString('utf8')));
+  const played = playList(world, list);
+  const take = takeOf(world, list, played, file);
+  const report = { ...reportOf(world, list, played, file), standIn: null };
+  const stem = file.split(/[\\/]/).pop()!.replace(/\.json$/, '');
+  const held = doorRollVerdictOf(world, { ...of, list }, played);
+  const escapeList = { ...held, inputsSha256: createHash('sha256').update(bytes).digest('hex') };
+  const roll = escapeList.doorRolls;
+  const line = `walk: escape list \`${escapeList.name}\`: a walker who comes down the log run and heads for the last gap of the round door; sha256 of its inputs ${escapeList.inputsSha256}; the door (\`${roll.shape}\`) moved in ${roll.rollingTicksInRun} of the ${roll.ticksInRun} ticks in which his feet were in the log run (z ${roll.runFromZ} to ${roll.runToZ})${roll.firstRollTick === null ? '' : `, from tick ${roll.firstRollTick} with his feet at z ${roll.firstRollFeetZ?.toFixed(3)} to tick ${roll.lastRollTick} with his feet at z ${roll.lastRollFeetZ?.toFixed(3)}, ${roll.rolledInRunM.toFixed(3)} m across`}; in ${roll.rollingTicksBeyond} ticks with his feet outside it before he was through, and back in ${roll.backTicks}; ${escapeList.setBacks} set-backs; his feet stood ${escapeList.standingTicks} ticks; ended in \`${escapeList.endedIn}\` at tick ${escapeList.endedAtTick}; ${escapeList.verdict}${escapeList.why ? ` (${escapeList.why})` : ''}.`;
+  return { report, name: `${stem}.report.json`, take, takeName: `${stem}.take.json`, lines: [...linesOf(report), line], escapeList };
 }
 
 /** What `--person` shows of one list: the list as the walk steers it, and the follower at the desktop's device beside it. */
