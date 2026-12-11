@@ -1,0 +1,26 @@
+WHO scenes_near_builder
+HEAD 68d1da03e8709a76f8a89a84ff07cb8b794e2498
+COMMAND npx vitest run --maxWorkers=2 tests/scenes/near-held.test.ts
+STARTED Thu Dec 10 22:52:47 MST 2026
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+stdout | tests/scenes/near-held.test.ts > a person who walks wrong in the near half > is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back
+near-held: 26 take-overs by 8 turns: {"on the way":36,"back on the way":160,"set back":12,"HELD":0}; the most steps aside or back in one: 3
+
+ ✓  others  tests/scenes/near-held.test.ts (3 tests) 117027ms
+     ✓ is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back  91271ms
+     ✓ the check can fail: with no W on the way back, the same person is held wherever he stood off the way  25750ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  05:52:48
+   Duration  131.12s (transform 854ms, setup 0ms, import 13.92s, tests 117.03s, environment 0ms)
+
+RC 0
+COMMAND npx tsc --noEmit -p .
+RC 0
+COMMAND node tools/parts.mjs --check
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+AT Thu Dec 10 22:55:03 MST 2026

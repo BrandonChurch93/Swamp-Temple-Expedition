@@ -1,0 +1,12 @@
+{"name":"start","at":"landing.boat","feet":[3.1,-1.1,75.611],"yaw":-5.026,"w":{"ticks":910,"at":"landing.run","feet":[3.576,-0.7,58.915],"events":{"cue":14,"table":5}}}
+{"name":"landing","at":"landing.boat","feet":[3.1,-1.1,75.611],"yaw":-5.026,"w":{"ticks":910,"at":"landing.run","feet":[3.576,-0.7,58.915],"events":{"cue":14,"table":5}}}
+{"name":"setback.boardwalk.end","at":"boardwalk.end","feet":[0,-0.7,40.6],"yaw":0,"w":{"ticks":1828,"at":"causeway.vines","feet":[0,0,16.809],"events":{"cue":42,"table":9}}}
+{"name":"setback.logrun.sill","at":"logrun.sill","feet":[0,0,-0.6],"yaw":0,"w":{"ticks":1034,"at":"roots.thin","feet":[0,0,-20.078],"events":{"table":17,"cue":40,"touch":2,"setBack:Spiked log 1":2}}}
+{"name":"setback.logrun.cut1","at":"logrun.cut1","feet":[0,0,-0.6],"yaw":0,"w":{"ticks":66,"at":"logrun.logs1","feet":[0,0,-1.38],"events":{"table":2,"cue":2}}}
+{"name":"setback.logrun.cut2","at":"logrun.cut2","feet":[0,0,-0.6],"yaw":0,"w":{"ticks":66,"at":"logrun.logs2","feet":[0,0,-1.38],"events":{"table":2,"cue":2}}}
+{"name":"setback.roots.cutWebs","at":"roots.cutWebs","feet":[0,0,-25.6],"yaw":0,"w":{"ticks":80,"at":"roots.cutWebs","feet":[0,0,-26.683],"events":{"cue":1}}}
+{"name":"setback.escape.altar","at":"escape.altar","feet":[-0.1,-1,-45.9],"yaw":-180,"w":{"ticks":555,"at":"escape.flooded","feet":[-0.1,-2.2,-37.852],"events":{"cue":11,"table":7}}}
+{"name":"setback.escape.farDoor","at":"escape.farDoor","feet":[0,-2.2,-38.95],"yaw":-180,"w":{"ticks":123,"at":"escape.flooded","feet":[0,-2.2,-37.855],"events":{"table":3,"cue":1}}}
+{"name":"setback.escape.stairTop","at":"escape.stairTop","feet":[0,0,-28.6],"yaw":-180,"w":{"ticks":1846,"at":"escape.logrun","feet":[0,0,-7.403],"events":{"table":11,"cue":34}}}
+{"name":"setback.escape.hallDoor","at":"escape.hallDoor","feet":[0,0,-13],"yaw":-180,"w":{"ticks":509,"at":"escape.logrun","feet":[0,0,-7.402],"events":{"table":4,"cue":8}}}
+{"name":"roots.rears","at":"roots.rears","feet":[0,0,-16],"yaw":0,"w":{"ticks":523,"at":"roots.rears","feet":[0,0,-26.682],"events":{"table":5,"cue":26}}}
