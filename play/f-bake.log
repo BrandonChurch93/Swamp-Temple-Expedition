@@ -1,0 +1,93 @@
+WHO scenes_near_builder
+HEAD 297548b2a906206b61958b63f0f67f7f2c6529ac (agent/scenes-near-floors on main) + floors.json written anew by groundText
+COMMAND blender -b --python <agent/hero-bake 93bc0ac9e>/pipeline/blender/causeway/sample/sculpt_head.py -- --repo $PWD --out out/work/near/play/f/bake --name head.v111.film --fine --roots --export --tier film --looks '' --floors pipeline/blender/causeway/sample/floors.json --record out/work/near/play/f/bake/head.v111.film.model.json
+Fri Dec 11 01:41:39 MST 2026
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+Fra:1 Mem:646.24M (Peak 782.87M) | Time:499160:42:08.85 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | head
+Fra:1 Mem:690.73M (Peak 782.87M) | Time:499160:42:08.88 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:690.72M (Peak 782.87M) | Time:499160:42:08.88 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading head.v111.film.normal
+Fra:1 Mem:646.23M (Peak 1287.77M) | Time:499160:42:46.93 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | head
+Fra:1 Mem:682.04M (Peak 1287.77M) | Time:499160:42:46.95 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:682.03M (Peak 1287.77M) | Time:499160:42:46.95 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading head.v111.film.height
+Fra:1 Mem:925.19M (Peak 1484.65M) | Time:499160:43:44.41 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | causeway-head
+Fra:1 Mem:927.56M (Peak 1484.65M) | Time:499160:43:44.41 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | causeway-head-roots-full
+Fra:1 Mem:978.33M (Peak 1484.65M) | Time:499160:43:44.45 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:978.33M (Peak 1484.65M) | Time:499160:43:44.45 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading head.v111.film.roots.normal
+FIELD cells [304, 304, 419] in 10.8s
+MESH verts 568912 quads 568912 in 0.8s
+BOX min [-1.003000020980835, -0.9340000152587891, -0.0] max [1.0010000467300415, 0.9570000171661377, 2.5929999351501465], the layout's box wide 1.8 tall 2.6 deep 1.8
+FLAKES found 425 on the fine mesh (the small ones beside them counted in), of 4188 triangles and 3929 points at a mean edge of 0.0215 m; 6680 triangles kept back for them, the stone thinned to 99120, in 4.9s
+LIGHTER asked 99120, got 99119 of 99120
+STONE'S SHEET points with seams 63134 (the mesh's own 49560), mirrored or flat on the sheet 0.0000 of the triangles, cover 0.479 of the sheet, uneven 0.77 to 1.08
+
+LIGHTER triangles 99119 verts 49560, unwrapped, in 13.8s; on the walker's side, in front and behind: 0.601 of them
+Info: Circular dependency for image "head.v111.film.normal" from object "causeway-head"
+Info: Baking map saved to internal image, save it externally or pack it
+BAKE normal 37.9s
+Info: Circular dependency for image "head.v111.film.height" from object "causeway-head"
+Info: Baking map saved to internal image, save it externally or pack it
+BAKE height 15.1s
+BAKE height texels 4194304, empty 1075123 (0.256 of the sheet)
+SHEET out/work/near/play/f/bake/head.v111.film.sheet.png 2048 px a side, 1378436 bytes; texels under the face 0.221 of the filled ones, at the floor 0.0025
+SKIN {'moss': 0.19623314295269895, 'wet': 0.1735258227413543, 'open': 0.8316344465259327, 'marks': 0.0, 'pointsInAMark': 0, 'lit': 0.8694557102502017, 'pointsInShade': 8870, 'pointsProud': 15989, 'tone': [1.0, 1.311971458326815, 2.0]}
+ROOTS KEEP inside [-1.32, 1.32, -1.2, 1.32], off the walked ground [[1.1, 5.7, -2.05, -1.1], [1.1, 5.7, -2.4, -1.45], [1.1, 5.7, -2.75, -1.8], [1.1, 5.7, -3.1, -2.15], [1.1, 5.7, -3.45, -2.5], [1.1, 5.7, -3.8, -2.85], [1.7, 5.1, -1.7, 14.9]]
+ROOT  1 stream 0/0 fork-depth 0, 0.086 m thick, leaves at   29 deg,  4.13 m long, from z 2.79 to z -0.64, into the ground; least way made 0.87 of its steps at 0.77 of the height
+ROOT  2 stream 0/3 fork-depth 0, 0.050 m thick, leaves at  -28 deg,  3.47 m long, from z 2.82 to z -0.07, into the ground; least way made 0.84 of its steps at 0.80 of the height
+ROOT  3 stream 0/4 fork-depth 0, 0.072 m thick, leaves at  -71 deg,  4.20 m long, from z 2.66 to z -0.64, into the ground; least way made 0.84 of its steps at 0.75 of the height
+ROOT  4 stream 0/5 fork-depth 0, 0.040 m thick, leaves at -117 deg,  4.87 m long, from z 2.73 to z -0.62, into the ground; least way made 0.70 of its steps at 0.75 of the height
+ROOT  5 stream 0/7 fork-depth 0, 0.081 m thick, leaves at  124 deg,  4.34 m long, from z 2.69 to z -0.65, into the ground; least way made 0.68 of its steps at 0.75 of the height
+ROOT  6 stream 0/8 fork-depth 0, 0.045 m thick, leaves at  172 deg,  3.71 m long, from z 2.75 to z -0.32, into the ground; least way made 0.78 of its steps at 0.75 of the height
+ROOT  7 stream 0/9 fork-depth 0, 0.050 m thick, leaves at -151 deg,  3.54 m long, from z 2.84 to z -0.20, into the ground; least way made 0.76 of its steps at 0.74 of the height
+ROOT  8 stream 0/10 fork-depth 0, 0.014 m thick, leaves at  -55 deg,  3.89 m long, from z 2.69 to z -0.32, into the ground; least way made 0.75 of its steps at 0.18 of the height
+ROOT  9 stream 0/13 fork-depth 0, 0.013 m thick, leaves at -127 deg,  3.57 m long, from z 2.71 to z -0.13, into the ground; least way made 0.69 of its steps at 0.75 of the height
+ROOT 10 stream 0/16 fork-depth 0, 0.015 m thick, leaves at  -43 deg,  4.83 m long, from z 2.84 to z -0.61, into the ground; least way made 0.83 of its steps at 0.74 of the height
+ROOT 11 stream 0/20 fork-depth 0, 0.014 m thick, leaves at -101 deg,  4.13 m long, from z 2.62 to z -0.22, into the ground; least way made 0.76 of its steps at 0.18 of the height
+ROOT 12 stream 0/21 fork-depth 0, 0.013 m thick, leaves at -151 deg,  3.43 m long, from z 2.67 to z -0.13, into the ground; least way made 0.79 of its steps at 0.74 of the height
+ROOT 13 stream 0/22 fork-depth 0, 0.014 m thick, leaves at -171 deg,  3.26 m long, from z 2.70 to z -0.11, into the ground; least way made 0.79 of its steps at 0.74 of the height
+ROOT 14 stream 0/25 fork-depth 0, 0.020 m thick, leaves at   97 deg,  3.96 m long, from z 2.69 to z -0.21, into the ground; least way made 0.78 of its steps at 0.74 of the height
+ROOT 15 stream 0/0/0 fork-depth 1, 0.039 m thick, leaves at   50 deg,  2.66 m long, from z 1.07 to z -0.62, into the ground; least way made 0.92 of its steps at 0.05 of the height
+ROOT 16 stream 0/0/1 fork-depth 1, 0.049 m thick, leaves at   49 deg,  1.09 m long, from z 0.72 to z -0.13, into the ground; least way made 0.95 of its steps at 0.01 of the height
+ROOT 17 stream 0/3/0 fork-depth 1, 0.025 m thick, leaves at  -45 deg,  3.19 m long, from z 1.70 to z -0.61, into the ground; least way made 0.76 of its steps at 0.19 of the height
+ROOT 18 stream 0/4/0 fork-depth 1, 0.034 m thick, leaves at  -75 deg,  1.61 m long, from z 1.27 to z -0.06, into the ground; least way made 0.98 of its steps at 0.24 of the height
+ROOT 19 stream 0/5/0 fork-depth 1, 0.018 m thick, leaves at -113 deg,  1.51 m long, from z 0.95 to z -0.20, into the ground; least way made 0.94 of its steps at 0.06 of the height
+ROOT 20 stream 0/7/0 fork-depth 1, 0.040 m thick, leaves at  122 deg,  2.42 m long, from z 1.63 to z -0.10, into the ground; least way made 0.93 of its steps at 0.51 of the height
+ROOT 21 stream 0/8/0 fork-depth 1, 0.021 m thick, leaves at -177 deg,  3.05 m long, from z 1.33 to z -0.61, into the ground; least way made 0.65 of its steps at 0.04 of the height
+ROOT 22 stream 0/9/0 fork-depth 1, 0.024 m thick, leaves at -150 deg,  1.96 m long, from z 1.49 to z -0.08, into the ground; least way made 0.97 of its steps at 0.45 of the height
+ROOT 23 stream 0/25/0 fork-depth 1, 0.009 m thick, leaves at  104 deg,  1.89 m long, from z 1.17 to z -0.07, into the ground; least way made 0.94 of its steps at 0.25 of the height
+ROOT 24 stream 1/2 fork-depth 0, 0.012 m thick, leaves at  -48 deg,  3.75 m long, from z 2.86 to z -0.05, into the ground; least way made 0.92 of its steps at 0.63 of the height
+ROOT 25 stream 1/3 fork-depth 0, 0.012 m thick, leaves at  -89 deg,  3.71 m long, from z 2.78 to z -0.08, into the ground; least way made 0.74 of its steps at 0.13 of the height
+ROOT 26 stream 1/4 fork-depth 0, 0.050 m thick, leaves at   -9 deg,  3.40 m long, from z 2.73 to z -0.06, into the ground; least way made 0.86 of its steps at 0.62 of the height
+ROOT 27 stream 1/4/0 fork-depth 1, 0.023 m thick, leaves at  -22 deg,  1.93 m long, from z 1.18 to z -0.02, into the ground; least way made 0.90 of its steps at 0.06 of the height
+OVER an eye (at z 1.52 m, within 0.26 m of +-0.45 m): 1/2 at -0.69 m; 1/4 at -0.25 m
+OVER the nose (at z 0.89 m, within 0.25 m of 0.00 m): none
+OVER the mouth (at z 0.56 m, within 0.35 m of 0.00 m): none
+LIGHTER asked 66000, got 65715 of 66000
+ROOTS' SHEET points with seams 59346 (the mesh's own 33032), mirrored or flat on the sheet 0.0000 of the triangles, cover 0.216 of the sheet, uneven 0.79 to 1.13
+
+Info: Circular dependency for image "head.v111.film.roots.normal" from object "causeway-head-roots"
+Info: Baking map saved to internal image, save it externally or pack it
+BAKE bark 6.2s
+ROOT FOOT TONE [0.7, 0.25, 0.5]: 5031 of 33032 points darker by it, 921 of them by the whole share
+ROOT TONE VARY [0.55, 0.4, 0.25, 0.3, 0.03, 12, 0.2, 1000033]: least 0.200, mean 0.535, greatest 1.000
+ROOT TONE 0.8 at 33032 points
+ALONG 33032 points, 8787 of them on the trunk (upright)
+ROOTS 27 lines, triangles 65715 in 40.8s; on the walker's side, in front and behind: 0.796 of them
+FERNS 2 clumps, triangles 1184 (counted before: 1184) in 0.1s, feet [[0.8023, -0.6308, 0.923], [0.8983, -0.183, 1.378]]
+UNSEEN eye places 10108 (inside a solid of the walk and left out 2116); triangles 99119, unseen 14887, of them in the ring that is kept as it is (a point shared with a seen one) 6150, thinned (inside the ring) 8133, nearest eye place to one of those 0.434 m; after 1 turns: triangles 93018, gone 6101; seen triangles that moved or went 0; triangles of the ring that moved or went 0; thinned triangles that came into sight 0; in 472s
+FLAKES {'found': [121, 304], 'laid': [121, 304], 'triangles': 3884, 'meanEdgeM': 0.021498771324928202} tone [1.0, 1.582407832145691, 7.488036155700684]
+INFO Draco mesh compression is available, use library at /home/user/workspace/ste/.tools/blender-4.5.17-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+08:51:46 | INFO: Starting glTF 2.0 export
+08:51:46 | INFO: Extracting primitive: causeway-head
+08:51:47 | INFO: Primitives created: 1
+08:51:47 | INFO: Extracting primitive: causeway-head-roots
+08:51:48 | INFO: Primitives created: 1
+08:51:48 | INFO: Extracting primitive: causeway-head-fern
+08:51:48 | INFO: Primitives created: 1
+08:51:48 | INFO: Finished glTF 2.0 export in 1.8120129108428955 s
+
+GLB out/work/near/play/f/bake/head.v111.film.glb 9533768 bytes
+POINTS in the file, by material: {'causeway-head-stone-pitted-with-lichen': 63246, 'pale-root-bark-of-the-temple-tree': 59346, 'fern': 3552}
+
+Blender quit
+RC 0
+Fri Dec 11 01:51:49 MST 2026

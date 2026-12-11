@@ -1,0 +1,14 @@
+WHO scenes_near_builder
+HEAD 297548b2a906206b61958b63f0f67f7f2c6529ac (main)
+COMMAND python3 out/work/near/play/f/roots-compare.py <main's film file> <the bake run again here>
+root points 59347 59346 distinct places 33028 33028 places in main's file alone 0 in the new bake alone 0
+root triangles by the places of their corners 65715 65715 in main's file alone 0 in the new bake alone 0
+whole points (place, normal, unwrap, colours, rows) in main's file alone 59347 in the new bake alone 59346
+   COLOR_0 values in main's alone 0 new alone 0
+   NORMAL values in main's alone 4 new alone 4
+   POSITION values in main's alone 0 new alone 0
+   TEXCOORD_0 values in main's alone 59347 new alone 59346
+   _ALONG values in main's alone 0 new alone 0
+   _TONE values in main's alone 0 new alone 0
+RC 0
+Fri Dec 11 01:52:56 MST 2026

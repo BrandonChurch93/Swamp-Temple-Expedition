@@ -1,0 +1,10 @@
+2b7517b29 glb c1fe51f06 floors 55668acba flooded-system 75e9e8f26
+7b3203537^ glb c1fe51f06 floors 55668acba flooded-system 75e9e8f26
+7b3203537 glb c1fe51f06 floors 55668acba flooded-system 55ebf9708
+origin/main glb c1fe51f06 floors 55668acba flooded-system 55ebf9708
+HEAD glb c1fe51f06 floors 5a0819fd9 flooded-system 55ebf9708
+
+height sheet, sha256 (by sha alone, not opened):
+ad23e3c9f04959a7eba86340ed292ae00c52516cc2cd9cbb786497ffee18bca6  public/models/causeway/head-wrapped-in-roots.stone-height.png
+ad23e3c9f04959a7eba86340ed292ae00c52516cc2cd9cbb786497ffee18bca6  out/work/near/play/f/bake/head.v111.film.sheet.png
+7b3203537 ancestor of 2b7517b29: no (git merge-base --is-ancestor rc 1); 2b7517b29 ancestor of origin/main 3be963e78: yes (rc 0)

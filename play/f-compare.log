@@ -1,0 +1,15 @@
+WHO scenes_near_builder
+HEAD 297548b2a906206b61958b63f0f67f7f2c6529ac (main)
+COMMAND python3 out/work/near/play/f/glb-compare.py public/models/causeway/head-wrapped-in-roots.glb (main's) out/work/near/play/f/bake/head.v111.film.glb (the bake run again here)
+file public/models/causeway/head-wrapped-in-roots.glb 9532320 d6ec1393a8822651c7e81f3f4a0e9616abc6cff86e0f61cf99de26878bf3cb38
+file out/work/near/play/f/bake/head.v111.film.glb 9533768 86b7e21e38acd34976a83f2d8a1146a4fa3fb2959cef59513c9d88fc08cf76c6
+whole files the same bytes: False
+primitives 3 3
+  causeway-head-stone-pitted-with-lichen | causeway-head-stone-pitted-with-lichen : COLOR_0 63246/63246 same; NORMAL 63246/63246 same; POSITION 63246/63246 same; TEXCOORD_0 63246/63246 same; _TONE 63246/63246 same; indices 290706/290706 same
+  pale-root-bark-of-the-temple-tree | pale-root-bark-of-the-temple-tree : COLOR_0 59347/59346 DIFFERENT; NORMAL 59347/59346 DIFFERENT; POSITION 59347/59346 DIFFERENT; TEXCOORD_0 59347/59346 DIFFERENT; _ALONG 59347/59346 DIFFERENT; _TONE 59347/59346 DIFFERENT; indices 197145/197145 DIFFERENT
+  fern | fern : COLOR_0 3552/3552 same; NORMAL 3552/3552 same; POSITION 3552/3552 same; TEXCOORD_0 3552/3552 same; indices 3552/3552 same
+  image 0 image/webp 1218886 1218886 same
+  image 1 image/webp 1077354 1078858 DIFFERENT
+EVERY DRAWN POINT, TRIANGLE AND MAP THE SAME: False
+RC 0
+Fri Dec 11 01:52:12 MST 2026
