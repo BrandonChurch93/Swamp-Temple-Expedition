@@ -1,0 +1,31 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-10 06:32:49 PM MT
+HEAD: 4ff7a64e6efa6ccecf99a42c127af06dc5aeb190 (branch ); git status --short: 0 lines
+COMMAND: node out/work/roomwater-play/frame/frame.mjs 'allow-scripts'
+----
+[   0.2 s] BROWSER: Chromium shell, Playwright build 1255, version 159.0.8154.6, headless, page 160 x 90
+[   0.2 s] SITE: http://127.0.0.1:36669/ (dist/, Access-Control-Allow-Origin: * on every answer)
+[   0.2 s] OUTER: http://127.0.0.1:41323/ holds only: <iframe src="http://127.0.0.1:36669/" sandbox="allow-scripts" width="160" height="90" style="border:0;display:block">
+[   0.6 s] CONSOLE warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.   (at http://127.0.0.1:36669/assets/index-Clm0TCU6.js:1)
+[   0.6 s] FRAME: url http://127.0.0.1:36669/
+[   0.6 s] FRAME: inside it: {"origin":"null","href":"http://127.0.0.1:36669/","top":false,"crossOriginIsolated":false,"secure":true}
+[   0.9 s] CONSOLE error: Permissions policy violation: xr-spatial-tracking is not allowed in this document.   (at http://127.0.0.1:36669/assets/interface-DmMKMxei.js:0)
+[  61.9 s] LOADS: YES: showcase.ready: ready, 61.7 s after the page was asked for
+[  62.6 s] FRAME REFUSES OR ALLOWS: {"localStorage":"throws SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","sessionStorage":"throws SecurityError: Failed to read the 'sessionStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","historyReplaceState":"ok","fullscreenEnabled":"ok: false","cookie":"throws SecurityError: Failed to read the 'cookie' property from 'Document': The document is sandboxed and lacks the 'allow-same-origin' flag.","xr":"ok: object"}
+[  62.9 s] STATE at the start: {"tick":21,"feet":[3.1,-1.1,75.061],"yaw":-5.026273299318888,"gait":"still","at":"landing.boat","waterYM":null,"fault":null,"preset":"start","scene":"world","standIn":true,"followsRealTime":true,"held":false,"lockErrors":0,"lockChanges":0}
+[  68.5 s] CLOCK: tick 21 -> 29 with no input
+[  80.9 s] TURN before the click (pointer not taken, mouse 30 px right): yaw -5.026273299318888 -> -5.026273299318888
+[  80.9 s] CONSOLE error: Blocked pointer lock on an element because the element's frame is sandboxed and the 'allow-pointer-lock' permission is not set.   (at http://127.0.0.1:36669/assets/interface-DmMKMxei.js:0)
+[  83.0 s] CLICK: document.pointerLockElement in the frame is the canvas: false; pointerlockerror events 1, pointerlockchange events 0; yaw -5.026273299318888
+[  95.2 s] TURN after the click (pointer taken: false, mouse 40 px right): yaw -5.026273299318888 -> -9.826273299318887
+[ 108.0 s] TURN back (mouse 40 px left): yaw -9.826273299318887 -> -5.026273299318887
+[ 161.7 s] W held: tick 205, feet [3.29,-1.1,68.92], gait walk, at landing.boat
+[ 214.9 s] W held: tick 305, feet [3.48,-1.1,66.89], gait walk, at landing.boat
+[ 270.1 s] W held: tick 405, feet [3.669,-1.1,65.801], gait walk, at landing.boat
+[ 328.8 s] W held: tick 508, feet [3.7,-1.1,65.144], gait walk, at landing.boat
+[ 383.4 s] W held: tick 608, feet [3.715,-0.9,64.784], gait walk, at landing.boat
+[ 438.1 s] W: held 596 ticks: table landing.boat; feet [3.1,-1.1,73.056] -> [3.824,-0.9,64.692] (8.395 m in plan); gait at the end walk
+[ 438.6 s] COUNTS: console {"warning":1,"error":2}, page errors 0, failed requests 0, answers of 400 and over 0; the site was asked 402 times, 0 not in it
+[ 438.6 s] RESULT: {"sandbox":"allow-scripts","loads":true,"origin":"null","loadSeconds":61.7,"ready":"ready","refusals":{"localStorage":"throws SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","sessionStorage":"throws SecurityError: Failed to read the 'sessionStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","historyReplaceState":"ok","fullscreenEnabled":"ok: false","cookie":"throws SecurityError: Failed to read the 'cookie' property from 'Document': The document is sandboxed and lacks the 'allow-same-origin' flag.","xr":"ok: object"},"turnBeforeClick":{"yawBefore":-5.026273299318888,"yawAfter":-5.026273299318888,"pixels":30},"pointerTaken":false,"lockErrors":1,"lockChanges":0,"turnAfterClick":{"pointerTaken":false,"yawBefore":-5.026273299318888,"yawAfter":-9.826273299318887,"pixels":40},"w":{"from":"landing.boat","stood":["landing.boat"],"ticks":596,"movedM":8.395,"feetFrom":[3.1,-1.1,73.056],"feetTo":[3.824,-0.9,64.692],"gait":"walk","fault":null}}
+----
+RC: 0

@@ -1,0 +1,5 @@
+free MB before build: 11137 (need 354 + 600 = 954; the old dist/ of 340 MB is replaced)
+files: 697  bytes: 354431659
+free MB after build: 11137
+free MB before the working build: 11137 (need 354 + 600)
+working build: files: 697  bytes: 354431482

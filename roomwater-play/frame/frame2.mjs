@@ -1,0 +1,224 @@
+// The built site inside a frame of opaque origin, played by real events (the deputy's note n3816). Play only:
+// nothing in the repo is changed, no screenshot is taken, no picture is opened, nothing is judged by eye.
+//
+// Two servers on 127.0.0.1, each on a port of its own:
+//   the site:  dist/ as built, with the header Access-Control-Allow-Origin: * on every answer;
+//   the outer: one page that holds only an iframe to the site's plain address, with the sandbox asked for.
+// The outer page is opened; the frame is clicked, W is held, the mouse is moved; the browser's own events for
+// the page and its frame are logged word for word (console, page errors, failed requests, answers of 400 and
+// over); the state is read by code inside the frame (frame.evaluate, window.showcase.state()).
+//
+//   node frame2.mjs "<sandbox value, or the word plain for no frame>" <w | turn> <width of the page in pixels>
+import { createServer } from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { launchBrowser, openPage } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/browser.mjs';
+
+const DIST = '/home/user/workspace/Swamp-Temple-Expedition/dist';
+const sandbox = process.argv[2] ?? 'allow-scripts';
+const plain = sandbox === 'plain';
+const WHAT = process.argv[3] ?? 'w';
+const [W, H] = [Number(process.argv[4] ?? 160), 90];
+const VIEW_H = WHAT === 'turn' ? H + 80 : H;
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream', '.wasm': 'application/wasm', '.ktx2': 'image/ktx2', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
+const listen = (handler) => new Promise((done, fail) => { const s = createServer(handler); s.once('error', fail); s.listen(0, '127.0.0.1', () => done(s)); });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const t00 = Date.now();
+const log = (line) => console.log(`[${((Date.now() - t00) / 1000).toFixed(1).padStart(6)} s] ${line}`);
+
+let asked = 0; let missing = 0;
+const siteServer = await listen((req, res) => {
+  asked += 1;
+  const cors = { 'access-control-allow-origin': '*', 'cache-control': 'no-store' };
+  let pathname;
+  try { pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://127.0.0.1').pathname); } catch { res.writeHead(400, cors).end('bad address'); return; }
+  if (pathname.endsWith('/')) pathname += 'index.html';
+  const file = path.normalize(path.join(DIST, pathname));
+  if (!file.startsWith(DIST + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { missing += 1; res.writeHead(404, { ...cors, 'content-type': 'text/plain; charset=utf-8' }).end(`not in the site: ${pathname}`); return; }
+  const body = fs.readFileSync(file);
+  res.writeHead(200, { ...cors, 'content-type': TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream', 'content-length': body.length });
+  res.end(req.method === 'HEAD' ? undefined : body);
+});
+const siteUrl = `http://127.0.0.1:${siteServer.address().port}/`;
+const outerHtml = `<!doctype html><html><head><meta charset="utf-8"><title>outer</title></head><body style="margin:0"><iframe src="${siteUrl}" sandbox="${sandbox}" width="${W}" height="${H}" style="border:0;display:block"></iframe></body></html>`;
+const outerServer = plain ? null : await listen((req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(outerHtml); });
+const outerUrl = plain ? null : `http://127.0.0.1:${outerServer.address().port}/`;
+
+const { browser, build, kind } = await launchBrowser({ kind: 'shell' });
+log(`BROWSER: Chromium ${kind}, Playwright build ${build}, version ${browser.version()}, headless, page ${W} x ${VIEW_H}, frame ${W} x ${H}`);
+log(`SITE: ${siteUrl} (dist/, Access-Control-Allow-Origin: * on every answer)`);
+log(plain ? 'OUTER: none: the site is opened plain, in no frame' : `OUTER: ${outerUrl} holds only: ${outerHtml.match(/<iframe[^>]*>/)[0]}`);
+const { page } = await openPage(browser, { width: W, height: VIEW_H });
+const counts = { console: {}, pageerror: 0, requestfailed: 0, bad: 0 };
+page.on('console', (m) => {
+  counts.console[m.type()] = (counts.console[m.type()] ?? 0) + 1;
+  const at = m.location();
+  log(`CONSOLE ${m.type()}: ${m.text()}${at?.url ? `   (at ${at.url}:${at.lineNumber})` : ''}`);
+});
+page.on('pageerror', (e) => { counts.pageerror += 1; log(`PAGE ERROR: ${e?.stack ?? String(e)}`); });
+page.on('requestfailed', (r) => { counts.requestfailed += 1; log(`REQUEST FAILED: ${r.method()} ${r.url()} : ${r.failure()?.errorText ?? ''} (frame ${r.frame()?.url() ?? '?'})`); });
+page.on('response', (r) => { if (r.status() >= 400) { counts.bad += 1; log(`ANSWER ${r.status()}: ${r.url()}`); } });
+
+const result = { sandbox, loads: false };
+let rc = 1;
+try {
+  const tOpen = Date.now();
+  await page.goto(plain ? siteUrl : outerUrl, { waitUntil: 'load', timeout: 180000 });
+  let frame = page.mainFrame();
+  if (!plain) {
+    for (let i = 0; i < 100 && page.frames().length < 2; i += 1) await wait(100);
+    frame = page.frames().find((f) => f !== page.mainFrame());
+    if (!frame) throw new Error('The outer page has no frame.');
+  }
+  log(`FRAME: url ${frame.url()}`);
+  const where = await frame.evaluate(() => ({ origin: self.origin, href: location.href, top: self === top, crossOriginIsolated: self.crossOriginIsolated, secure: self.isSecureContext }));
+  log(`FRAME: inside it: ${JSON.stringify(where)}`);
+  result.origin = where.origin;
+  // 1. It loads or not.
+  let has = false;
+  try { await frame.waitForFunction(() => !!window.showcase, null, { timeout: 150000 }); has = true; } catch { has = false; }
+  if (!has) {
+    const body = await frame.evaluate(() => document.body?.innerText?.slice(0, 600) ?? '').catch((e) => `unreadable: ${e}`);
+    log(`LOADS: NO: window.showcase is not there after 150 s. The page's own words: ${JSON.stringify(body)}`);
+    throw new Error('does not load');
+  }
+  const ready = await Promise.race([frame.evaluate(() => window.showcase.ready.then(() => 'ready', (e) => `refused: ${e}`)), wait(150000).then(() => 'not after 150 s')]);
+  const loadS = (Date.now() - tOpen) / 1000;
+  result.loads = ready === 'ready'; result.loadSeconds = Number(loadS.toFixed(1)); result.ready = ready;
+  log(`LOADS: ${ready === 'ready' ? 'YES' : 'NO'}: showcase.ready: ${ready}, ${loadS.toFixed(1)} s after the page was asked for`);
+  if (ready !== 'ready') throw new Error('not ready');
+
+  const read = () => frame.evaluate(() => {
+    const s = window.showcase.state();
+    const c = document.getElementById('view');
+    const w = s.walker;
+    return { tick: s.tick, feet: w ? w.feet.map((v) => Number(v.toFixed(3))) : null, yaw: w ? w.rig.yawDeg : null, gait: w?.gait ?? null, at: w?.table?.at ?? null, waterYM: w?.waterYM ?? null, fault: s.fault ?? null, preset: s.preset, scene: s.scene, standIn: s.standIn, followsRealTime: s.followsRealTime, held: document.pointerLockElement === c, lockErrors: window.__lockErrors ?? 0, lockChanges: window.__lockChanges ?? 0 };
+  });
+  const ticksOn = async (n, maxMs) => { const a = await read(); const t = Date.now(); for (;;) { const b = await read(); if (b.tick - a.tick >= n || Date.now() - t > maxMs) return b; await wait(200); } };
+  // What the frame refuses, asked of the browser by code (each a read, or a call that changes nothing).
+  const refusals = await frame.evaluate(() => {
+    const tryIt = (f) => { try { const v = f(); return `ok${v === undefined ? '' : `: ${String(v)}`}`; } catch (e) { return `throws ${e.name}: ${e.message}`; } };
+    document.addEventListener('pointerlockerror', () => { window.__lockErrors = (window.__lockErrors ?? 0) + 1; });
+    document.addEventListener('pointerlockchange', () => { window.__lockChanges = (window.__lockChanges ?? 0) + 1; });
+    return {
+      localStorage: tryIt(() => typeof window.localStorage.length),
+      sessionStorage: tryIt(() => typeof window.sessionStorage.length),
+      historyReplaceState: tryIt(() => { history.replaceState(history.state, '', location.href); }),
+      fullscreenEnabled: tryIt(() => document.fullscreenEnabled),
+      cookie: tryIt(() => typeof document.cookie),
+      xr: tryIt(() => typeof navigator.xr),
+    };
+  });
+  log(`FRAME REFUSES OR ALLOWS: ${JSON.stringify(refusals)}`);
+  result.refusals = refusals;
+
+  const start = await read();
+  log(`STATE at the start: ${JSON.stringify(start)}`);
+  const tools = () => frame.evaluate(() => { const s = window.showcase.state(); return { tick: s.tick, at: s.walker.table.at, tools: s.walker.table.tools, grip: s.walker.grip, things: Object.fromEntries(Object.entries(s.slots?.hands?.things ?? {}).map(([k, v]) => [k, v.place])) }; });
+  log(`TOOLS at the start: ${JSON.stringify(await tools())}`);
+  const DEG = 0.12; // config/showcase.json engine.desktopMouseDegreesPerPixel
+  const Y = H / 2;
+  if (WHAT === 'turn') {
+    // The turn by real moves of the mouse over the page. The page is W wide; the frame fills its top H pixels; below it the outer page is empty.
+    await page.mouse.move(40, Y);
+    const t0 = await ticksOn(6, 20000);
+    log(`TURN 0, before any click: mouse 40 -> 440 px`);
+    await page.mouse.move(440, Y, { steps: 20 });
+    const t1 = await ticksOn(6, 20000);
+    log(`TURN 0: yaw ${t0.yaw} -> ${t1.yaw} (${(t1.yaw - t0.yaw).toFixed(2)} degrees) with no click yet`);
+    await page.mouse.move(40, Y, { steps: 20 });
+    const t2 = await ticksOn(6, 20000);
+    log(`TURN 0: back 440 -> 40 px: yaw ${t2.yaw}`);
+    await page.mouse.click(40, Y);
+    await wait(500);
+    const c = await ticksOn(4, 15000);
+    log(`CLICK at 40 px: pointerLockElement is the canvas: ${c.held}; pointerlockerror events ${c.lockErrors}; yaw ${c.yaw}`);
+    result.pointerTaken = c.held;
+    await page.mouse.move(440, Y, { steps: 20 });
+    const a1 = await ticksOn(6, 20000);
+    log(`TURN (a): the mouse travels 400 px right (40 -> 440): yaw ${c.yaw} -> ${a1.yaw} (${(a1.yaw - c.yaw).toFixed(2)} degrees)`);
+    await page.mouse.move(40, Y, { steps: 20 });
+    const b1 = await ticksOn(6, 20000);
+    log(`TURN (b): it travels back 400 px (440 -> 40): yaw ${a1.yaw} -> ${b1.yaw} (${(b1.yaw - a1.yaw).toFixed(2)} degrees); back at the first yaw: ${Math.abs(b1.yaw - c.yaw) < 1e-6}`);
+    await page.mouse.move(0, Y, { steps: 4 });
+    const c0 = await ticksOn(6, 20000);
+    await page.mouse.move(W - 1, Y, { steps: 24 });
+    const c1 = await ticksOn(6, 20000);
+    log(`TURN (c): the whole width of the page (0 -> ${W - 1} px): yaw ${c0.yaw} -> ${c1.yaw} (${(c1.yaw - c0.yaw).toFixed(2)} degrees; ${DEG} degrees a pixel would be ${(-(W - 1) * DEG).toFixed(2)})`);
+    result.turn = { a: a1.yaw - c.yaw, b: b1.yaw - a1.yaw, wholeWidth: c1.yaw - c0.yaw, width: W };
+    // (d) Round the outside: out of the frame at the right end downwards, left under the frame over the empty outer page, and in again at the left end.
+    await page.mouse.move(W - 1, H + 40, { steps: 6 });
+    const d1 = await ticksOn(6, 20000);
+    await page.mouse.move(0, H + 40, { steps: 24 });
+    const d2 = await ticksOn(6, 20000);
+    await page.mouse.move(0, Y, { steps: 6 });
+    const d3 = await ticksOn(6, 20000);
+    log(`TURN (d): out of the frame downwards at the right end: yaw ${d1.yaw}; left across under the frame: yaw ${d2.yaw}; in again at the left end: yaw ${d3.yaw} (he ${Math.abs(d3.yaw - c1.yaw) < 1 ? 'keeps the turn: a second sweep can add to it' : 'does not keep the turn'})`);
+    await page.mouse.move(W - 1, Y, { steps: 24 });
+    const d4 = await ticksOn(6, 20000);
+    log(`TURN (d): a second sweep of the whole width: yaw ${d3.yaw} -> ${d4.yaw}; from the start of (c) in all ${(d4.yaw - c0.yaw).toFixed(2)} degrees`);
+    result.turn.round = { afterOut: d1.yaw, afterUnder: d2.yaw, afterIn: d3.yaw, afterSecondSweep: d4.yaw, total: d4.yaw - c0.yaw };
+  } else {
+    // W with the mouse steering: the first click frees or takes the mouse; then W is held and the mouse is moved so that he faces the next point of the layout's path.
+    let mx = W / 2;
+    await page.mouse.move(mx, Y);
+    await page.mouse.click(mx, Y);
+    await wait(500);
+    const c = await ticksOn(4, 15000);
+    result.pointerTaken = c.held; result.lockErrors = c.lockErrors;
+    log(`CLICK: pointerLockElement in the frame is the canvas: ${c.held}; pointerlockerror events ${c.lockErrors}; yaw ${c.yaw}`);
+    const wrap = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
+    const POINTS = [[3.4, 64.2], [3.5, 63.0]];
+    const w0 = await read();
+    const stood = [w0.at];
+    let wDown = false; let moveTick = -1; let last = w0; let lastLog = w0.tick; let i = 0; let dockTick = null;
+    const setW = async (down) => { if (down !== wDown) { wDown = down; await (down ? page.keyboard.down('KeyW') : page.keyboard.up('KeyW')); } };
+    const tW = Date.now();
+    for (;;) {
+      const s = await read();
+      last = s;
+      if (s.at !== stood[stood.length - 1]) { stood.push(s.at); if (dockTick === null) dockTick = s.tick; log(`TABLE: ${stood.join(' -> ')} at tick ${s.tick}, feet ${JSON.stringify(s.feet)}`); }
+      if (s.tick - lastLog >= 100) { lastLog = s.tick; log(`W held: tick ${s.tick}, feet ${JSON.stringify(s.feet)}, yaw ${s.yaw.toFixed(1)}, gait ${s.gait}, at ${s.at}, mouse at ${mx.toFixed(0)} px${s.fault ? `, fault ${JSON.stringify(s.fault).slice(0, 200)}` : ''}`); }
+      const to = POINTS[i];
+      const dx = to[0] - s.feet[0]; const dz = to[1] - s.feet[2];
+      if (Math.hypot(dx, dz) < 0.2) { i += 1; if (i >= POINTS.length) break; continue; }
+      if (s.tick - w0.tick > 1500 || Date.now() - tW > 540000) break;
+      const err = wrap(Math.atan2(-dx, -dz) * 180 / Math.PI - s.yaw);
+      if (s.tick > moveTick && Math.abs(err) > 0.5) {
+        const next = Math.min(W - 4, Math.max(4, mx - err / DEG));
+        if (Math.abs(next - mx) >= 1) { mx = next; await page.mouse.move(mx, Y, { steps: 2 }); moveTick = (await read()).tick; }
+      }
+      await setW(true);
+      await wait(250);
+    }
+    await setW(false);
+    const moved = Math.hypot(last.feet[0] - w0.feet[0], last.feet[2] - w0.feet[2]);
+    result.w = { from: w0.at, stood, ticks: last.tick - w0.tick, movedM: Number(moved.toFixed(3)), feetFrom: w0.feet, feetTo: last.feet, reachedPoints: i, fault: last.fault };
+    log(`W: held ${last.tick - w0.tick} ticks with the mouse steering: table ${stood.join(' -> ')}; feet ${JSON.stringify(w0.feet)} -> ${JSON.stringify(last.feet)}; ${i} of ${POINTS.length} points of the way reached`);
+    log(`TOOLS on the dock: ${JSON.stringify(await tools())}`);
+    // The machete, the engine's way: face the mooring post and press the left button; read the tools; press again only if nothing came of it.
+    const POST = [3.79, 64.38];
+    for (let n = 0; n < 6; n += 1) {
+      const s = await ticksOn(2, 8000);
+      const err = wrap(Math.atan2(-(POST[0] - s.feet[0]), -(POST[1] - s.feet[2])) * 180 / Math.PI - s.yaw);
+      if (Math.abs(err) <= 1) break;
+      mx = Math.min(W - 4, Math.max(4, mx - err / DEG));
+      await page.mouse.move(mx, Y, { steps: 2 });
+    }
+    const f = await ticksOn(2, 8000);
+    log(`MACHETE: he stands at ${JSON.stringify(f.feet)}, yaw ${f.yaw.toFixed(1)}, ${Math.hypot(POST[0] - f.feet[0], POST[1] - f.feet[2]).toFixed(2)} m in plan from the mooring post; left button pressed and let go`);
+    await page.mouse.down({ button: 'left' }); await wait(150); await page.mouse.up({ button: 'left' });
+    for (let n = 0; n < 5; n += 1) { await ticksOn(60, 60000); log(`MACHETE: ${JSON.stringify(await tools())}`); }
+    result.tools = await tools();
+  }
+  rc = 0;
+} catch (e) {
+  log(`STOPPED: ${e?.message ?? e}`);
+}
+await wait(500);
+log(`COUNTS: console ${JSON.stringify(counts.console)}, page errors ${counts.pageerror}, failed requests ${counts.requestfailed}, answers of 400 and over ${counts.bad}; the site was asked ${asked} times, ${missing} not in it`);
+log(`RESULT: ${JSON.stringify(result)}`);
+await browser.close();
+siteServer.closeAllConnections?.(); siteServer.close();
+outerServer?.closeAllConnections?.(); outerServer?.close();
+process.exit(rc);
