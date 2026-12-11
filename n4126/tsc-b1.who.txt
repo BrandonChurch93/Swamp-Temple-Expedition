@@ -1,0 +1,11 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: ad22a5e4efe84fdc594cdce0f0360d6d970a34e8 on agent/scenes-far-specimen (origin/main: ad22a5e4efe84fdc594cdce0f0360d6d970a34e8)
+COMMAND: npx tsc --noEmit -p .
+processes of earlier starts alive (pgrep count): 0
+free before: 836 MB
+git status --short before:  M src/scenes/flooded/made.test.ts; M src/scenes/sideroom/made.test.ts;?? node_modules;
+START: 7:05:30 AM MT, Dec 11, 2026
+RC: 0
+END: 7:05:33 AM MT, Dec 11, 2026
+free after: 836 MB
+git status --short after:  M src/scenes/flooded/made.test.ts; M src/scenes/sideroom/made.test.ts;?? node_modules;

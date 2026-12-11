@@ -1,0 +1,13 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: ad22a5e4efe84fdc594cdce0f0360d6d970a34e8 on agent/scenes-far-specimen (origin/main: ad22a5e4efe84fdc594cdce0f0360d6d970a34e8)
+COMMAND: npx vitest run src/scenes/flooded/made.test.ts -t holds.every.file.of.both.sets --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4126/floor-old.raw.log 2>&1
+scratch copy laid over the tree for the run (ov-floor-old): public/models/flooded/models.json public/models/flooded/rough/models.json src/scenes/flooded/made.test.ts 
+processes of earlier starts alive (pgrep count): 0
+free before: 835 MB
+git status --short before the scratch copy:  M src/scenes/flooded/made.test.ts; M src/scenes/sideroom/made.test.ts;?? node_modules; (sha256 of git diff, 16: dcd20090f6d19b35)
+git status --short with it:  M public/models/flooded/models.json; M public/models/flooded/rough/models.json; M src/scenes/sideroom/made.test.ts;?? node_modules;
+START: 7:07:15 AM MT, Dec 11, 2026
+RC: 1
+END: 7:07:17 AM MT, Dec 11, 2026
+free after: 835 MB
+git status --short after, the tree's own files copied back:  M src/scenes/flooded/made.test.ts; M src/scenes/sideroom/made.test.ts;?? node_modules; (sha256 of git diff, 16: dcd20090f6d19b35)

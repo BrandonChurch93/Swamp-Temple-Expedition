@@ -1,0 +1,15 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/flooded/made.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 3533[2mms[22m[39m
+     [33m[2m✓[22m[39m has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught [33m 743[2mms[22m[39m
+     [33m[2m✓[22m[39m holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds [33m 1932[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout [33m 797[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/sideroom/made.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 996[2mms[22m[39m
+     [33m[2m✓[22m[39m has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught [33m 816[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 14:03:07
+[2m   Duration [22m 6.04s[2m (transform 400ms, setup 0ms, import 1.18s, tests 4.53s, environment 0ms)[22m
+
