@@ -1,0 +1,53 @@
+WHO scenes_near_builder
+HEAD 355b8a03688f704f273f5189cdee3ef59cc3345e (agent/scenes-near-waters; main 3be963e78 merged in)
+COMMAND git diff -U0 origin/main HEAD -- <each test file>, each edit (hunk) with its lines added and removed
+
+== src/scenes/boardwalk/boardwalk.test.ts  20/1 (in/out)
+  edit at new line 12: +1 -1 | import { actsIn, bladeHand, builtByCode, builtSheetsOf, cutFaults, drawn, fallTicks, farFrom, layoutFaults, ROOT, SEED, sources, stateIn, statesOnTheW
+  edit at new line 23: +1 -0 | const made = builtByCode();
+  edit at new line 47: +6 -0 | // The one exception to a row that reads built with no made file (the lead's ruling of Dec 11, 2026, 12:13 AM MT, on ruling W3): a row whose part is
+  edit at new line 70: +4 -0 | } else if (builtAlone.includes(row.id)) {
+  edit at new line 80: +8 -0 | // The exception is the unit's waters and no other row. A row with no made file that is no such water, made to read built, is caught: a water's own
+
+== src/scenes/causeway/causeway.test.ts  8/3 (in/out)
+  edit at new line 9: +1 -1 | import { builtWaterOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
+  edit at new line 12: +1 -1 | import { standInOf, stillStandIns } from '../standins.ts';
+  edit at new line 43: +6 -1 | // The two waters are handed in as built sheets (./draw.ts, sheetOf: the lead's word of Dec 10, 2026, 11:50 PM MT, on ruling W3): each once, as the
+
+== src/scenes/crossing/crossing.test.ts  8/2 (in/out)
+  edit at new line 7: +1 -1 | import { builtWaterOf, standInsOf, type BuiltModel } from '../../core/draw.ts';
+  edit at new line 28: +7 -1 | // The water is handed in as a built sheet (./draw.ts, sheetOf: the lead's word of Dec 10, 2026, 11:50 PM MT, on ruling W3): once, as the sheet its
+
+== src/scenes/gate/gate.test.ts  21/2 (in/out)
+  edit at new line 13: +1 -1 | import { standInOf, stillStandIns } from '../standins.ts';
+  edit at new line 18: +1 -1 | import { actsIn, bladeHand, builtByCode, builtSheetsOf, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, pathFaults, pathOf, r
+  edit at new line 35: +1 -0 | const made = builtByCode();
+  edit at new line 107: +6 -0 | // The one exception to a row that reads built with no made file (the lead's ruling of Dec 11, 2026, 12:13 AM MT, on ruling W3): a row whose part is
+  edit at new line 138: +4 -0 | } else if (builtAlone.includes(row.id)) {
+  edit at new line 148: +8 -0 | // The exception is the unit's waters and no other row. A row with no made file that is no such water, made to read built, is caught: a water's own
+
+== src/scenes/landing/boat.test.ts  6/1 (in/out)
+  edit at new line 17: +1 -0 | import { stillStandIns } from '../standins.ts';
+  edit at new line 156: +5 -1 | // The stand-in borrowed here was the water's sheet, the first the landing drew. The landing hands that water in as a built sheet now (./draw.ts,
+
+== src/scenes/landing/models.test.ts  9/4 (in/out)
+  edit at new line 9: +1 -1 | import { builtWaterOf, standInsOf } from '../../core/draw.ts';
+  edit at new line 11: +1 -1 | import { builtSheetsOf, drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
+  edit at new line 98: +7 -2 | // Every other still thing of the area is drawn as its stand-in, as before; but the water, which is handed in as a built sheet (the lead's ruling of
+
+== tests/scenes/checks-parts.test.ts  33/6 (in/out)
+  edit at new line 6: +2 -2 | import { afterAll, describe, expect, it } from 'vitest';
+  edit at new line 11: +2 -1 | import { stillStandIns } from '../../src/scenes/standins.ts';
+  edit at new line 18: +12 -0 | // The boardwalk hands its water in as a built sheet now, and its row reads built, by code (the lead's ruling of Dec
+  edit at new line 31: +2 -1 | const start = makeState(world, SEED, UNIT);
+  edit at new line 34: +3 -1 | const file: PartsFile = { ...onDisk, parts: onDisk.parts.map((p) => (builtSheetsOf(sceneDraw(start.slots[UNIT] as never, start.tick, world)).some((t) 
+  edit at new line 68: +12 -1 | it('the scene itself hands its water in as a built sheet: once, in the shape and at the place of the stand-in sheet it is made from, nowhere as a stan
+
+== tests/scenes/checks.test.ts  20/3 (in/out)
+  edit at new line 6: +2 -2 | import { afterAll, describe, expect, it } from 'vitest';
+  edit at new line 17: +9 -0 | // The boardwalk hands its water in as a built sheet now (the lead's ruling of Dec 10, 2026, 11:50 PM MT, on ruling
+  edit at new line 49: +9 -1 | it('the scene itself hands its water in as a built sheet: once, in the shape and at the place of the stand-in sheet it is made from, nowhere as a stan
+
+== tests/scenes/near-waters.test.ts  97/0 (in/out)
+  edit at new line 1: +97 -0 | // The seven sheets of water out of doors (the landing, the boardwalk, the crossing, the causeway's two, the gate's
+RC 0
