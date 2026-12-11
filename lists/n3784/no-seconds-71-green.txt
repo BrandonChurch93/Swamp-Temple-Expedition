@@ -1,0 +1,16 @@
+WHO walk_builder
+HEAD 75e2d7c8613a97d252c72f330fd7684e72f416a3 (a trial merge on my machine, never pushed: engine's agent/core-no-wall-clock ad93a4d54 laid over agent/walk-no-seconds 2e842e049fb8feb923eee81b4adc708cfd89ca25, which holds main 84ce1ac3f)
+its files against main:  2 files changed, 4 insertions(+), 6 deletions(-)
+COMMAND npx vitest run tests/core/no-wall-clock.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/core/no-wall-clock.test.ts (1 test) 58ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  05:53:17
+   Duration  276ms (transform 23ms, setup 0ms, import 33ms, tests 58ms, environment 0ms)
+
+RC 0
+DONE

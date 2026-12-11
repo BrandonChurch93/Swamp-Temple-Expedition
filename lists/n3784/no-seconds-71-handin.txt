@@ -1,0 +1,70 @@
+WHO walk_builder
+WHAT the hand-in of agent/walk-no-seconds for group 71 (the deputy's notes n3922 and n3928), its detail
+HEAD 2e842e049fb8feb923eee81b4adc708cfd89ca25 = 32c99f1e4 with main 84ce1ac3fe0236814453c25856a3d290815c04e0 merged in (a merge, not rebased)
+
+It bends no kit sentence, edits no old case and loosens nothing. It changes no test file at all.
+
+FILE BY FILE
+1. src/walk/run-walk.mjs (under src/walk; it names a wall clock on main)
+   On main 84ce1ac3f: line 51 is the counter, const stamp = () => Number(process.hrtime.bigint() / 1000000n);
+   lines 49 and 50 are its comment; line 138 takes the counter before the page is driven (const t0 = stamp();)
+   and line 143 writes the log's line "TIME <seconds> s for the page, after the follower by node".
+   On this head: the counter, its comment and both uses are gone, six lines taken out, none put in. The log
+   of npm run walk -- --person --page has no TIME line any more. Nothing else of the file changes.
+   After it no file under src/walk names process.hrtime, process.uptime, console.time, Date.now,
+   performance.now, new Date( or Math.random (read by code over src/walk, test files left out: no line found).
+2. tests/walk/person-page.mjs (the moved harness; outside src)
+   It KEEPS its seconds. It is main's file, byte for byte (git diff main..head on it: nothing). Its counter by
+   process.hrtime (line 21) stays, with the log's "ready after <s> s", the "<s> s" of every 6,000th tick and
+   "RAN <n> ticks in <s> s (<n> a second)". They are words of a log alone; nothing of them reaches the state,
+   a decision or a pixel, and the case reads src/ only.
+   What 32c99f1e4 had taken out of this file when it lay under src/walk is not taken out again: git's own
+   merge would have carried that change to the new place, and the merge commit takes main's file instead.
+   Why kept: the file is the one that drove the whole route on the second publish's files an hour ago, and
+   its ticks a second is the one measure there is of how a page run goes.
+3. Against main this head changes one file: src/walk/run-walk.mjs, 6 lines out.
+
+THE BANNED LIST (engine's file, tests/core/no-wall-clock.test.ts; engine's commit f50987339, in agent/core-no-wall-clock ad93a4d54)
+   Before, on main:
+     const BANNED = [/Math\s*\.\s*random/, /Date\s*\.\s*now/, /performance\s*\.\s*now/, /new\s+Date\s*\(/];
+   After, the same line and beneath it:
+     // The lead's order of Dec 10, 2026: the other counters of real time a file under src/ could reach are
+     // banned as well, process.hrtime (and its bigint), process.uptime, and console.time with its fellows
+     // (timeEnd, timeLog, timeStamp). No file is allowed them: ALLOWED gains no entry without the lead's word.
+     BANNED.push(/process\s*\.\s*hrtime/, /process\s*\.\s*uptime/, /console\s*\.\s*time/);
+   ALLOWED is unchanged: capture/realtime.ts alone.
+
+THE CASE THAT HOLDS IT, RED FIRST (MEASURED)
+   tests/core/no-wall-clock.test.ts, 'src/ holds none of them outside the one real-time file'. The case's own
+   lines are not changed; the list it reads is longer.
+   Red: engine's f50987339 alone laid over main 84ce1ac3f in a trial merge on my machine, never pushed
+   (999b39a52): 1 failed of 1, RC 1; the one hit is
+     walk/run-walk.mjs:51: const stamp = () => Number(process.hrtime.bigint() / 1000000n);
+   Green: engine's ad93a4d54 laid over this head in a trial merge, never pushed (75e2d7c86): 1 of 1, RC 0.
+   That tree differs from main in two files: the case's file (4 lines in) and run-walk.mjs (6 lines out).
+
+ON THE HEAD 2e842e049 (MEASURED)
+   tsc rc 0; node tools/parts.mjs --check rc 0; 51 of 51, RC 0: ids.test.ts 13, clock.test.ts 5,
+   no-wall-clock 1, hand-rest 14, person.test.ts 8, person-keys.test.ts 5, person-route-keys.test.ts 5.
+   The changed runner still drives a page: npm run walk -- --person --keys --page --ticks 600 on the dist that
+   lies here (the working build of 84ce1ac3f): 600 ticks, the page's walker where node's stood at every
+   tick, page errors 0, no TIME line. It reads FAIL, rc 1, as every cut-short run does: it stops before the
+   take's end. No picture taken.
+
+THE ORDER OF LANDING
+   Engine's ad93a4d54 needs no merge of main: it lies over main, and over this head, with no file met.
+   But it holds my old 32c99f1e4. Laid over main ALONE, git would carry 32c99f1e4's change to
+   tests/walk/person-page.mjs and the harness would lose its seconds (the case would be green all the same).
+   Laid after this head, or over it, the harness stays main's: MEASURED in the trial merge 75e2d7c86.
+   So: this head first, engine's after it.
+
+WORDS FOR THE ONE DECISIONS LINE (the time is the landing's)
+   - <time of the landing>: The case of no wall clock is widened, on the lead's order of Dec 10, 2026: beside
+     Math.random, Date.now, performance.now and new Date( no file under src/ may name process.hrtime,
+     process.uptime or console.time (with timeEnd, timeLog and timeStamp), and its ALLOWED list gains no entry
+     without the lead's word (`tests/core/no-wall-clock.test.ts`). `src/walk/run-walk.mjs` loses its counter
+     by process.hrtime and the log's line of how long a page run took. The page's harness,
+     `tests/walk/person-page.mjs`, lies outside src/ and keeps its seconds, for the log alone: nothing of them
+     reaches the state, a decision or a pixel.
+
+RAW LOGS beside this file: no-seconds-71-red.txt, no-seconds-71-green.txt, no-seconds-71-cases.txt, no-seconds-71-page-600.txt

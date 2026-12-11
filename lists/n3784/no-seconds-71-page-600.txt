@@ -1,0 +1,25 @@
+WHO walk_builder
+HEAD 2e842e049fb8feb923eee81b4adc708cfd89ca25 (agent/walk-no-seconds); dist/ is the working build of main 84ce1ac3f made at 10:37 PM MT
+FREE 572 MB before the page
+
+> swamp-temple-expedition@0.0.0 walk
+> node src/walk/run-walk.mjs --person --keys --page --ticks 600
+
+WHO walk_builder
+COMMAND npm run walk -- --person --keys --page --ticks 600
+walk: person: by keys: the view turned by ArrowLeft and ArrowRight in 6823 ticks and tilted by KeyI and KeyK in 4465 (the desktop device's own keys); the mouse moved only with E or Q held.
+walk: person: by keys: on a page of 1280 by 720 pixels his pointer began in the middle and went from 0 to 1279 across and from 0 to 719 down; a move was cut short at the page's edge in 1855 ticks (`landing.boat` 3, `landing.dock` 5, `boardwalk.cut` 14, `crossing.climb` 31, `crossing.shallows` 123, `causeway.flight` 1, `causeway.vines` 71, `causeway.open` 152, `gate.vines` 76, `gate.socket` 73, `logrun.sill` 38, `logrun.logs1` 3, `logrun.past` 102, `roots.cutWebs` 44, `roots.opening` 21, `roots.rears` 47, `roots.fallen` 15, `roots.far` 4, `flooded.foot` 74, `flooded.under` 9, `flooded.catch1` 19, `sideroom.cell` 125, `sideroom.read` 118, `heart.chamber` 83, `heart.freed` 13, `escape.heart` 41, `escape.flooded` 24, `escape.stairTop` 11, `escape.roots` 175, `escape.logrun` 1, `escape.forecourt` 51, `escape.flight` 46, `escape.boat` 242).
+TAKE out/work/takes/whole.inputs.json, sha256 0d3af1308ac22c86d5cbe9f1ffa94dee0c045571e1f9871fa25dde88638120cb; preset start, seed 1936; 41152 ticks
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 59 of the 59 after the landing by his own inputs, and not to 0.
+walk: person: he was set beside the take 0 times; set back with the take 0 times, where the take was not 0 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+BROWSER shell build 1255, version 159.0.8154.6; window 1280 by 720; by keys: the pointer stays in the window, nothing goes round its edge
+HEAD 2e842e049fb8feb923eee81b4adc708cfd89ca25
+PAGE http://127.0.0.1:38417/?mode=capture&tier=rough&scene=world&device=desktop&preset=start; ready after 2.4 s; {"mode":"capture","tier":{"name":"rough","samples":1},"device":"desktop","preset":"start","seed":1936,"tickHz":60}; the picture's box [0,0,1280,720]
+   tick 1: the page's walker in landing.boat; node's in landing.boat
+RAN 600 ticks in 11.0 s (55 a second); 2518 events; the state read 600 times; the mouse went round the window's edge 0 times; page errors 0
+POINTER in the window of 1280 by 720: from 395 to 822 across, from 342 to 508 down; it never left the window.
+walk: person: page: 600 of 41152 ticks; the page's walker stood where node's stood at every tick read; it ended in `landing.boat`, the take ends in `escape.away`: FAIL.
+RC 1
+EXIT 1
+FREE 572 MB after the page
+DONE

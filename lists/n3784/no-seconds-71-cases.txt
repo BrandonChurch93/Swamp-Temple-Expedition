@@ -1,0 +1,33 @@
+WHO walk_builder
+HEAD 2e842e049fb8feb923eee81b4adc708cfd89ca25 (agent/walk-no-seconds, which holds main 84ce1ac3f); git status lines: 0
+COMMAND npx tsc --noEmit -p . ; node tools/parts.mjs --check ; npx vitest run src/walk/ids.test.ts src/walk/clock.test.ts tests/core/no-wall-clock.test.ts tests/core/hand-rest.test.ts src/walk/person.test.ts src/walk/person-keys.test.ts src/walk/person-route-keys.test.ts
+RC(tsc) 0
+hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC(parts) 0
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/person-keys.test.ts (5 tests) 1068ms
+     ✓ turns the full circle to the left with the left turn key held: a share each tick, through every quarter, and back to where he faced  387ms
+ ✓  others  src/walk/ids.test.ts (13 tests) 449ms
+ ✓  others  tests/core/hand-rest.test.ts (14 tests) 58ms
+ ✓  others  tests/core/no-wall-clock.test.ts (1 test) 58ms
+ ✓  others  src/walk/clock.test.ts (5 tests) 71ms
+ ✓  others  src/walk/person.test.ts (8 tests) 134992ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4144ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  16030ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  4037ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  16972ms
+ ✓  others  src/walk/person-route-keys.test.ts (5 tests) 152273ms
+     ✓ a broken copy fails: on a page too small to aim a hand on, he does not come to every state  55554ms
+
+ Test Files  7 passed (7)
+      Tests  51 passed (51)
+   Start at  05:53:24
+   Duration  153.96s (transform 2.08s, setup 0ms, import 4.66s, tests 288.97s, environment 1ms)
+
+RC 0
+DONE
