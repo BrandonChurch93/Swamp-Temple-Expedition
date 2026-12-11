@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch126 is on `main`; batch127 is not cut.
+- Open step: batches: batch127 is on `main`; batch128 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3155,6 +3155,7 @@ none
 - Dec 11, 2026, 7:40 AM MT: Recorded: the publish of Dec 11 from 2ef19f1c0 (Status, Decisions); Decisions lines for batches 120 to 124: the sideroom landing take, the packer, two test batches, one case of the look.
 - Dec 11, 2026, 8:17 AM MT: Landed, by addendum 019: batch 125, agent/hero-bed-case 95341ef7f merged into main: hero's test batch for the causeway bed on the lead's ASK 22 terms; one test file only
 - Dec 11, 2026, 8:18 AM MT: Landed, by addendum 019: batch 126, agent/hero-bed-take cd584184e merged into main: hero's new take of the causeway bed by a Blender script; the row reads built by the command; first pass, unjudged
+- Dec 11, 2026, 8:18 AM MT: Landed, by addendum 019: batch 127, agent/roomwater-torrents-source 5eb0b89ef merged into main: room waters' four sources of particles at the escape's torrents; the row stays stand-in; first pass, unjudged
 
 ## From planning (Dec 1, 2026)
 
