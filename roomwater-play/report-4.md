@@ -112,6 +112,39 @@ after the first state, had W at tick 28 and was stopped by the builder: packet2-
 In packet2-84ce1ac3f-w-tick20.txt the words "603 ticks of W" count from the read after the tick probe (tick 24);
 from the press it is 607.
 
+## Packet 3: agent/core-mends 2b7517b29
+
+MEASURED, Dec 10, 11:53 PM to Dec 11, 12:44 AM MT. Working build in a third checkout beside the two kept: RC 0,
+697 files, 354,456,337 bytes; lockcheck on the folder passes. The sha256 list (working-build-sha256-2b7517b29.txt):
+with no ./ and LC_ALL=C sort by the path its own sha256 is
+c28519812931e8d1a774c0c39aa4e85d682b5f34ad3454bfd20ec29ea02ece03; with ./ before each path, sorted by the path,
+8112b5968f8293c76fc633a519bc97a9dff3f2760b30f10abc2a0a19fae9a783. Both equal the sums the deputy measured on his
+build (note n3986), so the lists are equal line for line: 697 equal, 0 apart. Made again from the same folder
+after the four runs: the same sum, 0 lines apart. Against the list of 84ce1ac3f four lines differ: index.html,
+assets/index-*.js, assets/interface-*.js, assets/walked-*.js. src/scenes/escape/site-config.test.ts on that
+dist: 4 of 4 pass. Frame: sandbox allow-scripts, 480 x 140. No switch in the address in any run and each raw
+names it OFF (query "", info().catchUp most 4, configured 4, lifted false, asked null).
+
+| Case | Result | Seconds | Raw |
+| --- | --- | --- | --- |
+| Plain: W from the first tick (walking at the first read, tick 24), view untouched | YES: landing.dock at tick 628, feet 3.203, -0.7, 64.352 | 897 | packet3-2b7517b29-plain.txt |
+| Plain: machete by keys alone | TAKEN at tick 755: yaw -81.5, 18 degrees down, hand 0.131 m from the grip | | packet3-2b7517b29-plain.txt |
+| Plain: lantern by keys alone | TAKEN at tick 828: yaw -129.5, 67.5 degrees down, hand 0.268 m from the grip | | packet3-2b7517b29-plain.txt |
+| Plain: the pointer after the one click | moved 0 times; no hand's key held to carry the mouse back; nothing between the takes | | packet3-2b7517b29-plain.txt |
+| Plain: full circle by ArrowLeft held | YES: 363.0 degrees in 242 ticks | | packet3-2b7517b29-plain.txt |
+| Plain: pointer out and in where it left | UNCHANGED | | packet3-2b7517b29-plain.txt |
+| Plain: windows | machete 48.3 ticks of an arrow, 50.2 of I or K; lantern 58.3 and 28.6; not under six | | packet3-2b7517b29-plain.txt |
+| W from the boat's rest (tick 608, feet 3.1, -1.1, 67.611) | YES: landing.dock at tick 758, feet 3.385, -0.7, 64.373 | 771 | packet3-2b7517b29-w-rest.txt |
+| W at the first tick that can be reached, the read of tick 20 (in force from tick 21), view untouched (yaw -5.03) | YES: landing.dock at tick 628, feet 3.203, -0.7, 64.352 | 646 | packet3-2b7517b29-w-tick20.txt |
+| The mirror, yaw +5.05 (84 px, kept by n3908); W down at tick 24, the first read after the mouse's move | YES: landing.dock at tick 628, feet 2.997, -0.7, 64.352 | 645 | packet3-2b7517b29-w-tick20-mirror.txt |
+| Counts, each run | page errors 0, failed requests 0, console errors 0, xr-spatial-tracking 0, 1 warning (silent world), 402 asked | | all four |
+| Loading line | shown before ready and still at the read at ready; gone at the next read (tick 20) | | all four |
+| Hint line | shown at the start, hidden on the dock | | all four |
+
+All four RC 0; in no run on this head was he held. The tick moves in fours here as on 84ce1ac3f (lines TICKS
+SEEN: 20 for 3.3 s then 24; 24 for 3.3 s then 28). The words "ticks of W" in the lines REACHED of the two runs
+of W at a tick count from the read after the tick probe, not from the press.
+
 ## Not run yet
 
 - n3816 point 5 (the sandbox with allow-pointer-lock).
