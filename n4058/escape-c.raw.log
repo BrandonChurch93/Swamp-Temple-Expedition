@@ -1,0 +1,29 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/escape.test.ts [2m([22m[2m68 tests[22m[2m)[22m[33m 33003[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a drawing that has the wave at rest in every state, and one that has it from the run into the forecourt, as it was built before addendum 009 [33m 479[2mms[22m[39m
+     [33m[2m✓[22m[39m has the wave in the scene from the boarding on: once in every state the boat is carried in, and first in the tick he boards [33m 562[2mms[22m[39m
+     [33m[2m✓[22m[39m gets a walker who stands in a room at about twice the room's time, puts him back, and starts again from the room's height [33m 1775[2mms[22m[39m
+     [33m[2m✓[22m[39m gets a walker too who waits on the point a room puts him back to, in the state the row leads to: at the altar and at the stair's top as in the other rooms [33m 1610[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that rises only in the states of the obstacle, as the blockout had it [33m 2335[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that never rises, and one that is not put back [33m 741[2mms[22m[39m
+     [33m[2m✓[22m[39m moves at once nowhere and never falls, into every room after the first, and is at the room's floor when its climb is over [33m 708[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that stands at the room's own height at once when he comes in, as the blockout had it; one at the floor at once; and one with no climb [33m 2630[2mms[22m[39m
+     [33m[2m✓[22m[39m sets back a walker who stands still from his coming into a room at about twice the room's time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works) [33m 1860[2mms[22m[39m
+     [33m[2m✓[22m[39m never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first, the log run by the lane beside its dead logs [33m 3393[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that rises at its rate whether he moves or not [33m 1661[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18 [33m 963[2mms[22m[39m
+     [33m[2m✓[22m[39m sets back a walker who turns back after his coming into a room, to that room's point, in every room after the first (kit/03-METHOD.md, Rooms that break) [33m 3246[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that holds while he is behind the point of the room he came into [33m 4540[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a system that gives none; one that gives the cue as the fall starts, as the table had it at the act; one that gives the floor's cue into water; one that gives both into water; one that gives it in every tick of the fall; and one that gives it from the walker's feet [33m 694[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a boat that waits in every state, as it was built; one a state early; one a state late; a floor left under the way in; a reach left; a switch that never falls [33m 676[2mms[22m[39m
+     [33m[2m✓[22m[39m waits until the walker steps onto it, reports the boarding once, and carries him along its line to the last state of the table [33m 390[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a system that reports nothing, and a boat that is not moved [33m 782[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a system that gives none; one that gives all three at the boarding, as the table had them before addendum 009; one that gives the second a second early; and one that gives the first in every tick [33m 1556[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m68 passed[39m[22m[90m (68)[39m
+[2m   Start at [22m 11:36:33
+[2m   Duration [22m 35.10s[2m (transform 879ms, setup 0ms, import 1.92s, tests 33.00s, environment 0ms)[22m
+

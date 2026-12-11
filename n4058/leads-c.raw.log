@@ -1,0 +1,15 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/escape/gap-leads.test.ts[2m > [22m[2mthe round door's last gap for a walker who comes at the door's side of straight (the deputy's note n4058)[2m > [22m[2mtakes him through from every place of the sweep at every heading to 45 degrees on both sides of straight
+[22m[39mN4058 GAP the door's side: 27 places, 19 headings to 45 degrees on both sides, 513 walks, not through: 0; past 45 to 85 degrees, 432 walks, not through: 30 (counted, not held)
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/gap-leads.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 49390[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight [33m 42989[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: the side with no point named [33m 6362[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 11:29:29
+[2m   Duration [22m 51.10s[2m (transform 508ms, setup 0ms, import 1.53s, tests 49.39s, environment 0ms)[22m
+
