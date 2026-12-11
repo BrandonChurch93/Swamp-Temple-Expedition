@@ -1,0 +1,6 @@
+WHO scenes_near_builder
+HEAD 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a
+COMMAND npm run walk -- --logs
+walk: the log lists: 60 starts, 0.1 s apart; untouched (o) or hit (x), in their order: xooooooxxxxxxxxxxxxxxxxxxxxxxxxooooooxxxxxxxxxxxxxxxxxxxxxxx.
+walk: the log lists: the longest row of starts that follow each other and pass untouched is 6, from start 1; start 0, outside it, is hit and ends on the sill; PASS.
+RC 0

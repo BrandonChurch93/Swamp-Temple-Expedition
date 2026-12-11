@@ -1,0 +1,8 @@
+WHO scenes_near_builder
+HEAD 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a
+COMMAND npm run walk -- --escape
+[... trimmed: the per-list lines; whole log is 202 lines ...]
+walk: the escape lists: 4 rooms, each with a walker who stops, one who turns back and one who keeps moving; 3 doorways; 21 places at the round door, 0.1 m apart; held (o) or not (x), in their order: stops oooo, turns back oooo, keeps moving oooo, doorway ooo, round door ooooooooooooooooooooo.
+walk: the escape lists: the round door, measured from the world: the corridor's walls end at z -1; the last gap is 0.5 m wide, its middle at x -1.25; PASS.
+RC 0
+AT Thu Dec 10 17:46:34 MST 2026

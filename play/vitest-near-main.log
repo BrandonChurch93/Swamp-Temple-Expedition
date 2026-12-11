@@ -1,0 +1,8 @@
+WHO scenes_near_builder
+HEAD 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a
+COMMAND npx vitest run src/scenes/landing src/scenes/boardwalk src/scenes/crossing src/scenes/gate src/scenes/logrun --maxWorkers=2
+... (the files' lines are cut here)
+ Test Files  25 passed (25)
+      Tests  174 passed (174)
+   Duration  60.18s (transform 3.90s, setup 0ms, import 18.04s, tests 97.01s, environment 2ms)
+RC 0

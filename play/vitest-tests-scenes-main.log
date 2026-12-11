@@ -1,0 +1,12 @@
+WHO scenes_near_builder
+HEAD 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a
+COMMAND npx vitest run tests/scenes --maxWorkers=2
+[... trimmed to the last lines ...]
+     ✓ counts the swings of the hand that holds the machete, whichever hand it is  904ms
+
+ Test Files  10 passed (10)
+      Tests  46 passed (46)
+   Start at  00:42:51
+   Duration  34.18s (transform 1.74s, setup 0ms, import 7.26s, tests 57.78s, environment 1ms)
+
+RC 0
