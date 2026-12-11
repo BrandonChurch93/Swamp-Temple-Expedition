@@ -183,12 +183,12 @@ describe('a person in the spider\'s hall, in the world as built', () => {
       expect(swept.ticks[at - 1].spider.sweptM ?? 0, `tick ${tick}`).toBeLessThan(n.sweepM);
       expect(swept.ticks[at + 1]?.spider.sweptM, `tick ${tick}`).toBeUndefined();
     }
-    // Broken: the same fight with the hand held still, the blade within reach: it moves only as he steps in, no hit comes, and the strike gets him.
+    // Broken: the same fight with the hand held still, the blade within reach: it moves only as his feet carry it, which is no sweep; no hit comes, and the strike gets him.
     const still = fight(false);
     expect(still.ticks.every((t) => dist(t.inputs.hands[hitHand].p, still.ticks[0].inputs.hands[hitHand].p) === 0)).toBe(true);
     expect(still.fastest).toBeLessThan(n.hitSwingMps);
     const stoodOff = still.ticks.filter((t) => t.state.walker.table.at === n.states.opening && t.spider.action === 'standOff');
-    expect(Math.max(...stoodOff.map((t) => t.spider.sweptM ?? 0))).toBeLessThan(n.sweepM);
+    expect(Math.max(...stoodOff.map((t) => t.spider.sweptM ?? 0))).toBeCloseTo(0, 9);
     expect(tableActs(still.ticks, n.hit.act)).toEqual([]);
     expect(setBacks(still.ticks).length).toBe(1);
   });

@@ -34,7 +34,8 @@
 //   is hit     the act `hit spider`, which this system reports as the blade of the machete swings within reach of
 //              its body while it stands off or has reared again by itself: a swing of `hitSwingMps`, or a sweep,
 //              at whatever speed, whose path within that reach is `sweepM` long (./rig.ts; the deputy's note
-//              n3808, point 3: a hand at a desk must win with an ordinary sweep).
+//              n3808, point 3: a hand at a desk must win with an ordinary sweep). The sweep's path is the
+//              hand's own: what his feet carry the blade is not counted.
 //   falls      the table comes to the state of the fallen spider, by the last `hit spider`, which this system reports.
 //   is taken   the table comes to the flood of the escape (./rig.ts, `floodFrom`): the water takes the fallen spider
 //              (the lead's ruling of Dec 10, 2026, 5:29 PM MT, point 3). From then on it is not drawn, no hand hits
@@ -178,18 +179,22 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
   const swings = hands.blade !== null && slot.blade !== null && movedM >= n.hitSwingMps * world.tickSeconds;
   // A hit may count while the spider stands off, or has reared again by itself: its body is at its place then, not in a lunge.
   const mayHit = at === n.states.opening && (slot.action === 'standOff' || (slot.action === 'rear' && slot.own));
-  const within = (swings || (mayHit && movedM > 0)) && hands.blade !== null && dist(hands.blade, shapes()[0].centre) <= n.hitReachM + shapes()[0].radiusM;
-  // A sweep: the path the blade has gone within reach while a hit may count, at whatever speed. What it goes
-  // out of reach is not counted, and does not start the path again.
-  const sweptM = mayHit ? (slot.sweptM ?? 0) + (within ? movedM : 0) : 0;
+  // The hand's own move while a hit may count: the blade's, less what his feet carried it. His step is no sweep: a
+  // blade held out still hits nothing, however he walks with it.
+  const handM = mayHit && hands.blade !== null && slot.blade !== null && slot.stood !== undefined ? dist(sub(hands.blade, slot.blade), sub(ctx.before.walker.feet, slot.stood)) : 0;
+  const within = (swings || handM > 0) && hands.blade !== null && dist(hands.blade, shapes()[0].centre) <= n.hitReachM + shapes()[0].radiusM;
+  // A sweep: the path the hand has taken the blade within reach while a hit may count, at whatever speed. What it
+  // goes out of reach is not counted, and does not start the path again.
+  const sweptM = mayHit ? (slot.sweptM ?? 0) + (within ? handM : 0) : 0;
   const near = within && (swings || sweptM >= n.sweepM);
   const lit = hands.light !== null && hands.light[1] - ctx.before.walker.feet[1] >= n.lightHeightM && dist(hands.light, shapes()[1].centre) <= n.lightReachM + shapes()[1].radiusM;
   const hitNow = near && !slot.near && mayHit;
   // The light counts while the spider is reared: from when its body has risen, and once for each rear.
   const aimed = lit && at === n.states.rears && slot.action === 'rear' && t >= n.rearRiseTicks;
   const litNow = aimed && !slot.lit;
-  const { sweptM: _swept, ...unswept } = now;
-  now = { ...unswept, near, lit: aimed, blade: hands.blade, ...(sweptM > 0 ? { sweptM } : {}) };
+  const { sweptM: _swept, stood: _stood, ...unswept } = now;
+  const feetThen = ctx.before.walker.feet;
+  now = { ...unswept, near, lit: aimed, blade: hands.blade, ...(mayHit ? { stood: [feetThen[0], feetThen[1], feetThen[2]] as Vec3 } : {}), ...(sweptM > 0 ? { sweptM } : {}) };
 
   if (hitNow) {
     const r = ctx.act({ verb: n.hit.verb, thing: n.hit.thing }, { p: pose().p });

@@ -81,12 +81,14 @@ export interface SpiderSlot {
   /** Where the middle of the machete's blade was at the tick before, to tell a swing from a blade that rests; null while no hand held it. */
   blade: Vec3 | null;
   /**
-   * How far the blade has gone within the hit's reach, in metres, tick on tick, since a hit may count (the spider
+   * How far the hand has taken the blade within the hit's reach, in metres, tick on tick, since a hit may count (the spider
    * stands off, or has reared again by itself); what it goes out of reach is not counted. A sweep that long is a
    * hit too, at whatever speed (the deputy's note n3808, point 3: a hand at a desk must win with an ordinary sweep).
    * Left out where it is 0.
    */
   sweptM?: number;
+  /** Where the walker's feet stood at the tick `blade` was read, kept while a hit may count: the sweep's path is the hand's own, less what his feet carried the blade. Left out otherwise. */
+  stood?: Vec3;
   /**
    * Set once the flood of the escape has risen (the lead's ruling of Dec 10, 2026, 5:29 PM MT, point 3: "The flood
    * takes the fallen spider"): the water has carried the fallen spider off. From then on it is not drawn, no hand can
