@@ -1,0 +1,16 @@
+WHO: hero_second_builder
+HEAD: 648792c941f36eef8e9edd75cc4655ce05393df0 (local branch hero-heart-water; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-heart-water.test.ts --reporter=default
+started: 12:10:31 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/scenes/hero-heart-water.test.ts (7 tests) 40ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  07:10:32
+   Duration  1.45s (transform 665ms, setup 0ms, import 1.24s, tests 40ms, environment 0ms)
+
+RC: 0
+ended: 12:10:33 AM MT, Dec 11, 2026

@@ -1,0 +1,28 @@
+WHO: hero_second_builder
+HEAD: 648792c941f36eef8e9edd75cc4655ce05393df0 (local branch hero-heart-water; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-heart-water.test.ts tests/scenes/hero-waters.test.ts src/scenes/heart --reporter=default
+started: 12:10:26 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/scenes/heart/crown.test.ts (8 tests) 672ms
+     ✓ keeps the openings for the light clear of leaves: no point of a leaf of the crown or of the boughs stands in an opening the table names; a leaf point put on an opening's line is caught  487ms
+ ✓  others  src/scenes/heart/heart.test.ts (13 tests) 517ms
+ ✓  others  tests/scenes/hero-waters.test.ts (10 tests) 1752ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  524ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  373ms
+     ✓ hinders no step: the open causeway is walked end to end, and the deck keeps the walker off the bed  574ms
+ ✓  others  src/scenes/heart/stone.test.ts (6 tests) 2146ms
+     ✓ lays every file in its own thing's box of the layout, no farther out of it and no shorter of it than the config lets a block stand proud; a file moved or under another thing's id is caught  328ms
+     ✓ is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose, and no grey box of that thing beside it; the file of a thing that the state has taken away is not drawn; a made file whose row of parts.json does not name it is not handed in and its thing stays a grey box  853ms
+     ✓ holds the tree's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of every thing that is cut or taken on the route and off the walker's way, drawn with the stone and with no grey box; a point in the idol's box or on the way is caught  817ms
+ ✓  others  tests/scenes/hero-heart-water.test.ts (7 tests) 40ms
+ ✓  others  src/scenes/heart/roots.test.ts (6 tests) 373ms
+
+ Test Files  6 passed (6)
+      Tests  50 passed (50)
+   Start at  07:10:27
+   Duration  4.32s (transform 1.89s, setup 0ms, import 5.24s, tests 5.50s, environment 1ms)
+
+RC: 0
+ended: 12:10:31 AM MT, Dec 11, 2026

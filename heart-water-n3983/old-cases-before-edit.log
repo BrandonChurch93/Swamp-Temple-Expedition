@@ -1,0 +1,166 @@
+WHO: hero_second_builder
+HEAD: e7569ee2e670ed871ecd91fc4495ca86ad58d179 (local branch hero-heart-water; tree 3 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run src/scenes/heart tests/scenes/hero-waters.test.ts --reporter=default
+started: 11:56:07 PM MT, Dec 10, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/scenes/heart/crown.test.ts (8 tests) 754ms
+     ✓ keeps the openings for the light clear of leaves: no point of a leaf of the crown or of the boughs stands in an opening the table names; a leaf point put on an opening's line is caught  455ms
+ ❯  others  src/scenes/heart/heart.test.ts (13 tests | 3 failed) 530ms
+     × draws every thing of the layout at its size and place, but the idol, which is the hands' to draw 21ms
+     ✓ fails on a broken copy: one thing moved, one left out 5ms
+     ✓ draws no idol at any state of the table, lists none in its parts, and still hands in the shape a hand reaches it by while it lies there 177ms
+     ✓ fails on a broken copy: a drawing that leaves out only what was taken away, and so draws the idol while it lies 95ms
+     ✓ draws the same frame from the same tick, and a copy that counts its calls does not 7ms
+     × keeps a parts.json that is the list of what it draws, and a list with a row less is caught 3ms
+     ✓ holds the walker on its floors along the path of the layout, from the far door to the altar 52ms
+     ✓ fails on a broken copy: the floor under a point of the path taken away 3ms
+     ✓ gives the table a place, under its own id, for every state of the area that a going leads into 3ms
+     × stand until their act of the table is taken and are gone from then on, at every state that names them and in the escape 79ms
+     ✓ fail on a broken copy: a mechanism that takes no row of the table 39ms
+     ✓ are each reported once at every state that names one, and the taking of the idol is left to the hands 14ms
+     ✓ fail on a broken copy: a system that reports nothing, and one that reports the taking of the idol too 22ms
+ ❯  others  tests/scenes/hero-waters.test.ts (10 tests | 2 failed) 1841ms
+     × stands in the drawing once, a stand-in of water at the top of the layout sheet 127ms
+     ✓ holds in the ground as a water over a floor, at the depth the layout gives 3ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  510ms
+     × stands in the drawing once, a stand-in of water at the top of the layout sheet 21ms
+     ✓ holds in the ground as a water over a floor, at the depth the layout gives 0ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  396ms
+     ✓ reaches every point of the path from the first state and from the last 233ms
+     ✓ stands in the drawing once, the made file as a recorded stand-in at the base of the layout box 5ms
+     ✓ is drawn and never walked: no floor and no solid of the walk, and it lies under the swamp water 1ms
+     ✓ hinders no step: the open causeway is walked end to end, and the deck keeps the walker off the bed  534ms
+ ✓  others  src/scenes/heart/stone.test.ts (6 tests) 2182ms
+     ✓ is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose, and no grey box of that thing beside it; the file of a thing that the state has taken away is not drawn; a made file whose row of parts.json does not name it is not handed in and its thing stays a grey box  749ms
+     ✓ holds the tree's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of every thing that is cut or taken on the route and off the walker's way, drawn with the stone and with no grey box; a point in the idol's box or on the way is caught  849ms
+ ✓  others  src/scenes/heart/roots.test.ts (6 tests) 315ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/scenes/hero-waters.test.ts > the heart: Water at the foot of the steps > stands in the drawing once, a stand-in of water at the top of the layout sheet
+ FAIL   others  tests/scenes/hero-waters.test.ts > the heart: Puddle in front of the altar > stands in the drawing once, a stand-in of water at the top of the layout sheet
+AssertionError: expected 'water' to be 'standin' // Object.is equality
+
+Expected: "standin"
+Received: "water"
+
+ ❯ tests/scenes/hero-waters.test.ts:34:22
+     32|     expect(things.length).toBe(1);
+     33|     const [thing] = things;
+     34|     expect(thing.is).toBe('standin');
+       |                      ^
+     35|     expect(thing.standIn).toBe(true);
+     36|     expect(thing.shape?.kind).toBe('water');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL   others  src/scenes/heart/heart.test.ts > the heart, drawn > draws every thing of the layout at its size and place, but the idol, which is the hands' to draw
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "heart.puddle-in-front-of-the-altar: drawn 0 times",
++ ]
+
+ ❯ src/scenes/heart/heart.test.ts:54:74
+     52| describe('the heart, drawn', () => {
+     53|   it('draws every thing of the layout at its size and place, but the i…
+     54|     expect(drawnFaults(sources, UNIT, greyAt(), {}, idol, [crown.part]…
+       |                                                                          ^
+     55|     // And the made stone stands in the drawing itself: a model for ea…
+     56|     const drawnNow = drawing.draw(undefined, 0, world);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL   others  src/scenes/heart/heart.test.ts > the heart, drawn > keeps a parts.json that is the list of what it draws, and a list with a row less is caught
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "heart.water-at-the-foot-of-the-steps: it reads built and no made file is handed in for it",
++   "heart.puddle-in-front-of-the-altar: it reads built and no made file is handed in for it",
++ ]
+
+ ❯ src/scenes/heart/heart.test.ts:105:39
+    103|       return out;
+    104|     });
+    105|     expect(builtFaults(onDisk.parts)).toEqual([]);
+       |                                       ^
+    106|     expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[…
+    107|     const waits = onDisk.parts.find((row) => handedIn.some((r) => r.pa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL   others  src/scenes/heart/heart.test.ts > the roots round the idol, and the idol > stand until their act of the table is taken and are gone from then on, at every state that names them and in the escape
+AssertionError: expected [ …(36) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "heart.chamber: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "heart.chamber: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "heart.altar: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "heart.altar: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "heart.freed: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "heart.freed: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.altar: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.altar: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.heart: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.heart: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.farDoor: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.farDoor: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.behindFarDoor: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.behindFarDoor: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.flooded: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.flooded: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.stairTop: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.stairTop: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.behindStairTop: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.behindStairTop: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.roots: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.roots: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.hallDoor: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.hallDoor: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.behindHallDoor: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.behindHallDoor: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.logrun: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.logrun: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.forecourt: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.forecourt: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.flight: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.flight: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.boat: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.boat: heart.puddle-in-front-of-the-altar: drawn 0 times",
++   "escape.away: heart.water-at-the-foot-of-the-steps: drawn 0 times",
++   "escape.away: heart.puddle-in-front-of-the-altar: drawn 0 times",
++ ]
+
+ ❯ src/scenes/heart/heart.test.ts:148:144
+    146|     expect(takesOf(sources, world.table, UNIT).map((t) => [t.by, t.gon…
+    147|     expect(carriedOf(sources, world.table, UNIT).map((t) => t.parts.le…
+    148|     expect(takeFaults(sources, world, UNIT, mechanism, (slot) => greyA…
+       |                                                                                                                                                ^
+    149|   });
+    150|   it('fail on a broken copy: a mechanism that takes no row of the tabl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  5 failed | 38 passed (43)
+   Start at  06:56:08
+   Duration  4.36s (transform 1.86s, setup 0ms, import 4.83s, tests 5.62s, environment 1ms)
+
+RC: 1
+ended: 11:56:12 PM MT, Dec 10, 2026

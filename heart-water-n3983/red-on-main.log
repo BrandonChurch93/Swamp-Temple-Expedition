@@ -1,0 +1,208 @@
+WHO: hero_second_builder
+HEAD: e7569ee2e670ed871ecd91fc4495ca86ad58d179 (local branch hero-heart-water; tree 1 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-heart-water.test.ts --reporter=default
+started: 11:55:41 PM MT, Dec 10, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯  others  tests/scenes/hero-heart-water.test.ts (7 tests | 6 failed) 33ms
+     ✓ the layout gives the heart these two waters and no third 3ms
+     × Water at the foot of the steps: once, a built sheet at its place, nowhere a stand-in, in every state on the way 10ms
+     × Puddle in front of the altar: once, a built sheet at its place, nowhere a stand-in, in every state on the way 2ms
+     × Water at the foot of the steps: as the heart starts it lies at the top of the layout sheet 6ms
+     × Puddle in front of the altar: as the heart starts it lies at the top of the layout sheet 6ms
+     × the whole list keeps the contract, and its only waters are the two built sheets 2ms
+     × each row reads built, by code, as ruling W3 asks of a water drawn as a built sheet; the check names neither 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/scenes/hero-heart-water.test.ts > the heart: its two waters are handed in as built sheets > Water at the foot of the steps: once, a built sheet at its place, nowhere a stand-in, in every state on the way
+AssertionError: as it starts: as a stand-in: expected [ { is: 'standin', …(5) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "is": "standin",
++     "part": "heart.water-at-the-foot-of-the-steps",
++     "pose": {
++       "p": [
++         0,
++         -1.2,
++         -40.25,
++       ],
++       "q": [
++         0,
++         0,
++         0,
++         1,
++       ],
++     },
++     "shape": {
++       "depthM": 0.02,
++       "kind": "water",
++       "outline": [
++         [
++           -0.7,
++           -0.75,
++         ],
++         [
++           0.7,
++           -0.75,
++         ],
++         [
++           0.7,
++           0.75,
++         ],
++         [
++           -0.7,
++           0.75,
++         ],
++       ],
++     },
++     "standIn": true,
++     "unit": "heart",
++   },
++ ]
+
+ ❯ tests/scenes/hero-heart-water.test.ts:38:87
+     36|       const mine = (list as unknown as { is: string; part: string }[])…
+     37|       expect(mine.length, `${id}: times drawn`).toBe(1);
+     38|       expect(standInsOf(list).filter((t) => t.part === part), `${id}: …
+       |                                                                                       ^
+     39|       const built = builtSheetsOf(list).filter((t) => t.part === part);
+     40|       expect(built.length, `${id}: as a built sheet`).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL   others  tests/scenes/hero-heart-water.test.ts > the heart: its two waters are handed in as built sheets > Puddle in front of the altar: once, a built sheet at its place, nowhere a stand-in, in every state on the way
+AssertionError: as it starts: as a stand-in: expected [ { is: 'standin', …(5) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "is": "standin",
++     "part": "heart.puddle-in-front-of-the-altar",
++     "pose": {
++       "p": [
++         0.05,
++         -0.99,
++         -43.9,
++       ],
++       "q": [
++         0,
++         0,
++         0,
++         1,
++       ],
++     },
++     "shape": {
++       "depthM": 0.02,
++       "kind": "water",
++       "outline": [
++         [
++           -1.15,
++           -0.3,
++         ],
++         [
++           1.15,
++           -0.3,
++         ],
++         [
++           1.15,
++           0.3,
++         ],
++         [
++           -1.15,
++           0.3,
++         ],
++       ],
++     },
++     "standIn": true,
++     "unit": "heart",
++   },
++ ]
+
+ ❯ tests/scenes/hero-heart-water.test.ts:38:87
+     36|       const mine = (list as unknown as { is: string; part: string }[])…
+     37|       expect(mine.length, `${id}: times drawn`).toBe(1);
+     38|       expect(standInsOf(list).filter((t) => t.part === part), `${id}: …
+       |                                                                                       ^
+     39|       const built = builtSheetsOf(list).filter((t) => t.part === part);
+     40|       expect(built.length, `${id}: as a built sheet`).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL   others  tests/scenes/hero-heart-water.test.ts > the heart: its two waters are handed in as built sheets > Water at the foot of the steps: as the heart starts it lies at the top of the layout sheet
+ FAIL   others  tests/scenes/hero-heart-water.test.ts > the heart: its two waters are handed in as built sheets > Puddle in front of the altar: as the heart starts it lies at the top of the layout sheet
+AssertionError: expected undefined to be defined
+ ❯ tests/scenes/hero-heart-water.test.ts:52:19
+     50|     const solid = areaOf(sources, UNIT).solids.find((s) => s.name === …
+     51|     const [sheet] = builtSheetsOf(drawn(UNIT, makeState(world, SEED, U…
+     52|     expect(sheet).toBeDefined();
+       |                   ^
+     53|     const top = solid.centre[1] + solid.size![1] / 2;
+     54|     expect(near(sheet.pose.p[0], solid.centre[0]) && near(sheet.pose.p…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL   others  tests/scenes/hero-heart-water.test.ts > the heart: its two waters are handed in as built sheets > the whole list keeps the contract, and its only waters are the two built sheets
+AssertionError: as it starts: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "water heart.puddle-in-front-of-the-altar",
+-   "water heart.water-at-the-foot-of-the-steps",
++   "standin heart.puddle-in-front-of-the-altar",
++   "standin heart.water-at-the-foot-of-the-steps",
+  ]
+
+ ❯ tests/scenes/hero-heart-water.test.ts:61:78
+     59|       const list = drawn(UNIT, state);
+     60|       expect(faultsOf(list, Object.keys(sources.config.units)), id).to…
+     61|       expect(waterSheetsOf(list).map((t) => `${t.is} ${t.part}`).sort(…
+       |                                                                              ^
+     62|     }
+     63|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL   others  tests/scenes/hero-heart-water.test.ts > the heart: its two waters are handed in as built sheets > each row reads built, by code, as ruling W3 asks of a water drawn as a built sheet; the check names neither
+AssertionError: heart.water-at-the-foot-of-the-steps: expected [ 'Water', 'stand-in', 'stand-in' ] to deeply equal [ 'Water', 'built', 'code' ]
+
+- Expected
++ Received
+
+  [
+    "Water",
+-   "built",
+-   "code",
++   "stand-in",
++   "stand-in",
+  ]
+
+ ❯ tests/scenes/hero-heart-water.test.ts:71:60
+     69|     for (const part of parts) {
+     70|       const row = file.parts.find((p) => p.id === part)!;
+     71|       expect([row.method, row.state, row.madeOf.by], part).toEqual(['W…
+       |                                                            ^
+     72|       expect(row.madeOf.files, part).toEqual(['src/core/draw.ts', 'src…
+     73|       expect(partsFaults(UNIT, lists, file).filter((fault) => fault.st…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  06:55:42
+   Duration  1.80s (transform 677ms, setup 0ms, import 1.57s, tests 33ms, environment 0ms)
+
+RC: 1
+ended: 11:55:44 PM MT, Dec 10, 2026
