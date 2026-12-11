@@ -3163,6 +3163,7 @@ none
 - Dec 11, 2026, 8:19 AM MT: Recorded: Decisions lines for batches 125 to 127: the test batch for the causeway bed, the bed made anew by a Blender script, the four sources of the torrents; all first passes, unjudged.
 - Dec 11, 2026, 8:28 AM MT: Landed, by addendum 019: batch 128, agent/scenes-far-takes 9c8807cda merged into main: far's new takes of step up 4, the ledge landing and the round door; rows read built by the command
 - Dec 11, 2026, 8:28 AM MT: Landed, by addendum 019: batch 129, agent/core-cue-sound 8355b03f4 merged into main: engine's player of a sound at a cue, built and tested on tones made by code; the page stays silent
+- Dec 11, 2026, 8:29 AM MT: Recorded: the quick list grown by the engine's cue-sound test file.
 
 ## From planning (Dec 1, 2026)
 
