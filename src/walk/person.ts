@@ -251,7 +251,7 @@ class Follower {
     this.cameUp = false;
     this.touch();
     const pitch = lookOf(state.walker.head.q).pitchDeg;
-    // By keys the mouse tilts nothing: his head is level again, and the keys tilt it from there.
+    // By keys the mouse tilts nothing: his head looks straight ahead again, and the keys tilt it from there.
     if (!this.pointerRun) this.device.mouseMove(0, -Math.round(pitch / this.n.mouseDegreesPerPixel) || 0);
     for (const hand of HANDS) if (state.walker.grip[hand]) this.device.press(BUTTON[hand]);
   }
