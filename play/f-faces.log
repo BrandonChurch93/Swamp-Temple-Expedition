@@ -1,0 +1,16 @@
+WHO scenes_near_builder
+HEAD d63f36440b2ea3901ce86c6f91ed4fe7595ece24 (agent/scenes-near-floors; the shipped file is main's, blob c1fe51f06)
+COMMAND python3 out/work/near/play/f/roots-faces.py public/models/causeway/head-wrapped-in-roots.glb out/work/near/play/f/bake/head.v111.film.glb
+Fri Dec 11 02:21:48 MST 2026
+faces of the roots 65715 65715 | in the shipped file alone 4 | in the new bake alone 4
+faces written more than once in a file: shipped 0 new 0
+of the shipped file's own, the same three corners wound the other way stand in the new bake alone: 4 of 4
+  shipped face 22475: area 1.585 mm2, edges 1.76 2.00 2.00 mm, centre [0.981, 0.056, 0.42], its corners' normals against its own winding (cosine) [1.0, 1.0, 1.0] | new face 54611, wound the other way; angle between the two files' normals at each corner (deg) [180.0, 180.0, 180.0]
+  shipped face 22727: area 0.373 mm2, edges 0.27 2.78 2.78 mm, centre [1.227, -0.656, 0.5], its corners' normals against its own winding (cosine) [1.0, 1.0, 1.0] | new face 54917, wound the other way; angle between the two files' normals at each corner (deg) [180.0, 180.0, 180.0]
+  shipped face 54609: area 1.422 mm2, edges 1.30 2.28 2.28 mm, centre [0.972, 0.064, 0.42], its corners' normals against its own winding (cosine) [1.0, 1.0, 1.0] | new face 54608, wound the other way; angle between the two files' normals at each corner (deg) [180.0, 180.0, 180.0]
+  shipped face 54675: area 2.350 mm2, edges 2.11 2.47 2.47 mm, centre [1.043, -0.553, 0.404], its corners' normals against its own winding (cosine) [1.0, 1.0, 1.0] | new face 22528, wound the other way; angle between the two files' normals at each corner (deg) [180.0, 180.0, 180.0]
+the faces that differ lie in the box [0.972, -0.656, 0.403] [1.228, 0.066, 0.5]
+the roots lie in the box [-1.187000036239624, -0.675000011920929, -1.2389999628067017] [1.2380000352859497, 4.929999828338623, 1.1699999570846558]
+areas of all the roots' faces in the shipped file: least 0.0116 mm2, middle 295.57 mm2, greatest 130345.7 mm2, sum 26.4505 m2; faces under 0.01 mm2: 0
+RC 0
+Fri Dec 11 02:21:50 MST 2026

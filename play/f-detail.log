@@ -1,0 +1,42 @@
+WHO scenes_near_builder
+HEAD d63f36440b2ea3901ce86c6f91ed4fe7595ece24 (agent/scenes-near-floors; the shipped file is main's, blob c1fe51f06)
+COMMAND python3 out/work/near/play/f/roots-detail.py public/models/causeway/head-wrapped-in-roots.glb out/work/near/play/f/bake/head.v111.film.glb
+Fri Dec 11 02:22:05 MST 2026
+shipped file public/models/causeway/head-wrapped-in-roots.glb 9532320 d6ec1393a8822651c7e81f3f4a0e9616abc6cff86e0f61cf99de26878bf3cb38
+new bake     out/work/near/play/f/bake/head.v111.film.glb 9533768 86b7e21e38acd34976a83f2d8a1146a4fa3fb2959cef59513c9d88fc08cf76c6
+meshes by surface ['causeway-head-stone-pitted-with-lichen', 'fern', 'pale-root-bark-of-the-temple-tree'] ['causeway-head-stone-pitted-with-lichen', 'fern', 'pale-root-bark-of-the-temple-tree']
+
+MESH causeway-head-stone-pitted-with-lichen
+  rows of points (a place is written once for each unwrap or normal it carries) 63246 63246
+  distinct places 50268 50268 | in the shipped file alone 0 | in the new bake alone 0
+  faces, each by the places of its three corners in its winding 96902 96902 | in the shipped file alone 0 | in the new bake alone 0
+  same faces in the same order True
+  COLOR_0: corners of faces 290706 290706 | carrying another value at the same place: shipped alone 0, new alone 0 | corner by corner in order: 0 differ, greatest difference of a number 0
+  NORMAL: corners of faces 290706 290706 | carrying another value at the same place: shipped alone 0, new alone 0 | corner by corner in order: 0 differ, greatest difference of a number 0
+  TEXCOORD_0: corners of faces 290706 290706 | carrying another value at the same place: shipped alone 0, new alone 0 | corner by corner in order: 0 differ, greatest difference of a number 0
+  _TONE: corners of faces 290706 290706 | carrying another value at the same place: shipped alone 0, new alone 0 | corner by corner in order: 0 differ, greatest difference of a number 0
+
+MESH fern
+  rows of points (a place is written once for each unwrap or normal it carries) 3552 3552
+  distinct places 936 936 | in the shipped file alone 0 | in the new bake alone 0
+  faces, each by the places of its three corners in its winding 1184 1184 | in the shipped file alone 0 | in the new bake alone 0
+  same faces in the same order True
+  COLOR_0: corners of faces 3552 3552 | carrying another value at the same place: shipped alone 0, new alone 0 | corner by corner in order: 0 differ, greatest difference of a number 0
+  NORMAL: corners of faces 3552 3552 | carrying another value at the same place: shipped alone 0, new alone 0 | corner by corner in order: 0 differ, greatest difference of a number 0
+  TEXCOORD_0: corners of faces 3552 3552 | carrying another value at the same place: shipped alone 0, new alone 0 | corner by corner in order: 0 differ, greatest difference of a number 0
+
+MESH pale-root-bark-of-the-temple-tree
+  rows of points (a place is written once for each unwrap or normal it carries) 59347 59346
+  distinct places 33028 33028 | in the shipped file alone 0 | in the new bake alone 0
+  faces, each by the places of its three corners in its winding 65715 65715 | in the shipped file alone 4 | in the new bake alone 4
+  same faces in the same order False
+  COLOR_0: corners of faces 197145 197145 | carrying another value at the same place: shipped alone 0, new alone 0
+  NORMAL: corners of faces 197145 197145 | carrying another value at the same place: shipped alone 12, new alone 12
+  TEXCOORD_0: corners of faces 197145 197145 | carrying another value at the same place: shipped alone 197145, new alone 197145
+  _ALONG: corners of faces 197145 197145 | carrying another value at the same place: shipped alone 0, new alone 0
+  _TONE: corners of faces 197145 197145 | carrying another value at the same place: shipped alone 0, new alone 0
+
+IMAGE 0 head.v111.film.normal image/webp bytes 1218886 1218886 the same bytes
+IMAGE 1 head.v111.film.roots.normal image/webp bytes 1077354 1078858 OTHER BYTES
+RC 0
+Fri Dec 11 02:22:13 MST 2026
