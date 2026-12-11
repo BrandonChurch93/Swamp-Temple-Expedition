@@ -214,6 +214,7 @@ tests/sound/files.test.mjs
 tests/sound/fix.test.mjs
 tests/sound/format.test.mjs
 tests/sound/ledger.test.mjs
+tests/sound/pack.test.mjs
 tests/sound/texts.test.mjs
 tests/tools/animatic-label.test.mjs
 tests/tools/animatic-page.test.mjs
