@@ -1,0 +1,27 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD f4be589b9cfe6b5724f8ab36e16ead31f271034b
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 3:00:21 PM MT, Dec 11; ended 3:05:00 PM MT, Dec 11
+what: the light gate: head f4be589b9cfe6b5724f8ab36e16ead31f271034b (main, the mended head), tree ca63d35268126d82e61be92bfa646fd5d7c2f1e4; the build's mode: working; the proof switch (the address word catchup): off, no switch and no variable set; npm test -- tests/tools/preset.test.mjs
+command: npm test -- tests/tools/preset.test.mjs
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition (at) 0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/preset.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/tools/preset.test.mjs (19 tests) 277689ms
+     ✓ makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0  1914ms
+     ✓ makes a still of the world at a preset only where the page says the preset is built, and none where it does not  63372ms
+     ✓ makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear  208798ms
+     ✓ still records the heavy test scene from its own take, flagged as a stand-in  3577ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  22:00:22
+   Duration  277.99s (transform 64ms, setup 0ms, import 104ms, tests 277.69s, environment 0ms)
+
+--- end of output ---
