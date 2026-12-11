@@ -134,3 +134,18 @@ export function letterHeightOf(world: Pick<World, 'sources'>): number {
   if (typeof height !== 'number' || !Number.isFinite(height) || height <= 0) throw new Error('The hands: `engine.wordsLetterHeightM` of config/showcase.json is not a length above 0, and the hands put no letter height of their own in its place.');
   return height;
 }
+
+/**
+ * How far from a thing that waits its take message shows, in metres: `messages.takeWithinM` of the config (the
+ * lead's ruling of Dec 11, 2026, 9:41 AM MT, ASK 27, term 2). Measured flat from the walker's eyes to where a
+ * hand takes the thing; farther off the message does not show. A first value that keeps the cases that read the
+ * take words where the walker of the hands' stand-in world starts; the end may move it. `messages.readDistanceM`
+ * keeps its other uses. The hands put no number of their own in its place: a config that does not hold the key
+ * as a length above 0 is refused by name.
+ */
+export function takeWithinOf(world: Pick<World, 'sources'>): number {
+  const messages = (world.sources.config as unknown as { messages?: { takeWithinM?: unknown } }).messages;
+  const within = messages?.takeWithinM;
+  if (typeof within !== 'number' || !Number.isFinite(within) || within <= 0) throw new Error('The hands: `messages.takeWithinM` of config/showcase.json is not a length above 0, and the hands put no distance of their own in its place.');
+  return within;
+}

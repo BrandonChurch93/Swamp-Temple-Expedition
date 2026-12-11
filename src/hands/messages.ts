@@ -12,7 +12,7 @@ import { turned } from '../walk/geometry.ts';
 import type { LayoutSolid } from '../walk/sources.ts';
 import { insideSolid } from './sight.ts';
 import { lineLengthM as engineLineLengthM } from '../core/words-length.ts';
-import { buildOf, fadeTicksOf, letterHeightOf } from './numbers.ts';
+import { buildOf, fadeTicksOf, letterHeightOf, takeWithinOf } from './numbers.ts';
 import { foundPose, gripPoint, topOverThing } from './places.ts';
 import { before, foundRound, readPlace } from './sight.ts';
 import type { ThingPart } from './slot.ts';
@@ -218,7 +218,8 @@ function besideOf(world: World, tool: ToolRow, text: string, waiting: readonly T
 
 /**
  * Every message of the table with its place, its words and whether it shows.
- * - take: beside its thing as the walker sees it from where he is, while the thing waits to be taken.
+ * - take: beside its thing as the walker sees it from where he is, while the thing waits to be taken and his
+ *   eyes are no farther than messages.takeWithinM from where a hand takes it, measured flat (./numbers.ts, takeWithinOf).
  * - dropped: above the thing once the table shows its dropped words (down for messages.dropSeconds); for a walker
  *   more than messages.dropFarM away the same words once more at reading distance, toward the thing, for
  *   hands.build.wordsFarSeconds; at the shut way forward at once, toward the thing.
@@ -342,6 +343,7 @@ export function wordsMade(world: World, table: Walker, things: Record<string, Th
   const solids = fixed.solids;
   const letterM = letterHeightOf(world);
   const lineStepM = letterM + n.wordsLineGapM;
+  const takeWithinM = takeWithinOf(world);
   /** No line stands inside or behind a solid: the line is brought toward his eyes, a letter's height at a time, until the way to every point of it is clear. A solid he stands in is no solid here. */
   const hidden = (p: Vec3): boolean => solids.some((s) => { const part = insideSolid(eyes, p, s); return part !== null && part[0] > 0; });
   /**
@@ -474,11 +476,16 @@ export function wordsMade(world: World, table: Walker, things: Record<string, Th
     const base = { row: row.id, thing: tool.id, text, letterHeightM: letterM, shownTicks: 0, goesInTicks: null };
 
     if (row.kind === 'take') {
-      const shows = place === 'found';
       let beside = fixed.beside.get(tool.id);
       if (!beside) { beside = besideOf(world, tool, text, waiting); fixed.beside.set(tool.id, beside); }
       const words = besideWords(world, beside, eyes);
-      messages.push({ ...base, id: row.id, floats: 'beside', at: words.at, letterHeightM: words.letterHeightM, showing: shows, why: shows ? `the ${tool.name} waits to be taken` : `the ${tool.name} is taken` });
+      // Bounded by one named distance of the config (the lead's rulings of Dec 11, 2026, 8:31 and 9:41 AM MT,
+      // ASK 24 and ASK 27): a take message shows while its thing waits and his eyes are no farther than
+      // messages.takeWithinM from where a hand takes the thing, measured flat as ./sight.ts readPlace measures the
+      // place where its words are read. Farther off it does not show: from the boat its letters were a few pixels high.
+      const near = Math.hypot(beside.grip[0] - eyes[0], beside.grip[2] - eyes[2]) <= takeWithinM;
+      const shows = place === 'found' && near;
+      messages.push({ ...base, id: row.id, floats: 'beside', at: words.at, letterHeightM: words.letterHeightM, showing: shows, why: shows ? `the ${tool.name} waits to be taken` : place === 'found' ? `the ${tool.name} waits, and the walker is more than ${takeWithinM} m from it` : `the ${tool.name} is taken` });
     } else if (row.kind === 'dropped') {
       const lies = place === 'down' && thing?.pose ? thing.pose : null;
       const count = lies !== null && showing.includes(row.id);

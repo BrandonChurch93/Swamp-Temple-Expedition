@@ -2072,6 +2072,7 @@
     "dropFarM": 4,
     "returnSeconds": 8,
     "readDistanceM": 1.5,
+    "takeWithinM": 3.5,
     "unreachable": "in the deep pool of the flooded room past its kerb, in the water beside the boardwalk or the causeway away from the path, behind a shut door, under the water of the escape",
     "fixedToScreen": false,
     "floats": "in the world near the thing, turned to the walker, sized to read at readDistanceM",
