@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch119 is on `main`; batch120 is not cut.
+- Open step: batches: batch120 is on `main`; batch121 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3142,6 +3142,7 @@ none
 - Dec 11, 2026, 6:35 AM MT: Recorded: one Decisions line for batch 118: the look's line for the engine's sources of particles, a first pass, unjudged.
 - Dec 11, 2026, 7:09 AM MT: Landed, by addendum 019: batch 119, agent/core-particles-standin 8c92770d4 merged into main: the engine's count reads a part with a source no look line draws as a stand-in's, a first pass
 - Dec 11, 2026, 7:09 AM MT: Recorded: one Decisions line for batch 119: the engine's count reads a part with a source no look line draws as a stand-in's; a first pass, unjudged.
+- Dec 11, 2026, 7:38 AM MT: Landed, by addendum 019: batch 120, agent/scenes-far-landing 74d07a354 merged into main: far's new take of the sideroom landing by its script; the row reads built by the command; first pass, unjudged
 
 ## From planning (Dec 1, 2026)
 

@@ -158,9 +158,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 332,
-   "bytes": 19000,
-   "sha256": "86e9ef6301fe3dc6db5c8493540ffcd50f9d159eaa89e6d907cf9ca295532dbc"
+   "triangles": 410,
+   "bytes": 24032,
+   "sha256": "89f376128be23f374fa84bd3e261c5609676b78fc0004b6f187f9e2828343af6"
   },
   {
    "part": "sideroom.side-passage-roof",
@@ -267,7 +267,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 59109,
+ "triangles": 59187,
  "dressing": [],
  "stone": {
   "solids": 19,
