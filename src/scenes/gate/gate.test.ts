@@ -110,6 +110,14 @@ describe('the gate', () => {
     const builtStates = Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade));
     /** The rows with no made file that read built or name a script, but for the admitted: what the loop's last branch holds, as a list. */
     const builtWithNoFile = (rows: PartsRow[], admitted: readonly string[] = builtAlone): string[] => rows.filter((row) => !models.some((m) => m.part === row.id) && !admitted.includes(row.id) && (builtStates.includes(row.state) || row.madeOf.script !== undefined)).map((row) => row.id);
+    /** The faults of a row whose made files are drawn while its word waits: what the loop's first branch holds, as a list, for a live row and for a specimen alike. */
+    const waitingFaults = (row: PartsRow, files: readonly string[]): string[] => [
+      ...(wholeStandIns.has(row.id) ? [`${row.id} is a model and a stand-in`] : []),
+      ...files.filter((f) => !row.madeOf.files.includes(f)).map((f) => `${row.id} does not name ${f}`),
+      ...(builtStates.includes(row.state) ? [`${row.id} is called ${row.state} on no word`] : []),
+      ...(row.madeOf.script !== undefined ? [`${row.id} is given a script`] : []),
+    ];
+    const filesOf = (id: string): string[] => [...new Set(models.filter((m) => m.part === id).map((m) => m.file))];
     expect(partsFile.unit).toBe(UNIT);
     expect(new Set(ids).size).toBe(ids.length);
     for (const row of partsFile.parts) {
@@ -128,6 +136,7 @@ describe('the gate', () => {
         expect(files.filter((f) => !row.madeOf.files.includes(f)), row.id).toEqual([]);
         expect(Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade)), row.id).not.toContain(row.state);
         expect(row.madeOf.script, row.id).toBeUndefined();
+        expect(waitingFaults(row, files), row.id).toEqual([]);
       } else if (files.length) {
         expect(row.madeOf.by, row.id).toBe(partsOf.scriptMade);
         expect(standIns.has(row.id), `${row.id} is a model and a stand-in`).toBe(false);
@@ -145,6 +154,23 @@ describe('the gate', () => {
         expect(row.madeOf.script, row.id).toBeUndefined();
       }
     }
+    // While a live row of this room waits with its made files drawn, the case keeps it. Only where none waits does it make its specimen: a built row of this room
+    // turned back to waiting on a copy in memory, never in the register file, and held by the same function as a live row (the lead's word of Dec 11, 2026,
+    // 6:42 AM MT, term 1): no skip, no second path. And the negatives stay (term 2): a waiting row called built on no word, a waiting row given a script,
+    // a waiting row that does not name a file the page draws for it.
+    const waits = Object.keys(partsOf.madeBy)[0];
+    const live = partsFile.parts.find((row) => wordWaits.has(row.id) && filesOf(row.id).length > 0);
+    const turned = partsFile.parts.find((row) => !wordWaits.has(row.id) && filesOf(row.id).length > 0 && builtStates.includes(row.state) && row.madeOf.script !== undefined)!;
+    expect(turned).toBeDefined();
+    const specimen: PartsRow = live ?? { ...turned, state: waits, madeOf: { by: partsOf.madeBy[waits][0], files: turned.madeOf.files } };
+    const specimenFiles = filesOf(specimen.id);
+    expect(partsFile.parts.includes(specimen)).toBe(live !== undefined);
+    expect(specimenFiles.length).toBeGreaterThan(0);
+    expect([specimen.state, partsOf.madeBy[specimen.state].includes(specimen.madeOf.by)], specimen.id).toEqual([waits, true]);
+    expect(waitingFaults(specimen, specimenFiles), specimen.id).toEqual([]);
+    expect(waitingFaults({ ...specimen, state: turned.state }, specimenFiles)).toEqual([`${specimen.id} is called ${turned.state} on no word`]);
+    expect(waitingFaults({ ...specimen, madeOf: { ...specimen.madeOf, script: turned.madeOf.script } }, specimenFiles)).toEqual([`${specimen.id} is given a script`]);
+    expect(waitingFaults({ ...specimen, madeOf: { ...specimen.madeOf, files: specimen.madeOf.files.filter((f) => !specimenFiles.includes(f)) } }, specimenFiles)).toEqual(specimenFiles.map((f) => `${specimen.id} does not name ${f}`));
     // The exception is the unit's waters and no other row. A row with no made file that is no such water, made to read built, is caught: a water's own
     // row under an id the unit draws nothing for. And with the exception withheld each water's row, reading built, is caught.
     expect(builtAlone).toEqual(stillStandIns(sources, UNIT).filter((t) => t.shape.kind === 'water').map((t) => t.part).sort());

@@ -304,19 +304,31 @@ describe('the made stone of the gate', () => {
   });
   it('calls a flag that does not match its row a fault, both ways: a handed-in file that carries the flag while its row reads built, and one that carries none while its row reads stand-in', () => {
     /** The files whose flag is not their row's word: the rule that the drawn files are held to above. */
-    const flagFaults = (models: readonly BuiltModel[]): string[] => models.filter((m) => m.standIn !== rows.parts.some((row) => row.id === m.part && row.state === waits)).map((m) => m.part);
+    const flagFaults = (models: readonly BuiltModel[], list: { parts: readonly { id: string; state: string }[] } = rows): string[] => models.filter((m) => m.standIn !== list.parts.some((row) => row.id === m.part && row.state === waits)).map((m) => m.part);
     const models = stoneOf(sources);
-    const stateOf = (part: string): string | undefined => rows.parts.find((row) => row.id === part)?.state;
-    const flagged = models.find((m) => stateOf(m.part) === waits)!;
-    const plain = models.find((m) => stateOf(m.part) === built)!;
+    const stateOf = (part: string, list: { parts: readonly { id: string; state: string }[] } = rows): string | undefined => list.parts.find((row) => row.id === part)?.state;
+    // While a live row of this room waits, the case keeps it. Only where none waits does it make its specimen: a built row of this room turned back to
+    // waiting on a copy in memory, never in the register file (the lead's word of Dec 11, 2026, 6:42 AM MT, term 1). Live row or specimen, the flag of
+    // each file is read by the function the page reads it by (readsStandIn), from the list the row stands in: no skip, no second path.
+    const live = models.find((m) => stateOf(m.part) === waits);
+    const turned = live ? undefined : models.find((m) => stateOf(m.part) === built);
+    const list = turned ? { parts: rows.parts.map((row) => (row.id === turned.part ? { ...row, state: waits } : row)) } : rows;
+    const shown = models.map((m) => ({ ...m, standIn: readsStandIn(m.part, list) }));
+    // The register file itself is never the copy, and where a live row waits what is shown is the page's own files, flag for flag.
+    expect(models.map((m) => ({ ...m, standIn: readsStandIn(m.part, rows) }))).toEqual(models);
+    expect(live === undefined ? list !== rows && rows.parts.every((row) => row.state !== waits || !models.some((m) => m.part === row.id)) : list === rows).toBe(true);
+    const flagged = shown.find((m) => stateOf(m.part, list) === waits)!;
+    const plain = shown.find((m) => stateOf(m.part, list) === built)!;
     expect(flagged).toBeDefined();
     expect(plain).toBeDefined();
+    expect(flagged.part).toBe((live ?? turned)!.part);
     // As the page draws them each flag is its row's word, at rest and at every state of the route.
     expect(flagFaults(models)).toEqual([]);
     const files = new Set(models.map((m) => m.file));
     for (const state of wayStates()) expect(flagFaults(modelsOf(drawn(UNIT, stateIn(UNIT, state))).filter((m) => files.has(m.file))), state).toEqual([]);
     // A file of a built row that carries the flag; a file of a row that reads stand-in that carries none.
-    expect(flagFaults(models.map((m) => (m === plain ? { ...plain, standIn: true } : m)))).toEqual([plain.part]);
-    expect(flagFaults(models.map((m) => (m === flagged ? { ...flagged, standIn: false } : m)))).toEqual([flagged.part]);
+    expect(flagFaults(shown, list)).toEqual([]);
+    expect(flagFaults(shown.map((m) => (m === plain ? { ...plain, standIn: true } : m)), list)).toEqual([plain.part]);
+    expect(flagFaults(shown.map((m) => (m === flagged ? { ...flagged, standIn: false } : m)), list)).toEqual([flagged.part]);
   });
 });
