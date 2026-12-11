@@ -15,3 +15,10 @@ Old lines of the progress paper, moved here whole and unchanged to keep the pape
 
 - `@iwsdk/core` is installed and no code of it is in the built site (MEASURED Dec 3).
 - `out/work/commit.sh` still asks for a compaction's line in the Session log before a commit on `main`; since addendum 017 no cut is logged. It is given 530 until the lead rules on the tool.
+
+## From Open items, moved Dec 10, 2026, 7:17 PM MT
+
+- Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read it; the page refuses the lead's fetches.
+- KTX2: no tool that writes it is installed. Textures and baked maps are PNG or WebP (`kit/06-ASSETS.md`, line 142).
+- `npm run audiomap` is on `main`; on real music it is UNKNOWN (no file exists). The pictures `S11`, `T-B`, `T-G`, `T-H` and `T-I` are on no shot, and shot `m4.1` is drawn from `T-J` against its words.
+- The hall picture's camera (S07; also 08, 13) stands higher and narrower than the layout's (the manager, ESTIMATED); the lead's call now; until then no one re-fits it.
