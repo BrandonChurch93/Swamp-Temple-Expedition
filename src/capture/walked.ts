@@ -11,6 +11,7 @@ import type { WalkSources } from '../walk/sources.ts';
 import { enterPresets, floorAt, makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
 import { allActs, allStates } from '../walk/table.ts';
 import { gatherSystems } from '../walk/systems.ts';
+import { flashStrength } from './flash.ts';
 import { START_PRESET } from './presets.ts';
 import { drawEach, DrawingRefused, gatherDrawings, gatherFolders, gatherHandsSlots, gatherRigSlots, partsAtFault, partsOfSlots, type WorldSeam } from './world.ts';
 
@@ -314,6 +315,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
     plain: (state) => JSON.parse(JSON.stringify({ walker: state.walker, slots: state.slots })) as Record<string, unknown>,
     // The end is the table's own: a state that no act of the table leaves for another (the last look back done).
     ended: (state) => lastStates.has(state.walker.table.at),
+    // The set-back's flash (./flash.ts): the share of the walk's own count that is still to come.
+    flash: (state) => flashStrength(state.walker.flashTicks, Math.round(world.table.numbers.flashSeconds / world.tickSeconds)),
   };
 }
 
