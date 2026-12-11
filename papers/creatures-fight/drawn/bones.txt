@@ -1,0 +1,2 @@
+PRESET setback.roots.cutWebs THINGS HANDED 1 PART spider.body = spider.body IS model STAND-IN false FILE public/models/spider/spider.glb LIGHTER {"rough":"public/models/spider/spider.rough.glb","preview":"public/models/spider/spider.rough.glb"}
+BONES POSED 27 ; of the legs 24 ; of the fangs 2 ; the others abdomen

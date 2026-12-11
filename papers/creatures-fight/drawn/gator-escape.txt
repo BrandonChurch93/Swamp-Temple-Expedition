@@ -1,0 +1,38 @@
+WHO creatures_builder
+HEAD 84ce1ac3fe0236814453c25856a3d290815c04e0
+HOW {"goes":"escape","waitTicks":1500,"seconds":240,"reachedM":0.15,"tolM":0.04,"exactM":0.02}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 0.7 s; address http://127.0.0.1:46151/?mode=capture&tier=rough&scene=world&device=desktop&preset=setback.escape.hallDoor
+SIZE {"width":64,"height":36} CATCHUP {"word":"catchup","most":4,"configured":4,"lifted":false,"asked":null}
+START {"tick":0,"at":"escape.hallDoor","x":0,"y":0,"z":-13,"yaw":-180,"beat":2,"animals":[{"line":0,"alongM":34.25572618642283,"deepM":0.1}],"fault":null}
+THE MOUSE TURNS THE VIEW -0.11999999999999886 degrees a pixel to the right; yaw after it is laid back -180
+ESCAPE PRESET setback.escape.hallDoor LEGS [{"to":[0,-1]},{"to":[-1.2,0]},{"to":[0,4]},{"to":[0,20]},{"to":[0,22.9]},{"to":[0.5,31]},{"to":[2.3,38]},{"to":[8.3,58]}]
+   4 escape.logrun|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -12.99
+      DRAWS [{"part":"alligator.big","pieces":0,"models":1,"flaggedModels":0,"ballRadiusM":2.111,"ballMiddle":[6.7,-3.18,60.89]}]
+   2058 escape.hallDoor|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -13.00
+      DRAWS [{"part":"alligator.big","pieces":0,"models":1,"flaggedModels":0,"ballRadiusM":2.111,"ballMiddle":[6.7,-3.18,60.89]}]
+   2059 escape.logrun|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -12.99
+      DRAWS [{"part":"alligator.big","pieces":0,"models":1,"flaggedModels":0,"ballRadiusM":2.111,"ballMiddle":[6.7,-3.18,60.89]}]
+   6173 escape.hallDoor|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -13.00
+      DRAWS [{"part":"alligator.big","pieces":0,"models":1,"flaggedModels":0,"ballRadiusM":2.111,"ballMiddle":[6.7,-3.18,60.89]}]
+   6174 escape.logrun|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -12.99
+      DRAWS [{"part":"alligator.big","pieces":0,"models":1,"flaggedModels":0,"ballRadiusM":2.111,"ballMiddle":[6.7,-3.18,60.89]}]
+   14402 escape.hallDoor|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -13.00
+      DRAWS [{"part":"alligator.big","pieces":0,"models":1,"flaggedModels":0,"ballRadiusM":2.111,"ballMiddle":[6.7,-3.18,60.89]}]
+   14403 escape.logrun|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -12.99
+      DRAWS [{"part":"alligator.big","pieces":0,"models":1,"flaggedModels":0,"ballRadiusM":2.111,"ballMiddle":[6.7,-3.18,60.89]}]
+DRAWS AT THE END [{"part":"alligator.big","pieces":0,"models":1,"flaggedModels":0,"ballRadiusM":2.111,"ballMiddle":[6.7,-3.18,60.89]}]
+MOST OF EACH PART {"alligator.big":{"pieces":0,"models":1,"flaggedModels":0,"ticksAsked":8,"ticksWithABall":8,"firstBallTick":4}}
+END {"tick":14403,"at":"escape.logrun","x":1.4287545990052452e-18,"y":0,"z":-12.988333333333333,"yaw":-180,"beat":2,"animals":[{"line":0,"alongM":34.25572618642283,"deepM":0.1}],"fault":null}
+TICKS 14400 SECONDS OF THE WORLD 240.0 WALL SECONDS 58
+WALL SECONDS OF PLAY 56 OF 100000 TICKS A WALL SECOND 258.74 CLOCK stepped MOUSE MOVES THAT TURNED THE VIEW 0
+LEGS DONE 0 of 9 TICKS A KEY WAS HELD AND HE DID NOT MOVE 12959
+STATES ["escape.logrun","escape.hallDoor","escape.logrun","escape.hallDoor","escape.logrun","escape.hallDoor","escape.logrun"]
+TABLE ACTS ["1:escape.hallDoor:run","1:escape.hallDoor:run","1:escape.hallDoor:run","1:escape.hallDoor:run","2058:escape.logrun:caught","2058:escape.logrun:caught","2059:escape.hallDoor:run","2059:escape.hallDoor:run","2059:escape.hallDoor:run","2059:escape.hallDoor:run","6173:escape.logrun:caught","6173:escape.logrun:caught","6174:escape.hallDoor:run","6174:escape.hallDoor:run","6174:escape.hallDoor:run","6174:escape.hallDoor:run","14402:escape.logrun:caught","14402:escape.logrun:caught","14403:escape.hallDoor:run","14403:escape.hallDoor:run","14403:escape.hallDoor:run","14403:escape.hallDoor:run"]
+SET-BACKS [{"tick":2058,"kind":"setBack","what":"The rising water in the log run","by":"The rising water in the log run","why":null},{"tick":6173,"kind":"setBack","what":"The rising water in the log run","by":"The rising water in the log run","why":null},{"tick":14402,"kind":"setBack","what":"The rising water in the log run","by":"The rising water in the log run","why":null}]
+REFUSED 0 []
+EVENT KINDS {"table":22,"cue":31,"setBack":3}
+LEAST FROM HIS FEET TO A NOSE AFLOAT m null TO ANY NOSE {"m":36.18021286252717,"tick":482,"deepM":0.1}
+TICKS AN ANIMAL GAVE WAY 0 DEEPEST m 0.100
+PAGE SAID []
+RC 1

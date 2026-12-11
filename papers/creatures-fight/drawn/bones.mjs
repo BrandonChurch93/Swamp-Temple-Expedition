@@ -1,0 +1,20 @@
+// Scratch: the bones the spider's draw hands the page with its one model, by name, at the set-back point at the webs.
+import { resolve } from 'node:path';
+import { runnerImport } from 'vite';
+const root = '/home/user/workspace/ste';
+const imp = async (f) => (await runnerImport(resolve(root, f), { root, configFile: false })).module;
+const { readWalkSources } = await imp('src/walk/sources-node.ts');
+const { makeWorld, makeState, setBackPresets } = await imp('src/walk/state.ts');
+const { gatherSystems } = await imp('src/walk/systems.ts');
+const { SPIDER, spiderNumbers } = await imp('src/creatures/spider/rig.ts');
+const { drawing, SPIDER_PART } = await imp('src/creatures/spider/draw.ts');
+const sources = readWalkSources(root);
+const world = makeWorld(sources, gatherSystems());
+const n = spiderNumbers(world);
+const preset = setBackPresets(world).find((x) => x.row.to === n.states.webs).name;
+const state = makeState(world, sources.config.seed, preset);
+const list = drawing.draw(state.slots[SPIDER], state.tick, world);
+const names = Object.keys(list[0].bones);
+const of = (w) => names.filter((x) => x.includes(w)).length;
+console.log('PRESET', preset, 'THINGS HANDED', list.length, 'PART', list[0].part, '=', SPIDER_PART, 'IS', list[0].is, 'STAND-IN', list[0].standIn, 'FILE', list[0].file, 'LIGHTER', JSON.stringify(list[0].files));
+console.log('BONES POSED', names.length, '; of the legs', of('leg'), '; of the fangs', of('fang'), '; the others', names.filter((x) => !x.includes('leg') && !x.includes('fang')).join(','));

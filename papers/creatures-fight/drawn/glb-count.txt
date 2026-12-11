@@ -1,0 +1,18 @@
+FILE public/models/spider/spider.rough.glb bytes 3970192
+  extensionsUsed None meshes 1 skins 1 nodes 30
+  JOINTS 28 ['body', 'abdomen', 'leg-left-1-upper', 'leg-left-1-lower', 'leg-left-1-foot', 'leg-left-2-upper', 'leg-left-2-lower', 'leg-left-2-foot', 'leg-left-3-upper', 'leg-left-3-lower', 'leg-left-3-foot', 'leg-left-4-upper', 'leg-left-4-lower', 'leg-left-4-foot', 'leg-right-1-upper', 'leg-right-1-lower', 'leg-right-1-foot', 'leg-right-2-upper', 'leg-right-2-lower', 'leg-right-2-foot', 'leg-right-3-upper', 'leg-right-3-lower', 'leg-right-3-foot', 'leg-right-4-upper', 'leg-right-4-lower', 'leg-right-4-foot', 'fang-left', 'fang-right']
+  CORNERS OF THE SKIN 64783 TRIANGLES 55315
+  JOINTS BY GROUP {'body': 2, 'legs': 24, 'fangs': 2}
+  CORNERS CARRIED BY GROUP (a corner with weight on a joint of the group) {'body': 33577, 'legs': 38344, 'fangs': 342}
+  JOINTS THAT CARRY NO CORNER []
+FILE public/models/spider/spider.glb bytes 9634952
+  extensionsUsed None meshes 1 skins 1 nodes 30
+  JOINTS 28 ['body', 'abdomen', 'leg-left-1-upper', 'leg-left-1-lower', 'leg-left-1-foot', 'leg-left-2-upper', 'leg-left-2-lower', 'leg-left-2-foot', 'leg-left-3-upper', 'leg-left-3-lower', 'leg-left-3-foot', 'leg-left-4-upper', 'leg-left-4-lower', 'leg-left-4-foot', 'leg-right-1-upper', 'leg-right-1-lower', 'leg-right-1-foot', 'leg-right-2-upper', 'leg-right-2-lower', 'leg-right-2-foot', 'leg-right-3-upper', 'leg-right-3-lower', 'leg-right-3-foot', 'leg-right-4-upper', 'leg-right-4-lower', 'leg-right-4-foot', 'fang-left', 'fang-right']
+  CORNERS OF THE SKIN 146827 TRIANGLES 116848
+  JOINTS BY GROUP {'body': 2, 'legs': 24, 'fangs': 2}
+  CORNERS CARRIED BY GROUP (a corner with weight on a joint of the group) {'body': 79661, 'legs': 83012, 'fangs': 342}
+  JOINTS THAT CARRY NO CORNER []
+FILE out/work/test-creatures-live/dist/models/spider/spider.rough.glb bytes 1292428
+  extensionsUsed ['EXT_meshopt_compression'] meshes 1 skins 1 nodes 30
+  JOINTS 28 ['body', 'abdomen', 'leg-left-1-upper', 'leg-left-1-lower', 'leg-left-1-foot', 'leg-left-2-upper', 'leg-left-2-lower', 'leg-left-2-foot', 'leg-left-3-upper', 'leg-left-3-lower', 'leg-left-3-foot', 'leg-left-4-upper', 'leg-left-4-lower', 'leg-left-4-foot', 'leg-right-1-upper', 'leg-right-1-lower', 'leg-right-1-foot', 'leg-right-2-upper', 'leg-right-2-lower', 'leg-right-2-foot', 'leg-right-3-upper', 'leg-right-3-lower', 'leg-right-3-foot', 'leg-right-4-upper', 'leg-right-4-lower', 'leg-right-4-foot', 'fang-left', 'fang-right']
+PACKED VIEW {"EXT_meshopt_compression": {"buffer": 0, "byteOffset": 1109736, "byteLength": 1216, "byteStride": 4, "count": 64783, "mode": "ATTRIBUTES", "filter": "NONE"}}

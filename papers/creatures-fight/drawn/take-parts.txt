@@ -1,0 +1,81 @@
+WHO creatures_builder
+WHEN 11:04:47 PM Dec 10 MT
+HEAD 84ce1ac3fe0236814453c25856a3d290815c04e0 ; changed paths: ?? tests/creatures/live-page.test.mjs
+COMMAND node out/work/creatures/drawn/take-parts.mjs ; DIST /home/user/workspace/ste/out/work/test-creatures-live/dist ; asked every 60 ticks
+THE TAKE: keys preset,seed,inputs ; preset start ; seed 1936 ; inputs 41152 ; ticks 41152 ; ends in escape.away
+PAGE address http://127.0.0.1:38103/?mode=capture&tier=rough&scene=world&preset=start
+INFO {"mode":"capture","commit":"84ce1ac3fe0236814453c25856a3d290815c04e0","dirty":false,"seed":1936,"drawings":["alligator","spider","hands","boardwalk","causeway","crossing","escape","flooded","gate","heart","landing","logrun","roots","sideroom","walker on water"],"device":null}
+   0 landing.boat | alligator.big, spider.body
+   420 landing.boat | spider.body
+   540 landing.boat | alligator.big, spider.body
+   1260 landing.dock | alligator.big, spider.body
+   2520 landing.run | alligator.big, spider.body
+   2940 boardwalk.curtain | alligator.big, spider.body
+   3720 boardwalk.cut | alligator.big, spider.body
+   4560 boardwalk.end | alligator.big, spider.body
+   5160 boardwalk.end | spider.body
+   5400 crossing.climb | spider.body
+   5760 crossing.water | spider.body
+   7440 crossing.shallows | alligator.big, spider.body
+   8640 causeway.flight | alligator.big, spider.body
+   8940 causeway.vines | alligator.big, spider.body
+   9660 causeway.open | alligator.big, spider.body
+   11220 gate.vines | alligator.big, spider.body
+   12000 gate.socket | alligator.big, spider.body
+   13260 gate.fitted | alligator.big, spider.body
+   13680 gate.open | alligator.big, spider.body
+   14100 logrun.sill | alligator.big, spider.body
+   14460 logrun.cut1 | alligator.big, spider.body
+   15180 logrun.logs1 | alligator.big, spider.body
+   15540 logrun.past | alligator.big, spider.body
+   16020 roots.curtains | alligator.big, spider.body
+   16440 roots.murals | alligator.big, spider.body
+   19680 roots.thin | alligator.big, spider.body
+   20040 roots.webs | alligator.big, spider.body
+   21300 roots.cutWebs | alligator.big, spider.body
+   21900 roots.rears | alligator.big, spider.body
+   22320 roots.opening | alligator.big, spider.body
+   22560 roots.rears | alligator.big, spider.body
+   22740 roots.opening | alligator.big, spider.body
+   22920 roots.rears | alligator.big, spider.body
+   23100 roots.opening | alligator.big, spider.body
+   23220 roots.rears | alligator.big, spider.body
+   23400 roots.opening | alligator.big, spider.body
+   23580 roots.fallen | alligator.big, spider.body
+   24180 roots.far | alligator.big, spider.body
+   24780 flooded.foot | alligator.big, spider.body
+   25080 flooded.under | alligator.big, spider.body
+   25560 flooded.under1 | alligator.big, spider.body
+   25740 flooded.catch1 | alligator.big, spider.body
+   26580 flooded.catch2 | alligator.big, spider.body
+   26940 flooded.catch3 | alligator.big, spider.body
+   27480 flooded.open | alligator.big, spider.body
+   28320 sideroom.cell | alligator.big, spider.body
+   28980 sideroom.read | alligator.big, spider.body
+   31200 flooded.open | alligator.big, spider.body
+   31620 heart.chamber | alligator.big, spider.body
+   32580 heart.altar | alligator.big, spider.body
+   32640 heart.freed | alligator.big, spider.body
+   34320 escape.altar | alligator.big
+   34560 escape.heart | alligator.big
+   35100 escape.flooded | alligator.big
+   36120 escape.roots | alligator.big
+   37260 escape.logrun | alligator.big
+   38700 escape.forecourt | alligator.big
+   38820 escape.flight | alligator.big
+   39960 escape.boat | alligator.big, alligator.second
+   40500 escape.away | alligator.big, alligator.second
+   40620 escape.away | 
+END {"tick":41152,"at":"escape.away","fault":null} THE TAKE ENDS 41152 escape.away
+PART alligator.big {"asked":687,"inTheList":637,"withABall":637,"pieces":0,"models":1,"flaggedModels":0,"firstTick":0,"lastTick":40560}
+   BY STATE (asked/in the list/with a ball), states where it had a ball: {"landing.boat":"21/19/19","landing.dock":"21/21/21","landing.run":"7/7/7","boardwalk.curtain":"13/13/13","boardwalk.cut":"14/14/14","boardwalk.end":"14/10/10","crossing.shallows":"20/20/20","causeway.flight":"5/5/5","causeway.vines":"12/12/12","causeway.open":"26/26/26","gate.vines":"13/13/13","gate.socket":"21/21/21","gate.fitted":"7/7/7","gate.open":"7/7/7","logrun.sill":"6/6/6","logrun.cut1":"12/12/12","logrun.logs1":"6/6/6","logrun.past":"8/8/8","roots.curtains":"7/7/7","roots.murals":"54/54/54","roots.thin":"6/6/6","roots.webs":"21/21/21","roots.cutWebs":"10/10/10","roots.rears":"16/16/16","roots.opening":"12/12/12","roots.fallen":"10/10/10","roots.far":"10/10/10","flooded.foot":"5/5/5","flooded.under":"8/8/8","flooded.under1":"3/3/3","flooded.catch1":"14/14/14","flooded.catch2":"6/6/6","flooded.catch3":"9/9/9","flooded.open":"21/21/21","sideroom.cell":"11/11/11","sideroom.read":"37/37/37","heart.chamber":"16/16/16","heart.altar":"1/1/1","heart.freed":"28/28/28","escape.altar":"4/4/4","escape.heart":"9/9/9","escape.flooded":"17/17/17","escape.roots":"19/19/19","escape.logrun":"24/24/24","escape.forecourt":"2/2/2","escape.flight":"19/19/19","escape.boat":"9/9/9","escape.away":"12/2/2"}
+PART alligator.second {"asked":687,"inTheList":11,"withABall":11,"pieces":0,"models":1,"flaggedModels":0,"firstTick":39960,"lastTick":40560}
+   BY STATE (asked/in the list/with a ball), states where it had a ball: {"escape.boat":"9/9/9","escape.away":"12/2/2"}
+PART spider.body {"asked":687,"inTheList":572,"withABall":572,"pieces":0,"models":1,"flaggedModels":0,"firstTick":0,"lastTick":34260}
+   BY STATE (asked/in the list/with a ball), states where it had a ball: {"landing.boat":"21/21/21","landing.dock":"21/21/21","landing.run":"7/7/7","boardwalk.curtain":"13/13/13","boardwalk.cut":"14/14/14","boardwalk.end":"14/14/14","crossing.climb":"6/6/6","crossing.water":"28/28/28","crossing.shallows":"20/20/20","causeway.flight":"5/5/5","causeway.vines":"12/12/12","causeway.open":"26/26/26","gate.vines":"13/13/13","gate.socket":"21/21/21","gate.fitted":"7/7/7","gate.open":"7/7/7","logrun.sill":"6/6/6","logrun.cut1":"12/12/12","logrun.logs1":"6/6/6","logrun.past":"8/8/8","roots.curtains":"7/7/7","roots.murals":"54/54/54","roots.thin":"6/6/6","roots.webs":"21/21/21","roots.cutWebs":"10/10/10","roots.rears":"16/16/16","roots.opening":"12/12/12","roots.fallen":"10/10/10","roots.far":"10/10/10","flooded.foot":"5/5/5","flooded.under":"8/8/8","flooded.under1":"3/3/3","flooded.catch1":"14/14/14","flooded.catch2":"6/6/6","flooded.catch3":"9/9/9","flooded.open":"21/21/21","sideroom.cell":"11/11/11","sideroom.read":"37/37/37","heart.chamber":"16/16/16","heart.altar":"1/1/1","heart.freed":"28/28/28"}
+PART spider.fangs {"asked":687,"inTheList":0,"withABall":0,"pieces":0,"models":0,"flaggedModels":0,"firstTick":null,"lastTick":null}
+   BY STATE (asked/in the list/with a ball), states where it had a ball: {}
+PART spider.legs {"asked":687,"inTheList":0,"withABall":0,"pieces":0,"models":0,"flaggedModels":0,"firstTick":null,"lastTick":null}
+   BY STATE (asked/in the list/with a ball), states where it had a ball: {}
+PAGE SAID []
+RC 0
