@@ -1,0 +1,35 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pause, HEAD ba9c1c10248b39e030d81c0dbc4712b56f4be583
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:24:32 PM MT, Dec 10; ended 8:24:35 PM MT, Dec 10
+what: n3879: agent/core-pause with main 9ebc9653a merged in: the pause case and the cases beside it (desktop, focus, the keys, loading, headset)
+command: npx vitest run tests/core/pause.test.ts tests/core/desktop.test.ts tests/core/desktop-focus.test.ts tests/core/look-keys.test.ts tests/core/turn-keys.test.ts tests/core/loading.test.ts tests/core/headset-quiet.test.ts tests/core/headset.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/look-keys.test.ts (6 tests) 27ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 17ms
+ ✓ |others| tests/core/turn-keys.test.ts (7 tests) 39ms
+ ✓ |others| tests/core/loading.test.ts (4 tests) 10ms
+ ✓ |others| tests/core/headset.test.ts (8 tests) 9ms
+ ✓ |others| tests/core/pause.test.ts (8 tests) 16ms
+ ✓ |others| tests/core/headset-quiet.test.ts (4 tests) 6ms
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 7ms
+
+ Test Files  8 passed (8)
+      Tests  51 passed (51)
+   Start at  03:24:34
+   Duration  941ms (transform 408ms, setup 0ms, import 587ms, tests 130ms, environment 1ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pause, HEAD ba9c1c10248b39e030d81c0dbc4712b56f4be583
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:24:35 PM MT, Dec 10; ended 8:24:38 PM MT, Dec 10
+what: the types, the same head
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

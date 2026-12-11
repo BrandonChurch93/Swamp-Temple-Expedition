@@ -1,0 +1,38 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-flash, HEAD 76c71429d120266e93b7dd3b60432efb292e7dd9
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:25:11 PM MT, Dec 10; ended 8:25:55 PM MT, Dec 10
+what: n3879: agent/core-flash with main 9ebc9653a merged in (one conflict in src/main.ts, both sides kept): the flash case and the cases beside it (loading, desktop, the keys, headset, the page's start)
+command: npx vitest run tests/core/flash.test.ts tests/core/loading.test.ts tests/core/desktop.test.ts tests/core/desktop-focus.test.ts tests/core/look-keys.test.ts tests/core/turn-keys.test.ts tests/core/headset-quiet.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/turn-keys.test.ts (7 tests) 20ms
+ ✓ |others| tests/core/look-keys.test.ts (6 tests) 29ms
+ ✓ |others| tests/core/loading.test.ts (4 tests) 6ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 13ms
+ ✓ |others| tests/core/headset-quiet.test.ts (4 tests) 6ms
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 7ms
+stdout | tests/core/flash.test.ts > through the performer's whole take > the performer is never caught: no tick of the take flashes, and the page is handed nothing
+the whole take: 41152 ticks, 0 with a flash
+
+ ✓ |others| tests/core/flash.test.ts (6 tests) 38820ms
+     ✓ is whole in a state a set-back has just made, and falls tick by tick to none as the walk counts down: one flash, never a strobe  308ms
+
+ Test Files  7 passed (7)
+      Tests  41 passed (41)
+   Start at  03:25:12
+   Duration  42.04s (transform 1.72s, setup 0ms, import 3.48s, tests 38.90s, environment 1ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-flash, HEAD 76c71429d120266e93b7dd3b60432efb292e7dd9
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:25:55 PM MT, Dec 10; ended 8:25:57 PM MT, Dec 10
+what: the types, the same head
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
