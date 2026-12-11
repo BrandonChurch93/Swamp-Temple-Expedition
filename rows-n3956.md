@@ -12,7 +12,7 @@ Written 11:28 PM MT, Dec 10, 2026 by hero_second_builder. Read from `parts/PARTS
 | `heart.water-at-the-foot-of-the-steps` | STATED mine by n3781 and n3956; one line reads against it | A `/root/room_waters_builder` is live now, and n3781 lifted "the room waters, a fresh try". I do not know what that builder holds. Say whose the two are. |
 | `heart.puddle-in-front-of-the-altar` | the same | the same |
 | `causeway.swamp-water-causeway-left`, `-right` | not given to me | They lie in my unit, but no note gave them to me; the outdoor waters (landing, boardwalk, crossing, causeway, gate: 7 rows) read as one water with one keeper. Say if these two are mine. |
-| `gate.round-stone-door` | no; and not near's | By git it was made on `agent/scenes-far`: its file `public/models/gate/stone/round-stone-door.glb` came to main in commits `11d080cbf` (take 2), `e2c4a3e00` (take 3), `0588fee67` (take 57), `53966cce8` (take 60), and `src/scenes/gate/stone.ts` in `5db1736d7` and `a5112fba3`, all from that branch. `/root/scenes_far_builder` is live. I never wrote a file of it. |
+| `gate.round-stone-door` | no; and not near's | By git it was made on `agent/scenes-far`: its file `public/models/gate/stone/round-stone-door.glb` came to main in commits `11d080cbf` (take 2), `e2c4a3e00` (take 3), `0588fee67` (take 57), `53966cce8` (take 60), and `src/scenes/gate/stone.ts` in `a5112fba3` from that branch and in `5db1736d7` by `agent/scenes-far-flag`. Each of the six is an ancestor of the branch named (by `git merge-base`). `/root/scenes_far_builder` is live. I never wrote a file of it. |
 
 The other 20 rows (the flooded room's, the side room's, the escape's, the hands' messages, the other waters) are not mine.
 
