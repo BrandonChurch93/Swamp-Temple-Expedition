@@ -1,0 +1,203 @@
+{
+ "note": "The flooded room's three joined floors (the lead's rulings a and b of Dec 11, 2026, 12:33 AM MT, in the deputy's note n4005; the deputy's note n4027): where the layout lists no floor under the room's way, the blockout joins the floors on both sides with a box (src/scenes/logrun/blockout.ts, joinsOf). Each is laid here as one plain block of the wall's stone, the box itself, as the ten steps are. Read by joined.py beside this file, which runs the hall's script (pipeline/blender/roots/build.py) with this file as its shapes. A stand-in: plain stone block, first pass, unjudged.",
+ "only": [],
+ "onlyNote": "No solid of world/layout.json is built from this file: the three boxes are no solids of the layout.",
+ "joined": [
+  {
+   "name": "Floor joined where the layout lists none, 1",
+   "centre": [
+    0,
+    -1.25,
+    -28.33409090909091
+   ],
+   "size": [
+    1.2,
+    2.5,
+    0.6772727272727301
+   ]
+  },
+  {
+   "name": "Floor joined where the layout lists none, 2",
+   "centre": [
+    0,
+    -2.25,
+    -31.722727272727276
+   ],
+   "size": [
+    1.2,
+    0.5,
+    0.3909090909090914
+   ]
+  },
+  {
+   "name": "Floor joined where the layout lists none, 3",
+   "centre": [
+    0,
+    -2.35,
+    -39.24285714285715
+   ],
+   "size": [
+    1.2,
+    0.2999999999999998,
+    0.7142857142857124
+   ]
+  }
+ ],
+ "joinedNote": "The three boxes, in the layout's frame, metres: copies of what joinsOf gives on main 3be963e789e60591a30eec339371a38d32f0c140 (the room's narrowest door wide, from the floor before the gap down to the bottom of the room's box). A node case on main holds the files and the table to joinsOf, so a change of the layout or of the config's join numbers turns it red.",
+ "stone": {
+  "note": "How a rough solid of the layout is laid up of blocks: the numbers of the hall of roots (pipeline/blender/roots/shapes.json, `stone`) as they stood on Dec 4, 2026, so that the stone behind the hall's way on is the hall's stone. Metres. A range is drawn from by the seed. Without the hall's `growth`: no cushion of moss is set in a joint here yet (the lowest joints stand under the room's water).",
+  "wall": {
+   "material": "Wet wall block stone",
+   "courseM": [
+    0.4,
+    0.62
+   ],
+   "blockM": [
+    0.5,
+    1.15
+   ]
+  },
+  "vault": {
+   "material": "Wet wall block stone",
+   "acrossM": [
+    0.5,
+    0.7
+   ],
+   "blockM": [
+    0.6,
+    1.2
+   ],
+   "stepsPerCourse": 2,
+   "stepsNote": "S07's vault climbs in many small steps; each course of the layout is laid as this many, inside the course's own box."
+  },
+  "capstone": {
+   "material": "Wet wall block stone",
+   "blockM": [
+    0.5,
+    0.95
+   ]
+  },
+  "pier": {
+   "material": "Ripple-ring carved stone",
+   "courseM": [
+    0.7,
+    1.0
+   ]
+  },
+  "floor": {
+   "material": "Wet wall block stone",
+   "jointM": [
+    0.006,
+    0.02
+   ],
+   "edgeM": [
+    0.008,
+    0.022
+   ],
+   "acrossM": [
+    0.45,
+    0.8
+   ],
+   "blockM": [
+    0.55,
+    1.0
+   ],
+   "proudM": [
+    -0.012,
+    0.0
+   ],
+   "leanM": 0.006,
+   "wearM": 0.006
+  },
+  "jointM": [
+   0.02,
+   0.05
+  ],
+  "jointNote": "The open joint between two blocks.",
+  "proudM": [
+   -0.04,
+   0.02
+  ],
+  "proudNote": "How far a block's face stands before or behind its neighbours'.",
+  "edgeM": [
+   0.015,
+   0.045
+  ],
+  "edgeNote": "The radius of a block's worn edge.",
+  "cellM": 0.4,
+  "cellNote": "The spacing of a face's points, for the wear.",
+  "wearM": 0.02,
+  "wearScaleM": 0.8,
+  "wearNote": "How far a face is worn in and out, and over what length.",
+  "chipM": 0.07,
+  "chipShare01": 0.3,
+  "chipNote": "How deep a corner is knocked off, and the share of corners that are.",
+  "backM": 0.06,
+  "backNote": "A plain core stands this far behind the blocks' faces, so that no joint shows the sky.",
+  "behind": {
+   "masks": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "note": "What stands behind a solid's blocks (backM behind their faces) is the same stone, seen deep in the joints: it takes the stone's own material name and these masks of the look at every corner (red moss, green wet, blue how open the skin is): no moss, wet, shut. Until take 23 it had a working name of its own, 'core', which is no name of the kit; the lead ruled on Dec 3, 2026, 9:48 PM MT (note n2100, point 2) that it becomes wet-wall-block-stone. The bake's own starting numbers."
+  },
+  "sliverM": 0.08,
+  "sliverNote": "A piece thinner than this beside a hole of the layout is left out.",
+  "brokenM": 0.2,
+  "brokenShare01": 0.14,
+  "brokenNote": "A block with an edge broken away: how deep, and the share of blocks that have one.",
+  "leanM": 0.02,
+  "leanNote": "How far a face leans in over its length: no face is true.",
+  "masks": {
+   "wornLine01": 0.0,
+   "lowOverM": 2.4,
+   "patchM": 0.7,
+   "jointHigh01": 0.35,
+   "faceLow01": 0.3,
+   "faceUp01": 0.08,
+   "poolM": 1.3,
+   "poolTimes": 3.0,
+   "floorWet01": 0.8,
+   "wallLowWet01": 0.7,
+   "runM": 0.35,
+   "runLong": 9.0,
+   "run01": 0.9,
+   "shut01": 0.85,
+   "stainM": 1.1,
+   "stainLong": 2.5,
+   "stainFrom01": 0.25,
+   "stainWet01": 1.0,
+   "stainMoss01": 1.0
+  },
+  "masksNote": "The look's masks, written at every corner of a stone as its vertex colour (src/core/draw.ts: red where moss gathers, green where wet gathers, blue how open the skin is), by kit/03-METHOD.md, The places (\"Dirt, wear and damp go where water, feet and growth would put them\") and kit/04-LOOK.md, 2. Moss (red): full in a joint near the floor, falling to jointHigh01 of it lowOverM metres up, a share of wornLine01 on the line where a stone's worn edge begins, broken into patches of patchM; on a stone's open face only low down (faceLow01) and where it looks up (faceUp01), in patches. Wet (green): on what looks up, floorWet01 with pools of poolM (poolTimes how sharply a pool stands off); on a wall, wallLowWet01 at the floor falling to none lowOverM up, and runs down it of runM across and runLong times that long (run01). Open (blue): one on a face, less by shut01 in a joint. All the build's own starting numbers, by eye beside S07.",
+  "take11Note": "Take 11 (the lead's note n2000, Dec 3, 2026, 8:03 PM MT: thin where the eye does not see it; then the stone's joints, worn edges and what grows in the joints): a face that lies in a joint of a wall or of the floor keeps along the stone's depth only its seen edge, the line where the worn edge begins and its far end, and the top of a vault stone, on which the step above lies, is not made; the triangles that saves go to round thick trunks. The joints are wider (jointM was [0.012, 0.035]) and the edges more worn (edgeM was [0.008, 0.03]), a stone stands back or proud less (proudM was [-0.07, 0.03]) and leans less (leanM was 0.035): in take 10 the wall read as tilted smooth slabs with no joint between them.",
+  "take12Note": "Take 12: fewer and smaller knocked-off corners (chipShare01 was 0.65, chipM 0.11) and a wider, shallower wear (wearScaleM was 0.35, finer than the 0.4 m cell a face is cut in, so that it showed as flat triangle facets; wearM was 0.03). The fine grain of the stone is the material sheet's, not the shape's.",
+  "masksTake12Note": "Take 12: faceUp01 was 0.45 and faceLow01 0.5: the whole paving read green. Moss gathers in the joints; an open face has little.",
+  "masksTake14Note": "Take 14: wornLine01 was 0.55. The masks stand at a stone's corners and run evenly between them, and the next line of corners inside the worn edge lies up to cellM (0.4 m) in: with any moss on the worn line the green ran that far into the open face and the whole paving read olive. Now the moss runs out over the worn edge alone.",
+  "masksTake20Note": "Take 20 (the lead's note n2100, point 3: the walls clean; its note n2040, point 1 (iv): the walls are pale and soft, S07's are dark and green-stained): a wall, a pier and a vault are stained at every height, not only low down. stainM is how broad a stain is across the wall and stainLong how many times longer it runs down it; where the stain's field stands over stainFrom01 the wet mask rises by stainWet01 (dark and damp on the page), and in a stain's middle the moss mask rises on the open face by stainMoss01, in the moss's own patches. The runs are stronger (run01 was 0.6). Masks alone: no shape, no solid and no count of triangles changes. The build's own starting numbers, by eye beside S07.",
+  "masksTake21Note": "Take 21 (the lead's note n2100, point 3: the floor dry; its note n2040, point 1 (v): no wet shine on the paving): the paving is wetter all over (floorWet01 was 0.55) and its pools stand off more sharply (poolTimes was 2.2), so that more of it carries the full wet mask. Masks alone: no shape, no solid and no count of triangles changes. The build's own starting numbers, by eye beside S07.",
+  "masksTake24Note": "Take 24 (the lead's note n2100, point 3, the walls clean, a second step: take 20's stain showed only faintly beside S07): the stain is broader and stronger. Where the stain's field stands over stainFrom01 (was 0.42) the wet mask rises by stainWet01 (was 0.8), and in a stain's middle the moss mask rises on the open face by stainMoss01 (was 0.55). Masks alone: no shape, no solid and no count of triangles changes. The build's own starting numbers, by eye beside S07.",
+  "plain": {
+   "kinds": [
+    "step"
+   ],
+   "names": [
+    "Far door (the block that carries the middle head)"
+   ],
+   "thinnerThanM": 0.05,
+   "note": "Solids laid as one plain box of the wall's stone, each face its own corners, the sheet in metres: the ten steps down (no blocks are cut into them yet), the far door (one block as the layout names it; the page moves it by the layout's travel), and a wall thinner than thinnerThanM (the entry wall above the stair mouth is 0.01 m thick in the layout). Nothing stands past the layout's box."
+  }
+ },
+ "fullTier": "film",
+ "tiers": {
+  "rough": {
+   "folder": "rough",
+   "cellM": 0.8
+  },
+  "film": {
+   "cellM": 0.3
+  }
+ },
+ "tiersNote": "The two sets, as shapes.json beside this file has them. A plain block has the same shape in both."
+}

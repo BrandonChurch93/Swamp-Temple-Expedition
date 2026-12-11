@@ -678,3 +678,16 @@ A shape with no surface of its own: the surfaces, the light and the fog are `loo
 - 53 files. The full set 802,118 triangles and 34,622,748 bytes, the smaller set 81,326 triangles and 4,478,472 bytes. 1 files new or changed, 52 the same bytes as take 45 (MEASURED). The walls' files stand 0.132 m out of their boxes at most, the near head of the right wall 0.1810 m and the roots through the roof's hole 1.416 m out of their slab's box (their lowest point 2.284 m over the room's floor), both within `units.flooded.build.leavesM`; the far head of the right wall 0.191 m below its box, under the room's water alone and no nearer the walker's way than its box's own face (the third entry of `leavesM`, on trial). The back wall's middle and right head stand 0.0001 m out of their boxes at most: inside them; the left head's roots stand 0.122 m over its box at the wall (`proudM` 0.15), the head itself inside it. The silt and its weed stand 0.142 m over the pool's floors' boxes at most (`proudM` 0.15); the boulder 0.0000 m and the pool's ring head 0.0000 m out of theirs. The toppled head with its roots and weed stands 0.0021 m out of its box at most.
 - Every row of these takes stays `stand-in` and names its made files.
 
+
+## The three joined floors (Dec 11, 2026, 2:20 AM MT; `scenes_far_builder`)
+
+The lead's rulings a and b of Dec 11, 2026, 12:33 AM MT (the deputy's note n4005) and the deputy's note n4027. Where the layout lists no floor under the room's way the blockout joins the floors on both sides with a box (`src/scenes/logrun/blockout.ts`, `joinsOf`); the room has three. Each is laid as one plain block of the wall's stone, the box itself, as the ten steps are: 12 triangles, one material (`wet-wall-block-stone`), in the frame of `world/layout.json`, standing at its place with no pose. A stand-in: plain stone block, first pass, unjudged. What carries the walker stays the blockout's box.
+
+- `pipeline/blender/flooded/joined.py`: runs the hall's script with `joined-shapes.json` as its shapes (it names no solid of the layout, so the hall's own pass builds nothing) and then once more for each set with the three boxes laid as plain blocks; it names the table `joined.json`.
+- `pipeline/blender/flooded/joined-shapes.json`: `joined`, the three boxes by name, centre and size, copies of what `joinsOf` gives on main `3be963e78`; `stone`, `tiers` and `fullTier` as `shapes.json` beside it has them.
+
+```
+blender -b --python pipeline/blender/flooded/joined.py -- --out <folder>
+```
+
+No render, no picture written, drawn or opened. It writes three files a set and `joined.json` beside them (and under `rough/`): 3,024, 3,024 and 3,040 bytes in each set, 36 triangles a set. MEASURED: three bakes one after another gave the same bytes for all 8 files.
