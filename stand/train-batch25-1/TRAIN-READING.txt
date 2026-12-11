@@ -1,2 +1,92 @@
 BEFORE THE START, read 17:54:14 MT Dec 10 (train-batch25-1 on c7cea4436f3b85a9945c84e5a893f7244f28bc48, script blob 408d877650e13539b958e0b3b3cd284f3a620076, by n3788 point 2): pgrep chrome 0, vitest 0, train-four.sh 1; free disk 3281 MB; the need: the last run's least was 2,248 MB of 3,287 MB at its start, about 1,040 MB used.
 CORRECTION: the count 'train-four.sh 1' above was the reading shell's own command line; by ps (bash probe/train-four…): 0 alive.
+
+THE END, read 19:50:38 MT Dec 10 (train-batch25-1 on c7cea4436f3b85a9945c84e5a893f7244f28bc48, script blob 408d877650e13539b958e0b3b3cd284f3a620076):
+npm-ci RC 0  began 17:54:26 ended 17:54:35 (9 s)  disk 3514 MB  status lines 0
+build RC 0  began 17:54:35 ended 17:55:14 (39 s)  disk 3281 MB  status lines 0
+tsc RC 0  began 17:55:14 ended 17:55:19 (5 s)  disk 3281 MB  status lines 0
+pre-take RC 0  began 17:55:19 ended 17:56:31 (72 s)  disk 3281 MB  status lines 0
+the take: 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322
+test RC 0  began 17:56:31 ended 19:48:28 (6717 s)  disk 1762 MB  status lines 0
+determinism RC 0  began 19:48:28 ended 19:49:34 (66 s)  disk 1762 MB  status lines 0
+kept-take RC 0  began 19:49:34 ended 19:49:38 (4 s)  disk 1762 MB  status lines 0
+parts-check RC 0  began 19:49:38 ended 19:50:01 (23 s)  disk 1762 MB  status lines 0
+FIRST RED: none
+TRAIN-FOUR train-batch25-1 END 19:50:05
+least disk: 599 MB; least avail: 4302 MB; oom_kill 5; under 300: no
+status lines at the end: 0; head c7cea4436f3b85a9945c84e5a893f7244f28bc48
+after the end: by ps, processes of the train, vitest or a browser alive: 0; free disk 1761 MB; point7 listing before and after: cmp rc 0 (unopened, unremoved).
+memory file: first line: 17:54:26 avail 7167 MB, group 3810 MB, oom_kill 5, disk 3281 MB, browser: 0 procs 0 MB rss, largest 0 MB
+memory file: last line: 19:50:00 avail 7104 MB, group 3923 MB, oom_kill 5, disk 1762 MB, browser: 0 procs 0 MB rss, largest 0 MB
+BESIDE THE RUN (mine, not the train's): a second tree out/work/perform/wt-case was cut at 17:57 (free disk 3,276 to 1,391 MB), made sparse (2,286 MB), then a node case ran in it three times, tsc twice and one build (18:01 to 18:19); its dist was removed by me at 18:14 (slip 60). The least disk of the run, 599 MB at 18:22:45, has my tree's share in it (about 1,500 MB).
+
+GATHER (probe/train-gather.sh train-batch25-1):
+== outer
+3:npm-ci RC 0  began 17:54:26 ended 17:54:35 (9 s)  disk 3514 MB  status lines 0
+4:build RC 0  began 17:54:35 ended 17:55:14 (39 s)  disk 3281 MB  status lines 0
+5:tsc RC 0  began 17:55:14 ended 17:55:19 (5 s)  disk 3281 MB  status lines 0
+6:pre-take RC 0  began 17:55:19 ended 17:56:31 (72 s)  disk 3281 MB  status lines 0
+7:the take: 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322
+8:test RC 0  began 17:56:31 ended 19:48:28 (6717 s)  disk 1762 MB  status lines 0
+9:determinism RC 0  began 19:48:28 ended 19:49:34 (66 s)  disk 1762 MB  status lines 0
+10:kept-take RC 0  began 19:49:34 ended 19:49:38 (4 s)  disk 1762 MB  status lines 0
+11:parts-check RC 0  began 19:49:38 ended 19:50:01 (23 s)  disk 1762 MB  status lines 0
+12:FIRST RED: none
+== counts
+1450
+1446: Test Files  284 passed (284)
+1447:      Tests  3133 passed | 1 expected fail | 2 skipped (3136)
+green 284 redfile 0 x 0 FAIL 0 closed 0
+tools 46 world 31 worldtests 346
+== skipped
+744: ✓  others  tests/tools/audiomap.test.mjs (19 tests | 2 skipped) 5694ms
+1447:      Tests  3133 passed | 1 expected fail | 2 skipped (3136)
+== batch files
+678: ✓  others  src/scenes/causeway/sample/others.test.ts (14 tests) 5126ms
+911: ✓  others  tests/tools/draw-seconds.test.mjs (8 tests) 1287ms
+997: ✓  others  src/scenes/causeway/sample/bed.test.ts (5 tests) 350ms
+1049: ✓  others  tests/tools/kept-take.test.mjs (10 tests) 1326ms
+1059: ✓  others  src/scenes/causeway/causeway.test.ts (7 tests) 2165ms
+1345: ✓  pages  tests/core/page.test.mjs (81 tests) 1180745ms
+== page cases
+1385 79082ms
+1386 69540ms
+1399 174260ms
+1318:A part asked of the page, the part and the mark of a look at landing.test, the site as it ships: landing.swamp-water-landing; pieces 1, flaggedModels 0 (the page's list after the still); the record's standIn true.
+1321:A part asked of the page, a flagged row, the part alone at causeway.test, the site as it ships: causeway.bed-beside-the-causeway; pieces 0, flaggedModels 1 (the list of the draw in the still's record); the record's standIn true.
+1332:A part asked of the page, the part alone at boardwalk.test, the site as it ships: boardwalk.loose-plank-standing-on-end-at-the-break; pieces 0, flaggedModels 0 (the list of the page opened with no part); the record's standIn false.
+1335:A part asked of the page, the part and the mark of a look at boardwalk.test, the site as it ships: boardwalk.loose-plank-standing-on-end-at-the-break; pieces 0, flaggedModels 0 (the list of the page opened with no part); the record's standIn false.
+== memory
+1373
+17:54:26 avail 7167 MB, group 3810 MB, oom_kill 5, disk 3281 MB, browser: 0 procs 0 MB rss, largest 0 MB
+19:50:00 avail 7104 MB, group 3923 MB, oom_kill 5, disk 1762 MB, browser: 0 procs 0 MB rss, largest 0 MB
+oom values:    1373 oom_kill 5 
+least disk 599 least avail 4302
+== determinism
+5:determinism: frames 0, 45, 90 at 1280x720, tier preview
+18:determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order
+== kept-take
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+== parts
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+== blob
+93e00f1101c06536b7490d235e56724e2f674883
+eabf3b5a3079bd5520508df7adb900b81499af22830e9484ca6531e7ca96ffc8
+
+ONCE-MORE LINES of the run (a retry, a context lost, a step run again): 0.
+What the search (once more|retry|context was lost|run again|ended by the machine) found in test.log, each a case's own name or words, none a step run again:
+356:stdout | src/perform/whole.test.ts > the first whole take > turns to the alligator that comes up on the water behind his back as he stands to put his tools away at the crossing (config/showcase.json, the big alligator: "its eyes shine once more in the crossing, off to one side"): where one glides nearer while he stands, for twice a least look or longer, its nose stands in the middle third of h
+622:     ✓ gets a ledger row of its own with 0 charged and uses up no retry  2678ms
+902:     ✓ show above a thing let go near once it has lain for messages.dropSeconds, and once more at reading distance toward it for a walker gone further than messages.dropFarM, and the drawer draws both lines  123135ms
+
+BESIDE BATCH 24 (train-batch24-1), both figures, nothing judged:
+take sha256: 24 and 25: 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322
+determinism: 24 and 25 word for word: determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order
+kept-take: 24 and 25: Test Files 1 passed (1), Tests 10 passed (10)
+parts: 24 and 25 word for word: parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+counts: 24: Test Files 283 passed (283); Tests 3127 passed | 1 expected fail | 2 skipped (3130). 25: Test Files 284 passed (284); Tests 3133 passed | 1 expected fail | 2 skipped (3136).
+page cases (tests/core/page.test.mjs): 24: log lines 1367 (79,560 ms), 1368 (70,437 ms), 1381 (182,459 ms). 25: log lines 1385 (79,082 ms; printed 1318), 1386 (69,540 ms; printed 1321, asked causeway.bed-beside-the-causeway), 1399 (174,260 ms; printed 1332, 1335).
+draw-seconds: 24: log line 891 (8 tests) 1608ms; 25: log line 911 (8 tests) 1287ms, no red.
+oom_kill: 24 and 25: 5 first and last. least disk: 24: 2,248 MB; 25: 599 MB (see BESIDE THE RUN). test step: 24: 6,630 s; 25: 6,717 s.
+tests/hands/reading.test.mjs: left out by the script, as told.

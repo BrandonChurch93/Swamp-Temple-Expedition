@@ -1,0 +1,5 @@
+total 7776
+-rw-r--r-- 1 user user     114 Dec 10 11:40 picture-sha256.txt
+-rw-r--r-- 1 user user     836 Dec 10 11:40 still-lines.txt
+-rw-r--r-- 1 user user    5847 Dec 10 11:40 world-roots-rough-2720x1530.json
+-rw-r--r-- 1 user user 7948035 Dec 10 11:40 world-roots-rough-2720x1530.png
