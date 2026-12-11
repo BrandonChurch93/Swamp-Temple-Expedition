@@ -11,6 +11,10 @@ import { execSync } from 'node:child_process';
 import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
 import { serveDist } from '../../tools/lib/serve.mjs';
 
+// Seconds for a line of the log alone, by the harness's own counter (process.hrtime), in thousandths of a second: nothing
+// of it reaches the state, a decision or a pixel (tests/core/no-wall-clock.test.ts).
+const stamp = () => Number(process.hrtime.bigint() / 1000000n);
+
 /** The window: the page's picture fills it, so that the mouse is over the picture wherever it is in the window. */
 export const PAGE_SIZE = Object.freeze({ width: 800, height: 450 });
 const BUTTON_NAME = { 0: 'left', 1: 'middle', 2: 'right' };
@@ -22,7 +26,7 @@ const SAME = 1e-6;
  * part of the take, for a trial); `readEvery` reads the state every so many ticks (and at the last).
  */
 export async function drivePage({ root, person, say, upTo = person.ticks.length, readEvery = 1 }) {
-  const t0 = Date.now();
+  const t0 = stamp();
   const served = await serveDist();
   const launched = await launchBrowser();
   say(`BROWSER ${launched.kind} build ${launched.build}, version ${launched.browser.version()}; window ${PAGE_SIZE.width} by ${PAGE_SIZE.height}`);
@@ -38,7 +42,7 @@ export async function drivePage({ root, person, say, upTo = person.ticks.length,
     await page.evaluate(async () => { await window.showcase.ready; });
     const info = await page.evaluate(() => { const i = window.showcase.info(); return { mode: i.mode, tier: i.tier, device: i.world?.device?.name, preset: i.preset, seed: i.seed, tickHz: i.tickHz }; });
     const box = await page.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
-    say(`PAGE ${address}; ready after ${((Date.now() - t0) / 1000).toFixed(1)} s; ${JSON.stringify(info)}; the picture's box ${JSON.stringify(box)}`);
+    say(`PAGE ${address}; ready after ${((stamp() - t0) / 1000).toFixed(1)} s; ${JSON.stringify(info)}; the picture's box ${JSON.stringify(box)}`);
     if (info.mode !== 'capture' || info.device !== 'desktop') throw new Error(`the page is in mode ${info.mode} with the device ${info.device}: capture and desktop are asked for`);
     if (info.seed !== person.seed) throw new Error(`the page's seed is ${info.seed}, the take's ${person.seed}`);
     if (box[0] > 0 || box[1] > 0 || box[2] < PAGE_SIZE.width || box[3] < PAGE_SIZE.height) throw new Error(`the picture does not fill the window: ${JSON.stringify(box)}`);
@@ -67,7 +71,7 @@ export async function drivePage({ root, person, say, upTo = person.ticks.length,
     const stepOnly = () => page.evaluate(() => { window.showcase.step(1); });
     const turn = (d) => ((((d % 360) + 540) % 360) - 180);
     let was = null;
-    const t1 = Date.now();
+    const t1 = stamp();
     for (let k = 0; k < upTo; k += 1) {
       const tick = person.ticks[k];
       for (const c of tick.calls) {
@@ -89,9 +93,9 @@ export async function drivePage({ root, person, say, upTo = person.ticks.length,
         found.differs = { tick: k + 1, pageTick: n, page: { at, feet: [x, y, z], yawDeg: yaw }, node: { at: tick.at, feet: tick.feet, yawDeg: tick.yawDeg }, calls: tick.calls };
         break;
       }
-      if ((k + 1) % 6000 === 0) say(`   tick ${k + 1}: ${((Date.now() - t1) / 1000).toFixed(0)} s, ${found.events} events, ${found.wraps} times round the window's edge`);
+      if ((k + 1) % 6000 === 0) say(`   tick ${k + 1}: ${((stamp() - t1) / 1000).toFixed(0)} s, ${found.events} events, ${found.wraps} times round the window's edge`);
     }
-    const seconds = (Date.now() - t1) / 1000;
+    const seconds = (stamp() - t1) / 1000;
     say(`RAN ${found.ticks} ticks in ${seconds.toFixed(1)} s (${(found.ticks / seconds).toFixed(0)} a second); ${found.events} events; the state read ${found.read} times; the mouse went round the window's edge ${found.wraps} times; page errors ${found.pageErrors.length}`);
     for (const e of found.pageErrors.slice(0, 5)) say(`   page error: ${e}`);
     await context.close();

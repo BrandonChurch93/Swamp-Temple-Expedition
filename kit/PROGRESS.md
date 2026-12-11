@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch48 is on `main`; batch49 is not cut.
+- Open step: batches: batch50 is on `main`; batch51 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3005,6 +3005,8 @@ none
 - Dec 10, 2026, 7:25 PM MT: Recorded, on the lead's word of 7:19 PM MT: ropes 2 and 3 of the log run, which no one at a desktop can cut, are left as they are, for Brandon to decide.
 - Dec 10, 2026, 7:27 PM MT: Landed, by addendum 019: batch 47, agent/creatures-fight 71c9113bc merged into main: creatures' new cases, tests only: the walker passes both creatures by the table's rows; the take comes to every beat
 - Dec 10, 2026, 7:44 PM MT: Landed, by addendum 019: batch 48, agent/walk-rest-keys c00c4f292 merged into main: walk's mend of the red of tests/core/hand-rest.test.ts: its person reads the two rest numbers by the engine's own list
+- Dec 10, 2026, 7:54 PM MT: Landed, by addendum 019: batch 49, agent/walk-no-clock c188fa5e8 merged into main: walk's two harness files count their log seconds by process.hrtime, so the no-wall-clock case is green again
+- Dec 10, 2026, 8:01 PM MT: Landed, by addendum 019: batch 50, agent/core-turn-alone 863fdbed0 merged into main: engine's four keys: arrows turn the view, I and K tilt it
 
 ## From planning (Dec 1, 2026)
 
