@@ -1,0 +1,30 @@
+#!/bin/bash
+# Case 3 of tests/core/page.test.mjs alone by its name, runs <from>..<to>, on a named head (the deputy's notes n3936, n3939).
+# Where the tree stands at another head it is taken to the named one and made ready by the steps of my whole run
+# (npm ci, npm run build, tsc, the take); the test itself builds its own two sites under out/work/test-page.
+#   bash case3n.sh <commit> <from> <to>
+set -u
+H=$(git -C /home/user/workspace/ste rev-parse "$1^{commit}") || exit 9; A=$2; B=$3
+P=/home/user/workspace/ste/out/work/perform; W=$P/wt; G=$P/gates/case3-${H:0:9}; mkdir -p "$G"
+now() { TZ=America/Boise date +%H:%M:%S; }
+oom() { grep '^oom_kill ' /sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup | head -1)/memory.events; }
+cd "$W" || exit 1
+[ "$(git status --porcelain | wc -l)" = 0 ] || { echo "TREE NOT CLEAN: stop"; exit 3; }
+if [ "$(git rev-parse HEAD)" != "$H" ]; then
+  git -c gc.auto=0 checkout -q --detach "$H" || exit 4
+  for line in "npm-ci|npm ci --no-audit --no-fund" "build|npm run build" "tsc|npx tsc --noEmit -p ." "pre-take|npm run perform -- --take whole"; do
+    n=${line%%|*}; c=${line#*|}; s=$(now); t=$(date +%s)
+    $c > "$G/$n.log" 2>&1; x=$?
+    echo "$n RC $x  began $s ended $(now) ($(( $(date +%s) - t )) s)  disk $(df -m $P | tail -1 | awk '{print $4}') MB"
+    [ $x = 0 ] || { echo "RED AT $n: stopped here; nothing mended"; exit 5; }
+  done
+  echo "the take: $(sha256sum out/work/takes/whole.take.json | cut -c1-64)"
+fi
+echo "WHO perform_builder; HEAD $(git rev-parse HEAD) tree $(git rev-parse HEAD^{tree}) status lines $(git status --porcelain | wc -l); free disk $(df -m $P | tail -1 | awk '{print $4}') MB; $(oom)"
+for k in $(seq $A $B); do
+  s=$(now); t=$(date +%s)
+  echo "COMMAND run $k: npx vitest run tests/core/page.test.mjs -t \"counts a context that was taken and given back\""
+  npx vitest run tests/core/page.test.mjs -t "counts a context that was taken and given back" > "$G/run-$k.log" 2>&1; x=$?
+  echo "run $k RC $x  began $s ended $(now) ($(( $(date +%s) - t )) s)  disk $(df -m $P | tail -1 | awk '{print $4}') MB  status lines $(git status --porcelain | wc -l)"
+done
+echo "CASE3 $A..$B END $(now); $(oom)"

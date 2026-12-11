@@ -1,0 +1,17 @@
+npm-ci RC 0  began 23:07:01 ended 23:07:11 (10 s)  disk 1750 MB
+build RC 0  began 23:07:11 ended 23:07:44 (33 s)  disk 1517 MB
+tsc RC 0  began 23:07:44 ended 23:07:48 (4 s)  disk 1517 MB
+pre-take RC 0  began 23:07:48 ended 23:08:47 (59 s)  disk 1517 MB
+the take: 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322
+WHO perform_builder; HEAD 9ebc9653a46d672a27dee1a620725b76a4645480 tree 58db1e86a530b4f2ab4984679ef3cfd121995c6b status lines 0; free disk 1517 MB; oom_kill 5
+COMMAND run 1: npx vitest run tests/core/page.test.mjs -t "counts a context that was taken and given back"
+run 1 RC 0  began 23:08:47 ended 23:09:49 (62 s)  disk 1517 MB  status lines 0
+COMMAND run 2: npx vitest run tests/core/page.test.mjs -t "counts a context that was taken and given back"
+run 2 RC 0  began 23:09:49 ended 23:10:51 (61 s)  disk 1517 MB  status lines 0
+COMMAND run 3: npx vitest run tests/core/page.test.mjs -t "counts a context that was taken and given back"
+run 3 RC 0  began 23:10:51 ended 23:11:55 (64 s)  disk 1517 MB  status lines 0
+COMMAND run 4: npx vitest run tests/core/page.test.mjs -t "counts a context that was taken and given back"
+run 4 RC 0  began 23:11:55 ended 23:12:54 (59 s)  disk 1517 MB  status lines 0
+COMMAND run 5: npx vitest run tests/core/page.test.mjs -t "counts a context that was taken and given back"
+run 5 RC 0  began 23:12:54 ended 23:13:54 (60 s)  disk 1517 MB  status lines 0
+CASE3 1..5 END 23:13:54; oom_kill 5
