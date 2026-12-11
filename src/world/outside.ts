@@ -765,7 +765,10 @@ export function standInTriangles(picture: WorldPicture, roundSides: number): { s
   const m = new THREE.Matrix4();
   const v = new THREE.Vector3();
   const place = (pose: Pose) => m.compose(new THREE.Vector3(...pose.p), new THREE.Quaternion(...pose.q), new THREE.Vector3(1, 1, 1));
-  for (const thing of standInsOf(picture.things)) {
+  // A built sheet of water is laid as a stand-in sheet is: the open water takes it at the water's height, and at
+  // another height it is drawn from its own triangles.
+  for (const thing of picture.things) {
+    if (thing.is !== 'standin' && thing.is !== 'water') continue;
     const own = trianglesOf(thing.shape, roundSides);
     const into = thing.shape.kind === 'water' ? water : solid;
     place(thing.pose);

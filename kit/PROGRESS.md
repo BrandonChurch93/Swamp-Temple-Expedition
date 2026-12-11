@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch26 is on `main`; batch27 is not cut.
+- Open step: batches: batch27 is on `main`; batch28 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -2980,6 +2980,7 @@ none
 - Dec 10, 2026, 5:40 PM MT: Addendum 019 on main, on the lead's mail of 5:29 PM MT: the aim is the whole experience playable at the live address, quality last. Eight old lines moved whole to kit/PROGRESS-archive.md.
 - Dec 10, 2026, 5:41 PM MT: Landed, by addendum 019 (the deputy lands what adds no new red): batch 25, agent/core-session-rig 3269e95f1 merged into main: in a session the rig stands lower under the side passage's roof; its case red on 4369111cf, green here.
 - Dec 10, 2026, 5:45 PM MT: Landed, by addendum 019: batch 26, agent/hero-play d0769fae5 merged into main: a case that the heart's two waters and the causeway's bed stand, hold and let the walk pass; no source changed.
+- Dec 10, 2026, 5:48 PM MT: Landed, by addendum 019: batch 27, agent/look-waters-play 76844d441 merged into main: the look answers surfaceOf for the seven outdoor sheets and names each sheet drawn without a surface; nothing changes in sight.
 
 ## From planning (Dec 1, 2026)
 
