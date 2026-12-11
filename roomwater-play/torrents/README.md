@@ -91,7 +91,7 @@ Four sources of particles (src/core/draw.ts, `Particles`), by the escape's own f
    (`sums.txt`).
 7. `tests/core/whole-take-draws.test.ts` (the whole take's lists drawn; not asked, run because the escape's list
    is in it): 3 of 3, 125 s, RC 0 (`page.txt`, its first part).
-8. `npm test -- tests/core/page.test.mjs`: tried once, started 7:35 AM MT, free disk 3,196 MB against a need RECKONED at 1,310 MB (two sites of about 355 MB, plus 600). RUNNING as this file is written; the result follows in `page.txt` and a line here.
+8. `npm test -- tests/core/page.test.mjs`, tried once, the whole file: 84 of 84 cases passed, 1,019.75 s, RC 0 (7:35 to 7:52 AM MT). This machine can run it. Free disk 3,196 MB before and 3,195 MB after (the need was RECKONED at 1,310 MB). The colour codes of the runner are taken out of `page.txt`; nothing else.
 
 NOT RUN: the rest of tests/SLOW-SET.txt, among it `src/scenes/escape/site-config.test.ts` (it wants `dist/` built
 of this head by `npm run build`; my `dist/` is the working build of 2ef19f1c0, kept); `npm run determinism` (its
