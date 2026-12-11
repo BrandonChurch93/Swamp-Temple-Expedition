@@ -1,0 +1,31 @@
+# The page run of far's half (notes n3800 point 3, n3814 point 4, n3821), and the reading test after batch 39 (written 7:00 PM MT, Dec 10)
+
+The question (the deputy, n3800): "does anything in your five scenes stop a person on a page that node did not show."
+
+**Answer, MEASURED: no. Nothing stopped him.** On one page of the built site, in capture mode with the stepped clock, a person's keys, mouse, buttons and wheel alone took the walker from the landing through the roots, the flooded room, the side room, the heart and the escape to `escape.away`, the table's last state, at tick 41,152. The page stood in the same 60 states as node at the same ticks (my half: 40 of them, from `roots.curtains` at tick 16,004 to `escape.away` at tick 40,483); its feet were never farther than 0.0000005 m from node's at any tick (node's were written to six places); the page told no fault and no error; no set-back.
+
+## How it ran (all MEASURED, from the raw logs beside this paper, in `page/`)
+
+- **The site**: `npx vite build --outDir out/work/n3800/page/dist-c636f3d40` in a tree at main `c636f3d406c9c83a7aed6786cd8a054f60a4d69d`, started 6:44:58 PM MT, "built in 26.74s", 340 MB, 697 files (`build1.raw.log`). Free disk before: 1,380 MB; after: 1,040 MB. Main moved to `a12dcf201` (batch 39, far's own mend of the escape's water) at 6:45 PM MT, while the list below was being made: **the page is one landing behind main's head.** The mend acts only after a set-back and this run had none; a run on `a12dcf201` was not made.
+- **What the person does** (`node1.raw.log`, 6:45:54 to 6:47:29 PM MT, RC 0, by node, same head): walk's follower (`src/walk/person.ts`, `personFollows`) beside the performer's whole take (41,152 ticks, 77 of 77 acts, inputs sha256 `4f325902a5c4...`). Every call he made on the desktop's device (`DesktopDevice`: key, mouse move, button, wheel) was written down tick by tick: 130,706 calls. By node he came to all 60 states, was set beside the take 0 times, was set back nowhere, ended in `escape.away`.
+- **The page** (`page1.head.txt`, `page1.raw.log`, `page1.end.txt`: START 6:57:14 PM MT, END 6:59:12 PM MT, RC 0; processes of earlier starts alive 0; free 1,036 MB before and after): address `?mode=capture&tier=rough&scene=world&device=desktop&preset=start`, 480 by 270, served on 127.0.0.1 by the repo's own `tools/lib/serve.mjs`; browser by `tools/lib/browser.mjs`: the headless shell, build 1255, **version 159.0.8154.6**. In each tick the list's calls were handed to the PAGE'S OWN listeners as events (keydown and keyup on the window, mousemove on the document with its movement, mousedown and wheel on the canvas), then `window.showcase.step(1)`, then `window.showcase.state()` read and laid beside node's. 41,152 ticks in 102.1 s (about 400 ticks a second).
+- **Real keys and mouse** (a second page, alone, after the first was closed; the lines `REAL` of `page1.raw.log`): the browser's own driver held W for 60 ticks (the feet moved 2.812 m; with no key the boat alone carries them 0.024 m a tick), moved the mouse 100 pixels to the right (the view turned 12.00 degrees), pressed the left button (the main hand closed). So the driver's events reach the same listeners. Page errors: 0.
+- No picture was taken, none was opened, no film was recorded, nothing was judged by eye.
+
+## What this does not show (UNKNOWN)
+
+- The long run's events were made inside the page and handed to its listeners; only the short second page used the browser's own driver. A browser that keeps the mouse for itself (the click that hands the mouse to the page, in live) was not tried: `device=desktop` takes the mouse as it moves.
+- The live clock, the finer tiers, sound, and anything a person must SEE to know what to do: not measured. The follower knows the take; a person does not.
+- A set-back on a page, and the mend of n3814 on a page: not run (the follower was set back nowhere).
+- Whether a person slower or clumsier than the follower is stopped: by node only (`records/n3806/pace.md`, `records/n3814/README.md`).
+
+## The reading test beside the landings (n3800 point 4)
+
+MEASURED, each run alone, `npx vitest run tests/hands/reading.test.mjs --maxWorkers=1`:
+- `read1` on main `6ec7d78fe` (batch 35): RC 0 (`read1.head.txt`, `read1.end.txt`, `read1.raw.log`).
+- `read2` on main `a12dcf20112e05b353d64e3de1e3ed36c2ba68af` (batch 39): RC 0, START 6:47:56 PM MT, END 6:56:39 PM MT, 1 test passed, 521.63 s; tracked files changed after: 0 (`read2.head.txt`, `read2.end.txt`, `read2.raw.log`).
+- Batches 36, 37 and 38 were not read one by one: they landed while far built the mend; `read2` stands on all of them.
+
+## The files
+
+`page/page-run.mjs.txt` (the page's driver), `page/page-node.ts.txt` and `page/node-run.mjs.txt` (the list, by node), `page/probe1.raw.log` (a first 400 ticks, RC 0), the raw logs named above. The list itself (3.5 MB, sha256 `1afb75d82608...`) lies in `out/work/n3800/page/follower.json` on far's machine and is not pushed. The built site (340 MB) lies in `out/work/n3800/page/dist-c636f3d40`, ignored by git; it is not removed (a removal needs the deputy's mail).

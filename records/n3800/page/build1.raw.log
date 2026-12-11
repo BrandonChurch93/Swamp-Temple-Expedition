@@ -1,0 +1,28 @@
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 200 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (569 out of the store): 416989772 bytes before, 242891848 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+../n3800/page/dist-c636f3d40/index.html                                      2.27 kB │ gzip:   0.94 kB
+../n3800/page/dist-c636f3d40/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+../n3800/page/dist-c636f3d40/assets/index-CSWKX2Pt.js                        7.88 kB │ gzip:   3.56 kB
+../n3800/page/dist-c636f3d40/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+../n3800/page/dist-c636f3d40/assets/interface-CQAexuo4.js                   53.64 kB │ gzip:  19.62 kB
+../n3800/page/dist-c636f3d40/assets/walked-DtXfyOt_.js                     221.58 kB │ gzip:  70.60 kB
+../n3800/page/dist-c636f3d40/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+../n3800/page/dist-c636f3d40/assets/_virtual_showcase-world-h45UIfbM.js  1,414.61 kB │ gzip: 213.82 kB
+../n3800/page/dist-c636f3d40/assets/world-Dm6GcMg8.js                    1,466.85 kB │ gzip: 385.97 kB
+
+✓ built in 26.74s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 25.9s of the 26.7s build (97%).
+
+  total  %build  calls    avg    max  callback
+  14.1s     53%      1  14.1s  14.1s  plugin vite:prepare-out-dir · renderStart
+   8.4s     32%      1   8.4s   8.4s  plugin showcase-packed-models · writeBundle
+   1.9s      7%    196  9.9ms   1.9s  plugin showcase-facts · load
+   1.1s      4%    195  5.6ms   1.1s  plugin showcase-world · load
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+

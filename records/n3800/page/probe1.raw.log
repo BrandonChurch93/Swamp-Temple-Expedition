@@ -1,0 +1,14 @@
+WHO scenes_far_builder
+HEAD a12dcf20112e05b353d64e3de1e3ed36c2ba68af (the tree the tools are read from)
+DIST /home/user/workspace/ste/out/work/n3800/page/dist-c636f3d40 (built from c636f3d406c9c83a7aed6786cd8a054f60a4d69d by npx vite build)
+HOW {"chunk":100,"upTo":400,"budgetS":900,"width":480,"height":270}
+NODE the follower by node: ticks 41152 calls on the device 130706 set beside the take 0 ended in escape.away inputs sha256 4f325902a5c4c4f86242ff7793f8dd5b739eb53bc75a56e2109fa4d866d62a3f
+BROWSER shell build 1255 version 159.0.8154.6
+PAGE ready after 2.8 s; address http://127.0.0.1:45927/?mode=capture&tier=rough&scene=world&device=desktop&preset=start
+INFO {"mode":"capture","device":"desktop","canvases":1,"movementKept":true,"tick":0,"at":"landing.boat","preset":"start","followsRealTime":false,"fault":null}
+PAGE state	1	landing.boat	(node at this tick: landing.boat)
+END of page 1 {"tick":400,"at":"landing.boat","feet":[3.0996645820912265,-1.1,68.39948794323178],"fault":null,"standIn":true,"escape":null} seconds 2.3
+PAGE states in order: 1 ; node follower states in order: 60
+FARTHEST the page stood from node, feet: 4.998e-7 m at tick 363 ; faults told by the page: 0 ; page errors: 0 
+DIVERGED: nowhere
+RC 0

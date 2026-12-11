@@ -1,0 +1,100 @@
+WHO scenes_far_builder
+HEAD a12dcf20112e05b353d64e3de1e3ed36c2ba68af (the tree the tools are read from)
+DIST /home/user/workspace/ste/out/work/n3800/page/dist-c636f3d40 (built from c636f3d406c9c83a7aed6786cd8a054f60a4d69d by npx vite build)
+HOW {"chunk":200,"upTo":0,"budgetS":900,"width":480,"height":270}
+NODE the follower by node: ticks 41152 calls on the device 130706 set beside the take 0 ended in escape.away inputs sha256 4f325902a5c4c4f86242ff7793f8dd5b739eb53bc75a56e2109fa4d866d62a3f
+BROWSER shell build 1255 version 159.0.8154.6
+PAGE ready after 1.8 s; address http://127.0.0.1:40497/?mode=capture&tier=rough&scene=world&device=desktop&preset=start
+INFO {"mode":"capture","device":"desktop","canvases":1,"movementKept":true,"tick":0,"at":"landing.boat","preset":"start","followsRealTime":false,"fault":null}
+PAGE state	1	landing.boat	(node at this tick: landing.boat)
+PAGE state	1203	landing.dock	(node at this tick: landing.dock)
+AT tick 2000 after 6.1 s (327 ticks a second); state landing.dock; farthest from node so far 5.00e-7 m (tick 363); page errors 0
+PAGE state	2500	landing.run	(node at this tick: landing.run)
+PAGE state	2902	boardwalk.curtain	(node at this tick: boardwalk.curtain)
+PAGE state	3592	boardwalk.cut	(node at this tick: boardwalk.cut)
+AT tick 4000 after 10.8 s (370 ticks a second); state boardwalk.cut; farthest from node so far 5.00e-7 m (tick 363); page errors 0
+PAGE state	4555	boardwalk.end	(node at this tick: boardwalk.end)
+PAGE state	5365	crossing.climb	(node at this tick: crossing.climb)
+PAGE state	5747	crossing.water	(node at this tick: crossing.water)
+AT tick 6000 after 15.4 s (389 ticks a second); state crossing.water; farthest from node so far 5.00e-7 m (tick 5388); page errors 0
+PAGE state	7424	crossing.shallows	(node at this tick: crossing.shallows)
+AT tick 8000 after 20.2 s (396 ticks a second); state crossing.shallows; farthest from node so far 5.00e-7 m (tick 5388); page errors 0
+PAGE state	8606	causeway.flight	(node at this tick: causeway.flight)
+PAGE state	8938	causeway.vines	(node at this tick: causeway.vines)
+PAGE state	9517	causeway.open	(node at this tick: causeway.open)
+AT tick 10000 after 24.9 s (401 ticks a second); state causeway.open; farthest from node so far 5.00e-7 m (tick 5388); page errors 0
+PAGE state	11206	gate.vines	(node at this tick: gate.vines)
+PAGE state	11833	gate.socket	(node at this tick: gate.socket)
+AT tick 12000 after 29.5 s (406 ticks a second); state gate.socket; farthest from node so far 5.00e-7 m (tick 5388); page errors 0
+PAGE state	13257	gate.fitted	(node at this tick: gate.fitted)
+PAGE state	13630	gate.open	(node at this tick: gate.open)
+AT tick 14000 after 34.0 s (412 ticks a second); state gate.open; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	14096	logrun.sill	(node at this tick: logrun.sill)
+PAGE state	14253	logrun.cut1	(node at this tick: logrun.cut1)
+PAGE state	15170	logrun.logs1	(node at this tick: logrun.logs1)
+PAGE state	15506	logrun.past	(node at this tick: logrun.past)
+AT tick 16000 after 38.6 s (414 ticks a second); state logrun.past; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	16004	roots.curtains	(node at this tick: roots.curtains)
+PAGE state	16276	roots.murals	(node at this tick: roots.murals)
+AT tick 18000 after 43.0 s (418 ticks a second); state roots.murals; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	19654	roots.thin	(node at this tick: roots.thin)
+PAGE state	19851	roots.webs	(node at this tick: roots.webs)
+AT tick 20000 after 48.3 s (415 ticks a second); state roots.webs; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	20709	roots.cutWebs	(node at this tick: roots.cutWebs)
+PAGE state	21863	roots.rears	(node at this tick: roots.rears)
+PAGE state	21910	roots.opening	(node at this tick: roots.opening)
+AT tick 22000 after 53.1 s (414 ticks a second); state roots.opening; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	22546	roots.rears	(node at this tick: roots.rears)
+PAGE state	22736	roots.opening	(node at this tick: roots.opening)
+PAGE state	22882	roots.rears	(node at this tick: roots.rears)
+PAGE state	23066	roots.opening	(node at this tick: roots.opening)
+PAGE state	23212	roots.rears	(node at this tick: roots.rears)
+PAGE state	23395	roots.opening	(node at this tick: roots.opening)
+PAGE state	23545	roots.fallen	(node at this tick: roots.fallen)
+AT tick 24000 after 59.7 s (402 ticks a second); state roots.fallen; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	24176	roots.far	(node at this tick: roots.far)
+PAGE state	24766	flooded.foot	(node at this tick: flooded.foot)
+PAGE state	25049	flooded.under	(node at this tick: flooded.under)
+PAGE state	25517	flooded.under1	(node at this tick: flooded.under1)
+PAGE state	25719	flooded.catch1	(node at this tick: flooded.catch1)
+AT tick 26000 after 64.9 s (401 ticks a second); state flooded.catch1; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	26558	flooded.catch2	(node at this tick: flooded.catch2)
+PAGE state	26931	flooded.catch3	(node at this tick: flooded.catch3)
+PAGE state	27438	flooded.open	(node at this tick: flooded.open)
+AT tick 28000 after 70.1 s (400 ticks a second); state flooded.open; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	28275	sideroom.cell	(node at this tick: sideroom.cell)
+PAGE state	28980	sideroom.read	(node at this tick: sideroom.read)
+AT tick 30000 after 75.2 s (399 ticks a second); state sideroom.read; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	31191	flooded.open	(node at this tick: flooded.open)
+PAGE state	31596	heart.chamber	(node at this tick: heart.chamber)
+AT tick 32000 after 80.3 s (399 ticks a second); state heart.chamber; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	32536	heart.altar	(node at this tick: heart.altar)
+PAGE state	32574	heart.freed	(node at this tick: heart.freed)
+AT tick 34000 after 85.3 s (398 ticks a second); state heart.freed; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	34272	escape.altar	(node at this tick: escape.altar)
+PAGE state	34531	escape.heart	(node at this tick: escape.heart)
+PAGE state	35058	escape.farDoor	(node at this tick: escape.farDoor)
+PAGE state	35059	escape.flooded	(node at this tick: escape.flooded)
+AT tick 36000 after 89.6 s (402 ticks a second); state escape.flooded; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	36054	escape.stairTop	(node at this tick: escape.stairTop)
+PAGE state	36071	escape.roots	(node at this tick: escape.roots)
+PAGE state	37246	escape.hallDoor	(node at this tick: escape.hallDoor)
+PAGE state	37247	escape.logrun	(node at this tick: escape.logrun)
+AT tick 38000 after 93.9 s (405 ticks a second); state escape.logrun; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	38655	escape.forecourt	(node at this tick: escape.forecourt)
+PAGE state	38805	escape.flight	(node at this tick: escape.flight)
+PAGE state	39913	escape.boat	(node at this tick: escape.boat)
+AT tick 40000 after 99.1 s (404 ticks a second); state escape.boat; farthest from node so far 5.00e-7 m (tick 12335); page errors 0
+PAGE state	40483	escape.away	(node at this tick: escape.away)
+END of page 1 {"tick":41152,"at":"escape.away","feet":[6.324549110040856,-1.1,50.45474198083029],"fault":null,"standIn":true,"escape":null} seconds 102.1
+PAGE states in order: 60 ; node follower states in order: 60
+FARTHEST the page stood from node, feet: 5.000e-7 m at tick 12335 ; faults told by the page: 0 ; page errors: 0 
+DIVERGED: nowhere
+PAGE ready after 1.4 s; address http://127.0.0.1:40497/?mode=capture&tier=rough&scene=world&device=desktop&preset=start
+INFO {"mode":"capture","device":"desktop","canvases":1,"movementKept":true,"tick":0,"at":"landing.boat","preset":"start","followsRealTime":false,"fault":null}
+REAL before {"tick":1,"at":"landing.boat","feet":[3.1,-1.1,75.58435555555556],"yaw":-5.026273299318888,"grip":{"main":false,"other":false}}
+REAL W held 60 ticks {"tick":62,"at":"landing.boat","feet":[3.2138963074657885,-1.1,72.74808787300313],"yaw":-5.026273299318888,"grip":{"main":false,"other":false}} moved 2.812 m
+REAL mouse 100 px right {"tick":63,"at":"landing.boat","feet":[3.2138963074657885,-1.1,72.72419898411424],"yaw":-17.026273299318888,"grip":{"main":false,"other":false}} yaw moved -12.00 degrees
+REAL left button {"tick":64,"at":"landing.boat","feet":[3.2138963074657885,-1.1,72.7003545396698],"yaw":-17.026273299318888,"grip":{"main":true,"other":false}}
+REAL page errors 0 
+RC 0

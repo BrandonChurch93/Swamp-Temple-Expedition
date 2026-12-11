@@ -1,0 +1,20 @@
+// Scratch, no part of the repo: runs page-node.ts through Vite's own runner and writes what the follower did.
+import { runnerImport } from 'vite';
+import { writeFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+const root = '/home/user/workspace/ste/out/work/wt-far2';
+const out = '/home/user/workspace/ste/out/work/n3800/page';
+console.log('WHO scenes_far_builder');
+console.log('HEAD', execSync(`git -C ${root} rev-parse HEAD`).toString().trim());
+const t0 = Date.now();
+const { module } = await runnerImport(`${root}/out/work/n3800page/page-node.ts`, { root, configFile: false });
+const got = module.follow(root);
+writeFileSync(`${out}/follower.json`, JSON.stringify(got));
+const { at, feet, events, takeTrans, ...short } = got;
+console.log('NODE', JSON.stringify(short));
+const trans = []; let last = '';
+at.forEach((a, i) => { if (a !== last) { trans.push([i + 1, a]); last = a; } });
+console.log('NODE follower states in order (tick, state):', trans.length);
+for (const [t, a] of trans) console.log(`  ${t}\t${a}`);
+console.log('NODE take states in order:', takeTrans.length);
+console.log('NODE seconds', ((Date.now() - t0) / 1000).toFixed(1));

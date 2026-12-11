@@ -1,0 +1,122 @@
+// Scratch, no part of the repo (note n3800 point 3, n3814 point 4, n3821): one page of the built site in capture
+// mode with the stepped clock, driven by the desktop's inputs alone. The follower of src/walk/person.ts (by node,
+// page-node.ts) made a list of what a person's keys, mouse, buttons and wheel do in every tick beside the whole
+// take; here the same list is handed to the PAGE'S OWN listeners as keydown/keyup, mousemove, mousedown and wheel
+// events made in the page, a tick at a time, and window.showcase.step(1) makes the tick. The state is read by
+// code (window.showcase.state()) and laid beside node's, tick for tick. No picture is taken and none is opened.
+// Then a second page, alone: a few keys and moves of the mouse sent by the browser's own driver (real key and
+// mouse events), to show that those reach the same listeners.
+import { readFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+const WT = '/home/user/workspace/ste/out/work/wt-far2';
+const { launchBrowser, openPage } = await import(`${WT}/tools/lib/browser.mjs`);
+const { serveDist } = await import(`${WT}/tools/lib/serve.mjs`);
+const say = (...a) => console.log(...a);
+const DIST = process.env.DIST;
+const how = { chunk: Number(process.env.CHUNK ?? 200), upTo: Number(process.env.UPTO ?? 0), budgetS: Number(process.env.BUDGET_S ?? 900), width: 480, height: 270 };
+say('WHO scenes_far_builder');
+say('HEAD', execSync(`git -C ${WT} rev-parse HEAD`).toString().trim(), '(the tree the tools are read from)');
+say('DIST', DIST, '(built from', process.env.DIST_HEAD, 'by npx vite build)');
+say('HOW', JSON.stringify(how));
+const f = JSON.parse(readFileSync(process.env.FOLLOWER, 'utf8'));
+say('NODE the follower by node: ticks', f.ticks, 'calls on the device', f.calls, 'set beside the take', f.setBeside, 'ended in', f.endedIn, 'inputs sha256', f.inputsSha256);
+const served = await serveDist({ dir: DIST });
+const launched = await launchBrowser();
+say('BROWSER', launched.kind, 'build', launched.build, 'version', launched.browser.version());
+let rc = 1;
+const open = async (preset) => {
+  const { context, page } = await openPage(launched.browser, { width: how.width, height: how.height });
+  context.setDefaultTimeout(600000);
+  const said = [];
+  page.on('console', (m) => { if (m.type() === 'error') said.push(`error: ${m.text()}`.slice(0, 300)); });
+  page.on('pageerror', (e) => said.push(`pageerror: ${e.message}`.slice(0, 300)));
+  const query = new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world', device: 'desktop', preset });
+  const t0 = Date.now();
+  await page.goto(`${served.url}?${query.toString()}`, { waitUntil: 'load' });
+  await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), null, { timeout: 600000 });
+  await page.evaluate(async () => { await window.showcase.ready; });
+  say('PAGE ready after', ((Date.now() - t0) / 1000).toFixed(1), 's; address', `${served.url}?${query.toString()}`);
+  const info = await page.evaluate(() => { const i = window.showcase.info(); const s = window.showcase.state(); return { mode: i.mode, device: i.world?.device?.name ?? i.device, canvases: document.querySelectorAll('canvas').length, movementKept: new MouseEvent('mousemove', { movementX: 5, movementY: -3 }).movementX === 5, tick: s.tick, at: s.walker?.table?.at, preset: s.preset, followsRealTime: s.followsRealTime, fault: s.fault ?? null }; });
+  say('INFO', JSON.stringify(info));
+  return { context, page, said };
+};
+try {
+  // ---- Page 1: the follower's whole list, from the landing; my half begins at the roots. ----
+  const { context, page, said } = await open('start');
+  const end = how.upTo > 0 ? Math.min(how.upTo, f.ticks) : f.ticks;
+  const started = Date.now();
+  let lastAt = ''; let diverged = null; let worst = 0; let worstAt = 0; let faults = 0; let lastSay = 0; let tick = 0;
+  const trans = [];
+  for (let k = 0; k < end; k += how.chunk) {
+    const part = f.events.slice(k, Math.min(end, k + how.chunk));
+    const got = await page.evaluate((buckets) => {
+      const out = [];
+      const canvases = [...document.querySelectorAll('canvas')];
+      for (const b of buckets) {
+        for (const e of b) {
+          if (e[0] === 'k') window.dispatchEvent(new KeyboardEvent(e[2] ? 'keydown' : 'keyup', { code: e[1], bubbles: true, cancelable: true }));
+          else if (e[0] === 'm') document.dispatchEvent(new MouseEvent('mousemove', { movementX: e[1], movementY: e[2], bubbles: true }));
+          else if (e[0] === 'p') for (const c of canvases) c.dispatchEvent(new MouseEvent('mousedown', { button: e[1], bubbles: true, cancelable: true }));
+          else if (e[0] === 'w') for (const c of canvases) c.dispatchEvent(new WheelEvent('wheel', { deltaY: e[1], bubbles: true, cancelable: true }));
+        }
+        window.showcase.step(1);
+        const s = window.showcase.state();
+        out.push([s.tick, s.walker.table.at, s.walker.feet, s.fault ? String(s.fault.what ?? JSON.stringify(s.fault)).slice(0, 200) : null]);
+      }
+      return out;
+    }, part);
+    for (let i = 0; i < got.length; i += 1) {
+      const [t, at, feet, fault] = got[i];
+      const n = k + i;
+      tick = t;
+      if (fault) { faults += 1; if (faults <= 3) say(`FAULT at tick ${t}: ${fault}`); }
+      if (at !== lastAt) { lastAt = at; trans.push([t, at]); say(`PAGE state\t${t}\t${at}\t(node at this tick: ${f.at[n]})`); }
+      const d = Math.max(...feet.map((v, j) => Math.abs(v - f.feet[n][j])));
+      if (d > worst) { worst = d; worstAt = t; }
+      if (diverged === null && (at !== f.at[n] || t !== n + 1 || d > 1e-4)) {
+        diverged = { tick: t, index: n, pageAt: at, nodeAt: f.at[n], pageFeet: feet, nodeFeet: f.feet[n], apartM: d };
+        say('DIVERGED', JSON.stringify(diverged));
+      }
+    }
+    const secs = (Date.now() - started) / 1000;
+    if (tick - lastSay >= 2000) { lastSay = tick; say(`AT tick ${tick} after ${secs.toFixed(1)} s (${(tick / secs).toFixed(0)} ticks a second); state ${lastAt}; farthest from node so far ${worst.toExponential(2)} m (tick ${worstAt}); page errors ${said.length}`); }
+    if (secs > how.budgetS) { say(`STOPPED BY MY OWN LIMIT of ${how.budgetS} s at tick ${tick}`); break; }
+  }
+  const last = await page.evaluate(() => { const s = window.showcase.state(); return { tick: s.tick, at: s.walker.table.at, feet: s.walker.feet, fault: s.fault ?? null, standIn: s.standIn, escape: s.escape ? Object.keys(s.escape) : null }; });
+  say('END of page 1', JSON.stringify(last), 'seconds', ((Date.now() - started) / 1000).toFixed(1));
+  say('PAGE states in order:', trans.length, '; node follower states in order:', f.at.filter((a, i) => i === 0 || a !== f.at[i - 1]).length);
+  say('FARTHEST the page stood from node, feet:', worst.toExponential(3), 'm at tick', worstAt, '; faults told by the page:', faults, '; page errors:', said.length, said.slice(0, 3).join(' | '));
+  say('DIVERGED:', diverged === null ? 'nowhere' : JSON.stringify(diverged));
+  rc = diverged === null && tick === end && faults === 0 && said.length === 0 ? 0 : 2;
+  await context.close();
+  // ---- Page 2: the browser's own driver, real key and mouse events, at the landing. ----
+  if (process.env.REAL !== '0') {
+    const two = await open('start');
+    const read = () => two.page.evaluate(() => { const s = window.showcase.state(); return { tick: s.tick, at: s.walker.table.at, feet: s.walker.feet, yaw: s.walker.rig?.yawDeg, grip: s.walker.grip }; });
+    const step = (n) => two.page.evaluate((t) => window.showcase.step(t), n);
+    await step(1);
+    say('REAL before', JSON.stringify(await read()));
+    await two.page.mouse.move(how.width / 2, how.height / 2);
+    await step(1);
+    const a = await read();
+    await two.page.keyboard.down('KeyW'); await step(60); await two.page.keyboard.up('KeyW');
+    const b = await read();
+    say('REAL W held 60 ticks', JSON.stringify(b), 'moved', Math.hypot(b.feet[0] - a.feet[0], b.feet[2] - a.feet[2]).toFixed(3), 'm');
+    await two.page.mouse.move(how.width / 2 + 100, how.height / 2); await step(1);
+    const c = await read();
+    say('REAL mouse 100 px right', JSON.stringify(c), 'yaw moved', (c.yaw - b.yaw).toFixed(2), 'degrees');
+    await two.page.mouse.down({ button: 'left' }); await two.page.mouse.up({ button: 'left' }); await step(1);
+    const d = await read();
+    say('REAL left button', JSON.stringify(d));
+    say('REAL page errors', two.said.length, two.said.slice(0, 3).join(' | '));
+    await two.context.close();
+  }
+} catch (e) {
+  say('THREW', String(e && e.stack ? e.stack : e).slice(0, 1500));
+  rc = 1;
+} finally {
+  await launched.browser.close();
+  await served.close();
+}
+say('RC', rc);
+process.exit(rc);

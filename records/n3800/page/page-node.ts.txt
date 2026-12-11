@@ -1,0 +1,58 @@
+// Scratch, no part of the repo (note n3800 point 3, n3814 point 4): by node, the follower of src/walk/person.ts
+// beside the performer's whole take, with every call he makes on the desktop's device written down tick by tick
+// (key, mouse, button, wheel). The page run (page-run.mjs) hands the same calls to the page's own listeners.
+// Nothing is drawn here and no page is opened.
+import { createHash } from 'node:crypto';
+import { DesktopDevice } from '../../../src/capture/desktop.ts';
+import { buildOf } from '../../../src/perform/numbers.ts';
+import { perform } from '../../../src/perform/take.ts';
+import type { Performer } from '../../../src/perform/performer.ts';
+import { personFollows } from '../../../src/walk/person.ts';
+import { readWalkSources } from '../../../src/walk/sources-node.ts';
+import { makeWorld } from '../../../src/walk/state.ts';
+import { gatherSystems } from '../../../src/walk/systems.ts';
+
+export function follow(root: string): Record<string, unknown> {
+  const sources = readWalkSources(root);
+  const cfg = sources.config as unknown as { seed: number };
+  const world = makeWorld(sources as Parameters<typeof makeWorld>[0], gatherSystems());
+  let him: Performer | null = null;
+  const told = perform(world, buildOf(world).wholeTake, cfg.seed, null, (p) => { him = p; }).told as { acts: number; of: number; endedIn: string } | null;
+  const inputs = (him as unknown as Performer).inputs;
+  const proto = DesktopDevice.prototype as unknown as Record<string, (...a: unknown[]) => unknown>;
+  let bucket: (string | number)[][] = [];
+  const events: (string | number)[][][] = [];
+  let devices = 0;
+  for (const [name, tag] of [['key', 'k'], ['mouseMove', 'm'], ['press', 'p'], ['wheel', 'w']] as const) {
+    const was = proto[name];
+    proto[name] = function (this: unknown, ...a: unknown[]): unknown {
+      bucket.push([tag, ...a.map((v) => (typeof v === 'boolean' ? (v ? 1 : 0) : (v as string | number)))]);
+      return was.apply(this, a);
+    };
+  }
+  const wasTake = proto.take;
+  proto.take = function (this: unknown): unknown { events.push(bucket); bucket = []; return wasTake.apply(this, []); };
+  void devices;
+  const at: string[] = [];
+  const feet: number[][] = [];
+  const takeTrans: [number, string][] = [];
+  const hisSetBacks: [number, string][] = [];
+  let takeAt = '';
+  const run = personFollows(world, cfg.seed, 'start', inputs, {}, (take, his) => {
+    const t = (take as unknown as { state: { tick: number; walker: { table: { at: string } } } }).state;
+    const h = his as unknown as { state: { tick: number; walker: { table: { at: string }; feet: number[] } }; events?: { kind: string; id?: string }[] };
+    if (t.walker.table.at !== takeAt) { takeAt = t.walker.table.at; takeTrans.push([t.tick, takeAt]); }
+    at.push(h.state.walker.table.at);
+    feet.push(h.state.walker.feet.map((v) => Math.round(v * 1e6) / 1e6));
+    for (const e of h.events ?? []) if (e.kind === 'setBack') hisSetBacks.push([h.state.tick, String(e.id ?? '')]);
+  });
+  let whole = true;
+  for (const b of events) for (const e of b) if (e[0] === 'm' && !(Number.isInteger(e[1]) && Number.isInteger(e[2]))) whole = false;
+  return {
+    told, ticks: inputs.length, inputsSha256: createHash('sha256').update(JSON.stringify(inputs)).digest('hex'),
+    buckets: events.length, calls: events.reduce((n, b) => n + b.length, 0), mouseWhole: whole,
+    setBeside: run.setBeside, endedIn: run.endedIn, takeEndedIn: run.takeEndedIn, refused: run.refused,
+    takeOnly: run.states.filter((s) => s.by === 'take only').map((s) => s.state), hisSetBacks,
+    takeTrans, at, feet, events,
+  };
+}

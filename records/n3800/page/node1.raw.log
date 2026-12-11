@@ -1,0 +1,66 @@
+WHO scenes_far_builder
+HEAD c636f3d406c9c83a7aed6786cd8a054f60a4d69d
+NODE {"told":{"acts":77,"of":77,"endedIn":"escape.away","stoppedAt":null,"why":null,"passedOver":[],"stops":[{"at":[3.4,-0.7,64.2],"seconds":6,"heldSeconds":16.333333333333332},{"at":[0,-0.7,44.8],"seconds":5,"heldSeconds":10.25},{"at":[0,-0.7,40.6],"seconds":8,"heldSeconds":15.183333333333334},{"at":[0,-2.2,39.4],"seconds":4,"heldSeconds":4.016666666666667},{"at":[0.6,-2.2,28],"seconds":3,"heldSeconds":4.066666666666666},{"at":[1.2,-2.2,23.9],"seconds":5,"heldSeconds":12.833333333333334},{"at":[0,0,16.9],"seconds":6,"heldSeconds":22.466666666666665},{"at":[0,0,1.2],"seconds":17,"heldSeconds":36.9},{"at":[0,0,-0.6],"seconds":6,"heldSeconds":34.5},{"at":[0,0,-14.6],"seconds":6,"heldSeconds":31.083333333333332},{"at":[0.8,0,-16],"seconds":5,"heldSeconds":69.06666666666666},{"at":[0,0,-20],"seconds":2,"heldSeconds":9.85},{"at":[0,0,-25.6],"seconds":4,"heldSeconds":13.466666666666667},{"at":[0,0,-16],"seconds":25,"heldSeconds":75.5},{"at":[0,-2.2,-32.2],"seconds":3,"heldSeconds":30.316666666666666},{"at":[0.2,-2.2,-32.7],"seconds":8,"heldSeconds":17.433333333333334},{"at":[1.4,-2.2,-37.7],"seconds":4,"heldSeconds":16.2},{"at":[1,-2.2,-38.3],"seconds":4,"heldSeconds":22.383333333333333},{"at":[-0.9,-2.2,-38.1],"seconds":8,"heldSeconds":9.25},{"at":[-5.9,-1,-36.9],"seconds":10,"heldSeconds":40.11666666666667},{"at":[0,-1,-41.6],"seconds":3,"heldSeconds":7.7},{"at":[-0.1,-1,-45.9],"seconds":10,"heldSeconds":30.53333333333333}]},"ticks":41152,"inputsSha256":"4f325902a5c4c4f86242ff7793f8dd5b739eb53bc75a56e2109fa4d866d62a3f","buckets":41152,"calls":130706,"mouseWhole":true,"setBeside":0,"endedIn":"escape.away","takeEndedIn":"escape.away","refused":0,"takeOnly":[],"hisSetBacks":[]}
+NODE follower states in order (tick, state): 60
+  1	landing.boat
+  1203	landing.dock
+  2500	landing.run
+  2902	boardwalk.curtain
+  3592	boardwalk.cut
+  4555	boardwalk.end
+  5365	crossing.climb
+  5747	crossing.water
+  7424	crossing.shallows
+  8606	causeway.flight
+  8938	causeway.vines
+  9517	causeway.open
+  11206	gate.vines
+  11833	gate.socket
+  13257	gate.fitted
+  13630	gate.open
+  14096	logrun.sill
+  14253	logrun.cut1
+  15170	logrun.logs1
+  15506	logrun.past
+  16004	roots.curtains
+  16276	roots.murals
+  19654	roots.thin
+  19851	roots.webs
+  20709	roots.cutWebs
+  21863	roots.rears
+  21910	roots.opening
+  22546	roots.rears
+  22736	roots.opening
+  22882	roots.rears
+  23066	roots.opening
+  23212	roots.rears
+  23395	roots.opening
+  23545	roots.fallen
+  24176	roots.far
+  24766	flooded.foot
+  25049	flooded.under
+  25517	flooded.under1
+  25719	flooded.catch1
+  26558	flooded.catch2
+  26931	flooded.catch3
+  27438	flooded.open
+  28275	sideroom.cell
+  28980	sideroom.read
+  31191	flooded.open
+  31596	heart.chamber
+  32536	heart.altar
+  32574	heart.freed
+  34272	escape.altar
+  34531	escape.heart
+  35058	escape.farDoor
+  35059	escape.flooded
+  36054	escape.stairTop
+  36071	escape.roots
+  37246	escape.hallDoor
+  37247	escape.logrun
+  38655	escape.forecourt
+  38805	escape.flight
+  39913	escape.boat
+  40483	escape.away
+NODE take states in order: 60
+NODE seconds 92.8
