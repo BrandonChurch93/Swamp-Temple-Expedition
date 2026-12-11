@@ -1,0 +1,44 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 3c74a0a614c357508f6a1e2f4477d1ad47afe1f9
+TREE: 1c5c490da501593431fda99a344fbc4ef49f68b0
+FREE MB AT START: 861
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 3:00:59 PM MT, Dec 11, 2026
+COMMAND: npm run build -- --mode working
+---- output
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 212 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 575 in the site, 551 written smaller (575 out of the store): 419230432 bytes before, 244857468 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      3.07 kB │ gzip:   1.21 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-DanuZw0D.js                       11.85 kB │ gzip:   5.16 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-CvnZOVxN.js                   61.60 kB │ gzip:  22.46 kB
+dist/assets/walked-D7KuR3vS.js                     226.81 kB │ gzip:  72.41 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-C7RKugDV.js  1,421.79 kB │ gzip: 216.27 kB
+dist/assets/world-C5ljRh2w.js                    1,493.76 kB │ gzip: 395.10 kB
+
+✓ built in 16.96s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 16.2s of the 16.9s build (96%).
+
+  total  %build  calls   avg   max  callback
+   7.8s     46%    208  37ms  7.8s  plugin showcase-facts · load
+   4.7s     28%      1  4.7s  4.7s  plugin showcase-packed-models · writeBundle
+   2.7s     16%      1  2.7s  2.7s  plugin vite:prepare-out-dir · renderStart
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+---- end of output
+WALL SECONDS: 18
+RC: 0

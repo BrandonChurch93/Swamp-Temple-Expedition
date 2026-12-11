@@ -1,0 +1,12 @@
+21c21
+< In the built scripts: 1 module, 35538 bytes
+---
+> In the built scripts: 1 module, 35529 bytes
+125c125
+< In the built scripts: 1 module, 449933 bytes
+---
+> In the built scripts: 1 module, 449924 bytes
+811c811
+< In the built scripts: 6 modules, 1029932 bytes
+---
+> In the built scripts: 6 modules, 1029878 bytes

@@ -1,0 +1,67 @@
+The light gate of the mended head f4be589b9: the five files of tools (n4204), Dec 11, 2026, 2:53 to 2:58 PM MT
+Written 3:02 PM MT (read from the clock). Five files, 20 of 20 cases, no red. Plain list: the notices text alone.
+
+Head f4be589b9cfe6b5724f8ab36e16ead31f271034b (main), detached, tree clean by git status (0 lines before the
+run and 0 after). Tree ca63d35268126d82e61be92bfa646fd5d7c2f1e4, the deputy's of n4204.
+
+The way (MEASURED): npm run build -- --mode working once, RC 0, built in 8.05 s, 8 s wall. Then each file
+once, by npm test -- <file>, the exit code caught. No switch and no variable was set by me. Nothing was run
+twice. Nothing was mended. Nothing was removed.
+
+The table (MEASURED, made from the raw logs by play/raw-lightgate/lightgate-table.py.txt)
+  place  file                                    RC  count line (files; cases)           seconds (vitest / wall)
+  51     src/scenes/escape/site-config.test.ts   0   1 passed (1); 4 passed (4)          1.63 / 2
+  52     tests/scenes/near-held.test.ts          0   1 passed (1); 3 passed (3)          139.75 / 140
+  54     src/scenes/heart/held.test.ts           0   1 passed (1); 4 passed (4)          49.11 / 50
+  58     src/scenes/escape/gap-angles.test.ts    0   1 passed (1); 5 passed (5)          33.40 / 34
+  59     src/scenes/escape/gap-leads.test.ts     0   1 passed (1); 4 passed (4)          50.12 / 51
+  5 files, 20 cases counted green, 0 files with RC not 0.
+  The place is the file's place in tests/SLOW-SET.txt on that head (60 files, comment lines not counted).
+
+The proof switch (the address word catchup): not on in any of the five. No file of the five asks it in its
+own text (0 lines each, counted by grep for catchup and CATCH_UP); none was set by me. Each log says so.
+
+The build (MEASURED): dist/ holds 703 files, the deputy's count. No audio file stands in it: no dist/audio,
+  0 files with an ending of sound (28 endings, the list in the script), 0 files named pack-NN or packs.json.
+  The plain list, by the two commands of n4116:
+  mine    4810d97300ba7cc4827b9d42fc779e2bcba7b98fa9718d6cd5560130980e251a
+  deputy  3fc92390004c02e5edfb00d888aaacdabe41abc5c504b62ca33ce4f66be13c5a (n4204)
+  Not the same, by one file: THIRD-PARTY-NOTICES.txt. The proof (MEASURED), as on 609b3e776: a copy of my
+  notices with 9 bytes a module taken off three "In the built scripts" lines (21: 35538 to 35529; 125: 449933
+  to 449924; 811: 1029932 to 1029878, 6 modules), its sum put in a copy of my plain list, gives a list whose
+  sum is 3fc92390004c02e5edfb00d888aaacdabe41abc5c504b62ca33ce4f66be13c5a, the deputy's to the last digit.
+  So the other 702 lines are the same. DEDUCED, as before: my tree's packages are links three folders up.
+  The list summed again after the five files: the same sum, so no file of the five changed dist/.
+  Files: play/raw-lightgate/plain.txt, plain-as-if-not-linked.txt, notices-as-if-not-linked-against-mine.diff.
+
+The disk (MEASURED, sampled five times a second; free-falls.txt holds each new least)
+  before the build 863 MB. In the build, 2:53:23 to 2:53:27 PM MT: 844, 811, 782, 745, 711, 675, 644, 615,
+  582, 552, 511, 466, 429, 392, 359, 357. The least of the whole run is 357 MB, in the build: 7 MB over
+  the floor of 350 (n4204). After the build 522 MB, and 522 MB at the end of each file and at the end.
+  This time dist/ took 342 MB; on 609b3e776 it took none that df saw. UNKNOWN why; the same recipe.
+  The memory disk (/dev/shm): 3,258 MB free before the build and 3,258 MB at the end.
+
+MOVED afterwards, not removed (to make room for the next build): the gate's dist/, 703 files, the same sum
+  4810d973..., from out/work/water-wt/dist to /dev/shm/tools-moved/dist-gate-f4be589b9 (memory disk, where the
+  deputy's word put the dist of 609b3e776 this morning). It is not under out/work: that disk is the short one.
+
+The raw logs: play/raw-lightgate/ on this branch, one file per command (WHO, HEAD, TREE, BUILD MODE, PROOF
+SWITCH, FREE MB AT START, TIME, COMMAND, the output, WALL SECONDS, RC), with status.txt, free-least.txt,
+free-falls.txt and the script as it ran (lightgate-run.sh.txt).
+
+THE ANSWER TO n4205 (the change to vite.config.ts on the S1 head)
+  It does nothing but say the one line. MEASURED by reading the two versions: the same three places go to the
+  same copy step (copySoundPacks), which holds every check it held and throws where it threw; then one line
+  is said in every build, where before a line was said only with packs. With packs the index is read once
+  more, to count pieces and bytes; nothing is written. No check is loosened or removed.
+  What a build of main f4be589b9 plus my head prints with no pack (MEASURED, the recipe once on the merged
+  head 3c74a0a614c357508f6a1e2f4477d1ad47afe1f9, RC 0, 703 files, no audio file, sound/s1-raw4/):
+  [plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound
+  repo on this machine; the world of this build is silent
+  (one line in the log; cut in two here for the width). The line of showcase-facts stands beside it as before.
+  S1 merged clean onto f4be589b9: no file is on both sides. Main is merged in, not rebased; the new head is
+  3c74a0a614c357508f6a1e2f4477d1ad47afe1f9, tree 1c5c490da501593431fda99a344fbc4ef49f68b0, pushed.
+  On it, with no network and the credential unset: the 19 quick files with sound in the name, 323 of 323;
+  tsc 0; the tree check finds 0 files of sound. Its build differs from main's in four files: index.html and
+  three scripts (index, interface, walked). In that build the disk's least was 354 MB.
+  The quick list whole on the merged head was running when this was written: its counts follow.

@@ -1,0 +1,12 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 3c74a0a614c357508f6a1e2f4477d1ad47afe1f9
+TREE: 1c5c490da501593431fda99a344fbc4ef49f68b0
+FREE MB AT START: 861
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 3:00:55 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npx tsc --noEmit -p .
+---- output
+---- end of output
+WALL SECONDS: 4
+RC: 0

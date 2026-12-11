@@ -1,0 +1,22 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 3c74a0a614c357508f6a1e2f4477d1ad47afe1f9
+TREE: 1c5c490da501593431fda99a344fbc4ef49f68b0
+FREE MB AT START: 519
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 3:01:17 PM MT, Dec 11, 2026
+COMMAND: sh -c grep -a -n -i 'sound' /home/user/workspace/Swamp-Temple-Expedition/out/work/play/s1-raw4/8-build-working.txt | grep -v COMMAND; echo "files in dist: $(find dist -type f | wc -l)"; echo "dist/audio: $(ls -d dist/audio 2>/dev/null || echo none)"; echo "public/audio: $(ls -d public/audio 2>/dev/null || echo none)"; echo "with an ending of sound in dist: $(find dist -type f | grep -i -c -E '\.(wav|wave|flac|mp3|mp2|ogg|oga|opus|m4a|m4b|aac|aif|aiff|aifc|wma|caf|au|snd|mid|midi|weba|mka|amr|ac3|wv|ape|dsf|pcm)$')"; echo "named pack-NN or packs.json in dist: $(find dist -type f | grep -c -E '(^|/)(pack-[0-9]+\.[a-z0-9]+|packs\.json)$')"; echo "git status lines: $(git status --porcelain | wc -l)"
+---- output
+1:WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+6:SOUND_CREDENTIAL IN THIS SHELL: unset
+15:[plugin showcase-sound-packs] sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent
+17:[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+files in dist: 703
+dist/audio: none
+public/audio: none
+with an ending of sound in dist: 0
+named pack-NN or packs.json in dist: 0
+git status lines: 0
+---- end of output
+WALL SECONDS: 0
+RC: 0

@@ -1,0 +1,27 @@
+WHO: /root/tools_builder
+HEAD: f4be589b9cfe6b5724f8ab36e16ead31f271034b
+TREE: ca63d35268126d82e61be92bfa646fd5d7c2f1e4
+BUILD MODE: working (npm run build -- --mode working, once, RC 0)
+PROOF SWITCH: not on: the file's own text does not ask the address word catchup (0 lines); none set by me
+FREE MB AT START: 522
+TIME: 2:53:32 PM MT, Dec 11, 2026
+COMMAND: npm test -- src/scenes/escape/site-config.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/escape/site-config.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/site-config.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 374[2mms[22m[39m
+     [33m[2m✓[22m[39m is in the site as it is built, and a copy of that site's config without the key is caught [33m 329[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 21:53:32
+[2m   Duration [22m 1.63s[2m (transform 581ms, setup 0ms, import 1.02s, tests 374ms, environment 0ms)[22m
+
+---- end of output
+WALL SECONDS: 2
+RC: 0

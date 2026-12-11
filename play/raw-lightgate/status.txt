@@ -1,0 +1,20 @@
+MEMORY DISK FREE MB BEFORE BUILD: 3258
+FREE BEFORE BUILD: 863
+00-build-working RC 0 seconds 8 free 522
+FREE AFTER BUILD: 522
+FILES IN dist/: 703
+PLAIN LIST SHA-256: 4810d97300ba7cc4827b9d42fc779e2bcba7b98fa9718d6cd5560130980e251a
+dist/audio: none
+FILES WITH AN ENDING OF SOUND IN dist/: 0
+FILES NAMED pack-NN OR packs.json IN dist/: 0
+51-src-scenes-escape-site-config RC 0 seconds 2 free 522
+52-tests-scenes-near-held RC 0 seconds 140 free 522
+54-src-scenes-heart-held RC 0 seconds 50 free 522
+58-src-scenes-escape-gap-angles RC 0 seconds 34 free 522
+59-src-scenes-escape-gap-leads RC 0 seconds 51 free 522
+PLAIN LIST SHA-256 AFTER THE FILES: 4810d97300ba7cc4827b9d42fc779e2bcba7b98fa9718d6cd5560130980e251a
+git status lines at the end: 0
+MEMORY DISK FREE MB AT END: 3258
+FREE LEAST: 357
+FREE AT END: 522
+DONE

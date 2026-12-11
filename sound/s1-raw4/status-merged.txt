@@ -1,0 +1,8 @@
+1-tree-check RC 0 seconds 4 free 862
+3-tests-sound RC 0 seconds 75 free 861
+4-tsc RC 0 seconds 4 free 861
+8-build-working RC 0 seconds 18 free 519
+8b-the-build-of-sound RC 0 seconds 0 free 519
+FREE LEAST: 354
+FREE AT END: 519
+DONE

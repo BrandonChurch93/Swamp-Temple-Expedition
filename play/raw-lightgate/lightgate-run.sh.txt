@@ -1,0 +1,55 @@
+#!/bin/bash
+# The light gate of the mended head (n4204, the way of n4172): one working build, then the files named in FILES
+# (numbers of tests/SLOW-SET.txt, comment lines not counted), each once, by npm test -- <file>. No switch and no
+# variable of the tests is set here. After the build: the file count, the plain list (the two commands of n4116)
+# and every file of sound in dist/. Usage: FILES="51 52 54 58 59" bash lightgate-run.sh
+WT=/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+RAW=/home/user/workspace/Swamp-Temple-Expedition/out/work/play/lightgate-raw
+mkdir -p "$RAW"; cd "$WT" || exit 9
+free_mb() { df -m "$WT" | tail -1 | awk '{print $4}'; }
+HEAD=$(git rev-parse HEAD); TREE=$(git rev-parse 'HEAD^{tree}')
+echo "$(free_mb)" > "$RAW/free-least.txt"
+( while true; do f=$(free_mb); l=$(cat "$RAW/free-least.txt"); [ "$f" -lt "$l" ] && { echo "$f" > "$RAW/free-least.txt"; echo "$(TZ=America/Boise date +%-I:%M:%S) $f" >> "$RAW/free-falls.txt"; }; [ "$f" -lt 350 ] && { echo "WATCH: free $f MB, under 350: the run is stopped" >> "$RAW/status.txt"; touch "$RAW/STOP"; pkill -f vitest; pkill -f "vite.js build"; }; sleep 0.2; done ) &
+SAMPLER=$!
+: > "$RAW/status.txt"
+run() { # name, proof line, command...
+  local name=$1 proof=$2; shift 2
+  local log="$RAW/$name.txt" t0=$(date +%s)
+  { echo "WHO: /root/tools_builder"; echo "HEAD: $HEAD"; echo "TREE: $TREE"
+    echo "BUILD MODE: $BUILDLINE"; echo "PROOF SWITCH: $proof"
+    echo "FREE MB AT START: $(free_mb)"
+    echo "TIME: $(TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d, %Y')"; echo "COMMAND: $*"; echo "---- output"; } > "$log"
+  "$@" >> "$log" 2>&1; local rc=$?
+  { echo "---- end of output"; echo "WALL SECONDS: $(( $(date +%s) - t0 ))"; echo "RC: $rc"; } >> "$log"
+  echo "$name RC $rc seconds $(( $(date +%s) - t0 )) free $(free_mb)" >> "$RAW/status.txt"
+  return $rc
+}
+echo "MEMORY DISK FREE MB BEFORE BUILD: $(df -m /dev/shm | tail -1 | awk '{print $4}')" >> "$RAW/status.txt"
+echo "FREE BEFORE BUILD: $(free_mb)" >> "$RAW/status.txt"
+BUILDLINE="this log is the build: npm run build -- --mode working"
+run 00-build-working "not on: no address is opened by a build; none set by me" npm run build -- --mode working; BRC=$?
+BUILDLINE="working (npm run build -- --mode working, once, RC $BRC)"
+F=$(free_mb); echo "FREE AFTER BUILD: $F" >> "$RAW/status.txt"
+if [ -d dist ]; then
+  ( cd dist && find . -type f | sort | xargs sha256sum ) > "$RAW/list.txt"
+  sed 's|  \./|  |' "$RAW/list.txt" | LC_ALL=C sort -k2 > "$RAW/plain.txt"
+  { echo "FILES IN dist/: $(wc -l < "$RAW/plain.txt")"; echo "PLAIN LIST SHA-256: $(sha256sum < "$RAW/plain.txt" | cut -d' ' -f1)"
+    echo "dist/audio: $(ls -d dist/audio 2>/dev/null || echo none)"
+    echo "FILES WITH AN ENDING OF SOUND IN dist/: $(find dist -type f | grep -i -c -E '\.(wav|wave|flac|mp3|mp2|ogg|oga|opus|m4a|m4b|aac|aif|aiff|aifc|wma|caf|au|snd|mid|midi|weba|mka|amr|ac3|wv|ape|dsf|pcm)$')"
+    echo "FILES NAMED pack-NN OR packs.json IN dist/: $(find dist -type f | grep -c -E '(^|/)(pack-[0-9]+\.[a-z0-9]+|packs\.json)$')"; } >> "$RAW/status.txt"
+fi
+if [ "$BRC" -ne 0 ] || [ "$F" -le 350 ]; then echo "STOPPED: build RC $BRC, free $F" >> "$RAW/status.txt"; kill $SAMPLER; echo DONE >> "$RAW/status.txt"; exit 1; fi
+for n in $FILES; do
+  f=$(grep -v '^#' tests/SLOW-SET.txt | sed -n "${n}p" | awk '{print $1}')
+  [ -f "$f" ] || { echo "$n NOT RUN: no file $f" >> "$RAW/status.txt"; continue; }
+  asks=$(grep -c -i -E 'catchup|CATCH_UP' "$f")
+  if [ "$asks" -eq 0 ]; then proof="not on: the file's own text does not ask the address word catchup (0 lines); none set by me"; else proof="the file's own text asks the address word catchup ($asks lines); none set by me"; fi
+  if [ "$(free_mb)" -le 350 ]; then echo "$n NOT RUN: free $(free_mb)" >> "$RAW/status.txt"; continue; fi
+  [ -e "$RAW/STOP" ] && { echo "$n NOT RUN: the watch stopped the run" >> "$RAW/status.txt"; continue; }
+  run "$n-$(echo "$f" | sed -e "s/\.test\..*//" -e "s,/,-,g")" "$proof" npm test -- "$f"
+done
+if [ -d dist ]; then echo "PLAIN LIST SHA-256 AFTER THE FILES: $( ( cd dist && find . -type f | sort | xargs sha256sum ) | sed 's|  \./|  |' | LC_ALL=C sort -k2 | sha256sum | cut -d' ' -f1)" >> "$RAW/status.txt"; fi
+echo "git status lines at the end: $(git status --porcelain | wc -l)" >> "$RAW/status.txt"
+kill $SAMPLER
+echo "MEMORY DISK FREE MB AT END: $(df -m /dev/shm | tail -1 | awk '{print $4}')" >> "$RAW/status.txt"
+echo "FREE LEAST: $(cat "$RAW/free-least.txt")" >> "$RAW/status.txt"; echo "FREE AT END: $(free_mb)" >> "$RAW/status.txt"; echo DONE >> "$RAW/status.txt"
