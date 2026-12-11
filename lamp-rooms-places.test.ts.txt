@@ -1,0 +1,41 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { lightOf } from '../../src/hands/light.ts';
+import { handsOf } from '../../src/hands/shapes.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+import { areaAt, areasOf } from '../../src/world/index.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const config = readRawConfig(root) as any;
+const layout = JSON.parse(readFileSync(resolve(root, config.world.layout.path), 'utf8'));
+const areas = areasOf(layout);
+const world = makeWorld(readWalkSources(root), gatherSystems());
+const f = (p: readonly number[] | null) => (p ? p.map((v) => v.toFixed(2)).join(', ') : 'null');
+const still = stillInputs(world);
+const plan = JSON.parse(readFileSync(resolve(root, 'out/work/prev/lamp-rooms-plan.json'), 'utf8'));
+
+describe('the plan of the rooms by node', () => {
+  it('says where the head and the flame are at each frame of the plan', () => {
+    const out: string[] = [];
+    for (const [name, run] of Object.entries(plan) as [string, any][]) {
+      const by = new Map<number, any>(run.inputs.map((i: any) => [i.tick, i]));
+      let state = makeState(world, config.seed, run.preset);
+      const want = new Set<number>(run.frames.map((i: number) => i * 2));
+      const last = Math.max(...want);
+      const say = () => { const head = state.walker.head.p; const flame = lightOf(world, handsOf(state)); out.push(`PLACE ${name} tick ${state.tick}: head ${f(head)} in area ${areaAt(areas, head)?.id}; flame ${f(flame)} in area ${flame ? areaAt(areas, flame)?.id : '-'}; from the head to the flame ${flame ? Math.hypot(flame[0] - head[0], flame[1] - head[1], flame[2] - head[2]).toFixed(2) : '-'} m`); };
+      if (want.has(state.tick)) say();
+      while (state.tick < last) {
+        const i = by.get(state.tick) ?? {};
+        state = stepState(world, state, { ...still, hands: { main: still.hands.main, other: { ...still.hands.other, ...(i.hands?.other ?? {}) } }, grip: { main: false, other: i.grip?.other === true }, move: { forward: i.move?.forward ?? 0, right: 0, run: false }, turnDeg: 0 }).state;
+        if (want.has(state.tick)) say();
+      }
+    }
+    console.log(out.join('\n'));
+    expect(1).toBe(1);
+  });
+});

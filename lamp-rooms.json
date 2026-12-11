@@ -1,0 +1,509 @@
+{
+ "site": "/dev/shm/look/build-lamp",
+ "size": {
+  "width": 480,
+  "height": 270
+ },
+ "browser": "159.0.8154.6",
+ "rooms": [
+  {
+   "name": "roots",
+   "preset": "roots",
+   "walkTicks": 0,
+   "worldDrawn": true,
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frames": [
+    {
+     "what": "clean",
+     "view": null,
+     "group": null,
+     "frame": 0,
+     "tick": 0,
+     "set": {
+      "diagnostic": null,
+      "standIn": false
+     },
+     "recordDiagnostic": null,
+     "recordLightGroup": null,
+     "carriedLight": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "b515a7506e8299173a0ae12e287435935d07d2bc7641eff98705cb944273a177",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      86.64,
+      74.46,
+      58.68
+     ],
+     "meanLuma": 75.91,
+     "medianLuma": 71.06,
+     "lowTenthLuma": 24.63,
+     "topTenthLuma": 137.29,
+     "percentUnder8": 0.6,
+     "percentUnder26": 11.2,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      103.82,
+      74.49,
+      49.42
+     ],
+     "firstRowsHalf": 74.2,
+     "lastRowsHalf": 77.63
+    },
+    {
+     "what": "light",
+     "view": "light",
+     "group": null,
+     "frame": 0,
+     "tick": 0,
+     "set": {
+      "diagnostic": "light",
+      "standIn": true
+     },
+     "recordDiagnostic": "light",
+     "recordLightGroup": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "a4acdb8671a48281c80328e38087c4a402d187359f4d1b9acd72868ac7d6c34e",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      15.41,
+      11.65,
+      8.36
+     ],
+     "meanLuma": 12.21,
+     "medianLuma": 9.86,
+     "lowTenthLuma": 3,
+     "topTenthLuma": 22.75,
+     "percentUnder8": 39.2,
+     "percentUnder26": 93.3,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      14.58,
+      10.99,
+      11.07
+     ],
+     "firstRowsHalf": 12.5,
+     "lastRowsHalf": 11.92
+    },
+    {
+     "what": "light lantern",
+     "view": "light",
+     "group": "lantern",
+     "frame": 0,
+     "tick": 0,
+     "set": {
+      "diagnostic": "light",
+      "standIn": true,
+      "lightGroup": "lantern"
+     },
+     "recordDiagnostic": "light",
+     "recordLightGroup": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "7a6d66ad12afa86e9421fa23b399477a9756f4ec5e5227e57d5ade539545beed",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      2.73,
+      1.22,
+      0.47
+     ],
+     "meanLuma": 1.49,
+     "medianLuma": 0,
+     "lowTenthLuma": 0,
+     "topTenthLuma": 4.63,
+     "percentUnder8": 96.8,
+     "percentUnder26": 99.9,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      0,
+      0.88,
+      3.58
+     ],
+     "firstRowsHalf": 1.48,
+     "lastRowsHalf": 1.49
+    },
+    {
+     "what": "light openings",
+     "view": "light",
+     "group": "openings",
+     "frame": 0,
+     "tick": 0,
+     "set": {
+      "diagnostic": "light",
+      "standIn": true,
+      "lightGroup": "openings"
+     },
+     "recordDiagnostic": "light",
+     "recordLightGroup": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "a4acdb8671a48281c80328e38087c4a402d187359f4d1b9acd72868ac7d6c34e",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      15.41,
+      11.65,
+      8.36
+     ],
+     "meanLuma": 12.21,
+     "medianLuma": 9.86,
+     "lowTenthLuma": 3,
+     "topTenthLuma": 22.75,
+     "percentUnder8": 39.2,
+     "percentUnder26": 93.3,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      14.58,
+      10.99,
+      11.07
+     ],
+     "firstRowsHalf": 12.5,
+     "lastRowsHalf": 11.92
+    },
+    {
+     "what": "light sun",
+     "view": "light",
+     "group": "sun",
+     "frame": 0,
+     "tick": 0,
+     "set": {
+      "diagnostic": "light",
+      "standIn": true,
+      "lightGroup": "sun"
+     },
+     "recordDiagnostic": "light",
+     "recordLightGroup": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "7a6d66ad12afa86e9421fa23b399477a9756f4ec5e5227e57d5ade539545beed",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      2.73,
+      1.22,
+      0.47
+     ],
+     "meanLuma": 1.49,
+     "medianLuma": 0,
+     "lowTenthLuma": 0,
+     "topTenthLuma": 4.63,
+     "percentUnder8": 96.8,
+     "percentUnder26": 99.9,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      0,
+      0.88,
+      3.58
+     ],
+     "firstRowsHalf": 1.48,
+     "lastRowsHalf": 1.49
+    },
+    {
+     "what": "light sky",
+     "view": "light",
+     "group": "sky",
+     "frame": 0,
+     "tick": 0,
+     "set": {
+      "diagnostic": "light",
+      "standIn": true,
+      "lightGroup": "sky"
+     },
+     "recordDiagnostic": "light",
+     "recordLightGroup": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "7a6d66ad12afa86e9421fa23b399477a9756f4ec5e5227e57d5ade539545beed",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      2.73,
+      1.22,
+      0.47
+     ],
+     "meanLuma": 1.49,
+     "medianLuma": 0,
+     "lowTenthLuma": 0,
+     "topTenthLuma": 4.63,
+     "percentUnder8": 96.8,
+     "percentUnder26": 99.9,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      0,
+      0.88,
+      3.58
+     ],
+     "firstRowsHalf": 1.48,
+     "lastRowsHalf": 1.49
+    },
+    {
+     "what": "light dusk",
+     "view": "light",
+     "group": "dusk",
+     "frame": 0,
+     "tick": 0,
+     "set": {
+      "diagnostic": "light",
+      "standIn": true,
+      "lightGroup": "dusk"
+     },
+     "recordDiagnostic": "light",
+     "recordLightGroup": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "7a6d66ad12afa86e9421fa23b399477a9756f4ec5e5227e57d5ade539545beed",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      2.73,
+      1.22,
+      0.47
+     ],
+     "meanLuma": 1.49,
+     "medianLuma": 0,
+     "lowTenthLuma": 0,
+     "topTenthLuma": 4.63,
+     "percentUnder8": 96.8,
+     "percentUnder26": 99.9,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      0,
+      0.88,
+      3.58
+     ],
+     "firstRowsHalf": 1.48,
+     "lastRowsHalf": 1.49
+    }
+   ],
+   "notes": []
+  },
+  {
+   "name": "logrun-roots.carried",
+   "preset": "logrun",
+   "state": "the lantern carried (on the belt)",
+   "lantern": "carried",
+   "worldDrawn": true,
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frames": [
+    {
+     "what": "clean",
+     "frame": 225,
+     "tick": 450,
+     "recordDiagnostic": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "33f8bfcfaa1dd0e384c1344fdd7ffe6038956b154bd10d0d9791b78c46259aa3",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      125.8,
+      115.63,
+      95
+     ],
+     "meanLuma": 116.3,
+     "medianLuma": 113.89,
+     "lowTenthLuma": 77.6,
+     "topTenthLuma": 158.61,
+     "percentUnder8": 0,
+     "percentUnder26": 0,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      102.97,
+      121.78,
+      124.15
+     ],
+     "firstRowsHalf": 124.43,
+     "lastRowsHalf": 108.17
+    },
+    {
+     "what": "clean",
+     "frame": 450,
+     "tick": 900,
+     "recordDiagnostic": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "7f7f0db75502b935a0fc2305e8f6ee222e8b96e8ab36dbdffcf3cd013bb25113",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      77.1,
+      71.56,
+      61.64
+     ],
+     "meanLuma": 72.02,
+     "medianLuma": 67.09,
+     "lowTenthLuma": 24.43,
+     "topTenthLuma": 129.85,
+     "percentUnder8": 1.2,
+     "percentUnder26": 11.1,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      56.17,
+      108.63,
+      51.28
+     ],
+     "firstRowsHalf": 67.96,
+     "lastRowsHalf": 76.09
+    }
+   ],
+   "notes": []
+  },
+  {
+   "name": "flooded.carried",
+   "preset": "flooded",
+   "state": "the lantern carried (in the other hand)",
+   "lantern": "carried",
+   "worldDrawn": true,
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frames": [
+    {
+     "what": "clean",
+     "frame": 0,
+     "tick": 0,
+     "recordDiagnostic": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "ff08952ba8d70f80bd9db0659161fe2864abd2503442c82c53c2644b25be7fa6",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      49.48,
+      40.65,
+      26.67
+     ],
+     "meanLuma": 41.52,
+     "medianLuma": 32.71,
+     "lowTenthLuma": 17.35,
+     "topTenthLuma": 76.62,
+     "percentUnder8": 1.1,
+     "percentUnder26": 32.6,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      41.48,
+      43.72,
+      39.37
+     ],
+     "firstRowsHalf": 47.03,
+     "lastRowsHalf": 36.02
+    },
+    {
+     "what": "clean",
+     "frame": 325,
+     "tick": 650,
+     "recordDiagnostic": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "7f549e6a16e961d53fbfeb75285285ad97d3d148c5c5c5b8c834637ea855d3d3",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      64.34,
+      52.45,
+      34.65
+     ],
+     "meanLuma": 53.69,
+     "medianLuma": 51.54,
+     "lowTenthLuma": 20.92,
+     "topTenthLuma": 84.75,
+     "percentUnder8": 2.6,
+     "percentUnder26": 13.5,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      57.88,
+      48.69,
+      54.51
+     ],
+     "firstRowsHalf": 50.82,
+     "lastRowsHalf": 56.57
+    }
+   ],
+   "notes": []
+  },
+  {
+   "name": "flooded.letgo",
+   "preset": "flooded",
+   "state": "the lantern let go at ticks 1 to 10; it lies on the bed under the water behind the walker",
+   "lantern": "not carried, 3.7 m behind",
+   "worldDrawn": true,
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frames": [
+    {
+     "what": "clean",
+     "frame": 325,
+     "tick": 650,
+     "recordDiagnostic": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "1e1579549c4c29a74f73a5316fa97baca4630b1cfacacf983998ff1670ae7daf",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      37.62,
+      34.21,
+      24.5
+     ],
+     "meanLuma": 34.23,
+     "medianLuma": 30.2,
+     "lowTenthLuma": 11.07,
+     "topTenthLuma": 57.7,
+     "percentUnder8": 4.2,
+     "percentUnder26": 39,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      45.38,
+      28.16,
+      29.16
+     ],
+     "firstRowsHalf": 33.51,
+     "lastRowsHalf": 34.96
+    }
+   ],
+   "notes": []
+  },
+  {
+   "name": "sideroom.carried",
+   "preset": "sideroom",
+   "state": "the lantern carried (on the belt)",
+   "lantern": "carried",
+   "worldDrawn": true,
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frames": [
+    {
+     "what": "clean",
+     "frame": 0,
+     "tick": 0,
+     "recordDiagnostic": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "29f927db46f1a767b766c756b0aac7a76d2bb7b8b11490a9ae289477a03f609f",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      59.02,
+      48.94,
+      31.05
+     ],
+     "meanLuma": 49.79,
+     "medianLuma": 40.33,
+     "lowTenthLuma": 14.84,
+     "topTenthLuma": 109.21,
+     "percentUnder8": 1.9,
+     "percentUnder26": 36.4,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      72.6,
+      49.3,
+      27.47
+     ],
+     "firstRowsHalf": 52.26,
+     "lastRowsHalf": 47.32
+    }
+   ],
+   "notes": []
+  }
+ ]
+}
