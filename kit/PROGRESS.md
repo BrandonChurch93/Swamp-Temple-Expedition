@@ -3034,6 +3034,7 @@ none
 - Dec 10, 2026, 10:20 PM MT: Landed, by addendum 019: batch 67, agent/scenes-far-gap 00bd76603 merged into main: far's kerb before the round door's last gap, a stand-in: units.escape.build.gapSteerInM 0.45; at 0 as it was
 - Dec 10, 2026, 10:22 PM MT: Landed, by addendum 019: batch 68, agent/creatures-mercy 3b670df67 merged into main: creatures' mercy, a stand-in: creatures.spider.build.mercySetBacks 2; after two set-backs the spider sets nobody back, falls only to hits
 - Dec 10, 2026, 10:22 PM MT: Landed, by addendum 019: batch 69, agent/hands-far-words-case 2bd35b758 merged into main: hands' case of the far words reads the lift from config, held between 0 and 0.05, the lead's way (a)
+- Dec 10, 2026, 10:23 PM MT: Recorded: the lists grown by the group; gap.test.ts 52 s and spider-mercy-person.test.ts 170 s slow by their builders' seconds; tests/hands/reading.test.mjs placed at 572 s by hands' run.
 
 ## From planning (Dec 1, 2026)
 

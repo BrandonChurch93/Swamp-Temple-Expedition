@@ -44,11 +44,12 @@ src/perform/person.test.ts 179 s
 src/walk/person.test.ts 138 s
 src/hands/far-words.test.ts 90 s
 src/scenes/escape/slow.test.ts 49 s
-src/scenes/escape/gap.test.ts 52 s
 src/scenes/landing/boat-way.test.ts 47 s
 tests/core/ending.test.ts 45 s
 src/hands/order.test.ts 39 s
 tests/creatures/spider-late.test.ts 133 s
 src/walk/person-route-keys.test.ts 146 s
-tests/hands/reading.test.mjs UNKNOWN s (a page file of vitest.config.ts; no run of it measured yet)
+src/scenes/escape/gap.test.ts 52 s
+tests/creatures/spider-mercy-person.test.ts 170 s
+tests/hands/reading.test.mjs 572 s (hands' whole run on 930c193f2, its seconds file read; a page file of vitest.config.ts)
 src/scenes/escape/site-config.test.ts UNKNOWN s (a built-site file: it wants dist/ built; under 20 s in perform's run on c7cea4436; here on the lead's word of 9:08 PM, Dec 10; run on each packet's built files)

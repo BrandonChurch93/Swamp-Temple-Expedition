@@ -124,8 +124,10 @@ src/walk/wet.test.ts
 src/walk/wordswait.test.ts
 tests/core/capture-lib.test.mjs
 tests/core/carried-light.test.ts
+tests/core/catch-up.test.ts
 tests/core/config-paths.test.ts
 tests/core/desktop-focus.test.ts
+tests/core/desktop-return.test.ts
 tests/core/desktop.test.ts
 tests/core/flash.test.ts
 tests/core/font-pairs.test.mjs
@@ -164,6 +166,7 @@ tests/creatures/alligator.test.ts
 tests/creatures/fish.test.ts
 tests/creatures/passes.test.ts
 tests/creatures/spider-flood.test.ts
+tests/creatures/spider-mercy.test.ts
 tests/creatures/spider-model.test.ts
 tests/creatures/spider-person.test.ts
 tests/creatures/spider-rows.test.ts
