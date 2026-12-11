@@ -1,0 +1,5 @@
+the row at d12e29ab7: state stand-in, 4 file(s): public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb c14bb75c7c39; public/models/escape/made/models.json 7f8a12b20f60; src/scenes/escape/draw.ts 93ed15e7f514; src/scenes/escape/made.ts c4c9d523ab61
+the row as it stands now, held against those sums: {"verdict":"passes","term":null,"why":"3 of its file(s) new, changed or gone since the sums kept of its stand-in"}
+the row at c7636729f: state stand-in, 5 file(s): public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb c14bb75c7c39; public/models/escape/made/models.json 7f8a12b20f60; src/scenes/escape/draw.ts 6d41c3c769d1; src/scenes/escape/made.ts 250e7d7a9dd8; src/scenes/escape/torrents.ts 433bac63f3a8
+the row as it stands now, held against those sums: {"verdict":"relabel","term":"a","why":"each of its 5 file(s) stands at the sum kept of its stand-in: nothing is new or changed"}
+the row as the command wrote it now: {"verdict":"relabel","term":"a","why":"each of its 5 file(s) stands at the sum kept of its stand-in: nothing is new or changed"}

@@ -1,0 +1,31 @@
+diff --git a/src/scenes/escape/parts.json b/src/scenes/escape/parts.json
+index 281d1e499..3a96802e8 100644
+--- a/src/scenes/escape/parts.json
++++ b/src/scenes/escape/parts.json
+@@ -106,16 +106,23 @@
+       "id": "escape.torrents-through-the-side-walls-of-the-hall",
+       "name": "Torrents through the side walls of the hall",
+       "method": "Rooms that break",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
+           "public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb",
+           "public/models/escape/made/models.json",
+           "src/scenes/escape/draw.ts",
+           "src/scenes/escape/made.ts",
+           "src/scenes/escape/torrents.ts"
+-        ]
++        ],
++        "planned": {
++          "file": "kit/03-METHOD.md",
++          "heading": "Rooms that break",
++          "words": [
++            "torrents through the walls as particles from the tick and the seed"
++          ]
++        }
+       }
+     }
+   ]

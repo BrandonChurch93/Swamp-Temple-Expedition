@@ -1,0 +1,42 @@
+HEAD c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 + the turn uncommitted (git status --short:  M parts/PARTS.json; M src/scenes/escape/parts.json;); 09:28:52 AM MT
+$ npm test -- src/scenes/escape/made.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/escape/made.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/escape-record
+
+ ❯  others  src/scenes/escape/made.test.ts (9 tests | 1 failed) 39194ms
+     ✓ reads the table the config names (`units.escape.build.stone.models`), and a table read from another place is caught 3ms
+     ✓ names for every row a binary glTF 2 beside the table, its bytes and its hash the table's, under the hosted size, wearing only surfaces the look holds; and a changed byte is caught 133ms
+     ✓ lays every file in its own thing's box of the layout, no farther out of it and no shorter of it than the config lets a stone stand proud; a file moved, one that does not fill its box, or one under the id of no thing is caught 123ms
+     ✓ is drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof's hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in 296ms
+     ✓ holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table's and inside the area it names, off the walker's way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught  713ms
+     ✓ names in each smaller set the same things under the same file names, each a file beside its table and no heavier than the full set's; a set that lacks a thing is caught 4ms
+     ✓ hands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught  37227ms
+     ✓ with the wave's file drawn the made files of the blocks and the boat stand, at every state, at every stage of the fall and at every place of the boat, exactly where they stood before the wave had a file, and the wave alone stands otherwise; a drawing that moves them as the wave is moved, one that leaves one of them out and a try in which the wave is never drawn beside them are caught  679ms
+     × gives a handed-in file the flag of a stand-in exactly where its row reads stand-in (the torrents), and calls a flag that does not match its row a fault, both ways: a file that carries the flag while its row reads built, and one that carries none while its row reads stand-in 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/scenes/escape/made.test.ts > the made things of the escape > gives a handed-in file the flag of a stand-in exactly where its row reads stand-in (the torrents), and calls a flag that does not match its row a fault, both ways: a file that carries the flag while its row reads built, and one that carries none while its row reads stand-in
+AssertionError: expected 0 to be greater than 0
+ ❯ src/scenes/escape/made.test.ts:424:28
+    422|     const waiting = handedIn.filter((row) => stateOf(row.part) === wai…
+    423|     const plain = handedIn.find((row) => stateOf(row.part) === built &…
+    424|     expect(waiting.length).toBeGreaterThan(0);
+       |                            ^
+    425|     expect(plain).toBeDefined();
+    426|     // The word is read from the list handed in, and it is the config'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  16:28:53
+   Duration  43.07s (transform 1.21s, setup 0ms, import 3.63s, tests 39.19s, environment 0ms)
+
+RC: 1
+SECONDS: 44
