@@ -1,0 +1,450 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-10 07:04:19 PM MT
+HEAD: 4ff7a64e6efa6ccecf99a42c127af06dc5aeb190 (branch ); git status --short: 0 lines
+COMMAND: node out/work/roomwater-play/frame/peek.mjs
+----
+{
+ "keys": [
+  "tick",
+  "seconds",
+  "followsRealTime",
+  "seed",
+  "preset",
+  "presetBuilt",
+  "presetLacks",
+  "scene",
+  "standIn",
+  "inputsRun",
+  "walker",
+  "slots"
+ ],
+ "walker": {
+  "rig": {
+   "p": [
+    3.1,
+    -1.1,
+    75.19
+   ],
+   "yawDeg": -5.0263
+  },
+  "head": {
+   "p": [
+    3.1,
+    0.55,
+    75.19
+   ],
+   "q": [
+    0,
+    -0.0438,
+    0,
+    0.999
+   ]
+  },
+  "hands": {
+   "main": {
+    "p": "[3]",
+    "q": "[4]"
+   },
+   "other": {
+    "p": "[3]",
+    "q": "[4]"
+   }
+  },
+  "grip": {
+   "main": false,
+   "other": false
+  },
+  "feet": [
+   3.1,
+   -1.1,
+   75.19
+  ],
+  "waterYM": null,
+  "depthM": 0,
+  "gait": "still",
+  "setBack": null,
+  "flashTicks": 0,
+  "table": {
+   "at": "landing.boat",
+   "tools": {
+    "machete": "found",
+    "lantern": "found",
+    "disc": "found",
+    "idol": "found"
+   },
+   "seconds": {
+    "machete": 0,
+    "lantern": 0,
+    "disc": 0,
+    "idol": 0
+   },
+   "lies": {},
+   "hits": 0,
+   "fight": 0,
+   "seed": 1936
+  }
+ },
+ "hands": {
+  "hands": {
+   "main": {
+    "pose": {
+     "p": "[3]",
+     "q": "[4]"
+    },
+    "closed": false,
+    "holds": null
+   },
+   "other": {
+    "pose": {
+     "p": "[3]",
+     "q": "[4]"
+    },
+    "closed": false,
+    "holds": null
+   }
+  },
+  "things": {
+   "machete": {
+    "place": "found",
+    "pose": {
+     "p": "[3]",
+     "q": "[4]"
+    },
+    "loose": false,
+    "lastHand": null
+   },
+   "lantern": {
+    "place": "found",
+    "pose": {
+     "p": "[3]",
+     "q": "[4]"
+    },
+    "loose": false,
+    "lastHand": null
+   },
+   "disc": {
+    "place": "found",
+    "pose": {
+     "p": "[3]",
+     "q": "[4]"
+    },
+    "loose": false,
+    "lastHand": null
+   },
+   "idol": {
+    "place": "found",
+    "pose": {
+     "p": "[3]",
+     "q": "[4]"
+    },
+    "loose": false,
+    "lastHand": null
+   }
+  },
+  "body": {
+   "feet": [
+    3.1,
+    -1.1,
+    75.216
+   ],
+   "yawDeg": -5.0263,
+   "eyesUpM": 1.65
+  },
+  "rides": {
+   "machete": [
+    3.2992,
+    -0.15,
+    75.2335
+   ],
+   "lantern": [
+    2.9008,
+    -0.15,
+    75.1985
+   ]
+  },
+  "blade": null,
+  "light": null,
+  "messages": [
+   {
+    "row": "machete.take",
+    "thing": "machete",
+    "text": "Take the machete.",
+    "letterHeightM": 0.035,
+    "shownTicks": 24,
+    "goesInTicks": null,
+    "id": "machete.take",
+    "floats": "beside",
+    "at": [
+     3.4243,
+     0.67,
+     64.3567
+    ],
+    "showing": true,
+    "why": "the machete waits to be taken"
+   },
+   {
+    "row": "lantern.take",
+    "thing": "lantern",
+    "text": "Take the lantern.",
+    "letterHeightM": 0.035,
+    "shownTicks": 24,
+    "goesInTicks": null,
+    "id": "lantern.take",
+    "floats": "beside",
+    "at": [
+     3.1446,
+     0.15,
+     64.2661
+    ],
+    "showing": true,
+    "why": "the lantern waits to be taken"
+   },
+   {
+    "row": "machete.dropped",
+    "thing": "machete",
+    "text": "Pick up your machete.",
+    "letterHeightM": 0.035,
+    "shownTicks": 0,
+    "goesInTicks": null,
+    "id": "machete.dropped",
+    "floats": "above",
+    "at": null,
+    "showing": false,
+    "why": "the machete does not lie on the ground"
+   },
+   {
+    "row": "machete.dropped",
+    "thing": "machete",
+    "text": "Pick up your machete.",
+    "letterHeightM": 0.035,
+    "shownTicks": 0,
+    "goesInTicks": null,
+    "id": "machete.dropped.shutWay",
+    "floats": "shut way",
+    "at": null,
+    "showing": false,
+    "why": "the walker is not at the shut way forward without it"
+   },
+   {
+    "row": "machete.dropped",
+    "thing": "machete",
+    "text": "Pick up your machete.",
+    "letterHeightM": 0.035,
+    "shownTicks": 0,
+    "goesInTicks": null,
+    "id": "machete.dropped.far",
+    "floats": "far",
+    "at": null,
+    "showing": false,
+    "why": "the walker has not gone more than 4 m from it while it lay"
+   },
+   {
+    "row": "lantern.dropped",
+    "thing": "lantern",
+    "text": "Pick up your lantern.",
+    "letterHeightM": 0.035,
+    "shownTicks": 0,
+    "goesInTicks": null,
+    "id": "lantern.dropped",
+    "floats": "above",
+    "at": null,
+    "showing": false,
+    "why": "the lantern does not lie on the ground"
+   }
+  ],
+  "far": {}
+ },
+ "slots": [
+  "boardwalk",
+  "causeway",
+  "crossing",
+  "escape",
+  "flooded",
+  "gate",
+  "heart",
+  "landing",
+  "logrun",
+  "roots",
+  "sideroom",
+  "waters",
+  "hands",
+  "alligator",
+  "spider"
+ ],
+ "info": {
+  "name": "Swamp Temple Expedition",
+  "mode": "live",
+  "frameRate": {
+   "film": 30,
+   "preview": 30,
+   "capture": 30
+  },
+  "tickHz": 60,
+  "physicsSubsteps": 2,
+  "format": {
+   "name": "window",
+   "width": 160,
+   "height": 90
+  },
+  "host": {
+   "topPage": true,
+   "xr": "{feature,allowed,says}"
+  },
+  "shown": {
+   "frames": 6,
+   "width": 160,
+   "height": 90,
+   "gathered": 5,
+   "rest": 0,
+   "whole": 0,
+   "refused": 0,
+   "lost": 0
+  },
+  "window": {
+   "fills": true,
+   "cssWidth": 160,
+   "cssHeight": 90,
+   "devicePixelRatio": 1,
+   "caps": "{maxPixelRatio,maxPixels}"
+  },
+  "formats": {
+   "preview": "{width,height,fps}",
+   "sceneStill": "{width,height}",
+   "final": "{width,height}"
+  },
+  "tier": {
+   "name": "rough",
+   "samples": 1
+  },
+  "tiers": {
+   "rough": 1,
+   "preview": 4,
+   "film": 16
+  },
+  "shutterSeconds": 0.0167,
+  "diagnostic": null,
+  "diagnostics": {
+   "names": "[12]",
+   "built": "[7]",
+   "notBuilt": "[5]"
+  },
+  "preset": "start",
+  "presets": [
+   "{name,what,built}",
+   "{name,what,built}",
+   "{name,what,built}",
+   "{name,what,built}",
+   "{name,what,built}",
+   "{name,what,built}"
+  ],
+  "seed": 1936,
+  "world": {
+   "drawn": true,
+   "state": true,
+   "drawings": "[15]",
+   "reachedBy": "{world,testscene}",
+   "device": "{name,used,keys}",
+   "headset": "{name,used,inSession,frames,drawnInto,framesDrawn,passes,colour,way,turn,turnWord}",
+   "byDefault": "{live,autopilot,capture,probe}",
+   "part": null,
+   "autopilot": "{word,take,loaded,endTick,ended,fault,packed,bytes}"
+  },
+  "hashes": {
+   "commit": "4ff7a64e6efa6ccecf99a42c127af06dc5aeb190",
+   "commitDirty": false,
+   "config": "7914766d7b2f8e1c1ae4d00d8af40322bbc8728b4e811c15b0b63a5ea162c5b1",
+   "layout": "1f699fd336d97f272fd7e03721def2e6fea1c7ebc5d73abc02c2c95f105f3961",
+   "inventory": "03a2ea5bc6fa2c2f2db6b4d9678fa3ca787db45f5d0ca63bdcb7be19bfeb0e80"
+  },
+  "versions": {
+   "app": "0.0.0",
+   "three": "0.185.0",
+   "vite": "8.4.1",
+   "typescript": "7.0.2"
+  },
+  "installedNotInPage": {
+   "@iwsdk/core": "1.1.0"
+  },
+  "standIns": [
+   "{part,unit,pieces,flaggedIn}",
+   "{part,unit,pieces,flaggedIn}",
+   "{part,unit,pieces,flaggedIn}",
+   "{part,unit,pieces,flaggedIn}",
+   "{part,unit,pieces,flaggedIn}",
+   "{part,unit,pieces,flaggedIn}"
+  ],
+  "scene": {
+   "name": "world",
+   "standIn": true,
+   "things": 342,
+   "standIns": 23,
+   "standInParts": "[23]",
+   "modelParts": "[321]",
+   "waterParts": "[0]",
+   "waterWithout": "[0]",
+   "rigParts": "[2]",
+   "lookDraws": true,
+   "words": 2,
+   "wordsDrawn": "[2]",
+   "wordsFilled": 2,
+   "models": 326,
+   "modelsDrawn": "{named,drawn,loading,failed,lightGroups,lookWithout}",
+   "shapesBuilt": 14,
+   "passesASample": "[1]",
+   "diagnostics": "[7]"
+  },
+  "words": {
+   "letterHeightM": 0.035,
+   "readDistanceM": 1.5,
+   "capitalPxAtReadDistance": 2.6659,
+   "fixedToScreen": false,
+   "drawn": true
+  },
+  "graphics": {
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "vendor": "Google Inc. (Google)",
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "maxTextureSize": 8192,
+   "maxSamples": 4,
+   "extensionsUsed": "[2]",
+   "extensionsAsked": "[9]",
+   "extensionsRefused": "[7]"
+  },
+  "take": null,
+  "silentWorld": true,
+  "warnings": [
+   "{code,message}"
+  ],
+  "notBuilt": {
+   "performer": "The performer's part on the page is not built beyond this: autopilot plays a take of his that is handed in, as a file of the site named in the address (take=<file>, a take as npm run perform and npm run walk write it). The page makes no take. With none handed in, autopilot plays the list of inputs it is given, and with none the walker stands.",
+   "film": "The film (src/film/) is not built: film() and filmState() are placeholders with no frame count, shot or camera.",
+   "sound": "No sound event exists: events() is empty and says so.",
+   "headset": "The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. The grey world is drawn straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. Not built: the hands drawn from the device between two ticks, a switch for a left-handed walker, the grade in a session.",
+   "look": "The world is drawn grey: every thing in it is a stand-in, plain and unlit, flagged in the list it is drawn from. No material, light, water or fog of the world is built."
+  }
+ },
+ "api": [
+  "ready",
+  "info",
+  "setFormat",
+  "setTier",
+  "setDiagnostic",
+  "setWords",
+  "loadTake",
+  "frame",
+  "still",
+  "enterHeadset",
+  "headsetEyes",
+  "leaveHeadset",
+  "step",
+  "state",
+  "inputs",
+  "events",
+  "film",
+  "filmState",
+  "pixels",
+  "testscene"
+ ]
+}
+----
+RC: 0

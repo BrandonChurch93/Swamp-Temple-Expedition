@@ -1,0 +1,1 @@
+free disk 11,132 MB MEASURED before the build; the build needs 354 MB + 600 MB (STATED)
