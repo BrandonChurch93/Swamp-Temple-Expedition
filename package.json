@@ -30,6 +30,7 @@
     "film": "node tools/film.mjs",
     "parts": "node tools/parts.mjs",
     "hostcheck": "node tools/hostcheck.mjs",
+    "lockcheck": "node tools/lockcheck.mjs",
     "judged": "node tools/judged.mjs",
     "seq": "node tools/seq.mjs",
     "crops": "node tools/crops.mjs",
