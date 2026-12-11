@@ -1,0 +1,26 @@
+# A scratch of tools_builder (n4033), reads only: for each file tests/SLOW-SET.txt names, its header comment (the
+# leading comment lines) and its import lines, and nothing else of the file. Run from the tree's root.
+import re, sys, os
+rows = [l.split() for l in open('tests/SLOW-SET.txt') if l.strip() and not l.startswith('#')]
+lo, hi = int(sys.argv[1]), int(sys.argv[2])
+for i, r in enumerate(rows, 1):
+    if not (lo <= i <= hi): continue
+    f, sec = r[0], r[1]
+    if not os.path.exists(f): print(f'{i}. {f} {sec} s: NOT IN THE TREE'); continue
+    head, imps = [], []
+    inhead = True
+    for n, l in enumerate(open(f, errors='replace')):
+        s = l.rstrip('\n')
+        if inhead and (s.startswith('//') or s.startswith('/*') or s.startswith(' *') or s.strip() == ''):
+            if s.strip(): head.append(s)
+            continue
+        inhead = False
+        m = re.match(r"^\s*import\b.*?from\s+['\"]([^'\"]+)['\"]", s) or re.match(r"^\s*import\s+['\"]([^'\"]+)['\"]", s) or re.match(r"^\s*\}\s*from\s+['\"]([^'\"]+)['\"]", s)
+        if m: imps.append(m.group(1))
+    text = ' '.join(h.lstrip('/ *') for h in head)
+    print(f'{i}. {f} {sec} s | header {len(head)} lines')
+    print('   H: ' + text[:int(sys.argv[3]) if len(sys.argv) > 3 else 420])
+    print('   I: ' + ', '.join(imps))
+    low = text.lower()
+    keys = ['layout', 'bake', 'model', '.glb', 'made file', 'kept', 'sum', 'dist/', 'builds the site', 'built', 'browser', 'emulator', 'no page', 'nothing is drawn', 'no drawing', 'blender', 'table', 'record']
+    print('   K: ' + ', '.join(f"{k} x{low.count(k)}" for k in keys if k in low))

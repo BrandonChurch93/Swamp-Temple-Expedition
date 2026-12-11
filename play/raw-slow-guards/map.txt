@@ -1,0 +1,116 @@
+THE PAGE FILES, P: 14 files, 4963 s. tests/core/page.test.mjs 1181; tests/tools/determinism.test.mjs 487;
+tests/hands/reading-places.test.mjs 363; tests/hands/desk-run.test.mjs 192; tests/hands/page.test.mjs 190;
+tests/hands/dropped-emulator.test.mjs 153; tests/hands/emulator.test.mjs 142; tests/hands/lost-emulator.test.mjs 141;
+tests/hands/disc-emulator.test.mjs 138; tests/hands/arrive-emulator.test.mjs 135; tests/hands/reading.test.mjs 572;
+tests/creatures/live-page.test.mjs 365; tests/hands/route-emulator.test.mjs 833;
+tests/core/hint-session-emulator.test.mjs 71
+
+(a) A landing that touches world/layout.json: WIDE
+   Rule: every file marked layout or layout* (it names the layout in its head, or imports a module that makes the
+   world from it).
+   NODE ALONE: 38 files, 3134 s. src/perform/whole.test.ts 603; tests/creatures/whole-take.test.ts 276;
+   tests/core/whole-take-draws.test.ts 128; tests/creatures/alligator-gives-way.test.ts 119;
+   src/walk/escapelists.test.ts 93; src/walk/walk.test.ts 58; src/walk/pass.test.ts 44; src/scenes/logrun/walk.test.ts
+   43; src/scenes/escape/made.test.ts 42; src/hands/arm.test.ts 42; src/walk/rings.test.ts 38;
+   src/walk/scatter.test.ts 38; src/scenes/escape/escape.test.ts 34; tests/scenes/hands-on.test.ts 33;
+   src/walk/behind.test.ts 30; src/scenes/causeway/sample/fallen.test.ts 27; tests/creatures/spider.test.ts 26;
+   src/walk/loglists.test.ts 25; src/walk/setbacklists.test.ts 25; tests/creatures/alligator-judged.test.ts 25;
+   src/walk/boats.test.ts 25; tests/creatures/world.test.ts 22; src/hands/messages.test.ts 20;
+   src/scenes/causeway/sample/head.test.ts 20; src/perform/person.test.ts 179; src/walk/person.test.ts 138;
+   src/hands/far-words.test.ts 90; src/scenes/escape/slow.test.ts 49; src/scenes/landing/boat-way.test.ts 47;
+   tests/core/ending.test.ts 45; src/hands/order.test.ts 39; tests/creatures/spider-late.test.ts 133;
+   src/walk/person-route-keys.test.ts 146; src/scenes/escape/gap.test.ts 52;
+   tests/creatures/spider-mercy-person.test.ts 170; tests/scenes/near-held.test.ts 117; src/scenes/heart/held.test.ts
+   47; tests/hands/route-hands.test.ts 46
+   BUILD, NO BROWSER, OR UNKNOWN: 1 files, 0 s of listed seconds. src/scenes/escape/site-config.test.ts UNKNOWN
+   OF P, MARKED BY THEIR OWN HEAD OR IMPORTS: 7 files, 2167 s. tests/hands/reading-places.test.mjs 363;
+   tests/hands/desk-run.test.mjs 192; tests/hands/lost-emulator.test.mjs 141; tests/hands/disc-emulator.test.mjs 138;
+   tests/hands/arrive-emulator.test.mjs 135; tests/creatures/live-page.test.mjs 365;
+   tests/hands/route-emulator.test.mjs 833
+   SUM: node alone 3134 s; with the build files 3134 s; with all of P 8097 s.
+
+(a) the same: NARROW
+   Rule: only the files whose own head names the layout.
+   NODE ALONE: 12 files, 410 s. src/walk/pass.test.ts 44; src/scenes/escape/made.test.ts 42; src/walk/scatter.test.ts
+   38; src/scenes/escape/escape.test.ts 34; src/walk/behind.test.ts 30; src/scenes/causeway/sample/fallen.test.ts 27;
+   tests/creatures/spider.test.ts 26; tests/creatures/alligator-judged.test.ts 25; src/walk/boats.test.ts 25;
+   src/scenes/causeway/sample/head.test.ts 20; src/scenes/escape/gap.test.ts 52; src/scenes/heart/held.test.ts 47
+   BUILD, NO BROWSER, OR UNKNOWN: 0 files, 0 s of listed seconds. none
+   OF P, MARKED BY THEIR OWN HEAD OR IMPORTS: 3 files, 863 s. tests/hands/reading-places.test.mjs 363;
+   tests/hands/arrive-emulator.test.mjs 135; tests/creatures/live-page.test.mjs 365
+   SUM: node alone 410 s; with the build files 410 s; with all of P 5373 s.
+
+(b) A landing that touches src/walk
+   Rule: every file marked walk.
+   NODE ALONE: 37 files, 3107 s. src/perform/whole.test.ts 603; tests/creatures/whole-take.test.ts 276;
+   tests/core/whole-take-draws.test.ts 128; tests/creatures/alligator-gives-way.test.ts 119;
+   src/walk/escapelists.test.ts 93; src/walk/walk.test.ts 58; src/walk/pass.test.ts 44; src/scenes/logrun/walk.test.ts
+   43; src/scenes/escape/made.test.ts 42; src/hands/arm.test.ts 42; src/walk/rings.test.ts 38;
+   src/walk/scatter.test.ts 38; src/scenes/escape/escape.test.ts 34; tests/scenes/hands-on.test.ts 33;
+   src/walk/behind.test.ts 30; tests/creatures/spider.test.ts 26; src/walk/loglists.test.ts 25;
+   src/walk/setbacklists.test.ts 25; tests/creatures/alligator-judged.test.ts 25; src/walk/boats.test.ts 25;
+   tests/creatures/world.test.ts 22; src/hands/messages.test.ts 20; src/scenes/causeway/sample/head.test.ts 20;
+   src/perform/person.test.ts 179; src/walk/person.test.ts 138; src/hands/far-words.test.ts 90;
+   src/scenes/escape/slow.test.ts 49; src/scenes/landing/boat-way.test.ts 47; tests/core/ending.test.ts 45;
+   src/hands/order.test.ts 39; tests/creatures/spider-late.test.ts 133; src/walk/person-route-keys.test.ts 146;
+   src/scenes/escape/gap.test.ts 52; tests/creatures/spider-mercy-person.test.ts 170; tests/scenes/near-held.test.ts
+   117; src/scenes/heart/held.test.ts 47; tests/hands/route-hands.test.ts 46
+   BUILD, NO BROWSER, OR UNKNOWN: 1 files, 0 s of listed seconds. src/scenes/escape/site-config.test.ts UNKNOWN
+   OF P, MARKED BY THEIR OWN HEAD OR IMPORTS: 9 files, 2892 s. tests/hands/reading-places.test.mjs 363;
+   tests/hands/desk-run.test.mjs 192; tests/hands/dropped-emulator.test.mjs 153; tests/hands/lost-emulator.test.mjs
+   141; tests/hands/disc-emulator.test.mjs 138; tests/hands/arrive-emulator.test.mjs 135; tests/hands/reading.test.mjs
+   572; tests/creatures/live-page.test.mjs 365; tests/hands/route-emulator.test.mjs 833
+   SUM: node alone 3107 s; with the build files 3107 s; with all of P 8070 s.
+
+(c) A landing that touches a scene's made or baked files (public/models, pipeline/blender): THE SCENES' GUARDS
+   Rule: every file marked baked that lies under src/scenes or tests/scenes.
+   NODE ALONE: 4 files, 123 s. src/scenes/escape/made.test.ts 42; src/scenes/escape/escape.test.ts 34;
+   src/scenes/causeway/sample/fallen.test.ts 27; src/scenes/causeway/sample/head.test.ts 20
+   BUILD, NO BROWSER, OR UNKNOWN: 0 files, 0 s of listed seconds. none
+   OF P, MARKED BY THEIR OWN HEAD OR IMPORTS: 0 files, 0 s. none
+   SUM: node alone 123 s; with the build files 123 s; with all of P 5086 s.
+
+(c) the same: THE GUARDS OF THE HANDS' AND THE CREATURES' MADE DATA
+   Rule: every other file marked baked.
+   NODE ALONE: 4 files, 133 s. src/hands/arm.test.ts 42; tests/creatures/alligator-judged.test.ts 25;
+   src/hands/messages.test.ts 20; tests/hands/route-hands.test.ts 46
+   BUILD, NO BROWSER, OR UNKNOWN: 0 files, 0 s of listed seconds. none
+   OF P, MARKED BY THEIR OWN HEAD OR IMPORTS: 2 files, 507 s. tests/hands/emulator.test.mjs 142;
+   tests/creatures/live-page.test.mjs 365
+   SUM: node alone 133 s; with the build files 133 s; with all of P 5096 s.
+   Beside them, not marked baked: tests/core/site.test.mjs 162 (build, no browser); its head says the built site
+   'carries only what the page reads', so a made file added to or taken from the site is its matter.
+
+(d) A landing that touches src/core or src/capture
+   Rule: every file marked core (it imports a module of either, or it is a page file).
+   NODE ALONE: 24 files, 2536 s. src/perform/whole.test.ts 603; tests/tools/seq.test.mjs 308;
+   tests/creatures/whole-take.test.ts 276; tests/core/whole-take-draws.test.ts 128; src/scenes/logrun/walk.test.ts 43;
+   src/scenes/escape/made.test.ts 42; src/hands/arm.test.ts 42; src/walk/rings.test.ts 38;
+   src/scenes/escape/escape.test.ts 34; src/scenes/causeway/sample/fallen.test.ts 27; tests/creatures/spider.test.ts
+   26; tests/creatures/world.test.ts 22; src/hands/messages.test.ts 20; src/scenes/causeway/sample/head.test.ts 20;
+   src/perform/person.test.ts 179; src/walk/person.test.ts 138; src/hands/far-words.test.ts 90;
+   src/scenes/landing/boat-way.test.ts 47; tests/core/ending.test.ts 45; src/walk/person-route-keys.test.ts 146;
+   src/scenes/escape/gap.test.ts 52; tests/scenes/near-held.test.ts 117; src/scenes/heart/held.test.ts 47;
+   tests/hands/route-hands.test.ts 46
+   BUILD, NO BROWSER, OR UNKNOWN: 2 files, 325 s of listed seconds. tests/tools/preset.test.mjs 325;
+   src/scenes/escape/site-config.test.ts UNKNOWN
+   OF P, MARKED BY THEIR OWN HEAD OR IMPORTS: 14 files, 4963 s. tests/core/page.test.mjs 1181;
+   tests/tools/determinism.test.mjs 487; tests/hands/reading-places.test.mjs 363; tests/hands/desk-run.test.mjs 192;
+   tests/hands/page.test.mjs 190; tests/hands/dropped-emulator.test.mjs 153; tests/hands/emulator.test.mjs 142;
+   tests/hands/lost-emulator.test.mjs 141; tests/hands/disc-emulator.test.mjs 138;
+   tests/hands/arrive-emulator.test.mjs 135; tests/hands/reading.test.mjs 572; tests/creatures/live-page.test.mjs 365;
+   tests/hands/route-emulator.test.mjs 833; tests/core/hint-session-emulator.test.mjs 71
+   SUM: node alone 2536 s; with the build files 2861 s; with all of P 7824 s.
+
+Why each file is marked baked:
+   - tests/hands/emulator.test.mjs: by import none; by the head's words model
+   - src/scenes/escape/made.test.ts: by import glb.ts, made.ts, parts.json; by the head's words made file
+   - src/hands/arm.test.ts: by import skin.json; by the head's words none
+   - src/scenes/escape/escape.test.ts: by import made.ts; by the head's words none
+   - src/scenes/causeway/sample/fallen.test.ts: by import checks.ts, head.ts; by the head's words bake
+   - tests/creatures/alligator-judged.test.ts: by import skin.ts, body.json; by the head's words none
+   - src/hands/messages.test.ts: by import built.ts; by the head's words none
+   - src/scenes/causeway/sample/head.test.ts: by import checks.ts, head.ts, head-view.ts, working-frame.ts; by the
+     head's words model, blender
+   - tests/creatures/live-page.test.mjs: by import body.json; by the head's words model
+   - tests/hands/route-hands.test.ts: by import skin.json; by the head's words none

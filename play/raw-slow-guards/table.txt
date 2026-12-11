@@ -1,0 +1,59 @@
+1. tests/core/page.test.mjs | 1181 s | page, core | browser, builds itself
+2. src/perform/whole.test.ts | 603 s | layout*, walk, core | node alone
+3. tests/tools/determinism.test.mjs | 487 s | page, core | browser, wants dist/
+4. tests/hands/reading-places.test.mjs | 363 s | layout, walk, page, core | browser, build UNKNOWN
+5. tests/tools/preset.test.mjs | 325 s | core, other (the tools) | UNKNOWN (starts programs)
+6. tests/tools/seq.test.mjs | 308 s | core, other (the tools) | node alone
+7. tests/creatures/whole-take.test.ts | 276 s | layout*, walk, core | node alone
+8. tests/hands/desk-run.test.mjs | 192 s | layout*, walk, page, core | browser, build UNKNOWN
+9. tests/hands/page.test.mjs | 190 s | page, core | browser, builds itself
+10. tests/core/site.test.mjs | 162 s | other (the built site) | build, builds itself
+11. tests/hands/dropped-emulator.test.mjs | 153 s | walk, page, core | browser, build UNKNOWN
+12. tests/hands/emulator.test.mjs | 142 s | baked, page, core | browser, build UNKNOWN
+13. tests/hands/lost-emulator.test.mjs | 141 s | layout*, walk, page, core | browser, build UNKNOWN
+14. tests/hands/disc-emulator.test.mjs | 138 s | layout*, walk, page, core | browser, build UNKNOWN
+15. tests/hands/arrive-emulator.test.mjs | 135 s | layout, walk, page, core | browser, build UNKNOWN
+16. tests/core/whole-take-draws.test.ts | 128 s | layout*, walk, core | node alone
+17. tests/creatures/alligator-gives-way.test.ts | 119 s | layout*, walk | node alone
+18. src/walk/escapelists.test.ts | 93 s | layout*, walk | node alone
+19. src/walk/walk.test.ts | 58 s | layout*, walk | node alone
+20. src/walk/pass.test.ts | 44 s | layout, walk | node alone
+21. src/scenes/logrun/walk.test.ts | 43 s | layout*, walk, core | node alone
+22. src/scenes/escape/made.test.ts | 42 s | layout, walk, baked, core | node alone
+23. src/hands/arm.test.ts | 42 s | layout*, walk, baked, core | node alone
+24. src/walk/rings.test.ts | 38 s | layout*, walk, core | node alone
+25. src/walk/scatter.test.ts | 38 s | layout, walk | node alone
+26. src/scenes/escape/escape.test.ts | 34 s | layout, walk, baked, core | node alone
+27. tests/scenes/hands-on.test.ts | 33 s | layout*, walk | node alone
+28. src/walk/behind.test.ts | 30 s | layout, walk | node alone
+29. src/scenes/causeway/sample/fallen.test.ts | 27 s | layout, baked, core | node alone
+30. tests/creatures/spider.test.ts | 26 s | layout, walk, core | node alone
+31. src/walk/loglists.test.ts | 25 s | layout*, walk | node alone
+32. src/walk/setbacklists.test.ts | 25 s | layout*, walk | node alone
+33. tests/creatures/alligator-judged.test.ts | 25 s | layout, walk, baked | node alone
+34. src/walk/boats.test.ts | 25 s | layout, walk | node alone
+35. tests/creatures/world.test.ts | 22 s | layout*, walk, core | node alone
+36. tests/tools/pictures.test.mjs | 21 s | other (the tools) | node alone
+37. src/hands/messages.test.ts | 20 s | layout*, walk, baked, core | node alone
+38. src/scenes/causeway/sample/head.test.ts | 20 s | layout, walk, baked, core | node alone
+39. src/perform/person.test.ts | 179 s | layout*, walk, core | node alone
+40. src/walk/person.test.ts | 138 s | layout*, walk, core | node alone
+41. src/hands/far-words.test.ts | 90 s | layout*, walk, core | node alone
+42. src/scenes/escape/slow.test.ts | 49 s | layout*, walk | node alone
+43. src/scenes/landing/boat-way.test.ts | 47 s | layout*, walk, core | node alone
+44. tests/core/ending.test.ts | 45 s | layout*, walk, core | node alone
+45. src/hands/order.test.ts | 39 s | layout*, walk | node alone
+46. tests/creatures/spider-late.test.ts | 133 s | layout*, walk | node alone
+47. src/walk/person-route-keys.test.ts | 146 s | layout*, walk, core | node alone
+48. src/scenes/escape/gap.test.ts | 52 s | layout, walk, core | node alone
+49. tests/creatures/spider-mercy-person.test.ts | 170 s | layout*, walk | node alone
+50. tests/hands/reading.test.mjs | 572 s | walk, page, core | browser, build UNKNOWN
+51. src/scenes/escape/site-config.test.ts | UNKNOWN s | layout*, walk, core, other (the built site) | build, wants
+   dist/ (the list)
+52. tests/scenes/near-held.test.ts | 117 s | layout*, walk, core | node alone
+53. tests/creatures/live-page.test.mjs | 365 s | layout, walk, baked, page, core | browser, build UNKNOWN
+54. src/scenes/heart/held.test.ts | 47 s | layout, walk, core | node alone
+55. tests/hands/route-emulator.test.mjs | 833 s | layout*, walk, page, core | browser, build UNKNOWN
+56. tests/core/hint-session-emulator.test.mjs | 71 s | page, core | browser, build UNKNOWN
+57. tests/hands/route-hands.test.ts | 46 s | layout*, walk, baked, core | node alone
+COUNTS 57 node alone 40 page 14 whole seconds 8913

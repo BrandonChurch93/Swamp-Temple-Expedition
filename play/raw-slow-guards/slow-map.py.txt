@@ -1,0 +1,100 @@
+# A scratch of tools_builder (n4033), reads only: the paper of the slow set. For each file tests/SLOW-SET.txt names
+# it reads the leading comment (the header) and the import lines, nothing else of the file, and marks what the file
+# guards by the rules printed in the paper. Run from the tree's root: python3 ../play/slow-map.py > paper
+import re, os, sys, textwrap
+rows = []
+for l in open('tests/SLOW-SET.txt'):
+    if not l.strip() or l.startswith('#'): continue
+    p = l.split(); rows.append((p[0], p[1]))
+MAKERS = ['src/walk/state.ts', 'src/walk/sources-node.ts', 'src/walk/sources.ts', 'src/walk/testworld.ts', 'src/scenes/area.ts',
+          'src/perform/perform-node.ts', 'tests/creatures/hall.ts', 'tests/scenes/hands-walk.ts']
+BAKED = [r'^src/.*\.json$', r'^tests/scenes/glb\.ts$', r'^src/scenes/escape/made\.ts$', r'^src/scenes/causeway/sample/',
+         r'^src/creatures/alligator/skin\.ts$', r'^src/hands/built\.ts$']
+BAKED_WORDS = ['bake', 'model', '.glb', 'made file', 'blender']
+def read(f):
+    head, imps, inhead = [], [], True
+    for l in open(f, errors='replace'):
+        s = l.rstrip('\n')
+        if inhead and (s.startswith('//') or s.startswith('/*') or s.startswith(' *') or s.strip() == ''):
+            head.append(s.lstrip('/ *')); continue
+        inhead = False
+        m = re.match(r"^\s*(?:import\b.*?from|\}\s*from|import)\s+['\"]([^'\"]+)['\"]", s)
+        if m:
+            x = m.group(1)
+            imps.append(os.path.normpath(os.path.join(os.path.dirname(f), x)) if x.startswith('.') else x)
+    return ' '.join(head), imps
+out = []
+for i, (f, sec) in enumerate(rows, 1):
+    H, I = read(f); low = H.lower()
+    # A file whose imports are only its own parts: the parts' imports stand for its own.
+    parts = [x for x in I if x.endswith('.part.ts')]
+    for x in parts: I += read(x)[1]
+    browser = 'tools/lib/browser.mjs' in I or 'a browser' in low and 'needs dist/' in low
+    child = 'node:child_process' in I
+    builds_itself = 'builds the site into out/work/ itself' in low
+    wants_dist = 'needs dist/' in low
+    built_site = builds_itself or wants_dist or 'site as it is built' in low or 'built page' in low or 'built site' in low
+    g = []
+    walk = f.startswith('src/walk/') or any(x.startswith('src/walk/') or x in ('src/perform/perform-node.ts', 'src/perform/take.ts') for x in I)
+    names_layout = 'layout' in low
+    layout = names_layout or any(x in MAKERS for x in I)
+    baked_by = [x for x in I if any(re.search(p, x) for p in BAKED)]
+    baked_words = [w for w in BAKED_WORDS if w in low]
+    baked = bool(baked_by or baked_words)
+    core = any(x.startswith('src/core/') or x.startswith('src/capture/') for x in I)
+    page = browser
+    if layout: g.append('layout' if names_layout else 'layout*')
+    if walk: g.append('walk')
+    if baked: g.append('baked')
+    if page: g.append('page')
+    if core or page: g.append('core')
+    if built_site and not browser: g.append('other (the built site)')
+    if not g or g == ['core']: g.append('other (the tools)' if f.startswith('tests/tools/') else 'other')
+    if browser:
+        runs = 'browser, ' + ('builds itself' if builds_itself else 'wants dist/' if wants_dist else 'build UNKNOWN')
+    elif built_site and (child or 'built site' in low):
+        runs = 'build, ' + ('builds itself' if builds_itself else 'wants dist/ (the list)')
+    elif child:
+        runs = 'node alone' if 'no program is started' in low else 'UNKNOWN (starts programs)'
+    else:
+        runs = 'node alone'
+    out.append(dict(i=i, f=f, sec=sec, g=g, runs=runs, walk=walk, layout=layout, names=names_layout, baked=baked, by=baked_by, words=baked_words,
+                    core=core, page=page, node=(runs == 'node alone'), scene=f.startswith('src/scenes/') or f.startswith('tests/scenes/')))
+def secs(rs): return sum(int(r['sec']) for r in rs if r['sec'].isdigit())
+def wrap(s, ind='   '): return '\n'.join(textwrap.wrap(s, 118, subsequent_indent=ind, break_long_words=False, break_on_hyphens=False))
+if len(sys.argv) > 1 and sys.argv[1] == 'table':
+    for r in out: print(wrap(f"{r['i']}. {r['f']} | {r['sec']} s | {', '.join(r['g'])} | {r['runs']}"))
+    print('COUNTS', len(out), 'node alone', len([r for r in out if r['node']]), 'page', len([r for r in out if r['page']]), 'whole seconds', secs(out))
+if len(sys.argv) > 1 and sys.argv[1] == 'map':
+    pages = [r for r in out if r['page']]
+    def lst(rs): return '; '.join(f"{r['f']} {r['sec']}" for r in rs) or 'none'
+    print(wrap(f"THE PAGE FILES, P: {len(pages)} files, {secs(pages)} s. " + lst(pages), ''))
+    print()
+    def block(name, why, rs, extra=None):
+        node = [r for r in rs if r['node']]; pg = [r for r in rs if r['page']]
+        rest = [r for r in rs if not r['node'] and not r['page']]
+        print(name)
+        print(wrap('   Rule: ' + why))
+        print(wrap(f"   NODE ALONE: {len(node)} files, {secs(node)} s. " + lst(node)))
+        print(wrap(f"   BUILD, NO BROWSER, OR UNKNOWN: {len(rest)} files, {secs(rest)} s of listed seconds. " + lst(rest)))
+        print(wrap(f"   OF P, MARKED BY THEIR OWN HEAD OR IMPORTS: {len(pg)} files, {secs(pg)} s. " + lst(pg)))
+        print(wrap(f"   SUM: node alone {secs(node)} s; with the build files {secs(node) + secs(rest)} s; with all of P"
+                   f" {secs(node) + secs(rest) + secs(pages)} s."))
+        if extra: print(wrap('   ' + extra))
+        print()
+    block('(a) A landing that touches world/layout.json: WIDE',
+          'every file marked layout or layout* (it names the layout in its head, or imports a module that makes the world from it).',
+          [r for r in out if r['layout']])
+    block('(a) the same: NARROW', 'only the files whose own head names the layout.', [r for r in out if r['names']])
+    block('(b) A landing that touches src/walk', 'every file marked walk.', [r for r in out if r['walk']])
+    block("(c) A landing that touches a scene's made or baked files (public/models, pipeline/blender): THE SCENES' GUARDS",
+          'every file marked baked that lies under src/scenes or tests/scenes.', [r for r in out if r['baked'] and r['scene']])
+    block("(c) the same: THE GUARDS OF THE HANDS' AND THE CREATURES' MADE DATA",
+          'every other file marked baked.', [r for r in out if r['baked'] and not r['scene']],
+          "Beside them, not marked baked: tests/core/site.test.mjs 162 (build, no browser); its head says the built site"
+          " 'carries only what the page reads', so a made file added to or taken from the site is its matter.")
+    block('(d) A landing that touches src/core or src/capture', 'every file marked core (it imports a module of either, or it is a page file).',
+          [r for r in out if r['core'] or r['page']])
+    print('Why each file is marked baked:')
+    for r in out:
+        if r['baked']: print(wrap(f"   - {r['f']}: by import {', '.join(x.split('/')[-1] for x in r['by']) or 'none'}; by the head's words {', '.join(r['words']) or 'none'}", '     '))
