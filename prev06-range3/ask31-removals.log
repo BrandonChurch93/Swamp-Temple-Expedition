@@ -69,3 +69,21 @@ AFTER: memory available 6752 MB (awk on /proc/meminfo); memory disk free 3640 MB
 LEFT in /dev/shm (ls -A): look ; in /dev/shm/look (ls -A): build-23 test-page ; in /dev/shm/look/test-page: 0 names; link out/work/test-page -> /dev/shm/look/test-page
 TREE: git status lines 0; HEAD 609b3e776dda2c86e8b919e66a4d820374f52740
 RC: 0
+
+WHO: /root/look_builder
+WHEN: Fri Dec 11 13:12:53 MST 2026
+HEAD: 609b3e776dda2c86e8b919e66a4d820374f52740 (git status lines: 0)
+WHAT: build-23, on the helper's word of note n4197 (1:12 PM MT): the branch agent/look-merge-23-kept MEASURED by the helper at ce3c2c8696ae173f886e033c1a95acc57e60b953, unmerged; term 5 met
+ON ORIGIN now (git ls-remote): ce3c2c8696ae173f886e033c1a95acc57e60b953	refs/heads/agent/look-merge-23-kept
+RUNNING (pgrep for vitest, vite, seq.mjs, chrome, headless, sweep, npm): 0 processes
+USING /dev/shm/look (any process with its folder or an open file there): 0
+LIST of /dev/shm/look (ls -A): build-23 test-page 
+KIND: /dev/shm/look/build-23: directory
+BEFORE: memory available 6748 MB; memory disk free 3640 MB, used 340 MB; disk free 772 MB
+DU-BEFORE: 340 /dev/shm/look/build-23 (MB, path)
+COMMAND: rm -r /dev/shm/look/build-23
+RC: 0
+AFTER: exists no; memory available 7088 MB (awk on /proc/meminfo); memory disk free 3979 MB, used 0 MB (df -m /dev/shm); disk free 772 MB (df -m /)
+LEFT in /dev/shm (ls -A): look ; in /dev/shm/look (ls -A): test-page ; /dev/shm/look/test-page is a folder: yes, holds 0 names; link out/work/test-page -> /dev/shm/look/test-page
+TREE: git status lines 0; HEAD 609b3e776dda2c86e8b919e66a4d820374f52740
+END: Fri Dec 11 13:13:03 MST 2026
