@@ -1,0 +1,90 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pause, HEAD 82e62bf0f8a0bd0fc6d3442bddc84ab862495cc8
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:02:02 PM MT, Dec 10; ended 8:02:04 PM MT, Dec 10
+what: n3869 1, the pause's UNKNOWN: the case of what the mouse did while the walk was held, before the mend. RED expected if the view jumps.
+command: npx vitest run tests/core/pause.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/pause.test.ts (8 tests | 2 failed) 16ms
+     ✓ holds by one key and lets go by the same key; every other key is left alone 3ms
+     ✓ runs no tick while it holds, however much real time passes, and calls no listener 1ms
+     ✓ goes on from the tick it stood at when let go, and does not make up the time held 1ms
+     ✓ holds and lets go any number of times, and the ticks run are those of the time not held 1ms
+     ✓ tells the key in its words and in its line of the list, in plain words 1ms
+     × the turn and the tilt the mouse made while the walk was held are not in the first tick after: the view does not jump 6ms
+     × a button, the wheel and a hand's aim made while held are dropped too: the hands are where they were 2ms
+     ✓ a pause with no device beside it holds and lets go as before 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/pause.test.ts > a pause drops what the mouse did while it held > the turn and the tilt the mouse made while the walk was held are not in the first tick after: the view does not jump
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/core/pause.test.ts:130:25
+    128|     expect(before.turnDeg).toBeCloseTo(50 * deviceNumbers.mouseDegrees…
+    129|     expect(pause.press(PAUSE_KEY, clock, device)).toBe(PAUSED_WORDS);
+    130|     expect(device.held).toBe(true);
+       |                         ^
+    131|     device.mouseMove(-400, -150);
+    132|     device.mouseMove(90, 30);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| tests/core/pause.test.ts > a pause drops what the mouse did while it held > a button, the wheel and a hand's aim made while held are dropped too: the hands are where they were
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/core/pause.test.ts:153:29
+    151|     const before = device.take();
+    152|     pause.press(PAUSE_KEY, clock, device);
+    153|     expect(device.press(0)).toBe(false);
+       |                             ^
+    154|     expect(device.press(2)).toBe(false);
+    155|     device.wheel(-1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  03:02:04
+   Duration  392ms (transform 108ms, setup 0ms, import 142ms, tests 16ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pause, HEAD 82e62bf0f8a0bd0fc6d3442bddc84ab862495cc8
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;?? tests/core/zz-jump-measure.test.ts;
+when: started 8:02:18 PM MT, Dec 10; ended 8:02:19 PM MT, Dec 10
+what: n3869 1, the jump measured on the same head by a scratch case that is not committed (tests/core/zz-jump-measure.test.ts, deleted after): the mouse moved 490 px left and 180 px up with no tick between, then one tick taken.
+command: npx vitest run tests/core/zz-jump-measure.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/zz-jump-measure.test.ts > measures
+MEASURED turn of the first tick after: 58.8 degrees; head tilt before [0,0,0,1], after [0.18738131458572463,0,0,0.9822872507286887]
+
+ ✓ |others| tests/core/zz-jump-measure.test.ts (1 test) 8ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  03:02:19
+   Duration  286ms (transform 56ms, setup 0ms, import 75ms, tests 8ms, environment 0ms)
+
+--- end of output ---
