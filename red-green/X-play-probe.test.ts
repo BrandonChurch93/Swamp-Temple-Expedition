@@ -1,0 +1,37 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { it } from 'vitest';
+import { viewCameras } from '../../src/build/view-cameras.ts';
+import { presetList } from '../../src/capture/presets.ts';
+import { loadWorld, walkSeam } from '../../src/capture/walked.ts';
+import { gatherDrawings, gatherHandsSlots, gatherRigSlots } from '../../src/capture/world.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+import { allStates, outlineOf, play, startWalk } from '../../src/walk/table.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const CONFIG = JSON.parse(readFileSync(resolve(ROOT, 'config', 'showcase.json'), 'utf8'));
+const LAYOUT = JSON.parse(readFileSync(resolve(ROOT, ...CONFIG.world.layout.path.split('/')), 'utf8'));
+const world = makeWorld(readWalkSources(ROOT), gatherSystems());
+it('probe', () => {
+  const page = walkSeam(world, gatherDrawings(), { roundSides: CONFIG.engine.standInRoundSidesCount, rigSlots: gatherRigSlots(), handsSlots: gatherHandsSlots(), viewCameras: viewCameras(CONFIG, LAYOUT) });
+  console.info('seam keys', Object.keys(page).join(' '));
+  const presets = presetList(Object.keys(CONFIG.units), CONFIG.lookSample ?? null, [...page.setBacks, ...(page.enters ?? [])]);
+  for (const p of presets) console.info('PRESET', p.name, 'lacks:', page.presetLacks(p.name));
+  const t = world.table;
+  const states = allStates(t);
+  console.info('states', states.length, 'first', states[0].id, 'last', states[states.length - 1].id, '::', states[states.length - 1].what);
+  let w = startWalk(t, CONFIG.seed).walker;
+  const line = outlineOf(t);
+  console.info('outline inputs', line.length, 'first', JSON.stringify(line[0]).slice(0, 160), 'last', JSON.stringify(line[line.length - 1]).slice(0, 200));
+  for (const input of line) w = play(t, w, [input]).walker;
+  console.info('at the end of the outline: at', w.at, 'walker keys', Object.keys(w).join(' '));
+  const last = states.find((s) => s.id === w.at);
+  console.info('end state row', JSON.stringify(last).slice(0, 400));
+  const s0 = makeState(world, CONFIG.seed, 'start');
+  console.info('state keys', Object.keys(s0).join(' '), '| walker keys', Object.keys(s0.walker).join(' '), '| table', JSON.stringify(s0.walker.table).slice(0, 300));
+  const s1 = stepState(world, s0, stillInputs(world));
+  console.info('stepped keys', Object.keys(s1).join(' '), 'events', JSON.stringify(s1.events).slice(0, 200));
+  console.info('still inputs', JSON.stringify(stillInputs(world)).slice(0, 500));
+});

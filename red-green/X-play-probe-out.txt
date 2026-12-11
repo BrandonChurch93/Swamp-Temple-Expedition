@@ -1,0 +1,48 @@
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+stdout | tests/core/X-play-probe.test.ts > probe
+seam keys drawings presetLacks presetBuilt setBacks enters make step still read look viewCameras picture plain
+PRESET start lacks: null
+PRESET landing lacks: null
+PRESET boardwalk lacks: null
+PRESET crossing lacks: null
+PRESET causeway lacks: null
+PRESET gate lacks: null
+PRESET logrun lacks: null
+PRESET roots lacks: null
+PRESET flooded lacks: null
+PRESET sideroom lacks: null
+PRESET heart lacks: null
+PRESET escape lacks: null
+PRESET alligator lacks: The unit "alligator" has no area with a path in world/layout.json, so the preset has no place of its own: the walk would start it where the start is.
+PRESET spider lacks: The unit "spider" has no area with a path in world/layout.json, so the preset has no place of its own: the walk would start it where the start is.
+PRESET hands lacks: The unit "hands" has no area with a path in world/layout.json, so the preset has no place of its own: the walk would start it where the start is.
+PRESET escape.start lacks: The walk makes no state of its own for the name "escape.start": it would start it as it starts another.
+PRESET setback.boardwalk.end lacks: null
+PRESET setback.logrun.sill lacks: null
+PRESET setback.logrun.cut1 lacks: null
+PRESET setback.logrun.cut2 lacks: null
+PRESET setback.roots.cutWebs lacks: null
+PRESET setback.escape.altar lacks: null
+PRESET setback.escape.farDoor lacks: null
+PRESET setback.escape.stairTop lacks: null
+PRESET setback.escape.hallDoor lacks: null
+PRESET roots.rears lacks: null
+states 72 first landing.boat last escape.away :: the last look back done: the crown of the tree above the water, the idol in the hand
+ ❯  others  tests/core/X-play-probe.test.ts (1 test | 1 failed) 193ms
+   × probe 192ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   others  tests/core/X-play-probe.test.ts > probe
+TypeError: startWalk is not a function
+ ❯ tests/core/X-play-probe.test.ts:25:11
+     23|   const states = allStates(t);
+     24|   console.info('states', states.length, 'first', states[0].id, 'last',…
+     25|   let w = startWalk(t, CONFIG.seed).walker;
+       |           ^
+     26|   const line = outlineOf(t);
+     27|   console.info('outline inputs', line.length, 'first', JSON.stringify(…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:39:51
+   Duration  2.36s (transform 1.17s, setup 0ms, import 1.98s, tests 193ms, environment 0ms)
+rc 1

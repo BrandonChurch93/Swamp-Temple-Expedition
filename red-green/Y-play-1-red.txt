@@ -1,0 +1,34 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD 02887bf21919dd72236be2ae86d710743108e142
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:42:44 PM MT, Dec 10; ended 5:42:45 PM MT, Dec 10
+what: RED wanted: the case alone on main's code (45ff3d712's src); the need: the proof of the gap (n3778, 2)
+command: npx vitest run tests/core/ending.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/ending.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/ending.test.ts [ tests/core/ending.test.ts ]
+Error: Cannot find module '../../src/capture/ending.ts' imported from /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play/tests/core/ending.test.ts
+ ❯ tests/core/ending.test.ts:19:1
+     17| import { beforeAll, describe, expect, it } from 'vitest';
+     18| import { viewCameras } from '../../src/build/view-cameras.ts';
+     19| import { AGAIN_KEY, ENDED_WORDS, Ending } from '../../src/capture/endi…
+       | ^
+     20| import { ESCAPE_START_PRESET, START_PRESET } from '../../src/capture/p…
+     21| import { walkSeam } from '../../src/capture/walked.ts';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  00:42:45
+   Duration  233ms (transform 49ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+--- end of output ---

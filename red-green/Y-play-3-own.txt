@@ -1,0 +1,235 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:45:04 PM MT, Dec 10; ended 5:45:44 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case ending alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/ending.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/ending.test.ts > through the performer's whole take, from the page's start to the last state > the walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+the whole take: 41152 ticks; the walk has ended from tick 40494 on, in the state escape.away
+
+ ✓ |others| tests/core/ending.test.ts (9 tests) 36586ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  00:45:05
+   Duration  38.80s (transform 1.25s, setup 0ms, import 2.05s, tests 36.59s, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:45:44 PM MT, Dec 10; ended 5:45:47 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case session-rig alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/session-rig.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/session-rig.test.ts (6 tests) 621ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  00:45:44
+   Duration  2.64s (transform 1.08s, setup 0ms, import 1.86s, tests 621ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:45:47 PM MT, Dec 10; ended 5:45:51 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case world-run alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/world-run.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/world-run.test.ts (23 tests) 1410ms
+     ✓ keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`)  459ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  00:45:48
+   Duration  3.36s (transform 1.13s, setup 0ms, import 1.78s, tests 1.41s, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:45:51 PM MT, Dec 10; ended 5:45:52 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case papers alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/papers.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/papers.test.ts (7 tests) 63ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  00:45:52
+   Duration  261ms (transform 27ms, setup 0ms, import 40ms, tests 63ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:45:52 PM MT, Dec 10; ended 5:45:54 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case desktop alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/desktop.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 12ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  00:45:53
+   Duration  330ms (transform 100ms, setup 0ms, import 150ms, tests 12ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:45:54 PM MT, Dec 10; ended 5:45:55 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case standins alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/standins.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/standins.test.ts (28 tests) 147ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  00:45:54
+   Duration  659ms (transform 233ms, setup 0ms, import 350ms, tests 147ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:45:55 PM MT, Dec 10; ended 5:45:56 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case hand-rest alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/hand-rest.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/hand-rest.test.ts (14 tests) 54ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  00:45:56
+   Duration  314ms (transform 68ms, setup 0ms, import 94ms, tests 54ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:45:56 PM MT, Dec 10; ended 5:45:57 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case frame-list alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/frame-list.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/frame-list.test.ts (16 tests) 57ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  00:45:57
+   Duration  551ms (transform 201ms, setup 0ms, import 330ms, tests 57ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:45:58 PM MT, Dec 10; ended 5:46:00 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case look-gather alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/look-gather.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/look-gather.test.ts (3 tests) 275ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:45:58
+   Duration  1.76s (transform 1.01s, setup 0ms, import 1.33s, tests 275ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:46:00 PM MT, Dec 10; ended 5:46:04 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case carried-light alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/carried-light.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/carried-light.test.ts (5 tests) 9ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  00:46:01
+   Duration  3.60s (transform 1.01s, setup 0ms, import 3.43s, tests 9ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:46:05 PM MT, Dec 10; ended 5:46:07 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case water-marks alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/water-marks.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/water-marks.test.ts (4 tests) 278ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:46:05
+   Duration  2.13s (transform 1.04s, setup 0ms, import 1.68s, tests 278ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-play, HEAD ad0de50b1395ea5803045871fa184d1f78258cf6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:46:08 PM MT, Dec 10; ended 5:48:11 PM MT, Dec 10
+what: on the merged head (main c7cea4436 in it): my own node case whole-take-draws alone, the need: the hand-in adds no red
+command: npx vitest run tests/core/whole-take-draws.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/whole-take-draws.test.ts > the list the page draws, through the performer's whole take > is asked for at the state before the first tick and after every tick, to the take's last
+the whole take: 41152 ticks; 41153 pictures asked (ticks 0 to 41152); 120.2 s in all, 81.9 s of it the asking
+
+ ✓ |others| tests/core/whole-take-draws.test.ts (3 tests) 120205ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:46:08
+   Duration  122.43s (transform 1.32s, setup 0ms, import 2.05s, tests 120.21s, environment 0ms)
+
+--- end of output ---

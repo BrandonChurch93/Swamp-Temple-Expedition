@@ -1,0 +1,20 @@
+import { resolve } from 'node:path';
+import { it } from 'vitest';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+import { allActs, allStates, outlineOf } from '../../src/walk/table.ts';
+const world = makeWorld(readWalkSources(resolve(__dirname, '..', '..')), gatherSystems());
+it('probe', () => {
+  const t = world.table;
+  const acts = allActs(t);
+  const states = allStates(t);
+  const none = states.filter((s) => !acts.some((a) => a.from === s.id && a.to !== s.id)).map((s) => s.id);
+  const noneWalker = states.filter((s) => !acts.some((a) => a.from === s.id && a.to !== s.id && a.by === 'walker')).map((s) => s.id);
+  console.info('states with no act that leaves them', JSON.stringify(none), '| by the walker', JSON.stringify(noneWalker));
+  console.info('acts from the last', JSON.stringify(acts.filter((a) => a.from === states[states.length - 1].id)).slice(0, 300));
+  const line = outlineOf(t);
+  console.info('outline', line.length, JSON.stringify(line[line.length - 1]).slice(0, 200));
+  const s = makeState(world, world.sources.config.seed, 'start');
+  console.info('table of the state', JSON.stringify(s.walker.table).slice(0, 200));
+});
