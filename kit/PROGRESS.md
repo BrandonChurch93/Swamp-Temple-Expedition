@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch67 is on `main`; batch68 is not cut.
+- Open step: batches: batch68 is on `main`; batch69 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3032,6 +3032,7 @@ none
 - Dec 10, 2026, 10:19 PM MT: Landed, by addendum 019: batch 65, agent/core-pointer-return c2d054f9f merged into main: engine's guard: the first movement after the pointer left the page is dropped; no threshold, by its own cases
 - Dec 10, 2026, 10:19 PM MT: Landed, by addendum 019: batch 66, agent/core-proof-catch-up 33ce5a8eb merged into main: engine's switch for proofs: catchup in the address lifts the frame's most for that load, 4 to 600; absent, 4
 - Dec 10, 2026, 10:20 PM MT: Landed, by addendum 019: batch 67, agent/scenes-far-gap 00bd76603 merged into main: far's kerb before the round door's last gap, a stand-in: units.escape.build.gapSteerInM 0.45; at 0 as it was
+- Dec 10, 2026, 10:22 PM MT: Landed, by addendum 019: batch 68, agent/creatures-mercy 3b670df67 merged into main: creatures' mercy, a stand-in: creatures.spider.build.mercySetBacks 2; after two set-backs the spider sets nobody back, falls only to hits
 
 ## From planning (Dec 1, 2026)
 
