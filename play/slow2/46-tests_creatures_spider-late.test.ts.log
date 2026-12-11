@@ -1,0 +1,33 @@
+WHO scenes_near_builder
+HEAD 2ef19f1c03712d01b45c7342d2603eef3b01b74b (main, detached, clean); TREE b96313593455217fc2df3802254062934ead9077
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 46 of tests/SLOW-SET.txt: tests/creatures/spider-late.test.ts (listed 133 s); free disk 2051 MB; memory available 4985 MB
+STARTED Fri Dec 11 06:34:25 MST 2026
+COMMAND npm test -- tests/creatures/spider-late.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/creatures/spider-late.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | tests/creatures/spider-late.test.ts[2m > [22m[2mthe fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it[2m > [22m[2mUsual: walk's person beside the whole take fells the spider and is set back nowhere
+[22m[39mUsual: {"takeCut":21291,"cut":20709,"drop":20949,"takeFell":23546,"fell":23545,"hits":13,"setBacks":[],"ticks":23576}
+
+[90mstdout[2m | tests/creatures/spider-late.test.ts[2m > [22m[2mthe fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it[2m > [22m[2mLate: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not
+[22m[39mLate: stands 1182 ticks longer from index 20064: {"takeCut":22473,"cut":21891,"drop":22131,"takeFell":24728,"fell":24727,"hits":13,"setBacks":[],"ticks":24758}
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-late.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 86650[2mms[22m[39m
+     [33m[2m✓[22m[39m Usual: walk's person beside the whole take fells the spider and is set back nowhere [33m 30407[2mms[22m[39m
+     [33m[2m✓[22m[39m Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not [33m 56240[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 13:34:26
+[2m   Duration [22m 124.29s[2m (transform 836ms, setup 0ms, import 37.47s, tests 86.65s, environment 0ms)[22m
+
+RC 0
+SECONDS 125
+FREE DISK AT THE END 2051 MB; LEAST SO FAR 1885 MB; memory available 4986 MB
+ENDED Fri Dec 11 06:36:30 MST 2026

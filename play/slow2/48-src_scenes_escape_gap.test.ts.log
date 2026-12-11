@@ -1,0 +1,48 @@
+WHO scenes_near_builder
+HEAD 2ef19f1c03712d01b45c7342d2603eef3b01b74b (main, detached, clean); TREE b96313593455217fc2df3802254062934ead9077
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 48 of tests/SLOW-SET.txt: src/scenes/escape/gap.test.ts (listed 52 s); free disk 2051 MB; memory available 4988 MB
+STARTED Fri Dec 11 06:38:54 MST 2026
+COMMAND npm test -- src/scenes/escape/gap.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/escape/gap.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mtakes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+[22m[39mN3848 GAP places 44; through 44; stood 0; set back 0; most ticks 174 from x 1.05 z -1.35; heading 180
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mtakes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them
+[22m[39mN3848 GAP close: places 35 from -0.04 m to 0.30 m beside the line; through 35; not through 0; most ticks 50 from 0.30 m
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mterm 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap
+[22m[39mN3848 GAP term 1: states 72, the side in escape.logrun alone; presets 10, of them 0 in that state
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mterm 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side
+[22m[39mN3848 GAP term 5: ways 22; places looked at 107; in the corridor's width 74, S back out from 74; in the gap's lane 33, S back out from 2 with the side and 2 without it
+N3848 GAP term 5 lane: from x -1.050 z -1.350: with the side out at x -1.050 z -1.372; without it out at x -1.050 z -1.372
+N3848 GAP term 5 lane: from x -1.050 z -0.990: with the side out at x -1.050 z -1.350; without it out at x -1.050 z -1.350
+N3848 GAP term 5 lane: from x -1.216 z -0.421: with the side stood at x -1.216 z -0.789; without it stood at x -1.216 z -0.789
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mfails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line
+[22m[39mN3848 GAP without the side: places 44; not through 44
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/gap.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 31184[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere [33m 2805[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them [33m 1186[2mms[22m[39m
+     [33m[2m✓[22m[39m term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood [33m 3225[2mms[22m[39m
+     [33m[2m✓[22m[39m term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side [33m 10261[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line [33m 13359[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 13:38:55
+[2m   Duration [22m 32.44s[2m (transform 403ms, setup 0ms, import 1.08s, tests 31.18s, environment 0ms)[22m
+
+RC 0
+SECONDS 33
+FREE DISK AT THE END 2051 MB; LEAST SO FAR 1885 MB; memory available 4992 MB
+ENDED Fri Dec 11 06:39:28 MST 2026

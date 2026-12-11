@@ -1,0 +1,4 @@
+before: entries 6488 files 5540 links 71 MB 1486
+after, at /dev/shm/near-tools-n4113: entries 6488 files 5540 links 71 MB 1485
+disk free 2053 MB
+Fri Dec 11 06:05:11 MST 2026

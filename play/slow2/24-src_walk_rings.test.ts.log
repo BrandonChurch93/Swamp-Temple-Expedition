@@ -1,0 +1,30 @@
+WHO scenes_near_builder
+HEAD 2ef19f1c03712d01b45c7342d2603eef3b01b74b (main, detached, clean); TREE b96313593455217fc2df3802254062934ead9077
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 24 of tests/SLOW-SET.txt: src/walk/rings.test.ts (listed 38 s); free disk 2051 MB; memory available 4970 MB
+STARTED Fri Dec 11 06:16:24 MST 2026
+COMMAND npm test -- src/walk/rings.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/rings.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | src/walk/rings.test.ts[2m > [22m[2mthe rings the walker leaves behind[2m > [22m[2mover the performer's whole take: no ring where his mark has none, none older than the config keeps it, and the list's greatest length
+[22m[39mRINGS over the performer's whole take: 41152 ticks; 139 rings born; 17132 ticks with a ring in the list; the list's greatest length 19, first at tick 37231; kept 1080 ticks (18 s)
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/rings.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 39999[2mms[22m[39m
+     [33m[2m✓[22m[39m a ring leaves when it is older than walk.ringKeepSeconds, wherever he is by then; when the last has left the slot is gone [33m 404[2mms[22m[39m
+     [33m[2m✓[22m[39m over the performer's whole take: no ring where his mark has none, none older than the config keeps it, and the list's greatest length [33m 39335[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 13:16:25
+[2m   Duration [22m 41.70s[2m (transform 881ms, setup 0ms, import 1.50s, tests 40.00s, environment 0ms)[22m
+
+RC 0
+SECONDS 43
+FREE DISK AT THE END 2051 MB; LEAST SO FAR 1885 MB; memory available 4964 MB
+ENDED Fri Dec 11 06:17:07 MST 2026

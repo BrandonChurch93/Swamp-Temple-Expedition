@@ -1,0 +1,25 @@
+WHO scenes_near_builder
+HEAD 2ef19f1c03712d01b45c7342d2603eef3b01b74b (main, detached, clean); TREE b96313593455217fc2df3802254062934ead9077
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 23 of tests/SLOW-SET.txt: src/hands/arm.test.ts (listed 42 s); free disk 2051 MB; memory available 4979 MB
+STARTED Fri Dec 11 06:15:36 MST 2026
+COMMAND npm test -- src/hands/arm.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/hands/arm.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/arm.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 45282[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 13:15:37
+[2m   Duration [22m 47.07s[2m (transform 970ms, setup 0ms, import 1.60s, tests 45.28s, environment 0ms)[22m
+
+RC 0
+SECONDS 48
+FREE DISK AT THE END 2051 MB; LEAST SO FAR 1885 MB; memory available 4972 MB
+ENDED Fri Dec 11 06:16:24 MST 2026

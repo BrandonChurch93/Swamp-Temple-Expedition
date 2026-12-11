@@ -1,0 +1,30 @@
+WHO scenes_near_builder
+HEAD 2ef19f1c03712d01b45c7342d2603eef3b01b74b (main, detached, clean); TREE b96313593455217fc2df3802254062934ead9077
+FREE DISK BEFORE THE BUILD 2051 MB (the Blender folder ste/.tools lies at /dev/shm/near-tools-n4113 by n4113)
+COMMAND npm run build -- --mode working
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 208 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (569 out of the store): 417602360 bytes before, 243263420 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+
+✓ built in 17.90s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 16.9s of the 17.9s build (95%).
+
+  total  %build  calls    avg   max  callback
+   9.8s     55%      1   9.8s  9.8s  plugin vite:prepare-out-dir · renderStart
+   4.7s     26%      1   4.7s  4.7s  plugin showcase-packed-models · writeBundle
+   1.2s      7%    204  6.0ms  1.2s  plugin showcase-facts · load
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+SECONDS 19
+FREE DISK AFTER THE BUILD 2051 MB; LEAST SO FAR 1885 MB
+Fri Dec 11 06:06:01 MST 2026

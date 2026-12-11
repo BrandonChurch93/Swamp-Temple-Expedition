@@ -1,0 +1,28 @@
+WHO scenes_near_builder
+HEAD 2ef19f1c03712d01b45c7342d2603eef3b01b74b (main, detached, clean); TREE b96313593455217fc2df3802254062934ead9077
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 44 of tests/SLOW-SET.txt: tests/core/ending.test.ts (listed 45 s); free disk 2051 MB; memory available 4968 MB
+STARTED Fri Dec 11 06:33:04 MST 2026
+COMMAND npm test -- tests/core/ending.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/ending.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | tests/core/ending.test.ts[2m > [22m[2mthrough the performer's whole take, from the page's start to the last state[2m > [22m[2mthe walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+[22m[39mthe whole take: 41152 ticks; the walk has ended from tick 40494 on, in the state escape.away
+
+ [32m✓[39m [30m[43m others [49m[39m tests/core/ending.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 38469[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 13:33:05
+[2m   Duration [22m 40.75s[2m (transform 1.33s, setup 0ms, import 2.12s, tests 38.47s, environment 0ms)[22m
+
+RC 0
+SECONDS 42
+FREE DISK AT THE END 2051 MB; LEAST SO FAR 1885 MB; memory available 4972 MB
+ENDED Fri Dec 11 06:33:46 MST 2026

@@ -1,0 +1,37 @@
+WHO scenes_near_builder
+HEAD 2ef19f1c03712d01b45c7342d2603eef3b01b74b (main, detached, clean); TREE b96313593455217fc2df3802254062934ead9077
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 49 of tests/SLOW-SET.txt: tests/creatures/spider-mercy-person.test.ts (listed 170 s); free disk 2051 MB; memory available 4991 MB
+STARTED Fri Dec 11 06:39:28 MST 2026
+COMMAND npm test -- tests/creatures/spider-mercy-person.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/creatures/spider-mercy-person.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | tests/creatures/spider-mercy-person.test.ts[2m > [22m[2mthe spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take[2m > [22m[2mSlower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on
+[22m[39mSlower: pace 0.5: 58254 ticks of his; set-backs in the fight [[49484,"The spider","roots.opening"],[52152,"The spider","roots.rears"]]; of all 4; states [{"state":"roots.cutWebs","tick":45255,"times":3},{"state":"roots.rears","tick":47464,"times":7},{"state":"roots.opening","tick":47533,"times":6},{"state":"roots.fallen","tick":55158,"times":1},{"state":"roots.far","tick":58013,"times":1}]; ended in roots.far; stopped by null
+
+[90mstdout[2m | tests/creatures/spider-mercy-person.test.ts[2m > [22m[2mthe spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take[2m > [22m[2mUsual: walk's person beside the whole take fells the spider, is set back nowhere in the fight, and the spider's slot carries no count at any tick of his
+[22m[39mUsual: {"fell":23545,"hits":13,"setBacks":[],"counted":0,"ticks":23575}
+
+[90mstdout[2m | tests/creatures/spider-mercy-person.test.ts[2m > [22m[2mthe spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take[2m > [22m[2mSums: the whole take in the world as built and in a world whose count never comes is one take: as many ticks, the same sum, the same last state; no tick of it carries a count
+[22m[39mSums: as built 41152 ticks, inputs 8d7cc759257ec035b8a4aadadd9ab92b44155c20bbb58cd5ce71ccbad1f81508, last state f3ce60081a0019d464060112e898ca0a8501d69b8e6d4ae0dc052fc24a3e9f9e, events fb33cafa6605fdd807aaf83bf38bedf1657a521df24688ef81509b4536c3fa71; with the count that never comes 41152 ticks, inputs 8d7cc759257ec035b8a4aadadd9ab92b44155c20bbb58cd5ce71ccbad1f81508, last state f3ce60081a0019d464060112e898ca0a8501d69b8e6d4ae0dc052fc24a3e9f9e, events fb33cafa6605fdd807aaf83bf38bedf1657a521df24688ef81509b4536c3fa71
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-mercy-person.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 122606[2mms[22m[39m
+     [33m[2m✓[22m[39m Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on [33m 53791[2mms[22m[39m
+     [33m[2m✓[22m[39m Usual: walk's person beside the whole take fells the spider, is set back nowhere in the fight, and the spider's slot carries no count at any tick of his [33m 29640[2mms[22m[39m
+     [33m[2m✓[22m[39m Sums: the whole take in the world as built and in a world whose count never comes is one take: as many ticks, the same sum, the same last state; no tick of it carries a count [33m 39172[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 13:39:28
+[2m   Duration [22m 160.71s[2m (transform 846ms, setup 0ms, import 37.94s, tests 122.61s, environment 0ms)[22m
+
+RC 0
+SECONDS 161
+FREE DISK AT THE END 2051 MB; LEAST SO FAR 1885 MB; memory available 5005 MB
+ENDED Fri Dec 11 06:42:09 MST 2026
