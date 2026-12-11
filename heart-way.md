@@ -57,3 +57,22 @@ By code (the shader's own lines, `roomSoftAt` of src/world/surfaces.ts; the new 
 ## Files
 
 `heart-way.json` (every number of both tables), `heart-way-raw.log` (the stand at 3.0, 4.0, 3.9, 3.8), `heart-way-places-raw.log` (the other places at 3.0 and 3.9), `heart-way-cases-raw.log`, `heart-way.mjs`, `heart-way-run.sh`, `heart-way-places.sh`, `heart-way-set.py`; the plans are `heart-stand-plan.json`, `lamp-murals-plan.json`, `lamp-rooms-plan.json` of this branch.
+
+## The site these readings came from: its number and its commit (added 1:05 PM MT, Dec 11, 2026, the clock; the lead's ASK 31, term 4)
+
+Written here before the folder goes from the memory disk, so that the readings above can be made again without it.
+
+- The folder: /dev/shm/look/build-way on look's machine, a built site (npm run build), 346 MB, 713 files (MEASURED
+  by du and find, Dec 11).
+- Its commit: main eaee7d9e0604c039eadbd647c1b44f83b42f66ff, with ONE number of config/look.json set by hand in
+  the tree for each build: inside.bounceTimesByArea["8"].times. Built in turn at 3.0 (as on that main), 4.0, 3.9
+  and 3.8 for the table of the stand, and last at **3.9** with the log line of 12:20 AM MT, Dec 11 in timesNote,
+  for the table of the other places.
+- MEASURED in the folder now, by code: it holds five world scripts, one from each of those builds (the number
+  reads 3, 3.8, 3.9, 3.9 and 4 in them); the one with the log line of 12:20 AM reads 8:{times:3.9}.
+- The same tree as a commit: 4a590ad6dda0d69e925314bb21f5bc66a0497e58 on agent/look-heart-way (pushed), whose one
+  parent is eaee7d9e0 and which sets that number to 3.9 with the log line and adds tests/world/heart-way.test.ts.
+  It is in main's history on origin (MEASURED by git merge-base --is-ancestor against origin/main, Dec 11).
+- Made again: git checkout 4a590ad6d, npm run build (the site at 3.9); for 3.0, 3.8 and 4.0 the same on
+  eaee7d9e0 with that one number set (heart-way-set.py of this branch sets it); then heart-way-run.sh and
+  heart-way-places.sh of this branch read the numbers.
