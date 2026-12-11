@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 on agent/scenes-far-held (origin/main: 84ce1ac3fe0236814453c25856a3d290815c04e0)
+COMMAND: N3920_OUT=/home/user/workspace/ste/out/work/n3920 npx vitest run tests/zz-n3932-probe.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n3920/n3932a.raw.log 2>&1
+scratch cases copied in for the run: zz-n3932-probe.test.ts
+processes of earlier starts alive (pgrep count): 0
+free before: 1002 MB
+git status --short before: ?? node_modules;?? tests/zz-n3932-probe.test.ts;
+START: 11:01:24 PM MT, Dec 10, 2026

@@ -1,0 +1,55 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | tests/zz-n3920-probe5.test.ts[2m > [22m[2mnote n3920: the walks in which he never stands[2m > [22m[2mprints their ends
+[22m[39mN3920 SLOW flooded yaw 275: first tick under 0.005 m: 160 at [1.848, -2.200, -32.363]
+N3920 END flooded yaw 275 tick 300: 1.847941, -2.200000, -32.505045 step 1.017e-3
+N3920 END flooded yaw 275 tick 600: 1.847941, -2.200000, -32.810090 step 1.017e-3
+N3920 END flooded yaw 275 tick 900: 1.847941, -2.200000, -33.115135 step 1.017e-3
+N3920 END flooded yaw 275 tick 1200: 1.847941, -2.200000, -33.420180 step 1.017e-3
+N3920 END flooded yaw 275 tick 1500: 1.847941, -2.200000, -33.725225 step 1.017e-3
+N3920 END flooded yaw 275 tick 1800: 1.847941, -2.200000, -34.030271 step 1.017e-3
+N3920 END flooded yaw 275 tick 2100: 1.847941, -2.200000, -34.335316 step 1.017e-3
+N3920 END flooded yaw 275 tick 2400: 1.847941, -2.200000, -34.640361 step 1.017e-3
+N3920 END flooded yaw 275 tick 2700: 1.847941, -2.200000, -34.945406 step 1.017e-3
+N3920 END flooded yaw 275 tick 2995: 1.847941, -2.200000, -35.245367 step 1.017e-3
+N3920 END flooded yaw 275 tick 2996: 1.847941, -2.200000, -35.246384 step 1.017e-3
+N3920 END flooded yaw 275 tick 2997: 1.847941, -2.200000, -35.247401 step 1.017e-3
+N3920 END flooded yaw 275 tick 2998: 1.847941, -2.200000, -35.248417 step 1.017e-3
+N3920 END flooded yaw 275 tick 2999: 1.847941, -2.200000, -35.249434 step 1.017e-3
+N3920 END flooded yaw 275 tick 3000: 1.847941, -2.200000, -35.250451 step 1.017e-3
+N3920 FROM flooded yaw 275 KeyA: far 0.4032 in 339 ticks
+N3920 FROM flooded yaw 275 KeyD: far 0.4068 in 35 ticks
+N3920 FROM flooded yaw 275 KeyS: far 0.4083 in 35 ticks
+N3920 NEAR flooded ground 41 "Right wall" {"kind":"box","centre":[2.35,-0.35,-35.4],"size":[0.6,3.7,7],"turnYDeg":0} top 1.500 bottom -2.200 gap 0.2021
+N3920 NEAR flooded ground 48 "Carved head on the right wall, near (no ring)" {"kind":"box","centre":[1.875,0,-35.95],"size":[0.35,1.2,0.9],"turnYDeg":0} top 0.600 bottom -0.600 gap 0.2495
+N3920 NEAR flooded moving hands hands.light solid false touch false {"kind":"round","centre":[2.2770545156969826,-0.8750000000000002,-35.508833913979714],"radiusM":0.08,"heightM":0.3} gap 0.4209
+N3920 SLOW roots yaw 175: first tick under 0.005 m: 865 at [-1.492, 0.000, 4.049]
+N3920 END roots yaw 175 tick 300: -0.566512, 0.000000, -8.124734 step 2.167e-2
+N3920 END roots yaw 175 tick 600: -1.049936, 0.000000, -1.649469 step 2.158e-2
+N3920 END roots yaw 175 tick 900: -1.557909, 0.000000, 4.048765 step 1.888e-3
+N3920 END roots yaw 175 tick 1200: -2.124421, 0.000000, 4.048765 step 1.888e-3
+N3920 END roots yaw 175 tick 1500: -2.690934, 0.000000, 4.048765 step 1.888e-3
+N3920 END roots yaw 175 tick 1800: -3.257446, 0.000000, 4.048765 step 1.888e-3
+N3920 END roots yaw 175 tick 2100: -3.823958, 0.000000, 4.048765 step 1.888e-3
+N3920 END roots yaw 175 tick 2400: -4.390471, 0.000000, 4.048765 step 1.888e-3
+N3920 END roots yaw 175 tick 2700: -4.956983, 0.000000, 4.048765 step 1.888e-3
+N3920 END roots yaw 175 tick 2995: -5.498946, 0.000000, 4.048765 step 0.000e+0
+N3920 END roots yaw 175 tick 2996: -5.498946, 0.000000, 4.048765 step 0.000e+0
+N3920 END roots yaw 175 tick 2997: -5.498946, 0.000000, 4.048765 step 0.000e+0
+N3920 END roots yaw 175 tick 2998: -5.498946, 0.000000, 4.048765 step 0.000e+0
+N3920 END roots yaw 175 tick 2999: -5.498946, 0.000000, 4.048765 step 0.000e+0
+N3920 END roots yaw 175 tick 3000: -5.498946, 0.000000, 4.048765 step 0.000e+0
+N3920 FROM roots yaw 175 KeyA: far 0.4101 in 19 ticks
+N3920 FROM roots yaw 175 KeyD: far 0.4003 in 212 ticks
+N3920 FROM roots yaw 175 KeyS: far 0.4117 in 19 ticks
+N3920 NEAR roots moving hands hands.light solid false touch false {"kind":"round","centre":[-5.319003579748473,1.325,4.5162266258232915],"radiusM":0.08,"heightM":0.3} gap 0.4209
+
+ [32m✓[39m [30m[43m others [49m[39m tests/zz-n3920-probe5.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 6111[2mms[22m[39m
+     [33m[2m✓[22m[39m prints their ends [33m 6109[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 05:58:06
+[2m   Duration [22m 7.39s[2m (transform 578ms, setup 0ms, import 1.12s, tests 6.11s, environment 0ms)[22m
+

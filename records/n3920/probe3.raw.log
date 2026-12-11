@@ -1,0 +1,47 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | tests/zz-n3920-probe3.test.ts[2m > [22m[2mnote n3920: the place that holds[2m > [22m[2mprints it
+[22m[39mN3920 TICK 1: feet [-4.679, -1.000, -36.706] at sideroom.cell events 
+N3920 TICK 60: feet [-3.744, -1.600, -36.956] at sideroom.cell events 
+N3920 TICK 120: feet [-3.068, -2.000, -36.999] at sideroom.cell events 
+N3920 TICK 158: feet [-2.639, -2.200, -36.999] at flooded.open events table
+N3920 TICK 180: feet [-2.391, -2.200, -37.062] at flooded.open events 
+N3920 TICK 240: feet [-1.715, -2.200, -37.180] at flooded.open events 
+N3920 TICK 300: feet [-1.039, -2.200, -37.361] at flooded.open events 
+N3920 TICK 360: feet [-1.005, -2.200, -37.542] at flooded.open events 
+N3920 TICK 420: feet [-0.994, -2.200, -37.723] at flooded.open events 
+N3920 TICK 480: feet [-0.633, -2.200, -37.904] at flooded.open events 
+N3920 TICK 540: feet [0.043, -2.200, -38.086] at flooded.open events 
+N3920 TICK 600: feet [0.719, -2.200, -38.267] at flooded.open events 
+N3920 TICK 660: feet [1.395, -2.200, -38.348] at flooded.open events 
+N3920 TICK 691: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 692: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 693: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 694: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 695: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 696: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 697: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 698: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 699: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 700: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 701: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 702: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 703: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 704: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 TICK 705: feet [1.564, -2.200, -38.351] at flooded.open events 
+N3920 KEYS solid id,shape
+N3920 NEAR ground 41 {"id":"Right wall"} {"kind":"box","centre":[2.35,-0.35,-35.4],"size":[0.6,3.7,7],"turnYDeg":0} top 1.500 bottom -2.200 gap 0.4860
+N3920 NEAR ground 43 {"id":"Back wall, right of the far door"} {"kind":"box","centre":[1.375,-0.35,-39.2],"size":[1.35,3.7,0.6],"turnYDeg":0} top 1.500 bottom -2.200 gap 0.5487
+N3920 NEAR ground 46 {"id":"Carved head on the back wall, right (ring)"} {"kind":"box","centre":[1.19,-0.4,-38.725],"size":[0.7,0.9,0.35],"turnYDeg":0} top 0.050 bottom -0.850 gap 0.2002
+N3920 NEAR ground 47 {"id":"Carved head on the right wall, far (ring half in the water)"} {"kind":"box","centre":[1.875,-0.75,-37.8],"size":[0.35,1,0.8],"turnYDeg":0} top -0.250 bottom -1.250 gap 0.2034
+N3920 CONFIG stepRiseM 0.25 eye 1.65 body 0.4
+
+ [32m✓[39m [30m[43m others [49m[39m tests/zz-n3920-probe3.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 684[2mms[22m[39m
+     [33m[2m✓[22m[39m prints it [33m 683[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 05:53:02
+[2m   Duration [22m 1.91s[2m (transform 527ms, setup 0ms, import 1.06s, tests 684ms, environment 0ms)[22m
+

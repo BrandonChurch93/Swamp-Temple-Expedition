@@ -1,0 +1,35 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | tests/zz-n3920-probe1.test.ts[2m > [22m[2mnote n3920: the starts[2m > [22m[2mprints them
+[22m[39mN3920 UNITS landing=1 boardwalk=2 crossing=2a causeway=3 gate=4 logrun=5 roots=6 flooded=7 sideroom=7a heart=8 escape=9 alligator=1, 2, 2a, 9 spider=6 hands=all
+N3920 AREA 1 min [-18.00,-2.20,44.00] max [24.00,16.00,90.00]
+N3920 AREA 2 min [-12.00,-2.20,38.00] max [14.00,16.00,56.00]
+N3920 AREA 2a min [-10.00,-2.20,21.75] max [10.00,16.00,40.00]
+N3920 AREA 3 min [-9.00,-2.20,4.00] max [9.00,16.00,21.75]
+N3920 AREA 4 min [-9.00,-2.20,-3.20] max [9.00,20.00,4.00]
+N3920 AREA 5 min [-1.85,-0.30,-13.00] max [1.85,3.70,-1.00]
+N3920 AREA 6 min [-3.30,-0.30,-28.00] max [3.30,6.90,-13.00]
+N3920 AREA 7 min [-2.65,-2.50,-39.50] max [2.65,3.40,-28.60]
+N3920 AREA 7a min [-8.30,-2.50,-39.45] max [-2.65,1.70,-35.45]
+N3920 AREA 8 min [-5.60,-2.50,-52.20] max [5.60,22.00,-39.50]
+N3920 AREA 9 min [-18.00,-2.50,-52.20] max [24.00,22.00,72.00]
+N3920 START roots.rears: feet [0.000, 0.000, -16.000] yaw 0.0 at roots.rears in 6+9 grip {"main":false,"other":false}
+N3920 START setback.boardwalk.end: feet [0.000, -0.700, 40.600] yaw 0.0 at boardwalk.end in 2+9 grip {"main":false,"other":false}
+N3920 START setback.logrun.sill: feet [0.000, 0.000, -0.600] yaw 0.0 at logrun.sill in 4+9 grip {"main":false,"other":false}
+N3920 START setback.logrun.cut1: feet [0.000, 0.000, -0.600] yaw 0.0 at logrun.cut1 in 4+9 grip {"main":false,"other":false}
+N3920 START setback.logrun.cut2: feet [0.000, 0.000, -0.600] yaw 0.0 at logrun.cut2 in 4+9 grip {"main":false,"other":false}
+N3920 START setback.roots.cutWebs: feet [0.000, 0.000, -25.600] yaw 0.0 at roots.cutWebs in 6+9 grip {"main":false,"other":false}
+N3920 START setback.escape.altar: feet [-0.100, -1.000, -45.900] yaw -180.0 at escape.altar in 8+9 grip {"main":false,"other":false}
+N3920 START setback.escape.farDoor: feet [0.000, -2.200, -38.950] yaw -180.0 at escape.farDoor in 7+9 grip {"main":false,"other":false}
+N3920 START setback.escape.stairTop: feet [0.000, 0.000, -28.600] yaw -180.0 at escape.stairTop in 7+9 grip {"main":false,"other":false}
+N3920 START setback.escape.hallDoor: feet [0.000, 0.000, -13.000] yaw -180.0 at escape.hallDoor in 5+6+9 grip {"main":false,"other":false}
+
+ [32m✓[39m [30m[43m others [49m[39m tests/zz-n3920-probe1.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1990[2mms[22m[39m
+     [33m[2m✓[22m[39m prints them [33m 1989[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 05:46:17
+[2m   Duration [22m 2.93s[2m (transform 608ms, setup 0ms, import 728ms, tests 1.99s, environment 0ms)[22m
+

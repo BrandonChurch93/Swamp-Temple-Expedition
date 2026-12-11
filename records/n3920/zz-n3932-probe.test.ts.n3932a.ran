@@ -1,0 +1,71 @@
+// A scratch probe for note n3932 (the deputy to far, Dec 10, 2026), by node only. 1. The hall of roots: whether
+// what the room hands to be drawn changes at the act `light murals`. 2. The heart: whether the idol is among the
+// drawn things of the heart's folder and of the hands' folder in heart.chamber, heart.altar and heart.freed.
+// Nothing is drawn on a page. No part of the repo.
+import { describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
+import { Stream } from '../src/core/random.ts';
+import type { World, WorldState } from '../src/walk/contract.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { makeState, makeWorld } from '../src/walk/state.ts';
+import { play, startWalk } from '../src/walk/step.ts';
+import { allActs, outlineOf } from '../src/walk/table.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+import { slotAt } from '../src/scenes/logrun/blockout.ts';
+import * as roots from '../src/scenes/roots/system.ts';
+import { drawing as rootsDrawing } from '../src/scenes/roots/draw.ts';
+import * as heart from '../src/scenes/heart/system.ts';
+import { drawing as heartDrawing } from '../src/scenes/heart/draw.ts';
+import { drawing as handsDrawing } from '../src/hands/draw.ts';
+import { takesOf } from '../src/scenes/logrun/takes.ts';
+
+const ROOT = resolve(__dirname, '..');
+const sources = readWalkSources(ROOT);
+const world: World = makeWorld(sources, gatherSystems());
+const seed = sources.config.seed;
+
+describe('note n3932', () => {
+  it('1. the murals lit: what the hall of roots hands to be drawn', () => {
+    const row = allActs(world.table).find((r) => r.id === 'roots.murals:light:murals');
+    console.log(`N3932 ROW ${JSON.stringify(row)}`);
+    const takes = takesOf(sources, world.table, roots.UNIT);
+    console.log(`N3932 TAKES ${takes.map((t) => `${t.verb} ${t.thing} by ${t.by} gone ${t.gone} parts ${t.parts.map((p) => p.part).join('|')}`).join('; ')}`);
+    const before = slotAt(roots.mechanism, world, seed, 'roots.murals');
+    const after = { ...roots.mechanism.on(before, row!, world), at: row!.to };
+    console.log(`N3932 SLOT before ${JSON.stringify(before)}`);
+    console.log(`N3932 SLOT after  ${JSON.stringify(after)}`);
+    const a = JSON.stringify(rootsDrawing.draw(before, 100, world));
+    const b = JSON.stringify(rootsDrawing.draw(after, 100, world));
+    console.log(`N3932 DRAWN before ${rootsDrawing.draw(before, 100, world).length} things, ${a.length} chars; after ${rootsDrawing.draw(after, 100, world).length} things, ${b.length} chars; the same: ${a === b}`);
+    const murals = rootsDrawing.draw(after, 100, world).filter((t) => JSON.stringify(t).toLowerCase().includes('mural'));
+    for (const m of murals) console.log(`N3932 MURALS DRAWN ${JSON.stringify(m).slice(0, 400)}`);
+    expect(row).toBeDefined();
+  });
+
+  it('2. the idol in the heart: who draws it, state by state', () => {
+    const base = makeState(world, seed, 'heart');
+    const hands = world.systems.find((s) => s.name === 'hands')!;
+    const idolSolid = sources.layout.areas.flatMap((x) => x.solids ?? []).filter((s) => /idol/i.test(s.name ?? ''));
+    for (const s of idolSolid) console.log(`N3932 LAYOUT "${s.name}" centre ${JSON.stringify(s.centre)} size ${JSON.stringify(s.size)}`);
+    console.log(`N3932 TOOLS ${world.table.tools.map((t) => t.id).join(', ')}`);
+    let w = startWalk(world.table, seed).walker;
+    const wanted = ['heart.chamber', 'heart.altar', 'heart.freed'];
+    const seen = new Set<string>();
+    const look = (): void => {
+      if (!wanted.includes(w.at) || seen.has(w.at)) return;
+      seen.add(w.at);
+      const walker = { ...base.walker, table: w };
+      const slot = hands.make({ world, seed, preset: 'heart', table: w, walker, stream: (part?: string) => new Stream(seed, `hands/probe${part === undefined ? '' : `/${part}`}`) } as never);
+      const state = { ...base, walker, slots: { ...base.slots, hands: slot } } as WorldState;
+      const handsList = handsDrawing.draw(slot as never, 0, world);
+      const idolByHands = handsList.filter((t) => JSON.stringify(t).toLowerCase().includes('idol'));
+      const heartSlot = slotAt(heart.mechanism, world, seed, w.at);
+      const heartList = heartDrawing.draw(heartSlot, 0, world);
+      const idolByHeart = heartList.filter((t) => ('part' in t ? t.part : '').toLowerCase().includes('idol'));
+      console.log(`N3932 AT ${w.at}: the table has the idol ${JSON.stringify((w.tools as Record<string, unknown>).idol)}; the hands' slot has it ${JSON.stringify((slot as { things: Record<string, unknown> }).things.idol)}; hands draw ${handsList.length} things, of the idol ${idolByHands.length}: ${idolByHands.map((t) => JSON.stringify(t).slice(0, 300)).join(' | ')}; waiting ${JSON.stringify(handsDrawing.waiting(slot as never, 0, world))}; the heart draws ${heartList.length} things, of the idol ${idolByHeart.length}: ${idolByHeart.map((t) => ('part' in t ? t.part : '')).join('|')}; state tick ${state.tick}`);
+    };
+    look();
+    for (const input of outlineOf(world.table)) { w = play(world.table, w, [input]).walker; look(); }
+    expect(seen.size).toBe(3);
+  });
+});

@@ -1,0 +1,26 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | tests/zz-n3932-probe.test.ts[2m > [22m[2mnote n3932[2m > [22m[2m1. the murals lit: what the hall of roots hands to be drawn
+[22m[39mN3932 ROW {"id":"roots.murals:light:murals","area":"6","from":"roots.murals","verb":"light","to":"roots.murals","by":"walker","thing":"murals","needs":{"inHand":["lantern"]}}
+N3932 TAKES cut roots by tool gone true parts roots.hanging-roots-thick-near-left|roots.hanging-roots-thick-right-over-the-murals; light murals by tool gone false parts roots.murals-on-the-right-wall; cut thin roots by tool gone true parts roots.hanging-roots-thin-across-the-hall; cut webs by tool gone true parts roots.webs-across-the-far-end
+N3932 SLOT before {"at":"roots.murals","gone":["roots.hanging-roots-thick-near-left","roots.hanging-roots-thick-right-over-the-murals"]}
+N3932 SLOT after  {"at":"roots.murals","gone":["roots.hanging-roots-thick-near-left","roots.hanging-roots-thick-right-over-the-murals"]}
+N3932 DRAWN before 52 things, 14301 chars; after 52 things, 14301 chars; the same: true
+N3932 MURALS DRAWN {"is":"model","part":"roots.murals-on-the-right-wall","unit":"roots","standIn":false,"file":"public/models/roots/murals-on-the-right-wall.glb","files":{"rough":"public/models/roots/rough/murals-on-the-right-wall.glb"},"pose":{"p":[0,0,0],"q":[0,0,0,1]}}
+
+[90mstdout[2m | tests/zz-n3932-probe.test.ts[2m > [22m[2mnote n3932[2m > [22m[2m2. the idol in the heart: who draws it, state by state
+[22m[39mN3932 LAYOUT "Idol" centre [-0.1,0.25,-46.9] size [0.3,0.3,0.3]
+N3932 LAYOUT "Roots round the idol" centre [-0.1,0.2,-46.675] size [0.8,0.6,0.15]
+N3932 TOOLS machete, lantern, disc, idol
+N3932 AT heart.chamber: the table has the idol "found"; the hands' slot has it {"place":"found","pose":{"p":[-0.1,0.25,-46.9],"q":[0,0,0,1]},"loose":false,"lastHand":null}; hands draw 8 things, of the idol 1: {"is":"model","part":"hands.idol","unit":"hands","standIn":false,"file":"public/models/hands/idol.glb","pose":{"p":[-0.1,0.25,-46.9],"q":[0,0,0,1]}}; waiting ["hands.postHook","hands.idol"]; the heart draws 46 things, of the idol 1: heart.roots-round-the-idol; state tick 0
+N3932 AT heart.altar: the table has the idol "found"; the hands' slot has it {"place":"found","pose":{"p":[-0.1,0.25,-46.9],"q":[0,0,0,1]},"loose":false,"lastHand":null}; hands draw 8 things, of the idol 1: {"is":"model","part":"hands.idol","unit":"hands","standIn":false,"file":"public/models/hands/idol.glb","pose":{"p":[-0.1,0.25,-46.9],"q":[0,0,0,1]}}; waiting ["hands.postHook","hands.idol"]; the heart draws 46 things, of the idol 1: heart.roots-round-the-idol; state tick 0
+N3932 AT heart.freed: the table has the idol "found"; the hands' slot has it {"place":"found","pose":{"p":[-0.1,0.25,-46.9],"q":[0,0,0,1]},"loose":false,"lastHand":null}; hands draw 8 things, of the idol 1: {"is":"model","part":"hands.idol","unit":"hands","standIn":false,"file":"public/models/hands/idol.glb","pose":{"p":[-0.1,0.25,-46.9],"q":[0,0,0,1]}}; waiting ["hands.postHook","hands.idol"]; the heart draws 46 things, of the idol 1: heart.roots-round-the-idol; state tick 0
+
+ [32m✓[39m [30m[43m others [49m[39m tests/zz-n3932-probe.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 06:01:25
+[2m   Duration [22m 1.50s[2m (transform 680ms, setup 0ms, import 1.25s, tests 79ms, environment 0ms)[22m
+

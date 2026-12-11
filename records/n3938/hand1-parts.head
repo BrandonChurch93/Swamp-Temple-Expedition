@@ -1,0 +1,5 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 8ea1c672f38cc23f77bfc72326e94a49c5d21fd9 on agent/scenes-far-lit (origin/main: 7ad04d1248ae745bef9decddb225c18ed63de8ca)
+COMMAND: node tools/parts.mjs --check
+git status --short before: ?? node_modules;
+START: 11:20:53 PM MT, Dec 10, 2026

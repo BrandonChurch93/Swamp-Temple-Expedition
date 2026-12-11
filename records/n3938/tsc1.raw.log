@@ -1,0 +1,6 @@
+src/scenes/roots/draw.ts(44,196): error TS2339: Property 'wordsLetterHeightM' does not exist on type 'HandRestKeys & { cameraNearM: number; }'.
+src/scenes/roots/lit.test.ts(51,18): error TS2352: Conversion of type '{ tick: number; seed: number; preset: string; walker: { head: Pose; hands: Record<HandName, Pose>; grip: Record<HandName, boolean>; sunkM?: number; waterYM: number | null; depthM: number; ... 8 more ...; table: { ...; }; }; slots: { ...; }; }' to type 'WorldState' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  The types of 'walker.rig.p' are incompatible between these types.
+    Type 'number[]' is not comparable to type 'Vec3'.
+      Target requires 3 element(s) but source may have fewer.
+src/scenes/roots/lit.test.ts(132,48): error TS2339: Property 'wordsLetterHeightM' does not exist on type 'HandRestKeys & { cameraNearM: number; }'.

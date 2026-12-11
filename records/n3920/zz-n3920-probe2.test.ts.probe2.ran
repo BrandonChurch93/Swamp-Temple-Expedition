@@ -1,0 +1,72 @@
+// A scratch probe for note n3920 (the deputy to far, Dec 10, 2026), by node only: W held at 24 headings from
+// each start of the far half until he stands; then each sidestep key and W. Nothing is drawn. No part of the repo.
+import { describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
+import { DesktopDevice } from '../src/capture/desktop.ts';
+import type { World, WorldState } from '../src/walk/contract.ts';
+import { desktopNumbersOf } from '../src/walk/person.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState } from '../src/walk/state.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+
+const ROOT = resolve(__dirname, '..');
+const sources = readWalkSources(ROOT);
+const world = makeWorld(sources, gatherSystems());
+const seed = sources.config.seed;
+const body = sources.config.walk.bodyWidthM;
+const STILL = Math.round(0.5 / world.tickSeconds);
+const MOST = 3000;
+const STARTS = ['roots', 'roots.rears', 'setback.roots.cutWebs', 'flooded', 'sideroom', 'heart'];
+const HEADINGS = Array.from({ length: 24 }, (_, i) => i * 15);
+
+interface Leg { state: WorldState; ticks: number; setBacks: number; farM: number; stood: boolean; tableMoves: number }
+function hold(from: WorldState, key: string, w: World, ref: readonly number[]): Leg {
+  const dev = new DesktopDevice(desktopNumbersOf(w));
+  if (from.walker.grip.main) dev.press(0);
+  if (from.walker.grip.other) dev.press(2);
+  dev.key(key, true);
+  let state = from; let still = 0; let ticks = 0; let setBacks = 0; let farM = 0; let tableMoves = 0;
+  while (ticks < MOST && still < STILL) {
+    const was = state.walker.feet; const at = state.walker.table.at;
+    const got = stepState(w, state, dev.take());
+    state = got.state; ticks += 1;
+    setBacks += got.events.filter((e) => e.kind === 'setBack').length;
+    if (state.walker.table.at !== at) tableMoves += 1;
+    const now = state.walker.feet;
+    farM = Math.max(farM, Math.hypot(now[0] - ref[0], now[2] - ref[2]));
+    still = Math.hypot(now[0] - was[0], now[2] - was[2]) < 1e-9 ? still + 1 : 0;
+  }
+  return { state, ticks, setBacks, farM, stood: still >= STILL, tableMoves };
+}
+const f = (p: readonly number[]): string => `[${p.map((v) => v.toFixed(3)).join(', ')}]`;
+
+describe('note n3920: W at many headings from each start of the far half', () => {
+  it('prints where he stands and what one sidestep and W do', { timeout: 3600000 }, () => {
+    let all = 0; let ticksAll = 0; const t0 = Date.now();
+    for (const start of STARTS) {
+      const base = makeState(world, seed, start);
+      console.log(`N3920 START ${start}: feet ${f(base.walker.feet)} at ${base.walker.table.at}`);
+      for (const yawDeg of HEADINGS) {
+        const from = { ...base, walker: { ...base.walker, rig: { ...base.walker.rig, yawDeg } } } as WorldState;
+        const w = hold(from, 'KeyW', world, base.walker.feet);
+        const P = w.state.walker.feet;
+        ticksAll += w.ticks;
+        const sides = ['KeyA', 'KeyD'].map((key) => {
+          const a = hold(w.state, key, world, P);
+          const b = hold(a.state, 'KeyW', world, P);
+          ticksAll += a.ticks + b.ticks;
+          const end = b.state.walker.feet;
+          return { key, sideFar: a.farM, far: Math.max(a.farM, b.farM), endM: Math.hypot(end[0] - P[0], end[2] - P[2]), end, setBacks: a.setBacks + b.setBacks, at: b.state.walker.table.at, stood: b.stood, ticks: a.ticks + b.ticks };
+        });
+        const s = hold(w.state, 'KeyS', world, P);
+        ticksAll += s.ticks;
+        const pinned = !w.setBacks && sides.every((x) => x.far < body && !x.setBacks);
+        const returns = !w.setBacks && sides.every((x) => x.endM < body && !x.setBacks);
+        all += 1;
+        console.log(`N3920 WALK ${start} yaw ${yawDeg}: W ${w.ticks} ticks to ${f(P)} at ${w.state.walker.table.at} stood ${w.stood} setBacks ${w.setBacks} went ${w.farM.toFixed(3)} m; ${sides.map((x) => `${x.key} far ${x.far.toFixed(3)} (side ${x.sideFar.toFixed(3)}) ends ${f(x.end)} ${x.endM.toFixed(3)} m off, setBacks ${x.setBacks}, at ${x.at}`).join('; ')}; S far ${s.farM.toFixed(3)} setBacks ${s.setBacks}${pinned ? ' PINNED' : ''}${returns ? ' RETURNS' : ''}`);
+      }
+    }
+    console.log(`N3920 ALL ${all} walks, ${ticksAll} ticks, ${Date.now() - t0} ms; body ${body} m; tick ${world.tickSeconds} s; still ${STILL} ticks`);
+    expect(all).toBe(STARTS.length * HEADINGS.length);
+  });
+});

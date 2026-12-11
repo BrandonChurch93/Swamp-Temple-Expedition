@@ -1,0 +1,16 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | tests/zz-n3938-take.test.ts[2m > [22m[2mnote n3938: the take and the murals[2m > [22m[2mplays the whole take and says where the mark comes
+[22m[39mN3938 TAKE ticks 41152; acts 77 of 77; ended in `escape.away`; table events on the murals: [{"kind":"table","act":"roots.murals:walk","event":{"kind":"moved","from":"roots.murals","to":"roots.thin"},"tick":19664},{"kind":"table","act":"roots.murals:walk","event":{"kind":"beat","creature":"bats","does":-1,"part":"After that one bat now and then crosses high up, in the hall of roots or the log run (cue L12)."},"tick":19664}]
+N3938 TAKE the mark first at tick -1; ticks with the mark 0; lines of words drawn at the sampled ticks 0
+N3938 TAKE the roots' slot of the last state: {"at":"escape.away","gone":["roots.hanging-roots-thick-near-left","roots.hanging-roots-thick-right-over-the-murals","roots.hanging-roots-thin-across-the-hall","roots.webs-across-the-far-end"],"sink":{"fromM":48.57459683244807,"downM":10}}; keys of the last state: tick, seed, preset, walker, slots
+
+ [32m✓[39m [30m[43m others [49m[39m tests/zz-n3938-take.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 37791[2mms[22m[39m
+     [33m[2m✓[22m[39m plays the whole take and says where the mark comes [33m 37788[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 06:15:30
+[2m   Duration [22m 38.95s[2m (transform 832ms, setup 0ms, import 993ms, tests 37.79s, environment 0ms)[22m
+

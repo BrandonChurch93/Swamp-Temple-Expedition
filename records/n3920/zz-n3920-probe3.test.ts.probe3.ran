@@ -1,0 +1,48 @@
+// A scratch probe for note n3920, by node only: the place in the flooded room where W from the side room's start
+// at heading 285 leaves a person standing, and what stands within a body's half width of him. Nothing is drawn.
+import { describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
+import { DesktopDevice } from '../src/capture/desktop.ts';
+import type { WorldState } from '../src/walk/contract.ts';
+import { bottomOf, gapOrDepth, topOf } from '../src/walk/geometry.ts';
+import { desktopNumbersOf } from '../src/walk/person.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { makeState, makeWorld, movingOf, stepState } from '../src/walk/state.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+
+const ROOT = resolve(__dirname, '..');
+const sources = readWalkSources(ROOT);
+const world = makeWorld(sources, gatherSystems());
+const seed = sources.config.seed;
+const f = (p: readonly number[]): string => `[${p.map((v) => v.toFixed(3)).join(', ')}]`;
+
+describe('note n3920: the place that holds', () => {
+  it('prints it', { timeout: 600000 }, () => {
+    const base = makeState(world, seed, 'sideroom');
+    let state = { ...base, walker: { ...base.walker, rig: { ...base.walker.rig, yawDeg: 285 } } } as WorldState;
+    const dev = new DesktopDevice(desktopNumbersOf(world));
+    dev.key('KeyW', true);
+    let last = '';
+    for (let i = 1; i <= 705; i++) {
+      const got = stepState(world, state, dev.take());
+      state = got.state;
+      const line = `${state.walker.table.at}`;
+      if (line !== last || i % 60 === 0 || i > 690) console.log(`N3920 TICK ${i}: feet ${f(state.walker.feet)} at ${state.walker.table.at} events ${got.events.map((e) => e.kind).join(',')}`);
+      last = line;
+    }
+    const p = state.walker.feet;
+    console.log(`N3920 KEYS solid ${Object.keys(world.ground.solids[0]).join(',')}`);
+    const near: string[] = [];
+    world.ground.solids.forEach((s, i) => {
+      const gap = gapOrDepth(s.shape, p[0], p[2]);
+      if (gap < 0.6) near.push(`ground ${i} ${JSON.stringify({ ...s, shape: undefined })} ${JSON.stringify(s.shape)} top ${topOf(s.shape).toFixed(3)} bottom ${bottomOf(s.shape).toFixed(3)} gap ${gap.toFixed(4)}`);
+    });
+    for (const m of movingOf(world, state)) for (const x of m.moving.shapes) {
+      const gap = gapOrDepth(x.shape, p[0], p[2]);
+      if (gap < 0.6) near.push(`moving ${m.system} ${x.id} solid ${x.solid} touch ${x.touch} ${JSON.stringify(x.shape)} top ${topOf(x.shape).toFixed(3)} bottom ${bottomOf(x.shape).toFixed(3)} gap ${gap.toFixed(4)}`);
+    }
+    for (const n of near) console.log(`N3920 NEAR ${n}`);
+    console.log(`N3920 CONFIG stepRiseM ${sources.config.walk.build.stepRiseM} eye ${sources.config.walk.eyeHeightM} body ${sources.config.walk.bodyWidthM}`);
+    expect(near.length).toBeGreaterThan(0);
+  });
+});

@@ -1,0 +1,31 @@
+// A scratch probe for note n3920 (the deputy to far, Dec 10, 2026), by node only: the starts of the walk (the
+// presets by a state's own id and the set-backs' presets), where each stands, and the area it stands in.
+// Nothing is drawn. No part of the repo.
+import { describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { enterPresets, makeState, makeWorld, setBackPresets } from '../src/walk/state.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+
+const ROOT = resolve(__dirname, '..');
+
+describe('note n3920: the starts', () => {
+  it('prints them', { timeout: 600000 }, () => {
+    const sources = readWalkSources(ROOT);
+    const world = makeWorld(sources, gatherSystems());
+    const seed = sources.config.seed;
+    const units = sources.config.units as unknown as Record<string, { area?: string }>;
+    const areas = sources.layout.areas as unknown as { id: string; bounds?: { min: number[]; max: number[] } }[];
+    console.log(`N3920 UNITS ${Object.entries(units).map(([u, x]) => `${u}=${x.area}`).join(' ')}`);
+    for (const a of areas) console.log(`N3920 AREA ${a.id} ${a.bounds ? `min [${a.bounds.min.map((v) => v.toFixed(2))}] max [${a.bounds.max.map((v) => v.toFixed(2))}]` : 'no bounds'}`);
+    const inside = (p: readonly number[]): string => areas.filter((a) => a.bounds && p[0] >= a.bounds.min[0] && p[0] <= a.bounds.max[0] && p[2] >= a.bounds.min[2] && p[2] <= a.bounds.max[2]).map((a) => a.id).join('+') || 'none';
+    const names = [...enterPresets(world).map((x) => x.name), ...setBackPresets(world).map((x) => x.name)];
+    for (const name of names) {
+      try {
+        const s = makeState(world, seed, name);
+        console.log(`N3920 START ${name}: feet [${s.walker.feet.map((v) => v.toFixed(3)).join(', ')}] yaw ${s.walker.rig.yawDeg.toFixed(1)} at ${s.walker.table.at} in ${inside(s.walker.feet)} grip ${JSON.stringify(s.walker.grip)}`);
+      } catch (e) { console.log(`N3920 START ${name}: THROWS ${(e as Error).message.slice(0, 120)}`); }
+    }
+    expect(names.length).toBeGreaterThan(0);
+  });
+});

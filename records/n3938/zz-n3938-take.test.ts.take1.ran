@@ -1,0 +1,37 @@
+// A scratch probe for note n3938, by node only: the performer's whole take is played once; the tick the table hears
+// the lighting of the murals, the roots' slot at that tick and the one before, and the roots' slot of the last
+// state are written. Nothing is drawn. No part of the repo.
+import { describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
+import { buildOf } from '../src/perform/numbers.ts';
+import { perform } from '../src/perform/take.ts';
+import type { Performer } from '../src/perform/performer.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { makeWorld } from '../src/walk/state.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+import { drawing } from '../src/scenes/roots/draw.ts';
+
+const ROOT = resolve(__dirname, '..');
+describe('note n3938: the take and the murals', () => {
+  it('plays the whole take and says where the mark comes', { timeout: 60 * 60 * 1000 }, () => {
+    const sources = readWalkSources(ROOT);
+    const cfg = sources.config as unknown as { seed: number };
+    const world = makeWorld(sources as Parameters<typeof makeWorld>[0], gatherSystems());
+    let him: Performer | null = null;
+    let first = -1; let ticks = 0; let lines = 0; let withLine = 0;
+    const watch = (was: unknown, _inputs: unknown, state: unknown): void => {
+      const s = state as { tick: number; slots: Record<string, { lit?: true; at: string }>; walker: { table: { at: string }; feet: number[] } };
+      const w = was as typeof s;
+      ticks += 1;
+      if (s.slots.roots?.lit && !w.slots.roots?.lit) { first = s.tick; console.log(`N3938 TAKE the mark comes at tick ${s.tick}, he in \`${s.walker.table.at}\` at [${s.walker.feet.map((v) => v.toFixed(2)).join(', ')}]; the slot before ${JSON.stringify(w.slots.roots)}, after ${JSON.stringify(s.slots.roots)}`); }
+      if (s.slots.roots?.lit) { withLine += 1; if (s.tick % 2000 === 0 || s.tick === first) lines += drawing.draw(s.slots.roots as never, s.tick, world).filter((t) => t.is === 'words').length; }
+    };
+    const told = perform(world, buildOf(world).wholeTake, cfg.seed, watch as never, (p) => { him = p; }).told as { acts: number; of: number; endedIn: string } | null;
+    const p = him as unknown as Performer;
+    const events = p.events as unknown as { kind: string; act?: string; tick?: number }[];
+    console.log(`N3938 TAKE ticks ${ticks}; acts ${told?.acts} of ${told?.of}; ended in \`${told?.endedIn}\`; table events on the murals: ${JSON.stringify(events.filter((e) => e.kind === 'table' && String(e.act).includes('murals')).slice(0, 3))}`);
+    console.log(`N3938 TAKE the mark first at tick ${first}; ticks with the mark ${withLine}; lines of words drawn at the sampled ticks ${lines}`);
+    console.log(`N3938 TAKE the roots' slot of the last state: ${JSON.stringify((p.state as unknown as { slots: Record<string, unknown> }).slots.roots)}; keys of the last state: ${Object.keys(p.state as object).join(', ')}`);
+    expect(told?.acts).toBe(told?.of);
+  });
+});

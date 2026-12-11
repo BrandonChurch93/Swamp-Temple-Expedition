@@ -1,0 +1,113 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[32m 47[2mms[22m[39m
+     [32m✓[39m the table: one act of the hall takes nothing away, the lighting of the murals, and it leaves him in the state he is in[32m 2[2mms[22m[39m
+[31m     [31m×[31m the mark: none before; from the tick the lantern meets the murals the slot keeps `lit`, at the next ticks, on the way on and through a set-back[39m[32m 21[2mms[22m[39m
+[31m     [31m×[31m the mark is his who lit them: one who walks on without the lantern at the murals has none; a state made past the murals by the outline's way, which lights them, has it[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m the words: no line before the mark; with it one line at the murals, the rings in the order the paint has them, each with its turn; nothing else drawn changes[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m the line floats as a message does: on the line from his eyes at the stop to the murals, at the distance messages are read at, before the wall, its letters a message's height[39m[32m 3[2mms[22m[39m
+[31m     [31m×[31m goes down with the hall, as its things do[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m fails on a broken copy: a slot without the mark has no line, and a paint in another order gives another line[39m[32m 3[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts[2m > [22mthe murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938)[2m > [22mthe mark: none before; from the tick the lantern meets the murals the slot keeps `lit`, at the next ticks, on the way on and through a set-back
+[31m[1mAssertionError[22m: expected undefined to be true // Object.is equality[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/scenes/roots/lit.test.ts:[2m76:42[22m[39m
+    [90m 74|[39m     [34mexpect[39m(slotOf[33m<[39m[33mLit[39m[33m>[39m(rested[33m,[39m [33mUNIT[39m)[33m.[39mlit)[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m 75|[39m     [34mexpect[39m(acts)[33m.[39m[34mtoEqual[39m([row[33m.[39mid])[33m;[39m
+    [90m 76|[39m     [34mexpect[39m(slotOf[33m<[39m[33mLit[39m[33m>[39m(state[33m,[39m [33mUNIT[39m)[33m.[39mlit)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                          [31m^[39m
+    [90m 77|[39m     // The next ticks, the hands at rest again: the mark stays, and th…
+    [90m 78|[39m     [35mlet[39m later [33m=[39m state[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts[2m > [22mthe murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938)[2m > [22mthe mark is his who lit them: one who walks on without the lantern at the murals has none; a state made past the murals by the outline's way, which lights them, has it
+[31m[1mAssertionError[22m: expected undefined to be true // Object.is equality[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/scenes/roots/lit.test.ts:[2m98:70[22m[39m
+    [90m 96|[39m     const back = setBackPresets(world).find((x) => x.row.to.split('.')…
+    [90m 97|[39m     expect(wayTo(world.table, seed, back.row.to).map((r) => r.id)).toC…
+    [90m 98|[39m     expect(slotOf<Lit>(makeState(world, seed, back.name), UNIT).lit).t…
+    [90m   |[39m                                                                      [31m^[39m
+    [90m 99|[39m   })[33m;[39m
+    [90m100|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts[2m > [22mthe murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938)[2m > [22mthe words: no line before the mark; with it one line at the murals, the rings in the order the paint has them, each with its turn; nothing else drawn changes
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/scenes/roots/lit.test.ts:[2m106:33[22m[39m
+    [90m104|[39m     const after = drawing.draw(slotOf<Lit>(state, UNIT), state.tick, w…
+    [90m105|[39m     [34mexpect[39m([34mwords[39m(before))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m106|[39m     [34mexpect[39m([34mwords[39m(after)[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m107|[39m     [34mexpect[39m([34mothers[39m(after))[33m.[39m[34mtoEqual[39m([34mothers[39m(before))[33m;[39m
+    [90m108|[39m     [35mconst[39m line [33m=[39m [34mwords[39m(after)[[34m0[39m][33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts[2m > [22mthe murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938)[2m > [22mthe line floats as a message does: on the line from his eyes at the stop to the murals, at the distance messages are read at, before the wall, its letters a message's height
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'at')[39m
+[36m [2m❯[22m src/scenes/roots/lit.test.ts:[2m130:33[22m[39m
+    [90m128|[39m     [35mconst[39m { state } [33m=[39m [34mlighting[39m()[33m;[39m
+    [90m129|[39m     const line = words(drawing.draw(slotOf<Lit>(state, UNIT), state.ti…
+    [90m130|[39m     const far = Math.hypot(line.at[0] - eyes[0], line.at[1] - eyes[1],…
+    [90m   |[39m                                 [31m^[39m
+    [90m131|[39m     [34mexpect[39m(far)[33m.[39m[34mtoBeCloseTo[39m(cfg[33m.[39mmessages[33m.[39mreadDistanceM[33m,[39m [34m9[39m)[33m;[39m
+    [90m132|[39m     [34mexpect[39m(line[33m.[39mletterHeightM)[33m.[39m[34mtoBe[39m(cfg[33m.[39mengine[33m.[39mwordsLetterHeightM)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts[2m > [22mthe murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938)[2m > [22mgoes down with the hall, as its things do
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'at')[39m
+[36m [2m❯[22m src/scenes/roots/lit.test.ts:[2m150:17[22m[39m
+    [90m148|[39m     [35mconst[39m up [33m=[39m [34mwords[39m(drawing[33m.[39m[34mdraw[39m(slot[33m,[39m state[33m.[39mtick[33m,[39m world))[[34m0[39m][33m;[39m
+    [90m149|[39m     const down = words(drawing.draw({ ...slot, sink: { fromM: 0, downM…
+    [90m150|[39m     [34mexpect[39m(down[33m.[39mat)[33m.[39m[34mtoEqual[39m([up[33m.[39mat[[34m0[39m][33m,[39m up[33m.[39mat[[34m1[39m] [33m-[39m [34m1.5[39m[33m,[39m up[33m.[39mat[[34m2[39m]])[33m;[39m
+    [90m   |[39m                 [31m^[39m
+    [90m151|[39m   })[33m;[39m
+    [90m152|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts[2m > [22mthe murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938)[2m > [22mfails on a broken copy: a slot without the mark has no line, and a paint in another order gives another line
+[31m[1mTypeError[22m: orderLine is not a function[39m
+[36m [2m❯[22m src/scenes/roots/lit.test.ts:[2m159:12[22m[39m
+    [90m157|[39m     [35mconst[39m paint [33m=[39m [34mmuralPaint[39m()[33m![39m[33m;[39m
+    [90m158|[39m     const line = words(drawing.draw(slotOf<Lit>(state, UNIT), state.ti…
+    [90m159|[39m     [34mexpect[39m([34morderLine[39m(paint))[33m.[39m[34mtoBe[39m(line[33m.[39mtext)[33m;[39m
+    [90m   |[39m            [31m^[39m
+    [90m160|[39m     const turned = { ...paint, order: [...paint.order].reverse(), sign…
+    [90m161|[39m     const names = (text: string): string[] => text.split(', ').map((pa…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 06:08:44
+[2m   Duration [22m 1.17s[2m (transform 415ms, setup 0ms, import 933ms, tests 47ms, environment 0ms)[22m
+

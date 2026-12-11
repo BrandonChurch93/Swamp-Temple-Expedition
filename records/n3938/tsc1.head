@@ -1,0 +1,4 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 on agent/scenes-far-lit, with the working tree's three files of n3938
+COMMAND: npx tsc --noEmit -p .
+START: 11:10:50 PM MT, Dec 10, 2026

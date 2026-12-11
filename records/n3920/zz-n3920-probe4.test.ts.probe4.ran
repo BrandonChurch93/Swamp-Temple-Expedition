@@ -1,0 +1,76 @@
+// A scratch probe for note n3920 (the deputy to far, Dec 10, 2026), by node only: W held at 72 headings from
+// each start of the far half until he stands (24 from the starts of the way out, for reading only); then each
+// sidestep key and W, till he is a body's width from where he stood. Nothing is drawn. No part of the repo.
+import { describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
+import { DesktopDevice } from '../src/capture/desktop.ts';
+import type { World, WorldState } from '../src/walk/contract.ts';
+import { desktopNumbersOf } from '../src/walk/person.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState } from '../src/walk/state.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+
+const ROOT = resolve(__dirname, '..');
+const sources = readWalkSources(ROOT);
+const world = makeWorld(sources, gatherSystems());
+const seed = sources.config.seed;
+const body = sources.config.walk.bodyWidthM;
+const STILL = Math.round(0.5 / world.tickSeconds);
+const MOST = 3000;
+const STARTS: [string, number][] = [['roots', 72], ['roots.rears', 72], ['setback.roots.cutWebs', 72], ['flooded', 72], ['sideroom', 72], ['heart', 72], ['setback.escape.altar', 24], ['setback.escape.farDoor', 24], ['setback.escape.stairTop', 24], ['setback.escape.hallDoor', 24]];
+
+interface Leg { state: WorldState; ticks: number; setBacks: number; farM: number; stood: boolean }
+/** One key held from a state until he has stood still half a second, or, where `freeM` is given, until he is that far from `ref`. */
+function hold(from: WorldState, key: string, w: World, ref: readonly number[], freeM = Infinity): Leg {
+  const dev = new DesktopDevice(desktopNumbersOf(w));
+  if (from.walker.grip.main) dev.press(0);
+  if (from.walker.grip.other) dev.press(2);
+  dev.key(key, true);
+  let state = from; let still = 0; let ticks = 0; let setBacks = 0; let farM = 0;
+  while (ticks < MOST && still < STILL && farM < freeM && setBacks === 0) {
+    const was = state.walker.feet;
+    const got = stepState(w, state, dev.take());
+    state = got.state; ticks += 1;
+    setBacks += got.events.filter((e) => e.kind === 'setBack').length;
+    const now = state.walker.feet;
+    farM = Math.max(farM, Math.hypot(now[0] - ref[0], now[2] - ref[2]));
+    still = Math.hypot(now[0] - was[0], now[2] - was[2]) < 1e-9 ? still + 1 : 0;
+  }
+  return { state, ticks, setBacks, farM, stood: still >= STILL };
+}
+const f = (p: readonly number[]): string => `[${p.map((v) => v.toFixed(3)).join(', ')}]`;
+
+describe('note n3920: W at many headings from each start', () => {
+  it('prints where he stands and whether one sidestep and W free him', { timeout: 3600000 }, () => {
+    let all = 0; let ticksAll = 0; const t0 = Date.now(); let held = 0;
+    for (const [start, n] of STARTS) {
+      const base = makeState(world, seed, start);
+      console.log(`N3920 START ${start}: feet ${f(base.walker.feet)} at ${base.walker.table.at}, ${n} headings`);
+      for (let i = 0; i < n; i++) {
+        const yawDeg = (i * 360) / n;
+        const from = { ...base, walker: { ...base.walker, rig: { ...base.walker.rig, yawDeg } } } as WorldState;
+        const w = hold(from, 'KeyW', world, base.walker.feet);
+        const P = w.state.walker.feet;
+        ticksAll += w.ticks; all += 1;
+        let line = `N3920 WALK ${start} yaw ${yawDeg}: W ${w.ticks} ticks to ${f(P)} at ${w.state.walker.table.at} stood ${w.stood} setBacks ${w.setBacks} went ${w.farM.toFixed(3)} m`;
+        if (w.setBacks === 0 && w.stood) {
+          const sides = ['KeyA', 'KeyD'].map((key) => {
+            const a = hold(w.state, key, world, P, body);
+            const b = a.farM >= body || a.setBacks ? null : hold(a.state, 'KeyW', world, P, body);
+            ticksAll += a.ticks + (b?.ticks ?? 0);
+            return { key, far: Math.max(a.farM, b?.farM ?? 0), setBacks: a.setBacks + (b?.setBacks ?? 0) };
+          });
+          line += `; ${sides.map((x) => `${x.key} far ${x.far.toFixed(3)} setBacks ${x.setBacks}`).join('; ')}`;
+          if (sides.every((x) => x.far < body && !x.setBacks)) {
+            const s = hold(w.state, 'KeyS', world, P, body);
+            ticksAll += s.ticks; held += 1;
+            line += `; HELD: S far ${s.farM.toFixed(3)} in ${s.ticks} ticks setBacks ${s.setBacks}${s.farM < body && !s.setBacks ? ' FOR GOOD' : ''}`;
+          }
+        }
+        console.log(line);
+      }
+    }
+    console.log(`N3920 ALL ${all} walks, ${held} held, ${ticksAll} ticks, ${Date.now() - t0} ms; body ${body} m`);
+    expect(all).toBeGreaterThan(0);
+  });
+});
