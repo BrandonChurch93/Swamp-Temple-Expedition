@@ -1,0 +1,28 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-loading-line, HEAD 8b1f6079da006863c560ef3b97420b28a582bc50
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:38:40 PM MT, Dec 10; ended 7:39:58 PM MT, Dec 10
+what: n3850: the loading line in the frame, one run. The committed head of agent/core-loading-line, the working build of Y-loading-5-build, the built site in an iframe sandbox=allow-scripts on another port; the line read inside the frame from the outer page's load until ready and after. No screenshot, no picture.
+command: node ../scratch/page-frame-loading.mjs /dev/shm/play-dist allow-scripts 160 90
+rc 0
+--- output, raw ---
+[2.20 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 150, frame 160 x 90
+[2.21 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:33897/ with Access-Control-Allow-Origin: * on every answer
+[2.21 s] the outer page: http://127.0.0.1:37737/, which holds only: <iframe src="http://127.0.0.1:33897/" sandbox="allow-scripts" width="160" height="90" style="border:0;display:block">
+[3.14 s] HELD   the outer page has the frame
+[3.17 s] inside the frame: {"origin":"null","top":false,"href":"http://127.0.0.1:33897/"}
+[3.17 s] HELD   the frame has an origin of its own that is none (the sandbox without allow-same-origin): "null"
+[3.20 s] the outer page loaded after 0.3 s; the line in the frame: {"there":true,"ready":false,"hidden":false,"display":"block","height":216,"width":160,"text":"The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready."}
+[3.20 s] HELD   the line is shown in the frame at the first reading, before the world is ready
+[3.20 s] HELD   the line holds the stand-in sentence of src/capture/loading.ts: "The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready."
+[3.70 s] CONSOLE ERROR: Permissions policy violation: xr-spatial-tracking is not allowed in this document.
+[62.38 s] ready after 59.5 s: true
+[62.38 s] HELD   the world came ready in the frame
+[62.38 s] HELD   the line was shown at every reading before ready: {"readings":1}
+[62.88 s] HELD   the line is gone after ready: {"hidden":true,"display":"none","height":0}
+[65.89 s] HELD   the line stays gone: {"hidden":true,"display":"none"}
+[65.89 s] console errors: the frame's known one 1, others 0
+[65.89 s] TOTALS: console errors 1, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 437
+[65.89 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[65.89 s] EVERY CHECK HELD
+--- end of output ---

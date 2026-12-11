@@ -1,0 +1,68 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-quiet-probe, HEAD f50f979de0318c47c93bac2b695d7c4ecef8f6c6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:33:26 PM MT, Dec 10; ended 7:34:49 PM MT, Dec 10
+what: n3833 2, the quiet headset probe, on the committed head (main 08b79011c under it): the proof by code in a frame with sandbox=allow-scripts on the working build: ready, a real click, 15 s of ticks: no error in the console. No screenshot, no picture.
+command: node ../scratch/page-frame-quiet.mjs /dev/shm/play-dist allow-scripts 160 90
+rc 1
+--- output, raw ---
+[2.25 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 150, frame 160 x 90
+[2.25 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:41855/ with Access-Control-Allow-Origin: * on every answer
+[2.25 s] the outer page: http://127.0.0.1:41385/, which holds only: <iframe src="http://127.0.0.1:41855/" sandbox="allow-scripts" width="160" height="90" style="border:0;display:block">
+[3.19 s] HELD   the outer page has the frame
+[3.21 s] inside the frame: {"origin":"null","top":false,"href":"http://127.0.0.1:41855/"}
+[3.21 s] HELD   the frame has an origin of its own that is none (the sandbox without allow-same-origin): "null"
+[62.73 s] showcase.ready inside the frame after 60 s: ready, mode live
+[62.73 s] HELD   the world came ready in the frame
+[62.85 s] before the click: {"inside":false,"outerActive":"BODY","lock":false}; state {"tick":20,"at":"landing.boat","feet":[3.1,-1.1,75.087],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[62.85 s] HELD   before the click the frame's document has no focus: {"inside":false,"outerActive":"BODY","lock":false}
+[63.45 s] after one real click on the picture: {"inside":true,"outerActive":"IFRAME","lock":false}; defaultPrevented of the press: [false]; state {"tick":20,"at":"landing.boat","feet":[3.1,-1.1,75.087],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[63.45 s] HELD   after the click the frame's document has the focus: {"inside":true,"outerActive":"IFRAME","lock":false}
+[63.45 s] HELD   the outer page's active element is the frame: "IFRAME"
+[63.45 s] HELD   the press that took the focus kept its default: [false]
+[63.45 s] HELD   the press that took the focus closed no hand: {"main":false,"other":false}
+[63.45 s] in the frame: {"feature":"xr-spatial-tracking","allowed":false,"xrThere":true,"panelHidden":true,"loadingLine":null}
+[63.45 s] HELD   the frame's policy does not allow the feature a headset session needs (the case this proof is about): false
+[63.45 s] HELD   the panel that offers a session is hidden: true
+[78.48 s] 15 s more: from tick 20 to tick 20, at landing.boat, fault null
+[78.48 s] FAILED the ticks go on and no fault: {"ticks":0,"fault":null}
+[78.48 s] HELD   the page said no error in the console, the permissions policy's among them: []
+[78.48 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 437
+[78.48 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[78.48 s] CHECKS FAILED: 1: the ticks go on and no fault
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-quiet-probe, HEAD f50f979de0318c47c93bac2b695d7c4ecef8f6c6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:36:28 PM MT, Dec 10; ended 7:38:08 PM MT, Dec 10
+what: n3833 2, the quiet headset probe, on the committed head (main 08b79011c under it), the working build of Y-quiet-3-build: the frame run again, with the ticks read three ways (the first block's check of the ticks was this harness's: it asked nothing for 15 s). No screenshot, no picture.
+command: node ../scratch/page-frame-quiet.mjs /dev/shm/play-dist allow-scripts 160 90
+rc 0
+--- output, raw ---
+[1.57 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 150, frame 160 x 90
+[1.58 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:45005/ with Access-Control-Allow-Origin: * on every answer
+[1.58 s] the outer page: http://127.0.0.1:46531/, which holds only: <iframe src="http://127.0.0.1:45005/" sandbox="allow-scripts" width="160" height="90" style="border:0;display:block">
+[2.67 s] HELD   the outer page has the frame
+[2.68 s] inside the frame: {"origin":"null","top":false,"href":"http://127.0.0.1:45005/"}
+[2.68 s] HELD   the frame has an origin of its own that is none (the sandbox without allow-same-origin): "null"
+[71.41 s] showcase.ready inside the frame after 69.2 s: ready, mode live
+[71.41 s] HELD   the world came ready in the frame
+[71.74 s] before the click: {"inside":false,"outerActive":"BODY","lock":false}; state {"tick":20,"at":"landing.boat","feet":[3.1,-1.1,75.087],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[71.74 s] HELD   before the click the frame's document has no focus: {"inside":false,"outerActive":"BODY","lock":false}
+[72.30 s] after one real click on the picture: {"inside":true,"outerActive":"IFRAME","lock":false}; defaultPrevented of the press: [false]; state {"tick":20,"at":"landing.boat","feet":[3.1,-1.1,75.087],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[72.30 s] HELD   after the click the frame's document has the focus: {"inside":true,"outerActive":"IFRAME","lock":false}
+[72.30 s] HELD   the outer page's active element is the frame: "IFRAME"
+[72.30 s] HELD   the press that took the focus kept its default: [false]
+[72.30 s] HELD   the press that took the focus closed no hand: {"main":false,"other":false}
+[72.31 s] in the frame: {"feature":"xr-spatial-tracking","allowed":false,"xrThere":true,"panelHidden":true,"loadingLine":null}
+[72.31 s] HELD   the frame's policy does not allow the feature a headset session needs (the case this proof is about): false
+[72.31 s] HELD   the panel that offers a session is hidden: true
+[80.33 s] 8 s, nothing pressed, nothing asked: from tick 20 to tick 28
+[88.42 s] 8 s, nothing pressed, the state read once a second: from tick 28 to tick 44
+[96.44 s] 8 s, W held, nothing asked: from tick 44 to tick 60, gait walk, at landing.boat, fault null
+[96.44 s] HELD   with W held the ticks go on, and no fault: {"ticks":16,"fault":null}
+[96.44 s] HELD   the page said no error in the console, the permissions policy's among them: []
+[96.44 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 437
+[96.44 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[96.44 s] EVERY CHECK HELD
+--- end of output ---

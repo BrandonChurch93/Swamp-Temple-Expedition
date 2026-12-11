@@ -1,0 +1,31 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-quiet-probe, HEAD f50f979de0318c47c93bac2b695d7c4ecef8f6c6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:32:46 PM MT, Dec 10; ended 7:32:51 PM MT, Dec 10
+what: n3833 2, the quiet headset probe, on the committed head (main 08b79011c under it): the case, the headset cases, the session rig, the papers
+command: npx vitest run tests/core/headset-quiet.test.ts tests/core/headset.test.ts tests/core/session-rig.test.ts tests/core/papers.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/headset-quiet.test.ts (4 tests) 7ms
+ ✓ |others| tests/core/papers.test.ts (7 tests) 49ms
+ ✓ |others| tests/core/headset.test.ts (8 tests) 9ms
+ ✓ |others| tests/core/session-rig.test.ts (6 tests) 635ms
+
+ Test Files  4 passed (4)
+      Tests  25 passed (25)
+   Start at  02:32:47
+   Duration  3.58s (transform 1.29s, setup 0ms, import 2.95s, tests 700ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-quiet-probe, HEAD f50f979de0318c47c93bac2b695d7c4ecef8f6c6
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:32:51 PM MT, Dec 10; ended 7:32:54 PM MT, Dec 10
+what: n3833 2, the quiet headset probe, on the committed head (main 08b79011c under it): tsc over the whole tree
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
