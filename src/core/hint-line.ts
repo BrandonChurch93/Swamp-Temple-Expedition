@@ -23,10 +23,27 @@ export interface HintRow {
   wordsFrom?: string;
 }
 
-/** ./hints.json: the rows in the order of the outline, and the seconds without an act after which a sentence shows. */
+/**
+ * A tell of ./hints.json: a sentence that tells the walker of something the world has done for him, not of an act
+ * he owes (the deputy's note n3837 of Dec 10, 2026, 7:19 PM MT: the logs of the log run hang still once they have
+ * set him back as often as the config says).
+ */
+export interface TellRow {
+  tell: string;
+  /** The states of the table it shows in, by their ids. */
+  states: readonly string[];
+  /** Where it waits on a count of the world's state: the slot (`state.slots`), the count in it, and the least that shows it. Without it the states alone show it. */
+  when?: { slot: string; count: string; atLeast: number; atLeastFrom: string };
+  words: string;
+  standIn: boolean;
+  wordsFrom?: string;
+}
+
+/** ./hints.json: the rows in the order of the outline, the seconds without an act after which a sentence shows, and the tells. */
 export interface Hints {
   afterSeconds: number;
   rows: readonly HintRow[];
+  tells?: readonly TellRow[];
 }
 
 export const HINTS: Hints = data;
@@ -69,6 +86,23 @@ function tableOf(state: unknown): { at: string; tools: Record<string, string>; h
 }
 
 /**
+ * The tell of a state of the world, or null: the first tell whose states hold the table's state and whose count,
+ * where it waits on one, the state's slot has reached. At once: a tell waits on no seconds. A state with no
+ * table, no such slot or no such count gives none. It reads the state and changes nothing.
+ */
+export function tellLine(hints: Hints, state: unknown): string | null {
+  const table = tableOf(state);
+  if (table === null) return null;
+  const slots = (state as { slots?: Record<string, Record<string, unknown> | undefined> | null }).slots;
+  const reached = (when: NonNullable<TellRow['when']>): boolean => {
+    const count = slots?.[when.slot]?.[when.count];
+    return typeof count === 'number' && count >= when.atLeast;
+  };
+  const row = (hints.tells ?? []).find((t) => t.states.includes(table.at) && (t.when === undefined || reached(t.when)));
+  return row?.words ?? null;
+}
+
+/**
  * The watcher: given the state after each tick, it counts the ticks since the table last took an act and gives
  * the rule's sentence. The table took an act where its state, a tool's place or the fight's count differs from
  * the tick before (a set-back is one too: the table's own event). It keeps one mark and one tick of its own and
@@ -91,5 +125,11 @@ export class HintWatch {
       this.sinceTick = tick;
     }
     return hintLine(this.hints, table.at, doneByTools(this.hints, table.at, table.tools), (tick - this.sinceTick) / tickHz);
+  }
+
+  /** What the line shows after a tick: the state's tell where it has one, else the sentence of the next owed act (`after`, which counts on either way). */
+  shown(state: unknown, tick: number, tickHz: number): string | null {
+    const owed = this.after(state, tick, tickHz);
+    return tellLine(this.hints, state) ?? owed;
   }
 }

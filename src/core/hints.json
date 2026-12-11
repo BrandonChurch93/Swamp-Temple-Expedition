@@ -36,5 +36,9 @@
     {"act": "squeeze through gap", "verb": "squeeze through", "thing": "gap", "states": ["escape.logrun"], "words": "Squeeze through the gap.", "standIn": true},
     {"act": "board boat", "verb": "board", "thing": "boat", "states": ["escape.flight"], "words": "Board the boat.", "standIn": true},
     {"act": "look back", "verb": "look back", "thing": null, "states": ["escape.boat"], "words": "Look back at the temple.", "standIn": true}
+  ],
+  "tellsWhat": "Sentences of the same line that tell the walker of something the world has done for him, not of an act he owes (the deputy's note n3837 of Dec 10, 2026, 7:19 PM MT). A tell shows at once, for as long as the table stands in one of its states and its count holds, and before any sentence of the rows; it shows where the line shows and nowhere else (a desktop's in live alone, hidden with the keys by H, never in capture, never under a take). Every tell is a STAND-IN. when: the slot of the world's state (state.slots) and the count in it; atLeast repeats a number of the config, named by atLeastFrom, and tests/core/hint-tell.test.ts holds the two to each other.",
+  "tells": [
+    {"tell": "logs hang still", "states": ["logrun.sill", "logrun.cut1", "logrun.cut2", "logrun.cut3", "logrun.logs", "logrun.logs1", "logrun.logs2"], "when": {"slot": "logrun", "count": "backs", "atLeast": 2, "atLeastFrom": "config/showcase.json units.logrun.build.mercySetBacks"}, "words": "The logs hang still now. Walk through.", "standIn": true, "wordsFrom": "the deputy's note n3837 of Dec 10, 2026, 7:19 PM MT, word for word"}
   ]
 }

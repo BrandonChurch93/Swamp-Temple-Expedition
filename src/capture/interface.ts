@@ -608,7 +608,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (hint) {
       const watch = new HintWatch();
       clock.onTick(() => {
-        const words = handed.loaded || run === null || document.getElementById('keys')?.hidden !== false ? null : watch.after(run.state, run.tick, config.clock.tickHz);
+        const words = handed.loaded || run === null || document.getElementById('keys')?.hidden !== false ? null : watch.shown(run.state, run.tick, config.clock.tickHz);
         hint.textContent = words ?? '';
         hint.hidden = words === null;
       });
