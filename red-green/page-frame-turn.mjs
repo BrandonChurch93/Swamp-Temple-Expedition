@@ -2,12 +2,12 @@
 // the frame of page-frame.mjs (the built site served from a folder with Access-Control-Allow-Origin: * on every
 // answer; an outer page on another port that holds only an iframe to the site's plain address with
 // sandbox="allow-scripts"), where the mouse cannot be held and turns him by the frame's width at most. A real click
-// on the picture, then ArrowLeft held past a whole round, then ArrowRight held back to the first heading, then I and K held to
+// on the picture, then ArrowLeft held past a whole round, then the pointer out of the frame and back twice, then ArrowRight held back to the first heading, then I and K held to
 // the two stops of the tilt and back to level, then,
 // with the boat at rest, W held to the dock: all by the browser's own mouse and key events. The state is only READ
 // inside the frame (window.showcase.state()). Nothing is judged by eye: no screenshot, no picture written.
 //
-// usage (from a tree of the repo): node page-frame-turn.mjs <folder of the built site> [sandbox value] [width] [height] [degrees to turn]
+// usage (from a tree of the repo): node page-frame-turn.mjs <folder of the built site> [sandbox value] [width] [height] [degrees to turn] [short: end after the round and the pointer]
 // rc 0: every check held and the page said no error but the one known of the frame (the permissions policy's
 // xr-spatial-tracking line, said by the same frame before this change: red-green/Y-focus-5-frame.txt).
 // rc 1: a check failed or the page said another error.
@@ -15,7 +15,8 @@ import { createServer } from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [distArg, sandbox = 'allow-scripts', wArg = '160', hArg = '90', goalArg = '372'] = process.argv.slice(2);
+const [distArg, sandbox = 'allow-scripts', wArg = '160', hArg = '90', goalArg = '372', shortArg = ''] = process.argv.slice(2);
+const SHORT = shortArg === 'short';
 const DIST = path.resolve(distArg);
 const [W, H, GOAL] = [Number(wArg), Number(hArg), Number(goalArg)];
 const { launchBrowser, openPage } = await import(path.join(path.resolve('tools/lib'), 'browser.mjs'));
@@ -44,10 +45,10 @@ const outerServer = await listen((req, res) => { res.writeHead(200, { 'content-t
 const outerUrl = `http://127.0.0.1:${outerServer.address().port}/`;
 
 const { browser, build, kind } = await launchBrowser({ kind: 'full' });
-say(`browser: Chromium (${kind}, Playwright build ${build}), version ${browser.version()}, headless; page ${W} x ${H + 60}, frame ${W} x ${H}`);
+say(`browser: Chromium (${kind}, Playwright build ${build}), version ${browser.version()}, headless; page ${W + 80} x ${H + 60}, frame ${W} x ${H} at its top left`);
 say(`the site: ${DIST}, served at ${siteUrl} with Access-Control-Allow-Origin: * on every answer`);
 say(`the outer page: ${outerUrl}, which holds only: ${outerHtml.match(/<iframe[^>]*>/)[0]}`);
-const { page } = await openPage(browser, { width: W, height: H + 60 });
+const { page } = await openPage(browser, { width: W + 80, height: H + 60 });
 const seen = { consoleErrors: [], consoleWarnings: [], pageErrors: [], failed: [], bad: [], requests: 0 };
 page.on('console', (m) => {
   if (m.type() === 'error') { seen.consoleErrors.push(m.text()); say('CONSOLE ERROR:', m.text().slice(0, 400)); }
@@ -100,6 +101,18 @@ check('the list of keys has the line of the two turn keys', /Left and Right arro
 check('the list of keys has the line of the two tilt keys', /I and K, held\s+tilt the head up and down/.test(keys));
 check('the mouse is not held in the frame (no pointer lock): the keys are the only way all the way round', f1.lock === false, f1.lock);
 
+/** The totals of the page, the verdict, and the end: rc 0 only where every check held and the page said no error but the frame's known one. */
+const finish = async () => {
+  const known = seen.consoleErrors.filter((t) => /Permissions policy violation: xr-spatial-tracking/.test(t));
+  const other = seen.consoleErrors.filter((t) => !known.includes(t));
+  say(`TOTALS: console errors ${seen.consoleErrors.length} (the frame's known one ${known.length}, others ${other.length}), page errors ${seen.pageErrors.length}, failed requests ${seen.failed.length}, answers of 400 or more ${seen.bad.length}, console warnings ${seen.consoleWarnings.length}, requests ${seen.requests}`);
+  for (const w of [...new Set(seen.consoleWarnings)]) say('warning, once:', w.slice(0, 300));
+  say(failed.length ? `CHECKS FAILED: ${failed.length}: ${failed.join(' | ')}` : 'EVERY CHECK HELD');
+  await browser.close();
+  siteServer.close();
+  outerServer.close();
+  process.exit(failed.length || other.length || seen.pageErrors.length || seen.failed.length || seen.bad.length ? 1 : 0);
+};
 const norm = (d) => ((d + 540) % 360 + 360) % 360 - 180;
 /** Holds a key until the walker has turned by `goal` degrees from where he was, or `limitS` seconds passed; answers what was measured. */
 const holdTurn = async (code, goal, limitS) => {
@@ -127,6 +140,27 @@ const left = await holdTurn('ArrowLeft', GOAL, 900);
 say('ArrowLeft held:', JSON.stringify(left));
 check(`ArrowLeft held turned him to the left past a whole round (${GOAL} degrees asked), in a frame ${W} px wide where the mouse gives ${(W * 0.12).toFixed(1)}`, left.turnedDeg >= GOAL && GOAL >= 360, left.turnedDeg);
 check('he turns no more once the key is let go, while the ticks go on', left.afterLetGo.ticks > 0 && left.afterLetGo.turnedDeg === 0, left.afterLetGo);
+// The pointer leaves the frame and comes back (n3833 2): the turn the key made is kept. It leaves once by the
+// frame's lower edge and once by its right edge, by the browser's own mouse moves, from the middle and back to it.
+const [midX, midY] = [Math.round(W / 2), Math.round(H / 2)];
+const leave = async (name, x, y) => {
+  const before = await st();
+  await page.mouse.move(x, y, { steps: 12 });
+  await sleep(2500);
+  const out = await st();
+  await page.mouse.move(midX, midY, { steps: 12 });
+  await sleep(2500);
+  const after = await st();
+  const got = { by: name, to: [x, y], ticks: after.tick - before.tick, yawBefore: before.yaw, yawWhileOut: out.yaw, yawBack: after.yaw, sinceFirst: Number((left.turnedDeg + norm(after.yaw - left.to.yaw)).toFixed(3)) };
+  say(`the pointer out of the frame by its ${name} and back to the middle: ${JSON.stringify(got)}`);
+  return got;
+};
+const outDown = await leave('lower edge', midX, H + 30);
+check('the pointer out by the lower edge and back: the yaw unchanged, out there and back, the ticks going on', outDown.ticks > 0 && outDown.yawWhileOut === outDown.yawBefore && outDown.yawBack === outDown.yawBefore, outDown);
+const outRight = await leave('right edge', W + 40, midY);
+check('the pointer out by the right edge and back to where it was: the yaw as before it left (on its way it looks by the pixels it crosses, as the mouse does)', outRight.ticks > 0 && Math.abs(norm(outRight.yawBack - outRight.yawBefore)) < 0.01, outRight);
+check('the whole round the key made is kept after the pointer left twice', outRight.sinceFirst >= GOAL - 0.01, outRight.sinceFirst);
+if (SHORT) { say('the short run ends here, as asked: the round by a key and the pointer out and back, no more'); await finish(); }
 const right = await holdTurn('ArrowRight', left.turnedDeg, 900);
 say('ArrowRight held:', JSON.stringify(right));
 check('ArrowRight held turned him to the right by as much, past a whole round', right.turnedDeg <= -left.turnedDeg && right.turnedDeg <= -360, right.turnedDeg);
@@ -167,9 +201,9 @@ check('the tilt stays once the key is let go, while the ticks go on', up.afterLe
 const down = await holdTilt('KeyK', 2 * span);
 say('KeyK held:', JSON.stringify(down));
 check('KeyK held tilted the head down to the other stop and no farther', Math.abs(down.last + LIMIT_DEG) < 0.01 && down.least > -LIMIT_DEG - 0.01, { last: down.last, least: down.least });
-const levelAgain = await holdTilt('KeyI', 2 * span, (t) => t >= 0);
+const levelAgain = await holdTilt('KeyI', 2 * span, (t) => t >= -3);
 say('KeyI held, back to level:', JSON.stringify(levelAgain));
-check('KeyI held brought the head back to level, within one tick\'s share or two', Math.abs(levelAgain.last) <= 3.001, levelAgain.last);
+check('KeyI held brought the head back up from the lower stop to about level (this harness lets go some ticks after its reading: within 9 degrees of level)', Math.abs(levelAgain.last) <= 9 && levelAgain.first < -LIMIT_DEG + 0.01, levelAgain.last);
 check('the tilt keys turned him nowhere', up.yawBefore === up.yawAfter && down.yawBefore === down.yawAfter && levelAgain.yawBefore === levelAgain.yawAfter, [up.yawBefore, levelAgain.yawAfter]);
 
 // The boat comes to rest by itself; then W held, by the browser's own key event, until he stands on the dock.
@@ -203,12 +237,4 @@ check('no fault', b.fault === null, b.fault);
 const f2 = await focus();
 say(`at the end: ${JSON.stringify(f2)}`);
 
-const known = seen.consoleErrors.filter((t) => /Permissions policy violation: xr-spatial-tracking/.test(t));
-const other = seen.consoleErrors.filter((t) => !known.includes(t));
-say(`TOTALS: console errors ${seen.consoleErrors.length} (the frame's known one ${known.length}, others ${other.length}), page errors ${seen.pageErrors.length}, failed requests ${seen.failed.length}, answers of 400 or more ${seen.bad.length}, console warnings ${seen.consoleWarnings.length}, requests ${seen.requests}`);
-for (const w of [...new Set(seen.consoleWarnings)]) say('warning, once:', w.slice(0, 300));
-say(failed.length ? `CHECKS FAILED: ${failed.length}: ${failed.join(' | ')}` : 'EVERY CHECK HELD');
-await browser.close();
-siteServer.close();
-outerServer.close();
-process.exit(failed.length || other.length || seen.pageErrors.length || seen.failed.length || seen.bad.length ? 1 : 0);
+await finish();

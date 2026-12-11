@@ -1,0 +1,81 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-turn-alone, HEAD 82565b7f62ebbef18afe8cb5db1b099c566d6505
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:11:35 PM MT, Dec 10; ended 7:11:43 PM MT, Dec 10
+what: n3827, the turning keys alone, on the committed head (main 16818412d under it): the proof by code in a frame with sandbox=allow-scripts on the working build: a real click, ArrowLeft held past a whole round, ArrowRight back, then W held from the boat at rest to the dock. No screenshot, no picture.
+command: node ../scratch/page-frame-turn.mjs /dev/shm/play-dist allow-scripts 160 90 450
+rc 1
+--- output, raw ---
+[2.49 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 150, frame 160 x 90
+[2.50 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:41763/ with Access-Control-Allow-Origin: * on every answer
+[2.50 s] the outer page: http://127.0.0.1:45917/, which holds only: <iframe src="http://127.0.0.1:41763/" sandbox="allow-scripts" width="160" height="90" style="border:0;display:block">
+[3.89 s] HELD   the outer page has the frame
+[3.92 s] inside the frame: {"origin":"null","top":false,"href":"http://127.0.0.1:41763/"}
+[3.92 s] HELD   the frame has an origin of its own that is none (the sandbox without allow-same-origin): "null"
+[4.32 s] CONSOLE ERROR: Permissions policy violation: xr-spatial-tracking is not allowed in this document.
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+frame.waitForFunction: Target page, context or browser has been closed
+    at /home/user/workspace/Swamp-Temple-Expedition/out/work/scratch/page-frame-turn.mjs:68:13 {
+  log: []
+}
+
+Node.js v20.20.2
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-turn-alone, HEAD c18d8b36695d2784f1e44d593eab346c43a773cb
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:14:51 PM MT, Dec 10; ended 7:22:58 PM MT, Dec 10
+what: n3827 and n3831, the four keys alone, on the committed head (main 16818412d under it): the proof by code in a frame with sandbox=allow-scripts on the working build: a real click, ArrowLeft held past a whole round, ArrowRight back, I and K held to the tilt's two stops, then W held from the boat at rest to the dock. No screenshot, no picture.
+command: node ../scratch/page-frame-turn.mjs /dev/shm/play-dist allow-scripts 160 90 372
+rc 1
+--- output, raw ---
+[3.05 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 150, frame 160 x 90
+[3.07 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:41165/ with Access-Control-Allow-Origin: * on every answer
+[3.07 s] the outer page: http://127.0.0.1:36619/, which holds only: <iframe src="http://127.0.0.1:41165/" sandbox="allow-scripts" width="160" height="90" style="border:0;display:block">
+[4.97 s] HELD   the outer page has the frame
+[5.00 s] inside the frame: {"origin":"null","top":false,"href":"http://127.0.0.1:41165/"}
+[5.00 s] HELD   the frame has an origin of its own that is none (the sandbox without allow-same-origin): "null"
+[5.47 s] CONSOLE ERROR: Permissions policy violation: xr-spatial-tracking is not allowed in this document.
+[67.90 s] showcase.ready inside the frame after 63.5 s: ready, mode live
+[67.91 s] HELD   the world came ready in the frame
+[68.20 s] before the click: {"inside":false,"outerActive":"BODY","lock":false}; state {"tick":20,"at":"landing.boat","feet":[3.1,-1.1,75.087],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[68.20 s] HELD   before the click the frame's document has no focus: {"inside":false,"outerActive":"BODY","lock":false}
+[68.76 s] after one real click on the picture: {"inside":true,"outerActive":"IFRAME","lock":false}; defaultPrevented of the press: [false]; state {"tick":20,"at":"landing.boat","feet":[3.1,-1.1,75.087],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[68.76 s] HELD   after the click the frame's document has the focus: {"inside":true,"outerActive":"IFRAME","lock":false}
+[68.76 s] HELD   the outer page's active element is the frame: "IFRAME"
+[68.76 s] HELD   the press that took the focus kept its default: [false]
+[68.76 s] HELD   the press that took the focus closed no hand: {"main":false,"other":false}
+[68.76 s] HELD   the list of keys has the line of the two turn keys
+[68.76 s] HELD   the list of keys has the line of the two tilt keys
+[68.76 s] HELD   the mouse is not held in the frame (no pointer lock): the keys are the only way all the way round: false
+[174.61 s] ArrowLeft held: {"code":"ArrowLeft","from":{"tick":20,"at":"landing.boat","yaw":-5.026,"feet":[3.1,-1.1,75.087]},"to":{"tick":269,"at":"landing.boat","yaw":368.474,"feet":[3.1,-1.1,70.046]},"turnedDeg":373.5,"ticks":249,"seconds":105.8,"readings":914,"afterLetGo":{"ticks":8,"turnedDeg":0}}
+[174.61 s] HELD   ArrowLeft held turned him to the left past a whole round (372 degrees asked), in a frame 160 px wide where the mouse gives 19.2: 373.5
+[174.61 s] HELD   he turns no more once the key is let go, while the ticks go on: {"ticks":8,"turnedDeg":0}
+[271.85 s] ArrowRight held: {"code":"ArrowRight","from":{"tick":277,"at":"landing.boat","yaw":368.474,"feet":[3.1,-1.1,69.929]},"to":{"tick":526,"at":"landing.boat","yaw":-5.026,"feet":[3.1,-1.1,67.733]},"turnedDeg":-373.5,"ticks":249,"seconds":97.2,"readings":796,"afterLetGo":{"ticks":8,"turnedDeg":0}}
+[271.85 s] HELD   ArrowRight held turned him to the right by as much, past a whole round: -373.5
+[271.85 s] HELD   he turns no more once the key is let go, while the ticks go on (right): {"ticks":8,"turnedDeg":0}
+[271.86 s] heading: first -5.026, after both -5.026, apart by 0.000 degrees; feet [3.1,-1.1,67.708], at landing.boat
+[271.86 s] HELD   he stands where the boat has him still: the turn keys walked him nowhere: {"at":"landing.boat","fault":null}
+[303.07 s] KeyI held: {"code":"KeyI","ticks":74,"first":0,"least":0,"most":85,"last":85,"readings":245,"yawBefore":-5.026,"yawAfter":-5.026,"at":"landing.boat","afterLetGo":{"ticks":8,"tilt":85}}
+[303.07 s] HELD   KeyI held tilted the head up to the mouse's stop and no farther (85 degrees, engine.desktopPitchLimitDegrees), in a frame 90 px high where the mouse gives 10.8: {"level":0,"last":85,"most":85}
+[303.07 s] HELD   the tilt stays once the key is let go, while the ticks go on: {"ticks":8,"tilt":85}
+[359.66 s] KeyK held: {"code":"KeyK","ticks":140,"first":85,"least":-85,"most":85,"last":-85,"readings":448,"yawBefore":-5.026,"yawAfter":-5.026,"at":"landing.boat","afterLetGo":{"ticks":8,"tilt":-85}}
+[359.66 s] HELD   KeyK held tilted the head down to the other stop and no farther: {"last":-85,"least":-85}
+[388.79 s] KeyI held, back to level: {"code":"KeyI","ticks":60,"first":-85,"least":-85,"most":5,"last":5,"readings":205,"yawBefore":-5.026,"yawAfter":-5.026,"at":"landing.boat","afterLetGo":{"ticks":4,"tilt":5}}
+[388.79 s] FAILED KeyI held brought the head back to level, within one tick's share or two: 5
+[388.79 s] HELD   the tilt keys turned him nowhere: [-5.026,-5.026]
+[398.81 s] the boat at rest: {"tick":848,"at":"landing.boat","feet":[3.1,-1.1,67.611],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[400.83 s] W held: {"tick":852,"at":"landing.boat","feet":[3.108,-1.1,67.525],"yaw":-5.026,"gait":"walk","grip":{"main":false,"other":false},"fault":null}
+[461.08 s] W held: {"tick":960,"at":"landing.boat","feet":[3.313,-0.9,65.194],"yaw":-5.026,"gait":"walk","grip":{"main":false,"other":false},"fault":null}
+[483.23 s] W held for 84.4 s, 152 ticks (400 at most): from {"tick":848,"at":"landing.boat","feet":[3.1,-1.1,67.611],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null} to {"tick":1000,"at":"landing.dock","feet":[3.389,-0.7,64.33],"yaw":-5.026,"gait":"walk","grip":{"main":false,"other":false},"fault":null}
+[483.23 s] HELD   W held: he walks (a gait that is not still was read): "walk"
+[483.23 s] HELD   W held from the boat at rest: he came from landing.boat to landing.dock: {"from":"landing.boat","to":"landing.dock"}
+[483.23 s] HELD   no fault: null
+[483.24 s] at the end: {"inside":true,"outerActive":"IFRAME","lock":false}
+[483.24 s] TOTALS: console errors 1 (the frame's known one 1, others 0), page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 437
+[483.24 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[483.24 s] CHECKS FAILED: 1: KeyI held brought the head back to level, within one tick's share or two
+--- end of output ---

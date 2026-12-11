@@ -1,0 +1,40 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-turn-alone, HEAD c18d8b36695d2784f1e44d593eab346c43a773cb
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:23:22 PM MT, Dec 10; ended 7:27:44 PM MT, Dec 10
+what: n3833 2, the four keys on the committed head (main 16818412d under it), the working build of this head in /dev/shm/play-dist (Y-turnalone-4-build): in a frame with sandbox=allow-scripts: a real click, ArrowLeft held past a whole round, then the pointer out of the frame and back, twice: the yaw kept. The short run. No screenshot, no picture.
+command: node ../scratch/page-frame-turn.mjs /dev/shm/play-dist allow-scripts 160 90 372 short
+rc 0
+--- output, raw ---
+[1.25 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 240 x 150, frame 160 x 90 at its top left
+[1.25 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:34581/ with Access-Control-Allow-Origin: * on every answer
+[1.25 s] the outer page: http://127.0.0.1:36847/, which holds only: <iframe src="http://127.0.0.1:34581/" sandbox="allow-scripts" width="160" height="90" style="border:0;display:block">
+[1.95 s] HELD   the outer page has the frame
+[1.96 s] inside the frame: {"origin":"null","top":false,"href":"http://127.0.0.1:34581/"}
+[1.96 s] HELD   the frame has an origin of its own that is none (the sandbox without allow-same-origin): "null"
+[2.61 s] CONSOLE ERROR: Permissions policy violation: xr-spatial-tracking is not allowed in this document.
+[60.72 s] showcase.ready inside the frame after 59 s: ready, mode live
+[60.72 s] HELD   the world came ready in the frame
+[61.04 s] before the click: {"inside":false,"outerActive":"BODY","lock":false}; state {"tick":20,"at":"landing.boat","feet":[3.1,-1.1,75.087],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[61.04 s] HELD   before the click the frame's document has no focus: {"inside":false,"outerActive":"BODY","lock":false}
+[61.60 s] after one real click on the picture: {"inside":true,"outerActive":"IFRAME","lock":false}; defaultPrevented of the press: [false]; state {"tick":20,"at":"landing.boat","feet":[3.1,-1.1,75.087],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[61.60 s] HELD   after the click the frame's document has the focus: {"inside":true,"outerActive":"IFRAME","lock":false}
+[61.60 s] HELD   the outer page's active element is the frame: "IFRAME"
+[61.60 s] HELD   the press that took the focus kept its default: [false]
+[61.60 s] HELD   the press that took the focus closed no hand: {"main":false,"other":false}
+[61.61 s] HELD   the list of keys has the line of the two turn keys
+[61.61 s] HELD   the list of keys has the line of the two tilt keys
+[61.61 s] HELD   the mouse is not held in the frame (no pointer lock): the keys are the only way all the way round: false
+[168.06 s] ArrowLeft held: {"code":"ArrowLeft","from":{"tick":20,"at":"landing.boat","yaw":-5.026,"feet":[3.1,-1.1,75.087]},"to":{"tick":268,"at":"landing.boat","yaw":366.974,"feet":[3.1,-1.1,70.06]},"turnedDeg":372,"ticks":248,"seconds":106.4,"readings":857,"afterLetGo":{"ticks":8,"turnedDeg":0}}
+[168.06 s] HELD   ArrowLeft held turned him to the left past a whole round (372 degrees asked), in a frame 160 px wide where the mouse gives 19.2: 372
+[168.06 s] HELD   he turns no more once the key is let go, while the ticks go on: {"ticks":8,"turnedDeg":0}
+[213.66 s] the pointer out of the frame by its lower edge and back to the middle: {"by":"lower edge","to":[80,120],"ticks":84,"yawBefore":366.974,"yawWhileOut":366.974,"yawBack":366.974,"sinceFirst":372}
+[213.66 s] HELD   the pointer out by the lower edge and back: the yaw unchanged, out there and back, the ticks going on: {"by":"lower edge","to":[80,120],"ticks":84,"yawBefore":366.974,"yawWhileOut":366.974,"yawBack":366.974,"sinceFirst":372}
+[258.21 s] the pointer out of the frame by its right edge and back to the middle: {"by":"right edge","to":[200,45],"ticks":80,"yawBefore":366.974,"yawWhileOut":358.574,"yawBack":366.974,"sinceFirst":372}
+[258.21 s] HELD   the pointer out by the right edge and back to where it was: the yaw as before it left (on its way it looks by the pixels it crosses, as the mouse does): {"by":"right edge","to":[200,45],"ticks":80,"yawBefore":366.974,"yawWhileOut":358.574,"yawBack":366.974,"sinceFirst":372}
+[258.21 s] HELD   the whole round the key made is kept after the pointer left twice: 372
+[258.21 s] the short run ends here, as asked: the round by a key and the pointer out and back, no more
+[258.22 s] TOTALS: console errors 1 (the frame's known one 1, others 0), page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 437
+[258.22 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[258.22 s] EVERY CHECK HELD
+--- end of output ---

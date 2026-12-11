@@ -1,0 +1,32 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-turn-alone, HEAD 863fdbed0fb30bc709001e38e80047de63a24e32
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:28:00 PM MT, Dec 10; ended 7:28:02 PM MT, Dec 10
+what: n3827, n3831, n3833: the four keys on the merged head (main 08b79011c in it): the tilt case, the turn case, the desktop cases, the focus case, the papers
+command: npx vitest run tests/core/look-keys.test.ts tests/core/turn-keys.test.ts tests/core/desktop.test.ts tests/core/desktop-focus.test.ts tests/core/papers.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/papers.test.ts (7 tests) 33ms
+ ✓ |others| tests/core/look-keys.test.ts (6 tests) 27ms
+ ✓ |others| tests/core/turn-keys.test.ts (7 tests) 35ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 12ms
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 7ms
+
+ Test Files  5 passed (5)
+      Tests  34 passed (34)
+   Start at  02:28:01
+   Duration  541ms (transform 254ms, setup 0ms, import 370ms, tests 113ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-turn-alone, HEAD 863fdbed0fb30bc709001e38e80047de63a24e32
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:28:02 PM MT, Dec 10; ended 7:28:04 PM MT, Dec 10
+what: n3827, n3831, n3833: the four keys on the merged head (main 08b79011c in it): tsc over the whole tree
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
