@@ -5,14 +5,83 @@
 // stands the hall's dressing, made shapes that are parts of the unit's own and no things of the layout
 // (./dressing.ts). The spider is the creatures' folder's to draw.
 import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
-import { goneDrawing, type GoneSlot } from '../logrun/takes.ts';
-import { bake, builtOf } from './dressing.ts';
-import { UNIT } from './system.ts';
+import { letterHeightOf } from '../../hands/numbers.ts';
+import type { World } from '../../walk/contract.ts';
+import { areaOf, kept, thingsOf, type OwnPart } from '../logrun/blockout.ts';
+import { goneDrawing, takesOf } from '../logrun/takes.ts';
+import { bake, builtOf, muralPaint, type MuralPaint } from './dressing.ts';
+import { UNIT, type RootsSlot } from './system.ts';
 
 /** The hall as stand-ins alone, as the state has it: what is cut is gone, what the temple took down is lower. */
 const grey = goneDrawing(UNIT);
 
-export const drawing: FolderDrawing<GoneSlot | undefined> = {
+/**
+ * The words at the murals as a part of the unit's own, for the row of this folder's parts.json (the lead's ruling
+ * of Dec 10, 2026, 11:50 PM MT, in the deputy's note n3979: "FAR'S LINE: YES, knowing the sentence, as one named
+ * exception. It stands in for what the subject table settles: the cut murals show the order clearly enough to
+ * read. Its row says: stand-in at 4, departs from the interface sentence, out when the built murals read or if
+ * Brandon says no."). The interface sentence is kit/03-METHOD.md, The interface: "The only words that are not
+ * part of a surface are the pick-up messages". The part is no thing of the layout and is not drawn at rest: the
+ * line shows only once the murals are lit.
+ */
+export const orderPart: OwnPart = {
+  part: `${UNIT}.murals.order`,
+  name: 'STAND-IN at 4: the order of the rings in words at the murals, shown once they are lit; departs from the interface sentence (kit/03-METHOD.md, The interface); out when the built murals read or if Brandon says no',
+  method: 'Words in the world',
+};
+
+/**
+ * The order of the rings as one line of words: each ring of the murals' paint with its turn, first pulled first.
+ * Of a ring's name in the paint the line keeps what tells it from the others: not the word every ring begins
+ * with, not what stands in brackets, not the word the heads end with.
+ */
+export function orderLine(paint: MuralPaint): string {
+  const short = (name: string): string => name.replace(/\([^)]*\)/g, '').replace(/^\s*ring\b[\s,]*/i, '').replace(/\s+head\s*$/i, '').trim();
+  return paint.signs.map((s) => `${s.turn} ${short(s.ring)}`).join(', ');
+}
+
+/**
+ * STAND-IN, named as one (the deputy's note n3938 of Dec 10, 2026; kit/02-SUBJECT.md, line 100): the murals lit
+ * hand the order of the rings as a line of words, drawn as a message is. Its middle stands on the line from the
+ * walker's eyes, where the layout's path stops nearest the murals, to the murals: to the middle of the stretch of
+ * them no pier stands before, a quarter of their height over their middle, clear of the light he holds up. It
+ * stands at the distance messages are read at from those eyes, its letters a message's height. Nothing where the
+ * bake painted no order or the table has no act that lights.
+ */
+function orderWords(world: Pick<World, 'sources' | 'table'>): { text: string; at: number[]; letterHeightM: number } | null {
+  return kept(world.table, `${UNIT}/the order in words`, () => {
+    const paint = muralPaint();
+    const takes = takesOf(world.sources, world.table, UNIT);
+    const murals = takes.find((t) => !t.gone)?.parts[0];
+    const size = murals?.solid.size;
+    if (!paint || !murals || !size) return null;
+    const cfg = world.sources.config;
+    const centre = murals.solid.centre;
+    const far = (p: readonly number[]): number => Math.hypot(p[0] - centre[0], p[2] - centre[2]);
+    const stop = [...areaOf(world.sources, UNIT).path].sort((a, b) => far(a.p) - far(b.p))[0].p;
+    const eyes = [stop[0], stop[1] + cfg.walk.eyeHeightM, stop[2]];
+    // The murals lie flat on a wall: thin across it, long along it. Their face is the side he stands on.
+    const [across, along] = size[0] <= size[2] ? [0, 2] : [2, 0];
+    const side = Math.sign(centre[across] - stop[across]);
+    const face = centre[across] - side * (size[across] / 2);
+    const span = (s: { centre: readonly number[]; size?: readonly number[] }, k: number): [number, number] => [s.centre[k] - s.size![k] / 2, s.centre[k] + s.size![k] / 2];
+    const meet = (a: [number, number], b: [number, number]): boolean => a[0] < b[1] && b[0] < a[1];
+    // What stands before the face within a body's width and is never taken away: the piers at the wall.
+    const taken = takes.flatMap((t) => t.parts.map((x) => x.part));
+    const near: [number, number] = side > 0 ? [face - cfg.walk.bodyWidthM, face] : [face, face + cfg.walk.bodyWidthM];
+    const piers = thingsOf(world.sources, UNIT).filter((t) => t.solid.size !== undefined && !taken.includes(t.part) && meet(span(t.solid, across), near) && meet(span(t.solid, 1), span(murals.solid, 1)) && meet(span(t.solid, along), span(murals.solid, along)));
+    let free: [number, number][] = [span(murals.solid, along)];
+    for (const pier of piers) { const [from, to] = span(pier.solid, along); free = free.flatMap(([a, b]): [number, number][] => [[a, Math.min(b, from)], [Math.max(a, to), b]]).filter(([a, b]) => b > a); }
+    const widest = [...free].sort((a, b) => b[1] - b[0] - (a[1] - a[0]))[0] ?? span(murals.solid, along);
+    const aim = [centre[0], centre[1] + size[1] / 4, centre[2]];
+    aim[along] = (widest[0] + widest[1]) / 2;
+    const to = [aim[0] - eyes[0], aim[1] - eyes[1], aim[2] - eyes[2]];
+    const by = cfg.messages.readDistanceM / Math.hypot(to[0], to[1], to[2]);
+    return { text: orderLine(paint), at: [eyes[0] + to[0] * by, eyes[1] + to[1] * by, eyes[2] + to[2] * by], letterHeightM: letterHeightOf(world) };
+  }, world.sources);
+}
+
+export const drawing: FolderDrawing<RootsSlot | undefined> = {
   slot: grey.slot,
   draw: (part, tick, world) => {
     const downM = part?.sink?.downM ?? 0;
@@ -30,6 +99,9 @@ export const drawing: FolderDrawing<GoneSlot | undefined> = {
       const built = builtOf(world.sources, d.part, downM);
       if (built) list.push(built);
     }
+    // The murals lit: the order of the rings in words, down with the hall as its things are.
+    const order = part?.lit ? orderWords(world) : null;
+    if (order) list.push({ is: 'words', id: orderPart.part, unit: UNIT, text: order.text, at: [order.at[0], order.at[1] - downM, order.at[2]], letterHeightM: order.letterHeightM, why: 'the murals are lit' });
     return list;
   },
 };

@@ -17,6 +17,7 @@ import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, stands
 import { goneDrawing, heldOf, takeReaches, takesOf, TO_THE_WALL, wallParts, type GoneSlot, type WallPart } from '../logrun/takes.ts';
 import { dressing, handedIn, madeFaults } from './dressing.ts';
 import { drawing } from './draw.ts';
+import { orderPart } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 import { BY_DANGER, BY_WALKER, KIND } from '../logrun/words.ts';
 import { partsFaults as listFaults } from '../../../tests/scenes/checks.ts';
@@ -167,6 +168,8 @@ describe('the hall of roots, drawn', () => {
     const sifted = { ...file, parts: file.parts.filter((row) => !letStand.includes(row)) };
     const list = asParts(drawing.draw(undefined, 0, world));
     const own = [...walls.map((wall) => wall.own), ...dressing];
+    // And the words at the murals (./draw.ts, orderPart): a part of the unit's own that is not drawn at rest.
+    own.push(orderPart);
     // A row of a part that the page draws as its made file reads `built` (addendum 005, rules 54 to 56): made by
     // script, its files the made file, the bake's table and this folder's drawing, its script named with its
     // branch and commit. Every other row is a stand-in's. The list of the layout is held with each built row
