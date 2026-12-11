@@ -1,0 +1,96 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 0c14344736e74a5e2befee0e0e9b37a549d215a2
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;?? tests/core/desktop-return.test.ts;
+when: started 8:53:53 PM MT, Dec 10; ended 8:53:55 PM MT, Dec 10
+what: n3892: the new case tests/core/desktop-return.test.ts against main 0c1434473's source, before the mend: expected RED (the first movement after a leaving still counts; nothing hears the leaving).
+command: npx vitest run tests/core/desktop-return.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/desktop-return.test.ts (6 tests | 4 failed) 31ms
+     × keeps the turn made before leaving: brought in again 200 px aside, it turns the walker by nothing 9ms
+     × drops that one movement whole, and no more: every input of the ticks is as if the pointer had never left 16ms
+     × is dropped once for each leaving, however often the leaving was told 1ms
+     × is unwired with the rest: after the unwiring the root element hears nothing 3ms
+     ✓ where the build holds the mouse and it is not held yet, a leaving changes nothing: no movement counts before, none after 0ms
+     ✓ a document that has no root element is wired as before: every movement counts 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/desktop-return.test.ts > the pointer that left the page and came back > keeps the turn made before leaving: brought in again 200 px aside, it turns the walker by nothing
+AssertionError: expected -24 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ -24
+
+ ❯ tests/core/desktop-return.test.ts:79:26
+     77|     page.move(200, -30);
+     78|     const back = d.take();
+     79|     expect(back.turnDeg).toBe(0);
+       |                          ^
+     80|     // Without the dropping this is the jump that was measured: 24 deg…
+     81|     expect(200 * PX).toBeCloseTo(24, 12);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |others| tests/core/desktop-return.test.ts > the pointer that left the page and came back > drops that one movement whole, and no more: every input of the ticks is as if the pointer had never left
+AssertionError: expected '[{"head":{"p":[0,1.65,0],"q":[-0.0125…' to be '[{"head":{"p":[0,1.65,0],"q":[-0.0125…' // Object.is equality
+
+Expected: "[{"head":{"p":[0,1.65,0],"q":[-0.012566039883352606,0,0,0.9999210442038161]},"hands":{"main":{"p":[0.22,1.3424609713669986,-0.29990525678498997],"q":[-0.012566039883352606,0,0,0.9999210442038161]},"other":{"p":[-0.22,1.3424609713669986,-0.29990525678498997],"q":[-0.012566039883352606,0,0,0.9999210442038161]}},"grip":{"main":false,"other":false},"move":{"forward":0,"right":0,"run":false},"turnDeg":12},{"head":{"p":[0,1.65,0],"q":[-0.012566039883352606,0,0,0.9999210442038161]},"hands":{"main":{"p":[0.22,1.3424609713669986,-0.29990525678498997],"q":[-0.012566039883352606,0,0,0.9999210442038161]},"other":{"p":[-0.22,1.3424609713669986,-0.29990525678498997],"q":[-0.012566039883352606,0,0,0.9999210442038161]}},"grip":{"main":false,"other":false},"move":{"forward":0,"right":0,"run":false},"turnDeg":0},{"head":{"p":[0,1.65,0],"q":[-0.0041887779554038804,0,0,0.9999912270311376]},"hands":{"main":{"p":[0.22,1.3474867552755687,-0.2999894724835442],"q":[-0.0041887779554038804,0,0,0.9999912270311376]},"other":{"p":[-0.22,1.3474867552755687,-0.2999894724835442],"q":[-0.0041887779554038804,0,0,0.9999912270311376]}},"grip":{"main":false,"other":false},"move":{"forward":0,"right":0,"run":false},"turnDeg":-6},{"head":{"p":[0,1.65,0],"q":[-0.007330317209460581,0,0,0.9999731328638829]},"hands":{"main":{"p":[0.22,1.3456019278411018,-0.2999677598697652],"q":[-0.007330317209460581,0,0,0.9999731328638829]},"other":{"p":[-0.22,1.3456019278411018,-0.2999677598697652],"q":[-0.007330317209460581,0,0,0.9999731328638829]}},"grip":{"main":false,"other":false},"move":{"forward":0,"right":0,"run":false},"turnDeg":0.84}]"
+Received: "[{"head":{"p":[0,1.65,0],"q":[-0.012566039883352606,0,0,0.9999210442038161]},"hands":{"main":{"p":[0.22,1.3424609713669986,-0.29990525678498997],"q":[-0.012566039883352606,0,0,0.9999210442038161]},"other":{"p":[-0.22,1.3424609713669986,-0.29990525678498997],"q":[-0.012566039883352606,0,0,0.9999210442038161]}},"grip":{"main":false,"other":false},"move":{"forward":0,"right":0,"run":false},"turnDeg":12},{"head":{"p":[0,1.65,0],"q":[0.018848439715408172,0,0,0.999822352380809]},"hands":{"main":{"p":[0.22,1.3613070548009802,-0.29978684179217674],"q":[0.018848439715408172,0,0,0.999822352380809]},"other":{"p":[-0.22,1.3613070548009802,-0.29978684179217674],"q":[0.018848439715408172,0,0,0.999822352380809]}},"grip":{"main":false,"other":false},"move":{"forward":0,"right":0,"run":false},"turnDeg":-24},{"head":{"p":[0,1.65,0],"q":[0.027223772466175418,0,0,0.9996293644209887]},"hands":{"main":{"p":[0.22,1.3663282094205025,-0.29955531972762595],"q":[0.027223772466175418,0,0,0.9996293644209887]},"other":{"p":[-0.22,1.3663282094205025,-0.29955531972762595],"q":[0.027223772466175418,0,0,0.9996293644209887]}},"grip":{"main":false,"other":false},"move":{"forward":0,"right":0,"run":false},"turnDeg":-6},{"head":{"p":[0,1.65,0],"q":[0.02408321502057092,0,0,0.9997099573147569]},"hands":{"main":{"p":[0.22,1.36444573791613,-0.29965199925256375],"q":[0.02408321502057092,0,0,0.9997099573147569]},"other":{"p":[-0.22,1.36444573791613,-0.29965199925256375],"q":[0.02408321502057092,0,0,0.9997099573147569]}},"grip":{"main":false,"other":false},"move":{"forward":0,"right":0,"run":false},"turnDeg":0.84}]"
+
+ ❯ tests/core/desktop-return.test.ts:101:24
+     99|       return JSON.stringify(takes);
+    100|     };
+    101|     expect(play(true)).toBe(play(false));
+       |                        ^
+    102|     // And the movements after the return do count: the play is not on…
+    103|     const { page, d } = wired(mouseFree);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |others| tests/core/desktop-return.test.ts > the pointer that left the page and came back > is dropped once for each leaving, however often the leaving was told
+AssertionError: expected -25.2 to be close to -1.2, received difference is 24, but expected 5e-13
+ ❯ tests/core/desktop-return.test.ts:116:30
+    114|     page.move(200);
+    115|     page.move(10);
+    116|     expect(d.take().turnDeg).toBeCloseTo(-10 * PX, 12);
+       |                              ^
+    117|     page.leave();
+    118|     page.move(-300);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |others| tests/core/desktop-return.test.ts > the pointer that left the page and came back > is unwired with the rest: after the unwiring the root element hears nothing
+AssertionError: expected [] to deeply equal [ 'mouseleave' ]
+
+- Expected
++ Received
+
+- [
+-   "mouseleave",
+- ]
++ []
+
+ ❯ tests/core/desktop-return.test.ts:125:35
+    123|   it('is unwired with the rest: after the unwiring the root element he…
+    124|     const { page, off } = wired(mouseFree);
+    125|     expect(page.listening().root).toEqual(['mouseleave']);
+       |                                   ^
+    126|     off();
+    127|     expect(page.listening()).toEqual({ window: [], document: [], root:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  03:53:55
+   Duration  423ms (transform 159ms, setup 0ms, import 188ms, tests 31ms, environment 0ms)
+
+--- end of output ---

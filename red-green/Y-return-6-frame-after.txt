@@ -1,0 +1,42 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:54:51 PM MT, Dec 10; ended 9:00:05 PM MT, Dec 10
+what: n3892, AFTER the mend, the same page run inside a frame (sandbox=allow-scripts, 480 x 270) on the working build of this head (Y-return-4-build): the pointer out by the lower edge, 200 px aside out there, in again. No screenshot, no picture.
+command: node ../scratch/page-frame-return.mjs /dev/shm/play-dist
+rc 1
+--- output, raw ---
+[1.80 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 560 x 330, frame 480 x 270 at its top left
+[1.80 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:40469/ with Access-Control-Allow-Origin: * on every answer
+[1.80 s] the outer page: http://127.0.0.1:45263/, which holds only: <iframe src="http://127.0.0.1:40469/" sandbox="allow-scripts" width="480" height="270" style="border:0;display:block">
+[2.78 s] HELD   the outer page has the frame
+[2.81 s] inside the frame: {"origin":"null","top":false,"href":"http://127.0.0.1:40469/"}
+[2.81 s] HELD   the frame has an origin of its own that is none (the sandbox without allow-same-origin): "null"
+[31.74 s] showcase.ready inside the frame after 29.4 s: ready, mode live
+[31.74 s] HELD   the world came ready in the frame
+[31.81 s] before the click: {"inside":false,"outerActive":"BODY","lock":false}; state {"tick":12,"at":"landing.boat","feet":[3.1,-1.1,75.294],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[31.81 s] HELD   before the click the frame's document has no focus: {"inside":false,"outerActive":"BODY","lock":false}
+[32.36 s] after one real click on the picture: {"inside":true,"outerActive":"IFRAME","lock":false}; defaultPrevented of the press: [false]; state {"tick":12,"at":"landing.boat","feet":[3.1,-1.1,75.294],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[32.36 s] HELD   after the click the frame's document has the focus: {"inside":true,"outerActive":"IFRAME","lock":false}
+[32.36 s] HELD   the outer page's active element is the frame: "IFRAME"
+[32.36 s] HELD   the press that took the focus kept its default: [false]
+[32.36 s] HELD   the press that took the focus closed no hand: {"main":false,"other":false}
+[32.36 s] HELD   the list of keys has the line of the two turn keys
+[32.37 s] HELD   the list of keys has the line of the two tilt keys
+[32.37 s] HELD   the mouse is not held in the frame (no pointer lock): the keys are the only way all the way round: false
+[77.99 s] ArrowLeft held: {"code":"ArrowLeft","from":{"tick":12,"at":"landing.boat","yaw":-5.026,"feet":[3.1,-1.1,75.294]},"to":{"tick":20,"at":"landing.boat","yaw":6.974,"feet":[3.1,-1.1,75.087]},"turnedDeg":12,"ticks":8,"seconds":45.6,"readings":385,"afterLetGo":{"ticks":4,"turnedDeg":0}}
+[77.99 s] HELD   ArrowLeft held turned him to the left by the 10 degrees asked: 12
+[133.25 s] the pointer 100 px to the left inside the frame: yaw 6.974 to 18.974, a turn of 12 degrees
+[133.25 s] HELD   inside the frame 100 px of the mouse turn him 12 degrees: 12
+[180.05 s] HELD   out by the lower edge, straight down: the yaw unchanged: {"before":18.974,"out":18.974}
+[206.68 s] HELD   200 px aside out there: the yaw unchanged, the ticks going on: {"before":18.974,"aside":18.974,"ticks":28}
+[258.89 s] in again 200 px aside: yaw 18.974 before it left, -5.026 after it came back: a change of -24 degrees (200 px of the mouse are 24 degrees)
+[258.89 s] FAILED in again 200 px aside: the turn made before leaving stands (the yaw as before it left): -24
+[309.15 s] 50 px to the right once back: yaw -5.026 to -11.026, a turn of -6 degrees
+[309.15 s] HELD   once back, 50 px of the mouse turn him 6 degrees: -6
+[309.15 s] FAILED the turn of the key and of the mouse before leaving is all there is, but the 6 degrees after: {"sinceTheKey":-18,"inside":12,"then":-6}
+[309.15 s] HELD   no fault: null
+[309.15 s] TOTALS: console errors 0 (the frame's known one 0, others 0), page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 437
+[309.15 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[309.15 s] CHECKS FAILED: 2: in again 200 px aside: the turn made before leaving stands (the yaw as before it left) | the turn of the key and of the mouse before leaving is all there is, but the 6 degrees after
+--- end of output ---

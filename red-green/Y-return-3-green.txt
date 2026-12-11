@@ -1,0 +1,30 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 887ba4905fc43971ad62cdeb4a9a3c1f94f37657
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/desktop.ts;?? node_modules;?? references;
+when: started 8:54:09 PM MT, Dec 10; ended 8:54:10 PM MT, Dec 10
+what: n3892: after the mend in src/capture/desktop.ts (the first movement after a mouseleave told to the document's root element is dropped): the new case and every old case of the desktop, unchanged: desktop-return, desktop, desktop-focus, and whatever else under tests/core names the desktop.
+command: npx vitest run tests/core/desktop-return.test.ts tests/core/desktop.test.ts tests/core/desktop-focus.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/desktop-return.test.ts (6 tests) 7ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 14ms
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 8ms
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  03:54:09
+   Duration  313ms (transform 223ms, setup 0ms, import 314ms, tests 29ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 887ba4905fc43971ad62cdeb4a9a3c1f94f37657
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/desktop.ts;?? node_modules;?? references;
+when: started 8:54:10 PM MT, Dec 10; ended 8:54:12 PM MT, Dec 10
+what: tsc over the tree with the mend
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

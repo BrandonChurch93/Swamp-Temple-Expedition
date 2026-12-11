@@ -1,0 +1,42 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 0c14344736e74a5e2befee0e0e9b37a549d215a2
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:48:18 PM MT, Dec 10; ended 8:53:43 PM MT, Dec 10
+what: n3892, BEFORE the mend, a page run inside a frame (sandbox=allow-scripts, 480 x 270): the built site at /dev/shm/play-dist is of 394407a53 (Y-first-7-build: main 9ebc9653a with the loading line's hold; src/capture/desktop.ts is the same file as on main 0c1434473, no difference between the two by git diff). The pointer out by the lower edge, 200 px aside out there, in again. Expected to FAIL the return's check: this is the jump room waters measured. No screenshot, no picture.
+command: node ../scratch/page-frame-return.mjs /dev/shm/play-dist
+rc 1
+--- output, raw ---
+[1.05 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 560 x 330, frame 480 x 270 at its top left
+[1.05 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:40127/ with Access-Control-Allow-Origin: * on every answer
+[1.05 s] the outer page: http://127.0.0.1:44241/, which holds only: <iframe src="http://127.0.0.1:40127/" sandbox="allow-scripts" width="480" height="270" style="border:0;display:block">
+[1.74 s] HELD   the outer page has the frame
+[1.76 s] inside the frame: {"origin":"null","top":false,"href":"http://127.0.0.1:40127/"}
+[1.76 s] HELD   the frame has an origin of its own that is none (the sandbox without allow-same-origin): "null"
+[32.72 s] showcase.ready inside the frame after 31.2 s: ready, mode live
+[32.72 s] HELD   the world came ready in the frame
+[32.87 s] before the click: {"inside":false,"outerActive":"BODY","lock":false}; state {"tick":12,"at":"landing.boat","feet":[3.1,-1.1,75.294],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[32.87 s] HELD   before the click the frame's document has no focus: {"inside":false,"outerActive":"BODY","lock":false}
+[33.42 s] after one real click on the picture: {"inside":true,"outerActive":"IFRAME","lock":false}; defaultPrevented of the press: [false]; state {"tick":12,"at":"landing.boat","feet":[3.1,-1.1,75.294],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[33.42 s] HELD   after the click the frame's document has the focus: {"inside":true,"outerActive":"IFRAME","lock":false}
+[33.42 s] HELD   the outer page's active element is the frame: "IFRAME"
+[33.42 s] HELD   the press that took the focus kept its default: [false]
+[33.42 s] HELD   the press that took the focus closed no hand: {"main":false,"other":false}
+[33.42 s] HELD   the list of keys has the line of the two turn keys
+[33.42 s] HELD   the list of keys has the line of the two tilt keys
+[33.42 s] HELD   the mouse is not held in the frame (no pointer lock): the keys are the only way all the way round: false
+[81.29 s] ArrowLeft held: {"code":"ArrowLeft","from":{"tick":12,"at":"landing.boat","yaw":-5.026,"feet":[3.1,-1.1,75.294]},"to":{"tick":20,"at":"landing.boat","yaw":6.974,"feet":[3.1,-1.1,75.087]},"turnedDeg":12,"ticks":8,"seconds":47.9,"readings":406,"afterLetGo":{"ticks":4,"turnedDeg":0}}
+[81.30 s] HELD   ArrowLeft held turned him to the left by the 10 degrees asked: 12
+[137.07 s] the pointer 100 px to the left inside the frame: yaw 6.974 to 18.974, a turn of 12 degrees
+[137.07 s] HELD   inside the frame 100 px of the mouse turn him 12 degrees: 12
+[184.46 s] HELD   out by the lower edge, straight down: the yaw unchanged: {"before":18.974,"out":18.974}
+[215.80 s] HELD   200 px aside out there: the yaw unchanged, the ticks going on: {"before":18.974,"aside":18.974,"ticks":32}
+[268.85 s] in again 200 px aside: yaw 18.974 before it left, -5.026 after it came back: a change of -24 degrees (200 px of the mouse are 24 degrees)
+[268.85 s] FAILED in again 200 px aside: the turn made before leaving stands (the yaw as before it left): -24
+[319.59 s] 50 px to the right once back: yaw -5.026 to -11.026, a turn of -6 degrees
+[319.59 s] HELD   once back, 50 px of the mouse turn him 6 degrees: -6
+[319.59 s] FAILED the turn of the key and of the mouse before leaving is all there is, but the 6 degrees after: {"sinceTheKey":-18,"inside":12,"then":-6}
+[319.59 s] HELD   no fault: null
+[319.59 s] TOTALS: console errors 0 (the frame's known one 0, others 0), page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 437
+[319.59 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[319.59 s] CHECKS FAILED: 2: in again 200 px aside: the turn made before leaving stands (the yaw as before it left) | the turn of the key and of the mouse before leaving is all there is, but the 6 degrees after
+--- end of output ---

@@ -1,0 +1,28 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:54:40 PM MT, Dec 10; ended 8:54:45 PM MT, Dec 10
+what: n3892: the node cases under tests/core that name the desktop or the mouse, with the new one, on the branch's head; no old case changed
+command: npx vitest run tests/core/desktop-return.test.ts tests/core/desktop.test.ts tests/core/desktop-focus.test.ts tests/core/session-rig.test.ts tests/core/papers.test.ts tests/core/hand-rest.test.ts tests/core/turn-keys.test.ts tests/core/look-keys.test.ts tests/core/loading.test.ts tests/core/no-wall-clock.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/look-keys.test.ts (6 tests) 24ms
+ ✓ |others| tests/core/turn-keys.test.ts (7 tests) 23ms
+ ✓ |others| tests/core/no-wall-clock.test.ts (1 test) 81ms
+ ✓ |others| tests/core/hand-rest.test.ts (14 tests) 102ms
+ ✓ |others| tests/core/loading.test.ts (4 tests) 9ms
+ ✓ |others| tests/core/papers.test.ts (7 tests) 51ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 13ms
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 10ms
+ ✓ |others| tests/core/desktop-return.test.ts (6 tests) 7ms
+ ✓ |others| tests/core/session-rig.test.ts (6 tests) 625ms
+
+ Test Files  10 passed (10)
+      Tests  65 passed (65)
+   Start at  03:54:42
+   Duration  3.68s (transform 1.58s, setup 0ms, import 3.39s, tests 946ms, environment 1ms)
+
+--- end of output ---

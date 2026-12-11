@@ -1,0 +1,153 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:03:15 PM MT, Dec 10; ended 9:03:27 PM MT, Dec 10
+what: n3892, a measuring run: NOT the driver's mouse but the pointer of a display (Xvfb, moved by XTest), a browser with its window on it: what a page inside a frame is told when that pointer leaves the frame by the lower edge and comes in again 200 px aside. A small page of the harness's own; no site, no screenshot, no picture. The frame's kind: sandbox
+command: xvfb-run -a -s -screen 0 1280x800x24 node ../scratch/frame-events-real.mjs sandbox
+rc 0
+--- output, raw ---
+browser: Chromium 159.0.8154.6 (full, build 1255), with a window on the display :99; frame 480 x 270; the frame's kind: sandbox: <iframe src="http://127.0.0.1:37991/" sandbox="allow-scripts">
+the window: {"screenX":0,"screenY":0,"outerWidth":900,"outerHeight":640,"innerWidth":900,"innerHeight":553}
+the outer page heard the display's pointer: screen less client [0,87,120,320]
+--- into the frame, to its middle: the display's pointer to 240,135 of the page in 12 steps: 22 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,0 | at 160,258
+    sum of movementX 80, of movementY -123
+      1  mouseover | heard by html | target view | related null | mv 0,0 | at 160,258
+      2  mouseover | heard by document | target view | related null | mv 0,0 | at 160,258
+      3  mouseenter | heard by document | target document | related null | mv 0,0 | at 160,258
+      4  mouseenter | heard by html | target html | related null | mv 0,0 | at 160,258
+    after it: {"viewHovered":true,"rootHovered":true}
+--- inside, 100 px to the left: the display's pointer to 140,135 of the page in 10 steps: 20 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv -10,0 | at 230,135
+    sum of movementX -100, of movementY 0
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true}
+--- out by the lower edge, straight down: the display's pointer to 140,300 of the page in 12 steps: 22 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,14 | at 140,149
+    sum of movementX 0, of movementY 124
+     19  mouseout | heard by html | target view | related null | mv 0,0 | at 140,273
+     20  mouseout | heard by document | target view | related null | mv 0,0 | at 140,273
+     21  mouseleave | heard by html | target html | related null | mv 0,0 | at 140,273
+     22  mouseleave | heard by document | target document | related null | mv 0,0 | at 140,273
+    after it: {"viewHovered":false,"rootHovered":false}
+--- 200 px aside out there: the display's pointer to 340,300 of the page in 12 steps: 0 lines
+    mousemove heard by the document: 0; first: -
+    sum of movementX 0, of movementY 0
+    no other event
+    after it: {"viewHovered":false,"rootHovered":false}
+--- in again, straight up: the display's pointer to 340,135 of the page in 12 steps: 24 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 0,0 | at 340,259
+    sum of movementX 0, of movementY -124
+      1  mouseover | heard by html | target view | related null | mv 0,0 | at 340,259
+      2  mouseover | heard by document | target view | related null | mv 0,0 | at 340,259
+      3  mouseenter | heard by document | target document | related null | mv 0,0 | at 340,259
+      4  mouseenter | heard by html | target html | related null | mv 0,0 | at 340,259
+    after it: {"viewHovered":true,"rootHovered":true}
+--- 50 px to the right: the display's pointer to 390,135 of the page in 10 steps: 20 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 5,0 | at 345,135
+    sum of movementX 50, of movementY 0
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true}
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:03:40 PM MT, Dec 10; ended 9:03:51 PM MT, Dec 10
+what: the same measuring run with the display's own pointer, the frame's kind: plain
+command: xvfb-run -a -s -screen 0 1280x800x24 node ../scratch/frame-events-real.mjs plain
+rc 0
+--- output, raw ---
+browser: Chromium 159.0.8154.6 (full, build 1255), with a window on the display :99; frame 480 x 270; the frame's kind: plain: <iframe src="http://127.0.0.1:46631/">
+the window: {"screenX":0,"screenY":0,"outerWidth":900,"outerHeight":640,"innerWidth":900,"innerHeight":553}
+the outer page heard the display's pointer: screen less client [0,87,120,320]
+--- into the frame, to its middle: the display's pointer to 240,135 of the page in 12 steps: 22 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,0 | at 160,258
+    sum of movementX 80, of movementY -123
+      1  mouseover | heard by html | target view | related null | mv 0,0 | at 160,258
+      2  mouseover | heard by document | target view | related null | mv 0,0 | at 160,258
+      3  mouseenter | heard by document | target document | related null | mv 0,0 | at 160,258
+      4  mouseenter | heard by html | target html | related null | mv 0,0 | at 160,258
+    after it: {"viewHovered":true,"rootHovered":true}
+--- inside, 100 px to the left: the display's pointer to 140,135 of the page in 10 steps: 20 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv -10,0 | at 230,135
+    sum of movementX -100, of movementY 0
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true}
+--- out by the lower edge, straight down: the display's pointer to 140,300 of the page in 12 steps: 22 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,14 | at 140,149
+    sum of movementX 0, of movementY 124
+     19  mouseout | heard by html | target view | related null | mv 0,0 | at 140,273
+     20  mouseout | heard by document | target view | related null | mv 0,0 | at 140,273
+     21  mouseleave | heard by html | target html | related null | mv 0,0 | at 140,273
+     22  mouseleave | heard by document | target document | related null | mv 0,0 | at 140,273
+    after it: {"viewHovered":false,"rootHovered":false}
+--- 200 px aside out there: the display's pointer to 340,300 of the page in 12 steps: 0 lines
+    mousemove heard by the document: 0; first: -
+    sum of movementX 0, of movementY 0
+    no other event
+    after it: {"viewHovered":false,"rootHovered":false}
+--- in again, straight up: the display's pointer to 340,135 of the page in 12 steps: 24 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 0,0 | at 340,259
+    sum of movementX 0, of movementY -124
+      1  mouseover | heard by html | target view | related null | mv 0,0 | at 340,259
+      2  mouseover | heard by document | target view | related null | mv 0,0 | at 340,259
+      3  mouseenter | heard by document | target document | related null | mv 0,0 | at 340,259
+      4  mouseenter | heard by html | target html | related null | mv 0,0 | at 340,259
+    after it: {"viewHovered":true,"rootHovered":true}
+--- 50 px to the right: the display's pointer to 390,135 of the page in 10 steps: 20 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 5,0 | at 345,135
+    sum of movementX 50, of movementY 0
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true}
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:03:51 PM MT, Dec 10; ended 9:04:01 PM MT, Dec 10
+what: the same measuring run with the display's own pointer, the frame's kind: localhost
+command: xvfb-run -a -s -screen 0 1280x800x24 node ../scratch/frame-events-real.mjs localhost
+rc 0
+--- output, raw ---
+browser: Chromium 159.0.8154.6 (full, build 1255), with a window on the display :99; frame 480 x 270; the frame's kind: localhost: <iframe src="http://localhost:46765/">
+the window: {"screenX":0,"screenY":0,"outerWidth":900,"outerHeight":640,"innerWidth":900,"innerHeight":553}
+the outer page heard the display's pointer: screen less client [0,87,120,320]
+--- into the frame, to its middle: the display's pointer to 240,135 of the page in 12 steps: 22 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,0 | at 160,258
+    sum of movementX 80, of movementY -123
+      1  mouseover | heard by html | target view | related null | mv 0,0 | at 160,258
+      2  mouseover | heard by document | target view | related null | mv 0,0 | at 160,258
+      3  mouseenter | heard by document | target document | related null | mv 0,0 | at 160,258
+      4  mouseenter | heard by html | target html | related null | mv 0,0 | at 160,258
+    after it: {"viewHovered":true,"rootHovered":true}
+--- inside, 100 px to the left: the display's pointer to 140,135 of the page in 10 steps: 20 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv -10,0 | at 230,135
+    sum of movementX -100, of movementY 0
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true}
+--- out by the lower edge, straight down: the display's pointer to 140,300 of the page in 12 steps: 22 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,14 | at 140,149
+    sum of movementX 0, of movementY 124
+     19  mouseout | heard by html | target view | related null | mv 0,0 | at 140,273
+     20  mouseout | heard by document | target view | related null | mv 0,0 | at 140,273
+     21  mouseleave | heard by html | target html | related null | mv 0,0 | at 140,273
+     22  mouseleave | heard by document | target document | related null | mv 0,0 | at 140,273
+    after it: {"viewHovered":false,"rootHovered":false}
+--- 200 px aside out there: the display's pointer to 340,300 of the page in 12 steps: 0 lines
+    mousemove heard by the document: 0; first: -
+    sum of movementX 0, of movementY 0
+    no other event
+    after it: {"viewHovered":false,"rootHovered":false}
+--- in again, straight up: the display's pointer to 340,135 of the page in 12 steps: 24 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 0,0 | at 340,259
+    sum of movementX 0, of movementY -124
+      1  mouseover | heard by html | target view | related null | mv 0,0 | at 340,259
+      2  mouseover | heard by document | target view | related null | mv 0,0 | at 340,259
+      3  mouseenter | heard by document | target document | related null | mv 0,0 | at 340,259
+      4  mouseenter | heard by html | target html | related null | mv 0,0 | at 340,259
+    after it: {"viewHovered":true,"rootHovered":true}
+--- 50 px to the right: the display's pointer to 390,135 of the page in 10 steps: 20 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 5,0 | at 345,135
+    sum of movementX 50, of movementY 0
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true}
+--- end of output ---

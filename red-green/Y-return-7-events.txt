@@ -1,0 +1,259 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:00:33 PM MT, Dec 10; ended 9:00:38 PM MT, Dec 10
+what: n3892, a measuring run after the mend did NOT hold in the frame (Y-return-6): what the browser tells a page inside a frame (sandbox=allow-scripts) when the pointer leaves by the lower edge and comes in again 200 px aside: the events by name and target, as they come. A small page of the harness's own; no site, nothing drawn.
+command: node ../scratch/frame-events-diag.mjs
+rc 0
+--- output, raw ---
+browser: Chromium 159.0.8154.6, headless; page 560 x 330, frame 480 x 270
+--- inside, 100 px to the left: the pointer to 140,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv -10,0 | at 230,135; last: mousemove | heard by document | target view | related null | mv -10,0 | at 140,135
+    sum of movementX -100, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv -10,0 | at 230,135
+    no other event
+--- out by the lower edge, straight down: the pointer to 140,300 in 12 steps: 27 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,13 | at 140,148; last: mousemove | heard by document | target view | related null | mv 0,13 | at 140,258
+    sum of movementX 0, of movementY 123
+      2  mousemove | heard by document | target view | related null | mv 0,13 | at 140,148
+    no other event
+--- 200 px aside out there: the pointer to 340,300 in 12 steps: 0 lines
+    mousemove heard by the document: 0; first: -; last: -
+    sum of movementX 0, of movementY 0
+    no other event
+--- in again, straight up: the pointer to 340,135 in 12 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 200,0 | at 340,258; last: mousemove | heard by document | target view | related null | mv 0,-13 | at 340,135
+    sum of movementX 200, of movementY -123
+      2  mousemove | heard by document | target view | related null | mv 200,0 | at 340,258
+    no other event
+--- 50 px to the right: the pointer to 390,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 5,0 | at 345,135; last: mousemove | heard by document | target view | related null | mv 5,0 | at 390,135
+    sum of movementX 50, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv 5,0 | at 345,135
+    no other event
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:01:17 PM MT, Dec 10; ended 9:01:21 PM MT, Dec 10
+what: the same measuring run, the frame's kind: plain
+command: node ../scratch/frame-events-diag.mjs plain
+rc 0
+--- output, raw ---
+browser: Chromium 159.0.8154.6, headless; page 560 x 330, frame 480 x 270; the frame's kind: plain: <iframe src="http://127.0.0.1:44939/">
+--- inside, 100 px to the left: the pointer to 140,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv -10,0 | at 230,135; last: mousemove | heard by document | target view | related null | mv -10,0 | at 140,135
+    sum of movementX -100, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv -10,0 | at 230,135
+    no other event
+--- out by the lower edge, straight down: the pointer to 140,300 in 12 steps: 37 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,13 | at 140,148; last: mousemove | heard by document | target view | related null | mv 0,13 | at 140,258
+    sum of movementX 0, of movementY 123
+      2  mousemove | heard by document | target view | related null | mv 0,13 | at 140,148
+     28  pointerout | heard by html | target view | related null | mv 0,0 | at 140,272.5
+     29  pointerout | heard by document | target view | related null | mv 0,0 | at 140,272.5
+     30  pointerout | heard by window | target view | related null | mv 0,0 | at 140,272.5
+     31  pointerleave | heard by html | target html | related null | mv 0,0 | at 140,272.5
+     32  pointerleave | heard by document | target document | related null | mv 0,0 | at 140,272.5
+     33  mouseout | heard by html | target view | related null | mv 0,0 | at 140,272
+     34  mouseout | heard by document | target view | related null | mv 0,0 | at 140,272
+     35  mouseout | heard by window | target view | related null | mv 0,0 | at 140,272
+     36  mouseleave | heard by html | target html | related null | mv 0,0 | at 140,272
+     37  mouseleave | heard by document | target document | related null | mv 0,0 | at 140,272
+--- 200 px aside out there: the pointer to 340,300 in 12 steps: 0 lines
+    mousemove heard by the document: 0; first: -; last: -
+    sum of movementX 0, of movementY 0
+    no other event
+--- in again, straight up: the pointer to 340,135 in 12 steps: 37 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 0,0 | at 340,258; last: mousemove | heard by document | target view | related null | mv 0,-13 | at 340,135
+    sum of movementX 0, of movementY -123
+      1  pointerenter | heard by document | target document | related null | mv 0,0 | at 340,258.75
+      2  pointerenter | heard by html | target html | related null | mv 0,0 | at 340,258.75
+      3  mouseover | heard by html | target view | related null | mv 0,0 | at 340,258
+      4  mouseover | heard by document | target view | related null | mv 0,0 | at 340,258
+      5  mouseover | heard by window | target view | related null | mv 0,0 | at 340,258
+      6  mouseenter | heard by document | target document | related null | mv 0,0 | at 340,258
+      7  mouseenter | heard by html | target html | related null | mv 0,0 | at 340,258
+      9  mousemove | heard by document | target view | related null | mv 0,0 | at 340,258
+--- 50 px to the right: the pointer to 390,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 5,0 | at 345,135; last: mousemove | heard by document | target view | related null | mv 5,0 | at 390,135
+    sum of movementX 50, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv 5,0 | at 345,135
+    no other event
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:01:21 PM MT, Dec 10; ended 9:01:25 PM MT, Dec 10
+what: the same measuring run, the frame's kind: srcdoc
+command: node ../scratch/frame-events-diag.mjs srcdoc
+rc 0
+--- output, raw ---
+browser: Chromium 159.0.8154.6, headless; page 560 x 330, frame 480 x 270; the frame's kind: srcdoc: <iframe srcdoc=...>
+--- inside, 100 px to the left: the pointer to 140,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv -10,0 | at 230,135; last: mousemove | heard by document | target view | related null | mv -10,0 | at 140,135
+    sum of movementX -100, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv -10,0 | at 230,135
+    no other event
+--- out by the lower edge, straight down: the pointer to 140,300 in 12 steps: 37 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,13 | at 140,148; last: mousemove | heard by document | target view | related null | mv 0,13 | at 140,258
+    sum of movementX 0, of movementY 123
+      2  mousemove | heard by document | target view | related null | mv 0,13 | at 140,148
+     28  pointerout | heard by html | target view | related null | mv 0,0 | at 140,272.5
+     29  pointerout | heard by document | target view | related null | mv 0,0 | at 140,272.5
+     30  pointerout | heard by window | target view | related null | mv 0,0 | at 140,272.5
+     31  pointerleave | heard by html | target html | related null | mv 0,0 | at 140,272.5
+     32  pointerleave | heard by document | target document | related null | mv 0,0 | at 140,272.5
+     33  mouseout | heard by html | target view | related null | mv 0,0 | at 140,272
+     34  mouseout | heard by document | target view | related null | mv 0,0 | at 140,272
+     35  mouseout | heard by window | target view | related null | mv 0,0 | at 140,272
+     36  mouseleave | heard by html | target html | related null | mv 0,0 | at 140,272
+     37  mouseleave | heard by document | target document | related null | mv 0,0 | at 140,272
+--- 200 px aside out there: the pointer to 340,300 in 12 steps: 0 lines
+    mousemove heard by the document: 0; first: -; last: -
+    sum of movementX 0, of movementY 0
+    no other event
+--- in again, straight up: the pointer to 340,135 in 12 steps: 37 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 0,0 | at 340,258; last: mousemove | heard by document | target view | related null | mv 0,-13 | at 340,135
+    sum of movementX 0, of movementY -123
+      1  pointerenter | heard by document | target document | related null | mv 0,0 | at 340,258.75
+      2  pointerenter | heard by html | target html | related null | mv 0,0 | at 340,258.75
+      3  mouseover | heard by html | target view | related null | mv 0,0 | at 340,258
+      4  mouseover | heard by document | target view | related null | mv 0,0 | at 340,258
+      5  mouseover | heard by window | target view | related null | mv 0,0 | at 340,258
+      6  mouseenter | heard by document | target document | related null | mv 0,0 | at 340,258
+      7  mouseenter | heard by html | target html | related null | mv 0,0 | at 340,258
+      9  mousemove | heard by document | target view | related null | mv 0,0 | at 340,258
+--- 50 px to the right: the pointer to 390,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 5,0 | at 345,135; last: mousemove | heard by document | target view | related null | mv 5,0 | at 390,135
+    sum of movementX 50, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv 5,0 | at 345,135
+    no other event
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:01:25 PM MT, Dec 10; ended 9:01:28 PM MT, Dec 10
+what: the same measuring run, the frame's kind: localhost
+command: node ../scratch/frame-events-diag.mjs localhost
+rc 0
+--- output, raw ---
+browser: Chromium 159.0.8154.6, headless; page 560 x 330, frame 480 x 270; the frame's kind: localhost: <iframe src="http://localhost:42773/">
+--- inside, 100 px to the left: the pointer to 140,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv -10,0 | at 230,135; last: mousemove | heard by document | target view | related null | mv -10,0 | at 140,135
+    sum of movementX -100, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv -10,0 | at 230,135
+    no other event
+--- out by the lower edge, straight down: the pointer to 140,300 in 12 steps: 27 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,13 | at 140,148; last: mousemove | heard by document | target view | related null | mv 0,13 | at 140,258
+    sum of movementX 0, of movementY 123
+      2  mousemove | heard by document | target view | related null | mv 0,13 | at 140,148
+    no other event
+--- 200 px aside out there: the pointer to 340,300 in 12 steps: 0 lines
+    mousemove heard by the document: 0; first: -; last: -
+    sum of movementX 0, of movementY 0
+    no other event
+--- in again, straight up: the pointer to 340,135 in 12 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 200,0 | at 340,258; last: mousemove | heard by document | target view | related null | mv 0,-13 | at 340,135
+    sum of movementX 200, of movementY -123
+      2  mousemove | heard by document | target view | related null | mv 200,0 | at 340,258
+    no other event
+--- 50 px to the right: the pointer to 390,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 5,0 | at 345,135; last: mousemove | heard by document | target view | related null | mv 5,0 | at 390,135
+    sum of movementX 50, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv 5,0 | at 345,135
+    no other event
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:01:48 PM MT, Dec 10; ended 9:01:52 PM MT, Dec 10
+what: the same measuring run with what the frame's own document says after each part (hovered, focus), the frame's kind: sandbox
+command: node ../scratch/frame-events-diag.mjs sandbox
+rc 0
+--- output, raw ---
+browser: Chromium 159.0.8154.6, headless; page 560 x 330, frame 480 x 270; the frame's kind: sandbox: <iframe src="http://127.0.0.1:33253/" sandbox="allow-scripts">
+--- inside, 100 px to the left: the pointer to 140,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv -10,0 | at 230,135; last: mousemove | heard by document | target view | related null | mv -10,0 | at 140,135
+    sum of movementX -100, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv -10,0 | at 230,135
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true,"hasFocus":true,"visibility":"visible"}
+--- out by the lower edge, straight down: the pointer to 140,300 in 12 steps: 27 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,13 | at 140,148; last: mousemove | heard by document | target view | related null | mv 0,13 | at 140,258
+    sum of movementX 0, of movementY 123
+      2  mousemove | heard by document | target view | related null | mv 0,13 | at 140,148
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true,"hasFocus":true,"visibility":"visible"}
+--- 200 px aside out there: the pointer to 340,300 in 12 steps: 0 lines
+    mousemove heard by the document: 0; first: -; last: -
+    sum of movementX 0, of movementY 0
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true,"hasFocus":true,"visibility":"visible"}
+--- in again, straight up: the pointer to 340,135 in 12 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 200,0 | at 340,258; last: mousemove | heard by document | target view | related null | mv 0,-13 | at 340,135
+    sum of movementX 200, of movementY -123
+      2  mousemove | heard by document | target view | related null | mv 200,0 | at 340,258
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true,"hasFocus":true,"visibility":"visible"}
+--- 50 px to the right: the pointer to 390,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 5,0 | at 345,135; last: mousemove | heard by document | target view | related null | mv 5,0 | at 390,135
+    sum of movementX 50, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv 5,0 | at 345,135
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true,"hasFocus":true,"visibility":"visible"}
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:01:52 PM MT, Dec 10; ended 9:01:56 PM MT, Dec 10
+what: the same measuring run with what the frame's own document says after each part (hovered, focus), the frame's kind: plain
+command: node ../scratch/frame-events-diag.mjs plain
+rc 0
+--- output, raw ---
+browser: Chromium 159.0.8154.6, headless; page 560 x 330, frame 480 x 270; the frame's kind: plain: <iframe src="http://127.0.0.1:40387/">
+--- inside, 100 px to the left: the pointer to 140,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv -10,0 | at 230,135; last: mousemove | heard by document | target view | related null | mv -10,0 | at 140,135
+    sum of movementX -100, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv -10,0 | at 230,135
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true,"hasFocus":true,"visibility":"visible"}
+--- out by the lower edge, straight down: the pointer to 140,300 in 12 steps: 37 lines
+    mousemove heard by the document: 9; first: mousemove | heard by document | target view | related null | mv 0,13 | at 140,148; last: mousemove | heard by document | target view | related null | mv 0,13 | at 140,258
+    sum of movementX 0, of movementY 123
+      2  mousemove | heard by document | target view | related null | mv 0,13 | at 140,148
+     28  pointerout | heard by html | target view | related null | mv 0,0 | at 140,272.5
+     29  pointerout | heard by document | target view | related null | mv 0,0 | at 140,272.5
+     30  pointerout | heard by window | target view | related null | mv 0,0 | at 140,272.5
+     31  pointerleave | heard by html | target html | related null | mv 0,0 | at 140,272.5
+     32  pointerleave | heard by document | target document | related null | mv 0,0 | at 140,272.5
+     33  mouseout | heard by html | target view | related null | mv 0,0 | at 140,272
+     34  mouseout | heard by document | target view | related null | mv 0,0 | at 140,272
+     35  mouseout | heard by window | target view | related null | mv 0,0 | at 140,272
+     36  mouseleave | heard by html | target html | related null | mv 0,0 | at 140,272
+     37  mouseleave | heard by document | target document | related null | mv 0,0 | at 140,272
+    after it: {"viewHovered":false,"rootHovered":false,"hasFocus":true,"visibility":"visible"}
+--- 200 px aside out there: the pointer to 340,300 in 12 steps: 0 lines
+    mousemove heard by the document: 0; first: -; last: -
+    sum of movementX 0, of movementY 0
+    no other event
+    after it: {"viewHovered":false,"rootHovered":false,"hasFocus":true,"visibility":"visible"}
+--- in again, straight up: the pointer to 340,135 in 12 steps: 37 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 0,0 | at 340,258; last: mousemove | heard by document | target view | related null | mv 0,-13 | at 340,135
+    sum of movementX 0, of movementY -123
+      1  pointerenter | heard by document | target document | related null | mv 0,0 | at 340,258.75
+      2  pointerenter | heard by html | target html | related null | mv 0,0 | at 340,258.75
+      3  mouseover | heard by html | target view | related null | mv 0,0 | at 340,258
+      4  mouseover | heard by document | target view | related null | mv 0,0 | at 340,258
+      5  mouseover | heard by window | target view | related null | mv 0,0 | at 340,258
+      6  mouseenter | heard by document | target document | related null | mv 0,0 | at 340,258
+      7  mouseenter | heard by html | target html | related null | mv 0,0 | at 340,258
+      9  mousemove | heard by document | target view | related null | mv 0,0 | at 340,258
+    after it: {"viewHovered":true,"rootHovered":true,"hasFocus":true,"visibility":"visible"}
+--- 50 px to the right: the pointer to 390,135 in 10 steps: 30 lines
+    mousemove heard by the document: 10; first: mousemove | heard by document | target view | related null | mv 5,0 | at 345,135; last: mousemove | heard by document | target view | related null | mv 5,0 | at 390,135
+    sum of movementX 50, of movementY 0
+      2  mousemove | heard by document | target view | related null | mv 5,0 | at 345,135
+    no other event
+    after it: {"viewHovered":true,"rootHovered":true,"hasFocus":true,"visibility":"visible"}
+--- end of output ---

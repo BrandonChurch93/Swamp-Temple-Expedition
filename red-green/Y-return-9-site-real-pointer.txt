@@ -1,0 +1,49 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 1f2a8321efb5f35bf9cf4fa31cf41e2cf3a79630
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:05:11 PM MT, Dec 10; ended 9:12:32 PM MT, Dec 10
+what: n3892, a page run inside a frame (sandbox=allow-scripts, 480 x 270) with the DISPLAY'S OWN POINTER (Xvfb, moved by XTest; a browser with its window on it), on the working build of this head WITH the mend (Y-return-4-build): 100 px to the left inside, out by the lower edge, 200 px aside out there, in again, 50 px to the right. No screenshot, no picture.
+command: xvfb-run -a -s -screen 0 1280x800x24 node ../scratch/page-frame-return-real.mjs /dev/shm/play-dist
+rc 1
+--- output, raw ---
+[0.26 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, with a window on the display :99; frame 480 x 270 at the page's top left
+[0.26 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:41509/ with Access-Control-Allow-Origin: * on every answer
+[0.26 s] the outer page: http://127.0.0.1:45717/, which holds: <iframe src="http://127.0.0.1:41509/" sandbox="allow-scripts" width="480" height="270" style="border:0;display:block"> and a line that notes where the display's pointer is heard
+[0.73 s] HELD   the outer page has the frame
+[0.74 s] inside the frame: {"origin":"null","top":false,"href":"http://127.0.0.1:41509/"}
+[0.74 s] HELD   the frame has an origin of its own that is none (the sandbox without allow-same-origin): "null"
+[30.33 s] showcase.ready inside the frame after 30 s: ready, mode live
+[30.33 s] HELD   the world came ready in the frame
+[33.64 s] the window: {"screenX":0,"screenY":0,"outerWidth":900,"outerHeight":640,"innerWidth":900,"innerHeight":553}; the outer page heard the display's pointer: screen less client, and where: [0,87,100,310]
+[105.53 s] CONSOLE ERROR: THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: MeshDepthMaterial
+
+Program Info Log: 
+
+
+[105.53 s] CONSOLE ERROR: THREE.WebGLProgram: Shader Error 1282 - VALIDATE_STATUS false
+
+Material Name: 
+Material Type: MeshDepthMaterial
+
+Program Info Log: 
+
+
+[181.15 s] the display's pointer in the frame's middle: {"tick":17,"at":"landing.boat","feet":[3.1,-1.1,75.164],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
+[232.97 s] 100 px to the left inside the frame: yaw -5.026 to -5.026, a turn of 0 degrees
+[232.97 s] FAILED inside the frame 100 px of the display's pointer turn him 12 degrees: 0
+[284.93 s] HELD   out by the lower edge, straight down: the yaw unchanged: {"before":-5.026,"out":-5.026}
+[336.86 s] FAILED 200 px aside out there: the yaw unchanged, the ticks going on: {"before":-5.026,"aside":-5.026,"ticks":0}
+[388.71 s] in again 200 px aside: yaw -5.026 before it left, -5.026 after it came back: a change of 0 degrees (200 px of the mouse are 24 degrees)
+[388.71 s] HELD   in again 200 px aside: the turn made before leaving stands (the yaw as before it left): 0
+[440.63 s] 50 px to the right once back: yaw -5.026 to -5.026, a turn of 0 degrees
+[440.63 s] FAILED once back, 50 px of the display's pointer turn him 6 degrees: 0
+[440.63 s] HELD   no fault: null
+[440.63 s] TOTALS: console errors 2 (the frame's known one 0, others 2), page errors 0, failed requests 0, answers of 400 or more 0, console warnings 22, requests 437
+[440.63 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[440.63 s] warning, once: WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost
+[440.63 s] warning, once: WebGL: INVALID_OPERATION: useProgram: program not valid
+[440.63 s] CHECKS FAILED: 3: inside the frame 100 px of the display's pointer turn him 12 degrees | 200 px aside out there: the yaw unchanged, the ticks going on | once back, 50 px of the display's pointer turn him 6 degrees
+--- end of output ---
