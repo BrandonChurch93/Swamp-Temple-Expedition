@@ -1,0 +1,74 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 8164ac8cada5ce47e23f932bd179f17bb9927e7c
+TREE: cedc49bcd2f3219e3fd5de096a423318cdd1e8ca
+FREE MB AT START: 863
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 12:53:44 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn node /home/user/workspace/Swamp-Temple-Expedition/out/work/play/s1-rehearse.mjs place /dev/shm/s1-scratch/rehearsal-handin2/private /dev/shm/s1-scratch/rehearsal-handin2/out/audio/packs.json --write
+---- output
+npm run sound -- --place: no call is made, no credit is spent and no address is opened. It copies: it moves nothing and writes over nothing.
+The allow list (audio/ALLOW-LIST.csv, SHA-256 ad0ab12f3b60c80531ed479d2911bb7c555821a7bd9b2daca712eb5e232cf579): 57 takes, at the head c8d73c4453fb1e4f0c8ab2c2c0152dbcff73b688 of Swamp-Temple-Expedition-Sound.
+PLACEHOLDER: row 11, A07.1, unfixed, SHA-256 in ship 746c67491d77fa52168f4ae48dcbe15bacc442e6a5fb6ea062027da70fc5018e: stands in ship, left as it is
+PLACEHOLDER: row 13, L02.1, unfixed, SHA-256 in ship a9b3c135251d95766814d09121a951bb25db8341b5030a664479e5221990911a: stands in ship, left as it is
+PLACEHOLDER: row 14, L05.1, unfixed, SHA-256 in ship a64569eb683c6b317c25cac2ff5518690df39abd35428e5e7d4828fce436d91b: stands in ship, left as it is
+PLACEHOLDER: row 15, L10.1, unfixed, SHA-256 in ship 6dbec60bee87983f7c75d26fe04e29f81f0c7e338c1d9063a04c6f1025a1cabc: stands in ship, left as it is
+PLACEHOLDER: row 16, L11.1, unfixed, SHA-256 in ship 5c042441e5e1e2171162e7c3e2a6d30f37e9e3105fc3b1253a58466634868bc0: stands in ship, left as it is
+PLACEHOLDER: row 17, C01.1, unfixed, SHA-256 in ship 08cb65764b026cd7127054473f9d7e3e6d35c42f2a8170452ee9e68bb1ad7736: stands in ship, left as it is
+PLACEHOLDER: row 18, C05.1, mended before the placing, SHA-256 in ship f7624ee7f14ea82000a419ea7c03ffe2b663e93646a28f52e6570b9ac798669d: stands in ship, left as it is
+PLACEHOLDER: row 19, C11.1, mended before the placing, SHA-256 in ship 350165c51fd5a54cd99d6e80c2ada3249148640080cdd899ca45fee0b0947e5d: stands in ship, left as it is
+PLACEHOLDER: row 20, C12.1, unfixed, SHA-256 in ship c4bf00830276017bdc33ccf543c29deacf4c677699e88ee9e6f9672fd38a0740: stands in ship, left as it is
+PLACEHOLDER: row 21, C16.1, unfixed, SHA-256 in ship f69195600eb43c19b932f1d1ecd1dd317996b4091f2276431b9148ce2d961582: stands in ship, left as it is
+PLACEHOLDER: row 22, C17.1, unfixed, SHA-256 in ship 28fe3cb2135a95d3101c098d5109e77d1180991d9720e1d698bad69dffeab725: stands in ship, left as it is
+PLACEHOLDER: row 23, C19.1, unfixed, SHA-256 in ship 6f2bfca91c1dc7906c0a1b4dccd810beb2f058317dd1003afb3202a6c9aabc6e: stands in ship, left as it is
+PLACEHOLDER: row 24, F02.1, unfixed, SHA-256 in ship e876e807687f207d877e1be7ae226fd241a45310a4a807c6ae5a279f50a13635: stands in ship, left as it is
+PLACEHOLDER: row 25, F03.1, unfixed, SHA-256 in ship f559388fe9a7a7f9d0639b06ab6fccd750fb8b8e8e63a92b71e0315e863d49f0: stands in ship, left as it is
+PLACEHOLDER: row 26, F04.1, unfixed, SHA-256 in ship 8c8f0e5c53fa974a5ce074293f306a463ea791280e618ce372597b79dc53a11b: stands in ship, left as it is
+PLACEHOLDER: row 27, F05.1, unfixed, SHA-256 in ship 27c987a017bde12b1a477b650e496046f01720ff8ae119232c25717ed90513cd: stands in ship, left as it is
+PLACEHOLDER: row 28, F06.1, unfixed, SHA-256 in ship beb30ff163875aa66900a5879425b62322e959972444cd870bf9a30cd7f358ba: stands in ship, left as it is
+PLACEHOLDER: row 29, F08.1, unfixed, SHA-256 in ship 1acbbadf8fd8ecf0858952993c87d86eafef908286c33ed9bf1e356d0852e61b: stands in ship, left as it is
+PLACEHOLDER: row 30, F09.1, mended before the placing, SHA-256 in ship 119067784e78f9ff21bd651d4308193f0ca61e0404b98e35675c9a608e5f0298: stands in ship, left as it is
+PLACEHOLDER: row 31, F10.1, unfixed, SHA-256 in ship d57b98e12893edcf01df4414212234dc2ec3f07ad2813e8796226834cfbd2f9a: stands in ship, left as it is
+PLACEHOLDER: row 32, F15.1, unfixed, SHA-256 in ship 1526d47381ac9f10aa814080b4faeb98f1fb79ff453a6a51a43501a341fa2b73: stands in ship, left as it is
+PLACEHOLDER: row 33, F16.1, unfixed, SHA-256 in ship 0520a4f2744cc9a88f1b1a5a4f8b6e316a289855b008c9b90996de7fca92c497: stands in ship, left as it is
+PLACEHOLDER: row 34, H02.1, unfixed, SHA-256 in ship cd5c3ba5c595f0c861e954d323e35fe7d46d60f239cf76205c0456c0a54af457: stands in ship, left as it is
+PLACEHOLDER: row 35, H04.1, unfixed, SHA-256 in ship e49a36b882bdd3f1987ff27e4e958dec33aaf6e7f76ff56eb35efd011baaeed4: stands in ship, left as it is
+PLACEHOLDER: row 36, H05.1, unfixed, SHA-256 in ship 1a82e7e8d727a6f59d9ef1d5764c2448d4afeba27e22c3cd5830603eba5c6b3f: stands in ship, left as it is
+PLACEHOLDER: row 37, H06.1, mended before the placing, SHA-256 in ship f7eff11fb4ff0f9b64521c4c125069925c129e66f201709ce8dcce1935741e15: stands in ship, left as it is
+PLACEHOLDER: row 38, H07.1, unfixed, SHA-256 in ship a322948c3d991ec60e8b2a78548f42a41df41ffd55649686535d022b726783a8: stands in ship, left as it is
+PLACEHOLDER: row 39, H09.1, unfixed, SHA-256 in ship 756dbbade6121e2aefa10e8b62d80a389e2125e79c509e723897875020436d6b: stands in ship, left as it is
+PLACEHOLDER: row 40, H12.1, unfixed, SHA-256 in ship 3103f6577006d876a250ec6752735ceec2399e9addcc5c0ec08a728864478c70: stands in ship, left as it is
+PLACEHOLDER: row 41, H15.1, mended before the placing, SHA-256 in ship 867bca85a1dfe70c6f76e29732d6ef06597fd3bc6d5cff9a2d367555130e3519: stands in ship, left as it is
+PLACEHOLDER: row 42, H17.1, unfixed, SHA-256 in ship a217609c2c7188264e7dc46bd7deb474e8697ff23b6501f28b7b526c4b350988: stands in ship, left as it is
+PLACEHOLDER: row 43, H18.1, mended before the placing, SHA-256 in ship 8c1db293711fbc0937cfa212668b633e369573f776b72e254bdf5e9214302dc3: stands in ship, left as it is
+PLACEHOLDER: row 44, H20.1, unfixed, SHA-256 in ship 7ab3c607a32a1e3238092736156f7d34f28be463b8801b54ad8737bb3a5c2157: stands in ship, left as it is
+PLACEHOLDER: row 45, H21.1, unfixed, SHA-256 in ship a288613eb618c87f08db08098a7f4ab8aa3c73e79f10439d622bb77aff8a4901: stands in ship, left as it is
+PLACEHOLDER: row 46, P02.1, unfixed, SHA-256 in ship 087c5d07d51e6dccf23b282821ba64497ef17b039cd3caeadb147d79b393e5bf: stands in ship, left as it is
+PLACEHOLDER: row 47, P03.1, unfixed, SHA-256 in ship b4d164a801427269235c3b14b18eaf898e9db87e7304370243f8e66dc8f85dc2: stands in ship, left as it is
+PLACEHOLDER: row 48, P07.1, unfixed, SHA-256 in ship 9776535e960b954a222b9d0d61ff67739f184e64f8f69c07cf6cd75d60d0bc09: stands in ship, left as it is
+PLACEHOLDER: row 49, P11.1, unfixed, SHA-256 in ship c7cf48d135b2e89693e914f75d56f464e11152a9f8fd459606378a521a887993: stands in ship, left as it is
+PLACEHOLDER: row 50, P13.1, unfixed, SHA-256 in ship f341446100f6d7a0c1d6d36b2da9e519efa9c48a8bd8ace1a8494f38cc7da1bf: stands in ship, left as it is
+PLACEHOLDER: row 51, P14.1, unfixed, SHA-256 in ship 39c3477bfda038417e3fa34781b65f4bb916e29bb0508c3103fd3a1e8e526352: stands in ship, left as it is
+PLACEHOLDER: row 52, M01.1, unfixed, SHA-256 in ship e4b619e30cc875ae59dc77cff759757b6c73637274a419473e8f133fdc96011a: stands in ship, left as it is
+PLACEHOLDER: row 54, M05.1, unfixed, SHA-256 in ship 26be42f6c4c47d3c2fcb790bc3c4d1c1d604628a7fb46ecc336942fef74bd7bb: stands in ship, left as it is
+PLACEHOLDER: row 56, M09.1, unfixed, SHA-256 in ship c5412ace3ecb8bcd8644aa4199f27c62617bbe35d517a99ae7b8c69345aa17d9: stands in ship, left as it is
+PLACEHOLDER: row 57, M10.1, mended before the placing, SHA-256 in ship c2f1708707c2395e8bd6ccaa26ba6f51655c6e78c0f9215c0466df60e7200500: stands in ship, left as it is
+PLACEHOLDER: row 58, M11.1, unfixed, SHA-256 in ship 6cf1c2e0ac65e0152362ded3b1a72d5794471073ecd78541565f0c2973f90e87: stands in ship, left as it is
+PLACEHOLDER: row 59, M14.1, mended before the placing, SHA-256 in ship 7cd3a8ad61ba38e81b16a7b22470ae7c0e99bdca6e93cfed3129734e369c0042: stands in ship, left as it is
+PLACEHOLDER: row 60, E01.1, unfixed, SHA-256 in ship 8ba484f2962f1dced33e015dabbf54780caea8f81333f7f01cbb771cd374ba03: stands in ship, left as it is
+PLACEHOLDER: row 61, E06.1, unfixed, SHA-256 in ship 136a6e3439bae8f1ca5cdc512c0392277601033f24dd9c2a9afeca8411adec32: stands in ship, left as it is
+PLACEHOLDER: row 62, E08.1, unfixed, SHA-256 in ship 3a66af4ec2e8433139bb427f12eb3bd8d3c9de80950dceff5c7c38bfc5237777: stands in ship, left as it is
+PLACEHOLDER: row 63, E11.1, mended before the placing, SHA-256 in ship 1761352e9da912557a44ff71ca94a99612d631ed349e1c6e0b9e871a58e8f0d8: stands in ship, left as it is
+PLACEHOLDER: row 64, E12.1, mended before the placing, SHA-256 in ship 32efadd545ba67bcde6314a7599079d08bff98803884a5ece15a309f083d913a: stands in ship, left as it is
+PLACEHOLDER: row 65, B01.1, unfixed, SHA-256 in ship 749293a028854d62ab869168881e34cf1ea97fd2c5d855193c70208ded526b2a: stands in ship, left as it is
+PLACEHOLDER: row 66, B02.1, unfixed, SHA-256 in ship 27039945a6b7e58c541affaeed3cfcdf7788d1bce49d75bb44e8b60374e3f316: stands in ship, left as it is
+PLACEHOLDER: row 67, U03.1, unfixed, SHA-256 in ship fee3ffd960b91d5a87d4cef93a5b34c52d1c37748a89e56552a6ba4725fb5767: stands in ship, left as it is
+PLACEHOLDER: row 68, U04.1, unfixed, SHA-256 in ship ae07c69a53f656ce0d94f04e14ba824759433528c53f4a175f54a2e362ab1e4d: stands in ship, left as it is
+PLACEHOLDER: row 69, U05.1, unfixed, SHA-256 in ship 22d84efa0041caa01b1d325e35d20df0670e21333d1a19d5321909f388675c4c: stands in ship, left as it is
+SILENT: row 12, L01.1: in one channel, as the world loads it, it fails the machine checks of its cue (not silent): its cue stays silent
+REFUSED: sfx/ship/model-test: it is not the file of a take placed by the allow list: it goes in no pack, and it is left as it lies
+56 takes are placed as placeholders, 0 of them by a copy of this run; 1 stay silent; 1 other entries of ship refused by name.
+The stamp is written: sfx/ship/PLACED.json. Nothing is in the public repo and nothing was pushed.
+---- end of output
+WALL SECONDS: 1
+RC: 0

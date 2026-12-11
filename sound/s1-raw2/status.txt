@@ -1,0 +1,19 @@
+0-no-network-state RC 0 seconds 0 free 868
+1-tree-check RC 0 seconds 2 free 867
+2-new-and-changed RC 0 seconds 25 free 865
+3-tests-sound RC 0 seconds 28 free 863
+4-tsc RC 0 seconds 2 free 863
+5a-rehearsal-copy RC 0 seconds 1 free 863
+5b-rehearsal-head RC 0 seconds 0 free 863
+5c-place-dry RC 0 seconds 1 free 863
+5d-place-write RC 0 seconds 1 free 863
+5e-place-again RC 0 seconds 1 free 863
+5f-pack-dry RC 0 seconds 0 free 863
+5g-pack-write RC 0 seconds 2 free 863
+5h-what-stands RC 0 seconds 0 free 863
+5i-clone-untouched RC 0 seconds 0 free 863
+6-work-tree-clean RC 0 seconds 3 free 863
+9-quick-list-whole RC 1 seconds 310 free 868
+FREE LEAST: 838
+FREE AT END: 868
+DONE

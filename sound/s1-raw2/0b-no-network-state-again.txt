@@ -1,0 +1,19 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 8164ac8cada5ce47e23f932bd179f17bb9927e7c
+TIME: 12:59:33 PM MT, Dec 11, 2026
+WHY: log 0 has two flaws of my probe line: /sys/class/net is the outer machine's view (sysfs is not laid again by unshare -rn), and the rc it prints for git ls-remote is the rc of head. This log asks the same with neither flaw.
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn sh -c <the lines below>
+---- output
+SOUND_CREDENTIAL: unset
+interfaces of this process (/proc/self/net/dev):
+    lo: 
+routes (/proc/self/net/route), lines after the head: 0
+node os.networkInterfaces(): {}
+getent hosts github.com: rc 2
+getent hosts api.elevenlabs.io: rc 2
+git ls-remote origin: rc 128
+fatal: unable to access 'https://github.com/BrandonChurch93/Swamp-Temple-Expedition/': Could not resolve proxy: agent-proxy.perplexity.ai
+node connect 127.0.0.1:80: ENETUNREACH
+node connect 140.82.112.3:443: ENETUNREACH
+RC: 0
+---- end of output
