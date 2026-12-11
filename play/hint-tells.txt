@@ -87,3 +87,14 @@ slot in the roots' scene, and either changes what the walk's tests prove: the le
 NOT RUN BY ME
 npm run hostcheck, npm run determinism, the whole npx vitest run, node tools/gate.mjs, the page test files.
 No paid call, no publish, no look round, no picture opened, no film render.
+
+CORRECTION, 7:37 PM MT (the deputy's note n3852)
+Above, the 2 faults of node tools/parts.mjs --check are called "not mine" and, in mail 152, "main's own". That
+was wrong: they are my tree's, not main's. MEASURED: both are rows of roots that carry the mark ended (the webs
+across the far end, as far as the left wall, and as far as the right wall lower), each failing with "a record
+is missing: no kept record lists the stand-ins of roots". MEASURED: my tree is sparse and leaves /out/ out
+(git sparse-checkout list: !/out/; of 396 tracked files under out and cut, 394 are not on disk). STATED: the
+records the check wants are tracked .json files under out, for one out/keep/batch-15/
+world-roots-rough-2720x1530.png.record.json and out/look/hall-of-roots-roots.test-film-2720x1530-on-
+e3d298a9.png.record.json (both hold standIns, read in git, not on my disk). NOT RUN: the check with those
+files on disk. What my runs do show: the check's output is byte for byte the same before and after my work.
