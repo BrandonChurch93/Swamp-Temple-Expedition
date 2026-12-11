@@ -1,0 +1,1342 @@
+{
+ "theStandByNumber": {
+  "3.0": {
+   "commit": "eaee7d9e0604c039eadbd647c1b44f83b42f66ff",
+   "samePixels": {
+    "the way on": {
+     "pixels": 24265,
+     "percentOfFrame": 18.72,
+     "meanLight": 20.6,
+     "medianLight": 18.2,
+     "percentUnder26": 68.9,
+     "percentUnder8": 15.3,
+     "meanRgb": [
+      20.3,
+      21.2,
+      15.8
+     ],
+     "box": {
+      "x": [
+       82,
+       376
+      ],
+      "y": [
+       159,
+       269
+      ]
+     },
+     "meanExact": 20.606,
+     "pixelsSha": "103146528714af3c",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the steps": {
+     "pixels": 1423,
+     "percentOfFrame": 1.1,
+     "meanLight": 23.7,
+     "medianLight": 23.6,
+     "percentUnder26": 66,
+     "percentUnder8": 1.9,
+     "meanRgb": [
+      20.5,
+      24.9,
+      21.2
+     ],
+     "box": {
+      "x": [
+       104,
+       373
+      ],
+      "y": [
+       264,
+       269
+      ]
+     },
+     "meanExact": 23.729,
+     "pixelsSha": "ebcb81b4ac738c92",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the passage's landing": {
+     "pixels": 4053,
+     "percentOfFrame": 3.13,
+     "meanLight": 27.8,
+     "medianLight": 22.9,
+     "percentUnder26": 63.2,
+     "percentUnder8": 3.8,
+     "meanRgb": [
+      29.1,
+      28.2,
+      19.9
+     ],
+     "box": {
+      "x": [
+       109,
+       372
+      ],
+      "y": [
+       244,
+       268
+      ]
+     },
+     "meanExact": 27.787,
+     "pixelsSha": "68951033f64e8161",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the chamber's paving": {
+     "pixels": 17843,
+     "percentOfFrame": 13.77,
+     "meanLight": 18.7,
+     "medianLight": 15.4,
+     "percentUnder26": 70.8,
+     "percentUnder8": 18.6,
+     "meanRgb": [
+      18.3,
+      19.2,
+      14.4
+     ],
+     "box": {
+      "x": [
+       82,
+       376
+      ],
+      "y": [
+       159,
+       269
+      ]
+     },
+     "meanExact": 18.699,
+     "pixelsSha": "7a857e39a6529a1f",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the slabs before the altar": {
+     "pixels": 946,
+     "percentOfFrame": 0.73,
+     "meanLight": 21.1,
+     "medianLight": 23.9,
+     "percentUnder26": 61.1,
+     "percentUnder8": 22.1,
+     "meanRgb": [
+      19.8,
+      21.9,
+      17
+     ],
+     "box": {
+      "x": [
+       185,
+       334
+      ],
+      "y": [
+       169,
+       181
+      ]
+     },
+     "meanExact": 21.096,
+     "pixelsSha": "704aacb2119ef363",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the altar's place": {
+     "pixels": 2297,
+     "percentOfFrame": 1.77,
+     "meanLight": 52.9,
+     "medianLight": 54.6,
+     "percentUnder26": 17.5,
+     "percentUnder8": 3.4,
+     "meanRgb": [
+      55.7,
+      53.5,
+      39.4
+     ],
+     "box": {
+      "x": [
+       188,
+       279
+      ],
+      "y": [
+       94,
+       168
+      ]
+     },
+     "meanExact": 52.939,
+     "pixelsSha": "9613eef82d2dc4b0",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    }
+   },
+   "whole": {
+    "pixels": 129600,
+    "percentOfFrame": 100,
+    "meanLight": 39.1,
+    "medianLight": 34.1,
+    "percentUnder26": 36,
+    "percentUnder8": 10.1,
+    "meanRgb": [
+     41.8,
+     39.6,
+     26.7
+    ],
+    "box": {
+     "x": [
+      0,
+      479
+     ],
+     "y": [
+      0,
+      269
+     ]
+    }
+   },
+   "sha256Clean": "95522f068b88fe5bb8a377431632c1a63951fe4ac21330229e7bd2cfc08cc033"
+  },
+  "3.8": {
+   "commit": "eaee7d9e0604c039eadbd647c1b44f83b42f66ff",
+   "samePixels": {
+    "the way on": {
+     "pixels": 24265,
+     "percentOfFrame": 18.72,
+     "meanLight": 25.5,
+     "medianLight": 22.9,
+     "percentUnder26": 55,
+     "percentUnder8": 4.2,
+     "meanRgb": [
+      24.8,
+      26.2,
+      19.9
+     ],
+     "box": {
+      "x": [
+       82,
+       376
+      ],
+      "y": [
+       159,
+       269
+      ]
+     },
+     "meanExact": 25.48,
+     "pixelsSha": "103146528714af3c",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the steps": {
+     "pixels": 1423,
+     "percentOfFrame": 1.1,
+     "meanLight": 29.9,
+     "medianLight": 29.6,
+     "percentUnder26": 29.9,
+     "percentUnder8": 0.5,
+     "meanRgb": [
+      26,
+      31.3,
+      26.9
+     ],
+     "box": {
+      "x": [
+       104,
+       373
+      ],
+      "y": [
+       264,
+       269
+      ]
+     },
+     "meanExact": 29.857,
+     "pixelsSha": "ebcb81b4ac738c92",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the passage's landing": {
+     "pixels": 4053,
+     "percentOfFrame": 3.13,
+     "meanLight": 32.6,
+     "medianLight": 28.6,
+     "percentUnder26": 40.4,
+     "percentUnder8": 0.3,
+     "meanRgb": [
+      33.5,
+      33.3,
+      24.1
+     ],
+     "box": {
+      "x": [
+       109,
+       372
+      ],
+      "y": [
+       244,
+       268
+      ]
+     },
+     "meanExact": 32.646,
+     "pixelsSha": "68951033f64e8161",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the chamber's paving": {
+     "pixels": 17843,
+     "percentOfFrame": 13.77,
+     "meanLight": 23.4,
+     "medianLight": 19.7,
+     "percentUnder26": 61,
+     "percentUnder8": 4.8,
+     "meanRgb": [
+      22.8,
+      24.2,
+      18.4
+     ],
+     "box": {
+      "x": [
+       82,
+       376
+      ],
+      "y": [
+       159,
+       269
+      ]
+     },
+     "meanExact": 23.446,
+     "pixelsSha": "7a857e39a6529a1f",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the slabs before the altar": {
+     "pixels": 946,
+     "percentOfFrame": 0.73,
+     "meanLight": 26.6,
+     "medianLight": 30.6,
+     "percentUnder26": 44,
+     "percentUnder8": 16.8,
+     "meanRgb": [
+      25,
+      27.5,
+      21.5
+     ],
+     "box": {
+      "x": [
+       185,
+       334
+      ],
+      "y": [
+       169,
+       181
+      ]
+     },
+     "meanExact": 26.55,
+     "pixelsSha": "704aacb2119ef363",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the altar's place": {
+     "pixels": 2297,
+     "percentOfFrame": 1.77,
+     "meanLight": 62,
+     "medianLight": 64.6,
+     "percentUnder26": 13.8,
+     "percentUnder8": 2.3,
+     "meanRgb": [
+      64.5,
+      62.8,
+      47.2
+     ],
+     "box": {
+      "x": [
+       188,
+       279
+      ],
+      "y": [
+       94,
+       168
+      ]
+     },
+     "meanExact": 62.041,
+     "pixelsSha": "9613eef82d2dc4b0",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    }
+   },
+   "whole": {
+    "pixels": 129600,
+    "percentOfFrame": 100,
+    "meanLight": 44.6,
+    "medianLight": 39.8,
+    "percentUnder26": 28.7,
+    "percentUnder8": 6.7,
+    "meanRgb": [
+     46.5,
+     45.3,
+     31.5
+    ],
+    "box": {
+     "x": [
+      0,
+      479
+     ],
+     "y": [
+      0,
+      269
+     ]
+    }
+   },
+   "sha256Clean": "9f73dd077bdb052e61adcc812d48f5f40c3da54ca38e36c694c72071e4f186ea"
+  },
+  "3.9": {
+   "commit": "eaee7d9e0604c039eadbd647c1b44f83b42f66ff",
+   "samePixels": {
+    "the way on": {
+     "pixels": 24265,
+     "percentOfFrame": 18.72,
+     "meanLight": 26.1,
+     "medianLight": 23.6,
+     "percentUnder26": 54.1,
+     "percentUnder8": 3.5,
+     "meanRgb": [
+      25.4,
+      26.8,
+      20.4
+     ],
+     "box": {
+      "x": [
+       82,
+       376
+      ],
+      "y": [
+       159,
+       269
+      ]
+     },
+     "meanExact": 26.069,
+     "pixelsSha": "103146528714af3c",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the steps": {
+     "pixels": 1423,
+     "percentOfFrame": 1.1,
+     "meanLight": 30.6,
+     "medianLight": 30.6,
+     "percentUnder26": 26.8,
+     "percentUnder8": 0.5,
+     "meanRgb": [
+      26.7,
+      32.1,
+      27.6
+     ],
+     "box": {
+      "x": [
+       104,
+       373
+      ],
+      "y": [
+       264,
+       269
+      ]
+     },
+     "meanExact": 30.598,
+     "pixelsSha": "ebcb81b4ac738c92",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the passage's landing": {
+     "pixels": 4053,
+     "percentOfFrame": 3.13,
+     "meanLight": 33.2,
+     "medianLight": 29.4,
+     "percentUnder26": 38.8,
+     "percentUnder8": 0.3,
+     "meanRgb": [
+      34,
+      33.9,
+      24.6
+     ],
+     "box": {
+      "x": [
+       109,
+       372
+      ],
+      "y": [
+       244,
+       268
+      ]
+     },
+     "meanExact": 33.237,
+     "pixelsSha": "68951033f64e8161",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the chamber's paving": {
+     "pixels": 17843,
+     "percentOfFrame": 13.77,
+     "meanLight": 24,
+     "medianLight": 20.5,
+     "percentUnder26": 60.3,
+     "percentUnder8": 3.9,
+     "meanRgb": [
+      23.3,
+      24.8,
+      18.8
+     ],
+     "box": {
+      "x": [
+       82,
+       376
+      ],
+      "y": [
+       159,
+       269
+      ]
+     },
+     "meanExact": 24.02,
+     "pixelsSha": "7a857e39a6529a1f",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the slabs before the altar": {
+     "pixels": 946,
+     "percentOfFrame": 0.73,
+     "meanLight": 27.2,
+     "medianLight": 31.5,
+     "percentUnder26": 43.9,
+     "percentUnder8": 16,
+     "meanRgb": [
+      25.6,
+      28.2,
+      22
+     ],
+     "box": {
+      "x": [
+       185,
+       334
+      ],
+      "y": [
+       169,
+       181
+      ]
+     },
+     "meanExact": 27.2,
+     "pixelsSha": "704aacb2119ef363",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the altar's place": {
+     "pixels": 2297,
+     "percentOfFrame": 1.77,
+     "meanLight": 63.1,
+     "medianLight": 65.7,
+     "percentUnder26": 13.6,
+     "percentUnder8": 2.1,
+     "meanRgb": [
+      65.5,
+      63.9,
+      48.2
+     ],
+     "box": {
+      "x": [
+       188,
+       279
+      ],
+      "y": [
+       94,
+       168
+      ]
+     },
+     "meanExact": 63.117,
+     "pixelsSha": "9613eef82d2dc4b0",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    }
+   },
+   "whole": {
+    "pixels": 129600,
+    "percentOfFrame": 100,
+    "meanLight": 45.2,
+    "medianLight": 40.4,
+    "percentUnder26": 28.1,
+    "percentUnder8": 6.5,
+    "meanRgb": [
+     47.1,
+     46,
+     32.1
+    ],
+    "box": {
+     "x": [
+      0,
+      479
+     ],
+     "y": [
+      0,
+      269
+     ]
+    }
+   },
+   "sha256Clean": "0cca81a0db7de5174411874fc07a01cc87adebd1a7399277cd248853499ac933"
+  },
+  "4.0": {
+   "commit": "eaee7d9e0604c039eadbd647c1b44f83b42f66ff",
+   "samePixels": {
+    "the way on": {
+     "pixels": 24265,
+     "percentOfFrame": 18.72,
+     "meanLight": 26.7,
+     "medianLight": 23.9,
+     "percentUnder26": 53.2,
+     "percentUnder8": 2.9,
+     "meanRgb": [
+      25.9,
+      27.4,
+      20.9
+     ],
+     "box": {
+      "x": [
+       82,
+       376
+      ],
+      "y": [
+       159,
+       269
+      ]
+     },
+     "meanExact": 26.658,
+     "pixelsSha": "103146528714af3c",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the steps": {
+     "pixels": 1423,
+     "percentOfFrame": 1.1,
+     "meanLight": 31.3,
+     "medianLight": 31.3,
+     "percentUnder26": 23.3,
+     "percentUnder8": 0.4,
+     "meanRgb": [
+      27.3,
+      32.8,
+      28.2
+     ],
+     "box": {
+      "x": [
+       104,
+       373
+      ],
+      "y": [
+       264,
+       269
+      ]
+     },
+     "meanExact": 31.333,
+     "pixelsSha": "ebcb81b4ac738c92",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the passage's landing": {
+     "pixels": 4053,
+     "percentOfFrame": 3.13,
+     "meanLight": 33.8,
+     "medianLight": 29.7,
+     "percentUnder26": 36.8,
+     "percentUnder8": 0.2,
+     "meanRgb": [
+      34.5,
+      34.5,
+      25.1
+     ],
+     "box": {
+      "x": [
+       109,
+       372
+      ],
+      "y": [
+       244,
+       268
+      ]
+     },
+     "meanExact": 33.814,
+     "pixelsSha": "68951033f64e8161",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the chamber's paving": {
+     "pixels": 17843,
+     "percentOfFrame": 13.77,
+     "meanLight": 24.6,
+     "medianLight": 20.7,
+     "percentUnder26": 59.8,
+     "percentUnder8": 3.1,
+     "meanRgb": [
+      23.9,
+      25.3,
+      19.3
+     ],
+     "box": {
+      "x": [
+       82,
+       376
+      ],
+      "y": [
+       159,
+       269
+      ]
+     },
+     "meanExact": 24.596,
+     "pixelsSha": "7a857e39a6529a1f",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the slabs before the altar": {
+     "pixels": 946,
+     "percentOfFrame": 0.73,
+     "meanLight": 27.9,
+     "medianLight": 32.4,
+     "percentUnder26": 43.8,
+     "percentUnder8": 14.4,
+     "meanRgb": [
+      26.2,
+      28.9,
+      22.6
+     ],
+     "box": {
+      "x": [
+       185,
+       334
+      ],
+      "y": [
+       169,
+       181
+      ]
+     },
+     "meanExact": 27.874,
+     "pixelsSha": "704aacb2119ef363",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    },
+    "the altar's place": {
+     "pixels": 2297,
+     "percentOfFrame": 1.77,
+     "meanLight": 64.2,
+     "medianLight": 66.8,
+     "percentUnder26": 13.3,
+     "percentUnder8": 2,
+     "meanRgb": [
+      66.5,
+      65,
+      49.1
+     ],
+     "box": {
+      "x": [
+       188,
+       279
+      ],
+      "y": [
+       94,
+       168
+      ]
+     },
+     "meanExact": 64.17,
+     "pixelsSha": "9613eef82d2dc4b0",
+     "thisRunsOwnIdsGiveTheSamePixels": true
+    }
+   },
+   "whole": {
+    "pixels": 129600,
+    "percentOfFrame": 100,
+    "meanLight": 45.9,
+    "medianLight": 41.2,
+    "percentUnder26": 27.4,
+    "percentUnder8": 6.2,
+    "meanRgb": [
+     47.7,
+     46.7,
+     32.7
+    ],
+    "box": {
+     "x": [
+      0,
+      479
+     ],
+     "y": [
+      0,
+      269
+     ]
+    }
+   },
+   "sha256Clean": "329b1188d94a1bb058e4dda850e20811c059ec855bc9a2bd4f4b93e755f98eba"
+  }
+ },
+ "otherPlaces": {
+  "heart-way-places-3.0-flooded.carried.json": {
+   "site": "/dev/shm/look/build-way",
+   "size": {
+    "width": 480,
+    "height": 270
+   },
+   "browser": "159.0.8154.6",
+   "rooms": [
+    {
+     "name": "flooded.carried",
+     "preset": "flooded",
+     "state": "the lantern carried (in the other hand)",
+     "lantern": "carried",
+     "worldDrawn": true,
+     "commit": "eaee7d9e0604c039eadbd647c1b44f83b42f66ff",
+     "frames": [
+      {
+       "what": "clean",
+       "frame": 0,
+       "tick": 0,
+       "recordDiagnostic": null,
+       "width": 480,
+       "height": 270,
+       "bytes": 388800,
+       "sha256": "ff08952ba8d70f80bd9db0659161fe2864abd2503442c82c53c2644b25be7fa6",
+       "bytesPerPixel": 3,
+       "meanRgb": [
+        49.48,
+        40.65,
+        26.67
+       ],
+       "meanLuma": 41.52,
+       "medianLuma": 32.71,
+       "lowTenthLuma": 17.35,
+       "topTenthLuma": 76.62,
+       "percentUnder8": 1.1,
+       "percentUnder26": 32.6,
+       "percentOver230": 0,
+       "thirdsAcross": [
+        41.48,
+        43.72,
+        39.37
+       ],
+       "firstRowsHalf": 47.03,
+       "lastRowsHalf": 36.02,
+       "middleBox": 48.06,
+       "pageState": {
+        "tick": 0,
+        "preset": "flooded",
+        "head": [
+         0,
+         -0.5500000000000003,
+         -32.2
+        ],
+        "yawDeg": -21.80140948635181,
+        "at": "flooded.foot",
+        "lantern": "hand",
+        "flash": 0,
+        "fault": null,
+        "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+        "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"
+       }
+      },
+      {
+       "what": "clean",
+       "frame": 325,
+       "tick": 650,
+       "recordDiagnostic": null,
+       "width": 480,
+       "height": 270,
+       "bytes": 388800,
+       "sha256": "7f549e6a16e961d53fbfeb75285285ad97d3d148c5c5c5b8c834637ea855d3d3",
+       "bytesPerPixel": 3,
+       "meanRgb": [
+        64.34,
+        52.45,
+        34.65
+       ],
+       "meanLuma": 53.69,
+       "medianLuma": 51.54,
+       "lowTenthLuma": 20.92,
+       "topTenthLuma": 84.75,
+       "percentUnder8": 2.6,
+       "percentUnder26": 13.5,
+       "percentOver230": 0,
+       "thirdsAcross": [
+        57.88,
+        48.69,
+        54.51
+       ],
+       "firstRowsHalf": 50.82,
+       "lastRowsHalf": 56.57,
+       "middleBox": 48.53,
+       "pageState": {
+        "tick": 650,
+        "preset": "flooded",
+        "head": [
+         1.8458116614798818,
+         -0.5500000000000003,
+         -35.29801722525448
+        ],
+        "yawDeg": -21.80140948635181,
+        "at": "flooded.foot",
+        "lantern": "hand",
+        "flash": 0,
+        "fault": null,
+        "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+        "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"
+       }
+      }
+     ],
+     "notes": []
+    }
+   ]
+  },
+  "heart-way-places-3.0-heart.carried.json": {
+   "site": "/dev/shm/look/build-way",
+   "size": {
+    "width": 480,
+    "height": 270
+   },
+   "browser": "159.0.8154.6",
+   "rooms": [
+    {
+     "name": "heart.carried",
+     "preset": "heart",
+     "state": "the lantern carried (on the belt)",
+     "lantern": "carried",
+     "worldDrawn": true,
+     "commit": "eaee7d9e0604c039eadbd647c1b44f83b42f66ff",
+     "frames": [
+      {
+       "what": "clean",
+       "frame": 0,
+       "tick": 0,
+       "recordDiagnostic": null,
+       "width": 480,
+       "height": 270,
+       "bytes": 388800,
+       "sha256": "95522f068b88fe5bb8a377431632c1a63951fe4ac21330229e7bd2cfc08cc033",
+       "bytesPerPixel": 3,
+       "meanRgb": [
+        41.76,
+        39.61,
+        26.73
+       ],
+       "meanLuma": 39.14,
+       "medianLuma": 34.14,
+       "lowTenthLuma": 7.86,
+       "topTenthLuma": 75.61,
+       "percentUnder8": 10.1,
+       "percentUnder26": 36,
+       "percentOver230": 0,
+       "thirdsAcross": [
+        38.79,
+        39.05,
+        39.57
+       ],
+       "firstRowsHalf": 39.16,
+       "lastRowsHalf": 39.12,
+       "middleBox": 42.54,
+       "pageState": {
+        "tick": 0,
+        "preset": "heart",
+        "head": [
+         0,
+         -0.3500000000000001,
+         -39.5
+        ],
+        "yawDeg": 0,
+        "at": "heart.chamber",
+        "lantern": "rides",
+        "flash": 0,
+        "fault": null,
+        "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+        "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"
+       }
+      },
+      {
+       "what": "clean",
+       "frame": 150,
+       "tick": 300,
+       "recordDiagnostic": null,
+       "width": 480,
+       "height": 270,
+       "bytes": 388800,
+       "sha256": "59f76dcb5535e1084461473fe66f85dd7c230270a1c63aef324594a485a6a43f",
+       "bytesPerPixel": 3,
+       "meanRgb": [
+        82.03,
+        74.46,
+        46.88
+       ],
+       "meanLuma": 74.08,
+       "medianLuma": 72.53,
+       "lowTenthLuma": 23.07,
+       "topTenthLuma": 120.44,
+       "percentUnder8": 1.4,
+       "percentUnder26": 12.3,
+       "percentOver230": 0,
+       "thirdsAcross": [
+        101.11,
+        74.34,
+        46.79
+       ],
+       "firstRowsHalf": 81.64,
+       "lastRowsHalf": 66.52,
+       "middleBox": 67.55,
+       "pageState": {
+        "tick": 300,
+        "preset": "heart",
+        "head": [
+         0,
+         0.65,
+         -44.28383333333317
+        ],
+        "yawDeg": 0,
+        "at": "heart.chamber",
+        "lantern": "rides",
+        "flash": 0,
+        "fault": null,
+        "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+        "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"
+       }
+      }
+     ],
+     "notes": []
+    }
+   ]
+  },
+  "heart-way-places-3.0-sideroom.carried.json": {
+   "site": "/dev/shm/look/build-way",
+   "size": {
+    "width": 480,
+    "height": 270
+   },
+   "browser": "159.0.8154.6",
+   "rooms": [
+    {
+     "name": "sideroom.carried",
+     "preset": "sideroom",
+     "state": "the lantern carried (on the belt)",
+     "lantern": "carried",
+     "worldDrawn": true,
+     "commit": "eaee7d9e0604c039eadbd647c1b44f83b42f66ff",
+     "frames": [
+      {
+       "what": "clean",
+       "frame": 0,
+       "tick": 0,
+       "recordDiagnostic": null,
+       "width": 480,
+       "height": 270,
+       "bytes": 388800,
+       "sha256": "29f927db46f1a767b766c756b0aac7a76d2bb7b8b11490a9ae289477a03f609f",
+       "bytesPerPixel": 3,
+       "meanRgb": [
+        59.02,
+        48.94,
+        31.05
+       ],
+       "meanLuma": 49.79,
+       "medianLuma": 40.33,
+       "lowTenthLuma": 14.84,
+       "topTenthLuma": 109.21,
+       "percentUnder8": 1.9,
+       "percentUnder26": 36.4,
+       "percentOver230": 0,
+       "thirdsAcross": [
+        72.6,
+        49.3,
+        27.47
+       ],
+       "firstRowsHalf": 52.26,
+       "lastRowsHalf": 47.32,
+       "middleBox": 56.75,
+       "pageState": {
+        "tick": 0,
+        "preset": "sideroom",
+        "head": [
+         -4.7,
+         0.44999999999999996,
+         -36.7
+        ],
+        "yawDeg": 80.53767779197457,
+        "at": "sideroom.cell",
+        "lantern": "rides",
+        "flash": 0,
+        "fault": null,
+        "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+        "walkerKeys": "rig,head,hands,sunkM,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"
+       }
+      }
+     ],
+     "notes": []
+    }
+   ]
+  },
+  "heart-way-places-3.9-flooded.carried.json": {
+   "site": "/dev/shm/look/build-way",
+   "size": {
+    "width": 480,
+    "height": 270
+   },
+   "browser": "159.0.8154.6",
+   "rooms": [
+    {
+     "name": "flooded.carried",
+     "preset": "flooded",
+     "state": "the lantern carried (in the other hand)",
+     "lantern": "carried",
+     "worldDrawn": true,
+     "commit": "eaee7d9e0604c039eadbd647c1b44f83b42f66ff",
+     "frames": [
+      {
+       "what": "clean",
+       "frame": 0,
+       "tick": 0,
+       "recordDiagnostic": null,
+       "width": 480,
+       "height": 270,
+       "bytes": 388800,
+       "sha256": "ed1f62be77f4a78b2d2aa48ac6acccb2d385aead5ee468bed3ef5b8d697bc451",
+       "bytesPerPixel": 3,
+       "meanRgb": [
+        49.53,
+        40.71,
+        26.72
+       ],
+       "meanLuma": 41.58,
+       "medianLuma": 32.75,
+       "lowTenthLuma": 17.35,
+       "topTenthLuma": 76.76,
+       "percentUnder8": 1.1,
+       "percentUnder26": 32.5,
+       "percentOver230": 0,
+       "thirdsAcross": [
+        41.63,
+        43.74,
+        39.37
+       ],
+       "firstRowsHalf": 47.14,
+       "lastRowsHalf": 36.02,
+       "middleBox": 48.11,
+       "pageState": {
+        "tick": 0,
+        "preset": "flooded",
+        "head": [
+         0,
+         -0.5500000000000003,
+         -32.2
+        ],
+        "yawDeg": -21.80140948635181,
+        "at": "flooded.foot",
+        "lantern": "hand",
+        "flash": 0,
+        "fault": null,
+        "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+        "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"
+       }
+      },
+      {
+       "what": "clean",
+       "frame": 325,
+       "tick": 650,
+       "recordDiagnostic": null,
+       "width": 480,
+       "height": 270,
+       "bytes": 388800,
+       "sha256": "98165d68f2abe6742160515ac8571e8883e2960eac3db3345a042849229d4e34",
+       "bytesPerPixel": 3,
+       "meanRgb": [
+        64.35,
+        52.47,
+        34.66
+       ],
+       "meanLuma": 53.71,
+       "medianLuma": 51.54,
+       "lowTenthLuma": 21.06,
+       "topTenthLuma": 84.75,
+       "percentUnder8": 2.6,
+       "percentUnder26": 13.5,
+       "percentOver230": 0,
+       "thirdsAcross": [
+        57.92,
+        48.69,
+        54.51
+       ],
+       "firstRowsHalf": 50.85,
+       "lastRowsHalf": 56.57,
+       "middleBox": 48.55,
+       "pageState": {
+        "tick": 650,
+        "preset": "flooded",
+        "head": [
+         1.8458116614798818,
+         -0.5500000000000003,
+         -35.29801722525448
+        ],
+        "yawDeg": -21.80140948635181,
+        "at": "flooded.foot",
+        "lantern": "hand",
+        "flash": 0,
+        "fault": null,
+        "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+        "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"
+       }
+      }
+     ],
+     "notes": []
+    }
+   ]
+  },
+  "heart-way-places-3.9-heart.carried.json": {
+   "site": "/dev/shm/look/build-way",
+   "size": {
+    "width": 480,
+    "height": 270
+   },
+   "browser": "159.0.8154.6",
+   "rooms": [
+    {
+     "name": "heart.carried",
+     "preset": "heart",
+     "state": "the lantern carried (on the belt)",
+     "lantern": "carried",
+     "worldDrawn": true,
+     "commit": "eaee7d9e0604c039eadbd647c1b44f83b42f66ff",
+     "frames": [
+      {
+       "what": "clean",
+       "frame": 0,
+       "tick": 0,
+       "recordDiagnostic": null,
+       "width": 480,
+       "height": 270,
+       "bytes": 388800,
+       "sha256": "0cca81a0db7de5174411874fc07a01cc87adebd1a7399277cd248853499ac933",
+       "bytesPerPixel": 3,
+       "meanRgb": [
+        47.11,
+        46.01,
+        32.08
+       ],
+       "meanLuma": 45.24,
+       "medianLuma": 40.44,
+       "lowTenthLuma": 11,
+       "topTenthLuma": 85.53,
+       "percentUnder8": 6.5,
+       "percentUnder26": 28.1,
+       "percentOver230": 0,
+       "thirdsAcross": [
+        44.5,
+        46.26,
+        44.96
+       ],
+       "firstRowsHalf": 45.64,
+       "lastRowsHalf": 44.83,
+       "middleBox": 50.57,
+       "pageState": {
+        "tick": 0,
+        "preset": "heart",
+        "head": [
+         0,
+         -0.3500000000000001,
+         -39.5
+        ],
+        "yawDeg": 0,
+        "at": "heart.chamber",
+        "lantern": "rides",
+        "flash": 0,
+        "fault": null,
+        "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+        "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"
+       }
+      },
+      {
+       "what": "clean",
+       "frame": 150,
+       "tick": 300,
+       "recordDiagnostic": null,
+       "width": 480,
+       "height": 270,
+       "bytes": 388800,
+       "sha256": "3771c0407c978dfdd7de224db5431922a1eb421cdec8531e78a665bcca2bf983",
+       "bytesPerPixel": 3,
+       "meanRgb": [
+        87.52,
+        81.16,
+        52.58
+       ],
+       "meanLuma": 80.45,
+       "medianLuma": 80.47,
+       "lowTenthLuma": 28.57,
+       "topTenthLuma": 126.38,
+       "percentUnder8": 0.8,
+       "percentUnder26": 8.3,
+       "percentOver230": 0,
+       "thirdsAcross": [
+        105.83,
+        82.45,
+        53.08
+       ],
+       "firstRowsHalf": 87.57,
+       "lastRowsHalf": 73.33,
+       "middleBox": 76.17,
+       "pageState": {
+        "tick": 300,
+        "preset": "heart",
+        "head": [
+         0,
+         0.65,
+         -44.28383333333317
+        ],
+        "yawDeg": 0,
+        "at": "heart.chamber",
+        "lantern": "rides",
+        "flash": 0,
+        "fault": null,
+        "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+        "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"
+       }
+      }
+     ],
+     "notes": []
+    }
+   ]
+  },
+  "heart-way-places-3.9-sideroom.carried.json": {
+   "site": "/dev/shm/look/build-way",
+   "size": {
+    "width": 480,
+    "height": 270
+   },
+   "browser": "159.0.8154.6",
+   "rooms": [
+    {
+     "name": "sideroom.carried",
+     "preset": "sideroom",
+     "state": "the lantern carried (on the belt)",
+     "lantern": "carried",
+     "worldDrawn": true,
+     "commit": "eaee7d9e0604c039eadbd647c1b44f83b42f66ff",
+     "frames": [
+      {
+       "what": "clean",
+       "frame": 0,
+       "tick": 0,
+       "recordDiagnostic": null,
+       "width": 480,
+       "height": 270,
+       "bytes": 388800,
+       "sha256": "29f927db46f1a767b766c756b0aac7a76d2bb7b8b11490a9ae289477a03f609f",
+       "bytesPerPixel": 3,
+       "meanRgb": [
+        59.02,
+        48.94,
+        31.05
+       ],
+       "meanLuma": 49.79,
+       "medianLuma": 40.33,
+       "lowTenthLuma": 14.84,
+       "topTenthLuma": 109.21,
+       "percentUnder8": 1.9,
+       "percentUnder26": 36.4,
+       "percentOver230": 0,
+       "thirdsAcross": [
+        72.6,
+        49.3,
+        27.47
+       ],
+       "firstRowsHalf": 52.26,
+       "lastRowsHalf": 47.32,
+       "middleBox": 56.75,
+       "pageState": {
+        "tick": 0,
+        "preset": "sideroom",
+        "head": [
+         -4.7,
+         0.44999999999999996,
+         -36.7
+        ],
+        "yawDeg": 80.53767779197457,
+        "at": "sideroom.cell",
+        "lantern": "rides",
+        "flash": 0,
+        "fault": null,
+        "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+        "walkerKeys": "rig,head,hands,sunkM,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"
+       }
+      }
+     ],
+     "notes": []
+    }
+   ]
+  }
+ }
+}

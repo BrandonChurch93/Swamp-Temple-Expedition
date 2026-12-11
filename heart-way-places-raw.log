@@ -1,0 +1,68 @@
+WHO: look_builder
+WHEN: Fri Dec 11 00:18:34 MST 2026
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff (agent/look-heart-way); config/look.json inside.bounceTimesByArea["8"].times in the tree and in the site: 3.0; tree: 
+FREE MB: 4311
+COMMAND: PLAN=/home/user/workspace/look-report/lamp-murals-plan.json node out/work/page/murals.mjs /dev/shm/look/build-way out/work/prev/heart-way-places-3.0-heart.carried.json heart.carried
+ROOM heart.carried preset=heart frame=0 tick=0 clean: mean rgb 41.76 39.61 26.73 luma mean 39.14 median 34.14 low tenth 7.86 top tenth 75.61 under8 10.1% under26 36% over230 0% thirds 38.79 39.05 39.57 halves 39.16 39.12 middle box 42.54 sha 95522f068b88
+STATE heart.carried frame=0: {"tick":0,"preset":"heart","head":[0,-0.3500000000000001,-39.5],"yawDeg":0,"at":"heart.chamber","lantern":"rides","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"}
+ROOM heart.carried preset=heart frame=150 tick=300 clean: mean rgb 82.03 74.46 46.88 luma mean 74.08 median 72.53 low tenth 23.07 top tenth 120.44 under8 1.4% under26 12.3% over230 0% thirds 101.11 74.34 46.79 halves 81.64 66.52 middle box 67.55 sha 59f76dcb5535
+STATE heart.carried frame=150: {"tick":300,"preset":"heart","head":[0,0.65,-44.28383333333317],"yawDeg":0,"at":"heart.chamber","lantern":"rides","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"}
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 00:19:07 MST 2026
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff (agent/look-heart-way); config/look.json inside.bounceTimesByArea["8"].times in the tree and in the site: 3.0; tree: 
+FREE MB: 4314
+COMMAND: PLAN=/home/user/workspace/look-report/lamp-rooms-plan.json node out/work/page/murals.mjs /dev/shm/look/build-way out/work/prev/heart-way-places-3.0-flooded.carried.json flooded.carried
+ROOM flooded.carried preset=flooded frame=0 tick=0 clean: mean rgb 49.48 40.65 26.67 luma mean 41.52 median 32.71 low tenth 17.35 top tenth 76.62 under8 1.1% under26 32.6% over230 0% thirds 41.48 43.72 39.37 halves 47.03 36.02 middle box 48.06 sha ff08952ba8d7
+STATE flooded.carried frame=0: {"tick":0,"preset":"flooded","head":[0,-0.5500000000000003,-32.2],"yawDeg":-21.80140948635181,"at":"flooded.foot","lantern":"hand","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"}
+ROOM flooded.carried preset=flooded frame=325 tick=650 clean: mean rgb 64.34 52.45 34.65 luma mean 53.69 median 51.54 low tenth 20.92 top tenth 84.75 under8 2.6% under26 13.5% over230 0% thirds 57.88 48.69 54.51 halves 50.82 56.57 middle box 48.53 sha 7f549e6a16e9
+STATE flooded.carried frame=325: {"tick":650,"preset":"flooded","head":[1.8458116614798818,-0.5500000000000003,-35.29801722525448],"yawDeg":-21.80140948635181,"at":"flooded.foot","lantern":"hand","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"}
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 00:19:46 MST 2026
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff (agent/look-heart-way); config/look.json inside.bounceTimesByArea["8"].times in the tree and in the site: 3.0; tree: 
+FREE MB: 4322
+COMMAND: PLAN=/home/user/workspace/look-report/lamp-rooms-plan.json node out/work/page/murals.mjs /dev/shm/look/build-way out/work/prev/heart-way-places-3.0-sideroom.carried.json sideroom.carried
+ROOM sideroom.carried preset=sideroom frame=0 tick=0 clean: mean rgb 59.02 48.94 31.05 luma mean 49.79 median 40.33 low tenth 14.84 top tenth 109.21 under8 1.9% under26 36.4% over230 0% thirds 72.6 49.3 27.47 halves 52.26 47.32 middle box 56.75 sha 29f927db46f1
+STATE sideroom.carried frame=0: {"tick":0,"preset":"sideroom","head":[-4.7,0.44999999999999996,-36.7],"yawDeg":80.53767779197457,"at":"sideroom.cell","lantern":"rides","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,sunkM,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"}
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 00:20:41 MST 2026
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff (agent/look-heart-way); config/look.json inside.bounceTimesByArea["8"].times in the tree and in the site: 3.9; tree:  M config/look.json 
+FREE MB: 4303
+COMMAND: PLAN=/home/user/workspace/look-report/lamp-murals-plan.json node out/work/page/murals.mjs /dev/shm/look/build-way out/work/prev/heart-way-places-3.9-heart.carried.json heart.carried
+ROOM heart.carried preset=heart frame=0 tick=0 clean: mean rgb 47.11 46.01 32.08 luma mean 45.24 median 40.44 low tenth 11 top tenth 85.53 under8 6.5% under26 28.1% over230 0% thirds 44.5 46.26 44.96 halves 45.64 44.83 middle box 50.57 sha 0cca81a0db7d
+STATE heart.carried frame=0: {"tick":0,"preset":"heart","head":[0,-0.3500000000000001,-39.5],"yawDeg":0,"at":"heart.chamber","lantern":"rides","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"}
+ROOM heart.carried preset=heart frame=150 tick=300 clean: mean rgb 87.52 81.16 52.58 luma mean 80.45 median 80.47 low tenth 28.57 top tenth 126.38 under8 0.8% under26 8.3% over230 0% thirds 105.83 82.45 53.08 halves 87.57 73.33 middle box 76.17 sha 3771c0407c97
+STATE heart.carried frame=150: {"tick":300,"preset":"heart","head":[0,0.65,-44.28383333333317],"yawDeg":0,"at":"heart.chamber","lantern":"rides","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"}
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 00:21:12 MST 2026
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff (agent/look-heart-way); config/look.json inside.bounceTimesByArea["8"].times in the tree and in the site: 3.9; tree:  M config/look.json 
+FREE MB: 4316
+COMMAND: PLAN=/home/user/workspace/look-report/lamp-rooms-plan.json node out/work/page/murals.mjs /dev/shm/look/build-way out/work/prev/heart-way-places-3.9-flooded.carried.json flooded.carried
+ROOM flooded.carried preset=flooded frame=0 tick=0 clean: mean rgb 49.53 40.71 26.72 luma mean 41.58 median 32.75 low tenth 17.35 top tenth 76.76 under8 1.1% under26 32.5% over230 0% thirds 41.63 43.74 39.37 halves 47.14 36.02 middle box 48.11 sha ed1f62be77f4
+STATE flooded.carried frame=0: {"tick":0,"preset":"flooded","head":[0,-0.5500000000000003,-32.2],"yawDeg":-21.80140948635181,"at":"flooded.foot","lantern":"hand","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"}
+ROOM flooded.carried preset=flooded frame=325 tick=650 clean: mean rgb 64.35 52.47 34.66 luma mean 53.71 median 51.54 low tenth 21.06 top tenth 84.75 under8 2.6% under26 13.5% over230 0% thirds 57.92 48.69 54.51 halves 50.85 56.57 middle box 48.55 sha 98165d68f2ab
+STATE flooded.carried frame=325: {"tick":650,"preset":"flooded","head":[1.8458116614798818,-0.5500000000000003,-35.29801722525448],"yawDeg":-21.80140948635181,"at":"flooded.foot","lantern":"hand","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"}
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 00:21:50 MST 2026
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff (agent/look-heart-way); config/look.json inside.bounceTimesByArea["8"].times in the tree and in the site: 3.9; tree:  M config/look.json 
+FREE MB: 4316
+COMMAND: PLAN=/home/user/workspace/look-report/lamp-rooms-plan.json node out/work/page/murals.mjs /dev/shm/look/build-way out/work/prev/heart-way-places-3.9-sideroom.carried.json sideroom.carried
+ROOM sideroom.carried preset=sideroom frame=0 tick=0 clean: mean rgb 59.02 48.94 31.05 luma mean 49.79 median 40.33 low tenth 14.84 top tenth 109.21 under8 1.9% under26 36.4% over230 0% thirds 72.6 49.3 27.47 halves 52.26 47.32 middle box 56.75 sha 29f927db46f1
+STATE sideroom.carried frame=0: {"tick":0,"preset":"sideroom","head":[-4.7,0.44999999999999996,-36.7],"yawDeg":80.53767779197457,"at":"sideroom.cell","lantern":"rides","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,sunkM,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"}
+END
+RC: 0
+

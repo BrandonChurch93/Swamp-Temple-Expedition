@@ -1,0 +1,204 @@
+WHO: look_builder
+WHEN: Fri Dec 11 00:14:10 MST 2026
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff (agent/look-heart-way); config/look.json inside.bounceTimesByArea["8"].times in the tree and in the site: 3.0; tree: 
+FREE MB: 4323
+COMMAND: NUMBER=3.0 PICK=out/work/prev/heart-way-pixels.json PLAN=out/work/prev/heart-stand-plan.json node out/work/page/heart-way.mjs /dev/shm/look/build-way out/work/prev/heart-way-3.0.json heart.stand
+PAGE heart.stand: preset heart, world drawn true, commit eaee7d9e0604c039eadbd647c1b44f83b42f66ff, format {"name":"480x270","width":480,"height":270}
+SAME PIXELS the way on: 24265 px, mean 20.6 (20.606) median 18.2, under 26 68.9%, under 8 15.3%; pixels 103146528714af3c; this run's own ids give the same pixels: true
+SAME PIXELS the steps: 1423 px, mean 23.7 (23.729) median 23.6, under 26 66%, under 8 1.9%; pixels ebcb81b4ac738c92; this run's own ids give the same pixels: true
+SAME PIXELS the passage's landing: 4053 px, mean 27.8 (27.787) median 22.9, under 26 63.2%, under 8 3.8%; pixels 68951033f64e8161; this run's own ids give the same pixels: true
+SAME PIXELS the chamber's paving: 17843 px, mean 18.7 (18.699) median 15.4, under 26 70.8%, under 8 18.6%; pixels 7a857e39a6529a1f; this run's own ids give the same pixels: true
+SAME PIXELS the slabs before the altar: 946 px, mean 21.1 (21.096) median 23.9, under 26 61.1%, under 8 22.1%; pixels 704aacb2119ef363; this run's own ids give the same pixels: true
+SAME PIXELS the altar's place: 2297 px, mean 52.9 (52.939) median 54.6, under 26 17.5%, under 8 3.4%; pixels 9613eef82d2dc4b0; this run's own ids give the same pixels: true
+FRAME heart.stand frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 31
+STATE heart.stand: {"tick":0,"preset":"heart","head":{"p":[0,-0.3500000000000001,-39.5],"q":[0,0,0,1]},"rig":{"p":[0,-2,-39.5],"yawDeg":0},"at":"heart.chamber","tools":{"machete":"hand","lantern":"rides","disc":"done","idol":"found"},"fault":null}
+WHOLE {"pixels":129600,"percentOfFrame":100,"meanLight":39.1,"medianLight":34.1,"percentUnder26":36,"percentUnder8":10.1,"meanRgb":[41.8,39.6,26.7],"box":{"x":[0,479],"y":[0,269]}}
+THE WAY ON (the steps up, the passage's landing, the chamber's paving, the slabs before the altar) {"pixels":24265,"percentOfFrame":18.72,"meanLight":20.6,"medianLight":18.2,"percentUnder26":68.9,"percentUnder8":15.3,"meanRgb":[20.3,21.2,15.8],"box":{"x":[82,376],"y":[159,269]}}
+WHERE THE WAY LEADS (the altar, the root across its front, the roots round the idol) {"pixels":2297,"percentOfFrame":1.77,"meanLight":52.9,"medianLight":54.6,"percentUnder26":17.5,"percentUnder8":3.4,"meanRgb":[55.7,53.5,39.4],"box":{"x":[188,279],"y":[94,168]}}
+PART heart.passage-wall-right: 32287 px (24.91%), light mean 42.8 median 38.3, under 26 29.9%, under 8 8.1%, rgb 48.6 42.4 30, box x 356..479 y 0..269
+PART heart.passage-wall-left: 21282 px (16.42%), light mean 45.6 median 42.2, under 26 23.6%, under 8 5.5%, rgb 52.5 45.1 30.7, box x 0..109 y 0..269
+PART heart.chamber-paving: 17843 px (13.77%), light mean 18.7 median 15.4, under 26 70.8%, under 8 18.6%, rgb 18.3 19.2 14.4, box x 82..376 y 159..269
+PART heart.low-boughs-of-the-giant-tree-with-their-leaves: 9215 px (7.11%), light mean 40.7 median 32.6, under 26 34.4%, under 8 0%, rgb 36.7 44.4 15, box x 83..361 y 0..70
+PART heart.roots-of-the-tree-down-its-trunk-and-over-the-altar: 5330 px (4.11%), light mean 68.1 median 67.7, under 26 3%, under 8 0%, rgb 77.2 67.9 43.6, box x 165..343 y 0..165
+PART heart.giant-tree-of-the-heart-trunk: 4587 px (3.54%), light mean 66 median 62.7, under 26 0.1%, under 8 0%, rgb 73.5 66.3 41.5, box x 207..265 y 0..123
+PART heart.fluted-pier-near-left: 4103 px (3.17%), light mean 39.2 median 38.8, under 26 8.1%, under 8 0%, rgb 37.3 40.5 32.2, box x 79..125 y 39..152
+PART heart.passage-landing: 4053 px (3.13%), light mean 27.8 median 22.9, under 26 63.2%, under 8 3.8%, rgb 29.1 28.2 19.9, box x 109..372 y 244..268
+PART heart.chamber-wall-run-7: 3256 px (2.51%), light mean 33.4 median 29.6, under 26 44.7%, under 8 9.2%, rgb 29.5 34.8 30.9, box x 269..328 y 58..143
+PART heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall: 3119 px (2.41%), light mean 49.3 median 46.2, under 26 4.2%, under 8 0%, rgb 49 50.4 39.2, box x 87..186 y 128..191
+PART heart.chamber-wall-run-6: 2558 px (1.97%), light mean 19.9 median 18.1, under 26 73.8%, under 8 18.1%, rgb 17.2 20.9 18, box x 322..364 y 56..149
+PART heart.chamber-wall-run-9: 2504 px (1.93%), light mean 28.5 median 27.6, under 26 47.6%, under 8 10.6%, rgb 25 29.8 26.3, box x 148..202 y 60..142
+PART heart.ferns-on-the-paving: 2287 px (1.76%), light mean 59.7 median 62.5, under 26 0.1%, under 8 0%, rgb 46.1 66.3 34.8, box x 85..367 y 143..205
+PART heart.chamber-wall-run-15: 2111 px (1.63%), light mean 28.1 median 29.9, under 26 34%, under 8 2.4%, rgb 30.6 28.2 20.5, box x 37..87 y 0..243
+PART heart.moss-on-the-chamber-wall-and-roots-down-it: 2037 px (1.57%), light mean 43.7 median 48.7, under 26 40%, under 8 0.3%, rgb 51.3 43.5 23.5, box x 126..365 y 52..145
+PART heart.step-up-to-the-heart-6: 1423 px (1.1%), light mean 23.7 median 23.6, under 26 66%, under 8 1.9%, rgb 20.5 24.9 21.2, box x 104..373 y 264..269
+PART heart.chamber-wall-run-10: 1362 px (1.05%), light mean 26.5 median 23.9, under 26 56.2%, under 8 17.6%, rgb 23.3 27.7 24.4, box x 124..156 y 53..133
+PART heart.puddle-in-front-of-the-altar: 1120 px (0.86%), light mean 43.6 median 43.3, under 26 0%, under 8 0%, rgb 47.5 43.3 35.5, box x 148..332 y 182..188
+PART heart.altar-under-the-tree: 1077 px (0.83%), light mean 41.4 median 35.1, under 26 36.9%, under 8 7.3%, rgb 43.7 41.7 32.1, box x 194..275 y 144..166
+PART heart.stepping-slabs-in-front-of-the-altar: 946 px (0.73%), light mean 21.1 median 23.9, under 26 61.1%, under 8 22.1%, rgb 19.8 21.9 17, box x 185..334 y 169..181
+PART heart.giant-tree-of-the-heart-root-flare: 886 px (0.68%), light mean 44.6 median 43.5, under 26 2.3%, under 8 0%, rgb 48.9 45.9 18.5, box x 186..286 y 124..167
+PART heart.thick-root-across-the-altar-front: 800 px (0.62%), light mean 60.1 median 58.3, under 26 0.8%, under 8 0%, rgb 61.8 61.2 44, box x 188..279 y 143..168
+PART heart.orchids-at-the-foot-of-the-tree: 567 px (0.44%), light mean 137.2 median 148.4, under 26 0%, under 8 0%, rgb 150.8 136.6 102.7, box x 165..351 y 141..169
+PART heart.roots-round-the-idol: 420 px (0.32%), light mean 68.9 median 68.9, under 26 0%, under 8 0%, rgb 74.5 69.2 49.1, box x 216..253 y 94..122
+PART heart.chamber-wall-run-8: 42 px (0.03%), light mean 46.4 median 38.4, under 26 11.9%, under 8 0%, rgb 41.3 48.2 43.2, box x 265..271 y 67..87
+PART heart.pier-with-roots-near-right: 13 px (0.01%), light mean 42.6 median 42.5, under 26 0%, under 8 0%, rgb 40.6 44 35.2, box x 365..367 y 85..160
+PART heart.fallen-slab-carved-with-ripple-rings-near-left: 9 px (0.01%), light mean 36.7 median 36.1, under 26 0%, under 8 0%, rgb 36.8 37.6 28, box x 81..83 y 113..115
+PART heart.roots-that-clasp-the-pier-at-the-near-right: 2 px (0%), light mean 44.2 median 44.2, under 26 0%, under 8 0%, rgb 60 42 19, box x 360..361 y 156..156
+NO PART OF THE HEART'S LIST, ids colour 0,0,0: 4172 px (3.22%), light mean 0, under 26 100%, box x 78..358 y 0..74
+NO PART OF THE HEART'S LIST, ids colour 229,255,143: 133 px (0.1%), light mean 128.9, under 26 0.8%, box x 332..347 y 251..269
+NO PART OF THE HEART'S LIST, ids colour 186,177,113: 56 px (0.04%), light mean 46.4, under 26 7.1%, box x 230..238 y 100..113
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 00:15:12 MST 2026
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff (agent/look-heart-way); config/look.json inside.bounceTimesByArea["8"].times in the tree and in the site: 4.0; tree:  M config/look.json 
+FREE MB: 4306
+COMMAND: NUMBER=4.0 PICK=out/work/prev/heart-way-pixels.json PLAN=out/work/prev/heart-stand-plan.json node out/work/page/heart-way.mjs /dev/shm/look/build-way out/work/prev/heart-way-4.0.json heart.stand
+PAGE heart.stand: preset heart, world drawn true, commit eaee7d9e0604c039eadbd647c1b44f83b42f66ff, format {"name":"480x270","width":480,"height":270}
+SAME PIXELS the way on: 24265 px, mean 26.7 (26.658) median 23.9, under 26 53.2%, under 8 2.9%; pixels 103146528714af3c; this run's own ids give the same pixels: true
+SAME PIXELS the steps: 1423 px, mean 31.3 (31.333) median 31.3, under 26 23.3%, under 8 0.4%; pixels ebcb81b4ac738c92; this run's own ids give the same pixels: true
+SAME PIXELS the passage's landing: 4053 px, mean 33.8 (33.814) median 29.7, under 26 36.8%, under 8 0.2%; pixels 68951033f64e8161; this run's own ids give the same pixels: true
+SAME PIXELS the chamber's paving: 17843 px, mean 24.6 (24.596) median 20.7, under 26 59.8%, under 8 3.1%; pixels 7a857e39a6529a1f; this run's own ids give the same pixels: true
+SAME PIXELS the slabs before the altar: 946 px, mean 27.9 (27.874) median 32.4, under 26 43.8%, under 8 14.4%; pixels 704aacb2119ef363; this run's own ids give the same pixels: true
+SAME PIXELS the altar's place: 2297 px, mean 64.2 (64.17) median 66.8, under 26 13.3%, under 8 2%; pixels 9613eef82d2dc4b0; this run's own ids give the same pixels: true
+FRAME heart.stand frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 31
+STATE heart.stand: {"tick":0,"preset":"heart","head":{"p":[0,-0.3500000000000001,-39.5],"q":[0,0,0,1]},"rig":{"p":[0,-2,-39.5],"yawDeg":0},"at":"heart.chamber","tools":{"machete":"hand","lantern":"rides","disc":"done","idol":"found"},"fault":null}
+WHOLE {"pixels":129600,"percentOfFrame":100,"meanLight":45.9,"medianLight":41.2,"percentUnder26":27.4,"percentUnder8":6.2,"meanRgb":[47.7,46.7,32.7],"box":{"x":[0,479],"y":[0,269]}}
+THE WAY ON (the steps up, the passage's landing, the chamber's paving, the slabs before the altar) {"pixels":24265,"percentOfFrame":18.72,"meanLight":26.7,"medianLight":23.9,"percentUnder26":53.2,"percentUnder8":2.9,"meanRgb":[25.9,27.4,20.9],"box":{"x":[82,376],"y":[159,269]}}
+WHERE THE WAY LEADS (the altar, the root across its front, the roots round the idol) {"pixels":2297,"percentOfFrame":1.77,"meanLight":64.2,"medianLight":66.8,"percentUnder26":13.3,"percentUnder8":2,"meanRgb":[66.5,65,49.1],"box":{"x":[188,279],"y":[94,168]}}
+PART heart.passage-wall-right: 32287 px (24.91%), light mean 48.5 median 44, under 26 24.3%, under 8 5.3%, rgb 53.1 48.4 35.6, box x 356..479 y 0..269
+PART heart.passage-wall-left: 21282 px (16.42%), light mean 50.5 median 46.8, under 26 19.3%, under 8 3%, rgb 56.4 50.3 35.5, box x 0..109 y 0..269
+PART heart.chamber-paving: 17843 px (13.77%), light mean 24.6 median 20.7, under 26 59.8%, under 8 3.1%, rgb 23.9 25.3 19.3, box x 82..376 y 159..269
+PART heart.low-boughs-of-the-giant-tree-with-their-leaves: 9215 px (7.11%), light mean 48.8 median 40.7, under 26 11.9%, under 8 0%, rgb 43.4 53.3 19.5, box x 83..361 y 0..70
+PART heart.roots-of-the-tree-down-its-trunk-and-over-the-altar: 5330 px (4.11%), light mean 78.9 median 79.3, under 26 0.7%, under 8 0%, rgb 87.2 79.1 53, box x 165..343 y 0..165
+PART heart.giant-tree-of-the-heart-trunk: 4587 px (3.54%), light mean 77 median 73.8, under 26 0%, under 8 0%, rgb 83.4 77.8 50.7, box x 207..265 y 0..123
+PART heart.fluted-pier-near-left: 4103 px (3.17%), light mean 50.2 median 49.7, under 26 3.4%, under 8 0%, rgb 47.9 51.7 41.8, box x 79..125 y 39..152
+PART heart.passage-landing: 4053 px (3.13%), light mean 33.8 median 29.7, under 26 36.8%, under 8 0.2%, rgb 34.5 34.5 25.1, box x 109..372 y 244..268
+PART heart.chamber-wall-run-7: 3256 px (2.51%), light mean 42.8 median 38.4, under 26 30.2%, under 8 4.9%, rgb 38.2 44.5 39.8, box x 269..328 y 58..143
+PART heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall: 3119 px (2.41%), light mean 61.1 median 57.6, under 26 0.8%, under 8 0%, rgb 60.2 62.5 49.7, box x 87..186 y 128..191
+PART heart.chamber-wall-run-6: 2558 px (1.97%), light mean 26.4 median 24.6, under 26 54.3%, under 8 10%, rgb 23.1 27.7 24, box x 322..364 y 56..149
+PART heart.chamber-wall-run-9: 2504 px (1.93%), light mean 37 median 35.6, under 26 32.6%, under 8 5.6%, rgb 32.8 38.5 34.3, box x 148..202 y 60..142
+PART heart.ferns-on-the-paving: 2287 px (1.76%), light mean 69.9 median 73.9, under 26 0%, under 8 0%, rgb 53.2 77.5 43, box x 85..367 y 143..205
+PART heart.chamber-wall-run-15: 2111 px (1.63%), light mean 32.8 median 34.6, under 26 26.4%, under 8 1.6%, rgb 34.6 33.1 25, box x 37..87 y 0..243
+PART heart.moss-on-the-chamber-wall-and-roots-down-it: 2037 px (1.57%), light mean 55.1 median 61.5, under 26 30.6%, under 8 0.1%, rgb 63.6 55.1 30.9, box x 126..365 y 52..145
+PART heart.step-up-to-the-heart-6: 1423 px (1.1%), light mean 31.3 median 31.3, under 26 23.3%, under 8 0.4%, rgb 27.3 32.8 28.2, box x 104..373 y 264..269
+PART heart.chamber-wall-run-10: 1362 px (1.05%), light mean 34.5 median 31.6, under 26 38.7%, under 8 13%, rgb 30.5 35.9 31.9, box x 124..156 y 53..133
+PART heart.puddle-in-front-of-the-altar: 1120 px (0.86%), light mean 43.6 median 43.3, under 26 0%, under 8 0%, rgb 47.5 43.3 35.5, box x 148..332 y 182..188
+PART heart.altar-under-the-tree: 1077 px (0.83%), light mean 48.7 median 41.8, under 26 28.4%, under 8 4.4%, rgb 49.9 49.3 39.2, box x 194..275 y 144..166
+PART heart.stepping-slabs-in-front-of-the-altar: 946 px (0.73%), light mean 27.9 median 32.4, under 26 43.8%, under 8 14.4%, rgb 26.2 28.9 22.6, box x 185..334 y 169..181
+PART heart.giant-tree-of-the-heart-root-flare: 886 px (0.68%), light mean 51 median 49.8, under 26 0%, under 8 0%, rgb 54.1 52.9 22.5, box x 186..286 y 124..167
+PART heart.thick-root-across-the-altar-front: 800 px (0.62%), light mean 74 median 72.5, under 26 0%, under 8 0%, rgb 75.7 75.4 55.5, box x 188..279 y 143..168
+PART heart.orchids-at-the-foot-of-the-tree: 567 px (0.44%), light mean 151 median 166.4, under 26 0%, under 8 0%, rgb 161.7 151.2 116.8, box x 165..351 y 141..169
+PART heart.roots-round-the-idol: 420 px (0.32%), light mean 85.1 median 85.3, under 26 0%, under 8 0%, rgb 91.5 85.5 62, box x 216..253 y 94..122
+PART heart.chamber-wall-run-8: 42 px (0.03%), light mean 58.6 median 49.2, under 26 2.4%, under 8 0%, rgb 52.6 60.8 54.9, box x 265..271 y 67..87
+PART heart.pier-with-roots-near-right: 13 px (0.01%), light mean 54.4 median 54.4, under 26 0%, under 8 0%, rgb 51.8 56.1 45.4, box x 365..367 y 85..160
+PART heart.fallen-slab-carved-with-ripple-rings-near-left: 9 px (0.01%), light mean 46 median 44.8, under 26 0%, under 8 0%, rgb 45.6 47.1 36.1, box x 81..83 y 113..115
+PART heart.roots-that-clasp-the-pier-at-the-near-right: 2 px (0%), light mean 56 median 56.4, under 26 0%, under 8 0%, rgb 75 53.5 25.5, box x 360..361 y 156..156
+NO PART OF THE HEART'S LIST, ids colour 0,0,0: 4172 px (3.22%), light mean 0, under 26 100%, box x 78..358 y 0..74
+NO PART OF THE HEART'S LIST, ids colour 229,255,143: 133 px (0.1%), light mean 140.2, under 26 0%, box x 332..347 y 251..269
+NO PART OF THE HEART'S LIST, ids colour 186,177,113: 56 px (0.04%), light mean 58.8, under 26 3.6%, box x 230..238 y 100..113
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 00:16:22 MST 2026
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff (agent/look-heart-way); config/look.json inside.bounceTimesByArea["8"].times in the tree and in the site: 3.9; tree:  M config/look.json 
+FREE MB: 4307
+COMMAND: NUMBER=3.9 PICK=out/work/prev/heart-way-pixels.json PLAN=out/work/prev/heart-stand-plan.json node out/work/page/heart-way.mjs /dev/shm/look/build-way out/work/prev/heart-way-3.9.json heart.stand
+PAGE heart.stand: preset heart, world drawn true, commit eaee7d9e0604c039eadbd647c1b44f83b42f66ff, format {"name":"480x270","width":480,"height":270}
+SAME PIXELS the way on: 24265 px, mean 26.1 (26.069) median 23.6, under 26 54.1%, under 8 3.5%; pixels 103146528714af3c; this run's own ids give the same pixels: true
+SAME PIXELS the steps: 1423 px, mean 30.6 (30.598) median 30.6, under 26 26.8%, under 8 0.5%; pixels ebcb81b4ac738c92; this run's own ids give the same pixels: true
+SAME PIXELS the passage's landing: 4053 px, mean 33.2 (33.237) median 29.4, under 26 38.8%, under 8 0.3%; pixels 68951033f64e8161; this run's own ids give the same pixels: true
+SAME PIXELS the chamber's paving: 17843 px, mean 24 (24.02) median 20.5, under 26 60.3%, under 8 3.9%; pixels 7a857e39a6529a1f; this run's own ids give the same pixels: true
+SAME PIXELS the slabs before the altar: 946 px, mean 27.2 (27.2) median 31.5, under 26 43.9%, under 8 16%; pixels 704aacb2119ef363; this run's own ids give the same pixels: true
+SAME PIXELS the altar's place: 2297 px, mean 63.1 (63.117) median 65.7, under 26 13.6%, under 8 2.1%; pixels 9613eef82d2dc4b0; this run's own ids give the same pixels: true
+FRAME heart.stand frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 31
+STATE heart.stand: {"tick":0,"preset":"heart","head":{"p":[0,-0.3500000000000001,-39.5],"q":[0,0,0,1]},"rig":{"p":[0,-2,-39.5],"yawDeg":0},"at":"heart.chamber","tools":{"machete":"hand","lantern":"rides","disc":"done","idol":"found"},"fault":null}
+WHOLE {"pixels":129600,"percentOfFrame":100,"meanLight":45.2,"medianLight":40.4,"percentUnder26":28.1,"percentUnder8":6.5,"meanRgb":[47.1,46,32.1],"box":{"x":[0,479],"y":[0,269]}}
+THE WAY ON (the steps up, the passage's landing, the chamber's paving, the slabs before the altar) {"pixels":24265,"percentOfFrame":18.72,"meanLight":26.1,"medianLight":23.6,"percentUnder26":54.1,"percentUnder8":3.5,"meanRgb":[25.4,26.8,20.4],"box":{"x":[82,376],"y":[159,269]}}
+WHERE THE WAY LEADS (the altar, the root across its front, the roots round the idol) {"pixels":2297,"percentOfFrame":1.77,"meanLight":63.1,"medianLight":65.7,"percentUnder26":13.6,"percentUnder8":2.1,"meanRgb":[65.5,63.9,48.2],"box":{"x":[188,279],"y":[94,168]}}
+PART heart.passage-wall-right: 32287 px (24.91%), light mean 47.9 median 43.4, under 26 24.8%, under 8 5.5%, rgb 52.7 47.8 35.1, box x 356..479 y 0..269
+PART heart.passage-wall-left: 21282 px (16.42%), light mean 50 median 46.2, under 26 19.8%, under 8 3.2%, rgb 56 49.8 35, box x 0..109 y 0..269
+PART heart.chamber-paving: 17843 px (13.77%), light mean 24 median 20.5, under 26 60.3%, under 8 3.9%, rgb 23.3 24.8 18.8, box x 82..376 y 159..269
+PART heart.low-boughs-of-the-giant-tree-with-their-leaves: 9215 px (7.11%), light mean 48 median 39.9, under 26 13.6%, under 8 0%, rgb 42.8 52.4 19, box x 83..361 y 0..70
+PART heart.roots-of-the-tree-down-its-trunk-and-over-the-altar: 5330 px (4.11%), light mean 77.9 median 78.1, under 26 0.8%, under 8 0%, rgb 86.2 78 52.1, box x 165..343 y 0..165
+PART heart.giant-tree-of-the-heart-trunk: 4587 px (3.54%), light mean 76 median 72.7, under 26 0%, under 8 0%, rgb 82.5 76.7 49.8, box x 207..265 y 0..123
+PART heart.fluted-pier-near-left: 4103 px (3.17%), light mean 49.1 median 48.7, under 26 3.6%, under 8 0%, rgb 46.9 50.6 40.9, box x 79..125 y 39..152
+PART heart.passage-landing: 4053 px (3.13%), light mean 33.2 median 29.4, under 26 38.8%, under 8 0.3%, rgb 34 33.9 24.6, box x 109..372 y 244..268
+PART heart.chamber-wall-run-7: 3256 px (2.51%), light mean 42 median 37.4, under 26 31.1%, under 8 5.4%, rgb 37.3 43.6 38.9, box x 269..328 y 58..143
+PART heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall: 3119 px (2.41%), light mean 60 median 56.6, under 26 0.9%, under 8 0%, rgb 59.1 61.4 48.7, box x 87..186 y 128..191
+PART heart.chamber-wall-run-6: 2558 px (1.97%), light mean 25.8 median 23.9, under 26 56.3%, under 8 10.7%, rgb 22.5 27 23.4, box x 322..364 y 56..149
+PART heart.chamber-wall-run-9: 2504 px (1.93%), light mean 36.2 median 34.6, under 26 34.1%, under 8 6%, rgb 32 37.7 33.5, box x 148..202 y 60..142
+PART heart.ferns-on-the-paving: 2287 px (1.76%), light mean 68.9 median 72.7, under 26 0%, under 8 0%, rgb 52.5 76.4 42.2, box x 85..367 y 143..205
+PART heart.chamber-wall-run-15: 2111 px (1.63%), light mean 32.4 median 34.2, under 26 26.8%, under 8 1.6%, rgb 34.2 32.6 24.6, box x 37..87 y 0..243
+PART heart.moss-on-the-chamber-wall-and-roots-down-it: 2037 px (1.57%), light mean 54.1 median 60.2, under 26 31.8%, under 8 0.1%, rgb 62.4 54 30.2, box x 126..365 y 52..145
+PART heart.step-up-to-the-heart-6: 1423 px (1.1%), light mean 30.6 median 30.6, under 26 26.8%, under 8 0.5%, rgb 26.7 32.1 27.6, box x 104..373 y 264..269
+PART heart.chamber-wall-run-10: 1362 px (1.05%), light mean 33.7 median 30.6, under 26 40%, under 8 13.6%, rgb 29.8 35.1 31.2, box x 124..156 y 53..133
+PART heart.puddle-in-front-of-the-altar: 1120 px (0.86%), light mean 43.6 median 43.3, under 26 0%, under 8 0%, rgb 47.5 43.3 35.5, box x 148..332 y 182..188
+PART heart.altar-under-the-tree: 1077 px (0.83%), light mean 48 median 41.4, under 26 29%, under 8 4.5%, rgb 49.3 48.6 38.6, box x 194..275 y 144..166
+PART heart.stepping-slabs-in-front-of-the-altar: 946 px (0.73%), light mean 27.2 median 31.5, under 26 43.9%, under 8 16%, rgb 25.6 28.2 22, box x 185..334 y 169..181
+PART heart.giant-tree-of-the-heart-root-flare: 886 px (0.68%), light mean 50.3 median 49.4, under 26 0%, under 8 0%, rgb 53.6 52.2 22.1, box x 186..286 y 124..167
+PART heart.thick-root-across-the-altar-front: 800 px (0.62%), light mean 72.7 median 71, under 26 0%, under 8 0%, rgb 74.4 74.1 54.4, box x 188..279 y 143..168
+PART heart.orchids-at-the-foot-of-the-tree: 567 px (0.44%), light mean 149.7 median 164.9, under 26 0%, under 8 0%, rgb 160.8 149.9 115.5, box x 165..351 y 141..169
+PART heart.roots-round-the-idol: 420 px (0.32%), light mean 83.6 median 83.9, under 26 0%, under 8 0%, rgb 90 84 60.8, box x 216..253 y 94..122
+PART heart.chamber-wall-run-8: 42 px (0.03%), light mean 57.5 median 48.2, under 26 4.8%, under 8 0%, rgb 51.7 59.6 53.8, box x 265..271 y 67..87
+PART heart.pier-with-roots-near-right: 13 px (0.01%), light mean 53.3 median 53.4, under 26 0%, under 8 0%, rgb 50.7 54.9 44.3, box x 365..367 y 85..160
+PART heart.fallen-slab-carved-with-ripple-rings-near-left: 9 px (0.01%), light mean 45 median 44.1, under 26 0%, under 8 0%, rgb 44.7 46.1 35.6, box x 81..83 y 113..115
+PART heart.roots-that-clasp-the-pier-at-the-near-right: 2 px (0%), light mean 54.9 median 55.2, under 26 0%, under 8 0%, rgb 73 52.5 25, box x 360..361 y 156..156
+NO PART OF THE HEART'S LIST, ids colour 0,0,0: 4172 px (3.22%), light mean 0, under 26 100%, box x 78..358 y 0..74
+NO PART OF THE HEART'S LIST, ids colour 229,255,143: 133 px (0.1%), light mean 139.2, under 26 0%, box x 332..347 y 251..269
+NO PART OF THE HEART'S LIST, ids colour 186,177,113: 56 px (0.04%), light mean 57.7, under 26 3.6%, box x 230..238 y 100..113
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 00:17:27 MST 2026
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff (agent/look-heart-way); config/look.json inside.bounceTimesByArea["8"].times in the tree and in the site: 3.8; tree:  M config/look.json 
+FREE MB: 4299
+COMMAND: NUMBER=3.8 PICK=out/work/prev/heart-way-pixels.json PLAN=out/work/prev/heart-stand-plan.json node out/work/page/heart-way.mjs /dev/shm/look/build-way out/work/prev/heart-way-3.8.json heart.stand
+PAGE heart.stand: preset heart, world drawn true, commit eaee7d9e0604c039eadbd647c1b44f83b42f66ff, format {"name":"480x270","width":480,"height":270}
+SAME PIXELS the way on: 24265 px, mean 25.5 (25.48) median 22.9, under 26 55%, under 8 4.2%; pixels 103146528714af3c; this run's own ids give the same pixels: true
+SAME PIXELS the steps: 1423 px, mean 29.9 (29.857) median 29.6, under 26 29.9%, under 8 0.5%; pixels ebcb81b4ac738c92; this run's own ids give the same pixels: true
+SAME PIXELS the passage's landing: 4053 px, mean 32.6 (32.646) median 28.6, under 26 40.4%, under 8 0.3%; pixels 68951033f64e8161; this run's own ids give the same pixels: true
+SAME PIXELS the chamber's paving: 17843 px, mean 23.4 (23.446) median 19.7, under 26 61%, under 8 4.8%; pixels 7a857e39a6529a1f; this run's own ids give the same pixels: true
+SAME PIXELS the slabs before the altar: 946 px, mean 26.6 (26.55) median 30.6, under 26 44%, under 8 16.8%; pixels 704aacb2119ef363; this run's own ids give the same pixels: true
+SAME PIXELS the altar's place: 2297 px, mean 62 (62.041) median 64.6, under 26 13.8%, under 8 2.3%; pixels 9613eef82d2dc4b0; this run's own ids give the same pixels: true
+FRAME heart.stand frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 31
+STATE heart.stand: {"tick":0,"preset":"heart","head":{"p":[0,-0.3500000000000001,-39.5],"q":[0,0,0,1]},"rig":{"p":[0,-2,-39.5],"yawDeg":0},"at":"heart.chamber","tools":{"machete":"hand","lantern":"rides","disc":"done","idol":"found"},"fault":null}
+WHOLE {"pixels":129600,"percentOfFrame":100,"meanLight":44.6,"medianLight":39.8,"percentUnder26":28.7,"percentUnder8":6.7,"meanRgb":[46.5,45.3,31.5],"box":{"x":[0,479],"y":[0,269]}}
+THE WAY ON (the steps up, the passage's landing, the chamber's paving, the slabs before the altar) {"pixels":24265,"percentOfFrame":18.72,"meanLight":25.5,"medianLight":22.9,"percentUnder26":55,"percentUnder8":4.2,"meanRgb":[24.8,26.2,19.9],"box":{"x":[82,376],"y":[159,269]}}
+WHERE THE WAY LEADS (the altar, the root across its front, the roots round the idol) {"pixels":2297,"percentOfFrame":1.77,"meanLight":62,"medianLight":64.6,"percentUnder26":13.8,"percentUnder8":2.3,"meanRgb":[64.5,62.8,47.2],"box":{"x":[188,279],"y":[94,168]}}
+PART heart.passage-wall-right: 32287 px (24.91%), light mean 47.4 median 42.9, under 26 25.2%, under 8 5.8%, rgb 52.2 47.2 34.5, box x 356..479 y 0..269
+PART heart.passage-wall-left: 21282 px (16.42%), light mean 49.6 median 45.8, under 26 20.2%, under 8 3.4%, rgb 55.6 49.3 34.6, box x 0..109 y 0..269
+PART heart.chamber-paving: 17843 px (13.77%), light mean 23.4 median 19.7, under 26 61%, under 8 4.8%, rgb 22.8 24.2 18.4, box x 82..376 y 159..269
+PART heart.low-boughs-of-the-giant-tree-with-their-leaves: 9215 px (7.11%), light mean 47.2 median 39.1, under 26 15.2%, under 8 0%, rgb 42.1 51.6 18.6, box x 83..361 y 0..70
+PART heart.roots-of-the-tree-down-its-trunk-and-over-the-altar: 5330 px (4.11%), light mean 76.9 median 77, under 26 1%, under 8 0%, rgb 85.3 77 51.2, box x 165..343 y 0..165
+PART heart.giant-tree-of-the-heart-trunk: 4587 px (3.54%), light mean 74.9 median 71.8, under 26 0%, under 8 0%, rgb 81.5 75.6 48.9, box x 207..265 y 0..123
+PART heart.fluted-pier-near-left: 4103 px (3.17%), light mean 48.1 median 47.7, under 26 3.9%, under 8 0%, rgb 45.9 49.6 39.9, box x 79..125 y 39..152
+PART heart.passage-landing: 4053 px (3.13%), light mean 32.6 median 28.6, under 26 40.4%, under 8 0.3%, rgb 33.5 33.3 24.1, box x 109..372 y 244..268
+PART heart.chamber-wall-run-7: 3256 px (2.51%), light mean 41 median 36.4, under 26 32.4%, under 8 5.8%, rgb 36.5 42.7 38.1, box x 269..328 y 58..143
+PART heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall: 3119 px (2.41%), light mean 58.8 median 55.5, under 26 1.2%, under 8 0%, rgb 58.1 60.2 47.6, box x 87..186 y 128..191
+PART heart.chamber-wall-run-6: 2558 px (1.97%), light mean 25.2 median 22.9, under 26 58.7%, under 8 11.1%, rgb 21.9 26.3 22.8, box x 322..364 y 56..149
+PART heart.chamber-wall-run-9: 2504 px (1.93%), light mean 35.4 median 34.4, under 26 35.6%, under 8 6.5%, rgb 31.3 36.8 32.7, box x 148..202 y 60..142
+PART heart.ferns-on-the-paving: 2287 px (1.76%), light mean 67.9 median 71.7, under 26 0%, under 8 0%, rgb 51.8 75.4 41.4, box x 85..367 y 143..205
+PART heart.chamber-wall-run-15: 2111 px (1.63%), light mean 31.9 median 33.7, under 26 27.3%, under 8 1.7%, rgb 33.8 32.1 24.1, box x 37..87 y 0..243
+PART heart.moss-on-the-chamber-wall-and-roots-down-it: 2037 px (1.57%), light mean 53 median 59.2, under 26 32.7%, under 8 0.1%, rgb 61.3 52.9 29.5, box x 126..365 y 52..145
+PART heart.step-up-to-the-heart-6: 1423 px (1.1%), light mean 29.9 median 29.6, under 26 29.9%, under 8 0.5%, rgb 26 31.3 26.9, box x 104..373 y 264..269
+PART heart.chamber-wall-run-10: 1362 px (1.05%), light mean 32.9 median 29.7, under 26 42%, under 8 13.7%, rgb 29.1 34.3 30.5, box x 124..156 y 53..133
+PART heart.puddle-in-front-of-the-altar: 1120 px (0.86%), light mean 43.6 median 43.3, under 26 0%, under 8 0%, rgb 47.5 43.3 35.5, box x 148..332 y 182..188
+PART heart.altar-under-the-tree: 1077 px (0.83%), light mean 47.3 median 40.6, under 26 29.5%, under 8 4.9%, rgb 48.7 47.8 37.9, box x 194..275 y 144..166
+PART heart.stepping-slabs-in-front-of-the-altar: 946 px (0.73%), light mean 26.6 median 30.6, under 26 44%, under 8 16.8%, rgb 25 27.5 21.5, box x 185..334 y 169..181
+PART heart.giant-tree-of-the-heart-root-flare: 886 px (0.68%), light mean 49.7 median 48.6, under 26 0%, under 8 0%, rgb 53.1 51.5 21.8, box x 186..286 y 124..167
+PART heart.thick-root-across-the-altar-front: 800 px (0.62%), light mean 71.4 median 69.6, under 26 0%, under 8 0%, rgb 73.1 72.7 53.3, box x 188..279 y 143..168
+PART heart.orchids-at-the-foot-of-the-tree: 567 px (0.44%), light mean 148.5 median 163.3, under 26 0%, under 8 0%, rgb 159.8 148.6 114.3, box x 165..351 y 141..169
+PART heart.roots-round-the-idol: 420 px (0.32%), light mean 82 median 82.1, under 26 0%, under 8 0%, rgb 88.3 82.4 59.6, box x 216..253 y 94..122
+PART heart.chamber-wall-run-8: 42 px (0.03%), light mean 56.3 median 47.2, under 26 4.8%, under 8 0%, rgb 50.4 58.4 52.6, box x 265..271 y 67..87
+PART heart.pier-with-roots-near-right: 13 px (0.01%), light mean 52.1 median 52.4, under 26 0%, under 8 0%, rgb 49.6 53.8 43.4, box x 365..367 y 85..160
+PART heart.fallen-slab-carved-with-ripple-rings-near-left: 9 px (0.01%), light mean 44.2 median 43.1, under 26 0%, under 8 0%, rgb 43.9 45.2 34.7, box x 81..83 y 113..115
+PART heart.roots-that-clasp-the-pier-at-the-near-right: 2 px (0%), light mean 53.6 median 53.6, under 26 0%, under 8 0%, rgb 72 51 24.5, box x 360..361 y 156..156
+NO PART OF THE HEART'S LIST, ids colour 0,0,0: 4172 px (3.22%), light mean 0, under 26 100%, box x 78..358 y 0..74
+NO PART OF THE HEART'S LIST, ids colour 229,255,143: 133 px (0.1%), light mean 138.1, under 26 0%, box x 332..347 y 251..269
+NO PART OF THE HEART'S LIST, ids colour 186,177,113: 56 px (0.04%), light mean 56.4, under 26 3.6%, box x 230..238 y 100..113
+END
+RC: 0
+
