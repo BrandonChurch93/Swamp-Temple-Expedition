@@ -1,0 +1,99 @@
+PUBLIC RECORD SCAN of main 609b3e776dda2c86e8b919e66a4d820374f52740 (tree and history), by out/work/pubscan.py; counts and paths only, never a value.
+file versions (blobs) named by main in its whole history: 20847; of these skipped by ending (models, pictures, sound, fonts): 6534; text-like: 14313; fetched for this scan: 14313; still not on this machine, UNSCANNED: 0; over 8 MB: 0; read: 14313 text, 0 binary by content; commit messages read: 8167; files in the tree now: 3405
+
+== TOKEN-LIKE
+github token (ghp_/gho_/ghu_/ghs_/ghr_): 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+github fine token (github_pat_): 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+sk- key: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+sk_ key (ElevenLabs shape): 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+xi-api-key with a value: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+AWS key id: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+Google key: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+Slack token: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+pplx- key: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+hf_ token: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+npm_ token: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+private key block: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+JWT: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+name and password in an address: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+Bearer with a value: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+named secret with a quoted value: 0 hits in 0 paths (0 in the tree now, 0 in history only); in commit messages 0
+
+== HOSTED ADDRESSES
+perplexity.ai/computer/a/ (a hosted site): 1568 hits in 1 paths (1 in the tree now, 0 in history only); in commit messages 0
+   NOW kit/PROGRESS.md (1568)
+perplexity.ai/computer/tasks/ (a chat): 4229 hits in 50 paths (48 in the tree now, 2 in history only); in commit messages 0
+   NOW config/showcase.json (421)
+   NOW kit/10-KICKOFF.md (1)
+   NOW kit/PROGRESS.md (3589)
+   NOW kit/addenda/001-hosting-pushes-opener.md (2)
+   NOW kit/addenda/002-this-chat-first-cap-compilation.md (1)
+   NOW kit/addenda/003-reading-after-a-compaction.md (1)
+   NOW kit/addenda/004-the-card-second-version.md (1)
+   NOW kit/addenda/005-calls-of-the-night-sound-test-parts.md (1)
+   NOW kit/addenda/006-a-status-and-its-turn-cue-list.md (1)
+   NOW kit/addenda/007-the-card-third-version-figures-cue-row.md (1)
+   NOW kit/addenda/008-the-layouts-sixth-pass.md (1)
+   NOW kit/addenda/009-the-layouts-seventh-pass.md (1)
+   NOW kit/addenda/010-the-stop-on-sound-buying.md (1)
+   NOW kit/addenda/011-lines-of-the-stop-put-right.md (1)
+   NOW kit/addenda/012-the-fallen-branch-a-close-view-an-ended-part.md (1)
+   NOW kit/addenda/013-the-alligator-gives-way-the-boat-is-not-left.md (1)
+   NOW kit/addenda/014-the-layouts-ninth-pass.md (1)
+   NOW kit/addenda/015-one-skin-the-rig-in-code-no-action-played.md (1)
+   NOW kit/addenda/016-the-stone-disc-in-the-layout.md (1)
+   NOW kit/addenda/017-a-memory-cut-owes-no-reading.md (2)
+   NOW kit/addenda/019-playable-from-landing-to-escape-quality-last.md (1)
+   NOW planning/Desert and Swamp - Manager Notes.md (133)
+   NOW planning/ElevenLabs Sound Effects - Model and Price Research.md (1)
+   NOW planning/Swamp Temple Expedition - Design Studies Brief.md (1)
+   NOW planning/Swamp Temple Expedition - Look Round 2 Brief.md (1)
+   NOW planning/Swamp Temple Expedition - Plan Inputs.md (1)
+   NOW planning/Swamp Temple Expedition - Scene Round 1 Brief.md (1)
+   NOW planning/Swamp Temple Expedition - Scene Round 2 Brief.md (1)
+   NOW planning/Swamp Temple Expedition - Scene Round 3 Brief.md (1)
+   NOW planning/Swamp Temple Expedition - Scene Round 3 Rulings and World Inventory Brief.md (1)
+   NOW planning/Swamp Temple Expedition - Sound List and Budget.md (4)
+   NOW planning/Swamp Temple Expedition - World Layout Brief.md (1)
+   NOW planning/kit-contract/KIT-DESIGN.md (27)
+   NOW planning/kit-contract/addendum-001/make_addendum_001.py (2)
+   NOW planning/kit-contract/addendum-002/make_addendum_002.py (1)
+   NOW planning/kit-contract/addendum-003/make_addendum_003.py (1)
+   NOW planning/kit-contract/addendum-004/make_addendum_004.py (1)
+   NOW planning/kit-contract/addendum-005/make_addendum_005.py (1)
+   NOW planning/kit-contract/addendum-006/make_addendum_006.py (1)
+   NOW planning/kit-contract/addendum-007/make_addendum_007.py (1)
+   NOW planning/kit-contract/addendum-008/template_008.md (1)
+   NOW planning/kit-contract/addendum-009/template_009.md (1)
+   NOW planning/kit-contract/addendum-013/draft_013.v11.md (1)
+   NOW planning/kit-contract/addendum-014/TEXT_014_from_manager.md (1)
+   NOW planning/kit-contract/addendum-015/TEXT_015_from_manager.md (1)
+   NOW planning/kit-contract/addendum-stop/make_addendum_stop.py (1)
+   NOW planning/kit-contract/addendum-stop/make_addendum_stop_mends.py (1)
+   NOW planning/kit-contract/mends9/BRIEF-WRITERS.md (1)
+   OLD planning/kit-draft/config/showcase.json (5)
+   OLD planning/kit-draft/kit/10-KICKOFF.md (4)
+perplexity.ai/hub or other perplexity.ai page: 22167 hits in 9 paths (9 in the tree now, 0 in history only); in commit messages 0
+   NOW ASSETS.md (20542)
+   NOW kit/PROGRESS.md (1584)
+   NOW kit/addenda/004-the-card-second-version.md (1)
+   NOW kit/addenda/007-the-card-third-version-figures-cue-row.md (1)
+   NOW kit/shared/HOUSE-RULES.md (1)
+   NOW planning/Desert and Swamp - Manager Notes.md (21)
+   NOW planning/kit-contract/CONTRACT-CHANGES.md (15)
+   NOW planning/kit-contract/addendum-004/template_004.md (1)
+   NOW planning/kit-contract/addendum-007/template_007.md (1)
+pplx.app or pplx.ai: 5176 hits in 6 paths (5 in the tree now, 1 in history only); in commit messages 0
+   NOW ASSETS.md (5136)
+   NOW kit/shared/PERPLEXITY-FACTS.md (3)
+   NOW planning/Desert and Swamp - Manager Notes.md (22)
+   NOW planning/research/Desert and Swamp - World-Making Research.md (10)
+   NOW planning/research/prior_webxr_builds.md (2)
+   OLD planning/kit-draft/kit/shared/PERPLEXITY-FACTS.md (3)
+other hosts of sites (github.io, vercel.app, netlify.app, pages.dev, modal.run, ngrok, trycloudflare, amazonaws.com, web.app, onrender.com): 10 hits in 1 paths (1 in the tree now, 0 in history only); in commit messages 0
+   NOW planning/research/assets_and_rendering.md (10)
+
+== THE TWO KNOWN ADDRESSES (compared in memory)
+the working review page: 784 hits in 1 paths: NOW kit/PROGRESS.md (784)
+the live address: 784 hits in 1 paths: NOW kit/PROGRESS.md (784)
+DONE
