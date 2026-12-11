@@ -637,7 +637,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       window.addEventListener('keydown', (e) => {
         if (e.repeat || handed.loaded || run === null || session !== null) return;
         if (!pause.held && seam!.ended?.(run.state) === true) return;
-        const words = pause.press(e.code, clock);
+        const words = pause.press(e.code, clock, desktop);
         if (words === null) o.tell?.(null);
         else if (words !== undefined) (o.tell ?? note)(words);
       });

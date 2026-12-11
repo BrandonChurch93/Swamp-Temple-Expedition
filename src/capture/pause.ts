@@ -19,6 +19,11 @@ export interface HeldClock {
   resume(): void;
 }
 
+/** The part of a device a pause needs (./desktop.ts): told while the walk is held, it hears no mouse, so nothing made meanwhile reaches the first tick after. */
+export interface HeldDevice {
+  held: boolean;
+}
+
 export class Pause {
   private holds = false;
 
@@ -30,11 +35,12 @@ export class Pause {
   /**
    * A key went down. By PAUSE_KEY the walk is held (the clock stops following; the words to tell are answered)
    * or let go (the clock follows again from its tick; null is answered, which takes the words away). Every
-   * other key is left alone: undefined.
+   * other key is left alone: undefined. A device handed beside the clock is told whether the walk is held.
    */
-  press(code: string, clock: HeldClock): string | null | undefined {
+  press(code: string, clock: HeldClock, device?: HeldDevice | null): string | null | undefined {
     if (code !== PAUSE_KEY) return undefined;
     this.holds = !this.holds;
+    if (device) device.held = this.holds;
     if (this.holds) {
       clock.step(0);
       return PAUSED_WORDS;
