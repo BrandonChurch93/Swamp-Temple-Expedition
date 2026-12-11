@@ -1,0 +1,21 @@
+#!/bin/bash
+# The raw log of agent/tools-gate3-own-register (n4063): tests/tools/gate-phase3.test.mjs alone, before, in a trial, and after.
+# Run from the tree's root (out/work/water-wt): NAME=<name> bash ../play/gate3-run.sh
+OUT=../play/gate3-raw; mkdir -p $OUT
+run() { # name, command...
+  local name=$1; shift
+  [ -z "${ONLY:-}" ] || [ "$ONLY" = "$name" ] || return 0   # ONLY=<name> runs that one alone
+  local t0=$(date +%s.%N)
+  { echo "WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch $(git branch --show-current))"
+    echo "HEAD: $(git rev-parse HEAD)"
+    echo "TIME: $(TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d, %Y')"
+    echo "COMMAND: $*"
+    echo "---- output"
+    "$@" 2>&1 | sed 's/\x1b\[[0-9;]*m//g'
+    local rc=${PIPESTATUS[0]}
+    echo "---- end of output"
+    echo "WALL SECONDS (date before and after the command): $(echo "$(date +%s.%N) - $t0" | bc)"
+    echo "RC: $rc"; } > "$OUT/$name.txt"
+  tail -2 "$OUT/$name.txt" | tr '\n' ' ' | sed "s/^/$name /"; echo
+}
+run "${NAME:-run}" npx vitest run tests/tools/gate-phase3.test.mjs

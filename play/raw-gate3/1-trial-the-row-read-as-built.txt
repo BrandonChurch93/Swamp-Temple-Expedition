@@ -1,0 +1,86 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-gate3-own-register)
+HEAD: 3be963e789e60591a30eec339371a38d32f0c140
+TIME: 2:41:59 AM MT, Dec 11, 2026
+COMMAND: npx vitest run tests/tools/gate-phase3.test.mjs
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/tools/gate-phase3.test.mjs (41 tests | 1 failed) 660ms
+     ✓ has a check for every clause of the kit's "Done when" 21ms
+     ✓ is met when every record is there and whole: one line a clause, one a method test, and two for the stop 7ms
+     × passes no line by silence: on a repo that holds none of the records nothing reads as met but a method test the kit says is not run 30ms
+     ✓ reads on the real repo without a check that breaks 81ms
+     ✓ reads its lists from the kit's own sentences 7ms
+     ✓ waits for the image of a view that has none kept, and names the view 18ms
+     ✓ fails on one that is kept and not committed 10ms
+     ✓ fails on a still that is a stand-in, and on one that does not say 11ms
+     ✓ fails on a still drawn in another state than its view names, on one that does not say its state, and on one of another view 42ms
+     ✓ fails where a view of the look sample names no state, and where the two name two states: the stills are taken at one tick 17ms
+     ✓ fails on a file that is not the one its record names, and on one beside another picture 9ms
+     ✓ waits while the section reads none 3ms
+     ✓ fails on a section without a recipe the kit names, and names it 6ms
+     ✓ fails on a section that says nothing of the cost 4ms
+     ✓ waits while the list reads none, as it does today 4ms
+     ✓ fails on faults with no number, on a number that is none, and on a number with neither a fault nor the words that there is none 15ms
+     ✓ fails on a row that is not written as the file says a fault is 10ms
+     ✓ waits for the line of a test that has none, and takes its logged fallback in its place 26ms
+     ✓ fails on a line that gives no number 3ms
+     ✓ asks for the line of a switched test once its key reads otherwise 9ms
+     ✓ waits for the line of a view that has none 4ms
+     ✓ fails on a line with no tick, and on one with no place 7ms
+     ✓ does not take a line that stands under another heading 4ms
+     ✓ waits for a sheet that is not there 3ms
+     ✓ fails on a sheet without a section the kit names 3ms
+     ✓ fails on a sheet that is older than an addendum that names the unit, and on one that is not committed 16ms
+     ✓ cites the config, the layout and at least one file of words in the real sheet 0ms
+     ✓ passes where nothing the sheet is made from has changed since the sheet's last commit, and says what it read 8ms
+     ✓ passes where the unit's own build numbers alone, a view of another unit or another area of the layout have changed 11ms
+     ✓ fails where a file of words the sheet cites has changed, and names it 7ms
+     ✓ fails where a view of the unit, the unit's words, a key of the unit or a settled point has changed in the config 44ms
+     ✓ fails where the unit's area or the differences of the layout have changed 16ms
+     ✓ fails where it cannot read what the sheet is made from: no commit, a file that was not there, a sheet that cites nothing 12ms
+     ✓ passes on the file as it stands, and waits for one that is not there 6ms
+     ✓ fails on a file that is no JSON, lacks a light group, holds one the config does not name, or gives a colour of two numbers 36ms
+     ✓ fails on a file without a key that look.note lists, and where the kit and the config name two files 114ms
+     ✓ fails while a part of the look sample is a stand-in, and a block logged as delivered then fails too 5ms
+     ✓ passes over a row that carries the mark of an ended part, in the look sample and among the other units (addendum 012, rule 7) 6ms
+     ✓ fails on a stand-in among the parts of other units built for the frames of the stop, and waits while none carries the mark 7ms
+     ✓ waits for the logged run of the standins view, and for the logged delivery 8ms
+     ✓ fails where the kit's stop is no stop of Phase 3 in review.stops 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/tools/gate-phase3.test.mjs > the gate of Phase 3 > passes no line by silence: on a repo that holds none of the records nothing reads as met but a method test the kit says is not run
+AssertionError: expected { …(3) } to match object { status: 'fail', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringContaining "parts of `boardwalk` read `stand-in`",
+-   "status": "fail",
++   "evidence": "waits for the line of kit/PROGRESS.md that logs the `standins` view run on the stop's two stills and two clips: one line with the words \"`standins`\", \"stop 1\", \"every frame\" and \"MEASURED\"",
++   "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase3.test.mjs:131:49
+    129|     // of today: the proof does not rest on which rows of today's regi…
+    130|     const left = repo({ whole: false, more: { [parts.register]: regist…
+    131|     expect(lineOf(left, 'no stand-in is left')).toMatchObject({ status…
+       |                                                 ^
+    132|     expect(runGate(left, 3).exitCode).toBe(1);
+    133|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 40 passed (41)
+   Start at  09:42:00
+   Duration  1.10s (transform 186ms, setup 0ms, import 257ms, tests 660ms, environment 0ms)
+
+---- end of output
+WALL SECONDS (date before and after the command): 2.065754399
+RC: 1

@@ -1,0 +1,18 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-gate3-own-register)
+HEAD: 3be963e789e60591a30eec339371a38d32f0c140
+TIME: 2:42:22 AM MT, Dec 11, 2026
+COMMAND: npx vitest run tests/tools/gate-phase3.test.mjs
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/gate-phase3.test.mjs (41 tests) 569ms
+
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  09:42:23
+   Duration  958ms (transform 158ms, setup 0ms, import 223ms, tests 569ms, environment 0ms)
+
+---- end of output
+WALL SECONDS (date before and after the command): 1.820687227
+RC: 0

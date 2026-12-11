@@ -1,0 +1,71 @@
+The gate's stand-in line on a bare repo: what the expectation proves, and an edit prepared (n4063).
+tools_builder, 2:43 AM MT, Dec 11, 2026.
+
+THE EDIT CHANGES WHAT A TEST RESTS ON (a register of its own in place of today's); what it proves is kept. IT WAITS ON
+ITS BRANCH FOR THE LEAD'S WORD. Nothing is landed.
+
+1. WHERE (main 3be963e789e60591a30eec339371a38d32f0c140)
+   tests/tools/gate-phase3.test.mjs, the case "passes no line by silence: on a repo that holds none of the records
+   nothing reads as met but a method test the kit says is not run": the comment on line 127 and the two expectations
+   on lines 128 and 129. The bare repo of the case (repo({ whole: false }), line 83) holds the real fault list and the
+   real register, parts/PARTS.json, as they lie today.
+
+2. WHAT THE TWO EXPECTATIONS PROVE
+   The line "no stand-in is left" is not silent and does not merely wait on a repo without records: where the register
+   holds a part of the look sample that reads stand-in, the line FAILS, with the unit and the state in its evidence,
+   before the missing log of the standins view is waited for (tools/lib/gate-core.mjs, stopStandIns: the register is
+   read first, line 1054; the log after, line 1062). And one failed line ends the gate with 1, not with the 2 of a
+   gate that only waits (line 1480).
+   The stand-in row itself was never the test's: it came from today's register. Once the boardwalk's last stand-in row
+   reads built, the line waits ("waits for the line of kit/PROGRESS.md that logs the `standins` view run ...") and
+   line 128 is red. Whether line 129 would be red as well (exit 2 in place of 1) depends on whether another line of
+   the bare repo fails: NOT MEASURED.
+
+3. THE SMALLEST EDIT THAT KEEPS THE PROOF: 6 lines in, 3 out, in that one case
+   Branch agent/tools-gate3-own-register, off main 3be963e78, one commit: 4392ca61acf0d35bba84f9e5dcd233733523b876.
+   Out (lines 127 to 129):
+     // The register of today lists every part of the look sample as a stand-in: that line fails, and says so.
+     expect(lineOf(repo({ whole: false }), 'no stand-in is left')).toMatchObject({ status: FAIL, evidence: ... });
+     expect(runGate(repo({ whole: false }), 3).exitCode).toBe(1);
+   In (lines 127 to 132):
+     // A register that lists a part of the look sample as a stand-in: that line fails, and says so, though no
+     // record is there to wait for, and the gate ends with 1. The register is the test's own, with one such row,
+     // laid over the one of today: the proof does not rest on which rows of today's register still read as a
+     // stand-in.   (three comment lines in the file; wrapped here)
+     const left = repo({ whole: false, more: { [parts.register]:
+       register({ own: [partRow(unit, { state: standIn })] }) } });   (one line in the file)
+     expect(lineOf(left, 'no stand-in is left')).toMatchObject({ status: FAIL, evidence: ... });
+     expect(runGate(left, 3).exitCode).toBe(1);
+   The two expectations are word for word the old ones (status FAIL, evidence containing "parts of `boardwalk` read
+   `stand-in`", exit code 1); only the repo they read differs. register() and partRow() are the helpers the file
+   already has (lines 73 and 74) and uses for the same line on a whole repo (lines 383 to 397). Counts: 41 cases
+   before and after; 142 lines with it( or expect( before and after. No title changed.
+   What is given up: the case no longer says anything about today's register. That was a fact of the day, not a
+   property of the gate. The first three expectations of the case still read the bare repo with today's register; they
+   hold whether its rows read stand-in or built (the line then fails or waits, and neither is a pass).
+   Another way, not taken: a bare repo with no real register at all. It is a larger edit (line 83 is shared by lines
+   113, 123, 133, 189 and 190) and changes what those read.
+
+4. MEASURED: the one file, three runs (raw logs in raw-gate3/, WHO, HEAD, COMMAND, RC)
+   - 0-before-on-main: npx vitest run tests/tools/gate-phase3.test.mjs on main: RC 0, 41 of 41, 1.31 s.
+   - 1-trial-the-row-read-as-built: the edit with its row read as built (what today's register will say; not
+     committed): RC 1, 1 failed of 41, that case, at the stand-in line: received "waits for the line of
+     kit/PROGRESS.md that logs the `standins` view run ...". The row is what the proof rests on.
+   - 2-after-the-edit: RC 0, 41 of 41, 0.96 s.
+   The file stands in tests/QUICK-SET.txt. No config number. The page loads nothing of it; no slow file is owed by the
+   paper of the slow set (it touches no layout, walk, baked data, src/core or src/capture).
+
+5. DOES ANY OTHER CASE UNDER tests/tools LEAN ON A ROW OF TODAY'S REGISTER READING STAND-IN? None found.
+   Read by grep over the 48 files of tests/tools, not by running them. The files that read the real register or the
+   real lists, and what they hold it to:
+   - tests/tools/gate-phase3.test.mjs: line 22 reads the register's marks only; line 83 lays it into the bare repo,
+     read by lines 113, 123, 133 (no check breaks, no silent pass), by 189 and 190 (a line about the views' states),
+     and by 128 and 129, the two above: the only ones that need a stand-in row.
+   - tests/tools/parts-hash.test.mjs, "gives every row of the real register that reads built one verdict of the three,
+     and the counts come to the register's own count of built parts": rows that read built, whatever their number.
+   - tests/tools/parts.test.mjs, "the lists of the repo as it stands" (three cases): no fault, built parts on tracked
+     files, every unit in the config's order. No stand-in row is asked for.
+   - tests/tools/gate-phase2.test.mjs and gate-phase4.test.mjs: their bare repos hold no register (base {}); their
+     registers are made by the tests. Their cases "reads on the real repo without a check that breaks" (as phase 3's,
+     line 133) read the real files and ask only that no check breaks.
+   Not looked at: tests outside tests/tools.
