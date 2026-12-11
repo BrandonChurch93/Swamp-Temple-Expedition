@@ -1,0 +1,139 @@
+diff --git a/config/showcase.json b/config/showcase.json
+index 3277f006b..e13416c5d 100644
+--- a/config/showcase.json
++++ b/config/showcase.json
+@@ -2182,6 +2182,8 @@
+         "hitReachMNote": "How near to the spider's body the hand that holds the machete has to come for a hit, in metres from the body's shape: it stands for the reach of the blade until src/hands/ hands over the shape of the swing. The build's starting number (addendum 005, rule 23), free to tune.",
+         "hitSwingMps": 2,
+         "hitSwingMpsNote": "How fast the hand that holds the machete has to move for a hit, in metres a second: a swing, and not a hand that only comes near. The build's starting number (addendum 005, rule 23), free to tune.",
++        "mercySetBacks": 2,
++        "mercySetBacksNote": "After how many set-backs by the spider in one visit to the hall of roots it gives way: from then on its strike gets nobody, however near he stands. It still rears, strikes and stands off, and the walker still has to step back and to hit it: the rows of the table are as they were. A walker who is never set back carries no count. A stand-in (the deputy's note n3845 of Dec 10, 2026, 7:30 PM MT: a slower person must pass). The build's starting number (addendum 005, rule 23), free to tune.",
+         "hurtSeconds": 0.4,
+         "hurtSecondsNote": "The seconds the spider buckles at a hit. The build's starting number (addendum 005, rule 23), free to tune.",
+         "hurtBackM": 0.22,
+diff --git a/src/creatures/config-paths.ts b/src/creatures/config-paths.ts
+index 16022351c..25b92f5c9 100644
+--- a/src/creatures/config-paths.ts
++++ b/src/creatures/config-paths.ts
+@@ -49,6 +49,7 @@ export const configPaths: readonly string[] = [
+   'creatures.spider.build.standOffLowerM',
+   'creatures.spider.build.hitReachM',
+   'creatures.spider.build.hitSwingMps',
++  'creatures.spider.build.mercySetBacks',
+   'creatures.spider.build.hurtSeconds',
+   'creatures.spider.build.hurtBackM',
+   'creatures.spider.build.hurtPitchDegrees',
+diff --git a/src/creatures/spider/rig.ts b/src/creatures/spider/rig.ts
+index 13d16fa9d..59c7900a8 100644
+--- a/src/creatures/spider/rig.ts
++++ b/src/creatures/spider/rig.ts
+@@ -102,6 +102,12 @@ export interface SpiderSlot {
+    * when the walker comes back down the hall; how it is seen to go is left to the quality round.
+    */
+   taken?: true;
++  /**
++   * How often the spider has set this walker back in this visit (the deputy's note n3845 of Dec 10, 2026: a
++   * mercy, as the log run has one). At `mercySetBacks` of them it gives way: its strike gets nobody. Left out for
++   * a walker it has never set back.
++   */
++  backs?: number;
+ }
+ 
+ /** The spider's numbers: the config's and world/layout.json's, read once for a world. */
+@@ -168,6 +174,8 @@ export interface SpiderNumbers {
+   standOffTicks: number;
+   hitReachM: number;
+   hitSwingMps: number;
++  /** After how many set-backs by the spider in one visit its strike gets nobody (`creatures.spider.build.mercySetBacks`). */
++  mercySetBacks: number;
+   hurtTicks: number;
+   hurtBackM: number;
+   hurtPitchDeg: number;
+@@ -335,6 +343,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
+     standOffTicks: Math.round((standOff.lastsSeconds as number) * config.clock.tickHz),
+     hitReachM: n('hitReachM'),
+     hitSwingMps: n('hitSwingMps'),
++    mercySetBacks: n('mercySetBacks'),
+     hurtTicks: ticks('hurtSeconds'),
+     hurtBackM: n('hurtBackM'),
+     hurtPitchDeg: n('hurtPitchDegrees'),
+@@ -377,6 +386,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
+   if (!(numbers.abdomenLagTicks >= 0 && numbers.abdomenLagTicks < numbers.rearRiseTicks)) fail('creatures.spider.build.abdomenLagSeconds: the abdomen is to start into the rise of a rear no sooner than the body and before the rise is over.');
+   if (!(numbers.abdomenOver01 >= 0 && numbers.abdomenOver01 < 1)) fail('creatures.spider.build.abdomenOver01: the abdomen is to swing past its place by a share of its way, from nothing to less than the whole.');
+   if (numbers.rearRiseTicks > numbers.rearTicks) fail('creatures.spider.build: the rise is to be no longer than the rear.');
++  if (!(Number.isInteger(numbers.mercySetBacks) && numbers.mercySetBacks >= 1)) fail('creatures.spider.build.mercySetBacks: a whole number of set-backs, one or more.');
+   made.set(world, numbers);
+   return numbers;
+ }
+diff --git a/src/creatures/spider/system.ts b/src/creatures/spider/system.ts
+index 6f749ef7a..f7df3a88f 100644
+--- a/src/creatures/spider/system.ts
++++ b/src/creatures/spider/system.ts
+@@ -25,6 +25,10 @@
+ //              deputy's note n3808, point 2). A walker who is still backing up the hall is followed, as before.
+ //   strikes    the table's step back (the strike goes past); or the rear has run its length and the walker has
+ //              not stepped back (the strike gets a walker who is in its reach: the set-back).
++//              The mercy (the deputy's note n3845 of Dec 10, 2026, 7:30 PM MT; a stand-in): the slot counts the
++//              spider's set-backs of this walker in one visit, and after `creatures.spider.build.mercySetBacks`
++//              of them it gives way: it rears, strikes and stands off as before, and its strike gets nobody. The
++//              step back and the hit are still his to give. A walker who is never set back carries no count.
+ //   stands off after a strike, for the length the table gives the beat (beatTicks). If no hit comes, it rears
+ //              again by itself and strikes again; the cues of those beats are then set off from here.
+ //              The cues of the stand-off have one sender, this system: once, from its body, at the tick each
+@@ -148,6 +152,9 @@ function flooded(world: World, at: string, n: SpiderNumbers): boolean {
+   return here >= 0 && here >= n.floodFrom;
+ }
+ 
++/** True once the spider has given way to this walker: it has set him back `mercySetBacks` times in this visit. */
++export const gaveWay = (slot: SpiderSlot, n: Pick<SpiderNumbers, 'mercySetBacks'>): boolean => (slot.backs ?? 0) >= n.mercySetBacks;
++
+ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
+   const { world, tick } = ctx;
+   // The flood has taken it: nothing of it moves, is heard or is asked again.
+@@ -254,7 +261,8 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
+         // no farther the spider reports the table's going to the rear itself, wherever he stands in the hall.
+         const backs = dot(sub(ctx.walker.feet, ctx.before.walker.feet), facing(n.upHallDeg)) > 0;
+         const { quietSince: _quiet, ...came } = now;
+-        if (at !== n.states.webs || backs) return came;
++        // Once it has given way it tells no going itself: it waits at its place for him to come into his.
++        if (at !== n.states.webs || backs || gaveWay(slot, n)) return came;
+         // He backs no farther. It is one who gives nothing more that is met where he stands: his feet still and his
+         // blade still for a stand-off's length. One who still walks or works the blade short of his place is
+         // waited for, as before the spider told the going itself (the deputy's note n3853).
+@@ -273,13 +281,15 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
+       }
+       // The table's step back: the strike goes past. It never starts before the body has risen.
+       if (!slot.own && at === n.states.opening) return t >= n.rearRiseTicks ? begin(now, 'strike', tick, n) : now;
+-      if (t < n.rearTicks) return now;
++      // Once it has given way it holds the rear and does not strike: the step back is his to give, late as he likes.
++      if (t < n.rearTicks || gaveWay(slot, n)) return now;
+       // The rear has run its length: the strike gets a walker who is in its reach.
+       if (slot.own) cue(ctx, SPIDER_DOES.strikes, pose().p);
+       return begin(now, 'strike', tick, n, { own: slot.own, catches: true });
+     }
+     case 'strike': {
+-      if (slot.catches && t === n.strikeOutTicks && distFlat(ctx.walker.feet, slot.body.p) <= n.strikeReachM) ctx.setBack(n.setBackWhat);
++      // The mercy: once it has set this walker back `mercySetBacks` times in this visit, its strike gets nobody.
++      if (slot.catches && !gaveWay(slot, n) && t === n.strikeOutTicks && distFlat(ctx.walker.feet, slot.body.p) <= n.strikeReachM) ctx.setBack(n.setBackWhat);
+       if (t < n.strikeTicks) return now;
+       // The stand-off begins: its cues, once, from the body, whoever began the strike (the table's step back or
+       // the spider itself) and whenever the step back came (kit/addenda/006, C13; the lead's ruling n2350).
+@@ -287,7 +297,8 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
+       return begin(now, 'standOff', tick, n);
+     }
+     case 'standOff': {
+-      if (t < n.standOffTicks || now.feet.some((f) => f.began >= 0)) return now;
++      // Once it has given way it stands off in the opening for as long as he takes over his hit.
++      if (t < n.standOffTicks || now.feet.some((f) => f.began >= 0) || (at === n.states.opening && gaveWay(slot, n))) return now;
+       cue(ctx, SPIDER_DOES.rears, pose().p);
+       return begin(now, 'rear', tick, n, { own: at === n.states.opening });
+     }
+@@ -326,6 +337,7 @@ export const spiderSystem: System<SpiderSlot> = {
+     const n = spiderNumbers(back.world);
+     // The spider's own set-back: whole again, back up in the webs; it drops again a beat after the walker's return.
+     if (back.row.to !== n.states.webs) return slot;
+-    return inWebs(back.world, back.tick, back.tick + spiderDropTicks(back.world));
++    // The count of its set-backs in this visit goes with it up into the webs.
++    return { ...inWebs(back.world, back.tick, back.tick + spiderDropTicks(back.world)), backs: (slot.backs ?? 0) + 1 };
+   },
+ };

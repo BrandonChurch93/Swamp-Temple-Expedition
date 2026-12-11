@@ -1,0 +1,18 @@
+#!/bin/bash
+# probe.sh <out> <pace> <stop-lines> [stands]: the slow probe on the working tree's spider, with the watch lines put in for the run only.
+S=/home/user/workspace/ste; W=$S/out/work/creatures; F=$S/src/creatures/spider/system.ts
+cp "$F" "$W/mercy/system.ts.before-probe"
+trap 'cp "$W/mercy/system.ts.before-probe" "$F"' EXIT
+python3 - <<'PY'
+p='/home/user/workspace/ste/src/creatures/spider/system.ts'
+s=open(p).read()
+b="""  { const G = globalThis as unknown as { __sp?: { log: string[]; stop: number; last?: string } }; if (G.__sp && slot.backs !== undefined) { const k = `${at}|${slot.action}`; if (k !== G.__sp.last) { G.__sp.last = k; G.__sp.log.push(`${tick} ${k} backs=${slot.backs} dist=${distFlat(ctx.walker.feet, slot.body.p).toFixed(3)} feetZ=${ctx.walker.feet[2].toFixed(2)} bodyZ=${slot.body.p[2].toFixed(2)}`); if (G.__sp.log.length > G.__sp.stop || at === 'roots.far') throw new Error('STOP'); } } }
+"""
+i=s.index("  // The table has come to the fallen spider by another way")
+s=s[:i]+b+s[i:]
+a="    if (back.row.to !== n.states.webs)"
+assert s.count(a)==1
+s=s.replace(a,"    { const G = globalThis as unknown as { __sp?: { log: string[] } }; if (G.__sp) G.__sp.log.push(`${back.tick} putBack to=${back.row.to} backs=${slot.backs ?? 0} action=${slot.action} stoodAt=${back.before.walker.feet.map((v) => v.toFixed(2)).join(',')} in=${back.before.walker.table.at}`); }\n"+a)
+open(p,'w').write(s)
+PY
+timeout 900 node "$W/mercy/slow-probe.mjs" "$@" 2>&1 | tail -n 3 | cut -c1-200

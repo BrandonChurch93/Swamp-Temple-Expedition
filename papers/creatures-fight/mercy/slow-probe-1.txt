@@ -1,0 +1,62 @@
+21973 strike at=roots.rears backs=0 own=0 dist=4.527 feet=-0.01,0.00,-15.28 body=0.00,0.46,-19.81
+30710 putBack to=logrun.cut1 backs=0 action=webs
+32510 putBack to=logrun.cut1 backs=0 action=webs
+21973 strike at=roots.rears backs=0 own=0 dist=4.527 feet=-0.01,0.00,-15.28 body=0.00,0.46,-19.81
+47810 strike at=roots.opening backs=0 own=1 dist=4.919 feet=0.00,0.00,-15.02 body=0.00,0.46,-19.94
+48080 strike at=roots.opening backs=0 own=1 dist=4.919 feet=0.00,0.00,-15.02 body=0.00,0.46,-19.94
+48350 strike at=roots.opening backs=0 own=1 dist=5.872 feet=0.00,0.00,-14.07 body=0.00,0.46,-19.94
+48620 strike at=roots.opening backs=0 own=1 dist=3.749 feet=0.02,0.00,-16.19 body=0.00,0.46,-19.94
+48948 strike at=roots.rears backs=0 own=0 dist=2.862 feet=0.00,0.00,-17.08 body=0.00,0.46,-19.94
+49484 strike at=roots.opening backs=0 own=1 dist=2.637 feet=0.00,0.00,-17.31 body=0.00,0.46,-19.94
+49484 putBack to=roots.cutWebs backs=0 action=strike
+21973 strike at=roots.rears backs=0 own=0 dist=4.527 feet=-0.01,0.00,-15.28 body=0.00,0.46,-19.81
+51041 strike at=roots.opening backs=1 own=1 dist=4.383 feet=-0.00,0.00,-15.01 body=0.00,0.46,-19.39
+51311 strike at=roots.opening backs=1 own=1 dist=4.383 feet=-0.00,0.00,-15.01 body=0.00,0.46,-19.39
+51581 strike at=roots.opening backs=1 own=1 dist=5.307 feet=0.00,0.00,-14.09 body=0.00,0.46,-19.39
+51851 strike at=roots.opening backs=1 own=1 dist=2.945 feet=0.02,0.00,-16.45 body=0.00,0.46,-19.39
+52152 strike at=roots.rears backs=1 own=0 dist=2.274 feet=0.00,0.00,-17.12 body=0.00,0.46,-19.39
+52152 putBack to=roots.cutWebs backs=1 action=strike
+21973 strike at=roots.rears backs=0 own=0 dist=4.527 feet=-0.01,0.00,-15.28 body=0.00,0.46,-19.81
+53734 strike at=roots.opening backs=2 own=1 dist=5.075 feet=-0.00,0.00,-15.00 body=0.00,0.46,-20.08
+54004 strike at=roots.opening backs=2 own=1 dist=5.075 feet=-0.00,0.00,-15.00 body=0.00,0.46,-20.08
+54274 strike at=roots.opening backs=2 own=1 dist=6.034 feet=0.00,0.00,-14.05 body=0.00,0.46,-20.08
+54544 strike at=roots.opening backs=2 own=1 dist=3.887 feet=0.02,0.00,-16.19 body=0.00,0.46,-20.08
+54872 strike at=roots.rears backs=2 own=0 dist=3.021 feet=0.00,0.00,-17.06 body=0.00,0.46,-20.08
+55407 strike at=roots.opening backs=2 own=1 dist=2.761 feet=0.00,0.00,-17.32 body=0.00,0.46,-20.08
+55677 strike at=roots.opening backs=2 own=1 dist=3.259 feet=0.00,0.00,-16.82 body=0.00,0.46,-20.08
+55947 strike at=roots.opening backs=2 own=1 dist=3.219 feet=0.00,0.00,-16.86 body=0.00,0.46,-20.08
+56217 strike at=roots.opening backs=2 own=1 dist=3.197 feet=0.01,0.00,-16.88 body=0.00,0.46,-20.08
+56487 strike at=roots.opening backs=2 own=1 dist=3.647 feet=-0.00,0.00,-16.43 body=0.00,0.46,-20.08
+56757 strike at=roots.opening backs=2 own=1 dist=2.780 feet=-0.00,0.00,-17.30 body=0.00,0.46,-20.08
+56974 strike at=roots.rears backs=2 own=0 dist=1.513 feet=-0.03,0.00,-18.57 body=0.00,0.46,-20.08
+57684 strike at=roots.rears backs=2 own=0 dist=4.530 feet=0.03,0.00,-24.61 body=0.00,0.46,-20.08
+57954 strike at=roots.rears backs=2 own=0 dist=6.608 feet=-0.01,0.00,-26.69 body=0.00,0.46,-20.08
+58224 strike at=roots.rears backs=2 own=0 dist=6.608 feet=-0.01,0.00,-26.69 body=0.00,0.46,-20.08
+58494 strike at=roots.rears backs=2 own=0 dist=6.608 feet=0.01,0.00,-26.69 body=0.00,0.46,-20.08
+58764 strike at=roots.rears backs=2 own=0 dist=6.612 feet=-0.22,0.00,-26.69 body=0.00,0.46,-20.08
+59034 strike at=roots.rears backs=2 own=0 dist=6.609 feet=-0.10,0.00,-26.69 body=0.00,0.46,-20.08
+59304 strike at=roots.rears backs=2 own=0 dist=6.608 feet=-0.02,0.00,-26.69 body=0.00,0.46,-20.08
+59574 strike at=roots.rears backs=2 own=0 dist=6.610 feet=-0.16,0.00,-26.69 body=0.00,0.46,-20.08
+59844 strike at=roots.rears backs=2 own=0 dist=6.609 feet=0.08,0.00,-26.69 body=0.00,0.46,-20.08
+60114 strike at=roots.rears backs=2 own=0 dist=6.612 feet=0.22,0.00,-26.69 body=0.00,0.46,-20.08
+60384 strike at=roots.rears backs=2 own=0 dist=6.608 feet=0.02,0.00,-26.69 body=0.00,0.46,-20.08
+60654 strike at=roots.rears backs=2 own=0 dist=6.608 feet=-0.05,0.00,-26.69 body=0.00,0.46,-20.08
+60924 strike at=roots.rears backs=2 own=0 dist=6.610 feet=-0.13,0.00,-26.69 body=0.00,0.46,-20.08
+61194 strike at=roots.rears backs=2 own=0 dist=6.608 feet=-0.00,0.00,-26.69 body=0.00,0.46,-20.08
+61464 strike at=roots.rears backs=2 own=0 dist=6.682 feet=0.99,0.00,-26.69 body=0.00,0.46,-20.08
+61734 strike at=roots.rears backs=2 own=0 dist=6.711 feet=1.17,0.00,-26.69 body=0.00,0.46,-20.08
+62004 strike at=roots.rears backs=2 own=0 dist=6.717 feet=1.20,0.00,-26.69 body=0.00,0.46,-20.08
+62274 strike at=roots.rears backs=2 own=0 dist=6.724 feet=1.24,0.00,-26.69 body=0.00,0.46,-20.08
+62544 strike at=roots.rears backs=2 own=0 dist=6.736 feet=1.31,0.00,-26.69 body=0.00,0.46,-20.08
+62814 strike at=roots.rears backs=2 own=0 dist=6.997 feet=2.30,0.00,-26.69 body=0.00,0.46,-20.08
+63084 strike at=roots.rears backs=2 own=0 dist=6.973 feet=2.22,0.00,-26.69 body=0.00,0.46,-20.08
+63354 strike at=roots.rears backs=2 own=0 dist=6.773 feet=1.49,0.00,-26.69 body=0.00,0.46,-20.08
+63624 strike at=roots.rears backs=2 own=0 dist=6.719 feet=1.21,0.00,-26.69 body=0.00,0.46,-20.08
+63894 strike at=roots.rears backs=2 own=0 dist=6.713 feet=1.18,0.00,-26.69 body=0.00,0.46,-20.08
+64164 strike at=roots.rears backs=2 own=0 dist=6.660 feet=0.83,0.00,-26.69 body=0.00,0.46,-20.08
+64434 strike at=roots.rears backs=2 own=0 dist=6.615 feet=-0.30,0.00,-26.69 body=0.00,0.46,-20.08
+64704 strike at=roots.rears backs=2 own=0 dist=6.953 feet=-2.16,0.00,-26.69 body=0.00,0.46,-20.08
+64974 strike at=roots.rears backs=2 own=0 dist=6.886 feet=-1.93,0.00,-26.69 body=0.00,0.46,-20.08
+65244 strike at=roots.rears backs=2 own=0 dist=6.773 feet=-1.48,0.00,-26.69 body=0.00,0.46,-20.08
+65514 strike at=roots.rears backs=2 own=0 dist=6.633 feet=-0.58,0.00,-26.69 body=0.00,0.46,-20.08
+stopped: STOP

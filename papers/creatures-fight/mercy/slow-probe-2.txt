@@ -1,0 +1,72 @@
+21973 strike at=roots.rears backs=0 own=0 dist=4.527 feet=-0.01,0.00,-15.28 body=0.00,0.46,-19.81
+30710 putBack to=logrun.cut1 backs=0 action=webs
+30710 putBack to=logrun.cut1 backs=0 action=webs
+32510 putBack to=logrun.cut1 backs=0 action=webs
+32510 putBack to=logrun.cut1 backs=0 action=webs
+21973 strike at=roots.rears backs=0 own=0 dist=4.527 feet=-0.01,0.00,-15.28 body=0.00,0.46,-19.81
+47810 strike at=roots.opening backs=0 own=1 dist=4.919 feet=0.00,0.00,-15.02 body=0.00,0.46,-19.94
+48080 strike at=roots.opening backs=0 own=1 dist=4.919 feet=0.00,0.00,-15.02 body=0.00,0.46,-19.94
+48350 strike at=roots.opening backs=0 own=1 dist=5.872 feet=0.00,0.00,-14.07 body=0.00,0.46,-19.94
+48620 strike at=roots.opening backs=0 own=1 dist=3.749 feet=0.02,0.00,-16.19 body=0.00,0.46,-19.94
+48948 strike at=roots.rears backs=0 own=0 dist=2.862 feet=0.00,0.00,-17.08 body=0.00,0.46,-19.94
+49484 strike at=roots.opening backs=0 own=1 dist=2.637 feet=0.00,0.00,-17.31 body=0.00,0.46,-19.94
+49484 putBack to=roots.cutWebs backs=0 action=strike
+49484 putBack to=roots.cutWebs backs=0 action=strike
+49485 roots.cutWebs|webs backs=1 dist=1.357 feetZ=-25.64 bodyZ=-27.00
+49793 roots.cutWebs|drop backs=1 dist=2.505 feetZ=-24.50 bodyZ=-27.00
+49847 roots.cutWebs|land backs=1 dist=2.981 feetZ=-24.02 bodyZ=-27.00
+49871 roots.cutWebs|come backs=1 dist=3.176 feetZ=-23.82 bodyZ=-27.00
+50672 roots.rears|come backs=1 dist=2.522 feetZ=-17.58 bodyZ=-20.11
+50741 roots.opening|rear backs=1 dist=2.522 feetZ=-16.87 bodyZ=-19.39
+50765 roots.opening|strike backs=1 dist=2.781 feetZ=-16.61 bodyZ=-19.39
+50795 roots.opening|standOff backs=1 dist=3.084 feetZ=-16.31 bodyZ=-19.39
+21973 strike at=roots.rears backs=0 own=0 dist=4.527 feet=-0.01,0.00,-15.28 body=0.00,0.46,-19.81
+50945 roots.opening|rear backs=1 dist=4.384 feetZ=-15.01 bodyZ=-19.39
+51035 roots.opening|strike backs=1 dist=4.383 feetZ=-15.01 bodyZ=-19.39
+51041 strike at=roots.opening backs=1 own=1 dist=4.383 feet=-0.00,0.00,-15.01 body=0.00,0.46,-19.39
+51065 roots.opening|standOff backs=1 dist=4.383 feetZ=-15.01 bodyZ=-19.39
+51215 roots.opening|rear backs=1 dist=4.383 feetZ=-15.01 bodyZ=-19.39
+51305 roots.opening|strike backs=1 dist=4.383 feetZ=-15.01 bodyZ=-19.39
+51311 strike at=roots.opening backs=1 own=1 dist=4.383 feet=-0.00,0.00,-15.01 body=0.00,0.46,-19.39
+51335 roots.opening|standOff backs=1 dist=4.383 feetZ=-15.01 bodyZ=-19.39
+51485 roots.opening|rear backs=1 dist=4.830 feetZ=-14.56 bodyZ=-19.39
+51575 roots.opening|strike backs=1 dist=5.307 feetZ=-14.09 bodyZ=-19.39
+51581 strike at=roots.opening backs=1 own=1 dist=5.307 feet=0.00,0.00,-14.09 body=0.00,0.46,-19.39
+51605 roots.opening|standOff backs=1 dist=5.242 feetZ=-14.15 bodyZ=-19.39
+51755 roots.opening|rear backs=1 dist=3.964 feetZ=-15.43 bodyZ=-19.39
+51845 roots.opening|strike backs=1 dist=3.010 feetZ=-16.38 bodyZ=-19.39
+51851 strike at=roots.opening backs=1 own=1 dist=2.945 feet=0.02,0.00,-16.45 body=0.00,0.46,-19.39
+51875 roots.opening|standOff backs=1 dist=2.707 feetZ=-16.68 bodyZ=-19.39
+52025 roots.opening|rear backs=1 dist=2.079 feetZ=-17.31 bodyZ=-19.39
+52032 roots.rears|hurt backs=1 dist=2.079 feetZ=-17.31 bodyZ=-19.39
+52056 roots.rears|rear backs=1 dist=2.079 feetZ=-17.31 bodyZ=-19.39
+52146 roots.rears|strike backs=1 dist=2.274 feetZ=-17.12 bodyZ=-19.39
+52152 strike at=roots.rears backs=1 own=0 dist=2.274 feet=0.00,0.00,-17.12 body=0.00,0.46,-19.39
+52152 putBack to=roots.cutWebs backs=1 action=strike
+52152 putBack to=roots.cutWebs backs=1 action=strike
+52153 roots.cutWebs|webs backs=2 dist=1.357 feetZ=-25.64 bodyZ=-27.00
+52509 roots.cutWebs|drop backs=2 dist=2.507 feetZ=-24.49 bodyZ=-27.00
+52563 roots.cutWebs|land backs=2 dist=2.962 feetZ=-24.04 bodyZ=-27.00
+52587 roots.cutWebs|come backs=2 dist=3.179 feetZ=-23.82 bodyZ=-27.00
+53389 roots.rears|come backs=2 dist=0.921 feetZ=-17.58 bodyZ=-18.50
+53390 roots.rears|rear backs=2 dist=0.921 feetZ=-17.58 bodyZ=-18.50
+53457 roots.opening|rear backs=2 dist=1.635 feetZ=-16.86 bodyZ=-18.50
+53458 roots.opening|strike backs=2 dist=1.635 feetZ=-16.86 bodyZ=-18.50
+53488 roots.opening|standOff backs=2 dist=1.960 feetZ=-16.54 bodyZ=-18.50
+53491 roots.rears|hurt backs=2 dist=1.981 feetZ=-16.52 bodyZ=-18.50
+53515 roots.rears|rear backs=2 dist=2.241 feetZ=-16.26 bodyZ=-18.50
+53557 roots.opening|rear backs=2 dist=2.696 feetZ=-15.80 bodyZ=-18.50
+53558 roots.opening|strike backs=2 dist=2.696 feetZ=-15.80 bodyZ=-18.50
+53588 roots.opening|standOff backs=2 dist=3.021 feetZ=-15.48 bodyZ=-18.50
+21973 strike at=roots.rears backs=0 own=0 dist=4.527 feet=-0.01,0.00,-15.28 body=0.00,0.46,-19.81
+54526 roots.rears|hurt backs=2 dist=2.502 feetZ=-16.00 bodyZ=-18.50
+54550 roots.rears|rear backs=2 dist=2.242 feetZ=-16.26 bodyZ=-18.50
+54981 roots.rears|flinch backs=2 dist=1.680 feetZ=-16.82 bodyZ=-18.50
+55029 roots.rears|rear backs=2 dist=1.680 feetZ=-16.82 bodyZ=-18.50
+55126 roots.opening|rear backs=2 dist=1.875 feetZ=-16.63 bodyZ=-18.50
+55127 roots.opening|strike backs=2 dist=1.853 feetZ=-16.65 bodyZ=-18.50
+55157 roots.opening|standOff backs=2 dist=2.026 feetZ=-16.47 bodyZ=-18.50
+55159 roots.fallen|fall backs=2 dist=2.026 feetZ=-16.47 bodyZ=-18.50
+55231 roots.fallen|fallen backs=2 dist=1.983 feetZ=-16.52 bodyZ=-18.50
+58013 roots.far|fallen backs=2 dist=8.707 feetZ=-27.21 bodyZ=-18.50
+stopped: STOP

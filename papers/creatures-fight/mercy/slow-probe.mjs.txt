@@ -1,0 +1,15 @@
+// Scratch: the slower person on a tree whose spider logs each strike that comes out and each putBack (a debug copy, never committed).
+import { resolve } from 'node:path';
+import { runnerImport } from 'vite';
+const root = '/home/user/workspace/ste';
+const imp = async (f) => (await runnerImport(resolve(root, f), { root, configFile: false })).module;
+const fs = await import('node:fs');
+globalThis.__sp = { log: [], stop: Number(process.argv[4] ?? 60) };
+const play = await imp('src/walk/play-node.ts');
+let out = 'ended by itself';
+try {
+  const r = play.runSlowPerson(root, 'out/work/takes/whole.inputs.json', Number(process.argv[3] ?? 0.5), process.argv[5] === 'stands' ? 'stands' : 'all');
+  out = `verdict ${r.verdict}\n` + r.lines.slice(0, 12).join('\n');
+} catch (e) { out = 'stopped: ' + String(e.message).slice(0, 200); }
+fs.writeFileSync(process.argv[2], globalThis.__sp.log.join('\n') + '\n' + out + '\n');
+console.log(globalThis.__sp.log.length, out.slice(0, 80));
