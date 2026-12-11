@@ -1,0 +1,35 @@
+WHO: hero_second_builder
+HEAD: 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (local branch HEAD; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-waters.test.ts tests/scenes/hero-heart-water.test.ts tests/scenes/hero-fallen.test.ts tests/scenes/hero-files.test.ts tests/world/built-rooms.test.ts src/scenes/causeway/sample/bed.test.ts --reporter=default
+started: 12:59:56 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/built-rooms.test.ts (7 tests) 637ms
+     ✓ keeps, as built, what it has as a stand-in: the room wet, the same parts and triangles, the same word, the flat shape hidden  324ms
+ ✓  others  tests/scenes/hero-waters.test.ts (10 tests) 1890ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  496ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  354ms
+     ✓ reaches every point of the path from the first state and from the last  302ms
+     ✓ hinders no step: the open causeway is walked end to end, and the deck keeps the walker off the bed  646ms
+ ✓  others  src/scenes/causeway/sample/bed.test.ts (5 tests) 515ms
+     ✓ is set at the foot of its own box, never scaled, its one file at every tier; the silt covers the whole plan under the box's top, lies at the top beside what stands in the water on it and under the laid heads, and the whole lies under the water; each broken copy is told  474ms
+ ✓  others  tests/scenes/hero-fallen.test.ts (14 tests) 3357ms
+     ✓ hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on  1308ms
+     ✓ hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on  856ms
+     ✓ hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on  667ms
+     ✓ reaches every point of the path from the first state the route stands in  378ms
+ ✓  others  tests/scenes/hero-heart-water.test.ts (7 tests) 38ms
+stdout | tests/scenes/hero-files.test.ts > the causeway's made files on the route, from 'public' > serves every model the scenes ask for, its table and every sheet the table names for it
+public: 61 model files asked on the route; 121 addresses load, 0 stop
+
+ ✓  others  tests/scenes/hero-files.test.ts (2 tests) 314ms
+     ✓ serves every model the scenes ask for, its table and every sheet the table names for it  308ms
+
+ Test Files  6 passed (6)
+      Tests  45 passed (45)
+   Start at  07:59:57
+   Duration  5.40s (transform 2.00s, setup 0ms, import 7.31s, tests 6.75s, environment 1ms)
+
+RC: 0
+ended: 1:00:02 AM MT, Dec 11, 2026

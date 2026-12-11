@@ -1,0 +1,44 @@
+WHO: hero_second_builder
+HEAD: 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (local branch HEAD; tree 3 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/world/plain-water.test.ts tests/world/built-rooms.test.ts tests/world/pool.test.ts tests/world/water-drawn.test.ts tests/scenes/hero-waters.test.ts tests/scenes/hero-heart-water.test.ts src/scenes/heart --reporter=default
+started: 1:01:05 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/world/pool.test.ts (21 tests) 2140ms
+     ✓ is drawn twice for an eye over the water: first the room turned over at the water's line into the mirror, cut a little under that line, then the room with the look's sheets where the drawer's sheet lay; afterwards the group stands as it stood  312ms
+     ✓ stands as it stood also where the draw breaks  437ms
+     ✓ is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays  516ms
+     ✓ is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room  442ms
+ ✓  others  tests/scenes/hero-waters.test.ts (10 tests) 1592ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  349ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  436ms
+     ✓ hinders no step: the open causeway is walked end to end, and the deck keeps the walker off the bed  504ms
+ ✓  others  src/scenes/heart/stone.test.ts (6 tests) 2032ms
+     ✓ is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose, and no grey box of that thing beside it; the file of a thing that the state has taken away is not drawn; a made file whose row of parts.json does not name it is not handed in and its thing stays a grey box  832ms
+     ✓ holds the tree's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of every thing that is cut or taken on the route and off the walker's way, drawn with the stone and with no grey box; a point in the idol's box or on the way is caught  769ms
+ ✓  others  src/scenes/heart/crown.test.ts (8 tests) 700ms
+     ✓ keeps the openings for the light clear of leaves: no point of a leaf of the crown or of the boughs stands in an opening the table names; a leaf point put on an opening's line is caught  380ms
+ ✓  others  tests/world/built-rooms.test.ts (7 tests) 575ms
+     ✓ is what the hook says of a sheet alone that makes its own room wet, and what the hook records for an eye in the room  346ms
+ ✓  others  src/scenes/heart/roots.test.ts (6 tests) 490ms
+ ✓  others  tests/world/plain-water.test.ts (4 tests) 371ms
+     ✓ lies on every sheet the room's water does not hold, in both forms, on nothing else, and is put back  364ms
+ ✓  others  tests/world/water-drawn.test.ts (7 tests) 410ms
+     ✓ is what the hook says: a word on each built sheet, and the sheets without a surface named in what the look left out  352ms
+ ✓  others  src/scenes/heart/heart.test.ts (13 tests) 424ms
+ ✓  others  tests/scenes/hero-heart-water.test.ts (7 tests) 54ms
+stdout | src/scenes/heart/held.test.ts > the far half for a person who holds W: held nowhere (notes n3920, n3937) > W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S
+HELD-FAR 144 walks from 6 starts (roots, flooded, sideroom, heart, roots.rears, setback.roots.cutWebs): 142 come to stand, 2 are set back, 0 still walk after 3000 ticks; 0 held where no sidestep frees him
+
+ ✓  others  src/scenes/heart/held.test.ts (4 tests) 46566ms
+     ✓ W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S  45112ms
+     ✓ fails on a broken copy: with sides on three sides of a start he is held at the one heading that faces them, S freeing him; with sides all round, at every heading, for good  1211ms
+
+ Test Files  11 passed (11)
+      Tests  93 passed (93)
+   Start at  08:01:05
+   Duration  53.46s (transform 2.71s, setup 0ms, import 9.43s, tests 55.35s, environment 1ms)
+
+RC: 0
+ended: 1:01:58 AM MT, Dec 11, 2026
