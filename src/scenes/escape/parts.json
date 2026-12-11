@@ -75,14 +75,23 @@
     },
     {
       "id": "escape.the-swamp-over-the-temple",
-      "name": "The swamp over the temple",
+      "name": "The swamp over the temple (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
       "method": "Rooms that break",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "code",
         "files": [
-          "src/scenes/escape/draw.ts"
-        ]
+          "src/core/draw.ts",
+          "src/scenes/escape/draw.ts",
+          "src/scenes/escape/sinking.ts"
+        ],
+        "planned": {
+          "file": "kit/03-METHOD.md",
+          "heading": "Water",
+          "words": [
+            "one real water surface for each body of water"
+          ]
+        }
       }
     },
     {

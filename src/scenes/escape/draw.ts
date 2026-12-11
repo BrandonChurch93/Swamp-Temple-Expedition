@@ -10,10 +10,10 @@
 // The block of the hall and the flat boat are drawn as their made files (./made.ts), a first built pass; the wave and the waters are grey stand-ins.
 // The torrents through the side walls of the hall (the layout's `changes` for the hall of roots) are dressing, a made file and no thing of the layout:
 // in the scene from the escape's first state on, where they stand in the layout's frame, and lower with the temple once it goes down.
-import type { DrawList, FolderDrawing, PlanPoint, StandIn } from '../../core/draw.ts';
+import { builtWaterOf, type DrawList, type FolderDrawing, type PlanPoint, type StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { drawThings, poseOf, standIn, thingsOf } from '../logrun/blockout.ts';
-import { goesDown, lowered, swampOver } from './sinking.ts';
+import { goesDown, lowered, swamp, swampOver } from './sinking.ts';
 import { bake, dressingOf, madeOf } from './made.ts';
 import { begun, boatBy, boatLeftLanding, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
 
@@ -62,6 +62,10 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
     const places = new Map(thingsOf(world.sources, UNIT).map((thing) => [thing.part, poseOf(thing.solid).p]));
     const things = greyDrawing(part, world).map((thing) => {
       if (thing.is !== 'standin') return thing;
+      // The swamp over the temple is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheets at the same
+      // places, saying they are no stand-in, their surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
+      // on ruling W3; the deputy's note n4037). A first pass, unjudged.
+      if (thing.part === swamp.part) return builtWaterOf(thing);
       const [at, p] = [places.get(thing.part), thing.pose.p];
       return (at && madeOf(world.sources, thing.part, [p[0] - at[0], p[1] - at[1], p[2] - at[2]])) || thing;
     });

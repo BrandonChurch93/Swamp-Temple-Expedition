@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 14,
-    "built": 332,
+    "stand-in": 13,
+    "built": 333,
     "fallback": 0,
     "ended": 2
   },
@@ -13685,7 +13685,7 @@
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
+              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
             },
             {
               "path": "src/scenes/escape/made.ts",
@@ -13727,7 +13727,7 @@
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
+              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
             },
             {
               "path": "src/scenes/escape/made.ts",
@@ -13769,7 +13769,7 @@
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
+              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
             },
             {
               "path": "src/scenes/escape/made.ts",
@@ -13799,7 +13799,7 @@
           "files": [
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
+              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
             }
           ],
           "standInSha256": null,
@@ -13808,25 +13808,41 @@
         },
         {
           "id": "escape.the-swamp-over-the-temple",
-          "name": "The swamp over the temple",
+          "name": "The swamp over the temple (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
           "unit": "escape",
           "usedBy": [],
           "method": "Rooms that break",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
+            "by": "code",
             "script": null,
-            "planned": null,
+            "planned": {
+              "file": "kit/03-METHOD.md",
+              "heading": "Water",
+              "words": [
+                "one real water surface for each body of water"
+              ]
+            },
             "assets": []
           },
           "files": [
             {
+              "path": "src/core/draw.ts",
+              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
+            },
+            {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
+              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
+            },
+            {
+              "path": "src/scenes/escape/sinking.ts",
+              "sha256": "0017bb812aaa53e20b91e7956ccc01459d3f82f1e8ebbe509b24ed8949a83af7"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/escape/draw.ts": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
+          },
           "light": null,
           "fallback": null
         },
@@ -13855,7 +13871,7 @@
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "755ec7336c80c3f56531d62f6d0d5d1995bcc84680c3d90392eeb4c572611c30"
+              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
             },
             {
               "path": "src/scenes/escape/made.ts",
