@@ -1,0 +1,348 @@
+{
+ "site": "/dev/shm/look/build-main",
+ "size": {
+  "width": 480,
+  "height": 270
+ },
+ "browser": "159.0.8154.6",
+ "runs": [
+  {
+   "name": "sideroom.passage",
+   "preset": "sideroom",
+   "state": "standing where the preset sideroom puts the walker, the head turned to the middle of sideroom.water-in-the-side-passage",
+   "sheet": "sideroom.water-in-the-side-passage",
+   "worldDrawn": true,
+   "commit": "3be963e789e60591a30eec339371a38d32f0c140",
+   "frames": [
+    {
+     "frame": 5,
+     "width": 480,
+     "height": 270,
+     "bytesPerPixel": 3,
+     "pageState": {
+      "tick": 10,
+      "preset": "sideroom",
+      "head": {
+       "p": [
+        -4.7,
+        0.44999999999999996,
+        -36.7
+       ],
+       "q": [
+        -0.24184476264797522,
+        -0.6644630243886747,
+        -0.24184476264797522,
+        0.6644630243886747
+       ]
+      },
+      "rig": {
+       "p": [
+        -4.7,
+        -1,
+        -36.7
+       ],
+       "yawDeg": 80.53767779197457
+      },
+      "at": "sideroom.cell",
+      "fault": null
+     },
+     "views": {
+      "clean": {
+       "tick": 10,
+       "diagnostic": null,
+       "set": {
+        "diagnostic": null,
+        "standIn": false
+       },
+       "sha256": "8763b47301ac5dc88a9b769c5e25fef14b1e4a09c6b2b4aca879c0002841ada2",
+       "meanRgb": [
+        44.8,
+        32.3,
+        17.2
+       ],
+       "headTheSame": true
+      },
+      "water": {
+       "tick": 10,
+       "diagnostic": "water",
+       "set": {
+        "diagnostic": "water",
+        "standIn": true
+       },
+       "sha256": "4f05875e1dd5124516a80facc1887c044bfb87d1d32fc92f7b3026a4f043cc7e",
+       "meanRgb": [
+        80.7,
+        116.2,
+        128.1
+       ],
+       "headTheSame": true
+      },
+      "ids": {
+       "tick": 10,
+       "diagnostic": "ids",
+       "set": {
+        "diagnostic": "ids",
+        "standIn": true
+       },
+       "sha256": "0baea4b29fa9451ce0fe46e17ee31056584a511711a18fc6f5146b17a4b06bd1",
+       "meanRgb": [
+        136.9,
+        147.2,
+        144.8
+       ],
+       "headTheSame": true
+      }
+     },
+     "waterView": {
+      "markedPixels": 40351,
+      "percent": 31.14,
+      "box": {
+       "x": [
+        142,
+        337
+       ],
+       "y": [
+        0,
+        269
+       ]
+      },
+      "coloursOfTheMarked": [
+       [
+        "89,203,241",
+        40351
+       ]
+      ],
+      "coloursOfTheFrame": [
+       [
+        "77,77,77",
+        89249
+       ],
+       [
+        "89,203,241",
+        40351
+       ]
+      ]
+     },
+     "idsView": {
+      "coloursOfTheMarked": [
+       [
+        "162,150,185",
+        28236
+       ],
+       [
+        "90,120,199",
+        12115
+       ]
+      ],
+      "coloursOfTheFrame": [
+       [
+        "133,64,64",
+        43443
+       ],
+       [
+        "137,238,182",
+        43358
+       ],
+       [
+        "162,150,185",
+        28236
+       ],
+       [
+        "90,120,199",
+        12115
+       ],
+       [
+        "148,141,232",
+        1174
+       ],
+       [
+        "152,68,137",
+        1074
+       ],
+       [
+        "102,236,175",
+        104
+       ],
+       [
+        "155,232,238",
+        90
+       ],
+       [
+        "159,158,226",
+        6
+       ]
+      ],
+      "expected": {
+       "flooded.water-of-the-flooded-room": {
+        "linear": [
+         0.4117647058823529,
+         0.5470588235294118,
+         0.9088235294117647
+        ],
+        "srgbBytes": [
+         172,
+         195,
+         244
+        ],
+        "linearAsBytes": [
+         105,
+         140,
+         232
+        ]
+       },
+       "sideroom.water-in-the-side-passage": {
+        "linear": [
+         0.7411764705882353,
+         0.6882352941176471,
+         0.8441176470588235
+        ],
+        "srgbBytes": [
+         223,
+         216,
+         237
+        ],
+        "linearAsBytes": [
+         189,
+         176,
+         215
+        ]
+       },
+       "heart.water-at-the-foot-of-the-steps": {
+        "linear": [
+         0.8764705882352941,
+         0.7676470588235295,
+         0.45
+        ],
+        "srgbBytes": [
+         241,
+         227,
+         179
+        ],
+        "linearAsBytes": [
+         224,
+         196,
+         115
+        ]
+       },
+       "heart.puddle-in-front-of-the-altar": {
+        "linear": [
+         0.6852941176470588,
+         0.2529411764705882,
+         0.5029411764705882
+        ],
+        "srgbBytes": [
+         216,
+         138,
+         188
+        ],
+        "linearAsBytes": [
+         175,
+         65,
+         128
+        ]
+       }
+      }
+     },
+     "clean": {
+      "whole": [
+       44.8,
+       32.3,
+       17.2
+      ],
+      "atTheMarked": [
+       69,
+       42.6,
+       18.9
+      ],
+      "notMarked": [
+       33.9,
+       27.7,
+       16.5
+      ],
+      "byIdsColour": [
+       {
+        "idsColour": "162,150,185",
+        "pixels": 28236,
+        "box": {
+         "x": [
+          142,
+          337
+         ],
+         "y": [
+          86,
+          269
+         ]
+        },
+        "cleanMeanRgb": [
+         80.3,
+         48.8,
+         21.4
+        ],
+        "cleanLumaLowMedianHigh": [
+         33.4,
+         53.8,
+         71.3
+        ],
+        "cleanDistinctColours": 198,
+        "cleanMostCommon": [
+         [
+          "100,60,26",
+          1099
+         ],
+         [
+          "101,61,26",
+          911
+         ],
+         [
+          "103,62,27",
+          826
+         ]
+        ]
+       },
+       {
+        "idsColour": "90,120,199",
+        "pixels": 12115,
+        "box": {
+         "x": [
+          164,
+          315
+         ],
+         "y": [
+          0,
+          85
+         ]
+        },
+        "cleanMeanRgb": [
+         42.8,
+         28.1,
+         13
+        ],
+        "cleanLumaLowMedianHigh": [
+         27.5,
+         29.9,
+         34.6
+        ],
+        "cleanDistinctColours": 46,
+        "cleanMostCommon": [
+         [
+          "39,26,12",
+          1481
+         ],
+         [
+          "43,28,13",
+          1020
+         ],
+         [
+          "42,28,13",
+          961
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "notes": []
+  }
+ ]
+}

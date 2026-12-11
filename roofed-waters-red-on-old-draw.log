@@ -1,0 +1,152 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯ |others| tests/world/roofed-waters.test.ts (7 tests | 6 failed) 28ms
+     ✓ the layout gives each room one water, the part its row names 2ms
+     × flooded: its water once, a built sheet in the layout's shape and at its place, nowhere a stand-in: at rest, at every state of the table and with the temple down 9ms
+     × sideroom: its water once, a built sheet in the layout's shape and at its place, nowhere a stand-in: at rest, at every state of the table and with the temple down 2ms
+     × flooded: fails on a broken copy: the stand-in sheet it was, no sheet, two sheets, both kinds, lower, half as wide, tilted, of another part, the flag true 2ms
+     × sideroom: fails on a broken copy: the stand-in sheet it was, no sheet, two sheets, both kinds, lower, half as wide, tilted, of another part, the flag true 1ms
+     × flooded: the water's row reads built, by code, and carries its note; the scenes' check names nothing of it, and names the row as it read 7ms
+     × sideroom: the water's row reads built, by code, and carries its note; the scenes' check names nothing of it, and names the row as it read 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/world/roofed-waters.test.ts > the two waters under a roof are handed in as built sheets > flooded: its water once, a built sheet in the layout's shape and at its place, nowhere a stand-in: at rest, at every state of the table and with the temple down
+AssertionError: flooded, at rest: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "flooded.water-of-the-flooded-room is drawn as a stand-in",
++   "flooded.water-of-the-flooded-room is no built sheet: it is \"standin\"",
++ ]
+
+ ❯ tests/world/roofed-waters.test.ts:109:64
+    107|     expect(room.lists.length).toBeGreaterThan(3);
+    108|     for (const [id, list, down] of room.lists) {
+    109|       expect(handInFaults(room, list, down), `${unit}, ${id}`).toEqual…
+       |                                                                ^
+    110|       expect(faultsOf(list, units), `${unit}, ${id}`).toEqual([]);
+    111|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |others| tests/world/roofed-waters.test.ts > the two waters under a roof are handed in as built sheets > sideroom: its water once, a built sheet in the layout's shape and at its place, nowhere a stand-in: at rest, at every state of the table and with the temple down
+AssertionError: sideroom, at rest: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "sideroom.water-in-the-side-passage is drawn as a stand-in",
++   "sideroom.water-in-the-side-passage is no built sheet: it is \"standin\"",
++ ]
+
+ ❯ tests/world/roofed-waters.test.ts:109:64
+    107|     expect(room.lists.length).toBeGreaterThan(3);
+    108|     for (const [id, list, down] of room.lists) {
+    109|       expect(handInFaults(room, list, down), `${unit}, ${id}`).toEqual…
+       |                                                                ^
+    110|       expect(faultsOf(list, units), `${unit}, ${id}`).toEqual([]);
+    111|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |others| tests/world/roofed-waters.test.ts > the two waters under a roof are handed in as built sheets > flooded: fails on a broken copy: the stand-in sheet it was, no sheet, two sheets, both kinds, lower, half as wide, tilted, of another part, the flag true
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "flooded.water-of-the-flooded-room is drawn as a stand-in",
++   "flooded.water-of-the-flooded-room is no built sheet: it is \"standin\"",
++ ]
+
+ ❯ tests/world/roofed-waters.test.ts:123:38
+    121|     const room = roomOf(unit);
+    122|     const [, list] = room.lists[0];
+    123|     expect(handInFaults(room, list)).toEqual([]);
+       |                                      ^
+    124|     const broken: [string, DrawList][] = [
+    125|       ['the stand-in sheet it was', withSheet(list, (s) => [asItWas(s)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |others| tests/world/roofed-waters.test.ts > the two waters under a roof are handed in as built sheets > sideroom: fails on a broken copy: the stand-in sheet it was, no sheet, two sheets, both kinds, lower, half as wide, tilted, of another part, the flag true
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "sideroom.water-in-the-side-passage is drawn as a stand-in",
++   "sideroom.water-in-the-side-passage is no built sheet: it is \"standin\"",
++ ]
+
+ ❯ tests/world/roofed-waters.test.ts:123:38
+    121|     const room = roomOf(unit);
+    122|     const [, list] = room.lists[0];
+    123|     expect(handInFaults(room, list)).toEqual([]);
+       |                                      ^
+    124|     const broken: [string, DrawList][] = [
+    125|       ['the stand-in sheet it was', withSheet(list, (s) => [asItWas(s)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |others| tests/world/roofed-waters.test.ts > the two waters under a roof are handed in as built sheets > flooded: the water's row reads built, by code, and carries its note; the scenes' check names nothing of it, and names the row as it read
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "flooded.water-of-the-flooded-room is not a stand-in",
++   "flooded.water-of-the-flooded-room is drawn as a stand-in sheet of water and its row reads \"built\", made by \"code\"",
++ ]
+
+ ❯ tests/world/roofed-waters.test.ts:152:59
+    150|     expect(row.madeOf.files).toEqual(['src/core/draw.ts', `src/scenes/…
+    151|     expect(row.name).toBe(`${watersOf(unit)[0].name}${NOTE}`);
+    152|     expect(partsFaults(unit, lists, file).filter(ofPart)).toEqual([]);
+       |                                                           ^
+    153|     // The broken copy: the row as it read, a stand-in, while the room…
+    154|     const old = { ...file, parts: file.parts.map((p) => (p.id === room…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |others| tests/world/roofed-waters.test.ts > the two waters under a roof are handed in as built sheets > sideroom: the water's row reads built, by code, and carries its note; the scenes' check names nothing of it, and names the row as it read
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "sideroom.water-in-the-side-passage is not a stand-in",
++   "sideroom.water-in-the-side-passage is drawn as a stand-in sheet of water and its row reads \"built\", made by \"code\"",
++ ]
+
+ ❯ tests/world/roofed-waters.test.ts:152:59
+    150|     expect(row.madeOf.files).toEqual(['src/core/draw.ts', `src/scenes/…
+    151|     expect(row.name).toBe(`${watersOf(unit)[0].name}${NOTE}`);
+    152|     expect(partsFaults(unit, lists, file).filter(ofPart)).toEqual([]);
+       |                                                           ^
+    153|     // The broken copy: the row as it read, a stand-in, while the room…
+    154|     const old = { ...file, parts: file.parts.map((p) => (p.id === room…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  09:00:58
+   Duration  1.76s (transform 719ms, setup 0ms, import 1.52s, tests 28ms, environment 0ms)
+

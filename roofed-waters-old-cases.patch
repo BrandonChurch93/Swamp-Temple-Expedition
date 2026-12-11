@@ -1,0 +1,355 @@
+diff --git a/src/scenes/flooded/flooded.test.ts b/src/scenes/flooded/flooded.test.ts
+index 8ad86d198..ac32e6e45 100644
+--- a/src/scenes/flooded/flooded.test.ts
++++ b/src/scenes/flooded/flooded.test.ts
+@@ -4,13 +4,13 @@
+ import { readFileSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import type { DrawList } from '../../core/draw.ts';
++import { builtWaterOf, type DrawList, type StandIn } from '../../core/draw.ts';
+ import { readWalkSources } from '../../walk/sources-node.ts';
+ import type { Place, WorldState } from '../../walk/contract.ts';
+ import { inside, topOf } from '../../walk/geometry.ts';
+ import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
+ import { placeOf } from '../../walk/step.ts';
+-import { areaOf, boundsOf, groundOf, partRows, routeAreas, slotAt, statesOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
++import { areaOf, boundsOf, groundOf, partRows, routeAreas, slotAt, standIn, statesOf, thingsOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
+ import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
+ import { drawing as page } from './draw.ts';
+ import { greyOf, handedIn } from './made.ts';
+@@ -35,7 +35,15 @@ function pulledAt(state: string): Record<string, Moved> {
+  * The room's drawing as the checks that every folder shares read it: each made shape swapped for the grey stand-in
+  * of its thing, moved as the made shape is moved (./made.ts). `made.test.ts` holds the made shapes themselves.
+  */
+-const drawing: typeof page = { ...page, draw: (part, tick, w) => greyOf(sources, page.draw(part, tick, w)) };
++const drawing: typeof page = { ...page, draw: (part, tick, w) => sheetAsGrey(greyOf(sources, page.draw(part, tick, w))) };
++// THE WATER (the lead's water rule on ruling W3, his word of Dec 11, 2026, 1:16 AM MT; the helper's note n4030). The
++// room's water is handed in as a built sheet (src/core/draw.ts, `builtWaterOf`): for the same checks it is read here
++// as the stand-in sheet it was made from, and the first test below holds the built sheet to the layout's own sheet,
++// once and nowhere as a stand-in.
++const sheetAsGrey = (list: DrawList): DrawList => list.map((t) => (t.is === 'water' ? ({ ...t, is: 'standin', standIn: true } as StandIn) : t));
++/** The room's waters as world/layout.json has them, and the parts they are of. */
++const waters = thingsOf(sources, UNIT).filter((t) => t.solid.kind === KIND.water);
++const waterParts = waters.map((t) => t.part);
+ const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true, share: 1 };
+ 
+ describe('the flooded room, drawn', () => {
+@@ -43,6 +51,10 @@ describe('the flooded room, drawn', () => {
+     expect(sinkers.length).toBe(2);
+     expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world))).toEqual([]);
+     expect(drawnFaults(sources, UNIT, drawing.draw(sunkSlot, 0, world), down)).toEqual([]);
++    // The water stands in the page's own drawing once: the built form of the layout's sheet, at the same place and in the same shape, and nowhere as a stand-in.
++    expect(waters.length).toBe(1);
++    expect(page.draw(undefined, 0, world).filter((t) => t.is === 'water')).toEqual(waters.map((t) => builtWaterOf(standIn(t))));
++    expect(page.draw(undefined, 0, world).filter((t) => (t.is === 'standin' || t.is === 'model') && waterParts.includes(t.part))).toEqual([]);
+   });
+   it('fails on a broken copy: one thing moved, one left out, a sunk door read as standing', () => {
+     const list = drawing.draw(undefined, 0, world);
+@@ -62,7 +74,7 @@ describe('the flooded room, drawn', () => {
+     // A row of a thing that the page draws as its made file reads built (`made.test.ts` holds those rows); the
+     // list of the layout is held with each such row read as the row it began as.
+     const asked = partRows(sources, UNIT);
+-    const began = { ...file, parts: file.parts.map((row: { id: string }) => (handedIn.some((r) => r.part === row.id) ? asked.parts.find((r) => r.id === row.id) ?? row : row)) };
++    const began = { ...file, parts: file.parts.map((row: { id: string }) => (handedIn.some((r) => r.part === row.id) || waterParts.includes(row.id) ? asked.parts.find((r) => r.id === row.id) ?? row : row)) };
+     expect(partsFaults(sources, UNIT, began, list)).toEqual([]);
+     expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.slice(1) }, list)).not.toEqual([]);
+     // The broken copy: the file as it lies reads as no list of stand-ins alone once a row reads built.
+diff --git a/src/scenes/flooded/made.test.ts b/src/scenes/flooded/made.test.ts
+index 028d8a0da..cfb88ee59 100644
+--- a/src/scenes/flooded/made.test.ts
++++ b/src/scenes/flooded/made.test.ts
+@@ -20,7 +20,7 @@ const sources = readWalkSources(ROOT);
+ const world = makeWorld(sources, [system]);
+ const showcase = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as {
+   repo: { hostedFileMaxMb: number }; tiers: Record<string, unknown>; look: { file: string }; world: { layout: { path: string } };
+-  tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; folders: { scenes: string } } };
++  tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; codeMade: string; folders: { scenes: string } } };
+   units: Record<string, { build: { models: string; files?: Record<string, string>; proudM: number; leavesM?: Record<string, number>; leavesOverEyeM: number } }>;
+ };
+ const build = showcase.units[UNIT].build;
+@@ -35,6 +35,8 @@ const built = Object.keys(showcase.tools.parts.madeBy).find((state) => showcase.
+ const drawFile = `${showcase.tools.parts.folders.scenes}/${UNIT}/draw.ts`;
+ const waits = Object.keys(showcase.tools.parts.madeBy)[0];
+ const file = JSON.parse(readFileSync(resolve(__dirname, 'parts.json'), 'utf8')) as { unit: string; parts: { id: string; state: string; madeOf: { by: string; files: string[]; script?: { branch?: string; commit?: string; path?: string } } }[] };
++/** The parts the page draws as built sheets of water at rest (src/core/draw.ts, `builtWaterOf`): the room's water. */
++const waterParts = drawing.draw(undefined, 0, world).filter((t) => t.is === 'water').map((t) => t.part);
+ const models = (list: DrawList): BuiltModel[] => list.flatMap((t) => (t.is === 'model' ? [t] : []));
+ const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true, share: 1 };
+ const sha = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
+@@ -222,6 +224,8 @@ describe('the made shapes of the flooded room', () => {
+   it('keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught', () => {
+     const builtFaults = (rows: typeof file.parts): string[] => rows.flatMap((row) => {
+       const made = handedInBy({ parts: rows }).find((r) => r.part === row.id);
++      // A water the room draws as a built sheet reads built, by code, and names no script (ruling W3; the lead's water rule, the helper's note n4030).
++      if (!made && waterParts.includes(row.id)) return row.state === built && row.madeOf.by === showcase.tools.parts.codeMade && !row.madeOf.script ? [] : [`${row.id}: it is drawn as a built sheet of water and its row does not read ${built}, by code`];
+       if (!made) return row.state === built ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
+       const out: string[] = [];
+       if (!row.madeOf.files.includes(tablePath) || !row.madeOf.files.includes(drawFile)) out.push(`${row.id}: its row does not name the bake's table and the drawing`);
+@@ -246,8 +250,11 @@ describe('the made shapes of the flooded room', () => {
+     expect(builtFaults(file.parts.map((row, i) => (i === waiting ? { ...row, madeOf: { ...row.madeOf, script: { branch: 'b', commit: 'c', path: 'p' } } } : row)))).not.toEqual([]);
+     expect(builtFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, files: row.madeOf.files.filter((f) => f !== tablePath) } })))).not.toEqual([]);
+     expect(builtFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, script: {} } })))).not.toEqual([]);
+-    const grey = file.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id));
++    const grey = file.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id) && !waterParts.includes(row.id));
+     expect(builtFaults(file.parts.map((row, i) => (i === grey ? { ...row, state: built } : row)))).not.toEqual([]);
++    // The broken copy of the water's row: read as the stand-in it was, while the room draws it as a built sheet. And the room draws one such water.
++    expect(waterParts.length).toBe(1);
++    expect(builtFaults(file.parts.map((row) => (waterParts.includes(row.id) ? { ...row, state: waits, madeOf: { ...row.madeOf, by: waits } } : row)))).toEqual([`${waterParts[0]}: it is drawn as a built sheet of water and its row does not read ${built}, by code`]);
+   });
+   it('flags each made file whose row reads stand-in and no made file of a row that reads built, at rest and with the far door sunk; a row whose word is turned turns the flag', () => {
+     const stateOf = (part: string): string | undefined => file.parts.find((row) => row.id === part)?.state;
+diff --git a/src/scenes/sideroom/made.test.ts b/src/scenes/sideroom/made.test.ts
+index fb4fc8330..c2bb3643b 100644
+--- a/src/scenes/sideroom/made.test.ts
++++ b/src/scenes/sideroom/made.test.ts
+@@ -21,7 +21,7 @@ const sources = readWalkSources(ROOT);
+ const world = makeWorld(sources, [system]);
+ const showcase = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as {
+   repo: { hostedFileMaxMb: number }; tiers: Record<string, unknown>; look: { file: string };
+-  tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; folders: { scenes: string } } };
++  tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; codeMade: string; folders: { scenes: string } } };
+ };
+ const build = madeBuildOf(sources);
+ const tablePath = build.models;
+@@ -33,6 +33,8 @@ const drawFile = `${showcase.tools.parts.folders.scenes}/${UNIT}/draw.ts`;
+ const surfaces = Object.keys((JSON.parse(readFileSync(resolve(ROOT, showcase.look.file), 'utf8')) as { surfaces: { byName: Record<string, unknown> } }).surfaces.byName);
+ type Row = { id: string; state: string; madeOf: { by: string; files: string[]; script?: { branch?: string; commit?: string; path?: string } } };
+ const file = JSON.parse(readFileSync(resolve(__dirname, 'parts.json'), 'utf8')) as { unit: string; parts: Row[] };
++/** The parts the page draws as built sheets of water at rest (src/core/draw.ts, `builtWaterOf`): the room's water. */
++const waterParts = drawing.draw(undefined, 0, world).filter((t) => t.is === 'water').map((t) => t.part);
+ const models = (list: DrawList): BuiltModel[] => list.flatMap((t) => (t.is === 'model' ? [t] : []));
+ const sha = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
+ 
+@@ -158,6 +160,8 @@ describe('the made shapes of the side room', () => {
+   it('keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught', () => {
+     const rowFaults = (rows: Row[]): string[] => rows.flatMap((row) => {
+       const made = handedInBy({ parts: rows }).find((r) => r.part === row.id);
++      // A water the room draws as a built sheet reads built, by code, and names no script (ruling W3; the lead's water rule, the helper's note n4030).
++      if (!made && waterParts.includes(row.id)) return row.state === built && row.madeOf.by === showcase.tools.parts.codeMade && !row.madeOf.script ? [] : [`${row.id}: it is drawn as a built sheet of water and its row does not read ${built}, by code`];
+       if (!made) return row.state === built ? [`${row.id}: it reads ${built} and no made file is handed in for it`] : [];
+       const out: string[] = [];
+       if (!row.madeOf.files.includes(tablePath) || !row.madeOf.files.includes(drawFile)) out.push(`${row.id}: its row does not name the bake's table and the drawing`);
+@@ -178,8 +182,14 @@ describe('the made shapes of the side room', () => {
+     expect(rowFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, files: row.madeOf.files.filter((f) => f !== tablePath) } })))).not.toEqual([]);
+     expect(rowFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, script: {} } })))).not.toEqual([]);
+     expect(rowFaults(file.parts.map((row, i, all) => (i === all.findIndex((x) => x.state === built && handedIn.some((r) => r.part === x.id)) ? { ...row, madeOf: { ...row.madeOf, script: {} } } : row)))).not.toEqual([]);
+-    const grey = file.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id));
+-    expect(rowFaults(file.parts.map((row, i) => (i === grey ? { ...row, state: built } : row)))).not.toEqual([]);
++    // Every row of the side room with no made file is its water, which reads built by the exception above: the copy is that
++    // row under an id the room draws nothing for, and it is caught as a row with no made file that reads built was.
++    expect(file.parts.filter((row) => !handedIn.some((r) => r.part === row.id)).map((row) => row.id)).toEqual(waterParts);
++    const stranger: Row = { ...file.parts.find((row) => waterParts.includes(row.id))!, id: `${UNIT}.no-thing-of-the-layout` };
++    expect(rowFaults([...file.parts, stranger])).toEqual([`${stranger.id}: it reads ${built} and no made file is handed in for it`]);
++    // The broken copy of the water's row: read as the stand-in it was, while the room draws it as a built sheet. And the room draws one such water.
++    expect(waterParts.length).toBe(1);
++    expect(rowFaults(file.parts.map((row) => (waterParts.includes(row.id) ? { ...row, state: waits, madeOf: { ...row.madeOf, by: waits } } : row)))).toEqual([`${waterParts[0]}: it is drawn as a built sheet of water and its row does not read ${built}, by code`]);
+   });
+   it('flags each made file whose row reads stand-in and no made file of a row that reads built, as the page draws the room and as the grey reading gives it back; a row whose word is turned turns the flag', () => {
+     const stateOf = (part: string): string | undefined => file.parts.find((row) => row.id === part)?.state;
+diff --git a/src/scenes/sideroom/sideroom.test.ts b/src/scenes/sideroom/sideroom.test.ts
+index a773791c0..c76161af0 100644
+--- a/src/scenes/sideroom/sideroom.test.ts
++++ b/src/scenes/sideroom/sideroom.test.ts
+@@ -4,10 +4,11 @@
+ import { readFileSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import type { DrawList } from '../../core/draw.ts';
++import { builtWaterOf, type DrawList, type StandIn } from '../../core/draw.ts';
+ import { readWalkSources } from '../../walk/sources-node.ts';
+ import { makeWorld } from '../../walk/state.ts';
+-import { areaOf, groundOf, partRows, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
++import { areaOf, groundOf, partRows, slotAt, standIn, statesOf, thingsOf, walkedInto } from '../logrun/blockout.ts';
++import { KIND } from '../logrun/words.ts';
+ import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt } from '../logrun/checks.ts';
+ import { takeReaches, takesOf } from '../logrun/takes.ts';
+ import { drawing as page } from './draw.ts';
+@@ -23,11 +24,23 @@ const area = areaOf(sources, UNIT);
+  * The room's drawing as the checks that every folder shares read it: each made shape swapped for the grey stand-in
+  * of its thing, moved as the made shape is moved (./made.ts). `made.test.ts` holds the made shapes themselves.
+  */
+-const drawing: typeof page = { ...page, draw: (part, tick, w) => greyOf(sources, page.draw(part, tick, w)) };
++const drawing: typeof page = { ...page, draw: (part, tick, w) => sheetAsGrey(greyOf(sources, page.draw(part, tick, w))) };
++// THE WATER (the lead's water rule on ruling W3, his word of Dec 11, 2026, 1:16 AM MT; the helper's note n4030). The
++// room's water is handed in as a built sheet (src/core/draw.ts, `builtWaterOf`): for the same checks it is read here
++// as the stand-in sheet it was made from, and the first test below holds the built sheet to the layout's own sheet,
++// once and nowhere as a stand-in.
++const sheetAsGrey = (list: DrawList): DrawList => list.map((t) => (t.is === 'water' ? ({ ...t, is: 'standin', standIn: true } as StandIn) : t));
++/** The room's waters as world/layout.json has them, and the parts they are of. */
++const waters = thingsOf(sources, UNIT).filter((t) => t.solid.kind === KIND.water);
++const waterParts = waters.map((t) => t.part);
+ 
+ describe('the side room, drawn', () => {
+   it('draws every thing of the layout at its size and place', () => {
+     expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world))).toEqual([]);
++    // The water stands in the page's own drawing once: the built form of the layout's sheet, at the same place and in the same shape, and nowhere as a stand-in.
++    expect(waters.length).toBe(1);
++    expect(page.draw(undefined, 0, world).filter((t) => t.is === 'water')).toEqual(waters.map((t) => builtWaterOf(standIn(t))));
++    expect(page.draw(undefined, 0, world).filter((t) => (t.is === 'standin' || t.is === 'model') && waterParts.includes(t.part))).toEqual([]);
+   });
+   it('fails on a broken copy: one thing moved, one left out', () => {
+     const list = drawing.draw(undefined, 0, world);
+@@ -48,7 +61,7 @@ describe('the side room, drawn', () => {
+     // A row of a thing that the page draws as its made file names that file beside the drawing (`made.test.ts`
+     // holds those rows); the list of the layout is held with each such row read as the row it began as.
+     const asked = partRows(sources, UNIT);
+-    const began = { ...file, parts: file.parts.map((row: { id: string }) => (handedIn.some((r) => r.part === row.id) ? asked.parts.find((r) => r.id === row.id) ?? row : row)) };
++    const began = { ...file, parts: file.parts.map((row: { id: string }) => (handedIn.some((r) => r.part === row.id) || waterParts.includes(row.id) ? asked.parts.find((r) => r.id === row.id) ?? row : row)) };
+     expect(partsFaults(sources, UNIT, began, list)).toEqual([]);
+     expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.slice(1) }, list)).not.toEqual([]);
+     // The broken copy: the file as it lies is no list of plain stand-ins once a row names a made file.
+diff --git a/tests/scenes/room-water-flooded.test.ts b/tests/scenes/room-water-flooded.test.ts
+index 11cce710d..00a8972ad 100644
+--- a/tests/scenes/room-water-flooded.test.ts
++++ b/tests/scenes/room-water-flooded.test.ts
+@@ -1,11 +1,12 @@
+ // The flooded room's water, to play (the lead's ruling of Dec 10, 2026, 5:29 PM MT: waters are built to play, not
+-// to look good). The folder draws it as ONE flat stand-in sheet at the level world/layout.json gives the room's
++// to look good). The folder draws it as ONE flat built sheet (src/core/draw.ts, `builtWaterOf`) at the level world/layout.json gives the room's
+ // water, and the walker wades it as the walk's table says: waist-deep at the foot of the stair, at the wading
+ // speed, with the wading step, and under its surface with his eyes. Each case also shows a broken copy failing.
+-// Nothing here draws a picture; the row stays a stand-in.
++// Nothing here draws a picture; the row reads built, by code: a first pass, unjudged (the lead's water rule on ruling W3;
++// the helper's note n4030).
+ import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import type { DrawList, StandIn } from '../../src/core/draw.ts';
++import type { BuiltWater, DrawList, StandIn } from '../../src/core/draw.ts';
+ import type { Ground, System } from '../../src/walk/contract.ts';
+ import { readWalkSources } from '../../src/walk/sources-node.ts';
+ import { makeWorld } from '../../src/walk/state.ts';
+@@ -23,9 +24,9 @@ const area = areaOf(sources, UNIT);
+ const water = layoutWater(sources, UNIT, KIND.water);
+ const groundOfRoom = system.ground!;
+ const ground = groundOfRoom(sources);
+-const isSheet = (t: DrawList[number]): t is StandIn => t.is === 'standin' && t.shape.kind === 'water';
++const isSheet = (t: DrawList[number]): t is BuiltWater => t.is === 'water';
+ /** A copy of the list with its sheet of water changed. */
+-const withSheet = (list: DrawList, change: (sheet: StandIn) => DrawList): DrawList => list.flatMap((t) => (isSheet(t) ? change(t) : [t]));
++const withSheet = (list: DrawList, change: (sheet: BuiltWater) => DrawList): DrawList => list.flatMap((t) => (isSheet(t) ? change(t) : [t]));
+ /** A copy of the room's system whose ground hands the walk other waters. */
+ const withWaters = (change: (waters: Ground['waters']) => Ground['waters']): System => ({ ...system, ground: (s) => { const g = groundOfRoom(s); return { ...g, waters: change(g.waters) }; } }) as System;
+ // The way: from the preset at the foot of the stair up the stair out of the water, down again, and along the
+@@ -39,24 +40,24 @@ describe('the flooded room\'s water, drawn to play', () => {
+     expect(water.part).toBe('flooded.water-of-the-flooded-room');
+   });
+ 
+-  it('is one flat stand-in sheet at the layout\'s level, as far as the layout\'s water reaches, at rest and at every state of the room, and the walk is handed the same water', () => {
++  it('is one flat built sheet at the layout\'s level, as far as the layout\'s water reaches, at rest and at every state of the room, and the walk is handed the same water', () => {
+     const slots: (FloodedSlot | undefined)[] = [undefined, { ...mechanism.rest(world), sunk: true, share: 1 }, ...statesOf(world.table, sources, UNIT).map((state) => slotAt(mechanism, world, cfg.seed, state.id))];
+     expect(slots.length).toBeGreaterThan(3);
+     for (const slot of slots) expect(sheetFaults(water, drawing.draw(slot, 0, world), ground), slot?.at ?? 'at rest').toEqual([]);
+   });
+ 
+-  it('fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as built; a walk handed no water, or water lower', () => {
++  it('fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as a stand-in; a walk handed no water, or water lower', () => {
+     const list = drawing.draw(undefined, 0, world);
+     expect(sheetFaults(water, list, ground)).toEqual([]);
+     const broken: [string, DrawList][] = [
+       ['no sheet', withSheet(list, () => [])],
+       ['two sheets', withSheet(list, (s) => [s, s])],
+       ['lower', withSheet(list, (s) => [{ ...s, pose: { ...s.pose, p: [s.pose.p[0], s.pose.p[1] - 0.5, s.pose.p[2]] } }])],
+-      ['half as wide', withSheet(list, (s) => [{ ...s, shape: s.shape.kind === 'water' ? { ...s.shape, outline: s.shape.outline.map(([x, z]) => [x / 2, z] as const) } : s.shape } as StandIn])],
++      ['half as wide', withSheet(list, (s) => [{ ...s, shape: { ...s.shape, outline: s.shape.outline.map(([x, z]) => [x / 2, z] as const) } } as BuiltWater])],
+       ['tilted', withSheet(list, (s) => [{ ...s, pose: { ...s.pose, q: [Math.sin(0.05), 0, 0, Math.cos(0.05)] } }])],
+       ['of another part', withSheet(list, (s) => [{ ...s, part: `${s.part}-2` }])],
+-      ['no stand-in flag', withSheet(list, (s) => [{ ...s, standIn: false } as unknown as StandIn])],
+-      ['handed as built', withSheet(list, (s) => [{ ...s, is: 'water' } as unknown as StandIn])],
++      ['the flag true', withSheet(list, (s) => [{ ...s, standIn: true } as unknown as BuiltWater])],
++      ['handed as a stand-in', withSheet(list, (s) => [{ ...s, is: 'standin', standIn: true } as unknown as StandIn])],
+     ];
+     for (const [name, copy] of broken) expect(sheetFaults(water, copy, ground), name).not.toEqual([]);
+     expect(sheetFaults(water, list, { waters: [] })).not.toEqual([]);
+diff --git a/tests/scenes/room-water-sideroom.test.ts b/tests/scenes/room-water-sideroom.test.ts
+index ecee3fa28..c406271b2 100644
+--- a/tests/scenes/room-water-sideroom.test.ts
++++ b/tests/scenes/room-water-sideroom.test.ts
+@@ -1,9 +1,10 @@
+ // The side passage's water, to play (the lead's ruling of Dec 10, 2026, 5:29 PM MT: waters are built to play, not
+-// to look good). The side room's folder draws it as ONE flat stand-in sheet at the level world/layout.json gives it,
++// to look good). The side room's folder draws it as ONE flat built sheet (src/core/draw.ts, `builtWaterOf`) at the level world/layout.json gives it,
+ // which is the flooded room's level: one surface through the doorway, with no gap between the two waters. The
+ // walker wades it as the walk's table says: from the dry cell down the steps into it, deeper step by step to
+ // waist-deep, and on through the doorway into the flooded room and back. Each case also shows a broken copy
+-// failing. Nothing here draws a picture; the row stays a stand-in.
++// failing. Nothing here draws a picture; the row reads built, by code: a first pass, unjudged (the lead's water rule on
++// ruling W3; the helper's note n4030).
+ import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+ import type { Ground, System } from '../../src/walk/contract.ts';
+@@ -44,14 +45,14 @@ describe('the side passage\'s water, drawn to play', () => {
+     expect(water.max[1]).toBeLessThanOrEqual(roomWater.max[1]);
+   });
+ 
+-  it('is one flat stand-in sheet at the layout\'s level, as far as the layout\'s water reaches, at rest and at every state of the room, and the walk is handed the same water', () => {
++  it('is one flat built sheet at the layout\'s level, as far as the layout\'s water reaches, at rest and at every state of the room, and the walk is handed the same water', () => {
+     const states = statesOf(world.table, sources, UNIT);
+     expect(states.length).toBeGreaterThan(0);
+     expect(sheetFaults(water, drawing.draw(undefined, 0, world), ground)).toEqual([]);
+     for (const state of states) expect(sheetFaults(water, drawing.draw(slotAt(mechanism, world, cfg.seed, state.id), 0, world), ground), state.id).toEqual([]);
+   });
+ 
+-  it('fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as built; a walk handed no water, or water lower', () => {
++  it('fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as a stand-in; a walk handed no water, or water lower', () => {
+     const list = drawing.draw(undefined, 0, world);
+     const broken = brokenSheets(list);
+     expect(broken.length).toBe(8);
+diff --git a/tests/scenes/room-water.ts b/tests/scenes/room-water.ts
+index ec206bc7c..050f0989b 100644
+--- a/tests/scenes/room-water.ts
++++ b/tests/scenes/room-water.ts
+@@ -2,7 +2,9 @@
+ // world/layout.json gives it, over the water the walk is handed, and the walker wades it as the walk's table says.
+ // The tests of the two rooms (./room-water-flooded.test.ts, ./room-water-sideroom.test.ts) feed these the folder's
+ // own drawing and system, and broken copies of them. Nothing here draws a picture, and nothing here says how the
+-// water looks: a sheet is a grey stand-in until its row says otherwise.
++// water looks. Since the lead's water rule on ruling W3 (his word of Dec 11, 2026, 1:16 AM MT; the helper's note n4030)
++// the sheet is handed in by the contract's built form (src/core/draw.ts, `builtWaterOf`) and its row reads built: a
++// first pass, unjudged.
+ import type { BuiltWater, DrawList, StandIn } from '../../src/core/draw.ts';
+ import type { Ground, TickInputs, World, WorldState } from '../../src/walk/contract.ts';
+ import { inside, topOf } from '../../src/walk/geometry.ts';
+@@ -28,7 +30,7 @@ export function layoutWater(sources: WalkSources, unit: string, kind: string): L
+ 
+ /**
+  * What is wrong with a room's water as it is drawn and as the walk is handed it. Right is: one sheet of water in the
+- * list, under the part of the layout's water, a stand-in, lying flat at the layout's level, reaching in the plan
++ * list, under the part of the layout's water, a built sheet that carries the flag false, lying flat at the layout's level, reaching in the plan
+  * exactly as far as the layout's water; and one water in the ground with its top at that level and the same reach.
+  */
+ export function sheetFaults(water: LayoutWater, list: DrawList, ground: Pick<Ground, 'waters'>): string[] {
+@@ -36,10 +38,10 @@ export function sheetFaults(water: LayoutWater, list: DrawList, ground: Pick<Gro
+   const sheets = list.filter((t): t is StandIn | BuiltWater => t.is === 'water' || (t.is === 'standin' && t.shape.kind === 'water'));
+   if (sheets.length !== 1) faults.push(`${sheets.length} sheets of water are drawn, not one`);
+   for (const t of sheets) {
+-    if (t.is === 'water') { faults.push(`${t.part} is handed as built: its row reads stand-in`); continue; }
++    if (t.is !== 'water') { faults.push(`${t.part} is handed as a stand-in: its row reads built`); continue; }
+     if (t.shape.kind !== 'water') continue;
+     if (t.part !== water.part) faults.push(`the sheet is of the part ${t.part}, not ${water.part}`);
+-    if ((t as { standIn: unknown }).standIn !== true) faults.push(`${t.part} does not carry the stand-in's flag`);
++    if ((t as { standIn: unknown }).standIn !== false) faults.push(`${t.part} says it is built and does not carry the flag false`);
+     const [qx, qy, qz, qw] = t.pose.q;
+     if (Math.abs(qx) > EPS || Math.abs(qy) > EPS || Math.abs(qz) > EPS || Math.abs(qw - 1) > EPS) faults.push(`${t.part} is turned: it does not lie flat and square`);
+     if (Math.abs(t.pose.p[1] - water.levelY) > EPS) faults.push(`${t.part} lies at ${t.pose.p[1]}, not at the layout's level ${water.levelY}`);
+@@ -138,16 +140,16 @@ export function standing(world: World, headM: number, ticks: number): TickInputs
+ 
+ /** Broken copies of a folder's list, each with its sheet of water wrong in one way: `sheetFaults` finds a fault in every one. */
+ export function brokenSheets(list: DrawList): [string, DrawList][] {
+-  const change = (how: (sheet: StandIn) => DrawList): DrawList => list.flatMap((t) => (t.is === 'standin' && t.shape.kind === 'water' ? how(t) : [t]));
++  const change = (how: (sheet: BuiltWater) => DrawList): DrawList => list.flatMap((t) => (t.is === 'water' ? how(t) : [t]));
+   return [
+     ['no sheet', change(() => [])],
+     ['two sheets', change((s) => [s, s])],
+     ['lower', change((s) => [{ ...s, pose: { ...s.pose, p: [s.pose.p[0], s.pose.p[1] - 0.5, s.pose.p[2]] } }])],
+-    ['half as wide', change((s) => [{ ...s, shape: s.shape.kind === 'water' ? { ...s.shape, outline: s.shape.outline.map(([x, z]) => [x / 2, z] as const) } : s.shape } as StandIn])],
++    ['half as wide', change((s) => [{ ...s, shape: { ...s.shape, outline: s.shape.outline.map(([x, z]) => [x / 2, z] as const) } } as BuiltWater])],
+     ['tilted', change((s) => [{ ...s, pose: { ...s.pose, q: [Math.sin(0.05), 0, 0, Math.cos(0.05)] } }])],
+     ['of another part', change((s) => [{ ...s, part: `${s.part}-2` }])],
+-    ['no stand-in flag', change((s) => [{ ...s, standIn: false } as unknown as StandIn])],
+-    ['handed as built', change((s) => [{ ...s, is: 'water' } as unknown as StandIn])],
++    ['the flag true', change((s) => [{ ...s, standIn: true } as unknown as BuiltWater])],
++    ['handed as a stand-in', change((s) => [{ ...s, is: 'standin', standIn: true } as unknown as StandIn])],
+   ];
+ }
+ 

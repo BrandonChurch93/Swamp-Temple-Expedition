@@ -1,0 +1,47 @@
+WHO: look_builder
+HEAD: dc7941386f368cbe6ced8a2f2cdc139a14a25792 (agent/look-roofed-waters-cases, working tree clean)
+COMMAND: NO_COLOR=1 npx vitest run --reporter=default tests/core/whole-take-draws.test.ts src/scenes/escape/escape.test.ts src/scenes/escape/made.test.ts src/walk/person.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| src/scenes/escape/escape.test.ts (68 tests) 37338ms
+     ✓ fails on a broken copy: a drawing that has the wave at rest in every state, and one that has it from the run into the forecourt, as it was built before addendum 009  510ms
+     ✓ has the wave in the scene from the boarding on: once in every state the boat is carried in, and first in the tick he boards  954ms
+     ✓ gets a walker who stands in a room at about twice the room's time, puts him back, and starts again from the room's height  2288ms
+     ✓ gets a walker too who waits on the point a room puts him back to, in the state the row leads to: at the altar and at the stair's top as in the other rooms  1802ms
+     ✓ fails on a broken copy: a water that rises only in the states of the obstacle, as the blockout had it  2706ms
+     ✓ fails on a broken copy: a water that never rises, and one that is not put back  1117ms
+     ✓ moves at once nowhere and never falls, into every room after the first, and is at the room's floor when its climb is over  882ms
+     ✓ fails on a broken copy: a water that stands at the room's own height at once when he comes in, as the blockout had it; one at the floor at once; and one with no climb  2900ms
+     ✓ sets back a walker who stands still from his coming into a room at about twice the room's time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works)  2087ms
+     ✓ never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first, the log run by the lane beside its dead logs  3772ms
+     ✓ fails on a broken copy: a water that rises at its rate whether he moves or not  1589ms
+     ✓ fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18  968ms
+     ✓ sets back a walker who turns back after his coming into a room, to that room's point, in every room after the first (kit/03-METHOD.md, Rooms that break)  3281ms
+     ✓ fails on a broken copy: a water that holds while he is behind the point of the room he came into  4945ms
+     ✓ fails on a broken copy: a system that gives none; one that gives the cue as the fall starts, as the table had it at the act; one that gives the floor's cue into water; one that gives both into water; one that gives it in every tick of the fall; and one that gives it from the walker's feet  782ms
+     ✓ fails on a broken copy: a boat that waits in every state, as it was built; one a state early; one a state late; a floor left under the way in; a reach left; a switch that never falls  728ms
+     ✓ waits until the walker steps onto it, reports the boarding once, and carries him along its line to the last state of the table  460ms
+     ✓ fails on a broken copy: a system that reports nothing, and a boat that is not moved  935ms
+     ✓ fails on a broken copy: a system that gives none; one that gives all three at the boarding, as the table had them before addendum 009; one that gives the second a second early; and one that gives the first in every tick  1963ms
+ ✓ |others| src/scenes/escape/made.test.ts (9 tests) 45469ms
+     ✓ is drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof's hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in  392ms
+     ✓ holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table's and inside the area it names, off the walker's way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught  844ms
+     ✓ hands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught  43262ms
+     ✓ with the wave's file drawn the made files of the blocks and the boat stand, at every state, at every stage of the fall and at every place of the boat, exactly where they stood before the wave had a file, and the wave alone stands otherwise; a drawing that moves them as the wave is moved, one that leaves one of them out and a try in which the wave is never drawn beside them are caught  589ms
+stdout | tests/core/whole-take-draws.test.ts > the list the page draws, through the performer's whole take > is asked for at the state before the first tick and after every tick, to the take's last
+the whole take: 41152 ticks; 41153 pictures asked (ticks 0 to 41152); 130.3 s in all, 86.4 s of it the asking
+
+ ✓ |others| tests/core/whole-take-draws.test.ts (3 tests) 130331ms
+ ✓ |others| src/walk/person.test.ts (8 tests) 132062ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4052ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  15175ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3787ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  15808ms
+
+ Test Files  4 passed (4)
+      Tests  88 passed (88)
+   Start at  09:05:08
+   Duration  172.07s (transform 2.91s, setup 0ms, import 6.08s, tests 345.20s, environment 0ms)
+
+RC: 0

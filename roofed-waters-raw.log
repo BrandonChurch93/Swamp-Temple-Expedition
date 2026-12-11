@@ -1,0 +1,529 @@
+WHO: look_builder
+HEAD: c87cc63cf9ffa734adf1f2386a34d749e8cd0893 (agent/look-roofed-waters, working tree clean: 0 changed)
+COMMAND: npx tsc --noEmit -p .
+RC: 0
+COMMAND: node tools/parts.mjs --check (last line)
+parts: 24 stand-in, 322 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC: 0
+COMMAND: NO_COLOR=1 npx vitest run --reporter=default tests/world/roofed-waters.test.ts src/scenes/flooded/flooded.test.ts src/scenes/flooded/made.test.ts src/scenes/flooded/throat.test.ts src/scenes/sideroom/made.test.ts src/scenes/sideroom/sideroom.test.ts tests/scenes/room-water-flooded.test.ts tests/scenes/room-water-sideroom.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > the layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner
+THROAT "Carved head on the back wall, right (ring)" to "Carved head on the right wall, far (ring half in the water)": 0.3848 m, from [1.54, -38.550000000000004] to [1.7, -38.199999999999996]; a body is 0.4 m wide
+THROAT sides of the ground that the layout does not list: 1: "Unseen side across the throat between Carved head on the back wall, right (ring) and Carved head on the right wall, far (ring half in the water)" {"kind":"box","centre":[1.6654737237792903,-2.1,-38.39578798801339],"size":[0.3848376280978849,0.7,0.1],"turnYDeg":-65.43282867939922}
+
+ ❯ |others| src/scenes/flooded/flooded.test.ts (24 tests | 5 failed) 1661ms
+     × draws every thing of the layout at its size and place, and the far door and its head sunk by the layout's travel once they are down 17ms
+     ✓ fails on a broken copy: one thing moved, one left out, a sunk door read as standing 11ms
+     ✓ draws the same frame from the same tick, and a copy that counts its calls does not 25ms
+     × keeps a parts.json that is the list of what it draws, and a list with a row less is caught 6ms
+     ✓ holds the walker on its floors along the path of the layout, from the stair to the far door 167ms
+     ✓ fails on a broken copy: the floor under a point of the path taken away 7ms
+     ✓ gives the table a place, under its own id, for every state of the area that a going leads into 7ms
+     ✓ stops the body at the far door until it is sunk, and never at the head the door carries 1ms
+     ✓ gives the stair down to the water no place of a state, and every waist-deep stop of the path one 1ms
+     ✓ fails on a broken copy: places that reach up the stair to the door of the room 0ms
+     × stands until the last catch holds and is sunk from then on, at every state of the table from the room to the end 253ms
+     ✓ fails on a broken copy: a mechanism that takes no row of the table, and one that sinks the door at the first pull 246ms
+     × are drawn pulled by the layout's travel where their catch holds and at rest where it does not, at every state of the table from the room to the end 76ms
+     ✓ fail on a broken copy: rings that are never drawn pulled, as the blockout had them, and rings all drawn pulled from the first 198ms
+     ✓ are reached by a hand where they are drawn, pulled or at rest, at every state of the table from the room to the end 75ms
+     ✓ fail on a broken copy: shapes left at the layout's place when the ring is drawn pulled, as the blockout had them 62ms
+     ✓ starts down at the last right pull and takes the seconds of the config for the whole of the layout's travel, stopping the body until it is wholly down 26ms
+     ✓ fails on a broken copy: a door that is down at once, as the blockout had it, and one that never goes down 55ms
+     ✓ is reported once at every state of the table that names one, in its turn or out of it, by a hand that closes on the ring 145ms
+     ✓ fails on a broken copy: a system that reports nothing, and one whose rings are counted in the layout's order 255ms
+     ✓ gives the state with the head under the water the place the table gives it: that of the state at the foot of the stair, the whole room 1ms
+     ✓ fails on a broken copy: the place under the water narrowed to a body's width 0ms
+     × draws the water over the eyes wherever they can be under its surface, in the whole room and up the stair, at every state of the room 6ms
+     ✓ fails on a broken copy: no sheet drawn, a sheet half as wide, a sheet below the surface 1ms
+ ❯ |others| src/scenes/flooded/made.test.ts (10 tests | 1 failed) 3372ms
+     ✓ draws each thing that a made file is handed in for once, as that file and as no stand-in, where the bake built it 11ms
+     ✓ fails on a broken copy: a made shape left out, drawn twice, drawn grey beside its file, turned, from another file, and one not handed in 9ms
+     ✓ moves a made shape as the state moves its thing: the far door down by the layout's travel once it is sunk, every one down with the temple 8ms
+     ✓ has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught 206ms
+     ✓ reads the table the config names (`units.<unit>.build.models`), and a table read from another place is caught 10ms
+     ✓ holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds  2276ms
+     ✓ lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout  809ms
+     × keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught 24ms
+     ✓ flags each made file whose row reads stand-in and no made file of a row that reads built, at rest and with the far door sunk; a row whose word is turned turns the flag 12ms
+     ✓ calls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in 4ms
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > W from the side room's start at the three headings: where he stands, a sidestep and W free him
+THROAT with the side, heading 275: stands true at [1.495, -2.200, -38.167] in flooded.open; freed by KeyA
+THROAT with the side, heading 280: stands true at [1.490, -2.200, -38.177] in flooded.open; freed by KeyA
+THROAT with the side, heading 285: stands true at [1.406, -2.200, -38.348] in flooded.open; freed by KeyA
+
+ ❯ |others| tests/scenes/room-water-flooded.test.ts (6 tests | 2 failed) 1449ms
+     ✓ stands in the layout as one water at the level the area names 2ms
+     × is one flat stand-in sheet at the layout's level, as far as the layout's water reaches, at rest and at every state of the room, and the walk is handed the same water 32ms
+     × fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as built; a walk handed no water, or water lower 2ms
+     ✓ is waded as the table says: out of it up the stair and down again, waist-deep from the foot of the stair, along the path to the far door  455ms
+     ✓ fails on a broken copy: a room whose walk is handed no water, water half a metre lower, water over half the room  793ms
+     ✓ takes his head: eyes under its surface lead the table under, and eyes over it lead it up again 153ms
+ ❯ |others| src/scenes/sideroom/sideroom.test.ts (11 tests | 3 failed) 324ms
+     × draws every thing of the layout at its size and place 13ms
+     ✓ fails on a broken copy: one thing moved, one left out 5ms
+     ✓ draws the same frame from the same tick, and a copy that counts its calls does not 28ms
+     × keeps a parts.json that is the list of what it draws, and a list with a row less is caught 17ms
+     ✓ holds the walker on its floors along the path of the layout, from the doorway to the cell and back 115ms
+     ✓ fails on a broken copy: the floor under a point of the path taken away 3ms
+     ✓ gives the table a place, under its own id, for every state of the area that a going leads into 3ms
+     × lies on the raised slab at every state of the table that names it: the reading takes nothing away 4ms
+     ✓ fails on a broken copy: a drawing that takes the journal away once it is read 17ms
+     ✓ is reported once at every state of the table that names it, by a hand that closes on the journal 57ms
+     ✓ fails on a broken copy: a system that reports nothing 55ms
+ ❯ |others| tests/scenes/room-water-sideroom.test.ts (6 tests | 1 failed) 841ms
+     ✓ stands in the layout as one water, at the flooded room's level, and meets the flooded room's water at the doorway with no gap 2ms
+     × is one flat stand-in sheet at the layout's level, as far as the layout's water reaches, at rest and at every state of the room, and the walk is handed the same water 9ms
+     ✓ fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as built; a walk handed no water, or water lower 11ms
+     ✓ is waded as the table says: from the dry cell down the steps into it, to waist-deep before the doorway, and up again into the dry 103ms
+     ✓ fails on a broken copy: a passage whose walk is handed no water, and water half a metre lower 136ms
+     ✓ is one water with the flooded room's through the doorway: the way of the layout from the cell into the flooded room and back is waded without a dry tick under the level, and the table follows  575ms
+ ❯ |others| src/scenes/sideroom/made.test.ts (9 tests | 1 failed) 366ms
+     ✓ draws each thing that a made file is handed in for once, as that file and as no stand-in, where the bake built it 9ms
+     ✓ fails on a broken copy: a made shape left out, drawn twice, drawn grey beside its file, turned, from another file, and one not handed in 4ms
+     ✓ moves a made shape as the state moves its thing, and the grey reading gives the stand-in back where the state has it 7ms
+     ✓ has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught 179ms
+     ✓ reads the table the config names (`units.<unit>.build.models`), and a table read from another place is caught 2ms
+     ✓ holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds 147ms
+     × keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught 9ms
+     ✓ flags each made file whose row reads stand-in and no made file of a row that reads built, as the page draws the room and as the grey reading gives it back; a row whose word is turned turns the flag 4ms
+     ✓ calls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in 2ms
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > fails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him
+THROAT without the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+
+ ✓ |others| src/scenes/flooded/throat.test.ts (5 tests) 5494ms
+     ✓ W from the side room's start at the three headings: where he stands, a sidestep and W free him  3126ms
+     ✓ fails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him  2357ms
+ ✓ |others| tests/world/roofed-waters.test.ts (7 tests) 22ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, drawn to play > is one flat stand-in sheet at the layout's level, as far as the layout's water reaches, at rest and at every state of the room, and the walk is handed the same water
+AssertionError: at rest: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "flooded.water-of-the-flooded-room is handed as built: its row reads stand-in",
++ ]
+
+ ❯ tests/scenes/room-water-flooded.test.ts:45:119
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, drawn to play > fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as built; a walk handed no water, or water lower
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "flooded.water-of-the-flooded-room is handed as built: its row reads stand-in",
++ ]
+
+ ❯ tests/scenes/room-water-flooded.test.ts:50:46
+     48|   it('fails on a broken copy: no sheet, two sheets, a sheet lower, hal…
+     49|     const list = drawing.draw(undefined, 0, world);
+     50|     expect(sheetFaults(water, list, ground)).toEqual([]);
+       |                                              ^
+     51|     const broken: [string, DrawList][] = [
+     52|       ['no sheet', withSheet(list, () => [])],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |others| tests/scenes/room-water-sideroom.test.ts > the side passage's water, drawn to play > is one flat stand-in sheet at the layout's level, as far as the layout's water reaches, at rest and at every state of the room, and the walk is handed the same water
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "sideroom.water-in-the-side-passage is handed as built: its row reads stand-in",
++ ]
+
+ ❯ tests/scenes/room-water-sideroom.test.ts:50:75
+     48|     const states = statesOf(world.table, sources, UNIT);
+     49|     expect(states.length).toBeGreaterThan(0);
+     50|     expect(sheetFaults(water, drawing.draw(undefined, 0, world), groun…
+       |                                                                           ^
+     51|     for (const state of states) expect(sheetFaults(water, drawing.draw…
+     52|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |others| src/scenes/flooded/flooded.test.ts > the flooded room, drawn > draws every thing of the layout at its size and place, and the far door and its head sunk by the layout's travel once they are down
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "flooded.water-of-the-flooded-room: drawn 0 times",
++ ]
+
+ ❯ src/scenes/flooded/flooded.test.ts:44:75
+     42|   it('draws every thing of the layout at its size and place, and the f…
+     43|     expect(sinkers.length).toBe(2);
+     44|     expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world…
+       |                                                                           ^
+     45|     expect(drawnFaults(sources, UNIT, drawing.draw(sunkSlot, 0, world)…
+     46|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |others| src/scenes/flooded/flooded.test.ts > the flooded room, drawn > keeps a parts.json that is the list of what it draws, and a list with a row less is caught
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "parts.json is not the list the layout gives",
++   "flooded.water-of-the-flooded-room: a row of parts.json that draw.ts does not draw at rest",
++ ]
+
+ ❯ src/scenes/flooded/flooded.test.ts:66:53
+     64|     const asked = partRows(sources, UNIT);
+     65|     const began = { ...file, parts: file.parts.map((row: { id: string …
+     66|     expect(partsFaults(sources, UNIT, began, list)).toEqual([]);
+       |                                                     ^
+     67|     expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.s…
+     68|     // The broken copy: the file as it lies reads as no list of stand-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |others| src/scenes/flooded/flooded.test.ts > the far door > stands until the last catch holds and is sunk from then on, at every state of the table from the room to the end
+AssertionError: expected [ …(35) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "flooded.foot: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.under: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.under1: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.catch1: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.catch2: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.catch3: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.open: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.cellFoot: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.readFoot: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.cellCatch1: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.readCatch1: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.cellCatch2: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.readCatch2: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.cellCatch3: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.readCatch3: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.cell: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.read: flooded.water-of-the-flooded-room: drawn 0 times",
++   "heart.chamber: flooded.water-of-the-flooded-room: drawn 0 times",
++   "heart.altar: flooded.water-of-the-flooded-room: drawn 0 times",
++   "heart.freed: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.altar: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.heart: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.farDoor: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.behindFarDoor: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.flooded: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.stairTop: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.behindStairTop: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.roots: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.hallDoor: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.behindHallDoor: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.logrun: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.forecourt: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.flight: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.boat: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.away: flooded.water-of-the-flooded-room: drawn 0 times",
++ ]
+
+ ❯ src/scenes/flooded/flooded.test.ts:147:35
+    145|   it('stands until the last catch holds and is sunk from then on, at e…
+    146|     expect(statesOf(world.table, sources, UNIT).length).toBeGreaterTha…
+    147|     expect(doorFaults(mechanism)).toEqual([]);
+       |                                   ^
+    148|   });
+    149|   it('fails on a broken copy: a mechanism that takes no row of the tab…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |others| src/scenes/flooded/flooded.test.ts > the rings, drawn > are drawn pulled by the layout's travel where their catch holds and at rest where it does not, at every state of the table from the room to the end
+AssertionError: expected [ …(35) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "flooded.foot: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.under: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.under1: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.catch1: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.catch2: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.catch3: flooded.water-of-the-flooded-room: drawn 0 times",
++   "flooded.open: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.cellFoot: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.readFoot: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.cellCatch1: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.readCatch1: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.cellCatch2: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.readCatch2: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.cellCatch3: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.readCatch3: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.cell: flooded.water-of-the-flooded-room: drawn 0 times",
++   "sideroom.read: flooded.water-of-the-flooded-room: drawn 0 times",
++   "heart.chamber: flooded.water-of-the-flooded-room: drawn 0 times",
++   "heart.altar: flooded.water-of-the-flooded-room: drawn 0 times",
++   "heart.freed: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.altar: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.heart: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.farDoor: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.behindFarDoor: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.flooded: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.stairTop: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.behindStairTop: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.roots: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.hallDoor: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.behindHallDoor: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.logrun: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.forecourt: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.flight: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.boat: flooded.water-of-the-flooded-room: drawn 0 times",
++   "escape.away: flooded.water-of-the-flooded-room: drawn 0 times",
++ ]
+
+ ❯ src/scenes/flooded/flooded.test.ts:175:20
+    173|     for (const r of rings) expect(Math.hypot(...r.part.solid.travel!),…
+    174|     const { faults, counts } = ringFaults((slot) => drawing.draw(slot,…
+    175|     expect(faults).toEqual([]);
+       |                    ^
+    176|     expect([...new Set(counts)].sort()).toEqual(rings.map((_, i) => i)…
+    177|     for (const state of after) expect(heldAt(world, state.id).sort(), …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |others| src/scenes/flooded/flooded.test.ts > the head under the water, in the whole room > draws the water over the eyes wherever they can be under its surface, in the whole room and up the stair, at every state of the room
+AssertionError: landing.boat: expected [ …(81) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-2.05, -38.89)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-2.05, -37.80)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-2.05, -36.70)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-2.05, -35.60)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-2.05, -34.50)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-2.05, -33.40)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-2.05, -32.30)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-2.05, -31.20)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-2.05, -30.11)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.54, -38.89)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.54, -37.80)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.54, -36.70)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.54, -35.60)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.54, -34.50)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.54, -33.40)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.54, -32.30)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.54, -31.20)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.54, -30.11)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.02, -38.89)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.02, -37.80)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.02, -36.70)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.02, -35.60)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.02, -34.50)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.02, -33.40)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.02, -32.30)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.02, -31.20)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-1.02, -30.11)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-0.51, -38.89)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-0.51, -37.80)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-0.51, -36.70)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-0.51, -35.60)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-0.51, -34.50)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-0.51, -33.40)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-0.51, -32.30)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-0.51, -31.20)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (-0.51, -30.11)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.00, -38.89)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.00, -37.80)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.00, -36.70)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.00, -35.60)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.00, -34.50)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.00, -33.40)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.00, -32.30)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.00, -31.20)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.00, -30.11)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.51, -38.89)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.51, -37.80)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.51, -36.70)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.51, -35.60)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.51, -34.50)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.51, -33.40)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.51, -32.30)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.51, -31.20)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (0.51, -30.11)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.02, -38.89)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.02, -37.80)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.02, -36.70)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.02, -35.60)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.02, -34.50)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.02, -33.40)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.02, -32.30)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.02, -31.20)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.02, -30.11)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.54, -38.89)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.54, -37.80)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.54, -36.70)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.54, -35.60)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.54, -34.50)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.54, -33.40)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.54, -32.30)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.54, -31.20)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (1.54, -30.11)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (2.05, -38.89)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (2.05, -37.80)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (2.05, -36.70)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (2.05, -35.60)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (2.05, -34.50)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (2.05, -33.40)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (2.05, -32.30)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (2.05, -31.20)",
++   "Water of the flooded room: no sheet of water is drawn at -1.2 over (2.05, -30.11)",
++ ]
+
+ ❯ src/scenes/flooded/flooded.test.ts:337:92
+    335|     // The water reaches past the place of the states: up the stair, w…
+    336|     expect(ground.waters.some((water) => water.shape.kind === 'box' &&…
+    337|     for (const slot of slots()) expect(sheetFaults(drawing.draw(slot, …
+       |                                                                                            ^
+    338|   });
+    339|   it('fails on a broken copy: no sheet drawn, a sheet half as wide, a …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |others| src/scenes/flooded/made.test.ts > the made shapes of the flooded room > keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "flooded.water-of-the-flooded-room: it reads built and no made file is handed in for it",
++ ]
+
+ ❯ src/scenes/flooded/made.test.ts:237:37
+    235|     });
+    236|     expect(file.unit).toBe(UNIT);
+    237|     expect(builtFaults(file.parts)).toEqual([]);
+       |                                     ^
+    238|     expect(handedIn.length).toBe(bake.parts.length);
+    239|     const first = file.parts.findIndex((row) => handedIn.some((r) => r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |others| src/scenes/sideroom/made.test.ts > the made shapes of the side room > keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "sideroom.water-in-the-side-passage: it reads built and no made file is handed in for it",
++ ]
+
+ ❯ src/scenes/sideroom/made.test.ts:173:35
+    171|     });
+    172|     expect(file.unit).toBe(UNIT);
+    173|     expect(rowFaults(file.parts)).toEqual([]);
+       |                                   ^
+    174|     expect(handedIn.length).toBe(bake.parts.length);
+    175|     const first = file.parts.findIndex((row) => row.state === waits &&…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |others| src/scenes/sideroom/sideroom.test.ts > the side room, drawn > draws every thing of the layout at its size and place
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "sideroom.water-in-the-side-passage: drawn 0 times",
++ ]
+
+ ❯ src/scenes/sideroom/sideroom.test.ts:30:75
+     28| describe('the side room, drawn', () => {
+     29|   it('draws every thing of the layout at its size and place', () => {
+     30|     expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world…
+       |                                                                           ^
+     31|   });
+     32|   it('fails on a broken copy: one thing moved, one left out', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |others| src/scenes/sideroom/sideroom.test.ts > the side room, drawn > keeps a parts.json that is the list of what it draws, and a list with a row less is caught
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "parts.json is not the list the layout gives",
++   "sideroom.water-in-the-side-passage: a row of parts.json that draw.ts does not draw at rest",
++ ]
+
+ ❯ src/scenes/sideroom/sideroom.test.ts:52:53
+     50|     const asked = partRows(sources, UNIT);
+     51|     const began = { ...file, parts: file.parts.map((row: { id: string …
+     52|     expect(partsFaults(sources, UNIT, began, list)).toEqual([]);
+       |                                                     ^
+     53|     expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.s…
+     54|     // The broken copy: the file as it lies is no list of plain stand-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |others| src/scenes/sideroom/sideroom.test.ts > the journal > lies on the raised slab at every state of the table that names it: the reading takes nothing away
+AssertionError: sideroom.cellFoot: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "sideroom.water-in-the-side-passage: drawn 0 times",
++ ]
+
+ ❯ src/scenes/sideroom/sideroom.test.ts:85:82
+     83|     for (const state of states) {
+     84|       const slot = slotAt(mechanism, world, seed, state.id);
+     85|       expect(drawnFaults(sources, UNIT, drawing.draw(slot, 0, world)),…
+       |                                                                                  ^
+     86|       expect(system.moving!(slot, 0, world).shapes, state.id).toEqual(…
+     87|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  6 failed | 2 passed (8)
+      Tests  13 failed | 65 passed (78)
+   Start at  09:08:21
+   Duration  7.49s (transform 2.12s, setup 0ms, import 6.32s, tests 13.53s, environment 1ms)
+
+RC: 1

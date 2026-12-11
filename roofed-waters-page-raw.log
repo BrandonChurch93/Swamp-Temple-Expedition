@@ -1,0 +1,92 @@
+WHO: look_builder
+WHEN: Fri Dec 11 02:09:47 MST 2026
+HEAD: main 3be963e789e60591a30eec339371a38d32f0c140
+FREE MB: 3635
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main out/work/prev/roofed-waters-page-main-flooded.json flooded
+PAGE flooded: preset flooded, world drawn true, commit 3be963e789e60591a30eec339371a38d32f0c140, format {"name":"480x270","width":480,"height":270}
+FRAME flooded frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 25
+STATE flooded: {"tick":0,"preset":"flooded","head":{"p":[0,-0.5500000000000003,-32.2],"q":[0,-0.18910752115495127,0,0.9819563867314218]},"rig":{"p":[0,-2.2,-32.2],"yawDeg":-21.80140948635181},"at":"flooded.foot","tools":{"machete":"hand","lantern":"hand","disc":"done","idol":"found"},"fault":null}
+STRIP flooded: 6916 points, 4348 in view, 2639 pixels; read free of the carried things: {"pixels":2634,"percentOfFrame":2.03,"meanLight":51.3,"meanExact":51.343,"medianLight":29.4,"percentUnder26":40.5,"percentUnder8":1.1}
+THE WAY ON flooded (the parts that hold 3% or more of the strip, whole): {"pixels":37790,"percentOfFrame":29.16,"meanLight":35.1,"meanExact":35.099,"medianLight":26,"percentUnder26":50,"percentUnder8":0.1}
+WAY PART flooded.water-of-the-flooded-room: 2597 of the strip; whole 37790 px, light mean 35.1 median 26, under 26 50%
+OTHER IN THE STRIP flooded.far-door-the-block-that-carries-the-middle-head: 33 of the strip; whole 5951 px, light mean 29.4
+OTHER IN THE STRIP hands.machete: 5 of the strip; whole 133 px, light mean 152.3
+OTHER IN THE STRIP flooded.ring-right-wall-far-head-half-in-the-water: 4 of the strip; whole 43 px, light mean 46.6
+WHOLE flooded: {"pixels":129600,"percentOfFrame":100,"meanLight":41.6,"meanExact":41.579,"medianLight":32.7,"percentUnder26":32.5,"percentUnder8":1.1}
+PART flooded.right-wall: 51112 px (39.44%), light mean 40.2 median 37.5, under 26 25.4%
+PART flooded.water-of-the-flooded-room: 37790 px (29.16%), light mean 35.1 median 26, under 26 50%
+PART flooded.back-wall-right-of-the-far-door: 7761 px (5.99%), light mean 50.3 median 42.1, under 26 16.5%
+PART flooded.back-wall-left-of-the-far-door: 7351 px (5.67%), light mean 36.3 median 33.9, under 26 25.4%
+PART flooded.far-door-the-block-that-carries-the-middle-head: 5951 px (4.59%), light mean 29.4 median 16.1, under 26 71.7%
+PART flooded.back-wall-above-the-far-door: 4620 px (3.56%), light mean 65.3 median 54.4, under 26 12.4%
+PART flooded.roof-slabs-back-strip: 4571 px (3.53%), light mean 69.5 median 54.8, under 26 9.8%
+PART flooded.carved-head-on-the-right-wall-near-no-ring: 2273 px (1.75%), light mean 42.7 median 38.4, under 26 21%
+PART flooded.carved-head-on-the-back-wall-left-ring: 1747 px (1.35%), light mean 44.8 median 43.1, under 26 18.9%
+PART flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water: 1579 px (1.22%), light mean 52.7 median 51.3, under 26 4.9%
+PART flooded.carved-head-on-the-back-wall-middle-no-ring: 1377 px (1.06%), light mean 47.3 median 43.4, under 26 11%
+PART flooded.carved-head-on-the-back-wall-right-ring: 995 px (0.77%), light mean 60.1 median 51.6, under 26 12.6%
+PART no part, ids colour 0,0,0: 674 px (0.52%), light mean 31.7 median 4.4, under 26 66.5%
+PART heart.low-boughs-of-the-giant-tree-with-their-leaves: 465 px (0.36%), light mean 112.6 median 115.1, under 26 0%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 02:10:20 MST 2026
+HEAD: agent/look-roofed-waters c87cc63cf9ffa734adf1f2386a34d749e8cd0893
+FREE MB: 3654
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-after out/work/prev/roofed-waters-page-branch-flooded.json flooded
+PAGE flooded: preset flooded, world drawn true, commit c87cc63cf9ffa734adf1f2386a34d749e8cd0893, format {"name":"480x270","width":480,"height":270}
+FRAME flooded frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 25
+STATE flooded: {"tick":0,"preset":"flooded","head":{"p":[0,-0.5500000000000003,-32.2],"q":[0,-0.18910752115495127,0,0.9819563867314218]},"rig":{"p":[0,-2.2,-32.2],"yawDeg":-21.80140948635181},"at":"flooded.foot","tools":{"machete":"hand","lantern":"hand","disc":"done","idol":"found"},"fault":null}
+STRIP flooded: 6916 points, 4348 in view, 2639 pixels; read free of the carried things: {"pixels":2634,"percentOfFrame":2.03,"meanLight":51.3,"meanExact":51.343,"medianLight":29.4,"percentUnder26":40.5,"percentUnder8":1.1}
+THE WAY ON flooded (the parts that hold 3% or more of the strip, whole): {"pixels":37790,"percentOfFrame":29.16,"meanLight":35.1,"meanExact":35.099,"medianLight":26,"percentUnder26":50,"percentUnder8":0.1}
+WAY PART flooded.water-of-the-flooded-room: 2597 of the strip; whole 37790 px, light mean 35.1 median 26, under 26 50%
+OTHER IN THE STRIP flooded.far-door-the-block-that-carries-the-middle-head: 33 of the strip; whole 5951 px, light mean 29.4
+OTHER IN THE STRIP hands.machete: 5 of the strip; whole 133 px, light mean 152.3
+OTHER IN THE STRIP flooded.ring-right-wall-far-head-half-in-the-water: 4 of the strip; whole 43 px, light mean 46.6
+WHOLE flooded: {"pixels":129600,"percentOfFrame":100,"meanLight":41.6,"meanExact":41.579,"medianLight":32.7,"percentUnder26":32.5,"percentUnder8":1.1}
+PART flooded.right-wall: 51112 px (39.44%), light mean 40.2 median 37.5, under 26 25.4%
+PART flooded.water-of-the-flooded-room: 37790 px (29.16%), light mean 35.1 median 26, under 26 50%
+PART flooded.back-wall-right-of-the-far-door: 7761 px (5.99%), light mean 50.3 median 42.1, under 26 16.5%
+PART flooded.back-wall-left-of-the-far-door: 7351 px (5.67%), light mean 36.3 median 33.9, under 26 25.4%
+PART flooded.far-door-the-block-that-carries-the-middle-head: 5951 px (4.59%), light mean 29.4 median 16.1, under 26 71.7%
+PART flooded.back-wall-above-the-far-door: 4620 px (3.56%), light mean 65.3 median 54.4, under 26 12.4%
+PART flooded.roof-slabs-back-strip: 4571 px (3.53%), light mean 69.5 median 54.8, under 26 9.8%
+PART flooded.carved-head-on-the-right-wall-near-no-ring: 2273 px (1.75%), light mean 42.7 median 38.4, under 26 21%
+PART flooded.carved-head-on-the-back-wall-left-ring: 1747 px (1.35%), light mean 44.8 median 43.1, under 26 18.9%
+PART flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water: 1579 px (1.22%), light mean 52.7 median 51.3, under 26 4.9%
+PART flooded.carved-head-on-the-back-wall-middle-no-ring: 1377 px (1.06%), light mean 47.3 median 43.4, under 26 11%
+PART flooded.carved-head-on-the-back-wall-right-ring: 995 px (0.77%), light mean 60.1 median 51.6, under 26 12.6%
+PART no part, ids colour 0,0,0: 674 px (0.52%), light mean 31.7 median 4.4, under 26 66.5%
+PART heart.low-boughs-of-the-giant-tree-with-their-leaves: 465 px (0.36%), light mean 112.6 median 115.1, under 26 0%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 02:10:58 MST 2026
+HEAD: main 3be963e789e60591a30eec339371a38d32f0c140
+FREE MB: 3670
+COMMAND: PLAN=out/work/prev/sheets-page-plan.json node out/work/page/sheets.mjs /dev/shm/look/build-main out/work/prev/roofed-waters-page-main-sideroom.json sideroom.passage
+PAGE sideroom.passage: preset sideroom, tier [object Object], world drawn true, commit 3be963e789e60591a30eec339371a38d32f0c140, format {"name":"480x270","width":480,"height":270}
+FRAME sideroom.passage frame=5 ticks clean/water/ids 10/10/10; views drawn null/water/ids; head the same in all three true
+STATE sideroom.passage: {"tick":10,"preset":"sideroom","head":{"p":[-4.7,0.44999999999999996,-36.7],"q":[-0.24184476264797522,-0.6644630243886747,-0.24184476264797522,0.6644630243886747]},"rig":{"p":[-4.7,-1,-36.7],"yawDeg":80.53767779197457},"at":"sideroom.cell","fault":null}
+WATER VIEW sideroom.passage: 40351 of 129600 pixels wear the water's mark (31.14%), box {"x":[142,337],"y":[0,269]}; their colours [["89,203,241",40351]]; the frame's [["77,77,77",89249],["89,203,241",40351]]
+IDS VIEW sideroom.passage: colours at the marked pixels [["162,150,185",28236],["90,120,199",12115]]; the frame's [["133,64,64",43443],["137,238,182",43358],["162,150,185",28236],["90,120,199",12115],["148,141,232",1174],["152,68,137",1074],["102,236,175",104],["155,232,238",90],["159,158,226",6]]; expected {"flooded.water-of-the-flooded-room":{"linear":[0.4117647058823529,0.5470588235294118,0.9088235294117647],"srgbBytes":[172,195,244],"linearAsBytes":[105,140,232]},"sideroom.water-in-the-side-passage":{"linear":[0.7411764705882353,0.6882352941176471,0.8441176470588235],"srgbBytes":[223,216,237],"linearAsBytes":[189,176,215]},"heart.water-at-the-foot-of-the-steps":{"linear":[0.8764705882352941,0.7676470588235295,0.45],"srgbBytes":[241,227,179],"linearAsBytes":[224,196,115]},"heart.puddle-in-front-of-the-altar":{"linear":[0.6852941176470588,0.2529411764705882,0.5029411764705882],"srgbBytes":[216,138,188],"linearAsBytes":[175,65,128]}}
+CLEAN sideroom.passage: whole [44.8,32.3,17.2]; at the marked [69,42.6,18.9]; not marked [33.9,27.7,16.5]; by ids colour [{"idsColour":"162,150,185","pixels":28236,"box":{"x":[142,337],"y":[86,269]},"cleanMeanRgb":[80.3,48.8,21.4],"cleanLumaLowMedianHigh":[33.4,53.8,71.3],"cleanDistinctColours":198,"cleanMostCommon":[["100,60,26",1099],["101,61,26",911],["103,62,27",826]]},{"idsColour":"90,120,199","pixels":12115,"box":{"x":[164,315],"y":[0,85]},"cleanMeanRgb":[42.8,28.1,13],"cleanLumaLowMedianHigh":[27.5,29.9,34.6],"cleanDistinctColours":46,"cleanMostCommon":[["39,26,12",1481],["43,28,13",1020],["42,28,13",961]]}]
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 02:11:16 MST 2026
+HEAD: agent/look-roofed-waters c87cc63cf9ffa734adf1f2386a34d749e8cd0893
+FREE MB: 3665
+COMMAND: PLAN=out/work/prev/sheets-page-plan.json node out/work/page/sheets.mjs /dev/shm/look/build-after out/work/prev/roofed-waters-page-branch-sideroom.json sideroom.passage
+PAGE sideroom.passage: preset sideroom, tier [object Object], world drawn true, commit c87cc63cf9ffa734adf1f2386a34d749e8cd0893, format {"name":"480x270","width":480,"height":270}
+FRAME sideroom.passage frame=5 ticks clean/water/ids 10/10/10; views drawn null/water/ids; head the same in all three true
+STATE sideroom.passage: {"tick":10,"preset":"sideroom","head":{"p":[-4.7,0.44999999999999996,-36.7],"q":[-0.24184476264797522,-0.6644630243886747,-0.24184476264797522,0.6644630243886747]},"rig":{"p":[-4.7,-1,-36.7],"yawDeg":80.53767779197457},"at":"sideroom.cell","fault":null}
+WATER VIEW sideroom.passage: 40351 of 129600 pixels wear the water's mark (31.14%), box {"x":[142,337],"y":[0,269]}; their colours [["89,203,241",40351]]; the frame's [["77,77,77",89249],["89,203,241",40351]]
+IDS VIEW sideroom.passage: colours at the marked pixels [["162,150,185",28236],["90,120,199",12115]]; the frame's [["133,64,64",43443],["137,238,182",43358],["162,150,185",28236],["90,120,199",12115],["148,141,232",1174],["152,68,137",1074],["102,236,175",104],["155,232,238",90],["159,158,226",6]]; expected {"flooded.water-of-the-flooded-room":{"linear":[0.4117647058823529,0.5470588235294118,0.9088235294117647],"srgbBytes":[172,195,244],"linearAsBytes":[105,140,232]},"sideroom.water-in-the-side-passage":{"linear":[0.7411764705882353,0.6882352941176471,0.8441176470588235],"srgbBytes":[223,216,237],"linearAsBytes":[189,176,215]},"heart.water-at-the-foot-of-the-steps":{"linear":[0.8764705882352941,0.7676470588235295,0.45],"srgbBytes":[241,227,179],"linearAsBytes":[224,196,115]},"heart.puddle-in-front-of-the-altar":{"linear":[0.6852941176470588,0.2529411764705882,0.5029411764705882],"srgbBytes":[216,138,188],"linearAsBytes":[175,65,128]}}
+CLEAN sideroom.passage: whole [44.8,32.3,17.2]; at the marked [69,42.6,18.9]; not marked [33.9,27.7,16.5]; by ids colour [{"idsColour":"162,150,185","pixels":28236,"box":{"x":[142,337],"y":[86,269]},"cleanMeanRgb":[80.3,48.8,21.4],"cleanLumaLowMedianHigh":[33.4,53.8,71.3],"cleanDistinctColours":198,"cleanMostCommon":[["100,60,26",1099],["101,61,26",911],["103,62,27",826]]},{"idsColour":"90,120,199","pixels":12115,"box":{"x":[164,315],"y":[0,85]},"cleanMeanRgb":[42.8,28.1,13],"cleanLumaLowMedianHigh":[27.5,29.9,34.6],"cleanDistinctColours":46,"cleanMostCommon":[["39,26,12",1481],["43,28,13",1020],["42,28,13",961]]}]
+END
+RC: 0
+
