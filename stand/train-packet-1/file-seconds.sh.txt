@@ -1,0 +1,4 @@
+#!/bin/bash
+# The seconds of every test file of a train's test.log, as the runner printed them (its own figure per file, in ms).
+# bash probe/file-seconds.sh <name>   -> lines: seconds  project  result  file  (tests)
+sed 's/\x1b\[[0-9;]*m//g' gates/$1/test.log | grep -E '^ (✓|❯|×) +(others|pages) +[^ ]+ \(' | awk '{ r=$1; p=$2; f=$3; ms=$NF; sub(/ms$/,"",ms); t=$0; sub(/^[^(]*\(/,"(",t); sub(/\).*$/,")",t); printf "%9.1f  %-6s %s  %s  %s\n", ms/1000, p, r, f, t }' | sort -k1 -n -r

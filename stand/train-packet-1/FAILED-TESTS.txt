@@ -1,0 +1,113 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   pages  tests/core/page.test.mjs > the page in the headset emulator > an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing
+AssertionError: expected 57599 to be 57600 // Object.is equality
+
+- Expected
++ Received
+
+- 57600
++ 57599
+
+ ❯ tests/core/page.test.mjs:4104:28
+    4102|     expect(sized.length).toBe(1);
+    4103|     expect(sized[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    4104|     expect(sized[0].drawn).toBe(sized[0].pixels);
+       |                            ^
+    4105|     expect(sized[0].pixels).toBe(SIZE.width * SIZE.height);
+    4106|     // One sample of the look a frame: the eye that has a size, and no…
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL   others  src/walk/ids.test.ts > the files of the walk > load with no drawing: none reads three.js, the page or the browser
+AssertionError: /home/user/workspace/ste/out/work/perform/wt/src/walk/person-page.mjs: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/walk/ids.test.ts:229:63
+    227|       const imports = [...text.matchAll(/(?:from|import)\s*\(?\s*['"](…
+    228|       for (const i of imports) expect(/^three($|\/)/.test(i) || /\/(sc…
+    229|       expect(/\b(document|window|navigator)\./.test(text), f).toBe(fal…
+       |                                                               ^
+    230|     }
+    231|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL   others  src/walk/person.test.ts > a person at the desktop beside the whole take > comes to every state the take stands in by the inputs of the device alone, in the take's order, and ends where it ends
+AssertionError: walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 58 of the 59 after the landing by his own inputs, and not to 1.
+walk: person: he was set beside the take 3 times; set back with the take 0 times, where the take was not 2 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+walk: person: his feet stood 4.312 m from the take's at the farthest (tick 23820); at the 41 ticks a hand of the take closed or opened his hand stood 0.144 m from the take's at the farthest (tick 9751).
+walk: person: 19 states of the table the take never stands in: gate.backCauseway, gate.backFlight, gate.backShallows, logrun.cut2, logrun.cut3, logrun.logs, logrun.logs2, roots.backInLogRun, sideroom.cellFoot, sideroom.readFoot, sideroom.cellCatch1, sideroom.readCatch1, sideroom.cellCatch2, sideroom.readCatch2, sideroom.cellCatch3, sideroom.readCatch3, escape.behindFarDoor, escape.behindStairTop, escape.behindHallDoor.
+walk: person: TAKE ONLY `roots.fallen` (the take's tick 23546): 600 ticks after the take came to it he still stood in `roots.rears`; then his feet 0.068 m from the take's, his hands from the take's: main 0.011 m, other 0.019 m.: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "roots.fallen: 600 ticks after the take came to it he still stood in `roots.rears`; then his feet 0.068 m from the take's, his hands from the take's: main 0.011 m, other 0.019 m",
++ ]
+
+ ❯ src/walk/person.test.ts:49:47
+     47|   it('comes to every state the take stands in by the inputs of the dev…
+     48|     const only = run.states.filter((s) => s.by === 'take only').map((s…
+     49|     expect(only, personLines(run).join('\n')).toEqual([]);
+       |                                               ^
+     50|     expect(run.states.slice(1).every((s) => s.by === 'person' && s.per…
+     51|     expect(run.endedIn).toBe(run.takeEndedIn);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL   others  src/walk/person.test.ts > a person at the desktop beside the whole take > is never set beside the take, is set back nowhere the take is not, stands in no state the take does not, and the table refuses him nothing
+AssertionError: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ src/walk/person.test.ts:55:27
+     53|
+     54|   it('is never set beside the take, is set back nowhere the take is no…
+     55|     expect(run.setBeside).toBe(0);
+       |                           ^
+     56|     expect(run.setBacks).toEqual([]);
+     57|     expect(run.notSetBack).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL   others  src/walk/person.test.ts > a person at the desktop beside the whole take > stays by the take: his feet are never as far from the take's as a walker walks in one second
+AssertionError: expected 4.311727114523484 to be less than 1.3
+ ❯ src/walk/person.test.ts:65:27
+     63|     const walk = (cfg as unknown as { walk: { walkSpeedMps: number } }…
+     64|     expect(walk).toBeGreaterThan(PERSON.runBehindM);
+     65|     expect(run.farthestM).toBeLessThan(walk);
+       |                           ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL   others  tests/hands/dropped-emulator.test.mjs > the dropped words in a session of the headset emulator > show above a thing let go near once it has lain for messages.dropSeconds, and once more at reading distance toward it for a walker gone further than messages.dropFarM, and the drawer draws both lines
+AssertionError: machete.dropped.far: at the height of his eyes: expected 0.050000000000000044 to be less than or equal to 0.02166666766666856
+ ❯ onPage tests/hands/dropped-emulator.test.mjs:289:83
+    287|       const farAt = wordsOf(s, farId).at;
+    288|       expect(Math.abs(onPlan(farAt, eyes) - read), `${farId} is ${onPl…
+    289|       expect(Math.abs(farAt[1] - eyes[1]), `${farId}: at the height of…
+       |                                                                                   ^
+    290|       const [toWords, toThing] = [farAt, lies].map((p) => headingOf(p[…
+    291|       expect(Math.abs(((toWords - toThing + 540) % 360) - 180), `${far…
+ ❯ tests/hands/dropped-emulator.test.mjs:328:9
+ ❯ onceMore tests/hands/once-more.mjs:25:12
+ ❯ tests/hands/dropped-emulator.test.mjs:322:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+

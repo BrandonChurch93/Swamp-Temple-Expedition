@@ -1,0 +1,46 @@
+== outer
+3:npm-ci RC 0  began 20:22:19 ended 20:22:29 (10 s)  disk 2782 MB  status lines 0
+4:build RC 0  began 20:22:29 ended 20:23:04 (35 s)  disk 2549 MB  status lines 0
+5:tsc RC 0  began 20:23:04 ended 20:23:08 (4 s)  disk 2549 MB  status lines 0
+6:pre-take RC 0  began 20:23:08 ended 20:24:06 (58 s)  disk 2549 MB  status lines 0
+7:the take: 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322
+8:test RC 1  began 20:24:06 ended 22:17:00 (6774 s)  disk 1529 MB  status lines 0
+10:FIRST RED: test
+== counts
+1682
+1677: Test Files  4 failed | 304 passed (308)
+1678:      Tests  6 failed | 3280 passed | 1 expected fail | 2 skipped (3289)
+green 304 redfile 14 x 6 FAIL 6 closed 0
+tools 47 world 33 worldtests 354
+== skipped
+743: ✓  others  tests/tools/audiomap.test.mjs (19 tests | 2 skipped) 4778ms
+1678:      Tests  6 failed | 3280 passed | 1 expected fail | 2 skipped (3289)
+== batch files
+681: ✓  others  src/scenes/causeway/sample/others.test.ts (14 tests) 5371ms
+906: ✓  others  tests/tools/draw-seconds.test.mjs (8 tests) 1292ms
+992: ✓  others  src/scenes/causeway/sample/bed.test.ts (5 tests) 325ms
+1064: ✓  others  tests/tools/kept-take.test.mjs (10 tests) 1237ms
+1074: ✓  others  src/scenes/causeway/causeway.test.ts (7 tests) 2194ms
+== page cases
+1501 74921ms
+1502 66564ms
+1515 164026ms
+1433:A part asked of the page, the part and the mark of a look at landing.test, the site as it ships: landing.swamp-water-landing; pieces 1, flaggedModels 0 (the page's list after the still); the record's standIn true.
+1436:A part asked of the page, a flagged row, the part alone at causeway.test, the site as it ships: causeway.bed-beside-the-causeway; pieces 0, flaggedModels 1 (the list of the draw in the still's record); the record's standIn true.
+1447:A part asked of the page, the part alone at boardwalk.test, the site as it ships: boardwalk.loose-plank-standing-on-end-at-the-break; pieces 0, flaggedModels 0 (the list of the page opened with no part); the record's standIn false.
+1450:A part asked of the page, the part and the mark of a look at boardwalk.test, the site as it ships: boardwalk.loose-plank-standing-on-end-at-the-break; pieces 0, flaggedModels 0 (the list of the page opened with no part); the record's standIn false.
+== memory
+1359
+20:22:19 avail 7162 MB, group 3562 MB, oom_kill 5, disk 2549 MB, browser: 0 procs 0 MB rss, largest 0 MB
+22:16:57 avail 6856 MB, group 4721 MB, oom_kill 5, disk 1476 MB, browser: 0 procs 0 MB rss, largest 0 MB
+oom values:    1359 oom_kill 5 
+least disk 1006 least avail 4344
+== determinism
+sed: can't read gates/train-packet-1/determinism.log: No such file or directory
+== kept-take
+sed: can't read gates/train-packet-1/kept-take.log: No such file or directory
+== parts
+sed: can't read gates/train-packet-1/parts-check.log: No such file or directory
+== blob
+5438ae40d7010672b2b2b1ce9e8d9634e2155a66
+7fd24a4f9653f143146564d9bb6b76a583db24d1676c2b5a75e67fc3cfe522f0
