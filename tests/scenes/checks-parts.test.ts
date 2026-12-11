@@ -3,21 +3,37 @@
 // agent/core-state-report 271087dba, plan-built-water.md, section 5, view 5, its second half; the lead's ruling W3 of
 // Dec 9, 2026): the row's word is held against the kind drawn, both ways. Everything is read by code: the layout, the
 // config, the scene's own drawing, the folder's parts.json. No picture is made.
-import { describe, expect, it } from 'vitest';
-import { standInsOf, type BuiltModel, type DrawList, type StandIn, type WaterShape } from '../../src/core/draw.ts';
+import { afterAll, describe, expect, it } from 'vitest';
+import { builtWaterOf, standInsOf, type BuiltModel, type DrawList, type StandIn, type WaterShape } from '../../src/core/draw.ts';
 import { areaOf, partOf, roleOf } from '../../src/scenes/area.ts';
 import { UNIT } from '../../src/scenes/boardwalk/system.ts';
 import { makeState } from '../../src/walk/state.ts';
-import { builtByCode, builtSheetsOf, drawn, partsFaults, partsFileOf, SEED, sources, world, type BuiltSheet, type PartsFile } from './checks.ts';
+import { stillStandIns } from '../../src/scenes/standins.ts';
+import { builtByCode, builtSheetsOf, drawingOf, drawn, partsFaults as checkParts, partsFileOf, SEED, sources, world, type BuiltSheet, type PartsFile } from './checks.ts';
 
 type Sheet = StandIn & { shape: WaterShape };
 const isSheet = (thing: StandIn): thing is Sheet => thing.shape.kind === 'water';
 type Row = PartsFile['parts'][number];
 
+// The boardwalk hands its water in as a built sheet now, and its row reads built, by code (the lead's ruling of Dec
+// 10, 2026, 11:50 PM MT, on ruling W3). The cases below are of the check, on the scene's list and file with that
+// water a stand-in: for this file the scene's drawing is read with its built sheet turned back into the stand-in
+// sheet it is made from (the same part, shape and pose), and its parts.json with that water's row read as the
+// stand-in row it was, so every expectation stands as it stood. What the scene itself draws, and what its row reads
+// on disk, is pinned in the first case.
+const scene = drawingOf(UNIT);
+const sceneDraw = scene.draw;
+scene.draw = (slot, tick, w) => sceneDraw(slot, tick, w).map((t) => (t.is === 'water' ? stillStandIns(sources, UNIT).find((s) => s.part === t.part) ?? t : t));
+afterAll(() => { scene.draw = sceneDraw; });
+const onDisk = partsFileOf(UNIT);
+
 // The boardwalk as it starts: its own drawing, and its parts.json as it lies in its folder.
-const real: DrawList = drawn(UNIT, makeState(world, SEED, UNIT));
+const start = makeState(world, SEED, UNIT);
+const real: DrawList = drawn(UNIT, start);
 const models = real.filter((t): t is BuiltModel => t.is === 'model');
-const file = partsFileOf(UNIT);
+const file: PartsFile = { ...onDisk, parts: onDisk.parts.map((p) => (builtSheetsOf(sceneDraw(start.slots[UNIT] as never, start.tick, world)).some((t) => t.part === p.id) ? { ...p, state: 'stand-in', madeOf: { ...p.madeOf, by: 'stand-in' } } : p)) };
+/** The check, reading that file where a case names none. */
+const partsFaults = (unit: string, lists: readonly DrawList[], of: PartsFile = file): string[] => checkParts(unit, lists, of);
 
 // The water of the boardwalk's area, by the layout and the config's kinds alone; its sheet in the drawing; its row.
 const waters = areaOf(sources, UNIT).solids.filter((solid) => roleOf(sources, UNIT, solid.kind) === 'waters');
@@ -49,7 +65,18 @@ const builtWord = `${part} is drawn as a built sheet of water and its row reads`
 const greyWord = `${part} is drawn as a stand-in sheet of water and its row reads`;
 
 describe('the check of parts.json on the boardwalk\'s real list: the row\'s word against the kind drawn, for water (view 5 of the plan for a built sheet of water, its second half)', () => {
-  it('reads the real list and the real file whole: one water, drawn as one stand-in sheet and no built sheet, its row a stand-in made by stand-in under the heading Water; the check names nothing of it, and every other fault is of a part a model stands for', () => {
+  it('the scene itself hands its water in as a built sheet: once, in the shape and at the place of the stand-in sheet it is made from, nowhere as a stand-in; its row on disk reads built, by code, and the check names nothing of it; the cases below read both turned back', () => {
+    const itself = sceneDraw(start.slots[UNIT] as never, start.tick, world);
+    expect(builtSheetsOf(itself)).toEqual([builtWaterOf(sheet)]);
+    expect(standInsOf(itself).filter((t) => t.part === part || isSheet(t))).toEqual([]);
+    expect((itself as unknown as { part?: string }[]).filter((t) => t.part === part)).toHaveLength(1);
+    const disk = onDisk.parts.find((p) => p.id === part) as Row;
+    expect([disk.method, disk.state, disk.madeOf.by]).toEqual(['Water', made.state, made.by]);
+    expect(ofWater(checkParts(UNIT, [itself]))).toEqual([]);
+    expect(rest(checkParts(UNIT, [itself]))).toEqual(rest(today));
+  });
+
+  it('reads the real list and the real file whole, both read so: one water, drawn as one stand-in sheet and no built sheet, its row a stand-in made by stand-in under the heading Water; the check names nothing of it, and every other fault is of a part a model stands for', () => {
     expect(waters.length).toBe(1);
     expect(standInsOf(real).filter(isSheet).map((t) => t.part)).toEqual([part]);
     expect(builtSheetsOf(real)).toEqual([]);

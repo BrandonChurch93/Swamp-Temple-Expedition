@@ -2,7 +2,9 @@
 // world/layout.json gives it, over the water the walk is handed, and the walker wades it as the walk's table says.
 // The tests of the two rooms (./room-water-flooded.test.ts, ./room-water-sideroom.test.ts) feed these the folder's
 // own drawing and system, and broken copies of them. Nothing here draws a picture, and nothing here says how the
-// water looks: a sheet is a grey stand-in until its row says otherwise.
+// water looks. Since the lead's water rule on ruling W3 (his word of Dec 11, 2026, 1:16 AM MT; the helper's note n4030)
+// the sheet is handed in by the contract's built form (src/core/draw.ts, `builtWaterOf`) and its row reads built: a
+// first pass, unjudged.
 import type { BuiltWater, DrawList, StandIn } from '../../src/core/draw.ts';
 import type { Ground, TickInputs, World, WorldState } from '../../src/walk/contract.ts';
 import { inside, topOf } from '../../src/walk/geometry.ts';
@@ -28,7 +30,7 @@ export function layoutWater(sources: WalkSources, unit: string, kind: string): L
 
 /**
  * What is wrong with a room's water as it is drawn and as the walk is handed it. Right is: one sheet of water in the
- * list, under the part of the layout's water, a stand-in, lying flat at the layout's level, reaching in the plan
+ * list, under the part of the layout's water, a built sheet that carries the flag false, lying flat at the layout's level, reaching in the plan
  * exactly as far as the layout's water; and one water in the ground with its top at that level and the same reach.
  */
 export function sheetFaults(water: LayoutWater, list: DrawList, ground: Pick<Ground, 'waters'>): string[] {
@@ -36,10 +38,10 @@ export function sheetFaults(water: LayoutWater, list: DrawList, ground: Pick<Gro
   const sheets = list.filter((t): t is StandIn | BuiltWater => t.is === 'water' || (t.is === 'standin' && t.shape.kind === 'water'));
   if (sheets.length !== 1) faults.push(`${sheets.length} sheets of water are drawn, not one`);
   for (const t of sheets) {
-    if (t.is === 'water') { faults.push(`${t.part} is handed as built: its row reads stand-in`); continue; }
+    if (t.is !== 'water') { faults.push(`${t.part} is handed as a stand-in: its row reads built`); continue; }
     if (t.shape.kind !== 'water') continue;
     if (t.part !== water.part) faults.push(`the sheet is of the part ${t.part}, not ${water.part}`);
-    if ((t as { standIn: unknown }).standIn !== true) faults.push(`${t.part} does not carry the stand-in's flag`);
+    if ((t as { standIn: unknown }).standIn !== false) faults.push(`${t.part} says it is built and does not carry the flag false`);
     const [qx, qy, qz, qw] = t.pose.q;
     if (Math.abs(qx) > EPS || Math.abs(qy) > EPS || Math.abs(qz) > EPS || Math.abs(qw - 1) > EPS) faults.push(`${t.part} is turned: it does not lie flat and square`);
     if (Math.abs(t.pose.p[1] - water.levelY) > EPS) faults.push(`${t.part} lies at ${t.pose.p[1]}, not at the layout's level ${water.levelY}`);
@@ -138,16 +140,16 @@ export function standing(world: World, headM: number, ticks: number): TickInputs
 
 /** Broken copies of a folder's list, each with its sheet of water wrong in one way: `sheetFaults` finds a fault in every one. */
 export function brokenSheets(list: DrawList): [string, DrawList][] {
-  const change = (how: (sheet: StandIn) => DrawList): DrawList => list.flatMap((t) => (t.is === 'standin' && t.shape.kind === 'water' ? how(t) : [t]));
+  const change = (how: (sheet: BuiltWater) => DrawList): DrawList => list.flatMap((t) => (t.is === 'water' ? how(t) : [t]));
   return [
     ['no sheet', change(() => [])],
     ['two sheets', change((s) => [s, s])],
     ['lower', change((s) => [{ ...s, pose: { ...s.pose, p: [s.pose.p[0], s.pose.p[1] - 0.5, s.pose.p[2]] } }])],
-    ['half as wide', change((s) => [{ ...s, shape: s.shape.kind === 'water' ? { ...s.shape, outline: s.shape.outline.map(([x, z]) => [x / 2, z] as const) } : s.shape } as StandIn])],
+    ['half as wide', change((s) => [{ ...s, shape: { ...s.shape, outline: s.shape.outline.map(([x, z]) => [x / 2, z] as const) } } as BuiltWater])],
     ['tilted', change((s) => [{ ...s, pose: { ...s.pose, q: [Math.sin(0.05), 0, 0, Math.cos(0.05)] } }])],
     ['of another part', change((s) => [{ ...s, part: `${s.part}-2` }])],
-    ['no stand-in flag', change((s) => [{ ...s, standIn: false } as unknown as StandIn])],
-    ['handed as built', change((s) => [{ ...s, is: 'water' } as unknown as StandIn])],
+    ['the flag true', change((s) => [{ ...s, standIn: true } as unknown as BuiltWater])],
+    ['handed as a stand-in', change((s) => [{ ...s, is: 'standin', standIn: true } as unknown as StandIn])],
   ];
 }
 

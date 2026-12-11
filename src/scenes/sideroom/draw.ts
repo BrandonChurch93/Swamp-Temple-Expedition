@@ -1,7 +1,7 @@
 // The side room (area 7a): every thing world/layout.json names for it, at its size and place. A thing that the
 // bake's table holds a made file for, handed in by this folder's parts.json, is drawn as that file (./made.ts);
 // every other thing is a grey stand-in.
-import type { FolderDrawing } from '../../core/draw.ts';
+import { builtWaterOf, type DrawThing, type FolderDrawing } from '../../core/draw.ts';
 import { goneDrawing, type GoneSlot } from '../logrun/takes.ts';
 import { withMade } from './made.ts';
 import { UNIT } from './system.ts';
@@ -9,7 +9,12 @@ import { UNIT } from './system.ts';
 /** The room as grey stand-ins: what the state leaves of the layout's things. */
 const grey = goneDrawing(UNIT);
 
+// The water in the side passage is handed in by the contract's built form (src/core/draw.ts, `builtWaterOf`): the same sheet at the
+// same place and height, saying it is no stand-in, its surface the look's under src/world/ (the lead's water rule on
+// ruling W3, his word of Dec 11, 2026, 1:16 AM MT; the helper's note n4030). A first pass, unjudged.
+const sheetOf = (thing: DrawThing): DrawThing => (thing.is === 'standin' && thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
+
 export const drawing: FolderDrawing<GoneSlot | undefined> = {
   slot: grey.slot,
-  draw: (part, tick, world) => withMade(world.sources, grey.draw(part, tick, world)),
+  draw: (part, tick, world) => withMade(world.sources, grey.draw(part, tick, world)).map(sheetOf),
 };

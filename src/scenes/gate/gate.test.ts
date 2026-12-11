@@ -10,12 +10,12 @@ import { faultsOf, standInsOf, type BuiltModel, type DrawList } from '../../core
 import { areaOf, buildOf, partOf, pointAt, shapeOf, solidOf, thingOf } from '../area.ts';
 import { cutBuildOf, cutRow } from '../cut.ts';
 import { PIECES } from '../boardwalk/models.ts';
-import { standInOf } from '../standins.ts';
+import { standInOf, stillStandIns } from '../standins.ts';
 import { reachAt } from '../reach.ts';
 import { makeState, makeWorld, movingOf, stillInputs } from '../../walk/state.ts';
 import { allActs } from '../../walk/table.ts';
 import { systems } from '../systems.ts';
-import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, pathFaults, pathOf, refusedIn, ROOT, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { actsIn, bladeHand, builtByCode, builtSheetsOf, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, pathFaults, pathOf, refusedIn, ROOT, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../walk/contract.ts';
 import { bake as stoneBake, stoneOf } from './stone.ts';
 import { pieces as vinePieces, vinesOf } from './vines.ts';
@@ -32,6 +32,7 @@ const modelsOf = (list: DrawList): BuiltModel[] => list.filter((t): t is BuiltMo
 const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
 interface PartsRow { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }
 const partsOf = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }>('config', 'showcase.json').tools.parts;
+const made = builtByCode();
 const partsFile = json<{ unit: string; parts: PartsRow[] }>('src', 'scenes', UNIT, partsOf.file);
 const door = thingOf(sources, UNIT, 'door');
 const part = partOf(UNIT, door.name);
@@ -103,6 +104,12 @@ describe('the gate', () => {
     const wholeStandIns = new Set(lists.flatMap((list) => standInsOf(list).filter((t) => t.piece === undefined).map((t) => t.part)));
     const headings = new Set([...readFileSync(resolve(ROOT, 'kit', '03-METHOD.md'), 'utf8').matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim()));
     const ids = partsFile.parts.map((p) => p.id);
+    // The one exception to a row that reads built with no made file (the lead's ruling of Dec 11, 2026, 12:13 AM MT, on ruling W3): a row whose part is
+    // drawn as a built sheet of water and nowhere as a stand-in, decided with the scenes check's own helper of ruling W3 (builtSheetsOf).
+    const builtAlone = [...new Set(lists.flatMap((list) => builtSheetsOf(list).map((t) => t.part)))].filter((id) => !standIns.has(id)).sort();
+    const builtStates = Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade));
+    /** The rows with no made file that read built or name a script, but for the admitted: what the loop's last branch holds, as a list. */
+    const builtWithNoFile = (rows: PartsRow[], admitted: readonly string[] = builtAlone): string[] => rows.filter((row) => !models.some((m) => m.part === row.id) && !admitted.includes(row.id) && (builtStates.includes(row.state) || row.madeOf.script !== undefined)).map((row) => row.id);
     expect(partsFile.unit).toBe(UNIT);
     expect(new Set(ids).size).toBe(ids.length);
     for (const row of partsFile.parts) {
@@ -128,12 +135,24 @@ describe('the gate', () => {
         expect(row.madeOf.script?.branch, row.id).toBeTruthy();
         expect(row.madeOf.script?.path, row.id).toBeTruthy();
         expect(row.madeOf.script?.commit ?? '', row.id).toMatch(/^[0-9a-f]{7,40}$/);
+      } else if (builtAlone.includes(row.id)) {
+        // The exception: drawn as a built sheet of water and nowhere as a stand-in, the row reads built, by code, and names no script. A first pass, unjudged.
+        expect([row.state, row.madeOf.by], row.id).toEqual([made.state, made.by]);
+        expect(row.madeOf.script, row.id).toBeUndefined();
       } else {
         expect(standIns.has(row.id), `${row.id} is in parts.json and is never drawn`).toBe(true);
         expect(Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade)), row.id).not.toContain(row.state);
         expect(row.madeOf.script, row.id).toBeUndefined();
       }
     }
+    // The exception is the unit's waters and no other row. A row with no made file that is no such water, made to read built, is caught: a water's own
+    // row under an id the unit draws nothing for. And with the exception withheld each water's row, reading built, is caught.
+    expect(builtAlone).toEqual(stillStandIns(sources, UNIT).filter((t) => t.shape.kind === 'water').map((t) => t.part).sort());
+    expect(builtAlone.length).toBeGreaterThan(0);
+    expect(builtWithNoFile(partsFile.parts)).toEqual([]);
+    const stranger = { ...partsFile.parts.find((row) => row.id === builtAlone[0])!, id: `${UNIT}.no-thing-of-the-layout` };
+    expect(builtWithNoFile([...partsFile.parts, stranger])).toEqual([stranger.id]);
+    expect(builtWithNoFile(partsFile.parts, []).sort()).toEqual(builtAlone);
     // The stone disc in the door's seat is the hands' thing, drawn from the hands' built file under the hands' own part id (./draw.ts, discBuilt): its row stands in the hands' list of parts, not in this folder's.
     // It is the disc and no other thing of the hands (the lead's word of Dec 9, 2026, 12:23 AM MT, point 1 c): its id among the hands' things is written here once; the unit and the file are the config's.
     const DISC = 'disc';
