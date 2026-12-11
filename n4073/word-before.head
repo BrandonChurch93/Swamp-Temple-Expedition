@@ -1,0 +1,8 @@
+WHO: scenes_far_builder (far), note n4073
+START: 3:10:44 AM MT, Dec 11, 2026
+TREE: /home/user/workspace/ste/out/work/wt-far2
+BRANCH: agent/scenes-far-site-word
+HEAD: 524329c654a5efa4b328980637754c4c66e20bfd
+git status --short:  M parts/PARTS.json; M src/scenes/roots/lit.test.ts; M src/scenes/roots/parts.json;?? node_modules;
+free before: 908 MB
+COMMAND: (cd /home/user/workspace/ste/out/work/wt-far2 && node node_modules/vite/bin/vite.js build --config /home/user/workspace/ste/out/work/n4073/vite.scripts.config.ts --outDir /home/user/workspace/ste/out/work/n4073/word-before-dist --emptyOutDir --logLevel error) ; then the search by code below
