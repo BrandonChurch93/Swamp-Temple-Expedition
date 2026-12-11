@@ -2,6 +2,131 @@
 
 Written 6:31 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
+## The deputy's note n3862: the whole suite on main's head, once (written 9:23 PM MT, Dec 10, 2026, from the clock)
+
+Written from the records in `records/n3862/` by `/tmp/next/mkpaper3862.py`; figures MEASURED on the hands' builder's machine unless they say STATED or UNKNOWN.
+
+- HEAD: 930c193f252a7caf5d3fbc0e7dac276c1571e215 (detached; main's head as the deputy's note n3862 names it)
+- COMMAND: TMPDIR=/dev/shm/hands-suite/tmp npm test
+- RC: 1
+- START: 7:54:18 PM MT, Dec 10, 2026; END: 9:21:54 PM MT (from the clock)
+- BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 0; free disk: 195M; free shared memory: 3979M
+- WHERE: the repo tree checked out at that head, clean; out/work a link into /dev/shm/hands-suite/work, empty at the start; TMPDIR in shared memory too
+- Test Files  9 failed | 295 passed (304); Tests  10 failed | 3227 passed | 1 expected fail | 27 skipped (3265); Start at  02:54:19; Duration  5254.94s (transform 41.56s, setup 0ms, import 1288.13s, tests 9143.28s, environment 32ms)
+- files ended 304; green 295; marked red 9; cases in them 3265; cases failed 10; skipped 27
+- The suite's own reporter takes away the page build of a file that ends green and leaves a red file's. `out/work` was a link into shared memory for the run and TMPDIR lay there too; the real `out/work` was moved aside whole and is moved back after. No line of the log names ENOSPC.
+- One line of the log (1353 of `suite.log.txt`) holds a word the rules bar, in a case name of `tests/scenes/room-water-sideroom.test.ts` line 84; the log is kept raw.
+
+### The red files, by file and case
+
+| file | cases | seconds | kind | red cases |
+|---|---|---|---|---|
+| `tests/hands/dropped-emulator.test.mjs` | 1 test , 1 failed | 395.7 s | NEW, the hands' own: line 289 holds the far words at the height of his eyes within a tick's walk; the lift of 036162cda stands them `hands.build.wordsFarAboveEyesM` higher | show above a thing let go near once it has lain for messages.dropSeconds, and once more at reading distance toward it for a walker gone further than messages.dropFarM, and the drawer draws both lines |
+| `tests/core/site.test.mjs` | 15 tests , 15 skipped | 139.4 s | NOT RUN: its build hook passed its 120 s beside three other workers; no case began | none began |
+| `tests/tools/pictures.test.mjs` | 29 tests , 1 failed | 7.1 s | NOT RUN as a judgement of code, STATED: the case asks a refusal of a place git ignores, and `out/work` was a link out of the tree in this run; run alone on a plain tree after | keep: refuses a place git ignores and a folder that is none of its own, and writes nothing there |
+| `src/walk/ids.test.ts` | 13 tests , 1 failed | 3.0 s | NEW: names `src/walk/person-page.mjs` for reading the page | load with no drawing: none reads three.js, the page or the browser |
+| `src/scenes/escape/site-config.test.ts` | 4 tests , 1 failed | 0.1 s | NOT RUN as a judgement of code: its own words ask `npm run build` before the full test, and the clean checkout holds no `dist/` | is in the site as it is built, and a copy of that site's config without the key is caught |
+| `src/walk/clock.test.ts` | 5 tests , 1 failed | 0.0 s | NEW: names `person-page.mjs` and `run-walk.mjs` for `Date.now`, the two files of the known red | no file under src/walk/ names the wall clock or the unseeded draw |
+| `tests/core/no-wall-clock.test.ts` | 1 test , 1 failed | 0.4 s | KNOWN (the deputy named it) | src/ holds none of them outside the one real-time file |
+| `src/walk/person.test.ts` | 8 tests , 3 failed | 149.6 s | KNOWN (the deputy named it) | comes to every state the take stands in by the inputs of the device alone, in the take's order, and ends where it ends<br>is never set beside the take, is set back nowhere the take is not, stands in no state the take does not, and the table refuses him nothing<br>stays by the take: his feet are never as far from the take's as a walker walks in one second |
+| `tests/core/page.test.mjs` | 81 tests , 1 failed | 1407.1 s | NEW: line 4104, 57599 drawn of 57600 pixels; whether it holds alone UNKNOWN | an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing |
+
+The messages of each stand in `records/n3862/suite-failures.txt`.
+
+### The seconds of every file
+
+All 304 files: `records/n3862/suite-file-seconds.tsv`. Under 20 s: 250; 20 s or more: 54, listed here. A file's seconds are its own cases' time, measured beside up to three other files on four cores; the page files ran one after another.
+
+| seconds | group | file | cases | mark |
+|---|---|---|---|---|
+| 1407.1 | pages | `tests/core/page.test.mjs` | 81 tests , 1 failed | red |
+| 896.4 | others | `src/perform/whole.test.ts` | 134 tests | green |
+| 613.9 | others | `tests/hands/reading-places.test.mjs` | 1 test | green |
+| 571.7 | pages | `tests/hands/reading.test.mjs` | 1 test | green |
+| 434.2 | others | `tests/hands/desk-run.test.mjs` | 2 tests | green |
+| 395.7 | others | `tests/hands/dropped-emulator.test.mjs` | 1 test , 1 failed | red |
+| 377.7 | others | `tests/hands/lost-emulator.test.mjs` | 1 test | green |
+| 365.5 | others | `tests/creatures/whole-take.test.ts` | 24 tests | green |
+| 358.9 | others | `tests/hands/disc-emulator.test.mjs` | 1 test | green |
+| 303.1 | others | `tests/hands/arrive-emulator.test.mjs` | 1 test | green |
+| 254.3 | pages | `tests/hands/page.test.mjs` | 3 tests | green |
+| 206.5 | pages | `tests/hands/emulator.test.mjs` | 1 test | green |
+| 182.1 | others | `src/perform/person.test.ts` | 5 tests | green |
+| 149.6 | others | `src/walk/person.test.ts` | 8 tests , 3 failed | red |
+| 149.0 | others | `tests/creatures/alligator-gives-way.test.ts` | 5 tests | green |
+| 146.2 | others | `tests/core/whole-take-draws.test.ts` | 3 tests | green |
+| 139.4 | others | `tests/core/site.test.mjs` | 15 tests , 15 skipped | red |
+| 112.2 | others | `src/hands/far-words.test.ts` | 1 test | green |
+| 102.7 | others | `src/walk/escapelists.test.ts` | 11 tests | green |
+| 85.8 | others | `src/walk/walk.test.ts` | 12 tests | green |
+| 72.0 | others | `src/scenes/causeway/sample/head.test.ts` | 48 tests | green |
+| 67.4 | others | `src/scenes/boardwalk/models.test.ts` | 18 tests | green |
+| 63.4 | others | `src/scenes/flooded/made.test.ts` | 10 tests | green |
+| 61.8 | others | `src/scenes/causeway/sample/fallen.test.ts` | 18 tests | green |
+| 57.5 | others | `tests/core/world-run.test.ts` | 23 tests | green |
+| 51.1 | others | `src/hands/arm.test.ts` | 3 tests | green |
+| 50.3 | others | `src/scenes/escape/slow.test.ts` | 6 tests | green |
+| 50.0 | others | `src/scenes/escape/made.test.ts` | 9 tests | green |
+| 48.7 | others | `src/scenes/logrun/walk.test.ts` | 5 tests | green |
+| 48.7 | others | `src/hands/order.test.ts` | 1 test | green |
+| 47.9 | others | `tests/scenes/causeway-vines.test.ts` | 5 tests | green |
+| 47.8 | others | `src/walk/pass.test.ts` | 7 tests | green |
+| 44.3 | others | `tests/core/ending.test.ts` | 9 tests | green |
+| 44.2 | others | `src/walk/scatter.test.ts` | 11 tests | green |
+| 43.1 | others | `src/walk/rings.test.ts` | 8 tests | green |
+| 40.2 | others | `src/scenes/causeway/sample/stone.test.ts` | 10 tests | green |
+| 38.3 | others | `src/scenes/escape/escape.test.ts` | 68 tests | green |
+| 37.6 | others | `src/scenes/sideroom/made.test.ts` | 9 tests | green |
+| 36.6 | others | `src/walk/loglists.test.ts` | 9 tests | green |
+| 34.2 | others | `src/walk/behind.test.ts` | 10 tests | green |
+| 33.6 | others | `tests/scenes/hands-on.test.ts` | 4 tests | green |
+| 32.0 | others | `tests/tools/sound-scratch.test.mjs` | 3 tests | green |
+| 29.8 | others | `tests/creatures/spider.test.ts` | 31 tests | green |
+| 29.2 | others | `src/walk/setbacklists.test.ts` | 4 tests | green |
+| 27.7 | others | `tests/creatures/alligator-judged.test.ts` | 2 tests | green |
+| 27.7 | others | `src/scenes/causeway/sample/others.test.ts` | 14 tests | green |
+| 27.4 | others | `src/walk/boats.test.ts` | 14 tests | green |
+| 24.8 | others | `src/walk/edges.test.ts` | 6 tests | green |
+| 23.2 | others | `tests/creatures/world.test.ts` | 5 tests | green |
+| 22.8 | others | `tests/scenes/hero-files.test.ts` | 2 tests | green |
+| 22.3 | others | `src/hands/messages.test.ts` | 23 tests | green |
+| 21.5 | others | `tests/tools/look.test.mjs` | 22 tests | green |
+| 21.4 | others | `src/scenes/roots/dressing.test.ts` | 11 tests | green |
+| 20.8 | others | `src/walk/arrival.test.ts` | 10 tests | green |
+
+### The files of the hands
+
+| seconds | file | cases | mark |
+|---|---|---|---|
+| 613.9 | `tests/hands/reading-places.test.mjs` | 1 test | green |
+| 571.7 | `tests/hands/reading.test.mjs` | 1 test | green |
+| 434.2 | `tests/hands/desk-run.test.mjs` | 2 tests | green |
+| 395.7 | `tests/hands/dropped-emulator.test.mjs` | 1 test , 1 failed | red |
+| 377.7 | `tests/hands/lost-emulator.test.mjs` | 1 test | green |
+| 358.9 | `tests/hands/disc-emulator.test.mjs` | 1 test | green |
+| 303.1 | `tests/hands/arrive-emulator.test.mjs` | 1 test | green |
+| 254.3 | `tests/hands/page.test.mjs` | 3 tests | green |
+| 206.5 | `tests/hands/emulator.test.mjs` | 1 test | green |
+| 112.2 | `src/hands/far-words.test.ts` | 1 test | green |
+| 51.1 | `src/hands/arm.test.ts` | 3 tests | green |
+| 48.7 | `src/hands/order.test.ts` | 1 test | green |
+| 22.3 | `src/hands/messages.test.ts` | 23 tests | green |
+| 18.1 | `src/hands/rig.test.ts` | 12 tests | green |
+| 8.4 | `src/hands/built.test.ts` | 8 tests | green |
+| 5.2 | `tests/hands/sheets.test.mjs` | 1 test | green |
+| 3.4 | `src/hands/light.test.ts` | 2 tests | green |
+| 2.6 | `src/hands/tools.test.ts` | 12 tests | green |
+| 0.5 | `src/hands/draw.test.ts` | 4 tests | green |
+| 0.3 | `src/hands/config-paths.test.ts` | 3 tests | green |
+| 0.3 | `src/hands/standing.test.ts` | 2 tests | green |
+| 0.2 | `src/hands/reach.test.ts` | 2 tests | green |
+| 0.2 | `src/hands/duck.test.ts` | 1 test | green |
+| 0.1 | `src/hands/held-up.test.ts` | 5 tests | green |
+| 0.0 | `tests/hands/lines.test.mjs` | 1 test | green |
+| 0.0 | `tests/hands/once-more.test.mjs` | 6 tests | green |
+| 0.0 | `src/hands/found.test.ts` | 2 tests | green |
+
+
 ## The deputy's note n3801, point 4: the page run (the built site, driven by inputs alone, the state read by code)
 
 Written from the raw records by `/tmp/next/mkpaper3801.py`; every figure below is MEASURED on the hands' builder's own machine unless it says STATED or UNKNOWN. No screenshot was taken, no picture opened or written by these runs, no film recorded. One page at a time.

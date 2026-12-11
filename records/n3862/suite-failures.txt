@@ -1,0 +1,222 @@
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/core/site.test.mjs [ tests/core/site.test.mjs ]
+Error: Hook timed out in 120000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ tests/core/site.test.mjs:106:1
+    104| const BUILD_MS = runner.test.testTimeout;
+    105|
+    106| beforeAll(() => {
+       | ^
+    107|   execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bi…
+    108| }, BUILD_MS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   pages  tests/core/page.test.mjs > the page in the headset emulator > an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing
+AssertionError: expected 57599 to be 57600 // Object.is equality
+
+- Expected
++ Received
+
+- 57600
++ 57599
+
+ ❯ tests/core/page.test.mjs:4104:28
+    4102|     expect(sized.length).toBe(1);
+    4103|     expect(sized[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    4104|     expect(sized[0].drawn).toBe(sized[0].pixels);
+       |                            ^
+    4105|     expect(sized[0].pixels).toBe(SIZE.width * SIZE.height);
+    4106|     // One sample of the look a frame: the eye that has a size, and no…
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL   others  tests/core/no-wall-clock.test.ts > no wall clock and no unseeded random on the way to a pixel > src/ holds none of them outside the one real-time file
+AssertionError: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "walk/person-page.mjs:25: const t0 = Date.now();",
++   "walk/person-page.mjs:41: say(`PAGE ${address}; ready after ${((Date.now() - t0) / 1000).toFixed(1)} s; ${JSON.stringify(info)}; the picture's box ${JSON.stringify(box)}`);",
++   "walk/person-page.mjs:70: const t1 = Date.now();",
++   "walk/person-page.mjs:92: if ((k + 1) % 6000 === 0) say(`   tick ${k + 1}: ${((Date.now() - t1) / 1000).toFixed(0)} s, ${found.events} events, ${found.wraps} times round the window's edge`);",
++   "walk/person-page.mjs:94: const seconds = (Date.now() - t1) / 1000;",
++   "walk/run-walk.mjs:131: const t0 = Date.now();",
++   "walk/run-walk.mjs:136: say(`TIME ${((Date.now() - t0) / 1000).toFixed(1)} s for the page, after the follower by node`);",
++ ]
+
+ ❯ tests/core/no-wall-clock.test.ts:35:18
+     33|       });
+     34|     }
+     35|     expect(hits).toEqual([]);
+       |                  ^
+     36|   });
+     37| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL   others  tests/hands/dropped-emulator.test.mjs > the dropped words in a session of the headset emulator > show above a thing let go near once it has lain for messages.dropSeconds, and once more at reading distance toward it for a walker gone further than messages.dropFarM, and the drawer draws both lines
+AssertionError: machete.dropped.far: at the height of his eyes: expected 0.050000000000000044 to be less than or equal to 0.02166666766666856
+ ❯ onPage tests/hands/dropped-emulator.test.mjs:289:83
+    287|       const farAt = wordsOf(s, farId).at;
+    288|       expect(Math.abs(onPlan(farAt, eyes) - read), `${farId} is ${onPl…
+    289|       expect(Math.abs(farAt[1] - eyes[1]), `${farId}: at the height of…
+       |                                                                                   ^
+    290|       const [toWords, toThing] = [farAt, lies].map((p) => headingOf(p[…
+    291|       expect(Math.abs(((toWords - toThing + 540) % 360) - 180), `${far…
+ ❯ tests/hands/dropped-emulator.test.mjs:328:9
+ ❯ onceMore tests/hands/once-more.mjs:25:12
+ ❯ tests/hands/dropped-emulator.test.mjs:322:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL   others  src/walk/clock.test.ts > the walk has no clock but its ticks > no file under src/walk/ names the wall clock or the unseeded draw
+AssertionError: expected [ 'person-page.mjs: Date.now', …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "person-page.mjs: Date.now",
++   "run-walk.mjs: Date.now",
++ ]
+
+ ❯ src/walk/clock.test.ts:59:20
+     57|   it('no file under src/walk/ names the wall clock or the unseeded dra…
+     58|     const faults = files.flatMap((f) => found(readFileSync(f, 'utf8'))…
+     59|     expect(faults).toEqual([]);
+       |                    ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL   others  src/walk/ids.test.ts > the files of the walk > load with no drawing: none reads three.js, the page or the browser
+AssertionError: /home/user/workspace/Swamp-Temple-Expedition/src/walk/person-page.mjs: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/walk/ids.test.ts:229:63
+    227|       const imports = [...text.matchAll(/(?:from|import)\s*\(?\s*['"](…
+    228|       for (const i of imports) expect(/^three($|\/)/.test(i) || /\/(sc…
+    229|       expect(/\b(document|window|navigator)\./.test(text), f).toBe(fal…
+       |                                                               ^
+    230|     }
+    231|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL   others  src/walk/person.test.ts > a person at the desktop beside the whole take > comes to every state the take stands in by the inputs of the device alone, in the take's order, and ends where it ends
+AssertionError: walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 58 of the 59 after the landing by his own inputs, and not to 1.
+walk: person: he was set beside the take 3 times; set back with the take 0 times, where the take was not 2 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+walk: person: his feet stood 4.312 m from the take's at the farthest (tick 23820); at the 41 ticks a hand of the take closed or opened his hand stood 0.144 m from the take's at the farthest (tick 9751).
+walk: person: 19 states of the table the take never stands in: gate.backCauseway, gate.backFlight, gate.backShallows, logrun.cut2, logrun.cut3, logrun.logs, logrun.logs2, roots.backInLogRun, sideroom.cellFoot, sideroom.readFoot, sideroom.cellCatch1, sideroom.readCatch1, sideroom.cellCatch2, sideroom.readCatch2, sideroom.cellCatch3, sideroom.readCatch3, escape.behindFarDoor, escape.behindStairTop, escape.behindHallDoor.
+walk: person: TAKE ONLY `roots.fallen` (the take's tick 23546): 600 ticks after the take came to it he still stood in `roots.rears`; then his feet 0.068 m from the take's, his hands from the take's: main 0.011 m, other 0.019 m.: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "roots.fallen: 600 ticks after the take came to it he still stood in `roots.rears`; then his feet 0.068 m from the take's, his hands from the take's: main 0.011 m, other 0.019 m",
++ ]
+
+ ❯ src/walk/person.test.ts:49:47
+     47|   it('comes to every state the take stands in by the inputs of the dev…
+     48|     const only = run.states.filter((s) => s.by === 'take only').map((s…
+     49|     expect(only, personLines(run).join('\n')).toEqual([]);
+       |                                               ^
+     50|     expect(run.states.slice(1).every((s) => s.by === 'person' && s.per…
+     51|     expect(run.endedIn).toBe(run.takeEndedIn);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL   others  src/walk/person.test.ts > a person at the desktop beside the whole take > is never set beside the take, is set back nowhere the take is not, stands in no state the take does not, and the table refuses him nothing
+AssertionError: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ src/walk/person.test.ts:55:27
+     53|
+     54|   it('is never set beside the take, is set back nowhere the take is no…
+     55|     expect(run.setBeside).toBe(0);
+       |                           ^
+     56|     expect(run.setBacks).toEqual([]);
+     57|     expect(run.notSetBack).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL   others  src/walk/person.test.ts > a person at the desktop beside the whole take > stays by the take: his feet are never as far from the take's as a walker walks in one second
+AssertionError: expected 4.311727114523484 to be less than 1.3
+ ❯ src/walk/person.test.ts:65:27
+     63|     const walk = (cfg as unknown as { walk: { walkSpeedMps: number } }…
+     64|     expect(walk).toBeGreaterThan(PERSON.runBehindM);
+     65|     expect(run.farthestM).toBeLessThan(walk);
+       |                           ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL   others  tests/tools/pictures.test.mjs > the commands, run on made-up pictures > keep: refuses a place git ignores and a folder that is none of its own, and writes nothing there
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/tools/pictures.test.mjs:419:75
+    417|
+    418|   it('keep: refuses a place git ignores and a folder that is none of i…
+    419|     expect(() => runKeep(config, { file: at('still.png'), to: scratch …
+       |                                                                           ^
+    420|     expect(() => runKeep(config, { file: at('still.png'), to: 'src/cor…
+    421|     expect(() => runKeep(config, { file: at('no-such.png'), to: config…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL   others  src/scenes/escape/site-config.test.ts > the boat's speed in the config of the page > is in the site as it is built, and a copy of that site's config without the key is caught
+AssertionError: dist/assets holds one file of the page's world: run npm run build before the full test: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/scenes/escape/site-config.test.ts:67:117
+     65|     const folder = resolve(ROOT, SITE_CODE);
+     66|     const files = existsSync(folder) ? readdirSync(folder).filter((nam…
+     67|     expect(files.length, `${SITE_CODE} holds one file of the page's wo…
+       |                                                                                                                     ^
+     68|     const built = (await import(/* @vite-ignore */ pathToFileURL(resol…
+     69|     expect(speedFaults(built.sources.config)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  9 failed | 295 passed (304)
+      Tests  10 failed | 3227 passed | 1 expected fail | 27 skipped (3265)
+   Start at  02:54:19
+   Duration  5254.94s (transform 41.56s, setup 0ms, import 1288.13s, tests 9143.28s, environment 32ms)
+
+test builds: left for its builder, the file ended red: out/work/test-hands-dropped (tests/hands/dropped-emulator.test.mjs), out/work/test-site (tests/core/site.test.mjs), out/work/test-pictures (tests/tools/pictures.test.mjs), out/work/test-page (tests/core/page.test.mjs)

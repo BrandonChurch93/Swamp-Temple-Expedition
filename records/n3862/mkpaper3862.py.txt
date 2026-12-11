@@ -1,0 +1,61 @@
+import csv, io, subprocess, os
+R = '/home/user/workspace/hands-report-wt'
+D = R + '/records/n3862'
+rows = list(csv.reader(open(D + '/suite-file-seconds.tsv'), delimiter='\t'))[1:]
+summ = open(D + '/suite-summary.tsv').read().split('\n')
+def val(k):
+    for l in summ:
+        p = l.split('\t')
+        if p[0] == k: return p[1]
+vit = [l.split('\t')[1] for l in summ if l.startswith('vitest\t')]
+now = subprocess.run(['date', '+%-I:%M %p'], env=dict(os.environ, TZ='America/Boise'), capture_output=True, text=True).stdout.strip()
+kind = {
+ 'src/walk/person.test.ts': 'KNOWN (the deputy named it)',
+ 'tests/core/no-wall-clock.test.ts': 'KNOWN (the deputy named it)',
+ 'tests/hands/dropped-emulator.test.mjs': 'NEW, the hands\' own: line 289 holds the far words at the height of his eyes within a tick\'s walk; the lift of 036162cda stands them `hands.build.wordsFarAboveEyesM` higher',
+ 'src/walk/clock.test.ts': 'NEW: names `person-page.mjs` and `run-walk.mjs` for `Date.now`, the two files of the known red',
+ 'src/walk/ids.test.ts': 'NEW: names `src/walk/person-page.mjs` for reading the page',
+ 'tests/core/page.test.mjs': 'NEW: line 4104, 57599 drawn of 57600 pixels; whether it holds alone UNKNOWN',
+ 'tests/core/site.test.mjs': 'NOT RUN: its build hook passed its 120 s beside three other workers; no case began',
+ 'src/scenes/escape/site-config.test.ts': 'NOT RUN as a judgement of code: its own words ask `npm run build` before the full test, and the clean checkout holds no `dist/`',
+ 'tests/tools/pictures.test.mjs': 'NOT RUN as a judgement of code, STATED: the case asks a refusal of a place git ignores, and `out/work` was a link out of the tree in this run; run alone on a plain tree after',
+}
+o = []
+o.append("## The deputy's note n3862: the whole suite on main's head, once (written %s MT, Dec 10, 2026, from the clock)\n" % now)
+o.append("Written from the records in `records/n3862/` by `/tmp/next/mkpaper3862.py`; figures MEASURED on the hands' builder's machine unless they say STATED or UNKNOWN.\n")
+log = open(D + '/suite.log.txt').read().split('\n')
+for k in ('HEAD:', 'COMMAND:', 'RC:', 'START:', 'BEFORE THE RUN:', 'WHERE:'):
+    for l in log[:12]:
+        if l.startswith(k): o.append('- ' + l)
+o.append('- ' + '; '.join(vit))
+o.append("- files ended %s; green %s; marked red %s; cases in them %s; cases failed %s; skipped %s" % (val('files ended'), val('green files'), val('files marked red'), val('cases in ended files'), val('cases failed'), val('cases skipped')))
+o.append("- The suite's own reporter takes away the page build of a file that ends green and leaves a red file's. `out/work` was a link into shared memory for the run and TMPDIR lay there too; the real `out/work` was moved aside whole and is moved back after. No line of the log names ENOSPC.")
+o.append("- One line of the log (1353 of `suite.log.txt`) holds a word the rules bar, in a case name of `tests/scenes/room-water-sideroom.test.ts` line 84; the log is kept raw.\n")
+o.append("### The red files, by file and case\n")
+o.append("| file | cases | seconds | kind | red cases |")
+o.append("|---|---|---|---|---|")
+cur = None; reds = {}
+for l in summ:
+    p = l.split('\t')
+    if p[0] == 'RED FILE': cur = p[2]; reds[cur] = [p[3], p[4], []]
+    elif len(p) > 2 and p[1] == 'RED CASE': reds[cur][2].append(p[2])
+for f, (c, s, cs) in reds.items():
+    o.append("| `%s` | %s | %s | %s | %s |" % (f, c.replace('|', ','), s, kind.get(f, 'UNKNOWN'), '<br>'.join(cs) if cs else 'none began'))
+o.append("\nThe messages of each stand in `records/n3862/suite-failures.txt`.\n")
+slow = sorted([r for r in rows if float(r[0]) >= 20], key=lambda r: -float(r[0]))
+o.append("### The seconds of every file\n")
+o.append("All %d files: `records/n3862/suite-file-seconds.tsv`. Under 20 s: %d; 20 s or more: %d, listed here. A file's seconds are its own cases' time, measured beside up to three other files on four cores; the page files ran one after another.\n" % (len(rows), len(rows) - len(slow), len(slow)))
+o.append("| seconds | group | file | cases | mark |")
+o.append("|---|---|---|---|---|")
+for r in slow: o.append("| %.1f | %s | `%s` | %s | %s |" % (float(r[0]), r[1], r[2], r[3].replace('|', ','), r[4]))
+o.append("\n### The files of the hands\n")
+o.append("| seconds | file | cases | mark |")
+o.append("|---|---|---|---|")
+for r in sorted([r for r in rows if '/hands/' in r[2]], key=lambda r: -float(r[0])): o.append("| %.1f | `%s` | %s | %s |" % (float(r[0]), r[2], r[3].replace('|', ','), r[4]))
+o.append("")
+text = '\n'.join(o) + '\n'
+rep = open(R + '/report.md').read()
+mark = "## The deputy's note n3801, point 4"
+assert rep.count(mark) == 1 and "note n3862" not in rep
+open(R + '/report.md', 'w').write(rep.replace(mark, text + '\n' + mark))
+print(len(text), len(slow), len(rows))

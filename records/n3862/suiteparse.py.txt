@@ -1,0 +1,35 @@
+import re,sys,os
+D='/dev/shm/hands-suite/logs'
+raw=re.sub(r'\x1b\[[0-9;]*m','',open(D+'/suite.raw',errors='replace').read())
+L=raw.split('\n')
+files=[]; cur=None
+for i,l in enumerate(L):
+    m=re.match(r'^ (✓|❯|×|↓) +(others|pages) +(\S+) \((.*?)\)(?: +(\d+)ms)?',l)
+    if m:
+        cur={'mark':m.group(1),'project':m.group(2),'file':m.group(3),'counts':m.group(4),'ms':int(m.group(5) or 0),'red':[],'line':i+1}; files.append(cur); continue
+    m=re.match(r'^ {3,}× (.*?)(?: +(\d+)ms)?$',l)
+    if m and cur is not None: cur['red'].append(m.group(1))
+    elif not re.match(r'^ {3,}(✓|↓|→)',l) and l.strip() and not l.startswith('   '): 
+        pass
+def n(c,word):
+    m=re.search(r'(\d+) '+word,c); return int(m.group(1)) if m else 0
+tot=lambda f:n(f['counts'],'tests?')
+summ=[l for l in L if re.match(r'^\s+(Test Files|Tests|Start at|Duration|Errors)\s',l)]
+fails=[i for i,l in enumerate(L) if re.match(r'^ FAIL ',l)]
+out=[]
+out.append('files ended\t%d'%len(files)); out.append('green files\t%d'%sum(1 for f in files if f['mark']=='✓')); out.append('files marked red\t%d'%sum(1 for f in files if f['mark']!='✓'))
+out.append('cases in ended files\t%d'%sum(tot(f) for f in files)); out.append('cases failed\t%d'%sum(n(f['counts'],'failed') for f in files)); out.append('cases skipped\t%d'%sum(n(f['counts'],'skipped') for f in files))
+for s in summ: out.append('vitest\t'+s.strip())
+out.append('')
+for f in files:
+    if f['mark']!='✓':
+        out.append('RED FILE\t%s\t%s\t%s\t%.1f s'%(f['project'],f['file'],f['counts'],f['ms']/1000))
+        for c in f['red']: out.append('\tRED CASE\t'+c)
+open(D+'/suite-summary.tsv','w').write('\n'.join(out)+'\n')
+times=sorted(files,key=lambda f:-f['ms'])
+open(D+'/suite-file-seconds.tsv','w').write('seconds\tproject\tfile\tcases\tmark\n'+''.join('%.3f\t%s\t%s\t%s\t%s\n'%(f['ms']/1000,f['project'],f['file'],f['counts'],'green' if f['mark']=='✓' else 'red') for f in times))
+# the failure sections, whole, to their own file
+if fails:
+    open(D+'/suite-failures.txt','w').write('\n'.join(l[:600] for l in L[fails[0]-2:]))
+print('\n'.join(out)[:int(sys.argv[1]) if len(sys.argv)>1 else 3000])
+print('under 20 s:',sum(1 for f in files if f['ms']<20000),'of',len(files))

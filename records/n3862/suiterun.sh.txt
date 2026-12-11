@@ -1,0 +1,20 @@
+#!/bin/bash
+# The whole suite once (the deputy's note n3862): npm test on the head the tree stands at, raw log in shared memory.
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+D=/dev/shm/hands-suite/logs; N=suite
+[ -e "$D/$N.log" ] && { echo "log already there"; exit 6; }
+ALIVE=$(pgrep -fc "vitest"); FREE=$(df -BM --output=avail . | tail -1 | tr -d " "); SHM=$(df -BM --output=avail /dev/shm | tail -1 | tr -d " ")
+HEAD0=$(git rev-parse HEAD); TREE="$(git status --short | tr '\n' ' ')"
+export TMPDIR=/dev/shm/hands-suite/tmp
+CMD="TMPDIR=$TMPDIR npm test"
+S="$(TZ=America/Boise date '+%-I:%M:%S %p')"; echo "start $S" > $D/$N.started
+npm test > $D/$N.raw 2>&1; RC=$?
+E="$(TZ=America/Boise date '+%-I:%M:%S %p')"
+{ echo "WHO: hands_builder"; echo "HEAD: $HEAD0 (detached; main's head as the deputy's note n3862 names it)"; echo "COMMAND: $CMD"; echo "RC: $RC"
+  echo "BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): $ALIVE; free disk: $FREE; free shared memory: $SHM"
+  echo "START: $S MT, Dec 10, 2026; END: $E MT (from the clock)"
+  echo "TREE AT THE START (git status --short): $TREE"
+  echo "WHERE: the repo tree checked out at that head, clean; out/work a link into /dev/shm/hands-suite/work, empty at the start; TMPDIR in shared memory too"
+  echo "--- raw output (colour codes taken out; lines cut at 600 characters) ---"; sed 's/\x1b\[[0-9;]*m//g' $D/$N.raw | cut -c1-600
+  echo "--- the tree after, $(TZ=America/Boise date '+%-I:%M:%S %p') MT ---"; git status --short; git rev-parse HEAD; df -BM --output=avail /dev/shm . | tail -n 2 | tr '\n' ' '; echo; ls /dev/shm/hands-suite/work | tr '\n' ' '; } > $D/$N.log
+echo "end $E rc $RC" > $D/$N.done
