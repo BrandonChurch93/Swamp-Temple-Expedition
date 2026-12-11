@@ -10,10 +10,11 @@
       #stage { position: fixed; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
       #view { display: block; flex: none; }
       #notice { position: fixed; left: 0; right: 0; top: 0; padding: 16px 20px; background: #1a0d0a; color: #f2c9b8; white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; }
-      #notice[hidden], #stats[hidden], #probe[hidden], #keys[hidden], #startPanel[hidden] { display: none; }
+      #notice[hidden], #stats[hidden], #probe[hidden], #keys[hidden], #hint[hidden], #startPanel[hidden] { display: none; }
       #startPanel { position: fixed; right: 0; bottom: 24px; padding: 10px 14px; background: rgba(0, 0, 0, 0.7); display: flex; gap: 14px; align-items: center; font: 13px/1.5 system-ui, sans-serif; }
       #startPanel button { font: inherit; padding: 6px 12px; }
       #keys { position: fixed; left: 0; bottom: 24px; margin: 0; padding: 10px 14px; background: rgba(0, 0, 0, 0.7); color: #d8d2c0; white-space: pre-wrap; font: 12px/1.5 ui-monospace, monospace; pointer-events: none; }
+      #hint { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); padding: 8px 14px; background: rgba(0, 0, 0, 0.7); color: #d8d2c0; font: 16px/1.4 system-ui, sans-serif; pointer-events: none; }
       #stats { position: fixed; left: 0; right: 0; bottom: 0; padding: 4px 10px; background: #000; color: #9a947f; font: 12px/1.4 ui-monospace, monospace; }
       #probe { position: fixed; inset: 0; padding: 20px; background: #000; color: #d8d2c0; white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; overflow: auto; user-select: all; }
     </style>
@@ -22,6 +23,7 @@
     <div id="stage"><canvas id="view" width="1280" height="720"></canvas></div>
     <pre id="notice" hidden role="alert"></pre>
     <pre id="keys" hidden></pre>
+    <div id="hint" hidden role="status"></div>
     <div id="startPanel" hidden>
       <button id="enter" type="button">Enter with a headset</button>
       <label><input id="smooth" type="checkbox" /> Smooth turning</label>
