@@ -1,0 +1,18 @@
+WHO creatures_builder
+WHEN 9:12:22 PM Dec 10 MT
+HEAD fc15b4fe5df4c9dd547d5fb45a8c1e4f91bef175 (0 changed paths)
+COMMAND node out/work/creatures/slowgator/slow-gator.mjs stop 0
+TAKE STATES [["landing.run",2499],["boardwalk.curtain",2913],["boardwalk.cut",3670],["boardwalk.end",4554],["crossing.climb",5365],["crossing.water",5746],["crossing.shallows",7434],["causeway.flight",8605]]
+FAR BANK causeway.flight at the take's tick 8605 ; boardwalk.end at 4554 ; the take's ticks from the one to the other 4051
+THE PERSON BY MOUSE beside the take that stops 0 ticks in crossing.water at its index 6590 (the take is in the water from 5746 to 7434)
+ENDED IN causeway.flight THE TAKE ENDS IN causeway.flight set beside 0 refused 0 farthest from the take m 0.194
+THROUGH YES
+HIS STATES [["boardwalk.end",4555],["crossing.climb",5365],["crossing.water",5747],["crossing.shallows",7424],["causeway.flight",8606]]
+TICKS TAKEN boardwalk.end to causeway.flight 4051
+TICKS OF THE STOP IN WHICH HIS FEET DID NOT MOVE 0 of 0
+SET-BACKS 0 []
+NEAREST ANY NOSE m {"m":2.1528346579002235,"tick":4897,"at":"boardwalk.end","animal":0,"line":0,"alongM":21.18,"deepM":0,"feet":"0.00,-0.70,40.58","nose":"-1.24,-1.35,38.82"}
+NEAREST A NOSE THAT SHOWS m {"m":2.1528346579002235,"tick":4897,"at":"boardwalk.end","animal":0,"line":0,"alongM":21.18,"deepM":0,"feet":"0.00,-0.70,40.58","nose":"-1.24,-1.35,38.82"}
+LEAST CLEAR OF HIS BODY (clearOf) m {"m":0.5419689750560699,"tick":5925,"at":"crossing.water","animal":0,"line":0,"alongM":27.54,"deepM":0.65,"feet":"0.08,-2.20,37.15","nose":"4.00,-2.00,35.20"}
+TICKS AN ANIMAL GAVE WAY 0 DEEPEST m 0.650 HIS TICKS IN THE CROSSING'S STATES 6481
+RC 0

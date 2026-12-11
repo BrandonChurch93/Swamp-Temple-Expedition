@@ -1,0 +1,142 @@
+// Scratch, not for the repo: the slower person at the alligators, by node, the site's own world (the deputy's note n3895).
+// Nothing is built or changed. The alligator's system is stood in the world inside a watcher that hands its step on
+// untouched and only reads: the walker's feet, the table's state and the animals of the slot, each tick.
+//   usage: node slow-gator.mjs <out> take | slow <pace> [stands] | stop <ticks>
+import { resolve } from 'node:path';
+import { execSync } from 'node:child_process';
+import { runnerImport } from 'vite';
+const root = '/home/user/workspace/ste';
+const imp = async (f) => (await runnerImport(resolve(root, f), { root, configFile: false })).module;
+const fs = await import('node:fs');
+const person = await imp('src/walk/person.ts');
+const src = await imp('src/walk/sources-node.ts');
+const st = await imp('src/walk/state.ts');
+const sy = await imp('src/walk/systems.ts');
+const perf = await imp('src/perform/take.ts');
+const num = await imp('src/perform/numbers.ts');
+const rig = await imp('src/creatures/alligator/rig.ts');
+const gsys = await imp('src/creatures/alligator/system.ts');
+const [out, mode, arg, arg2] = process.argv.slice(2);
+const lines = [];
+const say = (...a) => { const s = a.join(' '); lines.push(s); console.log(s.slice(0, 200)); };
+say('WHO creatures_builder');
+say('WHEN', execSync(`TZ=America/Boise date '+%-I:%M:%S %p %b %-d'`).toString().trim(), 'MT');
+say('HEAD', execSync(`git -C ${root} rev-parse HEAD`).toString().trim(), `(${execSync(`git -C ${root} status --short | wc -l`).toString().trim()} changed paths)`);
+say('COMMAND node out/work/creatures/slowgator/slow-gator.mjs', process.argv.slice(3).join(' '));
+
+const sources = src.readWalkSources(root);
+// The watcher: which steps are the take's own is known by the inputs they are stepped with (the list's own objects).
+const takeInputs = new Set();
+const seen = { any: { m: Infinity }, shows: { m: Infinity }, clear: { m: Infinity }, gaveTicks: 0, deepest: 0, wetTicks: 0 };
+let watching = true;
+const fmt = (v) => v.map((x) => x.toFixed(2)).join(',');
+const watch = (s) => s.name !== rig.ALLIGATOR ? s : {
+  ...s,
+  step(slot, ctx) {
+    const next = s.step(slot, ctx);
+    if (watching && !takeInputs.has(ctx.inputs)) {
+      const at = ctx.table().at;
+      if (at.startsWith('crossing.') || at === 'boardwalk.end') {
+        const n = rig.alligatorNumbers(ctx.world);
+        const feet = ctx.walker.feet;
+        const again = ctx.tick === seen.lastTick; seen.lastTick = ctx.tick;
+        if (at.startsWith('crossing.') && !again) seen.wetTicks++;
+        let gave = false;
+        for (const [i, a] of next.animals.entries()) {
+          const nose = rig.noseOf(a, n);
+          const m = Math.hypot(nose[0] - feet[0], nose[2] - feet[2]);
+          const mark = { m, tick: ctx.tick, at, animal: i, line: a.line, alongM: +a.alongM.toFixed(2), deepM: +a.deepM.toFixed(3), feet: fmt(feet), nose: fmt(nose) };
+          if (m < seen.any.m) seen.any = mark;
+          if (rig.shows(a, n) && m < seen.shows.m) seen.shows = mark;
+          const c = gsys.clearOf(ctx.world, ctx.walker, a, n);
+          if (c < seen.clear.m) seen.clear = { ...mark, m: c };
+          if (a.gave !== undefined) gave = true;
+          if (a.deepM > seen.deepest) seen.deepest = a.deepM;
+        }
+        if (gave && !again) seen.gaveTicks++;
+      }
+    }
+    return next;
+  },
+};
+const world = st.makeWorld(sources, sy.gatherSystems().map(watch));
+const seed = sources.config.seed;
+const performed = perf.perform(world, num.buildOf(world).wholeTake, seed);
+const all = performed.played.inputs;
+const preset = performed.list.preset;
+for (const i of all) takeInputs.add(i);
+
+// The take's own way: the tick it first stands in each state, as far as the first state after the crossing's.
+watching = false;
+let s = st.makeState(world, seed, preset);
+const came = [[s.walker.table.at, 0]];
+let endTick = -1, farBank = null;
+for (let k = 0; k < all.length; k++) {
+  s = st.stepState(world, s, all[k]).state;
+  const at = s.walker.table.at;
+  if (at !== came.at(-1)[0]) {
+    came.push([at, k + 1]);
+    if (came.at(-2)[0].startsWith('crossing.') && !at.startsWith('crossing.')) { farBank = at; endTick = k + 1; break; }
+  }
+}
+watching = true;
+const tickOf = (state) => came.find(([a]) => a === state)?.[1];
+say('TAKE STATES', JSON.stringify(came.slice(-8)));
+say('FAR BANK', farBank, 'at the take\'s tick', endTick, '; boardwalk.end at', tickOf('boardwalk.end'), '; the take\'s ticks from the one to the other', endTick - tickOf('boardwalk.end'));
+const HZ = sources.config.clock.tickHz;
+const MARGIN = 2 * HZ;
+const report = () => {
+  say('NEAREST ANY NOSE m', JSON.stringify(seen.any));
+  say('NEAREST A NOSE THAT SHOWS m', JSON.stringify(seen.shows));
+  say('LEAST CLEAR OF HIS BODY (clearOf) m', JSON.stringify(seen.clear));
+  say('TICKS AN ANIMAL GAVE WAY', seen.gaveTicks, 'DEEPEST m', seen.deepest.toFixed(3), 'HIS TICKS IN THE CROSSING\'S STATES', seen.wetTicks);
+};
+
+if (mode === 'take') {
+  // The take itself, for the same sums: its own steps are watched.
+  takeInputs.clear();
+  let t = st.makeState(world, seed, preset); const backs = [];
+  for (let k = 0; k < endTick + MARGIN; k++) { const r = st.stepState(world, t, all[k]); t = r.state; for (const e of r.events) if (e.kind === 'setBack') backs.push(`${t.tick}:${e.id}:${e.by}`); }
+  say('THE TAKE ITSELF: ends in', t.walker.table.at, 'set-backs', JSON.stringify(backs));
+  report();
+} else if (mode === 'slow') {
+  const pace = Number(arg);
+  const list = all.slice(0, endTick + MARGIN);
+  const t0 = Date.now();
+  const run = person.slowPersonFollows(world, seed, preset, list, pace, arg2 === 'stands' ? 'stands' : 'all');
+  const stood = (state) => run.states.find((x) => x.state === state);
+  say('SLOWER PERSON pace', pace, 'slow', run.slow, ': his ticks', run.ticks, 'the take\'s ticks stepped', run.takeTicks, 'wall s', ((Date.now() - t0) / 1000).toFixed(0));
+  say('ENDED IN', run.endedIn, 'THE TAKE (cut off) ENDS IN', farBank, 'STOPPED BY', JSON.stringify(run.stoppedBy), 'REFUSED', run.refused);
+  say('THROUGH', run.states.some((x) => x.state === farBank) ? 'YES' : 'NO');
+  say('HIS STATES', JSON.stringify(run.states.filter((x) => x.state.startsWith('crossing.') || x.state === 'boardwalk.end' || x.state === farBank)));
+  say('TICKS TAKEN boardwalk.end to', farBank, stood(farBank) && stood('boardwalk.end') ? stood(farBank).tick - stood('boardwalk.end').tick : 'UNKNOWN (not through)', '; the take\'s', endTick - tickOf('boardwalk.end'));
+  say('SET-BACKS', run.setBacks.length, JSON.stringify(run.setBacks));
+  say('NEVER', JSON.stringify(run.never), 'OFF ROUTE', JSON.stringify(run.offRoute));
+  report();
+} else if (mode === 'stop') {
+  const ticks = Number(arg);
+  const [inW, outW] = [tickOf('crossing.water'), came[came.findIndex(([a]) => a === 'crossing.water') + 1][1]];
+  const mid = Math.round((inW + outW) / 2);
+  const still = { ...all[mid], move: { forward: 0, right: 0, run: false }, turnDeg: 0 };
+  const list = ticks > 0 ? [...all.slice(0, mid), ...Array.from({ length: ticks }, () => still), ...all.slice(mid, endTick + MARGIN)] : all.slice(0, endTick + MARGIN);
+  for (const i of list) takeInputs.add(i);
+  say('THE PERSON BY MOUSE beside the take that stops', ticks, 'ticks in crossing.water at its index', mid, '(the take is in the water from', inW, 'to', outW + ')');
+  const first = {}; const backs = []; let n = 0; let stoodStill = 0; let prev = null; let end = null;
+  const run = person.personFollows(world, seed, preset, list, {}, (take, his) => {
+    n++;
+    const at = his.state.walker.table.at;
+    first[at] ??= n;
+    for (const e of his.events) if (e.kind === 'setBack') backs.push({ tick: n, id: e.id, by: e.by, to: at });
+    if (n > mid && n <= mid + ticks) { if (prev && Math.hypot(his.state.walker.feet[0] - prev[0], his.state.walker.feet[2] - prev[2]) < 1e-9) stoodStill++; }
+    prev = his.state.walker.feet; end = at;
+  });
+  say('ENDED IN', run.endedIn, 'THE TAKE ENDS IN', run.takeEndedIn, 'set beside', run.setBeside, 'refused', run.refused, 'farthest from the take m', run.farthestM.toFixed(3));
+  say('THROUGH', first[farBank] !== undefined ? 'YES' : 'NO');
+  say('HIS STATES', JSON.stringify(Object.entries(first).filter(([a]) => a.startsWith('crossing.') || a === 'boardwalk.end' || a === farBank)));
+  say('TICKS TAKEN boardwalk.end to', farBank, first[farBank] !== undefined ? first[farBank] - first['boardwalk.end'] : 'UNKNOWN (not through)');
+  say('TICKS OF THE STOP IN WHICH HIS FEET DID NOT MOVE', stoodStill, 'of', ticks);
+  say('SET-BACKS', backs.length, JSON.stringify(backs));
+  report();
+}
+say('RC 0');
+fs.writeFileSync(out, lines.join('\n') + '\n');
