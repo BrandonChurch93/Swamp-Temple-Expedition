@@ -72,6 +72,46 @@ from the hand's place the page gave (the sum's hand lay 0.000 m from the page's 
 
 In no run on this head was he held.
 
+## Packet 2: main 84ce1ac3f (not published; kept)
+
+MEASURED, Dec 10, 10:37 PM to 11:42 PM MT. Working build in a second checkout beside the first: RC 0, 697 files,
+354,456,300 bytes; the sha256 list (paths without a leading ./, LC_ALL=C sort) has the sha256
+a76a8b909ce8c1a29c2b7f2d5da2170f58d30d2eceb6d88fd994f9d601b091a7 (working-build-sha256-84ce1ac3f.txt).
+src/scenes/escape/site-config.test.ts on that dist: 4 of 4 pass. Frame: sandbox allow-scripts, 480 x 140.
+No switch in the address in any run and each raw names it OFF (query "", info().catchUp most 4, configured 4,
+lifted false, asked null). STATED by the deputy (n3950, n3963): this build is not published, and all four dock
+cases run again on the third build.
+
+| Case | Result | Raw |
+| --- | --- | --- |
+| Plain: W from the first tick (walking at tick 17), view untouched | YES: landing.dock at tick 628, feet 3.203, -0.7, 64.352 | packet2-84ce1ac3f-plain.txt |
+| Plain: machete by keys alone | TAKEN at tick 745: yaw -72.5, 18 degrees down, hand 0.125 m from the grip | packet2-84ce1ac3f-plain.txt |
+| Plain: lantern by keys alone | TAKEN at tick 813: yaw -114.5, 66 degrees down, hand 0.276 m from the grip | packet2-84ce1ac3f-plain.txt |
+| Plain: the pointer after the one click | moved 0 times; nothing between the takes (every probe after both) | packet2-84ce1ac3f-plain.txt |
+| Plain: full circle by ArrowLeft held | YES: 361.5 degrees in 241 ticks | packet2-84ce1ac3f-plain.txt |
+| Plain: pointer out and in where it left | UNCHANGED | packet2-84ce1ac3f-plain.txt |
+| Plain: windows | machete 48.5 ticks of an arrow, 50.7 of I or K; lantern 54.7 and 28.7; not under six | packet2-84ce1ac3f-plain.txt |
+| W from the boat's rest (tick 612, feet 3.1, -1.1, 67.611) | YES: landing.dock at tick 766, feet 3.385, -0.7, 64.373 | packet2-84ce1ac3f-w-rest.txt |
+| W asked at tick 22, view untouched (yaw -5.03); W down at tick 24 | YES: landing.dock at tick 626, feet 3.199, -0.7, 64.395 | packet2-84ce1ac3f-w-tick22.txt |
+| Its mirror, yaw +5.05 (84 px, kept by n3908); W down at tick 24 | YES: landing.dock at tick 629, feet 2.995, -0.7, 64.33 | packet2-84ce1ac3f-w-tick22-mirror.txt |
+| W down at the read of tick 20 (in force from tick 21), view untouched | YES: landing.dock at tick 627, feet 3.201, -0.7, 64.373 | packet2-84ce1ac3f-w-tick20.txt |
+| Counts, each run | page errors 0, failed requests 0, console errors 0, xr-spatial-tracking 0, 1 warning (silent world), 402 asked | all five |
+| Loading line | shown before ready and still at the read at ready; gone at the next read (tick 17 or 20) | all five |
+| Hint line | shown at the start ("Left and Right arrows turn, I and K look up and down."), hidden on the dock | all five |
+
+In no run on this head was he held.
+
+Known limit, MEASURED 11:32 PM MT (line TICKS SEEN of packet2-84ce1ac3f-w-tick20.txt): on this machine one drawn
+frame takes about 3.5 s and runs at most 4 ticks (config clock.maxCatchUpTicks), so the page's tick reads 20 for
+3.3 s, then 24, then 28, and a key lands between frames. W at tick 22 or 23 cannot be had here with the switch
+off; the runs stand on both sides of it (20 and 24).
+
+The harness from the mirror on: in runs of W at a tick the one click is made before the page says ready (line
+EARLY), so that one read alone stands between the first state and W. A first try of the mirror, with the click
+after the first state, had W at tick 28 and was stopped by the builder: packet2-84ce1ac3f-w-tick22-mirror-stopped.txt.
+In packet2-84ce1ac3f-w-tick20.txt the words "603 ticks of W" count from the read after the tick probe (tick 24);
+from the press it is 607.
+
 ## Not run yet
 
 - n3816 point 5 (the sandbox with allow-pointer-lock).
