@@ -1,0 +1,27 @@
+WHO scenes_near_builder
+HEAD 6ba5faabc3de462e48f6ca8164663ba88ccf71d4 (+ untracked scratch case tests/scenes/zz-ways.test.ts, copied beside this log)
+COMMAND npx vitest run tests/scenes/zz-ways.test.ts --maxWorkers=2
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | tests/scenes/zz-ways.test.ts[2m > [22m[2mscratch: the ways a person may take[2m > [22m[2mback for the disc from the socket
+[22m[39m{"name":"back for the disc","endAt":"logrun.sill","ticks":7447,"tools":{"machete":"rides","lantern":"rides","disc":"done","idol":"found"},"setBacks":0,"refused":0,"lists":6205,"faults":[],"missing":[],"least":{"landing":23,"boardwalk":19,"crossing":18,"causeway":31,"gate":31},"states":["landing.boat","landing.dock","landing.run","boardwalk.curtain","boardwalk.cut","boardwalk.end","crossing.climb","crossing.water","crossing.shallows","causeway.flight","causeway.vines","causeway.open","gate.vines","gate.socket","gate.backCauseway","gate.backFlight","gate.backShallows","gate.backFlight","gate.backCauseway","gate.socket","gate.fitted","gate.open","logrun.sill"],"more":{"stopped":null}}
+
+[90mstdout[2m | tests/scenes/zz-ways.test.ts[2m > [22m[2mscratch: the ways a person may take[2m > [22m[2moff the broken end, set back, then on
+[22m[39m{"name":"off the broken end","endAt":"logrun.sill","ticks":5353,"tools":{"machete":"rides","lantern":"rides","disc":"done","idol":"found"},"setBacks":1,"refused":0,"lists":4460,"faults":[],"missing":[],"least":{"landing":23,"boardwalk":19,"crossing":18,"causeway":31,"gate":31},"states":["landing.boat","landing.dock","landing.run","boardwalk.curtain","boardwalk.cut","boardwalk.end","crossing.climb","crossing.water","crossing.shallows","causeway.flight","causeway.vines","causeway.open","gate.vines","gate.socket","gate.fitted","gate.open","logrun.sill"],"more":{"stopped":null}}
+
+[90mstdout[2m | tests/scenes/zz-ways.test.ts[2m > [22m[2mscratch: the ways a person may take[2m > [22m[2mto the curtain with no tool, then with the machete only, then back for the lantern, and on through the door
+[22m[39m{"name":"no tool, then back for each","endAt":"boardwalk.cut","ticks":9778,"tools":{"machete":"hand","lantern":"hand","disc":"found","idol":"found"},"setBacks":0,"refused":8,"lists":8145,"faults":[],"missing":[],"least":{"landing":23,"boardwalk":19,"crossing":18,"causeway":31,"gate":31},"states":["landing.boat","landing.dock","landing.run","boardwalk.curtain","landing.run","landing.dock","landing.run","boardwalk.curtain","landing.run","landing.dock","landing.run","boardwalk.curtain","boardwalk.cut"],"more":{"none":{"at":"boardwalk.curtain","cut":false},"one":{"m":{"from":[0.15,-0.7,45],"ok":true,"via":4,"stood":[3.74,-0.7,63.85],"at":"landing.dock","thingAt":[3.79,0.67,64.38],"taken":"hand"},"f1":{"stood":[0.01,-0.7,45.04],"at":"boardwalk.curtain"},"hand":"main","cut":false,"at":"boardwalk.curtain"},"both":{"l":{"from":[0.01,-0.7,45.04],"ok":true,"via":4,"stood":[3.55,-0.7,63.76],"at":"landing.dock","thingAt":[3.59,-0.08,64.29],"taken":"hand"},"f2":{"stood":[0.01,-0.7,45.04],"at":"boardwalk.curtain"},"cut":true,"at":"boardwalk.cut","tools":{"machete":"hand","lantern":"hand","disc":"found","idol":"found"},"route":[[3.1,-1.1,66],[3.4,-0.7,64.2],[3.28,-0.7,60.4],[2.9,-0.7,54],[1.5,-0.7,49],[0,-0.7,46],[0,-0.7,44.8],[0,-0.7,40.6]],"reached":0},"words":["{\"kind\":\"table\",\"act\":\"boardwalk.curtain:cut:curtain\",\"event\":{\"kind\":\"message\",\"id\":\"lantern.leftBehind\",\"change\":\"shows\"}}","{\"kind\":\"table\",\"act\":\"boardwalk.curtain:cut:curtain\",\"event\":{\"kind\":\"message\",\"id\":\"lantern.leftBehind\",\"change\":\"shows\"}}","{\"kind\":\"table\",\"act\":\"boardwalk.curtain:cut:curtain\",\"event\":{\"kind\":\"message\",\"id\":\"lantern.leftBehind\",\"change\":\"shows\"}}","{\"kind\":\"table\",\"act\":\"boardwalk.curtain:cut:curtain\",\"event\":{
+
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/zz-ways.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 25331[2mms[22m[39m
+     [33m[2m✓[22m[39m back for the disc from the socket [33m 5932[2mms[22m[39m
+     [33m[2m✓[22m[39m off the broken end, set back, then on [33m 3922[2mms[22m[39m
+     [33m[2m✓[22m[39m to the curtain with no tool, then with the machete only, then back for the lantern, and on through the door [33m 15475[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 01:09:24
+[2m   Duration [22m 26.99s[2m (transform 766ms, setup 0ms, import 1.48s, tests 25.33s, environment 0ms)[22m
+
+RC 0
+AT Thu Dec 10 18:09:51 MST 2026

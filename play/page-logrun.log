@@ -1,0 +1,35 @@
+WHO scenes_near_builder
+HEAD 6ba5faabc3de462e48f6ca8164663ba88ccf71d4 (dist/ built from it at 6:04 PM MT; + untracked scratch case tests/scenes/zz-page-logrun.test.mjs, copied beside this log)
+COMMAND npx vitest run tests/scenes/zz-page-logrun.test.mjs
+START {"loadMs":1589,"yawPerPx":-0.11999999999999886,"at":"logrun.sill","feet":[0,0,-0.6],"tick":3,"fault":null,"pageErrors":[]} shell build 1255, version 159.0.8154.6
+TRY {"way":"W alone, straight ahead","leftSillAtTick":3,"ofSwing":3,"end":"set back","at":"logrun.sill","tick":61,"feet":[0,0,-0.6]}
+TRY {"way":"W alone, straight ahead","leftSillAtTick":61,"ofSwing":61,"end":"set back","at":"logrun.sill","tick":98,"feet":[0,0,-0.6]}
+TRY {"way":"W alone, straight ahead","leftSillAtTick":98,"ofSwing":98,"end":"set back","at":"logrun.sill","tick":158,"feet":[0,0,-0.6]}
+TRY {"way":"along the right wall, walking","goTickOfSwing":0,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":360,"end":"set back","at":"logrun.sill","tick":377,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, walking","goTickOfSwing":15,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":555,"end":"set back","at":"logrun.sill","tick":565,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, walking","goTickOfSwing":30,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":750,"end":"set back","at":"logrun.sill","tick":760,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, walking","goTickOfSwing":45,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":945,"end":"set back","at":"logrun.sill","tick":955,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, walking","goTickOfSwing":60,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":1140,"end":"until","at":"logrun.past","tick":1442,"feet":[0.88,0,-7.72],"past":true}
+TRY {"way":"along the right wall, walking","goTickOfSwing":75,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":75,"end":"until","at":"logrun.past","tick":377,"feet":[0.88,0,-7.72],"past":true}
+TRY {"way":"along the right wall, walking","goTickOfSwing":90,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":90,"end":"until","at":"logrun.past","tick":392,"feet":[0.88,0,-7.72],"past":true}
+TRY {"way":"along the right wall, walking","goTickOfSwing":105,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":105,"end":"set back","at":"logrun.sill","tick":197,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, walking","goTickOfSwing":120,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":300,"end":"set back","at":"logrun.sill","tick":377,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, walking","goTickOfSwing":135,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":495,"end":"set back","at":"logrun.sill","tick":557,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, walking","goTickOfSwing":150,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":690,"end":"set back","at":"logrun.sill","tick":737,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, walking","goTickOfSwing":165,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":885,"end":"set back","at":"logrun.sill","tick":917,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the left wall, walking","goTickOfSwing":0,"stoodAt":[-1.01,0,-1.19],"leftWallAtTick":1080,"end":"until","at":"logrun.past","tick":1382,"feet":[-0.88,0,-7.72],"past":true}
+TRY {"way":"along the left wall, walking","goTickOfSwing":45,"stoodAt":[-1.01,0,-1.19],"leftWallAtTick":225,"end":"set back","at":"logrun.sill","tick":287,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the left wall, walking","goTickOfSwing":90,"stoodAt":[-1.01,0,-1.19],"leftWallAtTick":450,"end":"set back","at":"logrun.sill","tick":467,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the left wall, walking","goTickOfSwing":135,"stoodAt":[-1.01,0,-1.19],"leftWallAtTick":675,"end":"set back","at":"logrun.sill","tick":685,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, running","goTickOfSwing":0,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":900,"end":"set back","at":"logrun.sill","tick":917,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, running","goTickOfSwing":30,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":1110,"end":"set back","at":"logrun.sill","tick":1115,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, running","goTickOfSwing":60,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":1320,"end":"set back","at":"logrun.sill","tick":1325,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, running","goTickOfSwing":90,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":1530,"end":"set back","at":"logrun.sill","tick":1582,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, running","goTickOfSwing":120,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":1740,"end":"set back","at":"logrun.sill","tick":1838,"feet":[0,0,-0.6],"past":false}
+TRY {"way":"along the right wall, running","goTickOfSwing":150,"stoodAt":[1.01,0,-1.19],"leftWallAtTick":1950,"end":"set back","at":"logrun.sill","tick":1997,"feet":[0,0,-0.6],"past":false}
+ ✓  others  tests/scenes/zz-page-logrun.test.mjs (1 test) 43516ms
+     ✓ is tried as a person would  42656ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+RC 0
+AT Thu Dec 10 18:06:05 MST 2026
