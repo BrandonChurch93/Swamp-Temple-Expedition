@@ -1,0 +1,28 @@
+WHO scenes_near_builder
+HEAD 98357acf572c69a5df896203b635d6f181d56e20
+COMMAND npm test -- tests/core/desktop.test.ts tests/core/hint-tell-form.test.ts tests/core/look-keys.test.ts tests/core/turn-keys.test.ts tests/core/papers.test.ts
+SWITCHES PAGE_PART=unset WORDS_DUMP=unset
+START Fri Dec 11 13:51:14 MST 2026
+FREE-MB-BEFORE 2025
+MEMORY-AVAILABLE-MB 4330
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/desktop.test.ts tests/core/hint-tell-form.test.ts tests/core/look-keys.test.ts tests/core/turn-keys.test.ts tests/core/papers.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ✓  others  tests/core/turn-keys.test.ts (7 tests) 26ms
+ ✓  others  tests/core/look-keys.test.ts (6 tests) 30ms
+ ✓  others  tests/core/papers.test.ts (7 tests) 107ms
+ ✓  others  tests/core/desktop.test.ts (9 tests) 12ms
+ ✓  others  tests/core/hint-tell-form.test.ts (6 tests) 10ms
+
+ Test Files  5 passed (5)
+      Tests  35 passed (35)
+   Start at  20:51:16
+   Duration  605ms (transform 242ms, setup 0ms, import 369ms, tests 186ms, environment 0ms)
+
+RC 0
+SECONDS 2
+FREE-MB-AFTER 2025

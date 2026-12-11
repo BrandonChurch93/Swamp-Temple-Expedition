@@ -1,0 +1,18 @@
+WHO scenes_near_builder
+START Fri Dec 11 13:51:31 MST 2026
+MOVED dist (built on 98357acf5 at 1:19 PM MT, proof step 01) to out/work/near/band/dist-after
+TREE-FILES-AS-AT d67d85690: index.html src/capture/desktop.ts src/capture/pause.ts
+COMMAND npm run build -- --mode working
+   6.3s     50%      1   6.3s  6.3s  plugin vite:prepare-out-dir · renderStart
+   3.2s     25%      1   3.2s  3.2s  plugin showcase-packed-models · writeBundle
+   1.5s     12%    208  7.3ms  1.5s  plugin showcase-facts · load
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+MOVED dist (built as d67d85690) to out/work/near/band/dist-before
+?? node_modules
+HEAD 98357acf572c69a5df896203b635d6f181d56e20
+out/work/near/band/dist-before/index.html:0
+out/work/near/band/dist-after/index.html:0
+END Fri Dec 11 13:51:45 MST 2026
