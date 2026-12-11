@@ -11,6 +11,7 @@ export const configPaths: readonly string[] = [
   'walk.build.logSwingSeconds',
   'walk.build.logSwingPhaseTurns',
   'walk.build.logSpikeReachM',
+  'walk.build.logLineSide',
   'hands.items.machete.hand',
   'creatures.spider.unit',
   'creatures.alligator.does',
