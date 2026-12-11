@@ -1,0 +1,17 @@
+WHO scenes_near_builder
+HEAD eb742f33e4fb481af995e5729cea006c63223892 (agent/scenes-near-swamp = f3d0523d9 + merge of L e4d033a44, look's roofed waters on W, M and main 524329c65)
+COMMAND node tools/parts.mjs --check
+parts: 13 stand-in, 333 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+COMMAND npx tsc --noEmit -p .
+RC 0
+COMMAND npx vitest run --maxWorkers=2 src/scenes/escape/sinking.test.ts src/scenes/escape/escape.test.ts src/scenes/escape/made.test.ts tests/scenes/near-waters.test.ts
+ ✓  others  src/scenes/escape/escape.test.ts (68 tests) 32852ms
+ ✓  others  src/scenes/escape/sinking.test.ts (9 tests) 1649ms
+ ✓  others  tests/scenes/near-waters.test.ts (16 tests) 316ms
+ ✓  others  src/scenes/escape/made.test.ts (9 tests) 40048ms
+ Test Files  4 passed (4)
+      Tests  102 passed (102)
+   Duration  42.29s (transform 1.88s, setup 0ms, import 5.15s, tests 74.87s, environment 0ms)
+RC 0
+Fri Dec 11 03:22:30 MST 2026
