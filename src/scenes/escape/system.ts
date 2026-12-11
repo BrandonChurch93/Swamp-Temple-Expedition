@@ -18,12 +18,14 @@ import { placesOf as heartPlaces } from '../heart/system.ts';
 import { alongOf, lengthOf, lowestBetween, pointAlong, UNIT, wayOut } from './way.ts';
 import { sinkingOf, sunkAtMake, sunkAtTick } from './sinking.ts';
 import { BY_WALKER, KIND, START_UNIT_KEY } from '../logrun/words.ts';
-import { doorState, shutRows, UNIT as GATE, type GateSlot } from '../gate/system.ts';
+import { doorState, gapPoint, shutRows, UNIT as GATE, type GateSlot } from '../gate/system.ts';
+import { thingOf } from '../area.ts';
+import type { MovingShape } from '../../walk/contract.ts';
 
 export { alongOf, lengthOf, pointAlong, UNIT, wayOut };
 
 /** The escape's own numbers in the config: `units.escape.build`. */
-interface EscapeBuild { boatSpeedMps: number; blockFallSeconds: number; sheetClimbMps: number; setBackRiseShare: number; setBackRiseLeastShare: number }
+interface EscapeBuild { boatSpeedMps: number; blockFallSeconds: number; sheetClimbMps: number; setBackRiseShare: number; setBackRiseLeastShare: number; gapSteerInM: number }
 const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as unknown as Record<string, { build: EscapeBuild }>)[UNIT].build;
 
 /**
@@ -40,6 +42,114 @@ const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as 
  * Dec 3, 2026, 11:58 AM MT: the sheet never goes at once where he can see it).
  */
 export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alongM: number; boatM: number; fell: string[]; fallen: number[]; riseMps: number; climbFromYM: number; climbToYM: number; climbTicks: number; climbedTicks: number; kept: boolean }
+
+/** The id of the side that steers a walker into the last gap of the round door. */
+export const GAP_STEER = 'escape.gapSteer';
+const steers = new WeakMap<World, MovingShape | null>();
+
+/**
+ * The side that steers a walker into the last gap of the round door (the deputy's note n3848 of Dec 10, 2026,
+ * 7:34 PM MT: "the simplest mend that lets a person who holds W get through the gap from anywhere he can come to
+ * it (a wider take of his middle, or the gap's sides steering him in)"). The last gap is the gate's, as wide as
+ * `units.gate.build.shut.gapM`: it takes the middle of a body only within half of what the gap is wider than the
+ * body, and a walker who walks straight at the door's flat face beside it stands there, since the walk slides a
+ * body along a face only by the part of his move that lies along it. So, while the door follows the walker, an
+ * unseen upright side stands before the door's inner face, slanted: its near end lies beside the gap, a quarter
+ * of a body's width before the face, and it runs the door's length across, to `units.escape.build.gapSteerInM` before
+ * the face at its far end. A walker who walks at the door meets the slant, or its near end, before he meets the
+ * door: he slides along it toward the gap and round its near end, and stands where the gap takes him as he comes
+ * to the face. The gap is as wide as it was, and the line through its middle is clear of the side by more than
+ * half a body. It is low, a kerb: it stands from a step's rise under the floor at the door to half a body over
+ * the step's rise (`walk.build.stepRiseM`) above it, which stops a body and stands under the eyes and the hands.
+ * A stand-in: nothing is drawn of it. With the number at 0 there is no side, and all is as it was before it.
+ * The side stands in no state but the one in which the door rolls shut behind the walker
+ * (`shutRows(world).follows`), and every place at which a body meets it lies nearer the door than
+ * `units.gate.build.shut.atGapInsideM`, where the door stands at its last gap. It keeps clear, by more than half
+ * a body, of the end of the corridor's walls, where the walk's scripted walkers stand (src/walk/escapelists.ts).
+ */
+export function gapSteer(world: World): MovingShape | null {
+  if (steers.has(world)) return steers.get(world) ?? null;
+  const sources = world.sources;
+  const door = thingOf(sources, GATE, 'door');
+  const size = door.size ?? [0, 0, 0];
+  const half = sources.config.walk.bodyWidthM / 2;
+  const { gapM } = (sources.config.units as unknown as Record<string, { build: { shut: { gapM: number } } }>)[GATE].build.shut;
+  const farM = buildOf(sources).gapSteerInM;
+  if (farM === 0) { steers.set(world, null); return null; }
+  const nearM = half / 2;
+  if (!(farM > nearM) || !Number.isFinite(farM)) throw new Error(`The escape: units.escape.build.gapSteerInM is ${farM}; it is 0, for no side, or the far end of the steering side lies more than ${nearM} m before the door's face.`);
+  const g = gapPoint(sources, 0);
+  const g1 = gapPoint(sources, 1);
+  // In the plan (x, z): into the temple from the door, and across toward the door's own side of the gap.
+  const inward: [number, number] = [g1[0] - g[0], g1[2] - g[2]];
+  const side = Math.sign(-inward[1] * (door.centre[0] - g[0]) + inward[0] * (door.centre[2] - g[2])) || 1;
+  const across: [number, number] = [-inward[1] * side, inward[0] * side];
+  const thickM = Math.min(size[0], size[2]);
+  const lengthM = Math.max(size[0], size[2]);
+  // The near end keeps half a body, and half of the gap's slack to a side, from the line through the gap.
+  const besideM = half + (gapM - 2 * half) / 4;
+  const at = (acrossM: number, inM: number): [number, number] => [g[0] + across[0] * acrossM + inward[0] * inM, g[2] + across[1] * acrossM + inward[1] * inM];
+  const near = at(besideM, thickM / 2 + nearM);
+  const far = at(besideM + lengthM, thickM / 2 + farM);
+  const faceM = Math.hypot(far[0] - near[0], far[1] - near[1]);
+  const dir: [number, number] = [(far[0] - near[0]) / faceM, (far[1] - near[1]) / faceM];
+  // The side's body lies behind its face, toward the door: as deep as its near end stands before the face.
+  let out: [number, number] = [-dir[1], dir[0]];
+  if (out[0] * inward[0] + out[1] * inward[1] > 0) out = [-out[0], -out[1]];
+  const riseM = sources.config.walk.build.stepRiseM;
+  const centre: Vec3 = [(near[0] + far[0]) / 2 + (out[0] * nearM) / 2, g[1] + half / 2, (near[1] + far[1]) / 2 + (out[1] * nearM) / 2];
+  const steer: MovingShape = { id: GAP_STEER, shape: { kind: 'box', centre, size: [faceM, 2 * riseM + half, nearM], turnYDeg: (Math.atan2(-dir[1], dir[0]) * 180) / Math.PI }, solid: true, touch: false, leadsTo: [g[0], g[2]] };
+  steers.set(world, steer);
+  return steer;
+}
+
+/** The near end of the steering side as two parts, and how far along the way out a walker comes to it. */
+export interface GapSteerEnd { parts: MovingShape[]; fromM: number }
+const steerEnds = new WeakMap<World, GapSteerEnd | null>();
+
+/**
+ * The near end of the steering side for a walker whose heading is off straight (the deputy's notes n4000 and
+ * n4006 of Dec 11, 2026, on a measure of the hands' folder: "a head 5.5 degrees off straight stands"; the lead's
+ * word of 1:04 AM MT: "far mends first, with added cases at several angles on both sides of straight"). The walk
+ * slides a stopped body only along the first shape that stopped it (src/walk/state.ts, `moved`): along a box's
+ * two sides, along a round's rim. At the side's near corner the box's straight slide opens a hair of room, the
+ * part of his move across the floor fits into it and puts him back, and from about 4 degrees off straight, toward
+ * the door's side, he stood there. So the near end stands a second time as a round within the side's own depth:
+ * its middle lies half the depth in from the end on the side's middle line, and behind it stands the side ended
+ * at that middle. The two fill the side's own footprint but for the two tips of its end's corners, at the side's
+ * own height, under the side's own id. `fromM` is how far along the way out (`alongOf`) a body that slides along
+ * the side's face comes to the round. A walker short of it is handed the side alone, as before; one at it or past
+ * it is handed the round first, whose rim carries him round the end into the gap, and the ended side behind it.
+ * Short of it the round is not handed: its rim there leads back into the side, and one who walks straight at the
+ * door would stand. Nothing is drawn of it, no number of the config is its own, and where there is no side there
+ * is no end. A stand-in, as the side is.
+ */
+export function gapSteerEnd(world: World): GapSteerEnd | null {
+  if (steerEnds.has(world)) return steerEnds.get(world) ?? null;
+  const steer = gapSteer(world);
+  if (!steer || steer.shape.kind !== 'box') { steerEnds.set(world, null); return null; }
+  const sources = world.sources;
+  const box = steer.shape;
+  const half = sources.config.walk.bodyWidthM / 2;
+  const g = gapPoint(sources, 0);
+  const g1 = gapPoint(sources, 1);
+  const inward: [number, number] = [g1[0] - g[0], g1[2] - g[2]];
+  // In the plan (x, z): along the side from its near end to its far end, and from its face toward the door.
+  const turn = (box.turnYDeg * Math.PI) / 180;
+  const dir: [number, number] = [Math.cos(turn), -Math.sin(turn)];
+  let out: [number, number] = [-dir[1], dir[0]];
+  if (out[0] * inward[0] + out[1] * inward[1] > 0) out = [-out[0], -out[1]];
+  const roundM = box.size[2] / 2;
+  const toEndM = box.size[0] / 2 - roundM;
+  const middle: Vec3 = [box.centre[0] - dir[0] * toEndM, box.centre[1], box.centre[2] - dir[1] * toEndM];
+  const round: MovingShape = { id: GAP_STEER, shape: { kind: 'round', centre: middle, radiusM: roundM, heightM: box.size[1] }, solid: true, touch: false, leadsTo: steer.leadsTo };
+  const ended: MovingShape = { id: GAP_STEER, shape: { kind: 'box', centre: [box.centre[0] + (dir[0] * roundM) / 2, box.centre[1], box.centre[2] + (dir[1] * roundM) / 2], size: [box.size[0] - roundM, box.size[1], box.size[2]], turnYDeg: box.turnYDeg }, solid: true, touch: false, leadsTo: steer.leadsTo };
+  // Where the middle of a body stands as it comes off the face onto the round: before the round's middle by its reach and half a body.
+  const comes: Vec3 = [middle[0] - out[0] * (roundM + half), g[1], middle[2] - out[1] * (roundM + half)];
+  const end: GapSteerEnd = { parts: [round, ended], fromM: alongOf(wayOut(sources), comes) };
+  steerEnds.set(world, end);
+  return end;
+}
 
 /** How the gate's door stands when nothing can be seen through it any more (src/scenes/gate/system.ts, DoorState). */
 const SHUT_FOR_GOOD: ReturnType<typeof doorState>['stands'] = 'shut for good';
@@ -634,9 +744,14 @@ export const system: System<EscapeSlot> = {
   },
   moving(slot, _tick, world) {
     // No floor of the boat, and no step onto it, stands at the foot of the flight before the boat has come there.
-    if (!boatLeftLanding(slot, world)) return { shapes: [], waters: waterOf(slot, world), floors: [] };
+    // While the round door follows the walker to its last gap, the side that steers him into the gap stands before it (`gapSteer`).
+    const steer = slot.at === shutRows(world).follows ? gapSteer(world) : null;
+    // To a walker at the side's near end or past it: the round end first and the ended side behind it (`gapSteerEnd`).
+    const end = steer ? gapSteerEnd(world) : null;
+    const shapes = !steer ? [] : end && slot.alongM >= end.fromM ? end.parts : [steer];
+    if (!boatLeftLanding(slot, world)) return { shapes, waters: waterOf(slot, world), floors: [] };
     const step = slot.boatM === 0 ? stepOn(world) : null;
-    return { shapes: [], waters: waterOf(slot, world), floors: step ? [boatFloor(slot, world.sources), step] : [boatFloor(slot, world.sources)] };
+    return { shapes, waters: waterOf(slot, world), floors: step ? [boatFloor(slot, world.sources), step] : [boatFloor(slot, world.sources)] };
   },
   // After a set-back the room's water starts again from its own height, at once: the set-back stands behind the flash.
   // It rises slower than at the try before, where that try was in the same room (`riseAfterSetBack`).

@@ -25,6 +25,12 @@
 //              deputy's note n3808, point 2). A walker who is still backing up the hall is followed, as before.
 //   strikes    the table's step back (the strike goes past); or the rear has run its length and the walker has
 //              not stepped back (the strike gets a walker who is in its reach: the set-back).
+//              The mercy (the lead's word in the deputy's note n3896 of Dec 10, 2026, 9:13 PM MT; a stand-in): the
+//              slot counts the spider's set-backs of this walker in one visit, and after
+//              `creatures.spider.build.mercySetBacks` of them it gives way: it comes to its place and waits there,
+//              it holds its rear until he steps back, it stands off in the opening until he hits, and it sets
+//              nobody back. The step back and the hits are still his to give. A walker who is never set back
+//              carries no count, and until the count comes nothing here is changed.
 //   stands off after a strike, for the length the table gives the beat (beatTicks). If no hit comes, it rears
 //              again by itself and strikes again; the cues of those beats are then set off from here.
 //              The cues of the stand-off have one sender, this system: once, from its body, at the tick each
@@ -121,7 +127,10 @@ function gaitSteps(feet: Foot[], body: SpiderSlot['body'], before: SpiderSlot['b
  * walker, and never past its place in the fight. Where the walker stands at his place or behind it, that is its
  * place; where he stops short of his place, it stops short of its own, and is never onto him.
  */
-function wantedM(ctx: TickContext, n: SpiderNumbers): number {
+function wantedM(slot: SpiderSlot, ctx: TickContext, n: SpiderNumbers): number {
+  // Once it has given way it comes all the way to its place, wherever he stands: the fight is then where a walker who
+  // goes by his own pace looks for it.
+  if (gaveWay(slot, n)) return n.travelM;
   return clamp(dot(sub(ctx.walker.feet, n.landed), facing(n.upHallDeg)) - n.fightGapM, 0, n.travelM);
 }
 
@@ -129,7 +138,7 @@ function wantedM(ctx: TickContext, n: SpiderNumbers): number {
 function stepBody(slot: SpiderSlot, ctx: TickContext, n: SpiderNumbers): { body: SpiderSlot['body']; cameM: number } {
   const dt = ctx.world.tickSeconds;
   let cameM = slot.cameM;
-  if (slot.action === 'come') cameM = Math.min(Math.max(cameM, wantedM(ctx, n)), cameM + n.comeSpeedMps * dt, n.travelM);
+  if (slot.action === 'come') cameM = Math.min(Math.max(cameM, wantedM(slot, ctx, n)), cameM + n.comeSpeedMps * dt, n.travelM);
   const along = facing(n.upHallDeg);
   const p: Vec3 = [n.landed[0] + along[0] * cameM, n.landed[1], n.landed[2] + along[2] * cameM];
   const want = headingTo(p, ctx.walker.feet, slot.body.yawDeg);
@@ -147,6 +156,9 @@ function flooded(world: World, at: string, n: SpiderNumbers): boolean {
   const here = routeIndex(world, at);
   return here >= 0 && here >= n.floodFrom;
 }
+
+/** True once the spider has given way to this walker: it has set him back `mercySetBacks` times in this visit. */
+export const gaveWay = (slot: SpiderSlot, n: Pick<SpiderNumbers, 'mercySetBacks'>): boolean => (slot.backs ?? 0) >= n.mercySetBacks;
 
 function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
   const { world, tick } = ctx;
@@ -228,7 +240,10 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
       const offM = distFlat(ctx.walker.feet, n.landed);
       if (offM < n.fightGapM) {
         // The wait has an end: after a stand-off's length it drops all the same, once he is clear of where its body comes down.
-        const waitsSince = slot.waitsSince ?? tick;
+        // It runs only while his blade is still: a swing starts it again, so one who still works the blade at the webs
+        // is waited for, as he was before the wait had an end (the deputy's note n3853: the person at the desktop
+        // cuts the webs before the take does and follows its hand there).
+        const waitsSince = swings ? tick : slot.waitsSince ?? tick;
         if (tick - waitsSince < n.standOffTicks || offM < n.clearM) return { ...now, dropAt: -1, waits: true, waitsSince };
       }
       const { waits: _waits, waitsSince: _waitsSince, ...free } = now;
@@ -244,13 +259,22 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
       return t >= n.landTicks ? begin(now, 'come', tick, n) : now;
     case 'come': {
       // It has come as far as it may: to its place, or to the fight's distance from a walker who stands short of his.
-      const there = now.cameM >= wantedM(ctx, n) && now.feet.every((f) => f.began < 0);
+      const there = now.cameM >= wantedM(slot, ctx, n) && now.feet.every((f) => f.began < 0);
       if (!there) return now;
       if (!inFight) {
         // The table still stands at the cut webs: a walker who is backing up the hall is followed; to one who backs
         // no farther the spider reports the table's going to the rear itself, wherever he stands in the hall.
         const backs = dot(sub(ctx.walker.feet, ctx.before.walker.feet), facing(n.upHallDeg)) > 0;
-        if (at !== n.states.webs || backs || !ctx.act({ verb: n.meets.verb }).ok) return now;
+        const { quietSince: _quiet, ...came } = now;
+        // Once it has given way it tells no going itself: it waits at its place for him to come into his.
+        if (at !== n.states.webs || backs || gaveWay(slot, n)) return came;
+        // He backs no farther. It is one who gives nothing more that is met where he stands: his feet still and his
+        // blade still for a stand-off's length. One who still walks or works the blade short of his place is
+        // waited for, as before the spider told the going itself (the deputy's note n3853).
+        const gives = swings || distFlat(ctx.walker.feet, ctx.before.walker.feet) > 0;
+        const quietSince = gives ? tick : slot.quietSince ?? tick;
+        if (tick - quietSince < n.standOffTicks || !ctx.act({ verb: n.meets.verb }).ok) return { ...came, quietSince };
+        now = came;
       }
       cue(ctx, SPIDER_DOES.rears, pose().p);
       return begin(now, 'rear', tick, n);
@@ -262,13 +286,15 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
       }
       // The table's step back: the strike goes past. It never starts before the body has risen.
       if (!slot.own && at === n.states.opening) return t >= n.rearRiseTicks ? begin(now, 'strike', tick, n) : now;
-      if (t < n.rearTicks) return now;
+      // Once it has given way it holds the rear and does not strike: the step back is his to give, late as he likes.
+      if (t < n.rearTicks || gaveWay(slot, n)) return now;
       // The rear has run its length: the strike gets a walker who is in its reach.
       if (slot.own) cue(ctx, SPIDER_DOES.strikes, pose().p);
       return begin(now, 'strike', tick, n, { own: slot.own, catches: true });
     }
     case 'strike': {
-      if (slot.catches && t === n.strikeOutTicks && distFlat(ctx.walker.feet, slot.body.p) <= n.strikeReachM) ctx.setBack(n.setBackWhat);
+      // The mercy: once it has set this walker back `mercySetBacks` times in this visit, its strike gets nobody.
+      if (slot.catches && !gaveWay(slot, n) && t === n.strikeOutTicks && distFlat(ctx.walker.feet, slot.body.p) <= n.strikeReachM) ctx.setBack(n.setBackWhat);
       if (t < n.strikeTicks) return now;
       // The stand-off begins: its cues, once, from the body, whoever began the strike (the table's step back or
       // the spider itself) and whenever the step back came (kit/addenda/006, C13; the lead's ruling n2350).
@@ -276,7 +302,8 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
       return begin(now, 'standOff', tick, n);
     }
     case 'standOff': {
-      if (t < n.standOffTicks || now.feet.some((f) => f.began >= 0)) return now;
+      // Once it has given way it stands off in the opening for as long as he takes over his hit.
+      if (t < n.standOffTicks || now.feet.some((f) => f.began >= 0) || (at === n.states.opening && gaveWay(slot, n))) return now;
       cue(ctx, SPIDER_DOES.rears, pose().p);
       return begin(now, 'rear', tick, n, { own: at === n.states.opening });
     }
@@ -315,6 +342,7 @@ export const spiderSystem: System<SpiderSlot> = {
     const n = spiderNumbers(back.world);
     // The spider's own set-back: whole again, back up in the webs; it drops again a beat after the walker's return.
     if (back.row.to !== n.states.webs) return slot;
-    return inWebs(back.world, back.tick, back.tick + spiderDropTicks(back.world));
+    // The count of its set-backs in this visit goes with it up into the webs.
+    return { ...inWebs(back.world, back.tick, back.tick + spiderDropTicks(back.world)), backs: (slot.backs ?? 0) + 1 };
   },
 };

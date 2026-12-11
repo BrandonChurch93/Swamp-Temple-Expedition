@@ -5,12 +5,14 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { World } from './contract.ts';
+import { doorRollList, doorRollVerdictOf, type DoorRollVerdict } from './doorrolls.ts';
 import { escapeLists, escapeRunVerdictOf, escapeVerdictOf, escapeWayOf, type EscapeList, type EscapeRunVerdict, type EscapeVerdict } from './escapelists.ts';
 import { logRunOf } from './logline.ts';
 import { logLists, logRunVerdictOf, logVerdictOf, logWorldOf, type LogList, type LogRunVerdict, type LogVerdict } from './loglists.ts';
 import type { InputList } from './inputs.ts';
 import { linesOf, playList, readList, reportOf, takeOf } from './play.ts';
-import { personFollows, personLines, slowLines, slowPersonFollows, type DeviceCall, type PersonLacks, type PersonRun, type SlowRun } from './person.ts';
+export { PERSON_PAGE } from './person.ts';
+import { personFollows, personLines, slowLines, slowPersonFollows, type DeviceCall, type PersonLacks, type PersonRun, type PersonWay, type SlowRun } from './person.ts';
 import { setBackLists, verdictOf, type SetBackList, type SetBackVerdict } from './setbacklists.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeWorld, stillInputs } from './state.ts';
@@ -158,6 +160,31 @@ export function escapeRunHeld(root: string, held: readonly EscapeVerdict[]): Esc
   return { ...escapeRunVerdictOf(way, held), door: way.door };
 }
 
+/** The list of the door's roll (./doorrolls.ts): one list more of the escape's test, beside the escape lists and not among them. */
+export function doorRollListsOf(root: string): EscapeList[] {
+  return [doorRollList(escapeWorld(root))];
+}
+
+/**
+ * Plays the list of the door's roll, from its file. Its report holds the block `escapeList` as an escape list's
+ * does, with the walker `round door`, and in it the block `doorRolls`: the ticks in which the door moved while
+ * his feet were in the log run, the first and the last of them and where his feet stood, and how far it moved.
+ */
+export function runDoorRollList(root: string, file: string, of: EscapeList): WalkRun & { escapeList: DoorRollVerdict & { inputsSha256: string } } {
+  const world = escapeWorld(root);
+  const bytes = readFileSync(resolve(root, file));
+  const list = readList(JSON.parse(bytes.toString('utf8')));
+  const played = playList(world, list);
+  const take = takeOf(world, list, played, file);
+  const report = { ...reportOf(world, list, played, file), standIn: null };
+  const stem = file.split(/[\\/]/).pop()!.replace(/\.json$/, '');
+  const held = doorRollVerdictOf(world, { ...of, list }, played);
+  const escapeList = { ...held, inputsSha256: createHash('sha256').update(bytes).digest('hex') };
+  const roll = escapeList.doorRolls;
+  const line = `walk: escape list \`${escapeList.name}\`: a walker who comes down the log run and heads for the last gap of the round door; sha256 of its inputs ${escapeList.inputsSha256}; the door (\`${roll.shape}\`) moved in ${roll.rollingTicksInRun} of the ${roll.ticksInRun} ticks in which his feet were in the log run (z ${roll.runFromZ} to ${roll.runToZ})${roll.firstRollTick === null ? '' : `, from tick ${roll.firstRollTick} with his feet at z ${roll.firstRollFeetZ?.toFixed(3)} to tick ${roll.lastRollTick} with his feet at z ${roll.lastRollFeetZ?.toFixed(3)}, ${roll.rolledInRunM.toFixed(3)} m across`}; in ${roll.rollingTicksBeyond} ticks with his feet outside it before he was through, and back in ${roll.backTicks}; ${escapeList.setBacks} set-backs; his feet stood ${escapeList.standingTicks} ticks; ended in \`${escapeList.endedIn}\` at tick ${escapeList.endedAtTick}; ${escapeList.verdict}${escapeList.why ? ` (${escapeList.why})` : ''}.`;
+  return { report, name: `${stem}.report.json`, take, takeName: `${stem}.take.json`, lines: [...linesOf(report), line], escapeList };
+}
+
 /** What `--person` shows of one list: the list as the walk steers it, and the follower at the desktop's device beside it. */
 export interface PersonListVerdict {
   name: string;
@@ -194,7 +221,7 @@ export function wholeListFileOf(root: string): string {
  * of the desktop's own device. Then the same follower beside each set-back list and each escape list, with a
  * second's standing after its end. `lacks` makes a broken copy of the person.
  */
-export function runPerson(root: string, file: string, lacks: PersonLacks = {}, withLists = true): { run: PersonRun; lines: string[]; inputsSha256: string; lists: PersonListVerdict[]; verdict: 'PASS' | 'FAIL' } {
+export function runPerson(root: string, file: string, lacks: PersonLacks & PersonWay = {}, withLists = true): { run: PersonRun; lines: string[]; inputsSha256: string; lists: PersonListVerdict[]; verdict: 'PASS' | 'FAIL' } {
   const world = escapeWorld(root);
   const bytes = readFileSync(resolve(root, file));
   const list = readList(JSON.parse(bytes.toString('utf8')));
@@ -242,17 +269,17 @@ export interface PersonTick {
 }
 
 /**
- * The follower beside the whole take, tick by tick, for a page (./person-page.mjs): every thing he does at the
+ * The follower beside the whole take, tick by tick, for a page (tests/walk/person-page.mjs): every thing he does at the
  * device, in its order, and the state it brings his walker to here, by node. A page driven with the same keys and
  * mouse is held against it.
  */
-export function personCallsOf(root: string, file: string): { seed: number; preset: string; inputsSha256: string; run: PersonRun; lines: string[]; ticks: PersonTick[] } {
+export function personCallsOf(root: string, file: string, way: PersonWay = {}): { seed: number; preset: string; inputsSha256: string; run: PersonRun; lines: string[]; ticks: PersonTick[] } {
   const world = escapeWorld(root);
   const bytes = readFileSync(resolve(root, file));
   const list = readList(JSON.parse(bytes.toString('utf8')));
   const played = playList(world, list);
   const ticks: PersonTick[] = [];
-  const run = personFollows(world, played.state.seed, list.preset, played.inputs, {}, (_take, his, _given, _hisInputs, calls) => {
+  const run = personFollows(world, played.state.seed, list.preset, played.inputs, way, (_take, his, _given, _hisInputs, calls) => {
     const w = his.state.walker;
     ticks.push({ calls, at: w.table.at, feet: [w.feet[0], w.feet[1], w.feet[2]], yawDeg: w.rig.yawDeg });
   });

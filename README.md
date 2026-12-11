@@ -55,7 +55,9 @@ The page lists the same lines (`src/capture/desktop.ts`, `DESKTOP_KEYS`); H show
 | With | Does |
 | --- | --- |
 | Mouse | Looks: turns the walker and tilts the head. |
-| W A S D, or the arrow keys | Walk: forward, left, back, right, from where the walker faces. |
+| W A S D, or the Up and Down arrows | Walk: forward, left, back, right, from where the walker faces (the arrows: forward and back). |
+| Left and Right arrows, held | Turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot. |
+| I and K, held | Tilt the head up and down, as the mouse does, between the same stops. |
 | Shift, held | Run. |
 | C, held | Lowers the head, so that it can go under the water. |
 | Left mouse button | Closes the main hand on what it is at, and opens it at the next press: a press grabs, uses or lets go. |
@@ -78,7 +80,7 @@ A set of address parameters, never shown on the page. They can be joined with `&
 | `view` | A diagnostic view in place of the clean picture. The page knows these names (`DIAGNOSTICS` in `src/capture/interface.ts`): `standins`, `ids`, `albedo`, `normals`, `depth`, `texels`, `light`, `fires`, `water`, `colliders`, `path`, `messages`. Which of them the scene in front has built, the page's `info()` says. | `?view=depth` |
 | `stats` | A line of numbers at the foot of the page. | `?stats=1` |
 
-Other words the address takes (`src/capture/interface.ts`): `scene` (`world` or `testscene`), `device` (`desktop` or `headset`), `turn` (`snap` or `smooth`, how the stick of a headset's controller turns the walker), `take` (above), `part` with `look=1` (the look of one part, for `npm run look`), and `words=off` (in `capture` only: the picture without the floating words).
+Other words the address takes (`src/capture/interface.ts`): `scene` (`world` or `testscene`), `device` (`desktop` or `headset`), `turn` (`snap` or `smooth`, how the stick of a headset's controller turns the walker), `take` (above), `part` with `look=1` (the look of one part, for `npm run look`), `words=off` (in `capture` only: the picture without the floating words), and `catchup` (for proofs only, on a `live` page at a desktop: `?catchup=150` lets one drawn frame run up to 150 ticks where it runs 4, the config's `clock.maxCatchUpTicks`, for that load; at most 600, and more is taken as 600; `info().catchUp` tells what was taken; capture, a take, the film and a headset ignore it).
 
 ## The helper commands
 

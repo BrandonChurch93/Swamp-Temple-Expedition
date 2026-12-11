@@ -21,7 +21,7 @@ const sources = readWalkSources(ROOT);
 const world = makeWorld(sources, [system]);
 const showcase = JSON.parse(readFileSync(resolve(ROOT, 'config/showcase.json'), 'utf8')) as {
   repo: { hostedFileMaxMb: number }; tiers: Record<string, unknown>; look: { file: string };
-  tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; folders: { scenes: string } } };
+  tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; codeMade: string; folders: { scenes: string } } };
 };
 const build = madeBuildOf(sources);
 const tablePath = build.models;
@@ -33,6 +33,8 @@ const drawFile = `${showcase.tools.parts.folders.scenes}/${UNIT}/draw.ts`;
 const surfaces = Object.keys((JSON.parse(readFileSync(resolve(ROOT, showcase.look.file), 'utf8')) as { surfaces: { byName: Record<string, unknown> } }).surfaces.byName);
 type Row = { id: string; state: string; madeOf: { by: string; files: string[]; script?: { branch?: string; commit?: string; path?: string } } };
 const file = JSON.parse(readFileSync(resolve(__dirname, 'parts.json'), 'utf8')) as { unit: string; parts: Row[] };
+/** The parts the page draws as built sheets of water at rest (src/core/draw.ts, `builtWaterOf`): the room's water. */
+const waterParts = drawing.draw(undefined, 0, world).filter((t) => t.is === 'water').map((t) => t.part);
 const models = (list: DrawList): BuiltModel[] => list.flatMap((t) => (t.is === 'model' ? [t] : []));
 const sha = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 
@@ -158,6 +160,8 @@ describe('the made shapes of the side room', () => {
   it('keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught', () => {
     const rowFaults = (rows: Row[]): string[] => rows.flatMap((row) => {
       const made = handedInBy({ parts: rows }).find((r) => r.part === row.id);
+      // A water the room draws as a built sheet reads built, by code, and names no script (ruling W3; the lead's water rule, the helper's note n4030).
+      if (!made && waterParts.includes(row.id)) return row.state === built && row.madeOf.by === showcase.tools.parts.codeMade && !row.madeOf.script ? [] : [`${row.id}: it is drawn as a built sheet of water and its row does not read ${built}, by code`];
       if (!made) return row.state === built ? [`${row.id}: it reads ${built} and no made file is handed in for it`] : [];
       const out: string[] = [];
       if (!row.madeOf.files.includes(tablePath) || !row.madeOf.files.includes(drawFile)) out.push(`${row.id}: its row does not name the bake's table and the drawing`);
@@ -178,8 +182,14 @@ describe('the made shapes of the side room', () => {
     expect(rowFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, files: row.madeOf.files.filter((f) => f !== tablePath) } })))).not.toEqual([]);
     expect(rowFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, script: {} } })))).not.toEqual([]);
     expect(rowFaults(file.parts.map((row, i, all) => (i === all.findIndex((x) => x.state === built && handedIn.some((r) => r.part === x.id)) ? { ...row, madeOf: { ...row.madeOf, script: {} } } : row)))).not.toEqual([]);
-    const grey = file.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id));
-    expect(rowFaults(file.parts.map((row, i) => (i === grey ? { ...row, state: built } : row)))).not.toEqual([]);
+    // Every row of the side room with no made file is its water, which reads built by the exception above: the copy is that
+    // row under an id the room draws nothing for, and it is caught as a row with no made file that reads built was.
+    expect(file.parts.filter((row) => !handedIn.some((r) => r.part === row.id)).map((row) => row.id)).toEqual(waterParts);
+    const stranger: Row = { ...file.parts.find((row) => waterParts.includes(row.id))!, id: `${UNIT}.no-thing-of-the-layout` };
+    expect(rowFaults([...file.parts, stranger])).toEqual([`${stranger.id}: it reads ${built} and no made file is handed in for it`]);
+    // The broken copy of the water's row: read as the stand-in it was, while the room draws it as a built sheet. And the room draws one such water.
+    expect(waterParts.length).toBe(1);
+    expect(rowFaults(file.parts.map((row) => (waterParts.includes(row.id) ? { ...row, state: waits, madeOf: { ...row.madeOf, by: waits } } : row)))).toEqual([`${waterParts[0]}: it is drawn as a built sheet of water and its row does not read ${built}, by code`]);
   });
   it('flags each made file whose row reads stand-in and no made file of a row that reads built, as the page draws the room and as the grey reading gives it back; a row whose word is turned turns the flag', () => {
     const stateOf = (part: string): string | undefined => file.parts.find((row) => row.id === part)?.state;

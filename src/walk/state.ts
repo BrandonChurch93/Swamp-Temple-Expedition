@@ -291,22 +291,38 @@ function along(shape: Shape, from: readonly [number, number], dx: number, dz: nu
 }
 
 /**
+ * The parts of a move along the sides of a shape that names where it leads a body it stops (contract.ts,
+ * `MovingShape.leadsTo`): each lies along a side, or along the rim, toward that point, and is as long as the whole
+ * move, whichever way the move's own part along that side lay. He is turned along it by his own walking.
+ */
+function alongLed(shape: Shape, lead: readonly [number, number], from: readonly [number, number], dx: number, dz: number): [number, number][] {
+  const m = Math.hypot(dx, dz);
+  const ways: [number, number][] = shape.kind === 'round' ? [[shape.centre[2] - from[1], from[0] - shape.centre[0]]] : [turned(1, 0, shape.turnYDeg), turned(0, 1, shape.turnYDeg)];
+  return ways.flatMap(([wx, wz]): [number, number][] => {
+    const toward = Math.sign(wx * (lead[0] - from[0]) + wz * (lead[1] - from[1])) / Math.hypot(wx, wz);
+    return Number.isFinite(toward) && toward !== 0 ? [[wx * toward * m, wz * toward * m]] : [];
+  });
+}
+
+/**
  * Where a move takes the body: the whole of it where the way is free; else the longest part of it that is,
  * along the thing that stopped it or along the sides of the floor he stands on, so that he slides along a
- * wall and along an edge. Null where no part of it is free.
+ * wall and along an edge. Null where no part of it is free. `leads`: the stops that name where they lead (`alongLed`);
+ * they are asked before the rest, so that where two stop a move the slide is laid along the one that leads.
  */
-function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body, holes: readonly Shape[] = []): { to: [number, number]; y: number } | null {
+function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body, holes: readonly Shape[] = [], leads: ReadonlyMap<Shape, readonly [number, number]> = new Map()): { to: [number, number]; y: number } | null {
   const tryMove = (mx: number, mz: number): { to: [number, number]; y: number; stop: null } | { stop: Shape | null; to: null } => {
     const to: [number, number] = [from[0] + mx, from[1] + mz];
     const y = standAt(floors, to[0], to[1], y0, body, holes);
     if (y === null) return { stop: null, to: null };
-    const stop = stopOf(stops, from, to, y, body);
+    const stop = stopOf([...leads.keys()], from, to, y, body) ?? stopOf(stops, from, to, y, body);
     return stop ? { stop, to: null } : { to, y, stop: null };
   };
   const whole = tryMove(dx, dz);
   if (whole.to) return { to: whole.to, y: whole.y };
   const parts: [number, number][] = [];
-  if (whole.stop) parts.push(...along(whole.stop, from, dx, dz));
+  const lead = whole.stop ? leads.get(whole.stop) : undefined;
+  if (whole.stop) parts.push(...(lead ? alongLed(whole.stop, lead, from, dx, dz) : along(whole.stop, from, dx, dz)));
   for (const f of floors) if (inside(f.shape, from[0], from[1])) parts.push(...along(f.shape, from, dx, dz));
   let best: { to: [number, number]; y: number } | null = null;
   let bestM = EPS_M;
@@ -845,7 +861,8 @@ export function stepState(world: World, before: WorldState, inputs: TickInputs):
   // is no step.
   const stops = [...world.ground.solids.map((x) => x.shape), ...was.flatMap((m) => m.moving.shapes.filter((x) => x.solid).map((x) => x.shape))];
   const body: Body = { halfM: cfg.walk.bodyWidthM / 2, riseM: cfg.walk.build.stepRiseM, headM: inputs.head.p[1] };
-  const went = dx === 0 && dz === 0 ? null : moved(floors, stops, from, y0, dx, dz, body, holes);
+  const leads = new Map(was.flatMap((m) => m.moving.shapes.flatMap((x) => (x.solid && x.leadsTo ? [[x.shape, x.leadsTo] as const] : []))));
+  const went = dx === 0 && dz === 0 ? null : moved(floors, stops, from, y0, dx, dz, body, holes, leads);
   const to = went?.to ?? from;
   const y = went?.y ?? standAt(floors, from[0], from[1], y0, body, holes) ?? y0;
   // The ground his own moving covered in this tick, and the floor it ended on: his steps are counted from them (./steps.ts).

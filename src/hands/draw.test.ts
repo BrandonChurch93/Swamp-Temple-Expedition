@@ -74,7 +74,7 @@ describe('the drawing of the hands', () => {
     for (const list of a.drawn) expect(faultsOf(list, units)).toEqual([]);
   });
 
-  it('draws the parts that ./parts.json lists and no other: the two hands, the machete, its sheath, the lantern, the two hooks it hangs on, the stone disc and the idol as built files made by script, every other part a stand-in of the unit of the hands', () => {
+  it('draws the parts that ./parts.json lists and no other: the two hands, the machete, its sheath, the lantern, the two hooks it hangs on, the stone disc and the idol as built files made by script, the pick-up messages built by code, every other part a stand-in of the unit of the hands', () => {
     const file = JSON.parse(readFileSync(resolve(ROOT, partsOf.folders.hands, partsOf.file), 'utf8')) as { unit: string; parts: { id: string; state: string; method: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }[] };
     expect(file.unit).toBe(partsOf.handsUnit);
     expect(file.unit).toBe(HANDS);
@@ -113,6 +113,12 @@ describe('the drawing of the hands', () => {
         expect(row.madeOf.script?.branch).toBe(record.branch);
         expect(row.madeOf.script?.commit).toBe(record.commit);
         expect(whole.scripts).toContain(row.madeOf.script?.path);
+      } else if (row.id === partOf('messages')) {
+        // The row of the messages is built by code, the method its section of the kit plans (addendum 005, rule 55): no script made it.
+        expect(row.state).toBe('built');
+        expect(partsOf.madeBy.built).toContain(row.madeOf.by);
+        expect(row.madeOf.by).not.toBe(partsOf.scriptMade);
+        expect(row.madeOf.script).toBeUndefined();
       } else {
         expect(row.state).toBe('stand-in');
         expect(partsOf.madeBy['stand-in']).toContain(row.madeOf.by);

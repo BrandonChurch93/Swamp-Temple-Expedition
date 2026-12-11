@@ -19,7 +19,11 @@ import { ModelsDrawer } from '../core/models.ts';
 import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { HintWatch } from '../core/hint-line.ts';
+import { hintWordsOf, tableAtOf } from '../core/hint-session.ts';
 import { Ending } from './ending.ts';
+import { Flash } from './flash.ts';
+import { Pause, PAUSE_LINE } from './pause.ts';
+import { listInPanel } from './key-list.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -27,8 +31,10 @@ import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
-import { attachDesktop, DesktopDevice, keyLines } from './desktop.ts';
+import { attachDesktop, DesktopDevice, keyLines, keyTurnPerTick } from './desktop.ts';
 import { enterSession, HeadsetDevice, sessionOffered, TURN_WORD, TURNS, type SessionManagerLike } from './headset.ts';
+import { catchUpOf } from './catch-up.ts';
+import { EYE_MARK, eyeDrawn } from './eye-drawn.ts';
 import type { TickInputs } from '../walk/contract.ts';
 import { headingOf, yawOf } from '../walk/geometry.ts';
 import type { Standing, Vec3 } from '../core/draw.ts';
@@ -74,6 +80,8 @@ export interface StartOptions {
   tell?(text: string | null): void;
   /** What happened in a tick of the visitor's walk or of a take that is played (the run's events of that tick), for the page's sound (./cue-sound.ts). Called only where something happened. */
   happened?(events: readonly unknown[]): void;
+  /** The set-back's flash: how strongly the page covers the whole picture, from 0 (not at all) to 1. Where the page gives none, nothing flashes. */
+  flash?(strength: number): void;
   /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
   loadStandIn(seed: number): Promise<{ scene: StandInScene; diagnostics: readonly string[] }>;
   /** The seam to the one state (./world.ts), or null where the page has none to hand over yet. */
@@ -200,6 +208,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         rigGreyShare01: config.engine.standInRigGreyShare01,
         roundSides: config.engine.standInRoundSidesCount,
         ...(wordsOff ? {} : { words: wordsNumbers(config.engine, config.clock.tickHz) }),
+        // The ticks of a second: where the particles of a source are at a tick is reckoned by it (../core/particles.ts).
+        tickHz: config.clock.tickHz,
       // The drawer's last argument: it asks the page's tier by its name each time it lays the list, and draws a thing from the file it names for that tier.
       }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
         // A model's file is a file of the site itself, read once.
@@ -296,9 +306,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (!at.lookAt) return { camera: null, says: { ...says, why: "The camera stands inside the part's ball: the part lies around it, and the view is drawn whole." } };
     return { camera: { key: camera ? camera.key : 'eyes', area: camera ? camera.area : '', p: at.p, lookAt: at.lookAt, vfovDeg }, says };
   };
+  /** The sentence of the next owed act while a session in a headset runs, as the tick left it; null on the flat page and where none is owed. */
+  let sessionHint: string | null = null;
   /** Hands the drawer what stands in the world at the tick the run is at: from the walker's eyes, or from the camera of the judged view. */
   const showWorld = (): void => {
-    const picture = seam!.picture(run!.state, leaves());
+    const taken = seam!.picture(run!.state, leaves());
+    // In a headset's session the line of the next owed act stands in the world, one more line of words (../core/hint-session.ts): no session, nothing added.
+    const said = hintWordsOf(sessionHint, tableAtOf(run!.state), taken.rig ?? taken.eyes, { readDistanceM: config.messages.readDistanceM, eyeHeightM: config.walk.eyeHeightM, letterHeightM: config.engine.wordsLetterHeightM });
+    const picture = said ? { ...taken, things: [...taken.things, said] } : taken;
     // From the camera of the judged view; or from the eyes of a walker at the view's place, turned to the point the place names; or from the walker's eyes.
     grey!.show(viewCamera ? { ...picture, eyes: eyesLookingAt(viewCamera.p, viewCamera.lookAt), viewHeightDegrees: viewCamera.vfovDeg } : placeLook ? { ...picture, eyes: eyesLookingAt(picture.eyes.p, placeLook) } : picture);
     frameLists.shown(grey!);
@@ -493,9 +508,11 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       ? { ownPixels: grey!.ownPixels(renderer!.renderer, partAsked, renderer!.width, renderer!.height), ofPixels: renderer!.width * renderer!.height }
       : {};
     // A part that is built is in the list as a stand-in is: `standIn` says whether a stand-in of it is drawn, a stand-in piece
-    // or a built model that carries the stand-in flag (src/core/standins.ts, partsOfList), `models` how many built models the list names of it.
+    // or a built model that carries the stand-in flag (src/core/standins.ts, partsOfList), `models` how many built models the list names of it,
+    // `sheets` how many built sheets of water (src/core/draw.ts, BuiltWater): each of the two is told where the list names one and left out where it names none.
+    // `sources` how many sources of particles (src/core/draw.ts, Particles), told and left out the same way.
     return found
-      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: found.pieces > 0 || found.flaggedModels > 0, ...(found.models > 0 ? { models: found.models } : {}), ...pixels }
+      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: found.pieces > 0 || found.flaggedModels > 0, ...(found.models > 0 ? { models: found.models } : {}), ...(found.sheets > 0 ? { sheets: found.sheets } : {}), ...(found.sources ? { sources: found.sources } : {}), ...pixels }
       : { id: partAsked, inList: false, why: 'The list the picture is drawn from holds no stand-in and no built model of this part at this tick.', ...pixels };
   };
 
@@ -528,6 +545,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // for them (`device=desktop`, which also takes the mouse as it moves, without the page holding it: the tests).
   const deviceAsked = params.get('device');
   if (deviceAsked !== null && !DEVICES.includes(deviceAsked)) note(`device "${deviceAsked}" is not a device (${DEVICES.join(', ')}); ${mode === 'live' ? 'using "desktop".' : 'using none.'}`);
+  // The proofs' switch for the most ticks of one drawn frame: the page's own frame of a live page at a desktop
+  // alone takes it; the session of a headset, capture, a take and the film run with the config's.
+  const catchUp = catchUpOf(location.search, mode, deviceAsked, config.clock.maxCatchUpTicks);
+  if (catchUp.note) note(catchUp.note);
   // The headset, where the walker walks the world himself (live) or the address asks for it (`device=headset`):
   // its session is entered from a press of the page's button or by enterHeadset(), never by a word of the
   // address, and what the session tracks makes the ticks. The world is drawn into the session (./headset.ts).
@@ -562,12 +583,15 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         handWheelStepM: config.engine.desktopHandWheelStepM,
         handRestDownM: config.engine.desktopHandRestDownM,
         handRestNearM: config.engine.desktopHandRestNearM,
+        keyTurnDegreesPerTick: keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, config.clock.tickHz),
       })
     : null;
   if (desktop) {
     const list = document.getElementById('keys');
     if (list) {
-      list.textContent = keyLines().join('\n');
+      // The pause's key stands in the list where the pause is: on the visitor's own walk (./pause.ts).
+      // Laid inside the panel: no line longer than the panel is wide (./key-list.ts).
+      list.textContent = listInPanel([...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])]).join('\n');
       list.hidden = mode !== 'live';
     }
     attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
@@ -606,13 +630,21 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // one key starts the walk again from the start. A take that autopilot plays is held at its end, as before.
     // The line of the next owed act (../core/hint-line.ts), a desktop's in live alone and never under a take: after
     // the tick is made it reads the state and writes none. H hides it with the keys.
+    // While a session in a headset runs it gives no tell that names keys (the lead's ruling of 7:43 PM MT, Dec 10, 2026).
+    // In a headset's session the same sentence is handed to the drawer as words in the world (showWorld, above): the
+    // page's own line is not seen there. The flat page's line is asked and written as before, and only where it was.
     const hint = desktop && mode === 'live' ? document.getElementById('hint') : null;
-    if (hint) {
+    if (hint || (headset && mode === 'live')) {
       const watch = new HintWatch();
       clock.onTick(() => {
-        const words = handed.loaded || run === null || document.getElementById('keys')?.hidden !== false ? null : watch.after(run.state, run.tick, config.clock.tickHz);
-        hint.textContent = words ?? '';
-        hint.hidden = words === null;
+        const onPage = hint !== null && document.getElementById('keys')?.hidden === false;
+        const words = handed.loaded || run === null || !(onPage || session !== null) ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null);
+        sessionHint = session !== null ? words : null;
+        if (hint) {
+          const line = onPage ? words : null;
+          hint.textContent = line ?? '';
+          hint.hidden = line === null;
+        }
       });
     }
     // What happened in the tick just made goes to the page, for its sound (./cue-sound.ts): read from the run, after
@@ -631,11 +663,31 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         const words = ending.after(endedNow());
         if (words !== null) (o.tell ?? note)(words);
       });
+      // The set-back's sign (./flash.ts): the page is handed how strongly to cover the picture, where it changed.
+      const flash = new Flash();
+      clock.onTick(() => {
+        if (handed.loaded || run === null) return;
+        const strength = flash.after(seam!.flash?.(run.state) ?? 0);
+        if (strength !== null) o.flash?.(strength);
+      });
       window.addEventListener('keydown', (e) => {
         if (!ending.again(e.code, endedNow())) return;
         preset = START_PRESET;
         startRun(seed, preset);
         o.tell?.(null);
+      });
+    }
+    // A pause on one key (./pause.ts), on the visitor's own walk alone: not under a take that autopilot plays, not
+    // in a headset's session, and not at the end, where the walk stands already and Enter starts it again. While
+    // it holds, the clock follows no real time: no tick runs and no frame is drawn, so the picture stands.
+    if (mode === 'live') {
+      const pause = new Pause();
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat || handed.loaded || run === null || session !== null) return;
+        if (!pause.held && seam!.ended?.(run.state) === true) return;
+        const words = pause.press(e.code, clock, desktop);
+        if (words === null) o.tell?.(null);
+        else if (words !== undefined) (o.tell ?? note)(words);
       });
     }
   }
@@ -658,19 +710,30 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // three lays the eyes of the session under a draw only while this is on: the flat view never sees them.
     three.xr.enabled = true;
     try {
+      const gl = three.getContext();
+      const bytesOf = (eye: { viewport: { x: number; y: number; z: number; w: number } }): Uint8Array => {
+        const rgba = new Uint8Array(eye.viewport.z * eye.viewport.w * 4);
+        gl.readPixels(eye.viewport.x, eye.viewport.y, eye.viewport.z, eye.viewport.w, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+        return rgba;
+      };
+      // Where the eyes are asked the frame is drawn twice, at the one tick and the one pose: first over a clear of
+      // the mark's colour and read, then as every frame is drawn. A pixel that nothing draws holds the clear's
+      // colour both times; one that is drawn black does not (./eye-drawn.ts). The frame is counted once.
+      let marked: Uint8Array[] | null = null;
+      if (eyesAsked.length) {
+        grey!.drawInSession(renderer!, clock.seconds, tier, EYE_MARK);
+        marked = three.xr.getCamera().cameras.map(bytesOf);
+      }
       sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier);
       sessionShown.frames += 1;
-      if (eyesAsked.length) {
-        const gl = three.getContext();
-        const eyes = three.xr.getCamera().cameras.map((eye) => {
+      if (marked) {
+        const eyes = three.xr.getCamera().cameras.map((eye, at) => {
           const [x, y, w, h] = [eye.viewport.x, eye.viewport.y, eye.viewport.z, eye.viewport.w];
-          const rgba = new Uint8Array(w * h * 4);
-          gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
-          let drawn = 0;
+          const rgba = bytesOf(eye);
+          const drawn = eyeDrawn(rgba, marked![at]);
           let mark = 0x811c9dc5;
           const counted = new Map<number, number>();
           for (let i = 0; i < rgba.length; i += 4) {
-            if (rgba[i] + rgba[i + 1] + rgba[i + 2] > 0) drawn += 1;
             for (let c = 0; c < 3; c += 1) mark = Math.imul(mark ^ rgba[i + c], 0x01000193) >>> 0;
             const colour = (rgba[i] << 16) | (rgba[i + 1] << 8) | rgba[i + 2];
             counted.set(colour, (counted.get(colour) ?? 0) + 1);
@@ -708,7 +771,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         smooth.checked = headset.turn === TURNS[1];
         smooth.addEventListener('change', () => headset.setTurn(smooth.checked ? TURNS[1] : TURNS[0]));
       }
-      void sessionOffered().then((yes) => { panel.hidden = !yes; });
+      void sessionOffered(host().xr.allowed).then((yes) => { panel.hidden = !yes; });
     }
   }
 
@@ -750,6 +813,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         frameRate: { film: config.film.fps, preview: config.formats.preview.fps, capture: config.clock.captureFps },
         tickHz: config.clock.tickHz,
         physicsSubsteps: config.clock.physicsSubsteps,
+        // The most ticks the page's own frame runs, and whether the address lifted it for a proof (./catch-up.ts).
+        catchUp: { word: catchUp.word, most: catchUp.most, configured: catchUp.configured, lifted: catchUp.lifted, asked: catchUp.asked },
         format: { ...format },
         host: host(),
         // What the display loop has shown: how many frames, and the size of the last. A helper that waits for a
@@ -771,8 +836,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
           state: seam !== null,
           drawings: seam ? [...seam.drawings] : [],
           reachedBy: { world: 'scene=world', testscene: 'scene=testscene' },
-          // The device whose mouse and keys make the ticks once it is used, and the lines of its keys.
-          device: headset && (session !== null || !desktop) ? headsetNow() : desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : null,
+          // The device whose mouse and keys make the ticks once it is used, and the lines of its keys: the list as
+          // its panel lays it (./key-list.ts), the very lines `#keys` shows, a long row going on in the next line.
+          device: headset && (session !== null || !desktop) ? headsetNow() : desktop ? { name: 'desktop', used: desktop.touched, keys: listInPanel(keyLines()) } : null,
           // The headset beside the desktop, where the page offers both: what its session is and what was drawn into it.
           headset: headset ? headsetNow() : null,
           byDefault: { live: sceneByDefault('live', seam), autopilot: sceneByDefault('autopilot', seam), capture: sceneByDefault('capture', seam), probe: sceneByDefault('probe', seam) },
@@ -1068,6 +1134,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     /**
      * What the eyes of the session hold after its next frame, read from the session's layer: for each eye its
      * part of the layer, how many of its pixels were drawn, and a number that differs where the pixels differ.
+     * A pixel is drawn where it does not hold the colour of the layer's clear: that frame is drawn twice, over
+     * two clears, so that a pixel drawn black is told from one that nothing drew (./eye-drawn.ts).
      */
     headsetEyes(): Promise<Record<string, unknown>> {
       if (!session) throw new Error('No session runs: enterHeadset() first.');
@@ -1322,7 +1390,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       o.tell?.(null);
     }
     shownTimer.passed(elapsed);
-    const ran = clock.follow(elapsed);
+    const ran = clock.follow(elapsed, catchUp.most);
     if (ran > 0 || clock.followsRealTime) {
       try {
         drawAt(secondsNow(), { kind: mode }, visitorMode);

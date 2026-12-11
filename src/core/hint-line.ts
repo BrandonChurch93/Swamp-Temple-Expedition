@@ -21,12 +21,43 @@ export interface HintRow {
   standIn: boolean;
   /** Where the sentence is one the config already has: where. */
   wordsFrom?: string;
+  /**
+   * Said once: the act leaves no mark on the table's state, so nothing tells the watcher it is done. The line
+   * (`HintWatch.shown`) gives its sentence in one telling and not again until the walk is started again. The rule
+   * (`hintLine`) and the count (`HintWatch.after`) do not read it.
+   */
+  once?: boolean;
 }
 
-/** ./hints.json: the rows in the order of the outline, and the seconds without an act after which a sentence shows. */
+/**
+ * A tell of ./hints.json: a sentence that tells the walker of something the world has done for him, not of an act
+ * he owes (the deputy's note n3837 of Dec 10, 2026, 7:19 PM MT: the logs of the log run hang still once they have
+ * set him back as often as the config says).
+ */
+export interface TellRow {
+  tell: string;
+  /** The states of the table it shows in, by their ids. */
+  states: readonly string[];
+  /** Where it waits on a count of the world's state: the slot (`state.slots`), the count in it, and the least that shows it. Without it the states alone show it. */
+  when?: { slot: string; count: string; atLeast: number; atLeastFrom: string };
+  words: string;
+  standIn: boolean;
+  wordsFrom?: string;
+  /**
+   * The keys the sentence names, each as the page's list of keys names it (../capture/desktop.ts, DESKTOP_KEYS).
+   * A tell that names keys is given only where keys are in use: never in a headset (the lead's ruling of Dec 10,
+   * 2026, 7:43 PM MT, the deputy's note n3856). tests/core/hint-tell-form.test.ts holds the sentence to them.
+   */
+  keys?: readonly string[];
+  /** Where the sentence is true only once code that is not this file's is on main: what it waits on. Read by no code. */
+  waitsOn?: string;
+}
+
+/** ./hints.json: the rows in the order of the outline, the seconds without an act after which a sentence shows, and the tells. */
 export interface Hints {
   afterSeconds: number;
   rows: readonly HintRow[];
+  tells?: readonly TellRow[];
 }
 
 export const HINTS: Hints = data;
@@ -69,6 +100,24 @@ function tableOf(state: unknown): { at: string; tools: Record<string, string>; h
 }
 
 /**
+ * The tell of a state of the world, or null: the first tell whose states hold the table's state and whose count,
+ * where it waits on one, the state's slot has reached. At once: a tell waits on no seconds. A state with no
+ * table, no such slot or no such count gives none. In a headset (`inHeadset`) a tell that names keys is passed
+ * over: a headset has none of them. It reads the state and changes nothing.
+ */
+export function tellLine(hints: Hints, state: unknown, inHeadset = false): string | null {
+  const table = tableOf(state);
+  if (table === null) return null;
+  const slots = (state as { slots?: Record<string, Record<string, unknown> | undefined> | null }).slots;
+  const reached = (when: NonNullable<TellRow['when']>): boolean => {
+    const count = slots?.[when.slot]?.[when.count];
+    return typeof count === 'number' && count >= when.atLeast;
+  };
+  const row = (hints.tells ?? []).find((t) => t.states.includes(table.at) && (t.when === undefined || reached(t.when)) && !(inHeadset && (t.keys?.length ?? 0) > 0));
+  return row?.words ?? null;
+}
+
+/**
  * The watcher: given the state after each tick, it counts the ticks since the table last took an act and gives
  * the rule's sentence. The table took an act where its state, a tool's place or the fight's count differs from
  * the tick before (a set-back is one too: the table's own event). It keeps one mark and one tick of its own and
@@ -77,6 +126,9 @@ function tableOf(state: unknown): { at: string; tools: Record<string, string>; h
 export class HintWatch {
   private mark: string | null = null;
   private sinceTick = 0;
+  /** For `shown` alone: the acts said once (./hints.json, `once`) already told, each with the tick its telling began, and the last tick shown. */
+  private readonly toldAt = new Map<string, number>();
+  private shownTick = 0;
 
   constructor(private readonly hints: Hints = HINTS) {}
 
@@ -91,5 +143,31 @@ export class HintWatch {
       this.sinceTick = tick;
     }
     return hintLine(this.hints, table.at, doneByTools(this.hints, table.at, table.tools), (tick - this.sinceTick) / tickHz);
+  }
+
+  /**
+   * What the line shows after a tick: the state's tell where it has one, else the sentence of the next owed act
+   * (`after`, which counts on either way). `inHeadset`: a session in a headset runs, so no tell that names keys.
+   * A sentence said once is given in one telling and no more while the table stands in the row's state
+   * (tests/core/hint-once.test.ts); once the table has left that state it is told again on coming back.
+   */
+  shown(state: unknown, tick: number, tickHz: number, inHeadset = false): string | null {
+    let owed = this.after(state, tick, tickHz);
+    // A tick before the last one shown: the walk was started again, and what was told is forgotten.
+    if (tick < this.shownTick) this.toldAt.clear();
+    this.shownTick = tick;
+    // A sentence said once (the lead's ruling of Dec 10, 2026, 10:51 PM MT): one telling, as long as the wait
+    // before it (`afterSeconds`), from the tick it first shows; after that not again, however long he stands.
+    const at = tableOf(state)?.at;
+    // The table has left the row's state: its telling is forgotten, so one who walks out and in again is told once more
+    // (the deputy's note n3972 of Dec 10, 2026, 11:39 PM MT; tests/core/hint-again.test.ts).
+    if (at !== undefined) for (const act of [...this.toldAt.keys()]) if (!this.hints.rows.some((row) => row.act === act && row.states.includes(at))) this.toldAt.delete(act);
+    const once = owed === null || at === undefined ? undefined : this.hints.rows.find((row) => row.once === true && row.words === owed && row.states.includes(at));
+    if (once !== undefined) {
+      const began = this.toldAt.get(once.act);
+      if (began === undefined) this.toldAt.set(once.act, tick);
+      else if ((tick - began) / tickHz >= this.hints.afterSeconds) owed = null;
+    }
+    return tellLine(this.hints, state, inHeadset) ?? owed;
   }
 }

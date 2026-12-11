@@ -9,6 +9,9 @@ import type { LookWithout } from '../../src/core/look-hook.ts';
 import type { ModelsDrawer } from '../../src/core/models.ts';
 import { colourOfName, modelTintOf, STANDIN_VIEWS, StandInWorld, trianglesOf, type StandInNumbers, type WorldPicture } from '../../src/core/standins.ts';
 import { SMALL_COLLIDERS, SMALL_FLOOR, SMALL_PATH, smallWorld, UNREAD_WORLD } from './small-world/small-world.ts';
+import type { Particles } from '../../src/core/draw.ts';
+import { PARTICLE_NUMBERS, countOf, particlesAt } from '../../src/core/particles.ts';
+import { PARTICLE_TRIANGLE_NUMBERS, particleTriangles, particlesTintOf, roomOfSource } from '../../src/core/standins.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 // The whole config, read by the test: the numbers of the drawer are the config's.
@@ -627,5 +630,175 @@ describe('the drawer of stand-ins and the marks on the water, as the gathering o
     expect(lifted(0, [])).toBeNull();
     expect(lifted(1, [])).toEqual([]);
     expect(lifted(2, [mark(1)])).toBeNull();
+  });
+});
+
+// The sources of particles (src/core/draw.ts, Particles): water that flies. The drawer keeps one mesh a source and
+// fills it whole for each picture from the source and the picture's tick (src/core/particles.ts), so the same tick
+// is the same triangles, alone or after any other tick.
+describe('the drawer of stand-ins and the sources of particles', () => {
+  const HZ = 60;
+  const torrent: Particles = {
+    is: 'particles', part: 'small.torrent', unit, standIn: false,
+    pose: { p: [0, 0, 0], q: NO_TURN },
+    box: { min: [0, 2.5, -1], max: [0.1, 3, 0.5] },
+    speed: [2, 0, 0], scatter: 0.2, pull: 9.81, perSecond: 240, lifeS: 0.75, sizeM: 0.05,
+    surface: 'torrent-water', seed: 12345, bornTick: 100,
+  };
+  const withSource = (tick: number | undefined, source: Particles = torrent): WorldPicture => ({ ...picture(0), things: [...picture(0).things, source], ...(tick === undefined ? {} : { tick }) });
+  const timed = () => new StandInWorld({ ...numbers, tickHz: HZ });
+  const bytesOf = (numbers32: Float32Array) => Array.from(new Uint8Array(numbers32.buffer, numbers32.byteOffset, numbers32.byteLength));
+
+  it('is handed a list with a source the contract finds no fault in, and names its part beside the other kinds', () => {
+    expect(faultsOf(withSource(400).things, Object.keys(config.units))).toEqual([]);
+    const world = timed();
+    world.show(picture(0));
+    expect(world.describe().particleParts).toEqual([]);
+    expect(world.describe().particlesInTheAir).toBe(0);
+    world.show(withSource(400));
+    const said = world.describe();
+    expect(said.particleParts).toEqual([torrent.part]);
+    expect(said.particlesInTheAir).toBe(countOf(particlesAt(torrent, 400, HZ)));
+    expect(said.particlesInTheAir).toBeGreaterThan(0);
+    // A source is built by code and carries no flag: it is no stand-in, no model and no sheet of water.
+    expect(said.standInParts).not.toContain(torrent.part);
+    expect(said.modelParts).not.toContain(torrent.part);
+    expect(said.waterParts).not.toContain(torrent.part);
+    expect(said.standIns).toBe(world.describe().standIns);
+    // The part's row counts its one source, and no piece, model or sheet; a row of a part with no source carries no such field.
+    expect(world.countsOfList().find((row) => row.part === torrent.part)).toEqual({ part: torrent.part, unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 1 });
+    expect(world.countsOfList().filter((row) => row.part !== torrent.part).every((row) => !('sources' in row))).toBe(true);
+    expect(world.partsOfList().find((row) => row.part === torrent.part)?.ball).not.toBeNull();
+    const without = timed();
+    without.show(picture(0));
+    expect(world.countsOfList().filter((row) => row.part !== torrent.part)).toEqual(without.countsOfList());
+  });
+
+  it('builds one mesh a source and fills it again at the next tick without building another', () => {
+    const world = timed();
+    world.show(picture(0));
+    const before = world.describe().shapesBuilt as number;
+    world.show(withSource(400));
+    expect(world.describe().shapesBuilt).toBe(before + 1);
+    world.show(withSource(401));
+    world.show(withSource(460));
+    expect(world.describe().shapesBuilt).toBe(before + 1);
+    // A source that leaves the list is gone with its particles, and one that comes back is built again.
+    world.show({ ...picture(0), tick: 461 });
+    expect(world.describe().particlesInTheAir).toBe(0);
+    world.show(withSource(462));
+    expect(world.describe().shapesBuilt).toBe(before + 2);
+  });
+
+  it('draws none of a source where the picture names no tick or the drawer was handed no ticks of a second, and still counts it', () => {
+    const untimed = new StandInWorld(numbers);
+    untimed.show(withSource(400));
+    expect(untimed.describe().particleParts).toEqual([torrent.part]);
+    expect(untimed.describe().particlesInTheAir).toBe(0);
+    expect(untimed.ballOfPart(torrent.part)).toBeNull();
+    const world = timed();
+    world.show(withSource(undefined));
+    expect(world.describe().particlesInTheAir).toBe(0);
+    // Before the source's own tick nothing is in the air.
+    world.show(withSource(torrent.bornTick - 1));
+    expect(world.describe().particlesInTheAir).toBe(0);
+  });
+
+  it('fills the same tick the same: the ball of the part is the same alone and after any other tick, and holds every particle', () => {
+    const alone = timed();
+    alone.show(withSource(400));
+    const first = alone.ballOfPart(torrent.part)!;
+    expect(first).not.toBeNull();
+    const after = timed();
+    for (const tick of [100, 399, 1000, 7]) after.show(withSource(tick));
+    after.show(withSource(400));
+    expect(after.ballOfPart(torrent.part)).toEqual(first);
+    const places = particlesAt(torrent, 400, HZ);
+    for (let i = 0; i < countOf(places); i += 1) {
+      const far = Math.hypot(places[i * PARTICLE_NUMBERS] - first.middle[0], places[i * PARTICLE_NUMBERS + 1] - first.middle[1], places[i * PARTICLE_NUMBERS + 2] - first.middle[2]);
+      expect(far).toBeLessThanOrEqual(first.radiusM + 1e-6);
+    }
+    // Another tick is another picture.
+    after.show(withSource(401));
+    expect(after.ballOfPart(torrent.part)).not.toEqual(first);
+  });
+
+  it('lays each particle as a square of its size about its place, turned to the eyes, the same bytes for the same numbers', () => {
+    const places = Float32Array.from([1, 2, 3, 0.5, -4, 0.5, 6, 0.25]);
+    const out = new Float32Array(2 * PARTICLE_TRIANGLE_NUMBERS);
+    expect(particleTriangles(places, 0.2, NO_TURN, out)).toBe(2);
+    // Eyes that are not turned look along -z: the square lies across x and y, at the particle's own z.
+    const cornersOf = (from: Float32Array, i: number) => Array.from({ length: 6 }, (_, c) => Array.from(from.subarray(i * PARTICLE_TRIANGLE_NUMBERS + c * 3, i * PARTICLE_TRIANGLE_NUMBERS + c * 3 + 3)));
+    for (const [i, at] of [[0, [1, 2, 3]], [1, [-4, 0.5, 6]]] as [number, number[]][]) {
+      for (const corner of cornersOf(out, i)) {
+        expect(Math.abs(corner[0] - at[0])).toBeCloseTo(0.1, 6);
+        expect(Math.abs(corner[1] - at[1])).toBeCloseTo(0.1, 6);
+        expect(corner[2]).toBeCloseTo(at[2], 6);
+      }
+    }
+    // Eyes turned a quarter about the height look along -x: the square lies across z and y, at the particle's own x.
+    const quarter: [number, number, number, number] = [0, Math.SQRT1_2, 0, Math.SQRT1_2];
+    const turned = new Float32Array(2 * PARTICLE_TRIANGLE_NUMBERS);
+    expect(particleTriangles(places, 0.2, quarter, turned)).toBe(2);
+    for (const corner of cornersOf(turned, 0)) {
+      expect(corner[0]).toBeCloseTo(1, 6);
+      expect(Math.abs(corner[1] - 2)).toBeCloseTo(0.1, 6);
+      expect(Math.abs(corner[2] - 3)).toBeCloseTo(0.1, 6);
+    }
+    const again = new Float32Array(2 * PARTICLE_TRIANGLE_NUMBERS);
+    particleTriangles(places, 0.2, NO_TURN, again);
+    expect(bytesOf(again)).toEqual(bytesOf(out));
+    // A mesh with room for one is filled with one, and nothing is written past it.
+    const small = new Float32Array(PARTICLE_TRIANGLE_NUMBERS);
+    expect(particleTriangles(places, 0.2, NO_TURN, small)).toBe(1);
+    expect(bytesOf(small)).toEqual(bytesOf(out.subarray(0, PARTICLE_TRIANGLE_NUMBERS)));
+  });
+
+  it('keeps room for what a source can have in the air at once, and never for more than one source may have', () => {
+    expect(roomOfSource(torrent)).toBeGreaterThanOrEqual(countOf(particlesAt(torrent, 400, HZ)));
+    expect(roomOfSource(torrent)).toBe(Math.ceil(torrent.perSecond * torrent.lifeS) + 2);
+    expect(roomOfSource({ perSecond: 100000, lifeS: 10 })).toBe(512);
+    expect(roomOfSource({ perSecond: Number.NaN, lifeS: 1 })).toBe(1);
+  });
+
+  it('colours the particles flat in every view: lighter than the water in the plain picture, by the part in ids, away in colliders, dim elsewhere', () => {
+    const water = numbers.greyWater01;
+    const plainTint = particlesTintOf(torrent.part, null, water)!;
+    expect(plainTint[0]).toBeGreaterThan(water);
+    expect(plainTint[0]).toBeLessThanOrEqual(1);
+    expect(plainTint[1]).toBe(plainTint[0]);
+    expect(plainTint[2]).toBe(plainTint[0]);
+    expect(particlesTintOf(torrent.part, 'ids', water)).toEqual(colourOfName(torrent.part));
+    expect(particlesTintOf(torrent.part, 'colliders', water)).toBeNull();
+    const dim = particlesTintOf(torrent.part, 'standins', water)!;
+    expect(dim[0]).toBeLessThan(water);
+    expect(particlesTintOf(torrent.part, 'path', water)).toEqual(dim);
+    expect(particlesTintOf(torrent.part, 'messages', water)).toEqual(dim);
+    const inWater = particlesTintOf(torrent.part, 'water', water)!;
+    expect(inWater).not.toEqual(dim);
+    expect(inWater[2]).toBeGreaterThan(inWater[0]);
+  });
+
+  it('tells the gathering of frames that particles in the air are a change no ball tells, and that a picture laid again as it was is none', () => {
+    const world = timed();
+    world.show({ ...picture(0), tick: 0 });
+    expect(world.takeMoved()).toBeNull();
+    world.show({ ...picture(0), tick: 1 });
+    expect(world.takeMoved()).toEqual([]);
+    // A source with nothing in the air yet is at rest.
+    world.show(withSource(torrent.bornTick - 1));
+    expect(world.takeMoved()).toEqual([]);
+    world.show(withSource(400));
+    expect(world.takeMoved()).toBeNull();
+    // The same tick, source and eyes once more: nothing is filled and nothing is told.
+    world.show(withSource(400));
+    expect(world.takeMoved()).toEqual([]);
+    world.show(withSource(401));
+    expect(world.takeMoved()).toBeNull();
+    // The picture after the source has left is a change too; the one after that is at rest.
+    world.show({ ...picture(0), tick: 402 });
+    expect(world.takeMoved()).toBeNull();
+    world.show({ ...picture(0), tick: 403 });
+    expect(world.takeMoved()).toEqual([]);
   });
 });

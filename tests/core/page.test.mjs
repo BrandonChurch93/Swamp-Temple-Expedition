@@ -2073,8 +2073,21 @@ part('world.look', 'the world on the page', () => {
     const flagged = given.parts.find((p) => p.part === part)?.flaggedModels ?? 0;
     // What is asked and what the page says of it, as one line of the log (the deputy's note n3723 of Dec 10, 2026, point 1): before the expect, so that a red run holds the line too.
     console.log(partAskedLine({ where: `the part and the mark of a look at ${view}, the site as it ships`, id: part, row: given.parts.find((p) => p.part === part), from: 'the page\'s list after the still', standIn: listed.standIn }));
-    expect(listed).toEqual({ id: part, inList: true, unit, pieces: expect.any(Number), standIn: listed.pieces > 0 || flagged > 0, ...(listed.models === undefined ? {} : { models: expect.any(Number) }) });
-    expect(listed.pieces + (listed.models ?? 0)).toBeGreaterThan(0);
+    expect(listed).toEqual({ id: part, inList: true, unit, pieces: expect.any(Number), standIn: listed.pieces > 0 || flagged > 0, ...(listed.models === undefined ? {} : { models: expect.any(Number) }), ...(listed.sheets === undefined ? {} : { sheets: expect.any(Number) }) });
+    // A part is drawn as stand-in pieces, as built models or as built sheets of water (src/core/draw.ts, BuiltWater): the record tells each, and one of them holds it
+    // (the deputy's note n4089 of Dec 11, 2026, 3:47 AM MT: the first row of the landing's rows became a built sheet, which is neither a piece nor a model).
+    expect(listed.pieces + (listed.models ?? 0) + (listed.sheets ?? 0)).toBeGreaterThan(0);
+    // Which kind the still holds for this row is pinned by the register's own row, so that the sum above cannot hide an empty part: a row that is built by code
+    // is a sheet of water, told as sheets and as no piece and no model; every other row is told as no sheet, and then pieces and models hold it by themselves.
+    const builtByCode = rows[0].state === 'built' && rows[0].madeOf?.by === 'code';
+    if (builtByCode) {
+      expect(listed.sheets).toBeGreaterThan(0);
+      expect(listed.pieces + (listed.models ?? 0)).toBe(0);
+      expect(listed.standIn).toBe(false);
+    } else {
+      expect(listed.sheets).toBeUndefined();
+      expect(listed.pieces + (listed.models ?? 0)).toBeGreaterThan(0);
+    }
     // What info() says of the part is what the list holds; the pixels belong to a picture, so to the still's record.
     expect(given.part).toEqual(listed);
     // The part's own pixels in this picture, counted by code: some of it shows from where its unit starts, and not the whole picture is it.
@@ -4224,6 +4237,111 @@ part('emulator', 'the page in the headset emulator', () => {
     const error = await page.evaluate(() => window.showcase.enterHeadset().then(() => null, (e) => String(e.message)));
     expect(error).toMatch(/no WebXR/);
   });
+
+  test('an emulator run: an eye the passes lay over half its part alone is counted as half drawn, and as whole where they lay it whole, its black pixels with it: a pixel nothing drew is told from one drawn black', async () => {
+    const { LOOK_WORD } = await import('./small-world/small-look.ts');
+    // The test can hold what is drawn into the session's layer to the layer's left part: every draw into it is
+    // cut there (a scissor of the test's own round the draw, and the state it found put back), and no clear is.
+    // So the right part keeps the colour of the layer's clear: pixels that nothing drew, as an eye left out has.
+    const halved = `${EMULATOR}
+;(() => { const P = WebGL2RenderingContext.prototype; window.layerDraws = 0;
+  for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements']) {
+    const draw = P[name];
+    P[name] = function (...a) {
+      if (!window.layOver || this.getParameter(this.DRAW_FRAMEBUFFER_BINDING) !== null) return draw.apply(this, a);
+      const was = this.isEnabled(this.SCISSOR_TEST);
+      const box = this.getParameter(this.SCISSOR_BOX);
+      this.enable(this.SCISSOR_TEST);
+      this.scissor(0, 0, window.layOver, this.drawingBufferHeight);
+      window.layerDraws += 1;
+      try { return draw.apply(this, a); } finally { this.scissor(box[0], box[1], box[2], box[3]); if (!was) this.disable(this.SCISSOR_TEST); }
+    };
+  } })();`;
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [LOOK_WORD.draws]: '1' }, halved, SIZE, 'light');
+    await page.evaluate((eyeHeightM) => {
+      window.emulator.primaryInputMode = 'controller';
+      window.emulator.position.set(0, eyeHeightM, 0);
+    }, CONFIG.walk.eyeHeightM);
+    await handOutFrames(page);
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const sizedOf = (got) => got.eyes.filter((eye) => eye.part[2] > 0 && eye.part[3] > 0);
+    // Laid whole, with the floating words: the eye is counted whole. The stronger shadow of the small world's
+    // line is 0, 0, 0 at a pixel of it (MEASURED Dec 10, 2026: x 185, y 71 from the bottom): drawn, and counted.
+    const whole = await eyesOn(page);
+    expect(sizedOf(whole).length).toBe(1);
+    expect(sizedOf(whole)[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    expect(sizedOf(whole)[0].drawn).toBe(SIZE.width * SIZE.height);
+    // Laid over the left half alone: just the left half is counted, to the pixel.
+    await page.evaluate((over) => { window.layOver = over; }, SIZE.width / 2);
+    const half = await eyesOn(page);
+    expect(await page.evaluate(() => window.layerDraws)).toBeGreaterThan(0);
+    expect(sizedOf(half)[0].pixels).toBe(SIZE.width * SIZE.height);
+    expect(sizedOf(half)[0].drawn).toBe((SIZE.width / 2) * SIZE.height);
+    expect(sizedOf(half)[0].mark).not.toBe(sizedOf(whole)[0].mark);
+    // Laid over nothing but the first column: one column is counted.
+    await page.evaluate(() => { window.layOver = 1; });
+    expect(sizedOf(await eyesOn(page))[0].drawn).toBe(SIZE.height);
+    // And whole again, the very picture it was.
+    await page.evaluate(() => { window.layOver = 0; });
+    const again = await eyesOn(page);
+    expect(sizedOf(again)[0].drawn).toBe(SIZE.width * SIZE.height);
+    expect(sizedOf(again)[0].mark).toBe(sizedOf(whole)[0].mark);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('an emulator run: an eye nothing drew reads 0 of its pixels, through the look as the session draws it: the clear\'s mark comes through to the read unchanged at every pixel, and the eye is whole again after', async () => {
+    const { LOOK_WORD } = await import('./small-world/small-look.ts');
+    // The test can cut every draw into the session's layer away (a scissor of no size round the draw, and the
+    // state it found put back); no clear is cut. So the whole eye keeps the colour of the layer's clear: an eye
+    // that nothing drew. It is counted as 0 only if every pixel of the first read holds the mark to the byte.
+    const none = `${EMULATOR}
+;(() => { const P = WebGL2RenderingContext.prototype; window.layerDraws = 0;
+  for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements']) {
+    const draw = P[name];
+    P[name] = function (...a) {
+      if (!window.layNothing || this.getParameter(this.DRAW_FRAMEBUFFER_BINDING) !== null) return draw.apply(this, a);
+      const was = this.isEnabled(this.SCISSOR_TEST);
+      const box = this.getParameter(this.SCISSOR_BOX);
+      this.enable(this.SCISSOR_TEST);
+      this.scissor(0, 0, 0, 0);
+      window.layerDraws += 1;
+      try { return draw.apply(this, a); } finally { this.scissor(box[0], box[1], box[2], box[3]); if (!was) this.disable(this.SCISSOR_TEST); }
+    };
+  } })();`;
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [LOOK_WORD.draws]: '1' }, none, SIZE, 'light');
+    await page.evaluate((eyeHeightM) => {
+      window.emulator.primaryInputMode = 'controller';
+      window.emulator.position.set(0, eyeHeightM, 0);
+    }, CONFIG.walk.eyeHeightM);
+    await handOutFrames(page);
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const sizedOf = (got) => got.eyes.filter((eye) => eye.part[2] > 0 && eye.part[3] > 0);
+    const PIXELS = SIZE.width * SIZE.height;
+    expect(PIXELS).toBe(57600);
+    // As the session draws it, the look and the floating words with it: whole.
+    const whole = await eyesOn(page);
+    expect(sizedOf(whole).length).toBe(1);
+    expect(sizedOf(whole)[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    expect(sizedOf(whole)[0].pixels).toBe(PIXELS);
+    expect(sizedOf(whole)[0].drawn).toBe(PIXELS);
+    // Nothing drawn into the layer, the same passes asked: 0 of 57,600.
+    await page.evaluate(() => { window.layNothing = true; });
+    const empty = await eyesOn(page);
+    expect(await page.evaluate(() => window.layerDraws), 'the passes asked their draws, and each was cut away').toBeGreaterThan(0);
+    expect(empty.passes).toEqual(whole.passes);
+    expect(sizedOf(empty).length).toBe(1);
+    expect(sizedOf(empty)[0].pixels).toBe(PIXELS);
+    expect(sizedOf(empty)[0].drawn, 'an eye nothing drew').toBe(0);
+    // The eye as the frame leaves it is the black of the layer's own clear, at every pixel.
+    expect(sizedOf(empty)[0].colours[0]).toEqual([0, 0, 0, PIXELS]);
+    expect(sizedOf(empty)[0].mark).not.toBe(sizedOf(whole)[0].mark);
+    // And whole again, the very picture it was.
+    await page.evaluate(() => { window.layNothing = false; });
+    const again = await eyesOn(page);
+    expect(sizedOf(again)[0].drawn).toBe(PIXELS);
+    expect(sizedOf(again)[0].mark).toBe(sizedOf(whole)[0].mark);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
 });
 
 function refuseOneCall() {
@@ -4520,6 +4638,83 @@ part('faults', 'the page where it cannot draw', () => {
       return el && !el.hidden ? el.textContent : null;
     });
     expect(notice).toMatch(/WebGL2/);
+  });
+});
+
+// A source of particles (src/core/draw.ts, Particles; the lead's word of Dec 11, 2026, on the plan of n4070): water
+// that flies. The drawer fills one mesh a source from the source and the tick alone (src/core/particles.ts), so a
+// frame is the same bytes alone, in a run and out of order. The small world hands one source where the address asks.
+part('world.particles', 'the world on the page', () => {
+  test('a source of particles is drawn from the tick alone: a frame is the same bytes alone, in a run and out of order, the page says how many fly, and they are the part\'s own pixels', async () => {
+    const { PARTICLES_WORD, SMALL_SOURCE, smallSourceOf } = await import('./small-world/small-world.ts');
+    const { countOf, particlesAt } = await import('../../src/core/particles.ts');
+    const source = smallSourceOf(Object.keys(CONFIG.units)[0]);
+    const drawn = async (query, frames = null) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async ({ view, frames, preset }) => {
+        const out = [];
+        if (frames === null) {
+          const record = await window.showcase.still(view);
+          out.push({ record, base64: window.showcase.pixels().base64, scene: window.showcase.info().scene });
+        } else {
+          await window.showcase.loadTake({ preset, frames: Math.max(...frames) + 1, inputs: [] });
+          for (const index of frames) {
+            const record = await window.showcase.frame(index);
+            out.push({ record, base64: window.showcase.pixels().base64, scene: window.showcase.info().scene });
+          }
+        }
+        return out;
+      }, { view: Object.keys(CONFIG.views)[0], frames, preset: START_PRESET });
+      // One page at a time: each is closed once its pictures are taken.
+      await done(page);
+      const all = got.map((one) => ({ ...one, rgb: Buffer.from(one.base64, 'base64') }));
+      return { ...all[0], all, said };
+    };
+    const count = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 3) if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) n += 1; return n; };
+    const asked = { [PARTICLES_WORD]: '1' };
+    const FRAMES = [0, 10, 20];
+    const bare = await drawn({}, FRAMES);
+    const run = await drawn(asked, FRAMES);
+    // The page names the part as a source's, apart from the stand-ins', the models' and the sheets', and nothing is said against the list.
+    expect(run.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    FRAMES.forEach((frame, i) => {
+      const flying = countOf(particlesAt(source, run.all[i].record.tick, HZ));
+      expect(bare.all[i].scene.particleParts, `frame ${frame}`).toEqual([]);
+      expect(bare.all[i].scene.particlesInTheAir, `frame ${frame}`).toBe(0);
+      expect(run.all[i].scene.particleParts, `frame ${frame}`).toEqual([SMALL_SOURCE.part]);
+      expect(run.all[i].scene.standInParts, `frame ${frame}`).not.toContain(SMALL_SOURCE.part);
+      expect(run.all[i].scene.modelParts, `frame ${frame}`).not.toContain(SMALL_SOURCE.part);
+      expect(run.all[i].scene.waterParts, `frame ${frame}`).not.toContain(SMALL_SOURCE.part);
+      // How many fly is what the pure reckoning gives for the frame's own tick: nothing is stepped or kept on the page.
+      expect(run.all[i].scene.particlesInTheAir, `frame ${frame}`).toBe(flying);
+      // One mesh a source: one draw call more than the page without it, and two triangles a particle.
+      expect(run.all[i].record.drawCalls, `frame ${frame}`).toBe(bare.all[i].record.drawCalls + 1);
+      expect(run.all[i].record.triangles, `frame ${frame}`).toBe(bare.all[i].record.triangles + 2 * flying);
+    });
+    expect(run.all[1].record.tick).toBeGreaterThan(0);
+    expect(run.all[2].scene.particlesInTheAir).toBeGreaterThan(30);
+    // They are drawn: the picture is another than the one without the source, and another at another tick.
+    expect(count(run.all[1].rgb, bare.all[1].rgb)).toBeGreaterThan(100);
+    expect(count(run.all[2].rgb, bare.all[2].rgb)).toBeGreaterThan(100);
+    expect(count(run.all[1].rgb, run.all[2].rgb)).toBeGreaterThan(count(bare.all[1].rgb, bare.all[2].rgb));
+    // The tick alone places them: a frame is the same bytes in a run, out of order and alone on a fresh page.
+    const back = await drawn(asked, [...FRAMES].reverse());
+    FRAMES.forEach((frame, i) => expect(back.all[FRAMES.length - 1 - i].rgb.equals(run.all[i].rgb), `frame ${frame}`).toBe(true));
+    const alone = await drawn(asked, [FRAMES[1]]);
+    expect(alone.rgb.equals(run.all[1].rgb)).toBe(true);
+    // A look of the source's part: the record names it in the list with its one source, no stand-in piece, no model and no sheet, and counts its own pixels.
+    const looked = await drawn({ ...asked, part: SMALL_SOURCE.part });
+    expect(looked.record.part).toMatchObject({ id: SMALL_SOURCE.part, inList: true, pieces: 0, standIn: false, sources: 1 });
+    expect(looked.record.part.models).toBeUndefined();
+    expect(looked.record.part.sheets).toBeUndefined();
+    expect(looked.scene.particlesInTheAir).toBe(countOf(particlesAt(source, looked.record.tick, HZ)));
+    expect(looked.scene.particlesInTheAir).toBeGreaterThan(0);
+    expect(looked.record.part.ownPixels).toBeGreaterThan(0);
+    expect(looked.record.part.ownPixels).toBeLessThan(looked.record.part.ofPixels);
+    // A part of the small world that is no source is told as it was: its row carries no such field.
+    const other = await drawn({ ...asked, part: 'small.box' });
+    expect(other.record.part.inList).toBe(true);
+    expect(other.record.part.sources).toBeUndefined();
   });
 });
 

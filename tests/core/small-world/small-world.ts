@@ -220,3 +220,20 @@ export const SMALL_COLLIDERS: ColliderPicture[] = [
   { shape: { kind: 'wall', outline: [[-4, 2], [-4, -10], [4, -10]], heightM: 3, thicknessM: 0.4, closed: false }, pose: { p: [0, 0, 0], q: NO_TURN } },
   { shape: { kind: 'cylinder', size: [0.8, 3, 0.8], axis: 'y' }, pose: { p: [2.5, 1.5, -7], q: NO_TURN } },
 ];
+
+// `particles` in the address adds one source of particles before the walker (src/core/draw.ts, Particles): water
+// that falls from a lip across the room, with a stray of its own. Its numbers are the test's and stand in no world.
+import type { Particles } from '../../../src/core/draw.ts';
+export const PARTICLES_WORD = 'particles';
+export const SMALL_SOURCE: { slot: string; part: string } = { slot: 'smallsource', part: 'small.torrent' };
+/** The one source of the small world, as its folder hands it at every tick: it began at tick 0. */
+export const smallSourceOf = (unit: string): Particles => ({
+  is: 'particles', part: SMALL_SOURCE.part, unit, standIn: false,
+  pose: { p: [0, 1.9, -3], q: NO_TURN },
+  box: { min: [-0.4, 0, -0.05], max: [0.4, 0.1, 0.05] },
+  speed: [0, 0, 0], scatter: 0.15, pull: 9.81, perSecond: 120, lifeS: 0.5, sizeM: 0.08,
+  surface: 'torrent-water', seed: 1936, bornTick: 0,
+});
+export function smallSource(unit: string): FolderDrawing<undefined> {
+  return { slot: SMALL_SOURCE.slot, draw: () => [smallSourceOf(unit)] };
+}

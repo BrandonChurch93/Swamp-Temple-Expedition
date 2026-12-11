@@ -8,6 +8,7 @@ import { seamFrom } from '../../../src/capture/walked.ts';
 import type { WorldSeam } from '../../../src/capture/world.ts';
 import { viewCameras as readViews } from '../../../src/build/view-cameras.ts';
 import { CARRIED_WORD, FAULT_WORD, HANDS_OUT_OF, MODEL_WORD, RIG_WORD, SMALL_MODEL, SMALL_RIG, STANDS_WORD, HOLDS_WORD, OWN_VIEW, VIEW_CAMERAS, VIEW_PLACE, VIEW_STATE, WAITS_WORD, smallModel, smallRig, smallWorld } from './small-world.ts';
+import { PARTICLES_WORD, smallSource } from './small-world.ts';
 import { LOOK_WORD, smallLookOf } from './small-look.ts';
 import { smallSources, smallSystem } from './system.ts';
 
@@ -39,6 +40,8 @@ export async function loadWorld(config: PageConfig): Promise<WorldSeam | null> {
   // `model` in the address adds a built model by its file, and `far` and `dome` name the light groups it stands under.
   const model = address.get(MODEL_WORD.key);
   if (model !== null && !none) drawings.push(smallModel(Object.keys(config.units)[0], model, address.get(MODEL_WORD.piece), address.get(MODEL_WORD.node), address.get(MODEL_WORD.bones), address.get(MODEL_WORD.files), address.get(MODEL_WORD.also)) as FolderDrawing);
+  // `particles` in the address adds the one source of particles of the small world.
+  if (address.has(PARTICLES_WORD) && !none) drawings.push(smallSource(Object.keys(config.units)[0]) as FolderDrawing);
   // The small look stands where a model does or a word of its own asks for it; the seam has none otherwise, as the repo has none before src/world/ hands one in.
   const look = model !== null || Object.values(LOOK_WORD).some((word) => address.has(word)) ? smallLookOf(address) : null;
   // `cameras` hands the seam the cameras of the judged views, and `state` the state of one view, read as the build reads the config's.

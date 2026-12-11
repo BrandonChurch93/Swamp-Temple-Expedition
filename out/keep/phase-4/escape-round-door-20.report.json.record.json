@@ -1,0 +1,32 @@
+{
+  "tool": "keep",
+  "when": "Dec 11, 2026, 4:28 AM MT",
+  "code": {
+    "commit": "24469526bb9813812c26706c73dbff5be94600ff",
+    "short": "2446952",
+    "branch": "agent/roomwater-escape-record-2",
+    "changed": true,
+    "hashes": {
+      "tools": {
+        "files": 80,
+        "sha256": "742646c00bdac5e1563c5149b783559cd26c83f3d389424ee656c19d281c14a7"
+      },
+      "src": {
+        "files": 428,
+        "sha256": "9272f7b6b3768ba9a73c0cf232a930e251594c130148dd11d27dea0f96bdeed2"
+      }
+    }
+  },
+  "machine": {
+    "platform": "linux 6.1.155 x64",
+    "cpus": 4,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryMb": 7957,
+    "node": "v20.20.2"
+  },
+  "kept": "out/keep/phase-4/escape-round-door-20.report.json",
+  "from": "out/work/walk/escape-round-door-20.report.json",
+  "sha256": "fa60a6154f404436792f8989cf47b355b8e680adda9d8e68afc0b5d3158e5a94",
+  "bytes": 27428,
+  "madeWith": "no record lay beside the output: what made it is not known to this record"
+}

@@ -64,6 +64,8 @@ export interface WorldSeam<S = unknown, I = unknown> {
   plain(state: S): Record<string, unknown>;
   /** True where the walk has ended in this state: nothing the walker does leads on from it. Left out where the state has no end. */
   ended?(state: S): boolean;
+  /** How strong the set-back's flash stands in this state, from 0 (none) to 1 (the whole picture). Left out where the state has no set-back. */
+  flash?(state: S): number;
 }
 
 /** An input as a list holds it: the tick from which it holds, and the inputs of a tick beside it. */

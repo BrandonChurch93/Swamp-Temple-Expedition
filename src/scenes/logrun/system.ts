@@ -125,7 +125,36 @@ export function reachOf(slot: LogRunSlot, world: World): Reach[] {
   });
 }
 
-/** The places of the table's states: the sill at the set-back point, beside the logs to the far face of the piers, past them from there on. */
+/** How many logs lie fallen in each state a set-back of the logs stands the walker in: the cuts of a rope that lead to it from the one no cut leads to. */
+function logsDownAt(table: WalkTable, sources: WalkSources, sills: readonly string[]): Map<string, number> {
+  const rope = ropeAct(table, sources);
+  const cut = (from: string): string | undefined => actsFrom(table, from).find((a) => a.by === BY_WALKER && a.verb === rope.verb && a.thing === rope.thing)?.to;
+  const down = new Map<string, number>();
+  let at = sills.find((s) => !sills.some((o) => cut(o) === s));
+  for (let n = 0; at !== undefined && !down.has(at); n++) {
+    down.set(at, n);
+    at = cut(at);
+  }
+  return down;
+}
+
+/**
+ * The places of the table's states: the sill at the set-back point, beside the logs to the far face of the piers,
+ * past them from there on.
+ *
+ * With no rope cut the sill ends at the corridor's mouth and the logs begin there. Once a rope is cut its log lies
+ * fallen and is walked round (kit/02-SUBJECT.md), and the sill's state after that cut runs on beside the fallen
+ * logs, to as far before the next log that hangs as the mouth lies before the first; the logs of that state begin
+ * there. So a hand with the blade comes to the next rope from where the table still has its cut (the lead's ruling
+ * of Dec 10, 2026, 11:12 PM MT; the deputy's note n3962; ./ropes-desk.test.ts), and the logs that still hang are
+ * passed in one go from that line, as all three are from the mouth.
+ *
+ * The sill runs on so over the corridor's width but for one lane: the lane along the wall of the logged line
+ * (`walk.build.logLineSide`), a body wide from where the walk's own line has the body stand off that wall
+ * (`walk.build.logLineGapFromWallM`; src/walk/logline.ts), and out to the wall. That lane stays the logs' from the
+ * mouth, as it was: who passes the logs along that wall stands beside them from the mouth on and cuts nothing in
+ * passing (src/walk/person.test.ts: the person beside the whole take comes to every state the take stands in).
+ */
 export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
   const area = areaOf(sources, UNIT);
   const b = boundsOf(area);
@@ -135,12 +164,29 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
   const pierFarZ = Math.min(...piers.map((s) => s.centre[2] - s.size![2] / 2));
   const places: Place[] = [];
   const pasts = new Set<string>();
+  const logs = logsOf(sources);
+  // The end of a log the walker comes to first: the mouth lies at the greater z.
+  const nearEnd = (log: number): number => logs[log].solid.centre[2] + (logs[log].solid.length ?? 0) / 2;
+  const down = logsDownAt(table, sources, rows.map((r) => r.to));
+  // The wall of the logged line (the walker's right is +x), its inner face, and the edge of the lane along it: a body's width in from where the line stands off the wall.
+  const side = sources.config.walk.build.logLineSide === 'right' ? 1 : -1;
+  const walls = area.solids.filter((s) => s.kind === KIND.wall && s.size !== undefined && (s.centre[0] - logs[0].solid.centre[0]) * side > 0);
+  if (walls.length === 0) throw new Error('The log run: world/layout.json has no wall on the side of the logged line.');
+  const wallM = Math.min(...walls.map((s) => Math.abs(s.centre[0] - logs[0].solid.centre[0]) - s.size![0] / 2));
+  const edge = logs[0].solid.centre[0] + side * (wallM - sources.config.walk.build.logLineGapFromWallM - sources.config.walk.bodyWidthM);
   for (const row of rows) {
     // The sill lies before the corridor's mouth: as far out from it as the set-back point stands, and as far again.
     const out = Math.abs(row.point[2] - b.max[2]);
+    // Where the sill ends and the logs begin: the mouth, moved in by as far as the next log that hangs lies behind the first.
+    const next = Math.min(down.get(row.to) ?? 0, logs.length - 1);
+    const line = b.max[2] + (nearEnd(next) - nearEnd(0));
     places.push({ state: row.to, shape: span(area, b.max[2], row.point[2] + out) });
+    // Past the mouth: the sill's side of the lane's edge, and the lane along the wall, which is the logs'.
+    const across = (fromX: number, toX: number): Shape => boxBetween([Math.min(fromX, toX), b.min[1], Math.min(b.max[2], line)], [Math.max(fromX, toX), b.max[1], Math.max(b.max[2], line)]);
+    if (line !== b.max[2]) places.push({ state: row.to, shape: across(side > 0 ? b.min[0] : b.max[0], edge) });
     for (const beside of row.obstacle) {
-      places.push({ state: beside, shape: span(area, b.max[2], pierFarZ) });
+      places.push({ state: beside, shape: span(area, line, pierFarZ) });
+      if (line !== b.max[2]) places.push({ state: beside, shape: across(edge, side > 0 ? b.max[0] : b.min[0]) });
       for (const act of actsFrom(table, beside)) if (act.by === BY_WALKER && act.thing === undefined && !row.obstacle.includes(act.to)) pasts.add(act.to);
     }
   }

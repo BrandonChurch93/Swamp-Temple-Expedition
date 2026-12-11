@@ -194,8 +194,14 @@ export interface SessionManagerLike {
   setAnimationLoop(each: ((timeMs: number, frame: FrameLike) => void) | null): void;
 }
 
-/** True where the browser says it can give the kind of session the walker enters. It asks, and starts nothing. */
-export async function sessionOffered(): Promise<boolean> {
+/**
+ * True where the browser says it can give the kind of session the walker enters. It asks, and starts nothing.
+ * `allowed` is what the page's policy says of the feature a session needs (./host.ts, readHost): where that is
+ * false the browser is not asked, because asking there makes it write an error into the console, and the
+ * answer is known: no session. Where it is true, or could not be read (null), the browser is asked.
+ */
+export async function sessionOffered(allowed: boolean | null = null): Promise<boolean> {
+  if (allowed === false) return false;
   const xr = xrOfBrowser();
   if (!xr || !xr.isSessionSupported) return false;
   try {

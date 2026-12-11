@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from './config-facts.ts';
 import type { Pose as WalkPose, World } from '../walk/contract.ts';
 import { builtWaterOf, faultsOf, flaggedOf, NO_TURN, standInsOf, turnAboutY, waterSheetsOf, type DrawList, type DrawThing, type FolderDrawing, type StandIn } from './draw.ts';
+import { PARTICLES_MOST, PARTICLES_MOST_LIST, particlesOf, type Particles } from './draw.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const units = Object.keys((readRawConfig(ROOT) as { units: Record<string, unknown> }).units);
@@ -188,5 +189,71 @@ describe('the drawing contract', () => {
     expect(text).not.toMatch(/Math\.random|Date\.now|performance\.now/);
     // Its one import brings types only, of the contract of the one state: the world a folder is handed, and the pose both speak.
     expect([...text.matchAll(/^import\s.*$/gm)].map((m) => m[0])).toEqual(["import type { Pose, Quat, Vec3, World } from '../walk/contract.ts';"]);
+  });
+});
+
+describe('a source of particles in the drawing contract', () => {
+  const source: Particles = {
+    is: 'particles', part: 'small.torrent', unit, standIn: false,
+    pose: { p: [0, 0, 0], q: [0, 0, 0, 1] },
+    box: { min: [0, 2.5, -1], max: [0.1, 3, 0.5] },
+    speed: [2, 0, 0], scatter: 0.2, pull: 9.81, perSecond: 240, lifeS: 0.75, sizeM: 0.05,
+    surface: 'torrent-water', seed: 12345, bornTick: 100,
+  };
+
+  it('takes a source beside the other kinds: no fault, found by its own taker, and no stand-in, water or flagged thing', () => {
+    const list: DrawList = [...folder.draw({ swingTicks: 240, taken: true }, 0, world), source, { ...source, piece: 'right', floorYM: 0.4 }];
+    expect(faultsOf(list, units)).toEqual([]);
+    expect(particlesOf(list)).toEqual([source, { ...source, piece: 'right', floorYM: 0.4 }]);
+    expect(particlesOf(folder.draw({ swingTicks: 240, taken: true }, 0, world))).toEqual([]);
+    expect(standInsOf(list)).toEqual(standInsOf(folder.draw({ swingTicks: 240, taken: true }, 0, world)));
+    expect(waterSheetsOf(list)).toEqual(waterSheetsOf(folder.draw({ swingTicks: 240, taken: true }, 0, world)));
+    expect(flaggedOf([source])).toEqual([]);
+    // Plain data: it is the same after a trip through JSON.
+    expect(JSON.parse(JSON.stringify(source))).toEqual(source);
+  });
+
+  it('names what is wrong with a source, field by field', () => {
+    const wrong = (change: Record<string, unknown>) => faultsOf([{ ...source, ...change } as never], units);
+    const at = 'thing 0 (small.torrent): ';
+    expect(wrong({ standIn: true })).toEqual([`${at}it is a source of particles and carries the flag of a stand-in`]);
+    expect(wrong({ pose: undefined })).toEqual([`${at}its place is not three numbers`]);
+    expect(wrong({ pose: { p: [1, 2, 3], q: [0, 1, 0, 0] } })).toEqual([`${at}it is turned: a source of particles is placed and never turned`]);
+    expect(wrong({ pose: { p: [1, 2, 3], q: [0, 0, 0, 1] } })).toEqual([]);
+    expect(wrong({ box: { min: [0, 0, 0] } })).toEqual([`${at}the box its particles are born in is not two corners of three numbers`]);
+    expect(wrong({ box: undefined })).toEqual([`${at}the box its particles are born in is not two corners of three numbers`]);
+    expect(wrong({ box: { min: [0, 3, 0], max: [1, 2, 1] } })).toEqual([`${at}the least corner of its box lies over the greatest`]);
+    expect(wrong({ speed: [1, 2] })).toEqual([`${at}its speed is not three numbers`]);
+    expect(wrong({ scatter: -0.1 })).toEqual([`${at}its scatter is not a number, 0 or more`]);
+    expect(wrong({ pull: Number.NaN })).toEqual([`${at}its pull is not a number, 0 or more`]);
+    expect(wrong({ perSecond: 0 })).toEqual([`${at}how many are born a second is not a number above zero`]);
+    expect(wrong({ lifeS: -1 })).toEqual([`${at}the life of a particle is not a number above zero`]);
+    expect(wrong({ sizeM: 0 })).toEqual([`${at}the size of a particle is not a number above zero`]);
+    expect(wrong({ surface: '' })).toEqual([`${at}it names no surface`]);
+    expect(wrong({ seed: 1.5 })).toEqual([`${at}its seed is not a whole number`]);
+    expect(wrong({ bornTick: -1 })).toEqual([`${at}the tick it began at is not a whole number, 0 or more`]);
+    expect(wrong({ bornTick: 0.5 })).toEqual([`${at}the tick it began at is not a whole number, 0 or more`]);
+    expect(wrong({ floorYM: 'low' })).toEqual([`${at}the height under which its particles are not drawn is not a number`]);
+    expect(wrong({ unit: 'nowhere' })).toEqual([`${at}its unit "nowhere" is not a unit of the config`]);
+    expect(wrong({ piece: '' })).toEqual([`${at}its piece has an empty name`]);
+    expect(faultsOf([{ ...source, part: '' } as never], units)).toEqual(['thing 0: it names no part']);
+    // A point for a box, no stray and no pull are a source too.
+    expect(wrong({ box: { min: [1, 1, 1], max: [1, 1, 1] }, scatter: 0, pull: 0 })).toEqual([]);
+  });
+
+  it('names a source that stands twice, a source with more in the air than one may have, and a list with more than a list may have', () => {
+    expect(faultsOf([source, source], units)).toEqual(['thing 1 (small.torrent): the part and piece "small.torrent" stand twice in the list']);
+    expect(faultsOf([{ ...source, piece: 'left' }, { ...source, piece: 'left' }], units)).toEqual(['thing 1 (small.torrent): the part and piece "small.torrent" / "left" stand twice in the list']);
+    // A source and a stand-in of one part and piece stand twice as two stand-ins do.
+    const sheet = folder.draw({ swingTicks: 240, taken: true }, 0, world)[2] as StandIn;
+    expect(faultsOf([sheet, { ...source, part: sheet.part }], units)).toEqual([`thing 1 (${sheet.part}): the part and piece "${sheet.part}" stand twice in the list`]);
+    // The most of a source is held at its edge: as many as the most is no fault, one more a second is.
+    expect(faultsOf([{ ...source, perSecond: PARTICLES_MOST, lifeS: 1 }], units)).toEqual([]);
+    expect(faultsOf([{ ...source, perSecond: PARTICLES_MOST + 1, lifeS: 1 }], units)).toEqual([`thing 0 (small.torrent): it has ${PARTICLES_MOST + 1} particles in the air at once, over the ${PARTICLES_MOST} a source may have`]);
+    const full = (piece: string): Particles => ({ ...source, piece, perSecond: PARTICLES_MOST, lifeS: 1 });
+    const four = ['a', 'b', 'c', 'd'].map(full);
+    expect(PARTICLES_MOST * 4).toBe(PARTICLES_MOST_LIST);
+    expect(faultsOf(four, units)).toEqual([]);
+    expect(faultsOf([...four, { ...source, piece: 'e', perSecond: 1, lifeS: 1 }], units)).toEqual([`the sources of particles of the list have ${PARTICLES_MOST_LIST + 1} in the air at once, over the ${PARTICLES_MOST_LIST} a list may have`]);
   });
 });
