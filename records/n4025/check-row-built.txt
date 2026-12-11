@@ -1,0 +1,12 @@
+328:hash  passes        hands.main: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+329:hash  passes        hands.other: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+330:hash  passes        hands.machete: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+331:hash  passes        hands.sheath: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+332:hash  passes        hands.lantern: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+333:hash  passes        hands.beltHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+334:hash  passes        hands.postHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+335:hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+336:hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+337:hash  relabel       hands.messages: each of its 2 file(s) stands at the sum kept of its stand-in: nothing is new or changed
+338:hash  of 321 part(s) that read built, by the sums the register keeps: 219 passes; 60 relabel (1 with every file at its kept sum, 59 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+339:parts: 25 stand-in, 321 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk does NOT read as the lists give it. Run: npm run parts.
