@@ -1,0 +1,19 @@
+WHO: hero_second_builder
+HEAD: 79bffe97016ed163dafd828db879c203b80ff78d (local branch hero-crossing)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-fallen.test.ts --reporter=default
+started: 10:52:26 PM MT, Dec 10, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/scenes/hero-fallen.test.ts (14 tests) 2469ms
+     ✓ hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on  775ms
+     ✓ hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on  731ms
+     ✓ hinders no step: its box lies clear of the path, the path is walked to its end, and a walker sent at it is kept out and walks on  604ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  05:52:26
+   Duration  3.74s (transform 564ms, setup 0ms, import 1.10s, tests 2.47s, environment 0ms)
+
+RC: 0
+ended: 10:52:30 PM MT, Dec 10, 2026
