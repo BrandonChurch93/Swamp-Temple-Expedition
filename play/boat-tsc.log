@@ -1,0 +1,27 @@
+WHO scenes_near_builder
+HEAD 28093b9fcab52f3e8c8497971ee8191bad8514e4
+COMMAND npx tsc --noEmit -p . ; node tools/parts.mjs --check
+  Property 'size' does not exist on type 'RoundShape'.
+src/scenes/landing/boat-way.test.ts(85,17): error TS2339: Property 'size' does not exist on type 'Shape'.
+  Property 'size' does not exist on type 'RoundShape'.
+src/scenes/landing/boat-way.test.ts(85,53): error TS2339: Property 'size' does not exist on type 'Shape'.
+  Property 'size' does not exist on type 'RoundShape'.
+src/scenes/landing/boat-way.test.ts(85,67): error TS2339: Property 'size' does not exist on type 'Shape'.
+  Property 'size' does not exist on type 'RoundShape'.
+src/scenes/landing/boat-way.test.ts(94,30): error TS2339: Property 'size' does not exist on type 'Shape'.
+  Property 'size' does not exist on type 'RoundShape'.
+src/scenes/landing/boat-way.test.ts(94,83): error TS2339: Property 'size' does not exist on type 'Shape'.
+  Property 'size' does not exist on type 'RoundShape'.
+src/scenes/landing/boat-way.test.ts(94,97): error TS2339: Property 'size' does not exist on type 'Shape'.
+  Property 'size' does not exist on type 'RoundShape'.
+src/scenes/landing/boat-way.test.ts(108,75): error TS2339: Property 'size' does not exist on type 'Shape'.
+  Property 'size' does not exist on type 'RoundShape'.
+RC-tsc 1
+hash  passes        hands.beltHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.postHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC-parts 0
+AT Thu Dec 10 19:43:24 MST 2026

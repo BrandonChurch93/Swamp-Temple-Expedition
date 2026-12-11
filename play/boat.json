@@ -1,0 +1,1087 @@
+{
+ "rows": [
+  {
+   "name": "W from tick 0, mouse 0 px",
+   "mousePx": 0,
+   "wFromTick": 0,
+   "yawStart": -5.026,
+   "yaw": -5.026,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    3.825,
+    -0.9,
+    64.68
+   ],
+   "stillSinceTick": 783,
+   "gait": "walk",
+   "events": {
+    "cue": 7
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     3.48,
+     -1.1,
+     68.512
+    ],
+    [
+     400,
+     "landing.boat",
+     3.7,
+     -1.1,
+     65.845
+    ],
+    [
+     600,
+     "landing.boat",
+     3.7,
+     -1.1,
+     64.956
+    ],
+    [
+     800,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.68
+    ],
+    [
+     1000,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.68
+    ],
+    [
+     1200,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.68
+    ],
+    [
+     1400,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.68
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 0, mouse -42 px",
+   "mousePx": -42,
+   "wFromTick": 0,
+   "yawStart": -5.026,
+   "yaw": 0.014,
+   "ticks": 1500,
+   "at": "landing.dock",
+   "leftBoatAtTick": 627,
+   "feet": [
+    3.092,
+    -0.7,
+    60.873
+   ],
+   "stillSinceTick": null,
+   "gait": "walk",
+   "events": {
+    "cue": 11,
+    "table": 3
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     3.099,
+     -1.1,
+     68.523
+    ],
+    [
+     400,
+     "landing.boat",
+     3.098,
+     -1.1,
+     65.857
+    ],
+    [
+     600,
+     "landing.boat",
+     3.097,
+     -1.1,
+     64.968
+    ],
+    [
+     800,
+     "landing.dock",
+     3.096,
+     -0.7,
+     60.873
+    ],
+    [
+     1000,
+     "landing.dock",
+     3.095,
+     -0.7,
+     60.873
+    ],
+    [
+     1200,
+     "landing.dock",
+     3.094,
+     -0.7,
+     60.873
+    ],
+    [
+     1400,
+     "landing.dock",
+     3.093,
+     -0.7,
+     60.873
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 0, mouse 42 px",
+   "mousePx": 42,
+   "wFromTick": 0,
+   "yawStart": -5.026,
+   "yaw": -10.066,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    3.825,
+    -0.9,
+    64.689
+   ],
+   "stillSinceTick": 643,
+   "gait": "walk",
+   "events": {
+    "cue": 6
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     3.698,
+     -1.1,
+     68.521
+    ],
+    [
+     400,
+     "landing.boat",
+     3.698,
+     -1.1,
+     65.855
+    ],
+    [
+     600,
+     "landing.boat",
+     3.698,
+     -1.1,
+     64.966
+    ],
+    [
+     800,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.689
+    ],
+    [
+     1000,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.689
+    ],
+    [
+     1200,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.689
+    ],
+    [
+     1400,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.689
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 0, mouse -83 px",
+   "mousePx": -83,
+   "wFromTick": 0,
+   "yawStart": -5.026,
+   "yaw": 4.934,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    2.502,
+    -1.1,
+    64.956
+   ],
+   "stillSinceTick": 601,
+   "gait": "walk",
+   "events": {
+    "cue": 6
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     2.727,
+     -1.1,
+     68.511
+    ],
+    [
+     400,
+     "landing.boat",
+     2.502,
+     -1.1,
+     65.845
+    ],
+    [
+     600,
+     "landing.boat",
+     2.502,
+     -1.1,
+     64.956
+    ],
+    [
+     800,
+     "landing.boat",
+     2.502,
+     -1.1,
+     64.956
+    ],
+    [
+     1000,
+     "landing.boat",
+     2.502,
+     -1.1,
+     64.956
+    ],
+    [
+     1200,
+     "landing.boat",
+     2.502,
+     -1.1,
+     64.956
+    ],
+    [
+     1400,
+     "landing.boat",
+     2.502,
+     -1.1,
+     64.956
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 0, mouse 83 px",
+   "mousePx": 83,
+   "wFromTick": 0,
+   "yawStart": -5.026,
+   "yaw": -14.986,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    3.825,
+    -0.9,
+    64.681
+   ],
+   "stillSinceTick": 624,
+   "gait": "walk",
+   "events": {
+    "cue": 6
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     3.699,
+     -1.1,
+     68.508
+    ],
+    [
+     400,
+     "landing.boat",
+     3.699,
+     -1.1,
+     65.842
+    ],
+    [
+     600,
+     "landing.boat",
+     3.699,
+     -1.1,
+     64.953
+    ],
+    [
+     800,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.681
+    ],
+    [
+     1000,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.681
+    ],
+    [
+     1200,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.681
+    ],
+    [
+     1400,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.681
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 0, mouse -167 px",
+   "mousePx": -167,
+   "wFromTick": 0,
+   "yawStart": -5.026,
+   "yaw": 15.014,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    2.505,
+    -1.1,
+    64.953
+   ],
+   "stillSinceTick": 601,
+   "gait": "walk",
+   "events": {
+    "cue": 5
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     2.505,
+     -1.1,
+     68.509
+    ],
+    [
+     400,
+     "landing.boat",
+     2.505,
+     -1.1,
+     65.842
+    ],
+    [
+     600,
+     "landing.boat",
+     2.505,
+     -1.1,
+     64.953
+    ],
+    [
+     800,
+     "landing.boat",
+     2.505,
+     -1.1,
+     64.953
+    ],
+    [
+     1000,
+     "landing.boat",
+     2.505,
+     -1.1,
+     64.953
+    ],
+    [
+     1200,
+     "landing.boat",
+     2.505,
+     -1.1,
+     64.953
+    ],
+    [
+     1400,
+     "landing.boat",
+     2.505,
+     -1.1,
+     64.953
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 0, mouse 167 px",
+   "mousePx": 167,
+   "wFromTick": 0,
+   "yawStart": -5.026,
+   "yaw": -25.066,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    3.825,
+    -0.9,
+    64.687
+   ],
+   "stillSinceTick": 615,
+   "gait": "walk",
+   "events": {
+    "cue": 6
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     3.697,
+     -1.1,
+     68.517
+    ],
+    [
+     400,
+     "landing.boat",
+     3.697,
+     -1.1,
+     65.85
+    ],
+    [
+     600,
+     "landing.boat",
+     3.697,
+     -1.1,
+     64.961
+    ],
+    [
+     800,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.687
+    ],
+    [
+     1000,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.687
+    ],
+    [
+     1200,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.687
+    ],
+    [
+     1400,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.687
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 22, mouse 0 px",
+   "mousePx": 0,
+   "wFromTick": 22,
+   "yawStart": -5.026,
+   "yaw": -5.026,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    3.825,
+    -0.9,
+    64.68
+   ],
+   "stillSinceTick": 783,
+   "gait": "walk",
+   "events": {
+    "cue": 7
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     3.438,
+     -1.1,
+     68.512
+    ],
+    [
+     400,
+     "landing.boat",
+     3.7,
+     -1.1,
+     65.845
+    ],
+    [
+     600,
+     "landing.boat",
+     3.7,
+     -1.1,
+     64.956
+    ],
+    [
+     800,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.68
+    ],
+    [
+     1000,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.68
+    ],
+    [
+     1200,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.68
+    ],
+    [
+     1400,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.68
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 22, mouse -42 px",
+   "mousePx": -42,
+   "wFromTick": 22,
+   "yawStart": -5.026,
+   "yaw": 0.014,
+   "ticks": 1500,
+   "at": "landing.dock",
+   "leftBoatAtTick": 627,
+   "feet": [
+    3.092,
+    -0.7,
+    60.873
+   ],
+   "stillSinceTick": null,
+   "gait": "walk",
+   "events": {
+    "cue": 11,
+    "table": 3
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     3.099,
+     -1.1,
+     68.523
+    ],
+    [
+     400,
+     "landing.boat",
+     3.098,
+     -1.1,
+     65.857
+    ],
+    [
+     600,
+     "landing.boat",
+     3.097,
+     -1.1,
+     64.968
+    ],
+    [
+     800,
+     "landing.dock",
+     3.096,
+     -0.7,
+     60.873
+    ],
+    [
+     1000,
+     "landing.dock",
+     3.095,
+     -0.7,
+     60.873
+    ],
+    [
+     1200,
+     "landing.dock",
+     3.094,
+     -0.7,
+     60.873
+    ],
+    [
+     1400,
+     "landing.dock",
+     3.093,
+     -0.7,
+     60.873
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 22, mouse 42 px",
+   "mousePx": 42,
+   "wFromTick": 22,
+   "yawStart": -5.026,
+   "yaw": -10.066,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    3.825,
+    -0.9,
+    64.689
+   ],
+   "stillSinceTick": 643,
+   "gait": "walk",
+   "events": {
+    "cue": 6
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     3.698,
+     -1.1,
+     68.521
+    ],
+    [
+     400,
+     "landing.boat",
+     3.698,
+     -1.1,
+     65.855
+    ],
+    [
+     600,
+     "landing.boat",
+     3.698,
+     -1.1,
+     64.966
+    ],
+    [
+     800,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.689
+    ],
+    [
+     1000,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.689
+    ],
+    [
+     1200,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.689
+    ],
+    [
+     1400,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.689
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 22, mouse -83 px",
+   "mousePx": -83,
+   "wFromTick": 22,
+   "yawStart": -5.026,
+   "yaw": 4.934,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    2.502,
+    -1.1,
+    64.956
+   ],
+   "stillSinceTick": 601,
+   "gait": "walk",
+   "events": {
+    "cue": 6
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     2.768,
+     -1.1,
+     68.511
+    ],
+    [
+     400,
+     "landing.boat",
+     2.502,
+     -1.1,
+     65.845
+    ],
+    [
+     600,
+     "landing.boat",
+     2.502,
+     -1.1,
+     64.956
+    ],
+    [
+     800,
+     "landing.boat",
+     2.502,
+     -1.1,
+     64.956
+    ],
+    [
+     1000,
+     "landing.boat",
+     2.502,
+     -1.1,
+     64.956
+    ],
+    [
+     1200,
+     "landing.boat",
+     2.502,
+     -1.1,
+     64.956
+    ],
+    [
+     1400,
+     "landing.boat",
+     2.502,
+     -1.1,
+     64.956
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 22, mouse 83 px",
+   "mousePx": 83,
+   "wFromTick": 22,
+   "yawStart": -5.026,
+   "yaw": -14.986,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    3.825,
+    -0.9,
+    64.681
+   ],
+   "stillSinceTick": 624,
+   "gait": "walk",
+   "events": {
+    "cue": 6
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     3.699,
+     -1.1,
+     68.508
+    ],
+    [
+     400,
+     "landing.boat",
+     3.699,
+     -1.1,
+     65.842
+    ],
+    [
+     600,
+     "landing.boat",
+     3.699,
+     -1.1,
+     64.953
+    ],
+    [
+     800,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.681
+    ],
+    [
+     1000,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.681
+    ],
+    [
+     1200,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.681
+    ],
+    [
+     1400,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.681
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 22, mouse -167 px",
+   "mousePx": -167,
+   "wFromTick": 22,
+   "yawStart": -5.026,
+   "yaw": 15.014,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    2.505,
+    -1.1,
+    64.953
+   ],
+   "stillSinceTick": 601,
+   "gait": "walk",
+   "events": {
+    "cue": 5
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     2.505,
+     -1.1,
+     68.509
+    ],
+    [
+     400,
+     "landing.boat",
+     2.505,
+     -1.1,
+     65.842
+    ],
+    [
+     600,
+     "landing.boat",
+     2.505,
+     -1.1,
+     64.953
+    ],
+    [
+     800,
+     "landing.boat",
+     2.505,
+     -1.1,
+     64.953
+    ],
+    [
+     1000,
+     "landing.boat",
+     2.505,
+     -1.1,
+     64.953
+    ],
+    [
+     1200,
+     "landing.boat",
+     2.505,
+     -1.1,
+     64.953
+    ],
+    [
+     1400,
+     "landing.boat",
+     2.505,
+     -1.1,
+     64.953
+    ]
+   ]
+  },
+  {
+   "name": "W from tick 22, mouse 167 px",
+   "mousePx": 167,
+   "wFromTick": 22,
+   "yawStart": -5.026,
+   "yaw": -25.066,
+   "ticks": 1500,
+   "at": "landing.boat",
+   "leftBoatAtTick": null,
+   "feet": [
+    3.825,
+    -0.9,
+    64.687
+   ],
+   "stillSinceTick": 615,
+   "gait": "walk",
+   "events": {
+    "cue": 6
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     3.697,
+     -1.1,
+     68.517
+    ],
+    [
+     400,
+     "landing.boat",
+     3.697,
+     -1.1,
+     65.85
+    ],
+    [
+     600,
+     "landing.boat",
+     3.697,
+     -1.1,
+     64.961
+    ],
+    [
+     800,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.687
+    ],
+    [
+     1000,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.687
+    ],
+    [
+     1200,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.687
+    ],
+    [
+     1400,
+     "landing.boat",
+     3.825,
+     -0.9,
+     64.687
+    ]
+   ]
+  },
+  {
+   "name": "W only at the boat's rest (from tick 620)",
+   "mousePx": 0,
+   "wFromTick": 620,
+   "yawStart": -5.026,
+   "yaw": -5.026,
+   "ticks": 1500,
+   "at": "landing.dock",
+   "leftBoatAtTick": 769,
+   "feet": [
+    4.247,
+    -0.7,
+    60.402
+   ],
+   "stillSinceTick": 1225,
+   "gait": "walk",
+   "events": {
+    "cue": 13,
+    "table": 3
+   },
+   "rides": "null",
+   "trace": [
+    [
+     200,
+     "landing.boat",
+     3.1,
+     -1.1,
+     71.167
+    ],
+    [
+     400,
+     "landing.boat",
+     3.1,
+     -1.1,
+     68.5
+    ],
+    [
+     600,
+     "landing.boat",
+     3.1,
+     -1.1,
+     67.611
+    ],
+    [
+     800,
+     "landing.dock",
+     3.442,
+     -0.7,
+     63.726
+    ],
+    [
+     1000,
+     "landing.dock",
+     3.821,
+     -0.7,
+     60.402
+    ],
+    [
+     1200,
+     "landing.dock",
+     4.201,
+     -0.7,
+     60.402
+    ],
+    [
+     1400,
+     "landing.dock",
+     4.247,
+     -0.7,
+     60.402
+    ]
+   ]
+  }
+ ]
+}

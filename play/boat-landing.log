@@ -1,0 +1,30 @@
+WHO scenes_near_builder
+HEAD e03e7640e54877773338628d7e4b1af600b8a520
+COMMAND npx vitest run src/scenes/landing tests/scenes/ground-kinds.test.ts --maxWorkers=1
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ✓ |others| src/scenes/landing/boat-way.test.ts (4 tests) 56619ms
+     ✓ brings a person who only holds W to the dock: from the first tick, from tick 22 and from the middle of the glide, with the view untouched and turned up to 30 degrees to either side, and never off the boat before its rest  29608ms
+     ✓ brings a person who holds W only from the boat's rest to the dock: with the view untouched, to 10 degrees to the right and to 30 to the left  22013ms
+     ✓ finds a broken copy: with the floor of the glide as wide as the way, or the way as wide as the hull, a person who holds W does not come to the dock  4952ms
+ ✓ |others| src/scenes/landing/landing.test.ts (12 tests) 3012ms
+     ✓ draws every thing of its area of the layout at its size and place, as a stand-in under its part id or as its built file, once the boat has come in  497ms
+     ✓ stands the walker in the boat at the height the layout gives, and holds him from the boat to the first run  400ms
+     ✓ keeps no state of the tools found at the post, hands over no shape for them, and draws neither in any state the route stands in  314ms
+     ✓ sets off the cue of the start of the walk once, at the bow of the boat, in the tick that brings the bow to the dock  512ms
+     ✓ glides the boat in along the layout's line with the walker on it: at tick 0 its floor lies at the line's start under him, it slows all the way, and after the config's time it lies where the layout has it  508ms
+ ✓ |others| src/scenes/landing/models.test.ts (6 tests) 1427ms
+     ✓ holds each file to its row of the table and to the sheets of the folder it lies in, and a material of no table is found  951ms
+     ✓ stands each built thing on its own solid of the layout where the walker comes up to it, and a copy pushed aside by the solid's width is found  409ms
+ ✓ |others| src/scenes/landing/boat.test.ts (5 tests) 1006ms
+     ✓ draws the escape's made file under its own part where the boat is, at every tick of the glide in and at its rest, and never a stand-in  723ms
+ ✓ |others| tests/scenes/ground-kinds.test.ts (4 tests) 51ms
+
+ Test Files  5 passed (5)
+      Tests  31 passed (31)
+   Start at  02:46:11
+   Duration  70.51s (transform 1.82s, setup 0ms, import 6.13s, tests 62.12s, environment 0ms)
+
+RC 0
+AT Thu Dec 10 19:47:22 MST 2026

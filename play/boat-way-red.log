@@ -1,0 +1,78 @@
+WHO scenes_near_builder
+HEAD b5545496bb789e85a24ef6e19741f6fc97920e74 with src/scenes/landing/boat-way.test.ts added and system.ts as at the head (the red run)
+COMMAND npx vitest run src/scenes/landing/boat-way.test.ts --maxWorkers=1
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ❯ |others| src/scenes/landing/boat-way.test.ts (3 tests | 2 failed) 24006ms
+     × brings a person who only holds W to the dock: from the first tick, from tick 22 and from the boat's rest, with the view untouched and turned up to 30 degrees to either side 21680ms
+     × is narrow and straight: between the two boxes no floor lies in, from the platform's edge to the stern, clear of the mooring post by a body's half width, with the walker's place and the bow's step inside it 2ms
+     ✓ finds a broken copy: without the boxes, or with the floor of the glide as wide as the hull, a person who holds W from the first tick does not come to the dock  2322ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/scenes/landing/boat-way.test.ts > the way off the boat > brings a person who only holds W to the dock: from the first tick, from tick 22 and from the boat's rest, with the view untouched and turned up to 30 degrees to either side
+AssertionError: expected [ …(30) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "W from tick 0, yaw untouched: still landing.boat at [3.825, -0.900, 64.680]",
++   "W from tick 0, yaw -5: still landing.boat at [3.826, -0.900, 64.680]",
++   "W from tick 0, yaw 5: still landing.boat at [2.501, -1.100, 64.956]",
++   "W from tick 0, yaw -10: still landing.boat at [3.825, -0.900, 64.688]",
++   "W from tick 0, yaw 10: still landing.boat at [2.502, -1.100, 64.965]",
++   "W from tick 0, yaw -15: still landing.boat at [3.825, -0.900, 64.681]",
++   "W from tick 0, yaw 15: still landing.boat at [2.506, -1.100, 64.953]",
++   "W from tick 0, yaw -30: still landing.boat at [3.818, -0.900, 64.698]",
++   "W from tick 0, yaw 30: still landing.boat at [2.504, -1.100, 64.965]",
++   "W from tick 22, yaw untouched: still landing.boat at [3.825, -0.900, 64.680]",
++   "W from tick 22, yaw -5: still landing.boat at [3.826, -0.900, 64.680]",
++   "W from tick 22, yaw 5: still landing.boat at [2.501, -1.100, 64.956]",
++   "W from tick 22, yaw -10: still landing.boat at [3.825, -0.900, 64.688]",
++   "W from tick 22, yaw 10: still landing.boat at [2.502, -1.100, 64.965]",
++   "W from tick 22, yaw -15: still landing.boat at [3.825, -0.900, 64.681]",
++   "W from tick 22, yaw 15: still landing.boat at [2.506, -1.100, 64.953]",
++   "W from tick 22, yaw -30: still landing.boat at [3.818, -0.900, 64.698]",
++   "W from tick 22, yaw 30: still landing.boat at [2.504, -1.100, 64.965]",
++   "W from tick 600, yaw -10: still landing.boat at [3.619, -0.900, 64.667]",
++   "W from tick 600, yaw 10: still landing.boat at [2.502, -1.100, 64.965]",
++   "W from tick 600, yaw -15: still landing.boat at [3.824, -0.900, 64.696]",
++   "W from tick 600, yaw 15: still landing.boat at [2.506, -1.100, 64.953]",
++   "W from tick 600, yaw -30: still landing.boat at [3.822, -0.900, 64.686]",
++   "W from tick 600, yaw 30: still landing.boat at [2.504, -1.100, 64.965]",
++   "W from tick 620, yaw -10: still landing.boat at [3.619, -0.900, 64.667]",
++   "W from tick 620, yaw 10: still landing.boat at [2.502, -1.100, 64.965]",
++   "W from tick 620, yaw -15: still landing.boat at [3.824, -0.900, 64.696]",
++   "W from tick 620, yaw 15: still landing.boat at [2.506, -1.100, 64.953]",
++   "W from tick 620, yaw -30: still landing.boat at [3.822, -0.900, 64.686]",
++   "W from tick 620, yaw 30: still landing.boat at [2.504, -1.100, 64.965]",
++ ]
+
+ ❯ src/scenes/landing/boat-way.test.ts:61:19
+     59|       }
+     60|     }
+     61|     expect(stuck).toEqual([]);
+       |                   ^
+     62|     // The walk made at the boat's rest (the preset of the unit): the …
+     63|     for (const yaw of YAWS) expect(person(world, yaw, 0, UNIT).at, `pr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| src/scenes/landing/boat-way.test.ts > the way off the boat > is narrow and straight: between the two boxes no floor lies in, from the platform's edge to the stern, clear of the mooring post by a body's half width, with the walker's place and the bow's step inside it
+TypeError: boatWay is not a function
+ ❯ src/scenes/landing/boat-way.test.ts:68:17
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  02:33:36
+   Duration  25.36s (transform 635ms, setup 0ms, import 1.18s, tests 24.01s, environment 0ms)
+
+RC 1
+AT Thu Dec 10 19:34:02 MST 2026

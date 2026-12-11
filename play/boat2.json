@@ -1,0 +1,1012 @@
+{
+ "rows": [
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": -5.026,
+   "at": "landing.run",
+   "offBoatAtTick": 626,
+   "feet": [
+    3.576,
+    -0.7,
+    58.915
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": 0,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    3.1,
+    -0.7,
+    60.873
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": -5,
+   "at": "landing.run",
+   "offBoatAtTick": 626,
+   "feet": [
+    3.575,
+    -0.7,
+    58.914
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": 5,
+   "at": "landing.dock",
+   "offBoatAtTick": 626,
+   "feet": [
+    2.902,
+    -0.7,
+    60.92
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": -10,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    4.259,
+    -0.7,
+    60.42
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": 10,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    2.901,
+    -0.7,
+    60.911
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": -15,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    4.373,
+    -0.7,
+    60.495
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": 15,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    2.901,
+    -0.7,
+    60.902
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": -20,
+   "at": "landing.dock",
+   "offBoatAtTick": 628,
+   "feet": [
+    5.397,
+    -0.7,
+    60.404
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": 20,
+   "at": "landing.dock",
+   "offBoatAtTick": 638,
+   "feet": [
+    2.9,
+    -0.7,
+    60.913
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": -30,
+   "at": "landing.dock",
+   "offBoatAtTick": 631,
+   "feet": [
+    5.393,
+    -0.7,
+    60.403
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": 30,
+   "at": "landing.dock",
+   "offBoatAtTick": 642,
+   "feet": [
+    2.9,
+    -0.7,
+    60.906
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": -45,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.514,
+    -0.9,
+    64.578
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 0,
+   "yaw": 45,
+   "at": "landing.dock",
+   "offBoatAtTick": 660,
+   "feet": [
+    2.9,
+    -0.7,
+    60.906
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": -5.026,
+   "at": "landing.run",
+   "offBoatAtTick": 626,
+   "feet": [
+    3.576,
+    -0.7,
+    58.915
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": 0,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    3.1,
+    -0.7,
+    60.873
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": -5,
+   "at": "landing.run",
+   "offBoatAtTick": 626,
+   "feet": [
+    3.575,
+    -0.7,
+    58.914
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": 5,
+   "at": "landing.dock",
+   "offBoatAtTick": 626,
+   "feet": [
+    2.902,
+    -0.7,
+    60.92
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": -10,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    4.259,
+    -0.7,
+    60.42
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": 10,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    2.901,
+    -0.7,
+    60.911
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": -15,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    4.373,
+    -0.7,
+    60.495
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": 15,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    2.901,
+    -0.7,
+    60.902
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": -20,
+   "at": "landing.dock",
+   "offBoatAtTick": 628,
+   "feet": [
+    5.397,
+    -0.7,
+    60.404
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": 20,
+   "at": "landing.dock",
+   "offBoatAtTick": 638,
+   "feet": [
+    2.9,
+    -0.7,
+    60.913
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": -30,
+   "at": "landing.dock",
+   "offBoatAtTick": 631,
+   "feet": [
+    5.393,
+    -0.7,
+    60.403
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": 30,
+   "at": "landing.dock",
+   "offBoatAtTick": 642,
+   "feet": [
+    2.9,
+    -0.7,
+    60.906
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": -45,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.514,
+    -0.9,
+    64.578
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 22,
+   "yaw": 45,
+   "at": "landing.dock",
+   "offBoatAtTick": 660,
+   "feet": [
+    2.9,
+    -0.7,
+    60.906
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": -5.026,
+   "at": "landing.run",
+   "offBoatAtTick": 626,
+   "feet": [
+    3.576,
+    -0.7,
+    58.915
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": 0,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    3.1,
+    -0.7,
+    60.873
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": -5,
+   "at": "landing.run",
+   "offBoatAtTick": 626,
+   "feet": [
+    3.575,
+    -0.7,
+    58.914
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": 5,
+   "at": "landing.dock",
+   "offBoatAtTick": 626,
+   "feet": [
+    2.902,
+    -0.7,
+    60.92
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": -10,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    4.259,
+    -0.7,
+    60.42
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": 10,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    2.901,
+    -0.7,
+    60.911
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": -15,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    4.373,
+    -0.7,
+    60.495
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": 15,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    2.901,
+    -0.7,
+    60.902
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": -20,
+   "at": "landing.dock",
+   "offBoatAtTick": 628,
+   "feet": [
+    5.397,
+    -0.7,
+    60.404
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": 20,
+   "at": "landing.dock",
+   "offBoatAtTick": 638,
+   "feet": [
+    2.9,
+    -0.7,
+    60.913
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": -30,
+   "at": "landing.dock",
+   "offBoatAtTick": 631,
+   "feet": [
+    5.393,
+    -0.7,
+    60.403
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": 30,
+   "at": "landing.dock",
+   "offBoatAtTick": 642,
+   "feet": [
+    2.9,
+    -0.7,
+    60.906
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": -45,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.514,
+    -0.9,
+    64.578
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 300,
+   "yaw": 45,
+   "at": "landing.dock",
+   "offBoatAtTick": 660,
+   "feet": [
+    2.9,
+    -0.7,
+    60.906
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": -5.026,
+   "at": "landing.dock",
+   "offBoatAtTick": 749,
+   "feet": [
+    4.247,
+    -0.7,
+    60.402
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": 0,
+   "at": "landing.dock",
+   "offBoatAtTick": 749,
+   "feet": [
+    3.1,
+    -0.7,
+    60.873
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": -5,
+   "at": "landing.dock",
+   "offBoatAtTick": 749,
+   "feet": [
+    4.246,
+    -0.7,
+    60.402
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": 5,
+   "at": "landing.dock",
+   "offBoatAtTick": 761,
+   "feet": [
+    2.901,
+    -0.7,
+    60.916
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": -10,
+   "at": "landing.dock",
+   "offBoatAtTick": 751,
+   "feet": [
+    4.259,
+    -0.7,
+    60.42
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": 10,
+   "at": "landing.dock",
+   "offBoatAtTick": 764,
+   "feet": [
+    2.902,
+    -0.7,
+    60.908
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": -15,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.528,
+    -0.9,
+    64.598
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": 15,
+   "at": "landing.dock",
+   "offBoatAtTick": 767,
+   "feet": [
+    2.9,
+    -0.7,
+    60.906
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": -20,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.567,
+    -0.9,
+    64.638
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": 20,
+   "at": "landing.dock",
+   "offBoatAtTick": 773,
+   "feet": [
+    2.901,
+    -0.7,
+    60.903
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": -30,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.826,
+    -0.9,
+    64.684
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": 30,
+   "at": "landing.dock",
+   "offBoatAtTick": 789,
+   "feet": [
+    2.902,
+    -0.7,
+    60.913
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": -45,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.819,
+    -0.9,
+    64.69
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 600,
+   "yaw": 45,
+   "at": "landing.dock",
+   "offBoatAtTick": 833,
+   "feet": [
+    2.902,
+    -0.7,
+    60.911
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": -5.026,
+   "at": "landing.dock",
+   "offBoatAtTick": 769,
+   "feet": [
+    4.247,
+    -0.7,
+    60.402
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": 0,
+   "at": "landing.dock",
+   "offBoatAtTick": 769,
+   "feet": [
+    3.1,
+    -0.7,
+    60.873
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": -5,
+   "at": "landing.dock",
+   "offBoatAtTick": 769,
+   "feet": [
+    4.246,
+    -0.7,
+    60.402
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": 5,
+   "at": "landing.dock",
+   "offBoatAtTick": 781,
+   "feet": [
+    2.901,
+    -0.7,
+    60.916
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": -10,
+   "at": "landing.dock",
+   "offBoatAtTick": 771,
+   "feet": [
+    4.259,
+    -0.7,
+    60.42
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": 10,
+   "at": "landing.dock",
+   "offBoatAtTick": 784,
+   "feet": [
+    2.902,
+    -0.7,
+    60.908
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": -15,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.528,
+    -0.9,
+    64.598
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": 15,
+   "at": "landing.dock",
+   "offBoatAtTick": 787,
+   "feet": [
+    2.9,
+    -0.7,
+    60.906
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": -20,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.567,
+    -0.9,
+    64.638
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": 20,
+   "at": "landing.dock",
+   "offBoatAtTick": 793,
+   "feet": [
+    2.901,
+    -0.7,
+    60.903
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": -30,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.826,
+    -0.9,
+    64.684
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": 30,
+   "at": "landing.dock",
+   "offBoatAtTick": 809,
+   "feet": [
+    2.902,
+    -0.7,
+    60.913
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": -45,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.819,
+    -0.9,
+    64.69
+   ]
+  },
+  {
+   "preset": "start",
+   "wFromTick": 620,
+   "yaw": 45,
+   "at": "landing.dock",
+   "offBoatAtTick": 853,
+   "feet": [
+    2.902,
+    -0.7,
+    60.911
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": -5.026,
+   "at": "landing.run",
+   "offBoatAtTick": 626,
+   "feet": [
+    3.576,
+    -0.7,
+    58.915
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": 0,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    3.1,
+    -0.7,
+    60.873
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": -5,
+   "at": "landing.run",
+   "offBoatAtTick": 626,
+   "feet": [
+    3.575,
+    -0.7,
+    58.914
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": 5,
+   "at": "landing.dock",
+   "offBoatAtTick": 626,
+   "feet": [
+    2.902,
+    -0.7,
+    60.92
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": -10,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    4.259,
+    -0.7,
+    60.42
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": 10,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    2.901,
+    -0.7,
+    60.911
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": -15,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    4.373,
+    -0.7,
+    60.495
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": 15,
+   "at": "landing.dock",
+   "offBoatAtTick": 627,
+   "feet": [
+    2.901,
+    -0.7,
+    60.902
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": -20,
+   "at": "landing.dock",
+   "offBoatAtTick": 628,
+   "feet": [
+    5.397,
+    -0.7,
+    60.404
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": 20,
+   "at": "landing.dock",
+   "offBoatAtTick": 638,
+   "feet": [
+    2.9,
+    -0.7,
+    60.913
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": -30,
+   "at": "landing.dock",
+   "offBoatAtTick": 631,
+   "feet": [
+    5.393,
+    -0.7,
+    60.403
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": 30,
+   "at": "landing.dock",
+   "offBoatAtTick": 642,
+   "feet": [
+    2.9,
+    -0.7,
+    60.906
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": -45,
+   "at": "landing.boat",
+   "offBoatAtTick": null,
+   "feet": [
+    3.514,
+    -0.9,
+    64.578
+   ]
+  },
+  {
+   "preset": "landing",
+   "wFromTick": 0,
+   "yaw": 45,
+   "at": "landing.dock",
+   "offBoatAtTick": 660,
+   "feet": [
+    2.9,
+    -0.7,
+    60.906
+   ]
+  }
+ ]
+}

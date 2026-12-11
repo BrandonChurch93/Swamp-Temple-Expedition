@@ -1,0 +1,111 @@
+{
+ "browser": "shell build 1255, version 159.0.8154.6",
+ "plain": {
+  "info": {
+   "mode": "live",
+   "device": null,
+   "preset": "start",
+   "tier": {
+    "name": "rough",
+    "samples": 1
+   },
+   "notes": null
+  },
+  "loadMs": 69758,
+  "first": {
+   "tick": 20,
+   "at": "landing.boat",
+   "feet": [
+    3.1,
+    -1.1,
+    75.087
+   ],
+   "yaw": -5.03,
+   "backs": 0,
+   "held": false,
+   "hint": null
+  },
+  "afterSeconds": 4.08,
+  "then": {
+   "tick": 24,
+   "at": "landing.boat",
+   "feet": [
+    3.1,
+    -1.1,
+    74.984
+   ],
+   "yaw": -5.03,
+   "backs": 0,
+   "held": false,
+   "hint": null
+  },
+  "ticksASecond": 1,
+  "pageErrors": []
+ },
+ "sill": {
+  "info": {
+   "mode": "live",
+   "device": null,
+   "preset": "setback.logrun.sill",
+   "tier": {
+    "name": "rough",
+    "samples": 1
+   },
+   "notes": null
+  },
+  "loadMs": 65408,
+  "first": {
+   "tick": 20,
+   "at": "logrun.sill",
+   "feet": [
+    0,
+    0,
+    -0.6
+   ],
+   "yaw": 0,
+   "backs": 0,
+   "held": false,
+   "hint": null
+  },
+  "afterClick": {
+   "tick": 24,
+   "at": "logrun.sill",
+   "feet": [
+    0,
+    0,
+    -0.6
+   ],
+   "yaw": 0,
+   "backs": 0,
+   "held": true,
+   "hint": null
+  },
+  "turnOf50px": 0,
+  "turnedBack": 0,
+  "rows": [
+   {
+    "s": 105.41,
+    "tick": 44,
+    "at": "logrun.logs",
+    "z": -1.033,
+    "backs": 0
+   }
+  ],
+  "through": null,
+  "end": {
+   "tick": 48,
+   "at": "logrun.logs",
+   "feet": [
+    0,
+    0,
+    -1.12
+   ],
+   "yaw": 0,
+   "backs": 0,
+   "held": true,
+   "hint": null
+  },
+  "ticksASecond": 0.2,
+  "pageErrors": []
+ }
+}

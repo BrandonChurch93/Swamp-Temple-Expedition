@@ -1,0 +1,181 @@
+{
+ "keys": [
+  "floors",
+  "solids",
+  "waters",
+  "places",
+  "ceilings"
+ ],
+ "floors": [
+  {
+   "id": "landing.landing-platform-of-the-dock",
+   "kind": "box",
+   "centre": [
+    4.15,
+    -0.75,
+    62.4
+   ],
+   "size": [
+    2.5,
+    0.1,
+    4
+   ],
+   "turnYDeg": 0,
+   "top": -0.7,
+   "ground": "planks"
+  },
+  {
+   "id": "landing.step-off/1",
+   "kind": "box",
+   "centre": [
+    3.316,
+    -1,
+    64.705
+   ],
+   "size": [
+    1,
+    0.2,
+    1.025
+   ],
+   "turnYDeg": -9.462322208025617,
+   "top": -0.9,
+   "ground": "deck"
+  },
+  {
+   "id": "landing.step-off/1/join/2",
+   "kind": "box",
+   "centre": [
+    3.4,
+    -0.925,
+    64.2
+   ],
+   "size": [
+    1,
+    0.05,
+    0.1
+   ],
+   "turnYDeg": -9.462322208025617,
+   "top": -0.9,
+   "ground": "deck"
+  }
+ ],
+ "solids": [
+  {
+   "id": "landing.sunken-plank-beside-the-dock",
+   "kind": "box",
+   "centre": [
+    1.6,
+    -1.9,
+    63.2
+   ],
+   "size": [
+    0.25,
+    0.05,
+    1.5
+   ],
+   "turnYDeg": 50,
+   "top": -1.875
+  },
+  {
+   "id": "landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern",
+   "kind": "box",
+   "centre": [
+    3.79,
+    -0.95,
+    64.38
+   ],
+   "size": [
+    0.2,
+    2.5,
+    0.2
+   ],
+   "turnYDeg": 0,
+   "top": 0.3
+  },
+  {
+   "id": "landing.dock-post-far-right",
+   "kind": "box",
+   "centre": [
+    5.89,
+    -0.95,
+    62.73
+   ],
+   "size": [
+    0.2,
+    2.5,
+    0.2
+   ],
+   "turnYDeg": 0,
+   "top": 0.3
+  }
+ ],
+ "waters": [
+  {
+   "id": "landing.swamp-water-landing",
+   "kind": "box",
+   "centre": [
+    3,
+    -1.21,
+    67
+   ],
+   "size": [
+    42,
+    0.02,
+    46
+   ],
+   "turnYDeg": 0,
+   "top": -1.2
+  }
+ ],
+ "places": [
+  {
+   "id": "landing.dock",
+   "kind": "box",
+   "centre": [
+    4.15,
+    -0.75,
+    62.4
+   ],
+   "size": [
+    2.5,
+    0.1,
+    4
+   ],
+   "turnYDeg": 0,
+   "top": -0.7
+  }
+ ],
+ "ceilings": [],
+ "boatFloor": {
+  "id": "landing.flat-boat",
+  "kind": "box",
+  "centre": [
+   3.1,
+   -1.225,
+   67.2
+  ],
+  "size": [
+   1.2,
+   0.25,
+   4.5
+  ],
+  "turnYDeg": 0,
+  "top": -1.1,
+  "ground": "deck"
+ },
+ "bow": [
+  3.1,
+  -0.9,
+  64.95
+ ],
+ "walk": {
+  "bodyWidthM": 0.4,
+  "stepUpM": null,
+  "keys": [
+   [
+    "stepLengthM",
+    0.7
+   ]
+  ]
+ }
+}

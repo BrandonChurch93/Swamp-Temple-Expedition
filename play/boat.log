@@ -1,0 +1,20 @@
+WHO scenes_near_builder
+HEAD b5545496bb789e85a24ef6e19741f6fc97920e74
+COMMAND node out/work/near/play/boat.mjs
+{"name":"W from tick 0, mouse 0 px","mousePx":0,"wFromTick":0,"yawStart":-5.026,"yaw":-5.026,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[3.825,-0.9,64.68],"stillSinceTick":783,"gait":"walk","events":{"cue":7},"rides":"null"}
+{"name":"W from tick 0, mouse -42 px","mousePx":-42,"wFromTick":0,"yawStart":-5.026,"yaw":0.014,"ticks":1500,"at":"landing.dock","leftBoatAtTick":627,"feet":[3.092,-0.7,60.873],"stillSinceTick":null,"gait":"walk","events":{"cue":11,"table":3},"rides":"null"}
+{"name":"W from tick 0, mouse 42 px","mousePx":42,"wFromTick":0,"yawStart":-5.026,"yaw":-10.066,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[3.825,-0.9,64.689],"stillSinceTick":643,"gait":"walk","events":{"cue":6},"rides":"null"}
+{"name":"W from tick 0, mouse -83 px","mousePx":-83,"wFromTick":0,"yawStart":-5.026,"yaw":4.934,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[2.502,-1.1,64.956],"stillSinceTick":601,"gait":"walk","events":{"cue":6},"rides":"null"}
+{"name":"W from tick 0, mouse 83 px","mousePx":83,"wFromTick":0,"yawStart":-5.026,"yaw":-14.986,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[3.825,-0.9,64.681],"stillSinceTick":624,"gait":"walk","events":{"cue":6},"rides":"null"}
+{"name":"W from tick 0, mouse -167 px","mousePx":-167,"wFromTick":0,"yawStart":-5.026,"yaw":15.014,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[2.505,-1.1,64.953],"stillSinceTick":601,"gait":"walk","events":{"cue":5},"rides":"null"}
+{"name":"W from tick 0, mouse 167 px","mousePx":167,"wFromTick":0,"yawStart":-5.026,"yaw":-25.066,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[3.825,-0.9,64.687],"stillSinceTick":615,"gait":"walk","events":{"cue":6},"rides":"null"}
+{"name":"W from tick 22, mouse 0 px","mousePx":0,"wFromTick":22,"yawStart":-5.026,"yaw":-5.026,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[3.825,-0.9,64.68],"stillSinceTick":783,"gait":"walk","events":{"cue":7},"rides":"null"}
+{"name":"W from tick 22, mouse -42 px","mousePx":-42,"wFromTick":22,"yawStart":-5.026,"yaw":0.014,"ticks":1500,"at":"landing.dock","leftBoatAtTick":627,"feet":[3.092,-0.7,60.873],"stillSinceTick":null,"gait":"walk","events":{"cue":11,"table":3},"rides":"null"}
+{"name":"W from tick 22, mouse 42 px","mousePx":42,"wFromTick":22,"yawStart":-5.026,"yaw":-10.066,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[3.825,-0.9,64.689],"stillSinceTick":643,"gait":"walk","events":{"cue":6},"rides":"null"}
+{"name":"W from tick 22, mouse -83 px","mousePx":-83,"wFromTick":22,"yawStart":-5.026,"yaw":4.934,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[2.502,-1.1,64.956],"stillSinceTick":601,"gait":"walk","events":{"cue":6},"rides":"null"}
+{"name":"W from tick 22, mouse 83 px","mousePx":83,"wFromTick":22,"yawStart":-5.026,"yaw":-14.986,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[3.825,-0.9,64.681],"stillSinceTick":624,"gait":"walk","events":{"cue":6},"rides":"null"}
+{"name":"W from tick 22, mouse -167 px","mousePx":-167,"wFromTick":22,"yawStart":-5.026,"yaw":15.014,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[2.505,-1.1,64.953],"stillSinceTick":601,"gait":"walk","events":{"cue":5},"rides":"null"}
+{"name":"W from tick 22, mouse 167 px","mousePx":167,"wFromTick":22,"yawStart":-5.026,"yaw":-25.066,"ticks":1500,"at":"landing.boat","leftBoatAtTick":null,"feet":[3.825,-0.9,64.687],"stillSinceTick":615,"gait":"walk","events":{"cue":6},"rides":"null"}
+{"name":"W only at the boat's rest (from tick 620)","mousePx":0,"wFromTick":620,"yawStart":-5.026,"yaw":-5.026,"ticks":1500,"at":"landing.dock","leftBoatAtTick":769,"feet":[4.247,-0.7,60.402],"stillSinceTick":1225,"gait":"walk","events":{"cue":13,"table":3},"rides":"null"}
+RC 0
+AT Thu Dec 10 19:20:12 MST 2026
