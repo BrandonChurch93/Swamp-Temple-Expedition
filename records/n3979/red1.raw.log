@@ -1,0 +1,92 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/roots/roots.test.ts [2m([22m[2m24 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 384[2mms[22m[39m
+     [32m✓[39m draws every thing of the layout at its size and place, under either width of the webs[32m 9[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: one thing moved, one left out, a made shape left out, drawn twice, drawn grey beside its file, or from a file that is not its own[32m 6[2mms[22m[39m
+     [32m✓[39m draws the same frame from the same tick, and a copy that counts its calls does not[32m 15[2mms[22m[39m
+[31m     [31m×[31m keeps a parts.json that is the list of what it draws, with the rows of the stand-ins to the walls where the webs leave gaps and none drawn where they leave none; a list with a row less is caught[39m[32m 17[2mms[22m[39m
+     [32m✓[39m has an ended row asked the other way round by the list check that every folder shares: not drawn is no fault, drawn is the fault, and a row that is not ended and not drawn stays one[32m 9[2mms[22m[39m
+     [32m✓[39m holds the walker on its floors along the path of the layout, from the log run to the way on[32m 74[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: the floor under a point of the path taken away[32m 2[2mms[22m[39m
+     [32m✓[39m gives the table a place, under its own id, for every state of the area that a going leads into[32m 5[2mms[22m[39m
+     [32m✓[39m stand until their act of the table is taken and are gone from then on, at every state that names them and in the escape[32m 59[2mms[22m[39m
+     [32m✓[39m fail on a broken copy: a mechanism that takes no row of the table[32m 44[2mms[22m[39m
+     [32m✓[39m are the things whose cut leads to where the fight's set-back returns, held until the state the last hit leads to[32m 1[2mms[22m[39m
+     [32m✓[39m stop the body and are drawn at every state of the fight, and are gone once the spider has fallen and from then on[32m 5[2mms[22m[39m
+     [32m✓[39m open at the tick the table comes to the state the last hit leads to, and stay shut through a set-back[32m 1[2mms[22m[39m
+     [32m✓[39m reach both walls while they stand, by a named stand-in solid only where the layout leaves a gap beside them and by themselves where it leaves none: no body passes beside them, before the cut and through the fight, under either width of the webs[32m 6[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: the narrower webs alone, which a body passes on either side; and stand-ins set beside webs that reach the walls[32m 1[2mms[22m[39m
+     [32m✓[39m are drawn in grey beside the webs wherever a stand-in stops the body and nowhere else: no unseen wall stands in the hall, none is drawn where the webs reach the walls, and none once the spider has fallen[32m 10[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: a wall that stops the body and is not drawn, one drawn out of place, one drawn after the spider has fallen, one drawn where the webs reach the walls[32m 2[2mms[22m[39m
+     [32m✓[39m fail on a broken copy: webs that are gone with the cut, and webs that never open[32m 7[2mms[22m[39m
+     [32m✓[39m are each reported once at every state that names one, and the acts on the spider are left to the creatures[32m 22[2mms[22m[39m
+     [32m✓[39m fail on a broken copy: a system that reports nothing, and one that reports the spider's acts too[32m 36[2mms[22m[39m
+     [32m✓[39m are heard from every stop of the path in a state's own place too, the hand drawn back first where it rests in the shape[32m 16[2mms[22m[39m
+     [32m✓[39m fail on a broken copy: a system deaf at those stops, and a check that leaves the hand at rest inside the shape[32m 29[2mms[22m[39m
+     [32m✓[39m stands at the stop where the walk turns the walker to the murals, looks at their middle, and names a state in which their curtain is cut[32m 2[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: no view, a place off the stop, a look past the solid, a state with the curtain uncut, a preset that is none[32m 4[2mms[22m[39m
+[90mstdout[2m | src/scenes/roots/lit.test.ts[2m > [22m[2mthe murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938)[2m > [22m[2mthe line floats as a message does: on the line from his eyes at the stop to the murals, at the distance messages are read at, before the wall, its letters a message's height
+[22m[39mLIT "1 under the surface, 2 right wall far, 3 back wall right, 4 back wall left" at [2.182, 2.063, -16.413], 1.500 m from his eyes at the stop [0.8, 0, -16]: a capital 0.035 m high, 21.3 px at 1280 by 720; the line 1.648 m long of 2.101 m the view is wide there, 1004 px
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 57[2mms[22m[39m
+     [32m✓[39m the table: one act of the hall takes nothing away, the lighting of the murals, and it leaves him in the state he is in[32m 2[2mms[22m[39m
+     [32m✓[39m the mark: none before; from the tick the lantern meets the murals the slot keeps `lit`, at the next ticks, on the way on and through a set-back[32m 20[2mms[22m[39m
+     [32m✓[39m the mark is his who lit them: one who walks on without the lantern at the murals has none; a state made past the murals by the outline's way, which lights them, has it[32m 7[2mms[22m[39m
+     [32m✓[39m the words: no line before the mark; with it one line at the murals, the rings in the order the paint has them, each with its turn; nothing else drawn changes[32m 7[2mms[22m[39m
+     [32m✓[39m the line floats as a message does: on the line from his eyes at the stop to the murals, at the distance messages are read at, before the wall, its letters a message's height[32m 5[2mms[22m[39m
+     [32m✓[39m goes down with the hall, as its things do[32m 3[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: a slot without the mark has no line, and a paint in another order gives another line[32m 4[2mms[22m[39m
+[31m     [31m×[31m has its row in the folder's parts.json, once: a stand-in under the words' own heading, saying in the lead's words what it departs from and when it goes out; the line drawn carries the row's id[39m[32m 8[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts[2m > [22mthe murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938)[2m > [22mhas its row in the folder's parts.json, once: a stand-in under the words' own heading, saying in the lead's words what it departs from and when it goes out; the line drawn carries the row's id
+[31m[1mAssertionError[22m: expected [] to deeply equal [ { id: 'roots.murals.order', …(4) } ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   {[39m
+[32m-     "id": "roots.murals.order",[39m
+[32m-     "madeOf": {[39m
+[32m-       "by": "stand-in",[39m
+[32m-       "files": [[39m
+[32m-         "src/scenes/roots/draw.ts",[39m
+[32m-       ],[39m
+[32m-     },[39m
+[32m-     "method": "Words in the world",[39m
+[32m-     "name": "STAND-IN at 4: the order of the rings in words at the murals, shown once they are lit; departs from the interface sentence (kit/03-METHOD.md, The interface); out when the built murals read or if Brandon says no",[39m
+[32m-     "state": "stand-in",[39m
+[32m-   },[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m src/scenes/roots/lit.test.ts:[2m189:18[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/roots/roots.test.ts[2m > [22mthe hall of roots, drawn[2m > [22mkeeps a parts.json that is the list of what it draws, with the rows of the stand-ins to the walls where the webs leave gaps and none drawn where they leave none; a list with a row less is caught
+[31m[1mAssertionError[22m: expected [ Array(1) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "parts.json is not the list the layout gives",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/roots/roots.test.ts:[2m204:59[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m30 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 06:57:25
+[2m   Duration [22m 2.65s[2m (transform 701ms, setup 0ms, import 1.88s, tests 441ms, environment 0ms)[22m
+

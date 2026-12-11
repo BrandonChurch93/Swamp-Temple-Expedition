@@ -1,0 +1,31 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/walk.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 39052[2mms[22m[39m
+     [33m[2m✓[22m[39m goes from the sill of the log run to the boat with no fault and no set-back, each act of the table in the outline's order, each act on a thing reported once by its one reporter [33m 6872[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault on a broken copy of the water: an escape whose water stands at a room's own height at once when he comes into it, as the blockout had it, and one whose sheet is at the room's floor at once, as it stood before the ruling of 11:18 [33m 13282[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault on a broken copy of the sheet at the round door: an escape whose sheet is gone at the tick he is through the gap, as it stood before the ruling of 11:58, and one whose sheet stays when the door is shut for good [33m 12348[2mms[22m[39m
+     [33m[2m✓[22m[39m takes an act that changes no state, reported by another system beside the hands' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so [33m 6256[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/hands.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 10953[2mms[22m[39m
+     [33m[2m✓[22m[39m hears every act on a thing of a far folder once, from its one reporter, when the hands do it in the whole world [33m 1899[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: far scenes deaf where he stands at a stop of the path beyond the first [33m 1563[2mms[22m[39m
+     [33m[2m✓[22m[39m counts a tool by the hands' own shapes: a blade that does not swing cuts nothing, and a light held low lights nothing [33m 2282[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: far scenes that are not shown the hands' slot, and so count the hand's point [33m 2467[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: scenes that report nothing, and hands that grip nothing [33m 2739[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/roots/dressing.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 389[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/roots/roots.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 420[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/readings.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/reach.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+[90mstdout[2m | src/scenes/roots/lit.test.ts[2m > [22m[2mthe murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938)[2m > [22m[2mthe line floats as a message does: on the line from his eyes at the stop to the murals, at the distance messages are read at, before the wall, its letters a message's height
+[22m[39mLIT "1 under the surface, 2 right wall far, 3 back wall right, 4 back wall left" at [2.182, 2.063, -16.413], 1.500 m from his eyes at the stop [0.8, 0, -16]: a capital 0.035 m high, 21.3 px at 1280 by 720; the line 1.648 m long of 2.101 m the view is wide there, 1004 px
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/roots/lit.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/method.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/checks.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/checks-parts.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m90 passed[39m[22m[90m (90)[39m
+[2m   Start at [22m 06:59:54
+[2m   Duration [22m 58.65s[2m (transform 986ms, setup 0ms, import 5.82s, tests 51.15s, environment 1ms)[22m
+
