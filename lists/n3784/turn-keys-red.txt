@@ -1,0 +1,77 @@
+WHO walk_builder
+HEAD d32d85f7c39639f6fd32599b34ef7b53200a9d0b (main, batch 50 in it) + the new case src/walk/person-keys.test.ts, src/walk/person.ts as on main: the red before the mend
+COMMAND npx vitest run src/walk/person-keys.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯  others  src/walk/person-keys.test.ts (5 tests | 4 failed) 711ms
+     × is handed the share of a turn key by the numbers of this folder: walk.turn.smoothDegreesPerSecond over clock.tickHz, as the page hands it 6ms
+     × turns the full circle to the left with the left turn key held: a share each tick, through every quarter, and back to where he faced 320ms
+     × turns the full circle to the right with the right turn key held, and nowhere with both held or with none 175ms
+     × tilts his head up and down by the two tilt keys, a share each tick, as far as the device's stop and no farther 48ms
+     ✓ a broken copy fails: with numbers that lack the share, as this folder handed them before, the turn keys turn nothing 159ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/walk/person-keys.test.ts > a person at the desktop by keys alone, no mouse > is handed the share of a turn key by the numbers of this folder: walk.turn.smoothDegreesPerSecond over clock.tickHz, as the page hands it
+AssertionError: expected undefined to be 1.5 // Object.is equality
+
+- Expected:
+1.5
+
++ Received:
+undefined
+
+ ❯ src/walk/person-keys.test.ts:42:37
+     40|   it('is handed the share of a turn key by the numbers of this folder:…
+     41|     expect(share).toBeGreaterThan(0);
+     42|     expect(n.keyTurnDegreesPerTick).toBe(share);
+       |                                     ^
+     43|   });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL   others  src/walk/person-keys.test.ts > a person at the desktop by keys alone, no mouse > turns the full circle to the left with the left turn key held: a share each tick, through every quarter, and back to where he faced
+AssertionError: expected +0 to be close to 1.5, received difference is 1.5, but expected 5e-10
+ ❯ src/walk/person-keys.test.ts:52:34
+     50|     let before = yaw0;
+     51|     for (const yaw of yaws) {
+     52|       expect(wrap(yaw - before)).toBeCloseTo(share, 9);
+       |                                  ^
+     53|       before = yaw;
+     54|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL   others  src/walk/person-keys.test.ts > a person at the desktop by keys alone, no mouse > turns the full circle to the right with the right turn key held, and nowhere with both held or with none
+AssertionError: expected +0 to be close to -1.5, received difference is 1.5, but expected 5e-10
+ ❯ src/walk/person-keys.test.ts:64:34
+     62|     const yaw0 = start.walker.rig.yawDeg;
+     63|     const { yaws, end } = held(new DesktopDevice(n), TURN_RIGHT_KEY, c…
+     64|     expect(wrap(yaws[0] - yaw0)).toBeCloseTo(-share, 9);
+       |                                  ^
+     65|     expect(wrap(yaws[Math.round(90 / share) - 1] - yaw0 + 90)).toBeClo…
+     66|     expect(wrap(yaws[yaws.length - 1] - yaw0)).toBeCloseTo(0, 6);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL   others  src/walk/person-keys.test.ts > a person at the desktop by keys alone, no mouse > tilts his head up and down by the two tilt keys, a share each tick, as far as the device's stop and no farther
+AssertionError: expected +0 to be close to 1.5, received difference is 1.5, but expected 5e-7
+ ❯ src/walk/person-keys.test.ts:89:22
+     87|     }
+     88|     device.key(LOOK_UP_KEY, false);
+     89|     expect(tilts[0]).toBeCloseTo(share, 6);
+       |                      ^
+     90|     expect(tilts[tilts.length - 1]).toBeCloseTo(limit, 6);
+     91|     device.key(LOOK_DOWN_KEY, true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  03:09:28
+   Duration  2.06s (transform 579ms, setup 0ms, import 1.15s, tests 711ms, environment 0ms)
+
+RC 1

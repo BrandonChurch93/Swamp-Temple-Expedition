@@ -1,0 +1,44 @@
+WHO walk_builder
+HEAD c188fa5e844b15d9a62b5817bf9305c20c68f4aa (agent/walk-blade: main 930c193f2 + the no-clock mend c188fa5e8) + src/walk/person.ts with the held blade (second cut), uncommitted; batch 44 in it
+COMMAND npx vitest run src/walk/person.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯  others  src/walk/person.test.ts (8 tests | 1 failed) 129720ms
+     ✓ follows a take that is the whole route: it starts in the first state of the table and ends in its last 3ms
+     ✓ comes to every state the take stands in by the inputs of the device alone, in the take's order, and ends where it ends 1ms
+     × is never set beside the take, is set back nowhere the take is not, stands in no state the take does not, and the table refuses him nothing 10ms
+     ✓ stays by the take: his feet are never as far from the take's as a walker walks in one second 0ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4287ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  15694ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3956ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  15948ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/walk/person.test.ts > a person at the desktop beside the whole take > is never set beside the take, is set back nowhere the take is not, stands in no state the take does not, and the table refuses him nothing
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/walk/person.test.ts:55:27
+     53|
+     54|   it('is never set beside the take, is set back nowhere the take is no…
+     55|     expect(run.setBeside).toBe(0);
+       |                           ^
+     56|     expect(run.setBacks).toEqual([]);
+     57|     expect(run.notSetBack).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  03:03:40
+   Duration  131.43s (transform 864ms, setup 0ms, import 1.53s, tests 129.72s, environment 0ms)
+
+RC 1

@@ -1,0 +1,204 @@
+WHO walk_builder
+HEAD cda6318b22e248b48fc43834c5929deced32cbe2
+COMMAND node out/work/n3784/run.mjs out/work/n3784/spider-mouse-probe.ts 19600 41152
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 59 of the 59 after the landing by his own inputs, and not to 0.
+walk: person: he was set beside the take 1 times; set back with the take 0 times, where the take was not 0 times, not where the take was 0 times; astray 1 times; refused by the table 0 times; he ended in `escape.away`.
+walk: person: his feet stood 0.447 m from the take's at the farthest (tick 38730); at the 41 ticks a hand of the take closed or opened his hand stood 0.144 m from the take's at the farthest (tick 9751).
+set back where the take was not: []
+19600 take at roots.murals | spider webs
+19600 his  at roots.murals | spider webs
+19654 his  at roots.thin | spider webs | acts roots.murals:walk, roots.murals:walk
+19664 take at roots.thin | spider webs | acts roots.murals:walk, roots.murals:walk
+20007 his  at roots.webs | spider webs | acts roots.thin:cut:thin roots, roots.thin:cut:thin roots
+20009 take at roots.webs | spider webs | acts roots.thin:cut:thin roots, roots.thin:cut:thin roots
+21291 take at roots.cutWebs | spider webs | acts roots.webs:cut:webs, roots.webs:cut:webs, roots.webs:cut:webs, roots.webs:cut:webs
+21294 his  at roots.cutWebs | spider webs | acts roots.webs:cut:webs, roots.webs:cut:webs, roots.webs:cut:webs, roots.webs:cut:webs
+21422 his  at roots.cutWebs | spider drop
+21423 take at roots.cutWebs | spider drop
+21476 his  at roots.cutWebs | spider land
+21477 take at roots.cutWebs | spider land
+21500 his  at roots.cutWebs | spider come
+21501 take at roots.cutWebs | spider come
+21560 his  at roots.cutWebs | spider come near
+21561 his  at roots.cutWebs | spider come
+21572 his  at roots.rears | spider rear | acts roots.cutWebs:back, roots.cutWebs:back, roots.cutWebs:back
+21613 his  at roots.opening | spider strike | acts roots.rears:step back, roots.rears:step back, roots.rears:step back
+21643 his  at roots.opening | spider standOff
+21793 his  at roots.opening | spider rear own
+21862 take at roots.rears | spider come | acts roots.cutWebs:back, roots.cutWebs:back, roots.cutWebs:back
+21876 take at roots.rears | spider rear
+21883 his  at roots.opening | spider strike own
+21913 his  at roots.opening | spider standOff
+21966 take at roots.rears | spider strike
+21996 take at roots.rears | spider standOff
+22063 his  at roots.opening | spider rear own
+22146 take at roots.rears | spider rear
+22153 his  at roots.opening | spider strike own
+22174 his  at roots.rears | spider rear
+22221 his  at roots.rears | spider flinch | acts roots.rears:light:spider
+22222 take at roots.rears | spider flinch | acts roots.rears:light:spider
+22269 his  at roots.rears | spider rear
+22270 take at roots.rears | spider rear
+22283 take at roots.opening | spider rear | acts roots.rears:step back, roots.rears:step back, roots.rears:step back
+22283 his  at roots.opening | spider rear | acts roots.rears:step back, roots.rears:step back, roots.rears:step back
+22293 his  at roots.opening | spider strike
+22294 take at roots.opening | spider strike
+22323 his  at roots.opening | spider standOff
+22324 take at roots.opening | spider standOff
+22473 his  at roots.opening | spider rear own
+22474 take at roots.opening | spider rear own
+22545 his  at roots.rears | spider hurt near swept 0.142 m | acts roots.opening:hit:spider, roots.opening:hit:spider, roots.opening:hit:spider
+22552 his  at roots.rears | spider hurt
+22557 take at roots.rears | spider hurt near swept 0.056 m | acts roots.opening:hit:spider, roots.opening:hit:spider, roots.opening:hit:spider
+22564 take at roots.rears | spider hurt
+22568 his  at roots.rears | spider hurt near
+22569 his  at roots.rears | spider rear
+22570 his  at roots.rears | spider rear near
+22572 his  at roots.rears | spider rear
+22573 his  at roots.rears | spider rear near
+22575 his  at roots.rears | spider rear
+22576 his  at roots.rears | spider rear near
+22579 his  at roots.rears | spider rear
+22580 his  at roots.rears | spider rear near
+22581 take at roots.rears | spider rear
+22581 his  at roots.rears | spider rear
+22583 his  at roots.rears | spider rear near
+22586 his  at roots.rears | spider rear
+22592 his  at roots.rears | spider rear near
+22593 his  at roots.rears | spider rear
+22595 his  at roots.rears | spider rear near
+22596 his  at roots.rears | spider rear
+22658 take at roots.rears | spider flinch | acts roots.rears:light:spider
+22659 his  at roots.rears | spider flinch | acts roots.rears:light:spider
+22706 take at roots.rears | spider rear
+22707 his  at roots.rears | spider rear
+22737 take at roots.opening | spider strike | acts roots.rears:step back, roots.rears:step back, roots.rears:step back
+22737 his  at roots.opening | spider strike | acts roots.rears:step back, roots.rears:step back, roots.rears:step back
+22767 take at roots.opening | spider standOff
+22767 his  at roots.opening | spider standOff
+22885 his  at roots.rears | spider hurt near swept 0.129 m | acts roots.opening:hit:spider, roots.opening:hit:spider, roots.opening:hit:spider
+22888 take at roots.rears | spider hurt near swept 0.054 m | acts roots.opening:hit:spider, roots.opening:hit:spider, roots.opening:hit:spider
+22888 his  at roots.rears | spider hurt
+22893 take at roots.rears | spider hurt
+22908 his  at roots.rears | spider hurt near
+22909 his  at roots.rears | spider rear
+22910 his  at roots.rears | spider rear near
+22911 his  at roots.rears | spider rear
+22912 take at roots.rears | spider rear
+22918 his  at roots.rears | spider rear near
+22919 his  at roots.rears | spider rear
+22920 his  at roots.rears | spider rear near
+22923 his  at roots.rears | spider rear
+22925 his  at roots.rears | spider rear near
+22928 his  at roots.rears | spider rear
+22929 his  at roots.rears | spider rear near
+22930 his  at roots.rears | spider rear
+22987 his  at roots.rears | spider flinch | acts roots.rears:light:spider
+22988 take at roots.rears | spider flinch | acts roots.rears:light:spider
+23035 his  at roots.rears | spider rear
+23036 take at roots.rears | spider rear
+23067 take at roots.opening | spider strike | acts roots.rears:step back, roots.rears:step back, roots.rears:step back
+23067 his  at roots.opening | spider strike | acts roots.rears:step back, roots.rears:step back, roots.rears:step back
+23097 take at roots.opening | spider standOff
+23097 his  at roots.opening | spider standOff
+23214 his  at roots.rears | spider hurt near swept 0.123 m | acts roots.opening:hit:spider, roots.opening:hit:spider, roots.opening:hit:spider
+23217 his  at roots.rears | spider hurt
+23218 take at roots.rears | spider hurt near swept 0.054 m | acts roots.opening:hit:spider, roots.opening:hit:spider, roots.opening:hit:spider
+23223 take at roots.rears | spider hurt
+23238 his  at roots.rears | spider rear
+23240 his  at roots.rears | spider rear near
+23241 his  at roots.rears | spider rear
+23242 take at roots.rears | spider rear
+23248 his  at roots.rears | spider rear near
+23249 his  at roots.rears | spider rear
+23250 his  at roots.rears | spider rear near
+23251 his  at roots.rears | spider rear
+23317 take at roots.rears | spider flinch | acts roots.rears:light:spider
+23318 his  at roots.rears | spider flinch | acts roots.rears:light:spider
+23365 take at roots.rears | spider rear
+23366 his  at roots.rears | spider rear
+23396 take at roots.opening | spider strike | acts roots.rears:step back, roots.rears:step back, roots.rears:step back
+23396 his  at roots.opening | spider strike | acts roots.rears:step back, roots.rears:step back, roots.rears:step back
+23426 take at roots.opening | spider standOff
+23426 his  at roots.opening | spider standOff
+23546 take at roots.fallen | spider fall near swept 0.059 m | acts roots.opening:hit:spider, roots.opening:hit:spider, roots.opening:hit:spider, roots.opening:hit:spider
+23547 his  at roots.fallen | spider fall near swept 0.145 m | acts roots.opening:hit:spider, roots.opening:hit:spider, roots.opening:hit:spider, roots.opening:hit:spider
+23552 his  at roots.fallen | spider fall
+23553 take at roots.fallen | spider fall
+23553 his  at roots.fallen | spider fall near
+23554 his  at roots.fallen | spider fall
+23565 his  at roots.fallen | spider fall near
+23566 his  at roots.fallen | spider fall
+23568 his  at roots.fallen | spider fall near
+23569 his  at roots.fallen | spider fall
+23570 his  at roots.fallen | spider fall near
+23573 his  at roots.fallen | spider fall
+23574 his  at roots.fallen | spider fall near
+23576 his  at roots.fallen | spider fall
+23579 his  at roots.fallen | spider fall near
+23580 his  at roots.fallen | spider fall
+23581 his  at roots.fallen | spider fall near
+23582 his  at roots.fallen | spider fall
+23583 his  at roots.fallen | spider fall near
+23585 his  at roots.fallen | spider fall
+23586 his  at roots.fallen | spider fall near
+23588 his  at roots.fallen | spider fall
+23589 his  at roots.fallen | spider fall near
+23590 his  at roots.fallen | spider fall
+23593 his  at roots.fallen | spider fall near
+23595 his  at roots.fallen | spider fall
+23597 his  at roots.fallen | spider fall near
+23598 his  at roots.fallen | spider fall
+23599 his  at roots.fallen | spider fall near
+23601 his  at roots.fallen | spider fall
+23603 his  at roots.fallen | spider fall near
+23605 his  at roots.fallen | spider fall
+23607 his  at roots.fallen | spider fall near
+23609 his  at roots.fallen | spider fall
+23611 his  at roots.fallen | spider fall near
+23612 his  at roots.fallen | spider fall
+23613 his  at roots.fallen | spider fall near
+23614 his  at roots.fallen | spider fall
+23616 his  at roots.fallen | spider fall near
+23617 his  at roots.fallen | spider fall
+23618 take at roots.fallen | spider fallen
+23618 his  at roots.fallen | spider fall near
+23619 his  at roots.fallen | spider fallen near
+23620 his  at roots.fallen | spider fallen
+23621 his  at roots.fallen | spider fallen near
+23622 his  at roots.fallen | spider fallen
+23623 his  at roots.fallen | spider fallen near
+23624 his  at roots.fallen | spider fallen
+23628 his  at roots.fallen | spider fallen near
+23629 his  at roots.fallen | spider fallen
+23630 his  at roots.fallen | spider fallen near
+23631 his  at roots.fallen | spider fallen
+23638 his  at roots.fallen | spider fallen near
+23639 his  at roots.fallen | spider fallen
+23641 his  at roots.fallen | spider fallen near
+23642 his  at roots.fallen | spider fallen
+23644 his  at roots.fallen | spider fallen near
+23645 his  at roots.fallen | spider fallen
+23647 his  at roots.fallen | spider fallen near
+23648 his  at roots.fallen | spider fallen
+23699 his  at roots.fallen | spider fallen near
+23700 his  at roots.fallen | spider fallen
+23702 his  at roots.fallen | spider fallen near
+23703 his  at roots.fallen | spider fallen
+23705 his  at roots.fallen | spider fallen near
+23706 his  at roots.fallen | spider fallen
+23708 his  at roots.fallen | spider fallen near
+23709 his  at roots.fallen | spider fallen
+23727 his  at roots.fallen | spider fallen near
+23728 his  at roots.fallen | spider fallen
+23731 his  at roots.fallen | spider fallen near
+23732 his  at roots.fallen | spider fallen
+23735 his  at roots.fallen | spider fallen near
+23737 his  at roots.fallen | spider fallen
+23740 his  at roots.fallen | spider fallen near
+23742 his  at roots.fallen | spider fallen
+23746 his  at roots.fallen | spider fallen near
+23747 his  at roots.fallen | spider fallen
+24175 take at roots.far | spider fallen | acts roots.fallen:walk, roots.fallen:walk
+24175 his  at roots.far | spider fallen | acts roots.fallen:walk, roots.fallen:walk
+RC 0

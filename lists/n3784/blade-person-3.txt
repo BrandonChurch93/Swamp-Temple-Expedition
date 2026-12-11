@@ -1,0 +1,44 @@
+WHO walk_builder
+HEAD cda6318b22e248b48fc43834c5929deced32cbe2 (agent/walk-blade: the held blade with main 8d45e1c6f merged in; batch 44 in it)
+COMMAND npx vitest run src/walk/person.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯  others  src/walk/person.test.ts (8 tests | 1 failed) 132440ms
+     ✓ follows a take that is the whole route: it starts in the first state of the table and ends in its last 3ms
+     ✓ comes to every state the take stands in by the inputs of the device alone, in the take's order, and ends where it ends 1ms
+     × is never set beside the take, is set back nowhere the take is not, stands in no state the take does not, and the table refuses him nothing 6ms
+     ✓ stays by the take: his feet are never as far from the take's as a walker walks in one second 0ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  3959ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  15908ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3761ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  16321ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/walk/person.test.ts > a person at the desktop beside the whole take > is never set beside the take, is set back nowhere the take is not, stands in no state the take does not, and the table refuses him nothing
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/walk/person.test.ts:55:27
+     53|
+     54|   it('is never set beside the take, is set back nowhere the take is no…
+     55|     expect(run.setBeside).toBe(0);
+       |                           ^
+     56|     expect(run.setBacks).toEqual([]);
+     57|     expect(run.notSetBack).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  03:06:35
+   Duration  135.21s (transform 1.77s, setup 0ms, import 2.49s, tests 132.44s, environment 0ms)
+
+RC 1

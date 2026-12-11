@@ -1,0 +1,16 @@
+WHO walk_builder
+HEAD 5f7abbf857ede4bf0481791d60113c13305808b4 (agent/walk-turn-keys; run on its tree before the commit, the same files)
+COMMAND npx vitest run src/walk/person-keys.test.ts tests/core/hand-rest.test.ts tests/core/no-wall-clock.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/core/no-wall-clock.test.ts (1 test) 56ms
+ ✓  others  tests/core/hand-rest.test.ts (14 tests) 60ms
+ ✓  others  src/walk/person-keys.test.ts (5 tests) 723ms
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  03:09:57
+   Duration  2.13s (transform 732ms, setup 0ms, import 1.40s, tests 838ms, environment 0ms)
+
+RC 0

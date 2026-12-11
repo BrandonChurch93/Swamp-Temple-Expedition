@@ -1,0 +1,19 @@
+WHO walk_builder
+HEAD 5f7abbf857ede4bf0481791d60113c13305808b4 (agent/walk-turn-keys; run on its tree before the commit, the same files)
+COMMAND node tools/parts.mjs --check
+hash  passes        alligator.second: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        spider.body: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        spider.fangs: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        spider.legs: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.main: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.other: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.machete: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.sheath: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.lantern: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.beltHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.postHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
