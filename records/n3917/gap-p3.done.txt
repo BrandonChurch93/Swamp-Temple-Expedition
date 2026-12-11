@@ -1,0 +1,1 @@
+start 11:54:55 PM end 11:58:23 PM rc 1; from 38450, aims 4, ahead 1, ticks 450

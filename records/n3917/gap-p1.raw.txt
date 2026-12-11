@@ -1,0 +1,42 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/zz-route-gap.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: handed over at tick 38450; the idol taken at tick 38451, his head 0.000 m from it; the table at escape.logrun; the take went out in 6880 ticks over 531 points
+the way out in a session: the page stood at tick 38450 after 28.3 s; the idol in his hand after 43.6 s
+
+stdout | tests/hands/zz-route-gap.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: 0 ticks from the idol in 0.0 s (the take: 6880 ticks); went back to an earlier point of the way 0 times; the table at escape.logrun (the take ends at escape.away); the idol lost; his feet -1.01,0.00,-1.91; point 0 of 530
+the way out in a session, the states: escape.logrun@38451
+the way out in a session: page errors 0
+
+ ❯  others  tests/hands/zz-route-gap.test.mjs (2 tests | 1 failed | 1 skipped) 111063ms
+     ↓ fits the stone disc into the socket of the round door and turns it home, with both controllers and nothing else
+     × takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends 43674ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/hands/zz-route-gap.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+AssertionError: the idol at the end: expected 'lost' to be 'hand' // Object.is equality
+
+Expected: "hand"
+Received: "lost"
+
+ ❯ tests/hands/zz-route-gap.test.mjs:350:64
+    348|       console.log(`the way out in a session, the states: ${passed.join…
+    349|       console.log(`the way out in a session: page errors ${p.said.leng…
+    350|       expect(placeOf(s, idol.id), `the ${idol.id} at the end`).toBe('h…
+       |                                                                ^
+    351|       expect(s.walker.table.at, `the table at the end, after ${s.tick …
+    352|       expect(p.said, 'the page threw nothing').toEqual([]);
+ ❯ onceMore tests/hands/once-more.mjs:25:12
+ ❯ tests/hands/zz-route-gap.test.mjs:296:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  06:49:41
+   Duration  113.60s (transform 959ms, setup 0ms, import 2.31s, tests 111.06s, environment 0ms)
+

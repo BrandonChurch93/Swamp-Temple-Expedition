@@ -1,0 +1,42 @@
+WHO: hands_builder
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 on agent/hands-route-emulator; the tree's state: ?? tests/hands/route-emulator.test.mjs;
+COMMAND: TMPDIR=/dev/shm/hands-suite/tmp npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/route-emulator.test.mjs 
+RC: 1
+START: 10:44:20 PM MT; END: 10:47:46 PM MT, Dec 10, 2026 (from the clock)
+WHERE: the plain tree; out/work/test-hands-route alone a link into shared memory, the disk having 169M free; TMPDIR in shared memory
+--- raw output (colour codes taken out; lines cut at 900 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > fits the stone disc into the socket of the round door and turns it home, with both controllers and nothing else
+the disc in a session: handed over at tick 13137, 2 s before the take fits it; walked 97 ticks; his head 0.543 m from the socket's middle as he lets go; the table at gate.fitted, the disc done, tick 13235
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > fits the stone disc into the socket of the round door and turns it home, with both controllers and nothing else
+the disc in a session: turned home in 32 ticks; the table at gate.open, tick 13267; page errors 0
+
+ ❯  others  tests/hands/route-emulator.test.mjs (2 tests | 1 failed) 201021ms
+     ✓ fits the stone disc into the socket of the round door and turns it home, with both controllers and nothing else  153379ms
+     × takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+TypeError: Cannot read properties of undefined (reading 'find')
+ ❯ tests/hands/route-emulator.test.mjs:278:62
+    276|
+    277|   it('takes the idol and comes out to the boat with it in his hand: th…
+    278|     const idol = tools.find((t) => t.id === world.table.acts.find((a) …
+       |                                                              ^
+    279|     expect(idol, 'the last act of the table needs a thing in the hand'…
+    280|     const takeTick = taken.first[idol.id];
+ ❯ tests/hands/route-emulator.test.mjs:278:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  05:44:21
+   Duration  204.02s (transform 957ms, setup 0ms, import 2.75s, tests 201.02s, environment 0ms)
+
+test builds: left for its builder, the file ended red: out/work/test-hands-route (tests/hands/route-emulator.test.mjs)

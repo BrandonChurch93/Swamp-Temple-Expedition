@@ -1,0 +1,48 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/zz-route-gap.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: handed over at tick 38450; the idol taken at tick 38451, his head 0.000 m from it; the table at escape.logrun; the take went out in 6880 ticks over 531 points
+the way out in a session: the page stood at tick 38450 after 29.2 s; the idol in his hand after 44.1 s
+
+stdout | tests/hands/zz-route-gap.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: escape.forecourt at tick 38601, 150 ticks from the idol; point 266 of 530; set back 0 times
+
+stdout | tests/hands/zz-route-gap.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: escape.flight at tick 38796, 345 ticks from the idol; point 288 of 530; set back 0 times
+
+stdout | tests/hands/zz-route-gap.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: 450 ticks from the idol in 115.5 s (the take: 6880 ticks); went back to an earlier point of the way 0 times; the table at escape.flight (the take ends at escape.away); the idol hand; his feet 0.02,0.00,6.57; point 300 of 530
+the way out in a session, the states: escape.logrun@38451 escape.forecourt@38601 escape.flight@38796
+the way out in a session: page errors 0
+
+ ❯  others  tests/hands/zz-route-gap.test.mjs (2 tests | 1 failed | 1 skipped) 204333ms
+     ↓ fits the stone disc into the socket of the round door and turns it home, with both controllers and nothing else
+     × takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends 159735ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/hands/zz-route-gap.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+AssertionError: the table at the end, after 450 ticks: expected 'escape.flight' to be 'escape.away' // Object.is equality
+
+Expected: "escape.away"
+Received: "escape.flight"
+
+ ❯ tests/hands/zz-route-gap.test.mjs:351:89
+    349|       console.log(`the way out in a session: page errors ${p.said.leng…
+    350|       expect(placeOf(s, idol.id), `the ${idol.id} at the end`).toBe('h…
+    351|       expect(s.walker.table.at, `the table at the end, after ${s.tick …
+       |                                                                                         ^
+    352|       expect(p.said, 'the page threw nothing').toEqual([]);
+    353|     }, again);
+ ❯ onceMore tests/hands/once-more.mjs:25:12
+ ❯ tests/hands/zz-route-gap.test.mjs:296:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  06:54:56
+   Duration  207.06s (transform 1.03s, setup 0ms, import 2.54s, tests 204.33s, environment 0ms)
+

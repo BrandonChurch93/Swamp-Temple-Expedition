@@ -1,0 +1,107 @@
+WHO: hands_builder
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 on agent/hands-route-emulator; the tree's state: ?? tests/hands/route-emulator.test.mjs;
+COMMAND: TMPDIR=/dev/shm/hands-suite/tmp npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/route-emulator.test.mjs -t takes the idol
+RC: 1
+START: 11:26:43 PM MT; END: 11:49:32 PM MT, Dec 10, 2026 (from the clock)
+WHERE: the plain tree; out/work/test-hands-route alone a link into shared memory, the disk having 167M free; TMPDIR in shared memory
+--- raw output (colour codes taken out; lines cut at 900 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: handed over at tick 34152; the idol taken at tick 34259, his head 0.985 m from it; the table at escape.altar; the take went out in 6880 ticks over 531 points
+the way out in a session: the page stood at tick 34152 after 28.6 s; the idol in his hand after 47.9 s
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: escape.heart at tick 34319, 60 ticks from the idol; point 12 of 530; set back 0 times
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: escape.flooded at tick 34709, 450 ticks from the idol; point 47 of 530; set back 0 times
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 35459, 1200 ticks from the idol in 106.3 s; his feet 0.39,-2.00,-31.58, 1.12 m from point 93 of 530; the table at escape.flooded
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: escape.roots at tick 35699, 1440 ticks from the idol; point 111 of 530; set back 0 times
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 36659, 2400 ticks from the idol in 166.2 s; his feet 0.00,0.00,-14.35, 1.06 m from point 186 of 530; the table at escape.roots
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: escape.logrun at tick 36779, 2520 ticks from the idol; point 194 of 530; set back 0 times
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 37859, 3600 ticks from the idol in 233.4 s; his feet -1.16,0.00,-0.57, 1.50 m from point 267 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 39059, 4800 ticks from the idol in 336.6 s; his feet -1.21,0.00,-0.48, 1.42 m from point 267 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 40259, 6000 ticks from the idol in 420.6 s; his feet -1.21,0.00,-0.46, 1.59 m from point 268 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 41459, 7200 ticks from the idol in 499.5 s; his feet -1.21,0.00,-0.46, 1.59 m from point 268 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 42659, 8400 ticks from the idol in 578.6 s; his feet -1.21,0.00,-0.46, 1.59 m from point 268 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 43859, 9600 ticks from the idol in 657.3 s; his feet -1.21,0.00,-0.46, 1.59 m from point 268 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 45059, 10800 ticks from the idol in 737.2 s; his feet -1.21,0.00,-0.46, 1.59 m from point 268 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 46259, 12000 ticks from the idol in 829.0 s; his feet -1.21,0.00,-0.46, 1.59 m from point 268 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 47459, 13200 ticks from the idol in 908.3 s; his feet -1.21,0.00,-0.46, 1.59 m from point 268 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 48659, 14400 ticks from the idol in 987.9 s; his feet -1.21,0.00,-0.46, 1.59 m from point 268 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 49859, 15600 ticks from the idol in 1067.1 s; his feet -1.21,0.00,-0.46, 1.59 m from point 268 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 51059, 16800 ticks from the idol in 1145.7 s; his feet -1.21,0.00,-0.46, 1.59 m from point 268 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: tick 52259, 18000 ticks from the idol in 1222.8 s; his feet -1.21,0.00,-0.46, 1.59 m from point 268 of 530; the table at escape.logrun
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: 18780 ticks from the idol in 1273.0 s (the take: 6880 ticks); went back to an earlier point of the way 0 times; the table at escape.logrun (the take ends at escape.away); the idol hand; his feet -1.21,0.00,-0.46; point 268 of 530
+the way out in a session, the states: escape.altar@34259 escape.heart@34319 escape.flooded@34709 escape.roots@35699 escape.logrun@36779
+the way out in a session: page errors 0
+
+ ❯  others  tests/hands/route-emulator.test.mjs (2 tests | 1 failed | 1 skipped) 1365821ms
+     ↓ fits the stone disc into the socket of the round door and turns it home, with both controllers and nothing else
+     × takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends 1320949ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+AssertionError: the table at the end, after 18780 ticks: expected 'escape.logrun' to be 'escape.away' // Object.is equality
+
+Expected: "escape.away"
+Received: "escape.logrun"
+
+ ❯ tests/hands/route-emulator.test.mjs:362:89
+    360|       console.log(`the way out in a session: page errors ${p.said.leng…
+    361|       expect(placeOf(s, idol.id), `the ${idol.id} at the end`).toBe('h…
+    362|       expect(s.walker.table.at, `the table at the end, after ${s.tick …
+       |                                                                                         ^
+    363|       expect(p.said, 'the page threw nothing').toEqual([]);
+    364|     }, again);
+ ❯ onceMore tests/hands/once-more.mjs:25:12
+ ❯ tests/hands/route-emulator.test.mjs:296:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  06:26:44
+   Duration  1368.22s (transform 825ms, setup 0ms, import 2.20s, tests 1365.82s, environment 0ms)
+
+test builds: left for its builder, the file ended red: out/work/test-hands-route (tests/hands/route-emulator.test.mjs)

@@ -1,0 +1,43 @@
+// A scratch of the hands (git-ignored; laid in tests/hands for one run and moved out after): where the last gap of
+// the round door lies, where the side that steers into it stands, and how the take went through. Read by code.
+import { it } from 'vitest';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { buildOf as performBuild } from '../../src/perform/numbers.ts';
+import { worldOf } from '../../src/perform/perform-node.ts';
+import { perform } from '../../src/perform/take.ts';
+import { UNIT as GATE, gapPoint, shutRows } from '../../src/scenes/gate/system.ts';
+import { gapSteer } from '../../src/scenes/escape/system.ts';
+
+const config = readConfig();
+const world = worldOf(rootPath());
+const f = (p) => p.map((v) => Number(v).toFixed(2)).join(',');
+it('the gap, by code', () => {
+  const rows = [];
+  let was = '';
+  const stuck = [Number(process.env.STUCK_X), Number(process.env.STUCK_Z)];
+  const performed = perform(world, performBuild(world).wholeTake, world.sources.config.seed, (before, inputs, state) => {
+    const at = state.walker.table.at;
+    if (at !== was) { console.log(`at ${at} from tick ${state.tick}; feet ${f(state.walker.feet)}`); was = at; }
+    if (at === shutRows(world).follows || rows.length) {
+      if (rows.length < 100000) rows.push({ tick: state.tick, at, feet: [...state.walker.feet], yaw: state.walker.rig?.yawDeg, inputs: JSON.stringify(inputs).slice(0, 260), gate: JSON.stringify(state.slots[GATE]).slice(0, 300) });
+    }
+  });
+  const shut = config.units[GATE].build.shut;
+  console.log(`gate.build.shut: ${JSON.stringify(shut).slice(0, 600)}`);
+  console.log(`escape.build.gapSteerInM: ${config.units.escape.build.gapSteerInM}; walk: stepLengthM ${config.walk.stepLengthM}; body ${JSON.stringify(config.walk.body ?? config.walk.build?.body ?? null).slice(0, 200)}`);
+  for (const by of [-1, 0, 1, 2]) console.log(`gapPoint(${by}): ${f(gapPoint(world.sources, by))}`);
+  const steer = gapSteer(world);
+  console.log(`the steering side: ${JSON.stringify(steer).slice(0, 400)}`);
+  console.log(`rows from ${shutRows(world).follows}: ${rows.length}; the take ends at ${performed.played.state.walker.table.at} after ${performed.played.ticks} ticks`);
+  // The take near the place where the session's walker stood still, and each 30th tick through the state that follows.
+  let near = null;
+  for (const r of rows) { const d = Math.hypot(r.feet[0] - stuck[0], r.feet[2] - stuck[1]); if (!near || d < near.d) near = { d, r }; }
+  console.log(`the take's nearest to ${stuck}: ${near.d.toFixed(2)} m at tick ${near.r.tick}, feet ${f(near.r.feet)}`);
+  let last = null;
+  for (const r of rows) {
+    if (r.at !== shutRows(world).follows && last && last.at !== shutRows(world).follows && r.tick % 120) continue;
+    if (r.at === shutRows(world).follows && r.tick % 30 && Math.abs(r.tick - near.r.tick) > 3) { last = r; continue; }
+    console.log(`t ${r.tick} ${r.at} feet ${f(r.feet)} yaw ${Number(r.yaw).toFixed(1)} in ${r.inputs} gate ${r.gate}`);
+    last = r;
+  }
+}, 600000);

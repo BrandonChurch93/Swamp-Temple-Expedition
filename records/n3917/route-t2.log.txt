@@ -1,0 +1,42 @@
+WHO: hands_builder
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 on agent/hands-route-emulator; the tree's state: ?? tests/hands/route-emulator.test.mjs;
+COMMAND: TMPDIR=/dev/shm/hands-suite/tmp npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/route-emulator.test.mjs -t takes the idol
+RC: 1
+START: 10:48:05 PM MT; END: 11:14:22 PM MT, Dec 10, 2026 (from the clock)
+WHERE: the plain tree; out/work/test-hands-route alone a link into shared memory, the disk having 169M free; TMPDIR in shared memory
+--- raw output (colour codes taken out; lines cut at 900 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+the way out in a session: handed over at tick 34152; the idol taken at tick 34259, his head 0.985 m from it; the table at escape.altar; the take went out in 6880 ticks over 531 points
+
+stderr | tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+ended by the machine and run once more: page.evaluate: Target page, context or browser has been closed
+
+ ❯  others  tests/hands/route-emulator.test.mjs (2 tests | 1 failed | 1 skipped) 1564606ms
+     ↓ fits the stone disc into the socket of the round door and turns it home, with both controllers and nothing else
+     × takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends 1500089ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/hands/route-emulator.test.mjs > the route in a session of the headset emulator, where the hands carry the way on > takes the idol and comes out to the boat with it in his hand: the head turned to the way, the stick pushed, no run, and the table ends where the take's ends
+Error: Test timed out in 1500000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/hands/route-emulator.test.mjs:277:3
+    275|   }, TEST_MS);
+    276|
+    277|   it('takes the idol and comes out to the boat with it in his hand: th…
+       |   ^
+    278|     const idol = tools.find((t) => t.id === world.table.areas.flatMap(…
+    279|     expect(idol, 'the last act of the table needs a thing in the hand'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  05:48:09
+   Duration  1572.79s (transform 1.46s, setup 0ms, import 7.79s, tests 1564.61s, environment 0ms)
+
+test builds: left for its builder, the file ended red: out/work/test-hands-route (tests/hands/route-emulator.test.mjs)
