@@ -67,3 +67,79 @@ The change touches what the page loads (`src/world/index.ts` reads the built she
 
 - No merge of main; no statement yet through look's `wetRoomOf` and `waterDrawnOf`: that waits for look's mend and the deputy's word.
 - No words in ASSETS.md or RECIPE.md for the two rows.
+
+---
+
+# Second commit: the heart's case brought to the lead's ruling of 12:13 AM (note n3993)
+
+Written 12:20 AM MT, Dec 11, 2026, by the clock. New head of `agent/hero-heart-water`: `93f507bc4f67c5340c586cee0dad069af1b5e42e`, the second commit, on `648792c94`. Main is not merged in. What stands above this line describes the first commit; where the two differ, this part holds.
+
+## The exception
+
+The fault "it reads built and no made file is handed in for it" (main's line 96, word for word on the branch) gains one exception: a row whose part the heart draws at rest as a built sheet of water and nowhere as a stand-in. It is decided with the scenes check's own helper of ruling W3, `builtSheetsOf` (exported by `tests/scenes/checks.ts`), less any part that `standInsOf` gives. One line of code and two of comment stand before main's line 96; such a row that names a script is not excused.
+
+What the first commit had and this one takes out again: the rule that a water's row must read built, by code, inside the heart's case, with its broken copy, and the wider type of the config read on main's line 92. That rule is held by my new case with the scenes check's `partsFaults`, both ways, where it was already.
+
+## (a) Main's lines beside the branch's, compared by code
+
+From `heart-water-n3983/lines-a.txt` (whole lines of `src/scenes/heart/heart.test.ts` at e7569ee2e, the same file on eaee7d9e0):
+
+- main 97 to 99: word for word, unbroken, at the branch's lines 113 to 115.
+- main 105 to 109: word for word, unbroken, at the branch's lines 121 to 125.
+- main 117 to 120: word for word, unbroken, at the branch's lines 139 to 142.
+- Lines of main 86 to 120 that differ: 94 (`builtFaults` takes the admitted rows, by default those the helper gives) and 115 (the line that builds the file held against the layout's list: the two waters are read as the rows they began as, as every row of a made file already is).
+- Lines of main outside 86 to 120 that differ: 9 (the import from `src/core/draw.ts`) and 39 (`greyOf`).
+
+## (b) and (c) The two negatives, after main's line 109
+
+- (b) A row with no made file that is no such water, made to read built: the heart's file holds no row without a made file but the two waters, so the copy adds a water's own row under an id the heart draws nothing for (`heart.no-such-part`). It is caught, by the old fault's own words, and nothing else is named.
+- (c) With the exception withheld (`builtFaults` given no admitted row), each water's row, reading built, is caught by the old fault's own words.
+- Beside them: the rows the helper admits are the heart's two waters of the layout and no other.
+
+## (d) The row's note
+
+A row has no key for a note. It stands in the row's name: the layout's name, then "(first pass, unjudged: handed in as a built sheet of water by builtWaterOf)". My new case pins both names. The tools' check reads a name against the layout only for an ended row (`layoutSaysOf`); the heart's case holds the layout's list with the two rows read as they began. None of the cases run by node broke (below). I found no row of far's that carries a note in any parts.json on the 40 newest branches, so the form is mine. The comment in `src/scenes/heart/draw.ts` stands too. The unit's number is not touched.
+
+UNKNOWN: whether the page file reads a row's name; it was not run by me.
+
+## (e) Lines added and removed against main (git diff --numstat e7569ee2e 93f507bc4)
+
+| File | Added | Removed |
+|---|---|---|
+| `src/scenes/heart/heart.test.ts` | 26 | 4 |
+| `tests/scenes/hero-waters.test.ts` | 6 | 4 |
+| `tests/scenes/hero-heart-water.test.ts` (new) | 81 | 0 |
+| `src/scenes/heart/draw.ts` | 5 | 2 |
+| `src/scenes/heart/parts.json` | 24 | 8 |
+| `parts/PARTS.json` (by `npm run parts`) | 82 | 58 |
+
+`heart.test.ts`, +26 -4: main 9 (import: -1 +1); +1 (import of `builtSheetsOf`); +3 (comment); main 39 (`greyOf`: -1 +1); +5 (the grey sheets of water, their parts, the rows the helper admits); +4 in the first test (each built sheet pinned once at its stand-in sheet's place and shape, nowhere as a stand-in or model); main 94 (-1 +1); +3 before main 96 (the exception); +6 after main 109 (the negatives); main 115 (-1 +1). The whole: `heart-water-n3983/edits-head2.diff`.
+
+`hero-waters.test.ts` is as in the first commit.
+
+## The numbers at the second head
+
+| What | Log | RC | Count | Seconds |
+|---|---|---|---|---|
+| My two cases and the heart's folder, at 93f507bc4 | `cases-head2.log` | 0 | 50 of 50, 6 files | 4.63 |
+| The same with the parts, gate and page-lines cases, on the tree of 93f507bc4 before the commit | `cases-2.log` | 0 | 205 of 205, 13 files | 6.84 |
+| tsc at 93f507bc4 | `tsc-head2.log` | 0 | | 2 |
+| `npm run parts -- --check` at 93f507bc4 | `parts-check-head2.log` | 0 | 25 stand-in, 320 built, 0 fallback, 2 ended | 1 |
+| Wide at 93f507bc4 | `wide-head2-stopped.log` | none | STOPPED by me for the merge below: 177 cases passed, none red, not a whole run | |
+
+---
+
+# Third commit: far's row merged in (note n3997)
+
+Written 12:39 AM MT, Dec 11, 2026, by the clock. New head of `agent/hero-heart-water`: `c8889db8082c0bdeb562087e5cdb9d3c74f82f91`, the merge of `agent/scenes-far-lit` `29c4bbf54` into `93f507bc4` (merged, not rebased). Main was not merged (it stood at `686be71fb` at the fetch before the merge).
+
+The one conflict was `parts/PARTS.json`, which both sides wrote. It is settled by `npm run parts` and nothing by hand. The tool reads the register on disk, so it was begun once from far's side and once from mine (`merge-parts-from-theirs.log`, `merge-parts-from-ours.log`): the two registers are the same file, compared by `cmp`. Counts: "26 stand-in, 320 built, 0 fallback, 2 ended" (the branch's 25 and far's one row more).
+
+| What | Log | RC | Count | Seconds |
+|---|---|---|---|---|
+| `npm run parts -- --check` | `parts-check-head3.log` | 0 | "reads as the lists give it" | 1 |
+| tsc | `tsc-head3.log` | 0 | | 2 |
+| My two cases, the heart's folder, the parts, gate and page-lines cases | `cases-head3.log` | 0 | 205 of 205, 13 files | 6.54 |
+| Wide (the same list of folders and files as the first wide run) | `wide-head3.log` | 0 | 1096 of 1096 | 595.38 |
+
+The page file was not run by me. Nothing is marked complete; the unit's number is not touched.

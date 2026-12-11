@@ -1,0 +1,270 @@
+WHO: hero_second_builder
+HEAD: 93f507bc4f67c5340c586cee0dad069af1b5e42e (local branch hero-heart-water; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run src/scenes tests/scenes tests/creatures src/hands src/core/draw.test.ts tests/core/standins.test.ts tests/core/frame-list.test.ts tests/core/record-list.test.ts tests/core/page-lines.test.ts tests/tools/parts.test.mjs tests/tools/parts-hash.test.mjs tests/tools/parts-planned.test.mjs tests/tools/gate-phase2.test.mjs tests/tools/gate-phase3.test.mjs tests/tools/frame-list.test.mjs src/world --reporter=default
+started: 12:19:08 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on
+Slower: pace 0.5: 58254 ticks of his; set-backs in the fight [[49484,"The spider","roots.opening"],[52152,"The spider","roots.rears"]]; of all 4; states [{"state":"roots.cutWebs","tick":45255,"times":3},{"state":"roots.rears","tick":47464,"times":7},{"state":"roots.opening","tick":47533,"times":6},{"state":"roots.fallen","tick":55158,"times":1},{"state":"roots.far","tick":58013,"times":1}]; ended in roots.far; stopped by null
+
+stdout | tests/scenes/near-held.test.ts > a person who walks wrong in the near half > is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back
+near-held: 26 take-overs by 8 turns: {"on the way":36,"back on the way":160,"set back":12,"HELD":0}; the most steps aside or back in one: 3
+
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Usual: walk's person beside the whole take fells the spider, is set back nowhere in the fight, and the spider's slot carries no count at any tick of his
+Usual: {"fell":23545,"hits":13,"setBacks":[],"counted":0,"ticks":23575}
+
+ ✓  others  tests/scenes/near-held.test.ts (3 tests) 132035ms
+     ✓ is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back  102640ms
+     ✓ the check can fail: with no W on the way back, the same person is held wherever he stood off the way  29389ms
+stdout | tests/creatures/whole-take.test.ts > the alligator's giving way and the performer's whole walk > Landing: the animal of the arrival lies afloat at its rest, its swim in ended, by the tick the performer stands on the landing platform
+LANDING the animal lies at its rest from tick 775; the performer stands on the platform from tick 1214
+
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Sums: the whole take in the world as built and in a world whose count never comes is one take: as many ticks, the same sum, the same last state; no tick of it carries a count
+Sums: as built 41152 ticks, inputs 8d7cc759257ec035b8a4aadadd9ab92b44155c20bbb58cd5ce71ccbad1f81508, last state f3ce60081a0019d464060112e898ca0a8501d69b8e6d4ae0dc052fc24a3e9f9e, events fb33cafa6605fdd807aaf83bf38bedf1657a521df24688ef81509b4536c3fa71; with the count that never comes 41152 ticks, inputs 8d7cc759257ec035b8a4aadadd9ab92b44155c20bbb58cd5ce71ccbad1f81508, last state f3ce60081a0019d464060112e898ca0a8501d69b8e6d4ae0dc052fc24a3e9f9e, events fb33cafa6605fdd807aaf83bf38bedf1657a521df24688ef81509b4536c3fa71
+
+ ✓  others  tests/creatures/spider-mercy-person.test.ts (3 tests) 132914ms
+     ✓ Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on  57589ms
+     ✓ Usual: walk's person beside the whole take fells the spider, is set back nowhere in the fight, and the spider's slot carries no count at any tick of his  32303ms
+     ✓ Sums: the whole take in the world as built and in a world whose count never comes is one take: as many ticks, the same sum, the same last state; no tick of it carries a count  43018ms
+stdout | tests/creatures/whole-take.test.ts > the escape's two hand the water their marks (kit/addenda/009, rule 9; the lead's note n2590, point 3) > Marks: each of the two hands one mark at every tick the walk's timetable has it draw a wake, and none at its rest before or once it is under
+Escape: the beat of the two runs from tick 39913 to 41152. alligator.big: a mark at each of 180 ticks, 40398 to 40577, strength 1.000 falling to 0.011, top speed 2.848 m/s; alligator.second: a mark at each of 180 ticks, 40398 to 40577, strength 1.000 falling to 0.011, top speed 2.672 m/s.
+
+stdout | tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Usual: walk's person beside the whole take fells the spider and is set back nowhere
+Usual: {"takeCut":21291,"cut":20709,"drop":20949,"takeFell":23546,"fell":23545,"hits":13,"setBacks":[],"ticks":23576}
+
+ ✓  others  tests/creatures/alligator-gives-way.test.ts (5 tests) 120695ms
+     ✓ the shared standing: a list that begins by standing is handed the state and the watch of a walker stepped alone from the preset; broken: a standing one tick short is another  4400ms
+     ✓ First: in no list does a shown alligator meet the walker; it goes under tick by tick and keeps along its line  2760ms
+     ✓ Second: with the alligator left out of the world the same inputs move the walker the same way, tick for tick  5100ms
+     ✓ Fifth: at the tick an alligator comes to be shown, no walker in the water is nearer to it than its number  12226ms
+stdout | tests/creatures/whole-take.test.ts > the alligator drawn higher at its rest and the performer's whole take > Sum: the take has the same count of ticks, the same sum and the same last state with restUpM and escapeDrawnDownM and with 0 in their place
+REST UP AND THE TAKE: with restUpM 0.04 and escapeDrawnDownM 0.02: 41152 ticks, sum 04e45ef8632cffdb1c8c3a3e4dc57d323063faeb91ae6a8575228addcb45ea21; with 0: 41152 ticks, sum 04e45ef8632cffdb1c8c3a3e4dc57d323063faeb91ae6a8575228addcb45ea21
+
+ ✓  others  tests/creatures/whole-take.test.ts (24 tests) 290526ms
+     ✓ Beside: no part of the fallen spider is nearer to the performer's middle line than half his body and the lead's 0.1 m  9885ms
+     ✓ Beside, broken: a spider that falls where it stood lies on his way  10037ms
+     ✓ Clear: no part of it is inside a solid as it falls and as it lies  38457ms
+     ✓ Reach: no leg is short of its foot as it falls and as it lies  6751ms
+     ✓ Still: once settled it lies the same to the end of the take  7050ms
+     ✓ Still, broken: a run in which it is back on its feet at one later tick  3828ms
+     ✓ Sum: the take has the same count of ticks, the same sum and the same last state with restUpM and escapeDrawnDownM and with 0 in their place  44278ms
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+N3848 GAP places 44; through 44; stood 0; set back 0; most ticks 866 from x 1.05 z -1.35; heading 180
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them
+N3848 GAP close: places 35 from -0.04 m to 0.30 m beside the line; through 35; not through 0; most ticks 136 from 0.30 m
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap
+N3848 GAP term 1: states 72, the side in escape.logrun alone; presets 10, of them 0 in that state
+
+stdout | tests/creatures/spider-late.test.ts > the fight runs from the spider's own drop: walk's person as he is, and one who cuts the webs late, both fell it > Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not
+Late: stands 1182 ticks longer from index 20064: {"takeCut":22473,"cut":21891,"drop":22131,"takeFell":24728,"fell":24727,"hits":13,"setBacks":[],"ticks":24758}
+
+ ✓  others  tests/creatures/spider-late.test.ts (2 tests) 95518ms
+     ✓ Usual: walk's person beside the whole take fells the spider and is set back nowhere  32052ms
+     ✓ Late: beside a take that stands longer before its cut, he cuts the webs that many ticks after the take as it is, fells the spider and is set back nowhere; Broken: cut off before the first hit, he does not  63464ms
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side
+N3848 GAP term 5: ways 22; places looked at 380; in the corridor's width 309, S back out from 309; in the gap's lane 71, S back out from 2 with the side and 2 without it
+N3848 GAP term 5 lane: from x -1.050 z -1.350: with the side out at x -1.050 z -1.372; without it out at x -1.050 z -1.372
+N3848 GAP term 5 lane: from x -1.050 z -0.990: with the side out at x -1.050 z -1.350; without it out at x -1.050 z -1.350
+N3848 GAP term 5 lane: from x -1.084 z -0.595: with the side stood at x -1.084 z -0.877; without it stood at x -1.084 z -0.877
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line
+N3848 GAP without the side: places 44; not through 44
+
+ ✓  others  src/scenes/escape/gap.test.ts (8 tests) 51323ms
+     ✓ takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere  7225ms
+     ✓ takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them  1530ms
+     ✓ term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood  3292ms
+     ✓ term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side  25997ms
+     ✓ fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line  12994ms
+ ✓  others  src/scenes/escape/slow.test.ts (6 tests) 46875ms
+     ✓ rises slower after each set-back in a room, by the config's share a set-back, and no slower than the config's least share of the room's own rise  28640ms
+     ✓ sets back a person who holds his keys a quarter of the time at his first try in every room, and has him through by his third  9274ms
+     ✓ has a person who holds his keys a third of the time through every room by his third try  3305ms
+     ✓ fails on a broken copy: a water that every try finds at the room's own rise, as it was before the note  5606ms
+ ✓  others  src/hands/far-words.test.ts (1 test) 92406ms
+   ✓ the far words of a thing that was let go do not lie across the thing, from where he stands and from further back  92404ms
+ ✓  others  src/hands/arm.test.ts (3 tests) 46791ms
+ ✓  others  src/scenes/escape/made.test.ts (9 tests) 44336ms
+     ✓ is drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof's hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in  358ms
+     ✓ holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table's and inside the area it names, off the walker's way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught  707ms
+     ✓ hands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught  42249ms
+     ✓ with the wave's file drawn the made files of the blocks and the boat stand, at every state, at every stage of the fall and at every place of the boat, exactly where they stood before the wave had a file, and the wave alone stands otherwise; a drawing that moves them as the wave is moved, one that leaves one of them out and a try in which the wave is never drawn beside them are caught  598ms
+ ✓  others  src/scenes/logrun/walk.test.ts (5 tests) 43372ms
+     ✓ goes from the sill of the log run to the boat with no fault and no set-back, each act of the table in the outline's order, each act on a thing reported once by its one reporter  8592ms
+     ✓ finds a fault at once on a broken copy: a folder that reports its act twice, one that reports none, and hands that report none  409ms
+     ✓ finds a fault on a broken copy of the water: an escape whose water stands at a room's own height at once when he comes into it, as the blockout had it, and one whose sheet is at the room's floor at once, as it stood before the ruling of 11:18  14113ms
+     ✓ finds a fault on a broken copy of the sheet at the round door: an escape whose sheet is gone at the tick he is through the gap, as it stood before the ruling of 11:58, and one whose sheet stays when the door is shut for good  13501ms
+     ✓ takes an act that changes no state, reported by another system beside the hands' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so  6751ms
+ ✓  others  src/scenes/landing/boat-way.test.ts (4 tests) 45026ms
+     ✓ brings a person who only holds W to the dock: from the first tick, from tick 22 and from the middle of the glide, with the view untouched and turned up to 30 degrees to either side, and never off the boat before its rest  23506ms
+     ✓ brings a person who holds W only from the boat's rest to the dock: with the view untouched, to 10 degrees to the right and to 30 to the left  18073ms
+     ✓ finds a broken copy: with the floor of the glide as wide as the way, or the way as wide as the hull, a person who holds W does not come to the dock  3438ms
+ ✓  others  src/scenes/escape/escape.test.ts (68 tests) 34354ms
+     ✓ fails on a broken copy: a drawing that has the wave at rest in every state, and one that has it from the run into the forecourt, as it was built before addendum 009  472ms
+     ✓ has the wave in the scene from the boarding on: once in every state the boat is carried in, and first in the tick he boards  724ms
+     ✓ gets a walker who stands in a room at about twice the room's time, puts him back, and starts again from the room's height  1944ms
+     ✓ gets a walker too who waits on the point a room puts him back to, in the state the row leads to: at the altar and at the stair's top as in the other rooms  1663ms
+     ✓ fails on a broken copy: a water that rises only in the states of the obstacle, as the blockout had it  2268ms
+     ✓ fails on a broken copy: a water that never rises, and one that is not put back  852ms
+     ✓ moves at once nowhere and never falls, into every room after the first, and is at the room's floor when its climb is over  816ms
+     ✓ fails on a broken copy: a water that stands at the room's own height at once when he comes in, as the blockout had it; one at the floor at once; and one with no climb  2501ms
+     ✓ sets back a walker who stands still from his coming into a room at about twice the room's time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works)  1835ms
+     ✓ never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first, the log run by the lane beside its dead logs  3442ms
+     ✓ fails on a broken copy: a water that rises at its rate whether he moves or not  1603ms
+     ✓ fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18  951ms
+     ✓ sets back a walker who turns back after his coming into a room, to that room's point, in every room after the first (kit/03-METHOD.md, Rooms that break)  3302ms
+     ✓ fails on a broken copy: a water that holds while he is behind the point of the room he came into  4521ms
+     ✓ gives the cue of a block that falls into water once, in the tick it goes from over the sheet to not over it, from the sheet's top there, where water stands over the floor; and none at the floor after it  316ms
+     ✓ fails on a broken copy: a system that gives none; one that gives the cue as the fall starts, as the table had it at the act; one that gives the floor's cue into water; one that gives both into water; one that gives it in every tick of the fall; and one that gives it from the walker's feet  696ms
+     ✓ fails on a broken copy: a boat that waits in every state, as it was built; one a state early; one a state late; a floor left under the way in; a reach left; a switch that never falls  656ms
+     ✓ waits until the walker steps onto it, reports the boarding once, and carries him along its line to the last state of the table  482ms
+     ✓ fails on a broken copy: a system that reports nothing, and a boat that is not moved  806ms
+     ✓ fails on a broken copy: a system that gives none; one that gives all three at the boarding, as the table had them before addendum 009; one that gives the second a second early; and one that gives the first in every tick  2112ms
+stdout | src/hands/order.test.ts > every thing is taken by closed grips, first in the state it is found in and in the order of the walk, and none is left behind
+The order of the take (41152 ticks, 53 states of the table passed, the last is escape.away):
+tick 1766, landing.dock: the machete goes from found to hand (held by main; grips closed: main)
+tick 2017, landing.dock: the lantern goes from found to hand (held by other; grips closed: other)
+tick 7506, crossing.shallows: the machete goes from hand to rides
+tick 7578, crossing.shallows: the lantern goes from hand to rides
+tick 8410, crossing.shallows: the disc goes from found to hand (held by main and other; grips closed: main and other)
+tick 9312, causeway.vines: the disc goes from hand to down
+tick 9409, causeway.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 9751, causeway.open: the machete goes from hand to rides
+tick 10172, causeway.open: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 11593, gate.vines: the disc goes from hand to down
+tick 11713, gate.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 12073, gate.socket: the machete goes from hand to rides
+tick 12923, gate.socket: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 13257, gate.fitted: the disc goes from hand to done
+tick 14182, logrun.sill: the machete goes from rides to hand (held by main; grips closed: main)
+tick 14248, logrun.sill: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 24852, flooded.foot: the lantern goes from hand to rides
+tick 32702, heart.freed: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 34016, heart.freed: the lantern goes from hand to rides
+tick 34102, heart.freed: the machete goes from hand to rides
+tick 34272, escape.altar: the idol goes from found to hand (held by main; grips closed: main)
+
+ ✓  others  src/hands/order.test.ts (1 test) 40734ms
+   ✓ every thing is taken by closed grips, first in the state it is found in and in the order of the walk, and none is left behind  40733ms
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look
+alligator, judged tick: 479 (7.983 s after the preset); the row is ticks 472 to 493, the walker's stop ticks 0 to 479, both ticks 472 to 479; of the skin's points 0.73732 show from S02 and 0.62009 show from LOOK.
+
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before
+Never, a walker set back in roots.rears: set-backs at 585, 1171, 1757, 2343, 2929; a visit: webs 89, drop 54, land 24, come 321, rear 90, strike 7, webs 1
+Never, a walker set back in roots.opening: set-backs at 798, 1597, 2396, 3195, 3994; a visit: webs 89, drop 54, land 24, come 321, rear 33, strike 30, standOff 150, rear 90, strike 7, webs 1
+
+stdout | tests/creatures/alligator-judged.test.ts > the alligator at the judged tick of the broken end > lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under
+alligator, judged: dry points 1076; all of them show right of the deck (x over 0.7000000000000003) from the cameras of S02 and LOOK (views boardwalk.test, boardwalk.look) from tick 472 (7.87 s) to tick 493 (8.22 s) after the preset; of the whole skin 83.1 and 76.2 percent show at the last of them.
+
+ ✓  others  tests/creatures/alligator-judged.test.ts (2 tests) 25548ms
+     ✓ is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look  12287ms
+     ✓ lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under  13258ms
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them
+Count: at the rear set-backs at 585, 1171 of 4172 ticks; out of the opening at 798, 1597 of 4598 ticks
+
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes
+Hits: after 2 set-backs and 3000 ticks of waiting it falls 413 ticks on; the table tells the hit 10 times, in the world whose count never comes 10 times
+Hits: after 2 set-backs and 3000 ticks of waiting it falls 316 ticks on; the table tells the hit 10 times, in the world whose count never comes 10 times
+
+ ✓  others  tests/creatures/spider-mercy.test.ts (5 tests) 29375ms
+     ✓ Before: until the count comes the fight is the kit's, tick for tick the fight of a world whose count never comes  7386ms
+     ✓ Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before  7512ms
+     ✓ Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them  4134ms
+     ✓ Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes  7386ms
+     ✓ Anew: a new visit counts anew; a walker who passes at once carries no count at any tick  2953ms
+ ✓  others  tests/scenes/hands-on.test.ts (4 tests) 29472ms
+     ✓ is walked from the boat through the round door: every act that names a thing is reported once, by its owner, and none is refused  4028ms
+     ✓ hands over no shape for a thing the hands take in the near half: the hands have it lying, and their own measure takes it  465ms
+     ✓ does not cut the curtain for a walker who took no tool: his swings cut nothing and the vines stop him  23930ms
+     ✓ counts the swings of the hand that holds the machete, whichever hand it is  1045ms
+ ✓  others  tests/creatures/spider.test.ts (31 tests) 26834ms
+     ✓ no foot slides, at every tick of every action  695ms
+     ✓ no leg fails to reach its foot, and none goes into the floor, at every tick of every action  1140ms
+     ✓ no knee goes past its limit, at every tick of every action, and the rig keeps the two limits itself  453ms
+     ✓ no leg goes into the spider's own body, at every tick of every action  890ms
+     ✓ the same tick draws the same frame, and the same run played again gives the same frames  3443ms
+     ✓ hands in things that keep the drawing contract, under the ids of its parts.json  855ms
+     ✓ rears with its knees out to the side, and shows its fangs to the walker for as long as it stands reared  6358ms
+     ✓ is alive in every hold: reared, standing off and cowering, the body shakes and the fangs work, and neither stands still  731ms
+     ✓ breaks the mirror and the unison: in every change of pose no leg starts, and in the landing no foot touches, with the leg across from it or the one beside it  985ms
+     ✓ follows through: in a rear that runs its length each raised leg swings past its place after the body has risen, and comes back to rest  571ms
+     ✓ the abdomen follows through: it lies behind the body in the rise of a rear, swings past and comes to rest, is left behind by the knock of a hit, never jumps and never goes into the floor  1950ms
+     ✓ never comes onto the walker: not in the drop, not on its way, not in a strike  550ms
+     ✓ stops short of its place, the fight's distance from a walker who stands short of his own, and rears at him from there  852ms
+     ✓ sets off the cues of the stand-off itself, once, at the tick each stand-off begins, however it began: the walker's step back brings none, with the rear, midway in a strike or after its end  3603ms
+     ✓ counts a swing and not a hand that rests near: a blade held out still, within reach, hits nothing  397ms
+     ✓ exports the body that can be hit or lit: a ball round the spider's body, with the table's own words for the two acts  627ms
+ ✓  others  tests/creatures/world.test.ts (5 tests) 20731ms
+     ✓ are made, step and are drawn at every preset, the walker standing still (and backing away from the cut webs, where the spider waits for that), and keep the drawing contract  3362ms
+     ✓ fight on the floors the scenes hand in: the walker backs to his place, the spider comes to its own and is fought down there  7418ms
+     ✓ the alligator never goes into the bed the scenes hand in: where it slides under, it stops short of it  1370ms
+     ✓ the alligator goes into no solid the scenes hand in, at any place of its three lines (addendum 008, rules 3 and 6) or of its swim in to its rest  8574ms
+ ✓  others  src/scenes/causeway/sample/fallen.test.ts (18 tests) 26847ms
+     ✓ has each file as its record has it, in the agreed form, the stone alone or the stone in its roots as the data says, inside the head's own measures, its stone under the count of points; told from a copy of another length, from a lower box, from the other kind of fallen head and from a standing head  1283ms
+     ✓ wears the look's own row for a fallen head and not the standing heads' stone, in every tier's file and in its height sheet's line (the lead's note n2940, point 3); told from the standing heads' name in its place  310ms
+     ✓ lays each over its own box of the layout, raised and tilted as the data has it, resting on the bed or on the silt over it, half out of the water and clear of the walker's path, its crown away from the walker's way, under the unit's part id, with the file of every tier; told from a head moved, a head left upright, a head laid flat, a head lifted off the bed, a head on the walker's way and a head in another head's box  2625ms
+     ✓ keeps the data's fallenApartM from the box of every other thing, stands within fallenReachM of its box's middle and is turned as the scan sets a turn, at every tier; told from a head slid toward the nearest box, from a head turned on by whole steps of the scan inside the data's most, asked for a gap wider than the one the turn leaves it (take 7, take 19), from a shorter reach, from a turn past the scan's and from a turn between its steps  21966ms
+ ✓  others  src/hands/messages.test.ts (23 tests) 20364ms
+     ✓ grow no larger in the view past the reading place, stay beside their thing and follow no walker who passes it  302ms
+     ✓ stand a line's step apart where one would lie over the other: the line of the thing farther from his eyes is lifted straight up, and no line lies across a thing he must take  835ms
+     ✓ are placed when he comes within messages.readDistanceM of the solid that shuts it, before that solid where he looks as he comes, and not when the table steps into the state before it  885ms
+     ✓ name each thing the walker lacks: left behind for one never taken, the dropped words at once for one let go, none for one out of reach or with the walker  1519ms
+     ✓ stand one over the other in every pair, a line's step between, also where they would stand side by side: dropped with left behind, dropped with dropped, and clear of every solid  1060ms
+     ✓ nearer than messages.readDistanceM keep their size in his view, move with no jump, stand no nearer than hands.build.wordsNearLeastM in open air, and before the solid's face, drawn and whole in his view, where he comes nearer to it than that  11292ms
+     ✓ go to a place that moved at hands.build.wordsMoveMps and no faster: a line that stood behind the solid comes before it tick by tick, with no jump, and then stands  1480ms
+     ✓ are brought before a solid: a line whose end would stand in the solid that shuts the way is nearer to him than reading distance, on his way to the thing, and clear  1647ms
+     ✓ are not made while the walker stands, are made as he walks, and are at every tick of a walk with a thing let down what making them at that tick gives  534ms
+ ✓  others  src/scenes/logrun/hands.test.ts (5 tests) 12784ms
+     ✓ hears every act on a thing of a far folder once, from its one reporter, when the hands do it in the whole world  2449ms
+     ✓ fails on a broken copy: far scenes deaf where he stands at a stop of the path beyond the first  2016ms
+     ✓ counts a tool by the hands' own shapes: a blade that does not swing cuts nothing, and a light held low lights nothing  2722ms
+     ✓ fails on a broken copy: far scenes that are not shown the hands' slot, and so count the hand's point  2733ms
+     ✓ fails on a broken copy: scenes that report nothing, and hands that grip nothing  2861ms
+ ✓  others  src/scenes/causeway/sample/head.test.ts (48 tests) 18382ms
+     ✓ is the file of its record, in the agreed form, inside the layout's box, face to +z, skin outward  376ms
+     ✓ is told from a copy with another length, another sha256, or over the size the site ships  1147ms
+     ✓ is told from a copy that uses what the page does not read  1968ms
+     ✓ is told from a copy with a wrong material name, a missing mesh, a missing attribute or no normal map  3634ms
+     ✓ holds its maps inside at the side its record says, and is told from a record of another side  319ms
+     ✓ has its ferns: each clump at its foot on the skin, every leaf with a back, and is told from a copy without  2535ms
+     ✓ is told from a copy that is too large, too small, inside out, turned away or of one flat colour  3394ms
+     ✓ keeps the trunk and the roots off it, and is told from a copy whose roots lie over the way  677ms
+     ✓ ends the feet of an upright head's roots where the plinth meets the platform (take 48; the deputy's picture note of 6:18 AM MT, Dec 8, 2026, on take 46 beside S04: the feet ran over the plinth's edge and down onto the sunlit paving and ended like long toes; they end in the joints, not on the open paving): the record of every tier of every upright head that bears roots says its feet as the data has them (rootFoot, rootGroundTaperM) and a longest run over the platform that ends where the data ends it, and in every such file no root stands further out of the plinth's box under the head's foot than the data's rootFootOutM; told from a record that is silent, from one laid by other numbers, from a run past the data's, from counts that are none, from a file whose root lies out on the paving, whose roots do not come down, without roots, and from data that is no run  301ms
+     ✓ carves the sample head's nose further out and with steeper sides, and its lips fuller on a narrower mouth, than it bore before take 33 (the sheet T-G and S04): on the points of every tier's file the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, and the data keeps no number of the face back for the other heads (take 34: each takes the sample head's, where it has none of its own); told from a copy whose nose is pressed back, from one whose nose is spread, from a file with no stone, and from data that is no five numbers  307ms
+     ✓ gives every other head, upright or fallen, a nose that stands out and is narrow as the sample head's (take 34; the lead's note n2620: a fallen head is the same carving as a standing one, lying): on the points of each file of every other upright head, every fallen head and the fallen head before the steps the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, in the measure of the head's own size; told from a copy whose nose is pressed back and from one whose nose is spread  332ms
+     ✓ keeps the face of every standing head clear of moss (take 36; S04 and the sheet T-G have bare carved faces, their moss on the crown, the band and the sides, where the far heads of take 35 bore green patches at the root of the nose, under the nose and on the lips): in every tier's file of the sample head and of every other standing head the moss inside the face's window, by area, is no more than the data's kept share of the moss on the rest of the stone; told from a face with the rest's moss, from a head with no moss at all, from a window that holds no triangle and from a share that is none  655ms
+     ✓ darkens the roots of every head and the stone of the unit's two fallen heads and pales the proud stone of the standing heads by the maker's own tone (take 37; S04 has dark wood on the heads and dark weathered fallen heads, where the rows alone drew pale smooth roots and pale dry blocks; the lead's note n3044 and the deputy's notes n3049 and n3050): in every file of every head the roots bear the data's rootTone made uneven by its rootToneVary (take 38: bark darker at the stone, in patches along a root and in streaks with the wood, where one tone at every point read as painted tubes), no point outside the data's bounds, some darker and some paler than the whole bark's tone, the stone of a fallen head of this unit the data's fallenStoneTone from its lowest point as it lies to its highest, the stone of a standing head what its own record says, which the data bounds (proudTone, paleSpots and, for another head, variantProudToneEach: paler where the carving stands proud and in its pale spots, never one tone; the deputy's note n3050: near heads almost black, the face shallow and clean), and no other mesh a tone: not a leaf, not the stone of the fallen head of the unit before this one, which the data keeps at 1; told from a record that is silent on the stone, from one of one tone, from one paler than the data allows, from a stone not as its record says, from a bark of one tone and from one with no point paler than the whole bark, from a file without the row, with another tone, with the row of another kind, with a row on a mesh the data names none for, with tones that do not run from the least to the most, from a file without the mesh and from a tone that is none  1427ms
+ ✓  others  src/hands/rig.test.ts (12 tests) 10089ms
+     ✓ are, for each tier the config names, the files their record names, byte for byte, and the same hand as the full file: the same bones at the same rest, bound the same way, one skin of the same material that lies on the full skin and hangs from the same bones, with fewer triangles  4381ms
+     ✓ is in every file, the full and the lighter alike, as one float a point under the name the look reads, as its record has it: darker than the surface in some places and paler in others, the same on both hands, and a lighter file holds no tone its full file does not  1053ms
+     ✓ is one sheet, its colour and its height, found by the skin's name in the table of the hands' folder as the look reads sheets; each picture is the file its record names, byte for byte, and a square; every file of the two hands, the full and the lighter, wears that one name, lies inside the square, fills it well and lies on the same places of it  3426ms
+     ✓ is in every file, the full and the lighter alike, as one float a point under the one name its record has, from 0 (thick) to 1 (thin), as the record has it: the fingers' ends are thin and the hand as a whole is not, and both hands hold the same  991ms
+ ✓  others  tests/creatures/spider-model.test.ts (8 tests) 10808ms
+     ✓ is the file its record names: one skin of the kit's material with UVs over one skeleton of 28 bones  1308ms
+     ✓ fails on a broken copy of each thing it guards  8144ms
+     ✓ is one number a point over nought under the record's name, dark on the skin and paler toward a hair's tip, and fails on a file without it and on a record of another count  315ms
+     ✓ is the file its record names: the same skin over the same 28 bones in the same material, with fewer triangles  328ms
+     ✓ fails on a broken copy of each thing it guards  400ms
+ ✓  others  tests/creatures/alligator-touch.test.ts (6 tests) 11187ms
+     ✓ over the whole pass the skin as the rig poses it never meets the body of the walker who stands at the broken end; beside the gliding animal the legs at the file's rest meet a body that the legs laid back leave clear  2825ms
+ ✓  others  tests/scenes/hands-on-back.test.ts (2 tests) 9583ms
+     ✓ lets a walker who left the disc in the shallows walk back for it from the socket, take it there and fit it  5923ms
+     ✓ sets back a walker who falls off the broken end with the tools in his hands, once, and lets him walk on through the door  3657ms
+ ✓  others  tests/creatures/passes.test.ts (3 tests) 8455ms
+     ✓ Passes: he backs, steps back from each rear and hits as it stands off; the spider falls, nothing sets him back, and he walks on  1715ms
+     ✓ Rear: he does not step back from the rear and is struck; he stands at the cut webs again, on the row's point, the spider up in its webs, and passes from there  3906ms
+     ✓ Opening: he steps back from the first rear, steps in as it stands off and then neither hits nor steps back; he is struck out of the opening and stands at the cut webs again, on the row's point  2828ms
+ ✓  others  tests/scenes/hands-on-strays.test.ts (1 test) 8916ms
+     ✓ takes a walker who strays off the way through the door all the same: the table goes with him wherever he comes from  8913ms
+ ✓  others  src/scenes/gate/gate.test.ts (15 tests) 5057ms
+     ✓ poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it  730ms
+     ✓ holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut  2108ms
+     ✓ has the vines whole before the cut and cut from it on, at every state the route stands in  343ms
+     ✓ has the disc, the socket and the door as the table says, at every state the route stands in  329ms
+     ✓ lets the walker through the last gap, reports him through once, and slams the door shut behind him for good  390ms
+     ✓ draws the same frame from the same tick  370ms
+ ✓  others  src/scenes/causeway/sample/stone.test.ts (10 tests) 7346ms
+     ✓ has each file as its record has it, in the agreed form, the stone alone, inside the lSTOPPED by hero_second_builder at 12:28:33 AM MT, Dec 11, 2026 for the merge of far's row (n3997): not a whole run, no RC.

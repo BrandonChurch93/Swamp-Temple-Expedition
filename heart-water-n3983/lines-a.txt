@@ -1,0 +1,10 @@
+(a) main e7569ee2e (the same file on eaee7d9e0) beside the branch, src/scenes/heart/heart.test.ts, compared by code, whole lines:
+main 97-99: word for word, unbroken, at my lines 113-115
+main 105-109: word for word, unbroken, at my lines 121-125
+main 117-120: word for word, unbroken, at my lines 139-142
+lines of main 86-120 that differ in mine (not found word for word):
+  main 94: const builtFaults = (rows: typeof onDisk.parts): string[] => rows.flatMap((row) => {
+  main 115: const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown, ...handedInPiece
+lines of main outside 86-120 that differ in mine:
+  main 9: import type { DrawList } from '../../core/draw.ts';
+  main 39: return list.flatMap((t) => (t.is === 'model' ? under.filter((u) => u.is === 'standin' && u.part === t.part) : 

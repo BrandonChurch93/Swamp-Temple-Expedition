@@ -1,0 +1,285 @@
+diff --git a/src/scenes/heart/draw.ts b/src/scenes/heart/draw.ts
+index 43eef3fa7..d40d946fd 100644
+--- a/src/scenes/heart/draw.ts
++++ b/src/scenes/heart/draw.ts
+@@ -9,7 +9,7 @@
+ // layout either: one made file of the same table (./stone.ts, `dressingOf`). The roots round the idol, where
+ // their two made files are handed in, stand whole until the cut and lie in their cut pieces from it on (./roots.ts);
+ // where they are not, the thing is a grey box until the cut and is gone from it on, as before.
+-import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
++import { builtWaterOf, type DrawThing, type FolderDrawing } from '../../core/draw.ts';
+ import { goneDrawing } from '../logrun/takes.ts';
+ import { crownStandIns, hungOf, madeOf } from './crown.ts';
+ import { ROOTS, rootsModels, rootsOf } from './roots.ts';
+@@ -35,7 +35,10 @@ export const drawingBy = (list: Parameters<typeof rootsOf>[1] = rows): FolderDra
+       if (rooted.length > 0 && thing.part === ROOTS) continue;
+       const built = stoneOf(world.sources, thing.part, downM) ?? madeOf(world.sources, thing.part, downM);
+       // A thing with no made file stays grey; one with a file is drawn once as that file, however many stand-ins it had.
+-      if (!built) things.push(thing);
++      // A sheet of water (the water at the foot of the steps, the puddle in front of the altar) is handed in by the
++      // contract's built form: the same sheet at the same place, saying it is no stand-in, its surface the look's
++      // under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT, on ruling W3). A first pass, unjudged.
++      if (!built) things.push(thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
+       else if (!made.has(thing.part)) { made.add(thing.part); things.push(built); }
+     }
+     // The tree's dressing (the roots down its trunk and over the altar) has no stand-in: it is drawn with the stone, lower by what the temple took it down.
+diff --git a/src/scenes/heart/heart.test.ts b/src/scenes/heart/heart.test.ts
+index 471fdbac6..cda1fed19 100644
+--- a/src/scenes/heart/heart.test.ts
++++ b/src/scenes/heart/heart.test.ts
+@@ -6,7 +6,7 @@
+ import { readFileSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import type { DrawList } from '../../core/draw.ts';
++import { builtWaterOf, standInsOf, type DrawList, type StandIn } from '../../core/draw.ts';
+ import { readWalkSources } from '../../walk/sources-node.ts';
+ import { makeWorld } from '../../walk/state.ts';
+ import { areaOf, groundOf, partRows, slotAt, statesOf, walkedInto } from '../logrun/blockout.ts';
+@@ -15,6 +15,7 @@ import { GRIPPING, carriedOf, goneDrawing, goneList, handsParts, takeReaches, ta
+ import { reach } from './system.ts';
+ import { crown, crownStandIns, handedInOfCrown, hung } from './crown.ts';
+ import { drawing } from './draw.ts';
++import { builtSheetsOf } from '../../../tests/scenes/checks.ts';
+ import { partOf } from '../area.ts';
+ import { handedInPieces } from './roots.ts';
+ import { bake, handedIn } from './stone.ts';
+@@ -34,10 +35,18 @@ const idol = handsParts(world, UNIT);
+ // stand-ins, so each made thing is read here as the grey box the layout gives it (what the page drew before the
+ // file); `stone.test.ts` holds each made file to its thing's box and to its place in the drawing.
+ const grey = goneDrawing(UNIT, (src) => crownStandIns(src));
++// THE WATER (the lead's ruling of Dec 10, 2026, 11:50 PM MT, on ruling W3). The heart's sheets of water are handed
++// in as built sheets (src/core/draw.ts, `builtWaterOf`): for the same checks each is read here as the stand-in sheet
++// it was made from, and the first test below holds each built sheet to that sheet, once and nowhere as a stand-in.
+ const greyOf = (list: DrawList, slot?: GoneSlot): DrawList => {
+   const under = grey.draw(slot, 0, world);
+-  return list.flatMap((t) => (t.is === 'model' ? under.filter((u) => u.is === 'standin' && u.part === t.part) : [t]));
++  return list.flatMap((t) => (t.is === 'model' || t.is === 'water' ? under.filter((u) => u.is === 'standin' && u.part === t.part && (t.is === 'model' || u.piece === t.piece)) : [t]));
+ };
++/** The heart's sheets of water as its grey drawing has them at rest, and the parts they are of. */
++const greyWaters = grey.draw(undefined, 0, world).filter((t): t is StandIn => t.is === 'standin' && t.shape.kind === 'water');
++const waterParts = greyWaters.map((t) => t.part);
++/** The parts the heart draws at rest as a built sheet of water and nowhere as a stand-in, by the scenes check's own helper of ruling W3 (`builtSheetsOf`). */
++const builtAlone = ((list: DrawList): string[] => builtSheetsOf(list).map((t) => t.part).filter((part) => !standInsOf(list).some((t) => t.part === part)))(drawing.draw(undefined, 0, world));
+ const greyAt = (slot?: GoneSlot): DrawList => greyOf(drawing.draw(slot, 0, world), slot);
+ 
+ /** What of the idol a drawing of the heart draws, at every state of the table. */
+@@ -56,6 +65,10 @@ describe('the heart, drawn', () => {
+     const drawnNow = drawing.draw(undefined, 0, world);
+     expect(handedIn.length).toBeGreaterThan(0);
+     expect(handedIn.filter((row) => drawnNow.filter((t) => t.is === 'model' && t.part === row.part).length !== 1 || drawnNow.some((t) => t.is === 'standin' && t.part === row.part)).map((row) => row.part)).toEqual([]);
++    // And each water stands in the drawing itself once: the built sheet of its stand-in sheet, at the same place and in the same shape, and nowhere as a stand-in.
++    expect(greyWaters.length).toBe(2);
++    expect(drawnNow.filter((t) => t.is === 'water')).toEqual(greyWaters.map((sheet) => builtWaterOf(sheet)));
++    expect(drawnNow.filter((t) => (t.is === 'standin' || t.is === 'model') && waterParts.includes(t.part))).toEqual([]);
+   });
+   it('fails on a broken copy: one thing moved, one left out', () => {
+     const list = greyAt();
+@@ -91,8 +104,11 @@ describe('the heart, drawn', () => {
+     // does. The list of the layout is held with each built row read as the row it began as.
+     const partsConfig = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }).tools.parts;
+     const builtStates = Object.keys(partsConfig.madeBy).filter((state) => partsConfig.madeBy[state].includes(partsConfig.scriptMade));
+-    const builtFaults = (rows: typeof onDisk.parts): string[] => rows.flatMap((row) => {
++    const builtFaults = (rows: typeof onDisk.parts, admitted: readonly string[] = builtAlone): string[] => rows.flatMap((row) => {
+       const made = [...handedIn, ...handedInOfCrown, ...handedInPieces()].find((r) => r.part === row.id);
++      // The one exception (the lead's ruling of Dec 11, 2026, 12:13 AM MT, on ruling W3): a row whose part is drawn as a built sheet of water and nowhere
++      // as a stand-in has no made file and may read built; it names no script.
++      if (!made && admitted.includes(row.id) && !row.madeOf.script) return [];
+       if (!made) return builtStates.includes(row.state) || row.madeOf.script ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
+       // A made file that is laid and drawn while its row's word waits for the lead's look (the lead's note n2630 of Dec 4, 2026,
+       // 8:10 PM MT, point 1: a row's word never changes on a builder's word): the row reads a stand-in still and names no script.
+@@ -107,12 +123,18 @@ describe('the heart, drawn', () => {
+     const waits = onDisk.parts.find((row) => handedIn.some((r) => r.part === row.id) && builtStates.includes(row.state));
+     expect(waits).toBeDefined();
+     expect(builtFaults(onDisk.parts.map((row) => (row.id === waits!.id ? { ...row, state: Object.keys(partsConfig.madeBy).find((state) => !builtStates.includes(state))! } : row)))).not.toEqual([]);
++    // The exception is the two waters and no other row. A row with no made file that is no such water, made to read built, is caught:
++    // a water's own row under an id the heart draws nothing for. And with the exception withheld each water's row, reading built, is caught.
++    expect([...builtAlone].sort()).toEqual([...waterParts].sort());
++    const noSuch = `${UNIT}.no-such-part`;
++    expect(builtFaults([...onDisk.parts, { ...onDisk.parts.find((row) => row.id === builtAlone[0])!, id: noSuch }])).toEqual([`${noSuch}: it reads built and no made file is handed in for it`]);
++    expect(builtFaults(onDisk.parts, [])).toEqual(onDisk.parts.filter((row) => builtAlone.includes(row.id)).map((row) => `${row.id}: it reads built and no made file is handed in for it`));
+     // The tree's dressing is the heart's own too, and no thing of the layout (./stone.ts): its row stands under the
+     // heading of the thing it clings to, and it has no stand-in to be drawn at rest.
+     const things = partRows(sources, UNIT, [crown], idol);
+     const own = [crown, ...hung, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: things.parts.find((row) => row.id === partOf(UNIT, d.at))!.method }))];
+     const asked = partRows(sources, UNIT, own, idol) as { parts: { id: string }[] };
+-    const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown, ...handedInPieces()].some((r) => r.part === row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
++    const file = { ...onDisk, parts: onDisk.parts.map((row) => ([...handedIn, ...handedInOfCrown, ...handedInPieces()].some((r) => r.part === row.id) || builtAlone.includes(row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
+     const list = greyAt();
+     expect(partsFaults(sources, UNIT, file, list, own, idol)).toEqual([]);
+     expect(partsFaults(sources, UNIT, { ...file, parts: file.parts.slice(1) }, list, own, idol)).not.toEqual([]);
+diff --git a/src/scenes/heart/parts.json b/src/scenes/heart/parts.json
+index 62c632827..6a3d74d5a 100644
+--- a/src/scenes/heart/parts.json
++++ b/src/scenes/heart/parts.json
+@@ -203,14 +203,22 @@
+     },
+     {
+       "id": "heart.water-at-the-foot-of-the-steps",
+-      "name": "Water at the foot of the steps",
++      "name": "Water at the foot of the steps (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+       "method": "Water",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
++          "src/core/draw.ts",
+           "src/scenes/heart/draw.ts"
+-        ]
++        ],
++        "planned": {
++          "file": "kit/03-METHOD.md",
++          "heading": "Water",
++          "words": [
++            "one real water surface for each body of water"
++          ]
++        }
+       }
+     },
+     {
+@@ -696,14 +704,22 @@
+     },
+     {
+       "id": "heart.puddle-in-front-of-the-altar",
+-      "name": "Puddle in front of the altar",
++      "name": "Puddle in front of the altar (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+       "method": "Water",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
++          "src/core/draw.ts",
+           "src/scenes/heart/draw.ts"
+-        ]
++        ],
++        "planned": {
++          "file": "kit/03-METHOD.md",
++          "heading": "Water",
++          "words": [
++            "one real water surface for each body of water"
++          ]
++        }
+       }
+     },
+     {
+diff --git a/tests/scenes/hero-heart-water.test.ts b/tests/scenes/hero-heart-water.test.ts
+new file mode 100644
+index 000000000..3511ddfe3
+--- /dev/null
++++ b/tests/scenes/hero-heart-water.test.ts
+@@ -0,0 +1,81 @@
++// The heart's two sheets of water, handed in by the contract's built form (src/core/draw.ts, `builtWaterOf`; the
++// lead's ruling of Dec 10, 2026, 11:50 PM MT, on ruling W3): in every state of the heart on the way each is drawn
++// once, as a built sheet of water that carries the flag false, at the place and in the shape the stand-in sheet of
++// the same state has, and nowhere as a stand-in; and its row reads built, by code, as ruling W3 asks of a water
++// drawn so. A first pass, unjudged: the unit's number is not touched and nothing here says the water is done.
++// By node alone: no page, no picture.
++import { describe, expect, it } from 'vitest';
++import { builtWaterOf, faultsOf, standInsOf, waterSheetsOf, type StandIn } from '../../src/core/draw.ts';
++import { makeState } from '../../src/walk/state.ts';
++import { areaOf, partOf } from '../../src/scenes/area.ts';
++import { goneDrawing } from '../../src/scenes/logrun/takes.ts';
++import { builtByCode, builtSheetsOf, drawn, partsFaults, partsFileOf, SEED, sources, stateIn, statesOnTheWay, world } from './checks.ts';
++
++const UNIT = 'heart';
++const NAMES = ['Water at the foot of the steps', 'Puddle in front of the altar'];
++const parts = NAMES.map((name) => partOf(UNIT, name));
++const near = (a: number, b: number) => Math.abs(a - b) < 1e-6;
++/** The heart as it starts, and as it stands in each state on the way. */
++const states = [['as it starts', makeState(world, SEED, UNIT)] as const, ...statesOnTheWay(UNIT).map((id) => [id, stateIn(UNIT, id)] as const)];
++/** The stand-in sheet the heart's grey drawing gives for a part in a state: where and how a sheet of it lies. */
++const grey = goneDrawing(UNIT);
++const greySheetOf = (part: string, state: (typeof states)[number][1]): StandIn[] =>
++  standInsOf(grey.draw(state.slots[UNIT] as never, state.tick, world)).filter((t) => t.part === part && t.shape.kind === 'water');
++
++describe('the heart: its two waters are handed in as built sheets', () => {
++  it('the layout gives the heart these two waters and no third', () => {
++    const waters = standInsOf(grey.draw(undefined, 0, world)).filter((t) => t.shape.kind === 'water').map((t) => t.part);
++    expect([...waters].sort()).toEqual([...parts].sort());
++  });
++
++  it.each(NAMES)('%s: once, a built sheet at its place, nowhere a stand-in, in every state on the way', (name) => {
++    const part = partOf(UNIT, name);
++    expect(states.length).toBeGreaterThan(1);
++    for (const [id, state] of states) {
++      const list = drawn(UNIT, state);
++      const mine = (list as unknown as { is: string; part: string }[]).filter((t) => t.part === part);
++      expect(mine.length, `${id}: times drawn`).toBe(1);
++      expect(standInsOf(list).filter((t) => t.part === part), `${id}: as a stand-in`).toEqual([]);
++      const built = builtSheetsOf(list).filter((t) => t.part === part);
++      expect(built.length, `${id}: as a built sheet`).toBe(1);
++      expect([built[0].is, built[0].standIn, built[0].unit, built[0].shape.kind], id).toEqual(['water', false, UNIT, 'water']);
++      // It lies as the stand-in sheet of the same state lies: the same shape and the same pose.
++      const under = greySheetOf(part, state);
++      expect(under.length, `${id}: the stand-in sheet of the state`).toBe(1);
++      expect(built[0], id).toEqual(builtWaterOf(under[0]));
++    }
++  });
++
++  it.each(NAMES)('%s: as the heart starts it lies at the top of the layout sheet', (name) => {
++    const solid = areaOf(sources, UNIT).solids.find((s) => s.name === name)!;
++    const [sheet] = builtSheetsOf(drawn(UNIT, makeState(world, SEED, UNIT))).filter((t) => t.part === partOf(UNIT, name));
++    expect(sheet).toBeDefined();
++    const top = solid.centre[1] + solid.size![1] / 2;
++    expect(near(sheet.pose.p[0], solid.centre[0]) && near(sheet.pose.p[1], top) && near(sheet.pose.p[2], solid.centre[2])).toBe(true);
++  });
++
++  it('the whole list keeps the contract, and its only waters are the two built sheets', () => {
++    for (const [id, state] of states) {
++      const list = drawn(UNIT, state);
++      expect(faultsOf(list, Object.keys(sources.config.units)), id).toEqual([]);
++      expect(waterSheetsOf(list).map((t) => `${t.is} ${t.part}`).sort(), id).toEqual(parts.map((p) => `water ${p}`).sort());
++    }
++  });
++
++  it('each row reads built, by code, as ruling W3 asks of a water drawn as a built sheet; the check names neither', () => {
++    const made = builtByCode();
++    const file = partsFileOf(UNIT);
++    const lists = states.map(([, state]) => drawn(UNIT, state));
++    for (const part of parts) {
++      const row = file.parts.find((p) => p.id === part)!;
++      expect([row.method, row.state, row.madeOf.by], part).toEqual(['Water', made.state, made.by]);
++      expect(row.madeOf.files, part).toEqual(['src/core/draw.ts', 'src/scenes/heart/draw.ts']);
++      // The row's note (the format has no key for one): its name is the layout's name, then that it is a first pass, unjudged, and how it is handed in.
++      expect(row.name, part).toBe(`${NAMES[parts.indexOf(part)]} (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)`);
++      expect(partsFaults(UNIT, lists, file).filter((fault) => fault.startsWith(`${part} `) || fault.startsWith(`${part}:`)), part).toEqual([]);
++    }
++    // The broken copy: the same two rows read as stand-ins, as they did, and the check names both.
++    const old = { ...file, parts: file.parts.map((p) => (parts.includes(p.id) ? { ...p, state: 'stand-in', madeOf: { ...p.madeOf, by: 'stand-in' } } : p)) };
++    for (const part of parts) expect(partsFaults(UNIT, lists, old).filter((fault) => fault.startsWith(`${part} is drawn as a built sheet of water`)).length, part).toBe(1);
++  });
++});
+diff --git a/tests/scenes/hero-waters.test.ts b/tests/scenes/hero-waters.test.ts
+index 548bb6df3..d54e25b5a 100644
+--- a/tests/scenes/hero-waters.test.ts
++++ b/tests/scenes/hero-waters.test.ts
+@@ -1,6 +1,8 @@
+ // The heart's two waters and the bed beside the causeway, by node: each stands in its unit's drawing once at the
+ // layout's place, holds in the ground of the walk as world/layout.json says, and hinders no step of the walk.
+-// All three rows stay stand-in; this case asks only that they stand and that the walk goes through. No picture.
++// The bed's row stays stand-in; the heart's two waters are handed in as built sheets (the lead's ruling of Dec 10,
++// 2026, 11:50 PM MT, on ruling W3), a first pass, unjudged. This case asks only that they stand and that the walk
++// goes through. No picture.
+ import { existsSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+ import { wetOf } from '../../src/walk/free.ts';
+@@ -27,12 +29,12 @@ describe.each([
+   const [x, z] = [solid.centre[0], solid.centre[2]];
+   const top = solid.centre[1] + solid.size![1] / 2;
+ 
+-  it('stands in the drawing once, a stand-in of water at the top of the layout sheet', () => {
++  it('stands in the drawing once, a built sheet of water at the top of the layout sheet, and nowhere as a stand-in', () => {
+     const things = thingsOf('heart', name);
+     expect(things.length).toBe(1);
+     const [thing] = things;
+-    expect(thing.is).toBe('standin');
+-    expect(thing.standIn).toBe(true);
++    expect(thing.is).toBe('water');
++    expect(thing.standIn).toBe(false);
+     expect(thing.shape?.kind).toBe('water');
+     expect(near(thing.pose.p[0], x) && near(thing.pose.p[1], top) && near(thing.pose.p[2], z)).toBe(true);
+   });

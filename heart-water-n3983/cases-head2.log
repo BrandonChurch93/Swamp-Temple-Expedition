@@ -1,0 +1,29 @@
+WHO: hero_second_builder
+HEAD: 93f507bc4f67c5340c586cee0dad069af1b5e42e (local branch hero-heart-water; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-heart-water.test.ts tests/scenes/hero-waters.test.ts src/scenes/heart --reporter=default
+started: 12:18:16 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/scenes/heart/crown.test.ts (8 tests) 709ms
+     ✓ keeps the openings for the light clear of leaves: no point of a leaf of the crown or of the boughs stands in an opening the table names; a leaf point put on an opening's line is caught  489ms
+ ✓  others  tests/scenes/hero-waters.test.ts (10 tests) 1672ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  455ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  374ms
+     ✓ hinders no step: the open causeway is walked end to end, and the deck keeps the walker off the bed  540ms
+ ✓  others  src/scenes/heart/roots.test.ts (6 tests) 566ms
+     ✓ draws, by a list that names the two files, the whole file before the cut, every node of the cut file as a model of its own while the pieces move, the cut file after, the same from the same tick, lower by what the temple went down, and never the grey box; by this folder's list as it stands, what its row names  389ms
+ ✓  others  src/scenes/heart/stone.test.ts (6 tests) 2170ms
+     ✓ lays every file in its own thing's box of the layout, no farther out of it and no shorter of it than the config lets a block stand proud; a file moved or under another thing's id is caught  355ms
+     ✓ is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose, and no grey box of that thing beside it; the file of a thing that the state has taken away is not drawn; a made file whose row of parts.json does not name it is not handed in and its thing stays a grey box  858ms
+     ✓ holds the tree's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of every thing that is cut or taken on the route and off the walker's way, drawn with the stone and with no grey box; a point in the idol's box or on the way is caught  836ms
+ ✓  others  tests/scenes/hero-heart-water.test.ts (7 tests) 48ms
+ ✓  others  src/scenes/heart/heart.test.ts (13 tests) 309ms
+
+ Test Files  6 passed (6)
+      Tests  50 passed (50)
+   Start at  07:18:17
+   Duration  4.63s (transform 1.82s, setup 0ms, import 5.84s, tests 5.47s, environment 1ms)
+
+RC: 0
+ended: 12:18:21 AM MT, Dec 11, 2026
