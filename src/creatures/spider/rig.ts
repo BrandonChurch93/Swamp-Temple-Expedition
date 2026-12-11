@@ -9,7 +9,7 @@
 import type { Quat, Vec3, World } from '../../walk/contract.ts';
 import { floorAt } from '../../walk/state.ts';
 import { add, bodyTurn, clamp, distFlat, ease, facing, headingOf, mix, mix3, quatAbout, quatTimes, solveLeg, sub, turned, type LegSolved } from '../math.ts';
-import { actOf, areaOf, beatOf, buildOf, creatureOf, numberOf, numbersOf, pointsOf } from '../table.ts';
+import { actOf, areaOf, beatOf, buildOf, creatureOf, numberOf, numbersOf, pointsOf, routeIndex } from '../table.ts';
 
 /** The spider's key in `creatures` of the config: the name of its system and of its slot. */
 export const SPIDER = 'spider';
@@ -74,6 +74,13 @@ export interface SpiderSlot {
   lit: boolean;
   /** Where the middle of the machete's blade was at the tick before, to tell a swing from a blade that rests; null while no hand held it. */
   blade: Vec3 | null;
+  /**
+   * Set once the flood of the escape has risen (the lead's ruling of Dec 10, 2026, 5:29 PM MT, point 3: "The flood
+   * takes the fallen spider"): the water has carried the fallen spider off. From then on it is not drawn, no hand can
+   * hit or light it, and it stops nobody. Left out otherwise. The simplest form that holds the ruling: it is gone
+   * when the walker comes back down the hall; how it is seen to go is left to the quality round.
+   */
+  taken?: true;
 }
 
 /** The spider's numbers: the config's and world/layout.json's, read once for a world. */
@@ -178,6 +185,12 @@ export interface SpiderNumbers {
   /** The first words of the lines of `does`, by the action each starts. */
   setBackWhat: string;
   setBackPoint: Vec3;
+  /**
+   * Where the flood begins along the route (../table.ts, `routeIndex`): the first state of the first later part of
+   * the table that runs back through the spider's hall (a state of another unit whose room is the hall's unit). From
+   * that state on the water rises, and it takes the fallen spider.
+   */
+  floodFrom: number;
 }
 
 /** The first words of the spider's lines in `does` of the config, by which the table and this folder find them. */
@@ -234,6 +247,12 @@ export function spiderNumbers(world: World): SpiderNumbers {
   const stepBack = 'act' in strikes.on ? actOf(world, strikes.on.act) : fail('the beat of the strike hangs on no act of the table.');
   const lightAct = 'act' in flinches.on ? actOf(world, flinches.on.act) : fail('the beat of the flinch hangs on no act of the table.');
   const hitAct = world.table.areas.flatMap((a) => a.acts).find((a) => a.hits === SPIDER) ?? fail('the table has no act that hits the spider.');
+  // The flood: the part of the table that comes back through the hall after the spider's own (its states stand in the hall's room under another unit).
+  const hall = world.table.areas.findIndex((a) => a.area === areaId);
+  if (hall < 0) fail(`the table has no part for area ${areaId}, the spider's hall.`);
+  const hallUnit = world.table.areas[hall].unit;
+  const back = world.table.areas.find((a, i) => i > hall && a.states.some((s) => s.room === hallUnit && s.unit !== hallUnit)) ?? fail(`the table has no later part that runs back through the hall \`${hallUnit}\`: the flood that takes the fallen spider.`);
+  const floodFrom = routeIndex(world, back.states[0].id);
   const stateOf = (starts: string): string => { const beat = beatOf(world, SPIDER, starts); return 'state' in beat.on ? beat.on.state : fail(`the beat "${starts}" hangs on no state of the table.`); };
   const standOff = beatOf(world, SPIDER, SPIDER_DOES.standsOff);
   if (standOff.lastsSeconds === undefined) fail('the table gives the stand-off no length.');
@@ -312,6 +331,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
     light: { act: lightAct.id, verb: lightAct.verb, thing: lightAct.thing ?? fail('the light names no thing.'), tools: lightAct.needs?.inHand ?? [] },
     setBackWhat: row.what,
     setBackPoint: point,
+    floodFrom,
   };
   if (numbers.tremorTicks.some((ticks) => !(ticks > 0)) || !(numbers.fangWorkTicks > 0)) fail('creatures.spider.build: a swing of the shake and of the fangs is to be longer than nothing.');
   // A leg that lags the body has come to the far end of the strike before the strike turns back, and hangs let down before it lands.

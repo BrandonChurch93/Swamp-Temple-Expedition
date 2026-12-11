@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch29 is on `main`; batch30 is not cut.
+- Open step: batches: batch37 is on `main`; batch38 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -2983,6 +2983,14 @@ none
 - Dec 10, 2026, 5:48 PM MT: Landed, by addendum 019: batch 27, agent/look-waters-play 76844d441 merged into main: the look answers surfaceOf for the seven outdoor sheets and names each sheet drawn without a surface; nothing changes in sight.
 - Dec 10, 2026, 5:50 PM MT: Landed, by addendum 019: batch 28, agent/roomwater-play 098d0a95b merged into main: two cases that the flooded room's water stands as one sheet and is waded; no source changed.
 - Dec 10, 2026, 5:52 PM MT: Landed, by addendum 019: batch 29, agent/hero-play 31c6832eb merged into main: a case that every file the causeway and crossing ask loads by its path; no source changed.
+- Dec 10, 2026, 5:53 PM MT: Landed, by addendum 019: batch 30, agent/core-play ad0de50b1 merged into main: at the last state the page says it is over and Enter starts again at the landing.
+- Dec 10, 2026, 6:00 PM MT: Landed, by addendum 019: batch 31, agent/roomwater-play a6f99ce94 merged into main: a case that the side passage's water stands as one sheet and is waded; no source changed.
+- Dec 10, 2026, 6:01 PM MT: Landed, by addendum 019: batch 32, agent/look-flood 6d0a8f8ae merged into main: in the heart the look lays the escape's rising water where the walk has it.
+- Dec 10, 2026, 6:04 PM MT: Landed, by addendum 019: batch 33, agent/creatures-flood 064551df0 merged into main: the flood takes the fallen spider: gone from the escape's first state; three register rows carry the new sums.
+- Dec 10, 2026, 6:06 PM MT: Landed, by addendum 019: batch 34, agent/core-words-reach 40e265dc3 merged into main: way 3, a least reach in pixels for the stronger shadow of small words; one new config number.
+- Dec 10, 2026, 6:12 PM MT: Landed, by addendum 019: batch 35, agent/hands-far-lift 036162cda merged into main: the far words of a dropped thing stand over the eyes' height, no longer across it; one new config number.
+- Dec 10, 2026, 6:22 PM MT: Landed, by addendum 019: batch 36, agent/perform-person fee069997 merged into main: a node case of a person's limits: with a lowered head every act comes; one who never bends stops at the gate.
+- Dec 10, 2026, 6:26 PM MT: Landed, by addendum 019: batch 37, agent/walk-play f19103de0 merged into main: a follower by the desktop's keys and mouse alone reaches the last state by node; three broken copies are red.
 
 ## From planning (Dec 1, 2026)
 

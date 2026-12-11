@@ -51,6 +51,9 @@ export interface LetterPicture {
   lineLetterHeights: number;
   widthLetterHeights: number;
   heightLetterHeights: number;
+  /** How far the shadow and the wide picture reach past a letter as they are filled here, in heights of a capital: the whole pixels of the softening over the pixels a capital is high. */
+  reachLetterHeights: number;
+  wideLetterHeights: number;
 }
 
 /** Where the pen stands before each letter of a line and where it stands after the last, in the font's units: the letters' own widths, one after another, and what the font moves each pair. */
@@ -295,6 +298,8 @@ export function letterPicture(font: LetterFont, text: string, n: LetterNumbers):
     lineLetterHeights: f.lineLetterHeights,
     widthLetterHeights: f.widthPx / f.perHeight,
     heightLetterHeights: f.heightPx / f.perHeight,
+    reachLetterHeights: f.reachPx / f.perHeight,
+    wideLetterHeights: f.widePx / f.perHeight,
   };
 }
 

@@ -8,10 +8,12 @@ import type { World } from './contract.ts';
 import { escapeLists, escapeRunVerdictOf, escapeVerdictOf, escapeWayOf, type EscapeList, type EscapeRunVerdict, type EscapeVerdict } from './escapelists.ts';
 import { logRunOf } from './logline.ts';
 import { logLists, logRunVerdictOf, logVerdictOf, logWorldOf, type LogList, type LogRunVerdict, type LogVerdict } from './loglists.ts';
+import type { InputList } from './inputs.ts';
 import { linesOf, playList, readList, reportOf, takeOf } from './play.ts';
+import { personFollows, personLines, slowLines, slowPersonFollows, type PersonLacks, type PersonRun, type SlowRun } from './person.ts';
 import { setBackLists, verdictOf, type SetBackList, type SetBackVerdict } from './setbacklists.ts';
 import { readWalkSources } from './sources-node.ts';
-import { makeWorld } from './state.ts';
+import { makeWorld, stillInputs } from './state.ts';
 import { gatherSystems } from './systems.ts';
 import { testWorld, testWorldList } from './testworld.ts';
 
@@ -155,3 +157,79 @@ export function escapeRunHeld(root: string, held: readonly EscapeVerdict[]): Esc
   const way = escapeWayOf(escapeWorld(root));
   return { ...escapeRunVerdictOf(way, held), door: way.door };
 }
+
+/** What `--person` shows of one list: the list as the walk steers it, and the follower at the desktop's device beside it. */
+export interface PersonListVerdict {
+  name: string;
+  /** 'the whole take', 'set-back' or 'escape'. */
+  kind: string;
+  ticks: number;
+  /** States of the list he did not come to by his own inputs. */
+  takeOnly: string[];
+  /** Set-backs both had; the list's he had not; his own the list had not. */
+  setBacksBoth: number;
+  notSetBack: number;
+  setBacksAlone: number;
+  setBeside: number;
+  endedIn: string;
+  listEndedIn: string;
+  /** PASS where he stood in every state of the list, was set back where it was and nowhere else, and ended where it did. */
+  verdict: 'PASS' | 'FAIL';
+}
+
+const personVerdictOf = (name: string, kind: string, run: PersonRun): PersonListVerdict => {
+  const takeOnly = run.states.filter((s) => s.by === 'take only').map((s) => s.state);
+  const held = takeOnly.length === 0 && run.notSetBack.length === 0 && run.setBacks.length === 0 && run.setBeside === 0 && run.endedIn === run.takeEndedIn;
+  return { name, kind, ticks: run.ticks, takeOnly, setBacksBoth: run.setBacksBoth, notSetBack: run.notSetBack.length, setBacksAlone: run.setBacks.length, setBeside: run.setBeside, endedIn: run.endedIn, listEndedIn: run.takeEndedIn, verdict: held ? 'PASS' : 'FAIL' };
+};
+
+/** Where the performer's whole take lies as a list of inputs (`npm run perform -- --take <performer.build.wholeTake>` writes it). */
+export function wholeListFileOf(root: string): string {
+  const build = (readWalkSources(root).config as unknown as { performer: { build: { takesFolder: string; wholeTake: string } } }).performer.build;
+  return `${build.takesFolder}/${build.wholeTake}.inputs.json`;
+}
+
+/**
+ * A person at the desktop beside the performer's whole take (./person.ts): every tick of the follower comes out
+ * of the desktop's own device. Then the same follower beside each set-back list and each escape list, with a
+ * second's standing after its end. `lacks` makes a broken copy of the person.
+ */
+export function runPerson(root: string, file: string, lacks: PersonLacks = {}, withLists = true): { run: PersonRun; lines: string[]; inputsSha256: string; lists: PersonListVerdict[]; verdict: 'PASS' | 'FAIL' } {
+  const world = escapeWorld(root);
+  const bytes = readFileSync(resolve(root, file));
+  const list = readList(JSON.parse(bytes.toString('utf8')));
+  const played = playList(world, list);
+  const run = personFollows(world, played.state.seed, list.preset, played.inputs, lacks);
+  const lists: PersonListVerdict[] = [personVerdictOf(file, 'the whole take', run)];
+  const lines = personLines(run);
+  if (withLists) {
+    const still = stillInputs(world);
+    const after = Array.from({ length: Math.round(1 / world.tickSeconds) }, () => still);
+    const each: { name: string; kind: string; list: InputList }[] = [
+      ...setBackLists(world).map((l) => ({ name: l.name, kind: 'set-back', list: l.list })),
+      ...escapeLists(world).map((l) => ({ name: l.name, kind: `escape, ${l.walker}`, list: l.list })),
+    ];
+    for (const one of each) {
+      const p = playList(world, one.list);
+      const held = personVerdictOf(one.name, one.kind, personFollows(world, p.state.seed, one.list.preset, [...p.inputs, ...after], lacks));
+      lists.push(held);
+      lines.push(`walk: person: list \`${held.name}\` (${held.kind}), ${held.ticks} ticks: set back with the list ${held.setBacksBoth} times, not where it was ${held.notSetBack}, where it was not ${held.setBacksAlone}; states not come to: ${held.takeOnly.length === 0 ? 'none' : held.takeOnly.join(', ')}; ended in \`${held.endedIn}\`, the list in \`${held.listEndedIn}\`; ${held.verdict}.`);
+    }
+  }
+  const verdict = lists.every((l) => l.verdict === 'PASS') ? 'PASS' : 'FAIL';
+  lines.push(`walk: person: ${lists.filter((l) => l.verdict === 'PASS').length} of ${lists.length} held (the whole take${withLists ? ', the set-back lists, the escape lists' : ''}): ${verdict}.`);
+  return { run, lines, inputsSha256: createHash('sha256').update(bytes).digest('hex'), lists, verdict };
+}
+
+/**
+ * A slower person beside the whole take (./person.ts, slowPersonFollows): PASS where he ends where the take ends.
+ */
+export function runSlowPerson(root: string, file: string, pace: number, slow: 'all' | 'stands' = 'all'): { run: SlowRun; lines: string[]; inputsSha256: string; verdict: 'PASS' | 'FAIL' } {
+  const world = escapeWorld(root);
+  const bytes = readFileSync(resolve(root, file));
+  const list = readList(JSON.parse(bytes.toString('utf8')));
+  const played = playList(world, list);
+  const run = slowPersonFollows(world, played.state.seed, list.preset, played.inputs, pace, slow);
+  return { run, lines: slowLines(run, Math.round(1 / world.tickSeconds)), inputsSha256: createHash('sha256').update(bytes).digest('hex'), verdict: run.endedIn === run.takeEndedIn && run.stoppedBy === null ? 'PASS' : 'FAIL' };
+}
+

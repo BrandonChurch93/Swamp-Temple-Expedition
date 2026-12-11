@@ -22,6 +22,17 @@
 //                     block `escapeList`: the list's name, which walker it is, the room (the index of its cause in
 //                     danger.causes; none at the round door), the sha256 of its inputs, and PASS or FAIL. It ends 0
 //                     when every list held (kit/08-BUILD-ORDER.md, Phase 4, step 2)
+//   --person          a person at the desktop beside the performer's whole take (./person.ts): a follower whose inputs
+//                     of every tick come out of the desktop's own device (the keys, the mouse, the wheel, the
+//                     buttons of src/capture/desktop.ts) is played beside the take. It names every state of the
+//                     take he does not come to by his own inputs, and ends 0 when he comes to all of them, is set
+//                     back nowhere and ends where the take ends. With --lists he is played beside each set-back
+//                     list and each escape list too, and it ends 0 only when he is set back where each list is
+//                     and nowhere else and ends where it ends. With --pace <share> (0.5, 0.25) he is a slower
+//                     person: the take he follows goes at that share of its pace while his world goes on at its
+//                     own; where he is set back he goes on from there; it names each set-back and where he ends.
+//                     With --stands as well only the ticks the take's walker stands are slowed: he walks as it walks. The take is read from the list `npm run perform -- --take
+//                     <performer.build.wholeTake>` writes; --inputs <file> names another
 // The walk is TypeScript, so it is loaded through Vite's own runner; nothing is drawn and no page is opened.
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -99,13 +110,34 @@ if (flags.escape) {
   }
 }
 
+if (flags.person) {
+  try {
+    const list = typeof flags.inputs === 'string' ? flags.inputs : module.wholeListFileOf(root);
+    if (typeof flags.pace === 'string') {
+      const slow = module.runSlowPerson(root, list, Number(flags.pace), flags.stands === true ? 'stands' : 'all');
+      const out = writeJson(resolve(folder, `person.pace-${flags.pace}${flags.stands === true ? '-stands' : ''}.report.json`), { record: makeRecord('walk', { inputs: list }), inputsSha256: slow.inputsSha256, pace: Number(flags.pace), verdict: slow.verdict, slow: slow.run });
+      for (const line of slow.lines) console.log(line);
+      console.log(`walk: person: the take's list ${list}, sha256 ${slow.inputsSha256}; report in ${relative(root, out)}.`);
+      process.exit(slow.verdict === 'PASS' ? 0 : 1);
+    }
+    const run = module.runPerson(root, list, {}, flags.lists === true);
+    const out = writeJson(resolve(folder, 'person.report.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: run.inputsSha256, verdict: run.verdict, lists: run.lists, person: run.run });
+    for (const line of run.lines) console.log(line);
+    console.log(`walk: person: the take's list ${list}, sha256 ${run.inputsSha256}; report in ${relative(root, out)}.`);
+    process.exit(run.verdict === 'PASS' ? 0 : 1);
+  } catch (fault) {
+    console.error(`walk: ${fault instanceof Error ? fault.message : fault}`);
+    process.exit(1);
+  }
+}
+
 let file = typeof flags.inputs === 'string' ? flags.inputs : null;
 if (flags['test-list']) {
   file = relative(root, writeJson(resolve(folder, 'lists', 'test-world.json'), module.testListOf(root)));
   console.log(`walk: wrote ${file}.`);
 }
 if (file === null) {
-  console.error('walk: no list. Run: npm run walk -- --inputs <file>   or: npm run walk -- --test-list   or: npm run walk -- --set-backs   or: npm run walk -- --logs   or: npm run walk -- --escape');
+  console.error('walk: no list. Run: npm run walk -- --inputs <file>   or: npm run walk -- --test-list   or: npm run walk -- --set-backs   or: npm run walk -- --logs   or: npm run walk -- --escape   or: npm run walk -- --person');
   process.exit(1);
 }
 try {

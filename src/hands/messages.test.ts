@@ -508,14 +508,15 @@ describe('the words for a thing that was let go', () => {
     // At messages.dropFarM and nearer: no second line.
     expect(step(eyesAt(numbers.dropFarM / 2)).showing).toBe(false);
     expect(step(eyesAt(numbers.dropFarM)).showing).toBe(false);
-    // Past it: the words at messages.readDistanceM before the eyes, toward the thing, at the height of the eyes.
+    // Past it: the words at messages.readDistanceM before the eyes, toward the thing, over the height of the eyes by hands.build.wordsFarAboveEyesM.
     const from = eyesAt(numbers.dropFarM + numbers.readDistanceM);
     const first = step(from);
     expect(first.showing).toBe(true);
     expect(first.text).toBe(message(w, id).text);
-    expect(first.at).toEqual(wordsPlace(numbers, lies, from, false).p);
+    const toward = wordsPlace(numbers, lies, from, false).p;
+    expect(first.at).toEqual([toward[0], toward[1] + buildOf(w.world).wordsFarAboveEyesM, toward[2]]);
     expect(Math.hypot((first.at as Vec3)[0] - from[0], (first.at as Vec3)[2] - from[2])).toBeCloseTo(numbers.readDistanceM, 9);
-    expect((first.at as Vec3)[1]).toBe(eyeY);
+    expect((first.at as Vec3)[1]).toBe(eyeY + buildOf(w.world).wordsFarAboveEyesM);
     // Asked again within the same tick, they count no time.
     for (let i = 0; i < 3; i += 1) {
       const again = wordsOf(w.world, w.table, w.hands.things, from, before, far, true);
