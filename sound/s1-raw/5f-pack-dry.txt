@@ -1,0 +1,31 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 9d53d4ad5615869f56daa67fec9fa2898d230b2c
+TREE: 1de12aa29863d4b3295263814089b5a2142912f1
+FREE MB AT START: 867
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+TIME: 12:31:41 PM MT, Dec 11, 2026
+COMMAND: node /home/user/workspace/Swamp-Temple-Expedition/out/work/play/s1-rehearse.mjs pack /dev/shm/s1-scratch/rehearsal-handin/private /dev/shm/s1-scratch/rehearsal-handin/out/audio/packs.json
+---- output
+npm run sound -- --pack: no call is made and no credit is spent.
+By the ledger and the records of this repo: 57 takes may go in a pack: A07.1, L01.1, L02.1, L05.1, L10.1, L11.1, C01.1, C05.1, C11.1, C12.1, C16.1, C17.1, C19.1, F02.1, F03.1, F04.1, F05.1, F06.1, F08.1, F09.1, F10.1, F15.1, F16.1, H02.1, H04.1, H05.1, H06.1, H07.1, H09.1, H12.1, H15.1, H17.1, H18.1, H20.1, H21.1, P02.1, P03.1, P07.1, P11.1, P13.1, P14.1, M01.1, M05.1, M09.1, M10.1, M11.1, M14.1, E01.1, E06.1, E08.1, E11.1, E12.1, B01.1, B02.1, U03.1, U04.1, U05.1.
+Left out: 12.
+  model-test/C14.1.eleven_text_to_sound_v3: it is a clip of a test or no file of the sound list: it goes in no pack
+  model-test/C14.1.eleven_text_to_sound_v2: it is a clip of a test or no file of the sound list: it goes in no pack
+  model-test/M07.1.eleven_text_to_sound_v3: it is a clip of a test or no file of the sound list: it goes in no pack
+  model-test/M07.1.eleven_text_to_sound_v2: it is a clip of a test or no file of the sound list: it goes in no pack
+  model-test/A01.1.eleven_text_to_sound_v3: it is a clip of a test or no file of the sound list: it goes in no pack
+  model-test/A01.1.eleven_text_to_sound_v2: it is a clip of a test or no file of the sound list: it goes in no pack
+  bracket-test/A01.1.eleven_v4: it is a clip of a test or no file of the sound list: it goes in no pack
+  bracket-test/C14.1.eleven_v4: it is a clip of a test or no file of the sound list: it goes in no pack
+  bracket-test/M07.1.eleven_v4: it is a clip of a test or no file of the sound list: it goes in no pack
+  A04.1: its part of the record holds a FAILED line: nothing from a FAILED line goes in a pack
+  M02.1: its part of the record holds a FAILED line: nothing from a FAILED line goes in a pack
+  M06.1: its part of the record holds a FAILED line: nothing from a FAILED line goes in a pack
+PLACEHOLDERS: 56 takes stand in ship with the stamp of a placeholder, each with the sum the allow list holds for it (audio/ALLOW-LIST.csv, SHA-256 ad0ab12f3b60c80531ed479d2911bb7c555821a7bd9b2daca712eb5e232cf579). Nobody has heard them.
+REFUSED: sfx/ship/model-test: it is not the file of a take placed by the allow list: it goes in no pack, and it is left as it lies
+SILENT: row 12, L01.1: in one channel, as the world loads it, it fails the machine checks of its cue (not silent): its cue stays silent
+pack-01.flac: 56 sounds, 5007360 frames at 48000 Hz in one channel, at most 9.55 MB of 10: A07.1, L02.1, L05.1, L10.1, L11.1, C01.1, C05.1, C11.1, C12.1, C16.1, C17.1, C19.1, F02.1, F03.1, F04.1, F05.1, F06.1, F08.1, F09.1, F10.1, F15.1, F16.1, H02.1, H04.1, H05.1, H06.1, H07.1, H09.1, H12.1, H15.1, H17.1, H18.1, H20.1, H21.1, P02.1, P03.1, P07.1, P11.1, P13.1, P14.1, M01.1, M05.1, M09.1, M10.1, M11.1, M14.1, E01.1, E06.1, E08.1, E11.1, E12.1, B01.1, B02.1, U03.1, U04.1, U05.1
+A dry run: nothing was encoded and nothing was written. Add --write to keep the packs and the index.
+---- end of output
+WALL SECONDS: 0
+RC: 0

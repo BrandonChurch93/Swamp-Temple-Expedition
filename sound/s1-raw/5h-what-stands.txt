@@ -1,0 +1,21 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 9d53d4ad5615869f56daa67fec9fa2898d230b2c
+TREE: 1de12aa29863d4b3295263814089b5a2142912f1
+FREE MB AT START: 867
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+TIME: 12:32:37 PM MT, Dec 11, 2026
+COMMAND: sh -c cd /dev/shm/s1-scratch/rehearsal-handin && sha256sum private/packs/* out/audio/packs.json && wc -c private/packs/* out/audio/packs.json && wc -l out/audio/packs.json && awk '{ if (length($0) > m) m = length($0) } END { print "longest line of the index: " m }' out/audio/packs.json && git -C private status --porcelain | cut -c1-3 | sort | uniq -c && ls private/sfx/source | wc -l && ls private/sfx/ship | wc -l
+---- output
+fed2c8bfafa097b6f7ce4571c51afba681124f6f2562997b3f5011aa45416610  private/packs/pack-01.flac
+bf4f419720c536f38bca002eda169c3b0fd55aaeb45cbefc047a75d110c45246  out/audio/packs.json
+3541865 private/packs/pack-01.flac
+  21850 out/audio/packs.json
+3563715 total
+813 out/audio/packs.json
+longest line of the index: 127
+     48 ?? 
+63
+58
+---- end of output
+WALL SECONDS: 0
+RC: 0

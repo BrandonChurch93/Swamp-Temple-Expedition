@@ -1,0 +1,27 @@
+1-tree-check RC 0 seconds 2 free 869
+2-new-and-changed RC 0 seconds 22 free 867
+3-tests-sound RC 143 seconds 4 free 867
+4-tsc RC 0 seconds 6 free 866
+5a-rehearsal-copy RC 0 seconds 1 free 866
+5b-rehearsal-head RC 0 seconds 0 free 866
+5c-place-dry RC 0 seconds 1 free 866
+5d-place-write RC 0 seconds 2 free 866
+5e-place-again RC 0 seconds 1 free 867
+5f-pack-dry RC 0 seconds 0 free 868
+5g-pack-write RC 0 seconds 3 free 869
+5h-what-stands RC 1 seconds 0 free 869
+5i-clone-untouched RC 0 seconds 0 free 869
+6-work-tree-clean RC 0 seconds 1 free 869
+FREE LEAST: 866
+FREE AT END: 869
+DONE
+3b-tests-sound RC 0 seconds 27 free 867
+5h-what-stands RC 0 seconds 0 free 867
+9-quick-list-whole RC 1 seconds 312 free 869
+FREE LEAST: 851
+FREE AT END: 869
+DONE
+10-the-two-with-the-map-laid RC 0 seconds 4 free 869
+FREE LEAST: 869
+FREE AT END: 869
+DONE

@@ -1,0 +1,37 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 9d53d4ad5615869f56daa67fec9fa2898d230b2c
+TREE: 1de12aa29863d4b3295263814089b5a2142912f1
+FREE MB AT START: 869
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+TIME: 12:31:02 PM MT, Dec 11, 2026
+COMMAND: env GIT_NO_LAZY_FETCH=1 python3 /home/user/workspace/Swamp-Temple-Expedition/out/work/play/s1-tree-check.py d67d8569092bb61f3da1780f36d3dcb621ba5464
+---- output
+base d67d8569092bb61f3da1780f36d3dcb621ba5464, head 9d53d4ad5615869f56daa67fec9fa2898d230b2c
+commits on the branch that main does not hold: 1
+(1) files the branch adds or changes against the base:
+  A audio/ALLOW-LIST.csv: 6375 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A pipeline/sound/lib/onmain.mjs: 3728 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  M pipeline/sound/lib/pack.mjs: 28127 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A pipeline/sound/lib/place.mjs: 20859 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  M pipeline/sound/sound.mjs: 38088 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A src/build/sound-packs.test.ts: 7340 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A src/build/sound-packs.ts: 5942 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  M tests/QUICK-SET.txt: 9460 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/allow-list.test.mjs: 6111 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/no-network-run.mjs: 3230 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/no-network-trap.cjs: 3977 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/no-network.test.mjs: 14929 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/onmain.test.mjs: 8452 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  M tests/sound/pack.test.mjs: 32275 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/place-world.mjs: 6213 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/place.test.mjs: 27787 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  M vite.config.ts: 12622 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+(2) paths in the head's tree: 3416; with an ending of sound: 3; in the base's tree: 3
+  out/look/boardwalk.look-fog-through-the-shafts-stand-in-preview-640x360.mp4
+  planning/research/spikes/creature-motion/Swamp Temple Expedition - Spider Motion Test Low Side View - 1280x720.mp4
+  planning/research/spikes/creature-motion/Swamp Temple Expedition - Spider Motion Test Walker View - 1280x720.mp4
+(3) blobs the branch's commits bring that the base does not hold: 17; with the first bytes of a sound format: see above, none listed means none
+FILES OF SOUND FOUND: 0
+---- end of output
+WALL SECONDS: 2
+RC: 0

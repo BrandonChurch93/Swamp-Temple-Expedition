@@ -1,0 +1,96 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 9d53d4ad5615869f56daa67fec9fa2898d230b2c
+TREE: 1de12aa29863d4b3295263814089b5a2142912f1
+FREE MB AT START: 869
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+TIME: 12:31:04 PM MT, Dec 11, 2026
+COMMAND: npm test -- tests/sound/allow-list.test.mjs tests/sound/place.test.mjs tests/sound/no-network.test.mjs tests/sound/onmain.test.mjs tests/sound/pack.test.mjs tests/sound/code.test.mjs src/build/sound-packs.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/sound/allow-list.test.mjs tests/sound/place.test.mjs tests/sound/no-network.test.mjs tests/sound/onmain.test.mjs tests/sound/pack.test.mjs tests/sound/code.test.mjs src/build/sound-packs.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/sound/pack.test.mjs (49 tests) 9075ms
+     ✓ keeps one pack and an index in which each sound is its source folded, sample for sample  900ms
+     ✓ writes the form the reader takes: these keys, in this order, and no other  592ms
+     ✓ gives the same index text and the same packs, byte for byte, from the same input twice  1677ms
+     ✓ a loop between two shots still passes the checks of a loop on its slice of the decoded pack  768ms
+     ✓ splits over several packs where one would be over the limit: none over it and none of one sound  1090ms
+     ✓ leaves a take of a FAILED line and the clips of a test out of the pack  596ms
+     ✓ a loop that does not join, and a sound the fold empties, are found on the decoded pack  1143ms
+     ✓ passes a good index and one a run wrote  555ms
+     ✓ with the hold lifted, on tones: dry by default, written with --write, stopped where the code is not on main  771ms
+ ✓  others  tests/sound/onmain.test.mjs (11 tests) 9150ms
+     ✓ a clean clone of the branch is the code and the list on it, and nothing was fetched to say so  893ms
+     ✓ a changed file of the sound code, not committed, is not the code on the branch; the list is still the list  826ms
+     ✓ a changed allow list, not committed, is not the list on the branch; the code is still the code  759ms
+     ✓ a change that is staged and not committed counts as well, for the code and for the list  707ms
+     ✓ a commit that the branch does not hold is not on the branch, for the code and for the list  802ms
+     ✓ a new file that git does not know yet is counted, and a list that git does not know is no list of the branch  1115ms
+     ✓ a list that is gone from this machine is not the list on the branch  583ms
+     ✓ a newer commit on the remote is NOT seen: nothing is fetched, and the question of a paid call, which fetches, sees it  1606ms
+     ✓ a change outside the sound code and the list does not count  993ms
+     ✓ where the branch cannot be read, the answer is no, and where the folder is no repo  863ms
+ ✓  others  tests/sound/no-network.test.mjs (6 tests) 4558ms
+     ✓ by running: both commands, dry and with --write, ask nothing of the network and start only git, ffmpeg and ffprobe on files  2766ms
+     ✓ the control: in the same trap, a line that asks for the network is thrown out and written down, and a fetch is seen  942ms
+     ✓ npm run sound -- --place, as it is started in this repo with no --write, asks nothing of the network and changes no file git knows  492ms
+     ✓ npm run sound -- --pack --placeholders, as it is started in this repo with no --write, asks nothing of the network and changes no file git knows  317ms
+ ✓  others  src/build/sound-packs.test.ts (14 tests) 42ms
+ ✓  others  tests/sound/allow-list.test.mjs (5 tests) 43ms
+ ✓  others  tests/sound/code.test.mjs (7 tests) 6234ms
+     ✓ a clean clone of the branch is the code on it  779ms
+     ✓ a changed file of the sound code, not committed, is not the code on the branch  901ms
+     ✓ a commit that the branch does not hold is not the code on the branch  975ms
+     ✓ a new file that git does not know yet is counted  842ms
+     ✓ a newer commit on the branch is seen: the question fetches first  1288ms
+     ✓ a change outside the sound code does not count  923ms
+     ✓ where the branch cannot be read, the answer is no  522ms
+ ✓  others  tests/sound/place.test.mjs (47 tests) 20640ms
+     ✓ is no list to place by with no head, and nothing is placed by it  352ms
+     ✓ is no list to place by with a head that is no head, and nothing is placed by it  337ms
+     ✓ is no list to place by with no repo, and nothing is placed by it  363ms
+     ✓ is no list to place by with other columns, and nothing is placed by it  440ms
+     ✓ is no list to place by with a sum that is no sum, and nothing is placed by it  339ms
+     ✓ is no list to place by with a take named twice, and nothing is placed by it  316ms
+     ✓ is no list to place by with a take that is not its cue's, and nothing is placed by it  346ms
+     ✓ is no list to place by with a row that is no row, and nothing is placed by it  430ms
+     ✓ is no list to place by with a cell too few, and nothing is placed by it  421ms
+     ✓ a dry run reads and sums every file and writes nothing  511ms
+     ✓ with write: each take copied byte for byte, the takes as bought untouched and still there, the mended copy left as it is  595ms
+     ✓ stamps every placed take a placeholder, traced to its row of the ledger and its sum on the list; unfixed where it is the take as bought  490ms
+     ✓ a take that fails the machine checks of its cue in one channel is not placed: its cue stays silent, listed with its row and the reason  461ms
+     ✓ what else lies in ship is refused by its name and left as it lies  373ms
+     ✓ a second run copies nothing, writes over nothing and leaves the same bytes  639ms
+     ✓ a hash off the list: a take whose bytes are not the bytes the list holds for it  409ms
+     ✓ a hash off the list: a take the list does not name is placed nowhere, and one it names that the ledger does not let through stops the run  891ms
+     ✓ a private tree whose head is not the head the list names  1602ms
+     ✓ a file in ship that is not the take as bought and that the list does not know: nothing is written over  545ms
+     ✓ a mended copy in ship that has not the sum the list holds for it, or is not there  836ms
+     ✓ a stamp in ship that is not the one the run makes: nothing is written over  390ms
+     ✓ its words are constants that nothing reaches, and a flag of any name changes nothing  1155ms
+     ✓ a stamp with a status of approved is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing  626ms
+     ✓ a stamp with a status of final is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing  659ms
+     ✓ a stamp with a status of passed is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing  577ms
+     ✓ a stamp with a status of complete is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing  569ms
+     ✓ a stamp with a fix of approved is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing  519ms
+     ✓ a stamp with a key of its own that says approved is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing  384ms
+     ✓ a stamp with a line at its top that says final is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing  306ms
+     ✓ a stamp with any other status is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing  371ms
+     ✓ a stamp with a take that is not on the list is refused: by its reading, by the reader of the packer, and by the command, which then writes nothing  302ms
+     ✓ is dry by default, writes with --write, and is stopped where the code or the list is not on main  370ms
+     ✓ packs the placed takes and no other: the index traces each to its row and its sum, calls each a placeholder, and lists what stays silent  606ms
+     ✓ a file of ship changed after the placing has a hash off the list: it is not packed and nothing is written  319ms
+     ✓ an index of placeholders that says approved or final of itself or of a sound is no index  535ms
+
+ Test Files  7 passed (7)
+      Tests  139 passed (139)
+   Start at  19:31:05
+   Duration  21.60s (transform 672ms, setup 0ms, import 1.68s, tests 49.74s, environment 1ms)
+
+---- end of output
+WALL SECONDS: 22
+RC: 0

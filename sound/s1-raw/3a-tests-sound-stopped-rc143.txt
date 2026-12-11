@@ -1,0 +1,18 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 9d53d4ad5615869f56daa67fec9fa2898d230b2c
+TREE: 1de12aa29863d4b3295263814089b5a2142912f1
+FREE MB AT START: 867
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+TIME: 12:31:26 PM MT, Dec 11, 2026
+COMMAND: npm test -- tests/sound/allow-list.test.mjs tests/sound/buy.test.mjs tests/sound/cause.test.mjs tests/sound/code.test.mjs tests/sound/files.test.mjs tests/sound/fix.test.mjs tests/sound/format.test.mjs tests/sound/ledger.test.mjs tests/sound/no-network.test.mjs tests/sound/onmain.test.mjs tests/sound/pack.test.mjs tests/sound/place.test.mjs tests/sound/texts.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/sound/allow-list.test.mjs tests/sound/buy.test.mjs tests/sound/cause.test.mjs tests/sound/code.test.mjs tests/sound/files.test.mjs tests/sound/fix.test.mjs tests/sound/format.test.mjs tests/sound/ledger.test.mjs tests/sound/no-network.test.mjs tests/sound/onmain.test.mjs tests/sound/pack.test.mjs tests/sound/place.test.mjs tests/sound/texts.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+---- end of output
+WALL SECONDS: 4
+RC: 143

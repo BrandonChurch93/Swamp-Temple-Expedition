@@ -1,0 +1,17 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 9d53d4ad5615869f56daa67fec9fa2898d230b2c
+TREE: 1de12aa29863d4b3295263814089b5a2142912f1
+FREE MB AT START: 869
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+TIME: 12:31:44 PM MT, Dec 11, 2026
+COMMAND: sh -c git status --porcelain | wc -l; ls audio; ls public/audio 2>&1 | head -3; ls audio/private 2>&1 | head -3
+---- output
+0
+ALLOW-LIST.csv
+LEDGER.csv
+records
+ls: cannot access 'public/audio': No such file or directory
+ls: cannot access 'audio/private': No such file or directory
+---- end of output
+WALL SECONDS: 1
+RC: 0
