@@ -43,7 +43,11 @@ All MEASURED by code (`sunken-check.py`): no posed node, no texture, no flat tri
 
 NOT RUN: `tests/core/page.test.mjs` (my machine cannot run it; the change touches what the page loads, six model files and two tables); the wide list on the last head 1f17c4e74 (the merge brought nothing of the flooded room, the register or `ASSETS.md`).
 
-Seconds of slow files: `src/scenes/flooded/made.test.ts` alone 5.5 s on my head and 5.4 s on main; beside other files 3.7 s to 34.9 s. `throat.test.ts` 4.8 to 5.9 s. `flooded.test.ts` 1.5 to 1.7 s. The wide list took 1,426 s (10 to 11 minutes before, by my carried notes; `src/walk` is new in my list, its heaviest file 57.6 s).
+Seconds of slow files: `src/scenes/flooded/made.test.ts` alone 5.5 s on my head and 5.4 s on main; beside other files 3.7 s to 34.9 s. `throat.test.ts` 4.8 to 5.9 s. `flooded.test.ts` 1.5 to 1.7 s. The wide list took 1,426 s (10 to 11 minutes before, by my carried notes; `src/walk` is new in my list, its heaviest file `person-route-keys.test.ts` 196.5 s; the heaviest of all `tests/creatures/live-page.test.mjs` 683.8 s, `tests/creatures/whole-take.test.ts` 285.9 s; whether the page of `live-page.test.mjs` loads the flooded room's files is UNKNOWN).
+
+## My slip: a page ran on my machine
+
+The wide list names the folder `tests/creatures`. Since 74aaef07c (Dec 10, 11:37 PM MT) that folder holds `tests/creatures/live-page.test.mjs`, which launches a browser and runs a page (`launchBrowser`, `openPage` of `tools/lib/browser.mjs`). It ran in `wide.log` on my machine: 2 of 2, 683.8 s. A page run on my machine is barred until the lead rules; I did not read the folder's new file before the run. I opened no picture and judged nothing by eye; the tree was clean after the run and no process was left (MEASURED). Whether an earlier wide list of mine ran it is UNKNOWN. From now my wide list leaves that file out by name; no other file of my list launches a browser (MEASURED by a search for `launchBrowser` and `openPage`).
 
 ## The one red: main's, not of this branch; named before any mend
 
