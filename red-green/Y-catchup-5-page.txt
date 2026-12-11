@@ -1,0 +1,31 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-proof-catch-up, HEAD 94bcd34e74ee8d39a58ae1a356c4d42b6aa5612d
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:18:58 PM MT, Dec 10; ended 9:21:57 PM MT, Dec 10
+what: n3887 1, a page run on the working build of this head (Y-catchup-4-build), a top page 160 x 90, three loads: the plain address, ?catchup=150, ?mode=capture&catchup=150: what info() names, what the console is told, and the ticks each of the display's frames ran after ready. No screenshot, no picture.
+command: node ../scratch/page-catch-up.mjs /dev/shm/play-dist 160 90 10
+rc 0
+--- output, raw ---
+[1.39 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 90; the site /dev/shm/play-dist at http://127.0.0.1:43375/
+[31.81 s] (the plain address): ready, mode live after 30.0 s
+[89.99 s] (the plain address): info().catchUp {"word":"catchup","most":4,"configured":4,"lifted":false,"asked":null}; mode live; the notes that name the switch: []
+[89.99 s] (the plain address): the tick at each of the display's frames after ready: [20,24,28,32,36,40,44,48,52,56,60]; ticks run from frame to frame: [4,4,4,4,4,4,4,4,4,4]
+[89.99 s] HELD   the plain address: the world came ready
+[89.99 s] HELD   the plain address: info() names the most as the config's 4, not lifted, nothing asked: {"word":"catchup","most":4,"configured":4,"lifted":false,"asked":null}
+[89.99 s] HELD   the plain address: no frame ran more than 4 ticks, and the ticks went on: {"most":4,"frames":10}
+[89.99 s] HELD   the plain address: the console says nothing of the switch: []
+[119.33 s] ?catchup=150: ready, mode live after 28.5 s
+[176.84 s] ?catchup=150: info().catchUp {"word":"catchup","most":150,"configured":4,"lifted":true,"asked":"150"}; mode live; the notes that name the switch: ["showcase: catchup=\"150\" lifts the most ticks of one drawn frame from 4 to 150 for this load. It is for proofs only: people get 4."]
+[176.84 s] ?catchup=150: the tick at each of the display's frames after ready: [352,502,652,797,931,1064,1201,1333,1471,1603,1743]; ticks run from frame to frame: [150,150,145,134,133,137,132,138,132,140]
+[176.84 s] HELD   ?catchup=150: the world came ready
+[176.84 s] HELD   ?catchup=150: info() names the most as 150, lifted, as asked: {"word":"catchup","most":150,"configured":4,"lifted":true,"asked":"150"}
+[176.84 s] HELD   ?catchup=150: a frame ran more than 4 ticks, and none more than 150: {"most":150,"frames":10}
+[176.84 s] HELD   ?catchup=150: the console says once that it is lifted, for proofs only: ["showcase: catchup=\"150\" lifts the most ticks of one drawn frame from 4 to 150 for this load. It is for proofs only: people get 4."]
+[177.56 s] ?mode=capture&catchup=150: ready, mode capture after 0.6 s
+[177.57 s] ?mode=capture&catchup=150: info().catchUp {"word":"catchup","most":4,"configured":4,"lifted":false,"asked":"150"}; mode capture; the notes that name the switch: ["showcase: catchup=\"150\" is ignored: it is for the proofs of a live page at a desktop only; capture runs at most 4 ticks for a drawn frame."]
+[177.57 s] HELD   ?mode=capture&catchup=150: the page came ready in capture: "ready, mode capture"
+[177.57 s] HELD   ?mode=capture&catchup=150: info() names the most as the config's 4, not lifted, 150 asked: {"word":"catchup","most":4,"configured":4,"lifted":false,"asked":"150"}
+[177.57 s] HELD   ?mode=capture&catchup=150: the console says once that it is ignored: ["showcase: catchup=\"150\" is ignored: it is for the proofs of a live page at a desktop only; capture runs at most 4 ticks for a drawn frame."]
+[177.57 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0
+[177.57 s] EVERY CHECK HELD
+--- end of output ---

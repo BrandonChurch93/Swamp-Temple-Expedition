@@ -1,0 +1,96 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-proof-catch-up, HEAD fc15b4fe5df4c9dd547d5fb45a8c1e4f91bef175
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/interface.ts; M src/core/clock.ts;?? node_modules;?? references;?? src/capture/catch-up.ts;?? tests/core/catch-up.test.ts;
+when: started 9:17:21 PM MT, Dec 10; ended 9:17:25 PM MT, Dec 10
+what: n3887 1, the switch for proofs, after the change (src/capture/catch-up.ts new; FixedClock.follow takes the frame's most; interface.ts hands it to the page's own frame alone and names it in info()): the new case, the clock's own cases, and the node cases that read the page
+command: npx vitest run tests/core/catch-up.test.ts src/core/clock.test.ts tests/core/loading.test.ts tests/core/no-wall-clock.test.ts tests/core/desktop.test.ts tests/core/desktop-focus.test.ts tests/core/session-rig.test.ts tests/core/papers.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/no-wall-clock.test.ts (1 test) 64ms
+ ❯ |others| tests/core/catch-up.test.ts (6 tests | 2 failed) 20ms
+     × is 4 where the address does not have the switch: the number people get 8ms
+     ✓ is lifted for that load by the switch in the address of a live page at a desktop, and says so 1ms
+     × the clock then runs the ticks that are due, whole, up to that most; without it never more than 4 1ms
+     ✓ is ignored by capture, by a take, by the film and by a headset: each runs with the config's 4, and a note says so 1ms
+     ✓ is repaired to the config's 4, with a note, where its value is not a whole number of ticks above it 6ms
+     ✓ reaches the page's own frame alone: the session of a headset follows as before, and info() names the value 0ms
+ ✓ |others| tests/core/papers.test.ts (7 tests) 41ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 11ms
+ ✓ |others| tests/core/loading.test.ts (4 tests) 8ms
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 11ms
+ ✓ |others| src/core/clock.test.ts (5 tests) 7ms
+ ✓ |others| tests/core/session-rig.test.ts (6 tests) 616ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/catch-up.test.ts > the most ticks of one drawn frame > is 4 where the address does not have the switch: the number people get
+Error: clock.note must be a whole number above 0, got The fixed clock the world is stepped on; not the quality clock, which is kit/CLOCK.json. Rule checked at startup: tickHz divides evenly by captureFps, so every drawn frame lands on a whole tick. maxCatchUpTicks is for live use only: at most that many ticks are stepped for one drawn frame, so a slow machine runs slow and never skips. In capture and in tests the program steps the clock; nothing waits on wall time (kit/05-ARCHITECTURE.md, Determinism). The planner's numbers (Dec 1, 2026), the same as the VR Poker kit's..
+ ❯ new FixedClock src/core/clock.ts:29:49
+     27|   constructor(n: ClockNumbers) {
+     28|     for (const [k, v] of Object.entries(n)) {
+     29|       if (!Number.isInteger(v) || v <= 0) throw new Error(`clock.${k} …
+       |                                                 ^
+     30|     }
+     31|     if (n.tickHz % n.captureFps !== 0) {
+ ❯ tests/core/catch-up.test.ts:33:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| tests/core/catch-up.test.ts > the most ticks of one drawn frame > the clock then runs the ticks that are due, whole, up to that most; without it never more than 4
+Error: clock.note must be a whole number above 0, got The fixed clock the world is stepped on; not the quality clock, which is kit/CLOCK.json. Rule checked at startup: tickHz divides evenly by captureFps, so every drawn frame lands on a whole tick. maxCatchUpTicks is for live use only: at most that many ticks are stepped for one drawn frame, so a slow machine runs slow and never skips. In capture and in tests the program steps the clock; nothing waits on wall time (kit/05-ARCHITECTURE.md, Determinism). The planner's numbers (Dec 1, 2026), the same as the VR Poker kit's..
+ ❯ new FixedClock src/core/clock.ts:29:49
+     27|   constructor(n: ClockNumbers) {
+     28|     for (const [k, v] of Object.entries(n)) {
+     29|       if (!Number.isInteger(v) || v <= 0) throw new Error(`clock.${k} …
+       |                                                 ^
+     30|     }
+     31|     if (n.tickHz % n.captureFps !== 0) {
+ ❯ tests/core/catch-up.test.ts:48:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  2 failed | 41 passed (43)
+   Start at  04:17:21
+   Duration  3.23s (transform 1.47s, setup 0ms, import 2.78s, tests 779ms, environment 1ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-proof-catch-up, HEAD fc15b4fe5df4c9dd547d5fb45a8c1e4f91bef175
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/interface.ts; M src/core/clock.ts;?? node_modules;?? references;?? src/capture/catch-up.ts;?? tests/core/catch-up.test.ts;
+when: started 9:17:25 PM MT, Dec 10; ended 9:17:27 PM MT, Dec 10
+what: tsc over the tree with the change
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-proof-catch-up, HEAD fc15b4fe5df4c9dd547d5fb45a8c1e4f91bef175
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/interface.ts; M src/core/clock.ts;?? node_modules;?? references;?? src/capture/catch-up.ts;?? tests/core/catch-up.test.ts;
+when: started 9:17:37 PM MT, Dec 10; ended 9:17:40 PM MT, Dec 10
+what: the same run again after the new case's own mistake was mended (it handed the clock the config's whole clock block, note and all, where the page hands it four numbers)
+command: npx vitest run tests/core/catch-up.test.ts src/core/clock.test.ts tests/core/loading.test.ts tests/core/no-wall-clock.test.ts tests/core/desktop.test.ts tests/core/desktop-focus.test.ts tests/core/session-rig.test.ts tests/core/papers.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/no-wall-clock.test.ts (1 test) 61ms
+ ✓ |others| tests/core/catch-up.test.ts (6 tests) 20ms
+ ✓ |others| tests/core/papers.test.ts (7 tests) 27ms
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 7ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 12ms
+ ✓ |others| tests/core/loading.test.ts (4 tests) 5ms
+ ✓ |others| src/core/clock.test.ts (5 tests) 6ms
+ ✓ |others| tests/core/session-rig.test.ts (6 tests) 596ms
+
+ Test Files  8 passed (8)
+      Tests  43 passed (43)
+   Start at  04:17:37
+   Duration  2.85s (transform 1.37s, setup 0ms, import 2.37s, tests 735ms, environment 1ms)
+
+--- end of output ---
