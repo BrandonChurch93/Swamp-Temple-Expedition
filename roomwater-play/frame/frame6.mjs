@@ -96,8 +96,13 @@ try {
   if (WHAT === 'list' && O.w === 'first') {
     // W from the first tick: the one click and the key go down as soon as the page has window.showcase, before it says it is ready.
     await page.mouse.move(W / 2, Math.round(FRAME_H / 3)); await page.mouse.click(W / 2, Math.round(FRAME_H / 3)); await page.keyboard.down('KeyW');
-    EARLY.clicked = true;
+    EARLY.clicked = true; EARLY.w = true;
     log(`EARLY: one left click at ${W / 2}, ${Math.round(FRAME_H / 3)} and W down, ${((Date.now() - tOpen) / 1000).toFixed(1)} s after the page was asked for, before showcase.ready`);
+  } else if (WHAT === 'list' && O.w.startsWith('tick:')) {
+    // W at tick N: on a head where every event costs the page a tick or more, the one click is made before the page says it is ready, so that W can go down at N. W is NOT down yet.
+    await page.mouse.move(W / 2, Math.round(FRAME_H / 3)); await page.mouse.click(W / 2, Math.round(FRAME_H / 3));
+    EARLY.clicked = true; EARLY.w = false;
+    log(`EARLY: one left click at ${W / 2}, ${Math.round(FRAME_H / 3)}, ${((Date.now() - tOpen) / 1000).toFixed(1)} s after the page was asked for, before showcase.ready; W is not down yet`);
   }
   const ready = await Promise.race([frame.evaluate(() => window.showcase.ready.then(() => 'ready', (e) => `refused: ${e}`)), wait(150000).then(() => 'not after 150 s')]);
   const loadS = (Date.now() - tOpen) / 1000;
@@ -433,9 +438,10 @@ try {
       // W at tick N: every read of the page costs about a tick here, so the click, the mouse's move for the yaw and W go down with one read alone between them, and the
       // lines about the click are read after W is down. The yaw before the click is the page's own start, read at the start (s0).
       let lean = null;
-      if (!EARLY.clicked && O.w.startsWith('tick:')) {
+      const clickAt = [mx, my];
+      if (O.w.startsWith('tick:')) {
         const n = Number(O.w.slice(5));
-        await page.mouse.move(mx, my); await page.mouse.click(mx, my);
+        if (!EARLY.clicked) { await page.mouse.move(mx, my); await page.mouse.click(mx, my); }
         let px = 0;
         if (O.yaw !== 'untouched') { px = Math.round(-(Number(O.yaw) - s0.yaw) / DEG); mx += px; await page.mouse.move(mx, my); }
         let s = await hs(); const firstRead = s.tick;
@@ -446,7 +452,7 @@ try {
       { const move = page.mouse.move.bind(page.mouse); page.mouse.move = (...a) => { moves += 1; return move(...a); }; }
       const f1 = await focus();
       const c = await hs();
-      log(`ONE LEFT CLICK on the picture at ${mx}, ${my}${EARLY.clicked ? ' (made before the page was ready, with W down at once)' : ''}: focus in the frame ${f1.frameHasFocus ? 'YES' : 'NO'} (${JSON.stringify(f1)}); a hand closed by it: ${c.grip.main || c.grip.other ? 'YES' : 'NO'} (grip ${JSON.stringify(c.grip)}); tick ${c.tick}, yaw ${c.yaw}, feet ${JSON.stringify(r3(c.feet))}, gait ${c.gait}`);
+      log(`ONE LEFT CLICK on the picture at ${clickAt[0]}, ${clickAt[1]}${EARLY.clicked ? (EARLY.w ? ' (made before the page was ready, with W down at once)' : ' (made before the page was ready; W not down then)') : ''}: focus in the frame ${f1.frameHasFocus ? 'YES' : 'NO'} (${JSON.stringify(f1)}); a hand closed by it: ${c.grip.main || c.grip.other ? 'YES' : 'NO'} (grip ${JSON.stringify(c.grip)}); tick ${c.tick}, yaw ${c.yaw}, feet ${JSON.stringify(r3(c.feet))}, gait ${c.gait}`);
       result.click = { ...f1, grip: c.grip };
       if (lean) {
         if (O.yaw !== 'untouched') log(`YAW: right after the click and before W the mouse moved ${lean.px} whole px (${lean.px < 0 ? 'to the left' : 'to the right'}): yaw ${s0.yaw} at the start -> ${lean.at.yaw} at the read before W (asked for ${O.yaw}; whole pixels at 0.12 degrees each, kept as note n3908 says)`);
@@ -469,6 +475,8 @@ try {
         else { s = await hs(); while (s.tick < n) { await wait(s.tick < n - 2 ? 60 : 10); s = await hs(); } await page.keyboard.down('KeyW'); }
         wDownTick = s.tick;
         log(`W: down at tick ${s.tick} (asked for ${n}${lean ? `; the first read after the click was at tick ${lean.firstRead}; the click's own lines above were read after W was down` : ''}), feet ${JSON.stringify(r3(s.feet))}, yaw ${s.yaw}`);
+        // How the page's tick moves here between reads (config clock.maxCatchUpTicks: at most so many ticks for one drawn frame): 12 reads, 400 ms apart, W held all the while.
+        { const seen = []; const tS = Date.now(); for (let k = 0; k < 12; k += 1) { const q = await hs(); seen.push(`${((Date.now() - tS) / 1000).toFixed(1)} s: ${q.tick}`); await wait(400); } log(`TICKS SEEN after W went down (12 reads, 400 ms apart): ${seen.join('; ')}`); }
       } else {
         // The boat's rest: he stands still in it, so his feet stop moving once it lies still.
         let ref = await hs(); const tR = Date.now();
