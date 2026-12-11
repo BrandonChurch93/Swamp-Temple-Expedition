@@ -1,0 +1,45 @@
+
+> swamp-temple-expedition@0.0.0 walk
+> node src/walk/run-walk.mjs --person --pace 0.5 --stands
+
+walk: person: at 0.5 of the take's pace where the take stands (where it walks, at its pace): 98117 ticks of his (1635.3 s), 58601 of the take's; he ended in `roots.cutWebs`, the take ends in `escape.away`; the run stopped: set back 30 times in a row by The spider.
+walk: person: at 0.5 where the take stands: set back 31 times:
+walk: person: at 0.5 where the take stands:   1 times by The spiked logs (cause 1), in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.5 where the take stands:   1 times by The spider (cause 2), in `roots.rears`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   29 times by The spider (cause 2), in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 23532 (392.2 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.5 where the take stands:   tick 35797 (596.6 s): The spider, in `roots.rears`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 37287 (621.5 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 38825 (647.1 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 40410 (673.5 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 42042 (700.7 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 43721 (728.7 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 45447 (757.5 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 47220 (787.0 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 49040 (817.3 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 50907 (848.5 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 52821 (880.4 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 54782 (913.0 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 56790 (946.5 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 58845 (980.8 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 60947 (1015.8 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 63096 (1051.6 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 65292 (1088.2 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 67535 (1125.6 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 69825 (1163.8 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 72162 (1202.7 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 74546 (1242.4 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 76977 (1283.0 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 79455 (1324.3 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 81980 (1366.3 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 84552 (1409.2 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 87171 (1452.8 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 89837 (1497.3 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 92550 (1542.5 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 95310 (1588.5 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands:   tick 98117 (1635.3 s): The spider, in `roots.opening`, put in `roots.cutWebs`
+walk: person: at 0.5 where the take stands: states of the take he never stood in: roots.fallen, roots.far, flooded.foot, flooded.under, flooded.under1, flooded.catch1, flooded.catch2, flooded.catch3, flooded.open, sideroom.cell, sideroom.read, heart.chamber, heart.altar, heart.freed, escape.altar, escape.heart, escape.farDoor, escape.flooded, escape.stairTop, escape.roots, escape.hallDoor, escape.logrun, escape.forecourt, escape.flight, escape.boat, escape.away.
+walk: person: at 0.5 where the take stands: states he stood in that the take never does: none.
+walk: person: at 0.5 where the take stands: refused by the table 0 times.
+walk: person: the take's list out/work/takes/whole.inputs.json, sha256 0d3af1308ac22c86d5cbe9f1ffa94dee0c045571e1f9871fa25dde88638120cb; report in out/work/walk/person.pace-0.5-stands.report.json.
+RC 1

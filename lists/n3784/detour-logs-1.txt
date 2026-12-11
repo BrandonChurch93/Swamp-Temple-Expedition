@@ -1,0 +1,11 @@
+the detour: 932 ticks, and 148 waited to make it a whole number of swings of 180 ticks
+case logs: leaves the take at tick 14124 in logrun.sill at [0.00,-0.56], 41 points, grips {"main":false,"other":false}
+list: 42232 ticks, ends logrun.logs1; stood after leaving: logrun.logs@14191 logrun.sill@14238 logrun.logs@14260 logrun.sill@14281 logrun.logs@14302 logrun.sill@14418 logrun.logs@14438 logrun.sill@14458 logrun.logs@14478 logrun.sill@14776 logrun.logs@14795 logrun.sill@14821 logrun.logs@14840 logrun.sill@14859 logrun.logs@14878 logrun.sill@14925 logrun.logs@14944 logrun.sill@14965 logrun.logs@14984 logrun.sill@15006 logrun.logs@15025 logrun.sill@15044 logrun.logs@15131 logrun.sill@15199 logrun.cut1@15511 logrun.logs1@16616 logrun.cut1@17041 logrun.logs1@17066 logrun.cut1@20794 logrun.logs1@20835 logrun.cut1@25397 logrun.logs1@25436 logrun.cut1@27010 logrun.logs1@27040 logrun.cut1@27381 logrun.logs1@27409 logrun.cut1@32690 logrun.logs1@32717 logrun.cut1@33501 logrun.logs1@33545
+list: set-backs 19; tool events after leaving: {"kind":"tool","tool":"machete","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"machete","place":"rides","how":"stowed"}
+list stands in logrun.logs: true
+list stands in logrun.past: false
+follower: set beside 4; take only: logrun.cut1@15511 (he was set back at tick 14926 (The spiked logs, cause 1) in `logrun.logs`, where the take was not)
+follower: set-backs alone 4, astray 0, refused 0, farthest 6.154 m; ended logrun.logs1, the list logrun.logs1
+follower in logrun.logs: person, his tick 14191, the list's 14191
+follower in logrun.past: the list never stands in it
+RC 0

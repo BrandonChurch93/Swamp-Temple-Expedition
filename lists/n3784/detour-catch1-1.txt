@@ -1,0 +1,9 @@
+the detour: 4026 ticks, and 114 waited to make it a whole number of swings of 180 ticks
+case catch1: leaves the take at tick 25740 in flooded.catch1 at [0.25,-32.69], 5 points, grips {"main":true,"other":false}
+list: 45292 ticks, ends flooded.catch1; stood after leaving: 
+list: set-backs 0; tool events after leaving: {"kind":"tool","tool":"machete","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"machete","place":"rides","how":"stowed"}
+list stands in sideroom.cellCatch1: false
+follower: set beside 0; take only: none
+follower: set-backs alone 0, astray 0, refused 0, farthest 0.379 m; ended flooded.catch1, the list flooded.catch1
+follower in sideroom.cellCatch1: the list never stands in it
+RC 0

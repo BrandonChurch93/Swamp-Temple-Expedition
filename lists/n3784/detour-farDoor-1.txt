@@ -1,0 +1,10 @@
+the detour: 363 ticks, and 177 waited to make it a whole number of swings of 180 ticks
+case farDoor: leaves the take at tick 35128 in escape.flooded at [0.11,-38.29], 40 points, grips {"main":true,"other":false}
+list: 41692 ticks, ends escape.behindFarDoor; stood after leaving: escape.behindFarDoor@35192 escape.farDoor@35430 escape.flooded@35431 escape.farDoor@37570 escape.flooded@37571 escape.behindFarDoor@37572
+list: set-backs 1; tool events after leaving: {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"machete","place":"rides","how":"stowed"} {"kind":"tool","tool":"idol","place":"hand","how":"taken"}
+list stands in escape.behindFarDoor: true
+list ends with feet [4.07,-1.00,-49.32]; the points: [0.11,-38.29] [0.04,-38.37] [0.01,-38.48] [0.01,-38.59] [0.01,-38.71] [0.01,-38.82] [0.01,-38.93] [0.01,-39.04] [0.01,-39.15] [0.01,-39.27] [0.01,-39.38] [0.00,-39.49] [-0.00,-39.61] [-0.00,-39.72] [-0.00,-39.83] [-0.01,-39.94] [-0.01,-40.06] [-0.01,-40.17] [-0.02,-40.29] [-0.02,-40.30] [-0.02,-40.30] [-0.02,-40.29] [-0.01,-40.17] [-0.01,-40.06] [-0.01,-39.94] [-0.00,-39.83] [-0.00,-39.72] [-0.00,-39.61] [0.00,-39.49] [0.01,-39.38] [0.01,-39.27] [0.01,-39.15] [0.01,-39.04] [0.01,-38.93] [0.01,-38.82] [0.01,-38.71] [0.01,-38.59] [0.01,-38.48] [0.04,-38.37] [0.11,-38.29]; water null
+follower: set beside 1; take only: none
+follower: set-backs alone 1, astray 0, refused 0, farthest 1.678 m; ended escape.behindFarDoor, the list escape.behindFarDoor
+follower in escape.behindFarDoor: person, his tick 35195, the list's 35192
+RC 0

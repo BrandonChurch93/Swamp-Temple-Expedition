@@ -1,0 +1,10 @@
+the detour: 347 ticks, and 13 waited to make it a whole number of swings of 180 ticks
+case hallDoor: leaves the take at tick 37315 in escape.logrun at [-0.13,-12.43], 40 points, grips {"main":true,"other":false}
+list: 41512 ticks, ends escape.away; stood after leaving: escape.behindHallDoor@37371 escape.hallDoor@37610 escape.logrun@37611 escape.forecourt@39015 escape.flight@39156 escape.boat@40261 escape.away@40833
+list: set-backs 0; tool events after leaving: {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"machete","place":"rides","how":"stowed"} {"kind":"tool","tool":"idol","place":"hand","how":"taken"}
+list stands in escape.behindHallDoor: true
+list ends with feet [6.34,-1.10,50.67]; the points: [-0.13,-12.43] [-0.12,-12.52] [-0.11,-12.61] [-0.09,-12.70] [-0.08,-12.80] [-0.07,-12.89] [-0.05,-12.99] [-0.04,-13.10] [-0.02,-13.21] [-0.01,-13.32] [-0.01,-13.43] [-0.01,-13.54] [-0.01,-13.66] [-0.01,-13.77] [-0.00,-13.88] [-0.00,-13.99] [0.00,-14.11] [0.01,-14.22] [0.01,-14.33] [0.01,-14.34] [0.01,-14.34] [0.01,-14.33] [0.01,-14.22] [0.00,-14.11] [-0.00,-13.99] [-0.00,-13.88] [-0.01,-13.77] [-0.01,-13.66] [-0.01,-13.54] [-0.01,-13.43] [-0.01,-13.32] [-0.02,-13.21] [-0.04,-13.10] [-0.05,-12.99] [-0.07,-12.89] [-0.08,-12.80] [-0.09,-12.70] [-0.11,-12.61] [-0.12,-12.52] [-0.13,-12.43]; water null
+follower: set beside 0; take only: none
+follower: set-backs alone 0, astray 0, refused 0, farthest 0.448 m; ended escape.away, the list escape.away
+follower in escape.behindHallDoor: person, his tick 37374, the list's 37371
+RC 0

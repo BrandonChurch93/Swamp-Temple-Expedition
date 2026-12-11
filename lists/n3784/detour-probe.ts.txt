@@ -43,6 +43,11 @@ export function probe(root: string, which = 'gate', restArg = 'rest'): string[] 
     const turn = door - 1;
     cases[name] = { leave, pts: [feet[turn - 120], feet[turn], feet[side], feet[turn], feet[turn - 120]], want: [cell] };
   }
+  for (const [name, door, after, want] of [['farDoor', 'escape.farDoor', 'escape.flooded', 'escape.behindFarDoor'], ['stairTop', 'escape.stairTop', 'escape.roots', 'escape.behindStairTop'], ['hallDoor', 'escape.hallDoor', 'escape.logrun', 'escape.behindHallDoor']] as const) {
+    // In the escape: a second past the door, back along the take's own way to two seconds before the door, and out again.
+    const leave = first.get(after)! + 60; const to = first.get(door)! - 120;
+    cases[name] = { leave, pts: [...backAlong(leave, to, 10), ...fwdAlong(to, leave, 10)], want: [want] };
+  }
   const c = cases[which];
   if (!c) return [...out, `no case ${which}: ${Object.keys(cases).join(', ')}`];
   const g = inputs[c.leave].grip;
@@ -66,6 +71,7 @@ export function probe(root: string, which = 'gate', restArg = 'rest'): string[] 
   out.push(`list: ${p.inputs.length} ticks, ends ${p.state.walker.table.at}; stood after leaving: ${p.stood.filter((x) => x.tick >= c.leave - 5).slice(0, 40).map((x) => `${x.at}@${x.tick}`).join(' ')}`);
   out.push(`list: set-backs ${p.events.filter((e: any) => e.kind === 'setBack').length}; tool events after leaving: ${p.events.filter((e: any) => e.kind === 'table' && e.event?.kind === 'tool' && (e.tick ?? 0) >= 0).slice(-6).map((e: any) => JSON.stringify(e.event)).join(' ')}`);
   for (const w of c.want) out.push(`list stands in ${w}: ${p.stood.some((x) => x.at === w)}`);
+  out.push(`list ends with feet [${[p.state.walker.feet[0], p.state.walker.feet[1], p.state.walker.feet[2]].map((v) => v.toFixed(2))}]; the points: ${c.pts.map((q) => `[${q.map((v) => v.toFixed(2))}]`).join(' ')}; water ${JSON.stringify((p.state as any).flood ?? (p.state as any).water ?? null).slice(0, 200)}`);
   writeFileSync(resolve(root, `out/work/n3784/detour-${which}.inputs.json`), JSON.stringify({ preset: take.preset, seed: take.seed, leave: c.leave, ticks: p.inputs.length }));
   const run = personFollows(world, take.seed, take.preset, p.inputs);
   out.push(`follower: set beside ${run.setBeside}; take only: ${run.states.filter((x) => x.by === 'take only').map((x) => `${x.state}@${x.takeTick} (${x.why})`).join(' | ') || 'none'}`);

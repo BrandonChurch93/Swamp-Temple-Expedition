@@ -1,0 +1,9 @@
+the detour: 926 ticks, and 154 waited to make it a whole number of swings of 180 ticks
+case roots: leaves the take at tick 16440 in roots.murals at [0.99,-14.58], 64 points, grips {"main":true,"other":true}
+list: 42232 ticks, ends roots.cutWebs; stood after leaving: roots.backInLogRun@16567 roots.murals@17243 roots.thin@20744 roots.webs@21089 roots.cutWebs@22371 roots.rears@22942 roots.opening@23363 roots.cutWebs@23593 roots.rears@36876 roots.opening@37113 roots.cutWebs@37345
+list: set-backs 2; tool events after leaving: {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"down","how":"set down"} {"kind":"tool","tool":"lantern","place":"rides","how":"came back"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"machete","place":"rides","how":"stowed"}
+list stands in roots.backInLogRun: true
+follower: set beside 1; take only: none
+follower: set-backs alone 0, astray 0, refused 0, farthest 18.328 m; ended roots.cutWebs, the list roots.cutWebs
+follower in roots.backInLogRun: person, his tick 16567, the list's 16567
+RC 0

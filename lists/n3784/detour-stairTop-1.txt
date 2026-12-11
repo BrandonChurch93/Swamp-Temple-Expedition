@@ -1,0 +1,10 @@
+the detour: 717 ticks, and 3 waited to make it a whole number of swings of 180 ticks
+case stairTop: leaves the take at tick 36139 in escape.roots at [0.04,-25.84], 42 points, grips {"main":true,"other":false}
+list: 41872 ticks, ends escape.logrun; stood after leaving: escape.behindStairTop@36278 escape.stairTop@36617 escape.roots@36669 escape.hallDoor@38217 escape.logrun@38218
+list: set-backs 0; tool events after leaving: {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"machete","place":"rides","how":"stowed"} {"kind":"tool","tool":"idol","place":"hand","how":"taken"}
+list stands in escape.behindStairTop: true
+list ends with feet [-0.59,0.00,-0.50]; the points: [0.04,-25.84] [0.04,-26.10] [0.04,-26.40] [0.05,-26.75] [0.04,-27.15] [0.04,-27.57] [0.03,-27.99] [0.03,-28.37] [0.02,-28.70] [0.03,-29.00] [0.04,-29.26] [0.05,-29.48] [0.05,-29.66] [0.06,-29.79] [0.06,-29.91] [0.06,-30.02] [0.06,-30.13] [0.06,-30.25] [0.07,-30.36] [0.07,-30.48] [0.07,-30.54] [0.07,-30.54] [0.07,-30.48] [0.07,-30.36] [0.06,-30.25] [0.06,-30.13] [0.06,-30.02] [0.06,-29.91] [0.06,-29.79] [0.05,-29.66] [0.05,-29.48] [0.04,-29.26] [0.03,-29.00] [0.02,-28.70] [0.03,-28.37] [0.03,-27.99] [0.04,-27.57] [0.04,-27.15] [0.05,-26.75] [0.04,-26.40] [0.04,-26.10] [0.04,-25.84]; water null
+follower: set beside 0; take only: none
+follower: set-backs alone 0, astray 0, refused 0, farthest 0.431 m; ended escape.logrun, the list escape.logrun
+follower in escape.behindStairTop: person, his tick 36290, the list's 36278
+RC 0

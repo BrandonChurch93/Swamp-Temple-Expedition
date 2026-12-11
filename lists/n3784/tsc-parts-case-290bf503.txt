@@ -1,0 +1,17 @@
+WHO walk_builder
+HEAD 290bf50313feb10724788a65397f4b9840eee1a5
+COMMAND npx tsc --noEmit -p .
+RC 0
+COMMAND node tools/parts.mjs --check
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+COMMAND npx vitest run src/walk/person.test.ts
+     [33m[2m✓[22m[39m a broken copy fails: a person with no mouse turns nowhere and aims no hand [33m 16472[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 01:47:49
+[2m   Duration [22m 130.86s[2m (transform 1.01s, setup 0ms, import 2.41s, tests 128.27s, environment 0ms)[22m
+
+RC 0

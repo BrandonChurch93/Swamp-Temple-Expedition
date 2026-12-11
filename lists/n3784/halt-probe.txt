@@ -1,0 +1,66 @@
+state keys tick,seed,preset,walker,slots
+inputs {"head":{"p":[0,1.65,0],"q":[0,0,0,1]},"hands":{"main":{"p":[0.21780089961205437,1.3499999999999999,-0.34999309129964795],"q":[0,0.003141587485879563,0,0.9999950652018582]},"other":{"p":[-0.22,1.3499999999999999,-0.3],"q":[0,0,0,1]}},"grip":{"main":false,"other":false},"move":{"forward":1,"right":0,"run":false},"turnDeg":0}
+2902 boardwalk.curtain z 54.056 {"kind":"table","act":"landing.run:walk","event":{"kind":"moved","from":"landing.run","to":"boardwalk.curtain"}}
+3592 boardwalk.cut z 45.558 {"kind":"table","act":"boardwalk.curtain:cut:curtain","event":{"kind":"mechanism","id":"Vines that are cut","area":"2"}} {"kind":"table","act":"boardwalk.curtain:cut:curtain","event":{"kind":"moved","from":"boardwalk.curtain","to":"boardwalk.cut"}}
+4555 boardwalk.end z 41.381 {"kind":"table","act":"boardwalk.cut:walk","event":{"kind":"moved","from":"boardwalk.cut","to":"boardwalk.end"}} {"kind":"table","act":"boardwalk.cut:walk","event":{"kind":"beat","creature":"alligator","does":1}}
+5365 crossing.climb z 39.887 {"kind":"table","act":"boardwalk.end:climb down","event":{"kind":"moved","from":"boardwalk.end","to":"crossing.climb"}}
+5469 crossing.climb z 39.396 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+5553 crossing.climb z 39.396 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+5747 crossing.water z 38.791 {"kind":"table","act":"crossing.climb:wade","event":{"kind":"beat","creature":"things under the water","does":-1}} {"kind":"table","act":"crossing.climb:wade","event":{"kind":"moved","from":"crossing.climb","to":"crossing.water"}}
+7424 crossing.shallows z 25.814 {"kind":"table","act":"crossing.water:wade","event":{"kind":"beat","creature":"alligator","does":2}} {"kind":"table","act":"crossing.water:wade","event":{"kind":"moved","from":"crossing.water","to":"crossing.shallows"}}
+7487 crossing.shallows z 25.713 {"kind":"touch","system":"hands","shape":"hands.swing"}
+7488 crossing.shallows z 25.713 {"kind":"touch","system":"hands","shape":"hands.swing"}
+7489 crossing.shallows z 25.713 {"kind":"touch","system":"hands","shape":"hands.swing"}
+7490 crossing.shallows z 25.713 {"kind":"touch","system":"hands","shape":"hands.swing"}
+7491 crossing.shallows z 25.713 {"kind":"touch","system":"hands","shape":"hands.swing"}
+7492 crossing.shallows z 25.713 {"kind":"touch","system":"hands","shape":"hands.swing"}
+7493 crossing.shallows z 25.713 {"kind":"touch","system":"hands","shape":"hands.swing"}
+7494 crossing.shallows z 25.713 {"kind":"touch","system":"hands","shape":"hands.swing"}
+7499 crossing.shallows z 25.713 {"kind":"touch","system":"hands","shape":"hands.swing"}
+7500 crossing.shallows z 25.713 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+7506 crossing.shallows z 25.713 {"kind":"table","event":{"kind":"tool","tool":"machete","place":"rides","how":"stowed"}}
+7578 crossing.shallows z 25.713 {"kind":"table","event":{"kind":"tool","tool":"lantern","place":"rides","how":"stowed"}}
+7581 crossing.shallows z 25.713 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+7635 crossing.shallows z 25.682 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+7642 crossing.shallows z 25.673 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+7695 crossing.shallows z 25.561 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+7702 crossing.shallows z 25.500 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+7755 crossing.shallows z 25.072 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+7795 crossing.shallows z 24.786 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+7820 crossing.shallows z 24.614 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+7855 crossing.shallows z 24.558 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+7880 crossing.shallows z 24.558 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+8042 crossing.shallows z 24.550 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+8043 crossing.shallows z 24.550 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+8364 crossing.shallows z 23.553 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+8380 crossing.shallows z 23.553 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+8410 crossing.shallows z 23.553 {"kind":"table","act":"crossing.shallows:take:disc","event":{"kind":"tool","tool":"disc","place":"hand","how":"taken"}} {"kind":"table","act":"crossing.shallows:take:disc","event":{"kind":"mechanism","id":"Stone disc, socket and round door","area":"2a"}}
+8444 crossing.shallows z 23.553 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+8453 crossing.shallows z 23.553 {"kind":"table","act":"free:hand through:water","event":{"kind":"free","id":"free:hand through:water","cues":["F17"]}}
+8606 causeway.flight z 22.744 {"kind":"table","act":"crossing.shallows:climb","event":{"kind":"moved","from":"crossing.shallows","to":"causeway.flight"}}
+8938 causeway.vines z 19.987 {"kind":"table","act":"causeway.flight:walk","event":{"kind":"mechanism","id":"Small reactions","area":"3"}} {"kind":"table","act":"causeway.flight:walk","event":{"kind":"beat","creature":"snake","does":-1}} {"kind":"table","act":"causeway.flight:walk","event":{"kind":"moved","from":"causeway.flight","to":"causeway.vines"}}
+9312 causeway.vines z 17.495 {"kind":"table","event":{"kind":"tool","tool":"disc","place":"down","how":"set down"}}
+9409 causeway.vines z 17.495 {"kind":"table","event":{"kind":"tool","tool":"machete","place":"hand","how":"held"}}
+9441 causeway.vines z 17.495 {"kind":"touch","system":"hands","shape":"hands.swing"}
+9517 causeway.open z 17.495 {"kind":"table","act":"causeway.vines:cut:vines","event":{"kind":"mechanism","id":"Vines that are cut","area":"3"}} {"kind":"table","act":"causeway.vines:cut:vines","event":{"kind":"moved","from":"causeway.vines","to":"causeway.open"}}
+9697 causeway.open z 17.495 {"kind":"table","event":{"kind":"message","id":"disc.dropped","change":"shows"}}
+9733 causeway.open z 17.495 {"kind":"touch","system":"hands","shape":"hands.swing"}
+9734 causeway.open z 17.495 {"kind":"touch","system":"hands","shape":"hands.swing"}
+9735 causeway.open z 17.495 {"kind":"touch","system":"hands","shape":"hands.swing"}
+9736 causeway.open z 17.495 {"kind":"touch","system":"hands","shape":"hands.swing"}
+9737 causeway.open z 17.495 {"kind":"touch","system":"hands","shape":"hands.swing"}
+9739 causeway.open z 17.495 {"kind":"touch","system":"hands","shape":"hands.swing"}
+9744 causeway.open z 17.495 {"kind":"touch","system":"hands","shape":"hands.swing"}
+9751 causeway.open z 17.495 {"kind":"table","event":{"kind":"tool","tool":"machete","place":"rides","how":"stowed"}}
+landing.boat: ticks 1..1202 z at entry 75.563 least 64.403 most 75.563 last 64.403 stood 413
+landing.dock: ticks 1203..2499 z at entry 64.386 least 60.397 most 64.386 last 60.397 stood 1073
+landing.run: ticks 2500..2901 z at entry 60.375 least 54.068 most 60.375 last 54.068 stood 77
+boardwalk.curtain: ticks 2902..3591 z at entry 54.056 least 45.527 most 54.056 last 45.558 stood 113
+boardwalk.cut: ticks 3592..4554 z at entry 45.558 least 41.403 most 45.558 last 41.403 stood 771
+boardwalk.end: ticks 4555..5364 z at entry 41.381 least 39.908 most 41.381 last 39.908 stood 740
+crossing.climb: ticks 5365..5746 z at entry 39.887 least 38.803 most 39.887 last 38.803 stood 293
+crossing.water: ticks 5747..7423 z at entry 38.791 least 25.826 most 38.791 last 25.826 stood 551
+crossing.shallows: ticks 7424..8605 z at entry 25.814 least 22.754 most 25.814 last 22.754 stood 699
+causeway.flight: ticks 8606..8937 z at entry 22.744 least 20.008 most 22.744 last 20.008 stood 164
+causeway.vines: ticks 8938..9516 z at entry 19.987 least 17.495 most 19.987 last 17.495 stood 462
+causeway.open: ticks 9517..9800 z at entry 17.495 least 17.495 most 17.495 last 17.495 stood 284

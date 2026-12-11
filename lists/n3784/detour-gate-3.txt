@@ -1,0 +1,13 @@
+the detour: 2606 ticks, and 94 waited to make it a whole number of swings of 180 ticks
+case gate: leaves the take at tick 12005 in gate.socket at [-0.00,1.35], 268 points, grips {"main":true,"other":false}
+list: 43852 ticks, ends escape.away; stood after leaving: gate.backCauseway@12139 gate.backFlight@12899 gate.backShallows@13123 gate.backFlight@13550 gate.backCauseway@13726 gate.socket@14484 gate.fitted@15957 gate.open@16327 logrun.sill@16795 logrun.cut1@17131 logrun.logs1@17870 logrun.past@18206 roots.curtains@18718 roots.murals@19111 roots.thin@22364 roots.webs@22709 roots.cutWebs@23991 roots.rears@24562 roots.opening@24983 roots.rears@25257 roots.opening@25437 roots.rears@25588 roots.opening@25767 roots.rears@25918 roots.opening@26096 roots.fallen@26246 roots.far@26875 flooded.foot@27466 flooded.under@27753 flooded.under1@28217 flooded.catch1@28411 flooded.catch2@29258 flooded.catch3@29631 flooded.open@30138 sideroom.cell@30975 sideroom.read@31680 flooded.open@33892 heart.chamber@34306 heart.altar@35247 heart.freed@35286
+list: set-backs 0; tool events after leaving: {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"machete","place":"rides","how":"stowed"} {"kind":"tool","tool":"idol","place":"hand","how":"taken"}
+list stands in gate.backCauseway: true
+list stands in gate.backFlight: true
+list stands in gate.backShallows: true
+follower: set beside 0; take only: none
+follower: set-backs alone 0, astray 0, refused 0, farthest 0.450 m; ended escape.away, the list escape.away
+follower in gate.backCauseway: person, his tick 12139, the list's 12139
+follower in gate.backFlight: person, his tick 12899, the list's 12899
+follower in gate.backShallows: person, his tick 13123, the list's 13123
+RC 0

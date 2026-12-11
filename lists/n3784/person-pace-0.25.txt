@@ -1,0 +1,42 @@
+
+> swamp-temple-expedition@0.0.0 walk
+> node src/walk/run-walk.mjs --person --pace 0.25
+
+walk: person: at 0.25 of the take's pace: 182630 ticks of his (3043.8 s), 40546 of the take's; he ended in `logrun.cut1`, the take ends in `escape.away`; the run stopped: set back 30 times in a row by The spiked logs.
+walk: person: at 0.25: set back 30 times:
+walk: person: at 0.25:   30 times by The spiked logs (cause 1), in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 61160 (1019.3 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 64730 (1078.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 68330 (1138.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 71931 (1198.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 75550 (1259.2 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 79310 (1321.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 83090 (1384.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 86871 (1447.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 90676 (1511.3 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 94610 (1576.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 98570 (1642.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 102533 (1708.9 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 106526 (1775.4 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 110630 (1843.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 114770 (1912.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 118914 (1981.9 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 123230 (2053.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 127550 (2125.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 131870 (2197.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 136198 (2270.0 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 140690 (2344.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 145190 (2419.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 149691 (2494.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 154204 (2570.1 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 158870 (2647.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 163550 (2725.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 168231 (2803.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 172930 (2882.2 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 177770 (2962.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25:   tick 182630 (3043.8 s): The spiked logs, in `logrun.logs1`, put in `logrun.cut1`
+walk: person: at 0.25: states of the take he never stood in: logrun.past, roots.curtains, roots.murals, roots.thin, roots.webs, roots.cutWebs, roots.rears, roots.opening, roots.fallen, roots.far, flooded.foot, flooded.under, flooded.under1, flooded.catch1, flooded.catch2, flooded.catch3, flooded.open, sideroom.cell, sideroom.read, heart.chamber, heart.altar, heart.freed, escape.altar, escape.heart, escape.farDoor, escape.flooded, escape.stairTop, escape.roots, escape.hallDoor, escape.logrun, escape.forecourt, escape.flight, escape.boat, escape.away.
+walk: person: at 0.25: states he stood in that the take never does: none.
+walk: person: at 0.25: refused by the table 0 times.
+walk: person: the take's list out/work/takes/whole.inputs.json, sha256 0d3af1308ac22c86d5cbe9f1ffa94dee0c045571e1f9871fa25dde88638120cb; report in out/work/walk/person.pace-0.25.report.json.
+RC 1

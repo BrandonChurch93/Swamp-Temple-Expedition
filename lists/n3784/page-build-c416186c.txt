@@ -1,0 +1,10 @@
+WHO walk_builder
+HEAD c416186c9b31103cbca9f30dacca8c86d5d847eb
+COMMAND npx vite build
+   2.1s     31%      1  2.1s  2.1s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+340
+697

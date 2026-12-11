@@ -1,0 +1,9 @@
+the detour: 4893 ticks, and 147 waited to make it a whole number of swings of 180 ticks
+case catch2: leaves the take at tick 26587 in flooded.catch2 at [1.36,-37.05], 5 points, grips {"main":true,"other":true}
+list: 46192 ticks, ends escape.away; stood after leaving: flooded.catch3@31971 flooded.open@32478 sideroom.cell@33315 sideroom.read@34020 flooded.open@36232 heart.chamber@36646 heart.altar@37587 heart.freed@37626 escape.altar@39312 escape.heart@39581 escape.farDoor@40108 escape.flooded@40109 escape.stairTop@41104 escape.roots@41120 escape.hallDoor@42295 escape.logrun@42296 escape.forecourt@43706 escape.flight@43860 escape.boat@44953 escape.away@45534
+list: set-backs 0; tool events after leaving: {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"machete","place":"rides","how":"stowed"} {"kind":"tool","tool":"idol","place":"hand","how":"taken"}
+list stands in sideroom.cellCatch2: false
+follower: set beside 1; take only: none
+follower: set-backs alone 0, astray 1, refused 0, farthest 0.446 m; ended escape.away, the list escape.away
+follower in sideroom.cellCatch2: the list never stands in it
+RC 0
