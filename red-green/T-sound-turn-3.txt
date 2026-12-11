@@ -1,0 +1,155 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD b1781df7699a4ab90f43eae1403f4e4dfc3502c8
+tree against that head (git status --short, whole; nothing listed = equal): ?? audio/ALLOW-LIST.csv;?? audio/packs.json;?? dist;?? node_modules;?? references;
+when: started 12:02:46 PM MT, Dec 11; ended 12:02:56 PM MT, Dec 11
+what: n4180 turn, RED BY NAME a: the scratch allow list without the line of H02.1, which the scratch index places
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (1 test | 1 failed) 6586ms
+     × a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent 35ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent
+AssertionError: H02.1: its line of the allow list, with its one hash: expected [] to deeply equal [ 1 ]
+
+- Expected
++ Received
+
+- [
+-   1,
+- ]
++ []
+
+ ❯ tests/core/page.test.mjs:4854:165
+    4852|       expect(cueIds, sound.id).toContain(sound.cue);
+    4853|       expect(rows.filter((row) => row.cue_file === sound.id).map((row)…
+    4854|       expect(allowed.filter((line) => line.words.includes(sound.id)).m…
+       |                                                                                                                                                                     ^
+    4855|       expect(slices.get(sound.cue).some((slice) => slice.file === soun…
+    4856|     }
+ ❯ tests/core/page.test.mjs:102:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  19:02:47
+   Duration  8.88s (transform 1.27s, setup 0ms, import 2.03s, tests 6.59s, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD b1781df7699a4ab90f43eae1403f4e4dfc3502c8
+tree against that head (git status --short, whole; nothing listed = equal): ?? audio/ALLOW-LIST.csv;?? audio/packs.json;?? audio/scratch-named.flac;?? dist;?? node_modules;?? references;
+when: started 12:02:56 PM MT, Dec 11; ended 12:03:05 PM MT, Dec 11
+what: n4180 turn, RED BY NAME b: a text file named audio/scratch-named.flac lies in the tree
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (1 test | 1 failed) 6039ms
+     × a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent 86ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent
+AssertionError: expected [ 'audio/scratch-named.flac' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "audio/scratch-named.flac",
++ ]
+
+ ❯ tests/core/page.test.mjs:4876:133
+    4874|     const tree = execFileSync('git', ['ls-files', '-z', '--cached', '-…
+    4875|     expect(tree).toContain('audio/packs.json');
+    4876|     expect(tree.filter((file) => /\.(wav|wave|mp3|ogg|oga|opus|flac|m4…
+       |                                                                                                                                     ^
+    4877|     const begins = (file) => {
+    4878|       const first = Buffer.alloc(12);
+ ❯ tests/core/page.test.mjs:102:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  19:02:57
+   Duration  8.17s (transform 1.17s, setup 0ms, import 1.95s, tests 6.04s, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD b1781df7699a4ab90f43eae1403f4e4dfc3502c8
+tree against that head (git status --short, whole; nothing listed = equal): ?? audio/ALLOW-LIST.csv;?? audio/packs.json;?? audio/scratch-begins.txt;?? dist;?? node_modules;?? references;
+when: started 12:03:05 PM MT, Dec 11; ended 12:03:14 PM MT, Dec 11
+what: n4180 turn, RED BY NAME c: a text file audio/scratch-begins.txt that begins with the four letters of a FLAC lies in the tree
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (1 test | 1 failed) 6025ms
+     × a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent 145ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent
+AssertionError: expected [ 'audio/scratch-begins.txt' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "audio/scratch-begins.txt",
++ ]
+
+ ❯ tests/core/page.test.mjs:4890:34
+    4888|     const lying = tree.filter((file) => statSync(join(ROOT, file), { t…
+    4889|     expect(lying.length).toBeGreaterThan(0);
+    4890|     expect(lying.filter(begins)).toEqual([]);
+       |                                  ^
+    4891|     expect(Math.max(...indexText.split('\n').map((line) => line.length…
+    4892|     // The page keeps the address of every file it asks for from its f…
+ ❯ tests/core/page.test.mjs:102:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  19:03:06
+   Duration  8.31s (transform 1.31s, setup 0ms, import 2.11s, tests 6.02s, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD b1781df7699a4ab90f43eae1403f4e4dfc3502c8
+tree against that head (git status --short, whole; nothing listed = equal): ?? audio/ALLOW-LIST.csv;?? audio/packs.json;?? dist;?? node_modules;?? references;
+when: started 12:03:14 PM MT, Dec 11; ended 12:03:25 PM MT, Dec 11
+what: n4180 turn, GREEN AGAIN: the scratch index and the scratch allow list as in run 2, the three scratch changes moved away
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/core/page.test.mjs (1 test) 8312ms
+     ✓ a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent  2140ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:03:15
+   Duration  10.43s (transform 1.21s, setup 0ms, import 1.94s, tests 8.31s, environment 0ms)
+
+--- end of output ---

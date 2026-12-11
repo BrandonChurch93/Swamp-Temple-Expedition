@@ -1,0 +1,38 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD b1781df7699a4ab90f43eae1403f4e4dfc3502c8
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 12:01:30 PM MT, Dec 11; ended 12:01:47 PM MT, Dec 11
+what: n4180 turn, RED BY NAME as the repo lies: part world.sound alone on b1781df76, no audio/packs.json in the tree
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (1 test | 1 failed) 13365ms
+     × a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a walk page of a repo that holds a pack index: every placed sound is traced to its row of the ledger and to its hash on the allow list, a cue with no piece plays nothing, no audio piece lies in the tree, and the page on which no cue has sounded asks for no address under audio/ and warns of nothing but the config's own line that the world is silent
+AssertionError: the repo holds no pack index (audio/packs.json): this case asks the page that has one, and is never left to fail or taken out without the lead's word: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/core/page.test.mjs:4828:211
+
+ ❯ tests/core/page.test.mjs:102:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  19:01:31
+   Duration  15.78s (transform 1.35s, setup 0ms, import 2.21s, tests 13.37s, environment 0ms)
+
+--- end of output ---
