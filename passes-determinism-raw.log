@@ -1,0 +1,52 @@
+WHO: look_builder
+WHEN: Thu Dec 10 20:28:02 MST 2026
+HEAD: bf8e06298140244843bb3a1f5b1e20ac536509f3 (agent/look-passes, tree clean)
+FREE MB: disk 931, shared memory 2961, memory available 6019
+COMMAND: mv dist out/work/dist-kept-dec10 (the old built site of Dec 10 01:54, kept, nothing removed); npx vite build --outDir /dev/shm/look/build-head; ln -s /dev/shm/look/build-head dist
+✓ 201 modules transformed.
+✓ built in 4.20s
+FILES: 697; dist/index.html there: yes
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 20:28:23 MST 2026
+HEAD: bf8e06298140244843bb3a1f5b1e20ac536509f3
+COMMAND: NO_COLOR=1 npx vitest run --reporter=default tests/tools/determinism.test.mjs   (alone; dist -> /dev/shm/look/build-head, built from this head)
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |pages| tests/tools/determinism.test.mjs (3 tests) 377456ms
+     ✓ draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was  319702ms
+     ✓ makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record  53268ms
+     ✓ refuses in words, before a page is opened: another scene, the world without a take, a name without the world  4480ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  03:28:24
+   Duration  377.75s (transform 65ms, setup 0ms, import 92ms, tests 377.46s, environment 0ms)
+
+SECONDS BY THE CLOCK: 379
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 2026, after the test, about 8:36 PM to 8:40 PM MST
+HEAD: bf8e06298140244843bb3a1f5b1e20ac536509f3 (the site /dev/shm/look/build-head; the page names its commit in each line)
+COMMAND: node out/work/page/sums.mjs /dev/shm/look/build-head out/work/page/sums-head.json landing,crossing 0,7   (capture, scene=world, tier=rough, 480x270; bytes summed and hashed in node; no frame written, no picture opened)
+SUM preset=landing frame=0 world=true commit=bf8e06298 480x270 bytes=388800 sum=29055510 sha256=e9d7929e5cd4750ec8140031f70adf1c3f1e579873de187d08acf7debcfd3a36
+SUM preset=landing frame=7 world=true commit=bf8e06298 480x270 bytes=388800 sum=30963378 sha256=3c93b00da7cc14f4a5479f863bccda73e5e91a172274a88faa02c2111edec5f1
+SUM preset=crossing frame=0 world=true commit=bf8e06298 480x270 bytes=388800 sum=28599302 sha256=5149ba8196ba91e9aa073daac4292547321f91ccf13ad1f3d4a4a24b626ecddd
+SUM preset=crossing frame=7 world=true commit=bf8e06298 480x270 bytes=388800 sum=28542319 sha256=cba9b804ec4ec54a424007882bc5ab1dd316d17fc27e6b45169b49ec291b405b
+END
+SET AGAINST main 579b3f4cb without the change (the four lines of passes-raw.log, 'before'):
+SUM preset=landing frame=0 world=true commit=579b3f4cb 480x270 bytes=388800 sum=29055510 sha256=e9d7929e5cd4750ec8140031f70adf1c3f1e579873de187d08acf7debcfd3a36
+SUM preset=landing frame=7 world=true commit=579b3f4cb 480x270 bytes=388800 sum=30963378 sha256=3c93b00da7cc14f4a5479f863bccda73e5e91a172274a88faa02c2111edec5f1
+SUM preset=crossing frame=0 world=true commit=579b3f4cb 480x270 bytes=388800 sum=28599302 sha256=5149ba8196ba91e9aa073daac4292547321f91ccf13ad1f3d4a4a24b626ecddd
+SUM preset=crossing frame=7 world=true commit=579b3f4cb 480x270 bytes=388800 sum=28542319 sha256=cba9b804ec4ec54a424007882bc5ab1dd316d17fc27e6b45169b49ec291b405b
+EQUAL: 4 of 4 (sum and sha256)
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 20:36:53 MST 2026
+HEAD: bf8e06298140244843bb3a1f5b1e20ac536509f3
+COMMAND: mv dist out/work/dist-link-to-build-head; mv out/work/dist-kept-dec10 dist   (dist/ stands as it stood before the run; nothing removed)
+RC: 0

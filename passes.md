@@ -92,6 +92,24 @@ time. Driver: `passes-run-pair.sh` over `page-frames.mjs`.
 - One slip in this report branch: the push `526cbf616` listed the folder whole and took in five old working texts
   of the builder's own (text only); `4dae89b09` holds the twenty files again; nothing was forced.
 
+## After the note n3883 (8:27 PM MT, Dec 10): the slow file run, the sums read again
+
+- THE ORDER, in its words (the helper): "run tests/tools/determinism.test.mjs on bf8e06298 on your machine now, one
+  run, nothing else beside it, the built site in your memory disk; read no frame and open no picture, the test's own
+  verdict alone ... And read the bytes' sums of your four frames again on this head".
+- The site: head `bf8e06298`, tree clean, built to `/dev/shm/look/build-head` (RC 0, 697 files). The test reads
+  `dist/`: the old `dist/` of Dec 10 was moved aside by mv, `dist` was a link to the memory disk for the run, and
+  after it `dist/` stands as it stood. Nothing removed by me; the test cleared its own scratch folders, as it does.
+- `npx vitest run tests/tools/determinism.test.mjs`, alone, one run, MEASURED: RC 0; 1 file, 3 tests, 3 pass, none
+  left out; 377.75 s by the test's count (379 s by the clock). Its three cases: the world's frames in a run, out
+  of order and alone in fresh processes are the same bytes (319.7 s); no proof of a take that brings a hand to the
+  head (53.3 s); the refusals in words (4.5 s). No frame was read by me and no picture opened.
+- THE SUMS AGAIN, MEASURED on `bf8e06298` (the page names that commit): frames 0 and 7 at the landing and the
+  crossing give the same four sums and the same four sha256 as main `579b3f4cb` without the change (the table
+  above): EQUAL, 4 of 4.
+- Raw log: `passes-determinism-raw.log`. The line above that says the slow file was NOT RUN and the sums were not
+  read again is of 8:26 PM and is overtaken by this section.
+
 ## What a visitor gains
 
 Nothing to see: the frame is the same. About a quarter less script work a frame outside, on this CPU.
