@@ -1,0 +1,289 @@
+{
+ "site": "/dev/shm/look/build-lamp",
+ "size": {
+  "width": 480,
+  "height": 270
+ },
+ "browser": "159.0.8154.6",
+ "rooms": [
+  {
+   "name": "murals.carried",
+   "preset": "setback.roots.cutWebs",
+   "state": "the lantern carried (in the other hand), at the stop of the murals, facing their middle",
+   "lantern": "carried",
+   "worldDrawn": true,
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frames": [
+    {
+     "what": "clean",
+     "frame": 245,
+     "tick": 490,
+     "recordDiagnostic": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "c0bdaf20cdebfc318e4638cc6e0fe1f7c32bdf6b11656b19946737bbe8ade08a",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      86.78,
+      69.82,
+      49.34
+     ],
+     "meanLuma": 71.95,
+     "medianLuma": 70.3,
+     "lowTenthLuma": 38.33,
+     "topTenthLuma": 107.69,
+     "percentUnder8": 0.2,
+     "percentUnder26": 2.9,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      62.11,
+      75.58,
+      78.14
+     ],
+     "firstRowsHalf": 69.54,
+     "lastRowsHalf": 74.35,
+     "middleBox": 79.24,
+     "pageState": {
+      "tick": 490,
+      "preset": "setback.roots.cutWebs",
+      "head": [
+       0.7983556452289136,
+       1.65,
+       -16.019732257252635
+      ],
+      "yawDeg": -87.25911211907166,
+      "at": "roots.rears",
+      "lantern": "hand",
+      "flash": 0,
+      "fault": null,
+      "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+      "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,stoodAt,trodM"
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "name": "murals.left",
+   "preset": "setback.roots.cutWebs",
+   "state": "the lantern let go 4 m before the stop of the murals and left lying; at the stop, facing their middle",
+   "lantern": "not carried",
+   "worldDrawn": true,
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frames": [
+    {
+     "what": "clean",
+     "frame": 245,
+     "tick": 490,
+     "recordDiagnostic": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "5d393da561197193f4a62ec43f428cd23e9a74f1fdb079cfcf70df2f620a8229",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      30.1,
+      32.27,
+      28.77
+     ],
+     "meanLuma": 31.55,
+     "medianLuma": 28.52,
+     "lowTenthLuma": 11.5,
+     "topTenthLuma": 54.51,
+     "percentUnder8": 4.4,
+     "percentUnder26": 43.6,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      26.47,
+      26.79,
+      41.4
+     ],
+     "firstRowsHalf": 34.18,
+     "lastRowsHalf": 28.92,
+     "middleBox": 25.41,
+     "pageState": {
+      "tick": 490,
+      "preset": "setback.roots.cutWebs",
+      "head": [
+       0.7983556452289136,
+       1.65,
+       -16.019732257252635
+      ],
+      "yawDeg": -87.25911211907166,
+      "at": "roots.rears",
+      "lantern": "lost",
+      "flash": 0,
+      "fault": null,
+      "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+      "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,stoodAt,trodM"
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "name": "heart.carried",
+   "preset": "heart",
+   "state": "the lantern carried (on the belt)",
+   "lantern": "carried",
+   "worldDrawn": true,
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frames": [
+    {
+     "what": "clean",
+     "frame": 0,
+     "tick": 0,
+     "recordDiagnostic": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "95522f068b88fe5bb8a377431632c1a63951fe4ac21330229e7bd2cfc08cc033",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      41.76,
+      39.61,
+      26.73
+     ],
+     "meanLuma": 39.14,
+     "medianLuma": 34.14,
+     "lowTenthLuma": 7.86,
+     "topTenthLuma": 75.61,
+     "percentUnder8": 10.1,
+     "percentUnder26": 36,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      38.79,
+      39.05,
+      39.57
+     ],
+     "firstRowsHalf": 39.16,
+     "lastRowsHalf": 39.12,
+     "middleBox": 42.54,
+     "pageState": {
+      "tick": 0,
+      "preset": "heart",
+      "head": [
+       0,
+       -0.3500000000000001,
+       -39.5
+      ],
+      "yawDeg": 0,
+      "at": "heart.chamber",
+      "lantern": "rides",
+      "flash": 0,
+      "fault": null,
+      "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+      "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"
+     }
+    },
+    {
+     "what": "clean",
+     "frame": 150,
+     "tick": 300,
+     "recordDiagnostic": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "59f76dcb5535e1084461473fe66f85dd7c230270a1c63aef324594a485a6a43f",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      82.03,
+      74.46,
+      46.88
+     ],
+     "meanLuma": 74.08,
+     "medianLuma": 72.53,
+     "lowTenthLuma": 23.07,
+     "topTenthLuma": 120.44,
+     "percentUnder8": 1.4,
+     "percentUnder26": 12.3,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      101.11,
+      74.34,
+      46.79
+     ],
+     "firstRowsHalf": 81.64,
+     "lastRowsHalf": 66.52,
+     "middleBox": 67.55,
+     "pageState": {
+      "tick": 300,
+      "preset": "heart",
+      "head": [
+       0,
+       0.65,
+       -44.28383333333317
+      ],
+      "yawDeg": 0,
+      "at": "heart.chamber",
+      "lantern": "rides",
+      "flash": 0,
+      "fault": null,
+      "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+      "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "name": "heart.left",
+   "preset": "heart",
+   "state": "the lantern taken off the belt and let go at the stand (ticks 1 to 30), left lying there",
+   "lantern": "not carried",
+   "worldDrawn": true,
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frames": [
+    {
+     "what": "clean",
+     "frame": 150,
+     "tick": 300,
+     "recordDiagnostic": null,
+     "width": 480,
+     "height": 270,
+     "bytes": 388800,
+     "sha256": "005be5eea1eac10f0b543b9fad7a369a8bb686e454a10592a58d1001c9d1c3bd",
+     "bytesPerPixel": 3,
+     "meanRgb": [
+      75.5,
+      70.22,
+      44.76
+     ],
+     "meanLuma": 69.5,
+     "medianLuma": 65.39,
+     "lowTenthLuma": 22.21,
+     "topTenthLuma": 119.14,
+     "percentUnder8": 1.6,
+     "percentUnder26": 13.1,
+     "percentOver230": 0,
+     "thirdsAcross": [
+      99.26,
+      63.58,
+      45.67
+     ],
+     "firstRowsHalf": 78.65,
+     "lastRowsHalf": 60.35,
+     "middleBox": 58.66,
+     "pageState": {
+      "tick": 300,
+      "preset": "heart",
+      "head": [
+       0,
+       0.65,
+       -44.28383333333317
+      ],
+      "yawDeg": 0,
+      "at": "heart.chamber",
+      "lantern": "down",
+      "flash": 0,
+      "fault": null,
+      "keys": "tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots",
+      "walkerKeys": "rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"
+     }
+    }
+   ],
+   "notes": []
+  }
+ ]
+}

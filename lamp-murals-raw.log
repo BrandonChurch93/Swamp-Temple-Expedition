@@ -1,0 +1,67 @@
+WHO: look_builder
+WHEN: Thu Dec 10 23:13:25 MST 2026
+HEAD: d953d8e5515c47362228df92c169d7fd97d58530
+FREE MB: 5344
+COMMAND: PLAN=out/work/prev/lamp-murals-plan.json node out/work/page/murals.mjs /dev/shm/look/build-lamp out/work/prev/lamp-murals.json murals.carried
+ROOM murals.carried preset=setback.roots.cutWebs frame=245 tick=490 clean: mean rgb 54.78 44.13 31.86 luma mean 45.51 median 42.6 low tenth 20.14 top tenth 74.99 under8 0.7% under26 17.8% over230 0% thirds 40.68 45.2 50.65 halves 49.09 41.94 middle box 45.01 sha 8df14d754d2a
+STATE murals.carried frame=245: {"tick":490,"preset":"setback.roots.cutWebs","head":[0.7983556452289136,1.65,-16.019732257252635],"yawDeg":1144.422334543759,"at":"roots.rears","lantern":"hand","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,stoodAt,trodM"}
+END
+RC: 0
+
+NOTE (look_builder, Thu Dec 10 23:14:29 MST 2026): the run above is NOT the murals: the plan wrote the last turn once, the page held it at each tick after (yaw 1144.4 at tick 490 where node has -87.3). Its numbers are kept in lamp-murals-first.json and used for nothing. The plan now writes every tick whole.
+
+WHO: look_builder
+WHEN: Thu Dec 10 23:14:40 MST 2026
+HEAD: d953d8e5515c47362228df92c169d7fd97d58530
+FREE MB: 5334
+COMMAND: PLAN=out/work/prev/lamp-murals-plan.json node out/work/page/murals.mjs /dev/shm/look/build-lamp out/work/prev/lamp-murals.json murals.carried
+ROOM murals.carried preset=setback.roots.cutWebs frame=245 tick=490 clean: mean rgb 86.78 69.82 49.34 luma mean 71.95 median 70.3 low tenth 38.33 top tenth 107.69 under8 0.2% under26 2.9% over230 0% thirds 62.11 75.58 78.14 halves 69.54 74.35 middle box 79.24 sha c0bdaf20cdeb
+STATE murals.carried frame=245: {"tick":490,"preset":"setback.roots.cutWebs","head":[0.7983556452289136,1.65,-16.019732257252635],"yawDeg":-87.25911211907166,"at":"roots.rears","lantern":"hand","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,stoodAt,trodM"}
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 23:15:03 MST 2026
+HEAD: d953d8e5515c47362228df92c169d7fd97d58530
+FREE MB: 5372
+COMMAND: PLAN=out/work/prev/lamp-murals-plan.json node out/work/page/murals.mjs /dev/shm/look/build-lamp out/work/prev/lamp-murals.json murals.left
+ROOM murals.left preset=setback.roots.cutWebs frame=245 tick=490 clean: mean rgb 30.1 32.27 28.77 luma mean 31.55 median 28.52 low tenth 11.5 top tenth 54.51 under8 4.4% under26 43.6% over230 0% thirds 26.47 26.79 41.4 halves 34.18 28.92 middle box 25.41 sha 5d393da56119
+STATE murals.left frame=245: {"tick":490,"preset":"setback.roots.cutWebs","head":[0.7983556452289136,1.65,-16.019732257252635],"yawDeg":-87.25911211907166,"at":"roots.rears","lantern":"lost","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,stoodAt,trodM"}
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 23:15:26 MST 2026
+HEAD: d953d8e5515c47362228df92c169d7fd97d58530
+FREE MB: 5375
+COMMAND: PLAN=out/work/prev/lamp-murals-plan.json node out/work/page/murals.mjs /dev/shm/look/build-lamp out/work/prev/lamp-murals.json heart.carried
+ROOM heart.carried preset=heart frame=0 tick=0 clean: mean rgb 41.76 39.61 26.73 luma mean 39.14 median 34.14 low tenth 7.86 top tenth 75.61 under8 10.1% under26 36% over230 0% thirds 38.79 39.05 39.57 halves 39.16 39.12 middle box 42.54 sha 95522f068b88
+STATE heart.carried frame=0: {"tick":0,"preset":"heart","head":[0,-0.3500000000000001,-39.5],"yawDeg":0,"at":"heart.chamber","lantern":"rides","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table"}
+ROOM heart.carried preset=heart frame=150 tick=300 clean: mean rgb 82.03 74.46 46.88 luma mean 74.08 median 72.53 low tenth 23.07 top tenth 120.44 under8 1.4% under26 12.3% over230 0% thirds 101.11 74.34 46.79 halves 81.64 66.52 middle box 67.55 sha 59f76dcb5535
+STATE heart.carried frame=150: {"tick":300,"preset":"heart","head":[0,0.65,-44.28383333333317],"yawDeg":0,"at":"heart.chamber","lantern":"rides","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"}
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 23:16:00 MST 2026
+HEAD: d953d8e5515c47362228df92c169d7fd97d58530
+FREE MB: 5376
+COMMAND: PLAN=out/work/prev/lamp-murals-plan.json node out/work/page/murals.mjs /dev/shm/look/build-lamp out/work/prev/lamp-murals.json heart.left
+ROOM heart.left preset=heart frame=150 tick=300 clean: mean rgb 75.5 70.22 44.76 luma mean 69.5 median 65.39 low tenth 22.21 top tenth 119.14 under8 1.6% under26 13.1% over230 0% thirds 99.26 63.58 45.67 halves 78.65 60.35 middle box 58.66 sha 005be5eea1ea
+STATE heart.left frame=150: {"tick":300,"preset":"heart","head":[0,0.65,-44.28383333333317],"yawDeg":0,"at":"heart.chamber","lantern":"down","flash":0,"fault":null,"keys":"tick,seconds,followsRealTime,seed,preset,presetBuilt,presetLacks,scene,standIn,inputsRun,walker,slots","walkerKeys":"rig,head,hands,grip,feet,waterYM,depthM,gait,setBack,flashTicks,table,trodM"}
+END
+RC: 0
+
+WHO: look_builder
+WHEN: about 11:14 PM MST, Dec 10, 2026 (the run's own time was not written down; this entry was added at Thu Dec 10 23:36:25 MST 2026)
+HEAD: d953d8e5515c47362228df92c169d7fd97d58530
+COMMAND: NO_COLOR=1 npx vitest run --reporter=default tests/world/zz-murals-probe.test.ts   (the file is lamp-murals-places.test.ts.txt, laid into tests/world for the run and moved out again; no page, no drawing; it wrote the plan and these lines)
+PLACE murals.carried tick 490: the table at roots.rears, the lantern "hand"; head 0.80, 1.65, -16.02 in area 6, yaw -87.3, flash 0; the spider "come"; flame 1.09, 1.13, -16.25 in area 6; from the head to the flame 0.64 m; from the flame to the middle of the murals 1.51 m; from the head to the middle of the murals 1.68 m
+PLACE murals.left tick 490: the table at roots.rears, the lantern "lost"; head 0.80, 1.65, -16.02 in area 6, yaw -87.3, flash 0; the spider "come"; flame null (the walk gives no flame); from the head to the middle of the murals 1.68 m
+PLACE heart.carried tick 0: the table at heart.chamber, the lantern "rides"; head 0.00, -0.35, -39.50 in area 7, yaw 0.0, flash 0; the spider "fallen"; flame -0.20, -1.28, -39.50 in area 7; from the head to the flame 0.95 m
+PLACE heart.carried tick 300: the table at heart.chamber, the lantern "rides"; head 0.00, 0.65, -44.28 in area 8, yaw 0.0, flash 0; the spider "fallen"; flame -0.20, -0.28, -44.28 in area 8; from the head to the flame 0.95 m
+PLACE heart.left tick 300: the table at heart.chamber, the lantern "down"; head 0.00, 0.65, -44.28 in area 8, yaw 0.0, flash 0; the spider "fallen"; flame 0.00, -1.90, -39.70 in area 8; from the head to the flame 5.24 m
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+RC: 0
+

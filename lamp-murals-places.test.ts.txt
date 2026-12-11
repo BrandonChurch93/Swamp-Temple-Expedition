@@ -1,0 +1,80 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { lightOf } from '../../src/hands/light.ts';
+import { handsOf } from '../../src/hands/shapes.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+import { areaAt, areasOf } from '../../src/world/index.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const config = readRawConfig(root) as any;
+const layout = JSON.parse(readFileSync(resolve(root, config.world.layout.path), 'utf8'));
+const areas = areasOf(layout);
+const world = makeWorld(readWalkSources(root), gatherSystems());
+const f = (p: readonly number[] | null) => (p ? p.map((v) => v.toFixed(2)).join(', ') : 'null');
+const still = stillInputs(world);
+const STOP = [0.8, -16];
+const WALL = [2.475, 1.7, -16.1];
+const yawTo = (from: readonly number[], to: readonly number[]) => (Math.atan2(-(to[0] - from[0]), -(to[1] - from[1])) * 180) / Math.PI;
+
+
+
+// The plan of the heart's and the murals' runs, made by node and then played again from the written plan:
+// where the head and the flame are at each frame, and what the walk's table says there. No page, no drawing.
+describe('the plan of the heart and the murals by node', () => {
+  it('writes the plan and says where the head and the flame are at each frame of it', () => {
+    const out: string[] = [];
+    const plan: Record<string, any> = {};
+    for (const [name, dropAtM] of [['murals.carried', null], ['murals.left', 4]] as [string, number | null][]) {
+      let state = makeState(world, config.seed, 'setback.roots.cutWebs');
+      const inputs: any[] = []; let phase = 'wait'; let dropFrom = -1; let best = 1e9;
+      while (state.tick < 520) {
+        const w = state.walker as any; const here = [w.head.p[0], w.head.p[2]];
+        const d = Math.hypot(here[0] - STOP[0], here[1] - STOP[1]);
+        // every tick is written whole: the page holds an input until the next one (MEASURED 11:13 PM: a turn written once was turned again at each tick after the list's end)
+        const i: any = { tick: state.tick, turnDeg: 0, move: { forward: 0 }, grip: { other: false } };
+        if (dropAtM !== null && dropFrom < 0 && d <= dropAtM && state.tick >= 1) dropFrom = state.tick;
+        if (dropFrom >= 0 && state.tick >= dropFrom && state.tick < dropFrom + 10) i.grip = { other: true };
+        if (phase === 'wait' && state.tick >= 30) { i.turnDeg = yawTo(here, STOP) - w.rig.yawDeg; phase = 'walk'; }
+        else if (phase === 'walk') {
+          if (d < 0.03 || d > best + 0.001) { i.turnDeg = yawTo(here, [WALL[0], WALL[2]]) - w.rig.yawDeg; phase = 'stand'; }
+          else { i.move = { forward: Math.min(1, Math.max(0.1, d / 0.05)) }; best = d; }
+        }
+        inputs.push(i);
+        state = stepState(world, state, { ...still, grip: { main: false, other: i.grip?.other === true }, move: { forward: i.move?.forward ?? 0, right: 0, run: false }, turnDeg: i.turnDeg ?? 0 }).state;
+      }
+      plan[name] = { preset: 'setback.roots.cutWebs', state: dropAtM === null ? 'the lantern carried (in the other hand), at the stop of the murals, facing their middle' : 'the lantern let go 4 m before the stop of the murals and left lying; at the stop, facing their middle', lantern: dropAtM === null ? 'carried' : 'not carried', inputs, frames: [245] };
+    }
+    for (const name of ['heart.carried', 'heart.left']) {
+      const inputs: any[] = [];
+      for (let tick = 1; tick <= 300; tick++) {
+        const i: any = { tick, turnDeg: 0, move: { forward: tick > 30 ? 1 : 0 }, grip: { other: false }, hands: { other: { p: [...still.hands.other.p], q: [...still.hands.other.q] } } };
+        if (name === 'heart.left' && tick <= 30) { i.hands = { other: { p: [0, 0.72, -0.2], q: [0, 0, 0, 1] } }; if (tick >= 5 && tick <= 24) i.grip = { other: true }; }
+        inputs.push(i);
+      }
+      plan[name] = { preset: 'heart', state: name === 'heart.carried' ? 'the lantern carried (on the belt)' : 'the lantern taken off the belt and let go at the stand (ticks 1 to 30), left lying there', lantern: name === 'heart.carried' ? 'carried' : 'not carried', inputs, frames: name === 'heart.carried' ? [0, 150] : [150] };
+    }
+    writeFileSync(resolve(root, 'out/work/prev/lamp-murals-plan.json'), JSON.stringify(plan));
+    const read = JSON.parse(readFileSync(resolve(root, 'out/work/prev/lamp-murals-plan.json'), 'utf8'));
+    for (const [name, run] of Object.entries(read) as [string, any][]) {
+      const by = new Map<number, any>(run.inputs.map((i: any) => [i.tick, i]));
+      let state = makeState(world, config.seed, run.preset);
+      const want = new Set<number>(run.frames.map((i: number) => i * 2));
+      const last = Math.max(...want);
+      const say = () => { const w = state.walker as any; const head = w.head.p; const flame = lightOf(world, handsOf(state)); const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]).toFixed(2); out.push(`PLACE ${name} tick ${state.tick}: the table at ${w.table.at}, the lantern "${w.table.tools.lantern}"; head ${f(head)} in area ${areaAt(areas, head)?.id}, yaw ${w.rig.yawDeg.toFixed(1)}, flash ${w.flashTicks}; the spider "${(state.slots as any).spider?.action}"; flame ${f(flame)}${flame ? ` in area ${areaAt(areas, flame)?.id}; from the head to the flame ${far(flame, head)} m${name.startsWith('murals') ? `; from the flame to the middle of the murals ${far(flame, WALL)} m` : ''}` : ' (the walk gives no flame)'}${name.startsWith('murals') ? `; from the head to the middle of the murals ${far(head, WALL)} m` : ''}`); };
+      if (want.has(state.tick)) say();
+      while (state.tick < last) {
+        const i = by.get(state.tick) ?? {};
+        state = stepState(world, state, { ...still, hands: { main: still.hands.main, other: { ...still.hands.other, ...(i.hands?.other ?? {}) } }, grip: { main: false, other: i.grip?.other === true }, move: { forward: i.move?.forward ?? 0, right: 0, run: false }, turnDeg: i.turnDeg ?? 0 }).state;
+        if (want.has(state.tick)) say();
+      }
+    }
+    console.log(out.join('\n'));
+    writeFileSync(resolve(root, 'out/work/prev/lamp-murals-places.txt'), out.join('\n') + '\n');
+    expect(1).toBe(1);
+  });
+});
