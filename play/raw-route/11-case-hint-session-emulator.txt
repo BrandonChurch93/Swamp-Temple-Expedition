@@ -1,0 +1,19 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch , detached at main)
+HEAD: 24469526bb9813812c26706c73dbff5be94600ff
+TIME: 4:31:08 AM MT, Dec 11, 2026
+COMMAND: npx vitest run tests/core/hint-session-emulator.test.mjs
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/core/hint-session-emulator.test.mjs (1 test) 63527ms
+     ✓ is drawn as words in the world from hints.afterSeconds after he came to the dock, before his rig at reading distance, and not before; on the boat a session is told of no keys; a session left, it is drawn no more  50707ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:31:09
+   Duration  64.23s (transform 82ms, setup 0ms, import 518ms, tests 63.53s, environment 0ms)
+
+---- end of output
+WALL SECONDS (date before and after the command): 65.308059514
+RC: 0

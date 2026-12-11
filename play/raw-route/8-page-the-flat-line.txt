@@ -1,0 +1,35 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch , detached at main)
+HEAD: 24469526bb9813812c26706c73dbff5be94600ff
+TIME: 4:30:04 AM MT, Dec 11, 2026
+COMMAND: node ../play/hint-page.mjs
+---- output
+browser: shell build 1255
+page 1: mode live, device desktop, follows real time false
+at the start: {"hint":{"text":"Left and Right arrows turn, I and K look up and down.","hidden":false,"box":[425,24,855,62]},"keys":{"hidden":false,"lines":22,"box":[0,280,722,696]},"tick":4,"at":"landing.boat"}
+FAILS  mode live: the list of keys shows and the line is there, hidden and empty  [read: {"hint":{"text":"Left and Right arrows turn, I and K look up and down.","hidden":false,"box":[425,24,855,62]},"keys":{"hidden":false,"lines":22,"box":[0,280,722,696]},"tick":4,"at":"landing.boat"}]
+before the step off: {"tick":600,"at":"landing.boat"}
+FAILS  in landing.boat, before the step off, the line shows nothing  [read: {"text":"Left and Right arrows turn, I and K look up and down.","hidden":false,"box":[425,24,855,62]}]
+HOLDS  W walks him off the boat: the table has him in landing.dock  [read: {"tick":749,"at":"landing.dock"}]
+HOLDS  just stepped off: the line shows nothing  [read: {"text":"","hidden":true,"box":[0,0,0,0]}]
+HOLDS  standing still, one tick before 12 s since the step off (tick 1468): the line shows nothing  [read: {"text":"","hidden":true,"box":[0,0,0,0]}]
+at 12 s since the step off: {"hint":{"text":"Take the machete.","hidden":false,"box":[558,24,722,62]},"keys":{"hidden":false,"lines":22,"box":[0,280,722,696]},"tick":1469,"at":"landing.dock"}
+HOLDS  standing still, at 12 s since the step off (tick 1469): the line reads "Take the machete."  [read: {"text":"Take the machete.","hidden":false,"box":[558,24,722,62]}]
+HOLDS  the line's box and the list of keys' box do not meet, and the line lies within the page  [read: {"hint":[558,24,722,62],"keys":[0,280,722,696],"page":[1280,720]}]
+HOLDS  he has not moved, and the machete still waits  [read: {"feet":[3.3828424968733746,-0.7,64.39508081055037],"machete":"found"}]
+HOLDS  H: the list of keys is hidden, and the line with it  [read: {"hint":{"text":"","hidden":true,"box":[0,0,0,0]},"keys":{"hidden":true,"lines":22,"box":[0,0,0,0]},"tick":1470,"at":"landing.dock"}]
+HOLDS  H again: both show, and the line reads "Take the machete."  [read: {"hint":{"text":"Take the machete.","hidden":false,"box":[558,24,722,62]},"keys":{"hidden":false,"lines":22,"box":[0,280,722,696]},"tick":1471,"at":"landing.dock"}]
+the hold of the hand nearest the machete: {"hand":"main","yawPx":236,"pitchPx":20,"clicks":3,"gap":0.013306225731259056,"reachM":0.35}
+HOLDS  the hand is at the machete, which still waits; the line still reads "Take the machete."  [read: {"gapM":0.013306225731255443,"machete":"found"}]
+after the press: {"hint":{"text":"","hidden":true,"box":[0,0,0,0]},"keys":{"hidden":false,"lines":22,"box":[0,280,722,696]},"tick":1474,"at":"landing.dock"}
+HOLDS  a press takes the machete: the table has it in the hand  [read: {"machete":"hand","lantern":"found","disc":"found","idol":"found"}]
+HOLDS  at the tick the machete is taken the line is gone: hidden and empty  [read: {"text":"","hidden":true,"box":[0,0,0,0]}]
+HOLDS  a tick before 12 s since the taking (tick 2192): still nothing  [read: {"text":"","hidden":true,"box":[0,0,0,0]}]
+HOLDS  by 12 s since the taking (tick 2194; taken by tick 1474): the line reads "Take the lantern."  [read: {"text":"Take the lantern.","hidden":false,"box":[563,24,717,62]}]
+page 2: mode capture, device desktop
+capture, at the dock, after N s and more: {"hint":{"text":"","hidden":true,"box":[0,0,0,0]},"keys":{"hidden":true,"lines":21,"box":[0,0,0,0]},"tick":1474,"at":"landing.dock"}
+HOLDS  mode capture: in landing.dock 12 s and more after the step off, the line is hidden and empty (and the list of keys is hidden)  [read: {"hint":{"text":"","hidden":true,"box":[0,0,0,0]},"keys":{"hidden":true,"lines":21,"box":[0,0,0,0]},"tick":1474,"at":"landing.dock"}]
+HOLDS  the pages threw no error  [read: []]
+2 FAIL
+---- end of output
+WALL SECONDS (date before and after the command): 16.381379911
+RC: 1

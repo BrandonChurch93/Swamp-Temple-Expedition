@@ -1,0 +1,31 @@
+#!/bin/bash
+# The raw log for n4094: is anything of tools on the route not drawn or not playable; the hint line by its cases and on a page, on main.
+# Run from the tree root (out/work/water-wt): ONLY=<name> bash ../play/route-run.sh
+OUT=../play/route-raw; mkdir -p $OUT
+run() { # name, command...
+  local name=$1; shift
+  [ -z "${ONLY:-}" ] || [ "$ONLY" = "$name" ] || return 0   # ONLY=<name> runs that one alone
+  local t0=$(date +%s.%N)
+  { echo "WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch $(git branch --show-current), detached at main)"
+    echo "HEAD: $(git rev-parse HEAD)"
+    echo "TIME: $(TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d, %Y')"
+    echo "COMMAND: $*"
+    echo "---- output"
+    "$@" 2>&1 | sed 's/\x1b\[[0-9;]*m//g'
+    local rc=${PIPESTATUS[0]}
+    echo "---- end of output"
+    echo "WALL SECONDS (date before and after the command): $(echo "$(date +%s.%N) - $t0" | bc)"
+    echo "RC: $rc"; } > "$OUT/$name.txt"
+  tail -2 "$OUT/$name.txt" | tr '\n' ' ' | sed "s/^/$name /"; echo
+}
+run 1-case-hint-line npx vitest run src/core/hint-line.test.ts
+run 2-case-hint-once npx vitest run tests/core/hint-once.test.ts
+run 3-case-hint-again npx vitest run tests/core/hint-again.test.ts
+run 4-case-hint-session npx vitest run tests/core/hint-session.test.ts
+run 5-case-hint-tell npx vitest run tests/core/hint-tell.test.ts
+run 6-case-hint-tell-form npx vitest run tests/core/hint-tell-form.test.ts
+run 7-build npm run build
+run 8-page-the-flat-line node ../play/hint-page.mjs
+run 9-page-the-logs-tell node ../play/tell-page.mjs
+run 10-page-the-keys-tell node ../play/tell-keys-page.mjs
+run 11-case-hint-session-emulator npx vitest run tests/core/hint-session-emulator.test.mjs

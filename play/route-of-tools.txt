@@ -1,0 +1,37 @@
+Is anything of tools on the route, landing to escape, still not drawn or not playable at all? (n4094)
+tools_builder, 4:32 AM MT, Dec 11, 2026. On main 24469526bb9813812c26706c73dbff5be94600ff, by code. No picture was taken
+or opened; the page was read by its text, its state and its boxes. Quality is not judged here.
+
+THE ANSWER: nothing found. One thing of tools is on the route, the line of the next owed act (the hint line), and
+it is there at a desktop and in a headset, a stand-in in its words as ordered.
+
+1. WHAT OF TOOLS IS ON THE ROUTE
+   The hint line alone: src/core/hints.json (33 rows and two tells), src/core/hint-line.ts (the page's line at a
+   desktop), src/core/hint-session.ts (the same sentence as words in the world in a headset). Landed as batches 38,
+   55, 78, 80, 93 (and 97, a comment). The rest of tools' work (the gate, the register, the still, the film command,
+   the lock check) is not on the route.
+
+2. MEASURED on this main (raw logs: raw-route/, each with WHO, HEAD, COMMAND, RC)
+   By node, the six files of the line, 33 of 33 cases:
+   - src/core/hint-line.test.ts 5 of 5, among them "every state of the outline that owes an act gives its
+     sentence after N seconds, none before N, none once the act is taken".
+   - tests/core/hint-once.test.ts 5 of 5; tests/core/hint-again.test.ts 1 of 1 (the murals' telling).
+   - tests/core/hint-session.test.ts 4 of 4, among them "is a line the drawing contract finds no fault in, for
+     every row of src/core/hints.json".
+   - tests/core/hint-tell.test.ts 12 of 12; tests/core/hint-tell-form.test.ts 6 of 6 (the two tells).
+   On a page of the site built from this main (npm run build, RC 0):
+   - tests/core/hint-session-emulator.test.mjs, 1 of 1, 64 s: in a headset's session the line is drawn as words in the
+     world 12 s after he came to the dock, and not before, and no more once the session is left.
+   - scratch 9, the logs' tell: ALL HOLD (11 checks). Scratch 10, the keys' tell at the start, at a desktop, in
+     capture and in a headset: ALL HOLD (13 checks).
+   - scratch 8, the flat line at the dock (the oldest scratch, of n3812): RC 1, 15 checks hold, 2 FAIL. Both are the
+     scratch's own old expectations, not the page: it expects no line on the boat at the start, and since batch 55 the
+     keys' tell is read there by the lead's order; scratch 10 holds exactly that. They are the same two as in my run
+     of 1:10 AM (n4015). Every later check of it holds: "Take the machete." at 12 s, gone at the taking, "Take the
+     lantern." 12 s on, hidden in capture.
+
+3. UNKNOWN, said plainly
+   On a page I read the line at the landing (boat, dock: machete, lantern), at the log run (its tell) and, in a
+   headset, at the dock. That each of the other rows' sentences shows on a page in its own state is held by the node
+   cases above (every state that owes an act gives its sentence; every row draws without a fault), not by a walk of
+   the whole way on a page: NOT RUN by me. The words are stand-ins; none was written or changed here.
