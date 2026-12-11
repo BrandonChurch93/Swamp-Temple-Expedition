@@ -1,0 +1,151 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse;  detached at main's head)
+HEAD: e7569ee2e670ed871ecd91fc4495ca86ad58d179
+TIME: 11:27:01 PM MT, Dec 10, 2026
+COMMAND: node ../play/standins-table.mjs
+---- output
+1. landing.swamp-water-landing
+   name: Swamp water, landing
+   unit landing (src/scenes/landing); method "Water"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/landing/draw.ts, src/scenes/standins.ts
+   drawn in 3 of 3 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 42 x 46 m, depth 1 m, its pose at y -1.2 (first in landing.boat)
+2. boardwalk.swamp-water-boardwalk
+   name: Swamp water, boardwalk
+   unit boardwalk (src/scenes/boardwalk); method "Water"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/boardwalk/draw.ts, src/scenes/standins.ts
+   drawn in 3 of 3 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 26 x 18 m, depth 1 m, its pose at y -1.2 (first in boardwalk.curtain)
+3. crossing.swamp-water-crossing
+   name: Swamp water, crossing
+   unit crossing (src/scenes/crossing); method "Water"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/crossing/draw.ts, src/scenes/standins.ts
+   drawn in 3 of 3 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 20 x 18.25 m, depth 1 m, its pose at y -1.2 (first in crossing.climb)
+4. causeway.swamp-water-causeway-left
+   name: Swamp water, causeway left
+   unit causeway (src/scenes/causeway); method "Water"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/causeway/draw.ts, src/scenes/standins.ts
+   drawn in 3 of 3 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 7.6 x 17.75 m, depth 1 m, its pose at y -1.2 (first in causeway.flight)
+5. causeway.swamp-water-causeway-right
+   name: Swamp water, causeway right
+   unit causeway (src/scenes/causeway); method "Water"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/causeway/draw.ts, src/scenes/standins.ts
+   drawn in 3 of 3 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 7.6 x 17.75 m, depth 1 m, its pose at y -1.2 (first in causeway.flight)
+6. causeway.bed-beside-the-causeway
+   name: Bed beside the causeway
+   unit causeway (src/scenes/causeway); method "The places"; state stand-in; mark none; made by "stand-in"; assets []; row's files public/models/causeway/bed-beside-the-causeway.bed.glb, public/models/causeway/models.json, pipeline/blender/causeway/sample/bed.py, src/scenes/causeway/sample/head.ts, src/scenes/causeway/draw.ts
+   drawn in 3 of 3 states of the way, 1 different thing(s):
+     - MADE FILE (flagged stand-in) public/models/causeway/bed-beside-the-causeway.bed.glb: 262568 bytes; 2 mesh(es), 2 piece(s), 9392 triangles, 5097 corners; extent 18 x 0.2 x 16 m (mesh's own, before the nodes' poses); attributes POSITION,NORMAL,TEXCOORD_0,COLOR_0; 2 material(s) [silt-floor; fallen-causeway-head-stone-pale-with-lichen]; 0 picture(s); 0 skin(s); 0 move(s) (first in causeway.flight)
+7. gate.water-round-the-forecourt-left
+   name: Water round the forecourt, left
+   unit gate (src/scenes/gate); method "Water"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/gate/draw.ts, src/scenes/standins.ts
+   drawn in 4 of 4 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 3.5 x 7.2 m, depth 0 m, its pose at y -1.2 (first in gate.vines)
+8. gate.water-round-the-forecourt-right
+   name: Water round the forecourt, right
+   unit gate (src/scenes/gate); method "Water"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/gate/draw.ts, src/scenes/standins.ts
+   drawn in 4 of 4 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 3.5 x 7.2 m, depth 0 m, its pose at y -1.2 (first in gate.vines)
+9. gate.round-stone-door
+   name: Round stone door
+   unit gate (src/scenes/gate); method "Hero things"; state stand-in; mark none; made by "stand-in"; assets []; row's files public/models/gate/stone/round-stone-door.glb, public/models/gate/stone/models.json, src/scenes/gate/draw.ts, src/scenes/gate/stone.ts, src/scenes/standins.ts
+   drawn in 4 of 4 states of the way, 1 different thing(s):
+     - MADE FILE (flagged stand-in) public/models/gate/stone/round-stone-door.glb: 549208 bytes; 1 mesh(es), 1 piece(s), 8064 triangles, 8318 corners; extent 2.6 x 2.6 x 0.3 m (mesh's own, before the nodes' poses); attributes _TONE,POSITION,NORMAL,TEXCOORD_0,TANGENT,COLOR_0; 1 material(s) [round-door-stone rgb 0.8 0.8 0.8]; 0 picture(s); 0 skin(s); 0 move(s) (first in gate.vines)
+10. roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-left-wall
+   name: STAND-IN to the wall: Webs across the far end, as far as Left wall
+   unit roots (src/scenes/roots); method "The hands and the tools"; state stand-in; mark ended ({"addendum":"012-the-fallen-branch-a-close-view-an-ended-part.md","rule":7,"commit":"1dac84b"}); made by "stand-in"; assets []; row's files src/scenes/roots/draw.ts
+   drawn: NOTHING at the first tick of any of the 9 states of the way
+11. roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-right-wall-lower
+   name: STAND-IN to the wall: Webs across the far end, as far as Right wall, lower
+   unit roots (src/scenes/roots); method "The hands and the tools"; state stand-in; mark ended ({"addendum":"012-the-fallen-branch-a-close-view-an-ended-part.md","rule":7,"commit":"1dac84b"}); made by "stand-in"; assets []; row's files src/scenes/roots/draw.ts
+   drawn: NOTHING at the first tick of any of the 9 states of the way
+12. flooded.wading-ledge-landing-at-the-foot-of-the-stair
+   name: Wading ledge: landing at the foot of the stair
+   unit flooded (src/scenes/flooded); method "The places"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/flooded/draw.ts, public/models/flooded/wading-ledge-landing-at-the-foot-of-the-stair.glb, public/models/flooded/models.json, src/scenes/flooded/made.ts
+   drawn in 7 of 7 states of the way, 1 different thing(s):
+     - MADE FILE (flagged stand-in) public/models/flooded/wading-ledge-landing-at-the-foot-of-the-stair.glb: 55980 bytes; 1 mesh(es), 1 piece(s), 910 triangles, 812 corners; extent 4.08 x 1.3 x 1.19 m (mesh's own, before the nodes' poses); attributes _TONE,POSITION,NORMAL,TEXCOORD_0,TANGENT,COLOR_0; 1 material(s) [wet-wall-block-stone rgb 0.8 0.8 0.8]; 0 picture(s); 0 skin(s); 0 move(s) (first in flooded.foot)
+13. flooded.water-of-the-flooded-room
+   name: Water of the flooded room
+   unit flooded (src/scenes/flooded); method "Water"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/flooded/draw.ts
+   drawn in 7 of 7 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 4.1 x 8.8 m, depth 0.02 m, its pose at y -1.2 (first in flooded.foot)
+14. flooded.sunken-head-pitted-on-its-side
+   name: Sunken head, pitted, on its side
+   unit flooded (src/scenes/flooded); method "Scenery from the pictures"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/flooded/draw.ts, public/models/flooded/sunken-head-pitted-on-its-side.glb, public/models/flooded/models.json, src/scenes/flooded/made.ts
+   drawn in 7 of 7 states of the way, 1 different thing(s):
+     - MADE FILE (flagged stand-in) public/models/flooded/sunken-head-pitted-on-its-side.glb: 465268 bytes; 2 mesh(es), 2 piece(s), 10440 triangles, 7135 corners; extent 1.38 x 0.59 x 0.8 m (mesh's own, before the nodes' poses); attributes POSITION,NORMAL,TEXCOORD_0,TANGENT,COLOR_0; 2 material(s) [causeway-head-stone-pitted-with-lichen rgb 0.8 0.8 0.8; fern rgb 0.8 0.8 0.8]; 0 picture(s); 0 skin(s); 0 move(s) (first in flooded.foot)
+15. flooded.sunken-plank
+   name: Sunken plank
+   unit flooded (src/scenes/flooded); method "Scenery from the pictures"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/flooded/draw.ts, public/models/flooded/sunken-plank.glb, public/models/flooded/models.json, src/scenes/flooded/made.ts
+   drawn in 7 of 7 states of the way, 1 different thing(s):
+     - MADE FILE (flagged stand-in) public/models/flooded/sunken-plank.glb: 10392 bytes; 1 mesh(es), 1 piece(s), 162 triangles, 128 corners; extent 1.5 x 0.06 x 0.3 m (mesh's own, before the nodes' poses); attributes _TONE,POSITION,NORMAL,TEXCOORD_0,TANGENT,COLOR_0; 1 material(s) [broken-plank-wood rgb 0.8 0.8 0.8]; 0 picture(s); 0 skin(s); 0 move(s) (first in flooded.foot)
+16. flooded.pale-roots-on-the-floor-under-the-water
+   name: Pale roots on the floor under the water
+   unit flooded (src/scenes/flooded); method "Scenery from the pictures"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/flooded/draw.ts, public/models/flooded/pale-roots-on-the-floor-under-the-water.glb, public/models/flooded/models.json, src/scenes/flooded/made.ts
+   drawn in 7 of 7 states of the way, 1 different thing(s):
+     - MADE FILE (flagged stand-in) public/models/flooded/pale-roots-on-the-floor-under-the-water.glb: 117588 bytes; 1 mesh(es), 1 piece(s), 2520 triangles, 1800 corners; extent 0.8 x 0.09 x 2.5 m (mesh's own, before the nodes' poses); attributes POSITION,NORMAL,TEXCOORD_0,TANGENT,COLOR_0; 1 material(s) [pale-root-bark-of-the-temple-tree rgb 0.8 0.8 0.8]; 0 picture(s); 0 skin(s); 0 move(s) (first in flooded.foot)
+17. flooded.floor-joined-where-the-layout-lists-none-1
+   name: Floor joined where the layout lists none, 1
+   unit flooded (src/scenes/flooded); method "The places"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/flooded/draw.ts
+   drawn in 7 of 7 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind box: [1.2,2.5,0.68] m at 0, -1.25, -28.33 (first in flooded.foot)
+18. flooded.floor-joined-where-the-layout-lists-none-2
+   name: Floor joined where the layout lists none, 2
+   unit flooded (src/scenes/flooded); method "The places"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/flooded/draw.ts
+   drawn in 7 of 7 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind box: [1.2,0.5,0.39] m at 0, -2.25, -31.72 (first in flooded.foot)
+19. flooded.floor-joined-where-the-layout-lists-none-3
+   name: Floor joined where the layout lists none, 3
+   unit flooded (src/scenes/flooded); method "The places"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/flooded/draw.ts
+   drawn in 7 of 7 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind box: [1.2,0.3,0.71] m at 0, -2.35, -39.24 (first in flooded.foot)
+20. sideroom.side-passage-step-up-3
+   name: Side passage step up 3
+   unit sideroom (src/scenes/sideroom); method "The places"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/sideroom/draw.ts, public/models/sideroom/side-passage-step-up-3.glb, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+   drawn in 2 of 2 states of the way, 1 different thing(s):
+     - MADE FILE (flagged stand-in) public/models/sideroom/side-passage-step-up-3.glb: 19160 bytes; 1 mesh(es), 1 piece(s), 356 triangles, 254 corners; extent 0.3 x 0.89 x 0.99 m (mesh's own, before the nodes' poses); attributes _TONE,POSITION,NORMAL,TEXCOORD_0,TANGENT,COLOR_0; 1 material(s) [wet-wall-block-stone rgb 0.8 0.8 0.8]; 0 picture(s); 0 skin(s); 0 move(s) (first in sideroom.cell)
+21. sideroom.side-passage-step-up-4
+   name: Side passage step up 4
+   unit sideroom (src/scenes/sideroom); method "The places"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/sideroom/draw.ts, public/models/sideroom/side-passage-step-up-4.glb, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+   drawn in 2 of 2 states of the way, 1 different thing(s):
+     - MADE FILE (flagged stand-in) public/models/sideroom/side-passage-step-up-4.glb: 723036 bytes; 1 mesh(es), 1 piece(s), 18964 triangles, 10124 corners; extent 0.29 x 1.09 x 1 m (mesh's own, before the nodes' poses); attributes _TONE,POSITION,NORMAL,TEXCOORD_0,TANGENT,COLOR_0; 1 material(s) [wet-wall-block-stone rgb 0.8 0.8 0.8]; 0 picture(s); 0 skin(s); 0 move(s) (first in sideroom.cell)
+22. sideroom.side-passage-landing
+   name: Side passage landing
+   unit sideroom (src/scenes/sideroom); method "The places"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/sideroom/draw.ts, public/models/sideroom/side-passage-landing.glb, public/models/sideroom/models.json, src/scenes/sideroom/made.ts
+   drawn in 2 of 2 states of the way, 1 different thing(s):
+     - MADE FILE (flagged stand-in) public/models/sideroom/side-passage-landing.glb: 168464 bytes; 1 mesh(es), 1 piece(s), 4138 triangles, 2364 corners; extent 0.49 x 1.49 x 0.99 m (mesh's own, before the nodes' poses); attributes _TONE,POSITION,NORMAL,TEXCOORD_0,TANGENT,COLOR_0; 1 material(s) [wet-wall-block-stone rgb 0.8 0.8 0.8]; 0 picture(s); 0 skin(s); 0 move(s) (first in sideroom.cell)
+23. sideroom.water-in-the-side-passage
+   name: Water in the side passage
+   unit sideroom (src/scenes/sideroom); method "Water"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/sideroom/draw.ts
+   drawn in 2 of 2 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 2.05 x 1 m, depth 0.02 m, its pose at y -1.2 (first in sideroom.cell)
+24. heart.water-at-the-foot-of-the-steps
+   name: Water at the foot of the steps
+   unit heart (src/scenes/heart); method "Water"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/heart/draw.ts
+   drawn in 3 of 3 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 1.4 x 1.5 m, depth 0.02 m, its pose at y -1.2 (first in heart.chamber)
+25. heart.puddle-in-front-of-the-altar
+   name: Puddle in front of the altar
+   unit heart (src/scenes/heart); method "Water"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/heart/draw.ts
+   drawn in 3 of 3 states of the way, 1 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 2.3 x 0.6 m, depth 0.02 m, its pose at y -0.99 (first in heart.chamber)
+26. escape.the-rising-water
+   name: The rising water
+   unit escape (src/scenes/escape); method "Rooms that break"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/escape/draw.ts
+   drawn in 8 of 12 states of the way, 3 different thing(s):
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 13.9 x 51.2 m, depth 1.3 m, its pose at y -1.2 (first in escape.altar)
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 13.9 x 51.2 m, depth 1.7 m, its pose at y -0.8 (first in escape.farDoor)
+     - STAND-IN SHAPE, kind water: a flat sheet of 4 corners, 13.9 x 51.2 m, depth 3 m, its pose at y 0.5 (first in escape.stairTop)
+27. escape.the-swamp-over-the-temple
+   name: The swamp over the temple
+   unit escape (src/scenes/escape); method "Rooms that break"; state stand-in; mark none; made by "stand-in"; assets []; row's files src/scenes/escape/draw.ts
+   drawn: NOTHING at the first tick of any of the 12 states of the way
+28. escape.torrents-through-the-side-walls-of-the-hall
+   name: Torrents through the side walls of the hall
+   unit escape (src/scenes/escape); method "Rooms that break"; state stand-in; mark none; made by "stand-in"; assets []; row's files public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb, public/models/escape/made/models.json, src/scenes/escape/draw.ts, src/scenes/escape/made.ts
+   drawn in 12 of 12 states of the way, 1 different thing(s):
+     - MADE FILE (flagged stand-in) public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb: 9612468 bytes; 1 mesh(es), 1 piece(s), 157504 triangles, 113536 corners; extent 5.4 x 2.99 x 3.84 m (mesh's own, before the nodes' poses); attributes _TINT,_FLOW,POSITION,NORMAL,TEXCOORD_0,TANGENT,COLOR_0; 1 material(s) [torrent-water rgb 0.8 0.8 0.8]; 0 picture(s); 0 skin(s); 0 move(s) (first in escape.altar)
+29. hands.messages
+   name: the pick-up messages: the place and the words of each, handed to the engine, which draws the letters
+   unit hands (src/hands); method "Words in the world"; state stand-in; mark none; made by "staging in code"; assets []; row's files src/hands/draw.ts, src/hands/messages.ts
+   drawn: NOT ASKED HERE (hands has no way of states of its own)
+END: 29 rows whose state reads stand-in; the register's own counts: {"stand-in":27,"built":318,"fallback":0,"ended":2}
+---- end of output
+RC: 0

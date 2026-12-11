@@ -1,0 +1,41 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse;  detached at main's head)
+HEAD: e7569ee2e670ed871ecd91fc4495ca86ad58d179
+TIME: 11:27:09 PM MT, Dec 10, 2026
+COMMAND: rg -n builtWaterOf src tests --glob *.ts --glob *.mjs
+---- output
+tests/world/water-drawn.test.ts:8:import { builtWaterOf, turnAboutY, type BuiltWater, type StandIn } from '../../src/core/draw.ts';
+tests/world/water-drawn.test.ts:79:      const built = builtWaterOf(sheet);
+tests/world/water-drawn.test.ts:88:    const lifted = builtWaterOf(moved(first, [0, 1, 0]));
+tests/world/water-drawn.test.ts:90:    const far = builtWaterOf(moved(first, [water.reachM * 2, 0, 0]));
+tests/world/water-drawn.test.ts:94:    expect(waterDrawnOf([builtWaterOf(hinged)], eyesOutside(), water)[0]).toMatchObject({ by: null, why: 'part of it lies at the open water and part does not' });
+tests/world/water-drawn.test.ts:96:    const tilted = builtWaterOf({ ...first, pose: { ...first.pose, q: [Math.sin(0.2), 0, 0, Math.cos(0.2)] } });
+tests/world/water-drawn.test.ts:99:    const turned = builtWaterOf({ ...first, pose: { ...first.pose, q: turnAboutY(37) } });
+tests/world/water-drawn.test.ts:112:    for (const sheet of sheets) expect(hook.surfaceOf(builtWaterOf(sheet)), sheet.part).toBe(true);
+tests/world/water-drawn.test.ts:113:    const far = builtWaterOf({ ...moved(first, [water.reachM * 2, 0, 0]), part: 'a.far.water' });
+tests/world/water-drawn.test.ts:114:    const lifted = builtWaterOf({ ...moved(first, [0, 1, 0]), part: 'a.lifted.water' });
+tests/world/water-drawn.test.ts:117:    hook.setPicture(picture([builtWaterOf(first), far, lifted, sheets[1]], eyesOutside()));
+tests/world/water-drawn.test.ts:123:    hook.setPicture(picture([builtWaterOf(first)], eyesOutside()));
+tests/world/water-drawn.test.ts:130:    const asBuilt = standInTriangles(picture([builtWaterOf(lifted)], eyesOutside()), config.engine.standInRoundSidesCount).water;
+tests/world/water-drawn.test.ts:136:    const drawn = waterDrawnOf([builtWaterOf(first), builtWaterOf({ ...moved(first, [water.reachM * 2, 0, 0]), part: 'a.far.water' })], eyesOutside(), water);
+tests/core/record-list.test.ts:8:import { builtWaterOf, NO_TURN, standInsOf, type BuiltModel } from '../../src/core/draw.ts';
+tests/core/record-list.test.ts:43:const later: WorldPicture = { ...opening, things: [...opening.things.map((t) => (t === pool ? builtWaterOf(pool) : t)), idol] };
+tests/core/frame-list.test.ts:10:import { builtWaterOf, NO_TURN, standInsOf, type BuiltModel } from '../../src/core/draw.ts';
+tests/core/frame-list.test.ts:234:const later: WorldPicture = { ...opening, things: [...opening.things.map((t) => (t === pool ? builtWaterOf(pool) : t)), idol] };
+src/core/draw.test.ts:6:import { builtWaterOf, faultsOf, flaggedOf, NO_TURN, standInsOf, turnAboutY, waterSheetsOf, type DrawList, type DrawThing, type FolderDrawing, type StandIn } from './draw.ts';
+src/core/draw.test.ts:130:    const built = builtWaterOf({ ...pool, part: 'small.lake' });
+src/core/draw.test.ts:132:    expect(builtWaterOf({ ...pool, piece: 'north' }).piece).toBe('north');
+src/core/draw.test.ts:133:    expect(() => builtWaterOf(floor)).toThrow(/"small\.floor" is no stand-in sheet of water/);
+src/core/draw.test.ts:134:    expect(() => builtWaterOf(built as never)).toThrow(/"small\.lake" is no stand-in sheet of water/);
+src/core/draw.test.ts:146:    const flipped = list.map((thing) => (thing.is === 'standin' && thing.shape.kind === 'water' ? builtWaterOf(thing) : thing));
+src/core/draw.test.ts:149:    expect(waterSheetsOf(flipped)).toEqual([builtWaterOf(pool)]);
+src/core/draw.ts:313: * read it as they read a stand-in sheet. A scene makes one from the sheet it has with `builtWaterOf`.
+src/core/draw.ts:430:export function builtWaterOf(sheet: StandIn): BuiltWater {
+src/core/draw.ts:432:    throw new Error(`builtWaterOf: "${String(sheet.part)}" is no stand-in sheet of water (its shape is "${String(sheet.shape?.kind)}")`);
+tests/core/standins.test.ts:6:import { builtWaterOf, faultsOf, NO_TURN, standInsOf, type BuiltModel, type PlanPoint, type StandIn, type StandInShape, type WaterMark } from '../../src/core/draw.ts';
+tests/core/standins.test.ts:183:    const built = builtWaterOf(pool);
+tests/core/standins.test.ts:190:    expect(world.tintOf(built, 'water').tint).not.toEqual(world.tintOf(builtWaterOf({ ...pool, shape: { ...pool.shape, depthM: 3 } } as StandIn), 'water').tint);
+tests/core/standins.test.ts:215:    const built = builtWaterOf(pool);
+tests/core/standins.test.ts:553:    const sheet = (part: string, y: number, at: [number, number]) => builtWaterOf({ is: 'standin', part, unit, standIn: true, shape: { kind: 'water', outline: [[-4, -6], [4, -6], [4, 6], [-4, 6]], depthM: 2 }, pose: { p: [at[0], y, at[1]], q: NO_TURN } });
+tests/core/standins.test.ts:557:      return { ...base, things: [...base.things.map((t) => (t.is === 'standin' && t.shape.kind === 'water' ? builtWaterOf(t) : t)), more], ...(tick === undefined ? {} : { tick, waterMarks: marks ?? [] }) };
+---- end of output
+RC: 0

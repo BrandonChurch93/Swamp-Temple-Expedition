@@ -1,0 +1,19 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse;  detached at main's head)
+HEAD: e7569ee2e670ed871ecd91fc4495ca86ad58d179
+TIME: 11:27:09 PM MT, Dec 10, 2026
+COMMAND: npx vitest run src/scenes/escape/sinking.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  src/scenes/escape/sinking.test.ts (9 tests) 1471ms
+     ✓ stands while the walker is in the temple, goes down from the tick he is out by where he is on the way out with no jump, never comes back up, and is drawn by every folder of a room that goes down, lower by the same metres  338ms
+     ✓ fails on a broken copy: a folder that does not hold the metres; one that follows the walker back up; one that is down in the temple; one that is down at once  976ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  06:27:11
+   Duration  3.90s (transform 626ms, setup 0ms, import 2.26s, tests 1.47s, environment 0ms)
+
+---- end of output
+RC: 0

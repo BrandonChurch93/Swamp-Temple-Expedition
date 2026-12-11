@@ -1,0 +1,61 @@
+// A scratch of tools_builder (n3953), read only, by node: every row of parts/PARTS.json whose state reads
+// stand-in, with what its unit's own drawing hands the page for it at the first tick of the states of the way
+// through its unit (tests/scenes/checks.ts): a made file (with what the file holds, read from its bytes), a
+// stand-in shape (its kind and its size), or nothing. Nothing is drawn, no page, no picture.
+// Run from the tree's root: node ../play/standins-table.mjs
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { readFileSync, existsSync } from 'node:fs';
+const root = process.cwd();
+const { runnerImport } = await import(pathToFileURL(createRequire(`${root}/package.json`).resolve('vite')).href);
+const load = async (f) => (await runnerImport(`${root}/${f}`, { root, configFile: false })).module;
+globalThis.__dirname = `${root}/tests/scenes`;
+const C = await load('tests/scenes/checks.ts');
+const reg = JSON.parse(readFileSync(`${root}/parts/PARTS.json`, 'utf8'));
+const units = Array.isArray(reg.units) ? reg.units : Object.values(reg.units);
+const r2 = (n) => Math.round(n * 100) / 100;
+/** What a .glb holds, from its own JSON chunk: meshes, triangles, corners, materials, pictures, bones, moves. */
+function glb(path) {
+  if (!existsSync(`${root}/${path}`)) return 'the file is not in this tree';
+  const b = readFileSync(`${root}/${path}`);
+  if (b.readUInt32LE(0) !== 0x46546c67) return `${b.length} bytes, not a glb`;
+  const j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString('utf8'));
+  let tris = 0, verts = 0, prims = 0; const attrs = new Set();
+  for (const m of j.meshes ?? []) for (const p of m.primitives ?? []) {
+    prims += 1; for (const a of Object.keys(p.attributes ?? {})) attrs.add(a);
+    const pos = j.accessors?.[p.attributes?.POSITION]; if (pos) verts += pos.count;
+    const idx = p.indices !== undefined ? j.accessors[p.indices].count : pos?.count ?? 0; tris += Math.floor(idx / 3);
+  }
+  const mats = (j.materials ?? []).map((m) => { const c = m.pbrMetallicRoughness?.baseColorFactor; return `${m.name ?? '-'}${c ? ` rgb ${c.slice(0, 3).map(r2).join(' ')}` : ''}${m.pbrMetallicRoughness?.baseColorTexture ? ' +picture' : ''}`; });
+  let min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+  for (const m of j.meshes ?? []) for (const p of m.primitives ?? []) { const a = j.accessors?.[p.attributes?.POSITION]; if (a?.min && a?.max) for (let i = 0; i < 3; i += 1) { min[i] = Math.min(min[i], a.min[i]); max[i] = Math.max(max[i], a.max[i]); } }
+  const box = Number.isFinite(min[0]) ? `${r2(max[0] - min[0])} x ${r2(max[1] - min[1])} x ${r2(max[2] - min[2])} m (mesh's own, before the nodes' poses)` : 'no extent';
+  return `${b.length} bytes; ${(j.meshes ?? []).length} mesh(es), ${prims} piece(s), ${tris} triangles, ${verts} corners; extent ${box}; attributes ${[...attrs].join(',')}; ${mats.length} material(s)${mats.length ? ` [${mats.slice(0, 4).join('; ')}${mats.length > 4 ? '; …' : ''}]` : ''}; ${(j.images ?? []).length} picture(s); ${(j.skins ?? []).length} skin(s); ${(j.animations ?? []).length} move(s)`;
+}
+const what = (t) => {
+  if (t.is === 'model') return `MADE FILE${t.standIn ? ' (flagged stand-in)' : ''} ${t.file}: ${glb(t.file)}`;
+  if (t.is === 'standin' && t.shape.kind === 'water') { const xs = t.shape.outline.map((q) => q[0]), zs = t.shape.outline.map((q) => q[1]); return `STAND-IN SHAPE, kind water: a flat sheet of ${t.shape.outline.length} corners, ${r2(Math.max(...xs) - Math.min(...xs))} x ${r2(Math.max(...zs) - Math.min(...zs))} m, depth ${r2(t.shape.depthM)} m, its pose at y ${r2(t.pose.p[1])}`; }
+  if (t.is === 'standin') return `STAND-IN SHAPE, kind ${t.shape.kind}: ${JSON.stringify(t.shape.size ?? t.shape, (k, v) => (typeof v === 'number' ? r2(v) : v)).slice(0, 120)} m at ${t.pose.p.map(r2).join(', ')}`;
+  return `${String(t.is).toUpperCase()}: ${JSON.stringify(t).slice(0, 200)}`;
+};
+let n = 0;
+for (const u of units) {
+  const stand = u.parts.filter((r) => r.state === 'stand-in');
+  if (stand.length === 0) continue;
+  const unit = stand[0].unit;
+  let states = []; let fault = null; const lists = [];
+  try { states = C.statesOnTheWay(unit); for (const id of states) lists.push([id, C.drawn(unit, C.stateIn(unit, id))]); }
+  catch (e) { fault = String(e && e.message || e).split('\n')[0].slice(0, 140); }
+  for (const r of stand) {
+    n += 1;
+    console.log(`${n}. ${r.id}`);
+    console.log(`   name: ${r.name}`);
+    console.log(`   unit ${unit} (${u.folder}); method "${r.method}"; state ${r.state}; mark ${r.mark ?? 'none'}${r.ended ? ` (${JSON.stringify(r.ended)})` : ''}; made by "${r.madeOf?.by}"; assets ${JSON.stringify(r.madeOf?.assets ?? [])}; row's files ${r.files.map((f) => f.path).join(', ')}`);
+    if (fault || states.length === 0) { console.log(`   drawn: NOT ASKED HERE (${fault ?? `${unit} has no way of states of its own`})`); continue; }
+    const kinds = new Map(); let inStates = 0;
+    for (const [id, list] of lists) { const hit = list.filter((t) => t && t.part === r.id); if (hit.length) inStates += 1; for (const t of hit) { const k = what(t); if (!kinds.has(k)) kinds.set(k, { first: id, count: 0 }); kinds.get(k).count += 1; } }
+    if (kinds.size === 0) console.log(`   drawn: NOTHING at the first tick of any of the ${states.length} states of the way`);
+    else { console.log(`   drawn in ${inStates} of ${states.length} states of the way, ${kinds.size} different thing(s):`); let i = 0; for (const [k, v] of kinds) { i += 1; if (i <= 3) console.log(`     - ${k} (first in ${v.first})`); } if (kinds.size > 3) console.log(`     - … and ${kinds.size - 3} more that differ by place or size`); }
+  }
+}
+console.log(`END: ${n} rows whose state reads stand-in; the register's own counts: ${JSON.stringify(reg.counts)}`);

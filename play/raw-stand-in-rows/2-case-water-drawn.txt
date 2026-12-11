@@ -1,0 +1,18 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse;  detached at main's head)
+HEAD: e7569ee2e670ed871ecd91fc4495ca86ad58d179
+TIME: 11:27:05 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/world/water-drawn.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/world/water-drawn.test.ts (7 tests) 358ms
+     ✓ is what the hook says: a word on each built sheet, and the sheets without a surface named in what the look left out  310ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  06:27:07
+   Duration  2.31s (transform 775ms, setup 0ms, import 1.77s, tests 358ms, environment 0ms)
+
+---- end of output
+RC: 0
