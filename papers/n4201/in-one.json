@@ -1,0 +1,2061 @@
+[
+ {
+  "take": "A07.1",
+  "cue": "A07",
+  "row": 11,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "8 s against 8 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -29.36 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "9.36 dB from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "loop join",
+    "pass": true,
+    "measured": "step across the join 0.00095, largest step within 0.05 s of it 0.00607 (at most 1 times)"
+   },
+   {
+    "check": "loop ends loudness",
+    "pass": true,
+    "measured": "first second -53.48 dB, last second -52.8 dB, 0.68 dB apart (at most 1 dB)"
+   }
+  ]
+ },
+ {
+  "take": "L01.1",
+  "cue": "L01",
+  "row": 12,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": false,
+  "failed": [
+   "not silent"
+  ],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2 s against 2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": false,
+    "measured": "sample peak -32.43 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "12.43 dB from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "L02.1",
+  "cue": "L02",
+  "row": 13,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1.48 s against 1.5 s asked, 1.3 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -8.6 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.04 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "L05.1",
+  "cue": "L05",
+  "row": 14,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "3 s against 3 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -11.91 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.11 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "L10.1",
+  "cue": "L10",
+  "row": 15,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.48 s against 0.5 s asked, 4 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -11.34 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.01 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "L11.1",
+  "cue": "L11",
+  "row": 16,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "3 s against 3 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -13.33 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.04 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "C01.1",
+  "cue": "C01",
+  "row": 17,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "4 s against 4 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -23.97 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "3.97 dB from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.02 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "C05.1",
+  "cue": "C05",
+  "row": 18,
+  "from": "ship",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2 s against 2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -4.04 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.01 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "C11.1",
+  "cue": "C11",
+  "row": 19,
+  "from": "ship",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1.48 s against 1.5 s asked, 1.3 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -1.1 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.18 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "C12.1",
+  "cue": "C12",
+  "row": 20,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1 s against 1 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -17.61 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.03 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "C16.1",
+  "cue": "C16",
+  "row": 21,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1 s against 1 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -25.24 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "5.24 dB from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.06 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "C17.1",
+  "cue": "C17",
+  "row": 22,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1 s against 1 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -6.93 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "C19.1",
+  "cue": "C19",
+  "row": 23,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "3 s against 3 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -16.28 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.03 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "F02.1",
+  "cue": "F02",
+  "row": 24,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.48 s against 0.5 s asked, 4 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -1.16 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.04 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "F03.1",
+  "cue": "F03",
+  "row": 25,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1 s against 1 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -20.29 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "0.29 dB from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "F04.1",
+  "cue": "F04",
+  "row": 26,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.68 s against 0.7 s asked, 2.9 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -3.87 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.04 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "F05.1",
+  "cue": "F05",
+  "row": 27,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2 s against 2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -4.03 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "F06.1",
+  "cue": "F06",
+  "row": 28,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1.48 s against 1.5 s asked, 1.3 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -11.84 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.02 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "F08.1",
+  "cue": "F08",
+  "row": 29,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2.48 s against 2.5 s asked, 0.8 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -2.41 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.08 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "F09.1",
+  "cue": "F09",
+  "row": 30,
+  "from": "ship",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.48 s against 0.5 s asked, 4 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -1.36 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "F10.1",
+  "cue": "F10",
+  "row": 31,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.6 s against 0.6 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -2.14 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "F15.1",
+  "cue": "F15",
+  "row": 32,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1.48 s against 1.5 s asked, 1.3 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -12.04 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.05 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "F16.1",
+  "cue": "F16",
+  "row": 33,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2 s against 2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -5 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.18 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H02.1",
+  "cue": "H02",
+  "row": 34,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1 s against 1 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -23.99 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "3.99 dB from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.01 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H04.1",
+  "cue": "H04",
+  "row": 35,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.48 s against 0.5 s asked, 4 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -2.94 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H05.1",
+  "cue": "H05",
+  "row": 36,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.68 s against 0.7 s asked, 2.9 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -9.81 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.02 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H06.1",
+  "cue": "H06",
+  "row": 37,
+  "from": "ship",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.8 s against 0.8 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -1.03 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.02 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H07.1",
+  "cue": "H07",
+  "row": 38,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1.48 s against 1.5 s asked, 1.3 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -7.01 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.05 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H09.1",
+  "cue": "H09",
+  "row": 39,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.8 s against 0.8 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -24 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "4 dB from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H12.1",
+  "cue": "H12",
+  "row": 40,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.6 s against 0.6 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -8.97 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H15.1",
+  "cue": "H15",
+  "row": 41,
+  "from": "ship",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.68 s against 0.7 s asked, 2.9 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -1.31 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.03 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H17.1",
+  "cue": "H17",
+  "row": 42,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.8 s against 0.8 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -11.31 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H18.1",
+  "cue": "H18",
+  "row": 43,
+  "from": "ship",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1 s against 1 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -1.02 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.04 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H20.1",
+  "cue": "H20",
+  "row": 44,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1 s against 1 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -13.68 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.04 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "H21.1",
+  "cue": "H21",
+  "row": 45,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.68 s against 0.7 s asked, 2.9 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -4.43 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.07 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "P02.1",
+  "cue": "P02",
+  "row": 46,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1 s against 1 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -6.49 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.06 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "P03.1",
+  "cue": "P03",
+  "row": 47,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.8 s against 0.8 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -14.03 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "P07.1",
+  "cue": "P07",
+  "row": 48,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "0.8 s against 0.8 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -8.43 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.01 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "P11.1",
+  "cue": "P11",
+  "row": 49,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2 s against 2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -6.27 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.06 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "P13.1",
+  "cue": "P13",
+  "row": 50,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2 s against 2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -9.86 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.18 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "P14.1",
+  "cue": "P14",
+  "row": 51,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1.48 s against 1.5 s asked, 1.3 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -9.69 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "M01.1",
+  "cue": "M01",
+  "row": 52,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1.2 s against 1.2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -14.16 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "M05.1",
+  "cue": "M05",
+  "row": 54,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2 s against 2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -2.3 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "M09.1",
+  "cue": "M09",
+  "row": 56,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2 s against 2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -27.28 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "7.28 dB from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "M10.1",
+  "cue": "M10",
+  "row": 57,
+  "from": "ship",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1 s against 1 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -1.5 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.11 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "M11.1",
+  "cue": "M11",
+  "row": 58,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "3 s against 3 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -1.76 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "M14.1",
+  "cue": "M14",
+  "row": 59,
+  "from": "ship",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2 s against 2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -1.01 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "E01.1",
+  "cue": "E01",
+  "row": 60,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "6 s against 6 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -10.66 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.58 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "E06.1",
+  "cue": "E06",
+  "row": 61,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2.48 s against 2.5 s asked, 0.8 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -3.39 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.2 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "E08.1",
+  "cue": "E08",
+  "row": 62,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "5 s against 5 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -16.82 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.02 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "E11.1",
+  "cue": "E11",
+  "row": 63,
+  "from": "ship",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "3 s against 3 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -1.36 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.07 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "E12.1",
+  "cue": "E12",
+  "row": 64,
+  "from": "ship",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "8 s against 8 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -2.36 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.26 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "B01.1",
+  "cue": "B01",
+  "row": 65,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2 s against 2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -8.06 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.01 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "B02.1",
+  "cue": "B02",
+  "row": 66,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1.48 s against 1.5 s asked, 1.3 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -4.17 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.2 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "U03.1",
+  "cue": "U03",
+  "row": 67,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1.48 s against 1.5 s asked, 1.3 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -5.77 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.18 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "U04.1",
+  "cue": "U04",
+  "row": 68,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "2 s against 2 s asked, 0 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -6.78 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.04 s (at most 0.75 s)"
+   }
+  ]
+ },
+ {
+  "take": "U05.1",
+  "cue": "U05",
+  "row": 69,
+  "from": "source",
+  "channelsWas": 2,
+  "passed": true,
+  "failed": [],
+  "results": [
+   {
+    "check": "length",
+    "pass": true,
+    "measured": "1.48 s against 1.5 s asked, 1.3 % off (at most 10 %)"
+   },
+   {
+    "check": "no clipping",
+    "pass": true,
+    "measured": "longest run at full scale: 0 samples (a run of 3 fails)"
+   },
+   {
+    "check": "not silent",
+    "pass": true,
+    "measured": "sample peak -7.34 dB (must be above -30 dB)"
+   },
+   {
+    "check": "turn-up",
+    "pass": true,
+    "measured": "none from its peak up to elevenlabs.checks.turnUpToPeakDb (-20 dB); more than 20 dB fails (elevenlabs.checks.maxTurnUpDb)"
+   },
+   {
+    "check": "no long silence",
+    "pass": true,
+    "measured": "longest silence between two sounding parts 0.04 s (at most 0.75 s)"
+   }
+  ]
+ }
+]
