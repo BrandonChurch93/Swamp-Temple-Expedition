@@ -2170,6 +2170,99 @@ part('world.look', 'the world on the page', () => {
     expect(asked.record.part).toMatchObject({ id: asked.row.id, inList: true, unit: asked.row.unit, standIn: true });
   }, FLAGGED_TRIES);
 
+  // The pages the test below opens, one after the other: one that draws every unit's view to find the row, and the
+  // one that asks it.
+  const SOURCE_PAGES = 2;
+  test('a part that holds sources of particles is said by the still as the register has its row: a row whose part the list of the draw at its unit\'s view gives a source, a stand-in\'s row before a built one, asked as a look asks it, has its sources told and reads a stand-in exactly where the register has it as one', async () => {
+    // The deputy's notes n4143 and n4150 of Dec 11, 2026 (the lead's yes to one added case, and his word of 8:31 AM MT:
+    // the stand-in's side of the first test of this part is run on a row that is a stand-in and holds sources, and the
+    // case does not go red when that row is turned to built by the command). The first test of this part asks the
+    // first row of the first unit, whatever that row is: today a built sheet of water, so the stand-in's side of what
+    // it asks is run by no row.
+    // The row is found by code and no name is typed. One page draws the view of every unit of the register that has
+    // rows and a test view, in the register's order, each in the view's own state, and the list of each of those
+    // draws (src/capture/record-list.ts, listOfDraw) says which rows of the unit hold a source there. The row asked is
+    // the first of them the register has in the stand-in's state (the first state of tools.parts.madeBy in the
+    // config), and where it has none so, the first of them. So the case asks a stand-in's row while there is one that
+    // holds sources, and the same row or another when it is built: which side it ran is said in its line of the log.
+    const register = JSON.parse(readFileSync(rootPath('parts', 'PARTS.json'), 'utf8'));
+    const standInWord = Object.keys(CONFIG.tools.parts.madeBy)[0];
+    const units = Object.entries(register.units)
+      .map(([unit, { parts }]) => ({ unit, view: `${unit}.test`, rows: parts }))
+      .filter(({ view, rows }) => rows.length > 0 && Object.keys(CONFIG.views).includes(view));
+    expect(units.length, 'the register has no unit with rows and a test view').toBeGreaterThan(0);
+    // Capture and a part of the world, without the mark of a look: each view is drawn whole, from its own camera.
+    const finder = await openAt({ mode: 'capture', tier: 'rough', [PART_WORD]: units[0].rows[0].id });
+    await finder.page.evaluate(() => window.showcase.ready);
+    const holding = [];
+    const tried = [];
+    for (const { unit, view, rows } of units) {
+      let sourcesOf;
+      try {
+        sourcesOf = await finder.page.evaluate(async (v) => {
+          const record = await window.showcase.still(v);
+          return { listOf: record.listOf, parts: (record.partsOfList ?? []).filter((p) => (p.sources ?? 0) > 0).map((p) => p.part) };
+        }, view);
+      } catch (error) {
+        // A view whose still the page refuses holds no row to ask; it is said, and the others are drawn all the same.
+        tried.push(`${unit}: the still of ${view} was refused (${String(error?.message ?? error).split('\n')[0]})`);
+        continue;
+      }
+      expect(sourcesOf.listOf, `the list in the record of the still of ${view}`).toBe('draw');
+      const here = rows.filter((row) => sourcesOf.parts.includes(row.id));
+      if (here.length === 0) tried.push(`${unit}: no row of it holds a source in the list of the draw at ${view}`);
+      for (const row of here) holding.push({ unit, view, id: row.id, state: row.state });
+    }
+    // One page at a time: closed before the next is opened.
+    await done(finder.page);
+    // The case counts on a row and never ends green without asking: where no row of the register holds a source at
+    // its unit's view any more, it fails and says what is then to be done.
+    expect(holding.length, `no row of the register holds a source of particles at its unit's view: this case has nothing left to ask, and it is to be taken out on the lead's word, never left to end green without asking; drawn: ${tried.join('; ')}`).toBeGreaterThan(0);
+    const found = holding.find((row) => row.state === standInWord) ?? holding[0];
+    const side = found.state === standInWord ? 'the stand-in\'s side' : `the side of a row in the state ${found.state}: no stand-in's row holds a source`;
+    // The asking, as the first test of this part asks its row: capture, the part, and the mark of a look.
+    const { page } = await openAt({ mode: 'capture', tier: 'rough', [PART_WORD]: found.id, look: '1' });
+    const given = await page.evaluate(async (v) => {
+      await window.showcase.ready;
+      const record = await window.showcase.still(v);
+      return { record, scene: window.showcase.info().scene.name };
+    }, found.view);
+    await done(page);
+    expect(given.record.listOf).toBe('draw');
+    // The counts are of the list this still was drawn from, which its record carries.
+    const row = given.record.partsOfList?.find((p) => p.part === found.id);
+    const { ownPixels, ofPixels, ...listed } = given.record.part;
+    console.log(`A part asked of the page, a row that holds sources (${side}; ${holding.length} such row(s) of ${units.length} unit(s) drawn), the part and the mark of a look at ${found.view}, the site as it ships: ${found.id}; ${row ? `pieces ${row.pieces}, models ${row.models}, flaggedModels ${row.flaggedModels}, sources ${row.sources ?? 0}, undrawnSources ${row.undrawnSources ?? 0}` : 'no row of it'} (the list of the draw in the still's record); the register's state ${found.state}; the record's standIn ${listed.standIn === undefined ? 'not said' : String(listed.standIn)}; its own pixels ${ownPixels} of ${ofPixels}.`);
+    expect(row, `${found.id}: the list of the draw of its look holds no row of it`).toBeDefined();
+    expect(row.sources, `${found.id}: its sources of particles in the list of the draw of its look`).toBeGreaterThanOrEqual(1);
+    // What the still says of the part is what the list holds, each count told where the list names one and left out
+    // where it names none (src/capture/interface.ts, partNow). It is said a stand-in where a stand-in piece of it is
+    // drawn, a built model of it carries the stand-in flag, or a source of it is drawn by no look line.
+    const undrawn = row.undrawnSources ?? 0;
+    expect(listed).toEqual({
+      id: found.id,
+      inList: true,
+      unit: found.unit,
+      pieces: row.pieces,
+      standIn: row.pieces > 0 || row.flaggedModels > 0 || undrawn > 0,
+      ...(row.models > 0 ? { models: row.models } : {}),
+      ...(row.sheets > 0 ? { sheets: row.sheets } : {}),
+      sources: row.sources,
+      ...(undrawn > 0 ? { undrawnSources: undrawn } : {}),
+    });
+    // The side itself: the page says a stand-in of what it draws exactly where the register has the row as one. A row
+    // the command has turned to built is asked the same way, and then reads no stand-in: no piece, no flag, and every
+    // source drawn by a look line.
+    expect(listed.standIn, `${found.id}: the register has it in the state ${found.state}; the still's record of its look says standIn ${listed.standIn}`).toBe(found.state === standInWord);
+    // The pixels belong to the picture: some of the part shows where the look stands, and not the whole picture is it.
+    expect(ofPixels).toBe(given.record.width * given.record.height);
+    expect(ownPixels).toBeGreaterThan(0);
+    expect(ownPixels).toBeLessThan(ofPixels);
+    expect(given.record.view).toBe(found.view);
+    expect(given.record.drawCalls).toBeGreaterThan(0);
+    expect(given.record.scene).toBe(given.scene);
+  }, SOURCE_PAGES);
+
   test('a look of a part is of that part: with the part and the mark of a look in the address the still\'s camera is turned to the part\'s middle and stands where the part just fills the picture; with the part alone, and for a part the list does not hold, the view is drawn whole', async () => {
     const view = Object.keys(CONFIG.views)[0];
     const draw = async (query) => {
