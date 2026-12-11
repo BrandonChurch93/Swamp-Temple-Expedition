@@ -1,0 +1,7 @@
+Merge made by the 'ort' strategy.
+ src/core/hint-line.test.ts   |   2 +-
+ src/core/hint-line.ts        |  24 ++++++++-
+ src/core/hints.json          |   2 +-
+ tests/core/hint-once.test.ts | 115 +++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 140 insertions(+), 3 deletions(-)
+ create mode 100644 tests/core/hint-once.test.ts

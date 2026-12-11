@@ -1,0 +1,6 @@
+Merge made by the 'ort' strategy.
+ src/scenes/roots/draw.ts     |  65 ++++++++++++++-
+ src/scenes/roots/lit.test.ts | 184 +++++++++++++++++++++++++++++++++++++++++++
+ src/scenes/roots/system.ts   |  45 +++++++++--
+ 3 files changed, 284 insertions(+), 10 deletions(-)
+ create mode 100644 src/scenes/roots/lit.test.ts

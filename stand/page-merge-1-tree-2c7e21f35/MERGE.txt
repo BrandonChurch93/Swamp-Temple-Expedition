@@ -1,0 +1,6 @@
+WHO perform_builder; 23:31:26 MT; a merge on my machine, never pushed (n3959)
+checkout --detach e7569ee2e: HEAD e7569ee2e670ed871ecd91fc4495ca86ad58d179 tree 6ea02b661b171d5486d4c5f4aac60a3732404056
+git merge --no-edit d5f466cef: RC 0; HEAD e77bef54099f4b46ada25ec1009e85d2da7a1528 tree 917f7d854805eaeb41049874f1e732047a6ba9e6;  create mode 100644 tests/core/hint-once.test.ts
+git merge --no-edit d953d8e55: RC 0; HEAD 459e11316f551caaf0312433d060ae2645317710 tree dcdac9b0497ca2f8b3222571e93dd0c8ac2e79bd;  create mode 100644 tests/world/lamp-follow.test.ts
+git merge --no-edit 8ea1c672f: RC 0; HEAD 2907d8b20f3ccfcad133cddd2d32ef6211f91d3a tree 2c7e21f35978371e6744c422bb9cc8bfcd8e5bd5;  create mode 100644 src/scenes/roots/lit.test.ts
+status lines 0; parents of HEAD: 459e11316f551caaf0312433d060ae2645317710 8ea1c672f38cc23f77bfc72326e94a49c5d21fd9
