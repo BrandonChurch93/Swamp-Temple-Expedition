@@ -3025,6 +3025,7 @@ none
 - Dec 10, 2026, 9:53 PM MT: Landed, by addendum 019: batch 62, agent/walk-keys-route df3e8f412 merged into main: walk's whole route by the keys alone, a new case; the mouse person's inputs equal by sha256
 - Dec 10, 2026, 9:54 PM MT: Landed, by addendum 019: batch 63, agent/look-passes bf8e06298 merged into main: look's speed mend: the outside's three passes keep their own fog and plane; four frames equal by sha256
 - Dec 10, 2026, 9:54 PM MT: Landed, by addendum 019: batch 64, agent/core-loading-first-frame 1e5ee8501 merged into main: engine's loading line stays until the first frame after the world is first drawn, on the lead's word
+- Dec 10, 2026, 9:54 PM MT: Recorded: the lists grown by the new test files of the group; src/walk/person-route-keys.test.ts, 146 s measured here, stands in the slow set.
 
 ## From planning (Dec 1, 2026)
 
