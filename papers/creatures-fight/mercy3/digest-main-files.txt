@@ -1,0 +1,9 @@
+WHO creatures_builder
+WHEN 9:47:19 PM Dec 10 MT
+HEAD ec79f522b3ffd9ef1ba197d956c1034f393facf6 ; changed paths: M  config/showcase.json | M  src/creatures/config-paths.ts | M  src/creatures/spider/rig.ts | M  src/creatures/spider/system.ts
+COMMAND node out/work/creatures/mercy/v3/fight-digest.mjs /home/user/workspace/ste/out/work/creatures/mercy/v3/digest-main-files.txt
+THE TREE HAS THE MERCY'S NUMBER: no (main's fight as it is)
+A WALKER WHO STANDS, GIVES NOTHING: 6000 ticks; set-backs 10 at 585,1171,1757,2343,2929,3515,4101,4687,5273,5859; ends in roots.cutWebs; SUM 8ab757af7d24c736957f93413a20a846b72ee4cb9589f419a12188061ca1d4c7
+A WALKER WHO STEPS BACK, STEPS IN, GIVES NOTHING: 6000 ticks; set-backs 7 at 798,1597,2396,3195,3994,4793,5592; ends in roots.rears; SUM 8be03bbce5aa012a0ca64747153fe792f53078e0e98df1d6d45021a46c977239
+A WALKER WHO PASSES AT ONCE: 1023 ticks; set-backs 0 at ; ends in roots.fallen; SUM 82429c926a4e2e88d409005c46996c04a2dd5c9be38d8e7257dfe9299e0d80da
+RC 0

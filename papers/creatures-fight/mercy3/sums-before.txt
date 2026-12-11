@@ -1,0 +1,12 @@
+WHO creatures_builder
+WHEN 9:29:43 PM Dec 10 MT
+HEAD fc15b4fe5df4c9dd547d5fb45a8c1e4f91bef175 ; changed paths: ?? tests/creatures/spider-mercy-person.test.ts | ?? tests/creatures/spider-mercy.test.ts
+COMMAND node out/work/creatures/mercy/v3/take-sums.mjs /home/user/workspace/ste/out/work/creatures/mercy/v3/sums-before.txt
+TICKS 41152
+SUM OF THE INPUTS 8d7cc759257ec035b8a4aadadd9ab92b44155c20bbb58cd5ce71ccbad1f81508
+SUM OF THE LAST STATE f3ce60081a0019d464060112e898ca0a8501d69b8e6d4ae0dc052fc24a3e9f9e
+SUM OF THE EVENTS fb33cafa6605fdd807aaf83bf38bedf1657a521df24688ef81509b4536c3fa71
+SUM OF THE TAKE AS WRITTEN (it holds the config's own sum) 04e45ef8632cffdb1c8c3a3e4dc57d323063faeb91ae6a8575228addcb45ea21
+TICKS WITH A COUNT IN A SLOT 0
+ENDS IN escape.away
+RC 0

@@ -1,0 +1,30 @@
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+stdout | tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on
+Slower: pace 0.5: 153498 ticks of his; set-backs in the fight [[49484,"The spider","roots.opening"],[52152,"The spider","roots.rears"],[55407,"The spider","roots.opening"],[58169,"The spider","roots.rears"],[61518,"The spider","roots.opening"],[64374,"The spider","roots.rears"],[67817,"The spider","roots.opening"],[70767,"The spider","roots.rears"],[74304,"The spider","roots.opening"],[77348,"The spider","roots.rears"],[80979,"The spider","roots.opening"],[84117,"The spider","roots.rears"],[87842,"The spider","roots.opening"],[91074,"The spider","roots.rears"],[94893,"The spider","roots.opening"],[98219,"The spider","roots.rears"],[102132,"The spider","roots.opening"],[105552,"The spider","roots.rears"],[109559,"The spider","roots.opening"],[113073,"The spider","roots.rears"],[117174,"The spider","roots.opening"],[120782,"The spider","roots.rears"],[124977,"The spider","roots.opening"],[128679,"The spider","roots.rears"],[132968,"The spider","roots.opening"],[136764,"The spider","roots.rears"],[141147,"The spider","roots.opening"],[145037,"The spider","roots.rears"],[149514,"The spider","roots.opening"],[153498,"The spider","roots.rears"]]; of all 32; states [{"state":"roots.cutWebs","tick":45255,"times":31},{"state":"roots.rears","tick":47464,"times":60},{"state":"roots.opening","tick":47533,"times":45}]; ended in roots.cutWebs; stopped by The spider
+
+ ❯  others  tests/creatures/spider-mercy-person.test.ts (3 tests | 1 failed | 2 skipped) 161695ms
+     × Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on 161693ms
+     ↓ Usual: walk's person beside the whole take fells the spider, is set back nowhere in the fight, and the spider's slot carries no count at any tick of his
+     ↓ Sums: the whole take in the world as built and in a world whose count never comes is one take: as many ticks, the same sum, the same last state; no tick of it carries a count
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/spider-mercy-person.test.ts > the spider's mercy and the persons: a slower person gets past, the usual one never meets it, the take is the take > Slower: a person at half the take's pace is set back by the spider no more often than the mercy's number, fells it and walks on
+AssertionError: expected [ 'landing.boat', …(26) ] to include 'roots.fallen'
+ ❯ tests/creatures/spider-mercy-person.test.ts:80:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  04:31:27
+   Duration  202.83s (transform 1.11s, setup 0ms, import 40.87s, tests 161.69s, environment 0ms)
+
+
+real	3m23.822s
+user	3m45.564s
+sys	0m2.340s

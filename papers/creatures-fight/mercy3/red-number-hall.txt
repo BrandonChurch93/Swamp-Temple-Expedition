@@ -1,0 +1,108 @@
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+stdout | tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes
+Hits: after 68 set-backs and 3000 ticks of waiting it falls 750 ticks on; the table tells the hit 10 times, in the world whose count never comes 10 times
+Hits: after 50 set-backs and 3000 ticks of waiting it falls 973 ticks on; the table tells the hit 13 times, in the world whose count never comes 13 times
+
+ ❯  others  tests/creatures/spider-mercy.test.ts (5 tests | 4 failed) 248755ms
+     × Before: until the count comes the fight is the kit's, tick for tick the fight of a world whose count never comes 53142ms
+     × Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before 25570ms
+     × Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them 25109ms
+     ✓ Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes  119801ms
+     × Anew: a new visit counts anew; a walker who passes at once carries no count at any tick 25129ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Before: until the count comes the fight is the kit's, tick for tick the fight of a world whose count never comes
+AssertionError: expected 68 to be 99 // Object.is equality
+
+- Expected
++ Received
+
+- 99
++ 68
+
+ ❯ tests/creatures/spider-mercy.test.ts:137:37
+    135|       const here = run(world, start, OWN.ticks, upTo(driver(world), n.…
+    136|       const there = run(never, atCutWebs(never, seed), OWN.ticks, upTo…
+    137|       expect(setBacks(here).length).toBe(n.mercySetBacks);
+       |                                     ^
+    138|       expect(setBacks(here).at(-1)).toBe(here.length - 1);
+    139|       expect(differsAt(here, there)).toBe(-1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL   others  tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before
+AssertionError: expected 68 to be 102 // Object.is equality
+
+- Expected
++ Received
+
+- 102
++ 68
+
+ ❯ tests/creatures/spider-mercy.test.ts:156:28
+    154|       const ticks = run(never, from, OWN.ticks, upTo(driver(never), mo…
+    155|       const backs = setBacks(ticks);
+    156|       expect(backs.length).toBe(most);
+       |                            ^
+    157|       for (const i of backs) expect((i === 0 ? from : ticks[i - 1].sta…
+    158|       expect(ticks.filter((t) => gaveWay(t.spider, spiderNumbers(never…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL   others  tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "68 set-backs, not the 99 of the mercy",
++   "he is watched 152 ticks after the last set-back, fewer than 3000",
++   "the run ends in `roots.cutWebs`, not in `roots.rears`",
++   "the spider ends in its land, not held in its rear",
++   "the slot's count is 68",
++ ]
+
+ ❯ tests/creatures/spider-mercy.test.ts:171:62
+    169|   it('Count: two set-backs, then none in that visit, at the rear and o…
+    170|     const rear = run(world, start, OWN.ticks, past(world, stands(world…
+    171|     expect(mercyFaults(start, rear, n.states.rears, 'rear')).toEqual([…
+       |                                                              ^
+    172|     const opening = run(world, start, OWN.ticks, past(world, stepsIn(w…
+    173|     expect(mercyFaults(start, opening, n.states.opening, 'standOff')).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL   others  tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Anew: a new visit counts anew; a walker who passes at once carries no count at any tick
+AssertionError: expected 68 to be 99 // Object.is equality
+
+- Expected
++ Received
+
+- 99
++ 68
+
+ ❯ tests/creatures/spider-mercy.test.ts:203:40
+    201|   it('Anew: a new visit counts anew; a walker who passes at once carri…
+    202|     const first = run(world, start, OWN.ticks, past(world, stands(worl…
+    203|     expect(first.at(-1)!.spider.backs).toBe(n.mercySetBacks);
+       |                                        ^
+    204|     // A state made anew at the cut webs: no count in the spider's slo…
+    205|     const anew = atCutWebs(world, seed);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  04:31:27
+   Duration  251.56s (transform 806ms, setup 0ms, import 2.55s, tests 248.76s, environment 0ms)
+
+
+real	4m12.555s
+user	5m14.279s
+sys	0m8.378s

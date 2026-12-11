@@ -1,0 +1,49 @@
+// Scratch: the fight of the tree as it stands, with the mercy's number (where the tree has one) set so that the count
+// never comes: three walkers from the cut webs, each tick written whole (the state and its events, less the spider's
+// count) and summed. Run on the mercy's head and on main's files, the sums are held against each other.
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { execSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { runnerImport } from 'vite';
+const root = '/home/user/workspace/ste';
+const imp = async (f) => (await runnerImport(resolve(root, f), { root, configFile: false })).module;
+const sh = (c) => execSync(c, { cwd: root }).toString().trim();
+const lines = [];
+const say = (s) => { lines.push(s); console.log(s); };
+const TICKS = 6000;
+say('WHO creatures_builder');
+say('WHEN ' + sh("TZ=America/Boise date '+%-I:%M:%S %p %b %-d'") + ' MT');
+say('HEAD ' + sh('git rev-parse HEAD') + ' ; changed paths: ' + (sh('git status --short') || 'none').split('\n').join(' | '));
+say('COMMAND node out/work/creatures/mercy/v3/fight-digest.mjs ' + process.argv.slice(2).join(' '));
+const hall = await imp('tests/creatures/hall.ts');
+const { makeWorld } = await imp('src/walk/state.ts');
+const { gatherSystems } = await imp('src/walk/systems.ts');
+const { SPIDER, spiderNumbers } = await imp('src/creatures/spider/rig.ts');
+const { distFlat } = await imp('src/creatures/math.ts');
+const config = structuredClone(hall.sources.config);
+const has = Object.hasOwn(config.creatures[SPIDER].build, 'mercySetBacks');
+if (has) config.creatures[SPIDER].build.mercySetBacks = Number.MAX_SAFE_INTEGER;
+say(`THE TREE HAS THE MERCY'S NUMBER: ${has ? 'yes, set here to ' + Number.MAX_SAFE_INTEGER + ' (the count never comes)' : 'no (main\'s fight as it is)'}`);
+const world = makeWorld({ ...hall.sources, config }, gatherSystems());
+const n = spiderNumbers(world);
+const seed = hall.sources.config.seed;
+const stands = () => hall.fighter(world, { hits: false, stepsBack: false });
+const stepsIn = () => {
+  const first = hall.fighter(world, { hits: false, stepsBack: true });
+  return (state, spider) => (state.walker.table.at !== n.states.opening ? first(state, spider) : spider.action === 'standOff' && distFlat(state.walker.feet, spider.body.p) > n.fightGapM ? { forward: 1 } : {});
+};
+const passes = () => hall.fighter(world, { hits: true, stepsBack: true });
+for (const [name, driver] of [['stands, gives nothing', stands], ['steps back, steps in, gives nothing', stepsIn], ['passes at once', passes]]) {
+  const ticks = hall.run(world, hall.atCutWebs(world, seed), TICKS, driver());
+  const h = createHash('sha256');
+  const backs = [];
+  ticks.forEach((t, i) => {
+    const { backs: _b, ...spider } = t.state.slots[SPIDER];
+    h.update(JSON.stringify({ state: { ...t.state, slots: { ...t.state.slots, [SPIDER]: spider } }, events: t.events }));
+    if (t.events.some((e) => e.kind === 'setBack')) backs.push(i);
+  });
+  say(`A WALKER WHO ${name.toUpperCase()}: ${ticks.length} ticks; set-backs ${backs.length} at ${backs.join(',')}; ends in ${ticks.at(-1).state.walker.table.at}; SUM ${h.digest('hex')}`);
+}
+say('RC 0');
+writeFileSync(process.argv[2], lines.join('\n') + '\n');

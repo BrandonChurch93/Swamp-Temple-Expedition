@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ❯  others  tests/creatures/spider-mercy.test.ts (5 tests | 1 failed | 4 skipped) 54817ms
+     ↓ Before: until the count comes the fight is the kit's, tick for tick the fight of a world whose count never comes
+     ↓ Never: with the number set so the count never comes the strike gets him at every visit, far past the count, each visit as the one before
+     ↓ Count: two set-backs, then none in that visit, at the rear and out of the opening; no strike comes at him after them
+     × Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes 54815ms
+     ↓ Anew: a new visit counts anew; a walker who passes at once carries no count at any tick
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/spider-mercy.test.ts > the spider's mercy: after its set-backs of one visit it gives way, and the fight is still his to win > Hits: once it has given way the fight still ends only by his hits: with none it never falls, and it falls to as many as in a world whose count never comes
+AssertionError: expected 68 to be 99 // Object.is equality
+
+- Expected
++ Received
+
+- 99
++ 68
+
+ ❯ tests/creatures/spider-mercy.test.ts:190:39
+    188|       const waited = run(world, start, OWN.ticks, past(world, driver(w…
+    189|       // It has given way, at the mercy's number of set-backs, and he …
+    190|       expect(setBacks(waited).length).toBe(n.mercySetBacks);
+       |                                       ^
+    191|       expect(gaveWay(waited.at(-1)!.spider, n)).toBe(true);
+    192|       expect(waited.filter((t) => t.state.walker.table.at === n.states…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  04:36:00
+   Duration  57.51s (transform 753ms, setup 0ms, import 2.49s, tests 54.82s, environment 0ms)
+
+
+real	0m58.507s
+user	1m7.896s
+sys	0m3.053s
