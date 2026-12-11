@@ -474,11 +474,16 @@ export function wordsMade(world: World, table: Walker, things: Record<string, Th
     const base = { row: row.id, thing: tool.id, text, letterHeightM: letterM, shownTicks: 0, goesInTicks: null };
 
     if (row.kind === 'take') {
-      const shows = place === 'found';
       let beside = fixed.beside.get(tool.id);
       if (!beside) { beside = besideOf(world, tool, text, waiting); fixed.beside.set(tool.id, beside); }
       const words = besideWords(world, beside, eyes);
-      messages.push({ ...base, id: row.id, floats: 'beside', at: words.at, letterHeightM: words.letterHeightM, showing: shows, why: shows ? `the ${tool.name} waits to be taken` : `the ${tool.name} is taken` });
+      // Bounded by one named distance of the config (the lead's ruling of Dec 11, 2026, 8:31 AM MT, ASK 24, point a):
+      // a take message shows while its thing waits and his eyes are no farther than messages.readDistanceM from
+      // where a hand takes the thing, measured flat as ./sight.ts readPlace measures the place where its words are
+      // read. Farther off it does not show: from the boat its letters were a few pixels high.
+      const near = Math.hypot(beside.grip[0] - eyes[0], beside.grip[2] - eyes[2]) <= numbers.readDistanceM;
+      const shows = place === 'found' && near;
+      messages.push({ ...base, id: row.id, floats: 'beside', at: words.at, letterHeightM: words.letterHeightM, showing: shows, why: shows ? `the ${tool.name} waits to be taken` : place === 'found' ? `the ${tool.name} waits, and the walker is more than ${numbers.readDistanceM} m from it` : `the ${tool.name} is taken` });
     } else if (row.kind === 'dropped') {
       const lies = place === 'down' && thing?.pose ? thing.pose : null;
       const count = lies !== null && showing.includes(row.id);
