@@ -3045,6 +3045,7 @@ none
 - Dec 10, 2026, 11:21 PM MT: Landed, by addendum 019: batch 72, agent/core-no-wall-clock ad93a4d54 merged into main: engine's case of no wall clock widened: process.hrtime, process.uptime and console.time banned under src
 - Dec 10, 2026, 11:21 PM MT: Landed, by addendum 019: batch 73, agent/hero-crossing 79bffe970 merged into main: hero's case of the crossing's and the causeway's fallen heads, one new test file
 - Dec 10, 2026, 11:22 PM MT: Landed, by addendum 019: batch 74, agent/scenes-near-held 68d1da03e merged into main: near's case that walking wrong holds him nowhere for good from the boat to the log run's far end
+- Dec 10, 2026, 11:22 PM MT: Recorded: the lists grown by tests/scenes/hero-fallen.test.ts (quick) and tests/scenes/near-held.test.ts (slow, 117 s by near's run).
 
 ## From planning (Dec 1, 2026)
 
