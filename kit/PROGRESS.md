@@ -3072,6 +3072,7 @@ none
 - Dec 11, 2026, 12:52 AM MT: Landed, by addendum 019: batch 87, agent/look-heart-way 4a590ad6d merged into main: look's one light number of the heart, 3.0 to 3.9, the way on read 26 of 255, one new case
 - Dec 11, 2026, 12:52 AM MT: Landed, by addendum 019: batch 88, agent/scenes-far-held 31e567529 merged into main: far's node case that the heart holds a walker at the round door until it is open, one new slow file
 - Dec 11, 2026, 12:53 AM MT: Landed, by addendum 019: batch 89, agent/hands-route-emulator 0b5194a01 merged into main: hands' page case of a headset walker on the whole route, one new slow file, counted by its own run
+- Dec 11, 2026, 12:53 AM MT: Recorded: quick list grown by built-rooms, hero-heart-water and heart-way; slow list by src/scenes/heart/held.test.ts, 47 s, and tests/hands/route-emulator.test.mjs, 833 s, their builders' own runs.
 
 ## From planning (Dec 1, 2026)
 
