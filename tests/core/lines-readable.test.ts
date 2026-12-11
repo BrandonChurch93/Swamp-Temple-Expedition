@@ -157,4 +157,31 @@ describe('the list of the keys, inside its panel', () => {
     expect(groundBottom).toBeCloseTo(168.4, 6);
     expect(listTop - groundBottom).toBeGreaterThanOrEqual(100);
   });
+
+  // The lead's question of Dec 10, 2026, 10:13 PM (the deputy's note n3912): the band crosses no other words.
+  it('the loading line\'s ground crosses no other words on a page of 1280 by 720: the tell above it, of one line or of two, and what stands on the page\'s foot; by the style\'s own numbers', () => {
+    const px = (text: string): number => { const m = /^(\d+(?:\.\d+)?)px$/.exec(text); expect(m, text).not.toBeNull(); return Number(m![1]); };
+    const lineOf = (font: string): number => { const m = /^(\d+)px\/(\d+(?:\.\d+)?) /.exec(font); expect(m, font).not.toBeNull(); return Number(m![1]) * Number(m![2]); };
+    const HEIGHT = 720;
+    const [loading, hint] = [ruleOf('loading'), ruleOf('hint')];
+    const bandTop = (Number(/^(\d+)%$/.exec(loading.top)![1]) / 100) * HEIGHT;
+    expect(bandTop).toBeCloseTo(86.4, 6);
+    // The tell hangs from the page's top: its `top`, its padding above and below, its lines.
+    const tellBottom = (lines: number): number => px(hint.top) + 2 * px(hint.padding.split(' ')[0]) + lines * lineOf(hint.font);
+    expect(tellBottom(1)).toBeCloseTo(62.4, 6);
+    expect(tellBottom(2)).toBeCloseTo(84.8, 6);
+    expect(bandTop - tellBottom(1)).toBeGreaterThanOrEqual(20);
+    expect(tellBottom(2)).toBeLessThan(bandTop);
+    // The list, the start panel and the stats line stand on the page's foot: each is held by its `bottom` and
+    // by no `top`, so each grows upward from there, and the band hangs in the page's top fifth.
+    for (const id of ['keys', 'startPanel', 'stats']) {
+      const rule = ruleOf(id);
+      expect(rule.bottom, id).toMatch(/^(0|\d+px)$/);
+      expect(rule.top, id).toBeUndefined();
+      expect(rule.inset, id).toBeUndefined();
+    }
+    const bandBottom = bandTop + 2 * px(loading.padding.split(' ')[0]) + lineOf(loading.font);
+    expect(bandBottom).toBeCloseTo(141.4, 6);
+    expect(bandBottom).toBeLessThanOrEqual(HEIGHT / 5);
+  });
 });
