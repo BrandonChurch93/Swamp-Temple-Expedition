@@ -1,0 +1,169 @@
+// The case of the page's line of the next owed act (./hint-line.ts; the deputy's note n3812 of Dec 10, 2026,
+// 6:16 PM MT). The walk's own outline is played act by act with the table's own step, with no drawing and no page:
+// every state of the outline that owes an act of the rows gives that act's sentence after the rows' seconds, none
+// before them, none once the act is taken, and none in the last state. The proof fails on broken copies of the
+// rows. The sentences and the seconds are stand-ins; the case holds them to the form they were ordered in.
+import { beforeAll, describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
+import { readWalkSources } from '../walk/sources-node.ts';
+import { allStates, buildWalkTable, outlineOf } from '../walk/table.ts';
+import { startWalk, step } from '../walk/step.ts';
+import type { WalkTable } from '../walk/types.ts';
+import { HINTS, HintWatch, doneByTools, hintLine, type Hints } from './hint-line.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+let table: WalkTable;
+let seed: number;
+let tickHz: number;
+
+beforeAll(() => {
+  const src = readWalkSources(ROOT);
+  table = buildWalkTable(src);
+  seed = src.config.seed;
+  tickHz = src.config.clock.tickHz;
+});
+
+const nameOf = (input: { verb: string; thing?: string }): string => `${input.verb}${input.thing ? ` ${input.thing}` : ''}`;
+
+/**
+ * Plays the outline and holds the rule and the watcher to it at every act. Gives what does not hold, in words,
+ * the acts that have a sentence, those of them that leave no mark on the table's state, and where the watcher,
+ * which has no memory beside the table's state, therefore gives a sentence the rule would not.
+ */
+function proveOutline(hints: Hints): { faults: string[]; told: string[]; plain: string[]; noMark: string[]; behind: string[]; acts: number; lastAt: string } {
+  const faults: string[] = [];
+  const told: string[] = [];
+  const plain = new Set<string>();
+  const noMark = new Set<string>();
+  const behind: string[] = [];
+  /** The acts taken in the state the walker stands in that left no mark on it. */
+  let here: string[] = [];
+  const n = hints.afterSeconds;
+  const watch = new HintWatch(hints);
+  let { walker } = startWalk(table, seed);
+  let tick = 0;
+  let acts = 0;
+  for (const input of outlineOf(table)) {
+    acts += 1;
+    const at = walker.at;
+    const name = nameOf(input);
+    const where = `act ${acts}, ${name} in ${at}`;
+    // The act's row, whatever states it names: an act that has a sentence is owed it in every state the outline does it in.
+    const row = hints.rows.find((r) => r.act === name);
+    const byTools = doneByTools(hints, at, walker.tools);
+    const done = [...byTools, ...here];
+    const owed = row?.words ?? null;
+    // What the watcher is to give: the rule's sentence by the table's state alone.
+    const seen = hintLine(hints, at, byTools, n);
+    if (seen !== owed) behind.push(`${name} in ${at}: ${JSON.stringify(seen)}`);
+    // The rule: the sentence at the seconds and after, none a tick before.
+    if (hintLine(hints, at, done, n) !== owed) faults.push(`${where}: after ${n} s the rule gives ${JSON.stringify(hintLine(hints, at, done, n))}, not ${JSON.stringify(owed)}`);
+    if (hintLine(hints, at, done, n * 100) !== owed) faults.push(`${where}: long after ${n} s the rule gives ${JSON.stringify(hintLine(hints, at, done, n * 100))}, not ${JSON.stringify(owed)}`);
+    if (hintLine(hints, at, done, n - 1 / tickHz) !== null) faults.push(`${where}: a tick before ${n} s the rule gives a sentence`);
+    if (hintLine(hints, at, done, 0) !== null) faults.push(`${where}: at once the rule gives a sentence`);
+    // The watcher, given the state as the page gives it: nothing until the last tick before the seconds, then the sentence.
+    const state = { walker: { table: walker } };
+    watch.after(state, tick, tickHz);
+    tick += n * tickHz - 1;
+    if (here.length === 0 && watch.after(state, tick, tickHz) !== null) faults.push(`${where}: a tick before ${n} s the watcher gives a sentence`);
+    tick += 1;
+    if (watch.after(state, tick, tickHz) !== seen) faults.push(`${where}: after ${n} s the watcher gives ${JSON.stringify(watch.after(state, tick, tickHz))}, not ${JSON.stringify(seen)}`);
+    // The act is taken.
+    const r = step(table, walker, input);
+    if (!r.ok) { faults.push(`${where}: the table refuses the outline's act`); break; }
+    walker = r.walker;
+    tick += 1;
+    if (walker.at !== at) here = [];
+    if (!row) plain.add(name);
+    else {
+      told.push(name);
+      // The rule, told the act is done: not its sentence, at any time.
+      if (walker.at === at && hintLine(hints, at, [...done, name], n * 100) === row.words) faults.push(`${where}: the rule gives the sentence of an act that is done`);
+      // The watcher at the tick after the act: nothing, where the act left a mark on the table's state.
+      const after = watch.after({ walker: { table: walker } }, tick, tickHz);
+      const marked = walker.at !== at || JSON.stringify([walker.tools, walker.hits, walker.fight]) !== JSON.stringify([state.walker.table.tools, state.walker.table.hits, state.walker.table.fight]);
+      if (!marked) { noMark.add(name); here.push(name); }
+      else if (after !== null) faults.push(`${where}: the watcher still gives ${JSON.stringify(after)} at the tick after the act`);
+    }
+  }
+  return { faults, told, plain: [...plain].sort(), noMark: [...noMark], behind, acts, lastAt: walker.at };
+}
+
+describe('the page\'s line of the next owed act', () => {
+  it('every state of the outline that owes an act gives its sentence after N seconds, none before N, none once the act is taken', () => {
+    const proof = proveOutline(HINTS);
+    expect(proof.faults).toEqual([]);
+    expect(proof.lastAt).toBe(table.last);
+    expect(proof.acts).toBe(outlineOf(table).length);
+    // Every row is met on the way, in every state it names; and the rows stand in the order the outline first meets them.
+    expect([...new Set(proof.told)]).toEqual(HINTS.rows.map((r) => r.act));
+    // The acts of the outline that have no sentence are the plain moves, whose way on is plain from the state, and no other.
+    expect(proof.plain).toEqual(['climb', 'go', 'run', 'step off', 'turn aside', 'wade', 'walk', 'walk back']);
+    expect(HINTS.rows.length).toBe(33);
+    // The one act that leaves no mark on the table's state: its sentence clears only as the walker goes on (named in ./hint-line.ts).
+    expect(proof.noMark).toEqual(['light murals']);
+    // So in that one state the watcher, which keeps no memory beside the table's state, is behind the rule: a walker who has lit the murals and stands on is told once more.
+    expect(proof.behind).toEqual(['walk in roots.murals: "Light the murals."']);
+  });
+
+  it('none in the last state, and none in a state no row names', () => {
+    expect(hintLine(HINTS, table.last, [], HINTS.afterSeconds * 1000)).toBe(null);
+    const named = new Set(HINTS.rows.flatMap((r) => r.states));
+    const ids = allStates(table).map((s) => s.id);
+    for (const id of named) expect(ids, id).toContain(id);
+    for (const id of ids) if (!named.has(id)) expect(hintLine(HINTS, id, [], HINTS.afterSeconds * 1000), id).toBe(null);
+    const watch = new HintWatch();
+    expect(watch.after({ walker: { table: { ...startWalk(table, seed).walker, at: table.last } } }, 0, tickHz)).toBe(null);
+    expect(watch.after({ walker: { table: { ...startWalk(table, seed).walker, at: table.last } } }, HINTS.afterSeconds * tickHz * 10, tickHz)).toBe(null);
+    // A state that is no walk's state (the test scene of Phase 0) gives none and does not throw.
+    expect(watch.after({}, 0, tickHz)).toBe(null);
+    expect(watch.after(null, 0, tickHz)).toBe(null);
+  });
+
+  it('the watcher counts from the table\'s last act, and from the start where the walk is started again', () => {
+    const start = startWalk(table, seed).walker;
+    const dock = step(table, start, outlineOf(table)[0]).walker;
+    const n = HINTS.afterSeconds * tickHz;
+    const watch = new HintWatch();
+    expect(dock.at).toBe('landing.dock');
+    expect(watch.after({ walker: { table: dock } }, 100, tickHz)).toBe(null);
+    expect(watch.after({ walker: { table: dock } }, 100 + n - 1, tickHz)).toBe(null);
+    expect(watch.after({ walker: { table: dock } }, 100 + n, tickHz)).toBe('Take the machete.');
+    const taken = step(table, dock, { verb: 'take', thing: 'machete' }).walker;
+    expect(watch.after({ walker: { table: taken } }, 101 + n, tickHz)).toBe(null);
+    expect(watch.after({ walker: { table: taken } }, 101 + 2 * n, tickHz)).toBe('Take the lantern.');
+    // Started again: the tick is before the one counted from.
+    expect(watch.after({ walker: { table: taken } }, 5, tickHz)).toBe(null);
+    expect(watch.after({ walker: { table: taken } }, 5 + n, tickHz)).toBe('Take the lantern.');
+    // What it is given is not changed.
+    expect(taken).toEqual(step(table, dock, { verb: 'take', thing: 'machete' }).walker);
+  });
+
+  it('the rows keep the form they were ordered in: stand-ins, a sentence of at most six words with no key in it, and 12 seconds', () => {
+    expect(HINTS.afterSeconds).toBe(12);
+    const acts = new Set(outlineOf(table).map(nameOf));
+    for (const row of HINTS.rows) {
+      expect(row.standIn, row.act).toBe(true);
+      expect(acts, row.act).toContain(row.act);
+      expect(row.act).toBe(nameOf({ verb: row.verb, thing: row.thing ?? undefined }));
+      expect(row.words, row.act).toMatch(/^[A-Z][a-z ]+\.$/);
+      expect(row.words.split(' ').length, row.act).toBeLessThanOrEqual(6);
+      expect(row.words, row.act).not.toMatch(/\b(key|keys|press|click|mouse|wheel|button)\b/i);
+    }
+    expect(new Set(HINTS.rows.map((r) => r.act)).size).toBe(HINTS.rows.length);
+  });
+
+  it('the proof fails on broken copies of the rows', () => {
+    const copy = (change: (rows: Hints['rows'][number][]) => Hints['rows'][number][], afterSeconds = HINTS.afterSeconds): Hints => ({ afterSeconds, rows: change(HINTS.rows.map((r) => ({ ...r }))) });
+    // A sentence that is lost from a state of its act.
+    expect(proveOutline(copy((rows) => rows.map((r) => (r.act === 'cut vines' ? { ...r, states: ['causeway.vines'] } : r)))).faults.join('\n')).toContain('cut vines in gate.vines');
+    // A sentence laid in a state where its act is not owed.
+    expect(proveOutline(copy((rows) => rows.map((r) => (r.act === 'cut rope' ? { ...r, states: [...r.states, 'landing.boat'] } : r)))).faults.join('\n')).toContain('step off in landing.boat');
+    // Two rows of one state out of the outline's order.
+    expect(proveOutline(copy((rows) => [rows[1], rows[0], ...rows.slice(2)])).faults.join('\n')).toContain('take machete in landing.dock');
+    // A row that is lost whole: its act is then among the plain moves.
+    expect(proveOutline(copy((rows) => rows.filter((r) => r.act !== 'fit disc'))).plain).toContain('fit disc');
+    // Seconds of nought: a sentence at once.
+    expect(proveOutline(copy((rows) => rows, 0)).faults.join('\n')).toContain('at once the rule gives a sentence');
+  });
+});
