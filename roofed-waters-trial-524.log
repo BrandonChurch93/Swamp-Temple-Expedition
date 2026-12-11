@@ -1,0 +1,33 @@
+WHO: look_builder
+WHEN: Fri Dec 11 03:06:25 MST 2026
+HEAD: 2b5a55548bc4064a9ff9e4a820cba9e471546416 (look-trial-main-524, a local trial, pushed nowhere: 9d8287828 + main 524329c65)
+COMMAND: npx tsc --noEmit -p .
+RC: 0
+COMMAND: NO_COLOR=1 npx vitest run --reporter=default tests/world/roofed-waters.test.ts tests/world/built-rooms.test.ts tests/world/plain-water.test.ts src/scenes/flooded/flooded.test.ts src/scenes/flooded/made.test.ts src/scenes/sideroom/sideroom.test.ts src/scenes/sideroom/made.test.ts tests/scenes/room-water-flooded.test.ts tests/scenes/room-water-sideroom.test.ts tests/tools/gate-phase3.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/scenes/room-water-flooded.test.ts (6 tests) 1389ms
+     ✓ is waded as the table says: out of it up the stair and down again, waist-deep from the foot of the stair, along the path to the far door  464ms
+     ✓ fails on a broken copy: a room whose walk is handed no water, water half a metre lower, water over half the room  747ms
+ ✓ |others| src/scenes/flooded/flooded.test.ts (24 tests) 1677ms
+ ✓ |others| src/scenes/sideroom/made.test.ts (9 tests) 320ms
+ ✓ |others| tests/scenes/room-water-sideroom.test.ts (6 tests) 875ms
+     ✓ is one water with the flooded room's through the doorway: the way of the layout from the cell into the flooded room and back is waded without a dry tick under the level, and the table follows  587ms
+ ✓ |others| src/scenes/sideroom/sideroom.test.ts (11 tests) 243ms
+ ✓ |others| src/scenes/flooded/made.test.ts (10 tests) 3648ms
+     ✓ has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught  305ms
+     ✓ holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds  2447ms
+     ✓ lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout  821ms
+ ✓ |others| tests/tools/gate-phase3.test.mjs (41 tests) 699ms
+ ✓ |others| tests/world/plain-water.test.ts (4 tests) 295ms
+ ✓ |others| tests/world/built-rooms.test.ts (7 tests) 607ms
+     ✓ keeps, as built, what it has as a stand-in: the room wet, the same parts and triangles, the same word, the flat shape hidden  317ms
+ ✓ |others| tests/world/roofed-waters.test.ts (8 tests) 42ms
+
+ Test Files  10 passed (10)
+      Tests  126 passed (126)
+   Start at  10:06:29
+   Duration  7.27s (transform 2.98s, setup 0ms, import 9.45s, tests 9.79s, environment 1ms)
+
+RC: 0

@@ -141,3 +141,40 @@ trial, which stays stopped here. What they would say on this head: UNKNOWN.
 
 Term 3 waits for the helper's word that hero's sunken pieces stand on main.
 While the tools run went, tests/world/roofed-waters.test.ts was being edited in the tree and was run once beside it; no file under tests/tools or tools was touched.
+
+## The stack (notes n4068 and n4075), written Fri Dec 11 03:18:32 MST 2026 (the clock)
+
+Main stood at 524329c654a5efa4b328980637754c4c66e20bfd at 3:02 AM MT with hero's sunken pieces in the flooded room.
+A trial, local and pushed nowhere (roofed-waters-trial-524.log): main merged into 9d8287828 clashes in one file, the
+written register parts/PARTS.json; src/scenes/flooded/parts.json merges by itself. MEASURED.
+
+L = agent/look-roofed-waters-cases e4d033a4449baee6843261809cb891f7da6b1715 = 9d8287828 and near's waters
+agent/scenes-near-waters c4e4b4c73ce6b66a5fdc605904845e38fc63a27e (which holds main 524329c65), a merge. One clash,
+parts/PARTS.json, settled by npm run parts alone.
+
+Count by state on L: 14 stand-in, 332 built, 0 fallback, 2 ended (on W: 16 and 330, STATED by the helper). MEASURED.
+On L (roofed-waters-L-raw.log): parts check rc 0; tsc rc 0; 10 files, 126 cases: 125 green, 1 red, rc 1.
+The red: tests/tools/gate-phase3.test.mjs line 128, "passes no line by silence: on a repo that holds none of the
+records nothing reads as met but a method test the kit says is not run". The helper named it before the run: it
+reads red on W until tools' edit lands with the group. Not touched here.
+
+Test files, lines in and out against main 524329c65. Mine (L against W):
+
+| file | in | out |
+|---|---|---|
+| tests/world/roofed-waters.test.ts (new, 8 cases) | 202 | 0 |
+| src/scenes/flooded/flooded.test.ts | 16 | 4 |
+| src/scenes/flooded/made.test.ts | 9 | 2 |
+| src/scenes/sideroom/sideroom.test.ts | 17 | 4 |
+| src/scenes/sideroom/made.test.ts | 13 | 3 |
+| tests/scenes/room-water-flooded.test.ts | 11 | 10 |
+| tests/scenes/room-water-sideroom.test.ts | 5 | 4 |
+| tests/scenes/room-water.ts | 10 | 8 |
+
+Near's, come in with W: src/scenes/boardwalk/boardwalk.test.ts 20/1, src/scenes/causeway/causeway.test.ts 8/3,
+src/scenes/crossing/crossing.test.ts 8/2, src/scenes/gate/gate.test.ts 21/2, src/scenes/landing/boat.test.ts 6/1,
+src/scenes/landing/models.test.ts 9/4, tests/scenes/checks-parts.test.ts 33/6, tests/scenes/checks.test.ts 20/3,
+tests/scenes/near-waters.test.ts 97/0.
+
+Not run on L: the wide quick list, the four slow files, tests/tools whole, the page file (perform's). The note asked
+for the ten files above.

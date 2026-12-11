@@ -1,0 +1,103 @@
+WHO: look_builder
+WHEN: Fri Dec 11 03:17:09 MST 2026
+HEAD: e4d033a4449baee6843261809cb891f7da6b1715 (agent/look-roofed-waters-cases, working tree: 0 changed; = 9d8287828 + near's waters c4e4b4c73, which holds main 524329c65)
+COMMAND: node tools/parts.mjs --check (last line)
+parts: 14 stand-in, 332 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC: 0
+COMMAND: npx tsc --noEmit -p .
+RC: 0
+COMMAND: NO_COLOR=1 npx vitest run --reporter=default tests/world/roofed-waters.test.ts tests/world/built-rooms.test.ts tests/world/plain-water.test.ts src/scenes/flooded/flooded.test.ts src/scenes/flooded/made.test.ts src/scenes/sideroom/sideroom.test.ts src/scenes/sideroom/made.test.ts tests/scenes/room-water-flooded.test.ts tests/scenes/room-water-sideroom.test.ts tests/tools/gate-phase3.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/scenes/room-water-flooded.test.ts (6 tests) 1272ms
+     ✓ is waded as the table says: out of it up the stair and down again, waist-deep from the foot of the stair, along the path to the far door  486ms
+     ✓ fails on a broken copy: a room whose walk is handed no water, water half a metre lower, water over half the room  601ms
+ ✓ |others| src/scenes/flooded/flooded.test.ts (24 tests) 1785ms
+ ✓ |others| tests/scenes/room-water-sideroom.test.ts (6 tests) 871ms
+     ✓ is one water with the flooded room's through the doorway: the way of the layout from the cell into the flooded room and back is waded without a dry tick under the level, and the table follows  605ms
+ ❯ |others| tests/tools/gate-phase3.test.mjs (41 tests | 1 failed) 741ms
+     ✓ has a check for every clause of the kit's "Done when" 19ms
+     ✓ is met when every record is there and whole: one line a clause, one a method test, and two for the stop 5ms
+     × passes no line by silence: on a repo that holds none of the records nothing reads as met but a method test the kit says is not run 32ms
+     ✓ reads on the real repo without a check that breaks 91ms
+     ✓ reads its lists from the kit's own sentences 11ms
+     ✓ waits for the image of a view that has none kept, and names the view 23ms
+     ✓ fails on one that is kept and not committed 16ms
+     ✓ fails on a still that is a stand-in, and on one that does not say 9ms
+     ✓ fails on a still drawn in another state than its view names, on one that does not say its state, and on one of another view 32ms
+     ✓ fails where a view of the look sample names no state, and where the two name two states: the stills are taken at one tick 15ms
+     ✓ fails on a file that is not the one its record names, and on one beside another picture 24ms
+     ✓ waits while the section reads none 4ms
+     ✓ fails on a section without a recipe the kit names, and names it 7ms
+     ✓ fails on a section that says nothing of the cost 4ms
+     ✓ waits while the list reads none, as it does today 3ms
+     ✓ fails on faults with no number, on a number that is none, and on a number with neither a fault nor the words that there is none 22ms
+     ✓ fails on a row that is not written as the file says a fault is 12ms
+     ✓ waits for the line of a test that has none, and takes its logged fallback in its place 34ms
+     ✓ fails on a line that gives no number 4ms
+     ✓ asks for the line of a switched test once its key reads otherwise 9ms
+     ✓ waits for the line of a view that has none 4ms
+     ✓ fails on a line with no tick, and on one with no place 7ms
+     ✓ does not take a line that stands under another heading 3ms
+     ✓ waits for a sheet that is not there 5ms
+     ✓ fails on a sheet without a section the kit names 5ms
+     ✓ fails on a sheet that is older than an addendum that names the unit, and on one that is not committed 16ms
+     ✓ cites the config, the layout and at least one file of words in the real sheet 0ms
+     ✓ passes where nothing the sheet is made from has changed since the sheet's last commit, and says what it read 8ms
+     ✓ passes where the unit's own build numbers alone, a view of another unit or another area of the layout have changed 12ms
+     ✓ fails where a file of words the sheet cites has changed, and names it 7ms
+     ✓ fails where a view of the unit, the unit's words, a key of the unit or a settled point has changed in the config 47ms
+     ✓ fails where the unit's area or the differences of the layout have changed 17ms
+     ✓ fails where it cannot read what the sheet is made from: no commit, a file that was not there, a sheet that cites nothing 15ms
+     ✓ passes on the file as it stands, and waits for one that is not there 6ms
+     ✓ fails on a file that is no JSON, lacks a light group, holds one the config does not name, or gives a colour of two numbers 37ms
+     ✓ fails on a file without a key that look.note lists, and where the kit and the config name two files 133ms
+     ✓ fails while a part of the look sample is a stand-in, and a block logged as delivered then fails too 6ms
+     ✓ passes over a row that carries the mark of an ended part, in the look sample and among the other units (addendum 012, rule 7) 7ms
+     ✓ fails on a stand-in among the parts of other units built for the frames of the stop, and waits while none carries the mark 8ms
+     ✓ waits for the logged run of the standins view, and for the logged delivery 9ms
+     ✓ fails where the kit's stop is no stop of Phase 3 in review.stops 4ms
+ ✓ |others| src/scenes/flooded/made.test.ts (10 tests) 3517ms
+     ✓ holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds  2464ms
+     ✓ lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout  805ms
+ ✓ |others| src/scenes/sideroom/made.test.ts (9 tests) 309ms
+ ✓ |others| tests/world/built-rooms.test.ts (7 tests) 525ms
+ ✓ |others| src/scenes/sideroom/sideroom.test.ts (11 tests) 341ms
+ ✓ |others| tests/world/plain-water.test.ts (4 tests) 362ms
+     ✓ lies on every sheet the room's water does not hold, in both forms, on nothing else, and is put back  355ms
+ ✓ |others| tests/world/roofed-waters.test.ts (8 tests) 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/gate-phase3.test.mjs > the gate of Phase 3 > passes no line by silence: on a repo that holds none of the records nothing reads as met but a method test the kit says is not run
+AssertionError: expected { …(3) } to match object { status: 'fail', …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "evidence": StringContaining "parts of `boardwalk` read `stand-in`",
+-   "status": "fail",
++   "evidence": "waits for the line of kit/PROGRESS.md that logs the `standins` view run on the stop's two stills and two clips: one line with the words \"`standins`\", \"stop 1\", \"every frame\" and \"MEASURED\"",
++   "status": "not there",
+  }
+
+ ❯ tests/tools/gate-phase3.test.mjs:128:67
+    126|     for (const r of got.filter((x) => x.status === NOT_THERE)) expect(…
+    127|     // The register of today lists every part of the look sample as a …
+    128|     expect(lineOf(repo({ whole: false }), 'no stand-in is left')).toMa…
+       |                                                                   ^
+    129|     expect(runGate(repo({ whole: false }), 3).exitCode).toBe(1);
+    130|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  1 failed | 125 passed (126)
+   Start at  10:17:13
+   Duration  7.37s (transform 2.12s, setup 0ms, import 7.81s, tests 9.76s, environment 1ms)
+
+RC: 1
