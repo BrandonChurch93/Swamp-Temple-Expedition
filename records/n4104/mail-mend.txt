@@ -1,0 +1,16 @@
+FAR to the deputy, note n4104. 5:13 AM MT, Dec 11.
+FIRST: this changes walk's src/walk/state.ts (the page loads it) and turns a case not on main. No kit sentence bent; no test on main moves; no floor or solid changes.
+
+HEAD: agent/scenes-far-gap-corner-mend 2b721360d1c68d24719c8ba2daa5de5fa31095b8, on f25e76c29.
+state.ts line 318, in moved: the stops that lead are asked first, then all. 310-311: its comment.
+gap-corner.test.ts, turned (old at f25e76c29, to new): the 30 that stood, 151-152, 156, 158-159 to 162-163, 167, 169: every walk at 50 to 85 degrees is through. The cause, 173 to 183, new 201-206: pressed on at 45 to 85 from the place he is through. The place, 146-147 to 157-158, 162 to 172: found in a copy whose side names no point. Names, helpers, words: n4104/turned-lines.txt.
+
+A walker gains: one who holds W in that corner is led out through the gap.
+
+MEASURED, RC 0 unless said:
+gap-corner on the walk before the mend: RED 2 of 4 (30 stand; stands at 45), green 4/4 with it.
+Sweep of 999: 945 through (was 915). The 30 all through. The 54 at 90 degrees stand, each where it stood. None that came through before fails.
+person 8/8, escapelists 11/11, doorrolls 5/5, gap 8/8, gap-angles 5/5, gap-leads 4/4, route-hands 13/13, made 9/9, escape 68/68, sums the same bytes, tsc, parts check 11/335/2.
+UNRUN here: tests/core/page.test.mjs (engine's), site.test.mjs, head.test.ts. handing-in is red on it until d5632f015 (n4105) is merged in: your word.
+
+Logs: proof dd135c577, n4104/.

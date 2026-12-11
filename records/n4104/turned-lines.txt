@@ -1,0 +1,25 @@
+
+src/scenes/escape/gap-corner.test.ts (lines as at 2b721360d; old lines as at f25e76c29)
+  old 1 to 7 -> new 1 to 8
+  old 9 to 18 -> new 10 to 23
+  old 22 -> new 27
+  old 31 -> new 36
+  old 50 to 51 -> new 55
+  nothing -> new 70 to 73
+  nothing -> new 86 to 88
+  old 79 to 80 -> new 90 to 91
+  old 82 -> new 93
+  old 95 to 96 -> new 106 to 107
+  old 101 -> new 112
+  old 146 to 147 -> new 157 to 158
+  old 150 to 152 -> new 161 to 163
+  old 156 -> new 167
+  old 158 to 159 -> new 169
+  old 162 -> new 172
+  old 173 -> new 183
+  nothing -> new 201 to 206
+  old 193 -> new 209
+
+src/walk/state.ts (lines as at 2b721360d; old lines as at f25e76c29)
+  old 310 -> new 310 to 311
+  old 317 -> new 318
