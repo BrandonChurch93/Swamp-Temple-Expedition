@@ -1,0 +1,16 @@
+start 1:20:38 AM end 1:21:23 AM MT rc 1 seconds 45.371
+38:     ✓ finds the take's acts with the blade or the light past the disc, and the turn this file gives a hand is the one the hands read 5ms
+39:     ✓ act 1 of 9, the take's tick 14431: `cut rope` with the machete (logrun.sill): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood 281ms
+40:     ✓ act 2 of 9, the take's tick 16411: `cut roots` with the machete (roots.curtains): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood 217ms
+41:     ✓ act 3 of 9, the take's tick 20009: `cut thin roots` with the machete (roots.thin): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood 185ms
+42:     ✓ act 4 of 9, the take's tick 21291: `cut webs` with the machete (roots.webs): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood 198ms
+43:     ✓ act 5 of 9, the take's tick 22557: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood 201ms
+44:     ✓ act 6 of 9, the take's tick 22888: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood 211ms
+45:     ✓ act 7 of 9, the take's tick 23218: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood 206ms
+46:     ✓ act 8 of 9, the take's tick 23546: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood 289ms
+47:     × act 9 of 9, the take's tick 32586: `cut roots` with the machete (heart.altar): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood 13ms
+48:     ✓ `light murals` with the lantern (roots.murals), which the take does not do: hung where it rides, drawn, held up to the thing, and the hall has its mark 121ms
+49:     ✓ puts the tools away after the last cut: each one in a hand is carried to where it rides and let go there, and the table has them riding as the take has them later 24ms
+51:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+54:AssertionError: the table with the take's hands left where they were, before anything is done: expected 'heart.freed' to be 'heart.altar' // Object.is equality
+71:      Tests  1 failed | 11 passed (12)

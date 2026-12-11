@@ -1,0 +1,4 @@
+40: ✓  others  tests/hands/route-hands.test.ts (12 tests) 2046ms
+42: Test Files  1 passed (1)
+43:      Tests  12 passed (12)
+45:   Duration  44.72s (transform 843ms, setup 0ms, import 42.47s, tests 2.05s, environment 0ms)

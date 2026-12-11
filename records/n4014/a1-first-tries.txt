@@ -1,0 +1,23 @@
+start 1:15:49 AM end 1:16:32 AM MT rc 1 seconds 43.376
+17:     ✓ finds the take's acts with the blade or the light past the disc, and the turn this file gives a hand is the one the hands read 5ms
+18:     × act 1 of 9, the take's tick 14431: `cut rope` with the machete (logrun.sill): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood 54ms
+19:     × act 2 of 9, the take's tick 16411: `cut roots` with the machete (roots.curtains): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood 38ms
+20:     × act 3 of 9, the take's tick 20009: `cut thin roots` with the machete (roots.thin): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood 36ms
+21:     × act 4 of 9, the take's tick 21291: `cut webs` with the machete (roots.webs): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood 35ms
+22:     × act 5 of 9, the take's tick 22557: `hit spider` with the machete (roots.opening): swung, and the table stands where the take's stood 76ms
+23:     × act 6 of 9, the take's tick 22888: `hit spider` with the machete (roots.opening): swung, and the table stands where the take's stood 129ms
+24:     × act 7 of 9, the take's tick 23218: `hit spider` with the machete (roots.opening): swung, and the table stands where the take's stood 67ms
+25:     ✓ act 8 of 9, the take's tick 23546: `hit spider` with the machete (roots.opening): swung, and the table stands where the take's stood 72ms
+26:     × act 9 of 9, the take's tick 32586: `cut roots` with the machete (heart.altar): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood 24ms
+27:     ✓ `light murals` with the lantern (roots.murals), which the take does not do: hung where it rides, drawn, held up to the thing, and the hall has its mark 116ms
+28:     ✓ puts the tools away after the last cut: each one in a hand is carried to where it rides and let go there, and the table has them riding as the take has them later 24ms
+30:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+33:AssertionError: the table after the tool is put away and drawn: expected 'logrun.cut1' to be 'logrun.sill' // Object.is equality
+49:AssertionError: the table after the tool is put away and drawn: expected 'roots.murals' to be 'roots.curtains' // Object.is equality
+65:AssertionError: the table after the tool is put away and drawn: expected 'roots.webs' to be 'roots.thin' // Object.is equality
+81:AssertionError: the table after the tool is put away and drawn: expected 'roots.cutWebs' to be 'roots.webs' // Object.is equality
+97:AssertionError: the main hand given at 0.115, 1.858, -17.362, from its shoulder (the arm: 0.579 m): expected 8.224747024120411 to be less than or equal to 0.5790572277403229
+112:AssertionError: the main hand given at 0.084, 1.750, -17.389, from its shoulder (the arm: 0.579 m): expected 8.194280597446578 to be less than or equal to 0.5790572277403229
+127:AssertionError: the main hand given at 0.090, 1.779, -17.390, from its shoulder (the arm: 0.579 m): expected 8.194313608348583 to be less than or equal to 0.5790572277403229
+142:AssertionError: the table after the tool is put away and drawn: expected 'heart.freed' to be 'heart.altar' // Object.is equality
+159:      Tests  8 failed | 4 passed (12)
