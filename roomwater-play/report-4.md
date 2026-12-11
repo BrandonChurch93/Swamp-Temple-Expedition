@@ -63,7 +63,7 @@ from the hand's place the page gave (the sum's hand lay 0.000 m from the page's 
 | 4. Lantern by keys alone | TAKEN at tick 837: arrows to yaw -116.0, K to 66.0 degrees down, right click, hand 0.273 m from the grip | packet-9ebc9653a-plain.txt |
 | 4. The pointer after the one click | moved 0 times; no hand's key, no wheel before or between the takes but the wheel probe (E, 2 notches, R) that stood between them; it is moved after both takes in the harness since | packet-9ebc9653a-plain.txt |
 | 5. Full circle by ArrowLeft held | YES: 363.0 degrees in 242 ticks; again 361.5 in 241; 1.50 a tick | plain, w-rest |
-| 5. Pointer out below the frame, in again 200 px to the right | CHANGED by -24.00 degrees, both times (0.12 degrees a pixel of the way between) | plain, w-rest |
+| 5. Pointer out below the frame, in again 200 px to the right | CHANGED by -24.00 degrees, both times. STATED (deputy's note n3903, engine's measurement): this comes from the driver's mouse in a sandboxed frame, which tells the frame nothing of the leaving; a display's own pointer gives 0. Not a finding about the page | plain, w-rest |
 | 5. Pointer out and in again at the same place | UNCHANGED | packet-9ebc9653a-w-rest.txt |
 | 6. Machete's window | 44.6 ticks of an arrow, 50.0 of I or K | packet-9ebc9653a-plain.txt |
 | 6. Lantern's window | 54.7 ticks of an arrow, 28.6 of I or K; not under six | packet-9ebc9653a-plain.txt |
