@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch89 is on `main`; batch90 is not cut.
+- Open step: batches: batch90 is on `main`; batch91 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3076,6 +3076,7 @@ none
 - Dec 11, 2026, 12:53 AM MT: Landed, by addendum 019: batch 89, agent/hands-route-emulator 0b5194a01 merged into main: hands' page case of a headset walker on the whole route, one new slow file, counted by its own run
 - Dec 11, 2026, 12:53 AM MT: Recorded: quick list grown by built-rooms, hero-heart-water and heart-way; slow list by src/scenes/heart/held.test.ts, 47 s, and tests/hands/route-emulator.test.mjs, 833 s, their builders' own runs.
 - Dec 11, 2026, 12:53 AM MT: Recorded: two Decisions lines: a built sheet of water reads built, first pass, unjudged (batch 86); the light number of the heart, 3.9 (87).
+- Dec 11, 2026, 1:20 AM MT: Landed, by addendum 019: batch 90, agent/core-eye-drawn a7de5f846 merged into main: engine's eye mend that tells a pixel drawn black from one nothing drew, with the lead's page case, own group
 
 ## From planning (Dec 1, 2026)
 
