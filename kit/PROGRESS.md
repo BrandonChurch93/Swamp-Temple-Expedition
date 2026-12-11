@@ -3177,6 +3177,7 @@ none
 - Dec 11, 2026, 9:50 AM MT: Recorded: Decisions lines for batch 130 (three joined floors of the flooded room, ASK 26); record copies of the landing scripts under planning/kit-contract/landing-scripts-dec11.
 - Dec 11, 2026, 10:43 AM MT: Landed, by addendum 019: batch 131, agent/core-look-sources eb0751625 merged into main: one added case in tests/core/page.test.mjs: the pin's stand-in side run on a row found by code
 - Dec 11, 2026, 10:46 AM MT: Landed, by addendum 019: batch 132, agent/hands-start-words a206dd9c2 merged into main: take messages show within messages.takeWithinM (3.5 m) of their thing; perform's case on the real landing; ASK 27
+- Dec 11, 2026, 10:47 AM MT: Recorded: the quick list grown by src/hands/take-within.test.ts and src/perform/start-words-far.test.ts.
 
 ## From planning (Dec 1, 2026)
 

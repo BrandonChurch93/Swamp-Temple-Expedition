@@ -31,8 +31,10 @@ src/hands/light.test.ts
 src/hands/reach.test.ts
 src/hands/rig.test.ts
 src/hands/standing.test.ts
+src/hands/take-within.test.ts
 src/hands/tools.test.ts
 src/perform/perform.test.ts
+src/perform/start-words-far.test.ts
 src/scenes/boardwalk/boardwalk.test.ts
 src/scenes/boardwalk/far-end.test.ts
 src/scenes/boardwalk/models.test.ts
