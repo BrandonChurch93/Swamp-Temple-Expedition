@@ -1,0 +1,151 @@
+WHO: look_builder
+WHEN: Thu Dec 10 17:54:55 MST 2026
+HEAD: 6d0a8f8ae4dac3a132f7b083101341d18e3f59eb
+COMMAND: npx tsc --noEmit -p .
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 17:54:57 MST 2026
+HEAD: 6d0a8f8ae4dac3a132f7b083101341d18e3f59eb
+COMMAND: npx vitest run --reporter=default tests/world tests/core/standins.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/world/pool.test.ts (21 tests) 2014ms
+     ✓ stands as it stood also where the draw breaks  475ms
+     ✓ is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays  425ms
+     ✓ is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room  443ms
+ ✓ |others| tests/world/index.test.ts (37 tests) 3586ms
+     ✓ reads of the config the keys its list names and no other, and says which key a cut lacks  1656ms
+ ✓ |others| tests/world/open-sky.test.ts (11 tests) 1741ms
+     ✓ lays the dome into the clean picture of that room alone, and takes it out again  637ms
+     ✓ lets that light down in shafts with an end before and behind where the row names gaps a second way, across the first (`crossEveryM`, `crossPassM`: the holes between the leaves of a crown; beside S12, whose shafts leave the near things unlit), in the lamp's sheet, in the air and on the specks alike; a light through an opening takes none  708ms
+ ✓ |others| tests/world/air.test.ts (27 tests) 1717ms
+     ✓ gives one shaft a share of its own of that gain by the name of its opening, and leaves a shaft with no row as it stands (the lead's note n2940 of Dec 5, 2026, point 4: `inside.shaftMistTimesByFire`)  452ms
+     ✓ holds a share of a shaft's whole light in the mist between its rays, by its row's own number, and leaves the stone and a row without the number as they stand (the lead's note n3045 of Dec 5, 2026: the log run beside S06, whose rays stand in a glow of their own light; `haze01` of `inside.shaftSplitByFire`)  314ms
+ ✓ |others| tests/world/afloat.test.ts (11 tests) 1343ms
+     ✓ cover the water where a leaf lies and nowhere else, with a leaf's outline  1170ms
+ ✓ |others| tests/world/inside.test.ts (19 tests) 6102ms
+     ✓ cuts a shaft by the edges of its own opening, on the face the light leaves by: inside the opening the light passes whole, outside it none, with a soft edge between, and a shaft in no opening stays a round cone (kit/addenda/014, rule 1; the lead's note n2350, point 4)  4075ms
+     ✓ lets the light of the log run's hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead's note n3043: the log run's shaft beside S06)  757ms
+ ✓ |others| tests/world/shore.test.ts (4 tests) 958ms
+     ✓ is full at the foot of each trunk of the layout, falls with the distance, and is nothing beyond the reach  949ms
+ ✓ |others| tests/world/outside.test.ts (22 tests) 876ms
+     ✓ stand by the seed alone, as many as the look file says, each beyond the box the areas fill by its foot and nearM, none past farM  327ms
+     ✓ are closed tubes of triangles from under the water to their height, the foot wider than the trunk, every corner outside the box  313ms
+ ✓ |others| tests/world/thrown.test.ts (11 tests) 1187ms
+     ✓ is set by the page each sample: in the room that holds water the pool lies at the water's top under the room's shaft with the file's share, reach and mesh, the mirror alone is drawn turned, and in a dry room nothing is thrown  451ms
+     ✓ takes the water's colour: three shares of the look file, each from 0 to 1 and one over 0, warm in the file (the water is brown); the pool's light is the shaft's times the share times the colour, and the page hands the file's colour on  405ms
+ ✓ |others| tests/world/maps.test.ts (21 tests) 548ms
+ ✓ |others| tests/world/surfaces.test.ts (71 tests) 501ms
+ ✓ |others| tests/world/spread.test.ts (4 tests) 429ms
+ ✓ |others| tests/world/pits.test.ts (5 tests) 222ms
+ ✓ |others| tests/world/wear.test.ts (4 tests) 363ms
+     ✓ dresses the gate's roots, which their files name as the pale bark of the temple's roots, in a bark that is darker and warmer; the same name in another unit stays pale  325ms
+ ✓ |others| tests/world/by-place.test.ts (10 tests) 179ms
+ ✓ |others| tests/world/water-drawn.test.ts (7 tests) 344ms
+ ✓ |others| tests/world/flood.test.ts (1 test) 281ms
+ ✓ |others| tests/world/hollow.test.ts (3 tests) 197ms
+ ✓ |others| tests/world/runs.test.ts (4 tests) 138ms
+ ✓ |others| tests/world/tables.test.ts (2 tests) 27ms
+ ✓ |others| tests/world/look.test.ts (8 tests) 140ms
+ ✓ |others| tests/world/rim-cone.test.ts (5 tests) 120ms
+ ✓ |others| tests/core/standins.test.ts (28 tests) 103ms
+ ✓ |others| tests/world/glow.test.ts (9 tests) 112ms
+ ✓ |others| tests/world/room-tint.test.ts (5 tests) 64ms
+ ✓ |others| tests/world/coat-mirror.test.ts (4 tests) 125ms
+ ✓ |others| tests/world/exposure-blend.test.ts (3 tests) 98ms
+ ✓ |others| tests/world/shafts.test.ts (2 tests) 62ms
+ ✓ |others| tests/world/room-roof.test.ts (5 tests) 63ms
+ ✓ |others| tests/world/wet-floor.test.ts (5 tests) 68ms
+ ✓ |others| tests/world/laid.test.ts (3 tests) 25ms
+ ✓ |others| tests/world/low-mist.test.ts (5 tests) 38ms
+ ✓ |others| tests/world/silt-soft.test.ts (3 tests) 24ms
+ ✓ |others| tests/world/over-air.test.ts (2 tests) 5ms
+
+ Test Files  34 passed (34)
+      Tests  382 passed (382)
+   Start at  00:54:57
+   Duration  13.65s (transform 2.36s, setup 0ms, import 10.01s, tests 23.80s, environment 3ms)
+
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 17:55:11 MST 2026
+HEAD: 6d0a8f8ae4dac3a132f7b083101341d18e3f59eb
+COMMAND: npx vitest run --reporter=default src/scenes/escape/escape.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| src/scenes/escape/escape.test.ts (68 tests) 34135ms
+     ✓ fails on a broken copy: a drawing that has the wave at rest in every state, and one that has it from the run into the forecourt, as it was built before addendum 009  446ms
+     ✓ has the wave in the scene from the boarding on: once in every state the boat is carried in, and first in the tick he boards  606ms
+     ✓ gets a walker who stands in a room at about twice the room's time, puts him back, and starts again from the room's height  1787ms
+     ✓ gets a walker too who waits on the point a room puts him back to, in the state the row leads to: at the altar and at the stair's top as in the other rooms  1643ms
+     ✓ fails on a broken copy: a water that rises only in the states of the obstacle, as the blockout had it  2352ms
+     ✓ fails on a broken copy: a water that never rises, and one that is not put back  745ms
+     ✓ moves at once nowhere and never falls, into every room after the first, and is at the room's floor when its climb is over  845ms
+     ✓ fails on a broken copy: a water that stands at the room's own height at once when he comes in, as the blockout had it; one at the floor at once; and one with no climb  2433ms
+     ✓ sets back a walker who stands still from his coming into a room at about twice the room's time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works)  2006ms
+     ✓ never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first, the log run by the lane beside its dead logs  3636ms
+     ✓ fails on a broken copy: a water that rises at its rate whether he moves or not  1793ms
+     ✓ fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18  1000ms
+     ✓ sets back a walker who turns back after his coming into a room, to that room's point, in every room after the first (kit/03-METHOD.md, Rooms that break)  3396ms
+     ✓ fails on a broken copy: a water that holds while he is behind the point of the room he came into  4578ms
+     ✓ fails on a broken copy: a system that gives none; one that gives the cue as the fall starts, as the table had it at the act; one that gives the floor's cue into water; one that gives both into water; one that gives it in every tick of the fall; and one that gives it from the walker's feet  735ms
+     ✓ fails on a broken copy: a boat that waits in every state, as it was built; one a state early; one a state late; a floor left under the way in; a reach left; a switch that never falls  652ms
+     ✓ waits until the walker steps onto it, reports the boarding once, and carries him along its line to the last state of the table  380ms
+     ✓ fails on a broken copy: a system that reports nothing, and a boat that is not moved  815ms
+     ✓ fails on a broken copy: a system that gives none; one that gives all three at the boarding, as the table had them before addendum 009; one that gives the second a second early; and one that gives the first in every tick  1716ms
+
+ Test Files  1 passed (1)
+      Tests  68 passed (68)
+   Start at  00:55:12
+   Duration  35.43s (transform 556ms, setup 0ms, import 1.11s, tests 34.13s, environment 0ms)
+
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 17:55:53 MST 2026
+HEAD: 6d0a8f8ae4dac3a132f7b083101341d18e3f59eb
+COMMAND: npx vite build --outDir out/work/build-flood
+   3.3s     31%      1  3.3s  3.3s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC: 0
+
+=== THE RED RUN, before the change (head 25672e0a5 with tests/world/flood.test.ts alone added) ===
+WHO: look_builder
+HEAD: 25672e0a5 + the node case, not committed
+COMMAND: npx vitest run --reporter=default tests/world/flood.test.ts
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+ ❯ |others| tests/world/flood.test.ts (1 test | 1 failed) 191ms
+     × stands in the walker's room at the height the walk has it, in every state and as it rises 190ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |others| tests/world/flood.test.ts > the rising water of the escape, as the look lays it > stands in the walker's room at the height the walk has it, in every state and as it rises
+AssertionError: expected [ …(6) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "escape.altar (The rising water in the heart), the water 0.4 m up: the walk has water at -0.7999999999999998 over the floor at -1, and the look lays none",
++   "escape.altar (The rising water in the heart), the water 1.1 m up: the walk has water at -0.09999999999999964 over the floor at -1, and the look lays none",
++   "escape.altar (The rising water in the heart), the water 2.5 m up: the walk has water at 1.2999999999999998 over the floor at -1, and the look lays none",
++   "escape.heart (The rising water in the heart), the water 0.4 m up: the walk has water at -0.7999999999999998 over the floor at -1, and the look lays none",
++   "escape.heart (The rising water in the heart), the water 1.1 m up: the walk has water at -0.09999999999999964 over the floor at -1, and the look lays none",
++   "escape.heart (The rising water in the heart), the water 2.5 m up: the walk has water at 1.2999999999999998 over the floor at -1, and the look lays none",
++ ]
+ ❯ tests/world/flood.test.ts:72:20
+     70|       }
+     71|     }
+     72|     expect(faults).toEqual([]);
+       |                    ^
+     73|     expect(wet).toBeGreaterThan(0);
+     74|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:53:10
+   Duration  2.31s (transform 836ms, setup 0ms, import 1.93s, tests 191ms, environment 0ms)
+RC: 1
