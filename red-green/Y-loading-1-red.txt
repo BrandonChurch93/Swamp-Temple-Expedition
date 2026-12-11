@@ -1,0 +1,34 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 920e337c591d7d4d122d3d5a4e97caa6f33507e0
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:30:01 PM MT, Dec 10; ended 7:30:02 PM MT, Dec 10
+what: n3818 3a, the loading line alone: the case commit over main 08b79011c, before the change: it must fail
+command: npx vitest run tests/core/loading.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/loading.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/loading.test.ts [ tests/core/loading.test.ts ]
+Error: Cannot find module '../../src/capture/loading.ts' imported from /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play/tests/core/loading.test.ts
+ ❯ tests/core/loading.test.ts:15:1
+     13| import { resolve } from 'node:path';
+     14| import { describe, expect, it } from 'vitest';
+     15| import { LOADING_ID, LOADING_WORDS, loadingShown } from '../../src/cap…
+       | ^
+     16|
+     17| const ROOT = resolve(__dirname, '..', '..');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  02:30:02
+   Duration  210ms (transform 25ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+--- end of output ---

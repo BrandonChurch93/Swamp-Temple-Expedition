@@ -1,0 +1,22 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-loading-line, HEAD 8b1f6079da006863c560ef3b97420b28a582bc50
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:30:32 PM MT, Dec 10; ended 7:31:43 PM MT, Dec 10
+what: n3818 3a and 3c, the loading line alone, on the committed head (main 08b79011c under it): the page proof by code on the working build: the loading line before ready and gone after. No screenshot, no picture.
+command: node ../scratch/page-loading.mjs /dev/shm/play-dist 640 360
+rc 0
+--- output, raw ---
+[2.39 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 640 x 360
+[2.89 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:40279/ (the plain address)
+[3.11 s] dom content loaded after 0.22 s; the line: {"there":true,"ready":false,"hidden":false,"display":"block","height":54,"width":640,"text":"The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready."}
+[3.11 s] HELD   the line is shown at the first reading, before the world is ready
+[3.12 s] HELD   the line holds the stand-in sentence of src/capture/loading.ts: "The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready."
+[37.09 s] the world said ready after 34.19 s (true); readings before it: 4, of which the line was shown in 4
+[37.09 s] HELD   the world came ready
+[37.09 s] HELD   the line was shown at every reading before ready: {"readings":4}
+[37.59 s] HELD   the line is gone after ready: {"there":true,"ready":true,"hidden":true,"display":"none","height":0,"width":0,"text":"The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready."}
+[40.60 s] HELD   the line stays gone: {"hidden":true,"display":"none"}
+[40.60 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 436
+[40.60 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[40.60 s] EVERY CHECK HELD
+--- end of output ---
