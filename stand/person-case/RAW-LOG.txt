@@ -1,0 +1,129 @@
+WHO: perform_builder (perform), tree out/work/perform/wt-case, branch agent/perform-person, beside train-batch25-1 (a busy machine)
+HEAD: fee06999754c9c0578fa3c76542ac79423cbf927 (c6b95791e merged with main 5d548964ccbbc855e2fee28422044d2533711672)
+STATUS LINES: 0
+
+COMMAND: npx vitest run src/perform/person.test.ts
+BEGAN: 18:15:04 MT Dec 10
+
+ RUN  v4.1.12 /home/user/workspace/ste/out/work/perform/wt-case
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > names the numbers it takes and where each is read
+a person's limits, the numbers (config/showcase.json): eyes standing 1.650 m (walk.eyeHeightM); the lowered head of a desktop 0.600 m (engine.desktopLoweredHeadM); a duck 0.750 m (performer.build.duckM), so a head that ducks and goes no lower stands at 0.900 m; an arm 0.700 m from the shoulder to the hand (units.logrun.build.armStepLengths x walk.stepLengthM); a shoulder 0.190 m to the side, 0.050 m behind and 0.200 m under the eyes (hands.build.arm); so a hand is at the most 0.896 m from the point between the shoulders; a hand is never under the floor he stands on (0 m in the rig's frame).
+a person's limits, the take as it is (41152 ticks, 189 acts of the table): the head 0.596 to 1.674 m over his floor; a hand -0.031 m over it at the least; a hand 1.280 m from the point between the shoulders at the most.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > is the take itself where no limit is laid on it, and a limit that moves nothing loses nothing
+a person's limits, none: 0 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who crouches which acts the three limits together take
+a person's limits, a person who crouches (the head no lower than 0.600 m, a hand over his floor, the reach 0.896 m), at the last play: 599 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+a person's limits, a person who crouches (the head no lower than 0.600 m, a hand over his floor, the reach 0.896 m): 0 act(s) lost, each with its own ticks then left free: none; the search ended: every act came.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who ducks and goes no lower which acts the three limits together take
+a person's limits, a person who ducks and goes no lower (the head no lower than 0.900 m, a hand over his floor, the reach 0.896 m), at the last play: 1020 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+a person's limits, a person who ducks and goes no lower (the head no lower than 0.900 m, a hand over his floor, the reach 0.896 m): 0 act(s) lost, each with its own ticks then left free: none; the search ended: every act came.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who stands upright all the way which acts the three limits together take
+a person's limits, a person who never bends (the head no lower than 1.650 m, a hand over his floor, the reach 0.896 m), at the last play: 15603 ticks moved by the limit; 46 of the take's 189 acts come in their turn; the first lost: `gate.socket:fit:disc` (the take has it at tick 13257, in `gate.fitted`); the play ends in `gate.backShallows` with 0 set-backs and 0 refused.
+a person's limits, a person who never bends (the head no lower than 1.650 m, a hand over his floor, the reach 0.896 m): 1 act(s) lost, each with its own ticks then left free: `gate.socket:fit:disc` (tick 13257, in `gate.fitted`); the search ended: an act stays lost with its own ticks free.
+
+ ✓  others  src/perform/person.test.ts (5 tests) 189939ms
+     ✓ is the take itself where no limit is laid on it, and a limit that moves nothing loses nothing  28358ms
+     ✓ says for a person who crouches which acts the three limits together take  25508ms
+     ✓ says for a person who ducks and goes no lower which acts the three limits together take  25393ms
+     ✓ says for a person who stands upright all the way which acts the three limits together take  69424ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:15:06
+   Duration  192.01s (transform 1.20s, setup 0ms, import 1.84s, tests 189.94s, environment 0ms)
+
+RC: 0
+ENDED: 18:18:19 MT
+
+COMMAND: npx tsc --noEmit -p .
+BEGAN: 18:18:19 MT Dec 10
+RC: 0
+ENDED: 18:18:23 MT
+
+==== BEFORE THE MERGE, on c6b95791e2c44be4b86d848a08a76425f2998dee (the node case, tsc and the build) ====
+WHO: perform_builder (perform), tree out/work/perform/wt-case, branch agent/perform-person, beside train-batch25-1 (a busy machine)
+HEAD: c6b95791e2c44be4b86d848a08a76425f2998dee
+STATUS LINES: 0
+
+COMMAND: npx vitest run src/perform/person.test.ts
+BEGAN: 18:10:58 MT Dec 10
+
+ RUN  v4.1.12 /home/user/workspace/ste/out/work/perform/wt-case
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > names the numbers it takes and where each is read
+a person's limits, the numbers (config/showcase.json): eyes standing 1.650 m (walk.eyeHeightM); the lowered head of a desktop 0.600 m (engine.desktopLoweredHeadM); a duck 0.750 m (performer.build.duckM), so a head that ducks and goes no lower stands at 0.900 m; an arm 0.700 m from the shoulder to the hand (units.logrun.build.armStepLengths x walk.stepLengthM); a shoulder 0.190 m to the side, 0.050 m behind and 0.200 m under the eyes (hands.build.arm); so a hand is at the most 0.896 m from the point between the shoulders; a hand is never under the floor he stands on (0 m in the rig's frame).
+a person's limits, the take as it is (41152 ticks, 189 acts of the table): the head 0.596 to 1.674 m over his floor; a hand -0.031 m over it at the least; a hand 1.280 m from the point between the shoulders at the most.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > is the take itself where no limit is laid on it, and a limit that moves nothing loses nothing
+a person's limits, none: 0 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who crouches which acts the three limits together take
+a person's limits, a person who crouches (the head no lower than 0.600 m, a hand over his floor, the reach 0.896 m), at the last play: 599 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+a person's limits, a person who crouches (the head no lower than 0.600 m, a hand over his floor, the reach 0.896 m): 0 act(s) lost, each with its own ticks then left free: none; the search ended: every act came.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who ducks and goes no lower which acts the three limits together take
+a person's limits, a person who ducks and goes no lower (the head no lower than 0.900 m, a hand over his floor, the reach 0.896 m), at the last play: 1020 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+a person's limits, a person who ducks and goes no lower (the head no lower than 0.900 m, a hand over his floor, the reach 0.896 m): 0 act(s) lost, each with its own ticks then left free: none; the search ended: every act came.
+
+stdout | src/perform/person.test.ts > the whole take held to the limits of a person > says for a person who stands upright all the way which acts the three limits together take
+a person's limits, a person who never bends (the head no lower than 1.650 m, a hand over his floor, the reach 0.896 m), at the last play: 15603 ticks moved by the limit; 46 of the take's 189 acts come in their turn; the first lost: `gate.socket:fit:disc` (the take has it at tick 13257, in `gate.fitted`); the play ends in `gate.backShallows` with 0 set-backs and 0 refused.
+a person's limits, a person who never bends (the head no lower than 1.650 m, a hand over his floor, the reach 0.896 m): 1 act(s) lost, each with its own ticks then left free: `gate.socket:fit:disc` (tick 13257, in `gate.fitted`); the search ended: an act stays lost with its own ticks free.
+
+ ✓  others  src/perform/person.test.ts (5 tests) 183325ms
+     ✓ is the take itself where no limit is laid on it, and a limit that moves nothing loses nothing  25226ms
+     ✓ says for a person who crouches which acts the three limits together take  26132ms
+     ✓ says for a person who ducks and goes no lower which acts the three limits together take  25746ms
+     ✓ says for a person who stands upright all the way which acts the three limits together take  67048ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:11:00
+   Duration  185.33s (transform 1.14s, setup 0ms, import 1.82s, tests 183.33s, environment 0ms)
+
+RC: 0
+ENDED: 18:14:06 MT
+
+COMMAND: npx tsc --noEmit -p .
+BEGAN: 18:14:06 MT Dec 10
+RC: 0
+ENDED: 18:14:10 MT
+
+COMMAND: npm run build
+BEGAN: 18:14:10 MT Dec 10
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 197 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (0 out of the store): 416989772 bytes before, 242891848 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.03 kB │ gzip:   0.88 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-B3EHp1HR.js                        7.85 kB │ gzip:   3.56 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-C5E0K7XC.js                   47.63 kB │ gzip:  17.86 kB
+dist/assets/walked-D9gkWUh0.js                     221.06 kB │ gzip:  70.45 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-DuQ-q0I3.js  1,414.09 kB │ gzip: 213.67 kB
+dist/assets/world-D66rc3qF.js                    1,464.31 kB │ gzip: 385.04 kB
+
+✓ built in 7.06s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 6.7s of the 7.0s build (95%).
+
+  total  %build  calls   avg   max  callback
+   4.4s     62%      1  4.4s  4.4s  plugin showcase-packed-models · writeBundle
+   1.3s     19%      1  1.3s  1.3s  plugin vite:prepare-out-dir · renderStart
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC: 0
+ENDED: 18:14:18 MT

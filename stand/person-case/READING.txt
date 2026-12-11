@@ -1,0 +1,33 @@
+THE NODE CASE OF A PERSON'S LIMITS (perform; the deputy's note n3788, point 1). MEASURED in node; I judge nothing by it.
+Branch agent/perform-person, head fee06999754c9c0578fa3c76542ac79423cbf927 (c6b95791e, cut from main bc66877f6, merged with main 5d548964c).
+Files: src/perform/person.ts, src/perform/person.test.ts (5 cases, about 185 s on a busy machine). Raw log beside this: RAW-LOG.txt.
+
+THE LIMITS AND WHERE EACH NUMBER IS READ (config/showcase.json):
+- an arm 0.700 m from the shoulder to the hand: units.logrun.build.armStepLengths (1) x walk.stepLengthM (0.7);
+- a shoulder 0.190 m to the side, 0.050 m behind, 0.200 m under the eyes: hands.build.arm.shoulderToSideM, shoulderBehindM, shoulderBelowEyesM;
+  so a hand is held within 0.896 m (0.700 + hypot(0.190, 0.050)) of the point between the shoulders, 0.200 m under the eyes. Counted from
+  that point, whichever way his body is turned: the limit lets through all such an arm can do and some more;
+- a hand never under the floor he stands on: 0 m in the rig's frame (no number of the config; the floor itself);
+- the head, three persons: no lower than 0.600 m (engine.desktopLoweredHeadM, the lowered head of a desktop: a crouch); no lower than 0.900 m
+  (walk.eyeHeightM 1.650 less performer.build.duckM 0.750: he ducks and goes no lower); no lower than 1.650 m (walk.eyeHeightM: he never bends).
+- NOT TAKEN: a hand kept out of a solid. The take's inputs are in the rig's frame; to push a hand out of a solid needs the world's shapes at
+  every tick. The one place the motion watch has (ring 1, 197 ticks) is with hands by the deputy's word (n3794).
+
+HOW: the take's inputs (41,152 ticks) are held to the limits tick by tick and played again by the walk's own playList. The acts of the table
+(189 events with an act's row in the take) are compared in order. A list played blind cannot wait or step nearer as a person would: an act
+named lost is lost AS THE TAKE DOES IT.
+
+WHAT IT PRINTED (word for word in RAW-LOG.txt):
+- the take as it is: the head 0.596 to 1.674 m over his floor; a hand -0.031 m at the least; a hand 1.280 m from the point between the shoulders at the most.
+- no limit: 0 ticks moved; 189 of 189; ends in escape.away; 0 set-backs; 0 refused.
+- a person who crouches (head 0.600, hand over the floor, reach 0.896): 599 ticks moved; 189 of 189 acts come; none lost; escape.away; 0 set-backs; 0 refused.
+- a person who ducks and goes no lower (head 0.900): 1,020 ticks moved; 189 of 189; none lost; escape.away; 0 set-backs; 0 refused.
+- a person who never bends (head 1.650): 15,603 ticks moved; 46 of 189; the first lost: gate.socket:fit:disc (tick 13,257, in gate.fitted); the play
+  ends in gate.backShallows; it stays lost with its own ticks left free (the cause lies before them: not searched, UNKNOWN).
+
+WHAT THAT ANSWERS OF MY FIVE LINES: line 2 (the hand 0.031 m under the floor, the long reach): with both held to a person's measure no act is
+lost, by this measure. Line 1 (ring 1): the pull comes with the head at 0.900 m too; whether the page keeps a hand out of the pool's solid is
+with hands. NEW: a person who cannot lower the head at all loses the disc's fitting at the gate, as the take does it.
+STILL UNKNOWN: line 3 (time to spare for a slower person). A trial that made the list stand 2 s after every act lost the way at the crossing
+(crossing.climb:wade), but a blind list cannot wait for the water or the animal as a person would: it measured the list, not a person, and
+I left it out of the case. A real measure needs the performer himself to play slower. Line 4 (keys and a mouse): hands' area.

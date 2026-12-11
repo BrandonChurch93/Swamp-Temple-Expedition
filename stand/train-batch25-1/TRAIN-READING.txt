@@ -1,0 +1,2 @@
+BEFORE THE START, read 17:54:14 MT Dec 10 (train-batch25-1 on c7cea4436f3b85a9945c84e5a893f7244f28bc48, script blob 408d877650e13539b958e0b3b3cd284f3a620076, by n3788 point 2): pgrep chrome 0, vitest 0, train-four.sh 1; free disk 3281 MB; the need: the last run's least was 2,248 MB of 3,287 MB at its start, about 1,040 MB used.
+CORRECTION: the count 'train-four.sh 1' above was the reading shell's own command line; by ps (bash probe/train-four…): 0 alive.
