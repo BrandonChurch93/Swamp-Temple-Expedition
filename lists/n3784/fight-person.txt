@@ -1,0 +1,18 @@
+WHO walk_builder
+HEAD 49bc16cc3d96cd50153fbaefc4a289a5c4215275 (agent/creatures-fight, main d32d85f7c merged in; src/walk as on main: my person and case untouched)
+COMMAND npx vitest run src/walk/person.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/person.test.ts (8 tests) 127438ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  3976ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  15251ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3584ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  15567ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  03:16:02
+   Duration  129.19s (transform 1.01s, setup 0ms, import 1.55s, tests 127.44s, environment 0ms)
+
+RC 0
