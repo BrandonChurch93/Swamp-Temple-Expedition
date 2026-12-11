@@ -59,6 +59,12 @@ export interface SpiderSlot {
   dropAt: number;
   /** Set while it waits up in the webs that have strained, for a walker who stands nearer than the fight's distance to where it lands (kit/addenda/008, rule 10). Left out otherwise. */
   waits?: true;
+  /**
+   * The tick at which that wait began. Left out otherwise. The wait has an end (the deputy's notes n3787, point 1,
+   * and n3808, point 1, of Dec 10, 2026): once it has lasted a stand-off's length the spider drops all the same,
+   * as soon as the walker stands clear of where its body comes down (`clearM`).
+   */
+  waitsSince?: number;
   /** True for a rear the spider began by itself, after it stood off and no hit came. */
   own: boolean;
   /** True for a strike that gets the walker if he is in reach as it lands. */
@@ -74,6 +80,15 @@ export interface SpiderSlot {
   lit: boolean;
   /** Where the middle of the machete's blade was at the tick before, to tell a swing from a blade that rests; null while no hand held it. */
   blade: Vec3 | null;
+  /**
+   * How far the hand has taken the blade within the hit's reach, in metres, tick on tick, since a hit may count (the spider
+   * stands off, or has reared again by itself); what it goes out of reach is not counted. A sweep that long is a
+   * hit too, at whatever speed (the deputy's note n3808, point 3: a hand at a desk must win with an ordinary sweep).
+   * Left out where it is 0.
+   */
+  sweptM?: number;
+  /** Where the walker's feet stood at the tick `blade` was read, kept while a hit may count: the sweep's path is the hand's own, less what his feet carried the blade. Left out otherwise. */
+  stood?: Vec3;
   /**
    * Set once the flood of the escape has risen (the lead's ruling of Dec 10, 2026, 5:29 PM MT, point 3: "The flood
    * takes the fallen spider"): the water has carried the fallen spider off. From then on it is not drawn, no hand can
@@ -182,6 +197,15 @@ export interface SpiderNumbers {
   /** The two acts of the table that are done to the spider, which its system reports: the row's id, its words, and the tools it asks for in a hand. */
   hit: { act: string; verb: string; thing: string; tools: string[] };
   light: { act: string; verb: string; thing: string; tools: string[] };
+  /**
+   * The table's going from the cut webs to the rear, which the walk tells by the walker's place. The spider's system
+   * reports it too, once it has come as far as it may to a walker who backs no farther (the deputy's note n3808, point 2).
+   */
+  meets: { act: string; verb: string };
+  /** How far from where its body comes down the walker's feet are clear of it, seen from above: half the body's greater side and half the walker's width. */
+  clearM: number;
+  /** How long a path of the blade within the hit's reach is a hit, at whatever speed: as far as from the body's middle to where a leg starts (`hipRadiusM`). */
+  sweepM: number;
   /** The first words of the lines of `does`, by the action each starts. */
   setBackWhat: string;
   setBackPoint: Vec3;
@@ -254,6 +278,8 @@ export function spiderNumbers(world: World): SpiderNumbers {
   const back = world.table.areas.find((a, i) => i > hall && a.states.some((s) => s.room === hallUnit && s.unit !== hallUnit)) ?? fail(`the table has no later part that runs back through the hall \`${hallUnit}\`: the flood that takes the fallen spider.`);
   const floodFrom = routeIndex(world, back.states[0].id);
   const stateOf = (starts: string): string => { const beat = beatOf(world, SPIDER, starts); return 'state' in beat.on ? beat.on.state : fail(`the beat "${starts}" hangs on no state of the table.`); };
+  const rearsAt = stateOf(SPIDER_DOES.rears);
+  const meetsAct = world.table.areas.flatMap((a) => a.acts).find((a) => a.from === stateOf(SPIDER_DOES.drops) && a.to === rearsAt && a.thing === undefined) ?? fail('the table has no going from the cut webs to the rear.');
   const standOff = beatOf(world, SPIDER, SPIDER_DOES.standsOff);
   if (standOff.lastsSeconds === undefined) fail('the table gives the stand-off no length.');
   const numbers: SpiderNumbers = {
@@ -329,6 +355,9 @@ export function spiderNumbers(world: World): SpiderNumbers {
     states: { webs: stateOf(SPIDER_DOES.drops), rears: stateOf(SPIDER_DOES.rears), opening: stepBack.to, fallen: stateOf(SPIDER_DOES.falls) },
     hit: { act: hitAct.id, verb: hitAct.verb, thing: hitAct.thing ?? fail('the hit names no thing.'), tools: hitAct.needs?.inHand ?? [] },
     light: { act: lightAct.id, verb: lightAct.verb, thing: lightAct.thing ?? fail('the light names no thing.'), tools: lightAct.needs?.inHand ?? [] },
+    meets: { act: meetsAct.id, verb: meetsAct.verb },
+    clearM: (Math.max(body[0], body[2]) + config.walk.bodyWidthM) / 2,
+    sweepM: hipM,
     setBackWhat: row.what,
     setBackPoint: point,
     floodFrom,

@@ -5,13 +5,24 @@
 //              cut webs; after a set-back, spiderDropTicks of src/walk/timing.ts after the walker's return), and
 //              the walker stands the fight's distance or more from the place it lands on, seen from above. That
 //              distance is the layout's own, between its place in the fight and the walker's there (`fightGapM`).
-//              Until then it waits up in the webs, in plain sight; there is no time-out. The webs strain once, as
-//              the drop falls due; the landing's cue goes off as it lands. The distance is asked as the drop
-//              starts: a walker who comes back under it while it falls is not stopped and it lands all the same.
+//              Until then it waits up in the webs, in plain sight. The webs strain once, as the drop falls due;
+//              the landing's cue goes off as it lands. The distance is asked as the drop starts: a walker who
+//              comes back under it while it falls is not stopped and it lands all the same.
+//              The wait has an end (the deputy's notes n3787, point 1, and n3808, point 1, of Dec 10, 2026: a
+//              person who stands at the cut webs must not wait for ever): when it has lasted a stand-off's length
+//              the spider drops all the same, as soon as the walker's feet are clear of where its body comes down
+//              (./rig.ts, `clearM`), never onto him. The length is the table's own for the stand-off: the wait the
+//              fight already has between a strike and the next rear, and no new number. This reads against
+//              kit/addenda/008, rule 10 ("There is no time-out, and that is meant"; "The 2.5 m governs"): named
+//              here, the deputy's notes are the later word, and the lead audits.
 //   comes      it has landed: it follows the walker up the hall, keeps the fight's distance from him, and never
 //              goes past its place in the fight (world/layout.json).
 //   rears      the table stands in the state of the rear and the spider has come as far as it may: to its place,
-//              or to the fight's distance from a walker who stands short of his own.
+//              or to the fight's distance from a walker who stands short of his own. The walk brings the table
+//              there as the walker backs into his place of the fight. Where he backs no farther (he stands, or
+//              comes on) while the table still stands at the cut webs, the spider that has come as far as it may
+//              reports that going itself (./rig.ts, `meets`), wherever he stands in the hall, and rears (the
+//              deputy's note n3808, point 2). A walker who is still backing up the hall is followed, as before.
 //   strikes    the table's step back (the strike goes past); or the rear has run its length and the walker has
 //              not stepped back (the strike gets a walker who is in its reach: the set-back).
 //   stands off after a strike, for the length the table gives the beat (beatTicks). If no hit comes, it rears
@@ -20,6 +31,11 @@
 //              stand-off begins, however it began (kit/addenda/006, C13; the lead's ruling n2350 of Dec 4,
 //              2026). The table's row of the step back sets off none of them.
 //   flinches   the act `light spider`, which this system reports: the lantern held up to it while it is reared.
+//   is hit     the act `hit spider`, which this system reports as the blade of the machete swings within reach of
+//              its body while it stands off or has reared again by itself: a swing of `hitSwingMps`, or a sweep,
+//              at whatever speed, whose path within that reach is `sweepM` long (./rig.ts; the deputy's note
+//              n3808, point 3: a hand at a desk must win with an ordinary sweep). The sweep's path is the
+//              hand's own: what his feet carry the blade is not counted.
 //   falls      the table comes to the state of the fallen spider, by the last `hit spider`, which this system reports.
 //   is taken   the table comes to the flood of the escape (./rig.ts, `floodFrom`): the water takes the fallen spider
 //              (the lead's ruling of Dec 10, 2026, 5:29 PM MT, point 3). From then on it is not drawn, no hand hits
@@ -159,15 +175,26 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
 
   // The hands (../hands.ts): a hit as the blade of the machete swings within reach of the body, the light as the lantern is held up to it.
   const hands = handsRead(ctx.before, world);
-  const swings = hands.blade !== null && slot.blade !== null && dist(hands.blade, slot.blade) >= n.hitSwingMps * world.tickSeconds;
-  const near = swings && hands.blade !== null && dist(hands.blade, shapes()[0].centre) <= n.hitReachM + shapes()[0].radiusM;
+  const movedM = hands.blade !== null && slot.blade !== null ? dist(hands.blade, slot.blade) : 0;
+  const swings = hands.blade !== null && slot.blade !== null && movedM >= n.hitSwingMps * world.tickSeconds;
+  // A hit may count while the spider stands off, or has reared again by itself: its body is at its place then, not in a lunge.
+  const mayHit = at === n.states.opening && (slot.action === 'standOff' || (slot.action === 'rear' && slot.own));
+  // The hand's own move while a hit may count: the blade's, less what his feet carried it. His step is no sweep: a
+  // blade held out still hits nothing, however he walks with it.
+  const handM = mayHit && hands.blade !== null && slot.blade !== null && slot.stood !== undefined ? dist(sub(hands.blade, slot.blade), sub(ctx.before.walker.feet, slot.stood)) : 0;
+  const within = (swings || handM > 0) && hands.blade !== null && dist(hands.blade, shapes()[0].centre) <= n.hitReachM + shapes()[0].radiusM;
+  // A sweep: the path the hand has taken the blade within reach while a hit may count, at whatever speed. What it
+  // goes out of reach is not counted, and does not start the path again.
+  const sweptM = mayHit ? (slot.sweptM ?? 0) + (within ? handM : 0) : 0;
+  const near = within && (swings || sweptM >= n.sweepM);
   const lit = hands.light !== null && hands.light[1] - ctx.before.walker.feet[1] >= n.lightHeightM && dist(hands.light, shapes()[1].centre) <= n.lightReachM + shapes()[1].radiusM;
-  // A hit counts while the spider stands off, or has reared again by itself: its body is at its place then, not in a lunge.
-  const hitNow = near && !slot.near && at === n.states.opening && (slot.action === 'standOff' || (slot.action === 'rear' && slot.own));
+  const hitNow = near && !slot.near && mayHit;
   // The light counts while the spider is reared: from when its body has risen, and once for each rear.
   const aimed = lit && at === n.states.rears && slot.action === 'rear' && t >= n.rearRiseTicks;
   const litNow = aimed && !slot.lit;
-  now = { ...now, near, lit: aimed, blade: hands.blade };
+  const { sweptM: _swept, stood: _stood, ...unswept } = now;
+  const feetThen = ctx.before.walker.feet;
+  now = { ...unswept, near, lit: aimed, blade: hands.blade, ...(mayHit ? { stood: [feetThen[0], feetThen[1], feetThen[2]] as Vec3 } : {}), ...(sweptM > 0 ? { sweptM } : {}) };
 
   if (hitNow) {
     const r = ctx.act({ verb: n.hit.verb, thing: n.hit.thing }, { p: pose().p });
@@ -198,8 +225,13 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
       if (!slot.waits) for (const id of dropCues(ctx.world).strain) ctx.cue(id, pose().p);
       // It drops only onto a place the walker stands the fight's distance from, or more, seen from above; until
       // then it waits in the webs, in plain sight, however long he stays (kit/addenda/008, rule 10).
-      if (distFlat(ctx.walker.feet, n.landed) < n.fightGapM) return { ...now, dropAt: -1, waits: true };
-      const { waits: _waits, ...free } = now;
+      const offM = distFlat(ctx.walker.feet, n.landed);
+      if (offM < n.fightGapM) {
+        // The wait has an end: after a stand-off's length it drops all the same, once he is clear of where its body comes down.
+        const waitsSince = slot.waitsSince ?? tick;
+        if (tick - waitsSince < n.standOffTicks || offM < n.clearM) return { ...now, dropAt: -1, waits: true, waitsSince };
+      }
+      const { waits: _waits, waitsSince: _waitsSince, ...free } = now;
       return begin(free, 'drop', tick, n, { dropAt: -1 });
     }
     case 'drop': {
@@ -212,8 +244,14 @@ function step(slot: SpiderSlot, ctx: TickContext): SpiderSlot {
       return t >= n.landTicks ? begin(now, 'come', tick, n) : now;
     case 'come': {
       // It has come as far as it may: to its place, or to the fight's distance from a walker who stands short of his.
-      const there = inFight && now.cameM >= wantedM(ctx, n) && now.feet.every((f) => f.began < 0);
+      const there = now.cameM >= wantedM(ctx, n) && now.feet.every((f) => f.began < 0);
       if (!there) return now;
+      if (!inFight) {
+        // The table still stands at the cut webs: a walker who is backing up the hall is followed; to one who backs
+        // no farther the spider reports the table's going to the rear itself, wherever he stands in the hall.
+        const backs = dot(sub(ctx.walker.feet, ctx.before.walker.feet), facing(n.upHallDeg)) > 0;
+        if (at !== n.states.webs || backs || !ctx.act({ verb: n.meets.verb }).ok) return now;
+      }
       cue(ctx, SPIDER_DOES.rears, pose().p);
       return begin(now, 'rear', tick, n);
     }
