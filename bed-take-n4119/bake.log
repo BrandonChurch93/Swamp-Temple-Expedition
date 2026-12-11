@@ -1,0 +1,35 @@
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+Fra:1 Mem:423.17M (Peak 578.38M) | Time:499165:48:20.35 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | bed-fine-silt
+Fra:1 Mem:468.55M (Peak 578.38M) | Time:499165:48:20.38 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:468.54M (Peak 578.38M) | Time:499165:48:20.38 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading bed-beside-the-causeway.normal
+Fra:1 Mem:427.32M (Peak 647.18M) | Time:499165:48:21.32 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | bed-fine-silt
+Fra:1 Mem:472.69M (Peak 647.18M) | Time:499165:48:21.36 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:472.69M (Peak 647.18M) | Time:499165:48:21.36 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading bed-beside-the-causeway.height
+Fra:1 Mem:438.00M (Peak 960.12M) | Time:499165:48:26.46 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | bed-1-silt
+Fra:1 Mem:438.00M (Peak 960.12M) | Time:499165:48:26.46 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | bed-fine-broken-stone
+Fra:1 Mem:449.91M (Peak 960.12M) | Time:499165:48:26.47 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:449.91M (Peak 960.12M) | Time:499165:48:26.47 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading bed-beside-the-causeway.stones.normal
+FIELD fine sheet 721701 points 1.1s
+Info: Circular dependency for image "bed-beside-the-causeway.normal" from object "bed-1-silt"
+Info: Baking map saved to internal image, save it externally or pack it
+BAKE normal of bed-1-silt 1.3s
+Info: Circular dependency for image "bed-beside-the-causeway.height" from object "bed-1-silt"
+Info: Baking map saved to internal image, save it externally or pack it
+BAKE height of bed-1-silt 4.0s
+CHECK maps {"texels": 4000, "normalAgree": [0.9103, 0.9224], "heightOffM": 0.00043}
+FIELD fine stones 174108 points 1.2s
+Info: Circular dependency for image "bed-beside-the-causeway.stones.normal" from object "bed-2-broken-stone"
+Info: Baking map saved to internal image, save it externally or pack it
+BAKE normal of bed-2-broken-stone 0.3s
+INFO Draco mesh compression is available, use library at /dev/shm/hero-tools/blender-4.5.17-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+13:48:26 | INFO: Starting glTF 2.0 export
+13:48:26 | INFO: Extracting primitive: bed-1-silt
+13:48:26 | INFO: Primitives created: 1
+13:48:26 | INFO: Extracting primitive: bed-2-broken-stone
+13:48:26 | INFO: Primitives created: 1
+13:48:26 | INFO: Finished glTF 2.0 export in 0.04860281944274902 s
+
+MADE /dev/shm/hero-bed/take/bed.bed-beside-the-causeway.model.json	public/models/causeway/bed-beside-the-causeway.bed.glb	1749344 bytes	sha256 da17c2388ad02d5f15835bc0e0d9330b9976b6d9b1fac78a32d8edc9ac50a7c9	[{"material": "silt-floor", "triangles": 9224, "points": 4761}, {"material": "fallen-causeway-head-stone-pale-with-lichen", "triangles": 340, "points": 631}]	9.1s	placed
+MADE pipeline/blender/causeway/sample/maps/bed-beside-the-causeway.height.png	626635 bytes	sha256 6a907a838b9ae8e0c0175fdf138d472a4614ac91818e444cf3d47a566caa1800
+
+Blender quit

@@ -1,0 +1,19 @@
+WHO: hero_second_builder
+HEAD: 134793ebdac860da4fd40396d36f5c3ef1762709 (local branch hero-bed-take; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/core/whole-take-draws.test.ts --reporter=default
+started: 7:00:23 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/core/whole-take-draws.test.ts > the list the page draws, through the performer's whole take > is asked for at the state before the first tick and after every tick, to the take's last
+the whole take: 41152 ticks; 41153 pictures asked (ticks 0 to 41152); 123.0 s in all, 82.1 s of it the asking
+
+ ✓  others  tests/core/whole-take-draws.test.ts (3 tests) 123013ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:00:23
+   Duration  125.29s (transform 1.27s, setup 0ms, import 2.10s, tests 123.01s, environment 0ms)
+
+RC: 0
+ended: 7:02:29 AM MT, Dec 11, 2026

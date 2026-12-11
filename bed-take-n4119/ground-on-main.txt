@@ -1,0 +1,11 @@
+WALKREADS world.sources object 40e5856ab5afdef4
+WALKREADS world.table object 21578d4764c47863
+WALKREADS world.systems list of 12 bef6e2e7aaec2231
+WALKREADS world.ground object 3f9c5a15f1298b88
+WALKREADS world.tickSeconds number eb1b2b0497e39847
+WALKREADS ground.floors list of 155 fcfe0c9b301df35f
+WALKREADS ground.solids list of 143 3d59e917b132bd6d
+WALKREADS ground.waters list of 11 da09965ddc05a5ea
+WALKREADS ground.places list of 57 0fc8eb941d12a3ec
+WALKREADS ground.ceilings list of 19 83ffabdd75a17ad4
+      Tests  1 passed (1)
