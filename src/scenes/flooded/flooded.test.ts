@@ -4,13 +4,13 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { DrawList } from '../../core/draw.ts';
+import { builtWaterOf, type DrawList, type StandIn } from '../../core/draw.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import type { Place, WorldState } from '../../walk/contract.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
 import { placeOf } from '../../walk/step.ts';
-import { areaOf, boundsOf, groundOf, partRows, routeAreas, slotAt, statesOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
+import { areaOf, boundsOf, groundOf, partRows, routeAreas, slotAt, standIn, statesOf, thingsOf, walkedInto, wayTo, type Mechanism } from '../logrun/blockout.ts';
 import { drawnFaults, floorWorld, frameFaults, partsFaults, reportFaults, walkFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
 import { drawing as page } from './draw.ts';
 import { greyOf, handedIn } from './made.ts';
@@ -35,7 +35,15 @@ function pulledAt(state: string): Record<string, Moved> {
  * The room's drawing as the checks that every folder shares read it: each made shape swapped for the grey stand-in
  * of its thing, moved as the made shape is moved (./made.ts). `made.test.ts` holds the made shapes themselves.
  */
-const drawing: typeof page = { ...page, draw: (part, tick, w) => greyOf(sources, page.draw(part, tick, w)) };
+const drawing: typeof page = { ...page, draw: (part, tick, w) => sheetAsGrey(greyOf(sources, page.draw(part, tick, w))) };
+// THE WATER (the lead's water rule on ruling W3, his word of Dec 11, 2026, 1:16 AM MT; the helper's note n4030). The
+// room's water is handed in as a built sheet (src/core/draw.ts, `builtWaterOf`): for the same checks it is read here
+// as the stand-in sheet it was made from, and the first test below holds the built sheet to the layout's own sheet,
+// once and nowhere as a stand-in.
+const sheetAsGrey = (list: DrawList): DrawList => list.map((t) => (t.is === 'water' ? ({ ...t, is: 'standin', standIn: true } as StandIn) : t));
+/** The room's waters as world/layout.json has them, and the parts they are of. */
+const waters = thingsOf(sources, UNIT).filter((t) => t.solid.kind === KIND.water);
+const waterParts = waters.map((t) => t.part);
 const sunkSlot: FloodedSlot = { ...mechanism.rest(world), sunk: true, share: 1 };
 
 describe('the flooded room, drawn', () => {
@@ -43,6 +51,10 @@ describe('the flooded room, drawn', () => {
     expect(sinkers.length).toBe(2);
     expect(drawnFaults(sources, UNIT, drawing.draw(undefined, 0, world))).toEqual([]);
     expect(drawnFaults(sources, UNIT, drawing.draw(sunkSlot, 0, world), down)).toEqual([]);
+    // The water stands in the page's own drawing once: the built form of the layout's sheet, at the same place and in the same shape, and nowhere as a stand-in.
+    expect(waters.length).toBe(1);
+    expect(page.draw(undefined, 0, world).filter((t) => t.is === 'water')).toEqual(waters.map((t) => builtWaterOf(standIn(t))));
+    expect(page.draw(undefined, 0, world).filter((t) => (t.is === 'standin' || t.is === 'model') && waterParts.includes(t.part))).toEqual([]);
   });
   it('fails on a broken copy: one thing moved, one left out, a sunk door read as standing', () => {
     const list = drawing.draw(undefined, 0, world);
@@ -62,7 +74,7 @@ describe('the flooded room, drawn', () => {
     // A row of a thing that the page draws as its made file reads built (`made.test.ts` holds those rows); the
     // list of the layout is held with each such row read as the row it began as.
     const asked = partRows(sources, UNIT);
-    const began = { ...file, parts: file.parts.map((row: { id: string }) => (handedIn.some((r) => r.part === row.id) ? asked.parts.find((r) => r.id === row.id) ?? row : row)) };
+    const began = { ...file, parts: file.parts.map((row: { id: string }) => (handedIn.some((r) => r.part === row.id) || waterParts.includes(row.id) ? asked.parts.find((r) => r.id === row.id) ?? row : row)) };
     expect(partsFaults(sources, UNIT, began, list)).toEqual([]);
     expect(partsFaults(sources, UNIT, { ...began, parts: began.parts.slice(1) }, list)).not.toEqual([]);
     // The broken copy: the file as it lies reads as no list of stand-ins alone once a row reads built.

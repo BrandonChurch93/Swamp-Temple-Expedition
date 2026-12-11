@@ -3,8 +3,8 @@
 // 271087dba, plan-built-water.md, section 5, view 5): it reads the built sheets of the drawing itself, holds the same
 // sums on both kinds, and a drawing that hands no sheet of a water fails as it did. Everything is read by code: the
 // layout, the config, the scene's own drawing. No picture is made.
-import { describe, expect, it } from 'vitest';
-import { standInsOf, type BuiltModel, type DrawList, type StandIn, type WaterShape } from '../../src/core/draw.ts';
+import { afterAll, describe, expect, it } from 'vitest';
+import { builtWaterOf, standInsOf, type BuiltModel, type DrawList, type StandIn, type WaterShape } from '../../src/core/draw.ts';
 import { areaOf, partOf, roleOf } from '../../src/scenes/area.ts';
 import { UNIT, type BoardwalkSlot } from '../../src/scenes/boardwalk/system.ts';
 import { cutStandIns, stillStandIns } from '../../src/scenes/standins.ts';
@@ -13,6 +13,15 @@ import { builtSheetsOf, drawingOf, drawn, layoutFaults, SEED, sources, world, ty
 
 type Sheet = StandIn & { shape: WaterShape };
 const isSheet = (thing: StandIn): thing is Sheet => thing.shape.kind === 'water';
+
+// The boardwalk hands its water in as a built sheet now (the lead's ruling of Dec 10, 2026, 11:50 PM MT, on ruling
+// W3). The cases below are of the check, on the scene's list with that water a stand-in: for this file the scene's
+// drawing is read with its built sheet turned back into the stand-in sheet it is made from (the same part, shape and
+// pose), so every expectation stands as it stood. What the scene itself draws is pinned in the first case.
+const scene = drawingOf(UNIT);
+const sceneDraw = scene.draw;
+scene.draw = (slot, tick, w) => sceneDraw(slot, tick, w).map((t) => (t.is === 'water' ? stillStandIns(sources, UNIT).find((s) => s.part === t.part) ?? t : t));
+afterAll(() => { scene.draw = sceneDraw; });
 
 // The boardwalk as it starts, and the list its own test hands the check (src/scenes/boardwalk/boardwalk.test.ts 29 to
 // 37): its stand-ins, and the layout's own stand-in of every part a model stands for.
@@ -37,7 +46,15 @@ const drawnWith = (...things: unknown[]): unknown[] => [...real.filter((t) => !(
 const moved = (s: BuiltSheet, by: readonly [number, number, number]): BuiltSheet => ({ ...s, pose: { ...s.pose, p: [s.pose.p[0] + by[0], s.pose.p[1] + by[1], s.pose.p[2] + by[2]] } });
 
 describe('the check of the layout on the boardwalk\'s real list (view 5 of the plan for a built sheet of water)', () => {
-  it('reads the real list whole: the area has one water, the scene draws it as one stand-in sheet and no built sheet, and the check names nothing', () => {
+  it('the scene itself hands its water in as a built sheet: once, in the shape and at the place of the stand-in sheet it is made from, nowhere as a stand-in, and the check names nothing; the cases below read it turned back', () => {
+    const itself = sceneDraw(state.slots[UNIT] as never, state.tick, world);
+    expect(builtSheetsOf(itself)).toEqual([builtWaterOf(sheet)]);
+    expect(standInsOf(itself).filter((t) => t.part === part || isSheet(t))).toEqual([]);
+    expect((itself as unknown as { part?: string }[]).filter((t) => t.part === part)).toHaveLength(1);
+    expect(layoutFaults(UNIT, without, itself)).toEqual([]);
+  });
+
+  it('reads the real list whole: the area has one water, the scene (read so) draws it as one stand-in sheet and no built sheet, and the check names nothing', () => {
     expect(waters.map((w) => w.name)).toEqual([water.name]);
     expect(standInsOf(real).filter(isSheet).map((t) => t.part)).toEqual([part]);
     expect(builtSheetsOf(real)).toEqual([]);
