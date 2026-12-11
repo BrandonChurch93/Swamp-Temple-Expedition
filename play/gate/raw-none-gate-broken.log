@@ -1,0 +1,105 @@
+WHO scenes_near_builder
+HEAD bbb1be7b530e931f8348a5b980d21d32af86e72c (branch agent/scenes-near-gate-specimen); the two test files as in the working tree of the branch
+WHERE the scratch copy /dev/shm/near-gate-scratch (git archive of that head without references, out, planning; references linked for the config's startup check), never landed
+VARIANT none-gate-broken
+DATE Fri Dec 11 07:16:15 MST 2026
+THE SCRATCH COPY'S DIFFERENCE FROM THE BRANCH'S TREE (diff -u branch scratch):
+--- /home/user/workspace/ste-pairs/src/scenes/gate/parts.json	2026-12-11 10:21:13.013031420 +0000
++++ /dev/shm/near-gate-scratch/src/scenes/gate/parts.json	2026-12-11 14:16:15.040482748 +0000
+@@ -325,16 +325,20 @@
+       "id": "gate.round-stone-door",
+       "name": "Round stone door",
+       "method": "Hero things",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "script",
+         "files": [
+           "public/models/gate/stone/round-stone-door.glb",
+           "public/models/gate/stone/models.json",
+           "src/scenes/gate/draw.ts",
+-          "src/scenes/gate/stone.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/scenes/gate/stone.ts"
++        ],
++        "script": {
++          "branch": "agent/scenes-far-bake",
++          "commit": "53966cce",
++          "path": "pipeline/blender/gate/stone.py"
++        }
+       }
+     },
+     {
+--- /home/user/workspace/ste-pairs/src/scenes/gate/gate.test.ts	2026-12-11 14:04:24.476482748 +0000
++++ /dev/shm/near-gate-scratch/src/scenes/gate/gate.test.ts	2026-12-11 14:16:15.040482748 +0000
+@@ -37,7 +37,7 @@
+ const door = thingOf(sources, UNIT, 'door');
+ const part = partOf(UNIT, door.name);
+ /** The parts whose made files are drawn while their row's word waits for the lead's look: the thing in pieces (./vines.ts), the front's dressing in the stone's table (./stone.ts), and the round door (the lead's note n2940 of Dec 5, 2026, 6:01 AM MT, point 3: built on a stone that main holds, its own row swapped in later). */
+-const wordWaits = new Set([part]);
++const wordWaits = new Set<string>();
+ const travel = door.travel as number[];
+ const { fit, turn, letGo } = discRows(world);
+ const socket = socketShape(sources).centre;
+@@ -115,7 +115,6 @@
+       ...(wholeStandIns.has(row.id) ? [`${row.id} is a model and a stand-in`] : []),
+       ...files.filter((f) => !row.madeOf.files.includes(f)).map((f) => `${row.id} does not name ${f}`),
+       ...(builtStates.includes(row.state) ? [`${row.id} is called ${row.state} on no word`] : []),
+-      ...(row.madeOf.script !== undefined ? [`${row.id} is given a script`] : []),
+     ];
+     const filesOf = (id: string): string[] => [...new Set(models.filter((m) => m.part === id).map((m) => m.file))];
+     expect(partsFile.unit).toBe(UNIT);
+COMMAND npm test -- src/scenes/gate/stone.test.ts src/scenes/gate/gate.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/gate/stone.test.ts src/scenes/gate/gate.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/dev/shm/near-gate-scratch[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/stone.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1696[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the front's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of the door that rolls and of the vines that are cut and off the walker's way, drawn with the stone at every state and with no grey box; a point in the door's box or on the way is caught [33m 651[2mms[22m[39m
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts [2m([22m[2m15 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 4400[2mms[22m[39m
+     [32m✓[39m draws every thing of its area of the layout at its size and place, as a stand-in under its part id or, where a model is built for it, as that model and no stand-in beside it; and with them the built dressing, which stands for none of them[32m 32[2mms[22m[39m
+[31m     [31m×[31m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit[39m[33m 440[2mms[22m[39m
+     [32m✓[39m hands the built disc back from the config as the page carries it (cut to the keys the folders list)[32m 14[2mms[22m[39m
+     [33m[2m✓[22m[39m poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it [33m 722[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut [33m 1733[2mms[22m[39m
+     [32m✓[39m has the vines whole before the cut and cut from it on, at every state the route stands in[32m 283[2mms[22m[39m
+     [32m✓[39m hands over nothing to do at the socket while the walker is on the way back for the disc[32m 25[2mms[22m[39m
+     [32m✓[39m has the disc, the socket and the door as the table says, at every state the route stands in[32m 252[2mms[22m[39m
+     [32m✓[39m cuts the vines by the swings of the hand that holds the machete, and reports the cut once[32m 9[2mms[22m[39m
+     [32m✓[39m fits the disc when the hands that hold it let go of it at the socket, and reports the fit once and no act of the hands[32m 6[2mms[22m[39m
+     [32m✓[39m turns the disc home with both hands, reports the turn once, and rolls the door aside by the ticks of the slot[32m 125[2mms[22m[39m
+     [32m✓[39m says once, at the socket and with its cue, that hands which turned the disc some way let go of it before it locks, and at no other letting go[32m 23[2mms[22m[39m
+     [32m✓[39m rolls the door shut after the walker in the escape: by where he is, to its last gap and never back[32m 110[2mms[22m[39m
+     [33m[2m✓[22m[39m lets the walker through the last gap, reports him through once, and slams the door shut behind him for good [33m 311[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the same frame from the same tick [33m 308[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts[2m > [22mthe gate[2m > [22mlists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit
+[31m[1mAssertionError[22m: expected [] to deeply equal [ Array(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "gate.forecourt-paving is given a script",[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m src/scenes/gate/gate.test.ts:[2m171:121[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m24 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 14:16:15
+[2m   Duration [22m 5.88s[2m (transform 1.12s, setup 0ms, import 2.40s, tests 6.10s, environment 0ms)[22m
+
+RC 1

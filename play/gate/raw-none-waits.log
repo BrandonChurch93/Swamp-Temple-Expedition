@@ -1,0 +1,66 @@
+WHO scenes_near_builder
+HEAD bbb1be7b530e931f8348a5b980d21d32af86e72c (branch agent/scenes-near-gate-specimen); the two test files as in the working tree of the branch
+WHERE the scratch copy /dev/shm/near-gate-scratch (git archive of that head without references, out, planning; references linked for the config's startup check), never landed
+VARIANT none-waits
+DATE Fri Dec 11 07:15:49 MST 2026
+THE SCRATCH COPY'S DIFFERENCE FROM THE BRANCH'S TREE (diff -u branch scratch):
+--- /home/user/workspace/ste-pairs/src/scenes/gate/parts.json	2026-12-11 10:21:13.013031420 +0000
++++ /dev/shm/near-gate-scratch/src/scenes/gate/parts.json	2026-12-11 14:15:49.536482748 +0000
+@@ -325,16 +325,20 @@
+       "id": "gate.round-stone-door",
+       "name": "Round stone door",
+       "method": "Hero things",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "script",
+         "files": [
+           "public/models/gate/stone/round-stone-door.glb",
+           "public/models/gate/stone/models.json",
+           "src/scenes/gate/draw.ts",
+-          "src/scenes/gate/stone.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/scenes/gate/stone.ts"
++        ],
++        "script": {
++          "branch": "agent/scenes-far-bake",
++          "commit": "53966cce",
++          "path": "pipeline/blender/gate/stone.py"
++        }
+       }
+     },
+     {
+--- /home/user/workspace/ste-pairs/src/scenes/gate/gate.test.ts	2026-12-11 14:04:24.476482748 +0000
++++ /dev/shm/near-gate-scratch/src/scenes/gate/gate.test.ts	2026-12-11 14:15:49.536482748 +0000
+@@ -37,7 +37,7 @@
+ const door = thingOf(sources, UNIT, 'door');
+ const part = partOf(UNIT, door.name);
+ /** The parts whose made files are drawn while their row's word waits for the lead's look: the thing in pieces (./vines.ts), the front's dressing in the stone's table (./stone.ts), and the round door (the lead's note n2940 of Dec 5, 2026, 6:01 AM MT, point 3: built on a stone that main holds, its own row swapped in later). */
+-const wordWaits = new Set([part]);
++const wordWaits = new Set<string>();
+ const travel = door.travel as number[];
+ const { fit, turn, letGo } = discRows(world);
+ const socket = socketShape(sources).centre;
+COMMAND npm test -- src/scenes/gate/stone.test.ts src/scenes/gate/gate.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/gate/stone.test.ts src/scenes/gate/gate.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/dev/shm/near-gate-scratch[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/stone.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1564[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the front's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of the door that rolls and of the vines that are cut and off the walker's way, drawn with the stone at every state and with no grey box; a point in the door's box or on the way is caught [33m 517[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 4207[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit [33m 333[2mms[22m[39m
+     [33m[2m✓[22m[39m poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it [33m 681[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut [33m 1704[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 14:15:50
+[2m   Duration [22m 5.55s[2m (transform 1.01s, setup 0ms, import 2.22s, tests 5.77s, environment 0ms)[22m
+
+RC 0

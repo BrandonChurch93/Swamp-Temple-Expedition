@@ -1,0 +1,179 @@
+WHO scenes_near_builder
+HEAD bbb1be7b530e931f8348a5b980d21d32af86e72c (branch agent/scenes-near-gate-specimen); the two test files as in the working tree of the branch, but for this variant as on main ad22a5e4e (the cases before the change)
+WHERE the scratch copy /dev/shm/near-gate-scratch (git archive of that head without references, out, planning; references linked for the config's startup check), never landed
+VARIANT old-none-waits
+DATE Fri Dec 11 07:16:21 MST 2026
+THE SCRATCH COPY'S DIFFERENCE FROM THE BRANCH'S TREE (diff -u branch scratch):
+--- /home/user/workspace/ste-pairs/src/scenes/gate/parts.json	2026-12-11 10:21:13.013031420 +0000
++++ /dev/shm/near-gate-scratch/src/scenes/gate/parts.json	2026-12-11 14:16:21.708482748 +0000
+@@ -325,16 +325,20 @@
+       "id": "gate.round-stone-door",
+       "name": "Round stone door",
+       "method": "Hero things",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "script",
+         "files": [
+           "public/models/gate/stone/round-stone-door.glb",
+           "public/models/gate/stone/models.json",
+           "src/scenes/gate/draw.ts",
+-          "src/scenes/gate/stone.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/scenes/gate/stone.ts"
++        ],
++        "script": {
++          "branch": "agent/scenes-far-bake",
++          "commit": "53966cce",
++          "path": "pipeline/blender/gate/stone.py"
++        }
+       }
+     },
+     {
+--- /home/user/workspace/ste-pairs/src/scenes/gate/stone.test.ts	2026-12-11 14:03:55.172482748 +0000
++++ /dev/shm/near-gate-scratch/src/scenes/gate/stone.test.ts	2026-12-11 14:16:21.664482748 +0000
+@@ -304,31 +304,19 @@
+   });
+   it('calls a flag that does not match its row a fault, both ways: a handed-in file that carries the flag while its row reads built, and one that carries none while its row reads stand-in', () => {
+     /** The files whose flag is not their row's word: the rule that the drawn files are held to above. */
+-    const flagFaults = (models: readonly BuiltModel[], list: { parts: readonly { id: string; state: string }[] } = rows): string[] => models.filter((m) => m.standIn !== list.parts.some((row) => row.id === m.part && row.state === waits)).map((m) => m.part);
++    const flagFaults = (models: readonly BuiltModel[]): string[] => models.filter((m) => m.standIn !== rows.parts.some((row) => row.id === m.part && row.state === waits)).map((m) => m.part);
+     const models = stoneOf(sources);
+-    const stateOf = (part: string, list: { parts: readonly { id: string; state: string }[] } = rows): string | undefined => list.parts.find((row) => row.id === part)?.state;
+-    // While a live row of this room waits, the case keeps it. Only where none waits does it make its specimen: a built row of this room turned back to
+-    // waiting on a copy in memory, never in the register file (the lead's word of Dec 11, 2026, 6:42 AM MT, term 1). Live row or specimen, the flag of
+-    // each file is read by the function the page reads it by (readsStandIn), from the list the row stands in: no skip, no second path.
+-    const live = models.find((m) => stateOf(m.part) === waits);
+-    const turned = live ? undefined : models.find((m) => stateOf(m.part) === built);
+-    const list = turned ? { parts: rows.parts.map((row) => (row.id === turned.part ? { ...row, state: waits } : row)) } : rows;
+-    const shown = models.map((m) => ({ ...m, standIn: readsStandIn(m.part, list) }));
+-    // The register file itself is never the copy, and where a live row waits what is shown is the page's own files, flag for flag.
+-    expect(models.map((m) => ({ ...m, standIn: readsStandIn(m.part, rows) }))).toEqual(models);
+-    expect(live === undefined ? list !== rows && rows.parts.every((row) => row.state !== waits || !models.some((m) => m.part === row.id)) : list === rows).toBe(true);
+-    const flagged = shown.find((m) => stateOf(m.part, list) === waits)!;
+-    const plain = shown.find((m) => stateOf(m.part, list) === built)!;
++    const stateOf = (part: string): string | undefined => rows.parts.find((row) => row.id === part)?.state;
++    const flagged = models.find((m) => stateOf(m.part) === waits)!;
++    const plain = models.find((m) => stateOf(m.part) === built)!;
+     expect(flagged).toBeDefined();
+     expect(plain).toBeDefined();
+-    expect(flagged.part).toBe((live ?? turned)!.part);
+     // As the page draws them each flag is its row's word, at rest and at every state of the route.
+     expect(flagFaults(models)).toEqual([]);
+     const files = new Set(models.map((m) => m.file));
+     for (const state of wayStates()) expect(flagFaults(modelsOf(drawn(UNIT, stateIn(UNIT, state))).filter((m) => files.has(m.file))), state).toEqual([]);
+     // A file of a built row that carries the flag; a file of a row that reads stand-in that carries none.
+-    expect(flagFaults(shown, list)).toEqual([]);
+-    expect(flagFaults(shown.map((m) => (m === plain ? { ...plain, standIn: true } : m)), list)).toEqual([plain.part]);
+-    expect(flagFaults(shown.map((m) => (m === flagged ? { ...flagged, standIn: false } : m)), list)).toEqual([flagged.part]);
++    expect(flagFaults(models.map((m) => (m === plain ? { ...plain, standIn: true } : m)))).toEqual([plain.part]);
++    expect(flagFaults(models.map((m) => (m === flagged ? { ...flagged, standIn: false } : m)))).toEqual([flagged.part]);
+   });
+ });
+--- /home/user/workspace/ste-pairs/src/scenes/gate/gate.test.ts	2026-12-11 14:04:24.476482748 +0000
++++ /dev/shm/near-gate-scratch/src/scenes/gate/gate.test.ts	2026-12-11 14:16:21.708482748 +0000
+@@ -37,7 +37,7 @@
+ const door = thingOf(sources, UNIT, 'door');
+ const part = partOf(UNIT, door.name);
+ /** The parts whose made files are drawn while their row's word waits for the lead's look: the thing in pieces (./vines.ts), the front's dressing in the stone's table (./stone.ts), and the round door (the lead's note n2940 of Dec 5, 2026, 6:01 AM MT, point 3: built on a stone that main holds, its own row swapped in later). */
+-const wordWaits = new Set([part]);
++const wordWaits = new Set<string>();
+ const travel = door.travel as number[];
+ const { fit, turn, letGo } = discRows(world);
+ const socket = socketShape(sources).centre;
+@@ -110,14 +110,6 @@
+     const builtStates = Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade));
+     /** The rows with no made file that read built or name a script, but for the admitted: what the loop's last branch holds, as a list. */
+     const builtWithNoFile = (rows: PartsRow[], admitted: readonly string[] = builtAlone): string[] => rows.filter((row) => !models.some((m) => m.part === row.id) && !admitted.includes(row.id) && (builtStates.includes(row.state) || row.madeOf.script !== undefined)).map((row) => row.id);
+-    /** The faults of a row whose made files are drawn while its word waits: what the loop's first branch holds, as a list, for a live row and for a specimen alike. */
+-    const waitingFaults = (row: PartsRow, files: readonly string[]): string[] => [
+-      ...(wholeStandIns.has(row.id) ? [`${row.id} is a model and a stand-in`] : []),
+-      ...files.filter((f) => !row.madeOf.files.includes(f)).map((f) => `${row.id} does not name ${f}`),
+-      ...(builtStates.includes(row.state) ? [`${row.id} is called ${row.state} on no word`] : []),
+-      ...(row.madeOf.script !== undefined ? [`${row.id} is given a script`] : []),
+-    ];
+-    const filesOf = (id: string): string[] => [...new Set(models.filter((m) => m.part === id).map((m) => m.file))];
+     expect(partsFile.unit).toBe(UNIT);
+     expect(new Set(ids).size).toBe(ids.length);
+     for (const row of partsFile.parts) {
+@@ -136,7 +128,6 @@
+         expect(files.filter((f) => !row.madeOf.files.includes(f)), row.id).toEqual([]);
+         expect(Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade)), row.id).not.toContain(row.state);
+         expect(row.madeOf.script, row.id).toBeUndefined();
+-        expect(waitingFaults(row, files), row.id).toEqual([]);
+       } else if (files.length) {
+         expect(row.madeOf.by, row.id).toBe(partsOf.scriptMade);
+         expect(standIns.has(row.id), `${row.id} is a model and a stand-in`).toBe(false);
+@@ -154,23 +145,6 @@
+         expect(row.madeOf.script, row.id).toBeUndefined();
+       }
+     }
+-    // While a live row of this room waits with its made files drawn, the case keeps it. Only where none waits does it make its specimen: a built row of this room
+-    // turned back to waiting on a copy in memory, never in the register file, and held by the same function as a live row (the lead's word of Dec 11, 2026,
+-    // 6:42 AM MT, term 1): no skip, no second path. And the negatives stay (term 2): a waiting row called built on no word, a waiting row given a script,
+-    // a waiting row that does not name a file the page draws for it.
+-    const waits = Object.keys(partsOf.madeBy)[0];
+-    const live = partsFile.parts.find((row) => wordWaits.has(row.id) && filesOf(row.id).length > 0);
+-    const turned = partsFile.parts.find((row) => !wordWaits.has(row.id) && filesOf(row.id).length > 0 && builtStates.includes(row.state) && row.madeOf.script !== undefined)!;
+-    expect(turned).toBeDefined();
+-    const specimen: PartsRow = live ?? { ...turned, state: waits, madeOf: { by: partsOf.madeBy[waits][0], files: turned.madeOf.files } };
+-    const specimenFiles = filesOf(specimen.id);
+-    expect(partsFile.parts.includes(specimen)).toBe(live !== undefined);
+-    expect(specimenFiles.length).toBeGreaterThan(0);
+-    expect([specimen.state, partsOf.madeBy[specimen.state].includes(specimen.madeOf.by)], specimen.id).toEqual([waits, true]);
+-    expect(waitingFaults(specimen, specimenFiles), specimen.id).toEqual([]);
+-    expect(waitingFaults({ ...specimen, state: turned.state }, specimenFiles)).toEqual([`${specimen.id} is called ${turned.state} on no word`]);
+-    expect(waitingFaults({ ...specimen, madeOf: { ...specimen.madeOf, script: turned.madeOf.script } }, specimenFiles)).toEqual([`${specimen.id} is given a script`]);
+-    expect(waitingFaults({ ...specimen, madeOf: { ...specimen.madeOf, files: specimen.madeOf.files.filter((f) => !specimenFiles.includes(f)) } }, specimenFiles)).toEqual(specimenFiles.map((f) => `${specimen.id} does not name ${f}`));
+     // The exception is the unit's waters and no other row. A row with no made file that is no such water, made to read built, is caught: a water's own
+     // row under an id the unit draws nothing for. And with the exception withheld each water's row, reading built, is caught.
+     expect(builtAlone).toEqual(stillStandIns(sources, UNIT).filter((t) => t.shape.kind === 'water').map((t) => t.part).sort());
+COMMAND npm test -- src/scenes/gate/stone.test.ts src/scenes/gate/gate.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/gate/stone.test.ts src/scenes/gate/gate.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/dev/shm/near-gate-scratch[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/gate/stone.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 1410[2mms[22m[39m
+     [32m✓[39m reads the table the config names (`units.gate.build.stone.models`), and a table read from another place is caught[32m 3[2mms[22m[39m
+     [32m✓[39m names for every row a binary glTF 2 beside the table, its bytes and its hash the table's, under the hosted size, wearing only surfaces the look holds; and a changed byte is caught[32m 43[2mms[22m[39m
+     [32m✓[39m lays every file in its own thing's box of the layout, no farther out of it and no shorter of it than the config lets a block stand proud; a file moved or under another thing's id is caught[32m 68[2mms[22m[39m
+     [32m✓[39m holds the dressing behind the door's plane (the stone in the corners of its opening) clear of every way of the layout, the escape's through the opening too: below the walker's eyes no point nearer to a way than half the body's width, seen from above; a point on the escape's way in that plane is caught[32m 14[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the front's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of the door that rolls and of the vines that are cut and off the walker's way, drawn with the stone at every state and with no grey box; a point in the door's box or on the way is caught [33m 536[2mms[22m[39m
+     [32m✓[39m is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose (the round door alone where it has rolled to), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in[32m 234[2mms[22m[39m
+     [32m✓[39m carries the made file of a thing that moves by the thing's own way and leaves every other file where it lies; a list without such a file gives none, so that the thing keeps its stand-in; the round door is drawn so at every state[32m 237[2mms[22m[39m
+     [32m✓[39m names in each smaller set the same things under the same file names, each a file beside its table and no heavier than the full set's; a set that lacks a thing is caught[32m 5[2mms[22m[39m
+     [32m✓[39m flags each handed-in file whose row reads stand-in and no file of a row that reads built, at every state of the route, the round door where it has rolled to; a row whose word is turned turns the flag[32m 262[2mms[22m[39m
+[31m     [31m×[31m calls a flag that does not match its row a fault, both ways: a handed-in file that carries the flag while its row reads built, and one that carries none while its row reads stand-in[39m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 4262[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit [33m 318[2mms[22m[39m
+     [33m[2m✓[22m[39m poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it [33m 722[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut [33m 1679[2mms[22m[39m
+     [33m[2m✓[22m[39m has the vines whole before the cut and cut from it on, at every state the route stands in [33m 346[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the same frame from the same tick [33m 304[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/gate/stone.test.ts[2m > [22mthe made stone of the gate[2m > [22mcalls a flag that does not match its row a fault, both ways: a handed-in file that carries the flag while its row reads built, and one that carries none while its row reads stand-in
+[31m[1mAssertionError[22m: expected undefined to be defined[39m
+[36m [2m❯[22m src/scenes/gate/stone.test.ts:[2m312:21[22m[39m
+    [90m310|[39m     [35mconst[39m flagged [33m=[39m models[33m.[39m[34mfind[39m((m) [33m=>[39m [34mstateOf[39m(m[33m.[39mpart) [33m===[39m waits)[33m![39m[33m;[39m
+    [90m311|[39m     [35mconst[39m plain [33m=[39m models[33m.[39m[34mfind[39m((m) [33m=>[39m [34mstateOf[39m(m[33m.[39mpart) [33m===[39m built)[33m![39m[33m;[39m
+    [90m312|[39m     [34mexpect[39m(flagged)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m313|[39m     [34mexpect[39m(plain)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m314|[39m     // As the page draws them each flag is its row's word, at rest and…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m24 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 14:16:22
+[2m   Duration [22m 5.67s[2m (transform 1.19s, setup 0ms, import 2.38s, tests 5.67s, environment 0ms)[22m
+
+RC 1

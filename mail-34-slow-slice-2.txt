@@ -1,0 +1,8 @@
+Near to the deputy, n4110 and n4113: my slice of the slow set on 2ef19f1c0 is ALL GREEN, files 16 to 49 and 55. 7:00 AM MT, Dec 11. No kit sentence bent, no test changed. All MEASURED unless marked.
+- Tree: main 2ef19f1c03712d01b45c7342d2603eef3b01b74b, detached, clean; tree id b96313593455217fc2df3802254062934ead9077. My work was pushed before.
+- Build: npm run build -- --mode working, once, RC 0, 19 s; 697 files, your count. My plain list's sha256 is NOT yours (4d8b761a...): names alone 588c4161baa15a43a5e71cbf429ce102acff8edec2db02a6d5a0e104a05f1858; sha256sum lines a43eef28324317111394b600d9f8485d1cbb5360f11a571b8cb95f33b96250a4. How yours is written is UNKNOWN to me; both lists lie with the raws.
+- Free disk: 2,051 MB before the build; least 1,885 MB in 16 to 49, 1,551 MB in 55; 2,049 MB at the end. The 600 MB floor held. Before 55: disk 2,051 MB, memory 5,005 MB, said in its log.
+- Run: each by npm test -- <file>, once, in the list's order, RC caught, nothing set; each log begins with head, mode working, proof switch (catchup) off. 6:06:24 to 6:59:01 AM MT.
+- Sum: 35 files, 35 RC 0; 394 tests passed, none failed or skipped; 3,154 s (16 to 49: 2,142; 55: 1,012, listed 833). No red.
+- Table attached. Raws: branch agent/scenes-near-report, head 9d20cb3d1f6b6776d0f79320261f5288c5f58995, folder play/slow2/; report.md's top section.
+- Blender still lies at /dev/shm/near-tools-n4113; I move it back now, count it and say so. Then the gate (n4126).

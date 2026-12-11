@@ -1,0 +1,125 @@
+WHO scenes_near_builder
+HEAD bbb1be7b530e931f8348a5b980d21d32af86e72c (branch agent/scenes-near-gate-specimen); the two test files as in the working tree of the branch
+WHERE the scratch copy /dev/shm/near-gate-scratch (git archive of that head without references, out, planning; references linked for the config's startup check), never landed
+VARIANT none-stone-broken
+DATE Fri Dec 11 07:16:08 MST 2026
+THE SCRATCH COPY'S DIFFERENCE FROM THE BRANCH'S TREE (diff -u branch scratch):
+--- /home/user/workspace/ste-pairs/src/scenes/gate/parts.json	2026-12-11 10:21:13.013031420 +0000
++++ /dev/shm/near-gate-scratch/src/scenes/gate/parts.json	2026-12-11 14:16:08.868482748 +0000
+@@ -325,16 +325,20 @@
+       "id": "gate.round-stone-door",
+       "name": "Round stone door",
+       "method": "Hero things",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "script",
+         "files": [
+           "public/models/gate/stone/round-stone-door.glb",
+           "public/models/gate/stone/models.json",
+           "src/scenes/gate/draw.ts",
+-          "src/scenes/gate/stone.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/scenes/gate/stone.ts"
++        ],
++        "script": {
++          "branch": "agent/scenes-far-bake",
++          "commit": "53966cce",
++          "path": "pipeline/blender/gate/stone.py"
++        }
+       }
+     },
+     {
+--- /home/user/workspace/ste-pairs/src/scenes/gate/stone.ts	2026-12-11 00:37:05.419534839 +0000
++++ /dev/shm/near-gate-scratch/src/scenes/gate/stone.ts	2026-12-11 14:16:08.868482748 +0000
+@@ -52,7 +52,7 @@
+  * config; `stone.test.ts` holds the two together.
+  */
+ export const readsStandIn = (part: string, list: { parts: readonly { id: string; state: string }[] } = rows): boolean =>
+-  list.parts.some((row) => row.id === part && row.state === 'stand-in');
++  list.parts.some((row) => row.id === part && row.state === 'never');
+ 
+ /** The made files of a thing that moves (the round door, once its file is handed in): each drawn where the thing has moved to, its own place and the thing's way from its rest. Where the list holds no file under that part, nothing: the thing keeps its stand-in. */
+ export const carriedBy = (stone: readonly BuiltModel[], part: string, by: readonly number[]): BuiltModel[] =>
+--- /home/user/workspace/ste-pairs/src/scenes/gate/gate.test.ts	2026-12-11 14:04:24.476482748 +0000
++++ /dev/shm/near-gate-scratch/src/scenes/gate/gate.test.ts	2026-12-11 14:16:08.868482748 +0000
+@@ -37,7 +37,7 @@
+ const door = thingOf(sources, UNIT, 'door');
+ const part = partOf(UNIT, door.name);
+ /** The parts whose made files are drawn while their row's word waits for the lead's look: the thing in pieces (./vines.ts), the front's dressing in the stone's table (./stone.ts), and the round door (the lead's note n2940 of Dec 5, 2026, 6:01 AM MT, point 3: built on a stone that main holds, its own row swapped in later). */
+-const wordWaits = new Set([part]);
++const wordWaits = new Set<string>();
+ const travel = door.travel as number[];
+ const { fit, turn, letGo } = discRows(world);
+ const socket = socketShape(sources).centre;
+COMMAND npm test -- src/scenes/gate/stone.test.ts src/scenes/gate/gate.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/gate/stone.test.ts src/scenes/gate/gate.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/dev/shm/near-gate-scratch[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/gate/stone.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 1588[2mms[22m[39m
+     [32m✓[39m reads the table the config names (`units.gate.build.stone.models`), and a table read from another place is caught[32m 3[2mms[22m[39m
+     [32m✓[39m names for every row a binary glTF 2 beside the table, its bytes and its hash the table's, under the hosted size, wearing only surfaces the look holds; and a changed byte is caught[32m 33[2mms[22m[39m
+     [32m✓[39m lays every file in its own thing's box of the layout, no farther out of it and no shorter of it than the config lets a block stand proud; a file moved or under another thing's id is caught[32m 55[2mms[22m[39m
+     [32m✓[39m holds the dressing behind the door's plane (the stone in the corners of its opening) clear of every way of the layout, the escape's through the opening too: below the walker's eyes no point nearer to a way than half the body's width, seen from above; a point on the escape's way in that plane is caught[32m 9[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the front's dressing to its own rule: no thing of the layout, its box the table's and inside the area, clear of the door that rolls and of the vines that are cut and off the walker's way, drawn with the stone at every state and with no grey box; a point in the door's box or on the way is caught [33m 520[2mms[22m[39m
+     [32m✓[39m is drawn at every state of the route: each handed-in file once, under its thing's part id, with no pose (the round door alone where it has rolled to), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in[32m 233[2mms[22m[39m
+     [32m✓[39m carries the made file of a thing that moves by the thing's own way and leaves every other file where it lies; a list without such a file gives none, so that the thing keeps its stand-in; the round door is drawn so at every state[32m 267[2mms[22m[39m
+     [32m✓[39m names in each smaller set the same things under the same file names, each a file beside its table and no heavier than the full set's; a set that lacks a thing is caught[32m 4[2mms[22m[39m
+[31m     [31m×[31m flags each handed-in file whose row reads stand-in and no file of a row that reads built, at every state of the route, the round door where it has rolled to; a row whose word is turned turns the flag[39m[32m 237[2mms[22m[39m
+[31m     [31m×[31m calls a flag that does not match its row a fault, both ways: a handed-in file that carries the flag while its row reads built, and one that carries none while its row reads stand-in[39m[32m 225[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/gate/gate.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 4158[2mms[22m[39m
+     [33m[2m✓[22m[39m lists in parts.json every part it draws: a model as built by the script of the bake, with its files; the rest as stand-ins under a heading of the kit [33m 301[2mms[22m[39m
+     [33m[2m✓[22m[39m poses the built disc with its carved face out of the door toward the forecourt, as wide and as thick as the disc of the layout, at every state that has it [33m 709[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the walker on its floors from the forecourt through the open door, and stops him at the door while it is shut [33m 1663[2mms[22m[39m
+     [33m[2m✓[22m[39m has the vines whole before the cut and cut from it on, at every state the route stands in [33m 344[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/gate/stone.test.ts[2m > [22mthe made stone of the gate[2m > [22mflags each handed-in file whose row reads stand-in and no file of a row that reads built, at every state of the route, the round door where it has rolled to; a row whose word is turned turns the flag
+[31m[1mAssertionError[22m: gate.door-jamb-left: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/scenes/gate/stone.test.ts:[2m301:170[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/gate/stone.test.ts[2m > [22mthe made stone of the gate[2m > [22mcalls a flag that does not match its row a fault, both ways: a handed-in file that carries the flag while its row reads built, and one that carries none while its row reads stand-in
+[31m[1mAssertionError[22m: expected [ 'gate.door-jamb-left' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "gate.door-jamb-left",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/gate/stone.test.ts:[2m330:37[22m[39m
+    [90m328|[39m     for (const state of wayStates()) expect(flagFaults(modelsOf(drawn(…
+    [90m329|[39m     // A file of a built row that carries the flag; a file of a row th…
+    [90m330|[39m     [34mexpect[39m([34mflagFaults[39m(shown[33m,[39m list))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m331|[39m     expect(flagFaults(shown.map((m) => (m === plain ? { ...plain, stan…
+    [90m332|[39m     expect(flagFaults(shown.map((m) => (m === flagged ? { ...flagged, …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m23 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 14:16:09
+[2m   Duration [22m 5.49s[2m (transform 1.15s, setup 0ms, import 2.23s, tests 5.75s, environment 0ms)[22m
+
+RC 1
