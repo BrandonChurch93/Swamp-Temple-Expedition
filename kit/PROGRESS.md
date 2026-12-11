@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch24 is on `main`; batch25 is not cut.
+- Open step: batches: batch25 is on `main`; batch26 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -990,21 +990,18 @@ Later calls:
 - Dec 9, 2026, 12:10 PM MT, in Partner's chat, house rule 23 (whole: Decisions): "I think it's fine to move past the quality for now to move on to further phases." "we're probably going to come back and do another quality round before the final render" Applied: the lead's reading: the quality check is answered; no unit accepted, no hours, sound held, no final render.
 - Dec 9, 2026, 5:23 PM MT, in Partner's chat, house rule 23 (whole: Decisions): "Go with your recommendations all around". Applied: Partner's reading, the lead's too: review stop 1 may wait for the later quality round; no final film.
 - Dec 10, 2026, between 1:07 and 1:35 AM MT, in the Desert Tomb chat, relayed by Partner's mail of 2:13 AM MT, house rule 23 (https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1): "Can you fix your rules so this doesn’t keep happening?? Please fix yourself and continue the work. Send the update for the jungle chat as well it probably has the same issue" Applied: no stop is lifted by them.
+- Dec 10, 2026, 5:21 PM MT, to the lead, whole, as the lead's mail of 5:29 PM MT to its deputy gives it: "I’ll go with your recommendations on all the open questions, and feel free to alter to the rules if there getting in the way of your speed, for as long as you have been working to still be on phase one is crazy. We need to move forward with this project. If it’s the quality that you suck on, I say go ahead and continue and build the rest of the experience so we can come back and update the quality at the very end". Applied: addendum 019: the whole experience playable from landing to escape at the live address first, quality last; the deputy lands what adds no new red.
 
 ## Blocked turns
 
-This chat, the lead's:
+Six lines of Dec 2 to Dec 8 lie whole in `kit/PROGRESS-archive.md`.
 
-- Dec 4, 2026, about midnight and about 7:37 AM MT: the notice, each time after a compaction, helpers' mails with unopened pictures coming in; the second at the status's edit, before the reading. Cause UNKNOWN. Wake-up paused 12:03 and 7:39 AM MT; Brandon's messages: 12:12 and 10:06 AM MT. No picture was opened that night; no status is edited before the reading again.
+This chat, the lead's:
 
 A helper's turn, which is not this chat's (`AGENTS.md`, Blocked turns: stop that step, do not try a third way, tell the manager; the rest of the build carries on):
 
-- Closed, each by a second way, cause UNKNOWN (the notice: "This agent's turn failed: Response blocked by safety filter"): `engine_builder`, Dec 2, 2026, 9:03 PM MT (whole at `a7b09b4`); `walk_builder`, Dec 3, about 3:04 AM MT (`dea1e95f`) and 5:32 PM MT (`78de4bd`).
-- Dec 4, 2026, 1:43 AM MT: `walk_builder`. The same notice, seven minutes into note n2250 (the hull's lift at E15); nothing built; cause UNKNOWN. Stopped; no second way taken.
-- Dec 4, 2026, 2:31 PM MT: `scenes_far_builder`. The same notice, six minutes after its mail that named its next step: the ray and the three carved heads on the flooded room's back wall; cause UNKNOWN. Stopped; the second way: `walk_builder` carves the heads (n3050).
-- Ended by the lead, no second way, cause UNKNOWN: `scenes_near_builder`, Dec 7, 10:41 AM MT (the log run's stone, take 20); `look_builder`, Dec 7, 1:39 PM MT (the heart's lit air; its two commits enter no batch).
-- Dec 8, 2026, 12:24 AM MT: `look_builder`. The same notice, at the flooded room's water colour, its second; cause UNKNOWN. That step stays aside until Brandon's word; it works on (Partner, 1:11 AM MT).
 - Dec 9, 2026: the same notice, cause UNKNOWN: 3:26 PM MT, `scenes_near_builder`, reading four sheets (withdrawn); between 7:25 and 7:31 PM MT, `tools_builder`, step UNKNOWN (stopped); 9:12 PM MT, `look_builder`, the water's step 2 (stopped). The first two work on; look_builder is idle on the lead's order.
+- Dec 10, 2026: `look_builder`. The same notice, before note n3785; the step it held is UNKNOWN to it (last state line Dec 9, 9:07 PM MT: step 2 on `agent/look-water-drawn`). That step stays stopped; no second way.
 
 ## Probe results
 
@@ -1023,7 +1020,6 @@ none
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
-- `@iwsdk/core` is installed and no code of it is in the built site (MEASURED Dec 3).
 - KTX2: no tool that writes it is installed. Textures and baked maps are PNG or WebP (`kit/06-ASSETS.md`, line 142).
 - The live loop plays a take at about 0.58 of real time in software (MEASURED by `engine_builder`). On a graphics card: UNKNOWN.
 - `npm run audiomap` is on `main`; on real music it is UNKNOWN (no file exists). The pictures `S11`, `T-B`, `T-G`, `T-H` and `T-I` are on no shot, and shot `m4.1` is drawn from `T-J` against its words.
@@ -1037,7 +1033,6 @@ none
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand.
 - The hall picture's camera (S07; also 08, 13) stands higher and narrower than the layout's (the manager, ESTIMATED); the lead's call now; until then no one re-fits it.
-- `out/work/commit.sh` still asks for a compaction's line in the Session log before a commit on `main`; since addendum 017 no cut is logged. It is given 530 until the lead rules on the tool.
 
 ## Review items not done
 
@@ -2982,6 +2977,8 @@ none
 - Dec 10, 2026, 3:46 PM MT: Landed, on the lead's word of 3:42 PM MT: lead/kit-017 41a59eb4f merged into main: addendum 017, a memory cut owes no reading; ten kit lines reworded in place; the ten readers rc 0.
 - Dec 10, 2026, 5:33 PM MT: Fault 88: hands': dropped things' words cross them (agent/hands-report 3fe6b5452): rows over 0, largest share: machete 12/24, 0.1645; disc 10/16, 0.1201; idol 5/12, 0.0458; lantern 2/16, 0.0048; disc far 24/88, 0.8182.
 - Dec 10, 2026, 5:33 PM MT: Landed, on the lead's word of 5:29 PM MT: lead/batch24 7ba202a55 merged into main: look's part, draw-seconds, walk's escape lists, parts' verdict and `planned`.
+- Dec 10, 2026, 5:40 PM MT: Addendum 019 on main, on the lead's mail of 5:29 PM MT: the aim is the whole experience playable at the live address, quality last. Eight old lines moved whole to kit/PROGRESS-archive.md.
+- Dec 10, 2026, 5:41 PM MT: Landed, by addendum 019 (the deputy lands what adds no new red): batch 25, agent/core-session-rig 3269e95f1 merged into main: in a session the rig stands lower under the side passage's roof; its case red on 4369111cf, green here.
 
 ## From planning (Dec 1, 2026)
 
