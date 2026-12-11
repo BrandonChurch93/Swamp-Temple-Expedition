@@ -1,0 +1,59 @@
+// A loading line (the deputy's note n3818 of Dec 10, 2026, 3a). The page showed nothing while about 171 MB
+// load. From the first paint it now shows one sentence in plain words (a stand-in), which goes when the world is
+// ready. It is a person's page alone: never in a capture frame, a take or the film.
+//
+// What is read here, by name:
+//   - index.html: the element `#loading`, which stands in the page's own markup with its words and without
+//     `hidden`, so that it is painted before any script of the site has run;
+//   - the engine's `LOADING_WORDS` and `loadingShown(search)` of src/capture/loading.ts: the words, and whether
+//     the line stays for the address the page was opened at (the plain address and mode=live alone);
+//   - src/main.ts, which hides the line at once where it does not stay, and when the world is ready or has failed.
+// No page, nothing drawn. The page itself is proved on a built site (the hand-in's page run).
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { LOADING_ID, LOADING_WORDS, loadingShown } from '../../src/capture/loading.ts';
+
+const ROOT = resolve(__dirname, '..', '..');
+const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
+const main = readFileSync(resolve(ROOT, 'src/main.ts'), 'utf8');
+
+describe('a loading line', () => {
+  it('stands in the page from the first paint: in index.html itself, with its words, not hidden, before the script', () => {
+    const at = html.indexOf(`<p id="${LOADING_ID}" role="status">${LOADING_WORDS}</p>`);
+    expect(at).toBeGreaterThan(-1);
+    expect(at).toBeLessThan(html.indexOf('<script'));
+    expect(html.split(`id="${LOADING_ID}"`).length).toBe(2);
+    expect(html).toContain(`#${LOADING_ID}[hidden] { display: none; }`);
+    // It takes no click and no key from the walk.
+    expect(html).toMatch(new RegExp(`#${LOADING_ID} \\{[^}]*pointer-events: none;`));
+  });
+
+  it('stays at a person\'s page alone: the plain address and mode=live; never under capture, a take or a probe', () => {
+    expect(loadingShown('')).toBe(true);
+    expect(loadingShown('?')).toBe(true);
+    expect(loadingShown('?mode=live')).toBe(true);
+    expect(loadingShown('?tier=rough&device=desktop')).toBe(true);
+    expect(loadingShown('?mode=capture')).toBe(false);
+    expect(loadingShown('?mode=capture&device=desktop')).toBe(false);
+    expect(loadingShown('?mode=autopilot&take=takes/whole.json.gz')).toBe(false);
+    expect(loadingShown('?mode=autopilot')).toBe(false);
+    expect(loadingShown('?mode=probe')).toBe(false);
+    // A mode that is not one is repaired by the engine to a mode it is near; the line does not wait for that.
+    expect(loadingShown('?mode=captur')).toBe(false);
+  });
+
+  it('is hidden by the page\'s start at once where it does not stay, and when the world is ready or has failed', () => {
+    expect(main).toContain("from './capture/loading.ts'");
+    expect(main).toContain('if (!loadingShown(location.search)) loaded();');
+    expect(main).toMatch(/ready\.then\(loaded, loaded\)/);
+    expect(main).toMatch(/start\(\)\.catch\(\(e: unknown\) => \{\n  loaded\(\);/);
+  });
+
+  it('says in plain words that the place loads and that the walk starts by itself', () => {
+    expect(LOADING_WORDS).toMatch(/load/i);
+    expect(LOADING_WORDS).not.toMatch(/game|level|player/i);
+    expect(LOADING_WORDS).toMatch(/^[\x20-\x7e]+$/);
+    expect(LOADING_WORDS).not.toMatch(/[<>&]/);
+  });
+});
