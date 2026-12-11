@@ -7,6 +7,7 @@
 // with its turn. The line floats as a message does: on the line from his eyes, where the layout's path stops
 // nearest the murals, to the murals, at the distance messages are read at, its letters as high as a message's.
 // By node alone; nothing is drawn on a page.
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { DrawList, Words } from '../../core/draw.ts';
@@ -21,7 +22,7 @@ import { withHandAt } from '../logrun/checks.ts';
 import { takesOf, type GoneSlot } from '../logrun/takes.ts';
 import { BY_WALKER, TOOL_IN_HAND, TOOL_RIDES } from '../logrun/words.ts';
 import { muralPaint } from './dressing.ts';
-import { drawing, orderLine } from './draw.ts';
+import { drawing, orderLine, orderPart } from './draw.ts';
 import { mechanism, system, UNIT } from './system.ts';
 
 type Lit = GoneSlot & { lit?: true };
@@ -180,5 +181,17 @@ describe('the murals lit: a mark in the hall\'s slot, and one line of words at t
     const names = (text: string): string[] => text.split(', ').map((part) => part.split(' ').slice(1).join(' '));
     expect(names(orderLine(turned))).toEqual(names(line.text).reverse());
     expect(orderLine(turned)).not.toBe(line.text);
+  });
+
+  it('has its row in the folder\'s parts.json, once: a stand-in under the words\' own heading, saying in the lead\'s words what it departs from and when it goes out; the line drawn carries the row\'s id', () => {
+    const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { parts: { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[] } }[] };
+    const rows = file.parts.filter((r) => r.id === orderPart.part);
+    expect(rows).toEqual([{ id: orderPart.part, name: orderPart.name, method: orderPart.method, state: 'stand-in', madeOf: { by: 'stand-in', files: [`src/scenes/${UNIT}/draw.ts`] } }]);
+    for (const said of ['STAND-IN at 4', 'departs from the interface sentence', 'out when the built murals read or if Brandon says no']) expect(rows[0].name).toContain(said);
+    expect(rows[0].method).toBe('Words in the world');
+    const { state } = lighting();
+    expect(words(drawing.draw(slotOf<Lit>(state, UNIT), state.tick, world)).map((w) => w.id)).toEqual([orderPart.part]);
+    // At rest nothing draws the part: the folder's list holds its row as a part of the unit's own (roots.test.ts).
+    expect(words(drawing.draw(undefined, 0, world))).toEqual([]);
   });
 });

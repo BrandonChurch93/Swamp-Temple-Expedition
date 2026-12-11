@@ -7,13 +7,28 @@
 import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
 import { letterHeightOf } from '../../hands/numbers.ts';
 import type { World } from '../../walk/contract.ts';
-import { areaOf, kept, thingsOf } from '../logrun/blockout.ts';
+import { areaOf, kept, thingsOf, type OwnPart } from '../logrun/blockout.ts';
 import { goneDrawing, takesOf } from '../logrun/takes.ts';
 import { bake, builtOf, muralPaint, type MuralPaint } from './dressing.ts';
 import { UNIT, type RootsSlot } from './system.ts';
 
 /** The hall as stand-ins alone, as the state has it: what is cut is gone, what the temple took down is lower. */
 const grey = goneDrawing(UNIT);
+
+/**
+ * The words at the murals as a part of the unit's own, for the row of this folder's parts.json (the lead's ruling
+ * of Dec 10, 2026, 11:50 PM MT, in the deputy's note n3979: "FAR'S LINE: YES, knowing the sentence, as one named
+ * exception. It stands in for what the subject table settles: the cut murals show the order clearly enough to
+ * read. Its row says: stand-in at 4, departs from the interface sentence, out when the built murals read or if
+ * Brandon says no."). The interface sentence is kit/03-METHOD.md, The interface: "The only words that are not
+ * part of a surface are the pick-up messages". The part is no thing of the layout and is not drawn at rest: the
+ * line shows only once the murals are lit.
+ */
+export const orderPart: OwnPart = {
+  part: `${UNIT}.murals.order`,
+  name: 'STAND-IN at 4: the order of the rings in words at the murals, shown once they are lit; departs from the interface sentence (kit/03-METHOD.md, The interface); out when the built murals read or if Brandon says no',
+  method: 'Words in the world',
+};
 
 /**
  * The order of the rings as one line of words: each ring of the murals' paint with its turn, first pulled first.
@@ -86,7 +101,7 @@ export const drawing: FolderDrawing<RootsSlot | undefined> = {
     }
     // The murals lit: the order of the rings in words, down with the hall as its things are.
     const order = part?.lit ? orderWords(world) : null;
-    if (order) list.push({ is: 'words', id: `${UNIT}.murals.order`, unit: UNIT, text: order.text, at: [order.at[0], order.at[1] - downM, order.at[2]], letterHeightM: order.letterHeightM, why: 'the murals are lit' });
+    if (order) list.push({ is: 'words', id: orderPart.part, unit: UNIT, text: order.text, at: [order.at[0], order.at[1] - downM, order.at[2]], letterHeightM: order.letterHeightM, why: 'the murals are lit' });
     return list;
   },
 };
