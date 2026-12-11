@@ -1,0 +1,40 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { PERSON_PAGE, personFollows } from '../../../src/walk/person.ts';
+import { readWalkSources } from '../../../src/walk/sources-node.ts';
+import { makeWorld } from '../../../src/walk/state.ts';
+import { gatherSystems } from '../../../src/walk/systems.ts';
+
+// The ticks at which a walker was asked to move (move.forward or move.right not 0) and his feet stayed where they
+// were on the plan: the only ticks a slide tried "only where he would otherwise stand" could move. The take's
+// walker and the keys person's, over the whole take. Node only; nothing is written.
+export function probe(root: string): string[] {
+  const world = makeWorld(readWalkSources(root), gatherSystems());
+  const take = JSON.parse(readFileSync(resolve(root, 'out/work/takes/whole.take.json'), 'utf8')).take;
+  const count = { take: 0, his: 0, takeAsked: 0, hisAsked: 0, ticks: 0 };
+  const where = { take: new Map<string, number>(), his: new Map<string, number>() };
+  let was: { take: number[]; his: number[] } | null = null;
+  personFollows(world, take.seed, take.preset, take.inputs, { keys: { pageWidthPx: PERSON_PAGE.widthPx, pageHeightPx: PERSON_PAGE.heightPx } }, (t, his, given, hisInputs) => {
+    count.ticks += 1;
+    const now = { take: [...t.state.walker.feet], his: [...his.state.walker.feet] };
+    if (was) {
+      for (const [who, inputs] of [['take', given], ['his', hisInputs]] as const) {
+        const asked = inputs.move.forward !== 0 || inputs.move.right !== 0;
+        if (!asked) continue;
+        count[`${who}Asked`] += 1;
+        if (now[who][0] === was[who][0] && now[who][2] === was[who][2]) {
+          count[who] += 1;
+          const at = (who === 'take' ? t : his).state.walker.table.at;
+          where[who].set(at, (where[who].get(at) ?? 0) + 1);
+        }
+      }
+    }
+    was = now;
+  });
+  const list = (m: Map<string, number>): string => [...m.entries()].map(([k, v]) => `${k} ${v}`).join(', ') || 'none';
+  return [
+    `ticks ${count.ticks}`,
+    `the take's walker: asked to move in ${count.takeAsked} ticks; stood where he was on the plan in ${count.take} of them: ${list(where.take)}`,
+    `the keys person: asked to move in ${count.hisAsked} ticks; stood where he was on the plan in ${count.his} of them: ${list(where.his)}`,
+  ];
+}

@@ -1,0 +1,9 @@
+WHO walk_builder
+HEAD 2ef19f1c03712d01b45c7342d2603eef3b01b74b
+COMMAND node out/work/n3784/run.mjs out/work/n3784/stands-probe.ts
+ticks 41152
+the take's walker: asked to move in 21637 ticks; stood where he was on the plan in 0 of them: none
+the keys person: asked to move in 21616 ticks; stood where he was on the plan in 0 of them: none
+RC 0
+BACK ON agent/walk-live 3eb6390bc13e521a8452b46fdca855904dc1afdc; git status lines 0
+DONE
