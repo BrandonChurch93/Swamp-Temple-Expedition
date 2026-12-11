@@ -1,0 +1,6 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: d43eef658014aa3255996d78390312706be7e1bc on agent/scenes-far-bake; git status --short: ?? pipeline/blender/sideroom/step-up-3-shapes.py;?? pipeline/blender/sideroom/step-up-3.sh;
+COMMAND: bash pipeline/blender/sideroom/step-up-3.sh /home/user/workspace/ste /home/user/workspace/ste/out/work/n4053/take2.tree /home/user/workspace/ste/out/work/n4053/take2 /home/user/tools-far/blender-4.5.17-linux-x64/blender (in out/work/wt-bake)
+processes of earlier starts alive (pgrep count): 0
+free before: 928 MB
+START: 2:55:37 AM MT, Dec 11, 2026

@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 8634f962af662534c7378bd5a8a4b5ff2cd61499 on agent/scenes-far-steps (origin/main: 9828fd4f8ff79b99fef633d4168fe3275b323cbf)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4053 N3848_OUT=/home/user/workspace/ste/out/work/n4053 npx vitest run src/scenes/sideroom/made.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4053/made-2.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 898 MB
+git status --short before: ?? node_modules;
+START: 3:27:44 AM MT, Dec 11, 2026

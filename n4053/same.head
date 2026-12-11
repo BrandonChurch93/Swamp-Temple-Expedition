@@ -1,0 +1,6 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: the tree of origin/agent/walk-rooms-bake bed5407a89d37f2ca6f8b555931ab324b2c52251 (pipeline/blender/roots, sideroom, flooded by git archive), config and world of main 3be963e789e60591a30eec339371a38d32f0c140
+COMMAND: blender -b --python pipeline/blender/sideroom/build.py -- --out /home/user/workspace/ste/out/work/n4053/same (blender = /home/user/tools-far/blender-4.5.17-linux-x64/blender; in /home/user/workspace/ste/out/work/n4053/wr)
+processes of earlier starts alive (pgrep count): 0
+free before: 974 MB
+START: 2:33:57 AM MT, Dec 11, 2026
