@@ -1,0 +1,22 @@
+head a206dd9c20e7729855ee28f091a7497317dd479e
+tree edaff2dd78916468b469811f73c51dc6c13dcac4
+build: npm run build -- --mode working, rc 0
+no switch and no variable set by the runner
+by: npm test -- src/perform/start-words-far.test.ts
+start 10:33:10 AM MT, free disk MB 1482
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/perform/start-words-far.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/perform/start-words-far.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 418[2mms[22m[39m
+     [33m[2m✓[22m[39m no message shows smaller than the smallest capital the desktop readings hold [33m 416[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 17:33:11
+[2m   Duration [22m 2.01s[2m (transform 817ms, setup 0ms, import 1.42s, tests 418ms, environment 0ms)[22m
+

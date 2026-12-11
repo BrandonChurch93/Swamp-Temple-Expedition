@@ -1,0 +1,22 @@
+head a206dd9c20e7729855ee28f091a7497317dd479e
+tree edaff2dd78916468b469811f73c51dc6c13dcac4
+build: npm run build -- --mode working, rc 0
+no switch and no variable set by the runner
+by: npm test -- tests/hands/emulator.test.mjs
+start 10:35:29 AM MT, free disk MB 1482
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/emulator.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/hands/emulator.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 132063[2mms[22m[39m
+     [33m[2m✓[22m[39m stand in the picture of a session, each start message in rows of its own and brighter than its ground, and the stills kept beside this test are that picture [33m 105055[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 17:35:30
+[2m   Duration [22m 132.92s[2m (transform 97ms, setup 0ms, import 563ms, tests 132.06s, environment 0ms)[22m
+

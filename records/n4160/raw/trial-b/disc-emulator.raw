@@ -1,0 +1,22 @@
+head a206dd9c20e7729855ee28f091a7497317dd479e
+tree edaff2dd78916468b469811f73c51dc6c13dcac4
+build: npm run build -- --mode working, rc 0
+no switch and no variable set by the runner
+by: npm test -- tests/hands/disc-emulator.test.mjs
+start 10:40:01 AM MT, free disk MB 1482
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/disc-emulator.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/disc-emulator.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 122825[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps its dropped words back while he stands at the vines with the blade in his hand, and shows them messages.dropSeconds after the cut and not sooner, above the disc, drawn by the page [33m 100501[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 17:40:03
+[2m   Duration [22m 125.49s[2m (transform 446ms, setup 0ms, import 2.39s, tests 122.82s, environment 0ms)[22m
+
