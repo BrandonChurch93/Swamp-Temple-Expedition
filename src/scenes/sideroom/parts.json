@@ -65,15 +65,20 @@
       "id": "sideroom.side-passage-step-up-4",
       "name": "Side passage step up 4",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/sideroom/draw.ts",
           "public/models/sideroom/side-passage-step-up-4.glb",
           "public/models/sideroom/models.json",
           "src/scenes/sideroom/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "65d843e2",
+          "path": "pipeline/blender/sideroom/step-up-4.sh"
+        }
       }
     },
     {

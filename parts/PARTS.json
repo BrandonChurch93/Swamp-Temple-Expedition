@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 9,
-    "built": 337,
+    "stand-in": 8,
+    "built": 338,
     "fallback": 0,
     "ended": 2
   },
@@ -10605,7 +10605,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -10650,7 +10650,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -10695,7 +10695,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -10717,11 +10717,15 @@
           "unit": "sideroom",
           "usedBy": [],
           "method": "The places",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "65d843e2",
+              "path": "pipeline/blender/sideroom/step-up-4.sh"
+            },
             "planned": null,
             "assets": []
           },
@@ -10732,18 +10736,23 @@
             },
             {
               "path": "public/models/sideroom/side-passage-step-up-4.glb",
-              "sha256": "1103a2941c750059a08a3b838776ce68ffe9302129c1cd5d7995118931b97a00"
+              "sha256": "11dd2bb947d898f69d20e3c47f6452e3a5af9d10c9106ebdacf6df05d081d3c4"
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
               "sha256": "4c211ac3e6c20ced38edb0eb3ae9f2ce83685bf3442c3a3ffbff4aa0eebc731c"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf",
+            "public/models/sideroom/side-passage-step-up-4.glb": "1103a2941c750059a08a3b838776ce68ffe9302129c1cd5d7995118931b97a00",
+            "public/models/sideroom/models.json": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96",
+            "src/scenes/sideroom/made.ts": "4c211ac3e6c20ced38edb0eb3ae9f2ce83685bf3442c3a3ffbff4aa0eebc731c"
+          },
           "light": null,
           "fallback": null
         },
@@ -10776,7 +10785,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -10821,7 +10830,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -10866,7 +10875,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -10911,7 +10920,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -10956,7 +10965,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11001,7 +11010,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11046,7 +11055,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11127,7 +11136,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11172,7 +11181,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11217,7 +11226,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11262,7 +11271,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11307,7 +11316,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11352,7 +11361,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11397,7 +11406,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11442,7 +11451,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11487,7 +11496,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11532,7 +11541,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11577,7 +11586,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11622,7 +11631,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11667,7 +11676,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",
@@ -11712,7 +11721,7 @@
             },
             {
               "path": "public/models/sideroom/models.json",
-              "sha256": "34fabf84cdc94033a2536b80a5e7288cff6cfa3a4b2cca28f84fa7261b3dea96"
+              "sha256": "7871c9f5d51683d20b872bc21eb41872d1fab5c24ce3ce2c31f2b8604e419117"
             },
             {
               "path": "src/scenes/sideroom/made.ts",

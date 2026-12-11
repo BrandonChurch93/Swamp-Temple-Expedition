@@ -208,9 +208,9 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 1000,
-   "bytes": 47384,
-   "sha256": "bd5e79c67d2a89897b24edca62502c09b0af07e0e70d8a1db57ef4cf7baebfd9"
+   "triangles": 1036,
+   "bytes": 48796,
+   "sha256": "893aa3456335c66e84d36090897359dedad1fad6eee4d85528ef3994c86f66dc"
   },
   {
    "part": "sideroom.side-passage-step-up-5",
@@ -267,7 +267,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 59187,
+ "triangles": 59223,
  "dressing": [],
  "stone": {
   "solids": 19,
