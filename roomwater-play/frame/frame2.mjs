@@ -19,7 +19,7 @@ const sandbox = process.argv[2] ?? 'allow-scripts';
 const plain = sandbox === 'plain';
 const WHAT = process.argv[3] ?? 'w';
 const [W, H] = [Number(process.argv[4] ?? 160), 90];
-const VIEW_H = WHAT === 'turn' ? H + 80 : H;
+const VIEW_H = WHAT === 'turn' || WHAT === 'focus2' ? H + 80 : H;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.bin': 'application/octet-stream', '.wasm': 'application/wasm', '.ktx2': 'image/ktx2', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 const listen = (handler) => new Promise((done, fail) => { const s = createServer(handler); s.once('error', fail); s.listen(0, '127.0.0.1', () => done(s)); });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -118,16 +118,63 @@ try {
   log(`TOOLS at the start: ${JSON.stringify(await tools())}`);
   const DEG = 0.12; // config/showcase.json engine.desktopMouseDegreesPerPixel
   const Y = H / 2;
-  if (WHAT === 'turn') {
+  if (WHAT === 'focus') {
+    // Who has the keys: after a click on the canvas, and after the Tab key pressed in the outer page.
+    const focus = async () => ({ frameHasFocus: await frame.evaluate(() => document.hasFocus()), frameActive: await frame.evaluate(() => document.activeElement?.tagName ?? null), outerActive: await page.evaluate(() => document.activeElement?.tagName ?? null), outerHasFocus: await page.evaluate(() => document.hasFocus()) });
+    const tryW = async (label) => {
+      const a = await read();
+      await page.keyboard.down('KeyW');
+      const b = await ticksOn(40, 60000);
+      await page.keyboard.up('KeyW');
+      const glide = b.feet[2] - a.feet[2];
+      log(`W (${label}): ${b.tick - a.tick} ticks: feet ${JSON.stringify(a.feet)} -> ${JSON.stringify(b.feet)}, x moved ${(b.feet[0] - a.feet[0]).toFixed(3)} m, z ${glide.toFixed(3)} m, gait ${b.gait}`);
+      return { ticks: b.tick - a.tick, from: a.feet, to: b.feet, gait: b.gait };
+    };
+    log(`FOCUS at the start: ${JSON.stringify(await focus())}`);
+    result.wBeforeClick = await tryW('before any click');
+    await page.mouse.move(W / 2, H / 2);
+    await page.mouse.click(W / 2, H / 2);
+    await wait(500);
+    log(`FOCUS after a click on the canvas: ${JSON.stringify(await focus())}; grip ${JSON.stringify((await tools()).grip)}`);
+    result.focusAfterClick = await focus();
+    result.wAfterClick = await tryW('after a click on the canvas');
+    await page.keyboard.press('Tab');
+    await wait(300);
+    log(`FOCUS after the Tab key: ${JSON.stringify(await focus())}`);
+    result.focusAfterTab = await focus();
+    result.wAfterTab = await tryW('after the Tab key');
+  }
+  if (WHAT === 'focus2') {
+    // Is the press on the canvas default-prevented, and do the keys reach him once the frame is given the focus by code (window.focus() in the frame: no real event).
+    await frame.evaluate(() => { document.addEventListener('mousedown', (e) => { window.__downPrevented = e.defaultPrevented; }); });
+    await page.mouse.move(W / 2, H / 2);
+    await page.mouse.click(W / 2, H / 2);
+    await wait(500);
+    const after = await ticksOn(4, 15000);
+    const f1 = { frameHasFocus: await frame.evaluate(() => document.hasFocus()), outerActive: await page.evaluate(() => document.activeElement?.tagName ?? null), mousedownDefaultPrevented: await frame.evaluate(() => window.__downPrevented ?? null) };
+    log(`CLICK on the canvas: ${JSON.stringify(f1)}; grip ${JSON.stringify((await tools()).grip)}; tick ${after.tick}`);
+    result.click = f1;
+    await frame.evaluate(() => window.focus());
+    await wait(300);
+    const f2 = { frameHasFocus: await frame.evaluate(() => document.hasFocus()), outerActive: await page.evaluate(() => document.activeElement?.tagName ?? null) };
+    log(`FOCUS given by code (window.focus() in the frame): ${JSON.stringify(f2)}`);
+    const a = await read();
+    await page.keyboard.down('KeyW');
+    const b = await ticksOn(40, 60000);
+    await page.keyboard.up('KeyW');
+    log(`W (the frame focused by code): ${b.tick - a.tick} ticks: feet ${JSON.stringify(a.feet)} -> ${JSON.stringify(b.feet)}, x moved ${(b.feet[0] - a.feet[0]).toFixed(3)} m, gait ${b.gait}`);
+    result.wFocusedByCode = { ticks: b.tick - a.tick, from: a.feet, to: b.feet, gait: b.gait, focus: f2 };
+  }
+  if (WHAT === 'turn' || WHAT === 'focus2') {
     // The turn by real moves of the mouse over the page. The page is W wide; the frame fills its top H pixels; below it the outer page is empty.
     await page.mouse.move(40, Y);
-    const t0 = await ticksOn(6, 20000);
+    const t0 = await ticksOn(4, 20000);
     log(`TURN 0, before any click: mouse 40 -> 440 px`);
     await page.mouse.move(440, Y, { steps: 20 });
-    const t1 = await ticksOn(6, 20000);
+    const t1 = await ticksOn(4, 20000);
     log(`TURN 0: yaw ${t0.yaw} -> ${t1.yaw} (${(t1.yaw - t0.yaw).toFixed(2)} degrees) with no click yet`);
     await page.mouse.move(40, Y, { steps: 20 });
-    const t2 = await ticksOn(6, 20000);
+    const t2 = await ticksOn(4, 20000);
     log(`TURN 0: back 440 -> 40 px: yaw ${t2.yaw}`);
     await page.mouse.click(40, Y);
     await wait(500);
@@ -135,30 +182,30 @@ try {
     log(`CLICK at 40 px: pointerLockElement is the canvas: ${c.held}; pointerlockerror events ${c.lockErrors}; yaw ${c.yaw}`);
     result.pointerTaken = c.held;
     await page.mouse.move(440, Y, { steps: 20 });
-    const a1 = await ticksOn(6, 20000);
+    const a1 = await ticksOn(4, 20000);
     log(`TURN (a): the mouse travels 400 px right (40 -> 440): yaw ${c.yaw} -> ${a1.yaw} (${(a1.yaw - c.yaw).toFixed(2)} degrees)`);
     await page.mouse.move(40, Y, { steps: 20 });
-    const b1 = await ticksOn(6, 20000);
+    const b1 = await ticksOn(4, 20000);
     log(`TURN (b): it travels back 400 px (440 -> 40): yaw ${a1.yaw} -> ${b1.yaw} (${(b1.yaw - a1.yaw).toFixed(2)} degrees); back at the first yaw: ${Math.abs(b1.yaw - c.yaw) < 1e-6}`);
     await page.mouse.move(0, Y, { steps: 4 });
-    const c0 = await ticksOn(6, 20000);
+    const c0 = await ticksOn(4, 20000);
     await page.mouse.move(W - 1, Y, { steps: 24 });
-    const c1 = await ticksOn(6, 20000);
+    const c1 = await ticksOn(4, 20000);
     log(`TURN (c): the whole width of the page (0 -> ${W - 1} px): yaw ${c0.yaw} -> ${c1.yaw} (${(c1.yaw - c0.yaw).toFixed(2)} degrees; ${DEG} degrees a pixel would be ${(-(W - 1) * DEG).toFixed(2)})`);
     result.turn = { a: a1.yaw - c.yaw, b: b1.yaw - a1.yaw, wholeWidth: c1.yaw - c0.yaw, width: W };
     // (d) Round the outside: out of the frame at the right end downwards, left under the frame over the empty outer page, and in again at the left end.
     await page.mouse.move(W - 1, H + 40, { steps: 6 });
-    const d1 = await ticksOn(6, 20000);
+    const d1 = await ticksOn(4, 20000);
     await page.mouse.move(0, H + 40, { steps: 24 });
-    const d2 = await ticksOn(6, 20000);
+    const d2 = await ticksOn(4, 20000);
     await page.mouse.move(0, Y, { steps: 6 });
-    const d3 = await ticksOn(6, 20000);
+    const d3 = await ticksOn(4, 20000);
     log(`TURN (d): out of the frame downwards at the right end: yaw ${d1.yaw}; left across under the frame: yaw ${d2.yaw}; in again at the left end: yaw ${d3.yaw} (he ${Math.abs(d3.yaw - c1.yaw) < 1 ? 'keeps the turn: a second sweep can add to it' : 'does not keep the turn'})`);
     await page.mouse.move(W - 1, Y, { steps: 24 });
-    const d4 = await ticksOn(6, 20000);
+    const d4 = await ticksOn(4, 20000);
     log(`TURN (d): a second sweep of the whole width: yaw ${d3.yaw} -> ${d4.yaw}; from the start of (c) in all ${(d4.yaw - c0.yaw).toFixed(2)} degrees`);
     result.turn.round = { afterOut: d1.yaw, afterUnder: d2.yaw, afterIn: d3.yaw, afterSecondSweep: d4.yaw, total: d4.yaw - c0.yaw };
-  } else {
+  } else if (WHAT === 'w') {
     // W with the mouse steering: the first click frees or takes the mouse; then W is held and the mouse is moved so that he faces the next point of the layout's path.
     let mx = W / 2;
     await page.mouse.move(mx, Y);
