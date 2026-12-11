@@ -14,8 +14,9 @@ his move and what else stood within 0.23 m of him:
 Lines 1 and 2 say: with nothing that leads him, a walker who holds W past the end of a wall and meets its corner
 STANDS. That is the case of far's sweep itself (far's pin log n4111/pin1: "stands true ... 0.2048 m from the corner
 (the box 0.2048 m off)", a jamb, a passage wall's end, a back wall's end): one box, its corner, W, nothing else near.
-By shape, by what refused, by what stands near and by the move the two are the same; the way round lies 27 to 63
-degrees off his heading at the round door and 50 to 82 at far's six, so no bound on that angle parts them either.
+By shape, by what refused, by what stands near and by the move the two are the same; the way round lies about 27 to 63
+degrees off his heading at the round door (DERIVED by me from places printed to 0.1 m: rough) and 50 to 82 at far's
+six (far's log), so no bound on that angle parts them either.
 The narrowing of my hand-in (one box alone refused) keeps none of lines 1 to 3: one box alone refused there.
 The one thing that does part them is the place: a rule that names the escape (its unit, its state or that wall).
 That is a switch by place in src/walk/state.ts made to keep a line about a copy that is not built; I have not
