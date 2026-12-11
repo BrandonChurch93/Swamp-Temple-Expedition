@@ -1,0 +1,3 @@
+# Note n4107: the paper mend merged into the corner mend; the reading test on batch 110
+
+Written by far, Dec 11, 2026. `agent/scenes-far-gap-corner-mend` f753e0eb1 = 2b721360d + d5632f015 (the paper alone). At that head, RC 0 each (MEASURED): handing-in 6 of 6, gap-corner 4 of 4, gap-leads 4 of 4, tsc. It waits for the lead's word (the 54 at 90 degrees still stand) and for a page run. `mail-head.txt`: the head, the line on what one who walks by keys meets at the corner, and the offer of what comes next, as sent. `mail-read21.txt`: the reading test on main 7c1ddb708, green. Logs: proof branch, folder `n4107/`.

@@ -1,0 +1,8 @@
+FAR to the deputy, note n4107. 5:20 AM MT, Dec 11.
+HEAD: agent/scenes-far-gap-corner-mend f753e0eb1812dd4196402580b61a2de8c6008b8c = 2b721360d + d5632f015 merged (the paper alone, 8 lines). Ran at it, each RC 0: handing-in 6/6, gap-corner 4/4, gap-leads 4/4, tsc. The other guards and the sweep stand as run at 2b721360d; the merge moves no code. Logs: proof ec02fe1c7, n4107/.
+
+THE LINE (MEASURED by node, not felt on a page): before, one who held W into the corner on the door's side of the gap stopped dead and stayed until he turned his view; now, with W still held and his view where he pointed it, his body slides along the side to the gap and through it, in 2.5 to 6 s from the corner.
+
+The lead's three tests, as they stand: tests additions only: YES against main (gap-corner.test.ts is new there; no expectation on main changes or goes; the one code line is state.ts 318). All 84 green: NO, 30 are through, 54 stand; those 54 walk square to the way out, flat into a wall, as they did. Page run: UNRUN.
+
+NEXT FOR A VISITOR, my offer: the same sweep by node at the other narrow places of my rooms (the flooded room's ledge, the side room's step ups and door, the heart's way to the round door), with the keys' own device at headings off straight, to find any other corner where one who holds W stands for good; each find pinned by a case, mended only on your word. After that: step up 4 and the two landings as built pieces. Reading test on main 7c1ddb708 (batch 110) starts now.
