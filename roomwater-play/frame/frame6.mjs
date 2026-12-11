@@ -440,7 +440,7 @@ try {
       } else if (O.w.startsWith('tick:')) {
         const n = Number(O.w.slice(5));
         let s = await hs();
-        while (s.tick < n) { await wait(100); s = await hs(); }
+        while (s.tick < n) { await wait(s.tick < n - 2 ? 60 : 10); s = await hs(); }
         await page.keyboard.down('KeyW'); wDownTick = s.tick;
         log(`W: down at tick ${s.tick} (asked for ${n}), feet ${JSON.stringify(r3(s.feet))}, yaw ${s.yaw}`);
       } else {
