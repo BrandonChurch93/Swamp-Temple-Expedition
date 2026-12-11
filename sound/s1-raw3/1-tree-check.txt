@@ -1,0 +1,42 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 6bbb2f02f2a3f623fdbfc168df18eac21c639bc1
+TREE: b498c4feec6e221baf94b73f5d76a7ce2f8eb342
+FREE MB AT START: 867
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 1:44:20 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn env GIT_NO_LAZY_FETCH=1 python3 /home/user/workspace/Swamp-Temple-Expedition/out/work/play/s1-tree-check.py d67d8569092bb61f3da1780f36d3dcb621ba5464
+---- output
+base d67d8569092bb61f3da1780f36d3dcb621ba5464, head 6bbb2f02f2a3f623fdbfc168df18eac21c639bc1
+commits on the branch that main does not hold: 3
+(1) files the branch adds or changes against the base:
+  A audio/ALLOW-LIST.csv: 6375 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A pipeline/sound/lib/onmain.mjs: 3728 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  M pipeline/sound/lib/pack.mjs: 29883 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A pipeline/sound/lib/place.mjs: 22767 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A pipeline/sound/placing.mjs: 12001 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  M pipeline/sound/sound.mjs: 30619 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A src/build/sound-packs.test.ts: 11613 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A src/build/sound-packs.ts: 8176 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  M tests/QUICK-SET.txt: 9543 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/allow-list.test.mjs: 6111 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/no-network-run.mjs: 4562 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/no-network-trap.cjs: 4691 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/no-network.test.mjs: 19646 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/onmain.test.mjs: 8452 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  M tests/sound/pack.test.mjs: 32275 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/place-world.mjs: 6446 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/place.test.mjs: 27787 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/ruled.test.mjs: 11147 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/tracked.test.mjs: 8410 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  A tests/sound/weigh.test.mjs: 7914 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+  M vite.config.ts: 12475 bytes, utf-8 text yes, a NUL byte no, first bytes of a sound format no, an ending of sound no
+(2) paths in the head's tree: 3420; with an ending of sound: 3; in the base's tree: 3
+  out/look/boardwalk.look-fog-through-the-shafts-stand-in-preview-640x360.mp4
+  planning/research/spikes/creature-motion/Swamp Temple Expedition - Spider Motion Test Low Side View - 1280x720.mp4
+  planning/research/spikes/creature-motion/Swamp Temple Expedition - Spider Motion Test Walker View - 1280x720.mp4
+(3) blobs the branch's commits bring that the base does not hold: 34; with the first bytes of a sound format: see above, none listed means none
+FILES OF SOUND FOUND: 0
+---- end of output
+WALL SECONDS: 3
+RC: 0

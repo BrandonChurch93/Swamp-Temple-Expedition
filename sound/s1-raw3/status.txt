@@ -1,0 +1,27 @@
+0-no-network-state RC 0 seconds 0 free 867
+1-tree-check RC 0 seconds 3 free 866
+2-new-and-changed RC 0 seconds 28 free 864
+3-tests-sound RC 0 seconds 34 free 861
+4-tsc RC 0 seconds 3 free 861
+5a-rehearsal-copy RC 0 seconds 0 free 861
+5b-rehearsal-head RC 0 seconds 0 free 861
+5b2-weigh-before-the-placing RC 0 seconds 3 free 861
+5b3-nothing-kept RC 0 seconds 0 free 861
+5c-place-dry RC 0 seconds 1 free 861
+5d-place-write RC 0 seconds 1 free 861
+5e-place-again RC 0 seconds 1 free 861
+5f-pack-dry RC 0 seconds 0 free 861
+5f2-weigh-after-the-placing RC 0 seconds 3 free 861
+5f3-weigh-with-write-stops RC 2 seconds 0 free 861
+5f4-nothing-kept RC 0 seconds 0 free 861
+5g-pack-write RC 0 seconds 2 free 861
+5h-what-stands RC 0 seconds 1 free 861
+5i-clone-untouched RC 0 seconds 0 free 861
+6-work-tree-clean RC 0 seconds 3 free 861
+7-tracked-sound-check RC 0 seconds 1 free 861
+9-quick-list-whole RC 1 seconds 318 free 867
+9b-the-two-loopback-files RC 0 seconds 1 free 867
+9c-sound-tests-once-more RC 0 seconds 35 free 864
+FREE LEAST: 845
+FREE AT END: 864
+DONE

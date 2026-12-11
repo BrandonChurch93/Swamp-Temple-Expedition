@@ -1,0 +1,26 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 6bbb2f02f2a3f623fdbfc168df18eac21c639bc1
+TREE: b498c4feec6e221baf94b73f5d76a7ce2f8eb342
+FREE MB AT START: 861
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 1:45:44 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- tests/sound/tracked.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/sound/tracked.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/sound/tracked.test.mjs (3 tests) 395ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  20:45:44
+   Duration  718ms (transform 97ms, setup 0ms, import 157ms, tests 395ms, environment 0ms)
+
+---- end of output
+WALL SECONDS: 1
+RC: 0

@@ -1,0 +1,20 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 6bbb2f02f2a3f623fdbfc168df18eac21c639bc1
+TREE: b498c4feec6e221baf94b73f5d76a7ce2f8eb342
+FREE MB AT START: 867
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 1:44:20 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn sh -c echo "SOUND_CREDENTIAL: ${SOUND_CREDENTIAL+SET}${SOUND_CREDENTIAL-unset}"; echo "interfaces (/proc/net/dev):"; tail -n +3 /proc/net/dev | cut -c1-8; echo "interfaces that are up: $(grep -l up /sys/class/net/*/operstate 2>/dev/null | wc -l)"; getent hosts github.com; echo "getent hosts github.com: rc $?"; getent hosts api.elevenlabs.io; echo "getent hosts api.elevenlabs.io: rc $?"; git ls-remote origin refs/heads/main 2>&1 | head -2; echo "git ls-remote origin: rc $?"
+---- output
+SOUND_CREDENTIAL: unset
+interfaces (/proc/net/dev):
+    lo: 
+interfaces that are up: 1
+getent hosts github.com: rc 2
+getent hosts api.elevenlabs.io: rc 2
+fatal: unable to access 'https://github.com/BrandonChurch93/Swamp-Temple-Expedition/': Could not resolve proxy: agent-proxy.perplexity.ai
+git ls-remote origin: rc 0
+---- end of output
+WALL SECONDS: 0
+RC: 0
