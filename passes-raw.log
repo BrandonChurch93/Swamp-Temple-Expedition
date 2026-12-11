@@ -1,0 +1,119 @@
+WHO: look_builder
+WHEN: Thu Dec 10 19:37:05 MST 2026
+HEAD: 579b3f4cb4c6ca11de95f342cb42a4c52680c07d (main's head, before the change)
+FREE MB: disk 934, shared memory 3640
+COMMAND: npx vite build --outDir /dev/shm/look/build-before
+✓ 200 modules transformed.
+✓ built in 32.11s
+FILES: 697
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 19:43:07 MST 2026
+HEAD: 579b3f4cb4c6ca11de95f342cb42a4c52680c07d with the change in src/world/outside.ts in the working tree (branch agent/look-passes)
+FREE MB: disk 934, shared memory 3300
+COMMAND: npx vite build --outDir /dev/shm/look/build-after
+✓ 200 modules transformed.
+✓ built in 28.92s
+FILES: 697
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 19:58:17 MST 2026
+HEAD: 931826e7a6474c5f30a83c8fc769aef9d66707bb
+COMMAND: npx tsc --noEmit -p .
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 19:58:21 MST 2026
+HEAD: 931826e7a6474c5f30a83c8fc769aef9d66707bb
+COMMAND: node tools/parts.mjs --check
+hash  passes        spider.legs: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.main: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.other: 2 of its 2 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.machete: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.sheath: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.lantern: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.beltHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.postHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not p
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 19:58:36 MST 2026
+HEAD: 931826e7a6474c5f30a83c8fc769aef9d66707bb
+COMMAND: npx vitest run --reporter=default tests/world tests/core/standins.test.ts
+ ✓ |others| tests/world/room-roof.test.ts (5 tests) 59ms
+ ✓ |others| tests/world/low-mist.test.ts (5 tests) 35ms
+ ✓ |others| tests/world/laid.test.ts (3 tests) 26ms
+ ✓ |others| tests/world/tables.test.ts (2 tests) 300ms
+ ✓ |others| tests/world/silt-soft.test.ts (3 tests) 26ms
+ ✓ |others| tests/world/over-air.test.ts (2 tests) 5ms
+
+ Test Files  34 passed (34)
+      Tests  382 passed (382)
+   Start at  02:58:37
+   Duration  15.26s (transform 2.98s, setup 0ms, import 14.05s, tests 23.59s, environment 8ms)
+
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 2026, between 7:38 PM and 7:46 PM MST
+HEAD: main's head 579b3f4cb4c6ca11de95f342cb42a4c52680c07d, built to /dev/shm/look/build-before (first read)
+COMMAND: node out/work/page/sums.mjs /dev/shm/look/build-before out/work/page/sums-before.json landing,crossing 0,7   (capture, scene=world, tier=rough, 480x270; loadTake, frame(index), pixels(); the bytes are summed and hashed in node; no file of a frame is written, no picture opened)
+SUM preset=landing frame=0 world=true commit=579b3f4cb 480x270 bytes=388800 sum=29055510 sha256=e9d7929e5cd4750ec8140031f70adf1c3f1e579873de187d08acf7debcfd3a36
+SUM preset=landing frame=7 world=true commit=579b3f4cb 480x270 bytes=388800 sum=30963378 sha256=3c93b00da7cc14f4a5479f863bccda73e5e91a172274a88faa02c2111edec5f1
+SUM preset=crossing frame=0 world=true commit=579b3f4cb 480x270 bytes=388800 sum=28599302 sha256=5149ba8196ba91e9aa073daac4292547321f91ccf13ad1f3d4a4a24b626ecddd
+SUM preset=crossing frame=7 world=true commit=579b3f4cb 480x270 bytes=388800 sum=28542319 sha256=cba9b804ec4ec54a424007882bc5ab1dd316d17fc27e6b45169b49ec291b405b
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 2026, between 7:38 PM and 7:46 PM MST
+HEAD: main's head 579b3f4cb4c6ca11de95f342cb42a4c52680c07d, built to /dev/shm/look/build-before (second read of the same site: is the frame the same twice?)
+COMMAND: node out/work/page/sums.mjs /dev/shm/look/build-before out/work/page/sums-before2.json landing,crossing 0,7   (capture, scene=world, tier=rough, 480x270; loadTake, frame(index), pixels(); the bytes are summed and hashed in node; no file of a frame is written, no picture opened)
+SUM preset=landing frame=0 world=true commit=579b3f4cb 480x270 bytes=388800 sum=29055510 sha256=e9d7929e5cd4750ec8140031f70adf1c3f1e579873de187d08acf7debcfd3a36
+SUM preset=landing frame=7 world=true commit=579b3f4cb 480x270 bytes=388800 sum=30963378 sha256=3c93b00da7cc14f4a5479f863bccda73e5e91a172274a88faa02c2111edec5f1
+SUM preset=crossing frame=0 world=true commit=579b3f4cb 480x270 bytes=388800 sum=28599302 sha256=5149ba8196ba91e9aa073daac4292547321f91ccf13ad1f3d4a4a24b626ecddd
+SUM preset=crossing frame=7 world=true commit=579b3f4cb 480x270 bytes=388800 sum=28542319 sha256=cba9b804ec4ec54a424007882bc5ab1dd316d17fc27e6b45169b49ec291b405b
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 2026, between 7:38 PM and 7:46 PM MST
+HEAD: 579b3f4cb4c6ca11de95f342cb42a4c52680c07d with the change of ebbd1ba5d in the working tree, built to /dev/shm/look/build-after
+COMMAND: node out/work/page/sums.mjs /dev/shm/look/build-after out/work/page/sums-after.json landing,crossing 0,7   (capture, scene=world, tier=rough, 480x270; loadTake, frame(index), pixels(); the bytes are summed and hashed in node; no file of a frame is written, no picture opened)
+SUM preset=landing frame=0 world=true commit=579b3f4cb 480x270 bytes=388800 sum=29055510 sha256=e9d7929e5cd4750ec8140031f70adf1c3f1e579873de187d08acf7debcfd3a36
+SUM preset=landing frame=7 world=true commit=579b3f4cb 480x270 bytes=388800 sum=30963378 sha256=3c93b00da7cc14f4a5479f863bccda73e5e91a172274a88faa02c2111edec5f1
+SUM preset=crossing frame=0 world=true commit=579b3f4cb 480x270 bytes=388800 sum=28599302 sha256=5149ba8196ba91e9aa073daac4292547321f91ccf13ad1f3d4a4a24b626ecddd
+SUM preset=crossing frame=7 world=true commit=579b3f4cb 480x270 bytes=388800 sum=28542319 sha256=cba9b804ec4ec54a424007882bc5ab1dd316d17fc27e6b45169b49ec291b405b
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 2026, 7:46 PM to 7:58 PM MST
+HEAD: before = 579b3f4cb4c6ca11de95f342cb42a4c52680c07d; after = 579b3f4cb4c6ca11de95f342cb42a4c52680c07d with the change of ebbd1ba5d
+COMMAND: out/work/page/run-pair.sh 40   (landing, rough, 160x90, live; script time by the thread's clock, TD=threadTicks; before, after, before, after; one page at a time)
+TURN before-1 SITE /dev/shm/look/build-before
+CELL preset=landing tier=rough rc=0 load=84 seam=1665 ready=11345 ms size=160,90 | AT REST: 19 frames, mean 2188.2 ms (0.5 a second), median 2173.9, p95 2354.1, worst 2354.1, script 53.3 ms a frame, tasks 56.0; shown 21 | TURNING: 19 frames, mean 2176.2 ms (0.5 a second), median 2161.1, p95 2296.2, worst 2296.2, script 49.5 ms a frame, tasks 53.2; shown 22
+BROWSER Chromium 159.0.8154.6 (Playwright build 1255, shell); software drawing (ANGLE, Vulkan SwiftShader)
+TURN after-1 SITE /dev/shm/look/build-after
+CELL preset=landing tier=rough rc=0 load=63 seam=1188 ready=6310 ms size=160,90 | AT REST: 18 frames, mean 2231.1 ms (0.4 a second), median 2230.6, p95 2352.3, worst 2352.3, script 42.1 ms a frame, tasks 44.7; shown 20 | TURNING: 18 frames, mean 2235.7 ms (0.4 a second), median 2239.4, p95 2352.9, worst 2352.9, script 37.9 ms a frame, tasks 41.4; shown 21
+BROWSER Chromium 159.0.8154.6 (Playwright build 1255, shell); software drawing (ANGLE, Vulkan SwiftShader)
+TURN before-2 SITE /dev/shm/look/build-before
+CELL preset=landing tier=rough rc=0 load=75 seam=1603 ready=59735 ms size=160,90 | AT REST: 19 frames, mean 2162.8 ms (0.5 a second), median 2146.0, p95 2340.2, worst 2340.2, script 54.7 ms a frame, tasks 58.7; shown 21 | TURNING: 19 frames, mean 2200.6 ms (0.5 a second), median 2209.0, p95 2247.9, worst 2247.9, script 54.4 ms a frame, tasks 57.0; shown 22
+BROWSER Chromium 159.0.8154.6 (Playwright build 1255, shell); software drawing (ANGLE, Vulkan SwiftShader)
+TURN after-2 SITE /dev/shm/look/build-after
+CELL preset=landing tier=rough rc=0 load=101 seam=1326 ready=10465 ms size=160,90 | AT REST: 19 frames, mean 2183.0 ms (0.5 a second), median 2184.7, p95 2292.4, worst 2292.4, script 38.7 ms a frame, tasks 40.9; shown 21 | TURNING: 19 frames, mean 2218.5 ms (0.5 a second), median 2226.1, p95 2305.1, worst 2305.1, script 37.6 ms a frame, tasks 41.1; shown 22
+BROWSER Chromium 159.0.8154.6 (Playwright build 1255, shell); software drawing (ANGLE, Vulkan SwiftShader)
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 19:59:13 MST 2026
+HEAD: 931826e7a6474c5f30a83c8fc769aef9d66707bb
+COMMAND: git push origin agent/look-passes
+origin/agent/look-passes = 931826e7a6474c5f30a83c8fc769aef9d66707bb
+RC: 0
