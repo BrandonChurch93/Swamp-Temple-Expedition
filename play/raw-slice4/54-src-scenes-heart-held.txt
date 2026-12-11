@@ -1,0 +1,31 @@
+WHO: /root/tools_builder
+HEAD: 609b3e776dda2c86e8b919e66a4d820374f52740
+TREE: 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a
+BUILD MODE: working (npm run build -- --mode working, once, RC 0)
+PROOF SWITCH: not on: the file's own text does not ask the address word catchup (0 lines); none set by me
+FREE MB AT START: 712
+TIME: 11:10:05 AM MT, Dec 11, 2026
+COMMAND: npm test -- src/scenes/heart/held.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/heart/held.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+[90mstdout[2m | src/scenes/heart/held.test.ts[2m > [22m[2mthe far half for a person who holds W: held nowhere (notes n3920, n3937)[2m > [22m[2mW at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S
+[22m[39mHELD-FAR 144 walks from 6 starts (roots, flooded, sideroom, heart, roots.rears, setback.roots.cutWebs): 142 come to stand, 2 are set back, 0 still walk after 3000 ticks; 0 held where no sidestep frees him
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/heart/held.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 48948[2mms[22m[39m
+     [33m[2m✓[22m[39m W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S [33m 47434[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: with sides on three sides of a start he is held at the one heading that faces them, S freeing him; with sides all round, at every heading, for good [33m 1312[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 18:10:05
+[2m   Duration [22m 50.32s[2m (transform 611ms, setup 0ms, import 1.20s, tests 48.95s, environment 0ms)[22m
+
+---- end of output
+WALL SECONDS: 51
+RC: 0

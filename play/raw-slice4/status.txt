@@ -1,0 +1,15 @@
+MEMORY DISK FREE MB BEFORE BUILD: 3979
+FREE BEFORE BUILD: 712
+00-build-working RC 0 seconds 9 free 712
+FREE AFTER BUILD: 712
+51-src-scenes-escape-site-config RC 0 seconds 2 free 712
+52-tests-scenes-near-held RC 0 seconds 138 free 712
+54-src-scenes-heart-held RC 0 seconds 51 free 712
+57-tests-hands-route-hands RC 0 seconds 46 free 712
+58-src-scenes-escape-gap-angles RC 0 seconds 35 free 712
+59-src-scenes-escape-gap-leads RC 0 seconds 51 free 712
+60-src-walk-person-coarse RC 0 seconds 298 free 712
+MEMORY DISK FREE MB AT END: 3979
+FREE LEAST: 547
+FREE AT END: 712
+DONE

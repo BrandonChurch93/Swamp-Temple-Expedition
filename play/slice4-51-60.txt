@@ -1,0 +1,53 @@
+The slow set on the candidate 609b3e776: the slice of tools (n4170 to n4173), Dec 11, 2026, 11:07 to 11:18 AM MT
+Written 11:18 AM MT. Plain list differs in the notices text alone.
+
+Head 609b3e776dda2c86e8b919e66a4d820374f52740 (main, the candidate), detached, tree clean by git status
+(0 lines before the run and 0 after). Tree 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a, the deputy's of n4172.
+tests/SLOW-SET.txt on that head has 60 files, comment lines not counted. Tools was given 51, 52, 54 and 57 to
+60 (n4171, n4172). File 50 (tests/hands/reading.test.mjs) went to hands and is NOT RUN here.
+
+The way (MEASURED): npm run build -- --mode working once, RC 0, built in 7.88 s, 9 s wall. Then each file
+once, in the list's order, by npm test -- <file>, the exit code caught. No switch and no variable was set by
+me. Nothing was run twice. Nothing was mended. Nothing was removed.
+
+The table (MEASURED, made from the raw logs by play/raw-slice4/slice4-table.py.txt)
+  place  file                                    RC  count line (files; cases)           seconds (vitest / wall)
+  51     src/scenes/escape/site-config.test.ts   0   1 passed (1); 4 passed (4)          1.44 / 2
+  52     tests/scenes/near-held.test.ts          0   1 passed (1); 3 passed (3)          137.49 / 138
+  54     src/scenes/heart/held.test.ts           0   1 passed (1); 4 passed (4)          50.32 / 51
+  57     tests/hands/route-hands.test.ts         0   1 passed (1); 13 passed (13)        45.47 / 46
+  58     src/scenes/escape/gap-angles.test.ts    0   1 passed (1); 5 passed (5)          34.26 / 35
+  59     src/scenes/escape/gap-leads.test.ts     0   1 passed (1); 4 passed (4)          50.74 / 51
+  60     src/walk/person-coarse.test.ts          0   1 passed (1); 5 passed (5)          296.53 / 298
+  7 files, 38 cases counted green, 0 files with RC not 0.
+  Seven files, 38 of 38 cases, no red.
+
+The proof switch (the address word catchup): not on in any of the seven. No file of the seven asks it in its
+own text (0 lines each, counted by grep for catchup and CATCH_UP); none was set by me. Each log says so.
+
+The disk (MEASURED, sampled five times a second by the run's script; free-falls.txt holds each new least)
+  before the build 712 MB. In the build, from 11:07:40 to 11:07:42 AM MT: 701, 681, 661, 641, 616, 596, 570,
+  550, 547. The least of the whole run is 547 MB, in the build, under 600 and over the 350 of n4171.
+  After the build 712 MB; at the end of each of the seven files 712 MB; at the end 712 MB.
+  The memory disk (/dev/shm): 3,979 MB free before the build and 3,979 MB at the end.
+
+The build's plain list (MEASURED, by the two commands of n4116): dist/ holds 703 files, the deputy's count.
+  mine    08fbf6e19011e211a5cbd7464e247f663bd8a52eb465ae908e0b55911963dd3d
+  deputy  107c2d69263da62ffd4a5782326461506bebd1775a0414555ca404c28b874efb (n4173)
+  Not the same, by one file: THIRD-PARTY-NOTICES.txt. The proof (MEASURED): a copy of my notices with 9 bytes
+  a module taken off three "In the built scripts" lines (21: 35538 to 35529; 125: 449933 to 449924; 811:
+  1029932 to 1029878, 6 modules), its sum put in a copy of my plain list, gives a list whose sum is
+  107c2d69263da62ffd4a5782326461506bebd1775a0414555ca404c28b874efb
+  which is the deputy's to the last digit. So the other 702 lines are the same and the notices differ in those
+  three counts alone, as on c7636729f. DEDUCED, as then: my tree's packages are links three folders up,
+  "../../../", 9 characters a module; my tree's, not the head's.
+  The list summed again after the seven files: the same sum, so no file of the seven changed dist/.
+  Files: play/raw-slice4/plain-tools-609b3e776.txt, plain-as-if-not-linked.txt,
+  notices-as-if-not-linked-against-mine.diff.
+
+Left as it was: out/work/test-core-hint-session/dist in that tree, a link to dist/. No file of the seven
+reads it.
+
+The raw logs: play/raw-slice4/ on this branch, one file per command (WHO, HEAD, TREE, BUILD MODE, PROOF
+SWITCH, FREE MB AT START, TIME, COMMAND, the output, WALL SECONDS, RC), with status.txt, free-least.txt,
+free-falls.txt and the script as it ran (slice4-run.sh.txt).
