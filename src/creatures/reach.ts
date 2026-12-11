@@ -40,5 +40,6 @@ export function spiderShapes(slot: SpiderSlot, tick: number, world: World, pose:
 /** Every body of a state that can be hit or lit. */
 export function bodyShapes(state: WorldState, world: World): BodyShape[] {
   const spider = state.slots[SPIDER] as SpiderSlot | undefined;
-  return spider ? spiderShapes(spider, state.tick, world) : [];
+  // A spider the flood has taken (./spider/rig.ts, `taken`) is no body to hit or to light.
+  return spider && !spider.taken ? spiderShapes(spider, state.tick, world) : [];
 }
