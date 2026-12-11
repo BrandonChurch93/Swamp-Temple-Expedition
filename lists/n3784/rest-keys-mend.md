@@ -29,3 +29,13 @@
 - What it means for the keys work: the person by keys failed at the same place (the last hit on the spider),
   and I had laid it to the keys. Part or all of it is main's.
 - Left red, as the rule has it. Nothing of the case is changed.
+
+## Which batch (added 7:46 PM MT, Dec 10)
+
+- MEASURED on c00c4f292 (the mend with main 579b3f4cb in it; person-case-c00c4f292.txt): 5 of 8, RC 1, the same three lines.
+- MEASURED on that head with src/creatures/spider/rig.ts and system.ts put as at ae332ee5c (before batch 44) and
+  nothing else changed (person-pin-without-44.txt): 8 of 8, RC 0. So it is batch 44 (creatures' spider mends).
+  Batches 43 and 45 were not run alone; with 44's two files out, the case is green with both in.
+- The two files were put back as on the head after the run; nothing of it is committed.
+- Which of batch 44's three mends does it: NOT MEASURED. A guess only: the sweep (a hit by the blade's path within
+  reach at whatever speed) counts a hit for the person's hand at a tick the take's hand has none.
