@@ -1,0 +1,16 @@
+import { readWalkSources } from '../../../src/walk/sources-node.ts';
+import { makeWorld } from '../../../src/walk/state.ts';
+import { gatherSystems } from '../../../src/walk/systems.ts';
+import { placesOf, reachOf } from '../../../src/scenes/logrun/system.ts';
+
+// Where the ropes can be cut from: the places of the log run's states, and what the machete reaches of each rope.
+export function probe(root: string): string[] {
+  const world = makeWorld(readWalkSources(root), gatherSystems());
+  const out: string[] = [];
+  for (const p of placesOf(world.sources, world.table)) out.push(`place ${p.state}: ${JSON.stringify(p.shape).slice(0, 300)}`);
+  for (const down of [[], [0], [0, 1]]) {
+    const slot = { at: 'logrun.sill', down, dead: false } as any;
+    for (const r of reachOf(slot, world)) out.push(`down ${JSON.stringify(down)}: reach ${r.id} ${r.verb} ${r.thing} by ${r.by}: ${JSON.stringify(r.shape).slice(0, 300)}`);
+  }
+  return out;
+}

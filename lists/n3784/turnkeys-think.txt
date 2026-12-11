@@ -1,0 +1,6 @@
+rest key presses 0 ; segments 1
+head tilt range deg [-49.56, 42.0]
+A. no rest key used, hands brought back by the mouse: pointer x needed px [-964, 1416] ; y with the tilt by the mouse [-1068, 1357] ; y with the tilt by keys [-1416, 1416]
+B. pointer brought to the middle before each rest: segments whose pointer leaves +-640 x: 1 ; +-360 y, tilt by mouse: 1 ; +-360 y, tilt by keys: 1
+   widest x span 2380 tallest y span, tilt by mouse 2425 tilt by keys 2832
+   ticks 0 to 41152 ending in escape.away : x span 2380 far 1416 ; y span tilt by mouse 2425 far 1357 ; y span tilt by keys 2832 far 1416

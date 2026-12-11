@@ -26,9 +26,15 @@ in the take's order, ending in `escape.away` at tick 40,483; 127,176 events; pag
 RC 0. Browser: headless shell, build 1255, Chromium 159.0.8154.6. Free before: 636 MB of disk, 6,696 MB of memory.
 
 Run 2: the site built again from `c416186c` (main `c636f3d40`, which has tools' hint line in the page, and this
-commit): build rc 0, 340 MB, 697 files (`page-build-c416186c.txt`). Its log is `page-whole-c416186c.txt` when it ends.
+commit): build rc 0, 340 MB, 697 files (`page-build-c416186c.txt`). Log `page-whole-c416186c.txt`: 41,152 of 41,152
+ticks, no tick differing, all 60 states, `escape.away` at tick 40,483, 127,176 events, page errors 0, 813.0 s for the
+ticks, 816.4 s for the page, RC 0.
 Main has since gained batch 39 (`a12dcf201`: far's mercy in the escape, `src/scenes/escape/system.ts` and the config),
-which is in neither build. The branch's head `290bf503` holds it: tsc rc 0, `parts.mjs --check` rc 0, the person case
+which is in neither build.
+
+Run 3 (added 6:59 PM MT): the site built from main's head `2ca14f095` (batches 39 to 42 in it; this branch
+fast-forwarded to it): build rc 0, 340 MB, 697 files (`page-build-2ca14f095.txt`); begun 6:58 PM MT; its log is
+`page-whole-2ca14f095.txt` when it ends. The branch's head `290bf503` holds it: tsc rc 0, `parts.mjs --check` rc 0, the person case
 8 of 8 (`tsc-parts-case-290bf503.txt`). A run on a later build is one command and about a quarter of an hour.
 
 ### How capture takes the keys and the mouse, against live (by reading)
@@ -72,9 +78,15 @@ finding about the state.
 | `escape.behindHallDoor` | tick 37374 | yes, `escape.hallDoor` 37610 | yes: `escape.away` at 40833, set beside 0 |
 | `escape.behindStairTop` | tick 36290 | yes, `escape.stairTop` 36617 | not shown: the list ends in `escape.logrun` |
 | `escape.behindFarDoor` | tick 35195 | yes, `escape.farDoor` 35430 | not shown: the list is set back once after it (the detour and its wait were 540 ticks), and the rest no longer fits |
-| `sideroom.cellFoot` | on the list of case `catch3` at tick 33855 (leaving `flooded.catch3` brought the room back to `flooded.foot`); the follower was set beside 0 times on that list, refused by the table 288 times | yes, `flooded.foot` 36731 | not shown: the rings are to be pulled again, which the rest of the take does not do |
-| `sideroom.readFoot`, `sideroom.cellCatch1..3`, `sideroom.readCatch1..3` | NOT MEASURED: my `walk to` on the floor from `flooded.foot`, `flooded.catch1` and `flooded.catch2` did not come to the side doorway (it is reached from the ledge) | | |
-| `logrun.cut2`, `logrun.cut3`, `logrun.logs2` | NOT MEASURED: the take cuts one rope; no list of mine cuts the second or third | | |
+| `sideroom.cellFoot` | tick 26122 (case `footAlong`: along the take's own way to the side doorway, no ring pulled) | yes, `flooded.foot` 26218 | yes: `escape.away`, set beside 0 |
+| `sideroom.cellCatch1` | tick 26940 (case `catch1Along`) | yes, `flooded.catch1` 27036 | not shown: the list ends in `flooded.catch1` (the rest no longer fits) |
+| `sideroom.cellCatch2` | tick 27318 (case `catch2Along`) | yes, `flooded.catch2` 27414 | yes: `escape.away`; set beside 1, astray 1 |
+| `sideroom.cellCatch3` | NOT MEASURED: in my case `catch3` the hands' closing again pulled a ring out of its turn and the room fell back to `flooded.foot` (from where he came to `sideroom.cellFoot` at 33855 and out at 36731) | | |
+| `sideroom.readFoot` | tick 26890 (case `footRead`: in the cell, the take's own ticks of its reading) | yes, `flooded.foot` 27124 | yes: `escape.away`, set beside 0 |
+| `sideroom.readCatch1` | tick 27719 (case `catch1Read`) | yes, `flooded.catch1` 27954 | not shown: the list ends in `flooded.catch1` (the rest no longer fits; the table offers the rings there as before) |
+| `sideroom.readCatch2` | tick 28088 (case `catch2Read`) | yes, `flooded.catch2` 28322 | yes: `escape.away`; set beside 1, astray 1 |
+| `sideroom.readCatch3` | NOT MEASURED (as `sideroom.cellCatch3`) | | |
+| `logrun.cut2`, `logrun.cut3`, `logrun.logs2` | not come to. One try (case `rope2`, `detour-rope2-1.txt`): after the take's cut, from the sill (feet at z -0.84) the main hand with the machete reached toward the second rope; the list and the follower both stayed in `logrun.cut1`. By the numbers (`rope-probe.txt`; DERIVED, not a run): the table offers the cut only on the sill, whose place ends at z -1.0; what the machete reaches of the second rope begins at z -3.4, 2.4 m further in, before its margin of half a body's width (0.2 m); a desktop hand reaches 0.9 m and the blade is 0.45 m. A step toward the rope puts him in `logrun.logs1`, where no cut is offered. So a second rope looks out of a person's reach; the take does not need it. Walk's own table and the log run's places are in it: named, not mended. | | |
 
 No state measured is one he cannot leave.
 

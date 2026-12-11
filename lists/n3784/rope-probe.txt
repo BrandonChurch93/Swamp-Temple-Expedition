@@ -1,0 +1,14 @@
+place logrun.sill: {"kind":"box","centre":[0,1.7000000000000002,-0.6],"size":[3.7,4,0.8],"turnYDeg":0}
+place logrun.logs: {"kind":"box","centre":[0,1.7000000000000002,-4.35],"size":[3.7,4,6.7],"turnYDeg":0}
+place logrun.cut1: {"kind":"box","centre":[0,1.7000000000000002,-0.6],"size":[3.7,4,0.8],"turnYDeg":0}
+place logrun.logs1: {"kind":"box","centre":[0,1.7000000000000002,-4.35],"size":[3.7,4,6.7],"turnYDeg":0}
+place logrun.cut2: {"kind":"box","centre":[0,1.7000000000000002,-0.6],"size":[3.7,4,0.8],"turnYDeg":0}
+place logrun.logs2: {"kind":"box","centre":[0,1.7000000000000002,-4.35],"size":[3.7,4,6.7],"turnYDeg":0}
+place logrun.past: {"kind":"box","centre":[0,1.7000000000000002,-10.35],"size":[3.7,4,5.3],"turnYDeg":0}
+down []: reach logrun.spiked-log-1 cut rope by tool: {"kind":"box","centre":[0,2.5375,-2.4],"size":[2.75,2.725,2.0000000000000004],"turnYDeg":0}
+down []: reach logrun.spiked-log-2 cut rope by tool: {"kind":"box","centre":[0,2.4375,-4.4],"size":[2.75,2.9250000000000003,1.9999999999999996],"turnYDeg":0}
+down []: reach logrun.spiked-log-3 cut rope by tool: {"kind":"box","centre":[0,2.6375,-6.4],"size":[2.75,2.525,1.9999999999999996],"turnYDeg":0}
+down [0]: reach logrun.spiked-log-2 cut rope by tool: {"kind":"box","centre":[0,2.4375,-4.4],"size":[2.75,2.9250000000000003,1.9999999999999996],"turnYDeg":0}
+down [0]: reach logrun.spiked-log-3 cut rope by tool: {"kind":"box","centre":[0,2.6375,-6.4],"size":[2.75,2.525,1.9999999999999996],"turnYDeg":0}
+down [0,1]: reach logrun.spiked-log-3 cut rope by tool: {"kind":"box","centre":[0,2.6375,-6.4],"size":[2.75,2.525,1.9999999999999996],"turnYDeg":0}
+RC 0

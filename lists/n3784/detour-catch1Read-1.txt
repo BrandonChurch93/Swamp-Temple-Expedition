@@ -1,0 +1,12 @@
+the detour: 3422 ticks, and 178 waited to make it a whole number of swings of 180 ticks
+case catch1Read: leaves the take at tick 25740 in flooded.catch1 at [0.25,-32.69], 87 points, grips {"main":true,"other":false}
+list: 44752 ticks, ends flooded.catch1; stood after leaving: sideroom.cellCatch1@26940 sideroom.readCatch1@27719 flooded.catch1@27954
+list: set-backs 0; tool events after leaving: {"kind":"tool","tool":"machete","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"machete","place":"rides","how":"stowed"}
+list stands in sideroom.cellCatch1: true
+list stands in sideroom.readCatch1: true
+list ends with feet [1.85,-2.20,-35.30]; the points: [0.25,-32.69] [0.31,-32.69] [0.54,-32.66] [0.78,-32.64] [1.02,-32.62] [1.20,-32.69] [1.20,-32.85] [1.20,-33.10] [1.20,-33.34] [1.21,-33.58] [1.21,-33.82] [1.21,-34.06] [1.21,-34.30] [1.21,-34.54] [1.21,-34.78] [1.23,-35.02] [1.24,-35.25] [1.25,-35.49] [1.26,-35.73] [1.28,-35.96] [1.29,-36.20] [1.31,-36.44] [1.33,-36.68] [1.35,-36.91] [1.36,-37.05] [1.36,-37.05] [1.36,-37.05] [1.36,-37.05] [1.36,-37.05] [1.36,-37.05] [1.36,-37.05] [1.36,-37.05] [1.36,-37.05] [1.36,-37.05] [1.36,-37.06] [1.30,-37.26] [1.24,-37.49] [1.19,-37.67] [1.19,-37.67] [1.19,-37.67] [1.19,-37.67] [1.19,-37.67] [1.19,-37.67] [1.19,-37.67] [1.19,-37.67] [1.19,-37.67] [1.19,-37.67] [1.03,-37.77] [0.81,-37.86] [0.58,-37.90] [0.34,-37.94] [0.10,-37.98] [-0.13,-38.01] [-0.37,-38.04] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.51,-38.05] [-0.42,-38.19] [-0.28,-38.42] [-0.15,-38.63] [-0.19,-38.78] [-0.21,-38.75] [-0.26,-38.69] [-0.40,-38.53] [-0.56,-38.34] [-0.75,-38.13] [-0.95,-37.91] [-1.12,-37.72] [-1.29,-37.54] [-1.49,-37.33] [-1.68,-37.11] [-1.86,-36.92] [-2.09,-36.89] [-2.36,-36.87] [-2.64,-36.85] [-3.21,-36.80]; water null
+follower: set beside 0; take only: none
+follower: set-backs alone 0, astray 0, refused 0, farthest 0.194 m; ended flooded.catch1, the list flooded.catch1
+follower in sideroom.cellCatch1: person, his tick 26940, the list's 26940
+follower in sideroom.readCatch1: person, his tick 27719, the list's 27719
+RC 0

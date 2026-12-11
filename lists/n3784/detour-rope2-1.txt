@@ -1,0 +1,11 @@
+case rope2: leaves the take at tick 14460 in logrun.cut1 at [0.00,-0.84], 1 points, grips {"main":true,"other":true}
+list: 14665 ticks, ends logrun.cut1; stood after leaving: 
+list: set-backs 0; tool events after leaving: {"kind":"tool","tool":"machete","place":"rides","how":"stowed"} {"kind":"tool","tool":"disc","place":"hand","how":"picked up"} {"kind":"tool","tool":"disc","place":"done","how":"used"} {"kind":"tool","tool":"machete","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"down","how":"set down"}
+list stands in logrun.cut2: false
+list stands in logrun.logs1: false
+list ends with feet [0.00,0.00,-0.84]; the points: [0.00,-0.98]; water null
+follower: set beside 0; take only: none
+follower: set-backs alone 0, astray 0, refused 0, farthest 0.194 m; ended logrun.cut1, the list logrun.cut1
+follower in logrun.cut2: the list never stands in it
+follower in logrun.logs1: the list never stands in it
+RC 0

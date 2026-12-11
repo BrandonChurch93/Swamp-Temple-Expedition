@@ -21,7 +21,7 @@ export function probe(root: string, which = 'gate', restArg = 'rest'): string[] 
   inputs.forEach((given, k) => { s = stepState(world, s, given).state; feet.push([s.walker.feet[0], s.walker.feet[2]]); yaw.push(s.walker.rig.yawDeg); at.push(s.walker.table.at); if (!first.has(s.walker.table.at)) first.set(s.walker.table.at, k); });
   const backAlong = (from: number, to: number, every = 30): [number, number][] => { const pts: [number, number][] = []; for (let k = from; k > to; k -= every) pts.push(feet[k]); pts.push(feet[to]); return pts; };
   const fwdAlong = (from: number, to: number, every = 30): [number, number][] => backAlong(to, from, every).reverse();
-  const cases: Record<string, { leave: number; pts: [number, number][]; want: string[] }> = {};
+  const cases: Record<string, { leave: number; pts: [number, number][]; want: string[]; mid?: [number, number]; pts2?: [number, number][]; reach?: [number, number, number] }> = {};
   {
     // The three ways back at the gate: from the first standing tick in gate.socket back to the shallows where the disc lay, and out again.
     const leave = first.get('gate.socket')! + 30; const to = first.get('crossing.shallows')! + 600;
@@ -42,11 +42,20 @@ export function probe(root: string, which = 'gate', restArg = 'rest'): string[] 
     // To where the take turned aside (its last tick before sideroom.cell), into the cell, and back.
     const turn = door - 1;
     cases[name] = { leave, pts: [feet[turn - 120], feet[turn], feet[side], feet[turn], feet[turn - 120]], want: [cell] };
+    // The same, along the take's own way from there to where it turned aside (it pulls no ring on the way), and back along it.
+    // And with the journal read there: in the cell, the take's own ticks from its cell to a half second after its reading; then back.
+    cases[`${name}Read`] = { leave, pts: [...fwdAlong(leave, turn, 30), feet[side]], mid: [side + 1, first.get('sideroom.read')! + 30], pts2: [feet[side], ...backAlong(turn, leave, 30)], want: [cell, cell.replace('cell', 'read')] };
+    cases[`${name}Along`] = { leave, pts: [...fwdAlong(leave, turn, 30), feet[side], ...backAlong(turn, leave, 30)], want: [cell] };
   }
   for (const [name, door, after, want] of [['farDoor', 'escape.farDoor', 'escape.flooded', 'escape.behindFarDoor'], ['stairTop', 'escape.stairTop', 'escape.roots', 'escape.behindStairTop'], ['hallDoor', 'escape.hallDoor', 'escape.logrun', 'escape.behindHallDoor']] as const) {
     // In the escape: a second past the door, back along the take's own way to two seconds before the door, and out again.
     const leave = first.get(after)! + 60; const to = first.get(door)! - 120;
     cases[name] = { leave, pts: [...backAlong(leave, to, 10), ...fwdAlong(to, leave, 10)], want: [want] };
+  }
+  {
+    // The second rope from the sill's far edge, after the take's cut: the hand reached toward the near face of what the machete reaches of it.
+    const leave = first.get('logrun.cut1')! + 30;
+    cases.rope2 = { leave, pts: [[0, -0.98]], reach: [0, 1.6, -3.3], want: ['logrun.cut2', 'logrun.logs1'] };
   }
   const c = cases[which];
   if (!c) return [...out, `no case ${which}: ${Object.keys(cases).join(', ')}`];
@@ -54,6 +63,23 @@ export function probe(root: string, which = 'gate', restArg = 'rest'): string[] 
   const steps: ListStep[] = [{ do: 'ticks', inputs: inputs.slice(0, c.leave + 1) } as ListStep];
   for (const hand of ['main', 'other'] as const) if (g[hand]) steps.push({ do: 'grip', hand });
   for (const p of c.pts) steps.push({ do: 'walk to', p });
+  if (c.reach) {
+    steps.push({ do: 'turn to', yawDeg: yaw[first.get('logrun.past')!] } as ListStep);
+    steps.push({ do: 'look at', p: c.reach } as ListStep);
+    steps.push({ do: 'reach', hand: 'main', p: c.reach, seconds: 2 } as ListStep);
+    steps.push({ do: 'wait', seconds: 1 } as ListStep);
+    steps.push({ do: 'rest', hand: 'main' } as ListStep);
+  }
+  if (c.mid) {
+    steps.push({ do: 'turn to', yawDeg: yaw[c.mid[0] - 1] });
+    for (const hand of ['main', 'other'] as const) if (g[hand] && !inputs[c.mid[0]].grip[hand]) steps.push({ do: 'let go', hand });
+    for (const hand of ['main', 'other'] as const) if (!g[hand] && inputs[c.mid[0]].grip[hand]) steps.push({ do: 'grip', hand });
+    steps.push({ do: 'ticks', inputs: inputs.slice(c.mid[0], c.mid[1]) } as ListStep);
+    const e = inputs[c.mid[1] - 1].grip;
+    for (const hand of ['main', 'other'] as const) if (e[hand] && !g[hand]) steps.push({ do: 'let go', hand });
+    for (const hand of ['main', 'other'] as const) if (!e[hand] && g[hand]) steps.push({ do: 'grip', hand });
+    for (const p of c.pts2 ?? []) steps.push({ do: 'walk to', p });
+  }
   steps.push({ do: 'walk to', p: feet[c.leave] });
   steps.push({ do: 'turn to', yawDeg: yaw[c.leave] });
   if (restArg === 'rest') {
