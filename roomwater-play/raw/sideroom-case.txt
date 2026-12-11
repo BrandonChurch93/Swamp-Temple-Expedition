@@ -1,0 +1,28 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-10 05:51:59 PM MT
+HEAD: a6f99ce94de8c4fd9c9cb4559bde7c1cfd3058e2 (branch agent/roomwater-play); git status --short: 0 lines
+COMMAND: NO_COLOR=1 npx vitest run tests/scenes/room-water-sideroom.test.ts tests/scenes/room-water-flooded.test.ts --project others --reporter=verbose
+----
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/scenes/room-water-sideroom.test.ts > the side passage's water, drawn to play > stands in the layout as one water, at the flooded room's level, and meets the flooded room's water at the doorway with no gap 2ms
+ ✓ |others| tests/scenes/room-water-sideroom.test.ts > the side passage's water, drawn to play > is one flat stand-in sheet at the layout's level, as far as the layout's water reaches, at rest and at every state of the room, and the walk is handed the same water 32ms
+ ✓ |others| tests/scenes/room-water-sideroom.test.ts > the side passage's water, drawn to play > fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as built; a walk handed no water, or water lower 1ms
+ ✓ |others| tests/scenes/room-water-sideroom.test.ts > the side passage's water, waded > is waded as the table says: from the dry cell down the steps into it, to waist-deep before the doorway, and up again into the dry 74ms
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, drawn to play > stands in the layout as one water at the level the area names 2ms
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, drawn to play > is one flat stand-in sheet at the layout's level, as far as the layout's water reaches, at rest and at every state of the room, and the walk is handed the same water 38ms
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, drawn to play > fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as built; a walk handed no water, or water lower 2ms
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, waded > is waded as the table says: out of it up the stair and down again, waist-deep from the foot of the stair, along the path to the far door 344ms
+ ✓ |others| tests/scenes/room-water-sideroom.test.ts > the side passage's water, waded > fails on a broken copy: a passage whose walk is handed no water, and water half a metre lower 82ms
+ ✓ |others| tests/scenes/room-water-sideroom.test.ts > the side passage's water, waded > is one water with the flooded room's through the doorway: the way of the layout from the cell into the flooded room and back is waded without a dry tick under the level, and the table follows 472ms
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, waded > fails on a broken copy: a room whose walk is handed no water, water half a metre lower, water over half the room 555ms
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, waded > takes his head: eyes under its surface lead the table under, and eyes over it lead it up again 95ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  00:51:59
+   Duration  1.90s (transform 687ms, setup 0ms, import 1.39s, tests 1.70s, environment 0ms)
+
+----
+RC: 0

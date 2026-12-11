@@ -1,0 +1,24 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-10 05:51:18 PM MT
+HEAD: d34ff82ba5e9d4219654b5d4895ddfd840bddf84 (branch agent/roomwater-play); git status --short: 1 lines
+COMMAND: NO_COLOR=1 npx vitest run tests/scenes/zz-roomwater-figures.test.ts --project others
+----
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/scenes/zz-roomwater-figures.test.ts > figures
+FIG water {"part":"sideroom.water-in-the-side-passage","name":"Water in the side passage","levelY":-1.2,"min":[-4.1,-37.2],"max":[-2.0500000000000003,-36.2]} roomWater {"part":"flooded.water-of-the-flooded-room","name":"Water of the flooded room","levelY":-1.2,"min":[-2.05,-38.9],"max":[2.05,-30.1]}
+FIG alone {"faults":[],"wetTicks":283,"dryTicks":113,"fullSpeedTicks":282,"wadingCues":4,"edgeCues":["F10"],"deepestM":1.0000000000000002,"stood":["sideroom.cell"]}
+FIG joined {"faults":[],"wetTicks":1056,"dryTicks":199,"fullSpeedTicks":852,"wadingCues":16,"edgeCues":["F10","F10"],"deepestM":1.0000000000000002,"stood":["sideroom.cell","flooded.open","sideroom.cell","flooded.open"]}
+FIG cfg {"wadeFullDepthM":0.2,"wadeSpeedMps":0.7,"tickHz":60}
+
+ ✓ |others| tests/scenes/zz-roomwater-figures.test.ts (1 test) 417ms
+   ✓ figures  416ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:51:19
+   Duration  1.28s (transform 285ms, setup 0ms, import 689ms, tests 417ms, environment 0ms)
+
+----
+RC: 0
