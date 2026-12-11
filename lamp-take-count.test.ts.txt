@@ -1,0 +1,50 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { lightOf } from '../../src/hands/light.ts';
+import { handsOf } from '../../src/hands/shapes.ts';
+import { buildOf } from '../../src/perform/numbers.ts';
+import { perform } from '../../src/perform/take.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeWorld } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+import { areaAt, areasOf, carriedLightOf, flameAreaAt } from '../../src/world/index.ts';
+import { readLook } from '../../src/world/look.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const config = readRawConfig(root) as any;
+const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+const layout = read(config.world.layout.path);
+const look = readLook(read(config.look.file), config.look.lightGroups, layout.areas.map((a: any) => String(a.id)));
+const areas = areasOf(layout);
+const world = makeWorld(readWalkSources(root), gatherSystems());
+
+describe('probe', () => {
+  it('counts over the whole take', () => {
+    const name = buildOf(world).wholeTake;
+    let ticks = 0, withFlame = 0, span = 0, moved = 0;
+    const runs: string[] = []; let open: { from: number; to: number; key: string } | null = null;
+    const t0 = Date.now();
+    const run = perform(world, name, world.sources.config.seed, (_was: any, _inputs: any, state: any) => {
+      const tick = ticks++;
+      const flame = lightOf(world, handsOf(state));
+      if (!flame) return;
+      withFlame++;
+      const a = areaAt(areas, flame); const b = flameAreaAt(areas, flame);
+      if (a === b) { if (open) { runs.push(`${open.from}..${open.to} ${open.key}`); open = null; } return; }
+      span++;
+      const before = carriedLightOf(look, flame as any, a?.outside === false, a?.id ?? null) as any;
+      const after = carriedLightOf(look, flame as any, b?.outside === false, b?.id ?? null) as any;
+      const differs = before.strength !== after.strength || before.leastM !== after.leastM;
+      if (differs) moved++;
+      const key = `head ${areaAt(areas, state.walker.head.p)?.id} flame ${a?.id}->${b?.id} ${differs ? `MOVES ${before.strength}/${before.leastM} -> ${after.strength}/${after.leastM}` : 'same numbers'} at state ${state.walker?.table?.at ?? '?'}`;
+      if (open && open.key === key && open.to === tick - 1) open.to = tick; else { if (open) runs.push(`${open.from}..${open.to} ${open.key}`); open = { from: tick, to: tick, key }; }
+    }) as any;
+    if (open) runs.push(`${(open as any).from}..${(open as any).to} ${(open as any).key}`);
+    console.log(`TAKE ${name}: ticks ${ticks}, with a flame ${withFlame}, flame in the spanning box alone ${span}, numbers moved ${moved}, seconds ${((Date.now() - t0) / 1000).toFixed(1)}, keys ${Object.keys(run).join(',')}`);
+    console.log(runs.slice(0, 80).join('\n'));
+    expect(1).toBe(1);
+  }, 900000);
+});

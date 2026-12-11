@@ -1,0 +1,197 @@
+WHO: look_builder
+WHEN: Thu Dec 10 22:47:35 MST 2026
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 (main's head, with the new case tests/world/lamp-follow.test.ts in the working tree and no change to src/)
+COMMAND: npx vitest run --reporter=default tests/world/lamp-follow.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯ |others| tests/world/lamp-follow.test.ts (6 tests | 1 failed) 8639ms
+     ✓ has one box that holds other areas whole, and it is no room: every stand of the way is in an area of its own 123ms
+     ✓ is laid at the flame the hands hand in, at every stand from the landing to the escape, by the numbers of the area the walker stands in 40ms
+     ✓ hands no carried light where none is carried: the list is the one of a world without it 34ms
+     × keeps the outside's numbers for a walker who wades to the outer side of the crossing, where the flame leaves the crossing's box 1349ms
+     ✓ burns, tick by tick of a walk from every stand, by the numbers of the walker's own area or, at an opening, by those of the area the flame has reached  6276ms
+     ✓ steps at the side room's doorway from the room's own number to the flooded room's, and nowhere else on the way through  814ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/world/lamp-follow.test.ts > the carried light along the walk > keeps the outside's numbers for a walker who wades to the outer side of the crossing, where the flame leaves the crossing's box
+AssertionError: tick 1691: the head at 9.992769654049532, -0.5499999999999998, 38.24626631507496 in area 2a, the flame at 10.270924965954846, -1.0712899999999999, 37.999224572734 in no area but the box that spans the others: expected { strength: 12, leastM: 1.5 } to deeply equal { strength: 8, leastM: 3 }
+
+- Expected
++ Received
+
+  {
+-   "leastM": 3,
+-   "strength": 8,
++   "leastM": 1.5,
++   "strength": 12,
+  }
+
+ ❯ tests/world/lamp-follow.test.ts:104:183
+
+ ❯ walk tests/world/lamp-follow.test.ts:54:5
+ ❯ tests/world/lamp-follow.test.ts:99:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  05:47:35
+   Duration  10.60s (transform 810ms, setup 0ms, import 1.75s, tests 8.64s, environment 0ms)
+
+RC: 1
+
+WHO: look_builder
+WHEN: Thu Dec 10 22:50:15 MST 2026
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 (main's head; in the working tree the new case tests/world/lamp-follow.test.ts and the mend in src/world/index.ts)
+COMMAND: npx vitest run --reporter=default tests/world/zz-lamp-take.test.ts (the count over the whole take's ticks; the file is kept beside this log as lamp-take-count.test.ts.txt and is in no branch of the build; run at 10:49 PM MT)
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/world/zz-lamp-take.test.ts > probe > counts over the whole take
+TAKE whole: ticks 41152, with a flame 41152, flame in the spanning box alone 54, numbers moved 0, seconds 36.7, keys name,listFile,takeFile,list,take,report,lines,performer,played,told
+24202..24220 head 6 flame 9->6 same numbers at state roots.far
+24221..24238 head 9 flame 9->7 same numbers at state roots.far
+36062..36062 head 7 flame 9->7 same numbers at state escape.flooded
+36063..36070 head 9 flame 9->7 same numbers at state escape.stairTop
+36071..36078 head 9 flame 9->6 same numbers at state escape.stairTop
+
+ ✓ |others| tests/world/zz-lamp-take.test.ts (1 test) 36722ms
+     ✓ counts over the whole take  36720ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  05:49:23
+   Duration  38.64s (transform 997ms, setup 0ms, import 1.71s, tests 36.72s, environment 0ms)
+
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 22:50:15 MST 2026
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 (main's head; in the working tree the new case tests/world/lamp-follow.test.ts and the mend in src/world/index.ts)
+COMMAND: npx tsc --noEmit -p .
+tests/world/lamp-follow.test.ts(13,61): error TS2459: Module '"../../src/walk/state.ts"' declares 'WorldState' locally, but it is not exported.
+RC: 1
+
+WHO: look_builder
+WHEN: Thu Dec 10 22:50:17 MST 2026
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 (main's head; in the working tree the new case tests/world/lamp-follow.test.ts and the mend in src/world/index.ts)
+COMMAND: node tools/parts.mjs --check
+hash  passes        hands.postHook: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 22:50:42 MST 2026
+HEAD: d953d8e5515c47362228df92c169d7fd97d58530
+COMMAND: npx tsc --noEmit -p .
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 22:50:44 MST 2026
+HEAD: d953d8e5515c47362228df92c169d7fd97d58530
+COMMAND: npx vitest run --reporter=default tests/world/lamp-follow.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/world/lamp-follow.test.ts (7 tests) 8648ms
+     ✓ keeps the outside's numbers for a walker who wades to the outer side of the crossing, where the flame leaves the crossing's box  1401ms
+     ✓ burns, tick by tick of a walk from every stand, by the numbers of the walker's own area or, at an opening, by those of the area the flame has reached  6171ms
+     ✓ steps at the side room's doorway from the room's own number to the flooded room's, and nowhere else on the way through  814ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:50:45
+   Duration  10.55s (transform 801ms, setup 0ms, import 1.74s, tests 8.65s, environment 0ms)
+
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 22:50:56 MST 2026
+HEAD: d953d8e5515c47362228df92c169d7fd97d58530
+COMMAND: npx vitest run --reporter=default tests/world src/world tests/core/standins.test.ts tests/core/carried-light.test.ts tests/core/world-run.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/world/index.test.ts (37 tests) 3544ms
+     ✓ reads of the config the keys its list names and no other, and says which key a cut lacks  1602ms
+ ✓ |others| tests/world/inside.test.ts (19 tests) 5938ms
+     ✓ cuts a shaft by the edges of its own opening, on the face the light leaves by: inside the opening the light passes whole, outside it none, with a soft edge between, and a shaft in no opening stays a round cone (kit/addenda/014, rule 1; the lead's note n2350, point 4)  4032ms
+     ✓ lets the light of the log run's hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead's note n3043: the log run's shaft beside S06)  759ms
+ ✓ |others| tests/world/pool.test.ts (21 tests) 2035ms
+     ✓ is drawn twice for an eye over the water: first the room turned over at the water's line into the mirror, cut a little under that line, then the room with the look's sheets where the drawer's sheet lay; afterwards the group stands as it stood  329ms
+     ✓ stands as it stood also where the draw breaks  435ms
+     ✓ is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays  443ms
+     ✓ is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room  402ms
+ ✓ |others| tests/world/open-sky.test.ts (11 tests) 1922ms
+     ✓ lays the dome into the clean picture of that room alone, and takes it out again  746ms
+     ✓ cuts its light into rays by gaps that follow one another across the light's own way, on the surfaces and in the air alike, and keeps one round cone where no row stands (`inside.shaftSplitByFire`; beside S12: gold rays cut by the tree's crown)  320ms
+     ✓ lets that light down in shafts with an end before and behind where the row names gaps a second way, across the first (`crossEveryM`, `crossPassM`: the holes between the leaves of a crown; beside S12, whose shafts leave the near things unlit), in the lamp's sheet, in the air and on the specks alike; a light through an opening takes none  754ms
+ ✓ |others| tests/core/world-run.test.ts (23 tests) 1720ms
+     ✓ says a preset is built only where a folder hands in the floor it stands on, and says why where it is not  341ms
+     ✓ keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`)  600ms
+     ✓ hands over, as presets of their own names, the states the walk starts the world in by their names: each is built, makes its state, and every view of the config that names one finds it  313ms
+ ✓ |others| tests/world/air.test.ts (27 tests) 1654ms
+     ✓ gives one shaft a share of its own of that gain by the name of its opening, and leaves a shaft with no row as it stands (the lead's note n2940 of Dec 5, 2026, point 4: `inside.shaftMistTimesByFire`)  437ms
+     ✓ holds a share of a shaft's whole light in the mist between its rays, by its row's own number, and leaves the stone and a row without the number as they stand (the lead's note n3045 of Dec 5, 2026: the log run beside S06, whose rays stand in a glow of their own light; `haze01` of `inside.shaftSplitByFire`)  317ms
+ ✓ |others| tests/world/lamp-follow.test.ts (7 tests) 9914ms
+     ✓ keeps the outside's numbers for a walker who wades to the outer side of the crossing, where the flame leaves the crossing's box  1794ms
+     ✓ burns, tick by tick of a walk from every stand, by the numbers of the walker's own area or, at an opening, by those of the area the flame has reached  6996ms
+     ✓ steps at the side room's doorway from the room's own number to the flooded room's, and nowhere else on the way through  856ms
+ ✓ |others| tests/world/afloat.test.ts (11 tests) 1258ms
+     ✓ cover the water where a leaf lies and nowhere else, with a leaf's outline  1059ms
+ ✓ |others| tests/world/thrown.test.ts (11 tests) 1076ms
+     ✓ is set by the page each sample: in the room that holds water the pool lies at the water's top under the room's shaft with the file's share, reach and mesh, the mirror alone is drawn turned, and in a dry room nothing is thrown  465ms
+     ✓ takes the water's colour: three shares of the look file, each from 0 to 1 and one over 0, warm in the file (the water is brown); the pool's light is the shaft's times the share times the colour, and the page hands the file's colour on  322ms
+ ✓ |others| tests/world/shore.test.ts (4 tests) 927ms
+     ✓ is full at the foot of each trunk of the layout, falls with the distance, and is nothing beyond the reach  920ms
+ ✓ |others| tests/world/outside.test.ts (22 tests) 857ms
+     ✓ are closed tubes of triangles from under the water to their height, the foot wider than the trunk, every corner outside the box  312ms
+ ✓ |others| tests/world/maps.test.ts (21 tests) 511ms
+ ✓ |others| tests/world/surfaces.test.ts (71 tests) 471ms
+ ✓ |others| tests/world/water-drawn.test.ts (7 tests) 348ms
+ ✓ |others| tests/world/wear.test.ts (4 tests) 355ms
+     ✓ dresses the gate's roots, which their files name as the pale bark of the temple's roots, in a bark that is darker and warmer; the same name in another unit stays pale  312ms
+ ✓ |others| tests/world/spread.test.ts (4 tests) 380ms
+ ✓ |others| tests/world/by-place.test.ts (10 tests) 173ms
+ ✓ |others| tests/world/pits.test.ts (5 tests) 167ms
+ ✓ |others| tests/world/hollow.test.ts (3 tests) 170ms
+ ✓ |others| tests/world/runs.test.ts (4 tests) 154ms
+ ✓ |others| tests/world/look.test.ts (8 tests) 133ms
+ ✓ |others| tests/world/flood.test.ts (1 test) 208ms
+ ✓ |others| tests/world/exposure-blend.test.ts (3 tests) 92ms
+ ✓ |others| tests/world/glow.test.ts (9 tests) 95ms
+ ✓ |others| tests/core/standins.test.ts (28 tests) 116ms
+ ✓ |others| tests/world/rim-cone.test.ts (5 tests) 95ms
+ ✓ |others| tests/world/shafts.test.ts (2 tests) 58ms
+ ✓ |others| tests/world/coat-mirror.test.ts (4 tests) 82ms
+ ✓ |others| tests/world/wet-floor.test.ts (5 tests) 60ms
+ ✓ |others| tests/world/room-roof.test.ts (5 tests) 67ms
+ ✓ |others| tests/world/room-tint.test.ts (5 tests) 59ms
+ ✓ |others| tests/world/laid.test.ts (3 tests) 27ms
+ ✓ |others| tests/world/low-mist.test.ts (5 tests) 30ms
+ ✓ |others| tests/world/tables.test.ts (2 tests) 27ms
+ ✓ |others| tests/world/silt-soft.test.ts (3 tests) 26ms
+ ✓ |others| tests/world/over-air.test.ts (2 tests) 4ms
+ ✓ |others| tests/core/carried-light.test.ts (5 tests) 9ms
+
+ Test Files  37 passed (37)
+      Tests  417 passed (417)
+   Start at  05:50:56
+   Duration  20.30s (transform 3.33s, setup 0ms, import 14.51s, tests 34.76s, environment 3ms)
+
+RC: 0
+
+WHO: look_builder
+WHEN: Thu Dec 10 22:51:33 MST 2026
+HEAD: d953d8e5515c47362228df92c169d7fd97d58530
+COMMAND: node tools/parts.mjs --check
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC: 0
+
