@@ -70,3 +70,23 @@ the look's row their surface names, where today they would be flat squares.
 - A source's mesh casts and takes no shadow.
 - Engine's next item (the hook's word, the count) comes on a branch over 73e6fecd4; I merge it and rerun when engine
   mails its sha.
+
+## Added 5:55 AM MT, Dec 11, 2026 (the clock): with engine's next item, on a second branch
+
+- Engine mailed at 5:53 AM MT the head of its next item: agent/core-particles-standin
+  2de4a875579ddd5d90e08bafa6d1070861ace94f (three commits over 73e6fecd4; STATED by engine: not yet handed in, it
+  turns four lines of engine's own cases and waits for the lead's reading). It adds sourceDrawn?(source) to
+  src/core/look-hook.ts, and the drawer counts a part with a source the look answers anything but true for as a
+  stand-in's.
+- So that the head handed in (0008ac169) does not move while engine's item waits, the two stand together on a second
+  branch of mine: agent/look-particles-standin, head cd787841e05de55a1811d1518671397fae41eb75 = 0008ac169 with
+  2de4a8755 merged in (no rebase) and one commit of mine.
+- That commit: tests/world/flying-water.test.ts, 40 in, 2 out (the 2 out are two import lines of this same new file,
+  widened; no case changed), one case added (6 in all): with the look's own word, engine's drawer reads a part whose
+  sources name the torrents' row and foam as no stand-in, and a part with a source of another name as a stand-in's by
+  that one source alone. No code of the look changed: src/world is as at 0008ac169.
+- MEASURED at cd787841e (raw log look-particles-run3.log): tsc rc 0; 17 named files, 322 cases, rc 0 (flying-water 6,
+  tests/core/standins 39); node tools/parts.mjs --check rc 1 by the same 13 rows of engine's src/core/draw.ts
+  (STATED by engine: known to the helper, n4103; the register is written on the merged tree).
+- Engine's branch changes tests/core/page.test.mjs and src/capture/interface.ts; they are engine's, merged as they
+  stand, and the page file was not run by me.
