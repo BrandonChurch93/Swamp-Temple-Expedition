@@ -37,6 +37,12 @@ export interface TellRow {
   words: string;
   standIn: boolean;
   wordsFrom?: string;
+  /**
+   * The keys the sentence names, each as the page's list of keys names it (../capture/desktop.ts, DESKTOP_KEYS).
+   * A tell that names keys is given only where keys are in use: never in a headset (the lead's ruling of Dec 10,
+   * 2026, 7:43 PM MT, the deputy's note n3856). tests/core/hint-tell-form.test.ts holds the sentence to them.
+   */
+  keys?: readonly string[];
   /** Where the sentence is true only once code that is not this file's is on main: what it waits on. Read by no code. */
   waitsOn?: string;
 }
@@ -90,9 +96,10 @@ function tableOf(state: unknown): { at: string; tools: Record<string, string>; h
 /**
  * The tell of a state of the world, or null: the first tell whose states hold the table's state and whose count,
  * where it waits on one, the state's slot has reached. At once: a tell waits on no seconds. A state with no
- * table, no such slot or no such count gives none. It reads the state and changes nothing.
+ * table, no such slot or no such count gives none. In a headset (`inHeadset`) a tell that names keys is passed
+ * over: a headset has none of them. It reads the state and changes nothing.
  */
-export function tellLine(hints: Hints, state: unknown): string | null {
+export function tellLine(hints: Hints, state: unknown, inHeadset = false): string | null {
   const table = tableOf(state);
   if (table === null) return null;
   const slots = (state as { slots?: Record<string, Record<string, unknown> | undefined> | null }).slots;
@@ -100,7 +107,7 @@ export function tellLine(hints: Hints, state: unknown): string | null {
     const count = slots?.[when.slot]?.[when.count];
     return typeof count === 'number' && count >= when.atLeast;
   };
-  const row = (hints.tells ?? []).find((t) => t.states.includes(table.at) && (t.when === undefined || reached(t.when)));
+  const row = (hints.tells ?? []).find((t) => t.states.includes(table.at) && (t.when === undefined || reached(t.when)) && !(inHeadset && (t.keys?.length ?? 0) > 0));
   return row?.words ?? null;
 }
 
@@ -129,9 +136,12 @@ export class HintWatch {
     return hintLine(this.hints, table.at, doneByTools(this.hints, table.at, table.tools), (tick - this.sinceTick) / tickHz);
   }
 
-  /** What the line shows after a tick: the state's tell where it has one, else the sentence of the next owed act (`after`, which counts on either way). */
-  shown(state: unknown, tick: number, tickHz: number): string | null {
+  /**
+   * What the line shows after a tick: the state's tell where it has one, else the sentence of the next owed act
+   * (`after`, which counts on either way). `inHeadset`: a session in a headset runs, so no tell that names keys.
+   */
+  shown(state: unknown, tick: number, tickHz: number, inHeadset = false): string | null {
     const owed = this.after(state, tick, tickHz);
-    return tellLine(this.hints, state) ?? owed;
+    return tellLine(this.hints, state, inHeadset) ?? owed;
   }
 }

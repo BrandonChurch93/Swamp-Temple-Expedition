@@ -604,11 +604,12 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // one key starts the walk again from the start. A take that autopilot plays is held at its end, as before.
     // The line of the next owed act (../core/hint-line.ts), a desktop's in live alone and never under a take: after
     // the tick is made it reads the state and writes none. H hides it with the keys.
+    // While a session in a headset runs it gives no tell that names keys (the lead's ruling of 7:43 PM MT, Dec 10, 2026).
     const hint = desktop && mode === 'live' ? document.getElementById('hint') : null;
     if (hint) {
       const watch = new HintWatch();
       clock.onTick(() => {
-        const words = handed.loaded || run === null || document.getElementById('keys')?.hidden !== false ? null : watch.shown(run.state, run.tick, config.clock.tickHz);
+        const words = handed.loaded || run === null || document.getElementById('keys')?.hidden !== false ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null);
         hint.textContent = words ?? '';
         hint.hidden = words === null;
       });
