@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-gate-two, HEAD 43ce865823480f60f331fe90ee5864ec524e052b
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 3:26:36 AM MT, Dec 11; ended 3:26:39 AM MT, Dec 11
+what: n4077: tsc on group two merged over main 9828fd4f8, HEAD 43ce86582, tree 920aca547
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

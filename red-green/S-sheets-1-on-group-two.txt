@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-gate-two-sheets, HEAD 1264fc1172e0e7fd09f30bfc1680c1ae34eeeb46
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 3:50:08 AM MT, Dec 11; ended 3:52:35 AM MT, Dec 11
+what: n4089: the look's part case alone (PAGE_PART=world.look, by its title) on group two 43ce86582 merged with agent/core-look-sheets 2cab4b276
+command: npx vitest run tests/core/page.test.mjs -t a look is given its part in the address
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/page.test.mjs > the world on the page > a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part
+A part asked of the page, the part and the mark of a look at landing.test, the site as it ships: landing.swamp-water-landing; pieces 0, flaggedModels 0 (the page's list after the still); the record's standIn false.
+
+ ✓ |pages| tests/core/page.test.mjs (3 tests | 2 skipped) 142271ms
+     ✓ a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part  89190ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 2 skipped (3)
+   Start at  10:50:10
+   Duration  145.21s (transform 1.45s, setup 0ms, import 2.61s, tests 142.27s, environment 0ms)
+
+--- end of output ---

@@ -1,0 +1,1 @@
+03:53:04 avail 4782 MB, disk / 885 MB, /dev/shm 1609 MB, oom_kill 3
