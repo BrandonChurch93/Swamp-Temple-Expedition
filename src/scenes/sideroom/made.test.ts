@@ -14,6 +14,7 @@ import { thingsOf } from '../logrun/blockout.ts';
 import { drawing } from './draw.ts';
 import { bake, builtOf, greyOf, handedIn, handedInBy, madeBuildOf, madeFaults, withMade } from './made.ts';
 import { readsStandIn } from './made.ts';
+import { vi } from 'vitest';
 import { system, UNIT } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
@@ -37,6 +38,32 @@ const file = JSON.parse(readFileSync(resolve(__dirname, 'parts.json'), 'utf8')) 
 const waterParts = drawing.draw(undefined, 0, world).filter((t) => t.is === 'water').map((t) => t.part);
 const models = (list: DrawList): BuiltModel[] => list.flatMap((t) => (t.is === 'model' ? [t] : []));
 const sha = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
+/**
+ * The rows a case takes its waiting row from (the lead's ruling of Dec 11, 2026, 6:42 AM MT, in the deputy's note n4126).
+ * While a live row of the room waits and names a made file, they are the register file's own rows, as they stand. Only
+ * where none waits are they a copy in memory: the first row that reads built with a made file is turned back to waiting
+ * (its word and its making the first state, no script named). The file on disk is never written.
+ */
+function heldRows(rows: Row[]): { rows: Row[]; live: boolean } {
+  if (rows.some((row) => row.state === waits && handedIn.some((r) => r.part === row.id))) return { rows, live: true };
+  const turned = rows.findIndex((row) => row.state === built && handedIn.some((r) => r.part === row.id));
+  return { live: false, rows: rows.map((row, i) => (i === turned ? { ...row, state: waits, madeOf: { by: waits, files: [...row.madeOf.files] } } : row)) };
+}
+/**
+ * The room's drawing and its check as they read those rows: for the file's own rows the modules as loaded; for a copy,
+ * the same modules loaded anew with the copy in the place of `./parts.json`, so that a row of the copy is drawn and
+ * checked by the functions that draw and check a live row.
+ */
+async function roomOver(held: { rows: Row[]; live: boolean }): Promise<{ drawing: typeof drawing; madeFaults: typeof madeFaults }> {
+  if (held.live) return { drawing, madeFaults };
+  vi.resetModules();
+  vi.doMock('./parts.json', () => ({ default: { ...file, parts: held.rows } }));
+  const drawn = await import('./draw.ts');
+  const made = await import('./made.ts');
+  vi.doUnmock('./parts.json');
+  vi.resetModules();
+  return { drawing: drawn.drawing, madeFaults: made.madeFaults };
+}
 
 /** What a binary glTF 2 says of itself: its surface names and the box of its points, in the file's own frame. */
 function readGlb(path: string): { materials: string[]; min: number[]; max: number[]; posed: boolean } {
@@ -176,8 +203,12 @@ describe('the made shapes of the side room', () => {
     expect(file.unit).toBe(UNIT);
     expect(rowFaults(file.parts)).toEqual([]);
     expect(handedIn.length).toBe(bake.parts.length);
-    const first = file.parts.findIndex((row) => row.state === waits && handedIn.some((r) => r.part === row.id));
-    const withFirst = (change: (row: Row) => Row): Row[] => file.parts.map((row, i) => (i === first ? change(JSON.parse(JSON.stringify(row))) : row));
+    // The waiting row of the three broken copies below: a live one while the room has one, else the copy's (heldRows above). The copy is read by the same check as the file's rows, and is clean.
+    const held = heldRows(file.parts).rows;
+    expect(rowFaults(held)).toEqual([]);
+    const first = held.findIndex((row) => row.state === waits && handedIn.some((r) => r.part === row.id));
+    expect(first).toBeGreaterThan(-1);
+    const withFirst = (change: (row: Row) => Row): Row[] => held.map((row, i) => (i === first ? change(JSON.parse(JSON.stringify(row))) : row));
     expect(rowFaults(withFirst((row) => ({ ...row, state: built })))).not.toEqual([]);
     expect(rowFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, files: row.madeOf.files.filter((f) => f !== tablePath) } })))).not.toEqual([]);
     expect(rowFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, script: {} } })))).not.toEqual([]);
@@ -215,18 +246,21 @@ describe('the made shapes of the side room', () => {
     }
     expect(readsStandIn(`${handedIn[0].part}-never-made`, file)).toBe(false);
   });
-  it('calls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in', () => {
-    const list = drawing.draw(undefined, 0, world);
-    const stateOf = (part: string): string | undefined => file.parts.find((row) => row.id === part)?.state;
+  it('calls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in', async () => {
+    // The rows the case reads (heldRows above): the file's own while a live row waits; where none waits, the copy, drawn and checked over by the same modules.
+    const held = heldRows(file.parts);
+    const room = await roomOver(held);
+    const list = room.drawing.draw(undefined, 0, world);
+    const stateOf = (part: string): string | undefined => held.rows.find((row) => row.id === part)?.state;
     const flagged = models(list).find((m) => stateOf(m.part) === waits)!;
     const plain = models(list).find((m) => stateOf(m.part) === built)!;
     expect(flagged?.standIn).toBe(true);
     expect(plain?.standIn).toBe(false);
     const fault = (part: string): string[] => [`${part}: it is not drawn as its made file`];
     // As the page draws them each flag is its row's word, and the check finds nothing.
-    expect(madeFaults(sources, list)).toEqual([]);
+    expect(room.madeFaults(sources, list)).toEqual([]);
     // A file of a built row that carries the flag; a file of a row that reads stand-in that carries none.
-    expect(madeFaults(sources, list.map((t) => (t === plain ? { ...plain, standIn: true } : t)))).toEqual(fault(plain.part));
-    expect(madeFaults(sources, list.map((t) => (t === flagged ? { ...flagged, standIn: false } : t)))).toEqual(fault(flagged.part));
+    expect(room.madeFaults(sources, list.map((t) => (t === plain ? { ...plain, standIn: true } : t)))).toEqual(fault(plain.part));
+    expect(room.madeFaults(sources, list.map((t) => (t === flagged ? { ...flagged, standIn: false } : t)))).toEqual(fault(flagged.part));
   });
 });
