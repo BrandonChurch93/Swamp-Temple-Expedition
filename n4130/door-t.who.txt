@@ -1,0 +1,12 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 7dda55c2d6d695f2921540906d74cd5665386f16 on agent/scenes-far-bake; git status --short: ?? pipeline/blender/gate/round-door-shapes.py;?? pipeline/blender/gate/round-door.sh;
+COMMAND: bash pipeline/blender/gate/round-door.sh /home/user/workspace/ste /home/user/workspace/ste/out/work/n4118/door-t.tree /home/user/workspace/ste/out/work/n4118/door-t /home/user/tools-far/blender-4.5.17-linux-x64/blender (in out/work/wt-bake); env LANDING_NEAR= TAKE_OF=
+processes of earlier starts alive (pgrep count): 0
+free before: 727 MB
+START: 7:38:07 AM MT, Dec 11, 2026
+RC: 0
+END: 7:38:11 AM MT, Dec 11, 2026
+free after: 724 MB
+written: 4 files, 2 MB
+549208 d6542392eeaeeb5cf02d94e0265efc4f1ce6610ad0fa6838c40d5e2d55e19eca door-t/round-stone-door.glb
+549204 6e4d3fc267320cc58550b389c3070d3cec52c5746ffaf8496bc76487ea666f7b door-t/rough/round-stone-door.glb

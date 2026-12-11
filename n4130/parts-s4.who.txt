@@ -1,0 +1,11 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 7a24eed39b49bb1ead3dc7fa5e43fd160247d9e9 on agent/scenes-far-takes (origin/main: ad22a5e4efe84fdc594cdce0f0360d6d970a34e8)
+COMMAND: npm run parts
+processes of earlier starts alive (pgrep count): 0
+free before: 794 MB
+git status --short before:  M public/models/sideroom/models.json; M public/models/sideroom/rough/models.json; M public/models/sideroom/rough/side-passage-step-up-4.glb; M public/models/sideroom/side-passage-step-up-4.glb; M src/scenes/sideroom/parts.json;?? node_modules;
+START: 7:22:06 AM MT, Dec 11, 2026
+RC: 0
+END: 7:22:21 AM MT, Dec 11, 2026
+free after: 794 MB
+git status --short after:  M parts/PARTS.json; M public/models/sideroom/models.json; M public/models/sideroom/rough/models.json; M public/models/sideroom/rough/side-passage-step-up-4.glb; M public/models/sideroom/side-passage-step-up-4.glb; M src/scenes/sideroom/parts.json;?? node_modules;

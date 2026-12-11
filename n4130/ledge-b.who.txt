@@ -1,0 +1,12 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 81aca86e2501329db91db1e27c77a87d1697b597 on agent/scenes-far-bake; git status --short: 
+COMMAND: bash pipeline/blender/flooded/ledge-landing.sh /home/user/workspace/ste /home/user/workspace/ste/out/work/n4118/ledge-b.tree /home/user/workspace/ste/out/work/n4118/ledge-b /home/user/tools-far/blender-4.5.17-linux-x64/blender (in out/work/wt-bake); env LANDING_NEAR= TAKE_OF=
+processes of earlier starts alive (pgrep count): 0
+free before: 762 MB
+START: 7:25:58 AM MT, Dec 11, 2026
+RC: 0
+END: 7:26:45 AM MT, Dec 11, 2026
+free after: 732 MB
+written: 62 files, 31 MB
+72032 07019fc0427851b7d844df9c2f40b27f7fb520e3f218d7e78858a7f26532d3d5 ledge-b/wading-ledge-landing-at-the-foot-of-the-stair.glb
+58384 6888cc52bad90e5f7bd2f628926db26c1a907ba4b92fdf00c3d78e6e3193053a ledge-b/rough/wading-ledge-landing-at-the-foot-of-the-stair.glb

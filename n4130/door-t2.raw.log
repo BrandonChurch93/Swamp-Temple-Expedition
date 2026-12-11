@@ -1,0 +1,20 @@
+STONE rough {"solids": 0, "blocks": 0, "leftOpen": ["Pocket for the round door"]}
+ROUND DOOR rough {"part": "gate.round-stone-door", "acrossM": 2.6, "thickM": 0.3, "surroundAcrossM": 0.85, "seatAcrossM": 0.41, "seatDeepM": 0.1, "keyways": 4, "notches": 4, "sides": 224, "triangles": 8064, "volumeM3": 1.3701, "fullCylinderM3": 1.5928}
+INFO Draco mesh compression is available, use library at /home/user/tools-far/blender-4.5.17-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+14:38:42 | INFO: Starting glTF 2.0 export
+14:38:42 | INFO: Extracting primitive: gate.round-stone-door:round-door-stone
+14:38:42 | INFO: Primitives created: 1
+14:38:42 | INFO: Finished glTF 2.0 export in 0.03430747985839844 s
+
+MADE rough round-stone-door.glb 8064 triangles 549924 bytes ['round-door-stone']
+STONE film {"solids": 0, "blocks": 0, "leftOpen": ["Pocket for the round door"]}
+ROUND DOOR film {"part": "gate.round-stone-door", "acrossM": 2.6, "thickM": 0.3, "surroundAcrossM": 0.85, "seatAcrossM": 0.41, "seatDeepM": 0.1, "keyways": 4, "notches": 4, "sides": 224, "triangles": 8064, "volumeM3": 1.3701, "fullCylinderM3": 1.5928}
+14:38:43 | INFO: Starting glTF 2.0 export
+14:38:43 | INFO: Extracting primitive: gate.round-stone-door:round-door-stone.001
+14:38:43 | INFO: Primitives created: 1
+14:38:43 | INFO: Finished glTF 2.0 export in 0.01826786994934082 s
+
+MADE film round-stone-door.glb 8064 triangles 549928 bytes ['round-door-stone']
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+
+Blender quit

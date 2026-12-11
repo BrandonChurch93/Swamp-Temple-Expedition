@@ -1,0 +1,12 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: a4ea40fe07832e3f993bb65f61cc745ad4bb258f on agent/scenes-far-bake; git status --short: ?? pipeline/blender/sideroom/step-up-4-shapes.py;?? pipeline/blender/sideroom/step-up-4.sh;
+COMMAND: bash pipeline/blender/sideroom/step-up-4.sh /home/user/workspace/ste /home/user/workspace/ste/out/work/n4118/step4a.tree /home/user/workspace/ste/out/work/n4118/step4a /home/user/tools-far/blender-4.5.17-linux-x64/blender (in out/work/wt-bake); env LANDING_NEAR= TAKE_OF={}
+processes of earlier starts alive (pgrep count): 0
+free before: 834 MB
+START: 7:17:43 AM MT, Dec 11, 2026
+RC: 0
+END: 7:18:18 AM MT, Dec 11, 2026
+free after: 821 MB
+written: 20 files, 15 MB
+723036 1103a2941c750059a08a3b838776ce68ffe9302129c1cd5d7995118931b97a00 step4a/side-passage-step-up-4.glb
+47384 bd5e79c67d2a89897b24edca62502c09b0af07e0e70d8a1db57ef4cf7baebfd9 step4a/rough/side-passage-step-up-4.glb

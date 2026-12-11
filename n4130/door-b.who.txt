@@ -1,0 +1,12 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 30c3179b49fb2ffcc58ffc58ff1cefff0e450828 on agent/scenes-far-bake; git status --short: 
+COMMAND: bash pipeline/blender/gate/round-door.sh /home/user/workspace/ste /home/user/workspace/ste/out/work/n4118/door-b.tree /home/user/workspace/ste/out/work/n4118/door-b /home/user/tools-far/blender-4.5.17-linux-x64/blender (in out/work/wt-bake); env LANDING_NEAR= TAKE_OF=
+processes of earlier starts alive (pgrep count): 0
+free before: 720 MB
+START: 7:39:22 AM MT, Dec 11, 2026
+RC: 0
+END: 7:39:27 AM MT, Dec 11, 2026
+free after: 716 MB
+written: 4 files, 2 MB
+549928 70d8f6483741083d86c13c466db38510a690d6011bcdfe5a80cf8a500b9ac4fa door-b/round-stone-door.glb
+549924 3fad6bf51fcf77e84eb497d91f515bb38359bcdf62e730ed99bb4dd3cc25f6e8 door-b/rough/round-stone-door.glb

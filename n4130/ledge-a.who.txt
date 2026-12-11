@@ -1,0 +1,12 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 65d843e23cdacb0b94de7403f730ae006954ab10 on agent/scenes-far-bake; git status --short: ?? pipeline/blender/flooded/ledge-landing-shapes.py;?? pipeline/blender/flooded/ledge-landing.sh;
+COMMAND: bash pipeline/blender/flooded/ledge-landing.sh /home/user/workspace/ste /home/user/workspace/ste/out/work/n4118/ledge-a.tree /home/user/workspace/ste/out/work/n4118/ledge-a /home/user/tools-far/blender-4.5.17-linux-x64/blender (in out/work/wt-bake); env LANDING_NEAR= TAKE_OF={}
+processes of earlier starts alive (pgrep count): 0
+free before: 793 MB
+START: 7:24:35 AM MT, Dec 11, 2026
+RC: 0
+END: 7:25:22 AM MT, Dec 11, 2026
+free after: 762 MB
+written: 62 files, 31 MB
+55980 4bff7615a3db438c37f59f9f1189affef3b1c4f31202e98058fc8c4bac7ea61a ledge-a/wading-ledge-landing-at-the-foot-of-the-stair.glb
+41436 fd97e878a1127c810d61845bdbdf617d4cc6d6563ecc59c16b30b980cfa3c42d ledge-a/rough/wading-ledge-landing-at-the-foot-of-the-stair.glb

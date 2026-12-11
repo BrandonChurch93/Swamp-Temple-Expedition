@@ -1,0 +1,11 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 5d5371fcc1d03d0f316b31aa3d498d160ef94930 on agent/scenes-far-takes (origin/main: aa8587490a65ffeb01519078a4cc9ffd30350299)
+COMMAND: node tools/parts.mjs --check
+processes of earlier starts alive (pgrep count): 0
+free before: 710 MB
+git status --short before:  M parts/PARTS.json; M public/models/gate/stone/models.json; M public/models/gate/stone/rough/models.json; M public/models/gate/stone/rough/round-stone-door.glb; M public/models/gate/stone/round-stone-door.glb; M src/scenes/gate/gate.test.ts; M src/scenes/gate/parts.json;?? node_modules;
+START: 7:41:36 AM MT, Dec 11, 2026
+RC: 0
+END: 7:41:50 AM MT, Dec 11, 2026
+free after: 710 MB
+git status --short after:  M parts/PARTS.json; M public/models/gate/stone/models.json; M public/models/gate/stone/rough/models.json; M public/models/gate/stone/rough/round-stone-door.glb; M public/models/gate/stone/round-stone-door.glb; M src/scenes/gate/gate.test.ts; M src/scenes/gate/parts.json;?? node_modules;

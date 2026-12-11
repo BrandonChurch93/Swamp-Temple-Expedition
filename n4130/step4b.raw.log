@@ -1,0 +1,146 @@
+STONE rough {"solids": 1, "blocks": 2, "leftOpen": ["Opening in the cell roof"], "paving": 2, "things": {"slab": 3, "lantern": {"lengthM": 0.31, "sides": 8}, "tins": {"cans": 2, "mug": 1, "candle": 1, "sides": 8}, "journalWriting": {"lines": 22}, "journal": {"acrossM": 0.39, "tallM": 0.3, "spineAlong": "x", "turnDeg": -8}, "bedroll": {"cells": [14, 9]}, "body": {"sides": 8, "cuts": 12}, "cage": {"hole": 20, "ribs": 20, "backBones": 14}, "jacketFront": {"pieces": 14}, "skull": {"cuts": [18, 24], "radiusM": 0.092, "pockets": 2, "teeth": 12}, "skeletonFace": {"arcs": 4, "ribs": 8}, "folds": {"sleeveL": 13, "trouserL": 16, "sleeveR": 15, "trouserR": 15}, "rags": {"sleeveL": 4, "trouserL": 4, "sleeveR": 4, "trouserR": 4}, "hands": {"L": 5, "R": 5}, "feet": {"L": 5, "R": 5}, "skeleton": {"joints": 17, "sides": 5}, "fungi": 9, "webs": 4}}
+INFO Draco mesh compression is available, use library at /home/user/tools-far/blender-4.5.17-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+14:18:27 | INFO: Starting glTF 2.0 export
+14:18:27 | INFO: Extracting primitive: sideroom.bedroll:khaki-cloth
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Finished glTF 2.0 export in 0.009153366088867188 s
+
+14:18:27 | INFO: Starting glTF 2.0 export
+14:18:27 | INFO: Extracting primitive: sideroom.cans-mug-and-candle-stub:lantern-tin
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Extracting primitive: sideroom.cans-mug-and-candle-stub:rusted-tin
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Extracting primitive: sideroom.cans-mug-and-candle-stub:candle-wax
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Finished glTF 2.0 export in 0.00828242301940918 s
+
+14:18:27 | INFO: Starting glTF 2.0 export
+14:18:27 | INFO: Extracting primitive: sideroom.cell-back-wall:bracket-fungus
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Finished glTF 2.0 export in 0.003514528274536133 s
+
+14:18:27 | INFO: Starting glTF 2.0 export
+14:18:27 | INFO: Extracting primitive: sideroom.cell-wall-left-of-the-camera:bracket-fungus
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Extracting primitive: sideroom.cell-wall-left-of-the-camera:spider-web
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Finished glTF 2.0 export in 0.005465269088745117 s
+
+14:18:27 | INFO: Starting glTF 2.0 export
+14:18:27 | INFO: Extracting primitive: sideroom.journal-on-the-raised-slab:journal-paper
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Extracting primitive: sideroom.journal-on-the-raised-slab:journal-leather
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Finished glTF 2.0 export in 0.0062139034271240234 s
+
+14:18:27 | INFO: Starting glTF 2.0 export
+14:18:27 | INFO: Extracting primitive: sideroom.raised-slab:wet-wall-block-stone
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Extracting primitive: sideroom.raised-slab:rusted-tin
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Finished glTF 2.0 export in 0.007283449172973633 s
+
+14:18:27 | INFO: Starting glTF 2.0 export
+14:18:27 | INFO: Extracting primitive: sideroom.rusted-lantern-on-its-side:rusted-tin
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Extracting primitive: sideroom.rusted-lantern-on-its-side:lantern-glass
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Finished glTF 2.0 export in 0.00548243522644043 s
+
+14:18:27 | INFO: Starting glTF 2.0 export
+14:18:27 | INFO: Extracting primitive: sideroom.side-passage-step-up-4:wet-wall-block-stone
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Finished glTF 2.0 export in 0.004891633987426758 s
+
+14:18:27 | INFO: Starting glTF 2.0 export
+14:18:27 | INFO: Extracting primitive: sideroom.skeleton-sitting-against-the-back-wall:bone
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Extracting primitive: sideroom.skeleton-sitting-against-the-back-wall:khaki-cloth
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Extracting primitive: sideroom.skeleton-sitting-against-the-back-wall:spider-web
+14:18:27 | INFO: Primitives created: 1
+14:18:27 | INFO: Finished glTF 2.0 export in 0.015961885452270508 s
+
+MADE rough bedroll.glb 492 triangles 23200 bytes ['khaki-cloth']
+MADE rough cans-mug-and-candle-stub.glb 399 triangles 34508 bytes ['candle-wax', 'lantern-tin', 'rusted-tin']
+MADE rough cell-back-wall.glb 280 triangles 18544 bytes ['bracket-fungus']
+MADE rough cell-wall-left-of-the-camera.glb 560 triangles 64584 bytes ['bracket-fungus', 'spider-web']
+MADE rough journal-on-the-raised-slab.glb 732 triangles 92068 bytes ['journal-leather', 'journal-paper']
+MADE rough raised-slab.glb 1214 triangles 64108 bytes ['rusted-tin', 'wet-wall-block-stone']
+MADE rough rusted-lantern-on-its-side.glb 512 triangles 38268 bytes ['lantern-glass', 'rusted-tin']
+MADE rough side-passage-step-up-4.glb 1036 triangles 48796 bytes ['wet-wall-block-stone']
+MADE rough skeleton-sitting-against-the-back-wall.glb 5512 triangles 361052 bytes ['bone', 'khaki-cloth', 'spider-web']
+STONE film {"solids": 1, "blocks": 2, "leftOpen": ["Opening in the cell roof"], "paving": 2, "things": {"slab": 3, "lantern": {"lengthM": 0.31, "sides": 16}, "tins": {"cans": 2, "mug": 1, "candle": 1, "sides": 16}, "journalEdges": {"lines": 48, "leanM": 0.016}, "journalLeaves": {"leaves": 8, "overM": 0.0551}, "journalWriting": {"lines": 22}, "journal": {"acrossM": 0.39, "tallM": 0.3, "spineAlong": "x", "turnDeg": -8}, "bedroll": {"cells": [35, 22]}, "body": {"sides": 48, "cuts": 40, "drape": {"points": 1968, "held": 848, "farthestM": 0.0972}}, "cage": {"hole": 310, "ribs": 20, "backBones": 13}, "jacketFront": {"pieces": 14, "buttons": 8}, "skull": {"cuts": [72, 96], "radiusM": 0.092, "pockets": 3, "teeth": 24}, "skeletonFace": {"arcs": 4, "ribs": 8}, "folds": {"sleeveL": 53, "trouserL": 67, "sleeveR": 63, "trouserR": 64}, "drape": {"sleeveL": {"points": 1853, "held": 576, "farthestM": 0.0866}, "trouserL": {"points": 2356, "held": 396, "farthestM": 0.1377}, "sleeveR": {"points": 2213, "held": 648, "farthestM": 0.0833}, "trouserR": {"points": 2250, "held": 396, "farthestM": 0.1477}}, "hands": {"L": 5, "R": 5}, "feet": {"L": 5, "R": 5}, "skeleton": {"joints": 17, "sides": 12}, "fungi": 9, "webs": 4}}
+14:18:57 | INFO: Starting glTF 2.0 export
+14:18:57 | INFO: Extracting primitive: sideroom.bedroll:khaki-cloth.001
+14:18:57 | INFO: Primitives created: 1
+14:18:57 | INFO: Finished glTF 2.0 export in 0.010136842727661133 s
+
+14:18:57 | INFO: Starting glTF 2.0 export
+14:18:57 | INFO: Extracting primitive: sideroom.cans-mug-and-candle-stub:lantern-tin.001
+14:18:57 | INFO: Primitives created: 1
+14:18:57 | INFO: Extracting primitive: sideroom.cans-mug-and-candle-stub:rusted-tin.001
+14:18:57 | INFO: Primitives created: 1
+14:18:57 | INFO: Extracting primitive: sideroom.cans-mug-and-candle-stub:candle-wax.001
+14:18:57 | INFO: Primitives created: 1
+14:18:57 | INFO: Finished glTF 2.0 export in 0.012096166610717773 s
+
+14:18:57 | INFO: Starting glTF 2.0 export
+14:18:57 | INFO: Extracting primitive: sideroom.cell-back-wall:bracket-fungus.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Finished glTF 2.0 export in 0.005066394805908203 s
+
+14:18:58 | INFO: Starting glTF 2.0 export
+14:18:58 | INFO: Extracting primitive: sideroom.cell-wall-left-of-the-camera:bracket-fungus.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Extracting primitive: sideroom.cell-wall-left-of-the-camera:spider-web.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Finished glTF 2.0 export in 0.05540943145751953 s
+
+14:18:58 | INFO: Starting glTF 2.0 export
+14:18:58 | INFO: Extracting primitive: sideroom.journal-on-the-raised-slab:journal-paper.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Extracting primitive: sideroom.journal-on-the-raised-slab:journal-leather.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Finished glTF 2.0 export in 0.045098066329956055 s
+
+14:18:58 | INFO: Starting glTF 2.0 export
+14:18:58 | INFO: Extracting primitive: sideroom.raised-slab:wet-wall-block-stone.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Extracting primitive: sideroom.raised-slab:rusted-tin.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Finished glTF 2.0 export in 0.04985761642456055 s
+
+14:18:58 | INFO: Starting glTF 2.0 export
+14:18:58 | INFO: Extracting primitive: sideroom.rusted-lantern-on-its-side:rusted-tin.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Extracting primitive: sideroom.rusted-lantern-on-its-side:lantern-glass.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Finished glTF 2.0 export in 0.006455421447753906 s
+
+14:18:58 | INFO: Starting glTF 2.0 export
+14:18:58 | INFO: Extracting primitive: sideroom.side-passage-step-up-4:wet-wall-block-stone.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Finished glTF 2.0 export in 0.04651665687561035 s
+
+14:18:58 | INFO: Starting glTF 2.0 export
+14:18:58 | INFO: Extracting primitive: sideroom.skeleton-sitting-against-the-back-wall:bone.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Extracting primitive: sideroom.skeleton-sitting-against-the-back-wall:khaki-cloth.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Extracting primitive: sideroom.skeleton-sitting-against-the-back-wall:spider-web.001
+14:18:58 | INFO: Primitives created: 1
+14:18:58 | INFO: Finished glTF 2.0 export in 0.1374509334564209 s
+
+MADE film bedroll.glb 2500 triangles 99344 bytes ['khaki-cloth']
+MADE film cans-mug-and-candle-stub.glb 2472 triangles 183372 bytes ['candle-wax', 'lantern-tin', 'rusted-tin']
+MADE film cell-back-wall.glb 1120 triangles 54672 bytes ['bracket-fungus']
+MADE film cell-wall-left-of-the-camera.glb 21140 triangles 2475072 bytes ['bracket-fungus', 'spider-web']
+MADE film journal-on-the-raised-slab.glb 21830 triangles 1071300 bytes ['journal-leather', 'journal-paper']
+MADE film raised-slab.glb 19950 triangles 814264 bytes ['rusted-tin', 'wet-wall-block-stone']
+MADE film rusted-lantern-on-its-side.glb 912 triangles 60720 bytes ['lantern-glass', 'rusted-tin']
+MADE film side-passage-step-up-4.glb 19456 triangles 741052 bytes ['wet-wall-block-stone']
+MADE film skeleton-sitting-against-the-back-wall.glb 66626 triangles 4384360 bytes ['bone', 'khaki-cloth', 'spider-web']
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+
+Blender quit

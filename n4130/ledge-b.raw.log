@@ -1,0 +1,402 @@
+STONE rough {"solids": 1, "blocks": 13, "leftOpen": ["Hole in the roof, back left"], "paving": 13, "things": {"blocks": 1, "roots": {"strands": 15, "sides": 4}, "lumps": [{"thing": "Sunken boulder or broken piece", "points": 86, "blades": 16}], "silts": [{"on": "Floor of the deep pool, main part", "cells": [14, 14], "blades": 63}, {"on": "Floor of the deep pool, far part", "cells": [6, 8], "blades": 25}], "hangs": [{"on": "Right wall", "strands": 26}, {"on": "Left wall, near part", "strands": 15}, {"on": "Left wall, beyond the doorway", "strands": 7}, {"on": "Kerb along the back ledge", "strands": 9}, {"on": "Kerb along the right ledge", "strands": 22}, {"on": "Kerb along the widened left end, front", "strands": 12}, {"on": "Kerb along the widened left end, side", "strands": 9}, {"on": "Left wall, near part", "strands": 12}], "drops": [{"from": "Roof slabs, back left edge", "strands": 16}], "rings": [{"thing": "Ring, back wall left head", "acrossM": 0.3, "thickM": 0.05, "flatAlong": "z"}, {"thing": "Ring, back wall right head", "acrossM": 0.3, "thickM": 0.05, "flatAlong": "z"}, {"thing": "Ring, right wall far head (half in the water)", "acrossM": 0.3, "thickM": 0.05, "flatAlong": "x"}, {"thing": "Ring under the surface", "acrossM": 0.3, "thickM": 0.05, "flatAlong": "z"}], "frames": [{"above": "Left wall, above the doorway", "blocks": 20}], "heads": [{"thing": "Carved head on the right wall, near (no ring)", "cells": [36, 24], "faces": 795}, {"thing": "Carved head on the right wall, far (ring half in the water)", "cells": [32, 22], "faces": 594}, {"thing": "Carved head on the back wall, left (ring)", "cells": [32, 22], "faces": 578}, {"thing": "Carved head on the back wall, middle (no ring)", "cells": [32, 22], "faces": 571}, {"thing": "Carved head on the back wall, right (ring)", "cells": [32, 22], "faces": 577}, {"thing": "Sunken head, toppled, wrapped in roots", "cells": [30, 24], "faces": 720}, {"thing": "Sunken head, pitted, on its side", "cells": [9, 13], "faces": 170}, {"thing": "Ring head under the surface, in the pool", "cells": [28, 20], "faces": 560}], "rootsOver": [{"thing": "Carved head on the back wall, left (ring)", "strands": 9}, {"thing": "Sunken head, toppled, wrapped in roots", "strands": 3}], "rootsAcross": [{"thing": "Sunken head, toppled, wrapped in roots", "strands": 7}], "rolled": [{"thing": "Sunken head, toppled, wrapped in roots", "flattened": 0, "underFoot": 49, "farthestOutM": 0.0}], "weeds": [{"thing": "Sunken head, toppled, wrapped in roots", "blades": 39}, {"thing": "Sunken head, pitted, on its side", "blades": 15}], "joins": 3, "algae": {"pointsUnderWater": 0, "pointsRaised": 0}}}
+INFO Draco mesh compression is available, use library at /home/user/tools-far/blender-4.5.17-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.carved-head-on-the-back-wall-left-ring:causeway-head-st
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Extracting primitive: flooded.carved-head-on-the-back-wall-left-ring:pale-root-bark-o
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.0240020751953125 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.carved-head-on-the-back-wall-middle-no-ring:causeway-he
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.005589962005615234 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.carved-head-on-the-back-wall-right-ring:causeway-head-s
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.0052373409271240234 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.carved-head-on-the-right-wall-far-ring-half-in-the-wate
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.005132913589477539 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.carved-head-on-the-right-wall-near-no-ring:causeway-hea
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.026229143142700195 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-1:wet-wall-blo
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.003913164138793945 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-2:wet-wall-blo
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.0035669803619384766 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-3:wet-wall-blo
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.0031948089599609375 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.floor-of-the-deep-pool-far-part:silt-floor
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Extracting primitive: flooded.floor-of-the-deep-pool-far-part:fern
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.005806446075439453 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.floor-of-the-deep-pool-main-part:silt-floor
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Extracting primitive: flooded.floor-of-the-deep-pool-main-part:fern
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.0067138671875 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.kerb-along-the-back-ledge:pale-root-bark-of-the-temple-
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.0034127235412597656 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.kerb-along-the-right-ledge:pale-root-bark-of-the-temple
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.004591941833496094 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.kerb-along-the-widened-left-end-front:pale-root-bark-of
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.003637075424194336 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.kerb-along-the-widened-left-end-side:pale-root-bark-of-
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.0036008358001708984 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.left-wall-above-the-doorway:wet-wall-block-stone
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.005016803741455078 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.left-wall-beyond-the-doorway:pale-root-bark-of-the-temp
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Extracting primitive: flooded.left-wall-beyond-the-doorway:wet-wall-block-stone
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.011272430419921875 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.left-wall-near-part:pale-root-bark-of-the-temple-tree
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Extracting primitive: flooded.left-wall-near-part:wet-wall-block-stone
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.012398242950439453 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.pale-roots-on-the-floor-under-the-water:pale-root-bark-
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.004229307174682617 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.right-wall:pale-root-bark-of-the-temple-tree
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.005560159683227539 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.ring-back-wall-left-head:green-bronze-ring
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.004992008209228516 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.ring-back-wall-right-head:green-bronze-ring
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.003208637237548828 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.ring-head-under-the-surface-in-the-pool:causeway-head-s
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.005287885665893555 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.ring-right-wall-far-head-half-in-the-water:green-bronze
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.0035011768341064453 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.ring-under-the-surface:green-bronze-ring
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.0031244754791259766 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.roof-slabs-back-left-edge:pale-root-bark-of-the-temple-
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.004232168197631836 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.sunken-boulder-or-broken-piece:wet-wall-block-stone
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Extracting primitive: flooded.sunken-boulder-or-broken-piece:fern
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.005551338195800781 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.sunken-head-pitted-on-its-side:causeway-head-stone-pitt
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Extracting primitive: flooded.sunken-head-pitted-on-its-side:fern
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.005487203598022461 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.sunken-head-toppled-wrapped-in-roots:causeway-head-ston
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Extracting primitive: flooded.sunken-head-toppled-wrapped-in-roots:pale-root-bark-of-
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Extracting primitive: flooded.sunken-head-toppled-wrapped-in-roots:fern
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.012937307357788086 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.sunken-plank:broken-plank-wood
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.0030906200408935547 s
+
+14:26:04 | INFO: Starting glTF 2.0 export
+14:26:04 | INFO: Extracting primitive: flooded.wading-ledge-landing-at-the-foot-of-the-stair:wet-wall-
+14:26:04 | INFO: Primitives created: 1
+14:26:04 | INFO: Finished glTF 2.0 export in 0.005071163177490234 s
+
+MADE rough carved-head-on-the-back-wall-left-ring.glb 1816 triangles 96616 bytes ['causeway-head-stone-pitted-with-lichen', 'pale-root-bark-of-the-temple-tree']
+MADE rough carved-head-on-the-back-wall-middle-no-ring.glb 1118 triangles 50592 bytes ['causeway-head-stone-pitted-with-lichen']
+MADE rough carved-head-on-the-back-wall-right-ring.glb 1130 triangles 54500 bytes ['causeway-head-stone-pitted-with-lichen']
+MADE rough carved-head-on-the-right-wall-far-ring-half-in-the-water.glb 1124 triangles 51224 bytes ['causeway-head-stone-pitted-with-lichen']
+MADE rough carved-head-on-the-right-wall-near-no-ring.glb 1562 triangles 67476 bytes ['causeway-head-stone-pitted-with-lichen']
+MADE rough floor-joined-where-the-layout-lists-none-1.glb 164 triangles 10460 bytes ['wet-wall-block-stone']
+MADE rough floor-joined-where-the-layout-lists-none-2.glb 108 triangles 7952 bytes ['wet-wall-block-stone']
+MADE rough floor-joined-where-the-layout-lists-none-3.glb 108 triangles 7952 bytes ['wet-wall-block-stone']
+MADE rough floor-of-the-deep-pool-far-part.glb 396 triangles 30240 bytes ['fern', 'silt-floor']
+MADE rough floor-of-the-deep-pool-main-part.glb 1148 triangles 76428 bytes ['fern', 'silt-floor']
+MADE rough kerb-along-the-back-ledge.glb 324 triangles 22660 bytes ['pale-root-bark-of-the-temple-tree']
+MADE rough kerb-along-the-right-ledge.glb 792 triangles 52768 bytes ['pale-root-bark-of-the-temple-tree']
+MADE rough kerb-along-the-widened-left-end-front.glb 432 triangles 29608 bytes ['pale-root-bark-of-the-temple-tree']
+MADE rough kerb-along-the-widened-left-end-side.glb 324 triangles 22660 bytes ['pale-root-bark-of-the-temple-tree']
+MADE rough left-wall-above-the-doorway.glb 852 triangles 45540 bytes ['wet-wall-block-stone']
+MADE rough left-wall-beyond-the-doorway.glb 2348 triangles 125768 bytes ['pale-root-bark-of-the-temple-tree', 'wet-wall-block-stone']
+MADE rough left-wall-near-part.glb 3596 triangles 201648 bytes ['pale-root-bark-of-the-temple-tree', 'wet-wall-block-stone']
+MADE rough pale-roots-on-the-floor-under-the-water.glb 840 triangles 47036 bytes ['pale-root-bark-of-the-temple-tree']
+MADE rough right-wall.glb 1248 triangles 79488 bytes ['pale-root-bark-of-the-temple-tree']
+MADE rough ring-back-wall-left-head.glb 168 triangles 10456 bytes ['green-bronze-ring']
+MADE rough ring-back-wall-right-head.glb 168 triangles 10452 bytes ['green-bronze-ring']
+MADE rough ring-head-under-the-surface-in-the-pool.glb 1154 triangles 53748 bytes ['causeway-head-stone-pitted-with-lichen']
+MADE rough ring-right-wall-far-head-half-in-the-water.glb 168 triangles 10476 bytes ['green-bronze-ring']
+MADE rough ring-under-the-surface.glb 168 triangles 10448 bytes ['green-bronze-ring']
+MADE rough roof-slabs-back-left-edge.glb 768 triangles 49624 bytes ['pale-root-bark-of-the-temple-tree']
+MADE rough sunken-boulder-or-broken-piece.glb 360 triangles 24876 bytes ['fern', 'wet-wall-block-stone']
+MADE rough sunken-head-pitted-on-its-side.glb 520 triangles 30844 bytes ['causeway-head-stone-pitted-with-lichen', 'fern']
+MADE rough sunken-head-toppled-wrapped-in-roots.glb 3280 triangles 174424 bytes ['causeway-head-stone-pitted-with-lichen', 'fern', 'pale-root-bark-of-the-temple-tree']
+MADE rough sunken-plank.glb 108 triangles 7900 bytes ['broken-plank-wood']
+MADE rough wading-ledge-landing-at-the-foot-of-the-stair.glb 870 triangles 58384 bytes ['wet-wall-block-stone']
+STONE film {"solids": 1, "blocks": 13, "leftOpen": ["Hole in the roof, back left"], "paving": 13, "things": {"blocks": 1, "roots": {"strands": 15, "sides": 6}, "lumps": [{"thing": "Sunken boulder or broken piece", "points": 1962, "blades": 140}], "silts": [{"on": "Floor of the deep pool, main part", "cells": [68, 72], "blades": 999}, {"on": "Floor of the deep pool, far part", "cells": [32, 38], "blades": 368}], "hangs": [{"on": "Right wall", "strands": 26}, {"on": "Left wall, near part", "strands": 15}, {"on": "Left wall, beyond the doorway", "strands": 7}, {"on": "Kerb along the back ledge", "strands": 9}, {"on": "Kerb along the right ledge", "strands": 22}, {"on": "Kerb along the widened left end, front", "strands": 12}, {"on": "Kerb along the widened left end, side", "strands": 9}, {"on": "Left wall, near part", "strands": 12}], "drops": [{"from": "Roof slabs, back left edge", "strands": 16}], "rings": [{"thing": "Ring, back wall left head", "acrossM": 0.3, "thickM": 0.05, "flatAlong": "z"}, {"thing": "Ring, back wall right head", "acrossM": 0.3, "thickM": 0.05, "flatAlong": "z"}, {"thing": "Ring, right wall far head (half in the water)", "acrossM": 0.3, "thickM": 0.05, "flatAlong": "x"}, {"thing": "Ring under the surface", "acrossM": 0.3, "thickM": 0.05, "flatAlong": "z"}], "frames": [{"above": "Left wall, above the doorway", "blocks": 20}], "heads": [{"thing": "Carved head on the right wall, near (no ring)", "cells": [300, 260], "faces": 69522}, {"thing": "Carved head on the right wall, far (ring half in the water)", "cells": [160, 160], "faces": 19986}, {"thing": "Carved head on the back wall, left (ring)", "cells": [190, 200], "faces": 29522}, {"thing": "Carved head on the back wall, middle (no ring)", "cells": [190, 200], "faces": 29298}, {"thing": "Carved head on the back wall, right (ring)", "cells": [190, 200], "faces": 29728}, {"thing": "Sunken head, toppled, wrapped in roots", "cells": [190, 200], "faces": 38000}, {"thing": "Sunken head, pitted, on its side", "cells": [43, 66], "faces": 3696}, {"thing": "Ring head under the surface, in the pool", "cells": [170, 180], "faces": 30600}], "rootsOver": [{"thing": "Carved head on the back wall, left (ring)", "strands": 9}, {"thing": "Sunken head, toppled, wrapped in roots", "strands": 3}], "rootsAcross": [{"thing": "Sunken head, toppled, wrapped in roots", "strands": 7}], "rolled": [{"thing": "Sunken head, toppled, wrapped in roots", "flattened": 0, "underFoot": 2178, "farthestOutM": 0.0}], "weeds": [{"thing": "Sunken head, toppled, wrapped in roots", "blades": 311}, {"thing": "Sunken head, pitted, on its side", "blades": 127}], "joins": 3, "algae": {"pointsUnderWater": 0, "pointsRaised": 0}}}
+14:26:43 | INFO: Starting glTF 2.0 export
+14:26:43 | INFO: Extracting primitive: flooded.carved-head-on-the-back-wall-left-ring:causeway-head-s
+14:26:43 | INFO: Primitives created: 1
+14:26:43 | INFO: Extracting primitive: flooded.carved-head-on-the-back-wall-left-ring:pale-root-bark-
+14:26:43 | INFO: Primitives created: 1
+14:26:43 | INFO: Finished glTF 2.0 export in 0.1575756072998047 s
+
+14:26:43 | INFO: Starting glTF 2.0 export
+14:26:43 | INFO: Extracting primitive: flooded.carved-head-on-the-back-wall-middle-no-ring:causeway-h
+14:26:43 | INFO: Primitives created: 1
+14:26:43 | INFO: Finished glTF 2.0 export in 0.10595703125 s
+
+14:26:43 | INFO: Starting glTF 2.0 export
+14:26:43 | INFO: Extracting primitive: flooded.carved-head-on-the-back-wall-right-ring:causeway-head-
+14:26:43 | INFO: Primitives created: 1
+14:26:43 | INFO: Finished glTF 2.0 export in 0.11063241958618164 s
+
+14:26:43 | INFO: Starting glTF 2.0 export
+14:26:43 | INFO: Extracting primitive: flooded.carved-head-on-the-right-wall-far-ring-half-in-the-wat
+14:26:43 | INFO: Primitives created: 1
+14:26:43 | INFO: Finished glTF 2.0 export in 0.06920170783996582 s
+
+14:26:43 | INFO: Starting glTF 2.0 export
+14:26:43 | INFO: Extracting primitive: flooded.carved-head-on-the-right-wall-near-no-ring:causeway-he
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.3042936325073242 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-1:wet-wall-bl
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.008063316345214844 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-2:wet-wall-bl
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.006888151168823242 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-3:wet-wall-bl
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.0061037540435791016 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.floor-of-the-deep-pool-far-part:silt-floor.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Extracting primitive: flooded.floor-of-the-deep-pool-far-part:fern.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.03515982627868652 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.floor-of-the-deep-pool-main-part:silt-floor.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Extracting primitive: flooded.floor-of-the-deep-pool-main-part:fern.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.07332658767700195 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.kerb-along-the-back-ledge:pale-root-bark-of-the-temple
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.005688190460205078 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.kerb-along-the-right-ledge:pale-root-bark-of-the-templ
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.008536100387573242 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.kerb-along-the-widened-left-end-front:pale-root-bark-o
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.005934715270996094 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.kerb-along-the-widened-left-end-side:pale-root-bark-of
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.005695343017578125 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.left-wall-above-the-doorway:wet-wall-block-stone.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.008711099624633789 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.left-wall-beyond-the-doorway:pale-root-bark-of-the-tem
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Extracting primitive: flooded.left-wall-beyond-the-doorway:wet-wall-block-stone.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.021513938903808594 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.left-wall-near-part:pale-root-bark-of-the-temple-tre
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Extracting primitive: flooded.left-wall-near-part:wet-wall-block-stone.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.03102874755859375 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.pale-roots-on-the-floor-under-the-water:pale-root-bark
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.006871938705444336 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.right-wall:pale-root-bark-of-the-temple-tree.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.010910511016845703 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.ring-back-wall-left-head:green-bronze-ring.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.005843162536621094 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.ring-back-wall-right-head:green-bronze-ring.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.004330873489379883 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.ring-head-under-the-surface-in-the-pool:causeway-head-
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.1176304817199707 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.ring-right-wall-far-head-half-in-the-water:green-bronz
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.004683017730712891 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.ring-under-the-surface:green-bronze-ring.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.0064508914947509766 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.roof-slabs-back-left-edge:pale-root-bark-of-the-temple
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.009058475494384766 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.sunken-boulder-or-broken-piece:wet-wall-block-stone.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Extracting primitive: flooded.sunken-boulder-or-broken-piece:fern.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.01975107192993164 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.sunken-head-pitted-on-its-side:causeway-head-stone-pit
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Extracting primitive: flooded.sunken-head-pitted-on-its-side:fern.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.021433591842651367 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.sunken-head-toppled-wrapped-in-roots:causeway-head-sto
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Extracting primitive: flooded.sunken-head-toppled-wrapped-in-roots:pale-root-bark-of
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Extracting primitive: flooded.sunken-head-toppled-wrapped-in-roots:fern.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.16517996788024902 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.sunken-plank:broken-plank-wood.001
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.0038940906524658203 s
+
+14:26:44 | INFO: Starting glTF 2.0 export
+14:26:44 | INFO: Extracting primitive: flooded.wading-ledge-landing-at-the-foot-of-the-stair:wet-wall
+14:26:44 | INFO: Primitives created: 1
+14:26:44 | INFO: Finished glTF 2.0 export in 0.0062046051025390625 s
+
+MADE film carved-head-on-the-back-wall-left-ring.glb 62884 triangles 2489348 bytes ['causeway-head-stone-pitted-with-lichen', 'pale-root-bark-of-the-temple-tree']
+MADE film carved-head-on-the-back-wall-middle-no-ring.glb 58896 triangles 2269356 bytes ['causeway-head-stone-pitted-with-lichen']
+MADE film carved-head-on-the-back-wall-right-ring.glb 59756 triangles 2286336 bytes ['causeway-head-stone-pitted-with-lichen']
+MADE film carved-head-on-the-right-wall-far-ring-half-in-the-water.glb 39652 triangles 1523644 bytes ['causeway-head-stone-pitted-with-lichen']
+MADE film carved-head-on-the-right-wall-near-no-ring.glb 139848 triangles 6095500 bytes ['causeway-head-stone-pitted-with-lichen']
+MADE film floor-joined-where-the-layout-lists-none-1.glb 448 triangles 22428 bytes ['wet-wall-block-stone']
+MADE film floor-joined-where-the-layout-lists-none-2.glb 180 triangles 11152 bytes ['wet-wall-block-stone']
+MADE film floor-joined-where-the-layout-lists-none-3.glb 168 triangles 10656 bytes ['wet-wall-block-stone']
+MADE film floor-of-the-deep-pool-far-part.glb 13472 triangles 779444 bytes ['fern', 'silt-floor']
+MADE film floor-of-the-deep-pool-main-part.glb 39762 triangles 2222296 bytes ['fern', 'silt-floor']
+MADE film kerb-along-the-back-ledge.glb 1260 triangles 66080 bytes ['pale-root-bark-of-the-temple-tree']
+MADE film kerb-along-the-right-ledge.glb 3080 triangles 158908 bytes ['pale-root-bark-of-the-temple-tree']
+MADE film kerb-along-the-widened-left-end-front.glb 1680 triangles 87508 bytes ['pale-root-bark-of-the-temple-tree']
+MADE film kerb-along-the-widened-left-end-side.glb 1260 triangles 66080 bytes ['pale-root-bark-of-the-temple-tree']
+MADE film left-wall-above-the-doorway.glb 2536 triangles 117524 bytes ['wet-wall-block-stone']
+MADE film left-wall-beyond-the-doorway.glb 7128 triangles 332484 bytes ['pale-root-bark-of-the-temple-tree', 'wet-wall-block-stone']
+MADE film left-wall-near-part.glb 12912 triangles 618400 bytes ['pale-root-bark-of-the-temple-tree', 'wet-wall-block-stone']
+MADE film pale-roots-on-the-floor-under-the-water.glb 2520 triangles 117588 bytes ['pale-root-bark-of-the-temple-tree']
+MADE film right-wall.glb 4680 triangles 237376 bytes ['pale-root-bark-of-the-temple-tree']
+MADE film ring-back-wall-left-head.glb 560 triangles 26736 bytes ['green-bronze-ring']
+MADE film ring-back-wall-right-head.glb 560 triangles 26740 bytes ['green-bronze-ring']
+MADE film ring-head-under-the-surface-in-the-pool.glb 60974 triangles 2355444 bytes ['causeway-head-stone-pitted-with-lichen']
+MADE film ring-right-wall-far-head-half-in-the-water.glb 560 triangles 26756 bytes ['green-bronze-ring']
+MADE film ring-under-the-surface.glb 2048 triangles 85352 bytes ['green-bronze-ring']
+MADE film roof-slabs-back-left-edge.glb 3520 triangles 177512 bytes ['pale-root-bark-of-the-temple-tree']
+MADE film sunken-boulder-or-broken-piece.glb 8120 triangles 409164 bytes ['fern', 'wet-wall-block-stone']
+MADE film sunken-head-pitted-on-its-side.glb 10440 triangles 465268 bytes ['causeway-head-stone-pitted-with-lichen', 'fern']
+MADE film sunken-head-toppled-wrapped-in-roots.glb 90236 triangles 3729624 bytes ['causeway-head-stone-pitted-with-lichen', 'fern', 'pale-root-bark-of-the-temple-tree']
+MADE film sunken-plank.glb 162 triangles 10392 bytes ['broken-plank-wood']
+MADE film wading-ledge-landing-at-the-foot-of-the-stair.glb 1154 triangles 72032 bytes ['wet-wall-block-stone']
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+
+Blender quit
