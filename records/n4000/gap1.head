@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff on agent/scenes-far-sheets (origin/main: eaee7d9e0604c039eadbd647c1b44f83b42f66ff)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4000 npx vitest run tests/zz-n4000-gap.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4000/gap1.raw.log 2>&1
+scratch cases copied in for the run: zz-n4000-gap.test.ts
+processes of earlier starts alive (pgrep count): 0
+free before: 987 MB
+git status --short before: ?? node_modules;?? tests/zz-n4000-gap.test.ts;
+START: 12:30:13 AM MT, Dec 11, 2026

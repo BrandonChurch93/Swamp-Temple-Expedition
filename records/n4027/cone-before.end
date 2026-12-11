@@ -1,0 +1,5 @@
+RC: 0
+END: 1:49:41 AM MT, Dec 11, 2026
+free after: 984 MB
+git status --short after: ?? node_modules;?? src/scenes/escape/gap-angles.test.ts;?? tests/hands/zz-gap-cone.test.mjs;
+ENV of the run: CONE_OUT=/home/user/workspace/ste/out/work/n4027/cone-before.tsv CONE_STEP_DEG=5 CONE_MOST_DEG=90 CONE_APART_M=0.2 CONE_LINES=1.2,0.75,0.55 CONE_SECONDS=20 CONE_VARIANTS="as it stands"; the scratch laid as tests/hands/zz-gap-cone.test.mjs and moved out after

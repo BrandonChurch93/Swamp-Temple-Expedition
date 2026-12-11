@@ -1,0 +1,85 @@
+diff --git a/parts/PARTS.json b/parts/PARTS.json
+index a71296fda..f0b038057 100644
+--- a/parts/PARTS.json
++++ b/parts/PARTS.json
+@@ -26,8 +26,8 @@
+     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
+   },
+   "counts": {
+-    "stand-in": 26,
+-    "built": 320,
++    "stand-in": 25,
++    "built": 321,
+     "fallback": 0,
+     "ended": 2
+   },
+@@ -4624,11 +4624,15 @@
+           "unit": "gate",
+           "usedBy": [],
+           "method": "Hero things",
+-          "state": "stand-in",
++          "state": "built",
+           "mark": null,
+           "madeOf": {
+-            "by": "stand-in",
+-            "script": null,
++            "by": "script",
++            "script": {
++              "branch": "agent/scenes-far-bake",
++              "commit": "0417c2e2",
++              "path": "pipeline/blender/gate/stone.py"
++            },
+             "planned": null,
+             "assets": []
+           },
+@@ -4648,13 +4652,15 @@
+             {
+               "path": "src/scenes/gate/stone.ts",
+               "sha256": "32dc6b52efd387758c238650266d29ca09bb482c009a2d7c2ebe4fcfdd70f0e8"
+-            },
+-            {
+-              "path": "src/scenes/standins.ts",
+-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+             }
+           ],
+-          "standInSha256": null,
++          "standInSha256": {
++            "public/models/gate/stone/round-stone-door.glb": "c634f8245ff22cb9c3d23976e43583f18fe93ad7878c699d6beb253ae6186ba2",
++            "public/models/gate/stone/models.json": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060",
++            "src/scenes/gate/draw.ts": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0",
++            "src/scenes/gate/stone.ts": "32dc6b52efd387758c238650266d29ca09bb482c009a2d7c2ebe4fcfdd70f0e8",
++            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++          },
+           "light": null,
+           "fallback": null
+         },
+diff --git a/src/scenes/gate/parts.json b/src/scenes/gate/parts.json
+index bb57fc5e8..4576ed0aa 100644
+--- a/src/scenes/gate/parts.json
++++ b/src/scenes/gate/parts.json
+@@ -311,16 +311,20 @@
+       "id": "gate.round-stone-door",
+       "name": "Round stone door",
+       "method": "Hero things",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "script",
+         "files": [
+           "public/models/gate/stone/round-stone-door.glb",
+           "public/models/gate/stone/models.json",
+           "src/scenes/gate/draw.ts",
+-          "src/scenes/gate/stone.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/scenes/gate/stone.ts"
++        ],
++        "script": {
++          "branch": "agent/scenes-far-bake",
++          "commit": "0417c2e2",
++          "path": "pipeline/blender/gate/stone.py"
++        }
+       }
+     },
+     {

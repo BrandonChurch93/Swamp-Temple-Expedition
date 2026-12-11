@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 6b0963ac39ced65d58873a085890b89a8c756a81 on agent/scenes-far-gap-round (origin/main: 3be963e789e60591a30eec339371a38d32f0c140)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4027 N3848_OUT=/home/user/workspace/ste/out/work/n4027 npx vitest run src/scenes/escape/gap-angles.test.ts src/scenes/escape/gap.test.ts tests/hands/route-hands.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4027/merged-gap.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 982 MB
+git status --short before: ?? node_modules;
+START: 2:00:17 AM MT, Dec 11, 2026

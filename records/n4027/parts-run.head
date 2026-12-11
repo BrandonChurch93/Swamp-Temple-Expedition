@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 6b0963ac39ced65d58873a085890b89a8c756a81 on agent/scenes-far-gap-round (origin/main: 3be963e789e60591a30eec339371a38d32f0c140)
+COMMAND: npm run parts
+processes of earlier starts alive (pgrep count): 0
+free before: 982 MB
+git status --short before: ?? node_modules;
+START: 2:02:22 AM MT, Dec 11, 2026

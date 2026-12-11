@@ -1,0 +1,6 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: eaee7d9e0604c039eadbd647c1b44f83b42f66ff on agent/scenes-far-play (origin/main: eaee7d9e0604c039eadbd647c1b44f83b42f66ff)
+COMMAND: npx vitest run tests/hands/reading.test.mjs --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n3800/read15.raw.log 2>&1
+processes of earlier starts alive (pgrep count): 0
+free before: 990 MB
+START: 12:15:32 AM MT, Dec 11, 2026
