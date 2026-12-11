@@ -1,0 +1,25 @@
+head 24469526bb9813812c26706c73dbff5be94600ff
+tree 79f37d0dafdfa15931749e21b498d928cf86d382
+build: npm run build -- --mode working, rc 0
+proof switch: none set; no switch and no variable set by the runner; names of the tests' own switches found set in the env: []
+file tests/tools/preset.test.mjs, by: npm test -- tests/tools/preset.test.mjs
+start 4:42:03 AM MT, free disk MB 1500
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/preset.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/tools/preset.test.mjs [2m([22m[2m19 tests[22m[2m)[22m[33m 288511[2mms[22m[39m
+     [33m[2m✓[22m[39m makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0 [33m 5748[2mms[22m[39m
+     [33m[2m✓[22m[39m makes a still of the world at a preset only where the page says the preset is built, and none where it does not [33m 60304[2mms[22m[39m
+     [33m[2m✓[22m[39m makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear [33m 217955[2mms[22m[39m
+     [33m[2m✓[22m[39m still records the heavy test scene from its own take, flagged as a stand-in [33m 4469[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 11:42:05
+[2m   Duration [22m 288.95s[2m (transform 79ms, setup 0ms, import 187ms, tests 288.51s, environment 0ms)[22m
+

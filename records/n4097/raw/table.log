@@ -1,0 +1,13 @@
+tests/hands/reading-places.test.mjs | 0 | Tests 1 passed (1) | 354
+tests/tools/preset.test.mjs | 0 | Tests 19 passed (19) | 291
+tests/tools/seq.test.mjs | 0 | Tests 32 passed (32) | 258
+tests/creatures/whole-take.test.ts | 0 | Tests 24 passed (24) | 276
+tests/hands/desk-run.test.mjs | 0 | Tests 2 passed (2) | 136
+tests/hands/page.test.mjs | 0 | Tests 3 passed (3) | 163
+tests/hands/dropped-emulator.test.mjs | 0 | Tests 1 passed (1) | 134
+tests/hands/emulator.test.mjs | 0 | Tests 1 passed (1) | 117
+tests/hands/lost-emulator.test.mjs | 0 | Tests 1 passed (1) | 130
+tests/hands/disc-emulator.test.mjs | 0 | Tests 1 passed (1) | 117
+tests/hands/arrive-emulator.test.mjs | 0 | Tests 1 passed (1) | 122
+tests/hands/reading.test.mjs | 0 | Tests 1 passed (1) | 488
+tests/core/hint-session-emulator.test.mjs | 0 | Tests 1 passed (1) | 87

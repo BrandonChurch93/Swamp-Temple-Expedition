@@ -1,0 +1,22 @@
+head 24469526bb9813812c26706c73dbff5be94600ff
+tree 79f37d0dafdfa15931749e21b498d928cf86d382
+build: npm run build -- --mode working, rc 0 (the same build as files 4 to 15; out/work/hands/n4097/build.raw)
+proof switch (the address word catchup): named in the file's own text 0 time(s); set by the runner: no. No switch and no variable set by the runner; names of the tests' own switches found set in the env: []
+file tests/core/hint-session-emulator.test.mjs, by: npm test -- tests/core/hint-session-emulator.test.mjs
+start 5:19:19 AM MT, free disk MB 1500
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/hint-session-emulator.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/core/hint-session-emulator.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 84100[2mms[22m[39m
+     [33m[2m✓[22m[39m is drawn as words in the world from hints.afterSeconds after he came to the dock, before his rig at reading distance, and not before; on the boat a session is told of no keys; a session left, it is drawn no more [33m 60846[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 12:19:21
+[2m   Duration [22m 85.06s[2m (transform 90ms, setup 0ms, import 682ms, tests 84.10s, environment 0ms)[22m
+
