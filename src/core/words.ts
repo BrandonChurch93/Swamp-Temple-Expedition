@@ -38,6 +38,11 @@ export interface WordsNumbers extends LetterNumbers {
    * is drawn small: 0 is the drawer's own choice, and the read is then the one that stood before this number.
    */
   sheetSharperSteps: number;
+  /**
+   * The least the near part of the stronger shadow reaches past a letter, in pixels of the screen, for a line that
+   * is drawn small (`leastReachShortPx`). 0: never, and the shader is the one that stood before this number.
+   */
+  leastReachPx: number;
 }
 
 /** The keys of `engine` in config/showcase.json that hold the look of the words. */
@@ -55,6 +60,7 @@ export interface WordsKeys {
   wordsStrongerShadowSpreadTimes: number;
   wordsStrongerShadowReachLetterHeights: number;
   wordsStrongerShadowSoftTimes: number;
+  wordsStrongerLeastPx: number;
   wordsPictureLetterHeightPx: number;
   wordsPictureMaxWidthPx: number;
   wordsSheetSharperSteps: number;
@@ -84,6 +90,7 @@ export function wordsNumbers(e: WordsKeys, tickHz: number): WordsNumbers {
     fadeOutTicks: Math.max(0, e.wordsFadeOutSeconds * tickHz),
     overM: Math.max(0, e.desktopHandFarM),
     sheetSharperSteps: Math.max(0, e.wordsSheetSharperSteps),
+    leastReachPx: e.wordsStrongerLeastPx > 0 ? e.wordsStrongerLeastPx : 0,
     pixelsPerLetterHeight: e.wordsPictureLetterHeightPx,
     maxWidthPx: e.wordsPictureMaxWidthPx,
     shadowReachLetterHeights: e.wordsShadowReachLetterHeights,
@@ -169,10 +176,92 @@ vec4 sheetSharper(vec2 at) {
 }
 `;
 
-/** The two fragment shaders of a line (among the things, and alone) as they are compiled for a number of sharper sizes. */
-export function wordsFragments(sharperSteps: number): { among: string; alone: string } {
+/**
+ * How many pixels of the screen the near part of the stronger shadow lacks to the least it is to reach past a
+ * letter (engine.wordsStrongerLeastPx). Every reach of a shadow is a number of heights of a capital, so
+ * for a line drawn small the near part reaches a pixel or two and is gone where the eye reads the ground beside a
+ * stroke (MEASURED by hands in the headset emulator, Dec 9, 2026: the far words on the landing, about 9 pixels a
+ * capital, read 3.36 to 1). `capitalPx`: how many pixels of the screen a capital is high as the line is drawn.
+ * `reaches`: how far the near and the wide part reach in the line's picture, in heights of a capital. 0 where the
+ * least is 0 or under, and where the near part already reaches the least: a line drawn large is not touched. It is
+ * never more than the wide part reaches past the near one, so the widened shadow never lies where the wide part
+ * could not: the same letters with a stronger shadow, never a card. The shader of a line alone does the same sum.
+ */
+export function leastReachShortPx(capitalPx: number, reaches: { near: number; wide: number }, leastPx: number): number {
+  if (!(leastPx > 0) || !(capitalPx > 0)) return 0;
+  return Math.max(0, Math.min(leastPx - reaches.near * capitalPx, (reaches.wide - reaches.near) * capitalPx));
+}
+
+/** Half the diagonal of a square of side one. */
+const SLANT = Math.SQRT1_2;
+
+/**
+ * The twelve places about a pixel at which the near shadow is read again for a line drawn small, each times the
+ * pixels that lack (`leastReachShortPx`): eight on a ring of radius 1, an eighth of a turn apart, and four on a
+ * ring of radius one half, on the slanted ways. A pattern of the reading and no number of the world, as the four
+ * places of the sharper read are. The shader's text is written from this list, so the page and the tests read one.
+ */
+export const LEAST_REACH_RING: readonly (readonly [number, number])[] = [
+  [1, 0], [SLANT, SLANT], [0, 1], [-SLANT, SLANT], [-1, 0], [-SLANT, -SLANT], [0, -1], [SLANT, -SLANT],
+  [SLANT / 2, SLANT / 2], [-SLANT / 2, SLANT / 2], [-SLANT / 2, -SLANT / 2], [SLANT / 2, -SLANT / 2],
+];
+
+/**
+ * The near shadow as the stronger shadow reads it for a line drawn small: the darkest of the shadow at a place and
+ * at the twelve places of LEAST_REACH_RING, each `shortPx` pixels times its place away. `read` gives the shadow at
+ * a place of the screen, in pixels. With `shortPx` at 0 or under it is the shadow at the place itself.
+ */
+export function widestShadowAt(read: (x: number, y: number) => number, x: number, y: number, shortPx: number): number {
+  let widest = read(x, y);
+  if (!(shortPx > 0)) return widest;
+  for (const [across, down] of LEAST_REACH_RING) widest = Math.max(widest, read(x + across * shortPx, y + down * shortPx));
+  return widest;
+}
+
+/** A number as the shader's text holds it. */
+const glslOf = (v: number): string => (Object.is(v, -0) ? 0 : v).toFixed(8);
+
+/**
+ * The words the least reach adds to the shader of a line alone. At 0 or under: none, and the near shadow is read
+ * as before (`t.g`), so the text of the shader is the one that stood before the key, to the word. Over 0: three
+ * numbers handed in, the size of one pixel of the screen on the sheet (taken at the top, before any pixel is left
+ * out), and the widened read, which is entered only where the stronger shadow is in and the near part falls short.
+ */
+function leastReachRead(leastReachPx: number): { uniform: string; top: string; widen: string; shadow: string } {
+  if (!(leastReachPx > 0)) return { uniform: '', top: '', widen: '', shadow: 't.g' };
+  const places = LEAST_REACH_RING.map(([across, down]) => `    widest = max(widest, textureGrad(uLetters, vUv + shortPx * (${glslOf(across)} * pxAcross + ${glslOf(down)} * pxDown), pxAcross, pxDown).g);\n`).join('');
+  return {
+    uniform: /* glsl */ `uniform float uLeastReach;  // the least the near part of the stronger shadow reaches past a letter, in pixels of the screen
+uniform vec2 uSheet;         // the sheet's width and height, in heights of a capital
+uniform vec2 uReaches;       // how far the near and the wide shadow reach in the sheet's picture, in heights of a capital
+`,
+    top: /* glsl */ `  // One pixel of the screen across and one down, as they lie on the sheet.
+  vec2 pxAcross = dFdx(vUv);
+  vec2 pxDown = dFdy(vUv);
+`,
+    widen: /* glsl */ `  // A line drawn small: where the near shadow reaches fewer pixels of the screen than the least, it is read as the
+  // darkest it is within the pixels that lack, and never past the wide part's own reach (leastReachShortPx).
+  float perPixel = max(length(pxAcross * uSheet), length(pxDown * uSheet));
+  float capitalPx = perPixel > 0.0 ? 1.0 / perPixel : 0.0;
+  float shortPx = uLeastReach > 0.0 && capitalPx > 0.0 ? max(0.0, min(uLeastReach - uReaches.x * capitalPx, (uReaches.y - uReaches.x) * capitalPx)) : 0.0;
+  float nearShadow = t.g;
+  if (share > 0.0 && shortPx > 0.0) {
+    float widest = t.g;
+${places}    nearShadow = mix(t.g, widest, share);
+  }
+`,
+    shadow: 'nearShadow',
+  };
+}
+
+/**
+ * The two fragment shaders of a line (among the things, and alone) as they are compiled for a number of sharper
+ * sizes and for a least reach of the stronger shadow. The least reach changes the shader of a line alone and no
+ * other; at 0, or left out, both texts are the ones that stood before it.
+ */
+export function wordsFragments(sharperSteps: number, leastReachPx = 0): { among: string; alone: string } {
   const sheet = sheetRead(sharperSteps);
-  return { among: fragAmong(sheet), alone: fragAlone(sheet) };
+  return { among: fragAmong(sheet), alone: fragAlone(sheet, leastReachRead(leastReachPx)) };
 }
 
 const VERT = /* glsl */ `
@@ -222,7 +311,7 @@ void main() {
  * test did when it was drawn among the things, but for a thing no further than an arm before it: the line is laid
  * over that, and a wall further off still hides it.
  */
-const fragAlone = (sheet: { uniform: string; read: string }): string => /* glsl */ `
+const fragAlone = (sheet: { uniform: string; read: string }, least: { uniform: string; top: string; widen: string; shadow: string }): string => /* glsl */ `
 precision highp float;
 uniform mat4 projectionMatrix;
 uniform sampler2D uLetters;
@@ -239,7 +328,7 @@ uniform float uSpreadStrong;
 uniform float uSoftStrong;    // how many times over the wide part of the stronger shadow is laid
 uniform float uFade;
 uniform float uOverM;
-${sheet.uniform}in vec2 vUv;
+${sheet.uniform}${least.uniform}in vec2 vUv;
 out vec4 outColor;
 // How far before the eye a depth of the picture lies, in metres along the view.
 float metres(float depth) {
@@ -247,14 +336,14 @@ float metres(float depth) {
 }
 void main() {
   vec3 t = ${sheet.read}.rgb;
-  ivec2 px = ivec2(gl_FragCoord.xy);
+${least.top}  ivec2 px = ivec2(gl_FragCoord.xy);
   float before = texelFetch(tSceneDepth, px, 0).r;
   if (gl_FragCoord.z > before && (uOverM <= 0.0 || metres(gl_FragCoord.z) - metres(before) > uOverM)) discard;
   const vec3 weights = vec3(0.2126, 0.7152, 0.0722);
   float letters = dot(uColour, weights);
   float whole = letters * uStrongerWholeAt;
   float share = whole > 0.0 ? uStronger * clamp(dot(texelFetch(tBelow, px, 0).rgb, weights) / whole, 0.0, 1.0) : 0.0;
-  float near = min(1.0, t.g * mix(uSpread, uSpreadStrong, share)) * mix(uShadow, uShadowStrong, share);
+${least.widen}  float near = min(1.0, ${least.shadow} * mix(uSpread, uSpreadStrong, share)) * mix(uShadow, uShadowStrong, share);
   // The wide part: the letters softened further. It nears its darkest smoothly and is cut by no cap, so that it
   // falls off outward as a shadow that lies under the letters, and not as a line drawn round them.
   float wide = share * uShadowStrong * (1.0 - exp(-t.b * uSoftStrong));
@@ -321,7 +410,7 @@ export class WordsDrawer {
     this.aloneMaterial = new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3,
       vertexShader: VERT,
-      fragmentShader: wordsFragments(numbers.sheetSharperSteps).alone,
+      fragmentShader: wordsFragments(numbers.sheetSharperSteps, numbers.leastReachPx).alone,
       side: THREE.DoubleSide,
       transparent: false,
       blending: THREE.NoBlending,
@@ -344,6 +433,9 @@ export class WordsDrawer {
         uFade: { value: 1 },
         uOverM: { value: numbers.overM },
         uSharper: { value: numbers.sheetSharperSteps },
+        uLeastReach: { value: numbers.leastReachPx },
+        uSheet: { value: new THREE.Vector2(1, 1) },
+        uReaches: { value: new THREE.Vector2(0, 0) },
       },
     });
     this.aloneMesh = new THREE.Mesh(this.geometry, this.aloneMaterial);
@@ -392,6 +484,9 @@ export class WordsDrawer {
             this.aloneMaterial.uniforms.tSceneDepth.value = sceneDepth;
             this.aloneMaterial.uniforms.tBelow.value = below;
             this.aloneMaterial.uniforms.uFade.value = line.fade.value;
+            // The line's own sheet and the two reaches of its picture, in heights of a capital: for the least reach.
+            this.aloneMaterial.uniforms.uSheet.value.set(line.picture.widthLetterHeights, line.picture.heightLetterHeights);
+            this.aloneMaterial.uniforms.uReaches.value.set(line.picture.reachLetterHeights, line.picture.wideLetterHeights);
             this.aloneMesh.matrix.copy(line.mesh.matrix);
             this.aloneMesh.matrixWorldNeedsUpdate = true;
             renderer.render(this.aloneScene, cam);
