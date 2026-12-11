@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { readConfig } from '../../tools/lib/config.mjs';
 import { codeOnBranch } from '../../pipeline/sound/lib/code.mjs';
 import { codeAsFetched, fileAsFetched } from '../../pipeline/sound/lib/onmain.mjs';
-import { packCommand, placeCommand, placingOnMain } from '../../pipeline/sound/sound.mjs';
+import { packCommand, placeCommand, placingOnMain } from '../../pipeline/sound/placing.mjs';
+import { networkInterfaces } from 'node:os';
 
 const [step, worldPath] = process.argv.slice(2);
 const out = (value) => process.stdout.write(`${JSON.stringify(value)}\n`);
@@ -25,8 +26,23 @@ if (step === 'probe') {
   await attempt('https.request', () => https.request('https://127.0.0.1:9/'));
   await attempt('dns.lookup', () => dns.lookup('localhost', () => {}));
   const world = JSON.parse(readFileSync(worldPath, 'utf8'));
+  // Programs the placing never starts, asked for on purpose: none is started. Then one it does start, which is.
+  const cp = await import('node:child_process');
+  const programs = [
+    cp.spawnSync('curl', ['-s', 'http://127.0.0.1:9/']).status,
+    cp.spawnSync('git', ['ls-remote', 'https://127.0.0.1:9/no.git']).status,
+    cp.spawnSync('git', ['-C', world.codeRepo, 'push', 'origin', 'HEAD']).status,
+    cp.spawnSync('git', ['-C', world.codeRepo, '-c', 'core.quotepath=false', 'rev-parse', '--is-inside-work-tree', 'https://127.0.0.1:9/']).status,
+    cp.spawnSync('ffmpeg', ['-i', 'http://127.0.0.1:9/a.wav', '-f', 'null', '-']).status,
+    cp.spawnSync('ffprobe', ['tcp:127.0.0.1:9']).status,
+    cp.spawnSync('sh', ['-c', 'echo started']).status,
+    cp.spawnSync('git', ['-C', world.codeRepo, '-c', 'core.quotepath=false', 'rev-parse', '--is-inside-work-tree']).status,
+  ];
+  await attempt('execSync', () => cp.execSync('echo started'));
+  await attempt('spawn', () => cp.spawn('git', ['fetch', 'origin']));
+  await attempt('execFileSync', () => cp.execFileSync('git', ['rev-parse', 'HEAD']));
   // The question of a paid call (lib/code.mjs), which no line of the placing loads: it fetches, and the trap sees it.
-  out({ tried, fetching: codeOnBranch({ root: world.codeRepo, branch: 'main' }) });
+  out({ tried, programs, fetching: codeOnBranch({ root: world.codeRepo, branch: 'main' }) });
 } else {
   const world = JSON.parse(readFileSync(worldPath, 'utf8'));
   const config = { ...readConfig(), ...world.config };
@@ -43,5 +59,7 @@ if (step === 'probe') {
   const list = fileAsFetched({ root: world.codeRepo, branch: 'main', path: 'audio/ALLOW-LIST.csv' });
   // And the commands' own question of this repo, whatever its answer here: the same file answers it.
   const own = placingOnMain(readConfig());
-  out({ codes, code, list, own: typeof own.ok === 'boolean' && typeof own.why === 'string', last: lines.at(-1) });
+  // The interfaces of this process that are up: none in a network namespace of its own (unshare -rn).
+  const interfaces = Object.keys(networkInterfaces());
+  out({ codes, code, list, own: typeof own.ok === 'boolean' && typeof own.why === 'string', last: lines.at(-1), interfaces });
 }

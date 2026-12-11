@@ -34,7 +34,9 @@ const PASSED = '- Result of the machine checks: all passed.';
 const recordText = (names) => `# A record of the test\n\n## Takes\n${names.map((name) => `\n### ${name}, a time of the test\n\n- Bytes: 1\n${PASSED}\n`).join('')}`;
 
 export function git(cwd, ...args) {
-  const run = spawnSync('git', ['-c', 'user.name=a test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', ...args], { cwd, encoding: 'utf8' });
+  // One date for every commit of a test: two worlds laid out alike have the same head, whatever the second.
+  const env = { ...process.env, GIT_AUTHOR_DATE: '2026-12-11T12:00:00Z', GIT_COMMITTER_DATE: '2026-12-11T12:00:00Z' };
+  const run = spawnSync('git', ['-c', 'user.name=a test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', ...args], { cwd, encoding: 'utf8', env });
   if (run.status !== 0) throw new Error(`git ${args.join(' ')}: ${run.stderr}`);
   return String(run.stdout).trim();
 }
