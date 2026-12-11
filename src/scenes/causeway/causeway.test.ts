@@ -40,7 +40,7 @@ describe('the causeway', () => {
     expect(vines.filter((model) => model.part !== vinesPart)).toEqual([]);
     expect(heads.length).toBe(solids.length);
     for (const model of heads) expect(filesFaults(model, sources), model.part).toEqual([]);
-    // The two waters are handed in as built sheets (./draw.ts, sheetOf: the lead's word of Dec 10, 2026, 11:52 PM MT, on ruling W3): each once, as the
+    // The two waters are handed in as built sheets (./draw.ts, sheetOf: the lead's word of Dec 10, 2026, 11:50 PM MT, on ruling W3): each once, as the
     // sheet its stand-in was, at the same place, and nowhere as a stand-in. Nothing else is neither a model nor a stand-in.
     const waters = stillStandIns(sources, UNIT).filter((thing) => thing.shape.kind === 'water');
     expect(waters.length).toBe(2);
