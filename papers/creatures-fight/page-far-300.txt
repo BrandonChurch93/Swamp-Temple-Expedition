@@ -1,0 +1,52 @@
+WHO creatures_builder
+HEAD 43679153e7f05f42580b71c601852884b1c835d7
+HOW {"goes":"far","pxPerSecond":300,"notches":0,"seconds":90,"clock":"stepped","gapM":2.5,"px":5,"halfPx":100}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 2.1 s; address http://127.0.0.1:42707/?mode=capture&tier=rough&scene=world&device=desktop&preset=setback.roots.webs
+INFO {"mode":"capture","device":"desktop","preset":"setback.roots.cutWebs"}
+START {"tick":0,"at":"roots.cutWebs","z":-25.6,"x":0,"yaw":0,"action":"webs","waits":false,"sweptM":0,"spiderZ":-27,"blade":{"speedMps":0,"tip":[0.22,1.3499999999999999,-26.42]},"fault":null}
+AFTER THE MOUSE IS LAID {"tick":1,"at":"roots.cutWebs","z":-25.6,"x":0,"yaw":0,"action":"webs","waits":false,"sweptM":0,"spiderZ":-27,"blade":{"speedMps":12.727922061357802,"tip":[0.22,1.5,-26.57]},"fault":null}
+   {"tick":2,"now":"roots.cutWebs/webs","z":-25.58,"spiderZ":-27}
+   {"tick":90,"now":"roots.cutWebs/drop","z":-23.67,"spiderZ":-27}
+   {"tick":144,"now":"roots.cutWebs/land","z":-22.5,"spiderZ":-27}
+   {"tick":168,"now":"roots.cutWebs/come","z":-21.98,"spiderZ":-27}
+   {"tick":371,"now":"roots.rears/come","z":-17.58,"spiderZ":-21.59}
+   {"tick":489,"now":"roots.rears/rear","z":-15.98,"spiderZ":-18.5}
+   {"tick":513,"now":"roots.rears/flinch","z":-15.46,"spiderZ":-18.5}
+   {"tick":561,"now":"roots.rears/rear","z":-15.46,"spiderZ":-18.5}
+   {"tick":570,"now":"roots.opening/rear","z":-15.26,"spiderZ":-18.5}
+   {"tick":585,"now":"roots.opening/strike","z":-15.26,"spiderZ":-18.5}
+   {"tick":615,"now":"roots.opening/standOff","z":-15.26,"spiderZ":-18.5}
+   {"tick":651,"now":"roots.rears/hurt","z":-16,"spiderZ":-18.5}
+   {"tick":675,"now":"roots.rears/rear","z":-15.98,"spiderZ":-18.5}
+   {"tick":699,"now":"roots.rears/flinch","z":-15.46,"spiderZ":-18.5}
+   {"tick":747,"now":"roots.rears/rear","z":-15.46,"spiderZ":-18.5}
+   {"tick":755,"now":"roots.opening/rear","z":-15.29,"spiderZ":-18.5}
+   {"tick":771,"now":"roots.opening/strike","z":-15.29,"spiderZ":-18.5}
+   {"tick":801,"now":"roots.opening/standOff","z":-15.29,"spiderZ":-18.5}
+   {"tick":909,"now":"roots.rears/hurt","z":-16,"spiderZ":-18.5}
+   {"tick":933,"now":"roots.rears/rear","z":-15.98,"spiderZ":-18.5}
+   {"tick":957,"now":"roots.rears/flinch","z":-15.46,"spiderZ":-18.5}
+   {"tick":1005,"now":"roots.rears/rear","z":-15.46,"spiderZ":-18.5}
+   {"tick":1013,"now":"roots.opening/rear","z":-15.29,"spiderZ":-18.5}
+   {"tick":1029,"now":"roots.opening/strike","z":-15.29,"spiderZ":-18.5}
+   {"tick":1059,"now":"roots.opening/standOff","z":-15.29,"spiderZ":-18.5}
+   {"tick":1167,"now":"roots.rears/hurt","z":-16,"spiderZ":-18.5}
+   {"tick":1191,"now":"roots.rears/rear","z":-15.98,"spiderZ":-18.5}
+   {"tick":1215,"now":"roots.rears/flinch","z":-15.46,"spiderZ":-18.5}
+   {"tick":1263,"now":"roots.rears/rear","z":-15.46,"spiderZ":-18.5}
+   {"tick":1271,"now":"roots.opening/rear","z":-15.29,"spiderZ":-18.5}
+   {"tick":1287,"now":"roots.opening/strike","z":-15.29,"spiderZ":-18.5}
+   {"tick":1317,"now":"roots.opening/standOff","z":-15.29,"spiderZ":-18.5}
+   {"tick":1424,"now":"roots.fallen/fall","z":-16,"spiderZ":-18.5}
+END {"tick":1424,"at":"roots.fallen","z":-16.001666666665955,"x":0,"yaw":0,"action":"fall","waits":false,"sweptM":0.35515542668519046,"spiderZ":-18.5,"blade":{"speedMps":0.5152188410117015,"tip":[0.1002119165788225,1.3499999999999999,-16.812869979695606]},"fault":null}
+TICKS 1423 SECONDS OF THE WORLD 23.7 WALL SECONDS 18
+DROP {"tick":90,"walkerZ":-23.671666666666525}
+HITS [{"tick":651,"kind":"table","what":"hit","hits":1,"of":4,"system":null},{"tick":909,"kind":"table","what":"hit","hits":2,"of":4,"system":null},{"tick":1167,"kind":"table","what":"hit","hits":3,"of":4,"system":null},{"tick":1424,"kind":"table","what":"hit","hits":4,"of":4,"system":null}]
+SET-BACKS []
+REFUSED 0 []
+EVENT KINDS {"cue":59,"table":32}
+FASTEST TIP OF THE BLADE m/s 12.74
+LONGEST PATH OF A SWEEP WITHIN REACH m 0.355
+PAGE SAID []
+RC 0

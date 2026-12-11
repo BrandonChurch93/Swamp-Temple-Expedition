@@ -1,0 +1,15 @@
+WHO creatures_builder
+HEAD 43679153e7f05f42580b71c601852884b1c835d7
+HOW {"goes":"far","pxPerSecond":300,"notches":0,"seconds":90,"clock":"live","gapM":2.5,"px":5,"halfPx":100}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 63.5 s; address http://127.0.0.1:42131/?mode=live&tier=rough&scene=world&device=desktop&preset=setback.roots.webs
+INFO {"mode":"live","device":"desktop","preset":"setback.roots.cutWebs"}
+START {"tick":24,"at":"roots.cutWebs","z":-25.6,"x":0,"yaw":0,"action":"webs","waits":false,"sweptM":0,"spiderZ":-27,"blade":{"speedMps":0,"tip":[0.22,1.3499999999999999,-26.42]},"fault":null}
+AFTER THE MOUSE IS LAID {"tick":28,"at":"roots.cutWebs","z":-25.6,"x":0,"yaw":0,"action":"webs","waits":false,"sweptM":0,"spiderZ":-27,"blade":{"speedMps":0,"tip":[0.22,1.3499999999999999,-26.42]},"fault":null}
+   {"tick":32,"now":"roots.cutWebs/webs","z":-25.51,"spiderZ":-27}
+   {"tick":92,"now":"roots.cutWebs/drop","z":-24.21,"spiderZ":-27}
+FAILED page.waitForFunction: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /home/user/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swi
+RC 1

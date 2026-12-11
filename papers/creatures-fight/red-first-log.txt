@@ -1,0 +1,87 @@
+WHO creatures_builder
+WHEN 6:18:46 PM Dec 10 MT
+HEAD 5d548964ccbbc855e2fee28422044d2533711672 (agent/creatures-fight)
+TREE 1 changed paths
+COMMAND npx vitest run tests/creatures/spider-person.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ❯  others  tests/creatures/spider-person.test.ts (5 tests | 5 failed) 4270ms
+     × stands at the cut webs: the spider waits a stand-off's length after its drop falls due, then drops clear of him, never onto him, and the fight goes on where he stands 1091ms
+     × stands under it, nearer than its body is wide: it goes on waiting, and drops at the first tick he is clear 287ms
+     × backs a little and stands: the spider comes to the fight's distance from him and the table goes to the rear there, far from his place of the fight 1159ms
+     × backs all the way to his place: the spider follows and reports nothing; the walk tells the going as he comes into his place, as before 598ms
+     × a slow sweep hits: a blade that never moves as fast as a swing hits by its path within reach, and a blade held still hits nothing 1134ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/spider-person.test.ts > a person in the spider's hall, in the world as built > stands at the cut webs: the spider waits a stand-off's length after its drop falls due, then drops clear of him, never onto him, and the fight goes on where he stands
+Error: the spider never comes to "drop"
+ ❯ tests/creatures/spider-person.test.ts:39:143
+     37| const tableActs = (ticks: readonly Tick[], act: string): number[] => t…
+     38| const setBacks = (ticks: readonly Tick[]): number[] => ticks.filter((t…
+     39| const first = (ticks: readonly Tick[], action: SpiderSlot['action']): …
+       |                                                                                                                                               ^
+     40| /** The place of the rear in the world as built: whether his feet stan…
+     41| const place = world.ground.places.find((p) => p.state === n.states.rea…
+ ❯ first tests/creatures/spider-person.test.ts:39:196
+ ❯ tests/creatures/spider-person.test.ts:63:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL   others  tests/creatures/spider-person.test.ts > a person in the spider's hall, in the world as built > stands under it, nearer than its body is wide: it goes on waiting, and drops at the first tick he is clear
+TypeError: expected value must be number or bigint, received "undefined"
+ ❯ tests/creatures/spider-person.test.ts:95:53
+     93|     // He walks on under it as far as the hall lets him, and stands th…
+     94|     const under = run(world, atCutWebs(world, seed), OWN.waitTicks, (s…
+     95|     expect(distFlat(feet(under.at(-1)!), n.landed)).toBeLessThan(n.cle…
+       |                                                     ^
+     96|     expect(under.at(-1)!.state.tick).toBeGreaterThan(spiderDropTicks(w…
+     97|     expect(under.every((t) => t.spider.action === 'webs')).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL   others  tests/creatures/spider-person.test.ts > a person in the spider's hall, in the world as built > backs a little and stands: the spider comes to the fight's distance from him and the table goes to the rear there, far from his place of the fight
+TypeError: Cannot read properties of undefined (reading 'act')
+ ❯ tests/creatures/spider-person.test.ts:113:44
+    111|     expect(dropped.state.tick).toBe(spiderDropTicks(world));
+    112|     expect(ticks.some((t) => t.spider.waits)).toBe(false);
+    113|     const meets = tableActs(ticks, n.meets.act);
+       |                                            ^
+    114|     expect(meets.length).toBe(1);
+    115|     const met = ticks.find((t) => t.state.tick === meets[0])!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL   others  tests/creatures/spider-person.test.ts > a person in the spider's hall, in the world as built > backs all the way to his place: the spider follows and reports nothing; the walk tells the going as he comes into his place, as before
+TypeError: Cannot read properties of undefined (reading 'act')
+ ❯ tests/creatures/spider-person.test.ts:128:44
+    126|   it('backs all the way to his place: the spider follows and reports n…
+    127|     const ticks = run(world, atCutWebs(world, seed), OWN.ticks, fighte…
+    128|     const meets = tableActs(ticks, n.meets.act);
+       |                                            ^
+    129|     expect(meets.length).toBe(1);
+    130|     const met = ticks.find((t) => t.state.tick === meets[0])!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL   others  tests/creatures/spider-person.test.ts > a person in the spider's hall, in the world as built > a slow sweep hits: a blade that never moves as fast as a swing hits by its path within reach, and a blade held still hits nothing
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/creatures/spider-person.test.ts:172:27
+    170|     const swept = fight(true);
+    171|     // While a hit could count the blade never moved as fast as a swin…
+    172|     expect(swept.fastest).toBeGreaterThan(0);
+       |                           ^
+    173|     expect(swept.fastest).toBeLessThan(n.hitSwingMps);
+    174|     expect(n.sweepM).toBeCloseTo(n.body[0] / 2, 9);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  01:18:47
+   Duration  5.56s (transform 604ms, setup 0ms, import 1.11s, tests 4.27s, environment 0ms)
+
+RC 1
+
