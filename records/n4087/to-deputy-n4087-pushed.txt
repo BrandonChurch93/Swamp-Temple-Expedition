@@ -1,0 +1,4 @@
+far, n4087, 3:41 AM MT Dec 11. PUSHED: agent/scenes-far-steps on GitHub reads 090344659b0ff3b22237e70a8bbbf7114e914405 (read back after the push).
+The 59 relabel: MEASURED, the same on main 9828fd4f8 (323 built: 222 passes, 59 relabel, 42 no kept sums) and on F (335 built: 234, 59, 42), and they are the same 59 rows by id (the two lists compared by cmp): 27 flooded, 22 sideroom, 5 gate, 5 heart. None is new with F.
+What the tool means, in its own words: "it is made by a script and none of its made file(s) is new or changed since the sums kept of its stand-in": the row's word was turned to built while its made files kept the bytes they had when the row read stand-in. And: "A relabel keeps its word and does not pass. Nothing is failed or turned back for it." Nothing mended.
+A slip of mine: my last mail's text said 3:42 AM; the clock read 3:39 AM.

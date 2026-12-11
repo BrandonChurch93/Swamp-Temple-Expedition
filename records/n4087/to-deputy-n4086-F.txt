@@ -1,0 +1,7 @@
+far, n4080 and n4086, 3:39 AM MT Dec 11. R was never merged here; nothing to drop. The plain copy stands on origin: agent/roomwater-rising-b-plain 34fd3efc1362d162dea53135a3c4b3f684751cad (against R it differs in src/scenes/escape/escape.test.ts alone, 3 lines in, 8 out: MEASURED). Your sha has not come yet, so I merged that one LOCALLY and hold the push:
+F = 090344659b0ff3b22237e70a8bbbf7114e914405 (parents 8634f962a and 34fd3efc1), NOT pushed. Say that 34fd3efc1 is P and I push it as agent/scenes-far-steps at once; if P is another sha I leave this one aside and merge yours.
+The register, settled by the tool alone (the plain copy's parts/PARTS.json taken whole, then npm run parts; no line by hand): 11 stand-in, 335 built, 0 fallback, 2 ended. Of the 335: 234 passes, 59 relabel, 42 with no kept sums. My row sideroom.side-passage-step-up-3: passes.
+MEASURED on F, all RC 0: parts check; tsc; the side room's made 9 of 9 and sideroom 11 of 11; tests/scenes checks 9 of 9, checks-parts 11 of 11.
+Against P, F differs in six files only: the step's two made files, the two tables, src/scenes/sideroom/parts.json and parts/PARTS.json.
+The bake's recipe file for the batch report: pipeline/blender/sideroom/STEP-UP-3.md on agent/scenes-far-bake 85e588b161d8ba2f62220f1f814859530dac01df (runner: step-up-3.sh beside it).
+Reading test on main 9828fd4f8: green (read19).
