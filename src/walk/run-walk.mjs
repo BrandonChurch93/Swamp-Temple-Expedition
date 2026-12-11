@@ -22,6 +22,11 @@
 //                     block `escapeList`: the list's name, which walker it is, the room (the index of its cause in
 //                     danger.causes; none at the round door), the sha256 of its inputs, and PASS or FAIL. It ends 0
 //                     when every list held (kit/08-BUILD-ORDER.md, Phase 4, step 2)
+//                     After those it makes one list more, of the door's roll (./doorrolls.ts: the list of the middle
+//                     place at the round door, under the name escape-round-door-rolls), writes it and plays it: its
+//                     block `escapeList` holds the block `doorRolls`: the ticks in which the round door moved while
+//                     his feet were in the log run. It ends 0 only when that list held too: the door moved while
+//                     he came down the log run, and never back
 //   --person          a person at the desktop beside the performer's whole take (./person.ts): a follower whose inputs
 //                     of every tick come out of the desktop's own device (the keys, the mouse, the wheel, the
 //                     buttons of src/capture/desktop.ts) is played beside the take. It names every state of the
@@ -105,10 +110,24 @@ if (flags.escape) {
       console.log(`walk: list in ${list}; report in ${relative(root, out)}.`);
       held.push(run.escapeList);
     }
+    // The door's roll: one list more, beside the lists above and judged by its own rule (./doorrolls.ts).
+    const rolls = [];
+    for (const of of module.doorRollListsOf(root)) {
+      const list = relative(root, writeJson(resolve(folder, 'lists', `${of.name}.json`), of.list));
+      const run = module.runDoorRollList(root, list, of);
+      const out = writeJson(resolve(folder, run.name), { record: makeRecord('walk', { inputs: list }), ...run.report, escapeList: run.escapeList });
+      writeJson(resolve(folder, run.takeName), { record: makeRecord('walk', { inputs: list }), ...run.take });
+      for (const line of run.lines) console.log(line);
+      console.log(`walk: list in ${list}; report in ${relative(root, out)}.`);
+      rolls.push(run.escapeList);
+    }
     const all = module.escapeRunHeld(root, held);
     const count = (walker) => held.filter((h) => h.walker === walker);
     console.log(`walk: the escape lists: ${all.rooms} rooms, each with a walker who stops, one who turns back and one who keeps moving; ${all.doorways} doorways; ${all.places} places at the round door, ${all.apartM} m apart; held (o) or not (x), in their order: ${['stops', 'turns back', 'keeps moving', 'doorway', 'round door'].map((w) => `${w} ${count(w).map((h) => (h.verdict === 'PASS' ? 'o' : 'x')).join('')}`).join(', ')}.`);
     console.log(`walk: the escape lists: the round door, measured from the world: the corridor's walls end at z ${all.door.endZ}; the last gap is ${all.door.gapM} m wide, its middle at x ${all.door.gapX}; ${all.verdict}${all.why ? ` (${all.why})` : ''}.`);
+    const unrolled = rolls.filter((h) => h.verdict !== 'PASS');
+    console.log(`walk: the escape lists: the door's roll, one list more: the round door moved in ${rolls.map((h) => h.doorRolls.rollingTicksInRun).join(', ')} of the ${rolls.map((h) => h.doorRolls.ticksInRun).join(', ')} ticks in which his feet were in the log run; ${unrolled.length === 0 ? 'PASS' : `FAIL (${unrolled.map((h) => `${h.name}: ${h.why}`).join('; ')})`}.`);
+    if (unrolled.length > 0) process.exit(1);
     process.exit(all.verdict === 'PASS' ? 0 : 1);
   } catch (fault) {
     console.error(`walk: ${fault instanceof Error ? fault.message : fault}`);

@@ -14,6 +14,7 @@ import type { WorldState } from '../../walk/contract.ts';
 import { drawn, lastStateOf, ROOT, SEED, sources, stateIn, tick, world } from '../../../tests/scenes/checks.ts';
 import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
 import { buildOf, partOf, thingOf, type UnitBuild } from '../area.ts';
+import { stillStandIns } from '../standins.ts';
 import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
 import { madeOf, type MadeBuild } from '../escape/made.ts';
 import { boatOf as waitingBoatOf, UNIT as ESCAPE } from '../escape/system.ts';
@@ -152,7 +153,11 @@ describe('the landing\'s flat boat', () => {
     if (other === undefined) throw new Error('the landing draws no other model');
     expect(boatFaults([...others, { ...mine, file: other.file }], at)).not.toEqual([]);
     expect(boatFaults([...others, { ...mine, unit: ESCAPE }], at)).not.toEqual([]);
-    const standIn = standInsOf(list)[0];
+    // The stand-in borrowed here was the water's sheet, the first the landing drew. The landing hands that water in as a built sheet now (./draw.ts,
+    // sheetOf: the lead's word of Dec 10, 2026, 11:50 PM MT, on ruling W3) and draws no stand-in at this state, so the same sheet is taken from the layout's.
+    expect(standInsOf(list)).toEqual([]);
+    const standIn = stillStandIns(sources, UNIT)[0];
+    expect([standIn.part, standIn.shape.kind]).toEqual(['landing.swamp-water-landing', 'water']);
     expect(boatFaults([...list, { ...standIn, part: boatId }], at)).not.toEqual([]);
   });
 

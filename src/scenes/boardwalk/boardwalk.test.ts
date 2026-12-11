@@ -9,7 +9,7 @@ import { PIECES } from './models.ts';
 import { areaOf, buildOf, groundOf, partOf, roleOf, solidOf, type UnitBuild } from '../area.ts';
 import { cutBuildOf, cutRow } from '../cut.ts';
 import { makeState } from '../../walk/state.ts';
-import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, layoutFaults, ROOT, SEED, sources, stateIn, statesOnTheWay, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+import { actsIn, bladeHand, builtByCode, builtSheetsOf, cutFaults, drawn, fallTicks, farFrom, layoutFaults, ROOT, SEED, sources, stateIn, statesOnTheWay, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
 import type { TickEvent } from '../../walk/contract.ts';
 import { UNIT, type BoardwalkSlot } from './system.ts';
 
@@ -20,6 +20,7 @@ const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, 
 interface PartsRow { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }
 const partsOf = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }>('config', 'showcase.json').tools.parts;
 const partsFile = json<{ unit: string; parts: PartsRow[] }>('src', 'scenes', UNIT, partsOf.file);
+const made = builtByCode();
 
 describe('the boardwalk', () => {
   it('draws every thing of its area of the layout once: as the built model of its part, or as a stand-in at its size and place where no model stands for it', () => {
@@ -43,6 +44,12 @@ describe('the boardwalk', () => {
     const standIns = new Set(lists.flatMap((list) => standInsOf(list).map((t) => t.part)));
     const headings = new Set([...readFileSync(resolve(ROOT, 'kit', '03-METHOD.md'), 'utf8').matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim()));
     const ids = partsFile.parts.map((p) => p.id);
+    // The one exception to a row that reads built with no made file (the lead's ruling of Dec 11, 2026, 12:13 AM MT, on ruling W3): a row whose part is
+    // drawn as a built sheet of water and nowhere as a stand-in, decided with the scenes check's own helper of ruling W3 (builtSheetsOf).
+    const builtAlone = [...new Set(lists.flatMap((list) => builtSheetsOf(list).map((t) => t.part)))].filter((id) => !standIns.has(id)).sort();
+    const builtStates = Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade));
+    /** The rows with no made file that read built or name a script, but for the admitted: what the loop's last branch holds, as a list. */
+    const builtWithNoFile = (rows: PartsRow[], admitted: readonly string[] = builtAlone): string[] => rows.filter((row) => !models.some((m) => m.part === row.id) && !admitted.includes(row.id) && (builtStates.includes(row.state) || row.madeOf.script !== undefined)).map((row) => row.id);
     expect(partsFile.unit).toBe(UNIT);
     expect(new Set(ids).size).toBe(ids.length);
     for (const row of partsFile.parts) {
@@ -60,12 +67,24 @@ describe('the boardwalk', () => {
         expect(row.madeOf.script?.branch, row.id).toBeTruthy();
         expect(row.madeOf.script?.path, row.id).toBeTruthy();
         expect(row.madeOf.script?.commit ?? '', row.id).toMatch(/^[0-9a-f]{7,40}$/);
+      } else if (builtAlone.includes(row.id)) {
+        // The exception: drawn as a built sheet of water and nowhere as a stand-in, the row reads built, by code, and names no script. A first pass, unjudged.
+        expect([row.state, row.madeOf.by], row.id).toEqual([made.state, made.by]);
+        expect(row.madeOf.script, row.id).toBeUndefined();
       } else {
         expect(standIns.has(row.id), `${row.id} is in parts.json and is never drawn`).toBe(true);
         expect(Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade)), row.id).not.toContain(row.state);
         expect(row.madeOf.script, row.id).toBeUndefined();
       }
     }
+    // The exception is the unit's waters and no other row. A row with no made file that is no such water, made to read built, is caught: a water's own
+    // row under an id the unit draws nothing for. And with the exception withheld each water's row, reading built, is caught.
+    expect(builtAlone).toEqual(stillStandIns(sources, UNIT).filter((t) => t.shape.kind === 'water').map((t) => t.part).sort());
+    expect(builtAlone.length).toBeGreaterThan(0);
+    expect(builtWithNoFile(partsFile.parts)).toEqual([]);
+    const stranger = { ...partsFile.parts.find((row) => row.id === builtAlone[0])!, id: `${UNIT}.no-thing-of-the-layout` };
+    expect(builtWithNoFile([...partsFile.parts, stranger])).toEqual([stranger.id]);
+    expect(builtWithNoFile(partsFile.parts, []).sort()).toEqual(builtAlone);
     expect([...new Set([...models.map((m) => m.part), ...standIns])].filter((part) => !ids.includes(part))).toEqual([]);
   });
 
