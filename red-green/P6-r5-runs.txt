@@ -1,0 +1,23 @@
+12:09:30 PM MT: BEGIN range 5: take frames 12424 to 15904 (ticks 24848 to 31808); head 609b3e776dda2c86e8b919e66a4d820374f52740; tools/seq.mjs sha256 2a7dc051629455e572d1704289748e060f8b689f45834a4efec0744949ca479b; take sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322; free 737 MB
+12:09:30 PM MT: sweep 1 run 0 try 0: take frames 12424 to 13216 at step 8 (100 drawn); browser opens
+12:27:00 PM MT: sweep 1 run 0 try 0: drawn, exit 0, 100 frames, wall 1051 s, least free 732 MB
+12:27:05 PM MT: sweep 1 run 0: its PNGs moved to /dev/shm/prev06-moved/r5-s1-r0000-frames-000
+12:27:05 PM MT: sweep 1 run 0 DONE: 100 frames in the keep file (6077035 bytes, counted 100); page open 3.639 s, take 84.369 s, first frame 44.6 s, the others mean 8.98 s; draw 933.48 s; keep encode 5 s; tries 1; free 731 MB
+12:27:05 PM MT: sweep 1 run 1 try 0: take frames 13224 to 14016 at step 8 (100 drawn); browser opens
+12:44:40 PM MT: sweep 1 run 1 try 0: drawn, exit 0, 100 frames, wall 1055 s, least free 725 MB
+12:44:45 PM MT: sweep 1 run 1: its PNGs moved to /dev/shm/prev06-moved/r5-s1-r0001-frames-000
+12:44:45 PM MT: sweep 1 run 1 DONE: 100 frames in the keep file (6006754 bytes, counted 100); page open 13.307 s, take 43.992 s, first frame 35.5 s, the others mean 9.39 s; draw 965.09 s; keep encode 4 s; tries 1; free 725 MB
+12:44:45 PM MT: sweep 1 run 2 try 0: take frames 14024 to 14816 at step 8 (100 drawn); browser opens
+12:59:20 PM MT: sweep 1 run 2 try 0: drawn, exit 0, 100 frames, wall 875 s, least free 720 MB
+12:59:24 PM MT: sweep 1 run 2: its PNGs moved to /dev/shm/prev06-moved/r5-s1-r0002-frames-000
+12:59:24 PM MT: sweep 1 run 2 DONE: 100 frames in the keep file (6291902 bytes, counted 100); page open 17.092 s, take 46.827 s, first frame 55.9 s, the others mean 7.31 s; draw 779.81 s; keep encode 4 s; tries 1; free 719 MB
+12:59:24 PM MT: sweep 1 run 3 try 0: take frames 14824 to 15616 at step 8 (100 drawn); browser opens
+1:13:10 PM MT: sweep 1 run 3 try 0: drawn, exit 0, 100 frames, wall 825 s, least free 713 MB
+1:13:13 PM MT: sweep 1 run 3: its PNGs moved to /dev/shm/prev06-moved/r5-s1-r0003-frames-000
+1:13:13 PM MT: sweep 1 run 3 DONE: 100 frames in the keep file (5370880 bytes, counted 100); page open 18.474 s, take 33.366 s, first frame 29.3 s, the others mean 7.16 s; draw 738.62 s; keep encode 4 s; tries 1; free 713 MB
+1:13:13 PM MT: sweep 1 run 4 try 0: take frames 15624 to 15904 at step 8 (36 drawn, the last the extra seam frame); browser opens
+1:20:39 PM MT: sweep 1 run 4 try 0: drawn, exit 0, 36 frames, wall 445 s, least free 707 MB
+1:20:41 PM MT: sweep 1 run 4: its PNGs moved to /dev/shm/prev06-moved/r5-s1-r0004-frames-000
+1:20:41 PM MT: sweep 1 run 4 DONE: 35 frames in the keep file (2928754 bytes, counted 35); page open 15.351 s, take 27.688 s, first frame 36.4 s, the others mean 9.92 s; draw 383.59 s; keep encode 3 s; tries 1; free 709 MB
+1:21:05 PM MT: SWEEP 1 WHOLE: /home/user/workspace/Swamp-Temple-Expedition/out/work/prev06/r5/r5-s1.mp4, 16097980 bytes, 3480 frames (each drawn frame held 8), sha256 b27c5aa5dc75e0eff3b72eb5a92fb76beaf2d59804977ae10575d3b263fca162
+1:21:05 PM MT: END range 5: sweeps (1,) whole; repeats 0; free 694 MB

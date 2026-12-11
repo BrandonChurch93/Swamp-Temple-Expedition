@@ -1,0 +1,35 @@
+prep began 12:07:16 PM MT, Dec 11; head 609b3e776dda2c86e8b919e66a4d820374f52740; tree: ?? dist;?? node_modules;?? references;; free 784 MB, memory disk 1598 MB
+--- npm run build
+  total  %build  calls   avg   max  callback
+   4.8s     54%      1  4.8s  4.8s  plugin vite:prepare-out-dir · renderStart
+   2.8s     31%      1  2.8s  2.8s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+--- npm run perform -- --take whole
+perform:   inside the column: the main hand, ticks 34153 to 34156 (4): 0.200 m from the axis at the least, at tick 34153, 0.950 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the main hand, ticks 34160 to 34163 (4): 0.200 m from the axis at the least, at tick 34160, 0.950 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the main hand, ticks 34167 to 34170 (4): 0.200 m from the axis at the least, at tick 34167, 0.950 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the main hand, ticks 34185 to 34217 (33): 0.178 m from the axis at the least, at tick 34211, 1.000 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the main hand, ticks 38590 to 38669 (80): 0.136 m from the axis at the least, at tick 38613, 1.359 m over his feet, in `escape.logrun`, `idol` in the hand.
+perform: list in out/work/takes/whole.inputs.json; take in out/work/takes/whole.take.json.
+RC 0
+--- npm run walk -- --inputs out/work/takes/whole.inputs.json
+
+walk: out/work/takes/whole.inputs.json: preset `start`, seed 1936, 1 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.away` at [6.221, -1.100, 50.243] after 41152 ticks: 685.87 s (11.43 min) at 60 ticks a second.
+walk: 0 set-backs, 519 cues, 209 steps of the table, 0 refused.
+walk: take of 41152 inputs and 20577 frames; first entered: `landing` at tick 0, `boardwalk` at tick 2913, `crossing` at tick 5365, `causeway` at tick 8605, `gate` at tick 11217, `logrun` at tick 14095, `roots` at tick 16018, `flooded` at tick 24766, `sideroom` at tick 28275, `heart` at tick 31606, `escape` at tick 34272.
+walk: report in out/work/walk/whole.inputs.report.json; take and areas in out/work/walk/whole.inputs.take.json.
+RC 0
+--- npm run take -- --file out/work/takes/whole.take.json
+
+> swamp-temple-expedition (at) 0.0.0 take
+> node tools/take.mjs --file out/work/takes/whole.take.json
+
+take: out/work/takes/whole.take.json: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700
+kept take: THE SAME: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700, as tools/kept-take.json keeps it
+RC 0
+take file sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322
+prep ended 12:08:57 PM MT, Dec 11; tree: ?? dist;?? node_modules;?? references;; free 738 MB, memory disk 1598 MB
