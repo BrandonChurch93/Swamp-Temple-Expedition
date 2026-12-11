@@ -1,0 +1,9 @@
+Merge made by the 'ort' strategy.
+ parts/PARTS.json               | 134 ++++++++++++++++------------
+ src/scenes/roots/draw.ts       |  80 ++++++++++++++++-
+ src/scenes/roots/lit.test.ts   | 197 +++++++++++++++++++++++++++++++++++++++++
+ src/scenes/roots/parts.json    |  12 +++
+ src/scenes/roots/roots.test.ts |   3 +
+ src/scenes/roots/system.ts     |  45 ++++++++--
+ 6 files changed, 406 insertions(+), 65 deletions(-)
+ create mode 100644 src/scenes/roots/lit.test.ts

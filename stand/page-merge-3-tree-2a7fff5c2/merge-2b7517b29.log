@@ -1,0 +1,5 @@
+Merge made by the 'ort' strategy.
+ src/capture/interface.ts          |  5 +++--
+ src/capture/loading.ts            | 14 ++++++++++----
+ tests/core/lines-readable.test.ts | 40 +++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 53 insertions(+), 6 deletions(-)

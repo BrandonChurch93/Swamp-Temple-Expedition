@@ -1,0 +1,22 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   pages  tests/core/page.test.mjs > the page in the headset emulator > an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing
+AssertionError: expected 57599 to be 57600 // Object.is equality
+
+- Expected
++ Received
+
+- 57600
++ 57599
+
+ ❯ tests/core/page.test.mjs:4104:28
+    4102|     expect(sized.length).toBe(1);
+    4103|     expect(sized[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    4104|     expect(sized[0].drawn).toBe(sized[0].pixels);
+       |                            ^
+    4105|     expect(sized[0].pixels).toBe(SIZE.width * SIZE.height);
+    4106|     // One sample of the look a frame: the eye that has a size, and no…
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

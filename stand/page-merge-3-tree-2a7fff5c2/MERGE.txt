@@ -1,0 +1,8 @@
+WHO perform_builder; 00:09:44 MT Dec 11; a merge on my machine, never pushed (n3991)
+checkout --detach e7569ee2e: HEAD e7569ee2e670ed871ecd91fc4495ca86ad58d179 tree 6ea02b661b171d5486d4c5f4aac60a3732404056
+git merge --no-edit 5433efc6c: RC 0; HEAD a390135b8cb6f0fa51564486ef758c039cef825f tree e799a24795ed38eaa192b5b49fef0b928fccabdb
+git merge --no-edit d953d8e55: RC 0; HEAD 5b99922088c7986185afa29a79958cbbd268b6a2 tree 842e92b47b5cf934d5d66d9c604d4f7048389c6d
+git merge --no-edit b6b8bbd7f: RC 0; HEAD 821cb4919430e86a0dccf21ab0f5040dcfd66f68 tree 7d000de2ac1ac3302e9a13aca3cbd80dad031e33
+git merge --no-edit 29c4bbf54: RC 0; HEAD e6e530019c91eac23dc7a8935f83f7b999880f41 tree d81aa064ba72813c92fa328dd9c3438cdfc98dc0
+git merge --no-edit 2b7517b29: RC 0; HEAD 5489de1a606f94cbd92937d73b00fbc4a921539f tree 2a7fff5c23af980745816ee5f8a49739f28c0c20
+status lines 0; free disk 1505 MB
