@@ -18,6 +18,7 @@ import type { LookWithout } from '../core/look-hook.ts';
 import { ModelsDrawer } from '../core/models.ts';
 import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
+import { HintWatch } from '../core/hint-line.ts';
 import { Ending } from './ending.ts';
 import { Flash } from './flash.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
@@ -604,6 +605,17 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     });
     // The end of the walk (./ending.ts): where the table stands in its last state the visitor is told so once, and
     // one key starts the walk again from the start. A take that autopilot plays is held at its end, as before.
+    // The line of the next owed act (../core/hint-line.ts), a desktop's in live alone and never under a take: after
+    // the tick is made it reads the state and writes none. H hides it with the keys.
+    const hint = desktop && mode === 'live' ? document.getElementById('hint') : null;
+    if (hint) {
+      const watch = new HintWatch();
+      clock.onTick(() => {
+        const words = handed.loaded || run === null || document.getElementById('keys')?.hidden !== false ? null : watch.after(run.state, run.tick, config.clock.tickHz);
+        hint.textContent = words ?? '';
+        hint.hidden = words === null;
+      });
+    }
     if (visitorMode) {
       const ending = new Ending();
       const endedNow = (): boolean => !handed.loaded && run !== null && seam!.ended?.(run.state) === true;
