@@ -288,9 +288,13 @@ describe('the escape, drawn', () => {
     // The exception is the two waters and no other row: withheld, each water's row is caught as before; and each row turned back to a stand-in's, with the sheet still built, is caught.
     expect(builtAlone).toEqual([rising.part, swamp.part]);
     expect(builtFaults(onDisk.parts, [])).toEqual([`${rising.part}: it reads built and no made file is handed in for it`, `${swamp.part}: it reads built and no made file is handed in for it`]);
+    // And one by one: with one water admitted, the other's row alone is caught.
+    expect(builtFaults(onDisk.parts, [rising.part])).toEqual([`${swamp.part}: it reads built and no made file is handed in for it`]);
+    expect(builtFaults(onDisk.parts, [swamp.part])).toEqual([`${rising.part}: it reads built and no made file is handed in for it`]);
     // The row whose words a water's row is turned back to: with both waters built, the one row of the escape that reads a stand-in still is one a made file
     // is handed in for, so it is no longer asked to have none.
     const standInRow = onDisk.parts.find((row) => !builtStates.includes(row.state) && !row.madeOf.script && !builtAlone.includes(row.id))!;
+    expect(standInRow).toBeDefined();
     expect(builtFaults(onDisk.parts.map((row) => (row.id === swamp.part ? { ...row, state: standInRow.state, madeOf: { ...row.madeOf, by: standInRow.madeOf.by } } : row)))).not.toEqual([]);
     expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[0].part ? { ...row, madeOf: { ...row.madeOf, script: undefined } } : row)))).not.toEqual([]);
     // The rising water's row is a built row now, and no row of the escape is left that reads a stand-in with no made file: the broken copy that turned the

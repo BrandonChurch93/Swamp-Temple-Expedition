@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch109 is on `main`; batch110 is not cut.
+- Open step: batches: batch118 is on `main`; batch119 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -877,6 +877,12 @@ none
 - Dec 11, 2026, 4:24 AM MT: the escape's swamp and its rising water are drawn as built sheets and their rows read built, a first pass, unjudged (the lead, Dec 11, 2026, 3:20 AM MT: "built stands for the sheet alone, its name keeping no spray this pass"). Spray and foam of the rising water stay owed, on the list for the end and in the particle build; no stand-in row holds them; no gate line is met by it; the torrents stay a stand-in. In `src/scenes/escape/escape.test.ts` the case that keeps a parts.json holds both edits; its line that finds the stand-in row dropped one clause, without which no row is found and the case cannot run.
 - Dec 11, 2026, 4:24 AM MT: the side passage's step up 3 is a baked model (recipe `pipeline/blender/sideroom/STEP-UP-3.md` on the branch `agent/scenes-far-bake`); its row was brought up by the parts tool and the unedited parts check passes: a first pass, unjudged. No test line moved for it.
 - Dec 11, 2026, 4:24 AM MT: the record the page gives of a part asked for by a look tells `sheets`, the built sheets of water, beside pieces and models (`src/capture/interface.ts`), and in `tests/core/page.test.mjs` the look's part case counts them: a row built by code must show sheets over 0, no piece, no model and no stand-in; every other row is held to the old line whole. Changed on the lead's yes, because the first row with a test view, the landing's water, became a built sheet.
+- Dec 11, 2026, 5:57 AM MT: a solid that stops the walker may name the point it leads to (`MovingShape.leadsTo` in `src/walk/contract.ts`; `alongLed` in `src/walk/state.ts`): the part of his own move that slides along its side then goes toward that point; he is turned by his own walking and nothing carries him. The escape's steering side, its round end and the ended side behind it name the middle of the round door's gap (`src/scenes/escape/system.ts`). Why: with the door's mend alone 508 of 999 swept walks came through the gap; with this, 915 (far's sweep). In `src/scenes/escape/gap-angles.test.ts` lines 75 and 76 moved, 2 in and 2 out: the broken copy of the case is the round end asked first with no point named; both lines read and the older measure kept, on the lead's yes of Dec 11, 2026, 4:02 AM MT. Still open, a walking fault named by the lead: 54 walks at 90 degrees along the wall are no door fault; 30 heading 50 to 85 degrees toward the door's side stop at one place, 2.33 m beside the gap's line and 0.74 m inside, cause UNKNOWN.
+- Dec 11, 2026, 5:57 AM MT: where two solids stop one move, the slide is laid along the one that names where it leads: in `moved` (`src/walk/state.ts`) the stops that lead are asked before the rest, one line. Why: 30 swept walks stood for good in the corner where the escape's steering side comes to the end of the layout's right wall; with it 945 of 999 come through (915 before), none that came through before fails (far's two tables, compared by code). Every shape that leads is one of the stops, both built from the same solid moving shapes, so no move that was free is stopped. `src/scenes/escape/gap-corner.test.ts` is new. The 54 walks at 90 degrees stand each where it stood and stay recorded as no door fault, not as mended. On the lead's yes to ask 19, Dec 11, 2026, 5:20 AM MT.
+- Dec 11, 2026, 5:57 AM MT: the test's person (`src/walk/person.ts`) no longer walks off the take's way, and takes the take up again where he stands 3,000 ticks behind; `src/walk/person-coarse.test.ts` is new. No page loads that file: one who plays by keys feels nothing different from it. Landed on the lead's yes of Dec 11, 2026, 4:02 AM MT (walk's hand-in `agent/walk-live`); no case yet holds the taking-up, a lack the file names.
+- Dec 11, 2026, 5:57 AM MT: the row `hands.messages` reads built by code, the method its section of the kit plans (`kit/03-METHOD.md`, Words in the world): the place and the words of each pick-up message are handed to the engine, which draws the letters; the row was brought up by the parts tool and the unedited parts check passes; a first pass, unjudged; the unit hands stays at 4. In `src/hands/draw.test.ts` the case of line 77 changed for that row alone, on the lead's yes of Dec 11, 2026, 4:02 AM MT. Clauses 23, 26 and 38 are not proved by it and stand on the list for the look round at the end, each with what an eye must judge.
+- Dec 11, 2026, 5:57 AM MT: the engine draws a particle kind: a folder may hand a source (`is: 'particles'`), drawn by one draw call a source, placed by the tick alone, a flat tint lighter than a sheet (`src/core/particles.ts`, `src/core/draw.ts`, `src/core/standins.ts`, `src/capture/interface.ts`). Tests by additions only. Beyond the plan the lead approved: a source has a pose (placed, never turned). Short of it: the look's line is not built; with a look the flat mesh stands in. No folder hands a source yet: the torrents and all spray and foam stay stand-ins or owed, and no row changed its word. The register's kept sum of `src/core/draw.ts` was made again by the parts tool alone.
+- Dec 11, 2026, 6:35 AM MT: the look has a line for the engine's sources of particles (`src/world/flying.ts`, `src/world/index.ts`; the lead's ruling of Dec 11, 2026, 4:54 AM MT): for the length of a sample a source's mesh wears a lit material of the look's, in the colour of the look file's row its surface names times that row's second tint at the row's gloss, `foam` white and wet, and takes back what it wore after; `sourceDrawn(source)` says whether the look draws it. No value of the look file is added or moved. Outside the look a source's mesh is no longer hidden as a stand-in. `tests/world/flying-water.test.ts` is new. A first pass, unjudged: how it reads on a page is UNKNOWN, no folder hands a source yet, and the engine's count does not yet read a part with undrawn sources as a stand-in (its item waits for the lead).
 
 ## Calls by the manager
 
@@ -1081,29 +1087,27 @@ none
 
 ## Running agents
 
-Every agent goes here when it starts (AGENTS.md, Working rules). Each works on a machine of its own, was briefed from the repo with the rule on marked pictures word for word, has `work.agentWaitMinutes` (120) minutes and returns what it has at the limit, pushes to its own branch at least every `work.heartbeatMinutes` (20) minutes, and never pushes to `main`.
+One row for each live builder (the lead, Dec 11, 2026, 4:02 AM MT). Each works on a machine of its own by AGENTS.md, pushes to its own branches and never to `main`.
 
-| Agent | Started | Limit | Branch | Work | State |
-| --- | --- | --- | --- | --- | --- |
-| `engine_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/core` | The papers | `a244f4fc` on `main` |
-| `walk_builder` | Dec 2, 2026, 9:07 PM MT | rolling | `agent/walk` | The floors | `fa1e8c4e` on `main` |
-| `tools_builder` | Dec 2, 2026, 6:08 PM MT | rolling | `agent/tools` | The reader | `e13d5b16` on `main` |
-| `sound_builder` | Dec 2, 2026, 11:54 PM MT | none | `agent/sound` | The one buyer of sound | stopped: no call; `73b0ca1` on `main` |
-| `scenes_near_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-near` | The float | `597691ae` on `main` |
-| `scenes_far_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/scenes-far` | The wave | `5a15fa94` on `main` |
-| `hands_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/hands` | Proofs | `a31dfd5e` on `main` |
-| `creatures_builder` | Dec 3, 2026, 2:35 AM MT | rolling | `agent/creatures` | Waits | `22845f62` on `main`; the hang stays out |
-| `perform_builder` | Dec 3, 2026, 3:45 AM MT | rolling | `agent/perform` | The four | `0d13687f` on `main` |
-| `look_builder` | Dec 3, 2026, 7:46 AM MT | rolling | `agent/look-roof` | Waits | `57ce1677` on `main` |
-| `hero_second_builder` | Dec 5, 2026, 12:01 AM MT | rolling | `agent/hero` | The bed | `ac871c93` on `main` |
-| `look_a_photoreal_artist` | Dec 8, 2026, 2:32 PM MT | 120 min | none | Note n3153 | waits: quality stopped |
-| `room_waters_builder` | Dec 9, 2026, 9:52 PM MT | 120 min | `agent/roomwater` | Room waters | Waits |
+| Agent | Since | Branch | Work |
+| --- | --- | --- | --- |
+| `engine_builder` | Dec 2 | `agent/core` | `src/core`, `src/capture`, `tests/core`; the page file's machine |
+| `walk_builder` | Dec 2 | `agent/walk` | `src/walk` |
+| `tools_builder` | Dec 2 | `agent/tools` | `tools/`, `tests/tools` |
+| `sound_builder` | Dec 2 | `agent/sound` | the one buyer of sound; stopped: no call; `73b0ca1` on `main` |
+| `scenes_near_builder` | Dec 3 | `agent/scenes-near` | landing, boardwalk, crossing, causeway, gate, logrun |
+| `scenes_far_builder` | Dec 3 | `agent/scenes-far` | roots, flooded, sideroom, heart, escape |
+| `hands_builder` | Dec 3 | `agent/hands` | `src/hands` |
+| `creatures_builder` | Dec 3 | `agent/creatures` | alligator, spider; waits |
+| `perform_builder` | Dec 3 | `agent/perform` | the takes and the slow runs |
+| `look_builder` | Dec 3 | `agent/look-roof` | the waters' surface, `src/world`; waits |
+| `hero_second_builder` | Dec 5 | `agent/hero` | the heart's two waters, the causeway bed; holds |
+| `room_waters_builder` | Dec 9 | `agent/roomwater` | the rising water, the torrents, the door list, the escape record |
 
 - `agent/pipeline` at `eef57a3`: the bake scripts; a bake branch, as the next line says (addendum 004, rule 13).
 - Bake branches (`bpy`), never merged, each read from the branch at its head: `agent/scenes-near-bake`, `agent/scenes-far-bake`, `agent/creatures-bake`, `agent/hero-bake`, `agent/hands-bake`, `agent/walk-rooms-bake`.
 - `agent/index-a`, `agent/index-b`: two readers' indexes and checks of the kit; never merged, read from the branch.
 
-The planning rounds' picture helpers stay idle; the build does not use them (Calls by the manager, Dec 2, 2026, 5:34 PM MT).
 
 ## Rounds
 
@@ -3121,6 +3125,20 @@ none
 - Dec 11, 2026, 4:24 AM MT: Recorded: seven Decisions lines for 100 to 109: ground table, waters as built sheets, gate case's register, murals' part name, escape's waters, step up 3, the look's part case.
 - Dec 11, 2026, 4:24 AM MT: Removed on hands' machine, by the lead's yes of 2:48 AM: five git-ignored built-page folders, 1,697 MB freed; each test file's own build makes them again.
 - Dec 11, 2026, 4:24 AM MT: Correction by addition: the merge commits of batches 55 to 98 say person.test.ts fails by three known cases; it has read 8 of 8 since batch 54. The landing text is mended from batch 99.
+- Dec 11, 2026, 4:43 AM MT: Landed, by addendum 019: batch 110, agent/roomwater-escape-record-2 da56f3a3e merged into main: room waters' record of the escape test made again on the candidate 24469526b: 37 of 37 lists, under out/keep/phase-4
+- Dec 11, 2026, 5:52 AM MT: Landed, by addendum 019: batch 111, agent/scenes-far-gap-leads d5632f015 merged into main: far's second way at the round door: a solid may name the point it leads to
+- Dec 11, 2026, 5:53 AM MT: Landed, by addendum 019: batch 112, agent/walk-live 3eb6390bc merged into main: walk's person keeps the take's way and takes it up again when behind
+- Dec 11, 2026, 5:53 AM MT: Landed, by addendum 019: batch 113, agent/hands-messages-built 196ad8801 merged into main: hands' row of the pick-up messages reads built by code, first pass, unjudged
+- Dec 11, 2026, 5:54 AM MT: Landed, by addendum 019: batch 114, agent/walk-harness-wide 4ddc05635 merged into main: walk's harness page widened; the harness page only, no expectation changed
+- Dec 11, 2026, 5:54 AM MT: Landed, by addendum 019: batch 115, agent/roomwater-rising-more 4b0b01740 merged into main: room waters' additions to the escape test's parts case: four lines in, none out
+- Dec 11, 2026, 5:55 AM MT: Landed, by addendum 019: batch 116, agent/core-particles 73e6fecd4 merged into main: engine's particle kind, tests by additions; the register's sum of draw.ts by the parts tool
+- Dec 11, 2026, 5:55 AM MT: Landed, by addendum 019: batch 117, agent/scenes-far-gap-corner-mend f753e0eb1 merged into main: far's mend of the corner beside the round door's gap: the stops that lead are asked first
+- Dec 11, 2026, 5:56 AM MT: Recorded: the lists grown by gap-leads, gap-corner, person-coarse and particles' test files; a file of 20 s or more stands in the slow set with its seconds.
+- Dec 11, 2026, 5:57 AM MT: Recorded: five Decisions lines for 111 to 117: the solid that leads, the corner, the test's person, the messages' row, the particle kind.
+- Dec 11, 2026, 5:57 AM MT: Cut, on the lead's yes of 4:02 AM: Running agents is one table row a live builder, name, day, branch and work; start times, limits, states and the idle picture helper's row stay in this file's history.
+- Dec 11, 2026, 6:34 AM MT: Landed, by addendum 019: batch 118, agent/look-particles 0008ac169 merged into main: look's line for the engine's sources of particles, a first pass
+- Dec 11, 2026, 6:34 AM MT: Recorded: the quick list grown by the look's flying-water test file.
+- Dec 11, 2026, 6:35 AM MT: Recorded: one Decisions line for batch 118: the look's line for the engine's sources of particles, a first pass, unjudged.
 
 ## From planning (Dec 1, 2026)
 

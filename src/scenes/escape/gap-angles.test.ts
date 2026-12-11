@@ -72,8 +72,8 @@ const across = [-inward[1] * side, inward[0] * side];
 const way = wayOut(sources);
 const r2 = (v: readonly number[]) => `[${v[0].toFixed(2)}, ${v[2].toFixed(2)}]`;
 
-/** A copy of the escape that hands the steering side as it would to a walker so far along the way out, wherever he is. */
-const copyAt = (alongM: number): World => makeWorld(sources, systems.map((s): System => (s.name !== system.name ? s : { ...s, moving: (slot: unknown, tick: number, w: World) => { const m = s.moving!(slot as never, tick, w); const as = s.moving!({ ...(slot as object), alongM } as never, tick, w); return { ...m, shapes: [...as.shapes.filter((x) => x.id === GAP_STEER), ...m.shapes.filter((x) => x.id !== GAP_STEER)] }; } })));
+/** A copy of the escape that hands the steering side as it would to a walker so far along the way out, wherever he is, and with no point named on its parts (`leadsTo`; ./gap-leads.test.ts): the walk as it slid before a side led. */
+const copyAt = (alongM: number): World => makeWorld(sources, systems.map((s): System => (s.name !== system.name ? s : { ...s, moving: (slot: unknown, tick: number, w: World) => { const m = s.moving!(slot as never, tick, w); const as = s.moving!({ ...(slot as object), alongM } as never, tick, w); return { ...m, shapes: [...as.shapes.filter((x) => x.id === GAP_STEER), ...m.shapes.filter((x) => x.id !== GAP_STEER)].map(({ leadsTo: _none, ...x }) => x) }; } })));
 /** The round end asked first everywhere; and the side alone everywhere, as it was before the round end. */
 const roundFirst = copyAt(Infinity);
 const sideAlone = copyAt(-Infinity);

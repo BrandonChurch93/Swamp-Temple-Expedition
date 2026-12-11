@@ -2,7 +2,8 @@
 // bones set from the state (./rig.ts); the machete, its sheath and the lantern, each a built file laid on the
 // place the state gives (./built.ts); the hook on the belt and the hook on the mooring post, each a built file
 // where its grey box stood; the stone disc, a built file too; the jade idol, still a grey stand-in; and the pick-up messages that show, each as its words and its place.
-// The rows of ./parts.json say which is which: built by script, or staging in code (addendum 005, rule 55).
+// The rows of ./parts.json say which is which: built by script, or built by code where code is the planned method
+// (the pick-up messages, kit/03-METHOD.md, Words in the world; addendum 005, rule 55).
 import { type DrawThing, type FolderDrawing, type Pose, type StandIn, type Vec3 } from '../core/draw.ts';
 import { beltHookModel, bladeModel, hasFile, lightModel, plainModel, postHookModel, sheathModel } from './built.ts';
 import { HANDS, HAND_NAMES, buildOf } from './numbers.ts';

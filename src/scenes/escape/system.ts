@@ -98,7 +98,7 @@ export function gapSteer(world: World): MovingShape | null {
   if (out[0] * inward[0] + out[1] * inward[1] > 0) out = [-out[0], -out[1]];
   const riseM = sources.config.walk.build.stepRiseM;
   const centre: Vec3 = [(near[0] + far[0]) / 2 + (out[0] * nearM) / 2, g[1] + half / 2, (near[1] + far[1]) / 2 + (out[1] * nearM) / 2];
-  const steer: MovingShape = { id: GAP_STEER, shape: { kind: 'box', centre, size: [faceM, 2 * riseM + half, nearM], turnYDeg: (Math.atan2(-dir[1], dir[0]) * 180) / Math.PI }, solid: true, touch: false };
+  const steer: MovingShape = { id: GAP_STEER, shape: { kind: 'box', centre, size: [faceM, 2 * riseM + half, nearM], turnYDeg: (Math.atan2(-dir[1], dir[0]) * 180) / Math.PI }, solid: true, touch: false, leadsTo: [g[0], g[2]] };
   steers.set(world, steer);
   return steer;
 }
@@ -142,8 +142,8 @@ export function gapSteerEnd(world: World): GapSteerEnd | null {
   const roundM = box.size[2] / 2;
   const toEndM = box.size[0] / 2 - roundM;
   const middle: Vec3 = [box.centre[0] - dir[0] * toEndM, box.centre[1], box.centre[2] - dir[1] * toEndM];
-  const round: MovingShape = { id: GAP_STEER, shape: { kind: 'round', centre: middle, radiusM: roundM, heightM: box.size[1] }, solid: true, touch: false };
-  const ended: MovingShape = { id: GAP_STEER, shape: { kind: 'box', centre: [box.centre[0] + (dir[0] * roundM) / 2, box.centre[1], box.centre[2] + (dir[1] * roundM) / 2], size: [box.size[0] - roundM, box.size[1], box.size[2]], turnYDeg: box.turnYDeg }, solid: true, touch: false };
+  const round: MovingShape = { id: GAP_STEER, shape: { kind: 'round', centre: middle, radiusM: roundM, heightM: box.size[1] }, solid: true, touch: false, leadsTo: steer.leadsTo };
+  const ended: MovingShape = { id: GAP_STEER, shape: { kind: 'box', centre: [box.centre[0] + (dir[0] * roundM) / 2, box.centre[1], box.centre[2] + (dir[1] * roundM) / 2], size: [box.size[0] - roundM, box.size[1], box.size[2]], turnYDeg: box.turnYDeg }, solid: true, touch: false, leadsTo: steer.leadsTo };
   // Where the middle of a body stands as it comes off the face onto the round: before the round's middle by its reach and half a body.
   const comes: Vec3 = [middle[0] - out[0] * (roundM + half), g[1], middle[2] - out[1] * (roundM + half)];
   const end: GapSteerEnd = { parts: [round, ended], fromM: alongOf(wayOut(sources), comes) };

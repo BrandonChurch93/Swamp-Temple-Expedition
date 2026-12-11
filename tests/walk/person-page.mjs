@@ -23,6 +23,8 @@ const stamp = () => Number(process.hrtime.bigint() / 1000000n);
 /** The window: the page's picture fills it, so that the mouse is over the picture wherever it is in the window. */
 export const ROUND_PAGE_SIZE = Object.freeze({ width: 800, height: 450 });
 export const PAGE_SIZE = ROUND_PAGE_SIZE;
+/** The mouse person's window holds his pointer's whole way and this much more on every side, in the page's pixels. */
+const WAY_MARGIN_PX = 200;
 const BUTTON_NAME = { 0: 'left', 1: 'middle', 2: 'right' };
 /** How far the page's walker may stand from node's, in metres and in degrees: the same sums on the same numbers. */
 const SAME = 1e-6;
@@ -36,12 +38,32 @@ export async function drivePage({ root, person, say, upTo = person.ticks.length,
   const served = await serveDist();
   const launched = await launchBrowser();
   const byKeys = person.run.pointer ?? null;
-  const PAGE_SIZE = byKeys ? { width: byKeys.page[0], height: byKeys.page[1] } : ROUND_PAGE_SIZE;
-  say(`BROWSER ${launched.kind} build ${launched.build}, version ${launched.browser.version()}; window ${PAGE_SIZE.width} by ${PAGE_SIZE.height}${byKeys ? '; by keys: the pointer stays in the window, nothing goes round its edge' : ''}`);
+  // The mouse person (not by keys): his pointer's whole way over these ticks is summed first and the window is
+  // made so many times ROUND_PAGE_SIZE that it holds the way: nothing goes round the edge (the lead's word, ASK 14:
+  // "the harness page only, no expectation or product page changes"). The device's scale
+  // falls as the window grows, so the browser draws ROUND_PAGE_SIZE of its own pixels as before.
+  const way = { least: [0, 0], most: [0, 0] };
+  if (!byKeys) {
+    let [x, y] = [0, 0];
+    for (let k = 0; k < upTo; k += 1) {
+      for (const c of person.ticks[k].calls) {
+        if (!('move' in c)) continue;
+        [x, y] = [x + c.move[0], y + c.move[1]];
+        way.least = [Math.min(way.least[0], x), Math.min(way.least[1], y)];
+        way.most = [Math.max(way.most[0], x), Math.max(way.most[1], y)];
+      }
+    }
+  }
+  const span = [way.most[0] - way.least[0], way.most[1] - way.least[1]];
+  const times = Math.max(1, Math.ceil((span[0] + 2 * WAY_MARGIN_PX) / ROUND_PAGE_SIZE.width), Math.ceil((span[1] + 2 * WAY_MARGIN_PX) / ROUND_PAGE_SIZE.height));
+  const PAGE_SIZE = byKeys ? { width: byKeys.page[0], height: byKeys.page[1] } : { width: ROUND_PAGE_SIZE.width * times, height: ROUND_PAGE_SIZE.height * times };
+  say(`BROWSER ${launched.kind} build ${launched.build}, version ${launched.browser.version()}; window ${PAGE_SIZE.width} by ${PAGE_SIZE.height}${byKeys ? '; by keys: the pointer stays in the window, nothing goes round its edge' : `; the mouse person: ${times} times ${ROUND_PAGE_SIZE.width} by ${ROUND_PAGE_SIZE.height} at a device scale of 1/${times}; his pointer's whole way is ${span[0]} across and ${span[1]} down`}`);
   say(`HEAD ${execSync('git rev-parse HEAD', { cwd: root }).toString().trim()}`);
   const found = { ticks: 0, read: 0, differs: null, endedIn: null, wraps: 0, events: 0, pageErrors: [], pointer: byKeys ? { least: [PAGE_SIZE.width / 2, PAGE_SIZE.height / 2], most: [PAGE_SIZE.width / 2, PAGE_SIZE.height / 2], left: null } : null };
   try {
-    const { context, page } = await openPage(launched.browser, PAGE_SIZE);
+    // The wide window is opened as tools/lib/browser.mjs opens a page, but for the device's scale.
+    const wideContext = byKeys ? null : await launched.browser.newContext({ viewport: PAGE_SIZE, deviceScaleFactor: 1 / times, colorScheme: 'dark', reducedMotion: 'no-preference' });
+    const { context, page } = wideContext ? { context: wideContext, page: await wideContext.newPage() } : await openPage(launched.browser, PAGE_SIZE);
     context.setDefaultTimeout(600000);
     page.on('pageerror', (e) => found.pageErrors.push(String(e.message).slice(0, 300)));
     const address = `${served.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world', device: 'desktop', preset: person.preset })}`;
@@ -58,9 +80,10 @@ export async function drivePage({ root, person, say, upTo = person.ticks.length,
     // The mouse. Its first event lays it in the middle: the page counts no movement for a first event. A move
     // that would carry it out of the window goes round: out by the side it would leave (outside the window the
     // page hears nothing), then in on the far side, so that the one event the page hears carries exactly the
-    // pixels he moved. A person's mouse, held by the page, has no edge.
+    // pixels he moved. A person's mouse, held by the page, has no edge. The mouse person's window holds his whole
+    // way (above), laid about its middle, so that nothing of his goes round: the count below stays 0.
     const [W, H] = [PAGE_SIZE.width, PAGE_SIZE.height];
-    let [mx, my] = [W / 2, H / 2];
+    let [mx, my] = [Math.round((W - way.least[0] - way.most[0]) / 2), Math.round((H - way.least[1] - way.most[1]) / 2)];
     await page.mouse.move(mx, my);
     const move = async (dx, dy) => {
       let [nx, ny] = [mx + dx, my + dy];

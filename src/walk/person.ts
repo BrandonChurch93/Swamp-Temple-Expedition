@@ -20,6 +20,20 @@ export const PERSON = {
   mousePixelsPerTick: 80,
   /** Notches of the wheel in a tick at the most. */
   wheelNotchesPerTick: 1,
+  /** The coarse person: the looks after which a notch he turned is taken as heard, and seen in his hand's reach. */
+  wheelWaitLooks: 3,
+  /** The coarse person: the looks the take stands at the most, before a hand of it closes or opens, for his own hand to reach as far. */
+  gripWaitLooks: 30,
+  /**
+   * The coarse person: the ticks on end he may stand in a state the take has left, before the take is taken up
+   * again there. MEASURED on the take of Dec 10 at 12 ticks a look: 2,208 at the most where nothing went wrong
+   * (the cell of the side room, whose journal he does not read).
+   */
+  behindTicks: 3000,
+  /** The coarse person: so many ticks before the take's tools were last where his are, and as many more each further time, the take is taken up again. */
+  behindBackTicks: 120,
+  /** The coarse person: the times the take is taken up again in one state; after them he follows it as it runs. */
+  behindTries: 6,
   /** Farther than this behind the take's feet he runs, in metres. */
   runBehindM: 0.25,
   /** After the take has come to a state, the ticks he is given to come to it too. */
@@ -82,7 +96,23 @@ export interface PersonLacks { buttons?: boolean; mouse?: boolean; walkKeys?: bo
  * move of it, so the two hands' aims together are where it stands. He keeps it inside the page: a move that would
  * carry it out is cut short at the edge, and counted.
  */
-export interface PersonWay { keys?: { pageWidthPx: number; pageHeightPx: number } }
+export interface PersonWay {
+  keys?: { pageWidthPx: number; pageHeightPx: number };
+  /**
+   * The coarse person (CoarsePerson): he looks and presses once in so many ticks, and what he holds is held until
+   * he looks again. In that one look the mouse and the wheel may go as far as in so many ticks, his stride is so
+   * many steps long, and the take's walker has gone so many ticks since he last looked. Not given: every tick.
+   */
+  every?: number;
+  /**
+   * The coarse person's wheel, as a live page hears it: a notch comes a picture or two after it was turned, and
+   * two that wait are heard as one. So he reads how far each hand reaches from where it lies in the state he
+   * sees, not from his own count; to that he adds the notches he turned in his last few looks, which may not be
+   * heard yet; he turns a notch a look for one hand only until those are heard, and keeps that hand the one
+   * aimed last. Not given: his own count, a notch a tick, as it was.
+   */
+  wheelSeen?: boolean;
+}
 /** The four keys of the view, by the keyboard's code: the desktop device's own. */
 export const VIEW_KEYS = { left: TURN_LEFT_KEY, right: TURN_RIGHT_KEY, up: LOOK_UP_KEY, down: LOOK_DOWN_KEY } as const;
 
@@ -260,6 +290,12 @@ class Follower {
     if (this.inner.down.has(code) !== down) this.device.key(code, down);
   }
 
+  /** The coarse person: he lets go of the keys that walk, until he looks again. */
+  standsStill(): void {
+    for (const [code] of KEYS) this.key(code, false);
+    this.key('ShiftLeft', false);
+  }
+
   /** The aim that lays a hand nearest a point of the world, for a head at this height over his feet. */
   private aimFor(hand: HandName, state: WorldState, yawDeg: number, headUpM: number, viewPitchDeg: number, at: Vec3): { aim: Aim; shortM: number; wideYawDeg: number } {
     const w = state.walker;
@@ -286,6 +322,33 @@ class Follower {
     return { aim, shortM: Math.hypot(got[0] - x, got[1] - v[1], got[2] - z), wideYawDeg: far < 1e-9 ? 0 : Math.atan2(-x, -z) / RAD };
   }
 
+  /** How far each hand reaches, read from where it lies in the state: the aim that holds it there. */
+  private reachSeen(mine: WorldState): Record<HandName, number> {
+    const me = mine.walker;
+    const headUp = me.head.p[1] + (me.sunkM ?? 0) - me.feet[1];
+    const of = (hand: HandName) => this.aimFor(hand, mine, me.rig.yawDeg, headUp, 0, me.hands[hand].p).aim.reachM;
+    return { main: of('main'), other: of('other') };
+  }
+  /** How far the take's hand reaches in the inputs of one of its ticks: by whole notches, as the wheel holds it. */
+  private reachIn(hand: HandName, of: TickInputs): number {
+    const right = (hand === 'main') === (MAIN_HAND_SIDE === 'right');
+    const side = right ? this.n.handSideM : -this.n.handSideM;
+    const p = of.hands[hand].p;
+    const far = Math.hypot(p[0] - side, p[1] - (of.head.p[1] - this.n.handDownM), p[2]);
+    const most = Math.round((this.n.handFarM - this.n.handNearM) / this.n.handWheelStepM);
+    return this.n.handNearM + Math.min(most, Math.max(0, Math.round((far - this.n.handNearM) / this.n.handWheelStepM))) * this.n.handWheelStepM;
+  }
+  /** By how many notches his hand, as it lies in the state, reaches short of (+) or past (-) the take's hand in the inputs of one of its ticks. */
+  reachOff(mine: WorldState, hand: HandName, of: TickInputs): number {
+    return Math.round((this.reachIn(hand, of) - this.reachSeen(mine)[hand]) / this.n.handWheelStepM);
+  }
+  /**
+   * With `wheelSeen`: the notches he turned of late for one hand: how far that hand reached before the first of
+   * them, how many he turned since (farther is +1), and how many looks ago each was. A notch turned more looks ago
+   * than `PERSON.wheelWaitLooks` that his hand's reach does not show is taken as lost on the way, and is turned again.
+   */
+  private notch: { hand: HandName; fromM: number; turned: number; ago: number[] } | null = null;
+
   /** Where the take's walker stood a tick ago. */
   private takeStood: Vec3 | null = null;
   /** By keys: the view's keys rested in the tick before, for the hand that does not hold the blade. */
@@ -302,10 +365,11 @@ class Follower {
   }
 
   /** The inputs of his next tick, out of the device: toward where the take's walker stands now. */
-  inputs(mine: WorldState, take: WorldState, takeInputs: TickInputs, soon: TickInputs, later: readonly Stepped[] = []): TickInputs {
+  inputs(mine: WorldState, take: WorldState, takeInputs: TickInputs, soon: TickInputs, later: readonly Stepped[] = [], whenHeard: Record<HandName, TickInputs> | null = null): TickInputs {
     const n = this.n;
     const [me, him] = [mine.walker, take.walker];
-    const cap = PERSON.mousePixelsPerTick;
+    const every = this.lacks.every ?? 1;
+    const cap = PERSON.mousePixelsPerTick * every;
     const look = lookOf(him.head.q);
     const myYaw = me.rig.yawDeg;
     // The head: lowered where the take's is nearer the lowered height than the standing one, or where his hands
@@ -321,8 +385,8 @@ class Follower {
 
     // Where he walks: toward where the take's walker will stand a few ticks on, as he goes now.
     const cfg = this.world.sources.config as unknown as { walk: { walkSpeedMps: number; wadeSpeedMps: number } };
-    const half = ((him.gait === 'wade' ? cfg.walk.wadeSpeedMps : cfg.walk.walkSpeedMps) * this.world.tickSeconds) / 2;
-    const went: [number, number] = this.takeStood ? [him.feet[0] - this.takeStood[0], him.feet[2] - this.takeStood[2]] : [0, 0];
+    const half = ((him.gait === 'wade' ? cfg.walk.wadeSpeedMps : cfg.walk.walkSpeedMps) * this.world.tickSeconds * every) / 2;
+    const went: [number, number] = this.takeStood ? [(him.feet[0] - this.takeStood[0]) / every, (him.feet[2] - this.takeStood[2]) / every] : [0, 0];
     this.takeStood = him.feet;
     const to: [number, number] = [him.feet[0] + went[0] * PERSON.leadTicks - me.feet[0], him.feet[2] + went[1] * PERSON.leadTicks - me.feet[2]];
     const away = Math.hypot(him.feet[0] - me.feet[0], him.feet[2] - me.feet[2]);
@@ -395,11 +459,23 @@ class Follower {
 
     // The mouse: what is farthest off gets it this tick, the view or one hand. By keys it has the hands alone.
     const viewPx = run ? [0, 0] : [-wrap(viewYaw - myYaw) / n.mouseDegreesPerPixel, -(limitTo(look.pitchDeg) - this.inner.pitchDeg) / n.mouseDegreesPerPixel];
+    const seen = this.lacks.wheelSeen ? this.reachSeen(mine) : null;
+    if (seen && this.notch) {
+      this.notch.ago = this.notch.ago.map((looks) => looks + 1).filter((looks) => looks <= PERSON.wheelWaitLooks);
+      if (this.notch.ago.length === 0) this.notch = null;
+    }
+    // The notches he turned that are not yet seen in the hand they were for: those turned, less those its reach
+    // shows, and no more than he turned in his last few looks.
+    const onTheWay = (hand: HandName) => {
+      if (!seen || !this.notch || this.notch.hand !== hand) return 0;
+      const unseen = this.notch.turned - Math.round((seen[hand] - this.notch.fromM) / n.handWheelStepM);
+      return Math.sign(unseen) * Math.min(Math.abs(unseen), this.notch.ago.length);
+    };
     const wants = HANDS.map((hand) => {
       const { aim } = this.aimFor(hand, mine, aimYaw, headUp, aimPitch, him.hands[hand].p);
       const now = this.inner.aim[hand];
       const px = [-(aim.yawDeg - now.yawDeg) / n.mouseDegreesPerPixel, -(aim.pitchDeg - now.pitchDeg) / n.mouseDegreesPerPixel];
-      const notches = Math.round((aim.reachM - now.reachM) / n.handWheelStepM);
+      const notches = seen ? (this.notch && this.notch.hand !== hand ? 0 : Math.round(((whenHeard ? this.reachIn(hand, whenHeard[hand]) : aim.reachM) - seen[hand]) / n.handWheelStepM) - onTheWay(hand)) : Math.round((aim.reachM - now.reachM) / n.handWheelStepM);
       // A hand about to close or open comes first.
       const due = takeInputs.grip[hand] !== this.inner.closed[hand] || soon.grip[hand] !== this.inner.closed[hand];
       return { hand, px, notches, far: Math.max(Math.abs(px[0]), Math.abs(px[1])) + Math.abs(notches) * 10 + (due ? 1e6 : 0) };
@@ -435,6 +511,15 @@ class Follower {
       // The wheel away from him reaches farther: a negative deltaY.
       for (let k = 0; k < Math.abs(turn); k++) this.device.wheel(-Math.sign(turn));
       this.key(AIM_KEY[first.hand], false);
+      if (seen && turn !== 0) {
+        if (!this.notch) this.notch = { hand: first.hand, fromM: seen[first.hand], turned: 0, ago: [] };
+        this.notch.turned += Math.sign(turn);
+        this.notch.ago.push(0);
+      } else if (seen && this.notch && this.notch.hand !== first.hand) {
+        // The notch not yet seen is for the other hand: its key goes down and up, so that hand is the one aimed last.
+        this.key(AIM_KEY[this.notch.hand], true);
+        this.key(AIM_KEY[this.notch.hand], false);
+      }
     } else if (run) {
       for (const hand of HANDS) this.key(AIM_KEY[hand], false);
     } else {
@@ -770,3 +855,276 @@ export function slowLines(run: SlowRun, hz: number): string[] {
   return lines;
 }
 
+
+/** The coarse person's way: how seldom he looks, and how the take goes beside him (as beside the slower person). */
+export interface CoarseWay {
+  /** He looks and presses once in so many ticks. */
+  every: number;
+  /** The share of the take's pace the take goes at beside him. */
+  pace: number;
+  /** 'all': every tick of the take at that share. 'stands': only the ticks its walker stands. */
+  slow: 'all' | 'stands';
+}
+
+/** What the coarse person's run found: the slower person's findings, and how often he looked. */
+export interface CoarseRun extends SlowRun {
+  every: number;
+  looks: number;
+  /** The looks in which the take stood for his hand to reach as far as the take's, before it closed or opened. */
+  gripWaits?: number;
+  /** The most ticks on end he stood in a state the take had left. */
+  behindMost?: number;
+  /** The state he stood in then, and the take's. */
+  behindMostIn?: string;
+  /** Where the take was taken up again because he stood behind it: what he did at the desktop did not do what the take's did. */
+  takenUp?: { tick: number; inState: string; takeWasIn: string; takeFrom: number; times: number }[];
+}
+
+/**
+ * A coarse person: the slower person (slowPersonFollows), who sees where he stands and presses only once in a
+ * while: on a page whose live clock runs several ticks to a picture, the keys and the mouse reach the world once
+ * a picture, and what is held then is held through all its ticks. He is never set beside the take; where he is
+ * set back the take is taken up again from the tick it last came to the state he was put in.
+ * He steps no world of his own but to look ahead (below). `looks` takes the state he stands in, wherever it was
+ * stepped, and gives what he
+ * does at the desktop now; `wentOn` tells him how many ticks the world then ran, what set him back in them and
+ * where he stands after them. The ticks need not be `every` each time: he keeps count.
+ */
+export class CoarsePerson {
+  readonly run: CoarseRun;
+  private readonly follower: Follower;
+  private take: WorldState;
+  private k = 0;
+  private owed = 0;
+  private after = 0;
+  private hold = 0;
+  /** The ticks the take has been taken on for that the world has not yet run. */
+  private ahead = 0;
+  /** The looks in a row the take has stood for his hand's reach. */
+  private waited = 0;
+  private last: { id: string; times: number } | null = null;
+  private readonly cameTo: Map<string, { k: number; state: WorldState }>;
+  private readonly takeStates: Set<string>;
+  private readonly stood = new Map<string, { state: string; tick: number; times: number }>();
+  private was: string | null = null;
+  private ended = false;
+  /** The tick of the take at which it last left each state. */
+  private readonly leftAt = new Map<string, number>();
+  /** The ticks on end he has stood in a state the take has left. */
+  private behind = 0;
+  private readonly tries = new Map<string, number>();
+
+  constructor(private readonly world: World, seed: number, preset: string, private readonly inputs: readonly TickInputs[], private readonly way: CoarseWay) {
+    if (!(way.pace > 0 && way.pace <= 1)) throw new Error(`The coarse person: a pace of ${way.pace} is no share of the take's pace.`);
+    if (!(Number.isInteger(way.every) && way.every >= 1)) throw new Error(`The coarse person: he cannot look once in ${way.every} ticks.`);
+    this.follower = new Follower(world, desktopNumbersOf(world), { every: way.every, wheelSeen: true });
+    this.take = makeState(world, seed, preset);
+    this.cameTo = new Map([[this.take.walker.table.at, { k: 0, state: this.take }]]);
+    this.takeStates = new Set([this.take.walker.table.at]);
+    this.run = { every: way.every, looks: 0, pace: way.pace, slow: way.slow, ticks: 0, takeTicks: 0, setBacks: [], states: [], never: [], offRoute: [], endedIn: '', takeEndedIn: '', stoppedBy: null, refused: 0 };
+  }
+
+  /** Whether his run is over: he stands where the take ended, or its time after the take's end ran out, or one obstacle stopped him. */
+  get over(): boolean {
+    return this.ended;
+  }
+
+  /** The take goes on beside one tick of his. */
+  private takeOn(mineAt: string): void {
+    const { inputs } = this;
+    const walks = this.k < inputs.length && (inputs[this.k].move.forward !== 0 || inputs[this.k].move.right !== 0);
+    if (this.hold > 0) this.hold--;
+    else this.owed += this.way.slow === 'stands' && walks ? 1 : this.way.pace;
+    if (this.owed >= 1 && this.k < inputs.length) {
+      this.owed -= 1;
+      const from = this.take.walker.table.at;
+      this.take = stepState(this.world, this.take, inputs[this.k]).state;
+      this.k++;
+      this.run.takeTicks++;
+      const now = this.take.walker.table.at;
+      this.takeStates.add(now);
+      if (now !== from) {
+        this.cameTo.set(now, { k: this.k, state: this.take });
+        this.leftAt.set(from, this.k - 1);
+      }
+    } else if (this.k >= inputs.length) {
+      if (mineAt === this.take.walker.table.at || this.after++ >= SLOW.afterTicks) this.ended = true;
+    }
+  }
+
+  private standsIn(mine: WorldState): void {
+    const now = mine.walker.table.at;
+    if (now === this.was) return;
+    const had = this.stood.get(now);
+    if (had) had.times++;
+    else {
+      this.stood.set(now, { state: now, tick: mine.tick, times: 1 });
+      if (this.was !== null) this.last = null;
+    }
+  }
+
+  /** He looks: what he does at the desktop now, standing in `mine`. Held until he looks again. */
+  looks(mine: WorldState): DeviceCall[] {
+    const { inputs } = this;
+    this.standsIn(mine);
+    this.was = mine.walker.table.at;
+    // Where a hand of the take closes or opens within this look and his own does not yet reach as far, the take
+    // stands this look: the wheel is slow on a live page, and a hand that closes short of a thing holds nothing.
+    let waits = false;
+    if (this.waited < PERSON.gripWaitLooks) {
+      for (let j = Math.max(1, this.k); j < Math.min(inputs.length, this.k + this.way.every) && !waits; j++) {
+        for (const hand of HANDS) if (inputs[j].grip[hand] !== inputs[j - 1].grip[hand] && this.follower.reachOff(mine, hand, inputs[j]) !== 0) waits = true;
+      }
+    }
+    if (waits) {
+      this.waited++;
+      this.run.gripWaits = (this.run.gripWaits ?? 0) + 1;
+      this.hold = Math.max(this.hold, this.way.every - this.ahead);
+    } else this.waited = 0;
+    for (let i = this.ahead; i < this.way.every; i++) {
+      this.takeOn(this.was);
+      this.ahead++;
+    }
+    this.run.looks++;
+    const given = inputs[Math.min(inputs.length - 1, Math.max(0, this.k - 1))];
+    // The wheel is heard late: he turns it for where each of the take's hands reaches so many looks on, or at
+    // the tick before that at which that hand next closes or opens.
+    const lead = PERSON.wheelWaitLooks * this.way.every;
+    const last = Math.min(inputs.length - 1, Math.max(0, this.k - 1 + lead));
+    const whenHeard = { main: inputs[last], other: inputs[last] };
+    for (const hand of HANDS) {
+      for (let j = Math.max(1, this.k); j <= last; j++) {
+        if (inputs[j].grip[hand] !== inputs[j - 1].grip[hand]) { whenHeard[hand] = inputs[j]; break; }
+      }
+    }
+    const held = this.follower.inputs(mine, this.take, given, inputs[Math.min(inputs.length - 1, this.k + PERSON.aheadTicks)], [], whenHeard);
+    // He does not walk off the take's way: where the keys he holds would carry him, before he looks again, into a
+    // state the take has not stood in yet, he lets go of them for this look. The take is a look ahead of him.
+    if (held.move.forward !== 0 || held.move.right !== 0) {
+      let on = mine;
+      for (let i = 0; i < this.way.every && this.takeStates.has(on.walker.table.at); i++) on = stepState(this.world, on, held).state;
+      if (on.walker.table.at !== mine.walker.table.at && !this.takeStates.has(on.walker.table.at)) this.follower.standsStill();
+    }
+    return this.follower.callsDone();
+  }
+
+  /**
+   * The world ran `ticks` ticks on what he held and he stands in `mine` now; `setBacks` are the set-backs of those
+   * ticks, in their order, and `refused` how often the table refused him in them.
+   */
+  wentOn(mine: WorldState, ticks: number, setBacks: readonly { id: string; cause: number }[] = [], refused = 0): void {
+    // His device gave the first tick's inputs when he looked: it gives the others' now, as the page's device did.
+    for (let i = 1; i < ticks; i++) this.follower.device.take();
+    this.ahead -= ticks;
+    this.run.ticks += ticks;
+    this.run.refused += refused;
+    const was = this.was ?? mine.walker.table.at;
+    this.standsIn(mine);
+    this.was = mine.walker.table.at;
+    for (const e of setBacks) {
+      const from = this.cameTo.get(this.was) ?? null;
+      this.run.setBacks.push({ tick: mine.tick, id: e.id, cause: e.cause, inState: was, to: this.was, takeFrom: from ? from.k : null });
+      if (from) {
+        [this.k, this.take] = [from.k, from.state];
+        this.ahead = 0;
+      }
+      this.last = this.last && this.last.id === e.id ? { id: e.id, times: this.last.times + 1 } : { id: e.id, times: 1 };
+      this.hold = this.last.times * SLOW.retryTicks;
+    }
+    if (this.last && this.last.times >= SLOW.sameSetBacks) {
+      this.run.stoppedBy = this.last.id;
+      this.ended = true;
+    }
+    if (this.run.ticks >= Math.ceil((this.inputs.length / this.way.pace) * 4) + SLOW.afterTicks) this.ended = true;
+    // He stands behind: in a state the take has left, with nothing that set him back. What he did at the desktop
+    // did not do what the take's inputs did (a stroke that missed, a look the page heard late).
+    if (setBacks.length > 0 || this.was === this.take.walker.table.at || !this.leftAt.has(this.was)) this.behind = 0;
+    else {
+      this.behind += ticks;
+      if (this.behind > (this.run.behindMost ?? 0)) [this.run.behindMost, this.run.behindMostIn] = [this.behind, `${this.was} (the take in ${this.take.walker.table.at})`];
+      if (this.behind >= PERSON.behindTicks && !this.ended) this.takenUpAgain(mine);
+    }
+  }
+
+  /**
+   * The take is taken up again in the state he stands in: a while before its latest tick there at which its tools
+   * were where his are now, and no earlier than it came to the state; from where it came to it, if at no tick they were.
+   * After PERSON.behindTries times in one state it is left to run.
+   */
+  private takenUpAgain(mine: WorldState): void {
+    const at = mine.walker.table.at;
+    const from = this.cameTo.get(at);
+    const left = this.leftAt.get(at);
+    const times = (this.tries.get(at) ?? 0) + 1;
+    this.behind = 0;
+    if (!from || left === undefined || times > PERSON.behindTries) return;
+    this.tries.set(at, times);
+    // Where the tools are, not what the hands do: his hands do as the take's, look by look.
+    const has = (s: WorldState): string => JSON.stringify(s.walker.table.tools);
+    const his = has(mine);
+    const there: { k: number; state: WorldState }[] = [from];
+    let last = 0;
+    for (let k = from.k; k < left; k++) {
+      const on = stepState(this.world, there[there.length - 1].state, this.inputs[k]).state;
+      if (on.walker.table.at !== at) break;
+      there.push({ k: k + 1, state: on });
+      if (has(on) === his) last = there.length - 1;
+    }
+    const best = there[Math.max(0, last - times * PERSON.behindBackTicks)];
+    (this.run.takenUp ??= []).push({ tick: mine.tick, inState: at, takeWasIn: this.take.walker.table.at, takeFrom: best.k, times });
+    [this.k, this.take] = [best.k, best.state];
+    this.ahead = 0;
+    this.after = 0;
+    this.waited = 0;
+  }
+
+  /** The run as it stands: where he ended, where the take ends, and the states either never stood in. */
+  found(mine: WorldState): CoarseRun {
+    const all = new Set<string>(this.takeStates);
+    let end = this.take;
+    for (let i = this.k; i < this.inputs.length; i++) {
+      end = stepState(this.world, end, this.inputs[i]).state;
+      all.add(end.walker.table.at);
+    }
+    return {
+      ...this.run,
+      states: [...this.stood.values()],
+      endedIn: mine.walker.table.at,
+      takeEndedIn: end.walker.table.at,
+      never: [...all].filter((id) => !this.stood.has(id)),
+      offRoute: [...this.stood.keys()].filter((id) => !all.has(id)),
+    };
+  }
+}
+
+/**
+ * The coarse person by node: his world is stepped here, `every` ticks to each look of his, by a second desktop
+ * device that is given what he did at his own, call by call, as a page's is given its keys and mouse.
+ * `idle` ticks run first with nothing pressed: a page's live clock runs before anyone touches it.
+ */
+export function coarsePersonFollows(world: World, seed: number, preset: string, inputs: readonly TickInputs[], way: CoarseWay, idle = 0): CoarseRun {
+  const person = new CoarsePerson(world, seed, preset, inputs, way);
+  const device = new DesktopDevice(desktopNumbersOf(world));
+  let mine = makeState(world, seed, preset);
+  for (let i = 0; i < idle; i++) mine = stepState(world, mine, device.take()).state;
+  while (!person.over) {
+    for (const c of person.looks(mine)) {
+      if ('key' in c) device.key(c.key, c.down);
+      else if ('move' in c) device.mouseMove(c.move[0], c.move[1]);
+      else if ('wheel' in c) device.wheel(c.wheel);
+      else device.press(c.press);
+    }
+    const setBacks: { id: string; cause: number }[] = [];
+    let refused = 0;
+    for (let i = 0; i < way.every; i++) {
+      const stepped = stepState(world, mine, device.take());
+      mine = stepped.state;
+      for (const e of stepped.events) {
+        if (e.kind === 'setBack') setBacks.push({ id: e.id, cause: e.cause });
+        else if (e.kind === 'refused') refused++;
+      }
+    }
+    person.wentOn(mine, way.every, setBacks, refused);
+  }
+  return person.found(mine);
+}
