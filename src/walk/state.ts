@@ -291,6 +291,23 @@ function along(shape: Shape, from: readonly [number, number], dx: number, dz: nu
 }
 
 /**
+ * The part of a move round the end of a box, for a body that stands beyond one of its corners (outside both pairs
+ * of its sides, seen from above): the part across the line from that corner to him, as `along` gives for a round
+ * shape about its centre. The body is round, so that part brings him no nearer the box. None for a round shape,
+ * for a body that stands before a side, or in the box.
+ */
+function roundEnd(shape: Shape, from: readonly [number, number], dx: number, dz: number): [number, number][] {
+  if (shape.kind !== 'box') return [];
+  const [lx, lz] = turned(from[0] - shape.centre[0], from[1] - shape.centre[2], -shape.turnYDeg);
+  const ox = Math.abs(lx) - shape.size[0] / 2;
+  const oz = Math.abs(lz) - shape.size[2] / 2;
+  if (!(ox > 0 && oz > 0)) return [];
+  const [nx, nz] = turned(Math.sign(lx) * ox, Math.sign(lz) * oz, shape.turnYDeg);
+  const t = (dx * -nz + dz * nx) / (nx * nx + nz * nz);
+  return [[-nz * t, nx * t]];
+}
+
+/**
  * The parts of a move along the sides of a shape that names where it leads a body it stops (contract.ts,
  * `MovingShape.leadsTo`): each lies along a side, or along the rim, toward that point, and is as long as the whole
  * move, whichever way the move's own part along that side lay. He is turned along it by his own walking.
@@ -307,8 +324,11 @@ function alongLed(shape: Shape, lead: readonly [number, number], from: readonly 
 /**
  * Where a move takes the body: the whole of it where the way is free; else the longest part of it that is,
  * along the thing that stopped it or along the sides of the floor he stands on, so that he slides along a
- * wall and along an edge. Null where no part of it is free. `leads`: the stops that name where they lead (`alongLed`);
- * they are asked before the rest, so that where two stop a move the slide is laid along the one that leads.
+ * wall and along an edge. Where none of those is free, and only there, one more is tried: the part round the end of
+ * a box that stopped the move or one of its parts (`roundEnd`), so that he comes round the end of a wall he meets at
+ * its corner; a box that leads is left out. Null where no part of it is free. `leads`: the stops that name where
+ * they lead (`alongLed`); they are asked before the rest, so that where two stop a move the slide is laid along the
+ * one that leads.
  */
 function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly [number, number], y0: number, dx: number, dz: number, body: Body, holes: readonly Shape[] = [], leads: ReadonlyMap<Shape, readonly [number, number]> = new Map()): { to: [number, number]; y: number } | null {
   const tryMove = (mx: number, mz: number): { to: [number, number]; y: number; stop: null } | { stop: Shape | null; to: null } => {
@@ -326,14 +346,22 @@ function moved(floors: readonly Floor[], stops: readonly Shape[], from: readonly
   for (const f of floors) if (inside(f.shape, from[0], from[1])) parts.push(...along(f.shape, from, dx, dz));
   let best: { to: [number, number]; y: number } | null = null;
   let bestM = EPS_M;
-  for (const [mx, mz] of parts) {
-    const m = Math.hypot(mx, mz);
-    if (m <= bestM) continue;
-    const r = tryMove(mx, mz);
-    if (!r.to) continue;
-    best = { to: r.to, y: r.y };
-    bestM = m;
-  }
+  const refused: Shape[] = whole.stop ? [whole.stop] : [];
+  const longest = (list: readonly [number, number][]): void => {
+    for (const [mx, mz] of list) {
+      const m = Math.hypot(mx, mz);
+      if (m <= bestM) continue;
+      const r = tryMove(mx, mz);
+      if (!r.to) {
+        if (r.stop) refused.push(r.stop);
+        continue;
+      }
+      best = { to: r.to, y: r.y };
+      bestM = m;
+    }
+  };
+  longest(parts);
+  if (best === null) longest([...new Set(refused)].flatMap((s) => (leads.has(s) ? [] : roundEnd(s, from, dx, dz))));
   return best;
 }
 
