@@ -93,6 +93,7 @@ src/walk/copy.test.ts
 src/walk/cues.test.ts
 src/walk/cuetimes.test.ts
 src/walk/deck.test.ts
+src/walk/doorrolls.test.ts
 src/walk/edges.test.ts
 src/walk/enters.test.ts
 src/walk/fight.test.ts
