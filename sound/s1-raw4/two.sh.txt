@@ -1,0 +1,12 @@
+#!/bin/bash
+# The two files that went red in the quick list for a file my sparse tree had lost at the change of heads: once more,
+# after that one file was laid from git (HEAD's own blob). The same line in front: no network, the credential unset.
+WT=/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt; RAW=/home/user/workspace/Swamp-Temple-Expedition/out/work/play/s1-raw4
+cd "$WT" || exit 9; export TMPDIR=/dev/shm/s1-scratch/tmp
+log="$RAW/9d-the-two-of-the-lost-file.txt"; t0=$(date +%s)
+{ echo "WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch $(git branch --show-current))"; echo "HEAD: $(git rev-parse HEAD)"; echo "TREE: $(git rev-parse 'HEAD^{tree}')"
+  echo "LAID FROM GIT BEFORE THIS RUN: pipeline/blender/causeway/sample/maps/bed-beside-the-causeway.height.png, $(wc -c < pipeline/blender/causeway/sample/maps/bed-beside-the-causeway.height.png) bytes, git status lines $(git status --porcelain | wc -l)"
+  echo "SET: TMPDIR=$TMPDIR"; echo "TIME: $(TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d, %Y')"
+  echo "COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- src/scenes/causeway/causeway.test.ts src/scenes/causeway/sample/bed.test.ts"; echo "---- output"; } > "$log"
+env -u SOUND_CREDENTIAL unshare -rn npm test -- src/scenes/causeway/causeway.test.ts src/scenes/causeway/sample/bed.test.ts 2>&1 | sed 's/\x1b\[[0-9;]*m//g' >> "$log"; rc=${PIPESTATUS[0]}
+{ echo "---- end of output"; echo "WALL SECONDS: $(( $(date +%s) - t0 ))"; echo "RC: $rc"; } >> "$log"

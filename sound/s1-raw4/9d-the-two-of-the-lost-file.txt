@@ -1,0 +1,30 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 3c74a0a614c357508f6a1e2f4477d1ad47afe1f9
+TREE: 1c5c490da501593431fda99a344fbc4ef49f68b0
+LAID FROM GIT BEFORE THIS RUN: pipeline/blender/causeway/sample/maps/bed-beside-the-causeway.height.png, 626635 bytes, git status lines 0
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+TIME: 3:09:44 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL unshare -rn npm test -- src/scenes/causeway/causeway.test.ts src/scenes/causeway/sample/bed.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/causeway/causeway.test.ts src/scenes/causeway/sample/bed.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  src/scenes/causeway/sample/bed.test.ts (5 tests) 502ms
+     ✓ is set at the foot of its own box, never scaled, its one file at every tier; the silt covers the whole plan under the box's top, lies at the top beside what stands in the water on it and under the laid heads, and the whole lies under the water; each broken copy is told  452ms
+ ✓  others  src/scenes/causeway/causeway.test.ts (7 tests) 2256ms
+     ✓ lists in parts.json every part it draws under a heading of the kit: each built head as made by the script of its bake, with its files; the rest as stand-ins  349ms
+     ✓ stops the walker at the vines while they are whole  649ms
+     ✓ has the vines whole before the cut and cut from it on, at every state the route stands in  592ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  22:09:46
+   Duration  4.14s (transform 1.60s, setup 0ms, import 3.50s, tests 2.76s, environment 0ms)
+
+---- end of output
+WALL SECONDS: 6
+RC: 0

@@ -1,0 +1,27 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-sound-placing)
+HEAD: 3c74a0a614c357508f6a1e2f4477d1ad47afe1f9
+TREE: 1c5c490da501593431fda99a344fbc4ef49f68b0
+FREE MB AT START: 861
+SET: TMPDIR=/dev/shm/s1-scratch/tmp
+SOUND_CREDENTIAL IN THIS SHELL: unset
+TIME: 3:07:42 PM MT, Dec 11, 2026
+COMMAND: env -u SOUND_CREDENTIAL npm test -- tests/core/capture-lib.test.mjs tests/tools/page-door.test.mjs
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/capture-lib.test.mjs tests/tools/page-door.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/page-door.test.mjs (4 tests) 103ms
+ ✓  others  tests/core/capture-lib.test.mjs (7 tests) 58ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  22:07:43
+   Duration  840ms (transform 83ms, setup 0ms, import 562ms, tests 162ms, environment 0ms)
+
+---- end of output
+WALL SECONDS: 1
+RC: 0

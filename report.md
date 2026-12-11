@@ -1,5 +1,16 @@
 # tools_builder: report
 
+Time: 3:10 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4203, n4204, n4205.
+THE LIGHT GATE of main f4be589b9 (n4204): five files, 20 of 20, no red; build RC 0, 703 files, no audio file;
+plain list the deputy's but for the notices (proven); disk least 357 MB. Paper `play/lightgate-f4be589b9.txt`,
+raws `play/raw-lightgate/`. Mail 196 (3:03 PM).
+S1 MERGED onto f4be589b9 (n4205; the lead's three YES to ask 35): head
+`3c74a0a614c357508f6a1e2f4477d1ad47afe1f9`, pushed. Its build with no pack says the one line of sound (NO PACK,
+0 pieces, 0 bytes). Quick list on it, no network: 303 of 311 files, 3,015 green, 9 red, none in a file of S1:
+four sparse, two loopback (green the ordinary way), and two causeway files that wanted a file my sparse tree
+lost at the change of heads (green once it was laid from git). Sound files once more 19 files, 323 of 323.
+Paper `sound/s1-merged.md`, raws `sound/s1-raw4/`. Mail 197. NOTHING IS PLACED; nothing landed.
+
 Time: 1:54 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4196, n4201 (the
 lead's answers to ask 32), n4203 (attach nothing; it needs no answer: I do not share the lead's machine).
 DONE for n4201, on `agent/tools-sound-placing`, head `6bbb2f02f2a3f623fdbfc168df18eac21c639bc1`, one commit on
