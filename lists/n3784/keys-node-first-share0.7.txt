@@ -1,0 +1,13 @@
+WHO walk_builder
+HEAD 16818412dd633371241343d9b490fec6c9bf3cff (agent/walk-play, with the keys-follower uncommitted in src/walk)
+COMMAND npm run walk -- --person --keys
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 58 of the 59 after the landing by his own inputs, and not to 1.
+walk: person: he was set beside the take 3 times; set back with the take 0 times, where the take was not 2 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+walk: person: his feet stood 3.766 m from the take's at the farthest (tick 23850); at the 41 ticks a hand of the take closed or opened his hand stood 0.379 m from the take's at the farthest (tick 14248).
+walk: person: by keys: the view turned by ArrowLeft and ArrowRight in 10793 ticks and tilted by KeyI and KeyK in 6570 (the four keys are this file's stand-in for the desktop device's: it does not take them yet); the mouse moved only with E or Q held.
+walk: person: by keys: on a page of 1280 by 720 pixels his pointer began in the middle and went from 0 to 1279 across and from 0 to 719 down; a move was cut short at the page's edge in 1036 ticks (`crossing.climb` 14, `crossing.shallows` 99, `causeway.flight` 10, `causeway.vines` 49, `causeway.open` 56, `gate.vines` 37, `gate.socket` 55, `logrun.sill` 38, `logrun.cut1` 3, `logrun.past` 16, `roots.cutWebs` 90, `roots.rears` 25, `roots.opening` 11, `roots.far` 6, `flooded.foot` 64, `flooded.under` 7, `flooded.catch1` 11, `sideroom.cell` 50, `sideroom.read` 88, `heart.chamber` 30, `heart.freed` 23, `escape.heart` 42, `escape.flooded` 26, `escape.stairTop` 15, `escape.roots` 51, `escape.forecourt` 47, `escape.boat` 73).
+walk: person: 19 states of the table the take never stands in: gate.backCauseway, gate.backFlight, gate.backShallows, logrun.cut2, logrun.cut3, logrun.logs, logrun.logs2, roots.backInLogRun, sideroom.cellFoot, sideroom.readFoot, sideroom.cellCatch1, sideroom.readCatch1, sideroom.cellCatch2, sideroom.readCatch2, sideroom.cellCatch3, sideroom.readCatch3, escape.behindFarDoor, escape.behindStairTop, escape.behindHallDoor.
+walk: person: TAKE ONLY `roots.fallen` (the take's tick 23546): 600 ticks after the take came to it he still stood in `roots.rears`; then his feet 0.075 m from the take's, his hands from the take's: main 0.018 m, other 0.023 m.
+walk: person: 0 of 1 held (the whole take): FAIL.
+walk: person: the take's list out/work/takes/whole.inputs.json, sha256 0d3af1308ac22c86d5cbe9f1ffa94dee0c045571e1f9871fa25dde88638120cb; report in out/work/walk/person.keys.report.json.
+RC 1

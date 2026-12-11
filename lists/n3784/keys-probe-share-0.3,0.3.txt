@@ -1,0 +1,9 @@
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 58 of the 59 after the landing by his own inputs, and not to 1.
+walk: person: he was set beside the take 2 times; set back with the take 0 times, where the take was not 1 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+walk: person: his feet stood 1.498 m from the take's at the farthest (tick 21042); at the 41 ticks a hand of the take closed or opened his hand stood 0.248 m from the take's at the farthest (tick 9751).
+walk: person: by keys: the view turned by ArrowLeft and ArrowRight in 12394 ticks and tilted by KeyI and KeyK in 7778 (the four keys are this file's stand-in for the desktop device's: it does not take them yet); the mouse moved only with E or Q held.
+walk: person: by keys: on a page of 1280 by 720 pixels his pointer began in the middle and went from 0 to 1279 across and from 0 to 719 down; a move was cut short at the page's edge in 892 ticks (`crossing.climb` 6, `crossing.shallows` 111, `causeway.vines` 56, `causeway.open` 59, `gate.vines` 45, `gate.socket` 50, `logrun.sill` 19, `logrun.cut1` 1, `logrun.past` 3, `roots.cutWebs` 26, `roots.rears` 17, `roots.opening` 28, `flooded.foot` 59, `flooded.under` 8, `flooded.catch1` 7, `sideroom.cell` 65, `sideroom.read` 69, `heart.chamber` 25, `heart.freed` 9, `escape.heart` 37, `escape.flooded` 34
+set back: [{"tick":21042,"id":"The spider","cause":2,"inState":"roots.rears"}]
+fell behind 20 times
+take only: roots.fallen@23546: 600 ticks after the take came to it he still stood in `roots.rears`; then his feet 0.065 m from the take's, his hands from the take's: main 0.007 m, other 0.014 m
+RC 0
