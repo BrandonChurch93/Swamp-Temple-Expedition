@@ -1,0 +1,71 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-flash, HEAD 132f4e63c8ebf0e6ed93386095b6cc72b733768b
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:41:59 PM MT, Dec 10; ended 7:42:41 PM MT, Dec 10
+what: n3786 piece 2, the flash drawn from walker.flashTicks, after main 579b3f4cb (batch 47) is merged in: the flash case, the walked, interface and papers cases.
+command: npx vitest run tests/core/flash.test.ts tests/core/walked.test.ts tests/core/papers.test.ts tests/core/end.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/papers.test.ts (7 tests) 36ms
+stdout | tests/core/flash.test.ts > through the performer's whole take > the performer is never caught: no tick of the take flashes, and the page is handed nothing
+the whole take: 41152 ticks, 0 with a flash
+
+ ✓ |others| tests/core/flash.test.ts (6 tests) 38053ms
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  02:42:00
+   Duration  40.74s (transform 1.45s, setup 0ms, import 2.57s, tests 38.09s, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-flash, HEAD 132f4e63c8ebf0e6ed93386095b6cc72b733768b
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:42:41 PM MT, Dec 10; ended 7:42:43 PM MT, Dec 10
+what: tsc on the merged head
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-flash, HEAD 132f4e63c8ebf0e6ed93386095b6cc72b733768b
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:42:43 PM MT, Dec 10; ended 7:42:56 PM MT, Dec 10
+what: the working build of the merged head
+command: npm run build -- --mode working --outDir /dev/shm/play-dist --emptyOutDir
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working --outDir /dev/shm/play-dist --emptyOutDir
+
+vite v8.4.1 building client environment for working...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 201 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (569 out of the store): 416989772 bytes before, 242891848 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+../../../../../../../dev/shm/play-dist/index.html                                      2.37 kB │ gzip:   0.96 kB
+../../../../../../../dev/shm/play-dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+../../../../../../../dev/shm/play-dist/assets/index-DttHVZUb.js                        7.97 kB │ gzip:   3.59 kB
+../../../../../../../dev/shm/play-dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+../../../../../../../dev/shm/play-dist/assets/interface-vwh0yK7v.js                   53.64 kB │ gzip:  19.63 kB
+../../../../../../../dev/shm/play-dist/assets/walked-BhdWU0iz.js                     222.23 kB │ gzip:  70.87 kB
+../../../../../../../dev/shm/play-dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+../../../../../../../dev/shm/play-dist/assets/_virtual_showcase-world-2gBHknyy.js  1,416.40 kB │ gzip: 214.33 kB
+../../../../../../../dev/shm/play-dist/assets/world-C8rxb0i7.js                    1,468.19 kB │ gzip: 386.57 kB
+
+✓ built in 11.64s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 11.3s of the 11.6s build (98%).
+
+  total  %build  calls   avg   max  callback
+   7.1s     61%      1  7.1s  7.1s  plugin vite:prepare-out-dir · renderStart
+   3.3s     28%      1  3.3s  3.3s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+--- end of output ---

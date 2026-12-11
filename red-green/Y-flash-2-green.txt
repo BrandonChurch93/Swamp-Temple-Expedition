@@ -1,0 +1,22 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-flash, HEAD e2cbcb75f6001137ef72548195f9148e06e49a42
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:53:38 PM MT, Dec 10; ended 5:54:18 PM MT, Dec 10
+what: GREEN wanted: the same case, the same command, on the change's commit (n3786, piece 2); it plays the whole take once in node
+command: npx vitest run tests/core/flash.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/flash.test.ts > through the performer's whole take > the performer is never caught: no tick of the take flashes, and the page is handed nothing
+the whole take: 41152 ticks, 0 with a flash
+
+ ✓ |others| tests/core/flash.test.ts (6 tests) 36989ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  00:53:38
+   Duration  39.22s (transform 1.25s, setup 0ms, import 2.06s, tests 36.99s, environment 0ms)
+
+--- end of output ---

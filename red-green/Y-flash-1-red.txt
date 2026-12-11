@@ -1,0 +1,34 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-flash, HEAD 540e0594631b3d44a3e211bfaffd6c9d1976a898
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:52:57 PM MT, Dec 10; ended 5:52:58 PM MT, Dec 10
+what: RED wanted: the case alone, on the head of agent/core-play (the engine has no reader of walker.flashTicks); the need: the proof of the gap (n3786, piece 2)
+command: npx vitest run tests/core/flash.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/flash.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/flash.test.ts [ tests/core/flash.test.ts ]
+Error: Cannot find module '../../src/capture/flash.ts' imported from /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play/tests/core/flash.test.ts
+ ❯ tests/core/flash.test.ts:21:1
+     19| import { beforeAll, describe, expect, it } from 'vitest';
+     20| import { viewCameras } from '../../src/build/view-cameras.ts';
+     21| import { Flash, flashStrength } from '../../src/capture/flash.ts';
+       | ^
+     22| import { ESCAPE_START_PRESET, START_PRESET } from '../../src/capture/p…
+     23| import { walkSeam } from '../../src/capture/walked.ts';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  00:52:58
+   Duration  249ms (transform 55ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+--- end of output ---
