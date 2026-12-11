@@ -184,6 +184,7 @@ tests/scenes/ground-kinds.test.ts
 tests/scenes/hands-on-back.test.ts
 tests/scenes/hands-on-desk.test.ts
 tests/scenes/hands-on-strays.test.ts
+tests/scenes/hero-fallen.test.ts
 tests/scenes/hero-files.test.ts
 tests/scenes/hero-waters.test.ts
 tests/scenes/near.test.ts
