@@ -1,0 +1,109 @@
+// The six indoor sheets of water, by node alone: which of them a room's water of src/world holds today, as the
+// stand-in sheets the scenes hand in, and what the look does with each once it comes in the contract's built
+// form (src/core/draw.ts, builtWaterOf). No page, no picture, no frame. Nothing under src is written.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { builtWaterOf, type StandIn } from '../../src/core/draw.ts';
+import type { WorldPicture } from '../../src/core/standins.ts';
+import { risingOf } from '../../src/scenes/escape/draw.ts';
+import { mechanism, roomsOf, UNIT, type EscapeSlot } from '../../src/scenes/escape/system.ts';
+import { slotAt, statesOf } from '../../src/scenes/logrun/blockout.ts';
+import { stillStandIns } from '../../src/scenes/standins.ts';
+import { systems } from '../../src/scenes/systems.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeWorld } from '../../src/walk/state.ts';
+import { areasOf, hidesBuiltWater, waterFactsOf } from '../../src/world/index.ts';
+import { readLook } from '../../src/world/look.ts';
+import { roomSheetsOf, wetRoomOf } from '../../src/world/pool.ts';
+import { cornersOf, sheetOf, surfaceOf, waterDrawnOf } from '../../src/world/water-drawn.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const config = readRawConfig(root) as unknown as { look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number }; units: Record<string, unknown> };
+const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+const layout = read(config.world.layout.path) as { areas: { id: string | number; name?: string }[] };
+const look = readLook(read(config.look.file), config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+const areas = areasOf(layout);
+const facts = waterFactsOf(areas, look);
+const roundSides = config.engine.standInRoundSidesCount;
+const nearM = look.water.mirrorKeepUnderM;
+const sources = readWalkSources(root);
+const world = makeWorld(sources, systems);
+const rooms = roomsOf(world);
+const states = statesOf(world.table, sources, UNIT);
+const standing: StandIn[] = Object.keys(config.units).flatMap((unit) => { try { return stillStandIns(sources, unit); } catch { return []; } }).filter((thing) => thing.shape.kind === 'water');
+const n = (v: number) => (Math.round(v * 100) / 100).toString();
+const SIX = (part: string) => /^(flooded|sideroom|heart|escape)\./.test(part);
+const mid = (a: { bounds: { min: readonly number[]; max: readonly number[] } }): [number, number, number] => [0, 1, 2].map((i) => (a.bounds.min[i] + a.bounds.max[i]) / 2) as [number, number, number];
+const indoor = areas.filter((a) => !a.outside);
+const outdoorEyes = mid(areas.find((a) => a.outside)!);
+const pic = (things: unknown[], eyes: readonly number[]) => ({ things, eyes: { p: eyes, q: [0, 0, 0, 1] } }) as unknown as WorldPicture;
+const idOf = (t: { part: string; piece?: string }) => (t.piece ? `${t.part} [${t.piece}]` : t.part);
+
+describe('the six indoor sheets of water', () => {
+  it('says which a room\'s water holds today and what the look does with each as a built sheet', () => {
+    const out: string[] = [];
+    const json: any = { nearM, roundSides, facts: { waterY: facts.waterY, middle: facts.middle, reachM: facts.reachM, nearM: facts.nearM }, areas: areas.map((a) => ({ id: a.id, outside: a.outside, waterY: a.waterY, bedY: a.bedY ?? null, floorY: a.floorY ?? null, bounds: a.bounds })), sheets: [] };
+    out.push(`FACTS nearM ${nearM}; the open water at y ${facts.waterY}, middle ${facts.middle.map(n).join(', ')}, reach ${facts.reachM} m; standing sheets of water of all units: ${standing.length} (${standing.filter((t) => SIX(t.part)).length} of the four indoor units)`);
+    for (const a of areas) out.push(`AREA ${a.id}: ${a.outside ? 'outside' : 'inside'}; water line ${a.waterY}; bed ${a.bedY ?? null}; floor ${a.floorY ?? null}; box x ${n(a.bounds.min[0])}..${n(a.bounds.max[0])} y ${n(a.bounds.min[1])}..${n(a.bounds.max[1])} z ${n(a.bounds.min[2])}..${n(a.bounds.max[2])}`);
+    // The pictures: the standing sheets alone, and with the escape's water at each state of the escape (as it stands and 1.1 m up).
+    const scenes: { name: string; things: StandIn[] }[] = [{ name: 'the standing waters alone', things: standing }];
+    for (const state of states) for (const up of [0, 1.1]) {
+      const at: EscapeSlot = slotAt(mechanism, world, sources.config.seed, state.id);
+      const slot = { ...at, surfaceYM: at.surfaceYM + up };
+      const rising = risingOf(slot, world).filter((t) => t.shape.kind === 'water');
+      scenes.push({ name: `the escape at ${state.id}${up ? `, the water ${up} m up` : ''} (slot water ${slot.water}${slot.water >= 0 ? `, room ${rooms[slot.water].id}` : ''}, surface ${n(slot.surfaceYM)})`, things: [...standing, ...rising] });
+    }
+    const seen = new Map<string, any>();
+    for (const scene of scenes) {
+      for (const thing of scene.things.filter((t) => SIX(t.part))) {
+        const sheet = sheetOf(thing)!;
+        const corners = cornersOf(sheet);
+        const xs = corners.map((c) => c[0]); const ys = corners.map((c) => c[1]); const zs = corners.map((c) => c[2]);
+        const built = builtWaterOf(thing);
+        const swapped = scene.things.map((t) => (t === thing ? built : t));
+        const row: any = { scene: scene.name, part: thing.part, piece: thing.piece ?? null, is: thing.is, unit: thing.unit, y: [Math.min(...ys), Math.max(...ys)], x: [Math.min(...xs), Math.max(...xs)], z: [Math.min(...zs), Math.max(...zs)], depthM: (thing.shape as any).depthM ?? null, corners: corners.length, rooms: [] };
+        for (const area of indoor) {
+          const eyes = mid(area);
+          const today = wetRoomOf(pic(scene.things, eyes), roundSides, area, nearM);
+          const todayParts = today ? roomSheetsOf(pic(scene.things, eyes), roundSides, today, nearM) : null;
+          const alone = wetRoomOf(pic([thing], eyes), roundSides, area, nearM);
+          const aloneParts = alone ? roomSheetsOf(pic([thing], eyes), roundSides, alone, nearM) : null;
+          const after = wetRoomOf(pic(swapped, eyes), roundSides, area, nearM);
+          const afterParts = after ? roomSheetsOf(pic(swapped, eyes), roundSides, after, nearM) : null;
+          const builtAlone = wetRoomOf(pic([built], eyes), roundSides, area, nearM);
+          const drawn = waterDrawnOf([built], eyes, facts)[0];
+          const heldToday = todayParts !== null && todayParts.parts.includes(thing.part);
+          const makesWet = alone !== null;
+          if (!heldToday && !makesWet) continue;
+          row.rooms.push({ area: area.id, today: today ? { waterY: today.waterY, bedY: today.bedY, parts: todayParts!.parts, triangles: todayParts!.triangles.length / 9 } : null, heldToday, makesTheRoomWetAlone: makesWet, aloneWaterY: alone?.waterY ?? null, aloneTriangles: aloneParts ? aloneParts.triangles.length / 9 : 0,
+            asBuilt: { room: after ? { waterY: after.waterY, bedY: after.bedY, parts: afterParts!.parts, triangles: afterParts!.triangles.length / 9 } : null, builtAloneMakesWet: builtAlone !== null, line357: { built: drawn.built, by: drawn.by, why: drawn.why }, flatShapeHidden: hidesBuiltWater({ water: true, part: built.part, ...(built.piece === undefined ? {} : { piece: built.piece }) }, [drawn]) } });
+        }
+        const own = waterDrawnOf([built], built.pose.p, facts)[0];
+        const far = waterDrawnOf([built], outdoorEyes, facts)[0];
+        row.asBuilt = { surfaceOf: surfaceOf(sheetOf(built)!, facts), atItsOwnPlace: { by: own.by, why: own.why }, fromOutside: { eyes: outdoorEyes, by: far.by, why: far.why, flatShapeHidden: hidesBuiltWater({ water: true, part: built.part, ...(built.piece === undefined ? {} : { piece: built.piece }) }, [far]) }, standInToday: { surfaceOf: surfaceOf(sheet, facts) } };
+        row.pose = thing.pose.p;
+        json.sheets.push(row);
+        const key = `${idOf(thing)} | y ${n(row.y[0])} | rooms ${row.rooms.map((r: any) => `${r.area}:${r.heldToday ? 'held' : 'not held'}${r.makesTheRoomWetAlone ? ',wet alone' : ''}>${r.asBuilt.room ? `built:${r.asBuilt.room.parts.join('+') || 'no part'}@${n(r.asBuilt.room.waterY)}` : 'built:dry'},${r.asBuilt.line357.by ?? 'null'},hidden ${r.asBuilt.flatShapeHidden}`).join(' ; ')} | own ${own.by ?? 'null'} | out ${far.by ?? 'null'}`;
+        if (!seen.has(key)) seen.set(key, { row, scenes: [] });
+        seen.get(key).scenes.push(scene.name);
+      }
+    }
+    for (const [key, { row, scenes: where }] of seen) {
+      out.push(`SHEET ${idOf(row)} (unit ${row.unit}; today is "${row.is}"): y ${n(row.y[0])}${row.y[1] - row.y[0] > 0.001 ? `..${n(row.y[1])}` : ''}, x ${n(row.x[0])}..${n(row.x[1])}, z ${n(row.z[0])}..${n(row.z[1])}, ${row.corners} corners, depth ${row.depthM}; seen in ${where.length} of ${scenes.length} pictures (first: ${where[0]})`);
+      if (row.rooms.length === 0) out.push('  TODAY: the water of no room holds it, and alone it makes no room wet');
+      for (const r of row.rooms) {
+        out.push(`  ROOM ${r.area} TODAY: ${r.today ? `water at y ${n(r.today.waterY)}, bed ${r.today.bedY === null ? null : n(r.today.bedY)}, ${r.today.triangles} triangles, parts whose drawer's sheets are hidden: ${r.today.parts.join(', ') || 'none'}` : 'dry'}; this sheet is ${r.heldToday ? 'HELD' : 'NOT held'} by the room's water; alone it ${r.makesTheRoomWetAlone ? `makes the room wet at y ${n(r.aloneWaterY)} (${r.aloneTriangles} triangles)` : 'makes the room not wet (it only reaches in)'}`);
+        out.push(`  ROOM ${r.area} AS BUILT: ${r.asBuilt.room ? `the room's water stands at y ${n(r.asBuilt.room.waterY)} with ${r.asBuilt.room.triangles} triangles of ${r.asBuilt.room.parts.join(', ') || 'no part'}` : 'the room is DRY to the look (no mirror, no sheets, no murk under it)'}; the built sheet alone ${r.asBuilt.builtAloneMakesWet ? 'makes the room wet' : 'makes no room wet'}; line 357/358 with the eyes in the room: by ${r.asBuilt.line357.by === null ? 'null' : `"${r.asBuilt.line357.by}"`} ("${r.asBuilt.line357.why}"); the drawer's flat shape hidden: ${r.asBuilt.flatShapeHidden}`);
+      }
+      out.push(`  AS BUILT, surfaceOf (the eyes at the sheet's own place ${row.pose.map(n).join(', ')}): ${row.asBuilt.surfaceOf} (by ${row.asBuilt.atItsOwnPlace.by === null ? 'null' : `"${row.asBuilt.atItsOwnPlace.by}"`}: "${row.asBuilt.atItsOwnPlace.why}"); as the stand-in it is today surfaceOf says ${row.asBuilt.standInToday.surfaceOf}`);
+      out.push(`  AS BUILT, the eyes outside (${row.asBuilt.fromOutside.eyes.map(n).join(', ')}): by ${row.asBuilt.fromOutside.by === null ? 'null' : `"${row.asBuilt.fromOutside.by}"`} ("${row.asBuilt.fromOutside.why}"); the drawer's flat shape hidden: ${row.asBuilt.fromOutside.flatShapeHidden}`);
+    }
+    console.log(out.join('\n'));
+    writeFileSync(resolve(root, 'out/work/prev/sheets-built.txt'), out.join('\n') + '\n');
+    writeFileSync(resolve(root, 'out/work/prev/sheets-built.json'), JSON.stringify(json, null, 1));
+    expect(seen.size).toBeGreaterThan(0);
+  });
+});

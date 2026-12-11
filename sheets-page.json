@@ -1,0 +1,639 @@
+{
+ "site": "/dev/shm/look/build-lamp",
+ "size": {
+  "width": 480,
+  "height": 270
+ },
+ "browser": "159.0.8154.6",
+ "runs": [
+  {
+   "name": "heart.foot",
+   "preset": "heart",
+   "state": "standing where the preset heart puts the walker, the head turned to the middle of heart.water-at-the-foot-of-the-steps",
+   "sheet": "heart.water-at-the-foot-of-the-steps",
+   "worldDrawn": true,
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frames": [
+    {
+     "frame": 5,
+     "width": 480,
+     "height": 270,
+     "bytesPerPixel": 3,
+     "pageState": {
+      "tick": 10,
+      "preset": "heart",
+      "head": {
+       "p": [
+        0,
+        -0.3500000000000001,
+        -39.5
+       ],
+       "q": [
+        -0.3826834323650898,
+        0,
+        0,
+        0.9238795325112867
+       ]
+      },
+      "rig": {
+       "p": [
+        0,
+        -2,
+        -39.5
+       ],
+       "yawDeg": 0
+      },
+      "at": "heart.chamber",
+      "fault": null
+     },
+     "views": {
+      "clean": {
+       "tick": 10,
+       "diagnostic": null,
+       "set": {
+        "diagnostic": null,
+        "standIn": false
+       },
+       "sha256": "0e279e35d10498dd9386ee024e1c71071e24a64ca7a353e7119c7b6652237582",
+       "meanRgb": [
+        65.3,
+        56,
+        43.4
+       ],
+       "headTheSame": true
+      },
+      "water": {
+       "tick": 10,
+       "diagnostic": "water",
+       "set": {
+        "diagnostic": "water",
+        "standIn": true
+       },
+       "sha256": "069b3bab60384f3f01f4b2d63600d28eec80246a526ce1899cc111ec35eee539",
+       "meanRgb": [
+        84.3,
+        154,
+        177.2
+       ],
+       "headTheSame": true
+      },
+      "ids": {
+       "tick": 10,
+       "diagnostic": "ids",
+       "set": {
+        "diagnostic": "ids",
+        "standIn": true
+       },
+       "sha256": "42535ab507eef34459f1d787c32bcc9a08f8d4037376cfea2694e45b869c2ec2",
+       "meanRgb": [
+        195.9,
+        165.8,
+        126.5
+       ],
+       "headTheSame": true
+      }
+     },
+     "waterView": {
+      "markedPixels": 79185,
+      "percent": 61.1,
+      "box": {
+       "x": [
+        1,
+        479
+       ],
+       "y": [
+        40,
+        269
+       ]
+      },
+      "coloursOfTheMarked": [
+       [
+        "89,203,241",
+        79185
+       ]
+      ],
+      "coloursOfTheFrame": [
+       [
+        "89,203,241",
+        79185
+       ],
+       [
+        "77,77,77",
+        50415
+       ]
+      ]
+     },
+     "idsView": {
+      "coloursOfTheMarked": [
+       [
+        "192,168,98",
+        79185
+       ]
+      ],
+      "coloursOfTheFrame": [
+       [
+        "192,168,98",
+        79185
+       ],
+       [
+        "227,244,200",
+        10774
+       ],
+       [
+        "238,194,147",
+        10291
+       ],
+       [
+        "199,70,207",
+        9755
+       ],
+       [
+        "93,110,107",
+        7751
+       ],
+       [
+        "229,255,143",
+        6027
+       ],
+       [
+        "214,83,215",
+        5799
+       ],
+       [
+        "147,238,198",
+        18
+       ]
+      ],
+      "expected": {
+       "flooded.water-of-the-flooded-room": {
+        "linear": [
+         0.4117647058823529,
+         0.5470588235294118,
+         0.9088235294117647
+        ],
+        "srgbBytes": [
+         172,
+         195,
+         244
+        ],
+        "linearAsBytes": [
+         105,
+         140,
+         232
+        ]
+       },
+       "sideroom.water-in-the-side-passage": {
+        "linear": [
+         0.7411764705882353,
+         0.6882352941176471,
+         0.8441176470588235
+        ],
+        "srgbBytes": [
+         223,
+         216,
+         237
+        ],
+        "linearAsBytes": [
+         189,
+         176,
+         215
+        ]
+       },
+       "heart.water-at-the-foot-of-the-steps": {
+        "linear": [
+         0.8764705882352941,
+         0.7676470588235295,
+         0.45
+        ],
+        "srgbBytes": [
+         241,
+         227,
+         179
+        ],
+        "linearAsBytes": [
+         224,
+         196,
+         115
+        ]
+       },
+       "heart.puddle-in-front-of-the-altar": {
+        "linear": [
+         0.6852941176470588,
+         0.2529411764705882,
+         0.5029411764705882
+        ],
+        "srgbBytes": [
+         216,
+         138,
+         188
+        ],
+        "linearAsBytes": [
+         175,
+         65,
+         128
+        ]
+       }
+      }
+     },
+     "clean": {
+      "whole": [
+       65.3,
+       56,
+       43.4
+      ],
+      "atTheMarked": [
+       47.5,
+       43.3,
+       35.5
+      ],
+      "notMarked": [
+       93.4,
+       76,
+       55.7
+      ],
+      "byIdsColour": [
+       {
+        "idsColour": "192,168,98",
+        "pixels": 79185,
+        "box": {
+         "x": [
+          1,
+          479
+         ],
+         "y": [
+          40,
+          269
+         ]
+        },
+        "cleanMeanRgb": [
+         47.5,
+         43.3,
+         35.5
+        ],
+        "cleanLumaLowMedianHigh": [
+         43.3,
+         43.3,
+         44.3
+        ],
+        "cleanDistinctColours": 4,
+        "cleanMostCommon": [
+         [
+          "47,43,35",
+          39291
+         ],
+         [
+          "48,44,36",
+          25460
+         ],
+         [
+          "48,43,36",
+          12362
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "notes": []
+  },
+  {
+   "name": "sideroom.passage",
+   "preset": "sideroom",
+   "state": "standing where the preset sideroom puts the walker, the head turned to the middle of sideroom.water-in-the-side-passage",
+   "sheet": "sideroom.water-in-the-side-passage",
+   "worldDrawn": true,
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frames": [
+    {
+     "frame": 5,
+     "width": 480,
+     "height": 270,
+     "bytesPerPixel": 3,
+     "pageState": {
+      "tick": 10,
+      "preset": "sideroom",
+      "head": {
+       "p": [
+        -4.7,
+        0.44999999999999996,
+        -36.7
+       ],
+       "q": [
+        -0.24184476264797522,
+        -0.6644630243886747,
+        -0.24184476264797522,
+        0.6644630243886747
+       ]
+      },
+      "rig": {
+       "p": [
+        -4.7,
+        -1,
+        -36.7
+       ],
+       "yawDeg": 80.53767779197457
+      },
+      "at": "sideroom.cell",
+      "fault": null
+     },
+     "views": {
+      "clean": {
+       "tick": 10,
+       "diagnostic": null,
+       "set": {
+        "diagnostic": null,
+        "standIn": false
+       },
+       "sha256": "516147644e4e010ff8f5dbc4b115a48e896ec76bc358194700643491fb4de7b3",
+       "meanRgb": [
+        49.2,
+        40.2,
+        26.8
+       ],
+       "headTheSame": true
+      },
+      "water": {
+       "tick": 10,
+       "diagnostic": "water",
+       "set": {
+        "diagnostic": "water",
+        "standIn": true
+       },
+       "sha256": "4f05875e1dd5124516a80facc1887c044bfb87d1d32fc92f7b3026a4f043cc7e",
+       "meanRgb": [
+        80.7,
+        116.2,
+        128.1
+       ],
+       "headTheSame": true
+      },
+      "ids": {
+       "tick": 10,
+       "diagnostic": "ids",
+       "set": {
+        "diagnostic": "ids",
+        "standIn": true
+       },
+       "sha256": "0baea4b29fa9451ce0fe46e17ee31056584a511711a18fc6f5146b17a4b06bd1",
+       "meanRgb": [
+        136.9,
+        147.2,
+        144.8
+       ],
+       "headTheSame": true
+      }
+     },
+     "waterView": {
+      "markedPixels": 40351,
+      "percent": 31.14,
+      "box": {
+       "x": [
+        142,
+        337
+       ],
+       "y": [
+        0,
+        269
+       ]
+      },
+      "coloursOfTheMarked": [
+       [
+        "89,203,241",
+        40351
+       ]
+      ],
+      "coloursOfTheFrame": [
+       [
+        "77,77,77",
+        89249
+       ],
+       [
+        "89,203,241",
+        40351
+       ]
+      ]
+     },
+     "idsView": {
+      "coloursOfTheMarked": [
+       [
+        "162,150,185",
+        28236
+       ],
+       [
+        "90,120,199",
+        12115
+       ]
+      ],
+      "coloursOfTheFrame": [
+       [
+        "133,64,64",
+        43443
+       ],
+       [
+        "137,238,182",
+        43358
+       ],
+       [
+        "162,150,185",
+        28236
+       ],
+       [
+        "90,120,199",
+        12115
+       ],
+       [
+        "148,141,232",
+        1174
+       ],
+       [
+        "152,68,137",
+        1074
+       ],
+       [
+        "102,236,175",
+        104
+       ],
+       [
+        "155,232,238",
+        90
+       ],
+       [
+        "159,158,226",
+        6
+       ]
+      ],
+      "expected": {
+       "flooded.water-of-the-flooded-room": {
+        "linear": [
+         0.4117647058823529,
+         0.5470588235294118,
+         0.9088235294117647
+        ],
+        "srgbBytes": [
+         172,
+         195,
+         244
+        ],
+        "linearAsBytes": [
+         105,
+         140,
+         232
+        ]
+       },
+       "sideroom.water-in-the-side-passage": {
+        "linear": [
+         0.7411764705882353,
+         0.6882352941176471,
+         0.8441176470588235
+        ],
+        "srgbBytes": [
+         223,
+         216,
+         237
+        ],
+        "linearAsBytes": [
+         189,
+         176,
+         215
+        ]
+       },
+       "heart.water-at-the-foot-of-the-steps": {
+        "linear": [
+         0.8764705882352941,
+         0.7676470588235295,
+         0.45
+        ],
+        "srgbBytes": [
+         241,
+         227,
+         179
+        ],
+        "linearAsBytes": [
+         224,
+         196,
+         115
+        ]
+       },
+       "heart.puddle-in-front-of-the-altar": {
+        "linear": [
+         0.6852941176470588,
+         0.2529411764705882,
+         0.5029411764705882
+        ],
+        "srgbBytes": [
+         216,
+         138,
+         188
+        ],
+        "linearAsBytes": [
+         175,
+         65,
+         128
+        ]
+       }
+      }
+     },
+     "clean": {
+      "whole": [
+       49.2,
+       40.2,
+       26.8
+      ],
+      "atTheMarked": [
+       83.1,
+       67.7,
+       49.7
+      ],
+      "notMarked": [
+       33.9,
+       27.7,
+       16.5
+      ],
+      "byIdsColour": [
+       {
+        "idsColour": "162,150,185",
+        "pixels": 28236,
+        "box": {
+         "x": [
+          142,
+          337
+         ],
+         "y": [
+          86,
+          269
+         ]
+        },
+        "cleanMeanRgb": [
+         95.9,
+         76.5,
+         54.8
+        ],
+        "cleanLumaLowMedianHigh": [
+         52.1,
+         79.7,
+         101.6
+        ],
+        "cleanDistinctColours": 210,
+        "cleanMostCommon": [
+         [
+          "121,95,66",
+          915
+         ],
+         [
+          "117,92,64",
+          777
+         ],
+         [
+          "119,93,65",
+          685
+         ]
+        ]
+       },
+       {
+        "idsColour": "90,120,199",
+        "pixels": 12115,
+        "box": {
+         "x": [
+          164,
+          315
+         ],
+         "y": [
+          0,
+          85
+         ]
+        },
+        "cleanMeanRgb": [
+         53.3,
+         47.2,
+         37.8
+        ],
+        "cleanLumaLowMedianHigh": [
+         44.3,
+         47.6,
+         53.8
+        ],
+        "cleanDistinctColours": 55,
+        "cleanMostCommon": [
+         [
+          "50,45,37",
+          1297
+         ],
+         [
+          "51,46,37",
+          1181
+         ],
+         [
+          "53,47,38",
+          830
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "notes": []
+  }
+ ]
+}

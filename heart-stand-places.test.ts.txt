@@ -1,0 +1,39 @@
+// The heart's stand: what the walk's table has the walker act on there and where that thing stands in the scene's
+// own list, with each part's tint in the drawer's view "ids". By node alone; no page, no drawing.
+import { writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { colourOfName } from '../../src/core/standins.ts';
+import { drawing as heart } from '../../src/scenes/heart/draw.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+it('the heart\'s stand', () => {
+  const config = readRawConfig(root) as any;
+  const world = makeWorld(readWalkSources(root), gatherSystems()) as any;
+  const out: string[] = [];
+  const rows = world.table.areas.find((a: any) => a.unit === 'heart');
+  out.push(`AREA ${rows.area} ${rows.name}: states ${rows.states.map((s: any) => s.id ?? JSON.stringify(s).slice(0, 80)).join(', ')}`);
+  out.push(`OUTLINE ${JSON.stringify(rows.outline)}`);
+  out.push(`OPTIONAL ${JSON.stringify(rows.optional)}`);
+  for (const a of rows.acts) out.push(`ACT ${JSON.stringify(a).slice(0, 600)}`);
+  let state = makeState(world, config.seed, 'heart') as any;
+  const still = stillInputs(world) as any; const inputs: any[] = [];
+  out.push(`STAND tick ${state.tick}: at ${state.walker.table.at}; rig ${JSON.stringify(state.walker.rig)}; head ${JSON.stringify(state.walker.head)}; tools ${JSON.stringify(state.walker.table.tools)}`);
+  for (let tick = 0; tick < 12; tick += 1) { const i = { tick, ...JSON.parse(JSON.stringify(still)) }; inputs.push(i); state = stepState(world, state, i).state; }
+  out.push(`AFTER 12 still ticks: at ${state.walker.table.at}; rig ${JSON.stringify(state.walker.rig)}; head ${JSON.stringify(state.walker.head)}`);
+  const list = heart.draw(state.slots?.heart, state.tick, world) as any[];
+  const ids: Record<string, number[]> = {};
+  for (const t of list) {
+    if (!t.part) continue;
+    const c = colourOfName(t.part); ids[t.part] = c as any;
+    out.push(`THING ${t.part}${t.piece ? ` [${t.piece}]` : ''}: is ${t.is}${t.shape ? ` ${t.shape.kind}` : ''}; at ${t.pose ? t.pose.p.map((v: number) => v.toFixed(2)).join(', ') : '-'}; ids tint ${c.map((v) => Math.round(255 * v)).join(',')} (times 0.857: ${c.map((v) => Math.round(255 * v * 0.857)).join(',')})`);
+  }
+  console.log(out.join('\n'));
+  writeFileSync(resolve(root, 'out/work/prev/heart-stand-places.txt'), out.join('\n') + '\n');
+  writeFileSync(resolve(root, 'out/work/prev/heart-stand-plan.json'), JSON.stringify({ 'heart.stand': { preset: 'heart', state: 'the stand of the preset heart, still, the lantern as carried there', inputs, frames: [0], ids } }, null, 1));
+  expect(list.length).toBeGreaterThan(0);
+});

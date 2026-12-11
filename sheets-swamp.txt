@@ -1,0 +1,56 @@
+SPOT the forecourt 0, 1.6, 2: area 4
+SPOT the causeway 0, 1.6, 12: area 3
+SPOT the landing 3, 1.6, 67: area 1
+SPOT beside the temple, in the escape's box alone 15, 1.6, -20: area 9
+THE TEMPLE 0.5 m DOWN: 5 pieces of escape.the-swamp-over-the-temple
+  PIECE [logrun]: y -1.2, x -1.85..1.85, z -13..-1, depth 0.5; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 9)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [roots]: y -1.2, x -3.3..3.3, z -28..-13, depth 0.5; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 9)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [flooded]: y -1.2, x -2.65..2.65, z -39.5..-28.6, depth 0.5; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole (dry with this piece built); 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 7)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [sideroom]: y -1.2, x -8.3..-2.65, z -39.45..-35.45, depth 0.5; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 7a)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [heart]: y -1.2, x -5.6..5.6, z -52.2..-39.5, depth 0.5; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 8)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+THE TEMPLE 3 m DOWN: 5 pieces of escape.the-swamp-over-the-temple
+  PIECE [logrun]: y -1.2, x -1.85..1.85, z -13..-1, depth 3; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 9)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [roots]: y -1.2, x -3.3..3.3, z -28..-13, depth 3; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 9)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [flooded]: y -1.2, x -2.65..2.65, z -39.5..-28.6, depth 3; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole (dry with this piece built); 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 7)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [sideroom]: y -1.2, x -8.3..-2.65, z -39.45..-35.45, depth 3; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 7a)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [heart]: y -1.2, x -5.6..5.6, z -52.2..-39.5, depth 3; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 8)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false

@@ -1,0 +1,29 @@
+LISTS at rest: roots 54 things, 0 sheets of water (0 built); flooded 57 things, 1 sheets of water (0 built); sideroom 26 things, 1 sheets of water (0 built); heart 46 things, 2 sheets of water (0 built); nearM 0.12
+AREA 5: water line null; bed null; floor 0; box x -1.85..1.85 y -0.3..3.7 z -13..-1
+AREA 6: water line null; bed null; floor 0; box x -3.3..3.3 y -0.3..6.9 z -28..-13
+AREA 7: water line -1.2; bed -2.2; floor -2.2; box x -2.65..2.65 y -2.5..3.4 z -39.5..-28.6
+AREA 7a: water line null; bed null; floor -1; box x -8.3..-2.65 y -2.5..1.7 z -39.45..-35.45
+AREA 8: water line null; bed null; floor -1; box x -5.6..5.6 y -2.5..22 z -52.2..-39.5
+AREA 9: water line null; bed null; floor null; box x -18..24 y -2.5..22 z -52.2..72
+WALK waters (world.ground.waters): 11
+SHEET flooded.water-of-the-flooded-room (unit flooded; is "standin", standIn true): y -1.2; x -2.05..2.05; z -38.9..-30.1; 2 triangles; depth 0.02; middle 0, -1.2, -34.5
+  THE WALK at its middle: Water of the flooded room top -1.2
+  AREA 7: in the plan true; reaches in true; alone it makes the room wet at -1.2 (bed -2.2): it stands at the room's own line; with all four lists the room is wet at -1.2, bed -2.2, holding flooded.water-of-the-flooded-room, sideroom.water-in-the-side-passage (4 triangles)
+  AREA 9: in the plan true; reaches in true; alone it makes the room wet at -1.2 (bed -1.22): its top -1.2 is over the bed taken for it, -1.22; with all four lists the room is wet at -0.99, bed -1.01, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  EYES over its middle at 0, 0.4, -34.5 (smallest room box in plan: 7): TODAY the room's water holds flooded.water-of-the-flooded-room, sideroom.water-in-the-side-passage; this sheet: by "the water of a room" ("it is a sheet of the water of the room the eyes stand in"); AS BUILT, line 357/358: by null ("the eyes stand in a room whose water does not hold it"); flat shape hidden false; surfaceOf false; the room with it built: dry
+SHEET sideroom.water-in-the-side-passage (unit sideroom; is "standin", standIn true): y -1.2; x -4.1..-2.05; z -37.2..-36.2; 2 triangles; depth 0.02; middle -3.075, -1.2, -36.7
+  THE WALK at its middle: Water in the side passage top -1.2
+  AREA 7: in the plan false; reaches in true; alone it makes the room not wet: it lies over a part of the plan alone (it only reaches in): it makes no room wet; with all four lists the room is wet at -1.2, bed -2.2, holding flooded.water-of-the-flooded-room, sideroom.water-in-the-side-passage (4 triangles)
+  AREA 7a: in the plan false; reaches in true; alone it makes the room not wet: it lies over a part of the plan alone (it only reaches in): it makes no room wet; with all four lists the room is dry
+  AREA 9: in the plan true; reaches in true; alone it makes the room wet at -1.2 (bed -1.22): its top -1.2 is over the bed taken for it, -1.22; with all four lists the room is wet at -0.99, bed -1.01, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  EYES over its middle at -3.075, 0.6, -36.7 (smallest room box in plan: 7a): TODAY the room's water holds no part; this sheet: by null ("the eyes stand in a room whose water does not hold it"); AS BUILT, line 357/358: by null ("the eyes stand in a room whose water does not hold it"); flat shape hidden false; surfaceOf false; the room with it built: dry
+SHEET heart.water-at-the-foot-of-the-steps (unit heart; is "standin", standIn true): y -1.2; x -0.7..0.7; z -41..-39.5; 2 triangles; depth 0.02; middle 0, -1.2, -40.25
+  THE WALK at its middle: Water at the foot of the steps top -1.2
+  AREA 8: in the plan true; reaches in true; alone it makes the room not wet: its top -1.2 is not over the bed taken for it, -1 (the room's floor -1; the sheet's own under side -1.22); with all four lists the room is wet at -0.99, bed -1, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  AREA 9: in the plan true; reaches in true; alone it makes the room wet at -1.2 (bed -1.22): its top -1.2 is over the bed taken for it, -1.22; with all four lists the room is wet at -0.99, bed -1.01, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  EYES over its middle at 0, 0.6, -40.25 (smallest room box in plan: 8): TODAY the room's water holds heart.puddle-in-front-of-the-altar; this sheet: by null ("the eyes stand in a room whose water does not hold it"); AS BUILT, line 357/358: by null ("the eyes stand in a room whose water does not hold it"); flat shape hidden false; surfaceOf false; the room with it built: wet
+SHEET heart.puddle-in-front-of-the-altar (unit heart; is "standin", standIn true): y -0.99; x -1.1..1.2; z -44.2..-43.6; 2 triangles; depth 0.02; middle 0.05, -0.99, -43.9
+  THE WALK at its middle: Puddle in front of the altar top -0.99
+  AREA 8: in the plan true; reaches in true; alone it makes the room wet at -0.99 (bed -1): its top -0.99 is over the bed taken for it, -1; with all four lists the room is wet at -0.99, bed -1, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  AREA 9: in the plan true; reaches in true; alone it makes the room wet at -0.99 (bed -1.01): its top -0.99 is over the bed taken for it, -1.01; with all four lists the room is wet at -0.99, bed -1.01, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  EYES over its middle at 0.05, 0.61, -43.9 (smallest room box in plan: 8): TODAY the room's water holds heart.puddle-in-front-of-the-altar; this sheet: by "the water of a room" ("it is a sheet of the water of the room the eyes stand in"); AS BUILT, line 357/358: by null ("the eyes stand in a room whose water does not hold it"); flat shape hidden false; surfaceOf false; the room with it built: dry

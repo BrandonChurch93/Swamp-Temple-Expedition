@@ -1,0 +1,53 @@
+// The plan of the two page readings (the side passage's water and the water at the foot of the steps), made by node:
+// the walker stands where the preset puts him and turns the head to the sheet. No page, no drawing.
+import { writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { colourOfName } from '../../src/core/standins.ts';
+import { quatTimes, turnedBy } from '../../src/walk/geometry.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const rad = Math.PI / 180;
+it('writes the plan', () => {
+  const config = readRawConfig(root) as any;
+  const world = makeWorld(readWalkSources(root), gatherSystems());
+  const still = stillInputs(world) as any;
+  const out: string[] = []; const plan: Record<string, any> = {};
+  const runs = [
+    { name: 'sideroom.passage', preset: 'sideroom', sheet: 'sideroom.water-in-the-side-passage', middle: [-3.075, -1.2, -36.7], pitchDeg: -40 },
+    { name: 'heart.foot', preset: 'heart', sheet: 'heart.water-at-the-foot-of-the-steps', middle: [0, -1.2, -40.25], pitchDeg: -45 },
+  ];
+  for (const run of runs) {
+    let state = makeState(world, config.seed, run.preset) as any;
+    const h0 = state.walker.head.p; const rigYaw = state.walker.rig.yawDeg;
+    const wantYaw = (Math.atan2(-(run.middle[0] - h0[0]), -(run.middle[2] - h0[2])) * 180) / Math.PI;
+    const d = Math.hypot(run.middle[0] - h0[0], run.middle[2] - h0[2]);
+    const yaw = d < 0.05 ? 0 : wantYaw - rigYaw;
+    const qy = [0, Math.sin((yaw * rad) / 2), 0, Math.cos((yaw * rad) / 2)]; const qp = [Math.sin((run.pitchDeg * rad) / 2), 0, 0, Math.cos((run.pitchDeg * rad) / 2)];
+    const q = quatTimes(qy as any, qp as any);
+    const q2 = quatTimes(qp as any, qy as any);
+    const inputs: any[] = [];
+    for (let tick = 0; tick < 12; tick += 1) {
+      const i = { tick, ...JSON.parse(JSON.stringify(still)), head: { p: still.head.p, q } };
+      inputs.push(i);
+      state = stepState(world, state, i).state;
+    }
+    const w = state.walker; const fwd = turnedBy([0, 0, -1] as any, w.head.q);
+    const to = run.middle.map((v, k) => v - w.head.p[k]); const len = Math.hypot(...to);
+    const cos = (fwd[0] * to[0] + fwd[1] * to[1] + fwd[2] * to[2]) / len;
+    out.push(`RUN ${run.name}: preset ${run.preset}; at ${w.table.at}; rig ${w.rig.p.map((v: number) => v.toFixed(2)).join(', ')} yaw ${w.rig.yawDeg.toFixed(2)}; head ${w.head.p.map((v: number) => v.toFixed(2)).join(', ')}; the head faces ${fwd.map((v: number) => v.toFixed(3)).join(', ')}; the sheet's middle ${run.middle.join(', ')} lies ${len.toFixed(2)} m off, ${(Math.acos(Math.min(1, cos)) / rad).toFixed(1)} degrees off the line of sight; head turned ${yaw.toFixed(2)} about the upright and ${run.pitchDeg} down; fault ${state.fault ?? null}; other order of the two turns would face ${turnedBy([0, 0, -1] as any, q2 as any).map((v: number) => v.toFixed(3)).join(', ')} before the rig's turn`);
+    plan[run.name] = { preset: run.preset, state: `standing where the preset ${run.preset} puts the walker, the head turned to the middle of ${run.sheet}`, sheet: run.sheet, inputs, frames: [5], nodeHead: w.head };
+  }
+  const parts = ['flooded.water-of-the-flooded-room', 'sideroom.water-in-the-side-passage', 'heart.water-at-the-foot-of-the-steps', 'heart.puddle-in-front-of-the-altar'];
+  const ids = Object.fromEntries(parts.map((p) => [p, colourOfName(p)]));
+  for (const p of parts) out.push(`IDS ${p}: ${ids[p].map((v) => v.toFixed(4)).join(', ')}`);
+  for (const k of Object.keys(plan)) plan[k].ids = ids;
+  console.log(out.join('\n'));
+  writeFileSync(resolve(root, 'out/work/prev/sheets-page-plan.json'), JSON.stringify(plan, null, 1));
+  writeFileSync(resolve(root, 'out/work/prev/sheets-page-places.txt'), out.join('\n') + '\n');
+  expect(Object.keys(plan).length).toBe(2);
+});

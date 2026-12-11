@@ -1,0 +1,211 @@
+WHO: look_builder
+WHEN: Thu Dec 10 23:50:47 MST 2026
+HEAD: d953d8e5515c47362228df92c169d7fd97d58530
+COMMAND: NO_COLOR=1 npx vitest run --reporter=default tests/world/zz-sheets.test.ts tests/world/zz-sheets3.test.ts tests/world/zz-sheets4.test.ts tests/world/zz-sheets6.test.ts tests/world/zz-sheets7.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/world/zz-sheets7.test.ts > the swamp over the temple
+SPOT the forecourt 0, 1.6, 2: area 4
+SPOT the causeway 0, 1.6, 12: area 3
+SPOT the landing 3, 1.6, 67: area 1
+SPOT beside the temple, in the escape's box alone 15, 1.6, -20: area 9
+THE TEMPLE 0.5 m DOWN: 5 pieces of escape.the-swamp-over-the-temple
+  PIECE [logrun]: y -1.2, x -1.85..1.85, z -13..-1, depth 0.5; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 9)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [roots]: y -1.2, x -3.3..3.3, z -28..-13, depth 0.5; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 9)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [flooded]: y -1.2, x -2.65..2.65, z -39.5..-28.6, depth 0.5; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole (dry with this piece built); 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 7)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [sideroom]: y -1.2, x -8.3..-2.65, z -39.45..-35.45, depth 0.5; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 7a)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [heart]: y -1.2, x -5.6..5.6, z -52.2..-39.5, depth 0.5; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 8)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+THE TEMPLE 3 m DOWN: 5 pieces of escape.the-swamp-over-the-temple
+  PIECE [logrun]: y -1.2, x -1.85..1.85, z -13..-1, depth 3; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 9)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [roots]: y -1.2, x -3.3..3.3, z -28..-13, depth 3; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 9)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [flooded]: y -1.2, x -2.65..2.65, z -39.5..-28.6, depth 3; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole (dry with this piece built); 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 7)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [sideroom]: y -1.2, x -8.3..-2.65, z -39.45..-35.45, depth 3; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 7a)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+  PIECE [heart]: y -1.2, x -5.6..5.6, z -52.2..-39.5, depth 3; rooms it makes wet, all pieces in the picture: 7 wet at -1.2 holding no part whole; 9 wet at -1.2 holding escape.the-swamp-over-the-temple; surfaceOf as built false (its own place in area 8)
+    EYES at the forecourt: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the causeway: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at the landing: today by "the open water"; built by "the open water" ("it lies in the one sheet of the open swamp"), flat shape hidden true
+    EYES at beside the temple, in the escape's box alone: today by null; built by null ("the eyes stand in a room whose water does not hold it"), flat shape hidden false
+
+ ✓ |others| tests/world/zz-sheets7.test.ts (1 test) 70ms
+stdout | tests/world/zz-sheets6.test.ts > writes the plan
+RUN sideroom.passage: preset sideroom; at sideroom.cell; rig -4.70, -1.00, -36.70 yaw 80.54; head -4.70, 0.45, -36.70; the head faces 0.766, -0.643, -0.000; the sheet's middle -3.075, -1.2, -36.7 lies 2.32 m off, 5.4 degrees off the line of sight; head turned -170.54 about the upright and -40 down; fault null; other order of the two turns would face 0.164, 0.634, 0.756 before the rig's turn
+RUN heart.foot: preset heart; at heart.chamber; rig 0.00, -2.00, -39.50 yaw 0.00; head 0.00, -0.35, -39.50; the head faces 0.000, -0.707, -0.707; the sheet's middle 0, -1.2, -40.25 lies 1.13 m off, 3.6 degrees off the line of sight; head turned 0.00 about the upright and -45 down; fault null; other order of the two turns would face 0.000, -0.707, -0.707 before the rig's turn
+IDS flooded.water-of-the-flooded-room: 0.4118, 0.5471, 0.9088
+IDS sideroom.water-in-the-side-passage: 0.7412, 0.6882, 0.8441
+IDS heart.water-at-the-foot-of-the-steps: 0.8765, 0.7676, 0.4500
+IDS heart.puddle-in-front-of-the-altar: 0.6853, 0.2529, 0.5029
+
+ ✓ |others| tests/world/zz-sheets6.test.ts (1 test) 2162ms
+   ✓ writes the plan  2160ms
+stdout | tests/world/zz-sheets.test.ts > the six indoor sheets of water > says which a room's water holds today and what the look does with each as a built sheet
+FACTS nearM 0.12; the open water at y -1.2, middle 3, 43.4, reach 300 m; standing sheets of water of all units: 7 (0 of the four indoor units)
+AREA 1: outside; water line -1.2; bed -2.2; floor -0.7; box x -18..24 y -2.2..16 z 44..90
+AREA 2: outside; water line -1.2; bed -2.2; floor -0.7; box x -12..14 y -2.2..16 z 38..56
+AREA 2a: outside; water line -1.2; bed -2.2; floor -2.2; box x -10..10 y -2.2..16 z 21.75..40
+AREA 3: outside; water line -1.2; bed -2.2; floor 0; box x -9..9 y -2.2..16 z 4..21.75
+AREA 4: outside; water line -1.2; bed -2.2; floor 0; box x -9..9 y -2.2..20 z -3.2..4
+AREA 5: inside; water line null; bed null; floor 0; box x -1.85..1.85 y -0.3..3.7 z -13..-1
+AREA 6: inside; water line null; bed null; floor 0; box x -3.3..3.3 y -0.3..6.9 z -28..-13
+AREA 7: inside; water line -1.2; bed -2.2; floor -2.2; box x -2.65..2.65 y -2.5..3.4 z -39.5..-28.6
+AREA 7a: inside; water line null; bed null; floor -1; box x -8.3..-2.65 y -2.5..1.7 z -39.45..-35.45
+AREA 8: inside; water line null; bed null; floor -1; box x -5.6..5.6 y -2.5..22 z -52.2..-39.5
+AREA 9: inside; water line null; bed null; floor null; box x -18..24 y -2.5..22 z -52.2..72
+SHEET escape.the-rising-water (unit escape; today is "standin"): y -1.2, x -8.3..5.6, z -52.2..-1, 4 corners, depth 1.3; seen in 2 of 31 pictures (first: the escape at escape.altar (slot water 0, room The rising water in the heart, surface -1.2))
+  ROOM 7 TODAY: water at y -1.2, bed -2.2, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y -1.2 (2 triangles)
+  ROOM 7 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 9 TODAY: water at y -1.2, bed -2.2, 16 triangles, parts whose drawer's sheets are hidden: boardwalk.swamp-water-boardwalk, causeway.swamp-water-causeway-left, causeway.swamp-water-causeway-right, crossing.swamp-water-crossing, escape.the-rising-water, gate.water-round-the-forecourt-left, gate.water-round-the-forecourt-right, landing.swamp-water-landing; this sheet is HELD by the room's water; alone it makes the room wet at y -1.2 (2 triangles)
+  ROOM 9 AS BUILT: the room's water stands at y -1.2 with 14 triangles of boardwalk.swamp-water-boardwalk, causeway.swamp-water-causeway-left, causeway.swamp-water-causeway-right, crossing.swamp-water-crossing, gate.water-round-the-forecourt-left, gate.water-round-the-forecourt-right, landing.swamp-water-landing; the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by "the open water" ("it lies in the one sheet of the open swamp"); the drawer's flat shape hidden: true
+  AS BUILT, surfaceOf (the eyes at the sheet's own place -1.35, -1.2, -26.6): false (by null: "the eyes stand in a room whose water does not hold it"); as the stand-in it is today surfaceOf says false
+  AS BUILT, the eyes outside (3, 6.9, 67): by "the open water" ("it lies in the one sheet of the open swamp"); the drawer's flat shape hidden: true
+SHEET escape.the-rising-water (unit escape; today is "standin"): y -0.1, x -8.3..5.6, z -52.2..-1, 4 corners, depth 2.4000000000000004; seen in 2 of 31 pictures (first: the escape at escape.altar, the water 1.1 m up (slot water 0, room The rising water in the heart, surface -0.1))
+  ROOM 7 TODAY: water at y -0.1, bed -2.2, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y -0.1 (2 triangles)
+  ROOM 7 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 7a TODAY: water at y -0.1, bed -1, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y -0.1 (2 triangles)
+  ROOM 7a AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 8 TODAY: water at y -0.1, bed -1, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y -0.1 (2 triangles)
+  ROOM 8 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 9 TODAY: water at y -0.1, bed -2.5, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y -0.1 (2 triangles)
+  ROOM 9 AS BUILT: the room's water stands at y -1.2 with 14 triangles of boardwalk.swamp-water-boardwalk, causeway.swamp-water-causeway-left, causeway.swamp-water-causeway-right, crossing.swamp-water-crossing, gate.water-round-the-forecourt-left, gate.water-round-the-forecourt-right, landing.swamp-water-landing; the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by "its own triangles" ("it stands at a height of its own and is drawn as it stands"); the drawer's flat shape hidden: true
+  AS BUILT, surfaceOf (the eyes at the sheet's own place -1.35, -0.1, -26.6): false (by null: "the eyes stand in a room whose water does not hold it"); as the stand-in it is today surfaceOf says false
+  AS BUILT, the eyes outside (3, 6.9, 67): by "its own triangles" ("it stands at a height of its own and is drawn as it stands"); the drawer's flat shape hidden: true
+SHEET escape.the-rising-water (unit escape; today is "standin"): y -0.8, x -8.3..5.6, z -52.2..-1, 4 corners, depth 1.7; seen in 3 of 31 pictures (first: the escape at escape.farDoor (slot water 1, room The rising water in the flooded room, surface -0.8))
+  ROOM 7 TODAY: water at y -0.8, bed -2.2, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y -0.8 (2 triangles)
+  ROOM 7 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 7a TODAY: water at y -0.8, bed -1, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y -0.8 (2 triangles)
+  ROOM 7a AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 8 TODAY: water at y -0.8, bed -1, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y -0.8 (2 triangles)
+  ROOM 8 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 9 TODAY: water at y -0.8, bed -2.5, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y -0.8 (2 triangles)
+  ROOM 9 AS BUILT: the room's water stands at y -1.2 with 14 triangles of boardwalk.swamp-water-boardwalk, causeway.swamp-water-causeway-left, causeway.swamp-water-causeway-right, crossing.swamp-water-crossing, gate.water-round-the-forecourt-left, gate.water-round-the-forecourt-right, landing.swamp-water-landing; the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by "its own triangles" ("it stands at a height of its own and is drawn as it stands"); the drawer's flat shape hidden: true
+  AS BUILT, surfaceOf (the eyes at the sheet's own place -1.35, -0.8, -26.6): false (by null: "the eyes stand in a room whose water does not hold it"); as the stand-in it is today surfaceOf says false
+  AS BUILT, the eyes outside (3, 6.9, 67): by "its own triangles" ("it stands at a height of its own and is drawn as it stands"); the drawer's flat shape hidden: true
+SHEET escape.the-rising-water (unit escape; today is "standin"): y 0.3, x -8.3..5.6, z -52.2..-1, 4 corners, depth 2.8; seen in 3 of 31 pictures (first: the escape at escape.farDoor, the water 1.1 m up (slot water 1, room The rising water in the flooded room, surface 0.3))
+  ROOM 5 TODAY: water at y 0.3, bed 0, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.3 (2 triangles)
+  ROOM 5 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 6 TODAY: water at y 0.3, bed 0, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.3 (2 triangles)
+  ROOM 6 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 7 TODAY: water at y 0.3, bed -2.2, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.3 (2 triangles)
+  ROOM 7 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 7a TODAY: water at y 0.3, bed -1, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.3 (2 triangles)
+  ROOM 7a AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 8 TODAY: water at y 0.3, bed -1, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.3 (2 triangles)
+  ROOM 8 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 9 TODAY: water at y 0.3, bed -2.5, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.3 (2 triangles)
+  ROOM 9 AS BUILT: the room's water stands at y -1.2 with 14 triangles of boardwalk.swamp-water-boardwalk, causeway.swamp-water-causeway-left, causeway.swamp-water-causeway-right, crossing.swamp-water-crossing, gate.water-round-the-forecourt-left, gate.water-round-the-forecourt-right, landing.swamp-water-landing; the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by "its own triangles" ("it stands at a height of its own and is drawn as it stands"); the drawer's flat shape hidden: true
+  AS BUILT, surfaceOf (the eyes at the sheet's own place -1.35, 0.3, -26.6): false (by null: "the eyes stand in a room whose water does not hold it"); as the stand-in it is today surfaceOf says false
+  AS BUILT, the eyes outside (3, 6.9, 67): by "its own triangles" ("it stands at a height of its own and is drawn as it stands"); the drawer's flat shape hidden: true
+SHEET escape.the-rising-water (unit escape; today is "standin"): y 0.5, x -8.3..5.6, z -52.2..-1, 4 corners, depth 3; seen in 6 of 31 pictures (first: the escape at escape.stairTop (slot water 2, room The rising water in the hall of roots, surface 0.5))
+  ROOM 5 TODAY: water at y 0.5, bed 0, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.5 (2 triangles)
+  ROOM 5 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 6 TODAY: water at y 0.5, bed 0, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.5 (2 triangles)
+  ROOM 6 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 7 TODAY: water at y 0.5, bed -2.2, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.5 (2 triangles)
+  ROOM 7 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 7a TODAY: water at y 0.5, bed -1, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.5 (2 triangles)
+  ROOM 7a AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 8 TODAY: water at y 0.5, bed -1, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.5 (2 triangles)
+  ROOM 8 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 9 TODAY: water at y 0.5, bed -2.5, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 0.5 (2 triangles)
+  ROOM 9 AS BUILT: the room's water stands at y -1.2 with 14 triangles of boardwalk.swamp-water-boardwalk, causeway.swamp-water-causeway-left, causeway.swamp-water-causeway-right, crossing.swamp-water-crossing, gate.water-round-the-forecourt-left, gate.water-round-the-forecourt-right, landing.swamp-water-landing; the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by "its own triangles" ("it stands at a height of its own and is drawn as it stands"); the drawer's flat shape hidden: true
+  AS BUILT, surfaceOf (the eyes at the sheet's own place -1.35, 0.5, -26.6): false (by null: "the eyes stand in a room whose water does not hold it"); as the stand-in it is today surfaceOf says false
+  AS BUILT, the eyes outside (3, 6.9, 67): by "its own triangles" ("it stands at a height of its own and is drawn as it stands"); the drawer's flat shape hidden: true
+SHEET escape.the-rising-water (unit escape; today is "standin"): y 1.6, x -8.3..5.6, z -52.2..-1, 4 corners, depth 4.1; seen in 6 of 31 pictures (first: the escape at escape.stairTop, the water 1.1 m up (slot water 2, room The rising water in the hall of roots, surface 1.6))
+  ROOM 5 TODAY: water at y 1.6, bed 0, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 1.6 (2 triangles)
+  ROOM 5 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 6 TODAY: water at y 1.6, bed 0, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 1.6 (2 triangles)
+  ROOM 6 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 7 TODAY: water at y 1.6, bed -2.2, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 1.6 (2 triangles)
+  ROOM 7 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 7a TODAY: water at y 1.6, bed -1, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 1.6 (2 triangles)
+  ROOM 7a AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 8 TODAY: water at y 1.6, bed -1, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 1.6 (2 triangles)
+  ROOM 8 AS BUILT: the room is DRY to the look (no mirror, no sheets, no murk under it); the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by null ("the eyes stand in a room whose water does not hold it"); the drawer's flat shape hidden: false
+  ROOM 9 TODAY: water at y 1.6, bed -2.5, 2 triangles, parts whose drawer's sheets are hidden: escape.the-rising-water; this sheet is HELD by the room's water; alone it makes the room wet at y 1.6 (2 triangles)
+  ROOM 9 AS BUILT: the room's water stands at y -1.2 with 14 triangles of boardwalk.swamp-water-boardwalk, causeway.swamp-water-causeway-left, causeway.swamp-water-causeway-right, crossing.swamp-water-crossing, gate.water-round-the-forecourt-left, gate.water-round-the-forecourt-right, landing.swamp-water-landing; the built sheet alone makes no room wet; line 357/358 with the eyes in the room: by "its own triangles" ("it stands at a height of its own and is drawn as it stands"); the drawer's flat shape hidden: true
+  AS BUILT, surfaceOf (the eyes at the sheet's own place -1.35, 1.6, -26.6): false (by null: "the eyes stand in a room whose water does not hold it"); as the stand-in it is today surfaceOf says false
+  AS BUILT, the eyes outside (3, 6.9, 67): by "its own triangles" ("it stands at a height of its own and is drawn as it stands"); the drawer's flat shape hidden: true
+
+ ✓ |others| tests/world/zz-sheets.test.ts (1 test) 274ms
+stdout | tests/world/zz-sheets4.test.ts > lists what stands in the plan of the two sheets
+THINGS of the three lists at rest, by what each is: model 122, standin 7
+SHEET sideroom.water-in-the-side-passage: y -1.2, x -4.1..-2.05, z -37.2..-36.2
+SHEET heart.water-at-the-foot-of-the-steps: y -1.2, x -0.7..0.7, z -41..-39.5
+  UNDER: flooded.floor-joined-where-the-layout-lists-none-3 box: x -0.6..0.6, z -39.6..-38.886, y -2.5..-2.2; over 5.714% of the sheet's plan
+
+ ✓ |others| tests/world/zz-sheets4.test.ts (1 test) 13ms
+stdout | tests/world/zz-sheets3.test.ts > says where each indoor sheet lies and why a room holds it or not
+LISTS at rest: roots 54 things, 0 sheets of water (0 built); flooded 57 things, 1 sheets of water (0 built); sideroom 26 things, 1 sheets of water (0 built); heart 46 things, 2 sheets of water (0 built); nearM 0.12
+AREA 5: water line null; bed null; floor 0; box x -1.85..1.85 y -0.3..3.7 z -13..-1
+AREA 6: water line null; bed null; floor 0; box x -3.3..3.3 y -0.3..6.9 z -28..-13
+AREA 7: water line -1.2; bed -2.2; floor -2.2; box x -2.65..2.65 y -2.5..3.4 z -39.5..-28.6
+AREA 7a: water line null; bed null; floor -1; box x -8.3..-2.65 y -2.5..1.7 z -39.45..-35.45
+AREA 8: water line null; bed null; floor -1; box x -5.6..5.6 y -2.5..22 z -52.2..-39.5
+AREA 9: water line null; bed null; floor null; box x -18..24 y -2.5..22 z -52.2..72
+WALK waters (world.ground.waters): 11
+SHEET flooded.water-of-the-flooded-room (unit flooded; is "standin", standIn true): y -1.2; x -2.05..2.05; z -38.9..-30.1; 2 triangles; depth 0.02; middle 0, -1.2, -34.5
+  THE WALK at its middle: Water of the flooded room top -1.2
+  AREA 7: in the plan true; reaches in true; alone it makes the room wet at -1.2 (bed -2.2): it stands at the room's own line; with all four lists the room is wet at -1.2, bed -2.2, holding flooded.water-of-the-flooded-room, sideroom.water-in-the-side-passage (4 triangles)
+  AREA 9: in the plan true; reaches in true; alone it makes the room wet at -1.2 (bed -1.22): its top -1.2 is over the bed taken for it, -1.22; with all four lists the room is wet at -0.99, bed -1.01, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  EYES over its middle at 0, 0.4, -34.5 (smallest room box in plan: 7): TODAY the room's water holds flooded.water-of-the-flooded-room, sideroom.water-in-the-side-passage; this sheet: by "the water of a room" ("it is a sheet of the water of the room the eyes stand in"); AS BUILT, line 357/358: by null ("the eyes stand in a room whose water does not hold it"); flat shape hidden false; surfaceOf false; the room with it built: dry
+SHEET sideroom.water-in-the-side-passage (unit sideroom; is "standin", standIn true): y -1.2; x -4.1..-2.05; z -37.2..-36.2; 2 triangles; depth 0.02; middle -3.075, -1.2, -36.7
+  THE WALK at its middle: Water in the side passage top -1.2
+  AREA 7: in the plan false; reaches in true; alone it makes the room not wet: it lies over a part of the plan alone (it only reaches in): it makes no room wet; with all four lists the room is wet at -1.2, bed -2.2, holding flooded.water-of-the-flooded-room, sideroom.water-in-the-side-passage (4 triangles)
+  AREA 7a: in the plan false; reaches in true; alone it makes the room not wet: it lies over a part of the plan alone (it only reaches in): it makes no room wet; with all four lists the room is dry
+  AREA 9: in the plan true; reaches in true; alone it makes the room wet at -1.2 (bed -1.22): its top -1.2 is over the bed taken for it, -1.22; with all four lists the room is wet at -0.99, bed -1.01, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  EYES over its middle at -3.075, 0.6, -36.7 (smallest room box in plan: 7a): TODAY the room's water holds no part; this sheet: by null ("the eyes stand in a room whose water does not hold it"); AS BUILT, line 357/358: by null ("the eyes stand in a room whose water does not hold it"); flat shape hidden false; surfaceOf false; the room with it built: dry
+SHEET heart.water-at-the-foot-of-the-steps (unit heart; is "standin", standIn true): y -1.2; x -0.7..0.7; z -41..-39.5; 2 triangles; depth 0.02; middle 0, -1.2, -40.25
+  THE WALK at its middle: Water at the foot of the steps top -1.2
+  AREA 8: in the plan true; reaches in true; alone it makes the room not wet: its top -1.2 is not over the bed taken for it, -1 (the room's floor -1; the sheet's own under side -1.22); with all four lists the room is wet at -0.99, bed -1, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  AREA 9: in the plan true; reaches in true; alone it makes the room wet at -1.2 (bed -1.22): its top -1.2 is over the bed taken for it, -1.22; with all four lists the room is wet at -0.99, bed -1.01, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  EYES over its middle at 0, 0.6, -40.25 (smallest room box in plan: 8): TODAY the room's water holds heart.puddle-in-front-of-the-altar; this sheet: by null ("the eyes stand in a room whose water does not hold it"); AS BUILT, line 357/358: by null ("the eyes stand in a room whose water does not hold it"); flat shape hidden false; surfaceOf false; the room with it built: wet
+SHEET heart.puddle-in-front-of-the-altar (unit heart; is "standin", standIn true): y -0.99; x -1.1..1.2; z -44.2..-43.6; 2 triangles; depth 0.02; middle 0.05, -0.99, -43.9
+  THE WALK at its middle: Puddle in front of the altar top -0.99
+  AREA 8: in the plan true; reaches in true; alone it makes the room wet at -0.99 (bed -1): its top -0.99 is over the bed taken for it, -1; with all four lists the room is wet at -0.99, bed -1, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  AREA 9: in the plan true; reaches in true; alone it makes the room wet at -0.99 (bed -1.01): its top -0.99 is over the bed taken for it, -1.01; with all four lists the room is wet at -0.99, bed -1.01, holding heart.puddle-in-front-of-the-altar (2 triangles)
+  EYES over its middle at 0.05, 0.61, -43.9 (smallest room box in plan: 8): TODAY the room's water holds heart.puddle-in-front-of-the-altar; this sheet: by "the water of a room" ("it is a sheet of the water of the room the eyes stand in"); AS BUILT, line 357/358: by null ("the eyes stand in a room whose water does not hold it"); flat shape hidden false; surfaceOf false; the room with it built: dry
+
+ ✓ |others| tests/world/zz-sheets3.test.ts (1 test) 23ms
+
+ Test Files  5 passed (5)
+      Tests  5 passed (5)
+   Start at  06:50:49
+   Duration  5.36s (transform 2.85s, setup 0ms, import 9.38s, tests 2.54s, environment 0ms)
+
+RC: 0

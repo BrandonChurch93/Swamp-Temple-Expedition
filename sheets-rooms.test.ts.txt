@@ -1,0 +1,82 @@
+// The indoor sheets as the scenes' own drawings hand them at rest: where each lies against the rooms' boxes and
+// why a room's water of src/world holds it or does not. By node alone: no page, no picture. Nothing under src written.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { builtWaterOf, type DrawList, type StandIn } from '../../src/core/draw.ts';
+import type { WorldPicture } from '../../src/core/standins.ts';
+import { drawing as flooded } from '../../src/scenes/flooded/draw.ts';
+import { drawing as sideroom } from '../../src/scenes/sideroom/draw.ts';
+import { drawing as heart } from '../../src/scenes/heart/draw.ts';
+import { drawing as roots } from '../../src/scenes/roots/draw.ts';
+import { systems } from '../../src/scenes/systems.ts';
+import { inside, topOf } from '../../src/walk/geometry.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeWorld } from '../../src/walk/state.ts';
+import { areasOf, hidesBuiltWater, waterFactsOf } from '../../src/world/index.ts';
+import { readLook } from '../../src/world/look.ts';
+import { roomSheetsOf, sheetInPlan, sheetReachesPlan, wetRoomOf } from '../../src/world/pool.ts';
+import { cornersOf, sheetOf, surfaceOf, waterDrawnOf } from '../../src/world/water-drawn.ts';
+import { standInTriangles } from '../../src/world/outside.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const config = readRawConfig(root) as any;
+const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+const layout = read(config.world.layout.path);
+const look = readLook(read(config.look.file), config.look.lightGroups, layout.areas.map((a: any) => String(a.id)));
+const areas = areasOf(layout);
+const facts = waterFactsOf(areas, look);
+const roundSides = config.engine.standInRoundSidesCount;
+const nearM = look.water.mirrorKeepUnderM;
+const sources = readWalkSources(root);
+const world = makeWorld(sources, systems);
+const n = (v: number | null | undefined) => (v === null || v === undefined ? 'null' : (Math.round(v * 1000) / 1000).toString());
+const pic = (things: unknown[], eyes: readonly number[]) => ({ things, eyes: { p: eyes, q: [0, 0, 0, 1] } }) as unknown as WorldPicture;
+const indoor = areas.filter((a) => !a.outside);
+
+it('says where each indoor sheet lies and why a room holds it or not', () => {
+  const out: string[] = [];
+  const lists: [string, DrawList][] = [['roots', roots.draw(undefined, 0, world as any)], ['flooded', flooded.draw(undefined, 0, world as any)], ['sideroom', sideroom.draw(undefined, 0, world as any)], ['heart', heart.draw(undefined, 0, world as any)]];
+  const all = lists.flatMap(([, l]) => [...l]);
+  const waters = all.filter((t): t is StandIn => t.is === 'standin' && t.shape.kind === 'water');
+  out.push(`LISTS at rest: ${lists.map(([u, l]) => `${u} ${l.length} things, ${l.filter((t) => (t as any).shape?.kind === 'water').length} sheets of water (${l.filter((t) => t.is === 'water').length} built)`).join('; ')}; nearM ${nearM}`);
+  for (const a of indoor) out.push(`AREA ${a.id}: water line ${n(a.waterY)}; bed ${n(a.bedY)}; floor ${n(a.floorY)}; box x ${n(a.bounds.min[0])}..${n(a.bounds.max[0])} y ${n(a.bounds.min[1])}..${n(a.bounds.max[1])} z ${n(a.bounds.min[2])}..${n(a.bounds.max[2])}`);
+  out.push(`WALK waters (world.ground.waters): ${world.ground.waters.length}`);
+  for (const sheet of waters) {
+    const tri = standInTriangles(pic([sheet], [0, 0, 0]), roundSides).water;
+    const xs: number[] = []; const ys: number[] = []; const zs: number[] = [];
+    for (let i = 0; i < tri.length; i += 3) { xs.push(tri[i]); ys.push(tri[i + 1]); zs.push(tri[i + 2]); }
+    const c: [number, number, number] = [(Math.min(...xs) + Math.max(...xs)) / 2, ys[0], (Math.min(...zs) + Math.max(...zs)) / 2];
+    out.push(`SHEET ${sheet.part}${sheet.piece ? ` [${sheet.piece}]` : ''} (unit ${sheet.unit}; is "${sheet.is}", standIn ${sheet.standIn}): y ${n(Math.min(...ys))}${Math.max(...ys) - Math.min(...ys) > 1e-6 ? `..${n(Math.max(...ys))}` : ''}; x ${n(Math.min(...xs))}..${n(Math.max(...xs))}; z ${n(Math.min(...zs))}..${n(Math.max(...zs))}; ${tri.length / 9} triangles; depth ${n((sheet.shape as any).depthM)}; middle ${c.map(n).join(', ')}`);
+    const walk = world.ground.waters.filter((w: any) => inside(w.shape, c[0], c[2])).map((w: any) => `${w.part ?? w.id ?? w.kind ?? 'a water'} top ${n(topOf(w.shape))}`);
+    out.push(`  THE WALK at its middle: ${walk.length ? walk.join('; ') : 'no water'}`);
+    for (const a of indoor) {
+      const inPlan = sheetInPlan(tri, a.bounds, nearM); const reaches = sheetReachesPlan(tri, a.bounds, nearM);
+      if (!inPlan && !reaches) continue;
+      const inY = ys.every((y) => y >= a.bounds.min[1] - nearM && y <= a.bounds.max[1] + nearM);
+      const alone = wetRoomOf(pic([sheet], c), roundSides, a, nearM);
+      const whole = wetRoomOf(pic(all, c), roundSides, a, nearM);
+      const held = whole ? roomSheetsOf(pic(all, c), roundSides, whole, nearM) : null;
+      const floor = a.floorY ?? null; const depth = (sheet.shape as any).depthM as number | null;
+      const under = depth !== null ? ys[0] - depth : a.bedY ?? null;
+      const bedY = floor !== null && (under === null || under < floor) ? floor : under;
+      const why = !inPlan ? 'it lies over a part of the plan alone (it only reaches in): it makes no room wet' : !inY ? 'it lies outside the heights of the box' : a.waterY !== null && Math.abs(ys[0] - a.waterY) < nearM ? 'it stands at the room\'s own line' : bedY !== null && ys[0] <= bedY ? `its top ${n(ys[0])} is not over the bed taken for it, ${n(bedY)} (the room's floor ${n(floor)}; the sheet's own under side ${n(under)})` : `its top ${n(ys[0])} is over the bed taken for it, ${n(bedY)}`;
+      out.push(`  AREA ${a.id}: in the plan ${inPlan}; reaches in ${reaches}; alone it makes the room ${alone ? `wet at ${n(alone.waterY)} (bed ${n(alone.bedY)})` : 'not wet'}: ${why}; with all four lists the room is ${whole ? `wet at ${n(whole.waterY)}, bed ${n(whole.bedY)}, holding ${held!.parts.join(', ') || 'no part'} (${held!.triangles.length / 9} triangles)` : 'dry'}`);
+    }
+    // The eyes at the head of one who stands at the sheet's middle (1.6 m over the higher of the sheet and the floor there).
+    const rooms = indoor.filter((a) => [0, 2].every((i) => c[i] >= a.bounds.min[i] && c[i] <= a.bounds.max[i])).sort((p, q) => (p.bounds.max[0] - p.bounds.min[0]) * (p.bounds.max[2] - p.bounds.min[2]) - (q.bounds.max[0] - q.bounds.min[0]) * (q.bounds.max[2] - q.bounds.min[2]));
+    const room = rooms[0];
+    const eyes: [number, number, number] = [c[0], Math.max(c[1], room?.floorY ?? c[1]) + 1.6, c[2]];
+    const pool = room ? wetRoomOf(pic(all, eyes), roundSides, room, nearM) : null;
+    const parts = pool ? roomSheetsOf(pic(all, eyes), roundSides, pool, nearM).parts : [];
+    const today = waterDrawnOf([sheet], eyes, facts, parts)[0];
+    const built = builtWaterOf(sheet);
+    const line = waterDrawnOf([built], eyes, facts)[0];
+    out.push(`  EYES over its middle at ${eyes.map(n).join(', ')} (smallest room box in plan: ${room?.id ?? 'none'}): TODAY the room's water holds ${parts.join(', ') || 'no part'}; this sheet: by ${today.by === null ? 'null' : `"${today.by}"`} ("${today.why}"); AS BUILT, line 357/358: by ${line.by === null ? 'null' : `"${line.by}"`} ("${line.why}"); flat shape hidden ${hidesBuiltWater({ water: true, part: built.part, ...(built.piece === undefined ? {} : { piece: built.piece }) }, [line])}; surfaceOf ${surfaceOf(sheetOf(built)!, facts)}; the room with it built: ${room && wetRoomOf(pic(all.map((t) => (t === sheet ? built : t)), eyes), roundSides, room, nearM) ? 'wet' : 'dry'}`);
+  }
+  console.log(out.join('\n'));
+  writeFileSync(resolve(root, 'out/work/prev/sheets-rooms.txt'), out.join('\n') + '\n');
+  expect(waters.length).toBeGreaterThan(0);
+});

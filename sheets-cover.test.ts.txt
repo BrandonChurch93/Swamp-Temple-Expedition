@@ -1,0 +1,46 @@
+// What stands over and under the two sheets in the scenes' own lists at rest: by node alone, no page, no picture.
+import { writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, it } from 'vitest';
+import type { DrawList } from '../../src/core/draw.ts';
+import { drawing as flooded } from '../../src/scenes/flooded/draw.ts';
+import { drawing as sideroom } from '../../src/scenes/sideroom/draw.ts';
+import { drawing as heart } from '../../src/scenes/heart/draw.ts';
+import { systems } from '../../src/scenes/systems.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeWorld } from '../../src/walk/state.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const world = makeWorld(readWalkSources(root), systems);
+const n = (v: number) => (Math.round(v * 1000) / 1000).toString();
+it('lists what stands in the plan of the two sheets', () => {
+  const out: string[] = [];
+  const all: DrawList = [...flooded.draw(undefined, 0, world as any), ...sideroom.draw(undefined, 0, world as any), ...heart.draw(undefined, 0, world as any)];
+  const kinds: Record<string, number> = {};
+  for (const t of all) kinds[t.is] = (kinds[t.is] ?? 0) + 1;
+  out.push(`THINGS of the three lists at rest, by what each is: ${Object.entries(kinds).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+  const sheets = [{ part: 'sideroom.water-in-the-side-passage', x: [-4.1, -2.05], z: [-37.2, -36.2], y: -1.2 }, { part: 'heart.water-at-the-foot-of-the-steps', x: [-0.7, 0.7], z: [-41, -39.5], y: -1.2 }];
+  for (const s of sheets) {
+    out.push(`SHEET ${s.part}: y ${s.y}, x ${s.x.join('..')}, z ${s.z.join('..')}`);
+    for (const t of all as any[]) {
+      if (t.part === s.part) continue;
+      if (t.is === 'standin' && (t.shape.kind === 'box' || t.shape.kind === 'cylinder')) {
+        const [sx, sy, sz] = t.shape.size; const p = t.pose.p; const q = t.pose.q;
+        const turned = Math.abs(q[3]) < 0.9999;
+        const r = turned ? Math.hypot(sx, sz) / 2 : 0;
+        const [x0, x1, z0, z1] = turned ? [p[0] - r, p[0] + r, p[2] - r, p[2] + r] : [p[0] - sx / 2, p[0] + sx / 2, p[2] - sz / 2, p[2] + sz / 2];
+        const ox = Math.min(x1, s.x[1]) - Math.max(x0, s.x[0]); const oz = Math.min(z1, s.z[1]) - Math.max(z0, s.z[0]);
+        if (ox <= 0 || oz <= 0) continue;
+        const top = p[1] + sy / 2; const bottom = p[1] - sy / 2;
+        const share = (ox * oz) / ((s.x[1] - s.x[0]) * (s.z[1] - s.z[0]));
+        out.push(`  ${top > s.y ? (bottom > s.y ? 'OVER (clear of it)' : 'THROUGH (top over the sheet)') : 'UNDER'}: ${t.part}${t.piece ? ` [${t.piece}]` : ''} ${t.shape.kind}${turned ? ' (turned; its plan taken as its widest round)' : ''}: x ${n(x0)}..${n(x1)}, z ${n(z0)}..${n(z1)}, y ${n(bottom)}..${n(top)}; over ${n(share * 100)}% of the sheet's plan`);
+      } else if (t.is !== 'standin' && t.pose && Math.abs(t.pose.p[0] - (s.x[0] + s.x[1]) / 2) < 3 && Math.abs(t.pose.p[2] - (s.z[0] + s.z[1]) / 2) < 3) {
+        out.push(`  NEAR (a thing that is "${t.is}", its size not in the list): ${t.part}${t.piece ? ` [${t.piece}]` : ''} at ${t.pose.p.map(n).join(', ')}${t.file ? `, file ${t.file}` : ''}`);
+      }
+    }
+  }
+  console.log(out.join('\n'));
+  writeFileSync(resolve(root, 'out/work/prev/sheets-cover.txt'), out.join('\n') + '\n');
+  expect(all.length).toBeGreaterThan(0);
+});

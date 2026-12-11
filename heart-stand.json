@@ -1,0 +1,879 @@
+{
+ "site": "/dev/shm/look/build-lamp",
+ "size": {
+  "width": 480,
+  "height": 270
+ },
+ "browser": "159.0.8154.6",
+ "runs": [
+  {
+   "name": "heart.stand",
+   "preset": "heart",
+   "state": "the stand of the preset heart, still, the lantern as carried there",
+   "commit": "d953d8e5515c47362228df92c169d7fd97d58530",
+   "frame": 0,
+   "width": 480,
+   "height": 270,
+   "pageState": {
+    "tick": 0,
+    "preset": "heart",
+    "head": {
+     "p": [
+      0,
+      -0.3500000000000001,
+      -39.5
+     ],
+     "q": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "rig": {
+     "p": [
+      0,
+      -2,
+      -39.5
+     ],
+     "yawDeg": 0
+    },
+    "at": "heart.chamber",
+    "tools": {
+     "machete": "hand",
+     "lantern": "rides",
+     "disc": "done",
+     "idol": "found"
+    },
+    "fault": null
+   },
+   "cleanTick": 0,
+   "idsTick": 0,
+   "viewsDrawn": [
+    null,
+    "ids"
+   ],
+   "sha256Clean": "95522f068b88fe5bb8a377431632c1a63951fe4ac21330229e7bd2cfc08cc033",
+   "headTheSame": true,
+   "whole": {
+    "pixels": 129600,
+    "percentOfFrame": 100,
+    "meanLight": 39.1,
+    "medianLight": 34.1,
+    "percentUnder26": 36,
+    "percentUnder8": 10.1,
+    "meanRgb": [
+     41.8,
+     39.6,
+     26.7
+    ],
+    "box": {
+     "x": [
+      0,
+      479
+     ],
+     "y": [
+      0,
+      269
+     ]
+    }
+   },
+   "theWayOn": {
+    "pixels": 24265,
+    "percentOfFrame": 18.72,
+    "meanLight": 20.6,
+    "medianLight": 18.2,
+    "percentUnder26": 68.9,
+    "percentUnder8": 15.3,
+    "meanRgb": [
+     20.3,
+     21.2,
+     15.8
+    ],
+    "box": {
+     "x": [
+      82,
+      376
+     ],
+     "y": [
+      159,
+      269
+     ]
+    }
+   },
+   "whereTheWayLeads": {
+    "pixels": 2297,
+    "percentOfFrame": 1.77,
+    "meanLight": 52.9,
+    "medianLight": 54.6,
+    "percentUnder26": 17.5,
+    "percentUnder8": 3.4,
+    "meanRgb": [
+     55.7,
+     53.5,
+     39.4
+    ],
+    "box": {
+     "x": [
+      188,
+      279
+     ],
+     "y": [
+      94,
+      168
+     ]
+    }
+   },
+   "parts": [
+    {
+     "part": "heart.passage-wall-right",
+     "pixels": 32287,
+     "percentOfFrame": 24.91,
+     "meanLight": 42.8,
+     "medianLight": 38.3,
+     "percentUnder26": 29.9,
+     "percentUnder8": 8.1,
+     "meanRgb": [
+      48.6,
+      42.4,
+      30
+     ],
+     "box": {
+      "x": [
+       356,
+       479
+      ],
+      "y": [
+       0,
+       269
+      ]
+     }
+    },
+    {
+     "part": "heart.passage-wall-left",
+     "pixels": 21282,
+     "percentOfFrame": 16.42,
+     "meanLight": 45.6,
+     "medianLight": 42.2,
+     "percentUnder26": 23.6,
+     "percentUnder8": 5.5,
+     "meanRgb": [
+      52.5,
+      45.1,
+      30.7
+     ],
+     "box": {
+      "x": [
+       0,
+       109
+      ],
+      "y": [
+       0,
+       269
+      ]
+     }
+    },
+    {
+     "part": "heart.chamber-paving",
+     "pixels": 17843,
+     "percentOfFrame": 13.77,
+     "meanLight": 18.7,
+     "medianLight": 15.4,
+     "percentUnder26": 70.8,
+     "percentUnder8": 18.6,
+     "meanRgb": [
+      18.3,
+      19.2,
+      14.4
+     ],
+     "box": {
+      "x": [
+       82,
+       376
+      ],
+      "y": [
+       159,
+       269
+      ]
+     }
+    },
+    {
+     "part": "heart.low-boughs-of-the-giant-tree-with-their-leaves",
+     "pixels": 9215,
+     "percentOfFrame": 7.11,
+     "meanLight": 40.7,
+     "medianLight": 32.6,
+     "percentUnder26": 34.4,
+     "percentUnder8": 0,
+     "meanRgb": [
+      36.7,
+      44.4,
+      15
+     ],
+     "box": {
+      "x": [
+       83,
+       361
+      ],
+      "y": [
+       0,
+       70
+      ]
+     }
+    },
+    {
+     "part": "heart.roots-of-the-tree-down-its-trunk-and-over-the-altar",
+     "pixels": 5330,
+     "percentOfFrame": 4.11,
+     "meanLight": 68.1,
+     "medianLight": 67.7,
+     "percentUnder26": 3,
+     "percentUnder8": 0,
+     "meanRgb": [
+      77.2,
+      67.9,
+      43.6
+     ],
+     "box": {
+      "x": [
+       165,
+       343
+      ],
+      "y": [
+       0,
+       165
+      ]
+     }
+    },
+    {
+     "part": "heart.giant-tree-of-the-heart-trunk",
+     "pixels": 4587,
+     "percentOfFrame": 3.54,
+     "meanLight": 66,
+     "medianLight": 62.7,
+     "percentUnder26": 0.1,
+     "percentUnder8": 0,
+     "meanRgb": [
+      73.5,
+      66.3,
+      41.5
+     ],
+     "box": {
+      "x": [
+       207,
+       265
+      ],
+      "y": [
+       0,
+       123
+      ]
+     }
+    },
+    {
+     "part": "heart.fluted-pier-near-left",
+     "pixels": 4103,
+     "percentOfFrame": 3.17,
+     "meanLight": 39.2,
+     "medianLight": 38.8,
+     "percentUnder26": 8.1,
+     "percentUnder8": 0,
+     "meanRgb": [
+      37.3,
+      40.5,
+      32.2
+     ],
+     "box": {
+      "x": [
+       79,
+       125
+      ],
+      "y": [
+       39,
+       152
+      ]
+     }
+    },
+    {
+     "part": "heart.passage-landing",
+     "pixels": 4053,
+     "percentOfFrame": 3.13,
+     "meanLight": 27.8,
+     "medianLight": 22.9,
+     "percentUnder26": 63.2,
+     "percentUnder8": 3.8,
+     "meanRgb": [
+      29.1,
+      28.2,
+      19.9
+     ],
+     "box": {
+      "x": [
+       109,
+       372
+      ],
+      "y": [
+       244,
+       268
+      ]
+     }
+    },
+    {
+     "part": "heart.chamber-wall-run-7",
+     "pixels": 3256,
+     "percentOfFrame": 2.51,
+     "meanLight": 33.4,
+     "medianLight": 29.6,
+     "percentUnder26": 44.7,
+     "percentUnder8": 9.2,
+     "meanRgb": [
+      29.5,
+      34.8,
+      30.9
+     ],
+     "box": {
+      "x": [
+       269,
+       328
+      ],
+      "y": [
+       58,
+       143
+      ]
+     }
+    },
+    {
+     "part": "heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall",
+     "pixels": 3119,
+     "percentOfFrame": 2.41,
+     "meanLight": 49.3,
+     "medianLight": 46.2,
+     "percentUnder26": 4.2,
+     "percentUnder8": 0,
+     "meanRgb": [
+      49,
+      50.4,
+      39.2
+     ],
+     "box": {
+      "x": [
+       87,
+       186
+      ],
+      "y": [
+       128,
+       191
+      ]
+     }
+    },
+    {
+     "part": "heart.chamber-wall-run-6",
+     "pixels": 2558,
+     "percentOfFrame": 1.97,
+     "meanLight": 19.9,
+     "medianLight": 18.1,
+     "percentUnder26": 73.8,
+     "percentUnder8": 18.1,
+     "meanRgb": [
+      17.2,
+      20.9,
+      18
+     ],
+     "box": {
+      "x": [
+       322,
+       364
+      ],
+      "y": [
+       56,
+       149
+      ]
+     }
+    },
+    {
+     "part": "heart.chamber-wall-run-9",
+     "pixels": 2504,
+     "percentOfFrame": 1.93,
+     "meanLight": 28.5,
+     "medianLight": 27.6,
+     "percentUnder26": 47.6,
+     "percentUnder8": 10.6,
+     "meanRgb": [
+      25,
+      29.8,
+      26.3
+     ],
+     "box": {
+      "x": [
+       148,
+       202
+      ],
+      "y": [
+       60,
+       142
+      ]
+     }
+    },
+    {
+     "part": "heart.ferns-on-the-paving",
+     "pixels": 2287,
+     "percentOfFrame": 1.76,
+     "meanLight": 59.7,
+     "medianLight": 62.5,
+     "percentUnder26": 0.1,
+     "percentUnder8": 0,
+     "meanRgb": [
+      46.1,
+      66.3,
+      34.8
+     ],
+     "box": {
+      "x": [
+       85,
+       367
+      ],
+      "y": [
+       143,
+       205
+      ]
+     }
+    },
+    {
+     "part": "heart.chamber-wall-run-15",
+     "pixels": 2111,
+     "percentOfFrame": 1.63,
+     "meanLight": 28.1,
+     "medianLight": 29.9,
+     "percentUnder26": 34,
+     "percentUnder8": 2.4,
+     "meanRgb": [
+      30.6,
+      28.2,
+      20.5
+     ],
+     "box": {
+      "x": [
+       37,
+       87
+      ],
+      "y": [
+       0,
+       243
+      ]
+     }
+    },
+    {
+     "part": "heart.moss-on-the-chamber-wall-and-roots-down-it",
+     "pixels": 2037,
+     "percentOfFrame": 1.57,
+     "meanLight": 43.7,
+     "medianLight": 48.7,
+     "percentUnder26": 40,
+     "percentUnder8": 0.3,
+     "meanRgb": [
+      51.3,
+      43.5,
+      23.5
+     ],
+     "box": {
+      "x": [
+       126,
+       365
+      ],
+      "y": [
+       52,
+       145
+      ]
+     }
+    },
+    {
+     "part": "heart.step-up-to-the-heart-6",
+     "pixels": 1423,
+     "percentOfFrame": 1.1,
+     "meanLight": 23.7,
+     "medianLight": 23.6,
+     "percentUnder26": 66,
+     "percentUnder8": 1.9,
+     "meanRgb": [
+      20.5,
+      24.9,
+      21.2
+     ],
+     "box": {
+      "x": [
+       104,
+       373
+      ],
+      "y": [
+       264,
+       269
+      ]
+     }
+    },
+    {
+     "part": "heart.chamber-wall-run-10",
+     "pixels": 1362,
+     "percentOfFrame": 1.05,
+     "meanLight": 26.5,
+     "medianLight": 23.9,
+     "percentUnder26": 56.2,
+     "percentUnder8": 17.6,
+     "meanRgb": [
+      23.3,
+      27.7,
+      24.4
+     ],
+     "box": {
+      "x": [
+       124,
+       156
+      ],
+      "y": [
+       53,
+       133
+      ]
+     }
+    },
+    {
+     "part": "heart.puddle-in-front-of-the-altar",
+     "pixels": 1120,
+     "percentOfFrame": 0.86,
+     "meanLight": 43.6,
+     "medianLight": 43.3,
+     "percentUnder26": 0,
+     "percentUnder8": 0,
+     "meanRgb": [
+      47.5,
+      43.3,
+      35.5
+     ],
+     "box": {
+      "x": [
+       148,
+       332
+      ],
+      "y": [
+       182,
+       188
+      ]
+     }
+    },
+    {
+     "part": "heart.altar-under-the-tree",
+     "pixels": 1077,
+     "percentOfFrame": 0.83,
+     "meanLight": 41.4,
+     "medianLight": 35.1,
+     "percentUnder26": 36.9,
+     "percentUnder8": 7.3,
+     "meanRgb": [
+      43.7,
+      41.7,
+      32.1
+     ],
+     "box": {
+      "x": [
+       194,
+       275
+      ],
+      "y": [
+       144,
+       166
+      ]
+     }
+    },
+    {
+     "part": "heart.stepping-slabs-in-front-of-the-altar",
+     "pixels": 946,
+     "percentOfFrame": 0.73,
+     "meanLight": 21.1,
+     "medianLight": 23.9,
+     "percentUnder26": 61.1,
+     "percentUnder8": 22.1,
+     "meanRgb": [
+      19.8,
+      21.9,
+      17
+     ],
+     "box": {
+      "x": [
+       185,
+       334
+      ],
+      "y": [
+       169,
+       181
+      ]
+     }
+    },
+    {
+     "part": "heart.giant-tree-of-the-heart-root-flare",
+     "pixels": 886,
+     "percentOfFrame": 0.68,
+     "meanLight": 44.6,
+     "medianLight": 43.5,
+     "percentUnder26": 2.3,
+     "percentUnder8": 0,
+     "meanRgb": [
+      48.9,
+      45.9,
+      18.5
+     ],
+     "box": {
+      "x": [
+       186,
+       286
+      ],
+      "y": [
+       124,
+       167
+      ]
+     }
+    },
+    {
+     "part": "heart.thick-root-across-the-altar-front",
+     "pixels": 800,
+     "percentOfFrame": 0.62,
+     "meanLight": 60.1,
+     "medianLight": 58.3,
+     "percentUnder26": 0.8,
+     "percentUnder8": 0,
+     "meanRgb": [
+      61.8,
+      61.2,
+      44
+     ],
+     "box": {
+      "x": [
+       188,
+       279
+      ],
+      "y": [
+       143,
+       168
+      ]
+     }
+    },
+    {
+     "part": "heart.orchids-at-the-foot-of-the-tree",
+     "pixels": 567,
+     "percentOfFrame": 0.44,
+     "meanLight": 137.2,
+     "medianLight": 148.4,
+     "percentUnder26": 0,
+     "percentUnder8": 0,
+     "meanRgb": [
+      150.8,
+      136.6,
+      102.7
+     ],
+     "box": {
+      "x": [
+       165,
+       351
+      ],
+      "y": [
+       141,
+       169
+      ]
+     }
+    },
+    {
+     "part": "heart.roots-round-the-idol",
+     "pixels": 420,
+     "percentOfFrame": 0.32,
+     "meanLight": 68.9,
+     "medianLight": 68.9,
+     "percentUnder26": 0,
+     "percentUnder8": 0,
+     "meanRgb": [
+      74.5,
+      69.2,
+      49.1
+     ],
+     "box": {
+      "x": [
+       216,
+       253
+      ],
+      "y": [
+       94,
+       122
+      ]
+     }
+    },
+    {
+     "part": "heart.chamber-wall-run-8",
+     "pixels": 42,
+     "percentOfFrame": 0.03,
+     "meanLight": 46.4,
+     "medianLight": 38.4,
+     "percentUnder26": 11.9,
+     "percentUnder8": 0,
+     "meanRgb": [
+      41.3,
+      48.2,
+      43.2
+     ],
+     "box": {
+      "x": [
+       265,
+       271
+      ],
+      "y": [
+       67,
+       87
+      ]
+     }
+    },
+    {
+     "part": "heart.pier-with-roots-near-right",
+     "pixels": 13,
+     "percentOfFrame": 0.01,
+     "meanLight": 42.6,
+     "medianLight": 42.5,
+     "percentUnder26": 0,
+     "percentUnder8": 0,
+     "meanRgb": [
+      40.6,
+      44,
+      35.2
+     ],
+     "box": {
+      "x": [
+       365,
+       367
+      ],
+      "y": [
+       85,
+       160
+      ]
+     }
+    },
+    {
+     "part": "heart.fallen-slab-carved-with-ripple-rings-near-left",
+     "pixels": 9,
+     "percentOfFrame": 0.01,
+     "meanLight": 36.7,
+     "medianLight": 36.1,
+     "percentUnder26": 0,
+     "percentUnder8": 0,
+     "meanRgb": [
+      36.8,
+      37.6,
+      28
+     ],
+     "box": {
+      "x": [
+       81,
+       83
+      ],
+      "y": [
+       113,
+       115
+      ]
+     }
+    },
+    {
+     "part": "heart.roots-that-clasp-the-pier-at-the-near-right",
+     "pixels": 2,
+     "percentOfFrame": 0,
+     "meanLight": 44.2,
+     "medianLight": 44.2,
+     "percentUnder26": 0,
+     "percentUnder8": 0,
+     "meanRgb": [
+      60,
+      42,
+      19
+     ],
+     "box": {
+      "x": [
+       360,
+       361
+      ],
+      "y": [
+       156,
+       156
+      ]
+     }
+    }
+   ],
+   "coloursOfNoPartOfTheHeart": [
+    {
+     "idsColour": "0,0,0",
+     "pixels": 4172,
+     "percentOfFrame": 3.22,
+     "meanLight": 0,
+     "medianLight": 0,
+     "percentUnder26": 100,
+     "percentUnder8": 100,
+     "meanRgb": [
+      0,
+      0,
+      0
+     ],
+     "box": {
+      "x": [
+       78,
+       358
+      ],
+      "y": [
+       0,
+       74
+      ]
+     }
+    },
+    {
+     "idsColour": "229,255,143",
+     "pixels": 133,
+     "percentOfFrame": 0.1,
+     "meanLight": 128.9,
+     "medianLight": 129.4,
+     "percentUnder26": 0.8,
+     "percentUnder8": 0,
+     "meanRgb": [
+      136.9,
+      127.1,
+      123
+     ],
+     "box": {
+      "x": [
+       332,
+       347
+      ],
+      "y": [
+       251,
+       269
+      ]
+     }
+    },
+    {
+     "idsColour": "186,177,113",
+     "pixels": 56,
+     "percentOfFrame": 0.04,
+     "meanLight": 46.4,
+     "medianLight": 46.3,
+     "percentUnder26": 7.1,
+     "percentUnder8": 0,
+     "meanRgb": [
+      38.4,
+      49.9,
+      36.1
+     ],
+     "box": {
+      "x": [
+       230,
+       238
+      ],
+      "y": [
+       100,
+       113
+      ]
+     }
+    }
+   ],
+   "distinctIdsColours": 31,
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+// The swamp over the temple (the escape's sheets over the rooms that go down), today and in the built form:
+// which room's water holds a piece, and what the look's line 357/358 says of it. By node alone.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { builtWaterOf } from '../../src/core/draw.ts';
+import type { WorldPicture } from '../../src/core/standins.ts';
+import { swampOver } from '../../src/scenes/escape/sinking.ts';
+import { systems } from '../../src/scenes/systems.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeWorld } from '../../src/walk/state.ts';
+import { areaAt, areasOf, hidesBuiltWater, waterFactsOf } from '../../src/world/index.ts';
+import { readLook } from '../../src/world/look.ts';
+import { roomSheetsOf, wetRoomOf } from '../../src/world/pool.ts';
+import { sheetOf, surfaceOf, waterDrawnOf } from '../../src/world/water-drawn.ts';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const config = readRawConfig(root) as any;
+const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+const layout = read(config.world.layout.path);
+const look = readLook(read(config.look.file), config.look.lightGroups, layout.areas.map((a: any) => String(a.id)));
+const areas = areasOf(layout); const facts = waterFactsOf(areas, look);
+const roundSides = config.engine.standInRoundSidesCount; const nearM = look.water.mirrorKeepUnderM;
+const world = makeWorld(readWalkSources(root), systems);
+const n = (v: number | null | undefined) => (v === null || v === undefined ? 'null' : (Math.round(v * 100) / 100).toString());
+const pic = (things: unknown[], eyes: readonly number[]) => ({ things, eyes: { p: eyes, q: [0, 0, 0, 1] } }) as unknown as WorldPicture;
+it('the swamp over the temple', () => {
+  const out: string[] = [];
+  const spots: [string, [number, number, number]][] = [['the forecourt', [0, 1.6, 2]], ['the causeway', [0, 1.6, 12]], ['the landing', [3, 1.6, 67]], ['beside the temple, in the escape\'s box alone', [15, 1.6, -20]]];
+  for (const [name, p] of spots) out.push(`SPOT ${name} ${p.join(', ')}: area ${(areaAt as any)(areas, p)?.id ?? 'none'}`);
+  for (const downM of [0.5, 3]) {
+    const pieces = swampOver(world as any, { fromM: 0, downM } as any);
+    out.push(`THE TEMPLE ${downM} m DOWN: ${pieces.length} pieces of ${pieces[0]?.part}`);
+    for (const piece of pieces) {
+      const built = builtWaterOf(piece);
+      const b = piece.shape as any; const p = piece.pose.p;
+      const xs = b.outline.map((o: number[]) => o[0] + p[0]); const zs = b.outline.map((o: number[]) => o[1] + p[2]);
+      const rooms = areas.filter((a) => !a.outside).map((a) => { const wet = wetRoomOf(pic(pieces, p), roundSides, a, nearM); const held = wet ? roomSheetsOf(pic(pieces, p), roundSides, wet, nearM).parts : []; const wetBuilt = wetRoomOf(pic(pieces.map((t) => (t === piece ? built : t)), p), roundSides, a, nearM); return wet ? `${a.id} wet at ${n(wet.waterY)} holding ${held.join(',') || 'no part whole'}${wetBuilt ? '' : ' (dry with this piece built)'}` : null; }).filter(Boolean);
+      const lines = spots.map(([name, eyes]) => { const today = waterDrawnOf([piece], eyes, facts)[0]; const as = waterDrawnOf([built], eyes, facts)[0]; return `${name}: today by ${today.by === null ? 'null' : `"${today.by}"`}; built by ${as.by === null ? 'null' : `"${as.by}"`} ("${as.why}"), flat shape hidden ${hidesBuiltWater({ water: true, part: built.part, piece: built.piece }, [as])}`; });
+      out.push(`  PIECE [${piece.piece}]: y ${n(p[1])}, x ${n(Math.min(...xs))}..${n(Math.max(...xs))}, z ${n(Math.min(...zs))}..${n(Math.max(...zs))}, depth ${n(b.depthM)}; rooms it makes wet, all pieces in the picture: ${rooms.join('; ') || 'none'}; surfaceOf as built ${surfaceOf(sheetOf(built)!, facts)} (its own place in area ${(areaAt as any)(areas, p)?.id ?? 'none'})`);
+      for (const l of lines) out.push(`    EYES at ${l}`);
+    }
+  }
+  console.log(out.join('\n'));
+  writeFileSync(resolve(root, 'out/work/prev/sheets-swamp.txt'), out.join('\n') + '\n');
+  expect(out.length).toBeGreaterThan(4);
+});
