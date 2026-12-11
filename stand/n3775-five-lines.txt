@@ -1,0 +1,27 @@
+PERFORM, on n3775 (5:36 PM MT, Dec 10): FIVE LINES, written 5:43 PM MT. What in my area still stops a person from landing to escape at the live
+address, most hindering first. My area is the performer: a walker driven by code, played in node. What I can say comes from his whole take on
+7ba202a552f8199f7aefb5f097fecd4495cf3ae9 (main's tree but for kit/PROGRESS.md), made at 3:59 PM MT in train-batch24-1 (pre-take.log, test.log line 442,
+and the take file read by code). No page was run for this.
+
+WHAT THE TAKE SAYS (MEASURED, node): preset start to the table's state escape.away; 41,152 ticks (11.43 min); 77 of the 77 acts of the route;
+0 set-backs; 0 refused; 519 cues; 0 faults of the motion watch. So the route's table, the scenes' acts and the walk, as node runs them, hold no
+stop for a walker who does every act as code does it.
+
+1. RING 1 UNDER THE WATER (the flooded room; ticks 25,492 to 25,688). The take pulls it with his head 0.60 m over the floor of his own space and
+   the hand 0.18 to 0.33 m over it, and the hand is at the deep pool's solid for 197 ticks (said, not failed, by the lead's ruling of Dec 3). A
+   person must come that low with head and hand. If the page keeps a person's hand out of a solid, or a person sits at a desk: a STOP. Which: UNKNOWN
+   to me (hands' and walk's area).
+2. A HAND UNDER HIS OWN FLOOR: at tick 25,070 (the flooded room) a hand of the take is 0.031 m under the floor of his own space; the greatest
+   distance from head to hand in the take is 1.462 m (tick 12,968, at the gate). A person's arm does neither. Whether the acts at those ticks can be
+   done from a pose a person can hold: UNKNOWN (not measured; I can measure it by a node case).
+3. TIME TO SPARE: the take has 0 set-backs walking as code walks. How much slower or clumsier a person may be at the alligator (its skin comes
+   within 1.58 m at tick 4,915), the log run and the escape's rising water before a set-back, and whether a set-back there lets him go on:
+   UNKNOWN (not measured; a node case could slow the take's list and count).
+4. WITHOUT A HEADSET: the take gives head, two hands, grip, move and turn at every tick. Whether a person with keys and a mouse alone can give
+   what each of the 77 acts needs: UNKNOWN (hands' area; no code of mine).
+5. NOTHING OF THE PERFORMER'S OWN CODE runs for a person, so no mend of mine stands between a person and the escape. What is open in my part
+   (the low roof's fault record, the lantern over the panel, the runs of an empty hand, the looks at the journal) is looks: quality, no stop.
+
+OFFERED (my recommendation; I begin it after the whole run has ended, on a branch from main, node alone, nothing heavy): one node case that plays
+the whole route with a person's limits (a hand never under his floor nor farther from his head than an arm; the list slowed by steps) and names
+the first act that is refused or sets him back. It answers 2 and 3 by measure.

@@ -1,0 +1,13 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/kept-take.test.mjs [2m([22m[2m10 tests[22m[2m)[22m[33m 1310[2mms[22m[39m
+     [33m[2m✓[22m[39m writes a kept file from a whole take, finds the same take the same, and fails on a broken copy with both sides named [33m 382[2mms[22m[39m
+     [33m[2m✓[22m[39m neither writes nor compares a take that is not the whole take, and says what to run where no file is named or none is kept [33m 361[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy of the whole take before a page is opened: it names both sides, draws nothing and writes no record [33m 542[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 00:50:56
+[2m   Duration [22m 1.68s[2m (transform 139ms, setup 0ms, import 187ms, tests 1.31s, environment 0ms)[22m
+

@@ -1,0 +1,20 @@
+
+> swamp-temple-expedition@0.0.0 determinism
+> node tools/determinism.mjs
+
+determinism: frames 0, 45, 90 at 1280x720, tier preview
+  process 1, in a run:      frame 0  adfa9c42c08326680765b29a1ba16957e91461a60823ad799d8d503f29b65b82  5.93 s
+  process 1, in a run:      frame 45  586b407462eb815bd14e78436604d2b8481f225e0c79f7ad8696cb633d630349  4.81 s
+  process 1, in a run:      frame 90  f3e083388ce55e549afc987433fdcad63de2ea717efd803ba33e813c13ad0208  4.91 s
+  process 1, out of order:  frame 90  f3e083388ce55e549afc987433fdcad63de2ea717efd803ba33e813c13ad0208  4.91 s
+  process 1, out of order:  frame 45  586b407462eb815bd14e78436604d2b8481f225e0c79f7ad8696cb633d630349  4.92 s
+  process 1, out of order:  frame 0  adfa9c42c08326680765b29a1ba16957e91461a60823ad799d8d503f29b65b82  4.97 s
+  process 2, alone:         frame 0  adfa9c42c08326680765b29a1ba16957e91461a60823ad799d8d503f29b65b82  5.78 s
+  process 3, alone:         frame 45  586b407462eb815bd14e78436604d2b8481f225e0c79f7ad8696cb633d630349  5.77 s
+  process 4, alone:         frame 90  f3e083388ce55e549afc987433fdcad63de2ea717efd803ba33e813c13ad0208  5.65 s
+  frame 0: the same bytes in all 3 draws
+  frame 45: the same bytes in all 3 draws
+  frame 90: the same bytes in all 3 draws
+determinism: PASS: 9 draws in 4 fresh browser processes, every frame the same bytes alone, in a run and out of order
+take hash 03a3547813b028a04187a858448dbbb8411a393a64569301ac170141f238dd81
+written: out/work/determinism/determinism.json
