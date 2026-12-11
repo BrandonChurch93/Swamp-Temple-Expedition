@@ -1,0 +1,11 @@
+import { loader } from './load.mjs';
+const root = process.argv[2];
+const load = await loader(root);
+const t0 = Date.now();
+const { readWalkSources } = await load('src/walk/sources-node.ts');
+const T = await load('src/walk/table.ts');
+const src = readWalkSources(root);
+const table = T.buildWalkTable(src);
+const n = (rows) => rows.filter((r) => (r.cues ?? []).length > 0).length;
+console.log(`areas ${table.areas.length}; acts ${T.allActs(table).length} (${n(T.allActs(table))} with cues); mechanisms ${T.allMechanisms(table).length} (${n(T.allMechanisms(table))} with cues; later ${T.allMechanisms(table).filter((m) => m.cuesLater).length}; atEvents ${T.allMechanisms(table).filter((m) => m.cuesAtEvents).length}); set-backs ${T.allSetBacks(table).length}; messages ${T.allMessages(table).length} (${n(T.allMessages(table))} with cues); beats ${T.allBeats(table).length} (${n(T.allBeats(table))} with cues; later ${T.allBeats(table).filter((b) => b.cuesLater).length}; on a state ${T.allBeats(table).filter((b) => 'state' in b.on).length}); free ${table.free.length}; hand rows ${table.handRows.length}; beds ${table.beds.length}; noEvent ${table.noEvent.length}; start cues ${table.start.cues.length}; cueNames ${Object.keys(table.cueNames).length}`);
+console.log(`loaded in ${Date.now() - t0} ms`);

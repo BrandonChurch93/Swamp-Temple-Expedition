@@ -1,0 +1,7291 @@
+{
+ "madeAt": "Dec 11, 2026, 11:46 AM MT",
+ "main": "609b3e776dda2c86e8b919e66a4d820374f52740",
+ "cueList": "sound/cues.json",
+ "wholeTake": {
+  "take": "whole",
+  "seed": 1936,
+  "ticks": 41152,
+  "seconds": 685.8666666666667,
+  "cueEvents": 519
+ },
+ "events": [
+  {
+   "cue": "A01",
+   "name": "Swamp at dusk",
+   "kind": "loop",
+   "files": 2,
+   "rows": [],
+   "noEvent": "a bed that runs with a place",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A02",
+   "name": "Insect layer",
+   "kind": "loop",
+   "files": 1,
+   "rows": [],
+   "noEvent": "a bed that runs with a place",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A03",
+   "name": "Canopy air",
+   "kind": "loop",
+   "files": 1,
+   "rows": [],
+   "noEvent": "a bed that runs with a place",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A04",
+   "name": "Water on wood",
+   "kind": "loop",
+   "files": 1,
+   "rows": [],
+   "noEvent": "a bed that runs with a place",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A05",
+   "name": "Open water",
+   "kind": "loop",
+   "files": 1,
+   "rows": [],
+   "noEvent": "a bed that runs with a place",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A06",
+   "name": "Boat hull",
+   "kind": "loop",
+   "files": 1,
+   "rows": [],
+   "noEvent": "a bed that runs with a place",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A07",
+   "name": "Lantern flame",
+   "kind": "loop",
+   "files": 1,
+   "rows": [],
+   "noEvent": "a bed that runs with the lantern, always",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "A07.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "A08",
+   "name": "Insects at the lantern",
+   "kind": "loop",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "hold lantern",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A09",
+   "name": "Temple air",
+   "kind": "loop",
+   "files": 1,
+   "rows": [],
+   "noEvent": "a bed that runs with a place",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A10",
+   "name": "Drips",
+   "kind": "loop",
+   "files": 1,
+   "rows": [],
+   "noEvent": "a bed that runs with a place",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A11",
+   "name": "Log run ropes",
+   "kind": "loop",
+   "files": 1,
+   "rows": [],
+   "noEvent": "a bed that runs with a place",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A12",
+   "name": "Flooded room",
+   "kind": "loop",
+   "files": 1,
+   "rows": [],
+   "noEvent": "a bed that runs with a place",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A13",
+   "name": "Under the water",
+   "kind": "loop",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "bed",
+     "id": "starts at flooded.foot:duck; ends at flooded.under:rise or flooded.under1:rise",
+     "how": "bed"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A14",
+   "name": "The heart",
+   "kind": "loop",
+   "files": 1,
+   "rows": [],
+   "noEvent": "a bed that runs with a place",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A15",
+   "name": "Flood roar",
+   "kind": "loop",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "bed",
+     "id": "starts at heart.freed:take:idol; ends at escape.logrun:squeeze through:gap",
+     "how": "bed"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A16",
+   "name": "Rising water",
+   "kind": "loop",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "bed",
+     "id": "starts at heart.freed:take:idol; ends at escape.logrun:squeeze through:gap",
+     "how": "bed"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A17",
+   "name": "Collapse rumble",
+   "kind": "loop",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "bed",
+     "id": "starts at heart.freed:take:idol; ends at escape.boat:look back",
+     "how": "bed"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A18",
+   "name": "Falling grit",
+   "kind": "loop",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "bed",
+     "id": "starts at heart.freed:take:idol; ends at escape.logrun:squeeze through:gap",
+     "how": "bed"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "A19",
+   "name": "After",
+   "kind": "loop",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "bed",
+     "id": "starts at escape.boat:look back; runs to the end of the walk",
+     "how": "bed"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L01",
+   "name": "Bullfrog",
+   "kind": "shot",
+   "files": 4,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "L01.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "L02",
+   "name": "Tree frogs",
+   "kind": "shot",
+   "files": 4,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "L02.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "L03",
+   "name": "Frog jumps in",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "frogs/-1 on the state landing.dock",
+     "how": "creature"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L04",
+   "name": "Heron",
+   "kind": "shot",
+   "files": 2,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L05",
+   "name": "Owl",
+   "kind": "shot",
+   "files": 2,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "L05.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "L06",
+   "name": "Night birds",
+   "kind": "shot",
+   "files": 3,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L07",
+   "name": "Fish breaks the surface",
+   "kind": "shot",
+   "files": 3,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L08",
+   "name": "Mosquito by the ear",
+   "kind": "shot",
+   "files": 2,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L09",
+   "name": "Moth taps the lantern glass",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "hold lantern",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L10",
+   "name": "Single drips",
+   "kind": "shot",
+   "files": 6,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "L10.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "L11",
+   "name": "Bats burst out",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "bats/-1 on the act roots.curtains:cut:roots",
+     "how": "walk"
+    },
+    {
+     "kind": "beat",
+     "id": "bats/-1 on the act roots.curtains:walk",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 16411,
+    "from": [
+     "bats/-1"
+    ],
+    "ticks": [
+     16411
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "L11.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "L12",
+   "name": "One bat passes",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "bats/-1 on the state roots.murals",
+     "how": "creature"
+    },
+    {
+     "kind": "beat",
+     "id": "bats/-1 on the state roots.thin",
+     "how": "creature"
+    },
+    {
+     "kind": "beat",
+     "id": "bats/-1 on the state roots.webs",
+     "how": "creature"
+    },
+    {
+     "kind": "beat",
+     "id": "bats/-1 on the state roots.cutWebs",
+     "how": "creature"
+    },
+    {
+     "kind": "beat",
+     "id": "bats/-1 on the state roots.fallen",
+     "how": "creature"
+    },
+    {
+     "kind": "beat",
+     "id": "bats/-1 on the state roots.far",
+     "how": "creature"
+    },
+    {
+     "kind": "beat",
+     "id": "bats/-1 on the state roots.backInLogRun",
+     "how": "creature"
+    },
+    {
+     "kind": "beat",
+     "id": "bats/-1 on the state escape.roots",
+     "how": "creature"
+    },
+    {
+     "kind": "beat",
+     "id": "bats/-1 on the state escape.logrun",
+     "how": "creature"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L13",
+   "name": "Old timber creaks",
+   "kind": "shot",
+   "files": 3,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L14",
+   "name": "Living roots creak",
+   "kind": "shot",
+   "files": 3,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L15",
+   "name": "Grit falls",
+   "kind": "shot",
+   "files": 3,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L16",
+   "name": "Leaves stir in a gust",
+   "kind": "shot",
+   "files": 2,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "L17",
+   "name": "Branch cracks far off",
+   "kind": "shot",
+   "files": 2,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "C01",
+   "name": "Alligator glides past",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "alligator/0 on the state landing.boat",
+     "how": "creature"
+    },
+    {
+     "kind": "beat",
+     "id": "alligator/1 on the state boardwalk.end",
+     "how": "creature"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 2,
+    "firstTick": 1,
+    "from": [
+     "alligator"
+    ],
+    "ticks": [
+     1,
+     4554
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "alligator"
+    ]
+   },
+   "atOutline": false,
+   "piece": "C01.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "C02",
+   "name": "Alligator slides under",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "alligator/1 on the state boardwalk.end",
+     "how": "creature"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 4554,
+    "from": [
+     "alligator"
+    ],
+    "ticks": [
+     4554
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "alligator"
+    ]
+   },
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C03",
+   "name": "Alligator breathes out",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "alligator/2 on the act crossing.water:wade",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 7434,
+    "from": [
+     "alligator/2"
+    ],
+    "ticks": [
+     7434
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C04",
+   "name": "Alligator bellow",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "alligator/2 on the act crossing.water:wade",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 7434,
+    "from": [
+     "alligator/2"
+    ],
+    "ticks": [
+     7434
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C05",
+   "name": "Alligators thrash away",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "alligator/3 on the state escape.boat",
+     "how": "creature"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 40398,
+    "from": [
+     "alligator"
+    ],
+    "ticks": [
+     40398
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "C05.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "C06",
+   "name": "Something brushes past your legs",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "things under the water/-1 on the act crossing.climb:wade",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 5746,
+    "from": [
+     "things under the water/-1"
+    ],
+    "ticks": [
+     5746
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C07",
+   "name": "Snake slides over stone",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "snake/-1 on the act causeway.flight:walk",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 8937,
+    "from": [
+     "snake/-1"
+    ],
+    "ticks": [
+     8937
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C08",
+   "name": "Snake slips into the water",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "snake/-1 on the act causeway.flight:walk",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 8937,
+    "from": [
+     "snake/-1"
+    ],
+    "ticks": [
+     8937
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C09",
+   "name": "Small fish scatter",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "small fish/-1 on the act flooded.foot:duck",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 25053,
+    "from": [
+     "small fish/-1"
+    ],
+    "ticks": [
+     25053
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C10",
+   "name": "Webs strain overhead",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "spider/0 on the state roots.cutWebs",
+     "how": "creature"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 21291,
+    "from": [
+     "spider"
+    ],
+    "ticks": [
+     21291
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "spider"
+    ]
+   },
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C11",
+   "name": "Spider lands",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "spider/0 on the state roots.cutWebs",
+     "how": "creature"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 21477,
+    "from": [
+     "spider"
+    ],
+    "ticks": [
+     21477
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "spider"
+    ]
+   },
+   "atOutline": false,
+   "piece": "C11.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "C12",
+   "name": "Spider footfalls",
+   "kind": "shot",
+   "files": 5,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "spider/1 on the act roots.cutWebs:back",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 21862,
+    "from": [
+     "spider/1"
+    ],
+    "ticks": [
+     21862
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "spider/1"
+    ]
+   },
+   "atOutline": true,
+   "piece": "C12.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "C13",
+   "name": "Spider at rest",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "spider/4 on the act roots.rears:step back",
+     "how": "creature"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 5,
+    "firstTick": 21996,
+    "from": [
+     "spider"
+    ],
+    "ticks": [
+     21996,
+     22324,
+     22767,
+     23097,
+     23426
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C14",
+   "name": "Spider hiss",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "spider/1 on the act roots.cutWebs:back",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 21862,
+    "from": [
+     "spider/1"
+    ],
+    "ticks": [
+     21862
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "spider/1"
+    ]
+   },
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C15",
+   "name": "Spider rears",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "spider/2 on the state roots.rears",
+     "how": "creature"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 10,
+    "firstTick": 21876,
+    "from": [
+     "spider"
+    ],
+    "ticks": [
+     21876,
+     22146,
+     22270,
+     22474,
+     22581,
+     22706,
+     22912,
+     23036,
+     23242,
+     23365
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "spider"
+    ]
+   },
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C16",
+   "name": "Spider strikes",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "spider/3 on the act roots.rears:step back",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 4,
+    "firstTick": 22283,
+    "from": [
+     "spider/3"
+    ],
+    "ticks": [
+     22283,
+     22737,
+     23067,
+     23396
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "C16.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "C17",
+   "name": "Spider hurt",
+   "kind": "shot",
+   "files": 4,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "roots.opening:hit:spider",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 4,
+    "firstTick": 22557,
+    "from": [
+     "roots.opening:hit:spider"
+    ],
+    "ticks": [
+     22557,
+     22888,
+     23218,
+     23546
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "C17.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "C18",
+   "name": "Spider flinches from the lantern",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "spider/5 on the act roots.rears:light:spider",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 4,
+    "firstTick": 22222,
+    "from": [
+     "spider/5"
+    ],
+    "ticks": [
+     22222,
+     22658,
+     22988,
+     23317
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "C19",
+   "name": "Spider falls",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "spider/6 on the state roots.fallen",
+     "how": "creature"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 23546,
+    "from": [
+     "spider"
+    ],
+    "ticks": [
+     23546
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "C19.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "C20",
+   "name": "Last twitches",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "beat",
+     "id": "spider/6 on the state roots.fallen",
+     "how": "creature"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 23546,
+    "from": [
+     "spider"
+    ],
+    "ticks": [
+     23546
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "F01",
+   "name": "Boat deck",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "landing.boat:step off",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "escape.flight:board:boat",
+     "how": "walk"
+    },
+    {
+     "kind": "free act",
+     "id": "free:step",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 5,
+    "firstTick": 1067,
+    "from": [
+     "free:step",
+     "escape.flight:board:boat"
+    ],
+    "ticks": [
+     1067,
+     1108,
+     1148,
+     1189,
+     39913
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "F02",
+   "name": "Old planks",
+   "kind": "shot",
+   "files": 6,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:step",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 36,
+    "firstTick": 1914,
+    "from": [
+     "free:step"
+    ],
+    "ticks": [
+     1914,
+     2317,
+     2357,
+     2397,
+     2437,
+     2478,
+     2519,
+     2560,
+     2607,
+     2654,
+     2699,
+     2746,
+     2797,
+     2840,
+     2883,
+     2951,
+     3006,
+     3050,
+     3102,
+     3146,
+     3187,
+     3229,
+     3274,
+     3325,
+     3369,
+     3409,
+     3449,
+     3504,
+     4115,
+     4155,
+     4195,
+     4235,
+     4505,
+     4546,
+     4586,
+     5338
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "free:step"
+    ]
+   },
+   "atOutline": false,
+   "piece": "F02.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "F03",
+   "name": "Plank creaks",
+   "kind": "shot",
+   "files": 4,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:step",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "F03.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "F04",
+   "name": "Mud and shallows",
+   "kind": "shot",
+   "files": 5,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:step",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "F04.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "F05",
+   "name": "Climbing down into the water",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "boardwalk.end:climb down",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 5365,
+    "from": [
+     "boardwalk.end:climb down"
+    ],
+    "ticks": [
+     5365
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "F05.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "F06",
+   "name": "Wading, waist-deep",
+   "kind": "shot",
+   "files": 6,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:step",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 57,
+    "firstTick": 5414,
+    "from": [
+     "free:step"
+    ],
+    "ticks": [
+     5414,
+     5753,
+     5828,
+     5903,
+     5979,
+     6054,
+     6129,
+     6204,
+     6279,
+     6354,
+     6428,
+     6503,
+     6578,
+     6654,
+     6730,
+     6805,
+     6880,
+     7224,
+     7323,
+     7395,
+     7699,
+     7774,
+     8062,
+     8140,
+     8237,
+     8546,
+     8621,
+     24712,
+     24786,
+     25198,
+     25309,
+     25828,
+     25927,
+     26014,
+     26101,
+     26189,
+     26278,
+     26366,
+     26769,
+     27140,
+     27228,
+     27316,
+     27812,
+     27956,
+     28031,
+     28111,
+     28187,
+     28267,
+     28342,
+     31096,
+     31172,
+     31249,
+     31332,
+     31406,
+     31480,
+     31616,
+     31692
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "F06.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "F07",
+   "name": "Wading fast, chest-deep",
+   "kind": "shot",
+   "files": 4,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:step",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 53,
+    "firstTick": 34619,
+    "from": [
+     "free:step"
+    ],
+    "ticks": [
+     34619,
+     34681,
+     34742,
+     34803,
+     34864,
+     34925,
+     34987,
+     35049,
+     35111,
+     35176,
+     35238,
+     35299,
+     35361,
+     35422,
+     35484,
+     35545,
+     35606,
+     35667,
+     35737,
+     35799,
+     35863,
+     35925,
+     35986,
+     36492,
+     36554,
+     36615,
+     36677,
+     36738,
+     36799,
+     36860,
+     36922,
+     36983,
+     37045,
+     37106,
+     37168,
+     37231,
+     37300,
+     37375,
+     37449,
+     37524,
+     37599,
+     37674,
+     37749,
+     37824,
+     37900,
+     37975,
+     38050,
+     38125,
+     38199,
+     38274,
+     38349,
+     38424,
+     38500
+    ]
+   },
+   "setBackLists": {
+    "events": 19,
+    "from": [
+     "free:step"
+    ]
+   },
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "F08",
+   "name": "Climbing out",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "crossing.shallows:climb",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "gate.backShallows:climb",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 8605,
+    "from": [
+     "crossing.shallows:climb"
+    ],
+    "ticks": [
+     8605
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "F08.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "F09",
+   "name": "Wet stone",
+   "kind": "shot",
+   "files": 6,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:step",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 102,
+    "firstTick": 8726,
+    "from": [
+     "free:step"
+    ],
+    "ticks": [
+     8726,
+     8794,
+     8862,
+     8932,
+     9023,
+     9089,
+     9155,
+     10304,
+     10345,
+     10385,
+     10425,
+     10466,
+     10510,
+     10557,
+     10617,
+     10675,
+     10721,
+     10784,
+     10851,
+     10896,
+     10936,
+     10999,
+     11044,
+     11088,
+     11132,
+     11177,
+     11222,
+     11311,
+     11378,
+     11445,
+     12133,
+     12199,
+     12266,
+     12332,
+     12675,
+     12716,
+     12756,
+     12800,
+     13084,
+     14075,
+     14122,
+     14736,
+     15141,
+     15187,
+     15222,
+     15257,
+     15292,
+     15327,
+     15362,
+     15397,
+     15432,
+     15467,
+     15502,
+     15541,
+     15593,
+     15642,
+     15701,
+     15746,
+     15785,
+     15825,
+     15869,
+     15911,
+     15953,
+     15997,
+     24256,
+     24297,
+     24351,
+     28480,
+     28757,
+     30926,
+     30968,
+     31021,
+     31553,
+     32010,
+     38578,
+     38641,
+     38879,
+     38919,
+     38959,
+     39000,
+     39040,
+     39081,
+     39121,
+     39162,
+     39203,
+     39243,
+     39284,
+     39324,
+     39365,
+     39405,
+     39445,
+     39486,
+     39526,
+     39566,
+     39606,
+     39646,
+     39687,
+     39727,
+     39767,
+     39808,
+     39849,
+     39890
+    ]
+   },
+   "setBackLists": {
+    "events": 2,
+    "from": [
+     "free:step"
+    ]
+   },
+   "atOutline": false,
+   "piece": "F09.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "F10",
+   "name": "Stone under a skin of water",
+   "kind": "shot",
+   "files": 6,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:step",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 10,
+    "firstTick": 24426,
+    "from": [
+     "free:step"
+    ],
+    "ticks": [
+     24426,
+     28418,
+     32469,
+     34496,
+     34557,
+     36184,
+     36245,
+     36306,
+     36368,
+     36429
+    ]
+   },
+   "setBackLists": {
+    "events": 3,
+    "from": [
+     "free:step"
+    ]
+   },
+   "atOutline": false,
+   "piece": "F10.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "F11",
+   "name": "Stone with leaf litter and roots",
+   "kind": "shot",
+   "files": 5,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:step",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 83,
+    "firstTick": 16081,
+    "from": [
+     "free:step"
+    ],
+    "ticks": [
+     16081,
+     16122,
+     16220,
+     17150,
+     17200,
+     17469,
+     17509,
+     19577,
+     19624,
+     19664,
+     19750,
+     19816,
+     20125,
+     20191,
+     20259,
+     20325,
+     20392,
+     20458,
+     20523,
+     20589,
+     20655,
+     20722,
+     20812,
+     20879,
+     20953,
+     21020,
+     21086,
+     21152,
+     21347,
+     21388,
+     21428,
+     21469,
+     21547,
+     21590,
+     21631,
+     21671,
+     21712,
+     21752,
+     21793,
+     21833,
+     21872,
+     21905,
+     21938,
+     21972,
+     22266,
+     22344,
+     22382,
+     22415,
+     22448,
+     22483,
+     22626,
+     22803,
+     22920,
+     23076,
+     23153,
+     23281,
+     23462,
+     23580,
+     23626,
+     23670,
+     23712,
+     23753,
+     23796,
+     23837,
+     23876,
+     23914,
+     23953,
+     23997,
+     24041,
+     24086,
+     24130,
+     24175,
+     24216,
+     32310,
+     32356,
+     32399,
+     32519,
+     32559,
+     32606,
+     36081,
+     36098,
+     36116,
+     36139
+    ]
+   },
+   "setBackLists": {
+    "events": 15,
+    "from": [
+     "free:step"
+    ]
+   },
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "F12",
+   "name": "Running on wet stone",
+   "kind": "shot",
+   "files": 5,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:step",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 8,
+    "firstTick": 36036,
+    "from": [
+     "free:step"
+    ],
+    "ticks": [
+     36036,
+     36062,
+     38679,
+     38704,
+     38723,
+     38740,
+     38761,
+     38794
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "F13",
+   "name": "Wet boots",
+   "kind": "shot",
+   "files": 4,
+   "rows": [],
+   "noEvent": "a sound that only goes with another: the body moving",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "F14",
+   "name": "Clothes and kit",
+   "kind": "shot",
+   "files": 4,
+   "rows": [],
+   "noEvent": "a sound that only goes with another: the body moving, and the body squeezing through the last gap of the round door, which has no cue of its own (addendum 006, rule 12)",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "F15",
+   "name": "Head goes under",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:head under",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 25053,
+    "from": [
+     "free:head under"
+    ],
+    "ticks": [
+     25053
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "F15.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "F16",
+   "name": "Head comes up",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:head up",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 25714,
+    "from": [
+     "free:head up"
+    ],
+    "ticks": [
+     25714
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "F16.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "F17",
+   "name": "Hand through water",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:hand through:water",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 37,
+    "firstTick": 5468,
+    "from": [
+     "free:hand through:water"
+    ],
+    "ticks": [
+     5468,
+     5560,
+     7497,
+     7568,
+     7633,
+     7638,
+     7693,
+     7698,
+     8049,
+     8049,
+     8364,
+     8378,
+     8448,
+     8451,
+     24838,
+     24844,
+     24898,
+     25050,
+     25050,
+     25110,
+     25110,
+     25170,
+     25170,
+     25231,
+     25231,
+     25482,
+     25679,
+     25703,
+     25739,
+     28360,
+     28363,
+     35123,
+     35123,
+     35667,
+     35667,
+     35796,
+     35796
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "F18",
+   "name": "Bubbles",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "flooded.foot:duck",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 25053,
+    "from": [
+     "flooded.foot:duck"
+    ],
+    "ticks": [
+     25053
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "F19",
+   "name": "Pushing through hanging roots and moss",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "roots.curtains:walk",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H01",
+   "name": "Machete pulled out of the post",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "landing.dock:take:machete",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 1766,
+    "from": [
+     "landing.dock:take:machete"
+    ],
+    "ticks": [
+     1766
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "H02",
+   "name": "Machete out of the sheath",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "hold machete",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "H02.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "H03",
+   "name": "Machete into the sheath",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "stow machete",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H04",
+   "name": "Machete through air",
+   "kind": "shot",
+   "files": 5,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "boardwalk.curtain:cut:curtain",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "causeway.vines:cut:vines",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "gate.vines:cut:vines",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "logrun.sill:cut:rope",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "logrun.cut1:cut:rope",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "logrun.cut2:cut:rope",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "roots.curtains:cut:roots",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "roots.thin:cut:thin roots",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "roots.webs:cut:webs",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "roots.opening:hit:spider",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "heart.altar:cut:roots",
+     "how": "walk"
+    },
+    {
+     "kind": "free act",
+     "id": "free:swing:machete",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 12,
+    "firstTick": 3670,
+    "from": [
+     "boardwalk.curtain:cut:curtain",
+     "causeway.vines:cut:vines",
+     "gate.vines:cut:vines",
+     "logrun.sill:cut:rope",
+     "roots.curtains:cut:roots",
+     "roots.thin:cut:thin roots",
+     "roots.webs:cut:webs",
+     "roots.opening:hit:spider",
+     "heart.altar:cut:roots"
+    ],
+    "ticks": [
+     3670,
+     9655,
+     11976,
+     14431,
+     16411,
+     20009,
+     21291,
+     22557,
+     22888,
+     23218,
+     23546,
+     32586
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "H04.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "H05",
+   "name": "Cuts a hanging vine",
+   "kind": "shot",
+   "files": 5,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "boardwalk.curtain:cut:curtain",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 3670,
+    "from": [
+     "boardwalk.curtain:cut:curtain"
+    ],
+    "ticks": [
+     3670
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "H05.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "H06",
+   "name": "Chops thick vine",
+   "kind": "shot",
+   "files": 4,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "causeway.vines:cut:vines",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "gate.vines:cut:vines",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 2,
+    "firstTick": 9655,
+    "from": [
+     "causeway.vines:cut:vines",
+     "gate.vines:cut:vines"
+    ],
+    "ticks": [
+     9655,
+     11976
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "H06.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "H07",
+   "name": "Cut vines drop",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Vines that are cut (2), set off by boardwalk.curtain:cut:curtain",
+     "how": "walk"
+    },
+    {
+     "kind": "mechanism",
+     "id": "Vines that are cut (3), set off by causeway.vines:cut:vines",
+     "how": "walk"
+    },
+    {
+     "kind": "mechanism",
+     "id": "Vines that are cut (4), set off by gate.vines:cut:vines",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 3,
+    "firstTick": 3670,
+    "from": [
+     "Vines that are cut"
+    ],
+    "ticks": [
+     3670,
+     9655,
+     11976
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "H07.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "H08",
+   "name": "Cuts a hanging root",
+   "kind": "shot",
+   "files": 4,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "roots.curtains:cut:roots",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "roots.thin:cut:thin roots",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "heart.altar:cut:roots",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 3,
+    "firstTick": 16411,
+    "from": [
+     "roots.curtains:cut:roots",
+     "roots.thin:cut:thin roots",
+     "heart.altar:cut:roots"
+    ],
+    "ticks": [
+     16411,
+     20009,
+     32586
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "H09",
+   "name": "Cuts web",
+   "kind": "shot",
+   "files": 4,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "roots.webs:cut:webs",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 21291,
+    "from": [
+     "roots.webs:cut:webs"
+    ],
+    "ticks": [
+     21291
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "H09.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "H10",
+   "name": "Cuts a taut rope",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "logrun.sill:cut:rope",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "logrun.cut1:cut:rope",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "logrun.cut2:cut:rope",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 14431,
+    "from": [
+     "logrun.sill:cut:rope"
+    ],
+    "ticks": [
+     14431
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "H11",
+   "name": "Cuts reeds",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:swing:machete",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H12",
+   "name": "Blade on stone",
+   "kind": "shot",
+   "files": 4,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:swing:machete",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "H12.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "H13",
+   "name": "Blade bites wood",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:swing:machete",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H14",
+   "name": "Blade through water",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:swing:machete",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H15",
+   "name": "Blade into the spider",
+   "kind": "shot",
+   "files": 4,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "roots.opening:hit:spider",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 4,
+    "firstTick": 22557,
+    "from": [
+     "roots.opening:hit:spider"
+    ],
+    "ticks": [
+     22557,
+     22888,
+     23218,
+     23546
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "H15.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "H16",
+   "name": "Machete dropped on wood",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "set down machete",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose machete",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H17",
+   "name": "Machete dropped on stone",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "set down machete",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose machete",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "H17.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "H18",
+   "name": "Machete dropped into water",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "set down machete",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose machete",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "H18.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "H19",
+   "name": "Machete picked up",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "pick up machete",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H20",
+   "name": "Lantern lifted off its hook",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "landing.dock:take:lantern",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 2017,
+    "from": [
+     "landing.dock:take:lantern"
+    ],
+    "ticks": [
+     2017
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "H20.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "H21",
+   "name": "Lantern clipped to the belt",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "stow lantern",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "H21.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "H22",
+   "name": "Lantern unclipped",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "hold lantern",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H23",
+   "name": "Lantern handle squeaks",
+   "kind": "shot",
+   "files": 3,
+   "rows": [],
+   "noEvent": "a sound that only goes with another: the lantern swinging in the hand, and the lantern picked up by its handle from where it lies",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H24",
+   "name": "Lantern set down or dropped on wood",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "set down lantern",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose lantern",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H25",
+   "name": "Lantern set down or dropped on stone",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "set down lantern",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose lantern",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H26",
+   "name": "Lantern set down or dropped into water",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "set down lantern",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose lantern",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "H27",
+   "name": "Tool set down or dropped in mud and shallows",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "set down machete",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "set down lantern",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose machete",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose lantern",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "P01",
+   "name": "Loose stone picked up",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:pick up:stone",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "P02",
+   "name": "Stone lands in water",
+   "kind": "shot",
+   "files": 4,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:throw:stone",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "P02.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "P03",
+   "name": "Stone hits stone and skitters",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:throw:stone",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "P03.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "P04",
+   "name": "Stone hits wood",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:throw:stone",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "P05",
+   "name": "Stone lands in mud",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:throw:stone",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "P06",
+   "name": "Journal picked up",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Loose things (7a), set off by sideroom.cellFoot:read:journal or sideroom.cellCatch1:read:journal or sideroom.cellCatch2:read:journal or sideroom.cellCatch3:read:journal or sideroom.cell:read:journal",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 28980,
+    "from": [
+     "Loose things"
+    ],
+    "ticks": [
+     28980
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "P07",
+   "name": "Journal pages turn",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Loose things (7a), set off by sideroom.cellFoot:read:journal or sideroom.cellCatch1:read:journal or sideroom.cellCatch2:read:journal or sideroom.cellCatch3:read:journal or sideroom.cell:read:journal",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 28980,
+    "from": [
+     "Loose things"
+    ],
+    "ticks": [
+     28980
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "P07.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "P08",
+   "name": "Journal closed",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:close:journal",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "P09",
+   "name": "Old iron tools",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:pick up:old tools",
+     "how": "walk"
+    },
+    {
+     "kind": "free act",
+     "id": "free:drop:old tools",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "P10",
+   "name": "Bones shift",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:shift:bones",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "P11",
+   "name": "Stone disc lifted out of the shallows",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "crossing.shallows:take:disc",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "gate.backShallows:take:disc",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 8410,
+    "from": [
+     "crossing.shallows:take:disc"
+    ],
+    "ticks": [
+     8410
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "P11.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "P12",
+   "name": "Stone disc knocks",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "set down disc",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose disc",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "P13",
+   "name": "Roots let go of the idol",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Idol and the flood (8), set off by heart.altar:cut:roots",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 32586,
+    "from": [
+     "Idol and the flood"
+    ],
+    "ticks": [
+     32586
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "P13.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "P14",
+   "name": "Idol lifted free",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "heart.freed:take:idol",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 34272,
+    "from": [
+     "heart.freed:take:idol"
+    ],
+    "ticks": [
+     34272
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "P14.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "P15",
+   "name": "Idol set down or dropped on stone",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "set down idol",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose idol",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "P16",
+   "name": "Heavy stone thing dropped into water",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "set down disc",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "set down idol",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose disc",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose idol",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "P17",
+   "name": "Stone disc or idol picked up again",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "hands' input",
+     "id": "pick up disc",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "pick up idol",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "P18",
+   "name": "Something lands in reeds or leaf litter",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:throw:stone",
+     "how": "walk"
+    },
+    {
+     "kind": "hands' input",
+     "id": "set down machete",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "set down lantern",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose machete",
+     "how": "hands"
+    },
+    {
+     "kind": "hands' input",
+     "id": "lose lantern",
+     "how": "hands"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "M01",
+   "name": "Disc set into the socket",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Stone disc, socket and round door (4), set off by gate.socket:fit:disc",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 13257,
+    "from": [
+     "Stone disc, socket and round door"
+    ],
+    "ticks": [
+     13257
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "M01.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "M02",
+   "name": "Disc turning",
+   "kind": "loop",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Stone disc, socket and round door (4), set off by gate.fitted:turn:disc",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 13627,
+    "from": [
+     "Stone disc, socket and round door"
+    ],
+    "ticks": [
+     13627
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M03",
+   "name": "Disc locks",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Stone disc, socket and round door (4), set off by gate.fitted:turn:disc",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 13627,
+    "from": [
+     "Stone disc, socket and round door"
+    ],
+    "ticks": [
+     13627
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M04",
+   "name": "Counterweights shift",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Stone disc, socket and round door (4), set off by gate.fitted:turn:disc",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 13627,
+    "from": [
+     "Stone disc, socket and round door"
+    ],
+    "ticks": [
+     13627
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M05",
+   "name": "Round door breaks its seal",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Stone disc, socket and round door (4), set off by gate.fitted:turn:disc",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 13627,
+    "from": [
+     "Stone disc, socket and round door"
+    ],
+    "ticks": [
+     13627
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "M05.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "M06",
+   "name": "Round door rolling",
+   "kind": "loop",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Stone disc, socket and round door (4), set off by gate.fitted:turn:disc",
+     "how": "walk"
+    },
+    {
+     "kind": "mechanism",
+     "id": "Stone disc, socket and round door (9), set off by escape.hallDoor:run",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 2,
+    "firstTick": 13627,
+    "from": [
+     "Stone disc, socket and round door"
+    ],
+    "ticks": [
+     13627,
+     37256
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "Stone disc, socket and round door"
+    ]
+   },
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M07",
+   "name": "Round door stops",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Stone disc, socket and round door (4), set off by gate.fitted:turn:disc",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 13627,
+    "from": [
+     "Stone disc, socket and round door"
+    ],
+    "ticks": [
+     13627
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M08",
+   "name": "Round door slams shut",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Stone disc, socket and round door (9), set off by escape.logrun:squeeze through:gap",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 38666,
+    "from": [
+     "Stone disc, socket and round door"
+    ],
+    "ticks": [
+     38666
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M09",
+   "name": "Log swings past",
+   "kind": "shot",
+   "files": 4,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Spiked logs on ropes (5), set off by logrun.sill:go or logrun.logs:go or logrun.cut1:go or logrun.logs1:go or logrun.cut2:go or logrun.logs2:go",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 2,
+    "firstTick": 15170,
+    "from": [
+     "Spiked logs on ropes"
+    ],
+    "ticks": [
+     15170,
+     15506
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "Spiked logs on ropes"
+    ]
+   },
+   "atOutline": true,
+   "piece": "M09.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "M10",
+   "name": "Rope snaps",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Spiked logs on ropes (5), set off by logrun.sill:cut:rope or logrun.cut1:cut:rope or logrun.cut2:cut:rope",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 14431,
+    "from": [
+     "Spiked logs on ropes"
+    ],
+    "ticks": [
+     14431
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "M10.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "M11",
+   "name": "Log crashes down",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Spiked logs on ropes (5), set off by logrun.sill:cut:rope or logrun.cut1:cut:rope or logrun.cut2:cut:rope",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 14431,
+    "from": [
+     "Spiked logs on ropes"
+    ],
+    "ticks": [
+     14431
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "M11.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "M12",
+   "name": "Spikes scrape stone",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Spiked logs on ropes (5), set off by logrun.sill:cut:rope or logrun.cut1:cut:rope or logrun.cut2:cut:rope",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 14431,
+    "from": [
+     "Spiked logs on ropes"
+    ],
+    "ticks": [
+     14431
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M13",
+   "name": "Ring grabbed",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "flooded.under:pull:ring 1",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.foot:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.foot:pull:ring 3",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.foot:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch1:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.under1:pull:ring 1",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch1:pull:ring 3",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch1:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 3",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 1",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 1",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 3",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 4,
+    "firstTick": 25517,
+    "from": [
+     "flooded.under:pull:ring 1",
+     "flooded.catch1:pull:ring 2",
+     "flooded.catch2:pull:ring 3",
+     "flooded.catch3:pull:ring 4"
+    ],
+    "ticks": [
+     25517,
+     26558,
+     26931,
+     27438
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M14",
+   "name": "Ring pulled",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "flooded.foot:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.foot:pull:ring 3",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.foot:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch1:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch1:pull:ring 3",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch1:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 3",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 3",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 3,
+    "firstTick": 26558,
+    "from": [
+     "flooded.catch1:pull:ring 2",
+     "flooded.catch2:pull:ring 3",
+     "flooded.catch3:pull:ring 4"
+    ],
+    "ticks": [
+     26558,
+     26931,
+     27438
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "M14.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "M15",
+   "name": "Ring let go",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "flooded.under:pull:ring 1",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.foot:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.foot:pull:ring 3",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.foot:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch1:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.under1:pull:ring 1",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch1:pull:ring 3",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch1:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 3",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 1",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 4",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 1",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 2",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 3",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 4,
+    "firstTick": 25517,
+    "from": [
+     "flooded.under:pull:ring 1",
+     "flooded.catch1:pull:ring 2",
+     "flooded.catch2:pull:ring 3",
+     "flooded.catch3:pull:ring 4"
+    ],
+    "ticks": [
+     25517,
+     26558,
+     26931,
+     27438
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M16",
+   "name": "Right ring",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Ring heads and the far door (7), set off by flooded.under:pull:ring 1 or flooded.catch1:pull:ring 2 or flooded.catch2:pull:ring 3 or flooded.catch3:pull:ring 4",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 4,
+    "firstTick": 25517,
+    "from": [
+     "Ring heads and the far door"
+    ],
+    "ticks": [
+     25517,
+     26558,
+     26931,
+     27438
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M17",
+   "name": "Wrong order",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Ring heads and the far door (7), set off by flooded.foot:pull:ring 2 or flooded.foot:pull:ring 3 or flooded.foot:pull:ring 4 or flooded.under1:pull:ring 1 or flooded.catch1:pull:ring 3 or flooded.catch1:pull:ring 4 or flooded.catch2:pull:ring 1 or flooded.catch2:pull:ring 2 or flooded.catch2:pull:ring 4 or flooded.catch3:pull:ring 1 or flooded.catch3:pull:ring 2 or flooded.catch3:pull:ring 3",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "M18",
+   "name": "Ring pulled under water",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "flooded.under:pull:ring 1",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.under1:pull:ring 1",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch2:pull:ring 1",
+     "how": "walk"
+    },
+    {
+     "kind": "act",
+     "id": "flooded.catch3:pull:ring 1",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 25517,
+    "from": [
+     "flooded.under:pull:ring 1"
+    ],
+    "ticks": [
+     25517
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M19",
+   "name": "Far door opens",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Ring heads and the far door (7), set off by flooded.catch3:pull:ring 4",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 27438,
+    "from": [
+     "Ring heads and the far door"
+    ],
+    "ticks": [
+     27438
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "M20",
+   "name": "Disc comes to rest",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "free act",
+     "id": "free:let go:disc",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "E01",
+   "name": "The tree groans",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Idol and the flood (9), set off by heart.freed:take:idol",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 34272,
+    "from": [
+     "Idol and the flood"
+    ],
+    "ticks": [
+     34272
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "E01.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "E02",
+   "name": "The chamber answers",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Idol and the flood (9), set off by heart.freed:take:idol",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 34272,
+    "from": [
+     "Idol and the flood"
+    ],
+    "ticks": [
+     34272
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "E03",
+   "name": "Roots tear at the walls",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Idol and the flood (9), set off by heart.freed:take:idol",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 34272,
+    "from": [
+     "Idol and the flood"
+    ],
+    "ticks": [
+     34272
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "E04",
+   "name": "Water bursts through a seam",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Idol and the flood (9), set off by heart.freed:take:idol",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 34272,
+    "from": [
+     "Idol and the flood"
+    ],
+    "ticks": [
+     34272
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "E05",
+   "name": "A wall gives way to water",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.stairTop:run",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 36080,
+    "from": [
+     "Collapse, sinking and the wave"
+    ],
+    "ticks": [
+     36080
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "Collapse, sinking and the wave"
+    ]
+   },
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "E06",
+   "name": "Block falls and breaks on the floor",
+   "kind": "shot",
+   "files": 4,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.altar:run or escape.heart:run or escape.farDoor:run or escape.flooded:run or escape.stairTop:run or escape.roots:run or escape.hallDoor:run",
+     "how": "atEvents"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 36151,
+    "from": [
+     "escape"
+    ],
+    "ticks": [
+     36151
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "E06.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "E07",
+   "name": "Block falls into water",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.altar:run or escape.heart:run or escape.farDoor:run or escape.flooded:run or escape.stairTop:run or escape.roots:run or escape.hallDoor:run",
+     "how": "atEvents"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "escape"
+    ]
+   },
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "E08",
+   "name": "Roof breaks open",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.stairTop:run",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 36080,
+    "from": [
+     "Collapse, sinking and the wave"
+    ],
+    "ticks": [
+     36080
+    ]
+   },
+   "setBackLists": {
+    "events": 1,
+    "from": [
+     "Collapse, sinking and the wave"
+    ]
+   },
+   "atOutline": true,
+   "piece": "E08.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "E09",
+   "name": "Small debris patters down",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.altar:run or escape.heart:run or escape.farDoor:run or escape.flooded:run or escape.stairTop:run or escape.roots:run or escape.hallDoor:run",
+     "how": "atEvents"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "E10",
+   "name": "Roots whip and snap overhead",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.altar:run or escape.heart:run or escape.farDoor:run or escape.flooded:run or escape.stairTop:run or escape.roots:run or escape.hallDoor:run",
+     "how": "atEvents"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "E11",
+   "name": "Shudder",
+   "kind": "shot",
+   "files": 3,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.altar:run or escape.heart:run or escape.farDoor:run or escape.flooded:run or escape.stairTop:run or escape.roots:run or escape.hallDoor:run",
+     "how": "atEvents"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "E11.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "E12",
+   "name": "The temple sinks",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.logrun:squeeze through:gap",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 38666,
+    "from": [
+     "Collapse, sinking and the wave"
+    ],
+    "ticks": [
+     38666
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": "E12.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "E13",
+   "name": "Giant air bubbles break the surface",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.forecourt:run",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 38820,
+    "from": [
+     "Collapse, sinking and the wave"
+    ],
+    "ticks": [
+     38820
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "E14",
+   "name": "The wave",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.flight:board:boat",
+     "how": "later"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 39913,
+    "from": [
+     "escape"
+    ],
+    "ticks": [
+     39913
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "E15",
+   "name": "Wave reaches the boat",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.flight:board:boat",
+     "how": "later"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 40951,
+    "from": [
+     "escape"
+    ],
+    "ticks": [
+     40951
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "E16",
+   "name": "Last bubbles",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "mechanism",
+     "id": "Collapse, sinking and the wave (9), set off by escape.flight:board:boat",
+     "how": "later"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 41152,
+    "from": [
+     "escape"
+    ],
+    "ticks": [
+     41152
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "B01",
+   "name": "Bow nudges the dock",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "start",
+     "id": "the start of the walk",
+     "how": "unit"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 600,
+    "from": [
+     "landing"
+    ],
+    "ticks": [
+     600
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "B01.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "B02",
+   "name": "Hull knocks against the dock",
+   "kind": "shot",
+   "files": 3,
+   "rows": [],
+   "noEvent": "life at random, placed or far off",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": "B02.1",
+   "voiceAsked": "no: a piece stands, no event comes in these plays"
+  },
+  {
+   "cue": "B03",
+   "name": "Mooring rope stretches",
+   "kind": "shot",
+   "files": 2,
+   "rows": [],
+   "noEvent": "not bought: the mooring rope lies coiled on the floor of the boat and nothing stretches it (addendum 006, rule 10)",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "B04",
+   "name": "Pole pushes off the bottom",
+   "kind": "shot",
+   "files": 2,
+   "rows": [],
+   "noEvent": "not bought: the world has no pole, and nobody poles the boat (addendum 006, rule 10)",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "B05",
+   "name": "Stepping into the boat",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "act",
+     "id": "escape.flight:board:boat",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": {
+    "events": 1,
+    "firstTick": 39913,
+    "from": [
+     "escape.flight:board:boat"
+    ],
+    "ticks": [
+     39913
+    ]
+   },
+   "setBackLists": null,
+   "atOutline": true,
+   "piece": null,
+   "voiceAsked": "no: the event comes, no piece stands for it"
+  },
+  {
+   "cue": "U01",
+   "name": "Pick-up message appears",
+   "kind": "shot",
+   "files": 2,
+   "rows": [],
+   "noEvent": "not bought: a pick-up message is floating words and makes no sound (messages.soundNote)",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "U02",
+   "name": "Message clears",
+   "kind": "shot",
+   "files": 1,
+   "rows": [],
+   "noEvent": "not bought: a pick-up message is floating words and makes no sound (messages.soundNote)",
+   "wholeTake": null,
+   "setBackLists": null,
+   "atOutline": false,
+   "piece": null,
+   "voiceAsked": "no: no event in these plays and no piece"
+  },
+  {
+   "cue": "U03",
+   "name": "Set-back, struck",
+   "kind": "shot",
+   "files": 2,
+   "rows": [
+    {
+     "kind": "set-back",
+     "id": "The spiked logs, at the flash",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The spiked logs, at the flash",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The spiked logs, at the flash",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The spider, at the flash",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": {
+    "events": 2,
+    "from": [
+     "The spiked logs",
+     "The spider"
+    ]
+   },
+   "atOutline": false,
+   "piece": "U03.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "U04",
+   "name": "Set-back, water",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "set-back",
+     "id": "The crossing (the alligator; falling in off the path), at the flash",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The rising water in the heart, at the flash",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The rising water in the flooded room, at the flash",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The rising water in the hall of roots, at the flash",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The rising water in the log run, at the flash",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": {
+    "events": 5,
+    "from": [
+     "The crossing (the alligator; falling in off the path)",
+     "The rising water in the heart",
+     "The rising water in the flooded room",
+     "The rising water in the hall of roots",
+     "The rising water in the log run"
+    ]
+   },
+   "atOutline": false,
+   "piece": "U04.1",
+   "voiceAsked": "yes"
+  },
+  {
+   "cue": "U05",
+   "name": "Return",
+   "kind": "shot",
+   "files": 1,
+   "rows": [
+    {
+     "kind": "set-back",
+     "id": "The crossing (the alligator; falling in off the path), on the return",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The spiked logs, on the return",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The spiked logs, on the return",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The spiked logs, on the return",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The spider, on the return",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The rising water in the heart, on the return",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The rising water in the flooded room, on the return",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The rising water in the hall of roots, on the return",
+     "how": "walk"
+    },
+    {
+     "kind": "set-back",
+     "id": "The rising water in the log run, on the return",
+     "how": "walk"
+    }
+   ],
+   "noEvent": null,
+   "wholeTake": null,
+   "setBackLists": {
+    "events": 7,
+    "from": [
+     "The crossing (the alligator; falling in off the path)",
+     "The spiked logs",
+     "The spider",
+     "The rising water in the heart",
+     "The rising water in the flooded room",
+     "The rising water in the hall of roots",
+     "The rising water in the log run"
+    ]
+   },
+   "atOutline": false,
+   "piece": "U05.1",
+   "voiceAsked": "yes"
+  }
+ ],
+ "placeholders": [
+  {
+   "take": "A07.1",
+   "cue": "A07",
+   "name": "Lantern flame",
+   "kind": "loop",
+   "filesAsked": 1,
+   "ledgerRow": 11,
+   "ledgerTime": "Dec 3, 2026, 2:25 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/A07.1.wav",
+   "sourceBytes": 1536044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/A07.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 8,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "L01.1",
+   "cue": "L01",
+   "name": "Bullfrog",
+   "kind": "shot",
+   "filesAsked": 4,
+   "ledgerRow": 12,
+   "ledgerTime": "Dec 3, 2026, 2:25 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/L01.1.wav",
+   "sourceBytes": 384044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/L01.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "L02.1",
+   "cue": "L02",
+   "name": "Tree frogs",
+   "kind": "shot",
+   "filesAsked": 4,
+   "ledgerRow": 13,
+   "ledgerTime": "Dec 3, 2026, 2:25 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/L02.1.wav",
+   "sourceBytes": 284204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/L02.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 1.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "L05.1",
+   "cue": "L05",
+   "name": "Owl",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 14,
+   "ledgerTime": "Dec 3, 2026, 2:25 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/L05.1.wav",
+   "sourceBytes": 576044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/L05.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 3,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "L10.1",
+   "cue": "L10",
+   "name": "Single drips",
+   "kind": "shot",
+   "filesAsked": 6,
+   "ledgerRow": 15,
+   "ledgerTime": "Dec 3, 2026, 2:25 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/L10.1.wav",
+   "sourceBytes": 92204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/L10.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 0.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "L11.1",
+   "cue": "L11",
+   "name": "Bats burst out",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 16,
+   "ledgerTime": "Dec 3, 2026, 2:26 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/L11.1.wav",
+   "sourceBytes": 576044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/L11.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 3,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "C01.1",
+   "cue": "C01",
+   "name": "Alligator glides past",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 17,
+   "ledgerTime": "Dec 3, 2026, 2:26 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/C01.1.wav",
+   "sourceBytes": 768044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/C01.md",
+   "wholeTakeEvents": 2,
+   "setBackEvents": 1,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 4,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "C05.1",
+   "cue": "C05",
+   "name": "Alligators thrash away",
+   "kind": "shot",
+   "filesAsked": 3,
+   "ledgerRow": 18,
+   "ledgerTime": "Dec 3, 2026, 2:26 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/C05.1.wav",
+   "sourceBytes": 384044,
+   "ship": "sfx/ship/C05.1.wav",
+   "shipBytes": 384044,
+   "record": "audio/records/C05.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "C11.1",
+   "cue": "C11",
+   "name": "Spider lands",
+   "kind": "shot",
+   "filesAsked": 1,
+   "ledgerRow": 19,
+   "ledgerTime": "Dec 3, 2026, 2:26 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/C11.1.wav",
+   "sourceBytes": 284204,
+   "ship": "sfx/ship/C11.1.wav",
+   "shipBytes": 284204,
+   "record": "audio/records/C11.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 1,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "C12.1",
+   "cue": "C12",
+   "name": "Spider footfalls",
+   "kind": "shot",
+   "filesAsked": 5,
+   "ledgerRow": 20,
+   "ledgerTime": "Dec 3, 2026, 2:26 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/C12.1.wav",
+   "sourceBytes": 192044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/C12.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 1,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "C16.1",
+   "cue": "C16",
+   "name": "Spider strikes",
+   "kind": "shot",
+   "filesAsked": 3,
+   "ledgerRow": 21,
+   "ledgerTime": "Dec 3, 2026, 2:26 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/C16.1.wav",
+   "sourceBytes": 192044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/C16.md",
+   "wholeTakeEvents": 4,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "C17.1",
+   "cue": "C17",
+   "name": "Spider hurt",
+   "kind": "shot",
+   "filesAsked": 4,
+   "ledgerRow": 22,
+   "ledgerTime": "Dec 3, 2026, 2:26 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/C17.1.wav",
+   "sourceBytes": 192044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/C17.md",
+   "wholeTakeEvents": 4,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "C19.1",
+   "cue": "C19",
+   "name": "Spider falls",
+   "kind": "shot",
+   "filesAsked": 1,
+   "ledgerRow": 23,
+   "ledgerTime": "Dec 3, 2026, 2:26 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/C19.1.wav",
+   "sourceBytes": 576044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/C19.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 3,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "F02.1",
+   "cue": "F02",
+   "name": "Old planks",
+   "kind": "shot",
+   "filesAsked": 6,
+   "ledgerRow": 24,
+   "ledgerTime": "Dec 3, 2026, 2:26 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/F02.1.wav",
+   "sourceBytes": 92204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/F02.md",
+   "wholeTakeEvents": 36,
+   "setBackEvents": 1,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 0.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "F03.1",
+   "cue": "F03",
+   "name": "Plank creaks",
+   "kind": "shot",
+   "filesAsked": 4,
+   "ledgerRow": 25,
+   "ledgerTime": "Dec 3, 2026, 2:26 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/F03.1.wav",
+   "sourceBytes": 192044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/F03.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 1,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "F04.1",
+   "cue": "F04",
+   "name": "Mud and shallows",
+   "kind": "shot",
+   "filesAsked": 5,
+   "ledgerRow": 26,
+   "ledgerTime": "Dec 3, 2026, 2:27 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/F04.1.wav",
+   "sourceBytes": 130604,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/F04.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 0.68,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "F05.1",
+   "cue": "F05",
+   "name": "Climbing down into the water",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 27,
+   "ledgerTime": "Dec 3, 2026, 2:27 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/F05.1.wav",
+   "sourceBytes": 384044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/F05.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "F06.1",
+   "cue": "F06",
+   "name": "Wading, waist-deep",
+   "kind": "shot",
+   "filesAsked": 6,
+   "ledgerRow": 28,
+   "ledgerTime": "Dec 3, 2026, 2:27 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/F06.1.wav",
+   "sourceBytes": 284204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/F06.md",
+   "wholeTakeEvents": 57,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "F08.1",
+   "cue": "F08",
+   "name": "Climbing out",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 29,
+   "ledgerTime": "Dec 3, 2026, 2:27 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/F08.1.wav",
+   "sourceBytes": 476204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/F08.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "F09.1",
+   "cue": "F09",
+   "name": "Wet stone",
+   "kind": "shot",
+   "filesAsked": 6,
+   "ledgerRow": 30,
+   "ledgerTime": "Dec 3, 2026, 2:27 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/F09.1.wav",
+   "sourceBytes": 92204,
+   "ship": "sfx/ship/F09.1.wav",
+   "shipBytes": 92204,
+   "record": "audio/records/F09.md",
+   "wholeTakeEvents": 102,
+   "setBackEvents": 2,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 0.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "F10.1",
+   "cue": "F10",
+   "name": "Stone under a skin of water",
+   "kind": "shot",
+   "filesAsked": 6,
+   "ledgerRow": 31,
+   "ledgerTime": "Dec 3, 2026, 2:27 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/F10.1.wav",
+   "sourceBytes": 115244,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/F10.md",
+   "wholeTakeEvents": 10,
+   "setBackEvents": 3,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 0.6,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "F15.1",
+   "cue": "F15",
+   "name": "Head goes under",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 32,
+   "ledgerTime": "Dec 3, 2026, 2:27 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/F15.1.wav",
+   "sourceBytes": 284204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/F15.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "F16.1",
+   "cue": "F16",
+   "name": "Head comes up",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 33,
+   "ledgerTime": "Dec 3, 2026, 2:27 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/F16.1.wav",
+   "sourceBytes": 384044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/F16.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H02.1",
+   "cue": "H02",
+   "name": "Machete out of the sheath",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 34,
+   "ledgerTime": "Dec 3, 2026, 2:27 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H02.1.wav",
+   "sourceBytes": 192044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/H02.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 1,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H04.1",
+   "cue": "H04",
+   "name": "Machete through air",
+   "kind": "shot",
+   "filesAsked": 5,
+   "ledgerRow": 35,
+   "ledgerTime": "Dec 3, 2026, 2:27 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H04.1.wav",
+   "sourceBytes": 92204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/H04.md",
+   "wholeTakeEvents": 12,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 0.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H05.1",
+   "cue": "H05",
+   "name": "Cuts a hanging vine",
+   "kind": "shot",
+   "filesAsked": 5,
+   "ledgerRow": 36,
+   "ledgerTime": "Dec 3, 2026, 2:27 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H05.1.wav",
+   "sourceBytes": 130604,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/H05.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 0.68,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H06.1",
+   "cue": "H06",
+   "name": "Chops thick vine",
+   "kind": "shot",
+   "filesAsked": 4,
+   "ledgerRow": 37,
+   "ledgerTime": "Dec 3, 2026, 2:28 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H06.1.wav",
+   "sourceBytes": 153644,
+   "ship": "sfx/ship/H06.1.wav",
+   "shipBytes": 153644,
+   "record": "audio/records/H06.md",
+   "wholeTakeEvents": 2,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 0.8,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H07.1",
+   "cue": "H07",
+   "name": "Cut vines drop",
+   "kind": "shot",
+   "filesAsked": 3,
+   "ledgerRow": 38,
+   "ledgerTime": "Dec 3, 2026, 2:28 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H07.1.wav",
+   "sourceBytes": 284204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/H07.md",
+   "wholeTakeEvents": 3,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H09.1",
+   "cue": "H09",
+   "name": "Cuts web",
+   "kind": "shot",
+   "filesAsked": 4,
+   "ledgerRow": 39,
+   "ledgerTime": "Dec 3, 2026, 2:28 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H09.1.wav",
+   "sourceBytes": 153644,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/H09.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 0.8,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H12.1",
+   "cue": "H12",
+   "name": "Blade on stone",
+   "kind": "shot",
+   "filesAsked": 4,
+   "ledgerRow": 40,
+   "ledgerTime": "Dec 3, 2026, 2:28 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H12.1.wav",
+   "sourceBytes": 115244,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/H12.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 0.6,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H15.1",
+   "cue": "H15",
+   "name": "Blade into the spider",
+   "kind": "shot",
+   "filesAsked": 4,
+   "ledgerRow": 41,
+   "ledgerTime": "Dec 3, 2026, 2:28 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H15.1.wav",
+   "sourceBytes": 130604,
+   "ship": "sfx/ship/H15.1.wav",
+   "shipBytes": 130604,
+   "record": "audio/records/H15.md",
+   "wholeTakeEvents": 4,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 0.68,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H17.1",
+   "cue": "H17",
+   "name": "Machete dropped on stone",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 42,
+   "ledgerTime": "Dec 3, 2026, 2:28 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H17.1.wav",
+   "sourceBytes": 153644,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/H17.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 0.8,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H18.1",
+   "cue": "H18",
+   "name": "Machete dropped into water",
+   "kind": "shot",
+   "filesAsked": 1,
+   "ledgerRow": 43,
+   "ledgerTime": "Dec 3, 2026, 2:28 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H18.1.wav",
+   "sourceBytes": 192044,
+   "ship": "sfx/ship/H18.1.wav",
+   "shipBytes": 192044,
+   "record": "audio/records/H18.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 1,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H20.1",
+   "cue": "H20",
+   "name": "Lantern lifted off its hook",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 44,
+   "ledgerTime": "Dec 3, 2026, 2:28 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H20.1.wav",
+   "sourceBytes": 192044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/H20.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "H21.1",
+   "cue": "H21",
+   "name": "Lantern clipped to the belt",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 45,
+   "ledgerTime": "Dec 3, 2026, 2:28 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/H21.1.wav",
+   "sourceBytes": 130604,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/H21.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 0.68,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "P02.1",
+   "cue": "P02",
+   "name": "Stone lands in water",
+   "kind": "shot",
+   "filesAsked": 4,
+   "ledgerRow": 46,
+   "ledgerTime": "Dec 3, 2026, 2:28 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/P02.1.wav",
+   "sourceBytes": 192044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/P02.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 1,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "P03.1",
+   "cue": "P03",
+   "name": "Stone hits stone and skitters",
+   "kind": "shot",
+   "filesAsked": 3,
+   "ledgerRow": 47,
+   "ledgerTime": "Dec 3, 2026, 2:28 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/P03.1.wav",
+   "sourceBytes": 153644,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/P03.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 0.8,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "P07.1",
+   "cue": "P07",
+   "name": "Journal pages turn",
+   "kind": "shot",
+   "filesAsked": 3,
+   "ledgerRow": 48,
+   "ledgerTime": "Dec 3, 2026, 2:29 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/P07.1.wav",
+   "sourceBytes": 153644,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/P07.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 0.8,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "P11.1",
+   "cue": "P11",
+   "name": "Stone disc lifted out of the shallows",
+   "kind": "shot",
+   "filesAsked": 1,
+   "ledgerRow": 49,
+   "ledgerTime": "Dec 3, 2026, 2:29 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/P11.1.wav",
+   "sourceBytes": 384044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/P11.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "P13.1",
+   "cue": "P13",
+   "name": "Roots let go of the idol",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 50,
+   "ledgerTime": "Dec 3, 2026, 2:29 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/P13.1.wav",
+   "sourceBytes": 384044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/P13.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "P14.1",
+   "cue": "P14",
+   "name": "Idol lifted free",
+   "kind": "shot",
+   "filesAsked": 1,
+   "ledgerRow": 51,
+   "ledgerTime": "Dec 3, 2026, 2:29 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/P14.1.wav",
+   "sourceBytes": 284204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/P14.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "M01.1",
+   "cue": "M01",
+   "name": "Disc set into the socket",
+   "kind": "shot",
+   "filesAsked": 1,
+   "ledgerRow": 52,
+   "ledgerTime": "Dec 3, 2026, 2:29 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/M01.1.wav",
+   "sourceBytes": 230444,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/M01.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1.2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "M05.1",
+   "cue": "M05",
+   "name": "Round door breaks its seal",
+   "kind": "shot",
+   "filesAsked": 1,
+   "ledgerRow": 54,
+   "ledgerTime": "Dec 3, 2026, 2:29 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/M05.1.wav",
+   "sourceBytes": 384044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/M05.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "M09.1",
+   "cue": "M09",
+   "name": "Log swings past",
+   "kind": "shot",
+   "filesAsked": 4,
+   "ledgerRow": 56,
+   "ledgerTime": "Dec 3, 2026, 2:29 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/M09.1.wav",
+   "sourceBytes": 384044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/M09.md",
+   "wholeTakeEvents": 2,
+   "setBackEvents": 1,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "M10.1",
+   "cue": "M10",
+   "name": "Rope snaps",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 57,
+   "ledgerTime": "Dec 3, 2026, 2:30 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/M10.1.wav",
+   "sourceBytes": 192044,
+   "ship": "sfx/ship/M10.1.wav",
+   "shipBytes": 192044,
+   "record": "audio/records/M10.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "M11.1",
+   "cue": "M11",
+   "name": "Log crashes down",
+   "kind": "shot",
+   "filesAsked": 3,
+   "ledgerRow": 58,
+   "ledgerTime": "Dec 3, 2026, 2:30 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/M11.1.wav",
+   "sourceBytes": 576044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/M11.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 3,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "M14.1",
+   "cue": "M14",
+   "name": "Ring pulled",
+   "kind": "shot",
+   "filesAsked": 3,
+   "ledgerRow": 59,
+   "ledgerTime": "Dec 3, 2026, 2:30 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/M14.1.wav",
+   "sourceBytes": 384044,
+   "ship": "sfx/ship/M14.1.wav",
+   "shipBytes": 384044,
+   "record": "audio/records/M14.md",
+   "wholeTakeEvents": 3,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "E01.1",
+   "cue": "E01",
+   "name": "The tree groans",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 60,
+   "ledgerTime": "Dec 3, 2026, 2:30 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/E01.1.wav",
+   "sourceBytes": 1152044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/E01.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 6,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "E06.1",
+   "cue": "E06",
+   "name": "Block falls and breaks on the floor",
+   "kind": "shot",
+   "filesAsked": 4,
+   "ledgerRow": 61,
+   "ledgerTime": "Dec 3, 2026, 2:30 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/E06.1.wav",
+   "sourceBytes": 476204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/E06.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "E08.1",
+   "cue": "E08",
+   "name": "Roof breaks open",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 62,
+   "ledgerTime": "Dec 3, 2026, 2:30 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/E08.1.wav",
+   "sourceBytes": 960044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/E08.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 1,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 5,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "E11.1",
+   "cue": "E11",
+   "name": "Shudder",
+   "kind": "shot",
+   "filesAsked": 3,
+   "ledgerRow": 63,
+   "ledgerTime": "Dec 3, 2026, 2:30 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/E11.1.wav",
+   "sourceBytes": 576044,
+   "ship": "sfx/ship/E11.1.wav",
+   "shipBytes": 576044,
+   "record": "audio/records/E11.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 3,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "E12.1",
+   "cue": "E12",
+   "name": "The temple sinks",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 64,
+   "ledgerTime": "Dec 3, 2026, 2:30 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/E12.1.wav",
+   "sourceBytes": 1536044,
+   "ship": "sfx/ship/E12.1.wav",
+   "shipBytes": 1536044,
+   "record": "audio/records/E12.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 8,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "B01.1",
+   "cue": "B01",
+   "name": "Bow nudges the dock",
+   "kind": "shot",
+   "filesAsked": 1,
+   "ledgerRow": 65,
+   "ledgerTime": "Dec 3, 2026, 2:30 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/B01.1.wav",
+   "sourceBytes": 384044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/B01.md",
+   "wholeTakeEvents": 1,
+   "setBackEvents": 0,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "B02.1",
+   "cue": "B02",
+   "name": "Hull knocks against the dock",
+   "kind": "shot",
+   "filesAsked": 3,
+   "ledgerRow": 66,
+   "ledgerTime": "Dec 3, 2026, 2:31 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/B02.1.wav",
+   "sourceBytes": 284204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/B02.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 0,
+   "voiceAsked": "no: a piece stands, no event comes in these plays",
+   "placeholder": true,
+   "seconds": 1.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "U03.1",
+   "cue": "U03",
+   "name": "Set-back, struck",
+   "kind": "shot",
+   "filesAsked": 2,
+   "ledgerRow": 67,
+   "ledgerTime": "Dec 3, 2026, 2:31 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/U03.1.wav",
+   "sourceBytes": 284204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/U03.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 2,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1.48,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "U04.1",
+   "cue": "U04",
+   "name": "Set-back, water",
+   "kind": "shot",
+   "filesAsked": 1,
+   "ledgerRow": 68,
+   "ledgerTime": "Dec 3, 2026, 2:31 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/U04.1.wav",
+   "sourceBytes": 384044,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/U04.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 5,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 2,
+   "channels": 2,
+   "hz": 48000
+  },
+  {
+   "take": "U05.1",
+   "cue": "U05",
+   "name": "Return",
+   "kind": "shot",
+   "filesAsked": 1,
+   "ledgerRow": 69,
+   "ledgerTime": "Dec 3, 2026, 2:31 PM MT",
+   "model": "eleven_text_to_sound_v3",
+   "outcome": "kept",
+   "source": "sfx/source/U05.1.wav",
+   "sourceBytes": 284204,
+   "ship": null,
+   "shipBytes": null,
+   "record": "audio/records/U05.md",
+   "wholeTakeEvents": 0,
+   "setBackEvents": 7,
+   "voiceAsked": "yes",
+   "placeholder": true,
+   "seconds": 1.48,
+   "channels": 2,
+   "hz": 48000
+  }
+ ],
+ "silent": [
+  {
+   "cue": "A01",
+   "name": "Swamp at dusk",
+   "kind": "loop",
+   "reasonKind": "tests",
+   "reason": "clips of tests only (`model-test/A01.1.eleven_text_to_sound_v3`, `model-test/A01.1.eleven_text_to_sound_v2`, `bracket-test/A01.1.eleven_v4`; ledger rows 5, 6, 7): a clip of a test goes in no pack",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a bed that runs with a place"
+  },
+  {
+   "cue": "A02",
+   "name": "Insect layer",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a bed that runs with a place"
+  },
+  {
+   "cue": "A03",
+   "name": "Canopy air",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a bed that runs with a place"
+  },
+  {
+   "cue": "A04",
+   "name": "Water on wood",
+   "kind": "loop",
+   "reasonKind": "failed",
+   "reason": "its one take (`A04.1`, ledger row 10) holds a FAILED line in its record: nothing from a FAILED line goes in a pack",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a bed that runs with a place"
+  },
+  {
+   "cue": "A05",
+   "name": "Open water",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a bed that runs with a place"
+  },
+  {
+   "cue": "A06",
+   "name": "Boat hull",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a bed that runs with a place"
+  },
+  {
+   "cue": "A08",
+   "name": "Insects at the lantern",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "A09",
+   "name": "Temple air",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a bed that runs with a place"
+  },
+  {
+   "cue": "A10",
+   "name": "Drips",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a bed that runs with a place"
+  },
+  {
+   "cue": "A11",
+   "name": "Log run ropes",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a bed that runs with a place"
+  },
+  {
+   "cue": "A12",
+   "name": "Flooded room",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a bed that runs with a place"
+  },
+  {
+   "cue": "A13",
+   "name": "Under the water",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "A14",
+   "name": "The heart",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a bed that runs with a place"
+  },
+  {
+   "cue": "A15",
+   "name": "Flood roar",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "A16",
+   "name": "Rising water",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "A17",
+   "name": "Collapse rumble",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "A18",
+   "name": "Falling grit",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "A19",
+   "name": "After",
+   "kind": "loop",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "L03",
+   "name": "Frog jumps in",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "L04",
+   "name": "Heron",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "life at random, placed or far off"
+  },
+  {
+   "cue": "L06",
+   "name": "Night birds",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "life at random, placed or far off"
+  },
+  {
+   "cue": "L07",
+   "name": "Fish breaks the surface",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "life at random, placed or far off"
+  },
+  {
+   "cue": "L08",
+   "name": "Mosquito by the ear",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "life at random, placed or far off"
+  },
+  {
+   "cue": "L09",
+   "name": "Moth taps the lantern glass",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "L12",
+   "name": "One bat passes",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "L13",
+   "name": "Old timber creaks",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "life at random, placed or far off"
+  },
+  {
+   "cue": "L14",
+   "name": "Living roots creak",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "life at random, placed or far off"
+  },
+  {
+   "cue": "L15",
+   "name": "Grit falls",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "life at random, placed or far off"
+  },
+  {
+   "cue": "L16",
+   "name": "Leaves stir in a gust",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "life at random, placed or far off"
+  },
+  {
+   "cue": "L17",
+   "name": "Branch cracks far off",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "life at random, placed or far off"
+  },
+  {
+   "cue": "C02",
+   "name": "Alligator slides under",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "C03",
+   "name": "Alligator breathes out",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "C04",
+   "name": "Alligator bellow",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "C06",
+   "name": "Something brushes past your legs",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "C07",
+   "name": "Snake slides over stone",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "C08",
+   "name": "Snake slips into the water",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "C09",
+   "name": "Small fish scatter",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "C10",
+   "name": "Webs strain overhead",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "C13",
+   "name": "Spider at rest",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 5,
+   "noEvent": null
+  },
+  {
+   "cue": "C14",
+   "name": "Spider hiss",
+   "kind": "shot",
+   "reasonKind": "tests",
+   "reason": "clips of tests only (`model-test/C14.1.eleven_text_to_sound_v3`, `model-test/C14.1.eleven_text_to_sound_v2`, `bracket-test/C14.1.eleven_v4`; ledger rows 1, 2, 8): a clip of a test goes in no pack",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "C15",
+   "name": "Spider rears",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 10,
+   "noEvent": null
+  },
+  {
+   "cue": "C18",
+   "name": "Spider flinches from the lantern",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 4,
+   "noEvent": null
+  },
+  {
+   "cue": "C20",
+   "name": "Last twitches",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "F01",
+   "name": "Boat deck",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 5,
+   "noEvent": null
+  },
+  {
+   "cue": "F07",
+   "name": "Wading fast, chest-deep",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 53,
+   "noEvent": null
+  },
+  {
+   "cue": "F11",
+   "name": "Stone with leaf litter and roots",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 83,
+   "noEvent": null
+  },
+  {
+   "cue": "F12",
+   "name": "Running on wet stone",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 8,
+   "noEvent": null
+  },
+  {
+   "cue": "F13",
+   "name": "Wet boots",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a sound that only goes with another: the body moving"
+  },
+  {
+   "cue": "F14",
+   "name": "Clothes and kit",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a sound that only goes with another: the body moving, and the body squeezing through the last gap of the round door, which has no cue of its own (addendum 006, rule 12)"
+  },
+  {
+   "cue": "F17",
+   "name": "Hand through water",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 37,
+   "noEvent": null
+  },
+  {
+   "cue": "F18",
+   "name": "Bubbles",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "F19",
+   "name": "Pushing through hanging roots and moss",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "H01",
+   "name": "Machete pulled out of the post",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "H03",
+   "name": "Machete into the sheath",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "H08",
+   "name": "Cuts a hanging root",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 3,
+   "noEvent": null
+  },
+  {
+   "cue": "H10",
+   "name": "Cuts a taut rope",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "H11",
+   "name": "Cuts reeds",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "H13",
+   "name": "Blade bites wood",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "H14",
+   "name": "Blade through water",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "H16",
+   "name": "Machete dropped on wood",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "H19",
+   "name": "Machete picked up",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "H22",
+   "name": "Lantern unclipped",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "H23",
+   "name": "Lantern handle squeaks",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "a sound that only goes with another: the lantern swinging in the hand, and the lantern picked up by its handle from where it lies"
+  },
+  {
+   "cue": "H24",
+   "name": "Lantern set down or dropped on wood",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "H25",
+   "name": "Lantern set down or dropped on stone",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "H26",
+   "name": "Lantern set down or dropped into water",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "H27",
+   "name": "Tool set down or dropped in mud and shallows",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "P01",
+   "name": "Loose stone picked up",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "P04",
+   "name": "Stone hits wood",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "P05",
+   "name": "Stone lands in mud",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "P06",
+   "name": "Journal picked up",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "P08",
+   "name": "Journal closed",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "P09",
+   "name": "Old iron tools",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "P10",
+   "name": "Bones shift",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "P12",
+   "name": "Stone disc knocks",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "P15",
+   "name": "Idol set down or dropped on stone",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "P16",
+   "name": "Heavy stone thing dropped into water",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "P17",
+   "name": "Stone disc or idol picked up again",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "P18",
+   "name": "Something lands in reeds or leaf litter",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "M02",
+   "name": "Disc turning",
+   "kind": "loop",
+   "reasonKind": "failed",
+   "reason": "its one take (`M02.1`, ledger row 53) holds a FAILED line in its record: nothing from a FAILED line goes in a pack",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "M03",
+   "name": "Disc locks",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "M04",
+   "name": "Counterweights shift",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "M06",
+   "name": "Round door rolling",
+   "kind": "loop",
+   "reasonKind": "failed",
+   "reason": "its one take (`M06.1`, ledger row 55) holds a FAILED line in its record: nothing from a FAILED line goes in a pack",
+   "comes": true,
+   "wholeTakeEvents": 2,
+   "noEvent": null
+  },
+  {
+   "cue": "M07",
+   "name": "Round door stops",
+   "kind": "shot",
+   "reasonKind": "tests",
+   "reason": "clips of tests only (`model-test/M07.1.eleven_text_to_sound_v3`, `model-test/M07.1.eleven_text_to_sound_v2`, `bracket-test/M07.1.eleven_v4`; ledger rows 3, 4, 9): a clip of a test goes in no pack",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "M08",
+   "name": "Round door slams shut",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "M12",
+   "name": "Spikes scrape stone",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "M13",
+   "name": "Ring grabbed",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 4,
+   "noEvent": null
+  },
+  {
+   "cue": "M15",
+   "name": "Ring let go",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 4,
+   "noEvent": null
+  },
+  {
+   "cue": "M16",
+   "name": "Right ring",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 4,
+   "noEvent": null
+  },
+  {
+   "cue": "M17",
+   "name": "Wrong order",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "M18",
+   "name": "Ring pulled under water",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "M19",
+   "name": "Far door opens",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "M20",
+   "name": "Disc comes to rest",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "E02",
+   "name": "The chamber answers",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "E03",
+   "name": "Roots tear at the walls",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "E04",
+   "name": "Water bursts through a seam",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "E05",
+   "name": "A wall gives way to water",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "E07",
+   "name": "Block falls into water",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "E09",
+   "name": "Small debris patters down",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "E10",
+   "name": "Roots whip and snap overhead",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": null
+  },
+  {
+   "cue": "E13",
+   "name": "Giant air bubbles break the surface",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "E14",
+   "name": "The wave",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "E15",
+   "name": "Wave reaches the boat",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "E16",
+   "name": "Last bubbles",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "B03",
+   "name": "Mooring rope stretches",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "not bought: the mooring rope lies coiled on the floor of the boat and nothing stretches it (addendum 006, rule 10)"
+  },
+  {
+   "cue": "B04",
+   "name": "Pole pushes off the bottom",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "not bought: the world has no pole, and nobody poles the boat (addendum 006, rule 10)"
+  },
+  {
+   "cue": "B05",
+   "name": "Stepping into the boat",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": true,
+   "wholeTakeEvents": 1,
+   "noEvent": null
+  },
+  {
+   "cue": "U01",
+   "name": "Pick-up message appears",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "not bought: a pick-up message is floating words and makes no sound (messages.soundNote)"
+  },
+  {
+   "cue": "U02",
+   "name": "Message clears",
+   "kind": "shot",
+   "reasonKind": "none",
+   "reason": "nothing was bought for it: no row of the ledger names it",
+   "comes": false,
+   "wholeTakeEvents": 0,
+   "noEvent": "not bought: a pick-up message is floating words and makes no sound (messages.soundNote)"
+  }
+ ],
+ "leftOut": [
+  {
+   "name": "model-test/C14.1.eleven_text_to_sound_v3",
+   "why": "it is a clip of a test or no file of the sound list: it goes in no pack"
+  },
+  {
+   "name": "model-test/C14.1.eleven_text_to_sound_v2",
+   "why": "it is a clip of a test or no file of the sound list: it goes in no pack"
+  },
+  {
+   "name": "model-test/M07.1.eleven_text_to_sound_v3",
+   "why": "it is a clip of a test or no file of the sound list: it goes in no pack"
+  },
+  {
+   "name": "model-test/M07.1.eleven_text_to_sound_v2",
+   "why": "it is a clip of a test or no file of the sound list: it goes in no pack"
+  },
+  {
+   "name": "model-test/A01.1.eleven_text_to_sound_v3",
+   "why": "it is a clip of a test or no file of the sound list: it goes in no pack"
+  },
+  {
+   "name": "model-test/A01.1.eleven_text_to_sound_v2",
+   "why": "it is a clip of a test or no file of the sound list: it goes in no pack"
+  },
+  {
+   "name": "bracket-test/A01.1.eleven_v4",
+   "why": "it is a clip of a test or no file of the sound list: it goes in no pack"
+  },
+  {
+   "name": "bracket-test/C14.1.eleven_v4",
+   "why": "it is a clip of a test or no file of the sound list: it goes in no pack"
+  },
+  {
+   "name": "bracket-test/M07.1.eleven_v4",
+   "why": "it is a clip of a test or no file of the sound list: it goes in no pack"
+  },
+  {
+   "name": "A04.1",
+   "why": "its part of the record holds a FAILED line: nothing from a FAILED line goes in a pack"
+  },
+  {
+   "name": "M02.1",
+   "why": "its part of the record holds a FAILED line: nothing from a FAILED line goes in a pack"
+  },
+  {
+   "name": "M06.1",
+   "why": "its part of the record holds a FAILED line: nothing from a FAILED line goes in a pack"
+  }
+ ]
+}
