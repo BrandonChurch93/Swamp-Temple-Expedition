@@ -1,0 +1,44 @@
+WHO walk_builder
+HEAD ca04403f671c786cc5b647c1be7072403a68afd9 (node side and harness); the page: dist/, a working build of the same head
+COMMAND npm run walk -- --person --keys --page --ticks 12400
+BEGAN 3:26:05 AM MT, Dec 11
+FREE 503 MB at the start; read every 2 s; the floor 350 MB
+
+> swamp-temple-expedition@0.0.0 walk
+> node src/walk/run-walk.mjs --person --keys --page --ticks 12400
+
+WHO walk_builder
+COMMAND npm run walk -- --person --keys --page --ticks 12400
+walk: person: by keys: the view turned by ArrowLeft and ArrowRight in 6823 ticks and tilted by KeyI and KeyK in 4465 (the desktop device's own keys); the mouse moved only with E or Q held.
+walk: person: by keys: on a page of 1280 by 720 pixels his pointer began in the middle and went from 0 to 1279 across and from 0 to 719 down; a move was cut short at the page's edge in 1855 ticks (`landing.boat` 3, `landing.dock` 5, `boardwalk.cut` 14, `crossing.climb` 31, `crossing.shallows` 123, `causeway.flight` 1, `causeway.vines` 71, `causeway.open` 152, `gate.vines` 76, `gate.socket` 73, `logrun.sill` 38, `logrun.logs1` 3, `logrun.past` 102, `roots.cutWebs` 44, `roots.opening` 21, `roots.rears` 47, `roots.fallen` 15, `roots.far` 4, `flooded.foot` 74, `flooded.under` 9, `flooded.catch1` 19, `sideroom.cell` 125, `sideroom.read` 118, `heart.chamber` 83, `heart.freed` 13, `escape.heart` 41, `escape.flooded` 24, `escape.stairTop` 11, `escape.roots` 175, `escape.logrun` 1, `escape.forecourt` 51, `escape.flight` 46, `escape.boat` 242).
+TAKE out/work/takes/whole.inputs.json, sha256 0d3af1308ac22c86d5cbe9f1ffa94dee0c045571e1f9871fa25dde88638120cb; preset start, seed 1936; 41152 ticks
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 59 of the 59 after the landing by his own inputs, and not to 0.
+walk: person: he was set beside the take 0 times; set back with the take 0 times, where the take was not 0 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+BROWSER shell build 1255, version 159.0.8154.6; window 1280 by 720; by keys: the pointer stays in the window, nothing goes round its edge
+HEAD ca04403f671c786cc5b647c1be7072403a68afd9
+PAGE http://127.0.0.1:37505/?mode=capture&tier=rough&scene=world&device=desktop&preset=start; ready after 2.7 s; {"mode":"capture","tier":{"name":"rough","samples":1},"device":"desktop","preset":"start","seed":1936,"tickHz":60}; the picture's box [0,0,1280,720]
+   tick 1: the page's walker in landing.boat; node's in landing.boat
+   tick 1203: the page's walker in landing.dock; node's in landing.dock
+   tick 2489: the page's walker in landing.run; node's in landing.run
+   tick 2902: the page's walker in boardwalk.curtain; node's in boardwalk.curtain
+   tick 3587: the page's walker in boardwalk.cut; node's in boardwalk.cut
+   tick 4549: the page's walker in boardwalk.end; node's in boardwalk.end
+   tick 5356: the page's walker in crossing.climb; node's in crossing.climb
+   tick 5736: the page's walker in crossing.water; node's in crossing.water
+   tick 6000: 97 s, 20618 events, 0 times round the window's edge
+   tick 7424: the page's walker in crossing.shallows; node's in crossing.shallows
+   tick 8596: the page's walker in causeway.flight; node's in causeway.flight
+   tick 8921: the page's walker in causeway.vines; node's in causeway.vines
+   tick 9525: the page's walker in causeway.open; node's in causeway.open
+   tick 11206: the page's walker in gate.vines; node's in gate.vines
+   tick 11819: the page's walker in gate.socket; node's in gate.socket
+   tick 12000: 216 s, 44996 events, 0 times round the window's edge
+RAN 12400 ticks in 225.0 s (55 a second); 46727 events; the state read 12400 times; the mouse went round the window's edge 0 times; page errors 0
+POINTER in the window of 1280 by 720: from 0 to 1271 across, from 0 to 719 down; it never left the window.
+walk: person: page: 12400 of 41152 ticks; the page's walker stood where node's stood at every tick read; it ended in `gate.socket`, the take ends in `escape.away`: FAIL.
+RC 1
+SECONDS 312
+FREE least 498 MB
+RC 1
+BACK ON agent/walk-live 3eb6390bc13e521a8452b46fdca855904dc1afdc
+DONE rc 1
