@@ -1,0 +1,43 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-10 07:29:46 PM MT
+HEAD: 16818412dd633371241343d9b490fec6c9bf3cff (branch ); git status --short: 0 lines
+COMMAND: node out/work/roomwater-play/frame/frame6.mjs 'allow-scripts' list 480 140 w=first yaw=untouched steer=0
+----
+[   0.2 s] BROWSER: Chromium shell, Playwright build 1255, version 159.0.8154.6, headless, page 480 x 220, frame 480 x 140
+[   0.2 s] SITE: http://127.0.0.1:45263/ (dist/, Access-Control-Allow-Origin: * on every answer)
+[   0.2 s] OUTER: http://127.0.0.1:41367/ holds only: <iframe src="http://127.0.0.1:45263/" sandbox="allow-scripts" width="480" height="140" style="border:0;display:block">
+[   0.4 s] CONSOLE warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.   (at http://127.0.0.1:45263/assets/index-rgC68eWQ.js:1)
+[   0.4 s] FRAME: url http://127.0.0.1:45263/
+[   0.4 s] FRAME: inside it: {"origin":"null","href":"http://127.0.0.1:45263/","top":false,"crossOriginIsolated":false,"secure":true}
+[   1.0 s] CONSOLE error: Permissions policy violation: xr-spatial-tracking is not allowed in this document.   (at http://127.0.0.1:45263/assets/interface-DBdKqjpQ.js:0)
+[   1.8 s] EARLY: one left click at 240, 47 and W down, 1.6 s after the page was asked for, before showcase.ready
+[   4.2 s] LOADS: YES: showcase.ready: ready, 3.9 s after the page was asked for
+[  25.7 s] FRAME REFUSES OR ALLOWS: {"localStorage":"throws SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","sessionStorage":"throws SecurityError: Failed to read the 'sessionStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","historyReplaceState":"ok","fullscreenEnabled":"ok: false","cookie":"throws SecurityError: Failed to read the 'cookie' property from 'Document': The document is sandboxed and lacks the 'allow-same-origin' flag.","xr":"ok: object"}
+[  25.8 s] STATE at the start: {"tick":13,"feet":[3.115,-1.1,75.095],"yaw":-5.026273299318888,"gait":"walk","at":"landing.boat","waterYM":null,"fault":null,"preset":"start","scene":"world","standIn":true,"followsRealTime":true,"held":false,"lockErrors":0,"lockChanges":0}
+[  25.8 s] TOOLS at the start: {"tick":13,"at":"landing.boat","tools":{"machete":"found","lantern":"found","disc":"found","idol":"found"},"grip":{"main":false,"other":false},"things":{"machete":"found","lantern":"found","disc":"found","idol":"found"}}
+[  25.8 s] HINT (at the start, before any event): tick 13, at landing.boat: #hint hidden; the keys list hidden: false
+[  25.8 s] THINGS at the start: machete [3.79,0.67,64.38] found; lantern [3.586,-0.084,64.286] found; hands main [3.374,0.4,74.693] other [2.935,0.4,74.654]
+[  25.8 s] OPTIONS: {"w":"first","yaw":"untouched","steer":"0","take":"0","hint":"0","circle":"0"}
+[  25.8 s] ONE LEFT CLICK on the picture at 240, 47 (made before the page was ready, with W down at once): focus in the frame YES ({"frameHasFocus":true,"outerActive":"IFRAME"}); a hand closed by it: NO (grip {"main":false,"other":false}); tick 13, yaw -5.026273299318888, feet [3.115,-1.1,75.095], gait walk
+[  25.8 s] YAW: the view is left as the page starts it: -5.026273299318888
+[  33.9 s] W: down since before the page was ready; at tick 13 gait walk, feet [3.115,-1.1,75.095]
+[ 141.0 s] W held: tick 113, feet [3.305,-1.1,70.55], yaw -5.03, gait walk, at landing.boat
+[ 229.7 s] W held: tick 213, feet [3.495,-1.1,68.284], yaw -5.03, gait walk, at landing.boat
+[ 320.8 s] W held: tick 313, feet [3.685,-1.1,66.787], yaw -5.03, gait walk, at landing.boat
+[ 411.7 s] W held: tick 413, feet [3.7,-1.1,65.733], yaw -5.03, gait walk, at landing.boat
+[ 501.9 s] W held: tick 513, feet [3.7,-1.1,65.124], yaw -5.03, gait walk, at landing.boat
+[ 592.7 s] W held: tick 613, feet [3.725,-0.9,64.697], yaw -5.03, gait walk, at landing.boat
+[ 684.8 s] W held: tick 713, feet [3.822,-0.9,64.69], yaw -5.03, gait walk, at landing.boat
+[ 773.2 s] W: HELD: his feet have not moved for 40 ticks with W down: tick 809 (796 ticks of W), feet [3.825,-0.9,64.68], yaw -5.03, gait walk, at landing.boat; table landing.boat
+[ 784.0 s] W held: tick 821, feet [3.656,-0.9,64.677], yaw -5.03, gait walk, at landing.boat
+[ 875.8 s] W held: tick 921, feet [3.597,-0.9,64.658], yaw -5.03, gait walk, at landing.boat
+[ 934.0 s] FREE, A held 12 ticks beside W: walking, not at the dock after 160 ticks: tick 981, feet [3.58,-0.9,64.648], yaw -5.03, at landing.boat
+[ 941.5 s] FREE, D held 12 ticks beside W: walking, not at the dock after 160 ticks: tick 993, feet [3.58,-0.9,64.648], yaw -5.03, at landing.boat
+[ 945.0 s] FREE, the mouse 83 px to the left (10 degrees to the left): walking, not at the dock after 160 ticks: tick 997, feet [3.558,-0.9,64.644], yaw 4.93, at landing.boat
+[ 948.4 s] FREE, the mouse another 83 px to the left: walking, not at the dock after 160 ticks: tick 1001, feet [3.53,-0.9,64.6], yaw 14.89, at landing.boat
+[ 952.1 s] FREE, the mouse 250 px to the right (30 degrees to the right of that): walking, not at the dock after 160 ticks: tick 1005, feet [3.53,-0.9,64.6], yaw -15.11, at landing.boat
+[ 952.1 s] AT THE END: tick 1005, at landing.boat, tools {"machete":"found","lantern":"found","disc":"found","idol":"found"}, feet [3.53,-0.9,64.6], yaw -15.11, fault null
+[ 952.6 s] COUNTS: console {"warning":1,"error":1}, page errors 0, failed requests 0, answers of 400 and over 0; the site was asked 402 times, 0 not in it
+[ 952.6 s] RESULT: {"sandbox":"allow-scripts","loads":true,"origin":"null","loadSeconds":3.9,"ready":"ready","refusals":{"localStorage":"throws SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","sessionStorage":"throws SecurityError: Failed to read the 'sessionStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","historyReplaceState":"ok","fullscreenEnabled":"ok: false","cookie":"throws SecurityError: Failed to read the 'cookie' property from 'Document': The document is sandboxed and lacks the 'allow-same-origin' flag.","xr":"ok: object"},"click":{"frameHasFocus":true,"outerActive":"IFRAME","grip":{"main":false,"other":false}},"w":{"downTick":0,"how":"held","tick":809,"feet":[3.825,-0.9,64.68],"yaw":-5.026273299318888,"at":"landing.boat"},"freed":{"by":"the mouse 250 px to the right (30 degrees to the right of that)","how":"limit","heldAt":[3.825,-0.9,64.68]}}
+----
+RC: 0
