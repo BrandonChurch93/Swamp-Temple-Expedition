@@ -1,0 +1,11 @@
+files ended	27
+green files	27
+files marked red	0
+cases in ended files	101
+cases failed	0
+cases skipped	0
+vitest	Test Files  27 passed (27)
+vitest	Tests  101 passed (101)
+vitest	Start at  04:29:32
+vitest	Duration  1526.03s (transform 2.76s, setup 0ms, import 18.74s, tests 2270.58s, environment 3ms)
+

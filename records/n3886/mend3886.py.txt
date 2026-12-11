@@ -1,0 +1,15 @@
+p='/home/user/workspace/Swamp-Temple-Expedition/tests/hands/dropped-emulator.test.mjs'; s=open(p).read()
+def rep(a,b):
+    global s
+    assert s.count(a)==1, (s.count(a), a[:60]); s=s.replace(a,b)
+rep("// more, at messages.readDistanceM from his eyes, at the height of his eyes, toward the thing; the drawer draws\n",
+    "// more, at messages.readDistanceM from his eyes, hands.build.wordsFarAboveEyesM over the height of his eyes,\n// toward the thing; the drawer draws\n")
+rep("const RAD = Math.PI / 180;\n",
+    "const RAD = Math.PI / 180;\n/**\n * The most the far words may stand over his eyes before a lift comes to the lead first (the lead's ruling of\n * Dec 10, 2026, 8:39 PM MT, the deputy's note n3886). The case's own bound, no number of the world.\n */\nconst LIFT_MOST_M = 0.05;\n")
+rep("    const n = buildOf(node.world);\n",
+    "    const n = buildOf(node.world);\n    // How far over his eyes the far words stand: read from the config, and held from 0 to the case's own most.\n    const liftM = config.hands.build.wordsFarAboveEyesM;\n    expect(liftM, 'hands.build.wordsFarAboveEyesM').toBeGreaterThanOrEqual(0);\n    expect(liftM, 'hands.build.wordsFarAboveEyesM: a larger lift comes to the lead first').toBeLessThanOrEqual(LIFT_MOST_M);\n")
+rep("      // At reading distance from his eyes, at their height, within what he walks in a tick; toward the thing.\n",
+    "      // At reading distance from his eyes, hands.build.wordsFarAboveEyesM over their height, within what he walks\n      // in a tick; toward the thing.\n")
+rep("      expect(Math.abs(farAt[1] - eyes[1]), `${farId}: at the height of his eyes`).toBeLessThanOrEqual(walked + 1e-9);\n",
+    "      expect(Math.abs(farAt[1] - (eyes[1] + liftM)), `${farId}: ${liftM} m over the height of his eyes`).toBeLessThanOrEqual(walked + 1e-9);\n")
+open(p,'w').write(s); print('mended')

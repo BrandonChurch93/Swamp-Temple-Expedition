@@ -1,0 +1,16 @@
+WHO: hands_builder
+HEAD: 2bd35b758214fee9bbd17b3bd30c5f8b4bd43c3a (branch agent/hands-far-words-case: the lift's head 036162cda, main 1055f5aa5 merged in, the mend of the case; the deputy's note n3886)
+COMMAND: TMPDIR=/dev/shm/hands-suite/tmp npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands src/hands
+RC: 143
+BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 0; free disk: 189M; free shared memory: 2553M
+START: 9:26:22 PM MT, Dec 10, 2026; END: 9:28:54 PM MT (from the clock)
+TREE AT THE START (git status --short): 
+WHERE: the repo tree checked out at that head, clean; out/work a link into /dev/shm/hands-suite/work, holding the builds the whole suite left of its red files; TMPDIR in shared memory too
+--- raw output (colour codes taken out; lines cut at 600 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+--- the tree after, 9:28:54 PM MT ---
+2bd35b758214fee9bbd17b3bd30c5f8b4bd43c3a
+1854M  189M 
+hands parts scratch sound test-hands-desk test-hands-dropped test-hands-places test-page test-site tests tmp walk 

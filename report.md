@@ -2,6 +2,85 @@
 
 Written 6:31 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
+## The deputy's note n3886: the case of the dropped words in the emulator, mended on its own branch (ruling (a) of the lead; written 9:55 PM MT, Dec 10, 2026, from the clock)
+
+THIS CHANGES WHAT A TEST PROVES: `tests/hands/dropped-emulator.test.mjs` held the far words at the height of his eyes; it now holds them `hands.build.wordsFarAboveEyesM` over that height, the tick's bound kept. It waits on its branch.
+
+Written from the records in `records/n3886/` by `/tmp/next/mkpaper3886.py`; figures MEASURED on the hands' builder's machine unless they say STATED or UNKNOWN.
+
+- HEAD: 2bd35b758214fee9bbd17b3bd30c5f8b4bd43c3a (branch agent/hands-far-words-case: the lift's head 036162cda, main 1055f5aa5 merged in, the mend of the case; the deputy's note n3886)
+- COMMAND: TMPDIR=/dev/shm/hands-suite/tmp npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=2 tests/hands src/hands
+- RC: 0
+- START: 9:29:30 PM MT, Dec 10, 2026; END: 9:54:58 PM MT (from the clock)
+- BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 0; free disk: 189M; free shared memory: 1871M
+- WHERE: the repo tree checked out at that head, clean; out/work a link into /dev/shm/hands-suite/work, holding the builds the whole suite left of its red files; TMPDIR in shared memory too
+- Test Files  27 passed (27); Tests  101 passed (101); Start at  04:29:32; Duration  1526.03s (transform 2.76s, setup 0ms, import 18.74s, tests 2270.58s, environment 3ms)
+- A first start at 9:26:22 PM with the four workers of the config brought the memory of the machine to 149 MB (four browsers at once) and was stopped by hand at 9:28:54 PM, RC 143, no file ended: `records/n3886/stopped-first-start.log.txt`. The run above has `--maxWorkers=2` and is otherwise the command of `npm test` with the two folders named.
+
+### The changed line, word for word
+
+Old (line 289 on main):
+
+```
+      expect(Math.abs(farAt[1] - eyes[1]), `${farId}: at the height of his eyes`).toBeLessThanOrEqual(walked + 1e-9);
+```
+
+New:
+
+```
+      expect(Math.abs(farAt[1] - (eyes[1] + liftM)), `${farId}: ${liftM} m over the height of his eyes`).toBeLessThanOrEqual(walked + 1e-9);
+```
+
+Before it, new, the number read from the config and held:
+
+```
+const LIFT_MOST_M = 0.05;
+    const liftM = config.hands.build.wordsFarAboveEyesM;
+    expect(liftM, 'hands.build.wordsFarAboveEyesM').toBeGreaterThanOrEqual(0);
+    expect(liftM, 'hands.build.wordsFarAboveEyesM: a larger lift comes to the lead first').toBeLessThanOrEqual(LIFT_MOST_M);
+```
+
+The whole change: `records/n3886/mend.diff.txt` (one file, 14 lines in, 3 out; two comments beside the lines above).
+
+Two lines that read against each other: "it holds the number between 0 and 0.05" (the lead's ruling, n3886) and "Every number ... comes from `config/showcase.json`, read by code. Copy none of them into code or data as a literal." Taken: the ruling; 0.05 stands in the case as the case's own bound, under a comment that names the ruling, and the lift itself is read from the config.
+
+What batch 35 changed in `src/hands/messages.test.ts` (commit 5bb610be9, 7 lines): in the case of the far row the two equalities stayed equalities, and each took the lift: the place of the far words went from `toEqual(wordsPlace(numbers, lies, from, false).p)` to that place with `buildOf(w.world).wordsFarAboveEyesM` added to its height, and their height from `toBe(eyeY)` to `toBe(eyeY + buildOf(w.world).wordsFarAboveEyesM)`.
+
+### Counts and seconds by file (27 files; the seconds of the whole suite on main 930c193f2 beside them)
+
+| file | group | cases | mark | seconds, this run (two workers) | seconds, whole suite (four workers) |
+|---|---|---|---|---|---|
+| `tests/hands/reading.test.mjs` | pages | 1 test | green | 474.2 | 571.7 |
+| `tests/hands/reading-places.test.mjs` | others | 1 test | green | 439.5 | 613.9 |
+| `tests/hands/desk-run.test.mjs` | others | 2 tests | green | 215.7 | 434.2 |
+| `tests/hands/dropped-emulator.test.mjs` | others | 1 test | green | 204.3 | 395.7 |
+| `tests/hands/lost-emulator.test.mjs` | others | 1 test | green | 166.1 | 377.7 |
+| `tests/hands/page.test.mjs` | pages | 3 tests | green | 163.6 | 254.3 |
+| `tests/hands/disc-emulator.test.mjs` | others | 1 test | green | 149.8 | 358.9 |
+| `tests/hands/arrive-emulator.test.mjs` | others | 1 test | green | 125.4 | 303.1 |
+| `tests/hands/emulator.test.mjs` | pages | 1 test | green | 114.7 | 206.5 |
+| `src/hands/far-words.test.ts` | others | 1 test | green | 93.7 | 112.2 |
+| `src/hands/arm.test.ts` | others | 3 tests | green | 49.0 | 51.1 |
+| `src/hands/order.test.ts` | others | 1 test | green | 39.7 | 48.7 |
+| `src/hands/messages.test.ts` | others | 23 tests | green | 19.8 | 22.3 |
+| `src/hands/rig.test.ts` | others | 12 tests | green | 10.0 | 18.1 |
+| `src/hands/tools.test.ts` | others | 12 tests | green | 2.0 | 2.6 |
+| `tests/hands/sheets.test.mjs` | others | 1 test | green | 0.7 | 5.2 |
+| `src/hands/built.test.ts` | others | 8 tests | green | 0.6 | 8.4 |
+| `src/hands/draw.test.ts` | others | 4 tests | green | 0.5 | 0.5 |
+| `src/hands/light.test.ts` | others | 2 tests | green | 0.3 | 3.4 |
+| `src/hands/config-paths.test.ts` | others | 3 tests | green | 0.2 | 0.3 |
+| `src/hands/reach.test.ts` | others | 2 tests | green | 0.2 | 0.2 |
+| `src/hands/standing.test.ts` | others | 2 tests | green | 0.2 | 0.3 |
+| `src/hands/duck.test.ts` | others | 1 test | green | 0.1 | 0.2 |
+| `src/hands/held-up.test.ts` | others | 5 tests | green | 0.1 | 0.1 |
+| `tests/hands/lines.test.mjs` | others | 1 test | green | 0.0 | 0.0 |
+| `tests/hands/once-more.test.mjs` | others | 6 tests | green | 0.0 | 0.0 |
+| `src/hands/found.test.ts` | others | 2 tests | green | 0.0 | 0.0 |
+
+20 s or more in this run: 12 of 27 files; in the whole suite: 13 of the hands' files. `tests/hands/reading.test.mjs`: 474.2 s in this run, 571.7 s in the whole suite.
+
+
 ## The deputy's note n3862: the whole suite on main's head, once (written 9:23 PM MT, Dec 10, 2026, from the clock)
 
 Written from the records in `records/n3862/` by `/tmp/next/mkpaper3862.py`; figures MEASURED on the hands' builder's machine unless they say STATED or UNKNOWN.

@@ -1,0 +1,44 @@
+import csv, subprocess, os
+R = '/home/user/workspace/hands-report-wt'
+D = R + '/records/n3886'
+S = R + '/records/n3862'
+rows = list(csv.reader(open(D + '/suite-file-seconds.tsv'), delimiter='\t'))[1:]
+suite = {r[2]: r for r in list(csv.reader(open(S + '/suite-file-seconds.tsv'), delimiter='\t'))[1:]}
+summ = open(D + '/suite-summary.tsv').read().split('\n')
+vit = [l.split('\t')[1] for l in summ if l.startswith('vitest\t')]
+now = subprocess.run(['date', '+%-I:%M %p'], env=dict(os.environ, TZ='America/Boise'), capture_output=True, text=True).stdout.strip()
+log = open(D + '/suite.log.txt').read().split('\n')
+o = []
+o.append("## The deputy's note n3886: the case of the dropped words in the emulator, mended on its own branch (ruling (a) of the lead; written %s MT, Dec 10, 2026, from the clock)\n" % now)
+o.append("THIS CHANGES WHAT A TEST PROVES: `tests/hands/dropped-emulator.test.mjs` held the far words at the height of his eyes; it now holds them `hands.build.wordsFarAboveEyesM` over that height, the tick's bound kept. It waits on its branch.\n")
+o.append("Written from the records in `records/n3886/` by `/tmp/next/mkpaper3886.py`; figures MEASURED on the hands' builder's machine unless they say STATED or UNKNOWN.\n")
+for k in ('HEAD:', 'COMMAND:', 'RC:', 'START:', 'BEFORE THE RUN:', 'WHERE:'):
+    for l in log[:12]:
+        if l.startswith(k): o.append('- ' + l)
+o.append('- ' + '; '.join(vit))
+o.append("- A first start at 9:26:22 PM with the four workers of the config brought the memory of the machine to 149 MB (four browsers at once) and was stopped by hand at 9:28:54 PM, RC 143, no file ended: `records/n3886/stopped-first-start.log.txt`. The run above has `--maxWorkers=2` and is otherwise the command of `npm test` with the two folders named.\n")
+o.append("### The changed line, word for word\n")
+o.append("Old (line 289 on main):\n")
+o.append("```\n      expect(Math.abs(farAt[1] - eyes[1]), `${farId}: at the height of his eyes`).toBeLessThanOrEqual(walked + 1e-9);\n```\n")
+o.append("New:\n")
+o.append("```\n      expect(Math.abs(farAt[1] - (eyes[1] + liftM)), `${farId}: ${liftM} m over the height of his eyes`).toBeLessThanOrEqual(walked + 1e-9);\n```\n")
+o.append("Before it, new, the number read from the config and held:\n")
+o.append("```\nconst LIFT_MOST_M = 0.05;\n    const liftM = config.hands.build.wordsFarAboveEyesM;\n    expect(liftM, 'hands.build.wordsFarAboveEyesM').toBeGreaterThanOrEqual(0);\n    expect(liftM, 'hands.build.wordsFarAboveEyesM: a larger lift comes to the lead first').toBeLessThanOrEqual(LIFT_MOST_M);\n```\n")
+o.append("The whole change: `records/n3886/mend.diff.txt` (one file, 14 lines in, 3 out; two comments beside the lines above).\n")
+o.append("Two lines that read against each other: \"it holds the number between 0 and 0.05\" (the lead's ruling, n3886) and \"Every number ... comes from `config/showcase.json`, read by code. Copy none of them into code or data as a literal.\" Taken: the ruling; 0.05 stands in the case as the case's own bound, under a comment that names the ruling, and the lift itself is read from the config.\n")
+o.append("What batch 35 changed in `src/hands/messages.test.ts` (commit 5bb610be9, 7 lines): in the case of the far row the two equalities stayed equalities, and each took the lift: the place of the far words went from `toEqual(wordsPlace(numbers, lies, from, false).p)` to that place with `buildOf(w.world).wordsFarAboveEyesM` added to its height, and their height from `toBe(eyeY)` to `toBe(eyeY + buildOf(w.world).wordsFarAboveEyesM)`.\n")
+o.append("### Counts and seconds by file (27 files; the seconds of the whole suite on main 930c193f2 beside them)\n")
+o.append("| file | group | cases | mark | seconds, this run (two workers) | seconds, whole suite (four workers) |")
+o.append("|---|---|---|---|---|---|")
+for r in sorted(rows, key=lambda r: -float(r[0])):
+    s = suite.get(r[2])
+    o.append("| `%s` | %s | %s | %s | %.1f | %s |" % (r[2], r[1], r[3].replace('|', ','), r[4], float(r[0]), ('%.1f' % float(s[0])) if s else 'UNKNOWN'))
+slow = [r for r in rows if float(r[0]) >= 20]
+slow2 = [f for f, s in suite.items() if '/hands/' in f and float(s[0]) >= 20]
+o.append("\n20 s or more in this run: %d of %d files; in the whole suite: %d of the hands' files. `tests/hands/reading.test.mjs`: %s s in this run, %s s in the whole suite.\n" % (len(slow), len(rows), len(slow2), next(('%.1f' % float(r[0]) for r in rows if r[2] == 'tests/hands/reading.test.mjs'), 'UNKNOWN'), '%.1f' % float(suite['tests/hands/reading.test.mjs'][0])))
+text = '\n'.join(o) + '\n'
+rep = open(R + '/report.md').read()
+mark = "## The deputy's note n3862: the whole suite"
+assert rep.count(mark) == 1 and "note n3886" not in rep
+open(R + '/report.md', 'w').write(rep.replace(mark, text + '\n' + mark))
+print(len(text), len(rows), len(slow), len(slow2))

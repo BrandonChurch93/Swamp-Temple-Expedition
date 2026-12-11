@@ -1,0 +1,51 @@
+diff --git a/tests/hands/dropped-emulator.test.mjs b/tests/hands/dropped-emulator.test.mjs
+index 0968c4a8d..11b468475 100644
+--- a/tests/hands/dropped-emulator.test.mjs
++++ b/tests/hands/dropped-emulator.test.mjs
+@@ -8,7 +8,8 @@
+ // has lain for messages.dropSeconds, above the thing and nowhere beside it, and the page's drawer draws that
+ // line in the session's next frame. Then the stick walks him on toward the first point of his path that lies
+ // more than messages.dropFarM from the thing: once he is further than that from it, the same words show once
+-// more, at messages.readDistanceM from his eyes, at the height of his eyes, toward the thing; the drawer draws
++// more, at messages.readDistanceM from his eyes, hands.build.wordsFarAboveEyesM over the height of his eyes,
++// toward the thing; the drawer draws
+ // that line too. He stops; the far line goes after the ticks its state names and does not come again as he
+ // walks on, while the line above the thing stays.
+ // Read from the page's state and from the drawer's own list of the lines it drew (info().scene.wordsDrawn),
+@@ -47,6 +48,11 @@ const TEST_MS = 600000;
+ const SMALLER = 8;
+ const small = { width: Math.round(config.formats.preview.width / SMALLER), height: Math.round(config.formats.preview.height / SMALLER) };
+ const RAD = Math.PI / 180;
++/**
++ * The most the far words may stand over his eyes before a lift comes to the lead first (the lead's ruling of
++ * Dec 10, 2026, 8:39 PM MT, the deputy's note n3886). The case's own bound, no number of the world.
++ */
++const LIFT_MOST_M = 0.05;
+ let server;
+ let launched;
+ const contexts = [];
+@@ -111,6 +117,10 @@ describe('the dropped words in a session of the headset emulator', () => {
+   it('show above a thing let go near once it has lain for messages.dropSeconds, and once more at reading distance toward it for a walker gone further than messages.dropFarM, and the drawer draws both lines', async () => {
+     const node = new Walk();
+     const n = buildOf(node.world);
++    // How far over his eyes the far words stand: read from the config, and held from 0 to the case's own most.
++    const liftM = config.hands.build.wordsFarAboveEyesM;
++    expect(liftM, 'hands.build.wordsFarAboveEyesM').toBeGreaterThanOrEqual(0);
++    expect(liftM, 'hands.build.wordsFarAboveEyesM: a larger lift comes to the lead first').toBeLessThanOrEqual(LIFT_MOST_M);
+     const tools = node.world.table.tools.filter((t) => t.mustCarry && t.ridesAt !== null);
+     const handOf = (tool) => config.hands.items[tool.id].hand;
+     const sideOfHand = (hand) => (hand === 'main' ? MAIN_HAND_SIDE : OTHER_HAND_SIDE);
+@@ -283,10 +293,11 @@ describe('the dropped words in a session of the headset emulator', () => {
+       const eyes = s.walker.head.p;
+       expect(onPlan(eyes, lies), `${farId}: the walker from the thing`).toBeGreaterThan(config.messages.dropFarM);
+       expect(onPlan(eyes, lies), `${farId}: it comes in the tick he passes messages.dropFarM, no later`).toBeLessThanOrEqual(config.messages.dropFarM + walked + 1e-9);
+-      // At reading distance from his eyes, at their height, within what he walks in a tick; toward the thing.
++      // At reading distance from his eyes, hands.build.wordsFarAboveEyesM over their height, within what he walks
++      // in a tick; toward the thing.
+       const farAt = wordsOf(s, farId).at;
+       expect(Math.abs(onPlan(farAt, eyes) - read), `${farId} is ${onPlan(farAt, eyes)} m from his eyes`).toBeLessThanOrEqual(walked + 1e-9);
+-      expect(Math.abs(farAt[1] - eyes[1]), `${farId}: at the height of his eyes`).toBeLessThanOrEqual(walked + 1e-9);
++      expect(Math.abs(farAt[1] - (eyes[1] + liftM)), `${farId}: ${liftM} m over the height of his eyes`).toBeLessThanOrEqual(walked + 1e-9);
+       const [toWords, toThing] = [farAt, lies].map((p) => headingOf(p[0] - eyes[0], p[2] - eyes[2]));
+       expect(Math.abs(((toWords - toThing + 540) % 360) - 180), `${farId}: toward the thing`).toBeLessThan(Math.atan2(walked, read) / RAD + 1e-6);
+       // The frame asked when the stick came to rest: the drawer drew the far line, and the line above the thing.

@@ -1,0 +1,139 @@
+WHO: hands_builder
+HEAD: 2bd35b758214fee9bbd17b3bd30c5f8b4bd43c3a (branch agent/hands-far-words-case: the lift's head 036162cda, main 1055f5aa5 merged in, the mend of the case; the deputy's note n3886)
+COMMAND: TMPDIR=/dev/shm/hands-suite/tmp npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs --maxWorkers=2 tests/hands src/hands
+RC: 0
+BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 0; free disk: 189M; free shared memory: 1871M
+START: 9:29:30 PM MT, Dec 10, 2026; END: 9:54:58 PM MT (from the clock)
+TREE AT THE START (git status --short): 
+WHERE: the repo tree checked out at that head, clean; out/work a link into /dev/shm/hands-suite/work, holding the builds the whole suite left of its red files; TMPDIR in shared memory too
+--- raw output (colour codes taken out; lines cut at 600 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/hands/dropped-emulator.test.mjs (1 test) 204280ms
+     ✓ show above a thing let go near once it has lain for messages.dropSeconds, and once more at reading distance toward it for a walker gone further than messages.dropFarM, and the drawer draws both lines  198074ms
+ ✓  others  tests/hands/desk-run.test.mjs (2 tests) 215694ms
+     ✓ a thing let go out of reach has no place, is not drawn and gets no words, and is back where its returnsTo says after messages.returnSeconds, drawn again, where a hand takes it  115076ms
+     ✓ the stone disc set down within reach gets no words while he cuts beside it, and its words messages.dropSeconds after the cut, above it, drawn by the drawer  93912ms
+stdout | tests/hands/reading-places.test.mjs > the dropped words read on the built page along the way, in the desktop view > stand above their thing, and above the water where it lies under it, whole in the frame and at 4.5 to 1 or more against the shadow round them, at the start of every unit where a hand holds a thing
+landing | landing.boat |  | no hand holds a thing here |  |  |  |  | 
+boardwalk.machete | boardwalk.curtain | down |  | false | 1.6649 | 0.0121 | 2333 | 13.0988
+boardwalk.lantern | boardwalk.curtain | down |  | false | 1.4255 | 0.0096 | 3020 | 14.1464
+crossing.machete | crossing.climb | down |  | true | 1.0318 | 0.0162 | 5644 | 13.8909
+crossing.lantern | crossing.climb | down |  | true | 1.0318 | 0.0112 | 5396 | 14.4755
+causeway.disc | causeway.flight | down |  | false | 1.1099 | 0.0192 | 4913 | 13.6388
+gate.disc | gate.vines | down |  | false | 1.5975 | 0.0354 | 2465 | 11.37
+logrun | logrun.sill |  | no hand holds a thing here |  |  |  |  | 
+roots.machete | roots.curtains | down |  | false | 1.6649 | 0.0853 | 1577 | 10.1631
+roots.lantern | roots.curtains | down |  | false | 1.4255 | 0.0285 | 2737 | 12.6663
+flooded.machete | flooded.foot | down |  | true | 0.9176 | 0.0133 | 7024 | 14.5278
+flooded.lantern | flooded.foot | down |  | true | 0.9176 | 0.0099 | 6699 | 14.8042
+sideroom.machete | sideroom.cell | down |  | false | 1.36 | 0.0129 | 3329 | 14.0561
+heart.machete | heart.chamber | down |  | true | 1.0402 | 0.0246 | 5555 | 13.2457
+escape.idol | escape.altar | lost | the thing is lost, not down: no words |  |  |  |  | 
+alligator |  |  | no such preset is built |  |  |  |  | 
+spider |  |  | no such preset is built |  |  |  |  | 
+hands |  |  | no such preset is built |  |  |  |  | 
+
+ ✓  others  tests/hands/reading-places.test.mjs (1 test) 439490ms
+     ✓ stand above their thing, and above the water where it lies under it, whole in the frame and at 4.5 to 1 or more against the shadow round them, at the start of every unit where a hand holds a thing  433727ms
+ ✓  others  tests/hands/lost-emulator.test.mjs (1 test) 166144ms
+     ✓ has no place, is not drawn and gets no words, and is back where its returnsTo says after messages.returnSeconds, drawn again, where a hand takes it  159958ms
+ ✓  others  tests/hands/disc-emulator.test.mjs (1 test) 149810ms
+     ✓ keeps its dropped words back while he stands at the vines with the blade in his hand, and shows them messages.dropSeconds after the cut and not sooner, above the disc, drawn by the page  146821ms
+ ✓  others  src/hands/far-words.test.ts (1 test) 93747ms
+   ✓ the far words of a thing that was let go do not lie across the thing, from where he stands and from further back  93744ms
+ ✓  others  tests/hands/arrive-emulator.test.mjs (1 test) 125416ms
+     ✓ sees no line of the shut way farther from its solid than messages.readDistanceM, and within it a line for each thing he left, with the words of its leftBehind, drawn by the page; the way stays shut  121016ms
+ ✓  others  src/hands/arm.test.ts (3 tests) 49037ms
+ ✓  others  src/hands/messages.test.ts (23 tests) 19799ms
+     ✓ stand a line's step apart where one would lie over the other: the line of the thing farther from his eyes is lifted straight up, and no line lies across a thing he must take  782ms
+     ✓ are placed when he comes within messages.readDistanceM of the solid that shuts it, before that solid where he looks as he comes, and not when the table steps into the state before it  880ms
+     ✓ name each thing the walker lacks: left behind for one never taken, the dropped words at once for one let go, none for one out of reach or with the walker  1417ms
+     ✓ stand one over the other in every pair, a line's step between, also where they would stand side by side: dropped with left behind, dropped with dropped, and clear of every solid  923ms
+     ✓ nearer than messages.readDistanceM keep their size in his view, move with no jump, stand no nearer than hands.build.wordsNearLeastM in open air, and before the solid's face, drawn and whole in his view, where he comes nearer to it than that  11344ms
+     ✓ go to a place that moved at hands.build.wordsMoveMps and no faster: a line that stood behind the solid comes before it tick by tick, with no jump, and then stands  1455ms
+     ✓ are brought before a solid: a line whose end would stand in the solid that shuts the way is nearer to him than reading distance, on his way to the thing, and clear  1596ms
+     ✓ are not made while the walker stands, are made as he walks, and are at every tick of a walk with a thing let down what making them at that tick gives  416ms
+stdout | src/hands/order.test.ts > every thing is taken by closed grips, first in the state it is found in and in the order of the walk, and none is left behind
+The order of the take (41152 ticks, 53 states of the table passed, the last is escape.away):
+tick 1766, landing.dock: the machete goes from found to hand (held by main; grips closed: main)
+tick 2017, landing.dock: the lantern goes from found to hand (held by other; grips closed: other)
+tick 7506, crossing.shallows: the machete goes from hand to rides
+tick 7578, crossing.shallows: the lantern goes from hand to rides
+tick 8410, crossing.shallows: the disc goes from found to hand (held by main and other; grips closed: main and other)
+tick 9312, causeway.vines: the disc goes from hand to down
+tick 9409, causeway.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 9751, causeway.open: the machete goes from hand to rides
+tick 10172, causeway.open: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 11593, gate.vines: the disc goes from hand to down
+tick 11713, gate.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 12073, gate.socket: the machete goes from hand to rides
+tick 12923, gate.socket: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 13257, gate.fitted: the disc goes from hand to done
+tick 14182, logrun.sill: the machete goes from rides to hand (held by main; grips closed: main)
+tick 14248, logrun.sill: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 24852, flooded.foot: the lantern goes from hand to rides
+tick 32702, heart.freed: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 34016, heart.freed: the lantern goes from hand to rides
+tick 34102, heart.freed: the machete goes from hand to rides
+tick 34272, escape.altar: the idol goes from found to hand (held by main; grips closed: main)
+
+ ✓  others  src/hands/order.test.ts (1 test) 39738ms
+   ✓ every thing is taken by closed grips, first in the state it is found in and in the order of the walk, and none is left behind  39737ms
+ ✓  others  src/hands/built.test.ts (8 tests) 571ms
+     ✓ counts the stone disc and the idol among them: a plain thing the config names a file for is drawn as that file at the thing's pose, and one it names none for stays a grey stand-in; the disc fills the round of its solid in the layout, its lugs on its face at the rim, and its upper face is carved: a boss in the middle, rings and pits cut under the face; the idol stands inside its solid, on its floor  398ms
+ ✓  others  tests/hands/sheets.test.mjs (1 test) 677ms
+     ✓ lie the way up the look reads a sheet, row 0 of the file at v = 1: the corners of every face lie on its drawn places, and fewer of them on the sheet's empty ground than with the sheet turned over  675ms
+stdout | src/hands/light.test.ts > the carried light > is the flame of the lantern where the state has it: in the hand, on the belt, on the post's hook, lying; and nowhere while the state has no place for the lantern
+the carried light, by the lantern's place, walker's feet at [3.1,-1.1,67.611]: {"found":[3.586,-0.13,64.286],"hand":[2.907,0.029,67.293],"rides":[2.901,-0.376,67.593],"down":[3.131,-0.996,67.262],"lost":null,"done":null}; the flame in its file [0,-0.196,0]
+
+stdout | src/hands/light.test.ts > the carried light > rides on a walker who stands at a place in plan: in the hand that carries the lantern, at rest, at each camera of the layout that stands over a floor
+the carried light on a walker who stands at each camera of the layout (hand "other", at rest): {"01 The landing":{"camera":[2.575,0.488,67.611],"floorY":-1.1,"yawDeg":-4.4,"light":[2.378,0.029,67.295],"overTheFloorM":1.129},"02 The broken boardwalk":{"camera":[0.508,0.55,42.6],"floorY":-0.7,"yawDeg":-0.3,"light":[0.29,0.429,42.299],"overTheFloorM":1.129},"LOOK The boardwalk before the break (look pick R2 A2)":{"camera":[-0.032,0.55,46],"floorY":-0.7,"yawDeg":0,"light":[-0.252,0.429,45.7],"overTheFloorM":1.129},"03 The crossing":{"camera":[-0.006,1.171,37],"floorY":-2.2,"yawDeg":0,"light":[-0.2
+
+ ✓  others  src/hands/light.test.ts (2 tests) 315ms
+     ✓ is the flame of the lantern where the state has it: in the hand, on the belt, on the post's hook, lying; and nowhere while the state has no place for the lantern  300ms
+ ✓  others  src/hands/tools.test.ts (12 tests) 2012ms
+     ✓ is where the table says, at every state of the table and in every place the table can have it  780ms
+     ✓ reports, at every state of the table, the one act a hand does there and no other: a taking only where the table has one  961ms
+ ✓  others  src/hands/draw.test.ts (4 tests) 453ms
+ ✓  others  src/hands/config-paths.test.ts (3 tests) 214ms
+stdout | src/hands/standing.test.ts > the hands on a walker who stands at a place in plan > are drawn on him: the hands at rest, what he holds in them, what rides on his belt, the sheath and the hook; what waits or lies stays in the world; and without a place the list is the state's own
+the hands on a walker who stands at each camera of the layout, both things in a hand: {"01 The landing":{"hands":{"main":[2.817,0.25,67.329],"other":[2.378,0.25,67.295]},"sheathMouth":[2.774,-0.15,67.626],"beltHook":[2.376,-0.15,67.596],"flameInHand":[2.378,0.029,67.295]},"02 The broken boardwalk":{"hands":{"main":[0.73,0.65,42.301],"other":[0.29,0.65,42.299]},"sheathMouth":[0.708,0.25,42.601],"beltHook":[0.308,0.25,42.599],"flameInHand":[0.29,0.429,42.299]},"LOOK The boardwalk before the break (look pick R2 A2)":{"hands":{"main":[0.188,0.65,45.7],"other":[-0.252,0.65,45.7]},"sheathMouth":[0.1
+
+stdout | src/hands/standing.test.ts > the hands on a walker who stands at a place in plan > names what is not on him: a thing that waits or lies where the state has it, and the hook on the post; never a hand, a thing in a hand, a thing that rides, the sheath or the hook on the belt
+what is not on the walker, both things that ride in the same place of the table: {"found":["hands.machete","hands.postHook","hands.lantern","hands.disc","hands.idol"],"hand":["hands.postHook","hands.disc","hands.idol"],"rides":["hands.postHook","hands.disc","hands.idol"],"down":["hands.machete","hands.postHook","hands.lantern","hands.disc","hands.idol"],"lost":["hands.postHook","hands.disc","hands.idol"],"done":["hands.postHook","hands.disc","hands.idol"]}
+
+ ✓  others  src/hands/standing.test.ts (2 tests) 191ms
+ ✓  others  src/hands/reach.test.ts (2 tests) 200ms
+ ✓  others  src/hands/rig.test.ts (12 tests) 9996ms
+     ✓ are, for each tier the config names, the files their record names, byte for byte, and the same hand as the full file: the same bones at the same rest, bound the same way, one skin of the same material that lies on the full skin and hangs from the same bones, with fewer triangles  4325ms
+     ✓ is in every file, the full and the lighter alike, as one float a point under the name the look reads, as its record has it: darker than the surface in some places and paler in others, the same on both hands, and a lighter file holds no tone its full file does not  1095ms
+     ✓ is one sheet, its colour and its height, found by the skin's name in the table of the hands' folder as the look reads sheets; each picture is the file its record names, byte for byte, and a square; every file of the two hands, the full and the lighter, wears that one name, lies inside the square, fills it well and lies on the same places of it  3298ms
+     ✓ is in every file, the full and the lighter alike, as one float a point under the one name its record has, from 0 (thick) to 1 (thin), as the record has it: the fingers' ends are thin and the hand as a whole is not, and both hands hold the same  1049ms
+stdout | src/hands/duck.test.ts > the walker's arm while he ducks > comes into his view from below or from the side, its end outside his view and its elbow below his eyes, at every eye height from standing down to the lowered head, each hand, free and holding
+the walker's arm while he ducks: 468 hand-poses looked at, at 13 eye heights from 1.65 m down to 0.6 m over his feet; with the wrist in view 286; faults 0; the blade machete, the light lantern
+
+ ✓  others  src/hands/duck.test.ts (1 test) 141ms
+ ✓  others  src/hands/held-up.test.ts (5 tests) 66ms
+ ✓  others  tests/hands/lines.test.mjs (1 test) 31ms
+ ✓  others  tests/hands/once-more.test.mjs (6 tests) 8ms
+ ✓  others  src/hands/found.test.ts (2 tests) 5ms
+ ✓  pages  tests/hands/reading.test.mjs (1 test) 474244ms
+     ✓ stand whole in the frame, the start messages at messages.readDistanceM and the dropped words above their thing, their letters drawn from end to end where the state has them, as high as the engine's key gives, and at 4.5 to 1 or more against the shadow round them  470416ms
+ ✓  pages  tests/hands/page.test.mjs (3 tests) 163608ms
+     ✓ take the machete and the lantern at the dock and put them where they ride, in the state the page gives  65628ms
+     ✓ are taken and put away by the mouse and the keys of a desktop alone: W walks to the dock, the mouse turns to the post, E and Q aim a hand, the wheel reaches, a press closes and opens  4172ms
+     ✓ are taken and put away in the headset emulator: the stick walks to the dock, each controller is held at its tool, a squeeze takes it, and let go where it rides it is put away  90520ms
+ ✓  pages  tests/hands/emulator.test.mjs (1 test) 114695ms
+     ✓ stand in the picture of a session, each start message in rows of its own and brighter than its ground, and the stills kept beside this test are that picture  111274ms
+
+ Test Files  27 passed (27)
+      Tests  101 passed (101)
+   Start at  04:29:32
+   Duration  1526.03s (transform 2.76s, setup 0ms, import 18.74s, tests 2270.58s, environment 3ms)
+
+--- the tree after, 9:54:58 PM MT ---
+2bd35b758214fee9bbd17b3bd30c5f8b4bd43c3a
+2889M  189M 
+hands parts scratch sound test-page test-site tests tmp walk 
