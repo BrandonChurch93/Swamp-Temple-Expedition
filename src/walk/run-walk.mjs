@@ -32,7 +32,7 @@
 //                     person: the take he follows goes at that share of its pace while his world goes on at its
 //                     own; where he is set back he goes on from there; it names each set-back and where he ends.
 //                     With --stands as well only the ticks the take's walker stands are slowed: he walks as it walks.
-//                     With --page (./person-page.mjs) his keys and mouse of every tick are sent as the browser's
+//                     With --page (tests/walk/person-page.mjs) his keys and mouse of every tick are sent as the browser's
 //                     own events to a page of the built site (dist/: run `npx vite build` first) in capture
 //                     mode, the clock stepped a tick at a time, and the page's state is read by code after
 //                     every tick and held against node's. It ends 0 when the page's walker stood where node's
@@ -127,7 +127,7 @@ if (flags.person) {
     const way = flags.keys === true ? { keys: { pageWidthPx: module.PERSON_PAGE.widthPx, pageHeightPx: module.PERSON_PAGE.heightPx } } : {};
     if (flags.page === true) {
       const person = module.personCallsOf(root, list, way);
-      const { drivePage } = await import('./person-page.mjs');
+      const { drivePage } = await import('../../tests/walk/person-page.mjs');
       const lines = [];
       const say = (line) => { lines.push(line); console.log(line); };
       say('WHO walk_builder');

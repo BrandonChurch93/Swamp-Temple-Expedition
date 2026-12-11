@@ -1,13 +1,15 @@
-// A person at the desktop on a page of the built site (./person.ts, ./play-node.ts personCallsOf): the follower's
+// A person at the desktop on a page of the built site (src/walk/person.ts, src/walk/play-node.ts personCallsOf): the follower's
 // keys, mouse, wheel and buttons of every tick are sent to the page as the browser's own key and mouse events;
 // the page's own desktop device (src/capture/desktop.ts) makes the inputs of them; the page is the built site
 // (dist/) in capture mode, whose clock this steps a tick at a time (window.showcase.step); and after every tick
 // the page's state is read by code (window.showcase.state) and held against the state the same keys and mouse
 // brought the walker to by node. It ends 0 when the page's walker stood where node's stood at every tick read and
 // ended in the take's last state.
-// By keys (person.run.pointer, ./person.ts PersonWay): the window is the page he keeps his pointer on, the pointer
+// By keys (person.run.pointer, src/walk/person.ts PersonWay): the window is the page he keeps his pointer on, the pointer
 // is laid in its middle and goes nowhere but where his moves carry it; a move that would leave the window is a
 // fault and ends the run: nothing goes round the edge.
+// It lies here and not in src/walk, whose files load with no drawing and read no page (src/walk/ids.test.ts):
+// this one drives a browser. npm run walk -- --person --page (src/walk/run-walk.mjs) runs it.
 // No picture is taken and none is opened; nothing is drawn to a file. It is a proof of the stepped clock: the
 // live clock is not proved here.
 import { execSync } from 'node:child_process';

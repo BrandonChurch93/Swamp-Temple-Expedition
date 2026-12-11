@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch54 is on `main`; batch55 is not cut.
+- Open step: batches: batch57 is on `main`; batch58 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3013,6 +3013,10 @@ none
 - Dec 10, 2026, 8:20 PM MT: Landed, by addendum 019: batch 53, agent/core-quiet-probe d5b879468 merged into main: engine's quiet probe: where a frame forbids xr-spatial-tracking the browser is not asked
 - Dec 10, 2026, 8:22 PM MT: Landed, by addendum 019: batch 54, agent/creatures-fight 49bc16cc3 merged into main: creatures' mend of the spider's red: the wait and the spider's own rear run only for one who gives nothing
 - Dec 10, 2026, 8:38 PM MT: Recorded, on the lead's word of 8:01 PM MT: a Decisions line for units.landing.build.boatWayM 0.5 of batch 51, a playability stand-in beside the hull's width.
+- Dec 10, 2026, 8:57 PM MT: Landed, by addendum 019: batch 55, agent/tools-hint-keys 2d7c9f16c merged into main: tools' two tells on the hint line, stand-ins: each by its own case, the 33 rows' case unchanged
+- Dec 10, 2026, 8:58 PM MT: Landed, by addendum 019: batch 56, agent/scenes-near-sidestep 764ea43ac merged into main: near's case of the sidestep: a person by his keys alone steps aside of a hanging log and comes out
+- Dec 10, 2026, 8:59 PM MT: Landed, by addendum 019: batch 57, agent/walk-turn-keys 5f7abbf85 merged into main: walk's person is handed the keys' share of a turn as the page hands it; no old case moved
+- Dec 10, 2026, 9:00 PM MT: Recorded, on the lead's word of 8:36 PM MT: tests/QUICK-SET.txt, the gate beside each group, and tests/SLOW-SET.txt with measured seconds; a test file in neither fails the gate.
 
 ## From planning (Dec 1, 2026)
 

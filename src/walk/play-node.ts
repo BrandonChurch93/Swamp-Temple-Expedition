@@ -243,7 +243,7 @@ export interface PersonTick {
 }
 
 /**
- * The follower beside the whole take, tick by tick, for a page (./person-page.mjs): every thing he does at the
+ * The follower beside the whole take, tick by tick, for a page (tests/walk/person-page.mjs): every thing he does at the
  * device, in its order, and the state it brings his walker to here, by node. A page driven with the same keys and
  * mouse is held against it.
  */
