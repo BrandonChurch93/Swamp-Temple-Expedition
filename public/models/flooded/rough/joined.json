@@ -1,0 +1,89 @@
+{
+ "unit": "flooded",
+ "seed": 1936,
+ "blender": "4.5.17 LTS",
+ "frame": "the frame of world/layout.json, metres, +y up; every file stands at its place with no pose",
+ "parts": [
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-1",
+   "file": "floor-joined-where-the-layout-lists-none-1.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 3024,
+   "sha256": "9609d1e27e41d88642073b5ec7551de5c91b15ff5c8f22cd46a926c9eca5a744"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-2",
+   "file": "floor-joined-where-the-layout-lists-none-2.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 3024,
+   "sha256": "fb4ba41ba5bb8e560c186aa670f96f02fa07bcd597530810ce21b0eaf690527d"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+   "file": "floor-joined-where-the-layout-lists-none-3.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 12,
+   "bytes": 3040,
+   "sha256": "1c790e9c22176228014c165882fc870f31021af1ee290ddd709c859c58799e83"
+  }
+ ],
+ "held": [],
+ "maps": {},
+ "triangles": 36,
+ "dressing": [],
+ "stone": {
+  "solids": 0,
+  "blocks": 0,
+  "leftOpen": [],
+  "plain": 3,
+  "joined": [
+   {
+    "name": "Floor joined where the layout lists none, 1",
+    "centre": [
+     0,
+     -1.25,
+     -28.33409090909091
+    ],
+    "size": [
+     1.2,
+     2.5,
+     0.6772727272727301
+    ]
+   },
+   {
+    "name": "Floor joined where the layout lists none, 2",
+    "centre": [
+     0,
+     -2.25,
+     -31.722727272727276
+    ],
+    "size": [
+     1.2,
+     0.5,
+     0.3909090909090914
+    ]
+   },
+   {
+    "name": "Floor joined where the layout lists none, 3",
+    "centre": [
+     0,
+     -2.35,
+     -39.24285714285715
+    ],
+    "size": [
+     1.2,
+     0.2999999999999998,
+     0.7142857142857124
+    ]
+   }
+  ]
+ }
+}
