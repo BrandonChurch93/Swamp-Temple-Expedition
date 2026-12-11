@@ -5,7 +5,9 @@
 // state, and nothing of a kept take moves, which holds inputs and never a key.
 //
 // What is read here, by name:
-//   - the config's key `engine.desktopKeyTurnDegreesPerSecond` (config/showcase.json) and `clock.tickHz`;
+//   - the config's key `walk.turn.smoothDegreesPerSecond` (config/showcase.json), the rate of the walker's
+//     smooth turning, and `clock.tickHz`. No key is new: a key of its own would be one more in the cut of the
+//     config the page carries, which the bound of src/core/page-config.test.ts has no room for;
 //   - the engine's `DesktopDevice`, `DESKTOP_KEYS`, `keyLines`, `TURN_LEFT_KEY`, `TURN_RIGHT_KEY` and
 //     `keyTurnPerTick` of src/capture/desktop.ts: the device is handed `keyTurnDegreesPerTick`, the rate over the
 //     tick rate, and reads no clock;
@@ -18,9 +20,9 @@ import { readRawConfig } from '../../src/core/config-facts.ts';
 import { DESKTOP_KEYS, DesktopDevice, keyLines, keyTurnPerTick, TURN_LEFT_KEY, TURN_RIGHT_KEY, type DesktopNumbers } from '../../src/capture/desktop.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
-const config = readRawConfig(ROOT) as { walk: { eyeHeightM: number }; clock: { tickHz: number }; engine: Record<string, number | string> };
+const config = readRawConfig(ROOT) as { walk: { eyeHeightM: number; turn: { smoothDegreesPerSecond: number } }; clock: { tickHz: number }; engine: Record<string, number | string> };
 const engine = config.engine as Record<string, number>;
-const RATE = engine.desktopKeyTurnDegreesPerSecond;
+const RATE = config.walk.turn.smoothDegreesPerSecond;
 const TICK_HZ = config.clock.tickHz;
 const old: DesktopNumbers = {
   eyeHeightM: config.walk.eyeHeightM,
@@ -39,13 +41,12 @@ const numbers = { ...old, keyTurnDegreesPerTick: keyTurnPerTick(RATE, TICK_HZ) }
 const device = () => new DesktopDevice(numbers);
 
 describe('turning by keys at a desktop', () => {
-  it('reads its rate from one key of the config, a number above 0 with a note, that the page carries', () => {
+  it('reads its rate from one key of the config, a number above 0 that the page carries: the rate of smooth turning', () => {
     expect(typeof RATE).toBe('number');
     expect(RATE).toBeGreaterThan(0);
-    expect(typeof config.engine.desktopKeyTurnDegreesPerSecondNote).toBe('string');
-    expect(readFileSync(resolve(ROOT, 'src/core/page-config.ts'), 'utf8')).toContain("'engine.desktopKeyTurnDegreesPerSecond': 'number'");
+    expect(readFileSync(resolve(ROOT, 'src/core/page-config.ts'), 'utf8')).toContain("'walk.turn.smoothDegreesPerSecond': 'number'");
     expect(keyTurnPerTick(RATE, TICK_HZ)).toBeCloseTo(RATE / TICK_HZ, 12);
-    expect(readFileSync(resolve(ROOT, 'src/capture/interface.ts'), 'utf8')).toContain('keyTurnDegreesPerTick: keyTurnPerTick(config.engine.desktopKeyTurnDegreesPerSecond, config.clock.tickHz)');
+    expect(readFileSync(resolve(ROOT, 'src/capture/interface.ts'), 'utf8')).toContain('keyTurnDegreesPerTick: keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, config.clock.tickHz)');
   });
 
   it('the left key turns the view to the left by the rate over the tick rate at every tick it is held, and the right key to the right', () => {
