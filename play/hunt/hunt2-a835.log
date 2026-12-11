@@ -1,0 +1,21 @@
+WHO scenes_near_builder
+HEAD f4be589b9cfe6b5724f8ab36e16ead31f271034b (built: /home/user/workspace/ste-pairs/dist)
+COMMAND node out/work/near/band/hunt2.mjs /home/user/workspace/ste/out/work/near/band/hunt2-a835.json /home/user/workspace/ste-pairs/dist 835 1500000 40 '' 
+START Fri Dec 11 16:16:44 MST 2026
+n	label	seconds	readyState	page	loading line	list	flash opacity	scroll/window height	canvas box and buffer	ratio	most white share from row 600 @ y	rows over half white (whole window)	least-channel mean beside the list: above|band rows 694-746|below	the same under the list	elements under the five points at row 720	fault
+0	load	0.0		-	-	-	-	-	-		0@null	[]	0|0|0	0|0|0	-	facts: page.evaluate: Execution context was destroyed, most likely because of a navigation
+1	load	0.5	complete	-	loading[0,100.19,1280,155.19]	-	flash 0	835/835	0,57.5,1280,777.5 buf 1280x720	1	0@null	[]	0|0|0	0|0|0	canvas#view < div#stage < body < html	
+2	load	1.0	complete	-	loading[0,100.19,1280,155.19]	-	flash 0	835/835	0,57.5,1280,777.5 buf 1280x720	1	0@null	[]	0|0|0	0|0|0	canvas#view < div#stage < body < html	
+3	load	1.5	complete	-	loading[0,100.19,1280,155.19]	-	flash 0	835/835	0,57.5,1280,777.5 buf 1280x720	1	0@null	[]	0|0|0	0|0|0	canvas#view < div#stage < body < html	
+4	load	2.0	complete	-	loading[0,100.19,1280,155.19]	-	flash 0	835/835	0,57.5,1280,777.5 buf 1280x720	1	0@null	[]	0|0|0	0|0|0	canvas#view < div#stage < body < html	
+5	load	2.5	complete	-	loading[0,100.19,1280,155.19]	-	flash 0	835/835	0,57.5,1280,777.5 buf 1280x720	1	0@null	[]	0|0|0	0|0|0	canvas#view < div#stage < body < html	
+6	load	3.0	complete	-	loading[0,100.19,1280,155.19]	-	flash 0	835/835	0,57.5,1280,777.5 buf 1280x720	1	0@null	[]	65.1|55.6|45.8	32.3|28.1|22.6	canvas#view < div#stage < body < html	
+7	load	23.0	complete	8 fr 1280x835	loading[0,100.19,1280,155.19]	keys	flash 0	835/835	0,0,1280,835 buf 1280x835	1	0@null	[]	47.6|46.9|43.1	25.4|23.9|19.7	canvas#view < div#stage < body < html	
+8	load	162.4	complete	25 fr 1280x835	loading[0,100.19,1280,155.19]	keys	flash 0	835/835	0,0,1280,835 buf 1280x835	1	0@null	[]	33.3|31.2|27.6	22.1|18.8|15.2	canvas#view < div#stage < body < html	
+9	load	268.5	complete	32 fr 1280x835	loading[0,100.19,1280,155.19]	keys	flash 0	835/835	0,0,1280,835 buf 1280x835	1	0@null	[]	33.4|32.6|28.1	22.1|18.8|14.8	canvas#view < div#stage < body < html	
+10	load	361.1	complete	38 fr 1280x835	-	keys	flash 0	835/835	0,0,1280,835 buf 1280x835	1	0@null	[]	34.5|31.4|28.4	21.8|19|14.8	canvas#view < div#stage < body < html	
+11	after the load ended	445.8	complete	45 fr 1280x835	-	keys	flash 0	835/835	0,0,1280,835 buf 1280x835	1	0@null	[]	33.8|31.6|26.2	21.9|19.1|15	canvas#view < div#stage < body < html	
+WHOLE PAGE [{"label":"early in the load","atMs":1185,"size":[1280,835],"overHalf":[],"widest":{"y":null,"share":0},"mostFrom600":{"y":null,"share":0},"band":{"underList":0,"beside":0},"above":{"underList":0,"beside":0},"below":{"underList":0,"beside":0}},{"label":"the page's own object stands, the world not yet","atMs":141488,"size":[1280,835],"overHalf":[],"widest":{"y":206,"share":0.0594},"mostFrom600":{"y":null,"share":0},"band":{"underList":18.8,"beside":29.7},"above":{"underList":21.7,"beside":32.5},"below":{"underList":15.6,"beside":26.8}},{"label":"after the load ended","atMs":553012,"size":[1280,835],"overHalf":[],"widest":{"y":230,"share":0.0711},"mostFrom600":{"y":null,"share":0},"band":{"underList":19.1,"beside":31.7},"above":{"underList":21.9,"beside":32.8},"below":{"underList":15.1,"beside":27.1}}]
+LOAD ENDED true ms 442771 samples 12 said ["warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent."]
+RC 0
+END Fri Dec 11 16:26:12 MST 2026
