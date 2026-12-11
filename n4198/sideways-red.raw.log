@@ -1,0 +1,92 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/escape/gap-sideways.test.ts[2m > [22m[2mthe walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12)[2m > [22m[2mat 90 degrees on both sides none is set back; each that stands is of kind A, B or C, and no more of a kind than was measured
+[22m[39mGAP-SIDEWAYS 54 walks from 27 places: 0 through, 0 set back, 54 stand: A 27, B 22, C 5, none of the three 0
+
+[90mstdout[2m | src/scenes/escape/gap-sideways.test.ts[2m > [22m[2mthe walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12)[2m > [22m[2mnobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides
+[22m[39mGAP-SIDEWAYS 13 places where one stands, 455 walks from them: 23 not through
+GAP-SIDEWAYS from 0.20 m beside, 1.20 m inside, at 85 degrees: stands at 2.33 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.30 m beside, 1.20 m inside, at 50 degrees: stands at 2.33 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.30 m beside, 1.20 m inside, at 80 degrees: stands at 2.32 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.30 m beside, 1.20 m inside, at 85 degrees: stands at 2.32 m beside, 0.73 m inside
+GAP-SIDEWAYS from 2.29 m beside, 1.20 m inside, at 50 degrees: stands at 2.33 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.29 m beside, 1.20 m inside, at 70 degrees: stands at 2.32 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.29 m beside, 1.20 m inside, at 75 degrees: stands at 2.32 m beside, 0.73 m inside
+GAP-SIDEWAYS from 2.29 m beside, 1.20 m inside, at 80 degrees: stands at 2.32 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.29 m beside, 1.20 m inside, at 85 degrees: stands at 2.32 m beside, 0.73 m inside
+GAP-SIDEWAYS from 0.21 m beside, 1.20 m inside, at 80 degrees: stands at 2.33 m beside, 0.74 m inside
+GAP-SIDEWAYS from 0.21 m beside, 1.20 m inside, at 85 degrees: stands at 2.33 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.32 m beside, 0.75 m inside, at 60 degrees: stands at 2.32 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.32 m beside, 0.75 m inside, at 65 degrees: stands at 2.32 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.32 m beside, 0.75 m inside, at 70 degrees: stands at 2.32 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.32 m beside, 0.75 m inside, at 75 degrees: stands at 2.32 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.32 m beside, 0.75 m inside, at 80 degrees: stands at 2.32 m beside, 0.73 m inside
+GAP-SIDEWAYS from 2.32 m beside, 0.75 m inside, at 85 degrees: stands at 2.32 m beside, 0.73 m inside
+GAP-SIDEWAYS from 2.31 m beside, 0.75 m inside, at 60 degrees: stands at 2.33 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.31 m beside, 0.75 m inside, at 65 degrees: stands at 2.33 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.31 m beside, 0.75 m inside, at 70 degrees: stands at 2.33 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.31 m beside, 0.75 m inside, at 75 degrees: stands at 2.33 m beside, 0.74 m inside
+GAP-SIDEWAYS from 2.31 m beside, 0.75 m inside, at 80 degrees: stands at 2.33 m beside, 0.73 m inside
+GAP-SIDEWAYS from 2.31 m beside, 0.75 m inside, at 85 degrees: stands at 2.33 m beside, 0.74 m inside
+
+[90mstdout[2m | src/scenes/escape/gap-sideways.test.ts[2m > [22m[2mthe walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12)[2m > [22m[2mfails on a broken copy: where the side names no point, some heading from one of those places leaves him standing
+[22m[39mGAP-SIDEWAYS in the copy whose side names no point: 149 not through of 455
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/escape/gap-sideways.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 44020[2mms[22m[39m
+     [32m✓[39m at 90 degrees on both sides none is set back; each that stands is of kind A, B or C, and no more of a kind than was measured[32m 11[2mms[22m[39m
+     [33m[2m✓[22m[39m by the keys a visitor has: facing the gap, a sidestep key held alone ends where W ends at 90 degrees [33m 2230[2mms[22m[39m
+[31m     [31m×[31m nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides[39m[33m 16819[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing [33m 24958[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/escape/gap-sideways.test.ts[2m > [22mthe walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12)[2m > [22mnobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides
+[31m[1mAssertionError[22m: expected [ …(23) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "from 0.20 m beside, 1.20 m inside, at 85 degrees: stands at 2.33 m beside, 0.74 m inside",[39m
+[31m+   "from 2.30 m beside, 1.20 m inside, at 50 degrees: stands at 2.33 m beside, 0.74 m inside",[39m
+[31m+   "from 2.30 m beside, 1.20 m inside, at 80 degrees: stands at 2.32 m beside, 0.74 m inside",[39m
+[31m+   "from 2.30 m beside, 1.20 m inside, at 85 degrees: stands at 2.32 m beside, 0.73 m inside",[39m
+[31m+   "from 2.29 m beside, 1.20 m inside, at 50 degrees: stands at 2.33 m beside, 0.74 m inside",[39m
+[31m+   "from 2.29 m beside, 1.20 m inside, at 70 degrees: stands at 2.32 m beside, 0.74 m inside",[39m
+[31m+   "from 2.29 m beside, 1.20 m inside, at 75 degrees: stands at 2.32 m beside, 0.73 m inside",[39m
+[31m+   "from 2.29 m beside, 1.20 m inside, at 80 degrees: stands at 2.32 m beside, 0.74 m inside",[39m
+[31m+   "from 2.29 m beside, 1.20 m inside, at 85 degrees: stands at 2.32 m beside, 0.73 m inside",[39m
+[31m+   "from 0.21 m beside, 1.20 m inside, at 80 degrees: stands at 2.33 m beside, 0.74 m inside",[39m
+[31m+   "from 0.21 m beside, 1.20 m inside, at 85 degrees: stands at 2.33 m beside, 0.74 m inside",[39m
+[31m+   "from 2.32 m beside, 0.75 m inside, at 60 degrees: stands at 2.32 m beside, 0.74 m inside",[39m
+[31m+   "from 2.32 m beside, 0.75 m inside, at 65 degrees: stands at 2.32 m beside, 0.74 m inside",[39m
+[31m+   "from 2.32 m beside, 0.75 m inside, at 70 degrees: stands at 2.32 m beside, 0.74 m inside",[39m
+[31m+   "from 2.32 m beside, 0.75 m inside, at 75 degrees: stands at 2.32 m beside, 0.74 m inside",[39m
+[31m+   "from 2.32 m beside, 0.75 m inside, at 80 degrees: stands at 2.32 m beside, 0.73 m inside",[39m
+[31m+   "from 2.32 m beside, 0.75 m inside, at 85 degrees: stands at 2.32 m beside, 0.73 m inside",[39m
+[31m+   "from 2.31 m beside, 0.75 m inside, at 60 degrees: stands at 2.33 m beside, 0.74 m inside",[39m
+[31m+   "from 2.31 m beside, 0.75 m inside, at 65 degrees: stands at 2.33 m beside, 0.74 m inside",[39m
+[31m+   "from 2.31 m beside, 0.75 m inside, at 70 degrees: stands at 2.33 m beside, 0.74 m inside",[39m
+[31m+   "from 2.31 m beside, 0.75 m inside, at 75 degrees: stands at 2.33 m beside, 0.74 m inside",[39m
+[31m+   "from 2.31 m beside, 0.75 m inside, at 80 degrees: stands at 2.33 m beside, 0.73 m inside",[39m
+[31m+   "from 2.31 m beside, 0.75 m inside, at 85 degrees: stands at 2.33 m beside, 0.74 m inside",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/escape/gap-sideways.test.ts:[2m202:17[22m[39m
+    [90m200|[39m     console.log(`GAP-SIDEWAYS ${stood.length} places where one stands,…
+    [90m201|[39m     [35mfor[39m ([35mconst[39m b [35mof[39m bad) console[33m.[39m[34mlog[39m([32m`GAP-SIDEWAYS [39m[36m${[39mb[36m}[39m[32m`[39m)[33m;[39m
+    [90m202|[39m     [34mexpect[39m(bad)[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                 [31m^[39m
+    [90m203|[39m   })[33m;[39m
+    [90m204|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 20:22:50
+[2m   Duration [22m 49.18s[2m (transform 707ms, setup 0ms, import 4.64s, tests 44.02s, environment 0ms)[22m
+

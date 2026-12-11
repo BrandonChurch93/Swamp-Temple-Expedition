@@ -1,0 +1,22 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/escape/gap-sideways.test.ts[2m > [22m[2mthe walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12)[2m > [22m[2mat 90 degrees on both sides none is set back; each that stands is of kind A, B or C, and no more of a kind than was measured
+[22m[39mGAP-SIDEWAYS 54 walks from 27 places: 0 through, 0 set back, 54 stand: A 27, B 22, C 5, none of the three 0
+
+[90mstdout[2m | src/scenes/escape/gap-sideways.test.ts[2m > [22m[2mthe walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12)[2m > [22m[2mnobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides
+[22m[39mGAP-SIDEWAYS 13 places where one stands, 455 walks from them: 0 not through
+
+[90mstdout[2m | src/scenes/escape/gap-sideways.test.ts[2m > [22m[2mthe walks square to the way through the round door's last gap (the deputy's note n4198, the end list's item 12)[2m > [22m[2mfails on a broken copy: where the side names no point, some heading from one of those places leaves him standing
+[22m[39mGAP-SIDEWAYS in the copy whose side names no point: 149 not through of 455
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/gap-sideways.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 44095[2mms[22m[39m
+     [33m[2m✓[22m[39m by the keys a visitor has: facing the gap, a sidestep key held alone ends where W ends at 90 degrees [33m 2245[2mms[22m[39m
+     [33m[2m✓[22m[39m nobody is left standing: from every place where one of them stands, W takes him through at every heading to 85 degrees on both sides [33m 17034[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: where the side names no point, some heading from one of those places leaves him standing [33m 24804[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 20:21:27
+[2m   Duration [22m 49.83s[2m (transform 861ms, setup 0ms, import 5.15s, tests 44.10s, environment 0ms)[22m
+

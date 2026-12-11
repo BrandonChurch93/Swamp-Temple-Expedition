@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 94ebb95e888bcc55b6f28fc605b9c09b7498b683 on agent/scenes-far-gap-sideways (origin/main: d67d8569092bb61f3da1780f36d3dcb621ba5464)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4126 N3848_OUT=/home/user/workspace/ste/out/work/n4126 npx vitest run src/scenes/escape/gap-sideways.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4126/n4198-sideways-head.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 624 MB
+git status --short before: ?? node_modules;
+START: 1:32:24 PM MT, Dec 11, 2026

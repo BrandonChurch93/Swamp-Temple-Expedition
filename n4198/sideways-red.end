@@ -1,0 +1,4 @@
+RC: 1
+END: 1:23:39 PM MT, Dec 11, 2026
+free after: 624 MB
+git status --short after, the tree's own files copied back: ?? node_modules;?? src/scenes/escape/gap-sideways.test.ts; (sha256 of git diff, 16: e3b0c44298fc1c14)

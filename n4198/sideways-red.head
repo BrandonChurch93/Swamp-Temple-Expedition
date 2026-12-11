@@ -1,0 +1,9 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: d67d8569092bb61f3da1780f36d3dcb621ba5464 on agent/scenes-far-gap-sideways (origin/main: d67d8569092bb61f3da1780f36d3dcb621ba5464)
+COMMAND: npx vitest run src/scenes/escape/gap-sideways.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4126/n4198-sideways-red.raw.log 2>&1
+scratch copy laid over the tree for the run (sideways-before-mend): src/walk/state.ts 
+processes of earlier starts alive (pgrep count): 0
+free before: 624 MB
+git status --short before the scratch copy: ?? node_modules;?? src/scenes/escape/gap-sideways.test.ts; (sha256 of git diff, 16: e3b0c44298fc1c14)
+git status --short with it:  M src/walk/state.ts;?? node_modules;?? src/scenes/escape/gap-sideways.test.ts;
+START: 1:22:46 PM MT, Dec 11, 2026
