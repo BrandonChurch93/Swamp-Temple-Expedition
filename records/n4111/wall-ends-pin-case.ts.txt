@@ -1,0 +1,159 @@
+// The ends of walls at the narrow places of the flooded room and the side room, where a walker who presses on by W
+// stands (the deputy's note n4111 of Dec 11, 2026: "the same sweep by node at the other narrow places of your rooms
+// (the flooded room's ledge, the side room's step ups and door, the heart's way to the round door), keys' own
+// device, headings off straight; each find pinned by a case on a branch, mended only on my word").
+// The sweep: from the places of the performer's whole take in these rooms and on the way out, half a metre apart,
+// W alone at headings to 60 degrees off the take's own way, 10 apart. One find, at many places: the END of a wall.
+// A body that meets a box of the ground at its corner, with a heading that leans into the box along both of its
+// sides, stands there: the walk slides a stopped body along the two sides of the box that stopped it
+// (src/walk/state.ts, `along`, `moved`), and at a corner both of those parts lead into the box. Round the corner,
+// along the line that touches it, the way is free; the walk does not ask it. These cases, by node, with the
+// desktop's own device and no key but W, state six such ends as they stand: the two jambs of the cell's doorway,
+// which stand 0.05 m inside the lines of the passage's walls; the two ends of the passage's walls, which stand
+// 0.1 m inside the doorway of the flooded room; an end of the back wall at the far door; and a carved head that
+// stands out of the right wall over the ledge.
+// No trap: one sidestep and W take him on at each.
+// OPEN: the fault stands. Nothing is mended here and no line of another case moves. A mend would turn the cases
+// "stands at the end" round; they are turned with the mend, on the deputy's word, not before.
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { DesktopDevice } from '../../capture/desktop.ts';
+import type { World, WorldState } from '../../walk/contract.ts';
+import { facing, gapOrDepth, headingOf } from '../../walk/geometry.ts';
+import { desktopNumbersOf } from '../../walk/person.ts';
+import { readWalkSources } from '../../walk/sources-node.ts';
+import { makeState, makeWorld, stepState } from '../../walk/state.ts';
+import { gatherSystems } from '../../walk/systems.ts';
+import { UNIT as FLOODED } from '../flooded/system.ts';
+import { areaOf } from '../logrun/blockout.ts';
+import { UNIT } from './system.ts';
+
+const ROOT = resolve(__dirname, '../../..');
+const sources = readWalkSources(ROOT);
+const world: World = makeWorld(sources, gatherSystems());
+const seed = sources.config.seed;
+const body = sources.config.walk.bodyWidthM;
+/** The length of one tick's move at a walk. */
+const tickM = sources.config.walk.walkSpeedMps * world.tickSeconds;
+/** A person lets a key go when he has not moved for half a second; no key is held longer than 20 s. */
+const STILL = Math.round(0.5 / world.tickSeconds);
+const MOST = Math.round(20 / world.tickSeconds);
+/** A body counts as at a corner where its middle is half a body from it, within this. */
+const TOUCH_M = 0.005;
+
+/**
+ * The ends, as MEASURED by the sweep of Dec 11, 2026. `of`: the unit whose area in world/layout.json lists the
+ * solid. `corner`: which corner of its box in the plan, as the signs of x and z from its centre. `from` and
+ * `yawDeg`: where the walker is put, on the floor there, and his heading (0 looks along -z, 90 along -x).
+ */
+interface End { name: string; of: string; solid: string; corner: [number, number]; from: [number, number, number]; yawDeg: number }
+const ENDS: End[] = [
+  { name: 'the cell\'s doorway, the jamb on the north side', of: UNIT, solid: 'Jamb, left of the camera', corner: [1, -1], from: [-4.8, -1.0, -36.5], yawDeg: 110 },
+  { name: 'the cell\'s doorway, the jamb on the south side', of: UNIT, solid: 'Jamb, right of the camera', corner: [1, 1], from: [-4.8, -1.0, -36.9], yawDeg: 70 },
+  { name: 'the doorway of the flooded room, the end of the passage\'s north wall', of: UNIT, solid: 'Side passage wall, north', corner: [1, -1], from: [-2.2, -2.2, -36.5], yawDeg: 110 },
+  { name: 'the doorway of the flooded room, the end of the passage\'s south wall', of: UNIT, solid: 'Side passage wall, south', corner: [1, 1], from: [-2.2, -2.2, -36.9], yawDeg: 70 },
+  { name: 'the far door, the end of the back wall on its left', of: FLOODED, solid: 'Back wall, left of the far door', corner: [1, 1], from: [-0.2, -2.2, -38.6], yawDeg: 65 },
+  { name: 'the ledge, the carved head that stands out of the right wall', of: FLOODED, solid: 'Carved head on the right wall, near (no ring)', corner: [-1, 1], from: [1.2, -2.2, -34.1], yawDeg: -20 },
+];
+
+/** The corner of a solid of the layout in the plan, and its shape in the ground of the walk. */
+function cornerOf(end: End): { at: [number, number]; shape: World['ground']['solids'][number]['shape'] } {
+  const listed = areaOf(sources, end.of).solids.find((s) => s.name === end.solid);
+  if (!listed || listed.size === undefined || (listed.turn_y_deg ?? 0) !== 0) throw new Error(`the layout has no unturned box "${end.solid}"`);
+  const solid = world.ground.solids.find((s) => s.id === end.solid);
+  if (!solid) throw new Error(`the ground has no solid "${end.solid}"`);
+  return { at: [listed.centre[0] + (end.corner[0] * listed.size[0]) / 2, listed.centre[2] + (end.corner[1] * listed.size[2]) / 2], shape: solid.shape };
+}
+
+/** The side room's own start, the walker put at a point of a floor, his rig turned. */
+function stateAt(p: readonly number[], yawDeg: number): WorldState {
+  const base = makeState(world, seed, UNIT);
+  return { ...base, walker: { ...base.walker, rig: { p: [...p], yawDeg }, feet: [...p] } } as unknown as WorldState;
+}
+const turnedTo = (state: WorldState, yawDeg: number): WorldState => ({ ...state, walker: { ...state.walker, rig: { ...state.walker.rig, yawDeg } } }) as unknown as WorldState;
+
+interface Leg { state: WorldState; setBack: boolean; farM: number; stands: boolean }
+/** One key held from a state, and no other: until he has stood still half a second, or is set back, or, where `freeM` is given, is that far from `from`. */
+function hold(begin: WorldState, key: string, from: readonly number[], freeM = Infinity): Leg {
+  const dev = new DesktopDevice(desktopNumbersOf(world));
+  if (begin.walker.grip.main) dev.press(0);
+  if (begin.walker.grip.other) dev.press(2);
+  dev.key(key, true);
+  let state = begin; let still = 0; let ticks = 0; let setBack = false; let farM = 0;
+  while (ticks < MOST && still < STILL && farM < freeM && !setBack) {
+    const was = state.walker.feet;
+    const got = stepState(world, state, dev.take());
+    state = got.state; ticks += 1;
+    setBack = got.events.some((e) => e.kind === 'setBack');
+    const now = state.walker.feet;
+    farM = Math.max(farM, Math.hypot(now[0] - from[0], now[2] - from[2]));
+    still = Math.hypot(now[0] - was[0], now[2] - was[2]) < 1e-9 ? still + 1 : 0;
+  }
+  return { state, setBack, farM, stands: still >= STILL };
+}
+
+interface Walk { end: End; corner: [number, number]; stands: boolean; place: number[]; fromCornerM: number; gapM: number; roundDeg: number; roundM: number; freedBy: string | null }
+/** W held from an end's start. Where he comes to stand: how far from the corner, the way round it, and the key that frees him. */
+function walkTo(end: End): Walk {
+  const { at: corner, shape } = cornerOf(end);
+  const leg = hold(stateAt(end.from, end.yawDeg), 'KeyW', end.from);
+  const place = [...leg.state.walker.feet];
+  const fromCornerM = Math.hypot(place[0] - corner[0], place[2] - corner[1]);
+  // The line that touches the corner where he stands, on the side his own heading leans to.
+  const f = facing(end.yawDeg);
+  const line = [-(place[2] - corner[1]) / fromCornerM, (place[0] - corner[0]) / fromCornerM];
+  const lean = line[0] * f[0] + line[1] * f[1];
+  const way = lean < 0 ? [-line[0], -line[1]] : line;
+  const roundDeg = (Math.acos(Math.min(1, Math.abs(lean))) * 180) / Math.PI;
+  // One tick of W with his rig turned along that line: how far along it he comes.
+  const dev = new DesktopDevice(desktopNumbersOf(world));
+  dev.key('KeyW', true);
+  const on = stepState(world, turnedTo(leg.state, headingOf(way[0], way[1])), dev.take()).state.walker.feet;
+  const roundM = (on[0] - place[0]) * way[0] + (on[2] - place[2]) * way[1];
+  const walk: Walk = { end, corner, stands: leg.stands && !leg.setBack, place, fromCornerM, gapM: gapOrDepth(shape, place[0], place[2]), roundDeg, roundM, freedBy: null };
+  if (!walk.stands) return walk;
+  const free = (x: Leg): boolean => x.setBack || x.farM >= body;
+  for (const key of ['KeyA', 'KeyD']) {
+    const aside = hold(leg.state, key, place, body);
+    if (free(aside) || free(hold(aside.state, 'KeyW', place, body))) return { ...walk, freedBy: key };
+  }
+  return free(hold(leg.state, 'KeyS', place, body)) ? { ...walk, freedBy: 'KeyS' } : walk;
+}
+const told = (x: Walk): string => `${x.end.name} ("${x.end.solid}", corner [${x.corner.map((v) => v.toFixed(3)).join(', ')}]): from [${x.end.from.join(', ')}] at heading ${x.end.yawDeg}: stands ${x.stands} at [${x.place.map((v) => v.toFixed(3)).join(', ')}], ${x.fromCornerM.toFixed(4)} m from the corner (the box ${x.gapM.toFixed(4)} m off); round the corner, ${x.roundDeg.toFixed(0)} degrees off his heading, one tick takes him ${x.roundM.toFixed(4)} m of ${tickM.toFixed(4)}; freed by ${x.freedBy ?? 'nothing'}`;
+
+const walks = ENDS.map(walkTo);
+
+describe('the ends of walls at the narrow places of the flooded room and the side room: a walker who presses on stands there (OPEN, the deputy\'s note n4111)', () => {
+  it('stands at the end: half a body from the corner of the box, which is the nearest of it', () => {
+    for (const x of walks) console.log(`WALL END ${told(x)}`);
+    for (const x of walks) {
+      expect(x.stands, told(x)).toBe(true);
+      expect(Math.abs(x.fromCornerM - body / 2), told(x)).toBeLessThan(TOUCH_M);
+      expect(Math.abs(x.gapM - x.fromCornerM), told(x)).toBeLessThan(1e-6);
+    }
+  });
+
+  it('the way round the corner is free there, and within 80 degrees of his heading: one tick of W along it moves him a tick\'s whole move', () => {
+    for (const x of walks) {
+      expect(x.roundDeg, told(x)).toBeLessThan(80);
+      expect(x.roundM, told(x)).toBeGreaterThan(0.9 * tickM);
+    }
+  });
+
+  it('no trap: a sidestep and W free him at each', () => {
+    expect(walks.filter((x) => x.freedBy !== 'KeyA' && x.freedBy !== 'KeyD').map(told)).toEqual([]);
+  });
+
+  it('the jambs of the cell\'s doorway stand inside the lines of the passage\'s walls, and the ends of those walls inside the doorway of the flooded room', () => {
+    const solid = (of: string, name: string) => { const s = areaOf(sources, of).solids.find((x) => x.name === name); if (!s || s.size === undefined) throw new Error(`the layout has no box "${name}"`); return { min: s.centre[2] - s.size[2] / 2, max: s.centre[2] + s.size[2] / 2 }; };
+    const north = solid(UNIT, 'Side passage wall, north');
+    const south = solid(UNIT, 'Side passage wall, south');
+    // The passage between its walls; the cell's doorway between its jambs; both in z.
+    expect(north.min - solid(UNIT, 'Jamb, left of the camera').min).toBeCloseTo(0.05, 6);
+    expect(solid(UNIT, 'Jamb, right of the camera').max - south.max).toBeCloseTo(0.05, 6);
+    const door = (areaOf(sources, UNIT).doors ?? []).find((d) => d.to_unit === FLOODED);
+    if (!door || door.width === undefined) throw new Error('the layout gives the side room no door to the flooded room with a width');
+    expect(door.p[2] + door.width / 2 - north.min).toBeCloseTo(0.1, 6);
+    expect(south.max - (door.p[2] - door.width / 2)).toBeCloseTo(0.1, 6);
+  });
+});

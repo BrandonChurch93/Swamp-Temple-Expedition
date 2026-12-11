@@ -1,0 +1,197 @@
+// A scratch of far's (git-ignored; laid in tests/ for one run and moved out after), for the deputy's note n4111:
+// by node, numbers only. The performer's whole take is played once; along its way through far's rooms, every so
+// far, the walk's state of that tick is taken as it stands, the walker is turned to the take's own way there and
+// then by so many degrees off it, and a desktop's device with W held and no other key walks him on. Whether he
+// comes past the place the take's feet stand a little further on, stands, or is set back. Nothing under src is written.
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { it, vi } from 'vitest';
+import { DesktopDevice } from '../src/capture/desktop.ts';
+import { buildOf } from '../src/perform/numbers.ts';
+import { perform } from '../src/perform/take.ts';
+import { bottomOf, facing, gapOrDepth, headingOf, topOf, turned } from '../src/walk/geometry.ts';
+import { desktopNumbersOf } from '../src/walk/person.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState } from '../src/walk/state.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+import { SLOW_TEST_MS } from '../src/walk/testworld.ts';
+
+vi.setConfig({ testTimeout: SLOW_TEST_MS, hookTimeout: SLOW_TEST_MS });
+
+const sources = readWalkSources(resolve(__dirname, '..'));
+const cfg = sources.config;
+const world = makeWorld(sources, gatherSystems());
+const hz = cfg.clock.tickHz;
+const OUT = process.env.N3848_OUT as string;
+const NAME = process.env.KEYS_NAME ?? 'keys';
+const UNITS = (process.env.KEYS_UNITS ?? 'flooded,sideroom,heart').split(',');
+const APART_M = Number(process.env.KEYS_APART_M ?? 0.5);
+const AHEAD_M = Number(process.env.KEYS_AHEAD_M ?? 1.5);
+const MOST_DEG = Number(process.env.KEYS_MOST_DEG ?? 60);
+const STEP_DEG = Number(process.env.KEYS_STEP_DEG ?? 10);
+const MOST_TICKS = Number(process.env.KEYS_SECONDS ?? 10) * hz;
+const STILL_TICKS = 90;
+/** The take is taken to walk on from a tick where it covers the way ahead within so many ticks. */
+const TAKE_MOST_TICKS = 20 * hz;
+/** A move of the take's feet over so far in one tick is no walking (a set-back, a ride). */
+const JUMP_M = 0.5;
+
+const unitOf = new Map<string, string>(world.table.areas.flatMap((a) => a.states.map((s) => [s.id, a.unit] as [string, string])));
+const f0 = facing(0);
+const f90 = facing(90);
+const yawOf = (d: readonly number[]): number => {
+  const yaw = (Math.atan2(d[0] * f90[0] + d[1] * f90[1], d[0] * f0[0] + d[1] * f0[1]) * 180) / Math.PI;
+  const f = facing(yaw);
+  if (Math.hypot(f[0] - d[0], f[1] - d[1]) > 1e-6) throw new Error('facing is no plain turn');
+  return yaw;
+};
+
+it('walks on by W from the take\'s way at headings off it', () => {
+  const performed = perform(world, buildOf(world).wholeTake, cfg.seed);
+  const inputs = performed.played.inputs;
+  let state = makeState(world, cfg.seed, performed.list.preset);
+  const states = [state];
+  const jump: boolean[] = [false];
+  for (const given of inputs) {
+    const stepped = stepState(world, state, given);
+    const was = state.walker.feet;
+    state = stepped.state;
+    states.push(state);
+    jump.push(stepped.events.some((e) => e.kind === 'setBack') || Math.hypot(state.walker.feet[0] - was[0], state.walker.feet[2] - was[2]) > JUMP_M);
+  }
+  const feet = (t: number): readonly number[] => states[t].walker.feet;
+  /** The ground the take's feet have covered up to each tick, jumps left out. */
+  const covered: number[] = [0];
+  for (let t = 1; t < states.length; t++) covered.push(covered[t - 1] + (jump[t] ? 0 : Math.hypot(feet(t)[0] - feet(t - 1)[0], feet(t)[2] - feet(t - 1)[2])));
+  const lines: string[] = [['unit', 'state', 'tick', 'x', 'y', 'z', 'way deg', 'off deg', 'how', 'ticks', 'ends x', 'ends y', 'ends z', 'ends state', 'slide open', 'open at deg off his heading', 'near', 'class', 'end of', 'end x', 'end z', 'round it deg off his heading'].join('\t')];
+  const summary: string[] = [`the take: ${inputs.length} ticks, ${covered[covered.length - 1].toFixed(1)} m of ground covered; units ${UNITS.join(', ')}; a place every ${APART_M} m, the place ahead ${AHEAD_M} m on, headings to ${MOST_DEG} degrees off, ${STEP_DEG} apart, W held ${MOST_TICKS / hz} s at the most`];
+  const perUnit = new Map<string, { ticks: number; m: number; places: number; noWay: number }>();
+  let next = 0;
+  for (let t = 0; t < states.length - 1; t++) {
+    const unit = unitOf.get(states[t].walker.table.at) ?? '?';
+    if (!UNITS.includes(unit)) continue;
+    const u = perUnit.get(unit) ?? { ticks: 0, m: 0, places: 0, noWay: 0 };
+    perUnit.set(unit, u);
+    u.ticks++;
+    u.m += covered[t + 1] - covered[t];
+    if (covered[t] < next) continue;
+    next = covered[t] + APART_M;
+    // The place ahead on the take's own way, with no jump between.
+    let q = -1;
+    let near = -1;
+    let before = -1;
+    for (let k = t + 1; k < states.length && k <= t + TAKE_MOST_TICKS; k++) {
+      if (jump[k]) break;
+      const m = covered[k] - covered[t];
+      if (near < 0 && m >= 0.3) near = k;
+      if (before < 0 && m >= AHEAD_M - 0.3) before = k;
+      if (m >= AHEAD_M) { q = k; break; }
+    }
+    if (q < 0 || near < 0 || before < 0) { u.noWay++; next = covered[t] + 0.1; continue; }
+    const p = feet(t);
+    const way = [feet(near)[0] - p[0], feet(near)[2] - p[2]];
+    const wayM = Math.hypot(way[0], way[1]);
+    const on = [feet(q)[0] - feet(before)[0], feet(q)[2] - feet(before)[2]];
+    const onM = Math.hypot(on[0], on[1]);
+    if (wayM < 0.05 || onM < 0.05) { u.noWay++; continue; }
+    u.places++;
+    const yaw = yawOf([way[0] / wayM, way[1] / wayM]);
+    const Q = feet(q);
+    for (let off = -MOST_DEG; off <= MOST_DEG; off += STEP_DEG) {
+      const from = states[t];
+      let mine = { ...from, walker: { ...from.walker, rig: { p: [p[0], p[1], p[2]], yawDeg: yaw + off } } } as typeof from;
+      const device = new DesktopDevice(desktopNumbersOf(world));
+      if (mine.walker.grip.main) device.press(0);
+      if (mine.walker.grip.other) device.press(2);
+      device.key('KeyW', true);
+      let how = 'walks still';
+      let still = 0;
+      let i = 1;
+      for (; i <= MOST_TICKS; i++) {
+        const was = mine.walker.feet;
+        const stepped = stepState(world, mine, device.take());
+        mine = stepped.state;
+        const at = mine.walker.feet;
+        if (stepped.events.some((e) => e.kind === 'setBack')) { how = 'set back'; break; }
+        if ((at[0] - Q[0]) * on[0] + (at[2] - Q[2]) * on[1] >= 0 && Math.abs(at[1] - Q[1]) <= 1) { how = 'on'; break; }
+        still = Math.hypot(at[0] - was[0], at[2] - was[2]) < 1e-7 ? still + 1 : 0;
+        if (still >= STILL_TICKS) { how = 'stands'; break; }
+      }
+      const e = mine.walker.feet;
+      // Where he stands: is a whole move free at a heading within 85 degrees of his own (a slide a wall would give him)?
+      let open = '';
+      let openAt = '';
+      let near = '';
+      if (how === 'stands') {
+        const d = cfg.walk.walkSpeedMps / hz;
+        const frees: number[] = [];
+        for (let turn = -85; turn <= 85; turn += 5) {
+          const f = facing(yaw + off + turn);
+          const probe = { ...mine, walker: { ...mine.walker, rig: { ...mine.walker.rig, yawDeg: yaw + off + turn } } } as typeof mine;
+          const dev = new DesktopDevice(desktopNumbersOf(world));
+          if (probe.walker.grip.main) dev.press(0);
+          if (probe.walker.grip.other) dev.press(2);
+          dev.key('KeyW', true);
+          const at = stepState(world, probe, dev.take()).state.walker.feet;
+          if ((at[0] - e[0]) * f[0] + (at[2] - e[2]) * f[1] >= 0.5 * d) frees.push(turn);
+        }
+        open = frees.length ? 'yes' : 'no';
+        openAt = frees.length ? String(frees.reduce((b, v) => (Math.abs(v) < Math.abs(b) ? v : b))) + ` (${frees.length} of 35)` : '';
+        const ground = world.ground.solids.map((s) => ({ id: s.id, shape: s.shape }));
+        const moving = world.systems.flatMap((s) => (s.moving?.(mine.slots[s.name], mine.tick, world)?.shapes ?? []).filter((m) => m.solid).map((m) => ({ id: `${s.name}:${m.id}`, shape: m.shape })));
+        near = [...ground, ...moving].filter((s) => !(topOf(s.shape) <= e[1] + cfg.walk.build.stepRiseM + 1e-6 || bottomOf(s.shape) >= e[1] + cfg.walk.eyeHeightM) && gapOrDepth(s.shape, e[0], e[2]) <= cfg.walk.bodyWidthM / 2 + 0.02).map((s) => `${s.id}@${gapOrDepth(s.shape, e[0], e[2]).toFixed(3)}`).join(' | ');
+      }
+      // What stops the whole move there, and whether he stands at the END of a box (its corner) with a way round it.
+      let cls = '';
+      let endOf = '';
+      let endX = '';
+      let endZ = '';
+      let round = '';
+      if (how === 'stands') {
+        const half = cfg.walk.bodyWidthM / 2;
+        const d = cfg.walk.walkSpeedMps / hz;
+        const f = facing(yaw + off);
+        const m = [f[0] * d, f[1] * d];
+        const ground = world.ground.solids.map((s) => ({ id: s.id, shape: s.shape }));
+        const moving = world.systems.flatMap((s) => (s.moving?.(mine.slots[s.name], mine.tick, world)?.shapes ?? []).filter((x) => x.solid).map((x) => ({ id: `${s.name}:${x.id}`, shape: x.shape })));
+        const inH = (s: typeof ground[number]['shape']): boolean => !(topOf(s) <= e[1] + cfg.walk.build.stepRiseM + 1e-6 || bottomOf(s) >= e[1] + cfg.walk.eyeHeightM);
+        const stoppers = [...ground, ...moving].filter((s) => { const g = gapOrDepth(s.shape, e[0] + m[0], e[2] + m[1]); return inH(s.shape) && g < half && g < gapOrDepth(s.shape, e[0], e[2]); });
+        if (!stoppers.length) cls = 'floor';
+        else {
+          cls = stoppers.length > 1 ? 'two or more' : 'one, its side';
+          for (const s of stoppers) {
+            if (s.shape.kind !== 'box') continue;
+            const [lx, lz] = turned(e[0] - s.shape.centre[0], e[2] - s.shape.centre[2], -s.shape.turnYDeg);
+            if (Math.abs(lx) <= s.shape.size[0] / 2 || Math.abs(lz) <= s.shape.size[2] / 2) continue;
+            const v = turned(Math.sign(lx) * s.shape.size[0] / 2, Math.sign(lz) * s.shape.size[2] / 2, s.shape.turnYDeg);
+            const vx = s.shape.centre[0] + v[0];
+            const vz = s.shape.centre[2] + v[1];
+            const n = [e[0] - vx, e[2] - vz];
+            const nm = Math.hypot(n[0], n[1]);
+            let tg = [-n[1] / nm, n[0] / nm];
+            const cos = (tg[0] * m[0] + tg[1] * m[1]) / d;
+            if (cos < 0) tg = [-tg[0], -tg[1]];
+            const heading = headingOf(tg[0], tg[1]);
+            const probe = { ...mine, walker: { ...mine.walker, rig: { ...mine.walker.rig, yawDeg: heading } } } as typeof mine;
+            const dev = new DesktopDevice(desktopNumbersOf(world));
+            if (probe.walker.grip.main) dev.press(0);
+            if (probe.walker.grip.other) dev.press(2);
+            dev.key('KeyW', true);
+            const at = stepState(world, probe, dev.take()).state.walker.feet;
+            const free = (at[0] - e[0]) * tg[0] + (at[2] - e[2]) * tg[1] >= 0.5 * d;
+            const turn = Math.acos(Math.min(1, Math.abs(cos))) * 180 / Math.PI;
+            if (endOf === '' || free) {
+              cls = free && turn <= 80 ? 'wall end, a way round it free' : 'wall end, no way round';
+              endOf = s.id; endX = vx.toFixed(3); endZ = vz.toFixed(3); round = turn.toFixed(0);
+            }
+            if (free && turn <= 80) break;
+          }
+        }
+      }
+      lines.push([unit, from.walker.table.at, t, p[0].toFixed(3), p[1].toFixed(3), p[2].toFixed(3), yaw.toFixed(1), off, how, Math.min(i, MOST_TICKS), e[0].toFixed(3), e[1].toFixed(3), e[2].toFixed(3), mine.walker.table.at, open, openAt, near, cls, endOf, endX, endZ, round].join('\t'));
+    }
+  }
+  for (const [unit, u] of perUnit) summary.push(`${unit}: ${u.ticks} ticks of the take, ${u.m.toFixed(1)} m covered, ${u.places} places walked from, ${u.noWay} places with no way on within ${TAKE_MOST_TICKS / hz} s (the take stands or acts there)`);
+  writeFileSync(resolve(OUT, `${NAME}.tsv`), lines.join('\n') + '\n');
+  writeFileSync(resolve(OUT, `${NAME}.summary.txt`), summary.join('\n') + '\n');
+});

@@ -1,0 +1,37 @@
+unit	the box whose end it is	end x	end z	walks that stand there	places walked from	first tick of the take
+escape	logrun:Spiked log 1	-0.375	-3.200	9	3	38133
+escape	logrun:Spiked log 2	-0.375	-5.200	8	3	37917
+escape	Deep pool, far part, with its kerb	0.800	-37.650	4	1	35211
+escape	Wall pier, left	-1.100	-7.700	4	3	37701
+escape	Carved head on the right wall, near (no ring)	1.700	-36.400	3	2	35256
+escape	logrun:Spiked log 3	-0.375	-7.200	3	2	37755
+escape	Carved head on the back wall, right (ring)	0.840	-38.550	2	2	35118
+escape	Right wall	1.250	-13.000	2	2	37132
+escape	Fallen slab carved with ripple rings, near left	-1.941	-43.879	1	1	34541
+escape	Passage wall, right	0.700	-41.600	1	1	34719
+escape	Deep pool, main part, with its kerb	0.800	-32.950	1	1	35707
+escape	Stair side wall, left	-1.200	-31.900	1	1	35752
+escape	Left wall	-1.250	-13.000	1	1	37177
+escape	Left wall	-1.250	-1.000	1	1	38572
+escape	causeway.plinth-of-the-near-left-head	-2.400	17.600	1	1	39550
+flooded	Back wall, left of the far door	-0.700	-38.900	7	3	27763
+flooded	Side passage wall, north	-2.650	-36.200	5	4	27161
+flooded	Left wall, beyond the doorway	-2.050	-37.300	5	2	28164
+flooded	Carved head on the right wall, near (no ring)	1.700	-35.500	4	2	26119
+flooded	Carved head on the right wall, far (ring half in the water)	1.700	-37.400	3	3	26310
+flooded	Back wall, right of the far door	0.700	-38.900	3	3	27763
+flooded	Side passage wall, south	-2.650	-37.200	3	2	28164
+flooded	Deep pool, far part, with its kerb	0.800	-37.650	2	1	27161
+flooded	Stair side wall, left	-1.200	-31.900	1	1	24922
+flooded	Stair side wall, right	1.200	-31.900	1	1	25793
+flooded	Deep pool, main part, with its kerb	0.800	-32.950	1	1	25856
+flooded	Carved head on the back wall, left (ring)	-0.840	-38.550	1	1	27224
+flooded	Jamb, left of the camera	-5.200	-36.250	1	1	27224
+flooded	Carved head on the back wall, right (ring)	0.840	-38.550	1	1	27763
+flooded	Fallen fragment carved with ripple rings, near right	2.255	-43.483	1	1	27763
+flooded	Carved head on the back wall, left (ring)	-1.540	-38.550	1	1	31306
+flooded	Deep pool, far part, with its kerb	-0.800	-37.650	1	1	31413
+sideroom	Deep pool, main part, with its kerb	-2.050	-36.150	7	3	31079
+sideroom	Jamb, left of the camera	-5.200	-36.250	6	2	28389
+sideroom	Jamb, right of the camera	-5.200	-37.150	5	2	28389
+sideroom	Jamb, left of the camera	-5.500	-36.250	3	1	30916
