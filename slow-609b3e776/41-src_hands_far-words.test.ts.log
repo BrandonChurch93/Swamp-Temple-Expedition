@@ -1,0 +1,26 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 11:17:23 MST 2026
+HEAD: 609b3e776dda2c86e8b919e66a4d820374f52740 (main, the candidate of n4172; detached, clean; tree 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a)
+BUILD: none made on this machine for this run (no npm run build; the file reads no built page); mode: none
+PROOF SWITCH (the address word catchup): off (no page is opened by this file)
+FILE: 41 of tests/SLOW-SET.txt: src/hands/far-words.test.ts
+FREE-MB-BEFORE: 877
+COMMAND: npm test -- src/hands/far-words.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/hands/far-words.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/far-words.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 88417[2mms[22m[39m
+   [33m[2m✓[22m[39m the far words of a thing that was let go do not lie across the thing, from where he stands and from further back [33m 88414[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 18:17:23
+[2m   Duration [22m 90.06s[2m (transform 887ms, setup 0ms, import 1.47s, tests 88.42s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 91
+FREE-MB-AFTER: 877

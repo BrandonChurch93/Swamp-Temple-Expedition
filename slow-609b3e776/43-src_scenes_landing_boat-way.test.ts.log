@@ -1,0 +1,28 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 11:19:43 MST 2026
+HEAD: 609b3e776dda2c86e8b919e66a4d820374f52740 (main, the candidate of n4172; detached, clean; tree 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a)
+BUILD: none made on this machine for this run (no npm run build; the file reads no built page); mode: none
+PROOF SWITCH (the address word catchup): off (no page is opened by this file)
+FILE: 43 of tests/SLOW-SET.txt: src/scenes/landing/boat-way.test.ts
+FREE-MB-BEFORE: 877
+COMMAND: npm test -- src/scenes/landing/boat-way.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/landing/boat-way.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/landing/boat-way.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 41357[2mms[22m[39m
+     [33m[2m✓[22m[39m brings a person who only holds W to the dock: from the first tick, from tick 22 and from the middle of the glide, with the view untouched and turned up to 30 degrees to either side, and never off the boat before its rest [33m 21015[2mms[22m[39m
+     [33m[2m✓[22m[39m brings a person who holds W only from the boat's rest to the dock: with the view untouched, to 10 degrees to the right and to 30 to the left [33m 17228[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a broken copy: with the floor of the glide as wide as the way, or the way as wide as the hull, a person who holds W does not come to the dock [33m 3107[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 18:19:44
+[2m   Duration [22m 42.83s[2m (transform 636ms, setup 0ms, import 1.29s, tests 41.36s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 44
+FREE-MB-AFTER: 877

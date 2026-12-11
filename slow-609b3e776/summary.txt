@@ -1,0 +1,14 @@
+START Fri Dec 11 11:07:34 MST 2026 head 609b3e776dda2c86e8b919e66a4d820374f52740 tree 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a free-MB 877 memory-disk-free-MB 575
+FILE 7 tests/creatures/whole-take.test.ts RC 0 SECONDS 276 | 
+FILE 39 src/perform/person.test.ts RC 0 SECONDS 178 | 
+FILE 40 src/walk/person.test.ts RC 0 SECONDS 135 | 
+FILE 41 src/hands/far-words.test.ts RC 0 SECONDS 91 | 
+FILE 42 src/scenes/escape/slow.test.ts RC 0 SECONDS 49 | 
+FILE 43 src/scenes/landing/boat-way.test.ts RC 0 SECONDS 44 | 
+FILE 44 tests/core/ending.test.ts RC 0 SECONDS 42 | 
+FILE 45 src/hands/order.test.ts RC 0 SECONDS 41 | 
+FILE 46 tests/creatures/spider-late.test.ts RC 0 SECONDS 131 | 
+FILE 47 src/walk/person-route-keys.test.ts RC 0 SECONDS 151 | 
+FILE 48 src/scenes/escape/gap.test.ts RC 0 SECONDS 35 | 
+FILE 49 tests/creatures/spider-mercy-person.test.ts RC 0 SECONDS 169 | 
+END Fri Dec 11 11:29:56 MST 2026 least-free-MB 869 least-memory-disk-free-MB 575

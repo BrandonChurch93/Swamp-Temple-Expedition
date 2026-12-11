@@ -1,0 +1,28 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 11:20:27 MST 2026
+HEAD: 609b3e776dda2c86e8b919e66a4d820374f52740 (main, the candidate of n4172; detached, clean; tree 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a)
+BUILD: none made on this machine for this run (no npm run build; the file reads no built page); mode: none
+PROOF SWITCH (the address word catchup): off (no page is opened by this file)
+FILE: 44 of tests/SLOW-SET.txt: tests/core/ending.test.ts
+FREE-MB-BEFORE: 877
+COMMAND: npm test -- tests/core/ending.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/ending.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+[90mstdout[2m | tests/core/ending.test.ts[2m > [22m[2mthrough the performer's whole take, from the page's start to the last state[2m > [22m[2mthe walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+[22m[39mthe whole take: 41152 ticks; the walk has ended from tick 40494 on, in the state escape.away
+
+ [32m✓[39m [30m[43m others [49m[39m tests/core/ending.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 38926[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 18:20:27
+[2m   Duration [22m 41.81s[2m (transform 1.58s, setup 0ms, import 2.71s, tests 38.93s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 42
+FREE-MB-AFTER: 877
