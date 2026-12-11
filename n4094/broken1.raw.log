@@ -1,0 +1,89 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m tests/zz-n4094-corner-broken.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[33m 12926[2mms[22m[39m
+[31m     [31m×[31m 30 walks of the sweep past 45 degrees on the door's side stand, set back nowhere, all at one place[39m[33m 12563[2mms[22m[39m
+[31m     [31m×[31m the place is on the door's side, where the steering side's far end comes to the end of the layout's right wall[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m the wall is asked first: the slide is laid along the wall alone and both its parts are stopped, while the part along the steering side toward the gap is free[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m no trap: from the place, turned to within 30 degrees of straight on the door's side or 75 on the other, W takes him through[39m[33m 350[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/zz-n4094-corner-broken.test.ts[2m > [22mthe corner beside the round door's last gap (OPEN, the deputy's note n4091)[2m > [22m30 walks of the sweep past 45 degrees on the door's side stand, set back nowhere, all at one place
+[31m[1mAssertionError[22m: expected 30 to be 29 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 29[39m
+[31m+ 30[39m
+
+[36m [2m❯[22m tests/zz-n4094-corner-broken.test.ts:[2m159:26[22m[39m
+    [90m157|[39m       [35mif[39m ([33m![39mr[33m.[39mthrough) stand[33m.[39m[34mpush[39m(r[33m.[39mendsAt)[33m;[39m
+    [90m158|[39m     }
+    [90m159|[39m     [34mexpect[39m(stand[33m.[39mlength)[33m.[39m[34mtoBe[39m([33mSTAND[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m160|[39m     for (const e of stand) expect(Math.hypot(e[0] - place[0], e[2] - p…
+    [90m161|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/zz-n4094-corner-broken.test.ts[2m > [22mthe corner beside the round door's last gap (OPEN, the deputy's note n4091)[2m > [22mthe place is on the door's side, where the steering side's far end comes to the end of the layout's right wall
+[31m[1mAssertionError[22m: expected 1.0035169784131504 to be less than 0.03[39m
+[36m [2m❯[22m tests/zz-n4094-corner-broken.test.ts:[2m166:55[22m[39m
+    [90m164|[39m     [34mexpect[39m(read[33m.[39mthrough)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m165|[39m     [34mexpect[39m(read[33m.[39msetBack)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m166|[39m     expect(Math.abs(besideM(place) - PLACE_BESIDE_M)).toBeLessThan(WIT…
+    [90m   |[39m                                                       [31m^[39m
+    [90m167|[39m     expect(Math.abs(insideM(sources, place) - PLACE_IN_M)).toBeLessTha…
+    [90m168|[39m     const near = stopsAt(place, world).filter((s) => atBody(s.shape, p…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/zz-n4094-corner-broken.test.ts[2m > [22mthe corner beside the round door's last gap (OPEN, the deputy's note n4091)[2m > [22mthe wall is asked first: the slide is laid along the wall alone and both its parts are stopped, while the part along the steering side toward the gap is free
+[31m[1mAssertionError[22m: expected [ 'Right wall', 'escape.gapSteer' ] to deeply equal [ 'escape.gapSteer', 'Right wall' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "escape.gapSteer",[39m
+[2m    "Right wall",[22m
+[31m+   "escape.gapSteer",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/zz-n4094-corner-broken.test.ts:[2m179:39[22m[39m
+    [90m177|[39m     [35mconst[39m stops [33m=[39m [34mstopsAt[39m(place[33m,[39m world)[33m;[39m
+    [90m178|[39m     const blocking = stops.filter((s) => stopsMove(s.shape, place, dx,…
+    [90m179|[39m     [34mexpect[39m(blocking[33m.[39m[34mmap[39m((s) [33m=>[39m s[33m.[39mid))[33m.[39m[34mtoEqual[39m([[33mGAP_STEER[39m[33m,[39m [33mWALL[39m])[33m;[39m
+    [90m   |[39m                                       [31m^[39m
+    [90m180|[39m     // The walk's `along` for a box: the move's parts along its two si…
+    [90m181|[39m     [35mconst[39m wall [33m=[39m blocking[[34m0[39m][33m.[39mshape[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/zz-n4094-corner-broken.test.ts[2m > [22mthe corner beside the round door's last gap (OPEN, the deputy's note n4091)[2m > [22mno trap: from the place, turned to within 30 degrees of straight on the door's side or 75 on the other, W takes him through
+[31m[1mAssertionError[22m: at 45 degrees: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/zz-n4094-corner-broken.test.ts:[2m197:46[22m[39m
+    [90m195|[39m     for (let off = OUT_FROM_DEG; off <= OUT_TO_DEG; off += OUT_STEP_DE…
+    [90m196|[39m       [35mconst[39m r [33m=[39m [34mwalk[39m(place[33m,[39m [34myawOfOff[39m(off))[33m;[39m
+    [90m197|[39m       [34mexpect[39m(r[33m.[39mthrough[33m,[39m [32m`at [39m[36m${[39moff[36m}[39m[32m degrees`[39m)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                              [31m^[39m
+    [90m198|[39m       [34mexpect[39m(r[33m.[39msetBack[33m,[39m [32m`at [39m[36m${[39moff[36m}[39m[32m degrees`[39m)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m199|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[90m (4)[39m
+[2m   Start at [22m 11:50:30
+[2m   Duration [22m 14.37s[2m (transform 400ms, setup 0ms, import 1.26s, tests 12.93s, environment 0ms)[22m
+

@@ -1,0 +1,40 @@
+from 1.2 m inside, 0.20 m beside, 85 degrees toward the door's side: through false, ticks 494; stands at [1.0835, 0.0000, -0.8860], 2.334 m beside the gap's line, 0.736 m inside
+the gap's middle [-1.250, -0.150]; inward [0.000, -1.000]; across (toward the door's side) [1.000, 0.000]; half a body 0.2
+the move of one tick: [0.0216, 0.0019] (0.0217 m)
+near: order 112 of 148 (ground) id "Right wall" box centre [1.550, 1.600, -7.000] size [0.600, 3.200, 12.000] turn 0; gap to his middle 0.2018 m; leads false; stops the whole move true
+near: order 143 of 148 (escape) id "escape.gapSteer" box centre [0.282, 0.100, -0.525] size [2.623, 0.700, 0.100] turn 7.6668042618141765; gap to his middle 0.2004 m; leads true; stops the whole move true
+floors under his feet: gate.sill-slabs-under-the-door@0.000; under the whole move's end: gate.sill-slabs-under-the-door@0.000
+the move's part along a side of "Right wall" (order 112) [0.0216, 0.0000], 0.0216 m: stopped by Right wall, escape.gapSteer; floors under its end: gate.sill-slabs-under-the-door@0.000
+the move's part along a side of "Right wall" (order 112) [0.0000, 0.0019], 0.0019 m: stopped by escape.gapSteer; floors under its end: gate.sill-slabs-under-the-door@0.000
+the move's part along a side of "escape.gapSteer" (order 143) [0.0210, -0.0028], 0.0211 m: stopped by Right wall; floors under its end: gate.sill-slabs-under-the-door@0.000
+the move's part along a side of "escape.gapSteer" (order 143) [0.0006, 0.0047], 0.0048 m: stopped by escape.gapSteer; floors under its end: gate.sill-slabs-under-the-door@0.000
+the first that stops the whole move, in the walk's order: order 112, id "Right wall", leads false
+the first that leads and stops the whole move: order 143, id "escape.gapSteer"
+a part along the led side toward the gap [-0.0215, 0.0029]: free of every solid
+a part along the led side toward the gap [0.0029, 0.0215]: stopped by escape.gapSteer
+the same walk with "Right wall" out of the ground (a copy): through false, ticks 480
+  he stands at [1.2828, -0.9125], 2.533 m beside, 0.762 m inside; floors under his feet: gate.sill-slabs-under-the-door@0.000; under the next move's end: gate.sill-slabs-under-the-door@0.000
+  near there: "gate.door-jamb-right" (ground) gap 0.2172 m, leads false
+  near there: "escape.gapSteer" (escape) gap 0.2000 m, leads true
+from the stand place at -90 degrees: through false, ticks 190, ends [-1.083, -0.886]
+from the stand place at -75 degrees: through true, ticks 242, ends [-1.293, 0.205]
+from the stand place at -60 degrees: through true, ticks 174, ends [-1.288, 0.210]
+from the stand place at -45 degrees: through true, ticks 153, ends [-1.288, 0.205]
+from the stand place at -30 degrees: through true, ticks 145, ends [-1.297, 0.214]
+from the stand place at -15 degrees: through true, ticks 141, ends [-1.297, 0.206]
+from the stand place at 0 degrees: through true, ticks 140, ends [-1.220, 0.204]
+from the stand place at 15 degrees: through true, ticks 141, ends [-1.157, 0.204]
+from the stand place at 30 degrees: through true, ticks 144, ends [-1.114, 0.208]
+from the stand place at 45 degrees: through false, ticks 90, ends [1.084, -0.886]
+from the stand place at 60 degrees: through false, ticks 90, ends [1.084, -0.886]
+from the stand place at 75 degrees: through false, ticks 90, ends [1.084, -0.886]
+from the stand place at 90 degrees: through false, ticks 90, ends [1.084, -0.886]
+line 1.2 m inside, 0.20 m beside: stands at 85:[1.08, -0.89]
+line 1.2 m inside, 1.20 m beside: stands at 70:[1.08, -0.89] 80:[1.08, -0.89] 85:[1.08, -0.89]
+line 1.2 m inside, 2.20 m beside: stands at 50:[1.08, -0.89] 65:[1.08, -0.89] 75:[1.07, -0.88] 80:[1.08, -0.89] 85:[1.08, -0.89]
+line 0.75 m inside, 0.20 m beside: stands at no heading from 50 to 85
+line 0.75 m inside, 1.20 m beside: stands at no heading from 50 to 85
+line 0.75 m inside, 2.20 m beside: stands at 85:[1.08, -0.89]
+line 0.55 m inside, 0.20 m beside: stands at no heading from 50 to 85
+line 0.55 m inside, 1.20 m beside: stands at no heading from 50 to 85
+line 0.55 m inside, 2.20 m beside: stands at 50:[-0.53, -0.50] 55:[-0.53, -0.50] 60:[-0.53, -0.50] 65:[-0.53, -0.50] 70:[-0.53, -0.50] 75:[-0.53, -0.50] 80:[-0.53, -0.50] 85:[-0.53, -0.50]
