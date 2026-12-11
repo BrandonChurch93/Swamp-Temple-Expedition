@@ -509,8 +509,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // or a built model that carries the stand-in flag (src/core/standins.ts, partsOfList), `models` how many built models the list names of it,
     // `sheets` how many built sheets of water (src/core/draw.ts, BuiltWater): each of the two is told where the list names one and left out where it names none.
     // `sources` how many sources of particles (src/core/draw.ts, Particles), told and left out the same way.
+    // `undrawnSources` how many of them no look line draws, told where there is one: the part is a stand-in's while there is (the lead's ruling of Dec 11, 2026, 4:54 AM MT).
     return found
-      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: found.pieces > 0 || found.flaggedModels > 0, ...(found.models > 0 ? { models: found.models } : {}), ...(found.sheets > 0 ? { sheets: found.sheets } : {}), ...(found.sources ? { sources: found.sources } : {}), ...pixels }
+      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: found.pieces > 0 || found.flaggedModels > 0 || (found.undrawnSources ?? 0) > 0, ...(found.models > 0 ? { models: found.models } : {}), ...(found.sheets > 0 ? { sheets: found.sheets } : {}), ...(found.sources ? { sources: found.sources } : {}), ...(found.undrawnSources ? { undrawnSources: found.undrawnSources } : {}), ...pixels }
       : { id: partAsked, inList: false, why: 'The list the picture is drawn from holds no stand-in and no built model of this part at this tick.', ...pixels };
   };
 
