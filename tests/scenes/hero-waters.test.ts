@@ -1,6 +1,8 @@
 // The heart's two waters and the bed beside the causeway, by node: each stands in its unit's drawing once at the
 // layout's place, holds in the ground of the walk as world/layout.json says, and hinders no step of the walk.
-// All three rows stay stand-in; this case asks only that they stand and that the walk goes through. No picture.
+// The bed's row stays stand-in; the heart's two waters are handed in as built sheets (the lead's ruling of Dec 10,
+// 2026, 11:50 PM MT, on ruling W3), a first pass, unjudged. This case asks only that they stand and that the walk
+// goes through. No picture.
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { wetOf } from '../../src/walk/free.ts';
@@ -27,12 +29,12 @@ describe.each([
   const [x, z] = [solid.centre[0], solid.centre[2]];
   const top = solid.centre[1] + solid.size![1] / 2;
 
-  it('stands in the drawing once, a stand-in of water at the top of the layout sheet', () => {
+  it('stands in the drawing once, a built sheet of water at the top of the layout sheet, and nowhere as a stand-in', () => {
     const things = thingsOf('heart', name);
     expect(things.length).toBe(1);
     const [thing] = things;
-    expect(thing.is).toBe('standin');
-    expect(thing.standIn).toBe(true);
+    expect(thing.is).toBe('water');
+    expect(thing.standIn).toBe(false);
     expect(thing.shape?.kind).toBe('water');
     expect(near(thing.pose.p[0], x) && near(thing.pose.p[1], top) && near(thing.pose.p[2], z)).toBe(true);
   });

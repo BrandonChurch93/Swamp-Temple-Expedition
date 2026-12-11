@@ -9,7 +9,7 @@
 // layout either: one made file of the same table (./stone.ts, `dressingOf`). The roots round the idol, where
 // their two made files are handed in, stand whole until the cut and lie in their cut pieces from it on (./roots.ts);
 // where they are not, the thing is a grey box until the cut and is gone from it on, as before.
-import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
+import { builtWaterOf, type DrawThing, type FolderDrawing } from '../../core/draw.ts';
 import { goneDrawing } from '../logrun/takes.ts';
 import { crownStandIns, hungOf, madeOf } from './crown.ts';
 import { ROOTS, rootsModels, rootsOf } from './roots.ts';
@@ -35,7 +35,10 @@ export const drawingBy = (list: Parameters<typeof rootsOf>[1] = rows): FolderDra
       if (rooted.length > 0 && thing.part === ROOTS) continue;
       const built = stoneOf(world.sources, thing.part, downM) ?? madeOf(world.sources, thing.part, downM);
       // A thing with no made file stays grey; one with a file is drawn once as that file, however many stand-ins it had.
-      if (!built) things.push(thing);
+      // A sheet of water (the water at the foot of the steps, the puddle in front of the altar) is handed in by the
+      // contract's built form: the same sheet at the same place, saying it is no stand-in, its surface the look's
+      // under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT, on ruling W3). A first pass, unjudged.
+      if (!built) things.push(thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
       else if (!made.has(thing.part)) { made.add(thing.part); things.push(built); }
     }
     // The tree's dressing (the roots down its trunk and over the altar) has no stand-in: it is drawn with the stone, lower by what the temple took it down.
