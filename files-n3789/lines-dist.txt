@@ -1,0 +1,121 @@
+loads  dist/models/causeway/bed-beside-the-causeway.bed.glb  model, 91008 bytes, packed, unpacks, 2 mesh(es); asked by causeway at film, preview, rough
+loads  dist/models/causeway/models.json  table, reads as JSON
+loads  dist/models/causeway/causeway-deck-paved-way.glb  model, 2058844 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film
+loads  dist/models/causeway/causeway-deck-paved-way.stone-height.png  sheet, height of "causeway-paving", PNG by its first bytes
+loads  dist/models/causeway/causeway-deck-paved-way.preview.glb  model, 1664020 bytes, packed, unpacks, 1 mesh(es); asked by causeway at preview
+loads  dist/models/causeway/causeway-deck-paved-way.preview.stone-height.png  sheet, height of "causeway-paving", PNG by its first bytes
+loads  dist/models/causeway/causeway-deck-paved-way.rough.glb  model, 362560 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/causeway-deck-paved-way.rough.stone-height.png  sheet, height of "causeway-paving", PNG by its first bytes
+loads  dist/models/causeway/fallen-head-in-the-water-left.preview.glb  model, 3992972 bytes, packed, unpacks, 2 mesh(es); asked by causeway at film, preview
+loads  dist/models/causeway/fallen-head-in-the-water-left.preview.stone-height.png  sheet, height of "fallen-causeway-head-stone-pale-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/fallen-head-in-the-water-left.rough.glb  model, 1344836 bytes, packed, unpacks, 2 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/fallen-head-in-the-water-left.rough.stone-height.png  sheet, height of "fallen-causeway-head-stone-pale-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/fallen-head-in-the-water-right.preview.glb  model, 1845616 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview
+loads  dist/models/causeway/fallen-head-in-the-water-right.preview.stone-height.png  sheet, height of "fallen-causeway-head-stone-pale-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/fallen-head-in-the-water-right.rough.glb  model, 624708 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/fallen-head-in-the-water-right.rough.stone-height.png  sheet, height of "fallen-causeway-head-stone-pale-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.mound.glb  model, 17196 bytes, packed, unpacks, 2 mesh(es); asked by crossing at every tier, one file
+loads  dist/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.glb  model, 1875316 bytes, packed, unpacks, 1 mesh(es); asked by crossing at film, preview
+loads  dist/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.preview.stone-height.png  sheet, height of "fallen-causeway-head-stone-pale-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.glb  model, 611052 bytes, packed, unpacks, 1 mesh(es); asked by crossing at rough
+loads  dist/models/causeway/fallen-head-lying-in-the-water-left-of-the-steps.rough.stone-height.png  sheet, height of "fallen-causeway-head-stone-pale-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/far-left-head-wrapped-in-roots.preview.glb  model, 4145596 bytes, packed, unpacks, 3 mesh(es); asked by causeway at film, preview
+loads  dist/models/causeway/far-left-head-wrapped-in-roots.preview.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/far-left-head-wrapped-in-roots.rough.glb  model, 1403120 bytes, packed, unpacks, 3 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/far-left-head-wrapped-in-roots.rough.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/far-right-head-plain-brow-band.preview.glb  model, 1983720 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview
+loads  dist/models/causeway/far-right-head-plain-brow-band.preview.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/far-right-head-plain-brow-band.rough.glb  model, 630500 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/far-right-head-plain-brow-band.rough.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/flight-side-wall-left.rough.glb  model, 517144 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview, rough
+loads  dist/models/causeway/flight-side-wall-left.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-side-wall-right.rough.glb  model, 519164 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview, rough
+loads  dist/models/causeway/flight-side-wall-right.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-1.glb  model, 1452772 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film
+loads  dist/models/causeway/flight-step-1.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-1.preview.glb  model, 851232 bytes, packed, unpacks, 1 mesh(es); asked by causeway at preview
+loads  dist/models/causeway/flight-step-1.preview.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-1.rough.glb  model, 523440 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/flight-step-1.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-10.rough.glb  model, 202536 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview, rough
+loads  dist/models/causeway/flight-step-10.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-2.glb  model, 1232508 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film
+loads  dist/models/causeway/flight-step-2.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-2.preview.glb  model, 819380 bytes, packed, unpacks, 1 mesh(es); asked by causeway at preview
+loads  dist/models/causeway/flight-step-2.preview.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-2.rough.glb  model, 323624 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/flight-step-2.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-3.glb  model, 1182844 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film
+loads  dist/models/causeway/flight-step-3.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-3.preview.glb  model, 789992 bytes, packed, unpacks, 1 mesh(es); asked by causeway at preview
+loads  dist/models/causeway/flight-step-3.preview.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-3.rough.glb  model, 239332 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/flight-step-3.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-4.glb  model, 1227492 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film
+loads  dist/models/causeway/flight-step-4.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-4.preview.glb  model, 820936 bytes, packed, unpacks, 1 mesh(es); asked by causeway at preview
+loads  dist/models/causeway/flight-step-4.preview.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-4.rough.glb  model, 277452 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/flight-step-4.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-5.glb  model, 1173628 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film
+loads  dist/models/causeway/flight-step-5.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-5.preview.glb  model, 1134376 bytes, packed, unpacks, 1 mesh(es); asked by causeway at preview
+loads  dist/models/causeway/flight-step-5.preview.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-5.rough.glb  model, 512480 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/flight-step-5.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-6.glb  model, 1166012 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film
+loads  dist/models/causeway/flight-step-6.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-6.preview.glb  model, 763512 bytes, packed, unpacks, 1 mesh(es); asked by causeway at preview
+loads  dist/models/causeway/flight-step-6.preview.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-6.rough.glb  model, 351780 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/flight-step-6.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-7.rough.glb  model, 256788 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview, rough
+loads  dist/models/causeway/flight-step-7.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-8.rough.glb  model, 424188 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview, rough
+loads  dist/models/causeway/flight-step-8.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/flight-step-9.rough.glb  model, 235064 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview, rough
+loads  dist/models/causeway/flight-step-9.rough.stone-height.png  sheet, height of "causeway-riser-stone", PNG by its first bytes
+loads  dist/models/causeway/head-platform-left-wing.rough.glb  model, 505132 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview, rough
+loads  dist/models/causeway/head-platform-left-wing.rough.stone-height.png  sheet, height of "causeway-paving", PNG by its first bytes
+loads  dist/models/causeway/head-platform-right-wing.rough.glb  model, 515540 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview, rough
+loads  dist/models/causeway/head-platform-right-wing.rough.stone-height.png  sheet, height of "causeway-paving", PNG by its first bytes
+loads  dist/models/causeway/head-wrapped-in-roots.glb  model, 6242472 bytes, packed, unpacks, 3 mesh(es); asked by causeway at film
+loads  dist/models/causeway/head-wrapped-in-roots.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/head-wrapped-in-roots.preview.glb  model, 4102964 bytes, packed, unpacks, 3 mesh(es); asked by causeway at preview
+loads  dist/models/causeway/head-wrapped-in-roots.preview.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/head-wrapped-in-roots.rough.glb  model, 1406160 bytes, packed, unpacks, 3 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/head-wrapped-in-roots.rough.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/kerb-left.glb  model, 2024364 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film
+loads  dist/models/causeway/kerb-left.stone-height.png  sheet, height of "mossy-kerb-stone", PNG by its first bytes
+loads  dist/models/causeway/kerb-left.preview.glb  model, 1576908 bytes, packed, unpacks, 1 mesh(es); asked by causeway at preview
+loads  dist/models/causeway/kerb-left.preview.stone-height.png  sheet, height of "mossy-kerb-stone", PNG by its first bytes
+loads  dist/models/causeway/kerb-left.rough.glb  model, 516124 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/kerb-left.rough.stone-height.png  sheet, height of "mossy-kerb-stone", PNG by its first bytes
+loads  dist/models/causeway/kerb-right.glb  model, 1999264 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film
+loads  dist/models/causeway/kerb-right.stone-height.png  sheet, height of "mossy-kerb-stone", PNG by its first bytes
+loads  dist/models/causeway/kerb-right.preview.glb  model, 1552232 bytes, packed, unpacks, 1 mesh(es); asked by causeway at preview
+loads  dist/models/causeway/kerb-right.preview.stone-height.png  sheet, height of "mossy-kerb-stone", PNG by its first bytes
+loads  dist/models/causeway/kerb-right.rough.glb  model, 520600 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/kerb-right.rough.stone-height.png  sheet, height of "mossy-kerb-stone", PNG by its first bytes
+loads  dist/models/causeway/near-right-head-flat-disc-and-fringe.glb  model, 5620756 bytes, packed, unpacks, 3 mesh(es); asked by causeway at film
+loads  dist/models/causeway/near-right-head-flat-disc-and-fringe.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/near-right-head-flat-disc-and-fringe.preview.glb  model, 3528284 bytes, packed, unpacks, 3 mesh(es); asked by causeway at preview
+loads  dist/models/causeway/near-right-head-flat-disc-and-fringe.preview.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/near-right-head-flat-disc-and-fringe.rough.glb  model, 1255160 bytes, packed, unpacks, 3 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/near-right-head-flat-disc-and-fringe.rough.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/plinth-of-the-far-left-head.preview.glb  model, 1400368 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview
+loads  dist/models/causeway/plinth-of-the-far-left-head.preview.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/plinth-of-the-far-left-head.rough.glb  model, 486740 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/plinth-of-the-far-left-head.rough.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/plinth-of-the-far-right-head.preview.glb  model, 1417012 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview
+loads  dist/models/causeway/plinth-of-the-far-right-head.preview.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/plinth-of-the-far-right-head.rough.glb  model, 471568 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/plinth-of-the-far-right-head.rough.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/plinth-of-the-near-left-head.preview.glb  model, 1509972 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview
+loads  dist/models/causeway/plinth-of-the-near-left-head.preview.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/plinth-of-the-near-left-head.rough.glb  model, 501196 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/plinth-of-the-near-left-head.rough.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/plinth-of-the-near-right-head.preview.glb  model, 1497532 bytes, packed, unpacks, 1 mesh(es); asked by causeway at film, preview
+loads  dist/models/causeway/plinth-of-the-near-right-head.preview.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes
+loads  dist/models/causeway/plinth-of-the-near-right-head.rough.glb  model, 498576 bytes, packed, unpacks, 1 mesh(es); asked by causeway at rough
+loads  dist/models/causeway/plinth-of-the-near-right-head.rough.stone-height.png  sheet, height of "causeway-head-stone-pitted-with-lichen", PNG by its first bytes

@@ -1,0 +1,22 @@
+WHO: hero_second_builder
+HEAD: 31c6832eb7197497ef04e4de00fced9ab9c931ad (local branch hero-play = agent/hero-play)
+COMMAND: HERO_SITE=dist HERO_LINES=out/work/play/files-lines.txt node_modules/.bin/vitest run tests/scenes/hero-files.test.ts --reporter=default
+started: 5:48:22 PM MT, Dec 10, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/scenes/hero-files.test.ts > the causeway's made files on the route, from 'public' > serves every model the scenes ask for, its table and every sheet the table names for it
+public: 61 model files asked on the route; 121 addresses load, 0 stop
+
+stdout | tests/scenes/hero-files.test.ts > the causeway's made files on the route, from 'dist' > serves every model the scenes ask for, its table and every sheet the table names for it
+dist: 61 model files asked on the route; 121 addresses load, 0 stop
+
+ ✓  others  tests/scenes/hero-files.test.ts (4 tests) 450ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:48:22
+   Duration  2.67s (transform 754ms, setup 0ms, import 2.04s, tests 450ms, environment 0ms)
+
+RC: 0
+ended: 5:48:25 PM MT, Dec 10, 2026
