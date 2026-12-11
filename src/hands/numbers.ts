@@ -35,6 +35,7 @@ export interface HandsBuild {
   wordsBesideM: number;
   wordsLineGapM: number;
   wordsFarSeconds: number;
+  wordsFarAboveEyesM: number;
   wordsNearLeastM: number;
   wordsMoveMps: number;
   /**
@@ -53,7 +54,7 @@ export interface HandsBuild {
   toolModels: { blade: string; sheath: string; light: string; beltHook: string; postHook: string } & Record<string, string>;
 }
 
-const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'lanternHoldTurnDeg', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds', 'wordsNearLeastM', 'wordsMoveMps'] as const;
+const NUMBERS = ['reachM', 'stowReachM', 'postHookBelowTopM', 'postHookOutM', 'bladeInPostM', 'swingMinSpeedMps', 'lanternUpBelowEyesM', 'lanternHoldTurnDeg', 'wordsAboveM', 'wordsBesideM', 'wordsLineGapM', 'wordsFarSeconds', 'wordsFarAboveEyesM', 'wordsNearLeastM', 'wordsMoveMps'] as const;
 const SIZES = ['handSizeM', 'macheteBladeM', 'macheteGripM', 'lanternBodyM', 'sheathM', 'beltHookM', 'postHookM'] as const;
 const PLACES = ['sheathAtM', 'beltHookAtM'] as const;
 const THINGS = ['bladeThing', 'lightThing'] as const;

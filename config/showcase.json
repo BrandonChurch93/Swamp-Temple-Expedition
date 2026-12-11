@@ -1953,6 +1953,8 @@
       "wordsLineGapMNote": "The gap between two lines of words that stand over each other at reading distance. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "wordsFarSeconds": 4,
       "wordsFarSecondsNote": "How long the dropped words show at reading distance, once, for a walker who has gone more than messages.dropFarM from the thing, before they fade. The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
+      "wordsFarAboveEyesM": 0.05,
+      "wordsFarAboveEyesMNote": "How far over the height of the walker's eyes the middle of the dropped words stands when they show once at reading distance for a walker who has gone more than messages.dropFarM from the thing, so that they do not lie across the thing where his eyes stand at its own height. The smallest number, by steps of 0.005 m, at which no far row lies across its thing in the hands' own case (src/hands/far-words.test.ts); the deputy's note n3777 of Dec 10, 2026. Free to tune.",
       "wordsNearLeastM": 0.4,
       "wordsNearLeastMNote": "The least distance a line of words at the shut way stands from the walker's eyes: nearer than messages.readDistanceM its letters shrink with its distance, so that it is as large in his view as at that distance, and it never stands nearer than this (the lead's ruling of Dec 3, 2026, 9:26 AM MT). The build's starting number, set in Phase 2 (addendum 005, rule 23), free to tune.",
       "wordsMoveMps": 3.0,
