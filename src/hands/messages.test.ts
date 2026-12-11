@@ -1261,3 +1261,20 @@ describe('the lines come and go softly', () => {
     expect(farLine(got).goesInTicks).toBeNull();
   });
 });
+
+// Added by the deputy's note n4049 (the lead's ruling on the pick-up messages, point b): kit/03-METHOD.md, Words
+// in the world, "English only", which no case held.
+describe('the language of the words', () => {
+  it('is English only, as far as code can tell: messages.language says so, and every line the config has and every line the hands make is of the twenty-six letters, spaces and plain marks', () => {
+    // The kit's own word for the language, no name of the world.
+    expect((sources.config.messages as unknown as { language: string }).language).toBe('English');
+    const w = new Walk();
+    const lines = [...items.flatMap((i) => [i.take, i.dropped, i.leftBehind]), ...later.map((i) => i.dropped), ...w.hands.messages.map((m) => m.text)];
+    expect(lines.length).toBeGreaterThan(items.length);
+    // The file's own bound, no number of the world: a line begins with a capital, ends with a full stop, and holds nothing but letters, spaces and these marks.
+    const english = /^[A-Z][A-Za-z ,'-]*\.$/;
+    for (const text of lines) expect(text, text).toMatch(english);
+    // The broken copies: a letter with a mark over it, a letter of another alphabet, a line of no letters.
+    for (const text of ['Prends la machette, lá.', 'Take the machéte.', 'Возьми мачете.', '12.']) expect(text, text).not.toMatch(english);
+  });
+});
