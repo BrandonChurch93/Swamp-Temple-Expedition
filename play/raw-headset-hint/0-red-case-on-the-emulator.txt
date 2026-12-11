@@ -1,0 +1,45 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-headset)
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0
+TIME: 11:02:27 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/core/hint-session-emulator.test.mjs
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/core/hint-session-emulator.test.mjs (1 test | 1 failed) 66748ms
+     × is drawn as words in the world from hints.afterSeconds after he came to the dock, before his rig at reading distance, and not before; on the boat a session is told of no keys; a session left, it is drawn no more 55780ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/core/hint-session-emulator.test.mjs > the line of the next owed act in a session of the headset emulator > is drawn as words in the world from hints.afterSeconds after he came to the dock, before his rig at reading distance, and not before; on the boat a session is told of no keys; a session left, it is drawn no more
+AssertionError: landing.dock, hints.afterSeconds after he came: the session shows the line: expected [] to deeply equal [ 'Take the machete.' ]
+
+- Expected
++ Received
+
+- [
+-   "Take the machete.",
+- ]
++ []
+
+ ❯ onPage tests/core/hint-session-emulator.test.mjs:187:119
+    185|       await seen();
+    186|       const drawn = await hintDrawn();
+    187|       expect(drawn.map((line) => line.text), `${DOCK}, hints.afterSeco…
+       |                                                                                                                       ^
+    188|       const at = hintWordsAt({ p: s.walker.rig.p, q: turnAboutY(s.walk…
+    189|       for (const i of [0, 1, 2]) expect(drawn[0].at[i], `the line's pl…
+ ❯ tests/core/hint-session-emulator.test.mjs:209:9
+ ❯ onceMore tests/hands/once-more.mjs:25:12
+ ❯ tests/core/hint-session-emulator.test.mjs:203:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  06:02:28
+   Duration  67.43s (transform 84ms, setup 0ms, import 497ms, tests 66.75s, environment 0ms)
+
+---- end of output
+RC: 1

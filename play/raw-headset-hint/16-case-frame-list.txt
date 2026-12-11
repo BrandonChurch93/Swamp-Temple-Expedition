@@ -1,0 +1,17 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-headset)
+HEAD: 74a4e9ff9dad54ab0bfa5ad7104289f7dbc0a5ca
+TIME: 11:09:15 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/core/frame-list.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/core/frame-list.test.ts (16 tests) 65ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  06:09:18
+   Duration  667ms (transform 261ms, setup 0ms, import 424ms, tests 65ms, environment 0ms)
+
+---- end of output
+RC: 0

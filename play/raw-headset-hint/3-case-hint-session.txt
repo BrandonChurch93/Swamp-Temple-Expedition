@@ -1,0 +1,17 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-headset)
+HEAD: 74a4e9ff9dad54ab0bfa5ad7104289f7dbc0a5ca
+TIME: 11:06:46 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/core/hint-session.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/core/hint-session.test.ts (4 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  06:06:48
+   Duration  374ms (transform 94ms, setup 0ms, import 128ms, tests 16ms, environment 0ms)
+
+---- end of output
+RC: 0

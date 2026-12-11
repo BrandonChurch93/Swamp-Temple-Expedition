@@ -1,0 +1,19 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-headset)
+HEAD: 74a4e9ff9dad54ab0bfa5ad7104289f7dbc0a5ca
+TIME: 11:09:07 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/core/world-run.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/core/world-run.test.ts (23 tests) 2222ms
+     ✓ says a preset is built only where a folder hands in the floor it stands on, and says why where it is not  985ms
+     ✓ keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`)  512ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  06:09:08
+   Duration  7.09s (transform 1.39s, setup 0ms, import 4.65s, tests 2.22s, environment 0ms)
+
+---- end of output
+RC: 0

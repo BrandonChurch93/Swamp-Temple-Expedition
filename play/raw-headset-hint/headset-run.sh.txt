@@ -1,0 +1,37 @@
+#!/bin/bash
+# The raw log of agent/tools-hint-headset (the deputy's note n3927, b: the headset's hint).
+# Run from the tree's root (out/work/water-wt): bash ../play/headset-run.sh
+OUT=../play/headset-raw
+run() { # name, command...
+  local name=$1; shift
+  { echo "WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch $(git branch --show-current))"
+    echo "HEAD: $(git rev-parse HEAD)"
+    echo "TIME: $(TZ=America/Boise date '+%-I:%M:%S %p') MT, Dec 10, 2026"
+    echo "COMMAND: $*"
+    echo "---- output"
+    "$@" 2>&1 | sed 's/\x1b\[[0-9;]*m//g'
+    local rc=${PIPESTATUS[0]}
+    echo "---- end of output"
+    echo "RC: $rc"; } > "$OUT/$name.txt"
+  tail -1 "$OUT/$name.txt" | sed "s/^/$name /"
+}
+run 1-tsc npx tsc --noEmit -p .
+run 2-parts-check node tools/parts.mjs --check
+run 3-case-hint-session npx vitest run tests/core/hint-session.test.ts
+run 4-case-hint-session-emulator npx vitest run tests/core/hint-session-emulator.test.mjs
+run 5-case-hint-tell-form npx vitest run tests/core/hint-tell-form.test.ts
+run 6-case-hint-tell npx vitest run tests/core/hint-tell.test.ts
+run 7-case-hint-line npx vitest run src/core/hint-line.test.ts
+run 8-case-ending npx vitest run tests/core/ending.test.ts
+run 9-case-papers npx vitest run tests/core/papers.test.ts
+run 10-case-pause npx vitest run tests/core/pause.test.ts
+run 11-case-turn-keys npx vitest run tests/core/turn-keys.test.ts
+run 12-case-lines-readable npx vitest run tests/core/lines-readable.test.ts
+run 13-case-catch-up npx vitest run tests/core/catch-up.test.ts
+run 14-case-headset-quiet npx vitest run tests/core/headset-quiet.test.ts
+run 15-case-world-run npx vitest run tests/core/world-run.test.ts
+run 16-case-frame-list npx vitest run tests/core/frame-list.test.ts
+run 17-case-hand-rest npx vitest run tests/core/hand-rest.test.ts
+run 18-page-the-flat-line node ../play/hint-page.mjs
+run 19-page-the-logs-tell node ../play/tell-page.mjs
+run 20-page-the-keys-tell node ../play/tell-keys-page.mjs

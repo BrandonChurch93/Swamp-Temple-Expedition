@@ -1,0 +1,82 @@
+THE HEADSET'S HINT (n3927, b): IN A SESSION THE LINE OF THE NEXT OWED ACT STANDS IN THE WORLD AS WORDS
+Time: 11:11 PM MT, Dec 10, 2026 (read from the clock). By /root/tools_builder.
+Named first, for the lead: the world's words now hold one line that config.messages does not list (id "hint"),
+in a session and in mode live alone; and in a session the line shows whether or not the keys' list is hidden
+(H is a desktop's key). Both follow from the ruling of 10:51 PM ("the start messages' words in the world being
+one way"); no kit sentence was edited, no old case was edited, no old case changed what it proves.
+
+BRANCH agent/tools-hint-headset, from main 84ce1ac3fe0236814453c25856a3d290815c04e0 (main's head still, 11:10 PM:
+nothing to merge). HEAD 74a4e9ff9dad54ab0bfa5ad7104289f7dbc0a5ca, one commit, pushed.
+
+WHAT A PERSON GAINS
+In a headset's session (mode live) he is told the next owed act as on the flat page: the same sentence of
+src/core/hints.json, from hints.afterSeconds (12 s) after the table's mark last changed, as one line of words
+in the world: before his rig the way it is turned, messages.readDistanceM (1.5 m) away, walk.eyeHeightM (1.65 m)
+over the rig, letters engine.wordsLetterHeightM (0.035 m) tall, drawn by the drawer of the hands' messages.
+No tell that names keys shows in a session (the ruling of 7:43 PM, kept). A STAND-IN; marked nothing built.
+
+FILES (4; 351 lines added, 5 removed)
+- src/core/hint-session.ts (new, mine): the line as a Words thing of the drawing contract; no clock, no state.
+- src/capture/interface.ts (engine's; told at 10:59 PM in the deputy's name, no answer came, none was owed):
+  the import beside line 21 (one new line); showWorld (was 304 to 309): the hint's words added to the
+  picture's things while a session has a sentence, else the picture as the seam gave it; the hint's block (was
+  618 to 629): the watcher is made where a desktop stands in live (as before) or a headset stands in live; the
+  flat page's #hint is asked and written exactly where it was (keys' list shown), and the sentence of a
+  session's tick is kept in one variable for showWorld. 18 lines added, 5 removed.
+- tests/core/hint-session.test.ts (new): 4 cases by node: the place for six turns; a line the contract finds no
+  fault in for every row and state of hints.json, of the state's unit; nothing where there is no sentence or
+  no table; a broken copy (no turn) stands wrong.
+- tests/core/hint-session-emulator.test.mjs (new): 1 case on the emulator (iwer, Quest 3 profile), mode live,
+  the clock stepped: on the boat a session is told nothing (no keys' tell, the glide through); the stick walks
+  him to the dock; one tick after, and one tick short of 12 s: no line; at the tick: the drawer's own list
+  (info().scene.wordsDrawn) holds "Take the machete." at the place by the three numbers; the flat #hint is
+  hidden; the session left: the line is drawn no more. No picture taken or opened.
+
+NEW CONFIG NUMBERS: none. NEW WORDS: none (the sentences are the rows'). NEW LOOK: none.
+
+RUNS (raw logs play/raw-headset-hint/, each WHO, HEAD, COMMAND, RC; one file at a time)
+RED FIRST, on main 84ce1ac3f with the two cases and hint-session.ts in the tree and interface.ts untouched:
+  0  tests/core/hint-session-emulator.test.mjs: RC 1, 1 failed of 1, 67 s: "the session shows the line: expected
+     [] to deeply equal [ 'Take the machete.' ]". Every step before that one held.
+     (A first try ended in 2 s in the build: my sparse tree lacked references/approved after a checkout; laid
+     anew, run again. That first log was written over by the run above.)
+GREEN AFTER, the change in the tree and not yet committed (so its log names HEAD 84ce1ac3f):
+  1a tests/core/hint-session-emulator.test.mjs: RC 0, 1 of 1, 89 s (log 1-case-on-the-emulator-after.txt).
+ON HEAD 74a4e9ff9:
+  1  npx tsc --noEmit -p .                                   RC 0
+  2  node tools/parts.mjs --check                            RC 1: my sparse tree's 2 faults, same bytes as before
+  3  tests/core/hint-session.test.ts                         RC 0, 4 of 4, under 1 s            (quick)
+  4  tests/core/hint-session-emulator.test.mjs               RC 0, 1 of 1, 71 s and 89 s        (SLOW)
+  5  tests/core/hint-tell-form.test.ts                       RC 0, 6 of 6
+  6  tests/core/hint-tell.test.ts                            RC 0, 12 of 12
+  7  src/core/hint-line.test.ts                              RC 0, 5 of 5
+  8  tests/core/ending.test.ts                               RC 0, 9 of 9, 44 s                 (SLOW)
+  9  tests/core/papers.test.ts                               RC 0, 7 of 7
+ 10  tests/core/pause.test.ts                                RC 0, 8 of 8
+ 11  tests/core/turn-keys.test.ts                            RC 0, 7 of 7
+ 12  tests/core/lines-readable.test.ts                       RC 0, 8 of 8
+ 13  tests/core/catch-up.test.ts                             RC 0, 7 of 7
+ 14  tests/core/headset-quiet.test.ts                        RC 0, 4 of 4
+ 15  tests/core/world-run.test.ts                            RC 0, 23 of 23, 7 s
+ 16  tests/core/frame-list.test.ts                           RC 0, 16 of 16
+ 17  tests/core/hand-rest.test.ts                            RC 0, 14 of 14
+ The flat page, by my scratches by code on the built site (no picture):
+ 18  hint-page.mjs (the flat line)                           RC 1: 15 HOLD, 2 FAIL. Both FAILS are the scratch's
+     own old lines, written at 6 PM before the tells: it expects nothing on the boat, where the keys' tell of
+     batch 55 shows at once ("Left and Right arrows turn, I and K look up and down."). Not of this change:
+     every line of the row's sentence, of H and of capture HOLDS. NOT RUN: the same scratch on main unchanged.
+ 19  tell-page.mjs (the logs' tell)                          RC 0, 11 HOLD
+ 20  tell-keys-page.mjs (the keys' tell)                     RC 0, 13 HOLD
+
+SLOW FILES FOR THE CHANGED CODE, WITH THEIR SECONDS
+- tests/core/hint-session-emulator.test.mjs: 71 s and 89 s (two runs, my machine). New: it belongs in
+  tests/SLOW-SET.txt; tests/core/hint-session.test.ts in tests/QUICK-SET.txt. The lists are the deputy's.
+- tests/core/ending.test.ts: 44 s (it reads the page's file).
+NOT RUN by me: tests/core/page.test.mjs (1181 s), tests/hands/*emulator*.test.mjs (135 to 153 s each; they run
+in mode capture, where no hint is made), the whole suite, the gate.
+
+ON MY MACHINE ONLY: the emulator case builds the site into its own folder, as the hands' cases do; for want of
+disk that folder is here a link to the tree's dist (340 MB), outside git. The case's file holds no word of it.
+
+UNKNOWN: how the line reads in a real headset or in the emulator's picture (nothing was judged by eye); whether
+1.5 m straight ahead at eye height is in the way of what he does there. Both are the quality round's.

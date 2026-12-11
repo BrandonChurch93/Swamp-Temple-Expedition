@@ -1,0 +1,17 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-headset)
+HEAD: 74a4e9ff9dad54ab0bfa5ad7104289f7dbc0a5ca
+TIME: 11:09:04 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/core/lines-readable.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/core/lines-readable.test.ts (8 tests) 13ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:09:05
+   Duration  275ms (transform 75ms, setup 0ms, import 94ms, tests 13ms, environment 0ms)
+
+---- end of output
+RC: 0
