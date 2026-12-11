@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch110 is on `main`; batch111 is not cut.
+- Open step: batches: batch111 is on `main`; batch112 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3122,6 +3122,7 @@ none
 - Dec 11, 2026, 4:24 AM MT: Removed on hands' machine, by the lead's yes of 2:48 AM: five git-ignored built-page folders, 1,697 MB freed; each test file's own build makes them again.
 - Dec 11, 2026, 4:24 AM MT: Correction by addition: the merge commits of batches 55 to 98 say person.test.ts fails by three known cases; it has read 8 of 8 since batch 54. The landing text is mended from batch 99.
 - Dec 11, 2026, 4:43 AM MT: Landed, by addendum 019: batch 110, agent/roomwater-escape-record-2 da56f3a3e merged into main: room waters' record of the escape test made again on the candidate 24469526b: 37 of 37 lists, under out/keep/phase-4
+- Dec 11, 2026, 5:52 AM MT: Landed, by addendum 019: batch 111, agent/scenes-far-gap-leads d5632f015 merged into main: far's second way at the round door: a solid may name the point it leads to
 
 ## From planning (Dec 1, 2026)
 
