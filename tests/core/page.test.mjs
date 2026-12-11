@@ -4872,5 +4872,79 @@ part('world.sound', 'the world on the page', () => {
   });
 });
 
+// The sizes of the window at which a white band was told of the page, at about y 694 to 745 (the deputy's note
+// n4190 of Dec 11, 2026), and the list of the keys in its two columns (the same note: the P row left them).
+part('window', 'the page in a window', () => {
+  /** The canvas, its box (#stage) and the window, in CSS pixels: the gap on every edge between each and the next. */
+  const edges = (page) => page.evaluate(() => {
+    const of = (e) => { const r = e.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; };
+    const [canvas, box] = [of(document.getElementById('view')), of(document.getElementById('stage'))];
+    const all = { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
+    const gaps = (inner, outer) => ({ left: inner.left - outer.left, top: inner.top - outer.top, right: outer.right - inner.right, bottom: outer.bottom - inner.bottom });
+    const view = document.getElementById('view');
+    const info = window.showcase.info();
+    return { window: [window.innerWidth, window.innerHeight], canvasInBox: gaps(canvas, box), boxInWindow: gaps(box, all), buffer: [view.width, view.height], frames: info.shown.frames, mode: info.mode };
+  });
+  const NO_GAP = { left: 0, top: 0, right: 0, bottom: 0 };
+  const WIDE = 1280;
+  const TALL = [745, 768, 800];
+  TALL.forEach((height, i) => {
+    const size = { width: WIDE, height };
+    const next = { width: WIDE, height: TALL[(i + 1) % TALL.length] };
+    test(`in a window of ${size.width} by ${size.height} the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to ${next.width} by ${next.height}, and when a frame stands in the new buffers`, async () => {
+      const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'testscene' }, undefined, size, 'light');
+      await frameShownAt(page, size, 0);
+      const atLoad = await edges(page);
+      expect(atLoad.mode).toBe('live');
+      expect(atLoad.window).toEqual([size.width, size.height]);
+      expect(atLoad.canvasInBox, 'the canvas in its box, at load').toEqual(NO_GAP);
+      expect(atLoad.boxInWindow, 'the box in the window, at load').toEqual(NO_GAP);
+      expect(atLoad.buffer).toEqual([size.width, size.height]);
+      await page.setViewportSize(next);
+      // At once: the buffers follow only when the window has rested, and the canvas lies over the whole window meanwhile.
+      const atOnce = await edges(page);
+      expect(atOnce.window).toEqual([next.width, next.height]);
+      expect(atOnce.canvasInBox, 'the canvas in its box, at once after the resize').toEqual(NO_GAP);
+      expect(atOnce.boxInWindow, 'the box in the window, at once after the resize').toEqual(NO_GAP);
+      await frameShownAt(page, next, atOnce.frames);
+      const after = await edges(page);
+      expect(after.window).toEqual([next.width, next.height]);
+      expect(after.canvasInBox, 'the canvas in its box, with a frame in the new buffers').toEqual(NO_GAP);
+      expect(after.boxInWindow, 'the box in the window, with a frame in the new buffers').toEqual(NO_GAP);
+      expect(after.buffer).toEqual([next.width, next.height]);
+      expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+      await page.context().close();
+    });
+  });
+
+  test('every row of the list of the keys begins what its key does in the second column, the P row of the pause among them; a line that goes on begins there too, and no line is blank', async () => {
+    const { page } = await openAt({ mode: 'live', tier: 'rough', scene: 'world', device: 'desktop' }, undefined, SIZE, 'light');
+    const got = await page.evaluate(() => {
+      const list = document.getElementById('keys');
+      return { hidden: list.hidden, lines: list.textContent.split('\n') };
+    });
+    expect(got.hidden, 'the list is shown on the visitor\'s own walk').toBe(false);
+    // A row begins with its key at the line's first letter, then two spaces or more, then what the key does.
+    // A line that begins with spaces goes on from the row above it.
+    const rows = got.lines.filter((line) => /^\S/.test(line)).map((line) => {
+      const found = /^(\S.*?) {2,}(?=\S)/.exec(line);
+      return { line, key: found ? found[1] : null, column: found ? found[0].length : null };
+    });
+    expect(rows.length).toBeGreaterThan(8);
+    for (const row of rows) expect(row.key, `the row "${row.line}" has no key, two spaces and words`).not.toBe(null);
+    // The second column: two spaces after the longest key.
+    const second = Math.max(...rows.map((row) => row.key.length)) + 2;
+    const pause = rows.find((row) => row.key === 'P');
+    expect(pause, 'the P row of the pause stands in the list of the visitor\'s own walk').toBeDefined();
+    expect(pause.column, `the P row "${pause.line}" begins what it does after ${pause.column} characters; the second column begins after ${second}`).toBe(second);
+    for (const row of rows) expect(row.column, `the row "${row.line}" begins what it does after ${row.column} characters; the second column begins after ${second}`).toBe(second);
+    for (const line of got.lines) {
+      expect(line.trim(), 'a blank line in the list').not.toBe('');
+      if (!/^\S/.test(line)) expect(line.length - line.trimStart().length, `the line "${line}" goes on from its row`).toBe(second);
+    }
+    await page.context().close();
+  });
+});
+
 // A word of `PAGE_PART` that names no part stops the file here, where every part has said its name.
 for (const word of ASKED) if (!PARTS.some((name) => name === word || name.startsWith(`${word}.`))) throw new Error(`tests/core/page.test.mjs has no part "${word}". Its parts: ${PARTS.join(', ')}.`);
