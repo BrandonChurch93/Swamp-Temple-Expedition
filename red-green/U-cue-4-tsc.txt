@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD ddc8568e0be569d18de6c4b60a10b6322c16e967
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:08:45 AM MT, Dec 11; ended 7:08:50 AM MT, Dec 11
+what: tsc on the player's head
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

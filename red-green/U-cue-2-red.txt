@@ -1,0 +1,88 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD b6021babfc1e19e1d42e3ff78f8ebabe9a0ec5ee
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:08:34 AM MT, Dec 11; ended 7:08:36 AM MT, Dec 11
+what: the turned cases on the old reader: must be red
+command: npx vitest run tests/core/cue-sound.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/cue-sound.test.ts (7 tests | 5 failed) 13ms
+     ✓ a world with no index is silent: nothing to play at any cue, and no fault 2ms
+     × plays the slice of the pack the index names for a cue: the file, the start (its frames over the index's rate), the length 4ms
+     × gives the takes of one cue in turn, by count and by no chance 1ms
+     × hears cues alone: no other thing that happened plays, and a cue the index does not name is silent 0ms
+     × says a wrong index in plain words, and takes no pack of one sound and no file outside the packs 2ms
+     ✓ names where the packs stand on the site: a relative address under the page, as the build copies them 0ms
+     × the run hands what happened in one tick, and nothing for a tick in which nothing happened 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/cue-sound.test.ts > a sound at a cue > plays the slice of the pack the index names for a cue: the file, the start (its frames over the index's rate), the length
+Error: Sound 0 of the pack pack-01.flac of audio/packs.json (E07): `startSeconds` is a number, 0 or more; got undefined.
+ ❯ src/capture/cue-sound.ts:47:105
+
+ ❯ src/capture/cue-sound.ts:42:17
+ ❯ readPackIndex src/capture/cue-sound.ts:33:13
+ ❯ tests/core/cue-sound.test.ts:54:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |others| tests/core/cue-sound.test.ts > a sound at a cue > gives the takes of one cue in turn, by count and by no chance
+Error: Sound 0 of the pack pack-01.flac of audio/packs.json (E07): `startSeconds` is a number, 0 or more; got undefined.
+ ❯ src/capture/cue-sound.ts:47:105
+
+ ❯ src/capture/cue-sound.ts:42:17
+ ❯ readPackIndex src/capture/cue-sound.ts:33:13
+ ❯ tests/core/cue-sound.test.ts:69:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |others| tests/core/cue-sound.test.ts > a sound at a cue > hears cues alone: no other thing that happened plays, and a cue the index does not name is silent
+Error: Sound 0 of the pack pack-01.flac of audio/packs.json (E07): `startSeconds` is a number, 0 or more; got undefined.
+ ❯ src/capture/cue-sound.ts:47:105
+
+ ❯ src/capture/cue-sound.ts:42:17
+ ❯ readPackIndex src/capture/cue-sound.ts:33:13
+ ❯ tests/core/cue-sound.test.ts:78:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |others| tests/core/cue-sound.test.ts > a sound at a cue > says a wrong index in plain words, and takes no pack of one sound and no file outside the packs
+AssertionError: expected 'Sound 0 of the pack pack-01.flac of a…' to match /pack-01\.flac.*`start`/
+
+- Expected:
+/pack-01\.flac.*`start`/
+
++ Received:
+"Sound 0 of the pack pack-01.flac of audio/packs.json (E07): `startSeconds` is a number, 0 or more; got undefined."
+
+ ❯ tests/core/cue-sound.test.ts:98:62
+     96|     expect(bad(() => 'packs')).toMatch(/audio\/packs\.json/);
+     97|     expect(bad(() => ({ sounds: [] }))).toMatch(/packs/);
+     98|     expect(bad((i) => { i.packs[0].sounds[0].start = -1; })).toMatch(/…
+       |                                                              ^
+     99|     expect(bad((i) => { i.packs[0].sounds[1].start = 72000.5; })).toMa…
+    100|     expect(bad((i) => { i.packs[0].sounds[1].seconds = 0; })).toMatch(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |others| tests/core/cue-sound.test.ts > a sound at a cue > the run hands what happened in one tick, and nothing for a tick in which nothing happened
+Error: Sound 0 of the pack p.flac of audio/packs.json (T9): `startSeconds` is a number, 0 or more; got undefined.
+ ❯ src/capture/cue-sound.ts:47:105
+
+ ❯ src/capture/cue-sound.ts:42:17
+ ❯ readPackIndex src/capture/cue-sound.ts:33:13
+ ❯ tests/core/cue-sound.test.ts:137:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+   Start at  14:08:35
+   Duration  1.24s (transform 812ms, setup 0ms, import 987ms, tests 13ms, environment 0ms)
+
+--- end of output ---

@@ -1,0 +1,45 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD ddc8568e0be569d18de6c4b60a10b6322c16e967
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:09:17 AM MT, Dec 11; ended 7:10:58 AM MT, Dec 11
+what: the page case of sound alone
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (1 test | 1 failed) 95635ms
+     × a walk page of a repo that holds no pack index is silent: it asks for no address under audio/ and warns of nothing of sound 4404ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a walk page of a repo that holds no pack index is silent: it asks for no address under audio/ and warns of nothing of sound
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.",
++ ]
+
+ ❯ tests/core/page.test.mjs:4771:80
+    4769|     // is silent is no fault and is the one line let by, as in the tes…
+    4770|     expect(said.filter((line) => !line.includes('silent-world'))).toEq…
+    4771|     expect(said.filter((line) => /sound pack|packs\.json|audio\//.test…
+       |                                                                                ^
+    4772|   });
+    4773| });
+ ❯ tests/core/page.test.mjs:102:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:09:19
+   Duration  99.26s (transform 1.34s, setup 0ms, import 3.45s, tests 95.64s, environment 0ms)
+
+--- end of output ---

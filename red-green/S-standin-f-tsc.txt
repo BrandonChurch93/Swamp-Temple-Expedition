@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 8c92770d479942e1651620a9a147ca8b51f54c39
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 6:38:29 AM MT, Dec 11; ended 6:38:35 AM MT, Dec 11
+what: n4122: tsc on the merged head
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

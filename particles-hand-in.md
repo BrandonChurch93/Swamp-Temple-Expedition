@@ -103,3 +103,31 @@ main 2ef19f1c03712d01b45c7342d2603eef3b01b74b with agent/look-particles 0008ac16
 The script: red-green/page-on-look.sh.
 
 On part 5: the lead's word of 6:14 AM MT (STATED in n4115) is that the run of part 5 is not taken for the stand-in side, since its row is a built model's. That side stays UNRUN.
+
+## 7. The count item on main's head, on the second machine (n4122), added 7:19 AM MT, Dec 11
+
+agent/core-particles-standin 8c92770d479942e1651620a9a147ca8b51f54c39 (2de4a8755 with main ad22a5e4efe84fdc594cdce0f0360d6d970a34e8 merged in, never rebased), tree e4f1a2b6863e821aa16b637a47dcbd4b8856619f, in out/work/wt-play. All MEASURED, one run each.
+
+- S-standin-d-check-main, S-standin-e-check-merged: npm run parts -- --check, rc 0 on main and on the merged head; the command's line both times: 10 stand-in, 336 built, 0 fallback, 2 ended. No part changes side: no folder hands a source today (by a search of src).
+- S-standin-f-tsc: rc 0. S-standin-g-quick-whole: the quick list whole, 297 of 297 files, 2838 passed, 1 expected fail, 2 skipped, rc 0, 300.25 s.
+- T-standin-1-build: rc 0. T-standin-2-tsc: rc 0.
+- T-standin-4-page-whole: tests/core/page.test.mjs whole and alone, 84 of 84, rc 0, 1151.55 s.
+- T-standin-6-site: 15 of 15, rc 0, 191.58 s.
+- T-standin-8-take: rc 0, 77 of the 77 acts, ended in escape.away after 41152 ticks.
+- Memory free 4,792 MB before, least 2,197, 4,784 after; memory disk least 1,442 MB free; disk / 815, least 801, 815; oom count 3 and 3. The tree after the runs is the tree before them.
+
+The script: red-green/page-on-standin.sh. STATED by the deputy (n4133, 7:12 AM MT): the branch is on main as batch 119, d12e29ab70e23f75a2f875cca5e13ded470e19d0.
+
+## 8. The sound at a cue (n4120, n4122): first proofs, added 7:19 AM MT, Dec 11
+
+agent/core-cue-sound, local at the time of writing, not pushed, not handed in. Tools' one index form (their mail 183): a slice starts at "start" (whole frames) over the index's "sampleRate".
+
+- U-cue-2-red: at b6021babfc1e19e1d42e3ff78f8ebabe9a0ec5ee (the cases turned to that form, the reader still the old one): npx vitest run tests/core/cue-sound.test.ts, rc 1, 5 failed and 2 passed of 7; the first fault line: Sound 0 of the pack pack-01.flac of audio/packs.json (E07): startSeconds is a number, 0 or more; got undefined.
+- U-cue-3-green: at ddc8568e0be569d18de6c4b60a10b6322c16e967 (the reader changed, 937c4c54d, and the page case): the same command, rc 0, 7 of 7.
+- U-cue-4-tsc: rc 0. U-cue-5-parts-check: rc 0, 10 stand-in, 336 built.
+- U-cue-6-page-sound: the new page case alone (env PAGE_PART=world.sound) at ddc8568e0: rc 1, 1 of 1 failed. The fault was the case's own: its last question took the config's line silent-world for a warning of sound. The page asked for no address under audio/.
+- U-cue-7-page-sound: at 8fdaa76a94881a7668de48dca1cf9e7917264b44 (that question mended: the config's line is let by, once at the most, as the live cases above it do): rc 0, 1 of 1, 93.83 s.
+
+An earlier log U-cue-1-red (not copied here) is a false red: the sparse tree out/work/wt-part cannot load the test's files.
+
+NOT RUN at the time of writing: the quick list, the page file whole, the site, the take on the player's head. The voice (src/capture/cue-voice.ts) is reached by no case: UNRUN. A loop plays once, as a shot does: the loop rule is owed.

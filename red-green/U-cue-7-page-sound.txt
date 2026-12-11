@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 8fdaa76a94881a7668de48dca1cf9e7917264b44
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:16:36 AM MT, Dec 11; ended 7:18:12 AM MT, Dec 11
+what: the page case of sound alone, after its own mend
+command: env PAGE_PART=world.sound npx vitest run tests/core/page.test.mjs
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/core/page.test.mjs (1 test) 90315ms
+     ✓ a walk page of a repo that holds no pack index is silent: it asks for no address under audio/ and warns of nothing but the config's own line that the world is silent  4396ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:16:38
+   Duration  93.83s (transform 1.39s, setup 0ms, import 3.24s, tests 90.32s, environment 0ms)
+
+--- end of output ---
