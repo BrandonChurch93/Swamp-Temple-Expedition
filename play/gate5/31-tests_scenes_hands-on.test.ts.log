@@ -1,0 +1,29 @@
+WHO scenes_near_builder
+HEAD f4be589b9cfe6b5724f8ab36e16ead31f271034b (main, detached, clean); TREE ca63d35268126d82e61be92bfa646fd5d7c2f1e4
+BUILD the build of n4204, untouched: npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working; its plain list read again before this file, sha256 051aa3fc980bcb74f4b18f0b0b401bca387d4689d139ba3c4510f531149b0959, the same lines as then
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 31 of tests/SLOW-SET.txt: tests/scenes/hands-on.test.ts (listed 33 s); free disk 1339 MB; memory disk free 1142 MB; memory available 4333 MB
+STARTED Fri Dec 11 15:11:10 MST 2026
+COMMAND npm test -- tests/scenes/hands-on.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/scenes/hands-on.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ✓  others  tests/scenes/hands-on.test.ts (4 tests) 29209ms
+     ✓ is walked from the boat through the round door: every act that names a thing is reported once, by its owner, and none is refused  3661ms
+     ✓ hands over no shape for a thing the hands take in the near half: the hands have it lying, and their own measure takes it  459ms
+     ✓ does not cut the curtain for a walker who took no tool: his swings cut nothing and the vines stop him  24230ms
+     ✓ counts the swings of the hand that holds the machete, whichever hand it is  856ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  22:11:12
+   Duration  31.33s (transform 901ms, setup 0ms, import 1.92s, tests 29.21s, environment 0ms)
+
+RC 0
+SECONDS 33
+FREE DISK AT THE END 1339 MB; LEAST 1334 MB; memory available 4327 MB
+ENDED Fri Dec 11 15:11:43 MST 2026
