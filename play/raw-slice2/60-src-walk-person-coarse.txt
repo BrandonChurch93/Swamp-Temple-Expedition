@@ -1,0 +1,30 @@
+WHO: /root/tools_builder
+HEAD: 2ef19f1c03712d01b45c7342d2603eef3b01b74b
+TREE: b96313593455217fc2df3802254062934ead9077
+BUILD MODE: working (npm run build -- --mode working, once, RC 0)
+PROOF SWITCH: not on: the file's own text does not ask the address word catchup (0 lines); none set by me
+FREE MB AT START: 760
+TIME: 6:11:18 AM MT, Dec 11, 2026
+COMMAND: npm test -- src/walk/person-coarse.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/person-coarse.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person-coarse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 322460[2mms[22m[39m
+     [33m[2m✓[22m[39m at 12 ticks a look he comes to the last state of the take, and no obstacle stops him [33m 62815[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: at 20 ticks a look he does not come to the last state of the take [33m 105672[2mms[22m[39m
+     [33m[2m✓[22m[39m gives the same inputs, the same calls at the device and stands in the same places as before the number was there [33m 61019[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums [33m 13142[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 13:11:18
+[2m   Duration [22m 324.32s[2m (transform 985ms, setup 0ms, import 1.68s, tests 322.46s, environment 0ms)[22m
+
+---- end of output
+WALL SECONDS: 325
+RC: 0

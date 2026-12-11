@@ -1,0 +1,42 @@
+WHO: /root/tools_builder
+HEAD: 2ef19f1c03712d01b45c7342d2603eef3b01b74b
+TREE: b96313593455217fc2df3802254062934ead9077
+BUILD MODE: this log is the build: npm run build -- --mode working
+PROOF SWITCH: not on: no address is opened by a build; none set by me
+FREE MB AT START: 760
+TIME: 6:05:24 AM MT, Dec 11, 2026
+COMMAND: npm run build -- --mode working
+---- output
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 208 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (569 out of the store): 417602360 bytes before, 243263420 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.75 kB │ gzip:   1.09 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-ljxpksSe.js                        8.80 kB │ gzip:   3.97 kB
+dist/assets/testscene-C9NV44rN.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-0n5E9ruC.js                   61.41 kB │ gzip:  22.39 kB
+dist/assets/walked-Cyw7XBdr.js                     224.95 kB │ gzip:  71.77 kB
+dist/assets/random-KyYaSpGI.js                     605.20 kB │ gzip: 155.27 kB
+dist/assets/_virtual_showcase-world-BRbYN9g8.js  1,418.80 kB │ gzip: 215.19 kB
+dist/assets/world-IFRDo8cH.js                    1,486.55 kB │ gzip: 393.07 kB
+
+✓ built in 8.22s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 7.8s of the 8.2s build (95%).
+
+  total  %build  calls   avg   max  callback
+   3.4s     42%      1  3.4s  3.4s  plugin vite:prepare-out-dir · renderStart
+   3.4s     41%      1  3.4s  3.4s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+---- end of output
+WALL SECONDS: 9
+RC: 0

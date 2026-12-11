@@ -1,0 +1,51 @@
+The slow set on the new candidate: the slice of tools (n4110, n4114), Dec 11, 2026, 6:05 to 6:17 AM MT
+
+Head 2ef19f1c03712d01b45c7342d2603eef3b01b74b (main, the new candidate), detached, tree clean by git status.
+Tree b96313593455217fc2df3802254062934ead9077.
+tests/SLOW-SET.txt on that head has 60 files, comment lines not counted; the seven stand at 51, 52, 54, 57,
+58, 59 and 60 as the note has them.
+
+The way (MEASURED): npm run build -- --mode working once, RC 0, built in 8.22 s, 9 s wall. Then each file
+once, in the list's order, by npm test -- <file>, the exit code caught. No switch and no variable was set by
+me. Nothing was run twice. Nothing was mended. Nothing was removed.
+
+The table (MEASURED)
+  place  file                                    RC  count line                  seconds (vitest / wall)
+  51     src/scenes/escape/site-config.test.ts   0   1 file passed, 4 of 4       1.58 / 2
+  52     tests/scenes/near-held.test.ts          0   1 file passed, 3 of 3       146.59 / 147
+  54     src/scenes/heart/held.test.ts           0   1 file passed, 4 of 4       52.81 / 54
+  57     tests/hands/route-hands.test.ts         0   1 file passed, 13 of 13     47.57 / 48
+  58     src/scenes/escape/gap-angles.test.ts    0   1 file passed, 5 of 5       35.49 / 36
+  59     src/scenes/escape/gap-leads.test.ts     0   1 file passed, 4 of 4       55.36 / 57
+  60     src/walk/person-coarse.test.ts          0   1 file passed, 5 of 5       324.32 / 325
+  Seven files, 38 of 38 cases, no red.
+
+The proof switch (the address word catchup): not on in any of the seven. No file of the seven asks it in its
+own text (0 lines each, counted by grep for catchup and CATCH_UP); none was set by me. Each log says so.
+
+The disk (MEASURED, sampled five times a second by the run's script; free-falls.txt holds each new least)
+  before the build 760 MB. In the build, at 6:05:29 and 6:05:30 AM MT: 755, 718, 686, 620, 598, 596.
+  The least of the whole run is 596 MB, in the build, under the 600 of n4110 and over the 350 of n4114.
+  After the build 760 MB; at the start and the end of each of the seven files 760 MB; at the end 760 MB.
+
+The build's list (MEASURED): dist/ holds 697 files, the count the deputy names for the staged folder.
+  The sum the deputy names (4d8b761a79caffc4447f6ad29f4fd2d5adbcb62e62abd84c60928975e1c5b681) is NOT met by
+  any form of list I made of my build; the form of the deputy's plain list is UNKNOWN to me, and so is
+  whether the two builds differ (mine is of the mode working, as the way says). The forms tried, each the
+  sha256 of the text, paths under dist/ sorted in byte order, one line a file, a newline after each:
+    paths alone                          588c4161baa15a43a5e71cbf429ce102acff8edec2db02a6d5a0e104a05f1858
+    paths alone, each with ./ before     65b7afe03aa1de4d84d86eb61fb2bff24e614e3325d25fd03429d8dc396975a7
+    sha256sum lines (sum, 2 spaces, path) 8db577269e2d9ee88e9605ce07c12ca3d184f8f95d348872b887210a46e4eaaf
+    the same with ./ before each path    c29714b7bafa788c502b7f4aa184034eb94acbfb0d4c9c53dd706f10bf77a8be
+    sum, one space, path                 779abb3a08a24ae86d1dc006cd64d44f802d50f778537ce7d69887351ef79512
+    path, one space, sum                 4aeaabe2b6da69589a0177aa75fe353354d752212855be99b7fa93f0d9eeb107
+    path, a tab, sum                     8b6ab55f05da75f1a9596db3e87f9b95fac742fcef9733e584dcadcd8d563771
+    sums alone                           e2037e7cf8a0bc3c5e9841006f6f3ee00adfd97b594a77d77c002485b8699caa
+  The third lies whole in play/raw-slice2/build-list-sha256sum.txt, to be laid beside the deputy's.
+
+Left as it was: out/work/test-core-hint-session/dist in that tree, a link to dist/ (named in mail 176).
+No file of the seven reads it.
+
+The raw logs: play/raw-slice2/ on this branch, one file per command (WHO, HEAD, TREE, BUILD MODE, PROOF
+SWITCH, FREE MB AT START, TIME, COMMAND, the output, WALL SECONDS, RC), with status.txt, free-least.txt,
+free-falls.txt and the script as it ran (slice2-run.sh.txt).

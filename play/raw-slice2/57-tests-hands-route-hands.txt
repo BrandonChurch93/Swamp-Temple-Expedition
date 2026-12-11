@@ -1,0 +1,66 @@
+WHO: /root/tools_builder
+HEAD: 2ef19f1c03712d01b45c7342d2603eef3b01b74b
+TREE: b96313593455217fc2df3802254062934ead9077
+BUILD MODE: working (npm run build -- --mode working, once, RC 0)
+PROOF SWITCH: not on: the file's own text does not ask the address word catchup (0 lines); none set by me
+FREE MB AT START: 760
+TIME: 6:08:57 AM MT, Dec 11, 2026
+COMMAND: npm test -- tests/hands/route-hands.test.ts
+---- output
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/route-hands.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2mfinds the take's acts with the blade or the light past the disc, and the turn this file gives a hand is the one the hands read
+[22m[39mthe hands along the way: the take (41152 ticks, ends escape.away) uses the disc at tick 13257; past it 9 acts with the blade or the light: logrun.sill:cut:rope@14431, roots.curtains:cut:roots@16411, roots.thin:cut:thin roots@20009, roots.webs:cut:webs@21291, roots.opening:hit:spider@22557, roots.opening:hit:spider@22888, roots.opening:hit:spider@23218, roots.opening:hit:spider@23546, heart.altar:cut:roots@32586; rows of the light that leave the table where it stands, with a scene's shape: roots.murals:light:murals; the take lit the murals: false; the arm 0.579 m, the blade's tip 0.520 m from the hand
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2mact 1 of 9, the take's tick 14431: `cut rope` with the machete (logrun.sill): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood
+[22m[39mthe hands along the way: act 1 `cut rope` (take's tick 14431): stepped 4 ticks into the swing, at tick 14845; started 2 ticks before the take's act, 416 ticks played; the table logrun.sill -> logrun.cut1 (the take: logrun.cut1); the main shoulder 0.610 m from the thing on the plan, 10 ticks of the stick, then 0.502 m from its nearest point; the hand held out 0.242 m, the farthest a hand stood 0.512 m of 0.579 m; the blade's tip 9.30 m/s in the swing, 0.80 m/s at most while carried
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2mact 2 of 9, the take's tick 16411: `cut roots` with the machete (roots.curtains): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood
+[22m[39mthe hands along the way: act 2 `cut roots` (take's tick 16411): stepped 5 ticks into the swing, at tick 16810; started 5 ticks before the take's act, 404 ticks played; the table roots.curtains -> roots.murals (the take: roots.murals); the main shoulder 0.556 m from the thing on the plan, 4 ticks of the stick, then 0.513 m from its nearest point; the hand held out 0.253 m, the farthest a hand stood 0.501 m of 0.579 m; the blade's tip 8.49 m/s in the swing, 0.80 m/s at most while carried
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2mact 3 of 9, the take's tick 20009: `cut thin roots` with the machete (roots.thin): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood
+[22m[39mthe hands along the way: act 3 `cut thin roots` (take's tick 20009): stepped 5 ticks into the swing, at tick 20412; started 2 ticks before the take's act, 405 ticks played; the table roots.thin -> roots.webs (the take: roots.webs); the main shoulder 0.558 m from the thing on the plan, 4 ticks of the stick, then 0.514 m from its nearest point; the hand held out 0.254 m, the farthest a hand stood 0.502 m of 0.579 m; the blade's tip 8.50 m/s in the swing, 0.80 m/s at most while carried
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2mact 4 of 9, the take's tick 21291: `cut webs` with the machete (roots.webs): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood
+[22m[39mthe hands along the way: act 4 `cut webs` (take's tick 21291): stepped 5 ticks into the swing, at tick 21697; started 6 ticks before the take's act, 412 ticks played; the table roots.webs -> roots.cutWebs (the take: roots.cutWebs); the main shoulder 0.557 m from the thing on the plan, 4 ticks of the stick, then 0.513 m from its nearest point; the hand held out 0.253 m, the farthest a hand stood 0.503 m of 0.579 m; the blade's tip 8.49 m/s in the swing, 0.80 m/s at most while carried
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2mact 5 of 9, the take's tick 22557: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood
+[22m[39mthe hands along the way: act 5 `hit spider` (take's tick 22557): stepped in swing 1, 10 ticks into the swings, at tick 22555 (-2 from the take's); started 150 ticks before the take's hit; the table roots.rears (the take: roots.rears), hits 0 -> 1 (the take: 1), fight 0 (the take: 0); the main shoulder 2.611 m from the middle of its body before the swings; the hand held out 0.521 m, the farthest a hand stood 0.523 m of 0.579 m
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2mact 6 of 9, the take's tick 22888: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood
+[22m[39mthe hands along the way: act 6 `hit spider` (take's tick 22888): stepped in swing 1, 14 ticks into the swings, at tick 22891 (3 from the take's); started 150 ticks before the take's hit; the table roots.rears (the take: roots.rears), hits 1 -> 2 (the take: 2), fight 0 (the take: 0); the main shoulder 2.761 m from the middle of its body before the swings; the hand held out 0.521 m, the farthest a hand stood 0.522 m of 0.579 m
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2mact 7 of 9, the take's tick 23218: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood
+[22m[39mthe hands along the way: act 7 `hit spider` (take's tick 23218): stepped in swing 1, 14 ticks into the swings, at tick 23221 (3 from the take's); started 150 ticks before the take's hit; the table roots.rears (the take: roots.rears), hits 2 -> 3 (the take: 3), fight 0 (the take: 0); the main shoulder 2.763 m from the middle of its body before the swings; the hand held out 0.521 m, the farthest a hand stood 0.522 m of 0.579 m
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2mact 8 of 9, the take's tick 23546: `hit spider` with the machete (roots.opening): his feet as the take's, the blade raised and swung, and the hits stand where the take's stood
+[22m[39mthe hands along the way: act 8 `hit spider` (take's tick 23546): stepped in swing 1, 14 ticks into the swings, at tick 23553 (7 from the take's); started 150 ticks before the take's hit; the table roots.fallen (the take: roots.fallen), hits 3 -> 0 (the take: 0), fight 0 (the take: 0); the main shoulder 2.768 m from the middle of its body before the swings; the hand held out 0.521 m, the farthest a hand stood 0.523 m of 0.579 m
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2mact 9 of 9, the take's tick 32586: `cut roots` with the machete (heart.altar): put away, drawn, brought down slowly (no step), then swung, and the table stands where the take's stood
+[22m[39mthe hands along the way: act 9 `cut roots` (take's tick 32586): stepped 5 ticks into the swing, at tick 33004; started 2 ticks before the take's act, 420 ticks played; the table heart.altar -> heart.freed (the take: heart.freed); the main shoulder 0.856 m from the thing on the plan, 32 ticks of the stick, then 0.509 m from its nearest point; the hand held out 0.249 m, the farthest a hand stood 0.519 m of 0.579 m; the blade's tip 8.45 m/s in the swing, 0.80 m/s at most while carried
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2m`light murals` with the lantern (roots.murals), which the take does not do: hung where it rides, drawn, held up to the thing, and the hall has its mark
+[22m[39mthe hands along the way: `light murals`: the hall's mark true at tick 16596, 185 ticks from where the take first stood in roots.murals; the other shoulder 1.306 m from the thing on the plan there, 0.483 m after 76 ticks of the stick; the hand held out 0.483 m and 0.000 m above its shoulder, the lantern up: true; the farthest a hand stood 0.500 m of 0.579 m
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, along the way past the round door[2m > [22m[2mputs the tools away after the last cut: each one in a hand is carried to where it rides and let go there, and the table has them riding as the take has them later
+[22m[39mthe hands along the way: after `cut roots` (take's tick 32586): put away machete in 48 ticks; the farthest a hand stood 0.517 m of 0.579 m; the take puts them away at ticks 34102
+
+[90mstdout[2m | tests/hands/route-hands.test.ts[2m > [22m[2mthe hands given as controllers give them, at the stone disc in the crossing's shallows[2m > [22m[2mlifts the disc out of the shallows: the tools put away, he wades to it and bends, one hand closed on it takes nothing, both closed on it within the arm take it, and the table has it in his hands as the take has it there
+[22m[39mthe hands at the disc: `take disc` (crossing.shallows, the take's first tick there 7434): put away machete, lantern; a shoulder stood 3.005 m from the disc, walked 448 ticks; his eyes from 1.655 m down to 1.265 m over the floor in 39 ticks; the hands 0.000 and 0.000 m from it when it was taken (the reach 0.35 m); the farthest a hand stood 0.530 m of 0.579 m; 676 ticks.
+
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/route-hands.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 2679[2mms[22m[39m
+     [33m[2m✓[22m[39m lifts the disc out of the shallows: the tools put away, he wades to it and bends, one hand closed on it takes nothing, both closed on it within the arm take it, and the table has it in his hands as the take has it there [33m 539[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 13:08:57
+[2m   Duration [22m 47.57s[2m (transform 957ms, setup 0ms, import 44.69s, tests 2.68s, environment 0ms)[22m
+
+---- end of output
+WALL SECONDS: 48
+RC: 0

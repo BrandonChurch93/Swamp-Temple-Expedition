@@ -1,0 +1,39 @@
+#!/bin/bash
+# The slice of the slow set on the new candidate 2ef19f1c0 (n4110, n4114): one working build, then the seven files that build
+# nothing, each once, in the list's order, by npm test -- <file>. No switch and no variable is set here.
+WT=/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+RAW=/home/user/workspace/Swamp-Temple-Expedition/out/work/play/slice2-raw
+mkdir -p "$RAW"; cd "$WT" || exit 9
+free_mb() { df -m "$WT" | tail -1 | awk '{print $4}'; }
+HEAD=$(git rev-parse HEAD); TREE=$(git rev-parse 'HEAD^{tree}')
+echo "$(free_mb)" > "$RAW/free-least.txt"
+( while true; do f=$(free_mb); l=$(cat "$RAW/free-least.txt"); [ "$f" -lt "$l" ] && { echo "$f" > "$RAW/free-least.txt"; echo "$(TZ=America/Boise date +%-I:%M:%S) $f" >> "$RAW/free-falls.txt"; }; sleep 0.2; done ) &
+SAMPLER=$!
+: > "$RAW/status.txt"
+run() { # name, proof line, command...
+  local name=$1 proof=$2; shift 2
+  local log="$RAW/$name.txt" t0=$(date +%s)
+  { echo "WHO: /root/tools_builder"; echo "HEAD: $HEAD"; echo "TREE: $TREE"
+    echo "BUILD MODE: $BUILDLINE"; echo "PROOF SWITCH: $proof"
+    echo "FREE MB AT START: $(free_mb)"
+    echo "TIME: $(TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d, %Y')"; echo "COMMAND: $*"; echo "---- output"; } > "$log"
+  "$@" >> "$log" 2>&1; local rc=$?
+  { echo "---- end of output"; echo "WALL SECONDS: $(( $(date +%s) - t0 ))"; echo "RC: $rc"; } >> "$log"
+  echo "$name RC $rc seconds $(( $(date +%s) - t0 )) free $(free_mb)" >> "$RAW/status.txt"
+  return $rc
+}
+echo "FREE BEFORE BUILD: $(free_mb)" >> "$RAW/status.txt"
+BUILDLINE="this log is the build: npm run build -- --mode working"
+run 00-build-working "not on: no address is opened by a build; none set by me" npm run build -- --mode working; BRC=$?
+BUILDLINE="working (npm run build -- --mode working, once, RC $BRC)"
+F=$(free_mb); echo "FREE AFTER BUILD: $F" >> "$RAW/status.txt"
+if [ "$BRC" -ne 0 ] || [ "$F" -le 350 ]; then echo "STOPPED: build RC $BRC, free $F" >> "$RAW/status.txt"; kill $SAMPLER; echo DONE >> "$RAW/status.txt"; exit 1; fi
+for pair in "51 src/scenes/escape/site-config.test.ts" "52 tests/scenes/near-held.test.ts" "54 src/scenes/heart/held.test.ts" "57 tests/hands/route-hands.test.ts" "58 src/scenes/escape/gap-angles.test.ts" "59 src/scenes/escape/gap-leads.test.ts" "60 src/walk/person-coarse.test.ts"; do
+  n=${pair%% *}; f=${pair#* }
+  asks=$(grep -c -i -E 'catchup|CATCH_UP' "$f")
+  if [ "$asks" -eq 0 ]; then proof="not on: the file's own text does not ask the address word catchup (0 lines); none set by me"; else proof="the file's own text asks the address word catchup ($asks lines); none set by me"; fi
+  if [ "$(free_mb)" -le 350 ]; then echo "$n NOT RUN: free $(free_mb)" >> "$RAW/status.txt"; continue; fi
+  run "$n-$(echo "$f" | sed -e "s/\.test\..*//" -e "s,/,-,g")" "$proof" npm test -- "$f"
+done
+kill $SAMPLER
+echo "FREE LEAST: $(cat "$RAW/free-least.txt")" >> "$RAW/status.txt"; echo "FREE AT END: $(free_mb)" >> "$RAW/status.txt"; echo DONE >> "$RAW/status.txt"
