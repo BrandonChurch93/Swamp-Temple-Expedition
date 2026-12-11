@@ -3110,6 +3110,7 @@ none
 - Dec 11, 2026, 4:23 AM MT: Landed, by addendum 019: batch 107, agent/roomwater-rising-b-plain 34fd3efc1 merged into main: room waters' rising water as a built sheet alone, spray and foam owed, first pass, unjudged
 - Dec 11, 2026, 4:23 AM MT: Landed, by addendum 019: batch 108, agent/scenes-far-steps 090344659 merged into main: far's step up 3 of the side passage, baked, first pass, unjudged
 - Dec 11, 2026, 4:24 AM MT: Landed, by addendum 019: batch 109, agent/core-look-sheets 2cab4b276 merged into main: engine: the look's part case counts a built sheet; the lead's yes
+- Dec 11, 2026, 4:24 AM MT: Recorded: quick list +3 (near-waters, roofed-waters, escape-waters).
 
 ## From planning (Dec 1, 2026)
 
