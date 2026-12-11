@@ -1,0 +1,197 @@
+// A scratch measure for note n3800 (the deputy to far, Dec 10, 2026, 6:01 PM MT), point 1, by node only: why the
+// performer stopped in `logrun.cut1` (30 of 77 acts) when the log run and the roots were held to a desktop's
+// pose too (run play1 of note n3776). Three plays of the whole take in one process:
+//   A. all six far units held to the desktop's pose (as play1), with what stood at the tick the table left `logrun.sill`;
+//   0. the take as it is, read at the same ticks;
+//   B. all six held, except while the table stands in `logrun.sill`.
+// And the table's own word, at the state where A stopped, on the acts that a walker has from there.
+// The desktop's pose is the one of run play2 (the same sums, copied). Nothing is drawn. This file is no part of
+// the repo; it changes no file of it.
+import { describe, expect, it, vi } from 'vitest';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { handHeld, lookOf, turnOf, type HandRestKeys } from '../src/capture/hand-rest.ts';
+import { MAIN_HAND_SIDE } from '../src/capture/hand-side.ts';
+import { buildOf } from '../src/perform/numbers.ts';
+import { perform } from '../src/perform/take.ts';
+import type { Performer } from '../src/perform/performer.ts';
+import type { HandName, Pose, TickInputs, Vec3, WorldState } from '../src/walk/contract.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { makeWorld } from '../src/walk/state.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+import { allStates } from '../src/walk/table.ts';
+import { actsFrom, step } from '../src/walk/step.ts';
+import { reachOf, UNIT as LOGRUN, type LogRunSlot } from '../src/scenes/logrun/system.ts';
+import { HANDS } from '../src/hands/numbers.ts';
+import type { HandsSlot } from '../src/hands/slot.ts';
+import { slotOf } from '../src/walk/state.ts';
+
+const hook = vi.hoisted(() => ({ change: null as null | ((state: unknown, inputs: unknown) => unknown) }));
+vi.mock('../src/walk/state.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../src/walk/state.ts')>();
+  return { ...actual, stepState: (world: never, state: never, inputs: never) => actual.stepState(world, state, (hook.change ? hook.change(state, inputs) : inputs) as never) };
+});
+
+const LONG_MS = 60 * 60 * 1000;
+vi.setConfig({ testTimeout: LONG_MS, hookTimeout: LONG_MS });
+const OUT = process.env.N3776_OUT ?? resolve(__dirname, '..', 'out', 'work', 'n3776');
+const ROOT = resolve(__dirname, '..');
+const DESK_MISS_M = 0.1;
+const RAD = Math.PI / 180;
+const FAR = ['logrun', 'roots', 'flooded', 'sideroom', 'heart', 'escape'];
+const SILL = 'logrun.sill';
+const BOTH: readonly HandName[] = ['main', 'other'];
+const wrap = (deg: number): number => ((((deg + 180) % 360) + 360) % 360) - 180;
+
+const lines: string[] = [];
+const say = (line: string): void => { lines.push(line); console.log(line); };
+
+interface Row { ticks: number; lowered: number; closedTicks: number; worstClosed: number; over: number; turnedTicks: number; mostTurnDeg: number; worstOpen: number; headUpWhereHisWasLow: number }
+const fresh = (): Row => ({ ticks: 0, lowered: 0, closedTicks: 0, worstClosed: 0, over: 0, turnedTicks: 0, mostTurnDeg: 0, worstOpen: 0, headUpWhereHisWasLow: 0 });
+
+describe('note n3800, point 1: why the performer stopped in logrun.cut1 with the log run held to a desktop\'s pose', () => {
+  it('plays it three times and writes what it finds', () => {
+    const sources = readWalkSources(ROOT);
+    const cfg = sources.config as unknown as { seed: number; walk: { eyeHeightM: number }; engine: Record<string, number> };
+    const e = cfg.engine;
+    const keys: HandRestKeys = { desktopHandSideM: e.desktopHandSideM, desktopHandDownM: e.desktopHandDownM, desktopHandNearM: e.desktopHandNearM } as HandRestKeys;
+    const n = { up: cfg.walk.eyeHeightM, low: e.desktopLoweredHeadM, limit: e.desktopPitchLimitDegrees, side: e.desktopHandSideM, down: e.desktopHandDownM, near: e.desktopHandNearM, far: e.desktopHandFarM, step: e.desktopHandWheelStepM };
+    say(`N3800 SILL numbers ${JSON.stringify(n)}; the main hand is on the ${MAIN_HAND_SIDE}; the miss allowed a closed hand ${DESK_MISS_M} m`);
+    const world = makeWorld(sources as Parameters<typeof makeWorld>[0], gatherSystems());
+    const unitOf = new Map(allStates(world.table).map((s) => [s.id, (s as { unit?: string }).unit ?? s.id.split('.')[0]]));
+    const bound = (deg: number): number => Math.min(n.limit, Math.max(-n.limit, deg));
+
+    /** The desktop's hand nearest a point of the rig's frame, the head at a height, the view facing `viewDeg`. */
+    const held = (hand: HandName, at: Vec3, headM: number, viewDeg: number): { pose: Pose; missM: number } => {
+      const side = ((hand === 'main') === (MAIN_HAND_SIDE === 'right') ? 1 : -1) * n.side;
+      const from = [side * Math.cos(viewDeg * RAD), headM - n.down, -side * Math.sin(viewDeg * RAD)];
+      const v = [at[0] - from[0], at[1] - from[1], at[2] - from[2]];
+      const far = Math.hypot(v[0], v[1], v[2]);
+      const hold = {
+        yawDeg: bound(wrap(Math.atan2(-v[0], -v[2]) / RAD - viewDeg)),
+        pitchDeg: bound(Math.asin(Math.min(1, Math.max(-1, v[1] / Math.max(far, 1e-9)))) / RAD),
+        reachM: n.near + Math.round((Math.min(n.far, Math.max(n.near, far)) - n.near) / n.step) * n.step,
+      };
+      const pose = handHeld(hand, [0, headM, 0], viewDeg, keys, hold);
+      return { pose, missM: Math.hypot(pose.p[0] - at[0], pose.p[1] - at[1], pose.p[2] - at[2]) };
+    };
+
+    const rows = new Map<string, Row>();
+    const change = (stateIn: unknown, inputsIn: unknown): unknown => {
+      const state = stateIn as WorldState;
+      const inputs = inputsIn as TickInputs;
+      const at = state.walker.table.at;
+      if (!FAR.includes(unitOf.get(at) ?? at.split('.')[0]) || (spare && at === SILL)) return inputs;
+      const row = rows.get(at) ?? fresh();
+      rows.set(at, row);
+      row.ticks += 1;
+      const look = lookOf(inputs.head.q);
+      const closed = BOTH.filter((h) => inputs.grip[h]);
+      const worst = (headM: number, viewDeg: number): number => Math.max(0, ...closed.map((h) => held(h, inputs.hands[h].p, headM, viewDeg).missM));
+      const first = inputs.head.p[1] < n.up - 0.2 ? n.low : n.up;
+      const second = first === n.up ? n.low : n.up;
+      let [headM, viewDeg, miss] = [first, look.yawDeg, worst(first, look.yawDeg)];
+      if (miss > DESK_MISS_M) {
+        const other = worst(second, look.yawDeg);
+        if (other < miss) [headM, miss] = [second, other];
+      }
+      if (miss > DESK_MISS_M) {
+        search: for (let d = 1; d <= 180; d++) for (const sign of [1, -1]) for (const h of [first, second]) {
+          const m = worst(h, look.yawDeg + sign * d);
+          if (m <= DESK_MISS_M) { [headM, viewDeg, miss] = [h, look.yawDeg + sign * d, m]; row.turnedTicks += 1; row.mostTurnDeg = Math.max(row.mostTurnDeg, d); break search; }
+        }
+      }
+      if (headM === n.low) row.lowered += 1;
+      if (headM === n.up && inputs.head.p[1] < n.up - 0.2) row.headUpWhereHisWasLow += 1;
+      if (closed.length > 0) { row.closedTicks += 1; row.worstClosed = Math.max(row.worstClosed, miss); if (miss > DESK_MISS_M) row.over += 1; }
+      const hands = {} as Record<HandName, Pose>;
+      for (const h of BOTH) {
+        const got = held(h, inputs.hands[h].p, headM, viewDeg);
+        hands[h] = got.pose;
+        if (!inputs.grip[h]) row.worstOpen = Math.max(row.worstOpen, got.missM);
+      }
+      const head: Pose = { p: [0, headM, 0], q: turnOf(look.yawDeg, bound(look.pitchDeg)) };
+      return { ...inputs, head, hands };
+    };
+
+
+    let spare = false;
+    const f3 = (v: readonly number[]): string => `[${v.map((x) => x.toFixed(3)).join(', ')}]`;
+    interface Seen { tick: number; at: string; feet: string; main: string; other: string; grip: string; tools: string; blade: string; bladeIn: string; headY: string }
+    /** What stands after a tick: the feet, the hands, the tools, the blade, and how much of the blade lies in a reach of the ropes as they stood before it. */
+    const seenOf = (was: WorldState, inputs: TickInputs, now: WorldState): Seen => {
+      const hands = slotOf<HandsSlot>(now, HANDS);
+      const before = slotOf<HandsSlot>(was, HANDS);
+      const reaches = reachOf(slotOf<LogRunSlot>(was, LOGRUN), world);
+      const within = (blade: HandsSlot['blade']): string => {
+        if (!blade) return 'no blade in a hand';
+        return reaches.map((r) => {
+          const s = r.shape as unknown as { centre: number[]; size: number[] };
+          let inBox = 0;
+          for (let i = 0; i <= 20; i++) {
+            const p = [0, 1, 2].map((k) => blade.from[k] + ((blade.tip[k] - blade.from[k]) * i) / 20);
+            if ([0, 1, 2].every((k) => Math.abs(p[k] - s.centre[k]) <= s.size[k] / 2)) inBox += 1;
+          }
+          return `${r.id}: ${inBox} of 21 points of the blade inside`;
+        }).join('; ') || 'no reach';
+      };
+      return {
+        tick: now.tick, at: now.walker.table.at, feet: f3(now.walker.feet), main: f3(now.walker.hands.main.p), other: f3(now.walker.hands.other.p),
+        grip: `main ${inputs.grip.main ? 'closed' : 'open'}, other ${inputs.grip.other ? 'closed' : 'open'}`, tools: JSON.stringify(now.walker.table.tools),
+        blade: before.blade ? `in the ${before.blade.hand} hand, from ${f3(before.blade.from)} to tip ${f3(before.blade.tip)}, ${before.blade.speedMps.toFixed(2)} m/s, a swing: ${before.blade.swings}` : 'none',
+        bladeIn: within(before.blade), headY: now.walker.head.p[1].toFixed(3),
+      };
+      void hands;
+    };
+    const play = (name: string, on: boolean, keep: Map<number, Seen>) => {
+      hook.change = on ? change : null;
+      let him: Performer | null = null;
+      let threw: string | null = null;
+      let told: unknown = null;
+      let left: number | null = null;
+      try {
+        told = perform(world, buildOf(world).wholeTake, cfg.seed, (was, inputs, now) => {
+          if (was.walker.table.at === SILL || now.walker.table.at === SILL) keep.set(now.tick, seenOf(was, inputs, now));
+          if (left === null && was.walker.table.at === SILL && now.walker.table.at !== SILL) left = now.tick;
+        }, (p) => { him = p; }).told;
+      } catch (err) { threw = String((err as Error)?.message ?? err).slice(0, 600); }
+      hook.change = null;
+      const p = him as unknown as Performer;
+      const events = p.events as unknown as { kind: string; tick: number; act?: string; system?: string; what?: string; why?: string; id?: string; cause?: number; event?: { kind: string; from?: string; to?: string } }[];
+      const t = told as { acts: number; of: number; endedIn: string; stoppedAt: string | null; why: string | null } | null;
+      say(`N3800 SILL ${name}: ticks ${p.inputs.length}; ended in \`${p.state.walker.table.at}\`; told ${JSON.stringify(t && { acts: t.acts, of: t.of, endedIn: t.endedIn, stoppedAt: t.stoppedAt, why: t.why })}; threw ${threw === null ? 'nothing' : threw}; set-backs ${events.filter((ev) => ev.kind === 'setBack').length}; refused ${events.filter((ev) => ev.kind === 'refused').length}`);
+      say(`N3800 SILL ${name}: the table left \`${SILL}\` at tick ${left}; the table's events of that tick: ${events.filter((ev) => ev.kind === 'table' && ev.tick === left).map((ev) => `${ev.act ?? '(no act)'} ${JSON.stringify(ev.event).slice(0, 160)}`).join(' | ') || 'none'}`);
+      say(`N3800 SILL ${name}: the acts of the table from tick ${(left ?? 0) - 400} to ${(left ?? 0) + 80}: ${events.filter((ev) => ev.kind === 'table' && ev.act !== undefined && left !== null && ev.tick >= left - 400 && ev.tick <= left + 80).map((ev) => `${ev.tick} ${ev.act}`).join('; ')}`);
+      return { p, left: left as number | null, told: t };
+    };
+    const [keptA, kept0, keptB] = [new Map<number, Seen>(), new Map<number, Seen>(), new Map<number, Seen>()];
+    const A = play('A (all six far units held to the desktop)', true, keptA);
+    const reachesNow = reachOf(slotOf<LogRunSlot>(A.p.state, LOGRUN), world);
+    say(`N3800 SILL the reaches of the ropes as A ended (those still up): ${reachesNow.map((r) => `${r.id} ${r.verb} ${r.thing} by ${r.by}: ${JSON.stringify(r.shape).slice(0, 220)}`).join(' | ')}`);
+    const firstSill = Math.min(...keptA.keys());
+    say(`N3800 SILL A: the first tick in \`${SILL}\` is ${firstSill}; ticks kept ${keptA.size}`);
+    const show = (name: string, kept: Map<number, Seen>, ticks: number[]): void => { for (const t of ticks) { const s = kept.get(t); say(`N3800 SILL ${name} after tick ${t}: ${s ? `in \`${s.at}\`; feet ${s.feet}; head ${s.headY}; main hand ${s.main}; other hand ${s.other}; ${s.grip}; tools ${s.tools}; the blade before the tick: ${s.blade}; in the ropes' reaches before the tick: ${s.bladeIn}` : 'not in the sill then'}`); } };
+    const around = A.left === null ? [] : [firstSill, firstSill + 1, A.left - 60, A.left - 30, A.left - 10, A.left - 3, A.left - 2, A.left - 1, A.left];
+    show('A', keptA, around);
+    // The table's own word at the state where A stopped.
+    const w = A.p.state.walker.table;
+    say(`N3800 SILL A stopped with the table in \`${w.at}\`, tools ${JSON.stringify(w.tools)}; the acts a walker has from there: ${actsFrom(world.table, w.at).map((r) => `${r.id} (${r.verb}${r.thing === undefined ? '' : ` ${r.thing}`} to ${r.to}${r.needs?.inHand ? `, asks ${r.needs.inHand.join(', ')} in a hand` : ''})`).join('; ')}`);
+    for (const input of [{ verb: 'hold', thing: 'lantern' }, { verb: 'cut', thing: 'rope' }, { verb: 'go' }]) {
+      const r = step(world.table, w, input as Parameters<typeof step>[2]);
+      say(`N3800 SILL the table, asked \`${input.verb}${'thing' in input ? ` ${input.thing}` : ''}\` from where A stopped: ${r.ok ? `yes, to \`${r.walker.at}\`, tools ${JSON.stringify(r.walker.tools)}` : `no: ${r.why}`}`);
+    }
+    const Z = play('0 (the take as it is)', false, kept0);
+    show('0', kept0, around);
+    if (Z.left !== null) show('0', kept0, [Z.left - 30, Z.left - 3, Z.left - 2, Z.left - 1, Z.left]);
+    spare = true;
+    rows.clear();
+    const B = play('B (all six held, but not while the table stands in the sill)', true, keptB);
+    for (const [at, r] of rows) if (at.startsWith('logrun.') || at.startsWith('roots.')) say(`N3800 SILL B STATE \`${at}\`: ticks ${r.ticks}; head lowered (C) ${r.lowered}; ticks with a closed hand ${r.closedTicks}, their worst miss ${r.worstClosed.toFixed(3)} m, over the allowance ${r.over}; view turned ${r.turnedTicks} ticks, most ${r.mostTurnDeg} degrees; an open hand's worst miss ${r.worstOpen.toFixed(3)} m`);
+    const all = [...rows.values()];
+    say(`N3800 SILL B SUM: held ticks ${all.reduce((s, r) => s + r.ticks, 0)}; closed-hand ticks ${all.reduce((s, r) => s + r.closedTicks, 0)}; over the allowance ${all.reduce((s, r) => s + r.over, 0)}; worst closed miss ${Math.max(0, ...all.map((r) => r.worstClosed)).toFixed(3)} m; lowered ${all.reduce((s, r) => s + r.lowered, 0)}`);
+    void B;
+    mkdirSync(OUT, { recursive: true });
+    writeFileSync(resolve(OUT, 'sill.lines.txt'), `${lines.join('\n')}\n`);
+    expect(lines.length).toBeGreaterThan(0);
+  });
+});
