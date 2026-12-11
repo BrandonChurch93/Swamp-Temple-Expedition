@@ -1,0 +1,92 @@
+ FAIL   pages  tests/core/page.test.mjs > the world on the page > a desktop walks the world: the keys and the mouse become the inputs of a tick, and state() shows what they did
+AssertionError: expected [ …(21) ] to deeply equal [ …(13) ]
+
+- Expected
++ Received
+
+  [
+-   "Mouse                               looks: turns the walker and tilts the head. Click the picture first, so that the mouse is held by the page; Esc gives it back",
+-   "W A S D, or the Up and Down arrows  walk: forward, left, back, right, from where the walker faces (the arrows: forward and back)",
+-   "Left and Right arrows, held         turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot",
+-   "I and K, held                       tilt the head up and down, as the mouse does, between the same stops",
++   "Mouse                               looks: turns the walker and tilts the head. Click the",
++   "                                    picture first, so that the mouse is held by the page; Esc",
++   "                                    gives it back",
++   "W A S D, or the Up and Down arrows  walk: forward, left, back, right, from where the walker",
++   "                                    faces (the arrows: forward and back)",
++   "Left and Right arrows, held         turn the walker to the left and to the right, as the mouse",
++   "                                    does: all the way round, where the mouse cannot",
++   "I and K, held                       tilt the head up and down, as the mouse does, between the",
++   "                                    same stops",
+    "Shift, held                         run",
+    "C, held                             lowers the head, so that it can go under the water",
+-   "Left mouse button                   closes the main hand on what it is at, and opens it at the next press: a press grabs, uses or lets go",
++   "Left mouse button                   closes the main hand on what it is at, and opens it at the",
++   "                                    next press: a press grabs, uses or lets go",
+    "Right mouse button                  the same for the other hand",
+-   "E, held, and the mouse              aims the main hand: the mouse moves the hand and not the view (a swing of the machete)",
++   "E, held, and the mouse              aims the main hand: the mouse moves the hand and not the",
++   "                                    view (a swing of the machete)",
+    "Q, held, and the mouse              aims the other hand (the lantern held up)",
+-   "Mouse wheel                         reaches the hand that was aimed last farther out or draws it nearer",
++   "Mouse wheel                         reaches the hand that was aimed last farther out or draws it",
++   "                                    nearer",
+    "R                                   brings both hands back to where they rest",
+    "H                                   shows or hides this list",
+  ]
+
+ ❯ tests/core/page.test.mjs:3502:96
+    3500|     expect(info.notBuilt.controls).toBeUndefined();
+    3501|     // The page lists the keys: the same lines as the device's own lis…
+    3502|     expect(await page.evaluate(() => document.getElementById('keys').t…
+       |                                                                                                ^
+    3503|     expect(device.keys.length).toBeGreaterThan(8);
+    3504|
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   pages  tests/core/page.test.mjs > the page in the headset emulator > an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing
+AssertionError: expected 57599 to be 57600 // Object.is equality
+
+- Expected
++ Received
+
+- 57600
++ 57599
+
+ ❯ tests/core/page.test.mjs:4104:28
+    4102|     expect(sized.length).toBe(1);
+    4103|     expect(sized[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    4104|     expect(sized[0].drawn).toBe(sized[0].pixels);
+       |                            ^
+    4105|     expect(sized[0].pixels).toBe(SIZE.width * SIZE.height);
+    4106|     // One sample of the look a frame: the eye that has a size, and no…
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   pages  tests/core/page.test.mjs > a graphics context that is taken from the page for a while > counts a context that was taken and given back between two frames, where no frame met it lost: a tab laid aside draws no frame, so the page learns of it from the canvas alone; it is one loss like any other, the window may take a new size before the next frame, and the page draws on and names no fault
+Error: page.evaluate: Error: Swamp Temple Expedition stopped drawing. The graphics side refused a call while this frame was drawn (WebGL error 0x502): the frame is not trusted.
+    at Object.g [as fail] (http://127.0.0.1:37345/assets/index-IQtjw4zz.js:2:6750)
+    at http://127.0.0.1:37345/assets/interface-J9EcPqiy.js:3:1626
+    at i (http://127.0.0.1:37345/assets/interface-J9EcPqiy.js:1:14122)
+    at window.frame (eval at evaluate (:370:30), <anonymous>:15:31)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:14)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ ❯ Object.g [as fail] ../../../../../../../../assets/index-IQtjw4zz.js:2:6750
+ ❯ ../../../../../../../../assets/interface-J9EcPqiy.js:3:1626
+ ❯ i ../../../../../../../../assets/interface-J9EcPqiy.js:1:14122
+ ❯ framesUntil tests/core/page.test.mjs:192:23
+    190|     if (await page.evaluate(ask, arg)) return handed;
+    191|     expect(Date.now(), `the page said what was waited for within the $…
+    192|     expect(await page.evaluate(() => window.frame()), 'a frame of the …
+       |                       ^
+    193|   }
+    194| };
+ ❯ tests/core/page.test.mjs:4415:5
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
