@@ -280,6 +280,12 @@ class Follower {
     if (this.inner.down.has(code) !== down) this.device.key(code, down);
   }
 
+  /** The coarse person: he lets go of the keys that walk, until he looks again. */
+  standsStill(): void {
+    for (const [code] of KEYS) this.key(code, false);
+    this.key('ShiftLeft', false);
+  }
+
   /** The aim that lays a hand nearest a point of the world, for a head at this height over his feet. */
   private aimFor(hand: HandName, state: WorldState, yawDeg: number, headUpM: number, viewPitchDeg: number, at: Vec3): { aim: Aim; shortM: number; wideYawDeg: number } {
     const w = state.walker;
@@ -863,7 +869,8 @@ export interface CoarseRun extends SlowRun {
  * while: on a page whose live clock runs several ticks to a picture, the keys and the mouse reach the world once
  * a picture, and what is held then is held through all its ticks. He is never set beside the take; where he is
  * set back the take is taken up again from the tick it last came to the state he was put in.
- * He steps no world himself. `looks` takes the state he stands in, wherever it was stepped, and gives what he
+ * He steps no world of his own but to look ahead (below). `looks` takes the state he stands in, wherever it was
+ * stepped, and gives what he
  * does at the desktop now; `wentOn` tells him how many ticks the world then ran, what set him back in them and
  * where he stands after them. The ticks need not be `every` each time: he keeps count.
  */
@@ -966,7 +973,14 @@ export class CoarsePerson {
         if (inputs[j].grip[hand] !== inputs[j - 1].grip[hand]) { whenHeard[hand] = inputs[j]; break; }
       }
     }
-    this.follower.inputs(mine, this.take, given, inputs[Math.min(inputs.length - 1, this.k + PERSON.aheadTicks)], [], whenHeard);
+    const held = this.follower.inputs(mine, this.take, given, inputs[Math.min(inputs.length - 1, this.k + PERSON.aheadTicks)], [], whenHeard);
+    // He does not walk off the take's way: where the keys he holds would carry him, before he looks again, into a
+    // state the take has not stood in yet, he lets go of them for this look. The take is a look ahead of him.
+    if (held.move.forward !== 0 || held.move.right !== 0) {
+      let on = mine;
+      for (let i = 0; i < this.way.every && this.takeStates.has(on.walker.table.at); i++) on = stepState(this.world, on, held).state;
+      if (on.walker.table.at !== mine.walker.table.at && !this.takeStates.has(on.walker.table.at)) this.follower.standsStill();
+    }
     return this.follower.callsDone();
   }
 
