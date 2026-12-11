@@ -1,0 +1,38 @@
+// A reading of the live page's own pace on this machine: ticks and drawn frames a second of wall time, by code.
+// No picture is taken. usage: node out/work/n3784/live-rate-probe.mjs <width> <height> <seconds> [catchup]
+import { launchBrowser, openPage } from '../../../tools/lib/browser.mjs';
+import { serveDist } from '../../../tools/lib/serve.mjs';
+const [W, H, S, CU] = [Number(process.argv[2] ?? 1280), Number(process.argv[3] ?? 720), Number(process.argv[4] ?? 10), process.argv[5]];
+const served = await serveDist();
+const launched = await launchBrowser();
+try {
+  const { context, page } = await openPage(launched.browser, { width: W, height: H });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
+  const q = new URLSearchParams({ mode: 'live', tier: 'rough', scene: 'world', device: 'desktop', preset: 'start' });
+  if (CU) q.set('catchup', CU);
+  await page.goto(`${served.url}?${q}`, { waitUntil: 'load' });
+  await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), null, { timeout: 600000 });
+  await page.evaluate(async () => { await window.showcase.ready; });
+  const info = await page.evaluate(() => { const i = window.showcase.info(); return { mode: i.mode, tier: i.tier, device: i.world?.device?.name, preset: i.preset, seed: i.seed, tickHz: i.tickHz, catchUp: i.catchUp }; });
+  console.log(`BROWSER ${launched.kind} build ${launched.build}, version ${launched.browser.version()}; window ${W} by ${H}`);
+  console.log(`INFO ${JSON.stringify(info)}`);
+  await page.evaluate(() => { window.__frames = 0; const f = () => { window.__frames += 1; requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  const read = () => page.evaluate(() => { const s = window.showcase.state(); return { tick: s.tick, frames: window.__frames, at: s.walker?.table?.at, follows: s.followsRealTime, fault: s.fault ?? null, keys: Object.keys(s), bytes: JSON.stringify(s).length }; });
+  const a = await read();
+  console.log(`STATE keys ${a.keys.join(', ')}; ${a.bytes} bytes as JSON; followsRealTime ${a.follows}; at ${a.at}; fault ${JSON.stringify(a.fault)}`);
+  const t0 = process.hrtime.bigint();
+  let was = a;
+  for (let i = 1; i <= S; i += 1) {
+    await new Promise((r) => setTimeout(r, 1000));
+    const b = await read();
+    console.log(`   after ${(Number(process.hrtime.bigint() - t0) / 1e9).toFixed(1)} s: tick ${b.tick} (+${b.tick - was.tick}), frames +${b.frames - was.frames}, at ${b.at}`);
+    was = b;
+  }
+  const secs = Number(process.hrtime.bigint() - t0) / 1e9;
+  console.log(`RATE ${((was.tick - a.tick) / secs).toFixed(1)} ticks and ${((was.frames - a.frames) / secs).toFixed(1)} frames of the browser a second of wall time; page errors ${errors.length}${errors.length ? `: ${errors[0]}` : ''}`);
+  await context.close();
+} finally {
+  await launched.browser.close();
+  await served.close?.();
+}

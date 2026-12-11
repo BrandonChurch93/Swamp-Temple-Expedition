@@ -1,0 +1,93 @@
+WHO walk_builder
+HEAD 6ae177c898e66bcd80d4c47cd60198c21a63d99e (agent/walk-live; the trials ran on this commit's src/walk/person.ts before it was committed, over main e7569ee2e)
+WHAT the coarse person by node, no page: he looks once in EVERY ticks; 30 idle ticks first (41 in the last); the take beside him at its own pace
+
+COMMAND node out/work/n3784/run.mjs out/work/n3784/coarse-probe.ts 1 1 all 30
+EVERY 1 PACE 1 SLOW all IDLE 30: his ticks 43276, looks 43276, the take's ticks stepped 43134 of 41152
+ENDED IN escape.away; the take ends in escape.away; stopped by nothing; refused 0
+SET BACK 2 times: 2 x The spiked logs in logrun.logs1
+STATES stood in 53; last five: escape.logrun@39400, escape.forecourt@40808, escape.flight@40956, escape.boat@42066, escape.away@42637
+NEVER 0: 
+OFF ROUTE 0: 
+DONE
+RC 0
+
+COMMAND node out/work/n3784/run.mjs out/work/n3784/coarse-probe.ts 4 1 all 30
+EVERY 4 PACE 1 SLOW all IDLE 30: his ticks 43104, looks 10776, the take's ticks stepped 42962 of 41152
+ENDED IN escape.away; the take ends in escape.away; stopped by nothing; refused 0
+SET BACK 2 times: 2 x The spiked logs in logrun.logs1
+STATES stood in 52; last five: escape.logrun@39230, escape.forecourt@40650, escape.flight@40782, escape.boat@41898, escape.away@42474
+NEVER 1: escape.farDoor
+OFF ROUTE 0: 
+DONE
+RC 0
+
+COMMAND node out/work/n3784/run.mjs out/work/n3784/coarse-probe.ts 12 1 all 30
+EVERY 12 PACE 1 SLOW all IDLE 30: his ticks 46068, looks 3839, the take's ticks stepped 45832 of 41152
+ENDED IN escape.away; the take ends in escape.away; stopped by nothing; refused 0
+SET BACK 4 times: 1 x The spiked logs in logrun.logs; 1 x The spiked logs in logrun.logs1; 2 x The spider in roots.rears
+STATES stood in 52; last five: escape.logrun@42210, escape.forecourt@43614, escape.flight@43746, escape.boat@44850, escape.away@45426
+NEVER 2: escape.farDoor, escape.hallDoor
+OFF ROUTE 1: logrun.logs
+DONE
+RC 0
+
+COMMAND node out/work/n3784/run.mjs out/work/n3784/coarse-probe.ts 12 1 all 41
+EVERY 12 PACE 1 SLOW all IDLE 41: his ticks 45756, looks 3813, the take's ticks stepped 45473 of 41152
+ENDED IN escape.away; the take ends in escape.away; stopped by nothing; refused 0
+SET BACK 4 times: 2 x The spiked logs in logrun.logs1; 2 x The spider in roots.rears
+STATES stood in 51; last five: escape.logrun@41909, escape.forecourt@43313, escape.flight@43445, escape.boat@44549, escape.away@45125
+NEVER 2: escape.farDoor, escape.hallDoor
+OFF ROUTE 0: 
+DONE
+RC 0
+
+COMMAND node out/work/n3784/run.mjs out/work/n3784/coarse-probe.ts 14 1 all 30
+EVERY 14 PACE 1 SLOW all IDLE 30: his ticks 41762, looks 2983, the take's ticks stepped 41152 of 41152
+ENDED IN causeway.vines; the take ends in escape.away; stopped by nothing; refused 0
+SET BACK 0 times: none
+STATES stood in 11; last five: crossing.climb@5406, crossing.water@5784, crossing.shallows@7464, causeway.flight@8626, causeway.vines@8948
+NEVER 42: causeway.open, gate.vines, gate.socket, gate.fitted, gate.open, logrun.sill, logrun.cut1, logrun.logs1, logrun.past, roots.curtains, roots.murals, roots.thin
+OFF ROUTE 0: 
+DONE
+RC 0
+
+COMMAND node out/work/n3784/run.mjs out/work/n3784/coarse-probe.ts 16 1 all 30
+EVERY 16 PACE 1 SLOW all IDLE 30: his ticks 41760, looks 2610, the take's ticks stepped 41152 of 41152
+ENDED IN gate.vines; the take ends in escape.away; stopped by nothing; refused 0
+SET BACK 0 times: none
+STATES stood in 13; last five: crossing.shallows@7470, causeway.flight@8638, causeway.vines@8974, causeway.open@9694, gate.vines@11262
+NEVER 40: gate.socket, gate.fitted, gate.open, logrun.sill, logrun.cut1, logrun.logs1, logrun.past, roots.curtains, roots.murals, roots.thin, roots.webs, roots.cutWebs
+OFF ROUTE 0: 
+DONE
+RC 0
+
+COMMAND node out/work/n3784/run.mjs out/work/n3784/coarse-probe.ts 20 1 all 30
+EVERY 20 PACE 1 SLOW all IDLE 30: his ticks 41760, looks 2088, the take's ticks stepped 41152 of 41152
+ENDED IN causeway.vines; the take ends in escape.away; stopped by nothing; refused 0
+SET BACK 0 times: none
+STATES stood in 11; last five: crossing.climb@5370, crossing.water@5790, crossing.shallows@7510, causeway.flight@8650, causeway.vines@8970
+NEVER 42: causeway.open, gate.vines, gate.socket, gate.fitted, gate.open, logrun.sill, logrun.cut1, logrun.logs1, logrun.past, roots.curtains, roots.murals, roots.thin
+OFF ROUTE 0: 
+DONE
+RC 0
+
+COMMAND node out/work/n3784/run.mjs out/work/n3784/coarse-probe.ts 30 1 all 30
+EVERY 30 PACE 1 SLOW all IDLE 30: his ticks 41760, looks 1392, the take's ticks stepped 41152 of 41152
+ENDED IN causeway.vines; the take ends in escape.away; stopped by nothing; refused 0
+SET BACK 0 times: none
+STATES stood in 11; last five: crossing.climb@5400, crossing.water@5790, crossing.shallows@7470, causeway.flight@8670, causeway.vines@8970
+NEVER 42: causeway.open, gate.vines, gate.socket, gate.fitted, gate.open, logrun.sill, logrun.cut1, logrun.logs1, logrun.past, roots.curtains, roots.murals, roots.thin
+OFF ROUTE 0: 
+DONE
+RC 0
+
+COMMAND node out/work/n3784/run.mjs out/work/n3784/coarse-probe.ts 60 1 all 30
+EVERY 60 PACE 1 SLOW all IDLE 30: his ticks 41760, looks 696, the take's ticks stepped 41152 of 41152
+ENDED IN causeway.vines; the take ends in escape.away; stopped by nothing; refused 0
+SET BACK 0 times: none
+STATES stood in 11; last five: crossing.climb@5370, crossing.water@5790, crossing.shallows@7590, causeway.flight@8610, causeway.vines@8970
+NEVER 42: causeway.open, gate.vines, gate.socket, gate.fitted, gate.open, logrun.sill, logrun.cut1, logrun.logs1, logrun.past, roots.curtains, roots.murals, roots.thin
+OFF ROUTE 0: 
+DONE
+RC 0

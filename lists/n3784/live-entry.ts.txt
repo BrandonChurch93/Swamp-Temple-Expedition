@@ -1,0 +1,16 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { CoarsePerson } from '../../../src/walk/person.ts';
+import { readWalkSources } from '../../../src/walk/sources-node.ts';
+import { makeWorld } from '../../../src/walk/state.ts';
+import { gatherSystems } from '../../../src/walk/systems.ts';
+
+// The coarse person for a page's live clock: made here, driven by out/work/n3784/live-walk.mjs.
+export function make(root: string, every: number, pace: number, slow: 'all' | 'stands') {
+  const world = makeWorld(readWalkSources(root), gatherSystems());
+  const text = readFileSync(resolve(root, 'out/work/takes/whole.take.json'), 'utf8');
+  const take = JSON.parse(text).take;
+  const person = new CoarsePerson(world, take.seed, take.preset, take.inputs, { every, pace, slow });
+  return { person, seed: take.seed as number, preset: take.preset as string, ticks: take.inputs.length as number, takeSha256: createHash('sha256').update(text).digest('hex') };
+}
