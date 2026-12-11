@@ -1,0 +1,67 @@
+WHO creatures_builder
+WHEN 5:50:14 PM Dec 10 MT
+HEAD a957f2e2edbf4247f720ecec20c7158f9d3dbc30 (agent/creatures-flood)
+TREE 0 changed paths
+COMMAND npx tsc --noEmit -p .
+RC 0
+
+WHO creatures_builder
+WHEN 5:50:17 PM Dec 10 MT
+HEAD a957f2e2edbf4247f720ecec20c7158f9d3dbc30 (agent/creatures-flood)
+TREE 0 changed paths
+COMMAND npx vitest run tests/creatures/spider-flood.test.ts tests/creatures/spider-table.test.ts tests/creatures/spider-rows.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓  others  tests/creatures/spider-table.test.ts (2 tests) 5ms
+ ✓  others  tests/creatures/spider-rows.test.ts (4 tests) 1245ms
+     ✓ at every tick of the fight the one built file alone is handed in, with every bone of its legs and fangs set, and no stand-in  394ms
+     ✓ the built file and each thinner file hold the legs and the fangs: every such bone is a joint of the skin and triangles hang on it  692ms
+ ✓  others  tests/creatures/spider-flood.test.ts (4 tests) 1706ms
+     ✓ at every preset the spider is taken from the flood on and stays so, and is whole before it  746ms
+     ✓ fought down it lies fallen and drawn; at the tick the table comes to the flood it is taken where it lay, and a blade swung at it hits nothing  948ms
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  00:50:18
+   Duration  3.28s (transform 1.86s, setup 0ms, import 3.81s, tests 2.96s, environment 0ms)
+
+RC 0
+
+WHO creatures_builder
+WHEN 5:50:21 PM Dec 10 MT
+HEAD a957f2e2edbf4247f720ecec20c7158f9d3dbc30 (agent/creatures-flood)
+TREE 0 changed paths
+COMMAND npm run build
+
+> swamp-temple-expedition@0.0.0 build
+> vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 197 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (564 out of the store): 416989772 bytes before, 242891848 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.03 kB │ gzip:   0.88 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-CNTACJ9f.js                        7.85 kB │ gzip:   3.55 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-BgpU0tLr.js                   47.63 kB │ gzip:  17.86 kB
+dist/assets/walked-VaFBTPVo.js                     221.36 kB │ gzip:  70.53 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-DuQ-q0I3.js  1,414.09 kB │ gzip: 213.67 kB
+dist/assets/world-CXQ-2v5t.js                    1,464.72 kB │ gzip: 385.16 kB
+
+✓ built in 12.26s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 11.6s of the 12.3s build (95%).
+
+  total  %build  calls   avg   max  callback
+   8.2s     67%      1  8.2s  8.2s  plugin vite:prepare-out-dir · renderStart
+   2.2s     18%      1  2.2s  2.2s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+
