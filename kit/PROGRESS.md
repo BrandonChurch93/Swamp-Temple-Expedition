@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch45 is on `main`; batch46 is not cut.
+- Open step: batches: batch46 is on `main`; batch47 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1031,7 +1031,6 @@ Six old lines lie whole in `kit/PROGRESS-archive.md`.
 - The trunk the sixth pass moved (addendum 008): whether its shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then the lead's call.
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand.
-- The log run: ropes 2 and 3 cannot be cut at a desktop (near, MEASURED by node, Dec 10): the cut's place is the sill only. The way on is open by one rope; left as it is.
 
 ## Review items not done
 
@@ -1046,6 +1045,7 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - Where generated sound may live: ElevenLabs' terms forbid offering a sound as an isolated file or in a collection (`ASSETS.md`, ElevenLabs). Until his answer: the private sound repo, and no pack at a public address.
 - The log run's mercy (batch 43, a stand-in): after two set-backs in one visit the logs hang still; the kit says a log never waits for the walker. Undone by `units.logrun.build.mercySetBacks` or a revert.
 - The spider's mends (batch 44, a stand-in): it drops on one who stands, rears on one who backs little, and a slow hand's sweep hits; addendum 008, rule 10 reads against them. Undone by a revert.
+- The log run: ropes 2 and 3 cannot be cut at a desktop (near, MEASURED by node, Dec 10): the cut's place is the sill only. The way on is open by one rope; left as it is.
 
 ## Running jobs
 
@@ -3001,6 +3001,8 @@ none
 - Dec 10, 2026, 6:59 PM MT: Landed, by addendum 019: batch 44, agent/creatures-fight 43679153e merged into main: creatures' spider mends: it drops on one who stands, rears on one who backs little, and a slow hand's sweep hits
 - Dec 10, 2026, 7:03 PM MT: Landed, by addendum 019: batch 45, agent/core-press-focus 0dfbafd58 merged into main: engine's focus mend: a press on the picture gives the page the keyboard, so keys play inside the hosting's frame
 - Dec 10, 2026, 7:17 PM MT: Recorded, on the lead's word of 7:13 PM MT: the log run's mercy (43) and the spider's mends (44) are stand-ins for Brandon to decide. Four old open items moved whole to the archive.
+- Dec 10, 2026, 7:22 PM MT: Landed, by addendum 019: batch 46, agent/core-readme-lockcheck 15090d263 merged into main: engine's README line naming the command lockcheck: mends the red of tests/core/papers.test.ts that batch 40 left on main
+- Dec 10, 2026, 7:25 PM MT: Recorded, on the lead's word of 7:19 PM MT: ropes 2 and 3 of the log run, which no one at a desktop can cut, are left as they are, for Brandon to decide.
 
 ## From planning (Dec 1, 2026)
 
