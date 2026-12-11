@@ -3193,6 +3193,13 @@ none
 - Dec 11, 2026, 2:44 PM MT: Fault 90: tools': a test's deliberate break started a real git fetch of the public repository, a 126.7 MB pack, as STATED; disk fell to 528 MB; pack and refs kept, no prune.
 - Dec 11, 2026, 2:44 PM MT: Removed, lead's word 1:43 PM: seven old candidates' folders on the memory disk (pub-src-4ff7a64e6, six swamp-site), 3,038 MB freed there; the lead unlinked five dead links in the lead measures folder, freed nothing.
 - Dec 11, 2026, 2:44 PM MT: Moved, lead's word 2:01 PM: the browsers' cache /home/user/.cache/ms-playwright to the memory disk behind a link, 419 MB freed; after a restart remove the dead link and run npx playwright-core install chromium.
+- Dec 11, 2026, 3:55 PM MT: Fault 91: the deputy's: disk fell to 475 MB, under the 500 line, at the eighth build: the models' cache a build makes, 236 MB, was not counted; every cache is counted first.
+- Dec 11, 2026, 3:55 PM MT: The record commit f4be589b9 says three Session log lines in its message; four went in. The lead, 3:07 PM: the short message stays.
+- Dec 11, 2026, 3:55 PM MT: Removed, lead's word 3:07 PM: the old staged folder site-609b3e776-w, 342 MB freed; its five files that differ from the eighth build's kept beside its lists and checked; every record of it stays.
+- Dec 11, 2026, 3:55 PM MT: Removed, lead's word 3:07 PM: the older copy of the models' cache on the memory disk, 593 files, 239 MB; the newer copy's 575 files were all in it by name and size.
+- Dec 11, 2026, 3:55 PM MT: Linked, lead's word 3:07 PM: the build's models' cache to the memory disk; after a restart the dead link ends a build with ENOENT; then make the folder again or remove the link.
+- Dec 11, 2026, 3:55 PM MT: Publish try of f4be589b9 blocked about 3:42 PM by the platform's visual check, the white band at rows 694 to 746; no second try; folders restored 3:43 PM; c7636729f stays published.
+- Dec 11, 2026, 3:55 PM MT: Fault 92: the deputy's: the light gate was named as 26 files and sent as 23; a search by code found 30; the seven missing were sent at once and ran green.
 
 ## From planning (Dec 1, 2026)
 
