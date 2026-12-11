@@ -1,0 +1,25 @@
+#!/bin/bash
+# The raw log of the hand-in of agent/tools-hints: each command with WHO, HEAD, COMMAND, RC, its output whole.
+# Run from the tree's root (out/work/water-wt): bash ../play/hint-run.sh
+OUT=../play/hint-raw
+run() { # name, command...
+  local name=$1; shift
+  { echo "WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch $(git branch --show-current))"
+    echo "HEAD: $(git rev-parse HEAD)"
+    echo "TIME: $(TZ=America/Boise date '+%-I:%M:%S %p') MT, Dec 10, 2026"
+    echo "COMMAND: $*"
+    echo "---- output"
+    "$@" 2>&1 | sed 's/\x1b\[[0-9;]*m//g'
+    local rc=${PIPESTATUS[0]}
+    echo "---- end of output"
+    echo "RC: $rc"; } > "$OUT/$name.txt"
+  tail -1 "$OUT/$name.txt" | sed "s/^/$name /"
+}
+run 1-tsc npx tsc --noEmit -p .
+run 2-parts-check node tools/parts.mjs --check
+run 3-case-hint-line npx vitest run src/core/hint-line.test.ts
+run 4-case-ending npx vitest run tests/core/ending.test.ts
+run 5-case-kept-take npx vitest run tests/tools/kept-take.test.mjs
+run 6-case-site-head npx vitest run tests/tools/site-head.test.mjs
+run 7-build npm run build
+run 8-page node ../play/hint-page.mjs

@@ -1,0 +1,7 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hints)
+HEAD: b11e90a00103a2a8d41b813c96fe162d0608793b
+TIME: 6:30:47 PM MT, Dec 10, 2026
+COMMAND: npx tsc --noEmit -p .
+---- output
+---- end of output
+RC: 0

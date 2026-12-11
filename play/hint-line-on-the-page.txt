@@ -1,0 +1,138 @@
+THE PAGE'S LINE OF THE NEXT OWED ACT: A STAND-IN SENTENCE BESIDE THE KEYS
+tools_builder, for the deputy's note n3812 (6:16 PM MT, Dec 10, 2026). Written 6:34 PM MT. Labels: MEASURED (read
+from a run of mine, raw log beside this paper in play/raw-hint-line/), STATED (read in a file, or reasoned),
+UNKNOWN, NOT RUN.
+
+THE HAND-IN
+Branch agent/tools-hints, head b11e90a00103a2a8d41b813c96fe162d0608793b, pushed. Cut from main 6ec7d78fe; main's
+heads de22d8c8a and then c9d329da0 merged into it (never rebased); c9d329da0 was main's head when the branch was
+pushed (6:32 PM MT). My own commit in it is 0dba9f5a3. Nothing lands by me.
+What a player gains: at a desktop, a walker who has done nothing the table counts for 12 seconds is told the next
+thing to do in the state he stands in, in one plain sentence at the top of the page ("Take the machete.", "Cut the
+vine curtain.", "Pull the first ring."). 33 acts have a sentence; the world itself told 4 of the outline's 77 acts.
+The sentence goes at the tick the table takes an act. H hides it with the list of keys.
+
+THE FILES
+1. src/core/hints.json (new): `afterSeconds` 12 with `afterSecondsStandIn` true, and 33 rows {act, verb, thing,
+states, words, standIn}. Every row is marked standIn true. Three rows repeat a sentence the config already has and
+say where (`wordsFrom`): take machete, take lantern, pick up disc. The sentences are the 33 of play/hints.json as
+they stood, not one changed. Nothing is written into config/showcase.json.
+2. src/core/hint-line.ts (new), three things, none of which reads a device or a clock, draws, or changes what it is
+given:
+   - hintLine(hints, at, done, secondsSinceAct): THE RULE. The sentence of the first row of the state `at` whose act
+   is not in `done`, once the seconds have reached afterSeconds; nothing before; nothing where the state has no row
+   left (a plain walk on, the last state, a state no row names).
+   - doneByTools(hints, at, tools): the acts of the state's rows that the table's own state shows as done or as not
+   to be done as the tools lie. An act of the hands on a tool is owed from one place of the tool alone: take from
+   `found`, pick up from `down`, stow and set down from `hand`, hold from `rides`. So a walker who comes to the
+   shallows with the machete already riding is not told to stow it.
+   - HintWatch.after(state, tick, tickHz): the watcher the page calls after each tick. It reads state.walker.table
+   (at, tools, hits, fight), counts the ticks since that last differed, and gives the rule's sentence. The count is
+   in whole ticks, so the sentence comes at exactly 12 * tickHz ticks. A tick earlier than the one counted from (the
+   walk started again by Enter) starts the count anew.
+3. src/core/hint-line.test.ts (new): the case, below.
+4. Engine's files, every line of mine (git diff -U0 c9d329da0 b11e90a00 -- index.html src/capture/interface.ts):
+   index.html, 1 line changed, 2 added:
+     line 13 (changed): `#hint[hidden], ` added to the list of ids that `[hidden] { display: none; }` holds for.
+     line 17 (added):   #hint { position: fixed; left: 50%; top: 24px; transform: translateX(-50%);
+                        padding: 8px 14px; background: rgba(0, 0, 0, 0.7); color: #d8d2c0;
+                        font: 16px/1.4 system-ui, sans-serif; pointer-events: none; }   (one line in the file)
+     line 26 (added):   <div id="hint" hidden role="status"></div>   (the line after <pre id="keys" hidden></pre>)
+   src/capture/interface.ts, 12 lines added, none changed:
+     line 21:  import { HintWatch } from '../core/hint-line.ts';
+     lines 605-615, in startShowcase, after the run's own clock.onTick and before `if (visitorMode) {`:
+       605  // The line of the next owed act (../core/hint-line.ts), a desktop's in live alone and never under
+       606  // a take: after the tick is made it reads the state and writes none. H hides it with the keys.
+       607  const hint = desktop && mode === 'live' ? document.getElementById('hint') : null;
+       608  if (hint) {
+       609    const watch = new HintWatch();
+       610    clock.onTick(() => {
+       611      const words = handed.loaded || run === null || document.getElementById('keys')?.hidden !== false
+                  ? null : watch.after(run.state, run.tick, config.clock.tickHz);     (one line in the file)
+       612      hint.textContent = words ?? '';
+       613      hint.hidden = words === null;
+       614    });
+       615  }
+No other file of the engine or of any other builder is touched. The comment of lines 605-606 is wrapped here to fit
+the paper; in the file each is one line as git has it.
+
+WHERE IT SHOWS AND WHERE IT NEVER DOES
+- Shows: a desktop (the page's `desktop` device stands) in mode live, while the list of keys shows. STATED from the
+   lines above; MEASURED on a page for mode live with device=desktop.
+- Mode capture, autopilot, probe: line 607 gives null, no listener is added, and the element keeps the `hidden` it
+   has in index.html. MEASURED on a page for mode capture (below); autopilot and probe STATED, NOT RUN.
+- A take: under a take handed to autopilot (`handed.loaded`) the words are null. STATED, NOT RUN on a page.
+- A film's frame: a film's frames are drawn in mode capture, where the element is `display: none`. STATED from the
+   line above and the capture page's reading; no film render is run (stopped).
+- The headset: shows none of it. OPEN ITEM. The line is an element of the flat page; nothing is drawn into a
+   session's eyes.
+
+WHY THE KEPT TAKE'S SUMS CANNOT MOVE (ONE LINE)
+The sums are of states that seam.step makes from the state before and the tick's inputs; the watcher is called after
+the tick is made, keeps its one mark and one tick outside the state, returns a string to the page alone, and nothing
+of step, the inputs, the state or the picture reads the watcher or the element. MEASURED beside it:
+tests/tools/kept-take.test.mjs 10 of 10 pass at the head (the kept take's own guard, node, no page).
+
+THE PROOF (ALL AT HEAD B11E90A00, RAW LOGS WITH WHO, HEAD, TIME, COMMAND, RC IN PLAY/RAW-HINT-LINE/)
+  1-tsc.txt              npx tsc --noEmit -p .                         RC 0   MEASURED
+  2-parts-check.txt      node tools/parts.mjs --check                  RC 1   MEASURED, see the note below
+  3-case-hint-line.txt   npx vitest run src/core/hint-line.test.ts     RC 0   5 of 5 pass   MEASURED
+  4-case-ending.txt      npx vitest run tests/core/ending.test.ts      RC 0   9 of 9 pass   MEASURED
+  5-case-kept-take.txt   npx vitest run tests/tools/kept-take.test.mjs RC 0   10 of 10 pass MEASURED
+  6-case-site-head.txt   npx vitest run tests/tools/site-head.test.mjs RC 0   10 of 10 pass MEASURED
+  7-build.txt            npm run build                                 RC 0   MEASURED
+  8-page.txt             node ../play/hint-page.mjs (scratch, beside)  RC 0   17 of 17 hold MEASURED
+The parts check, RC 1: 2 faults, both `roots` rows whose mark `ended` wants a kept record that lists the stand-ins
+of roots; those records lie under out/, which my sparse tree does not have. Its output at b11e90a00 is the same byte
+for byte as at 6ec7d78fe before a line of mine was written (cmp, MEASURED). So my lines add no fault and remove
+none; whether the check is RC 0 on a whole tree is UNKNOWN to me.
+The case (src/core/hint-line.test.ts) plays the table's own outline, 77 acts, with the table's own step, and holds
+at each act: the rule gives the act's sentence at N seconds and long after, none a tick before N and none at once;
+told the act is done it does not give that sentence; the watcher, given the state as the page gives it, shows
+nothing until the last tick before N and the sentence at N, and nothing at the tick after an act that left a mark.
+Also: none in the last state (escape.away), none in a state no row names, every state a row names is a state of the
+table; the acts with no sentence are exactly climb, go, run, step off, turn aside, wade, walk, walk back; 33 rows;
+each row standIn true, at most six words, no key named; afterSeconds 12. It fails on five broken copies of the rows
+(a sentence lost from a state, one laid where its act is not owed, two rows out of the outline's order, a row lost
+whole, seconds of nought).
+The page (8-page.txt): the built site (dist/ of this head) served on 127.0.0.1, opened by the repo's own browser
+start in mode live with device=desktop, its clock stepped a tick at a time (showcase.step; follows real time false),
+by the keys and the mouse alone, as the second test of tests/hands/page.test.mjs walks and takes. No picture was
+taken or opened; the element's text, `hidden` and box and the page's state were read. Readings:
+   - at the start, in landing.boat: #keys shows (11 lines), #hint hidden and empty.
+   - W walks him off the boat; the table has him in landing.dock at tick 749. He stands still.
+   - tick 1468 (one tick before 12 s since the step off): #hint hidden and empty.
+   - tick 1469 (12 s): #hint shows, text "Take the machete.". He has not moved; the machete still waits.
+   - the boxes: #hint [558, 24, 722, 62], #keys [0, 478, 1133, 696], page 1280 by 720: they do not meet.
+   - H: #keys hidden and #hint hidden with it (at the next tick). H again: both show, "Take the machete.".
+   - the mouse turns him, the main hand is aimed and reached (0.013 m from the grip), a press: the table has the
+   machete in the hand, and at that tick #hint is hidden and empty.
+   - tick 2192 (the machete in the hand by tick 1474, so 718 ticks on, two short of 12 s): nothing. Tick 2194 (12 s):
+     "Take the lantern.".
+   - a second page, mode capture with device=desktop, walked to landing.dock and stood 12 s and more: #hint hidden
+   and empty, #keys hidden.
+   - neither page threw an error.
+
+OPEN ITEMS AND LIMITS, NAMED
+- The headset shows none of it (the note's own open item).
+- One act leaves no mark on the table's state: light murals (roots.murals; the row goes from the state to itself and
+   changes no tool). The rule, told it is done, gives nothing; the watcher has no memory beside the table's state,
+   so a walker who has lit the murals and then stands 12 s more in that state is told "Light the murals." once more,
+   until he walks on. The case pins this to that one place, so that it cannot grow unseen. A memory in the watcher
+   would need the tick's events; the page's run gives them only as one whole list of the walk so far, and whether
+   that act makes an event at all is UNKNOWN (not read). Not built.
+- The count is of acts the table takes. A walker who walks about without leaving his state is still counted as
+   having made no progress, and is told after 12 s.
+- States off the outline have no row: a walker on a way back (gate.backShallows and the like) or in the side room's
+   other states is told nothing. play/hints.json named those states (alsoInStatesOffTheOutline); they are not laid,
+   since the note asks for the outline's states.
+- No sentence for go (past the swinging logs) and run (the escape): my offer of mail 148, not built, not asked.
+- H takes hold at the next tick, since the element is written in the tick's listener; while the world waits (a lost
+   picture) it would take hold when the ticks go on.
+- Where the line lies (top, centred, 24 px down) is a choice of mine, measured by its box, not looked at: no look
+   round. Under the page's notice (#notice, top) it would lie over the notice's first lines; the notice shows faults
+   and the ending's words, and in the last state the line is empty.
+- NOT RUN: tests/core/page.test.mjs, tests/hands/*.test.mjs, the whole npx vitest run, npm run hostcheck, npm run
+   determinism, node tools/gate.mjs. The page was opened by my scratch alone, as point 4 of the note asks.
+- N = 12 and all 33 sentences are stand-ins for Brandon's look in the quality round. No row is marked built or
+   complete; no register is written.

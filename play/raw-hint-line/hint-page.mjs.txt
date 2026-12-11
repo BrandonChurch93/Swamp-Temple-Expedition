@@ -1,0 +1,215 @@
+// A scratch of tools_builder (the deputy's note n3812, point 4), not in the repo: the page's line of the next owed
+// act, read on a page of the built site (dist/) by code. No picture is taken or opened: the element's text, its
+// `hidden` and its box are read from the page, and the state from window.showcase.state(). The page is opened in
+// mode live with the desktop as its device; its clock is stepped a tick at a time (showcase.step), so no wall
+// time is waited on. The walk to the dock and the taking of the machete are those of tests/hands/page.test.mjs
+// (its second test), by the keys and the mouse alone.
+// Run from the tree's root: node ../play/hint-page.mjs
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const root = process.cwd();
+const { runnerImport } = await import(pathToFileURL(createRequire(`${root}/package.json`).resolve('vite')).href);
+const load = async (f) => (await runnerImport(`${root}/${f}`, { root, configFile: false })).module;
+const imp = (f) => import(pathToFileURL(`${root}/${f}`).href);
+const { launchBrowser, openPage } = await imp('tools/lib/browser.mjs');
+const { readConfig } = await imp('tools/lib/config.mjs');
+const { serveDist } = await imp('tools/lib/serve.mjs');
+const { glideTicks } = await imp('tests/hands/glide.mjs');
+const { handHeld } = await load('src/capture/hand-rest.ts');
+const { buildOf, HANDS } = await load('src/hands/numbers.ts');
+const { apart, gripPoint } = await load('src/hands/places.ts');
+const { Walk, inRig } = await load('src/hands/testing.ts');
+const hints = JSON.parse((await import('node:fs')).readFileSync(`${root}/src/core/hints.json`, 'utf8'));
+
+const config = readConfig();
+const hz = config.clock.tickHz;
+const N = hints.afterSeconds;
+const faults = [];
+const say = (label, value) => console.log(`${label}: ${typeof value === 'string' ? value : JSON.stringify(value)}`);
+const hold = (what, ok, got) => { console.log(`${ok ? 'HOLDS' : 'FAILS'}  ${what}${got === undefined ? '' : `  [read: ${JSON.stringify(got)}]`}`); if (!ok) faults.push(what); };
+
+const server = await serveDist({ dir: `${root}/dist` });
+const launched = await launchBrowser();
+say('browser', `${launched.kind} build ${launched.build}`);
+const size = config.formats.preview;
+const said = [];
+
+/** Opens the built page with these words of the address, waits till it is ready and stops its clock from following real time. */
+async function open(words) {
+  const opened = await openPage(launched.browser, size);
+  opened.context.setDefaultTimeout(600000);
+  const { page } = opened;
+  page.on('pageerror', (e) => said.push(String(e.stack ?? e.message)));
+  await page.goto(`${server.url}?${new URLSearchParams(words).toString()}`, { waitUntil: 'load' });
+  await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+  await page.evaluate(() => window.showcase.step(0));
+  return opened;
+}
+const stateOf = (page) => page.evaluate(() => window.showcase.state());
+const stepOn = (page, ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
+/** The line and the list of keys as the page has them: text, hidden, and their boxes. */
+const read = (page) => page.evaluate(() => {
+  const box = (e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; };
+  const hint = document.getElementById('hint');
+  const keys = document.getElementById('keys');
+  return { hint: hint ? { text: hint.textContent, hidden: hint.hidden, box: box(hint) } : null, keys: keys ? { hidden: keys.hidden, lines: (keys.textContent ?? '').split('\n').length, box: box(keys) } : null, tick: window.showcase.state().tick, at: window.showcase.state().walker.table.at };
+});
+const stepUntilAt = (page, place, bound) => page.evaluate(([to, most]) => {
+  let s = window.showcase.state();
+  while (s.walker.table.at !== to && s.tick < most) { window.showcase.step(1); s = window.showcase.state(); }
+  return s;
+}, [place, bound]);
+
+// ---- 1. mode live, the desktop.
+{
+  const node = new Walk();
+  const n = buildOf(node.world);
+  const E = config.engine;
+  const tool = node.world.table.tools.find((t) => t.id === 'machete');
+  const hand = config.hands.items[tool.id].hand;
+  const { context, page } = await open({ mode: 'live', tier: 'rough', device: 'desktop' });
+  const info = await page.evaluate(() => window.showcase.info());
+  say('page 1', `mode ${info.mode}, device ${info.world?.device?.name}, follows real time ${(await page.evaluate(() => window.showcase.state())).followsRealTime}`);
+  let r = await read(page);
+  say('at the start', r);
+  hold('mode live: the list of keys shows and the line is there, hidden and empty', r.keys !== null && r.keys.hidden === false && r.hint !== null && r.hint.hidden === true && r.hint.text === '', r);
+
+  const [k, limit] = [E.desktopMouseDegreesPerPixel, E.desktopPitchLimitDegrees];
+  const KEYS = { main: 'KeyE', other: 'KeyQ' };
+  const BUTTONS = { main: 'left', other: 'right' };
+  const mouse = { x: 0, y: 0 };
+  let lookPx = 0;
+  const moveTo = async (x, y) => {
+    if (!(x >= 0 && x < size.width && y >= 0 && y < size.height)) throw new Error(`the mouse would leave the picture (${x}, ${y})`);
+    await page.mouse.move(x, y);
+    [mouse.x, mouse.y] = [x, y];
+  };
+  const aimBy = async (h, x, y) => { await page.keyboard.down(KEYS[h]); await moveTo(x, y); await page.keyboard.up(KEYS[h]); };
+  const fresh = async (x, y) => { await aimBy('main', x, y); await page.keyboard.press('KeyR'); };
+  const middle = [Math.round(size.width / 2), Math.round(size.height / 2)];
+  await fresh(middle[0], middle[1]);
+
+  // The boat glides in; W walks ahead until the table has the walker at the dock.
+  const foundIn = tool.foundIn;
+  let s = await stateOf(page);
+  if (glideTicks(config) > s.tick) await stepOn(page, glideTicks(config) - s.tick);
+  s = await stateOf(page);
+  say('before the step off', { tick: s.tick, at: s.walker.table.at });
+  r = await read(page);
+  hold(`in ${s.walker.table.at}, before the step off, the line shows nothing`, r.hint.hidden === true && r.hint.text === '', r.hint);
+  const bound = s.tick + glideTicks(config) + hz * config.messages.returnSeconds;
+  await page.keyboard.down('KeyW');
+  s = await stepUntilAt(page, foundIn, bound);
+  await page.keyboard.up('KeyW');
+  const steppedOff = s.tick;
+  hold(`W walks him off the boat: the table has him in ${foundIn}`, s.walker.table.at === foundIn, { tick: s.tick, at: s.walker.table.at });
+  await stepOn(page, 1);
+  s = await stateOf(page);
+  const stood = s.walker.feet;
+  r = await read(page);
+  hold('just stepped off: the line shows nothing', r.hint.hidden === true && r.hint.text === '', r.hint);
+
+  // He stands still. A tick before N seconds since the step off: nothing. At N seconds: the sentence.
+  await stepOn(page, steppedOff + N * hz - 1 - s.tick);
+  r = await read(page);
+  hold(`standing still, one tick before ${N} s since the step off (tick ${r.tick}): the line shows nothing`, r.hint.hidden === true && r.hint.text === '', r.hint);
+  await stepOn(page, 1);
+  r = await read(page);
+  say(`at ${N} s since the step off`, r);
+  hold(`standing still, at ${N} s since the step off (tick ${r.tick}): the line reads "Take the machete."`, r.hint.hidden === false && r.hint.text === 'Take the machete.', r.hint);
+  const apartBoxes = r.hint.box[3] <= r.keys.box[1] || r.hint.box[1] >= r.keys.box[3] || r.hint.box[2] <= r.keys.box[0] || r.hint.box[0] >= r.keys.box[2];
+  hold('the line\'s box and the list of keys\' box do not meet, and the line lies within the page', apartBoxes && r.hint.box[0] >= 0 && r.hint.box[1] >= 0 && r.hint.box[2] <= size.width && r.hint.box[3] <= size.height, { hint: r.hint.box, keys: r.keys.box, page: [size.width, size.height] });
+  s = await stateOf(page);
+  hold('he has not moved, and the machete still waits', JSON.stringify(s.walker.feet) === JSON.stringify(stood) && s.walker.table.tools.machete === 'found', { feet: s.walker.feet, machete: s.walker.table.tools.machete });
+
+  // H hides the line with the keys, and shows it again.
+  await page.keyboard.press('KeyH');
+  await stepOn(page, 1);
+  r = await read(page);
+  hold('H: the list of keys is hidden, and the line with it', r.keys.hidden === true && r.hint.hidden === true && r.hint.text === '', r);
+  await page.keyboard.press('KeyH');
+  await stepOn(page, 1);
+  r = await read(page);
+  hold('H again: both show, and the line reads "Take the machete."', r.keys.hidden === false && r.hint.hidden === false && r.hint.text === 'Take the machete.', r);
+
+  // The mouse turns him to the machete; its hand is aimed and reached; a press takes it.
+  s = await stateOf(page);
+  const grip = gripPoint(node.world, tool, s.slots[HANDS].things[tool.id].pose);
+  const to = inRig(s, grip).p;
+  let leftPx = Math.round((-Math.atan2(-to[0], -to[2]) * 180) / Math.PI / k);
+  while (leftPx !== 0) {
+    const room = leftPx > 0 ? size.width - 1 - mouse.x : -mouse.x;
+    const go = leftPx > 0 ? Math.min(leftPx, room) : Math.max(leftPx, room);
+    if (go === 0) { await aimBy('main', leftPx > 0 ? 0 : size.width - 1, mouse.y); continue; }
+    await moveTo(mouse.x + go, mouse.y);
+    leftPx -= go;
+  }
+  await fresh(middle[0], middle[1]);
+  await stepOn(page, 1);
+  s = await stateOf(page);
+  const restKeys = { desktopHandSideM: E.desktopHandSideM, desktopHandDownM: E.desktopHandDownM, desktopHandNearM: E.desktopHandNearM };
+  const wheelSteps = Math.round((E.desktopHandFarM - E.desktopHandNearM) / E.desktopHandWheelStepM);
+  const head = inRig(s, s.walker.head.p).p;
+  const target = inRig(s, grip).p;
+  let best = null;
+  const pxLimit = Math.floor(limit / k);
+  for (let yawPx = -pxLimit; yawPx <= pxLimit; yawPx += 8) for (let pitchPx = -pxLimit; pitchPx <= pxLimit; pitchPx += 8) for (let clicks = 0; clicks <= wheelSteps; clicks += 1) {
+    const gap = apart(handHeld(hand, head, 0, restKeys, { yawDeg: yawPx * k, pitchDeg: pitchPx * k, reachM: E.desktopHandNearM + clicks * E.desktopHandWheelStepM }).p, target);
+    if (best === null || gap < best.gap) best = { yawPx, pitchPx, clicks, gap };
+  }
+  say('the hold of the hand nearest the machete', { hand, ...best, reachM: n.reachM });
+  // The head is tilted to the hold's tilt with no key held; then the hand is aimed sideways with its key held and reached by the wheel.
+  for (let tilt = lookPx - best.pitchPx; tilt !== 0;) {
+    const go = Math.sign(tilt) * Math.min(Math.abs(tilt), size.height - 1);
+    await fresh(mouse.x, go > 0 ? 0 : size.height - 1);
+    await moveTo(mouse.x, mouse.y + go);
+    tilt -= go;
+  }
+  lookPx = best.pitchPx;
+  const move = -best.yawPx;
+  await fresh(move >= 0 ? Math.floor((size.width - 1 - move) / 2) : Math.floor((size.width - 1 - move) / 2), middle[1]);
+  await aimBy(hand, mouse.x + move, mouse.y);
+  for (let c = 0; c < best.clicks; c += 1) await page.mouse.wheel(0, -1);
+  await stepOn(page, 1);
+  s = await stateOf(page);
+  hold('the hand is at the machete, which still waits; the line still reads "Take the machete."', apart(s.walker.hands[hand].p, grip) < n.reachM && s.walker.table.tools.machete === 'found' && (await read(page)).hint.text === 'Take the machete.', { gapM: apart(s.walker.hands[hand].p, grip), machete: s.walker.table.tools.machete });
+  await page.mouse.down({ button: BUTTONS[hand] });
+  await page.mouse.up({ button: BUTTONS[hand] });
+  await stepOn(page, 1);
+  s = await stateOf(page);
+  r = await read(page);
+  say('after the press', r);
+  hold('a press takes the machete: the table has it in the hand', s.walker.table.tools.machete === 'hand', s.walker.table.tools);
+  hold('at the tick the machete is taken the line is gone: hidden and empty', r.hint.hidden === true && r.hint.text === '', r.hint);
+  const takenAt = s.tick;
+  await stepOn(page, N * hz - 2);
+  r = await read(page);
+  hold(`a tick before ${N} s since the taking (tick ${r.tick}): still nothing`, r.hint.hidden === true && r.hint.text === '', r.hint);
+  await stepOn(page, 2);
+  r = await read(page);
+  hold(`by ${N} s since the taking (tick ${r.tick}; taken by tick ${takenAt}): the line reads "Take the lantern."`, r.hint.hidden === false && r.hint.text === 'Take the lantern.', r.hint);
+  await context.close();
+}
+
+// ---- 2. mode capture with the same device: the line never shows.
+{
+  const { context, page } = await open({ mode: 'capture', tier: 'rough', scene: 'world', device: 'desktop' });
+  const info = await page.evaluate(() => window.showcase.info());
+  say('page 2', `mode ${info.mode}, device ${info.world?.device?.name}`);
+  let s = await stateOf(page);
+  if (glideTicks(config) > s.tick) await stepOn(page, glideTicks(config) - s.tick);
+  await page.keyboard.down('KeyW');
+  s = await stepUntilAt(page, 'landing.dock', s.tick + glideTicks(config) + hz * config.messages.returnSeconds);
+  await page.keyboard.up('KeyW');
+  await stepOn(page, N * hz + 5);
+  const r = await read(page);
+  say('capture, at the dock, after N s and more', r);
+  hold(`mode capture: in landing.dock ${N} s and more after the step off, the line is hidden and empty (and the list of keys is hidden)`, r.at === 'landing.dock' && r.hint !== null && r.hint.hidden === true && r.hint.text === '' && r.keys.hidden === true, r);
+  await context.close();
+}
+
+hold('the pages threw no error', said.length === 0, said.slice(0, 3));
+await launched.browser.close();
+await server.close();
+console.log(faults.length === 0 ? 'ALL HOLD' : `${faults.length} FAIL`);
+process.exit(faults.length === 0 ? 0 : 1);
