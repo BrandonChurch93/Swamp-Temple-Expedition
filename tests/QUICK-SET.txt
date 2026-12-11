@@ -158,6 +158,7 @@ tests/core/view-cameras.test.mjs
 tests/core/water-marks.test.ts
 tests/core/words-length.test.mjs
 tests/core/world-run.test.ts
+tests/creatures/all-drawn.test.ts
 tests/creatures/alligator-marks.test.ts
 tests/creatures/alligator-model.test.ts
 tests/creatures/alligator-skin.test.ts
@@ -174,6 +175,7 @@ tests/creatures/spider-rows.test.ts
 tests/creatures/spider-skin.test.ts
 tests/creatures/spider-table.test.ts
 tests/creatures/spider-wait.test.ts
+tests/hands/all-drawn.test.ts
 tests/hands/lines.test.mjs
 tests/hands/once-more.test.mjs
 tests/hands/sheets.test.mjs

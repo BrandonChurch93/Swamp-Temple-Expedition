@@ -3050,6 +3050,7 @@ none
 - Dec 10, 2026, 11:23 PM MT: Recorded: one Decisions line, the case of no wall clock widened (group 71). Removed on the lead's mail of 11:12 PM: the unpublished second build, out/work/in/root/publish/site-84ce1ac3f-w, 340 MB freed.
 - Dec 11, 2026, 12:02 AM MT: Landed, by addendum 019: batch 75, agent/creatures-all-drawn 4e3349863 merged into main: creatures' node case that all five creature parts are drawn, one new test file
 - Dec 11, 2026, 12:03 AM MT: Landed, by addendum 019: batch 76, agent/hands-all-drawn 7cbd98d55 merged into main: hands' node case that all nine of the hands' parts are drawn, one new test file
+- Dec 11, 2026, 12:03 AM MT: Recorded: the quick list grown by tests/creatures/all-drawn.test.ts and tests/hands/all-drawn.test.ts.
 
 ## From planning (Dec 1, 2026)
 
