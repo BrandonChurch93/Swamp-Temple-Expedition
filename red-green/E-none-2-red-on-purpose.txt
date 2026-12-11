@@ -1,0 +1,57 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-eye-drawn, HEAD 646879dcaba974f16fffc0fdea0368c487a92df4
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/interface.ts; M tests/core/page.test.mjs;?? node_modules;?? references;
+when: started 12:11:22 AM MT, Dec 11; ended 12:12:14 AM MT, Dec 11
+what: n3964 (3): the new page case alone, red on purpose: the source in the tree compares the first read with 254, 0, 255 where the clear is 255, 0, 255 (never committed), as a mark that did not come through unchanged would read
+command: npx vitest run tests/core/page.test.mjs -t an eye nothing drew reads 0 of its pixels
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (15 tests | 1 failed | 14 skipped) 48814ms
+     ↓ an emulator run: a session is entered, and the head, a hand, a squeeze and the sticks become the inputs of a tick
+     ↓ an emulator run with smooth turning switched on by the page's address: the main hand's stick turns the walker a tick's share of walk.turn.smoothDegreesPerSecond each tick; with no word it snaps; a word that is no way to turn is repaired, with a note
+     ↓ an emulator run on the site as it ships: the same page a visitor gets enters a session, and the head and a squeeze reach state()
+     ↓ an emulator run: the world is drawn into the session, both eyes; each eye holds drawn pixels, the two differ, the picture follows the rig of the state, and only the scene's pass ran
+     ↓ an emulator run: the words that float are drawn into the session too, each eye: a line against the dark adds drawn pixels, and the pictures are not the ones without it
+     ↓ an emulator run: the call that turns the floating words off and on holds in the session too: each eye with the call off is the eye of the page opened without them, and on again the eye it was
+     ↓ an emulator run: the greys of the stand-ins in a session are the flat view's, within one step of 255: the drawer applies the flat view's curve and the display's transfer itself where no last pass runs
+     ↓ an emulator run: where a look draws the sample of the flat view it draws each eye of a session too, through its own passes and the last pass with its grade: an eye shows the look's sky and the stand-ins in the flat view's colours
+     ↓ an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing
+     ↓ an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again
+     ↓ an emulator run: the same inputs give the same state with a session and without one
+     ↓ an emulator run: the start panel shows one button where the browser can give a session, a session is asked only from its press, and the control beside it switches smooth turning on
+     ↓ in a browser with no WebXR the page has no session to enter, and says s
+     ↓ an emulator run: an eye the passes lay over half its part alone is counted as half drawn, and as whole where they lay it whole, its black pixels with it: a pixel nothing drew is told from one drawn black
+     × an emulator run: an eye nothing drew reads 0 of its pixels, through the look as the session draws it: the clear's mark comes through to the read unchanged at every pixel, and the eye is whole again after 1602ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the page in the headset emulator > an emulator run: an eye nothing drew reads 0 of its pixels, through the look as the session draws it: the clear's mark comes through to the read unchanged at every pixel, and the eye is whole again after
+AssertionError: an eye nothing drew: expected 57600 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 57600
+
+ ❯ tests/core/page.test.mjs:4321:60
+    4319|     expect(sizedOf(empty).length).toBe(1);
+    4320|     expect(sizedOf(empty)[0].pixels).toBe(PIXELS);
+    4321|     expect(sizedOf(empty)[0].drawn, 'an eye nothing drew').toBe(0);
+       |                                                            ^
+    4322|     // The eye as the frame leaves it is the black of the layer's own …
+    4323|     expect(sizedOf(empty)[0].colours[0]).toEqual([0, 0, 0, PIXELS]);
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 skipped (15)
+   Start at  07:11:23
+   Duration  51.30s (transform 1.26s, setup 0ms, import 2.31s, tests 48.81s, environment 0ms)
+
+--- end of output ---

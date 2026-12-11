@@ -84,3 +84,35 @@ All in tests/core/page.test.mjs; `headsetEyes` is named in no other test file (s
 
 Before n3916 came I had turned the floating words off in the old case by one line (green, 13 of 13). It edits
 the case; it was taken back at n3916's word and never committed.
+
+## The lead's condition: one page case through the look (written 12:33 AM MT, Dec 11)
+
+The lead's ruling of Dec 10, 11:34 PM (note n3943): yes on one condition: one page case through the look as the
+session draws it, an eye nothing drew reads 0 of 57,600; if the mark's colour does not come through unchanged,
+hold and tell. Line 4085 stays untouched.
+
+- The case, at the end of the emulator part of tests/core/page.test.mjs: "an emulator run: an eye nothing drew
+  reads 0 of its pixels, through the look as the session draws it: the clear's mark comes through to the read
+  unchanged at every pixel, and the eye is whole again after". The session draws the look and the floating
+  words; the eye is whole, 57,600 of 57,600. Then every draw into the session's layer is cut away by the test (a
+  scissor of no size round the draw, the state it found put back; no clear is cut), the same passes asked: the
+  eye reads 0 of 57,600 and is 0, 0, 0 at every pixel as the frame leaves it. Then whole again, the very picture
+  it was (the same mark of its bytes).
+- MEASURED: the mark's colour comes through unchanged. The count is 0 only where every pixel of the first read
+  holds 255, 0, 255 to the byte; it is 0 (red-green/E-none-1-case.txt, 1 passed).
+- That the case bites, red on purpose and never committed: the source in the tree compared the first read with
+  254, 0, 255 where the clear is 255, 0, 255: "an eye nothing drew: expected 57600 to be +0"
+  (E-none-2-red-on-purpose.txt). So a mark that came through changed by one step in one part would be caught.
+- Heads. agent/core-eye-drawn a7de5f846dcb55c534126db7975dcd64ea843f1f: the eye mend (646879dca) and one commit
+  more, the case; tests/core/page.test.mjs alone changes in it, 54 lines in, none out; still on 84ce1ac3f.
+  agent/core-eye-on-mends bfbfea7499233ea5540d577321d5f3f3e19013df: that head with agent/core-mends 2b7517b29
+  merged under it (clean, src/capture/interface.ts merged by git), made for the gate only.
+- MEASURED on bfbfea749: tsc 0 (E-none-3-tsc.txt); tests/core/page.test.mjs whole and alone: 83 of 83, 1,012.10 s,
+  12:12 to 12:29 AM MT (E-none-4-page-whole.txt): the 81 of main, the two new of the eye mend; the eye with no
+  size (line 4085), the list (line 3502) and the context taken and given back are green; tests/core by file names
+  without site, page and capture-lib: 38 files, 294 of 294, 129.63 s (E-none-5-core-by-names.txt).
+- NOT RUN by me: the page file on a7de5f846 alone (without the two mends the list's case and the context's case
+  are red there, as on 84ce1ac3f); the quick set; tests/core/site.test.mjs and capture-lib.test.mjs.
+- The frame whose eyes are asked is drawn twice, as said above; a frame nobody asks about is drawn once, as
+  before. What the second draw costs a test that asks: UNKNOWN in seconds; the emulator part ran in 5 min 2 s
+  with it before this case was added.

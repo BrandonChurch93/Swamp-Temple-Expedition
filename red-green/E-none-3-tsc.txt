@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-eye-on-mends, HEAD bfbfea7499233ea5540d577321d5f3f3e19013df
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 12:12:51 AM MT, Dec 11; ended 12:12:55 AM MT, Dec 11
+what: n3964 (3): tsc on the eye mend over agent/core-mends
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

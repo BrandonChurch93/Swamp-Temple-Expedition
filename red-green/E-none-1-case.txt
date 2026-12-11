@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-eye-drawn, HEAD 646879dcaba974f16fffc0fdea0368c487a92df4
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/core/page.test.mjs;?? node_modules;?? references;
+when: started 12:10:13 AM MT, Dec 11; ended 12:11:07 AM MT, Dec 11
+what: n3964 (3): the new page case, an eye nothing drew reads 0 of its pixels, alone, on agent/core-eye-drawn with the case added (not yet committed)
+command: npx vitest run tests/core/page.test.mjs -t an eye nothing drew reads 0 of its pixels
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/core/page.test.mjs (15 tests | 14 skipped) 50675ms
+     ✓ an emulator run: an eye nothing drew reads 0 of its pixels, through the look as the session draws it: the clear's mark comes through to the read unchanged at every pixel, and the eye is whole again after  1612ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 14 skipped (15)
+   Start at  07:10:14
+   Duration  52.98s (transform 1.14s, setup 0ms, import 2.12s, tests 50.68s, environment 0ms)
+
+--- end of output ---
