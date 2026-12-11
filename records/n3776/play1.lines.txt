@@ -1,0 +1,9 @@
+N3776 PLAY numbers {"up":1.65,"low":0.6,"limit":85,"side":0.22,"down":0.3,"near":0.3,"far":0.9,"step":0.05}; the main hand is on the right; the miss allowed a closed hand 0.1 m
+N3776 PLAY AS IT IS: ticks 41152; ended in `escape.away`; told {"acts":77,"of":77,"endedIn":"escape.away","stoppedAt":null,"why":null,"passedOver":[]}; threw nothing
+N3776 PLAY AS IT IS: acts of the table 189; set-backs 0; refused 0
+N3776 PLAY HELD TO THE DESKTOP in the far half: ticks 14504; ended in `logrun.cut1`; told {"acts":30,"of":77,"endedIn":"logrun.cut1","stoppedAt":"hold lantern","why":"the table stands in `logrun.cut1`, not in `logrun.sill`, or a thing is not where the act leaves it (tick 14444, in `logrun.cut1`)","passedOver":[]}; threw nothing
+N3776 PLAY HELD TO THE DESKTOP in the far half: acts of the table 54; set-backs 0; refused 0
+N3776 PLAY STATE `logrun.sill`: ticks 141; head lowered (C) 0; ticks with a closed hand 55, their worst miss 0.099 m, over the allowance 0; ticks the view was turned from the performer's look 0, most 0 degrees; an open hand's worst miss 0.091 m; ticks the head stayed up where his was lowered 0
+N3776 PLAY STATE `logrun.cut1`: ticks 268; head lowered (C) 0; ticks with a closed hand 268, their worst miss 0.064 m, over the allowance 0; ticks the view was turned from the performer's look 0, most 0 degrees; an open hand's worst miss 0.031 m; ticks the head stayed up where his was lowered 0
+N3776 PLAY the acts of the table, held to the desktop against as it is: NOT the same: 54 against 189; first difference at 54; tools at the end the same: false; ticks 14504 against 41152
+N3776 PLAY SUM far half held to the desktop: ticks 409; lowered 0; closed-hand ticks 323; over the allowance 0; worst closed miss 0.099 m; turned ticks 0

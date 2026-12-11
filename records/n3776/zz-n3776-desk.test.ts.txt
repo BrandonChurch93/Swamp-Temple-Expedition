@@ -1,0 +1,115 @@
+// A scratch measure for note n3776 (the deputy to far, Dec 10, 2026, 5:36 PM MT), by node only: where the
+// performer's hands are closed in the far half of his whole take, could the hand of a person at a desktop be
+// put at the same point, from the same feet. The desktop's reach is the rule of tests/scenes/hands-walk.ts
+// (aimAt): a hand is held from a point beside and below the head, aimed within the pitch limit, reached out by
+// whole notches of the wheel between the near and the far end; the miss a test allows is DESK_MISS_M there (0.1 m).
+// The rig may face any way (the mouse turns the walker). The head is up, or lowered by the C key.
+// The walker is moved by the performer's own take alone. Nothing is drawn. This file is no part of the repo.
+import { describe, expect, it, vi } from 'vitest';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { MAIN_HAND_SIDE } from '../src/capture/hand-side.ts';
+import { buildOf } from '../src/perform/numbers.ts';
+import { perform } from '../src/perform/take.ts';
+import type { HandName } from '../src/walk/contract.ts';
+import { turned } from '../src/walk/geometry.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { makeWorld } from '../src/walk/state.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+import { allStates } from '../src/walk/table.ts';
+
+const LONG_MS = 60 * 60 * 1000;
+vi.setConfig({ testTimeout: LONG_MS, hookTimeout: LONG_MS });
+const OUT = process.env.N3776_OUT ?? resolve(__dirname, '..', 'out', 'work', 'n3776');
+const ROOT = resolve(__dirname, '..');
+/** The miss the desktop's test allows a hand (tests/scenes/hands-walk.ts, DESK_MISS_M). */
+const DESK_MISS_M = 0.1;
+const DEG = Math.PI / 180;
+const FAR = ['logrun', 'roots', 'flooded', 'sideroom', 'heart', 'escape'];
+const BOTH: readonly HandName[] = ['main', 'other'];
+
+const lines: string[] = [];
+const say = (line: string): void => { lines.push(line); console.log(line); };
+
+interface Span { hand: HandName; unit: string; at: string; from: number; to: number; ticks: number; worstUp: number; worstLow: number; worstBest: number; lowNeeded: number; headLeastM: number; farthestM: number; lowestM: number; highestM: number; acts: string[] }
+
+describe('note n3776: the performer\'s closed hands in the far half, held to the reach of a desktop', () => {
+  it('measures and writes what it finds', () => {
+    const sources = readWalkSources(ROOT);
+    const cfg = sources.config as unknown as { seed: number; walk: { eyeHeightM: number }; engine: Record<string, number> };
+    const e = cfg.engine;
+    const n = { eyeHeightM: cfg.walk.eyeHeightM, loweredHeadM: e.desktopLoweredHeadM, pitchLimit: e.desktopPitchLimitDegrees, sideM: e.desktopHandSideM, downM: e.desktopHandDownM, nearM: e.desktopHandNearM, farM: e.desktopHandFarM, stepM: e.desktopHandWheelStepM };
+    say(`N3776 DESK numbers ${JSON.stringify(n)}; the main hand is on the ${MAIN_HAND_SIDE}; the miss allowed ${DESK_MISS_M} m`);
+    const world = makeWorld(sources as Parameters<typeof makeWorld>[0], gatherSystems());
+    const unitOf = new Map(allStates(world.table).map((s) => [s.id, (s as { unit?: string }).unit ?? s.id.split('.')[0]]));
+
+    /** The least a desktop's hand misses a point by: `rel` is the point from the feet (x, up, z), the rig facing any way. */
+    const missOf = (hand: HandName, rel: readonly number[], headM: number): number => {
+      const side = ((hand === 'main') === (MAIN_HAND_SIDE === 'right') ? 1 : -1) * n.sideM;
+      const bound = (deg: number): number => Math.min(n.pitchLimit, Math.max(-n.pitchLimit, deg));
+      let best = Infinity;
+      for (let half = 0; half < 720; half++) {
+        const [x, z] = turned(rel[0], rel[2], -half / 2);
+        const v = [x - side, rel[1] - (headM - n.downM), z];
+        const far = Math.hypot(v[0], v[1], v[2]);
+        const yaw = bound(Math.atan2(-v[0], -v[2]) / DEG) * DEG;
+        const pitch = bound(Math.asin(Math.min(1, Math.max(-1, v[1] / Math.max(far, 1e-9)))) / DEG) * DEG;
+        const reach = n.nearM + Math.round((Math.min(n.farM, Math.max(n.nearM, far)) - n.nearM) / n.stepM) * n.stepM;
+        const p = [-Math.sin(yaw) * Math.cos(pitch) * reach, Math.sin(pitch) * reach, -Math.cos(yaw) * Math.cos(pitch) * reach];
+        best = Math.min(best, Math.hypot(p[0] - v[0], p[1] - v[1], p[2] - v[2]));
+      }
+      return best;
+    };
+
+    const spans: Span[] = [];
+    const open: Partial<Record<HandName, Span>> = {};
+    const headLeast = new Map<string, number>();
+    const acts: { tick: number; at: string; act: string }[] = [];
+    let takeTicks = 0;
+    let ended = '?';
+    const performed = perform(world, buildOf(world).wholeTake, cfg.seed, (was, inputs, state) => {
+      takeTicks += 1;
+      ended = state.walker.table.at;
+      const at = was.walker.table.at;
+      const unit = unitOf.get(at) ?? at.split('.')[0];
+      if (!FAR.includes(unit)) return;
+      headLeast.set(at, Math.min(headLeast.get(at) ?? Infinity, inputs.head.p[1]));
+      const rig = was.walker.rig;
+      const feet = was.walker.feet;
+      for (const h of BOTH) {
+        const span = open[h];
+        if (!inputs.grip[h]) { if (span) { spans.push(span); delete open[h]; } continue; }
+        const p = inputs.hands[h].p;
+        const [wx, wz] = turned(p[0], p[2], rig.yawDeg);
+        const rel = [rig.p[0] + wx - feet[0], rig.p[1] + p[1] - feet[1], rig.p[2] + wz - feet[2]];
+        const up = missOf(h, rel, n.eyeHeightM);
+        const low = up > DESK_MISS_M ? missOf(h, rel, n.loweredHeadM) : up;
+        const s = span ?? { hand: h, unit, at, from: was.tick, to: was.tick, ticks: 0, worstUp: 0, worstLow: 0, worstBest: 0, lowNeeded: 0, headLeastM: Infinity, farthestM: 0, lowestM: Infinity, highestM: -Infinity, acts: [] };
+        s.to = was.tick; s.ticks += 1;
+        s.worstUp = Math.max(s.worstUp, up); s.worstLow = Math.max(s.worstLow, low); s.worstBest = Math.max(s.worstBest, Math.min(up, low));
+        if (up > DESK_MISS_M) s.lowNeeded += 1;
+        s.headLeastM = Math.min(s.headLeastM, inputs.head.p[1]);
+        s.farthestM = Math.max(s.farthestM, Math.hypot(rel[0], rel[2])); s.lowestM = Math.min(s.lowestM, rel[1]); s.highestM = Math.max(s.highestM, rel[1]);
+        open[h] = s;
+      }
+    });
+    for (const h of BOTH) { const s = open[h]; if (s) spans.push(s); }
+    for (const ev of performed.played.events) if (ev.kind === 'table' && ev.act) acts.push({ tick: (ev.event as { tick?: number }).tick ?? -1, at: '', act: ev.act });
+    say(`N3776 DESK take: ${takeTicks} ticks, ended in \`${ended}\`; spans of a closed hand in the far half: ${spans.length}; acts of the table in the whole take: ${acts.length}`);
+    spans.sort((a, b) => a.from - b.from);
+    for (const s of spans) {
+      const verdict = s.worstUp <= DESK_MISS_M ? 'WITHIN the desktop\'s reach, head up' : s.worstBest <= DESK_MISS_M ? 'WITHIN the desktop\'s reach, the head lowered for part of it' : 'OUTSIDE the desktop\'s reach from his feet';
+      say(`N3776 DESK SPAN ${s.hand} hand closed, ticks ${s.from} to ${s.to} (${s.ticks}), \`${s.at}\`: ${verdict}; worst miss head up ${s.worstUp.toFixed(3)} m; worst miss with the better of up and lowered ${s.worstBest.toFixed(3)} m; ticks that need the head lowered ${s.lowNeeded}; the performer's own head least ${s.headLeastM.toFixed(3)} m; hand farthest from the feet in plan ${s.farthestM.toFixed(3)} m; its height above the floor ${s.lowestM.toFixed(3)} to ${s.highestM.toFixed(3)} m`);
+    }
+    for (const unit of FAR) {
+      const mine = spans.filter((s) => s.unit === unit);
+      say(`N3776 DESK UNIT ${unit}: spans ${mine.length}; within reach head up ${mine.filter((s) => s.worstUp <= DESK_MISS_M).length}; within reach with the head lowered for part ${mine.filter((s) => s.worstUp > DESK_MISS_M && s.worstBest <= DESK_MISS_M).length}; OUTSIDE ${mine.filter((s) => s.worstBest > DESK_MISS_M).length}; worst miss ${mine.length ? Math.max(...mine.map((s) => s.worstBest)).toFixed(3) : 'none'} m`);
+    }
+    say(`N3776 DESK the performer's head, its least height above the rig's floor by state: ${[...headLeast].map(([at, v]) => `${at} ${v.toFixed(3)}`).join('; ')}`);
+    say(`N3776 DESK acts of the table reported in the take (${acts.length}): ${acts.map((a) => a.act).join(', ')}`);
+    mkdirSync(OUT, { recursive: true });
+    writeFileSync(resolve(OUT, 'desk.lines.txt'), `${lines.join('\n')}\n`);
+    writeFileSync(resolve(OUT, 'desk.result.json'), `${JSON.stringify({ numbers: n, spans, headLeast: [...headLeast], acts }, null, 1)}\n`);
+    expect(lines.length).toBeGreaterThan(0);
+  });
+});
