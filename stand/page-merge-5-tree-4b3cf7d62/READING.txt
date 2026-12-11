@@ -1,0 +1,16 @@
+WHO perform_builder. THE FIFTH RUN (n4009), read after its end, 1:17 AM MT Dec 11. MEASURED here unless marked.
+Tree 4b3cf7d623dabb3e89fd6ca80bba32b26baebe86 = main 3aeefb12c + a7de5f846 + f0b2c249e, a merge on my machine, never pushed (commit 8862cba8e). See MERGE.txt.
+tests/core/page.test.mjs whole and alone, no switch and no variable set by me:
+  page-1 RC 0  began 00:58:25 ended 01:16:41 (1096 s)
+  " Test Files  1 passed (1)"
+  "      Tests  83 passed (83)"
+  "   Duration  1095.15s (transform 1.31s, setup 0ms, import 1.80s, tests 1092.96s, environment 0ms)"
+Reds: none. Cross lines in the log: 0.
+The eye case of line 4085 of the file: a tick, log line 121 ("an emulator run: an eye the device gives no size is not drawn ...").
+The two new cases of a7de5f846: each a tick, log lines 126 and 127.
+Once-more lines (once more|retry|run again|ended by the machine): 0.
+oom_kill 5 at the first sample and 5 at the last. Least free disk 1,351 MB; least memory avail 4,622 MB. Under 300 MB: no.
+Processes alive after the end: 0. Status lines at the end: 0.
+A thing to know, not judged: the log lists 80 cases by a tick line of their own beside the file's line; three cases of the file have no line of their own in this log ("the light scene of these tests is in the...", "the small world of these tests is in the...", "says so loudly in a browser with no WebG..."). The count line above is the file's own word. Why three have no line: UNKNOWN.
+A thing to know about the disk: at 01:16:41 free disk went from 1,484 MB to 2,175 MB and wt/out/work/test-page (678 MB) no longer stands. Not removed by me nor by a command of mine: package.json's test line carries the project's reporter tools/lib/test-builds.mjs, whose own words are "when a test file has ended green" and which holds the rmSync (line 46). This was the first green end of the file on this machine. The 340 MB build test-hands-dropped stands untouched.
+Free disk now 2,175 MB.

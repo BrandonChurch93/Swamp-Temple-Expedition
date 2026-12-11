@@ -1,0 +1,8 @@
+Auto-merging src/world/index.ts
+Auto-merging src/world/pool.ts
+Merge made by the 'ort' strategy.
+ src/world/index.ts              |   3 +
+ src/world/pool.ts               |  39 +++++++++
+ tests/world/plain-water.test.ts | 175 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 217 insertions(+)
+ create mode 100644 tests/world/plain-water.test.ts

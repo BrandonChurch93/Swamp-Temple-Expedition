@@ -1,0 +1,10 @@
+Auto-merging src/capture/interface.ts
+Merge made by the 'ort' strategy.
+ src/capture/eye-drawn.ts     |  26 +++++++++++
+ src/capture/interface.ts     |  28 +++++++++---
+ src/core/standins.ts         |  23 +++++++---
+ tests/core/eye-drawn.test.ts |  38 ++++++++++++++++
+ tests/core/page.test.mjs     | 105 +++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 206 insertions(+), 14 deletions(-)
+ create mode 100644 src/capture/eye-drawn.ts
+ create mode 100644 tests/core/eye-drawn.test.ts
