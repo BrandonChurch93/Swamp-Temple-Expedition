@@ -8,7 +8,8 @@ MEASURED
 - He did not reach the gate. He came by his own inputs through 11 states (landing.boat ... causeway.vines,
   entered at tick 9,390) and stood in causeway.vines to the end (tick 17,089). Set back 0 times; refused by the
   table 0; page errors 0; the browser refused 0 events; the pointer stayed inside x 2,293 to 5,664, y 951 to
-  3,398 of 8,000 by 4,500. 4.86 ticks a wall second; free least 537 MB. The wrapper that writes the RC line was ended with my shell; the driver wrote its END, HOW FAR and PROVES lines itself and left by its own stop.
+  3,398 of 8,000 by 4,500. 4.86 ticks a wall second; free least 537 MB. RC of the driver: 1 (its own word:
+  "PROVES not the whole way").
 - The first run (2:50 AM) passed causeway.vines and stood at gate.vines; this one stood one curtain earlier. So
   where he fails the cut is not the same from run to run on a live clock.
 - What the hands' lines show at causeway.vines: he laid the disc down (tick 9,982), took the machete in hand
