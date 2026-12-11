@@ -1,0 +1,434 @@
+// A person at the desktop follows the performer's whole take, by node: nothing is drawn and no page is opened.
+// The take's inputs place the head and both hands freely; a person at the desktop has the keys and the mouse of
+// src/capture/desktop.ts and nothing else. Here the take is played beside a second walker whose inputs of every
+// tick come out of that device alone (DesktopDevice.take()): the keys walk him after the take's feet, the mouse
+// turns his view as the take looks or aims one hand at where the take's hand is, the wheel reaches it, a button
+// closes or opens it, C lowers his head. Whatever state of the table the take stands in and he does not come to
+// is named, and he is set beside the take again (his state made the take's) so that the next state is tried too.
+// What it measures is this follower, tick for tick with the take: a state he does not come to is one THIS way of
+// playing does not reach, and whether a person reaches it some other way is not measured here.
+import { DesktopDevice, type DesktopNumbers } from '../capture/desktop.ts';
+import { lookOf } from '../capture/hand-rest.ts';
+import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
+import type { HandName, Stepped, TickInputs, Vec3, World, WorldState } from './contract.ts';
+import { makeState, stepState } from './state.ts';
+import { allStates } from './table.ts';
+
+/** What a person's hand and mouse do in one tick at the most (the follower's own measure of a quick hand). */
+export const PERSON = {
+  /** Pixels the mouse moves in a tick at the most: at 60 ticks a second, 4,800 pixels a second. */
+  mousePixelsPerTick: 80,
+  /** Notches of the wheel in a tick at the most. */
+  wheelNotchesPerTick: 1,
+  /** Farther than this behind the take's feet he runs, in metres. */
+  runBehindM: 0.25,
+  /** After the take has come to a state, the ticks he is given to come to it too. */
+  graceTicks: 600,
+  /** A hand of the take that closes or opens within so many ticks gets the mouse first. */
+  aheadTicks: 20,
+  /** He walks toward where the take's walker will stand so many ticks on. */
+  leadTicks: 10,
+} as const;
+
+/** The numbers of the desktop as the page reads them (src/capture/interface.ts). */
+export function desktopNumbersOf(world: World): DesktopNumbers {
+  const { walk, engine } = world.sources.config as unknown as { walk: { eyeHeightM: number }; engine: Record<string, number> };
+  return {
+    eyeHeightM: walk.eyeHeightM,
+    mouseDegreesPerPixel: engine.desktopMouseDegreesPerPixel,
+    pitchLimitDegrees: engine.desktopPitchLimitDegrees,
+    loweredHeadM: engine.desktopLoweredHeadM,
+    handSideM: engine.desktopHandSideM,
+    handDownM: engine.desktopHandDownM,
+    handNearM: engine.desktopHandNearM,
+    handFarM: engine.desktopHandFarM,
+    handWheelStepM: engine.desktopHandWheelStepM,
+    handRestDownM: engine.desktopHandRestDownM,
+    handRestNearM: engine.desktopHandRestNearM,
+  };
+}
+
+/** What a broken copy of the person lacks: a mouse with no buttons, a desk with no mouse, a keyboard with no keys to walk. */
+export interface PersonLacks { buttons?: boolean; mouse?: boolean; walkKeys?: boolean }
+
+/** One state of the table as the take came to it, and how the follower fared. */
+export interface PersonState {
+  /** The id of the state row. */
+  state: string;
+  /** The tick at which the take first stood in it. */
+  takeTick: number;
+  /** The tick at which the follower first stood in it, or null where he did not. */
+  personTick: number | null;
+  /** 'landing' for the state both start in, 'person' where his own inputs brought him to it, 'take only' where they did not. */
+  by: 'landing' | 'person' | 'take only';
+  /** Where he did not: what was seen. */
+  why?: string;
+}
+
+export interface PersonRun {
+  ticks: number;
+  /** Every state the take stood in, in its order. */
+  states: PersonState[];
+  /** States of the table the take never stood in. */
+  neverInTake: string[];
+  /** How often he was set beside the take again. */
+  setBeside: number;
+  /** Set-backs the take had and the follower had too, by the same obstacle, within the ticks he is given. */
+  setBacksBoth: number;
+  /** Set-backs of the take the follower did not have. */
+  notSetBack: { tick: number; id: string }[];
+  /** Set-backs of the follower the take did not have. */
+  setBacks: { tick: number; id: string; cause: number; inState: string }[];
+  /** Where he stood in a state the take did not stand in, longer than the ticks he is given. */
+  astray: { tick: number; state: string; takeIn: string }[];
+  /** The farthest his feet stood from the take's, in metres, and the tick. */
+  farthestM: number;
+  farthestAtTick: number;
+  /** The ticks at which his feet first stood farther from the take's than he runs after (PERSON.runBehindM), each time, with where he stood. */
+  fellBehind: { tick: number; feet: Vec3; inState: string }[];
+  /** At the ticks a hand of the take closed or opened: the farthest his hand stood from the take's, in metres. */
+  gripFarthestM: number;
+  gripFarthestAtTick: number;
+  gripChanges: number;
+  /** What the table refused him. */
+  refused: number;
+  endedIn: string;
+  takeEndedIn: string;
+}
+
+const RAD = Math.PI / 180;
+const wrap = (deg: number): number => ((((deg + 180) % 360) + 360) % 360) - 180;
+const KEYS: [code: string, forward: number, right: number][] = [['KeyW', 1, 0], ['KeyS', -1, 0], ['KeyA', 0, -1], ['KeyD', 0, 1]];
+const AIM_KEY: Record<HandName, string> = { main: 'KeyE', other: 'KeyQ' };
+const BUTTON: Record<HandName, number> = { main: 0, other: 2 };
+const HANDS: HandName[] = ['main', 'other'];
+
+interface Aim { yawDeg: number; pitchDeg: number; reachM: number }
+interface Inner { aim: Record<HandName, Aim>; pitchDeg: number; closed: Record<HandName, boolean>; down: Set<string> }
+
+/** The follower: a device and the walker its inputs move. */
+class Follower {
+  device: DesktopDevice;
+  constructor(private readonly world: World, private readonly n: DesktopNumbers, private readonly lacks: PersonLacks) {
+    this.device = new DesktopDevice(n);
+    this.touch();
+  }
+
+  /**
+   * He touches each hand once, a pixel to a side and back: from then on it lies where his aim holds it, as the
+   * take's hands lie, and not where the desktop rests a hand nothing has moved (engine.desktopHandRestDownM, desktopHandRestNearM).
+   */
+  private touch(): void {
+    if (this.lacks.mouse) return;
+    for (const hand of HANDS) {
+      this.device.key(AIM_KEY[hand], true);
+      this.device.mouseMove(1, 0);
+      this.device.mouseMove(-1, 0);
+      this.device.key(AIM_KEY[hand], false);
+    }
+  }
+
+  /** The device's own count of where it stands: read, never written. */
+  private get inner(): Inner {
+    return this.device as unknown as Inner;
+  }
+
+  /** A new device, its head tilted as the walker's is and its hands closed as his are: after he is set beside the take. */
+  fresh(state: WorldState): void {
+    this.device = new DesktopDevice(this.n);
+    this.takeStood = null;
+    this.cameUp = false;
+    this.touch();
+    const pitch = lookOf(state.walker.head.q).pitchDeg;
+    this.device.mouseMove(0, -Math.round(pitch / this.n.mouseDegreesPerPixel) || 0);
+    for (const hand of HANDS) if (state.walker.grip[hand]) this.device.press(BUTTON[hand]);
+  }
+
+  private key(code: string, down: boolean): void {
+    if (this.inner.down.has(code) !== down) this.device.key(code, down);
+  }
+
+  /** The aim that lays a hand nearest a point of the world, for a head at this height over his feet. */
+  private aimFor(hand: HandName, state: WorldState, yawDeg: number, headUpM: number, viewPitchDeg: number, at: Vec3): { aim: Aim; shortM: number } {
+    const w = state.walker;
+    const right = (hand === 'main') === (MAIN_HAND_SIDE === 'right');
+    const side = right ? this.n.handSideM : -this.n.handSideM;
+    const yaw = yawDeg * RAD;
+    const sunk = w.sunkM ?? 0;
+    // The shoulder in the world: beside the head, below the eyes.
+    const from: Vec3 = [w.feet[0] + side * Math.cos(yaw), w.feet[1] + headUpM - sunk - this.n.handDownM, w.feet[2] - side * Math.sin(yaw)];
+    const v: Vec3 = [at[0] - from[0], at[1] - from[1], at[2] - from[2]];
+    // Into the rig's frame: -z ahead, +x his right.
+    const x = v[0] * Math.cos(yaw) - v[2] * Math.sin(yaw);
+    const z = v[0] * Math.sin(yaw) + v[2] * Math.cos(yaw);
+    const far = Math.hypot(x, v[1], z);
+    const limit = this.n.pitchLimitDegrees;
+    const clampTo = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+    const wantYaw = far < 1e-9 ? 0 : clampTo(Math.atan2(-x, -z) / RAD, -limit, limit);
+    const wantPitch = far < 1e-9 ? 0 : clampTo(Math.asin(clampTo(v[1] / far, -1, 1)) / RAD, -limit, limit);
+    const notches = clampTo(Math.round((far - this.n.handNearM) / this.n.handWheelStepM), 0, Math.round((this.n.handFarM - this.n.handNearM) / this.n.handWheelStepM));
+    const reachM = this.n.handNearM + notches * this.n.handWheelStepM;
+    const aim: Aim = { yawDeg: wantYaw, pitchDeg: clampTo(wantPitch - viewPitchDeg, -limit, limit), reachM };
+    const pitch = clampTo(viewPitchDeg + aim.pitchDeg, -limit, limit) * RAD;
+    const got: Vec3 = [-Math.sin(wantYaw * RAD) * Math.cos(pitch) * reachM, Math.sin(pitch) * reachM, -Math.cos(wantYaw * RAD) * Math.cos(pitch) * reachM];
+    return { aim, shortM: Math.hypot(got[0] - x, got[1] - v[1], got[2] - z) };
+  }
+
+  /** Where the take's walker stood a tick ago. */
+  private takeStood: Vec3 | null = null;
+  /** True once he has come up to a walker of the take who stands: he stands too, until that one walks again. */
+  private cameUp = false;
+  /** The way he walked last: forward and to his right. */
+  private lastWay: [number, number] = [1, 0];
+
+  /** The inputs of a tick in which he goes on as the take's walker did when he was set back: walking the way he last walked, or standing; the mouse still. */
+  goesOn(walks: boolean): TickInputs {
+    for (const [code, f, r] of KEYS) this.key(code, walks && ((f !== 0 && f === this.lastWay[0]) || (r !== 0 && r === this.lastWay[1])));
+    return this.device.take();
+  }
+
+  /** The inputs of his next tick, out of the device: toward where the take's walker stands now. */
+  inputs(mine: WorldState, take: WorldState, takeInputs: TickInputs, soon: TickInputs): TickInputs {
+    const n = this.n;
+    const [me, him] = [mine.walker, take.walker];
+    const cap = PERSON.mousePixelsPerTick;
+    const look = lookOf(him.head.q);
+    const myYaw = me.rig.yawDeg;
+    // The head: lowered where the take's is nearer the lowered height than the standing one, or where his hands
+    // reach what the take holds only from there.
+    const himUp = him.head.p[1] + (him.sunkM ?? 0) - him.feet[1];
+    let lower = himUp < (n.eyeHeightM + n.loweredHeadM) / 2;
+    if (!lower) {
+      const short = (up: number) => Math.max(...HANDS.map((hand) => this.aimFor(hand, mine, myYaw, up, this.inner.pitchDeg, him.hands[hand].p).shortM));
+      if (short(n.eyeHeightM) > 0.1 && short(n.loweredHeadM) < short(n.eyeHeightM) - 0.1) lower = true;
+    }
+    this.key('KeyC', lower);
+    const headUp = lower ? n.loweredHeadM : n.eyeHeightM;
+
+    // Where he walks: toward where the take's walker will stand a few ticks on, as he goes now.
+    const cfg = this.world.sources.config as unknown as { walk: { walkSpeedMps: number; wadeSpeedMps: number } };
+    const half = ((him.gait === 'wade' ? cfg.walk.wadeSpeedMps : cfg.walk.walkSpeedMps) * this.world.tickSeconds) / 2;
+    const went: [number, number] = this.takeStood ? [him.feet[0] - this.takeStood[0], him.feet[2] - this.takeStood[2]] : [0, 0];
+    this.takeStood = him.feet;
+    const to: [number, number] = [him.feet[0] + went[0] * PERSON.leadTicks - me.feet[0], him.feet[2] + went[1] * PERSON.leadTicks - me.feet[2]];
+    const away = Math.hypot(him.feet[0] - me.feet[0], him.feet[2] - me.feet[2]);
+    // His view: as the take looks; and while the take's walker walks, turned by no more than half an eighth of a
+    // turn from it, so that one of the eight ways the keys walk lies along his way: a person looks nearly where he
+    // goes and walks straight.
+    let viewYaw = look.yawDeg;
+    const walks = takeInputs.move.forward !== 0 || takeInputs.move.right !== 0;
+    if (walks && Math.hypot(to[0], to[1]) > 4 * half) {
+      const off = wrap(Math.atan2(-to[0], -to[1]) / RAD - look.yawDeg);
+      viewYaw = look.yawDeg + off - Math.round(off / 45) * 45;
+    }
+
+    // The mouse: what is farthest off gets it this tick, the view or one hand.
+    const viewPx = [-wrap(viewYaw - myYaw) / n.mouseDegreesPerPixel, -(Math.min(n.pitchLimitDegrees, Math.max(-n.pitchLimitDegrees, look.pitchDeg)) - this.inner.pitchDeg) / n.mouseDegreesPerPixel];
+    const wants = HANDS.map((hand) => {
+      const { aim } = this.aimFor(hand, mine, myYaw, headUp, this.inner.pitchDeg, him.hands[hand].p);
+      const now = this.inner.aim[hand];
+      const px = [-(aim.yawDeg - now.yawDeg) / n.mouseDegreesPerPixel, -(aim.pitchDeg - now.pitchDeg) / n.mouseDegreesPerPixel];
+      const notches = Math.round((aim.reachM - now.reachM) / n.handWheelStepM);
+      // A hand about to close or open comes first.
+      const due = takeInputs.grip[hand] !== this.inner.closed[hand] || soon.grip[hand] !== this.inner.closed[hand];
+      return { hand, px, notches, far: Math.max(Math.abs(px[0]), Math.abs(px[1])) + Math.abs(notches) * 10 + (due ? 1e6 : 0) };
+    });
+    const viewFar = Math.max(Math.abs(viewPx[0]), Math.abs(viewPx[1]));
+    const first = wants[0].far >= wants[1].far ? wants[0] : wants[1];
+    const moved = (px: number[]): [number, number] => {
+      const most = Math.max(Math.abs(px[0]), Math.abs(px[1]));
+      const scale = most > cap ? cap / most : 1;
+      return [Math.round(px[0] * scale), Math.round(px[1] * scale)];
+    };
+    let turned = 0;
+    if (this.lacks.mouse) {
+      // No mouse: nothing turns and no hand is aimed.
+    } else if (first.far > viewFar && first.far >= 1) {
+      this.key(AIM_KEY[first.hand], true);
+      const [dx, dy] = moved(first.px);
+      this.device.mouseMove(dx, dy);
+      const turn = Math.sign(first.notches) * Math.min(Math.abs(first.notches), PERSON.wheelNotchesPerTick);
+      // The wheel away from him reaches farther: a negative deltaY.
+      for (let k = 0; k < Math.abs(turn); k++) this.device.wheel(-Math.sign(turn));
+      this.key(AIM_KEY[first.hand], false);
+    } else {
+      for (const hand of HANDS) this.key(AIM_KEY[hand], false);
+      const [dx, dy] = moved(viewPx);
+      this.device.mouseMove(dx, dy);
+      turned = -dx * n.mouseDegreesPerPixel;
+    }
+
+    // The buttons: a hand closes or opens at the tick the take's does, once the hand is where it can be.
+    if (!this.lacks.buttons) for (const hand of HANDS) if (takeInputs.grip[hand] !== this.inner.closed[hand]) this.device.press(BUTTON[hand]);
+
+    // The keys: by the one of the eight ways nearest to his way from where he faces, while he stands farther from
+    // the take's walker than half a step.
+    // Where the take's walker has come to a stand he walks on until he has come as far as it, or a step past it
+    // (his keys walk whole steps), and stands then: a list that stops a hair past a line has him past it too.
+    let [forward, rightward] = [0, 0];
+    const stands = Math.hypot(went[0], went[1]) < 1e-9;
+    if (!stands || away > 4 * half) this.cameUp = false;
+    if (away > 1e-9 && !this.lacks.walkKeys && !(stands && this.cameUp)) {
+      const yaw = (myYaw + turned) * RAD;
+      // Ahead is [-sin, -cos]; his right is [cos, -sin].
+      const ahead = to[0] * -Math.sin(yaw) + to[1] * -Math.cos(yaw);
+      const side = to[0] * Math.cos(yaw) + to[1] * -Math.sin(yaw);
+      const eighth = Math.round(Math.atan2(side, ahead) / (Math.PI / 4));
+      const way: [number, number] = [Math.round(Math.cos((eighth * Math.PI) / 4)), Math.round(Math.sin((eighth * Math.PI) / 4))];
+      if (stands && away <= 4 * half) {
+        // Near a walker who stands: on along the way he came, until the take's feet lie behind him along it.
+        const [f, r] = this.lastWay;
+        const along = (f * ahead + r * side) / Math.hypot(f, r);
+        if (along > 0) [forward, rightward] = [f, r];
+        else this.cameUp = true;
+      } else if (away > half) [forward, rightward] = way;
+    }
+    for (const [code, f, r] of KEYS) this.key(code, (f !== 0 && f === forward) || (r !== 0 && r === rightward));
+    if (forward !== 0 || rightward !== 0) this.lastWay = [forward, rightward];
+    this.key('ShiftLeft', away > PERSON.runBehindM || (takeInputs.move.run && away > half));
+    return this.device.take();
+  }
+}
+
+/**
+ * The take played, and the follower beside it. `inputs` are the inputs of every tick of the take, in order, from
+ * the take's preset and seed.
+ */
+export function personFollows(world: World, seed: number, preset: string, inputs: readonly TickInputs[], lacks: PersonLacks = {}, watch?: (take: Stepped, his: Stepped, given: TickInputs) => void): PersonRun {
+  const n = desktopNumbersOf(world);
+  const follower = new Follower(world, n, lacks);
+  let take = makeState(world, seed, preset);
+  let mine = makeState(world, seed, preset);
+  const at = (s: WorldState): string => s.walker.table.at;
+  const states: PersonState[] = [{ state: at(take), takeTick: 0, personTick: 0, by: 'landing' }];
+  /** The states the take has come to and he has not yet, oldest first. */
+  let owed: PersonState[] = [];
+  const run: PersonRun = { ticks: inputs.length, states, neverInTake: [], setBeside: 0, setBacksBoth: 0, notSetBack: [], setBacks: [], astray: [], fellBehind: [], farthestM: 0, farthestAtTick: 0, gripFarthestM: 0, gripFarthestAtTick: 0, gripChanges: 0, refused: 0, endedIn: '', takeEndedIn: '' };
+  const beside = (why: string): void => {
+    for (const s of owed) {
+      s.by = 'take only';
+      s.why = why;
+    }
+    owed = [];
+    mine = take;
+    follower.fresh(mine);
+    run.setBeside++;
+  };
+  let before = inputs[0]?.grip ?? { main: false, other: false };
+  /** The states he has stood in since he was last beside the take, and the tick since which he stands where the take does not. */
+  let stoodIn = new Set<string>([at(mine)]);
+  let astraySince: number | null = null;
+  let behind = false;
+  /** Whether the take's walker was walking at the last tick before a set-back of his the follower has not had yet. */
+  let wasWalking = false;
+  /** His set-backs the take has not had yet, and the take's he has not had yet. */
+  const early: { tick: number; id: string; cause: number; inState: string }[] = [];
+  const late: { tick: number; id: string }[] = [];
+  inputs.forEach((given, k) => {
+    const takeStepped = stepState(world, take, given);
+    take = takeStepped.state;
+    if (at(take) !== states[states.length - 1].state) {
+      const row: PersonState = { state: at(take), takeTick: take.tick, personTick: null, by: 'person' };
+      states.push(row);
+      // He may stand in it already: a tick ahead of the take.
+      if (owed.length === 0 && stoodIn.has(row.state)) row.personTick = mine.tick;
+      else owed.push(row);
+    }
+    // Set-backs: the take's and his, by the obstacle's id; one of each makes a pair, whichever came first.
+    for (const e of takeStepped.events) {
+      if (e.kind !== 'setBack') continue;
+      const i = early.findIndex((x) => x.id === e.id);
+      if (i >= 0) {
+        early.splice(i, 1);
+        run.setBacksBoth++;
+      } else late.push({ tick: take.tick, id: e.id });
+    }
+    if (late.length === 0) wasWalking = given.move.forward !== 0 || given.move.right !== 0;
+    const was = at(mine);
+    // Where the take was just set back and he was not yet, he does what he did: his keys stay as they are, as the
+    // take's walker went on into what set him back. He follows again once he is set back too.
+    const stepped = stepState(world, mine, late.length > 0 ? follower.goesOn(wasWalking) : follower.inputs(mine, take, given, inputs[Math.min(inputs.length - 1, k + PERSON.aheadTicks)]));
+    mine = stepped.state;
+    watch?.(takeStepped, stepped, given);
+    run.refused += stepped.events.filter((e) => e.kind === 'refused').length;
+    const [a, b] = [mine.walker, take.walker];
+    const handsApart = (hand: HandName): number => Math.hypot(a.hands[hand].p[0] - b.hands[hand].p[0], a.hands[hand].p[1] - b.hands[hand].p[1], a.hands[hand].p[2] - b.hands[hand].p[2]);
+    for (const hand of HANDS) {
+      if (given.grip[hand] === before[hand]) continue;
+      run.gripChanges++;
+      const far = handsApart(hand);
+      if (far > run.gripFarthestM) [run.gripFarthestM, run.gripFarthestAtTick] = [far, mine.tick];
+    }
+    before = given.grip;
+    const apart = Math.hypot(a.feet[0] - b.feet[0], a.feet[2] - b.feet[2]);
+    if (apart > run.farthestM) [run.farthestM, run.farthestAtTick] = [apart, mine.tick];
+    if (apart > PERSON.runBehindM && !behind) run.fellBehind.push({ tick: mine.tick, feet: a.feet, inState: at(mine) });
+    behind = apart > PERSON.runBehindM;
+    const seen = (): string => `his feet ${apart.toFixed(3)} m from the take's, his hands from the take's: ${HANDS.map((hand) => `${hand} ${handsApart(hand).toFixed(3)} m`).join(', ')}`;
+    const again = (why: string): void => {
+      beside(why);
+      stoodIn = new Set<string>([at(mine)]);
+      astraySince = null;
+    };
+    for (const e of stepped.events) {
+      if (e.kind !== 'setBack') continue;
+      const i = late.findIndex((x) => x.id === e.id);
+      if (i >= 0) {
+        late.splice(i, 1);
+        run.setBacksBoth++;
+      } else early.push({ tick: mine.tick, id: e.id, cause: e.cause, inState: was });
+    }
+    if (early.length > 0 && mine.tick - early[0].tick > PERSON.graceTicks) {
+      const e = early.shift()!;
+      run.setBacks.push(e);
+      again(`he was set back at tick ${e.tick} (${e.id}, cause ${e.cause}) in \`${e.inState}\`, where the take was not`);
+      return;
+    }
+    if (late.length > 0 && take.tick - late[0].tick > PERSON.graceTicks) {
+      const e = late.shift()!;
+      run.notSetBack.push(e);
+      again(`the take was set back at tick ${e.tick} (${e.id}) and he was not; ${seen()}`);
+      return;
+    }
+    if (at(mine) !== was) {
+      stoodIn.add(at(mine));
+      const i = owed.findIndex((s) => s.state === at(mine));
+      if (i >= 0) {
+        // Where he came to a later state past one the take stood in, the ones passed over are named.
+        for (const s of owed.slice(0, i)) [s.by, s.why] = ['take only', `he went from \`${was}\` to \`${at(mine)}\` at tick ${mine.tick} and never stood in it`];
+        owed[i].personTick = mine.tick;
+        owed = owed.slice(i + 1);
+      }
+    }
+    if (owed.length === 0 && at(mine) === at(take)) astraySince = null;
+    else if (owed.length === 0 && astraySince === null) astraySince = mine.tick;
+    if (owed.length > 0 && take.tick - owed[0].takeTick > PERSON.graceTicks) {
+      again(`${PERSON.graceTicks} ticks after the take came to it he still stood in \`${at(mine)}\`; then ${seen()}`);
+    } else if (astraySince !== null && mine.tick - astraySince > PERSON.graceTicks) {
+      run.astray.push({ tick: astraySince, state: at(mine), takeIn: at(take) });
+      again(`he stood in \`${at(mine)}\` from tick ${astraySince}, where the take stood in \`${at(take)}\``);
+    }
+  });
+  run.setBacks.push(...early);
+  run.notSetBack.push(...late);
+  for (const s of owed) [s.by, s.why] = ['take only', `the take ended ${take.tick - s.takeTick} ticks after it came to it, and he had not`];
+  const stood = new Set(states.map((s) => s.state));
+  run.neverInTake = allStates(world.table).map((row) => row.id).filter((id) => !stood.has(id));
+  run.endedIn = at(mine);
+  run.takeEndedIn = at(take);
+  return run;
+}
+
+/** The lines of a run, for a person. */
+export function personLines(run: PersonRun): string[] {
+  const only = run.states.filter((s) => s.by === 'take only');
+  const own = run.states.filter((s) => s.by === 'person');
+  const out = [
+    `walk: person: the take stands in ${run.states.length} states over ${run.ticks} ticks and ends in \`${run.takeEndedIn}\`; the follower at the desktop's keys and mouse came to ${own.length} of the ${run.states.length - 1} after the landing by his own inputs, and not to ${only.length}.`,
+    `walk: person: he was set beside the take ${run.setBeside} times; set back with the take ${run.setBacksBoth} times, where the take was not ${run.setBacks.length} times, not where the take was ${run.notSetBack.length} times; astray ${run.astray.length} times; refused by the table ${run.refused} times; he ended in \`${run.endedIn}\`.`,
+    `walk: person: his feet stood ${run.farthestM.toFixed(3)} m from the take's at the farthest (tick ${run.farthestAtTick}); at the ${run.gripChanges} ticks a hand of the take closed or opened his hand stood ${run.gripFarthestM.toFixed(3)} m from the take's at the farthest (tick ${run.gripFarthestAtTick}).`,
+  ];
+  if (run.neverInTake.length > 0) out.push(`walk: person: ${run.neverInTake.length} states of the table the take never stands in: ${run.neverInTake.join(', ')}.`);
+  for (const s of only) out.push(`walk: person: TAKE ONLY \`${s.state}\` (the take's tick ${s.takeTick}): ${s.why}.`);
+  return out;
+}
