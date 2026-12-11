@@ -1,0 +1,7 @@
+12:10:21 PM MT: BEGIN range 3: take frames 7712 to 10440 (ticks 15424 to 20880); head 609b3e776dda2c86e8b919e66a4d820374f52740; tools/seq.mjs sha256 2a7dc051629455e572d1704289748e060f8b689f45834a4efec0744949ca479b; take sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322; free 783 MB
+12:10:21 PM MT: sweep 1 run 0 try 0: take frames 7712 to 8504 at step 8 (100 drawn); browser opens
+12:12:27 PM MT: sweep 1 run 0 try 0 FAILED: exit 1, 0 of 100 frames, 125 s, closed browser: True; log /home/user/workspace/Swamp-Temple-Expedition/out/work/prev06/r3/s1-run-0000-try0.log
+12:12:27 PM MT: sweep 1 run 0 try 1: take frames 7712 to 8504 at step 8 (100 drawn); browser opens
+12:21:07 PM MT: sweep 1 run 0 try 1 FAILED: exit 1, 0 of 100 frames, 520 s, closed browser: True; log /home/user/workspace/Swamp-Temple-Expedition/out/work/prev06/r3/s1-run-0000-try1.log
+12:21:07 PM MT: sweep 1 run 0 try 2: take frames 7712 to 8504 at step 8 (100 drawn); browser opens
+12:36:42 PM MT: STOP: sweep 1 run 0 drew no frame for 900 s and was stopped by the script; 0 frames stand in /home/user/workspace/Swamp-Temple-Expedition/out/work/seq/r3-s1-r0000/frames; log /home/user/workspace/Swamp-Temple-Expedition/out/work/prev06/r3/s1-run-0000-try2.log

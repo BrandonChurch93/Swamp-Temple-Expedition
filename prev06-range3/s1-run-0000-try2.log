@@ -1,0 +1,5 @@
+
+> swamp-temple-expedition@0.0.0 seq
+> node tools/seq.mjs --scene world --take out/work/takes/whole.take.json --from 7712 --count 793 --tier rough --name r3-s1-r0000 --scratch-min-free-mb 600 --scratch-step 8 --scratch-size 960x540
+
+seq: read out/work/takes/whole.take.json (walk-take/1), the take under `take`: preset start, seed 1936, 41152 inputs, 20577 frames.
