@@ -20,7 +20,7 @@ import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
 import { Sheets, pageSheets, type SheetLoader } from './maps.ts';
 import { LIGHT_VIEW, OutsideLook, outsideAtOf, placeShare, skyDomeOf, type Ring, type Wake } from './outside.ts';
-import { RoomWater, coneFactsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
+import { RoomWater, coneFactsOf, roomPartsOf, thrownPoolsOf, wetRoomOf } from './pool.ts';
 import { shoreFeet } from './shore.ts';
 import { GLOW_BEAMS, THROWN_POOLS, roomSoftOf, setGlow, setThrown, sidePlacesOf, softPlacesOf } from './surfaces.ts';
 import { surfaceOf as sheetHasSurface, waterDrawnOf, type SheetDrawn, type WaterFacts } from './water-drawn.ts';
@@ -347,6 +347,13 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     [sky]: { kind: 'dome', above: look.sky.colour, below: look.sky.groundColour, strength: look.sky.strength },
   };
 
+  // The word on one built sheet (the hook's `surfaceOf`) rests on the sheet alone: for a sheet whose own place
+  // stands in a room, the parts of that room's water as the sheet alone makes it (a picture of nothing else).
+  const roomPartsAlone = (sheet: BuiltWater): string[] => {
+    const at = areaAt(areas, sheet.pose.p);
+    return at && !at.outside ? roomPartsOf({ things: [sheet] } as unknown as WorldPicture, roundSides, at, look.water.mirrorKeepUnderM) : [];
+  };
+
   return {
     views: [LIGHT_VIEW],
     get grade(): GradeNumbers | undefined {
@@ -373,7 +380,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       // The outside's air and sky by place: a function of where the eyes stand (`fog.byArea`, `sky.byArea`).
       outside.setPlace(outsideAtOf(look, areas, picture.eyes.p));
       builtSheets = picture.things.filter((thing): thing is BuiltWater => thing.is === 'water');
-      builtDrawn = builtSheets.length > 0 ? waterDrawnOf(builtSheets, picture.eyes.p, waterFacts) : [];
+      // For an eye in a room the record takes the parts of that room's water, as the room's own drawing takes them.
+      builtDrawn = builtSheets.length > 0 ? waterDrawnOf(builtSheets, picture.eyes.p, waterFacts, area && !area.outside ? roomPartsOf(picture, roundSides, area, look.water.mirrorKeepUnderM) : []) : [];
       if (!area?.outside) return;
       // The look lays the stand-ins out itself, once for each list that differs: the things move at ticks, not at frames.
       // A built sheet of water is laid as a stand-in sheet is, so the key holds it too.
@@ -486,14 +494,14 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       return sheets ? sheets.settled() : Promise.resolve();
     },
     surfaceOf(sheet: BuiltWater): boolean {
-      return sheetHasSurface(sheet, waterFacts);
+      return sheetHasSurface(sheet, waterFacts, roomPartsAlone(sheet));
     },
     get without(): readonly LookWithout[] {
       // The files the look could not load, and the built sheets of the picture set last that it draws no surface
       // for: each asked as `surfaceOf` asks it, with the function's own reason.
       const dry: LookWithout[] = [];
       for (const sheet of builtSheets) {
-        const [row] = waterDrawnOf([sheet], sheet.pose.p, waterFacts);
+        const [row] = waterDrawnOf([sheet], sheet.pose.p, waterFacts, roomPartsAlone(sheet));
         if (row.by === null) dry.push({ part: sheet.part, ...(sheet.piece === undefined ? {} : { piece: sheet.piece }), why: row.why });
       }
       return [...(sheets ? sheets.without : []), ...dry];

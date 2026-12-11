@@ -87,14 +87,15 @@ export function sheetReachesPlan(sheet: ArrayLike<number>, box: Box, nearM: numb
  * lies in the room's plan (sheetInPlan) or reaches into it (sheetReachesPlan): the water of a passage that stands
  * at the room's own height at its doorway is one water with the room's, and wears its look. A sheet that lies
  * outside the room's plan or at another height is not the room's. Which room holds water at all is another
- * question (wetRoomOf): a sheet that only reaches in makes no room wet.
+ * question (wetRoomOf): a sheet that only reaches in makes no room wet. A built sheet of water (src/core/draw.ts,
+ * BuiltWater) is read as a stand-in sheet is: it lies as one lies, and its part is the room's the same way.
  */
 export function roomSheetsOf(picture: WorldPicture, roundSides: number, room: WetRoom, nearM: number): { triangles: Float32Array; parts: string[] } {
   const triangles: number[] = [];
   const own = new Set<string>();
   const other = new Set<string>();
   for (const thing of picture.things) {
-    if (thing.is !== 'standin') continue;
+    if (thing.is !== 'standin' && thing.is !== 'water') continue;
     const sheet = thing.shape.kind === 'water' ? standInTriangles({ ...picture, things: [thing] }, roundSides).water : null;
     let inRoom = sheet !== null && (sheetInPlan(sheet, room.bounds, nearM) || sheetReachesPlan(sheet, room.bounds, nearM));
     for (let i = 0; sheet !== null && inRoom && i < sheet.length; i += 3) inRoom = Math.abs(sheet[i + 1] - room.waterY) < nearM;
@@ -112,13 +113,14 @@ export function roomSheetsOf(picture: WorldPicture, roundSides: number, room: We
  * room's own). Its height is the sheet's own. Its bed is the room's own where the sheet stands at the room's own
  * line; else it lies the sheet's own depth under the sheet, where the folder knows that depth, and never under the
  * room's floor (water that has risen through many rooms is as deep as the deepest of them). Null where no sheet
- * is the room's, and where the water has not come over the room's floor: a dry room has no water to draw.
+ * is the room's, and where the water has not come over the room's floor: a dry room has no water to draw. A built
+ * sheet of water makes a room wet as a stand-in sheet does.
  */
 export function wetRoomOf(picture: WorldPicture, roundSides: number, area: { bounds: Box; waterY: number | null; bedY?: number | null; floorY?: number | null }, nearM: number): WetRoom | null {
   const { min, max } = area.bounds;
   let top: { y: number; depthM: number | null } | null = null;
   for (const thing of picture.things) {
-    if (thing.is !== 'standin' || thing.shape.kind !== 'water') continue;
+    if ((thing.is !== 'standin' && thing.is !== 'water') || thing.shape.kind !== 'water') continue;
     const sheet = standInTriangles({ ...picture, things: [thing] }, roundSides).water;
     let inRoom = sheetInPlan(sheet, area.bounds, nearM);
     for (let i = 0; inRoom && i < sheet.length; i += 3) inRoom = sheet[i + 1] >= min[1] - nearM && sheet[i + 1] <= max[1] + nearM && Math.abs(sheet[i + 1] - sheet[1]) < nearM;
@@ -132,6 +134,27 @@ export function wetRoomOf(picture: WorldPicture, roundSides: number, area: { bou
   const bedY = floor !== null && (under === null || under < floor) ? floor : under;
   if (bedY !== null && top.y <= bedY) return null;
   return { bounds: area.bounds, waterY: top.y, bedY };
+}
+
+/**
+ * The parts of the water of a room as a tick's picture has it: the parts the look draws as that room's water for an
+ * eye that stands in the room (wetRoomOf, roomSheetsOf). None where the room is dry. The look's own drawing and its
+ * word on a built sheet (./water-drawn.ts, `roomParts`) take them from here, so the two cannot say two things.
+ */
+export function roomPartsOf(picture: WorldPicture, roundSides: number, area: Parameters<typeof wetRoomOf>[2], nearM: number): string[] {
+  const room = wetRoomOf(picture, roundSides, area, nearM);
+  return room ? roomSheetsOf(picture, roundSides, room, nearM).parts : [];
+}
+
+/**
+ * Whether the water of a room hides a shape of the drawer's while the look draws that water: the drawer's own sheet
+ * of one of the room's parts, a stand-in's (`userData.standIn`) or the flat shape of a built sheet of water
+ * (`userData.water`, src/core/standins.ts). `parts`: the parts of the room's water (roomSheetsOf).
+ */
+export function hidesRoomSheet(userData: unknown, parts: ReadonlySet<string>): boolean {
+  if (typeof userData !== 'object' || userData === null) return false;
+  const data = userData as { standIn?: unknown; water?: unknown; part?: unknown };
+  return (data.standIn === true || data.water === true) && typeof data.part === 'string' && parts.has(data.part);
 }
 
 const POOL_VERT = /* glsl */ `
@@ -505,7 +528,7 @@ export class RoomWater {
 
   /** Takes the room's sheets from a tick's picture. True where the room has water to draw. */
   set(picture: WorldPicture, room: WetRoom): boolean {
-    const key = JSON.stringify([room, picture.things.filter((thing) => thing.is === 'standin' && thing.shape.kind === 'water')]);
+    const key = JSON.stringify([room, picture.things.filter((thing) => (thing.is === 'standin' || thing.is === 'water') && thing.shape.kind === 'water')]);
     if (key !== this.key) {
       this.key = key;
       const { triangles, parts } = roomSheetsOf(picture, this.roundSides, room, this.look.water.mirrorKeepUnderM);
@@ -604,12 +627,11 @@ export class RoomWater {
     };
   }
 
-  /** Hides the drawer's own sheets of the room's water; hands back what it hid. */
+  /** Hides the drawer's own sheets of the room's water, stand-in and built (hidesRoomSheet); hands back what it hid. */
   private hide(group: THREE.Object3D): THREE.Object3D[] {
     const hidden: THREE.Object3D[] = [];
     group.traverse((o) => {
-      const data = o.userData as { standIn?: unknown; part?: unknown };
-      if (data.standIn === true && typeof data.part === 'string' && this.parts.has(data.part) && o.visible) {
+      if (hidesRoomSheet(o.userData, this.parts) && o.visible) {
         o.visible = false;
         hidden.push(o);
       }
