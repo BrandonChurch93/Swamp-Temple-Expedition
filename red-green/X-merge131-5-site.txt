@@ -1,0 +1,32 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 1e520a1aa0027765cf2e4086c77380ff374f1f12
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 10:38:53 AM MT, Dec 11; ended 10:41:51 AM MT, Dec 11
+what: n4165: tests/core/site.test.mjs once on main 550d8a904 merged with agent/core-look-sources eb0751625 (scratch commit 1e520a1aa, never pushed), tree f5e0ddbe9, by npm test, one worker; its builds in /dev/shm/test-site by a link
+command: npm test -- tests/core/site.test.mjs --maxWorkers=1
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition (at) 0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/site.test.mjs --maxWorkers=1
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/site.test.mjs (15 tests) 176659ms
+     ✓ gets its entry and its package's text in the notices of the site it ships in, from the bundle's own list of files  38976ms
+     ✓ is copied into the site by the build: the config names that folder by the one word the drawer of models cuts a path by, and every file under it lies in the site with the same bytes, the geometry of a model packed at the most  21041ms
+     ✓ holds no address that starts with http, but for the ones three.js carries and cannot call  5285ms
+     ✓ holds the word "perplexity" in no file, in any case of letters  5268ms
+     ✓ holds none of the config's notes, quoted words or addresses of a service, but for the keys a folder's code reads  9391ms
+     ✓ keeps nothing in the browser's storage: no built script names localStorage, sessionStorage or indexedDB  5257ms
+     ✓ is in no file of the site: none holds words of the emulator's own build, and the notices name neither it nor what it depends on  5484ms
+     ✓ lie in the built site as THIRD-PARTY-NOTICES.txt, and no built page or script names the file  5199ms
+     ✓ differs from the build for the live address in its scripts and its page alone: every other file has the same bytes  3167ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  17:38:54
+   Duration  177.09s (transform 235ms, setup 0ms, import 213ms, tests 176.66s, environment 0ms)
+
+--- end of output ---

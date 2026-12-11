@@ -218,3 +218,15 @@ The lead's c. (n4150): the case must not go red on main once the row turns. Read
 Named, not hidden: the case costs about 7 minutes of the page file, since one page draws 14 test views to find the row. A cheaper finder (the units that hold a stand-in's row first, and stop at the first row found) is not built; it would change the case and wants its own page run.
 
 NOT RUN: anything on main 550d8a904 merged in; the case on a turned row.
+
+## 13. The added case on main merged in: the one run of n4165, added 10:42 AM MT, Dec 11
+
+A scratch copy, never pushed: main 550d8a904748859d448901ba8f85d70f4d40bb8a merged with agent/core-look-sources eb0751625a45846a8166023e088883af9605f41b (a merge, not a rebase; scratch commit 1e520a1aa0027765cf2e4086c77380ff374f1f12, local alone). The merged tree by git write-tree: f5e0ddbe9321bedd9b8edffdcf744f3b8e8dc167, the deputy's tree (n4165), read before and after the runs (the same). Nothing was pushed to agent/core-look-sources. All MEASURED at mine, one run each; the script: red-green/page-on-merge131.sh.
+
+- X-merge131-1-build: npm run build -- --mode working, rc 0.
+- X-merge131-3-page-whole: tests/core/page.test.mjs whole and alone by npm test, one worker, no switch and no variable set: rc 0, 86 cases in, 86 passed, 1551.56 s.
+- The new case in it: the stand-in's side, on escape.torrents-through-the-side-walls-of-the-hall (1 such row of 14 units drawn); pieces 0, models 1, flaggedModels 1, sources 4, undrawnSources 0; the register's state stand-in; the still's standIn true; own pixels 297381 of 921600; 406.7 s.
+- X-merge131-5-site: tests/core/site.test.mjs, rc 0, 15 of 15, 177.09 s.
+- Disk / free 792 MB before, least 777, 791 after; memory disk free 1,598 MB before and after, least 1,448; memory free least 2,091 MB; oom count 3 and 3.
+
+NOT RUN on the merge at mine: the quick list, tsc, the parts check (the deputy's trial), the take.
