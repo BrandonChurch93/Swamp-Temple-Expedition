@@ -1,0 +1,43 @@
+WHO walk_builder
+FREE 544 MB before the build
+RC(checkout) 0
+HEAD 24469526bb9813812c26706c73dbff5be94600ff (detached, main's head); git status lines: 0
+COMMAND npm run build -- --mode working
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 207 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (567 out of the store): 417602360 bytes before, 243263420 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.75 kB │ gzip:   1.09 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-Db0dc85_.js                        8.80 kB │ gzip:   3.98 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-DVR7XG1J.js                   61.35 kB │ gzip:  22.37 kB
+dist/assets/walked-DuUSP2ZT.js                     224.96 kB │ gzip:  71.75 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-BRbYN9g8.js  1,418.80 kB │ gzip: 215.19 kB
+dist/assets/world-CxtB7USF.js                    1,480.44 kB │ gzip: 391.23 kB
+
+✓ built in 17.17s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 16.4s of the 17.1s build (96%).
+
+  total  %build  calls   avg   max  callback
+   6.8s     40%      1  6.8s  6.8s  plugin vite:prepare-out-dir · renderStart
+   6.0s     35%      1  6.0s  6.0s  plugin showcase-packed-models · writeBundle
+   2.5s     14%    203  12ms  2.5s  plugin showcase-facts · load
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+FREE through the build, read every 2 s: least 392 MB, at its end 542 MB (10 readings)
+git status lines after the build: 0
+DIST 697 files; the list's own sha256 (no ./, LC_ALL=C sort by the path) 0991bfb37dba196f4f8f3a5628b3941923167faa6ae6beab941b88ccc33017b4
+AGAINST the dist of main e7569ee2e built here (list f9b4f7ff...): lines apart 38; the files: assets/_virtual_showcase-world-BRbYN9g8.js assets/index-Db0dc85_.js assets/interface-DVR7XG1J.js assets/walked-DuUSP2ZT.js assets/world-CxtB7USF.js index.html models/causeway/models.json models/flooded/models.json models/flooded/pale-roots-on-the-floor-under-the-water.glb models/flooded/rough/models.json models/flooded/rough/pale-roots-on-the-floor-under-the-water.glb models/flooded/rough/sunken-head-pitted-on-its-side.glb models/flooded/rough/sunken-plank.glb models/flooded/sunken-head-pitted-on-its-side.glb models/flooded/sunken-plank.glb models/sideroom/models.json models/sideroom/rough/models.json models/sideroom/rough/side-passage-step-up-3.glb models/sideroom/side-passage-step-up-3.glb 
+RC(checkout agent/walk-live) 0; HEAD 3eb6390bc13e521a8452b46fdca855904dc1afdc; git status lines: 0
+DONE
