@@ -1,0 +1,40 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-again)
+HEAD: d5f466cefe66527d2e34aba6eadfbeeb9d561253
+TIME: 11:41:56 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/core/hint-again.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/core/hint-again.test.ts (1 test | 1 failed) 466ms
+     × a walker who missed the telling walks back to the log run and in again, and is told once more 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/core/hint-again.test.ts > the sentence said once, given again > a walker who missed the telling walks back to the log run and in again, and is told once more
+AssertionError: expected null to be 'Light the murals.' // Object.is equality
+
+- Expected:
+"Light the murals."
+
++ Received:
+null
+
+ ❯ tests/core/hint-again.test.ts:62:52
+     60|     expect(watch.shown(stateOf(again), v, hz)).toBe(null);
+     61|     expect(watch.shown(stateOf(again), v + n - 1, hz)).toBe(null);
+     62|     expect(watch.shown(stateOf(again), v + n, hz)).toBe(words);
+       |                                                    ^
+     63|     expect(watch.shown(stateOf(again), v + 2 * n - 1, hz)).toBe(words);
+     64|     // Told once more, and no more while he stands on.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  06:41:57
+   Duration  893ms (transform 196ms, setup 0ms, import 255ms, tests 466ms, environment 0ms)
+
+---- end of output
+RC: 1

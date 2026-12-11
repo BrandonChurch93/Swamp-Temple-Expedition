@@ -1,0 +1,24 @@
+#!/bin/bash
+# The raw logs of agent/tools-hint-again (the deputy's note n3972: the telling given again on coming in again).
+# Run from the tree's root (out/work/water-wt): bash ../play/again-run.sh red | all
+OUT=../play/again-raw
+run() { # name, command...
+  local name=$1; shift
+  { echo "WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch $(git branch --show-current))"
+    echo "HEAD: $(git rev-parse HEAD)"
+    echo "TIME: $(TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d, %Y')"
+    echo "COMMAND: $*"
+    echo "---- output"
+    "$@" 2>&1 | sed 's/\x1b\[[0-9;]*m//g'
+    local rc=${PIPESTATUS[0]}
+    echo "---- end of output"
+    echo "RC: $rc"; } > "$OUT/$name.txt"
+  tail -1 "$OUT/$name.txt" | sed "s/^/$name /"
+}
+if [ "$1" = red ]; then run 0-red-case-hint-again npx vitest run tests/core/hint-again.test.ts; exit; fi
+run 1-tsc npx tsc --noEmit -p .
+run 2-parts-check node tools/parts.mjs --check
+n=3
+for f in tests/core/hint-again.test.ts tests/core/hint-once.test.ts src/core/hint-line.test.ts tests/core/hint-tell.test.ts tests/core/hint-tell-form.test.ts tests/core/papers.test.ts tests/core/ending.test.ts; do
+  run "$n-case-$(basename $f | sed 's/\.test\..*//')" npx vitest run $f; n=$((n+1))
+done

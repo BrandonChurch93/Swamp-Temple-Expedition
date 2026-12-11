@@ -1,0 +1,48 @@
+THE MURALS TOLD AGAIN (n3972): ONE WHO MISSED "Light the murals." WALKS OUT AND IN AGAIN AND IS TOLD ONCE MORE
+Time: 11:45 PM MT, Dec 10, 2026 (read from the clock). By /root/tools_builder. Lands only on the lead's word.
+Named first, for the lead: (1) no standing case is edited and all are green, but the title of case 2 of
+tests/core/hint-once.test.ts ("a walker told once is not told again until the walk is started again") now says
+less than the rule: he is also told again after the table has left the row's state and come back. Its
+expectations hold as they stand. Whether that title is reworded is the lead's. (2) The act leaves no mark, so one
+who HAS lit the murals and walks back to the log run and in again is told once more too (STATED, by the rule; no
+case). No kit sentence edited; no word written or changed; no config number.
+
+BRANCH agent/tools-hint-again, cut from agent/tools-hint-once d5f466cefe66527d2e34aba6eadfbeeb9d561253 (main not
+merged: a branch in hand, n3955). HEAD 5433efc6ccffa19abee3c9c77d1ad05e9892c859, one commit, pushed.
+
+WHAT A PERSON GAINS
+In the hall of roots the line says "Light the murals." once, for 12 s (as (a) has it). One who did not read it
+had no way to it again within the walk. Now he walks back into the log run and in again: after the wait of 12 s
+the line says it once more, for 12 s, and is quiet again while he stands on.
+
+FILES (2)
+- src/core/hint-line.ts (+5, -1): in HintWatch.shown, one line: where the table's state is none of a told row's
+  states, that row's telling is forgotten; two lines of comment above it; the method's comment says so.
+- tests/core/hint-again.test.ts (new, 1 case, quick): played with the table's own step. He is told once and it
+  is gone; "walk back" leads to roots.backInLogRun, where the murals' sentence is not said; "walk" leads to
+  roots.murals again; nothing for the wait, then the sentence from the 12th second to the 24th, then nothing.
+
+RED FIRST (MEASURED): on d5f466cef with the new case alone, RC 1, 1 failed of 1: "expected null to be 'Light the
+murals.'" at tests/core/hint-again.test.ts line 62 (raw log 0).
+
+ON THE HEAD (MEASURED, raw logs 1 to 9, each with WHO, HEAD, COMMAND, RC):
+- npx tsc --noEmit -p . : RC 0.
+- node tools/parts.mjs --check : RC 1, 2 faults, the same bytes as on main unchanged (out/work/play/parts-base.txt)
+  and as on (a).
+- tests/core/hint-again.test.ts 1 of 1; tests/core/hint-once.test.ts 5 of 5 (unedited); src/core/hint-line.test.ts
+  5 of 5 (unedited); tests/core/hint-tell.test.ts 12 of 12; tests/core/hint-tell-form.test.ts 6 of 6;
+  tests/core/papers.test.ts 7 of 7; tests/core/ending.test.ts 9 of 9 (42 s).
+
+FOR THE GATE
+- Quick files: tests/core/hint-again.test.ts (new), tests/core/hint-once.test.ts, src/core/hint-line.test.ts.
+- Slow file named for the changed code: tests/core/ending.test.ts (42 s here).
+- The page loads src/core/hint-line.ts (src/capture/interface.ts): tests/core/page.test.mjs runs beside this
+  group. NOT RUN by me: my machine cannot run it (disk); perform must.
+- New config numbers: none.
+
+UNKNOWN
+- How it reads on a page: nothing was opened.
+- Whether a set-back can bring the table out of roots.murals and back: no row of src/walk/areas/06-roots.ts leads
+  to it but "walk" from roots.backInLogRun and "cut roots" from roots.curtains (by reading); not played.
+
+RAW: play/raw-murals-again/ (0 red; 1 tsc; 2 parts-check; 3 to 9 the cases; the run script as .txt).
