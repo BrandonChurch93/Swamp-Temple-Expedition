@@ -448,7 +448,8 @@ try {
       const stood = [w0.at];
       let last = w0; let lastLog = w0.tick; let moveTick = -1; let ref = { tick: w0.tick, feet: w0.feet }; let heldAt = null;
       const tW = Date.now(); let turning = null;
-      const walkOn = async (maxTicks, steer) => {
+      const walkOn = async (maxTicks, steer, maxMs = 900000) => {
+        const tFrom = Date.now();
         const from = (await hs()).tick; ref = { tick: from, feet: last.feet };
         for (;;) {
           const s = await hs();
@@ -458,7 +459,7 @@ try {
           if (s.at === 'landing.dock') return 'dock';
           if (Math.hypot(s.feet[0] - ref.feet[0], s.feet[2] - ref.feet[2]) > 0.003) ref = { tick: s.tick, feet: s.feet };
           else if (s.tick - ref.tick >= 40) return 'held';
-          if (s.tick - from > maxTicks || Date.now() - tW > 900000) return 'limit';
+          if (s.tick - from > maxTicks || Date.now() - tFrom > maxMs) return 'limit';
           if (steer === 'keys') {
             // The arrow keys steer: one is held while he faces more than 3 degrees off the layout's point on the platform.
             const err = wrap(Math.atan2(-(TO[0] - s.feet[0]), -(TO[1] - s.feet[2])) / RAD - s.yaw);
@@ -481,15 +482,14 @@ try {
         // What frees him, W still down: A a moment; then a turn by the mouse to the left, 10 degrees at a time; then to the right.
         const tries = [
           ['A held 12 ticks beside W', async () => { await page.keyboard.down('KeyA'); await after(12, 20000); await page.keyboard.up('KeyA'); }],
-          ['D held 12 ticks beside W', async () => { await page.keyboard.down('KeyD'); await after(12, 20000); await page.keyboard.up('KeyD'); }],
-          ['the mouse 83 px to the left (10 degrees to the left)', async () => { mx = Math.max(4, mx - 83); await page.mouse.move(mx, my); }],
-          ['the mouse another 83 px to the left', async () => { mx = Math.max(4, mx - 83); await page.mouse.move(mx, my); }],
-          ['the mouse 250 px to the right (30 degrees to the right of that)', async () => { mx = Math.min(W - 4, mx + 250); await page.mouse.move(mx, my); }],
+          ['A held 24 ticks more beside W', async () => { await page.keyboard.down('KeyA'); await after(24, 30000); await page.keyboard.up('KeyA'); }],
+          ['the mouse 166 px to the left (20 degrees to the left)', async () => { mx = Math.max(4, mx - 166); await page.mouse.move(mx, my); }],
+          ['S held 12 ticks, then W again', async () => { await page.keyboard.up('KeyW'); await page.keyboard.down('KeyS'); await after(12, 20000); await page.keyboard.up('KeyS'); await page.keyboard.down('KeyW'); }],
         ];
         for (const [name, act] of tries) {
           await act();
-          how = await walkOn(160, false);
-          log(`FREE, ${name}: ${how === 'dock' ? 'FREED: he REACHED landing.dock' : how === 'held' ? 'still HELD' : 'walking, not at the dock after 160 ticks'}: tick ${last.tick}, feet ${JSON.stringify(r3(last.feet))}, yaw ${last.yaw.toFixed(2)}, at ${last.at}`);
+          how = await walkOn(120, false, 240000);
+          log(`FREE, ${name}: ${how === 'dock' ? 'FREED: he REACHED landing.dock' : how === 'held' ? 'still HELD' : 'moving, but not at the dock after 120 ticks'}: tick ${last.tick}, feet ${JSON.stringify(r3(last.feet))}, yaw ${last.yaw.toFixed(2)}, at ${last.at}`);
           result.freed = { by: name, how, heldAt };
           if (how === 'dock') break;
         }
@@ -508,6 +508,28 @@ try {
         // The deputy's note n3843: both things by plain means alone: the view turned by the arrow keys, the head tilted by I and K, the mouse left where the
         // one click put it (its buttons and its wheel are used; the pointer is not moved), no E or Q held with the mouse, nothing brought back from outside.
         const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+        // Where a hand closes on a thing (src/hands/places.ts, gripPoint): the machete at its place; the lantern, while it hangs where it was found, at the height it hangs by:
+        // the top of the near mooring post's solid less hands.build.postHookBelowTopM. A closing hand takes it within hands.build.reachM of that point.
+        const cfg = JSON.parse(fs.readFileSync('/home/user/workspace/Swamp-Temple-Expedition/config/showcase.json', 'utf8'));
+        const lay = JSON.parse(fs.readFileSync('/home/user/workspace/Swamp-Temple-Expedition/world/layout.json', 'utf8'));
+        const post = lay.areas.flatMap((a) => a.solids ?? []).find((x) => (x.name ?? '').startsWith('Near mooring post'));
+        const REACH = cfg.hands.build.reachM;
+        const hookY = post.centre[1] + post.size[1] / 2 - cfg.hands.build.postHookBelowTopM;
+        const gripOf = (s, thing) => (thing === 'lantern' && s.places.lantern === 'found' ? [s.lantern[0], hookY, s.lantern[2]] : s[thing]);
+        log(`GRIPS: reach ${REACH} m; the lantern's grip while it hangs is at y ${hookY} (the post's top ${post.centre[1] + post.size[1] / 2} less ${cfg.hands.build.postHookBelowTopM}), its place at y ${r3(last.lantern)[1]}`);
+        // Over how many ticks of a held key the take would hold: the hand's place by the sums of src/capture/hand-rest.ts (0.22 m to its side of the head, `down` below the eyes, `reach` out
+        // along the view), the view turned or tilted away from where it is until the hand is farther than the reach from the grip. 1.5 degrees a tick. RECKONED, not pressed.
+        const windowOf = (s, hand, thing, down) => {
+          const side = (hand === 'main' ? 1 : -1) * 0.22; const G = gripOf(s, thing); const p0 = lookPitch(s.headQ);
+          const O0 = [s.head[0] + side * Math.cos(s.yaw * RAD), s.head[1] - down, s.head[2] - side * Math.sin(s.yaw * RAD)];
+          const reach = dist(s[hand], O0);
+          const at = (yaw, pitch) => { const f = yaw * RAD; const t = pitch * RAD; return [s.head[0] + side * Math.cos(f) - Math.sin(f) * Math.cos(t) * reach, s.head[1] - down + Math.sin(t) * reach, s.head[2] - side * Math.sin(f) - Math.cos(f) * Math.cos(t) * reach]; };
+          const model = dist(at(s.yaw, p0), s[hand]);
+          const span = (f, low, high) => { if (!f(0)) return 0; let a = 0; while (a - 0.1 >= low && f(a - 0.1)) a -= 0.1; let b = 0; while (b + 0.1 <= high && f(b + 0.1)) b += 0.1; return b - a; };
+          const yawDeg = span((d) => dist(at(s.yaw + d, p0), G) <= REACH, -180, 180);
+          const pitchDeg = span((d) => dist(at(s.yaw, p0 + d), G) <= REACH, -85 - p0, 85 - p0);
+          return { gap: dist(s[hand], G), reach, yawDeg, pitchDeg, yawTicks: yawDeg / 1.5, pitchTicks: pitchDeg / 1.5, model };
+        };
         const faceByKeys = async (thing) => { for (let n = 0; n < 5; n += 1) { const s = await hs(); const T = s[thing]; const err = wrap(Math.atan2(-(T[0] - s.head[0]), -(T[2] - s.head[2])) / RAD - s.yaw); if (Math.abs(err) <= 3) return s; await turnBy(err); } return hs(); };
         const tiltTo = async (deg) => {
           let s = await hs(); let p = lookPitch(s.headQ);
@@ -518,14 +540,15 @@ try {
           await page.keyboard.up(key);
           return after(2, 8000);
         };
-        const pressTry = async (button, hand, thing, label) => {
-          const b = await hs(); const gap = dist(b[hand], b[thing]);
+        const pressTry = async (button, hand, thing, label, down) => {
+          const b = await hs(); const w = windowOf(b, hand, thing, down);
           await page.mouse.down({ button }); await wait(120); await page.mouse.up({ button });
           const t = await after(3, 10000);
           const taken = t.tools[thing] !== 'found';
-          log(`${thing}, ${label}: he stands at ${JSON.stringify(r3(b.feet))}, yaw ${b.yaw.toFixed(1)}, head tilted ${lookPitch(b.headQ).toFixed(1)}; the ${hand} hand at ${JSON.stringify(r3(b[hand]))}, ${gap.toFixed(3)} m from the thing's place ${JSON.stringify(r3(b[thing]))}; the ${button} button pressed at tick ${b.tick}: ${taken ? 'TAKEN' : 'NOT taken'} (table ${JSON.stringify(t.tools)}, holds ${JSON.stringify(t.holds)})`);
+          log(`${thing}, ${label}: he stands at ${JSON.stringify(r3(b.feet))}, yaw ${b.yaw.toFixed(1)}, head tilted ${lookPitch(b.headQ).toFixed(1)}; the ${hand} hand at ${JSON.stringify(r3(b[hand]))}, ${w.gap.toFixed(3)} m from the grip ${JSON.stringify(r3(gripOf(b, thing)))} (reach ${REACH}); the ${button} button pressed at tick ${b.tick}: ${taken ? 'TAKEN' : 'NOT taken'} (table ${JSON.stringify(t.tools)}, holds ${JSON.stringify(t.holds)})`);
+          log(`${thing}, the same: RECKONED from where he stands, the hand ${w.reach.toFixed(2)} m out: the take would hold over ${w.yawDeg.toFixed(1)} degrees of turn = ${w.yawTicks.toFixed(1)} ticks of a held arrow, and over ${w.pitchDeg.toFixed(1)} degrees of tilt = ${w.pitchTicks.toFixed(1)} ticks of I or K held${w.yawTicks < 6 ? ': FEWER THAN SIX ticks of the arrow' : ''} (the sum's hand lies ${w.model.toFixed(3)} m from the page's hand)`);
           if (!taken) { await page.mouse.down({ button }); await wait(120); await page.mouse.up({ button }); await after(2, 8000); }
-          return { taken, gapM: Number(gap.toFixed(3)), tick: t.tick, way: label };
+          return { taken, gapM: Number(w.gap.toFixed(3)), tick: t.tick, way: label, yawTicks: Number(w.yawTicks.toFixed(1)), pitchTicks: Number(w.pitchTicks.toFixed(1)) };
         };
         if (!turnKeys) log('PLAIN TAKES: ArrowLeft does not turn him on this head: the things are tried from the way he faces as he stepped off');
         // The view laid by the four keys so that a hand with no aim of its own lies toward the thing: the hand's shoulder (0.22 m to its side of the head, `down` below the eyes)
@@ -536,7 +559,7 @@ try {
           let pol = null;
           for (let n = 0; n < 5; n += 1) {
             const s = await hs();
-            pol = polarOf(shoulder(s, hand, down), s[thing]);
+            pol = polarOf(shoulder(s, hand, down), gripOf(s, thing));
             const err = wrap(pol.yaw - s.yaw);
             if (Math.abs(err) > 2.5 && turnKeys) { await turnBy(err); continue; }
             await tiltTo(Math.max(-85, Math.min(85, pol.pitch)));
@@ -546,19 +569,19 @@ try {
         };
         const wheelOut = async (hand, thing) => {
           let best = Infinity; let notches = 0; const gaps = [];
-          for (let n = 1; n <= 12; n += 1) { await page.mouse.wheel(0, -100); const x = await after(1, 6000); const g = dist(x[hand], x[thing]); gaps.push(Number(g.toFixed(3))); if (g > best + 0.003) { await page.mouse.wheel(0, 100); await after(1, 6000); break; } best = g; notches = n; }
+          for (let n = 1; n <= 12; n += 1) { await page.mouse.wheel(0, -100); const x = await after(1, 6000); const g = dist(x[hand], gripOf(x, thing)); gaps.push(Number(g.toFixed(3))); if (g > best + 0.003) { await page.mouse.wheel(0, 100); await after(1, 6000); break; } best = g; notches = n; }
           return { notches, gaps };
         };
         try {
           // The machete: the least first. 1: the hand at rest, a left click. 2: E tapped, the wheel, a left click.
           let pol = await layView('main', 'machete', 0.15);
-          let r = await pressTry('left', 'main', 'machete', `way 1: the view laid by the arrow keys and I/K, the hand where it rests (the thing ${pol.len.toFixed(2)} m from its shoulder), a left click`);
+          let r = await pressTry('left', 'main', 'machete', `way 1: the view laid by the arrow keys and I/K, the hand where it rests (the thing ${pol.len.toFixed(2)} m from its shoulder), a left click`, 0.15);
           if (!r.taken) {
             await page.keyboard.press('KeyE');
             pol = await layView('main', 'machete', 0.3);
             const w = await wheelOut('main', 'machete');
             log(`machete, way 2: E tapped, the wheel a notch at a time: the hand's distance from the thing after each: ${JSON.stringify(w.gaps)}; left at ${w.notches} notches`);
-            r = await pressTry('left', 'main', 'machete', `way 2: the view laid by the keys, E tapped (not held), the wheel ${w.notches} notches out, a left click`);
+            r = await pressTry('left', 'main', 'machete', `way 2: the view laid by the keys, E tapped (not held), the wheel ${w.notches} notches out, a left click`, 0.3);
           }
           result.machete = r;
         } catch (e) { log(`machete: STOPPED: ${e?.message ?? e}`); }
@@ -573,19 +596,19 @@ try {
         try {
           // The lantern: 1: the hand at rest where he stands; 2: the same from nearer, up to three short steps of W; 3: Q tapped, the wheel, a right click.
           let pol = await layView('other', 'lantern', 0.15);
-          let r = await pressTry('right', 'other', 'lantern', `way 1: the view laid by the arrow keys and I/K, the hand where it rests (the thing ${pol.len.toFixed(2)} m from its shoulder, ${pol.flat.toFixed(2)} m in plan), a right click`);
+          let r = await pressTry('right', 'other', 'lantern', `way 1: the view laid by the arrow keys and I/K, the hand where it rests (the thing ${pol.len.toFixed(2)} m from its shoulder, ${pol.flat.toFixed(2)} m in plan), a right click`, 0.15);
           for (let n = 1; n <= 3 && !r.taken && pol.flat > 0.06; n += 1) {
             const ticks = Math.max(2, Math.min(10, Math.round(pol.flat / 0.023 / 2)));
             await page.keyboard.down('KeyW'); await after(ticks, 15000); await page.keyboard.up('KeyW');
             pol = await layView('other', 'lantern', 0.15);
-            r = await pressTry('right', 'other', 'lantern', `way 2, step ${n}: W held ${ticks} ticks toward it, the view laid again, the hand where it rests (the thing ${pol.len.toFixed(2)} m from its shoulder, ${pol.flat.toFixed(2)} m in plan), a right click`);
+            r = await pressTry('right', 'other', 'lantern', `way 2, step ${n}: W held ${ticks} ticks toward it, the view laid again, the hand where it rests (the thing ${pol.len.toFixed(2)} m from its shoulder, ${pol.flat.toFixed(2)} m in plan), a right click`, 0.15);
           }
           if (!r.taken) {
             await page.keyboard.press('KeyQ');
             pol = await layView('other', 'lantern', 0.3);
             const w = await wheelOut('other', 'lantern');
             log(`lantern, way 3: Q tapped, the wheel a notch at a time: the hand's distance from the thing after each: ${JSON.stringify(w.gaps)}; left at ${w.notches} notches`);
-            r = await pressTry('right', 'other', 'lantern', `way 3: the view laid by the keys, Q tapped (not held), the wheel ${w.notches} notches out, a right click`);
+            r = await pressTry('right', 'other', 'lantern', `way 3: the view laid by the keys, Q tapped (not held), the wheel ${w.notches} notches out, a right click`, 0.3);
           }
           result.lantern = r;
           await tiltTo(0);
