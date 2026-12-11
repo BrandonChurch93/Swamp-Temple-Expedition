@@ -1,0 +1,3 @@
+pass    site.firstLoad: the first load, read from the built files: the page, what its tags name and every script those import, 8 files, 3837011 bytes (3.659 MB); of these 2 files, 11556 bytes, are fetched without waiting, and the files do not say when the rest
+lockcheck: passed: no file names the mouse lock; the folder fits budgets.site and repo.hostedFileMaxMb; its script names one commit, built from unchanged files, the one asked for
+LOCKCHECK RC 0

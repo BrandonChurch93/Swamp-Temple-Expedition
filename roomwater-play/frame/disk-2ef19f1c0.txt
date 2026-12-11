@@ -1,0 +1,1 @@
+free disk 3646 MB MEASURED before the build (06:03 AM MT, Dec 11); the build needs 355 MB + 600 MB (RECKONED from the last build's 354,845,260 bytes); the build of 24469526b is kept, moved to out/work/dist-24469526b
