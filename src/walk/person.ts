@@ -7,7 +7,7 @@
 // is named, and he is set beside the take again (his state made the take's) so that the next state is tried too.
 // What it measures is this follower, tick for tick with the take: a state he does not come to is one THIS way of
 // playing does not reach, and whether a person reaches it some other way is not measured here.
-import { DesktopDevice, type DesktopNumbers } from '../capture/desktop.ts';
+import { DesktopDevice, keyTurnPerTick, type DesktopNumbers } from '../capture/desktop.ts';
 import { HAND_RESTING_PATHS, lookOf } from '../capture/hand-rest.ts';
 import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
 import type { HandName, Stepped, TickInputs, Vec3, World, WorldState } from './contract.ts';
@@ -37,7 +37,7 @@ export const PERSON = {
  * ahead), and this file names neither key.
  */
 export function desktopNumbersOf(world: World): DesktopNumbers {
-  const { walk, engine } = world.sources.config as unknown as { walk: { eyeHeightM: number }; engine: Record<string, number> };
+  const { walk, engine, clock } = world.sources.config as unknown as { walk: { eyeHeightM: number; turn: { smoothDegreesPerSecond: number } }; engine: Record<string, number>; clock: { tickHz: number } };
   const read = (path: string): number => path.split('.').reduce<unknown>((within, key) => (within as Record<string, unknown>)[key], world.sources.config) as number;
   const [, restDownM, restNearM] = HAND_RESTING_PATHS.map(read);
   return {
@@ -52,6 +52,8 @@ export function desktopNumbersOf(world: World): DesktopNumbers {
     handWheelStepM: engine.desktopHandWheelStepM,
     handRestDownM: restDownM,
     handRestNearM: restNearM,
+    // How far a key of the view turns or tilts him in a tick it is held, by the engine's own sum.
+    keyTurnDegreesPerTick: keyTurnPerTick(walk.turn.smoothDegreesPerSecond, clock.tickHz),
   };
 }
 
