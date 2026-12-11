@@ -1,0 +1,47 @@
+WHO creatures_builder
+WHEN 8:08:17 PM Dec 10 MT
+HEAD 49bc16cc3d96cd50153fbaefc4a289a5c4215275 (agent/creatures-fight)
+TREE 0 changed paths
+COMMAND npx vitest run tests/creatures/spider-wait.test.ts tests/creatures/spider-person.test.ts tests/creatures/spider.test.ts tests/creatures/passes.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓  others  tests/creatures/spider-wait.test.ts (3 tests) 5697ms
+     ✓ Works: a walker who swings his blade at the cut webs is waited for, however long; he rests it, and the spider drops a wait's length after his last swing  1204ms
+     ✓ Quiet: a walker who stands short of his place and still swings his blade is not met there; he rests it, and the spider tells the going a wait's length after his last swing  3769ms
+     ✓ Still: a walker who holds the blade out still at the cut webs is met after one wait's length, as one who gives nothing is  719ms
+ ✓  others  tests/creatures/spider-person.test.ts (5 tests) 7989ms
+     ✓ stands at the cut webs: the spider waits a stand-off's length after its drop falls due, then drops clear of him, never onto him, and the fight goes on where he stands  2797ms
+     ✓ stands under it, nearer than its body is wide: it goes on waiting, and drops at the first tick he is clear  774ms
+     ✓ backs a little and stands: the spider comes to the fight's distance from him and the table goes to the rear there, far from his place of the fight  1388ms
+     ✓ backs all the way to his place: the spider follows and reports nothing; the walk tells the going as he comes into his place, as before  1134ms
+     ✓ a slow sweep hits: a blade that never moves as fast as a swing hits by its path within reach, and a blade held still hits nothing  1890ms
+ ✓  others  tests/creatures/passes.test.ts (3 tests) 16505ms
+     ✓ Passes: he backs, steps back from each rear and hits as it stands off; the spider falls, nothing sets him back, and he walks on  3061ms
+     ✓ Rear: he does not step back from the rear and is struck; he stands at the cut webs again, on the row's point, the spider up in its webs, and passes from there  9267ms
+     ✓ Opening: he steps back from the first rear, steps in as it stands off and then neither hits nor steps back; he is struck out of the opening and stands at the cut webs again, on the row's point  4173ms
+ ✓  others  tests/creatures/spider.test.ts (31 tests) 34088ms
+     ✓ no foot slides, at every tick of every action  1385ms
+     ✓ no leg fails to reach its foot, and none goes into the floor, at every tick of every action  1821ms
+     ✓ no knee goes past its limit, at every tick of every action, and the rig keeps the two limits itself  778ms
+     ✓ no leg goes into the spider's own body, at every tick of every action  1607ms
+     ✓ the same tick draws the same frame, and the same run played again gives the same frames  5086ms
+     ✓ hands in things that keep the drawing contract, under the ids of its parts.json  1068ms
+     ✓ rears with its knees out to the side, and shows its fangs to the walker for as long as it stands reared  6457ms
+     ✓ is alive in every hold: reared, standing off and cowering, the body shakes and the fangs work, and neither stands still  653ms
+     ✓ breaks the mirror and the unison: in every change of pose no leg starts, and in the landing no foot touches, with the leg across from it or the one beside it  977ms
+     ✓ follows through: in a rear that runs its length each raised leg swings past its place after the body has risen, and comes back to rest  663ms
+     ✓ the abdomen follows through: it lies behind the body in the rise of a rear, swings past and comes to rest, is left behind by the knock of a hit, never jumps and never goes into the floor  2230ms
+     ✓ never comes onto the walker: not in the drop, not on its way, not in a strike  538ms
+     ✓ stops short of its place, the fight's distance from a walker who stands short of his own, and rears at him from there  834ms
+     ✓ sets off the cues of the stand-off itself, once, at the tick each stand-off begins, however it began: the walker's step back brings none, with the rear, midway in a strike or after its end  4147ms
+     ✓ counts a swing and not a hand that rests near: a blade held out still, within reach, hits nothing  507ms
+     ✓ exports the body that can be hit or lit: a ball round the spider's body, with the table's own words for the two acts  611ms
+
+ Test Files  4 passed (4)
+      Tests  42 passed (42)
+   Start at  03:08:19
+   Duration  36.01s (transform 2.35s, setup 0ms, import 6.10s, tests 64.28s, environment 1ms)
+
+RC 0
+

@@ -1,0 +1,21 @@
+WHO creatures_builder
+WHEN 8:00:29 PM Dec 10 MT
+HEAD 8d7139b58c232dc6523fa12f0b38de99f524b2c5 (agent/creatures-fight)
+TREE 3 changed paths
+COMMAND npx vitest run src/walk/person.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓  others  src/walk/person.test.ts (8 tests) 131831ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4002ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  15080ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3576ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  16017ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  03:00:30
+   Duration  133.54s (transform 975ms, setup 0ms, import 1.53s, tests 131.83s, environment 0ms)
+
+RC 0
+

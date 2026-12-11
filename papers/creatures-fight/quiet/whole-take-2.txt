@@ -1,0 +1,33 @@
+WHO creatures_builder
+WHEN 8:00:29 PM Dec 10 MT
+HEAD 8d7139b58c232dc6523fa12f0b38de99f524b2c5 (agent/creatures-fight)
+TREE 3 changed paths
+COMMAND npx vitest run tests/creatures/whole-take.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+stdout | tests/creatures/whole-take.test.ts > the alligator's giving way and the performer's whole walk > Landing: the animal of the arrival lies afloat at its rest, its swim in ended, by the tick the performer stands on the landing platform
+LANDING the animal lies at its rest from tick 775; the performer stands on the platform from tick 1214
+
+stdout | tests/creatures/whole-take.test.ts > the escape's two hand the water their marks (kit/addenda/009, rule 9; the lead's note n2590, point 3) > Marks: each of the two hands one mark at every tick the walk's timetable has it draw a wake, and none at its rest before or once it is under
+Escape: the beat of the two runs from tick 39913 to 41152. alligator.big: a mark at each of 180 ticks, 40398 to 40577, strength 1.000 falling to 0.011, top speed 2.848 m/s; alligator.second: a mark at each of 180 ticks, 40398 to 40577, strength 1.000 falling to 0.011, top speed 2.672 m/s.
+
+stdout | tests/creatures/whole-take.test.ts > the alligator drawn higher at its rest and the performer's whole take > Sum: the take has the same count of ticks, the same sum and the same last state with restUpM and escapeDrawnDownM and with 0 in their place
+REST UP AND THE TAKE: with restUpM 0.04 and escapeDrawnDownM 0.02: 41152 ticks, sum 04e45ef8632cffdb1c8c3a3e4dc57d323063faeb91ae6a8575228addcb45ea21; with 0: 41152 ticks, sum 04e45ef8632cffdb1c8c3a3e4dc57d323063faeb91ae6a8575228addcb45ea21
+
+ ✓  others  tests/creatures/whole-take.test.ts (24 tests) 280585ms
+     ✓ Beside: no part of the fallen spider is nearer to the performer's middle line than half his body and the lead's 0.1 m  7962ms
+     ✓ Beside, broken: a spider that falls where it stood lies on his way  8058ms
+     ✓ Clear: no part of it is inside a solid as it falls and as it lies  40409ms
+     ✓ Reach: no leg is short of its foot as it falls and as it lies  6917ms
+     ✓ Still: once settled it lies the same to the end of the take  6899ms
+     ✓ Still, broken: a run in which it is back on its feet at one later tick  3428ms
+     ✓ Sum: the take has the same count of ticks, the same sum and the same last state with restUpM and escapeDrawnDownM and with 0 in their place  50450ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  03:00:30
+   Duration  282.77s (transform 1.07s, setup 0ms, import 1.97s, tests 280.59s, environment 0ms)
+
+RC 0
+

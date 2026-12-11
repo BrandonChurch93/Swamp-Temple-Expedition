@@ -1,0 +1,39 @@
+// Scratch: the person by mouse beside the take through the roots; transitions of the table and of the spider's slot for both.
+import { resolve } from 'node:path';
+import { runnerImport } from 'vite';
+const root = '/home/user/workspace/ste';
+const imp = async (f) => (await runnerImport(resolve(root, f), { root, configFile: false })).module;
+const play = await imp('src/walk/play-node.ts');
+const person = await imp('src/walk/person.ts');
+const src = await imp('src/walk/sources-node.ts');
+const st = await imp('src/walk/state.ts');
+const sy = await imp('src/walk/systems.ts');
+const lists = await imp('src/walk/lists.ts').catch(() => null);
+const fs = await import('node:fs');
+const sources = src.readWalkSources(root);
+const world = st.makeWorld(sources, sy.gatherSystems());
+const perf = await imp('src/perform/take.ts');
+const num = await imp('src/perform/numbers.ts');
+const performed = perf.perform(world, num.buildOf(world).wholeTake, sources.config.seed);
+const inputs = performed.played.inputs;
+const key = (s) => { const sp = s.slots.spider ?? {}; return `${s.walker.table.at}|${sp.action}|own=${sp.own ? 1 : 0}|catches=${sp.catches ? 1 : 0}|near=${sp.near ? 1 : 0}|waits=${sp.waits ? sp.waitsSince : 0}`; };
+let kt = '', kh = '', tick = 0; const out = []; const moves = []; const prev = { T: null, H: null };
+const d = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
+class Stop extends Error {}
+try {
+  person.personFollows(world, sources.config.seed, performed.list.preset, inputs, {}, (take, his) => {
+    tick++;
+    const ta = take.state.walker.table.at, ha = his.state.walker.table.at;
+    if (!(ta.startsWith('roots.') || ha.startsWith('roots.'))) { if (out.length && tick > 24200) throw new Stop(); return; }
+    for (const [nm, s] of [['T', take.state], ['H', his.state]]) { const sp = s.slots.spider; if (sp && sp.action === 'webs' && s.walker.table.at === 'roots.cutWebs' && sp.blade && prev[nm]) moves.push(`${tick} ${nm} ${Math.hypot(sp.blade[0]-prev[nm][0], sp.blade[1]-prev[nm][1], sp.blade[2]-prev[nm][2]).toFixed(4)} ${sp.waits ? 'waits' : '-'} ${sp.waitsSince ?? '-'}`); prev[nm] = sp && sp.blade ? sp.blade : null; }
+    const a = key(take.state), b = key(his.state);
+    const ev = (s) => s.events.filter((e) => /set|back/i.test(JSON.stringify(e))).map((e) => JSON.stringify(e).slice(0, 140)).join(' ');
+    const sp = (s) => { const x = s.state.slots.spider; return x && x.body ? d(s.state.walker.feet, x.body.p).toFixed(3) : '-'; };
+    if (a !== kt) { out.push(`${tick} TAKE ${a} gap=${sp(take)} swept=${(take.state.slots.spider?.sweptM ?? 0).toFixed(3)} ${ev(take)}`); kt = a; }
+    if (b !== kh) { out.push(`${tick} HIS  ${b} gap=${sp(his)} swept=${(his.state.slots.spider?.sweptM ?? 0).toFixed(3)} feetOff=${d(take.state.walker.feet, his.state.walker.feet).toFixed(3)} ${ev(his)}`); kh = b; }
+    if (tick > 24200) throw new Stop();
+  });
+} catch (e) { if (!(e instanceof Stop)) throw e; }
+fs.writeFileSync(process.argv[2], out.join('\n') + '\n');
+fs.writeFileSync(process.argv[2] + '.moves', moves.join('\n') + '\n');
+console.log(out.length, 'lines');

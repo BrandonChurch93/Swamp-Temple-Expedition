@@ -1,0 +1,35 @@
+WHO creatures_builder
+WHEN 8:03:17 PM Dec 10 MT
+HEAD 8d7139b58c232dc6523fa12f0b38de99f524b2c5 (agent/creatures-fight)
+TREE 3 changed paths
+COMMAND npx vitest run tests/creatures/spider-wait.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ❯  others  tests/creatures/spider-wait.test.ts (3 tests | 1 failed) 2043ms
+     ✓ Works: a walker who swings his blade at the cut webs is waited for, however long; he rests it, and the spider drops a wait's length after his last swing  576ms
+     × Quiet: a walker who stands short of his place and still swings his blade is not met there; he rests it, and the spider tells the going a wait's length after his last swing 1045ms
+     ✓ Still: a walker who holds the blade out still at the cut webs is met after one wait's length, as one who gives nothing is  420ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/spider-wait.test.ts > the spider's wait in the webs runs only while his blade is still > Quiet: a walker who stands short of his place and still swings his blade is not met there; he rests it, and the spider tells the going a wait's length after his last swing
+AssertionError: expected 534 to be greater than or equal to 600
+ ❯ tests/creatures/spider-wait.test.ts:75:26
+     73|     // The spider has come to him and stands so for several waits' len…
+     74|     const stood = working.filter((t) => t.spider.action === 'come' && …
+     75|     expect(stood.length).toBeGreaterThanOrEqual(OWN.waits * n.standOff…
+       |                          ^
+     76|     expect(stood.every((t) => t.spider.quietSince === t.state.tick)).t…
+     77|     expect(working.at(-1)!.spider.action).toBe('come');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  03:03:18
+   Duration  3.51s (transform 645ms, setup 0ms, import 1.22s, tests 2.04s, environment 0ms)
+
+RC 1
+

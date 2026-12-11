@@ -1,0 +1,569 @@
+16004 TAKE logrun.past|webs|own=0|catches=0|near=0|waits=0 gap=14.085 swept=0.000 
+16004 HIS  roots.curtains|webs|own=0|catches=0|near=0|waits=0 gap=13.984 swept=0.000 feetOff=0.103 
+16018 TAKE roots.curtains|webs|own=0|catches=0|near=0|waits=0 gap=13.998 swept=0.000 
+16276 HIS  roots.murals|webs|own=0|catches=0|near=0|waits=0 gap=12.449 swept=0.000 feetOff=0.009 
+16411 TAKE roots.murals|webs|own=0|catches=0|near=0|waits=0 gap=12.455 swept=0.000 
+19654 HIS  roots.thin|webs|own=0|catches=0|near=0|waits=0 gap=9.399 swept=0.000 feetOff=0.179 
+19664 TAKE roots.thin|webs|own=0|catches=0|near=0|waits=0 gap=9.406 swept=0.000 
+19851 HIS  roots.webs|webs|own=0|catches=0|near=0|waits=0 gap=7.553 swept=0.000 feetOff=0.089 
+20009 TAKE roots.webs|webs|own=0|catches=0|near=0|waits=0 gap=7.420 swept=0.000 
+20709 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20709 gap=1.208 swept=0.000 feetOff=0.000 
+20710 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20710 gap=1.208 swept=0.000 feetOff=0.011 
+20711 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20711 gap=1.188 swept=0.000 feetOff=0.000 
+20719 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20719 gap=1.108 swept=0.000 feetOff=0.002 
+20720 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20720 gap=1.108 swept=0.000 feetOff=0.009 
+20721 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20721 gap=1.088 swept=0.000 feetOff=0.002 
+20722 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20722 gap=1.088 swept=0.000 feetOff=0.008 
+20723 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20723 gap=1.068 swept=0.000 feetOff=0.003 
+20726 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20726 gap=1.048 swept=0.000 feetOff=0.007 
+20727 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20727 gap=1.028 swept=0.000 feetOff=0.004 
+20759 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20759 gap=0.921 swept=0.000 feetOff=0.011 
+20761 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20761 gap=0.921 swept=0.000 feetOff=0.004 
+20762 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20762 gap=0.921 swept=0.000 feetOff=0.003 
+20763 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20763 gap=0.921 swept=0.000 feetOff=0.006 
+20765 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20765 gap=0.932 swept=0.000 feetOff=0.006 
+20766 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20766 gap=0.932 swept=0.000 feetOff=0.002 
+20768 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20768 gap=0.943 swept=0.000 feetOff=0.009 
+20769 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20769 gap=0.943 swept=0.000 feetOff=0.002 
+20770 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20770 gap=0.943 swept=0.000 feetOff=0.006 
+20771 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20771 gap=0.955 swept=0.000 feetOff=0.008 
+20773 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20773 gap=0.955 swept=0.000 feetOff=0.009 
+20774 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20774 gap=0.966 swept=0.000 feetOff=0.003 
+20775 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20775 gap=0.966 swept=0.000 feetOff=0.006 
+20776 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20776 gap=0.978 swept=0.000 feetOff=0.005 
+20778 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20778 gap=0.990 swept=0.000 feetOff=0.006 
+20779 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20779 gap=0.990 swept=0.000 feetOff=0.004 
+20781 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20781 gap=1.002 swept=0.000 feetOff=0.004 
+20782 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20782 gap=1.015 swept=0.000 feetOff=0.007 
+20785 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20785 gap=1.028 swept=0.000 feetOff=0.003 
+20786 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20786 gap=1.034 swept=0.000 feetOff=0.010 
+20787 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20787 gap=1.034 swept=0.000 feetOff=0.008 
+20788 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20788 gap=1.052 swept=0.000 feetOff=0.006 
+20790 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20790 gap=1.070 swept=0.000 feetOff=0.008 
+20791 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20791 gap=1.070 swept=0.000 feetOff=0.007 
+20792 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20792 gap=1.086 swept=0.000 feetOff=0.010 
+20794 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20794 gap=1.102 swept=0.000 feetOff=0.012 
+20796 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20796 gap=1.129 swept=0.000 feetOff=0.029 
+20797 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20797 gap=1.143 swept=0.000 feetOff=0.039 
+20800 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20800 gap=1.186 swept=0.000 feetOff=0.072 
+20802 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20802 gap=1.218 swept=0.000 feetOff=0.094 
+20803 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20803 gap=1.236 swept=0.000 feetOff=0.105 
+20804 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20804 gap=1.240 swept=0.000 feetOff=0.111 
+20806 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20806 gap=1.249 swept=0.000 feetOff=0.106 
+20808 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20808 gap=1.275 swept=0.000 feetOff=0.114 
+20810 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20810 gap=1.285 swept=0.000 feetOff=0.110 
+20811 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20811 gap=1.306 swept=0.000 feetOff=0.111 
+20812 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20812 gap=1.312 swept=0.000 feetOff=0.118 
+20813 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20813 gap=1.323 swept=0.000 feetOff=0.105 
+20818 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20818 gap=1.364 swept=0.000 feetOff=0.112 
+20820 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20820 gap=1.380 swept=0.000 feetOff=0.106 
+20821 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20821 gap=1.385 swept=0.000 feetOff=0.111 
+20822 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20822 gap=1.406 swept=0.000 feetOff=0.116 
+20823 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20823 gap=1.394 swept=0.000 feetOff=0.106 
+20825 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20825 gap=1.420 swept=0.000 feetOff=0.115 
+20826 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20826 gap=1.432 swept=0.000 feetOff=0.105 
+20827 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20827 gap=1.436 swept=0.000 feetOff=0.109 
+20828 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20828 gap=1.455 swept=0.000 feetOff=0.121 
+20830 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20830 gap=1.455 swept=0.000 feetOff=0.100 
+20831 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20831 gap=1.473 swept=0.000 feetOff=0.111 
+20833 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20833 gap=1.481 swept=0.000 feetOff=0.105 
+20836 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20836 gap=1.519 swept=0.000 feetOff=0.106 
+20837 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20837 gap=1.523 swept=0.000 feetOff=0.109 
+20838 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20838 gap=1.544 swept=0.000 feetOff=0.115 
+20839 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20839 gap=1.532 swept=0.000 feetOff=0.103 
+20861 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20861 gap=1.748 swept=0.000 feetOff=0.110 
+20862 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20862 gap=1.770 swept=0.000 feetOff=0.117 
+20864 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20864 gap=1.778 swept=0.000 feetOff=0.109 
+20865 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20865 gap=1.799 swept=0.000 feetOff=0.117 
+20867 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20867 gap=1.808 swept=0.000 feetOff=0.109 
+20868 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20868 gap=1.829 swept=0.000 feetOff=0.118 
+20870 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20870 gap=1.837 swept=0.000 feetOff=0.109 
+20871 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20871 gap=1.854 swept=0.000 feetOff=0.120 
+20880 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20880 gap=1.942 swept=0.000 feetOff=0.118 
+20881 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20881 gap=1.925 swept=0.000 feetOff=0.087 
+20885 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20885 gap=1.967 swept=0.000 feetOff=0.101 
+20891 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20891 gap=2.048 swept=0.000 feetOff=0.116 
+20906 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20906 gap=2.182 swept=0.000 feetOff=0.108 
+20917 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20917 gap=2.287 swept=0.000 feetOff=0.105 
+20918 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20918 gap=2.309 swept=0.000 feetOff=0.114 
+20928 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20928 gap=2.362 swept=0.000 feetOff=0.081 
+20929 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20929 gap=2.341 swept=0.000 feetOff=0.055 
+20930 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20930 gap=2.362 swept=0.000 feetOff=0.069 
+20931 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20931 gap=2.341 swept=0.000 feetOff=0.043 
+20937 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20937 gap=2.413 swept=0.000 feetOff=0.081 
+20939 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20939 gap=2.412 swept=0.000 feetOff=0.066 
+20940 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20940 gap=2.426 swept=0.000 feetOff=0.077 
+20941 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20941 gap=2.448 swept=0.000 feetOff=0.090 
+20942 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20942 gap=2.444 swept=0.000 feetOff=0.088 
+20943 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20943 gap=2.466 swept=0.000 feetOff=0.099 
+20945 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20945 gap=2.482 swept=0.000 feetOff=0.107 
+20946 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20946 gap=2.475 swept=0.000 feetOff=0.105 
+20947 HIS  roots.cutWebs|webs|own=0|catches=0|near=0|waits=20947 gap=2.496 swept=0.000 feetOff=0.114 
+20949 HIS  roots.cutWebs|drop|own=0|catches=0|near=0|waits=0 gap=2.508 swept=0.000 feetOff=0.121 
+21003 HIS  roots.cutWebs|land|own=0|catches=0|near=0|waits=0 gap=2.047 swept=0.000 feetOff=0.117 
+21027 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.820 swept=0.000 feetOff=0.111 
+21049 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.618 swept=0.000 feetOff=0.114 
+21050 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.601 swept=0.000 feetOff=0.114 
+21059 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.527 swept=0.000 feetOff=0.110 
+21062 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.513 swept=0.000 feetOff=0.099 
+21064 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.476 swept=0.000 feetOff=0.118 
+21065 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.493 swept=0.000 feetOff=0.102 
+21066 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.471 swept=0.000 feetOff=0.109 
+21067 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.449 swept=0.000 feetOff=0.117 
+21070 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.435 swept=0.000 feetOff=0.113 
+21076 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.392 swept=0.000 feetOff=0.104 
+21077 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.370 swept=0.000 feetOff=0.110 
+21079 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.364 swept=0.000 feetOff=0.103 
+21080 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.343 swept=0.000 feetOff=0.110 
+21082 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.336 swept=0.000 feetOff=0.103 
+21086 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.299 swept=0.000 feetOff=0.099 
+21087 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.283 swept=0.000 feetOff=0.110 
+21088 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.261 swept=0.000 feetOff=0.117 
+21089 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.277 swept=0.000 feetOff=0.104 
+21090 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.255 swept=0.000 feetOff=0.110 
+21092 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.255 swept=0.000 feetOff=0.089 
+21095 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.202 swept=0.000 feetOff=0.117 
+21097 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.195 swept=0.000 feetOff=0.111 
+21118 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.044 swept=0.000 feetOff=0.110 
+21120 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.044 swept=0.000 feetOff=0.089 
+21121 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.028 swept=0.000 feetOff=0.100 
+21122 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.013 swept=0.000 feetOff=0.111 
+21126 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.983 swept=0.000 feetOff=0.121 
+21130 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.968 swept=0.000 feetOff=0.118 
+21135 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.939 swept=0.000 feetOff=0.099 
+21137 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.927 swept=0.000 feetOff=0.116 
+21139 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.922 swept=0.000 feetOff=0.111 
+21143 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.888 swept=0.000 feetOff=0.112 
+21146 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.876 swept=0.000 feetOff=0.112 
+21148 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.862 swept=0.000 feetOff=0.105 
+21149 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.865 swept=0.000 feetOff=0.112 
+21151 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.851 swept=0.000 feetOff=0.104 
+21152 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.855 swept=0.000 feetOff=0.111 
+21154 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.864 swept=0.000 feetOff=0.101 
+21155 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.842 swept=0.000 feetOff=0.101 
+21158 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.847 swept=0.000 feetOff=0.088 
+21174 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.813 swept=0.000 feetOff=0.081 
+21181 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.804 swept=0.000 feetOff=0.053 
+21188 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.013 
+21191 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21192 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21194 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21195 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21197 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21198 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21200 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21201 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21203 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21204 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21207 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21208 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21211 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21212 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21213 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21214 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21215 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21249 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21250 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21252 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21262 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21263 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21267 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21268 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21269 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21288 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21291 TAKE roots.cutWebs|webs|own=0|catches=0|near=0|waits=21291 gap=0.807 swept=0.000 
+21292 TAKE roots.cutWebs|webs|own=0|catches=0|near=0|waits=21292 gap=0.807 swept=0.000 
+21293 TAKE roots.cutWebs|webs|own=0|catches=0|near=0|waits=21293 gap=0.807 swept=0.000 
+21294 TAKE roots.cutWebs|webs|own=0|catches=0|near=0|waits=21294 gap=0.807 swept=0.000 
+21295 TAKE roots.cutWebs|webs|own=0|catches=0|near=0|waits=21295 gap=0.807 swept=0.000 
+21296 TAKE roots.cutWebs|webs|own=0|catches=0|near=0|waits=21296 gap=0.807 swept=0.000 
+21297 TAKE roots.cutWebs|webs|own=0|catches=0|near=0|waits=21297 gap=0.807 swept=0.000 
+21298 TAKE roots.cutWebs|webs|own=0|catches=0|near=0|waits=21298 gap=0.807 swept=0.000 
+21301 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21302 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21303 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.797 swept=0.000 feetOff=0.011 
+21314 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.840 swept=0.000 feetOff=0.010 
+21315 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.840 swept=0.000 feetOff=0.006 
+21316 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.840 swept=0.000 feetOff=0.002 
+21318 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.840 swept=0.000 feetOff=0.011 
+21319 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.862 swept=0.000 feetOff=0.005 
+21320 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.862 swept=0.000 feetOff=0.002 
+21322 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.883 swept=0.000 feetOff=0.005 
+21323 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.883 swept=0.000 feetOff=0.003 
+21327 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.927 swept=0.000 feetOff=0.005 
+21328 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.927 swept=0.000 feetOff=0.005 
+21330 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.948 swept=0.000 feetOff=0.005 
+21331 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=0.970 swept=0.000 feetOff=0.006 
+21334 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=0.992 swept=0.000 feetOff=0.009 
+21335 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.013 swept=0.000 feetOff=0.000 
+21337 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.035 swept=0.000 feetOff=0.006 
+21338 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.057 swept=0.000 feetOff=0.002 
+21342 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.122 swept=0.000 feetOff=0.006 
+21343 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.122 swept=0.000 feetOff=0.010 
+21347 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=1.208 swept=0.000 feetOff=0.008 
+21348 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=1.208 swept=0.000 feetOff=0.009 
+21423 TAKE roots.cutWebs|drop|own=0|catches=0|near=0|waits=0 gap=2.515 swept=0.000 
+21430 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21431 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21432 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.010 
+21433 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21434 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21435 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21436 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.008 
+21437 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.009 
+21438 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21439 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21440 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21441 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.010 
+21445 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21446 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.010 
+21449 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21450 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.008 
+21451 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.010 
+21454 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21455 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21457 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21458 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21460 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21461 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.011 
+21463 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21464 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21465 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21466 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.011 
+21468 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21469 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21472 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21473 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21474 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21476 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.009 
+21477 TAKE roots.cutWebs|land|own=0|catches=0|near=0|waits=0 gap=3.445 swept=0.000 
+21477 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21478 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.000 
+21480 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.009 
+21485 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.008 
+21486 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21501 TAKE roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=3.764 swept=0.000 
+21502 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21504 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21505 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21506 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.011 
+21508 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21510 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21531 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.010 
+21532 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21539 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.000 
+21540 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.009 
+21548 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21549 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21550 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.011 
+21551 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21555 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21556 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.010 
+21558 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21559 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21563 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21564 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21577 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21578 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21582 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21583 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21587 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21588 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21592 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21593 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21597 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21598 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21600 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.008 
+21601 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21602 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21603 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21607 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21608 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21620 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21623 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21626 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21627 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21656 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21657 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.009 
+21661 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21662 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.008 
+21665 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21666 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21670 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21671 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21675 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.000 
+21676 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21679 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21681 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21684 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21685 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21689 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.000 
+21690 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21704 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21705 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21708 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21710 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21711 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.008 
+21712 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.010 
+21714 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21715 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21734 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21735 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21739 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21740 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21744 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21745 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21749 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21750 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21754 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21755 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21759 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21761 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.010 
+21763 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21764 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21768 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.000 
+21769 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21773 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21774 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21778 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21779 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21788 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21789 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21792 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21795 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21798 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21799 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21808 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21809 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21813 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21814 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.006 
+21818 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21819 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.005 
+21823 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21824 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21829 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21830 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21833 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21834 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21839 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21840 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21843 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21844 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21848 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21849 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21853 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21854 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21858 HIS  roots.cutWebs|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.003 
+21859 HIS  roots.cutWebs|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.002 
+21862 TAKE roots.rears|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 {"kind":"table","act":"roots.cutWebs:back","event":{"kind":"beat","creature":"spider","does":1}} {"kind":"table","act":"roots.cutWebs:back","event":{"kind":"moved","from":"roots.cutWebs","to":"roots.rears"}} {"kind":"table","act":"roots.cutWebs:back","event":{"kind":"beat","creature":"spider","does":2}}
+21863 HIS  roots.rears|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.005 {"kind":"table","act":"roots.cutWebs:back","event":{"kind":"beat","creature":"spider","does":1}} {"kind":"table","act":"roots.cutWebs:back","event":{"kind":"moved","from":"roots.cutWebs","to":"roots.rears"}} {"kind":"table","act":"roots.cutWebs:back","event":{"kind":"beat","creature":"spider","does":2}}
+21865 HIS  roots.rears|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.001 
+21866 HIS  roots.rears|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.004 
+21873 HIS  roots.rears|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.009 
+21874 HIS  roots.rears|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.010 
+21876 TAKE roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 
+21880 HIS  roots.rears|come|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.000 feetOff=0.009 
+21881 HIS  roots.rears|come|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.008 
+21883 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 feetOff=0.007 
+21910 HIS  roots.opening|strike|own=0|catches=0|near=0|waits=0 gap=3.085 swept=0.000 feetOff=0.001 {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":3}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":4}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"moved","from":"roots.rears","to":"roots.opening"}}
+21940 HIS  roots.opening|standOff|own=0|catches=0|near=0|waits=0 gap=3.735 swept=0.000 feetOff=0.008 
+21966 TAKE roots.rears|strike|own=0|catches=1|near=0|waits=0 gap=4.409 swept=0.000 
+21996 TAKE roots.rears|standOff|own=0|catches=0|near=0|waits=0 gap=4.766 swept=0.000 
+22090 HIS  roots.opening|rear|own=1|catches=0|near=0|waits=0 gap=4.666 swept=0.000 feetOff=0.011 
+22146 TAKE roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=4.796 swept=0.000 
+22180 HIS  roots.opening|strike|own=1|catches=1|near=0|waits=0 gap=4.666 swept=0.000 feetOff=0.011 
+22210 HIS  roots.opening|standOff|own=0|catches=0|near=0|waits=0 gap=4.666 swept=0.000 feetOff=0.011 
+22222 TAKE roots.rears|flinch|own=0|catches=0|near=0|waits=0 gap=4.796 swept=0.000 
+22270 TAKE roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=5.286 swept=0.000 
+22283 TAKE roots.opening|rear|own=0|catches=0|near=0|waits=0 gap=5.510 swept=0.000 {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":3}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":4}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"moved","from":"roots.rears","to":"roots.opening"}}
+22294 TAKE roots.opening|strike|own=0|catches=0|near=0|waits=0 gap=5.640 swept=0.000 
+22324 TAKE roots.opening|standOff|own=0|catches=0|near=0|waits=0 gap=5.711 swept=0.000 
+22360 HIS  roots.opening|rear|own=1|catches=0|near=0|waits=0 gap=5.164 swept=0.000 feetOff=0.006 
+22450 HIS  roots.opening|strike|own=1|catches=1|near=0|waits=0 gap=3.258 swept=0.000 feetOff=0.005 
+22474 TAKE roots.opening|rear|own=1|catches=0|near=0|waits=0 gap=2.905 swept=0.000 
+22480 HIS  roots.opening|standOff|own=0|catches=0|near=0|waits=0 gap=2.651 swept=0.000 feetOff=0.008 
+22546 HIS  roots.rears|hurt|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.142 feetOff=0.012 
+22553 HIS  roots.rears|hurt|own=0|catches=0|near=0|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+22557 TAKE roots.rears|hurt|own=0|catches=0|near=1|waits=0 gap=2.500 swept=0.056 
+22564 TAKE roots.rears|hurt|own=0|catches=0|near=0|waits=0 gap=2.500 swept=0.000 
+22566 HIS  roots.rears|hurt|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+22567 HIS  roots.rears|hurt|own=0|catches=0|near=0|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+22568 HIS  roots.rears|hurt|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+22569 HIS  roots.rears|hurt|own=0|catches=0|near=0|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+22570 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+22572 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+22573 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+22575 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.369 swept=0.000 feetOff=0.008 
+22577 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.369 swept=0.000 feetOff=0.005 
+22580 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.369 swept=0.000 feetOff=0.002 
+22581 TAKE roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.515 swept=0.000 
+22581 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.369 swept=0.000 feetOff=0.005 
+22583 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.391 swept=0.000 feetOff=0.008 
+22584 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.391 swept=0.000 feetOff=0.004 
+22588 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.413 swept=0.000 feetOff=0.003 
+22592 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.434 swept=0.000 feetOff=0.005 
+22593 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.456 swept=0.000 feetOff=0.009 
+22594 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.456 swept=0.000 feetOff=0.000 
+22595 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.456 swept=0.000 feetOff=0.009 
+22596 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.478 swept=0.000 feetOff=0.003 
+22597 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.478 swept=0.000 feetOff=0.007 
+22598 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.499 swept=0.000 feetOff=0.004 
+22599 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.499 swept=0.000 feetOff=0.007 
+22600 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.521 swept=0.000 feetOff=0.004 
+22601 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.521 swept=0.000 feetOff=0.008 
+22602 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.543 swept=0.000 feetOff=0.002 
+22603 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.564 swept=0.000 feetOff=0.011 
+22605 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.586 swept=0.000 feetOff=0.006 
+22606 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.586 swept=0.000 feetOff=0.008 
+22607 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.608 swept=0.000 feetOff=0.000 
+22608 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.629 swept=0.000 feetOff=0.007 
+22658 TAKE roots.rears|flinch|own=0|catches=0|near=0|waits=0 gap=3.000 swept=0.000 
+22658 HIS  roots.rears|flinch|own=0|catches=0|near=0|waits=0 gap=2.868 swept=0.000 feetOff=0.008 
+22706 TAKE roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=3.000 swept=0.000 
+22706 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.868 swept=0.000 feetOff=0.008 
+22736 HIS  roots.opening|strike|own=0|catches=0|near=0|waits=0 gap=3.063 swept=0.000 feetOff=0.010 {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":3}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":4}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"moved","from":"roots.rears","to":"roots.opening"}}
+22737 TAKE roots.opening|strike|own=0|catches=0|near=0|waits=0 gap=3.207 swept=0.000 {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":3}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":4}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"moved","from":"roots.rears","to":"roots.opening"}}
+22766 HIS  roots.opening|standOff|own=0|catches=0|near=0|waits=0 gap=3.258 swept=0.000 feetOff=0.021 
+22767 TAKE roots.opening|standOff|own=0|catches=0|near=0|waits=0 gap=3.377 swept=0.000 
+22882 HIS  roots.rears|hurt|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.097 feetOff=0.012 
+22888 TAKE roots.rears|hurt|own=0|catches=0|near=1|waits=0 gap=2.501 swept=0.054 
+22889 HIS  roots.rears|hurt|own=0|catches=0|near=0|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+22893 TAKE roots.rears|hurt|own=0|catches=0|near=0|waits=0 gap=2.501 swept=0.000 
+22899 HIS  roots.rears|hurt|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+22900 HIS  roots.rears|hurt|own=0|catches=0|near=0|waits=0 gap=2.369 swept=0.000 feetOff=0.009 
+22906 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.369 swept=0.000 feetOff=0.002 
+22909 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.391 swept=0.000 feetOff=0.008 
+22910 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.391 swept=0.000 feetOff=0.004 
+22912 TAKE roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.538 swept=0.000 
+22916 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.434 swept=0.000 feetOff=0.011 
+22917 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.434 swept=0.000 feetOff=0.003 
+22918 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.434 swept=0.000 feetOff=0.005 
+22919 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.456 swept=0.000 feetOff=0.009 
+22921 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.456 swept=0.000 feetOff=0.009 
+22922 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.478 swept=0.000 feetOff=0.003 
+22923 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.478 swept=0.000 feetOff=0.007 
+22924 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.499 swept=0.000 feetOff=0.004 
+22925 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.499 swept=0.000 feetOff=0.007 
+22927 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.521 swept=0.000 feetOff=0.008 
+22928 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.543 swept=0.000 feetOff=0.002 
+22931 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.586 swept=0.000 feetOff=0.006 
+22933 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.608 swept=0.000 feetOff=0.000 
+22937 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.673 swept=0.000 feetOff=0.009 
+22938 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.673 swept=0.000 feetOff=0.004 
+22939 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.694 swept=0.000 feetOff=0.005 
+22941 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.716 swept=0.000 feetOff=0.003 
+22942 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.716 swept=0.000 feetOff=0.008 
+22988 TAKE roots.rears|flinch|own=0|catches=0|near=0|waits=0 gap=3.000 swept=0.000 
+22989 HIS  roots.rears|flinch|own=0|catches=0|near=0|waits=0 gap=2.868 swept=0.000 feetOff=0.008 
+23036 TAKE roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=3.000 swept=0.000 
+23037 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.868 swept=0.000 feetOff=0.008 
+23066 HIS  roots.opening|strike|own=0|catches=0|near=0|waits=0 gap=3.063 swept=0.000 feetOff=0.009 {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":3}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":4}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"moved","from":"roots.rears","to":"roots.opening"}}
+23067 TAKE roots.opening|strike|own=0|catches=0|near=0|waits=0 gap=3.207 swept=0.000 {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":3}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":4}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"moved","from":"roots.rears","to":"roots.opening"}}
+23096 HIS  roots.opening|standOff|own=0|catches=0|near=0|waits=0 gap=3.258 swept=0.000 feetOff=0.021 
+23097 TAKE roots.opening|standOff|own=0|catches=0|near=0|waits=0 gap=3.377 swept=0.000 
+23212 HIS  roots.rears|hurt|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.097 feetOff=0.012 
+23218 TAKE roots.rears|hurt|own=0|catches=0|near=1|waits=0 gap=2.501 swept=0.054 
+23219 HIS  roots.rears|hurt|own=0|catches=0|near=0|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+23223 TAKE roots.rears|hurt|own=0|catches=0|near=0|waits=0 gap=2.501 swept=0.000 
+23224 HIS  roots.rears|hurt|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+23225 HIS  roots.rears|hurt|own=0|catches=0|near=0|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+23229 HIS  roots.rears|hurt|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+23230 HIS  roots.rears|hurt|own=0|catches=0|near=0|waits=0 gap=2.369 swept=0.000 feetOff=0.009 
+23236 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.369 swept=0.000 feetOff=0.002 
+23239 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.391 swept=0.000 feetOff=0.008 
+23240 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.391 swept=0.000 feetOff=0.004 
+23242 TAKE roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.538 swept=0.000 
+23247 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.434 swept=0.000 feetOff=0.003 
+23248 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.434 swept=0.000 feetOff=0.005 
+23251 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.456 swept=0.000 feetOff=0.009 
+23255 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.499 swept=0.000 feetOff=0.007 
+23256 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.521 swept=0.000 feetOff=0.004 
+23259 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.564 swept=0.000 feetOff=0.011 
+23260 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.564 swept=0.000 feetOff=0.002 
+23263 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.608 swept=0.000 feetOff=0.000 
+23265 HIS  roots.rears|rear|own=0|catches=0|near=1|waits=0 gap=2.629 swept=0.000 feetOff=0.007 
+23268 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.673 swept=0.000 feetOff=0.004 
+23317 TAKE roots.rears|flinch|own=0|catches=0|near=0|waits=0 gap=3.000 swept=0.000 
+23317 HIS  roots.rears|flinch|own=0|catches=0|near=0|waits=0 gap=2.868 swept=0.000 feetOff=0.008 
+23365 TAKE roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=3.000 swept=0.000 
+23365 HIS  roots.rears|rear|own=0|catches=0|near=0|waits=0 gap=2.868 swept=0.000 feetOff=0.008 
+23395 HIS  roots.opening|strike|own=0|catches=0|near=0|waits=0 gap=3.063 swept=0.000 feetOff=0.009 {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":3}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":4}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"moved","from":"roots.rears","to":"roots.opening"}}
+23396 TAKE roots.opening|strike|own=0|catches=0|near=0|waits=0 gap=3.207 swept=0.000 {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":3}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"beat","creature":"spider","does":4}} {"kind":"table","act":"roots.rears:step back","event":{"kind":"moved","from":"roots.rears","to":"roots.opening"}}
+23425 HIS  roots.opening|standOff|own=0|catches=0|near=0|waits=0 gap=3.258 swept=0.000 feetOff=0.021 
+23426 TAKE roots.opening|standOff|own=0|catches=0|near=0|waits=0 gap=3.377 swept=0.000 
+23545 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.119 feetOff=0.012 
+23546 TAKE roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.501 swept=0.059 
+23553 TAKE roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.501 swept=0.000 
+23554 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.348 swept=0.000 feetOff=0.012 
+23565 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.000 feetOff=0.006 
+23566 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.348 swept=0.000 feetOff=0.003 
+23568 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.000 feetOff=0.003 
+23569 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.348 swept=0.000 feetOff=0.007 
+23570 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.348 swept=0.000 feetOff=0.011 
+23573 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.326 swept=0.000 feetOff=0.004 
+23575 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.304 swept=0.000 feetOff=0.006 
+23577 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.304 swept=0.000 feetOff=0.008 
+23578 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.283 swept=0.000 feetOff=0.006 
+23580 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.283 swept=0.000 feetOff=0.010 
+23581 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.261 swept=0.000 feetOff=0.003 
+23583 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.239 swept=0.000 feetOff=0.006 
+23584 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.239 swept=0.000 feetOff=0.004 
+23586 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.218 swept=0.000 feetOff=0.004 
+23588 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.196 swept=0.000 feetOff=0.005 
+23589 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.174 swept=0.000 feetOff=0.004 
+23590 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.174 swept=0.000 feetOff=0.008 
+23591 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.153 swept=0.000 feetOff=0.001 
+23593 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.131 swept=0.000 feetOff=0.005 
+23594 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.109 swept=0.000 feetOff=0.003 
+23595 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.088 swept=0.000 feetOff=0.010 
+23596 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.088 swept=0.000 feetOff=0.005 
+23597 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.066 swept=0.000 feetOff=0.001 
+23599 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=2.044 swept=0.000 feetOff=0.009 
+23600 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=2.023 swept=0.000 feetOff=0.004 
+23602 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=1.979 swept=0.000 feetOff=0.005 
+23603 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=1.958 swept=0.000 feetOff=0.010 
+23604 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=1.958 swept=0.000 feetOff=0.007 
+23606 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=1.914 swept=0.000 feetOff=0.002 
+23608 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=1.871 swept=0.000 feetOff=0.011 
+23609 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=1.871 swept=0.000 feetOff=0.006 
+23612 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=1.806 swept=0.000 feetOff=0.007 
+23613 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=1.806 swept=0.000 feetOff=0.011 
+23614 HIS  roots.fallen|fall|own=0|catches=0|near=0|waits=0 gap=1.785 swept=0.000 feetOff=0.006 
+23615 HIS  roots.fallen|fall|own=0|catches=0|near=1|waits=0 gap=1.763 swept=0.000 feetOff=0.002 
+23617 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=1.720 swept=0.000 feetOff=0.007 
+23618 TAKE roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=1.849 swept=0.000 
+23619 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=1.698 swept=0.000 feetOff=0.007 
+23621 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=1.655 swept=0.000 feetOff=0.002 
+23622 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=1.633 swept=0.000 feetOff=0.007 
+23623 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=1.611 swept=0.000 feetOff=0.011 
+23624 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=1.611 swept=0.000 feetOff=0.007 
+23626 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=1.568 swept=0.000 feetOff=0.003 
+23627 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=1.546 swept=0.000 feetOff=0.007 
+23638 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=1.373 swept=0.000 feetOff=0.006 
+23640 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=1.352 swept=0.000 feetOff=0.004 
+23642 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=1.309 swept=0.000 feetOff=0.008 
+23643 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=1.309 swept=0.000 feetOff=0.008 
+23645 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=1.265 swept=0.000 feetOff=0.005 
+23646 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=1.244 swept=0.000 feetOff=0.010 
+23702 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=0.337 swept=0.000 feetOff=0.010 
+23703 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=0.337 swept=0.000 feetOff=0.007 
+23705 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=0.294 swept=0.000 feetOff=0.001 
+23706 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=0.273 swept=0.000 feetOff=0.006 
+23708 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=0.252 swept=0.000 feetOff=0.008 
+23709 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=0.230 swept=0.000 feetOff=0.003 
+23711 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=0.188 swept=0.000 feetOff=0.006 
+23712 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=0.167 swept=0.000 feetOff=0.010 
+23724 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=0.060 swept=0.000 feetOff=0.000 
+23725 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=0.074 swept=0.000 feetOff=0.005 
+23729 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=0.131 swept=0.000 feetOff=0.002 
+23730 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=0.151 swept=0.000 feetOff=0.006 
+23734 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=0.214 swept=0.000 feetOff=0.002 
+23735 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=0.235 swept=0.000 feetOff=0.007 
+23737 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=0.256 swept=0.000 feetOff=0.006 
+23739 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=0.299 swept=0.000 feetOff=0.002 
+23742 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=0.341 swept=0.000 feetOff=0.007 
+23743 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=0.363 swept=0.000 feetOff=0.002 
+23744 HIS  roots.fallen|fallen|own=0|catches=0|near=1|waits=0 gap=0.384 swept=0.000 feetOff=0.002 
+23745 HIS  roots.fallen|fallen|own=0|catches=0|near=0|waits=0 gap=0.406 swept=0.000 feetOff=0.006 
+24175 TAKE roots.far|fallen|own=0|catches=0|near=0|waits=0 gap=7.392 swept=0.000 
+24176 HIS  roots.far|fallen|own=0|catches=0|near=0|waits=0 gap=7.552 swept=0.000 feetOff=0.003 
