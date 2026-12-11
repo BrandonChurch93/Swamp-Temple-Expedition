@@ -59,3 +59,4 @@ src/scenes/heart/held.test.ts 47 s (far's own run on 2dede5901, Dec 11, 2026: 4 
 tests/hands/route-emulator.test.mjs 833 s (hands' own run on 0b5194a01, Dec 11, 2026: the disc 135.1 s, the way out 651.4 s; a headset emulator page file; not run in the lead's clone)
 tests/core/hint-session-emulator.test.mjs 71 s (tools' own run on 499edfd64, Dec 11, 2026: 1 case, 70.97 s; a headset emulator page file on the built site; not run in the lead's clone)
 tests/hands/route-hands.test.ts 46 s (hands' own run on 78a027a12, Dec 11, 2026: 12 cases, 45.5 s whole, the take once in node 42.5 s)
+src/scenes/escape/gap-angles.test.ts 35 s (far's own run on 6b0963ac3, Dec 11, 2026: 5 cases, about 35 s)

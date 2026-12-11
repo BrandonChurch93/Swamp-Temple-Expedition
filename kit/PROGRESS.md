@@ -3094,6 +3094,7 @@ none
 - Dec 11, 2026, 2:58 AM MT: Landed, by addendum 019: batch 96, agent/hero-sunken 1f17c4e74 merged into main: hero's sunken head, broken plank and pale roots under the flooded room's water as built pieces, first pass, unjudged
 - Dec 11, 2026, 2:59 AM MT: Landed, by addendum 019: batch 97, agent/tools-hint-cite 3ce39078c merged into main: tools' comment in hint-once.test.ts cites the lead's ruling lead-2350 item 3; comment lines only, no case touched
 - Dec 11, 2026, 2:59 AM MT: Landed, by addendum 019: batch 98, agent/roomwater-door-rolls 706ca7c4d merged into main: room waters' list beside the escape's 36: the round door rolls while his feet are in the log run
+- Dec 11, 2026, 3:00 AM MT: Recorded: quick list +1 (doorrolls 18 s), slow list +1 (gap-angles 35 s).
 
 ## From planning (Dec 1, 2026)
 
