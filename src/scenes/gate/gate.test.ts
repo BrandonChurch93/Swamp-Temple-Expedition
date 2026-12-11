@@ -36,7 +36,7 @@ const made = builtByCode();
 const partsFile = json<{ unit: string; parts: PartsRow[] }>('src', 'scenes', UNIT, partsOf.file);
 const door = thingOf(sources, UNIT, 'door');
 const part = partOf(UNIT, door.name);
-/** The parts whose made files are drawn while their row's word waits for the lead's look. None now: the round door left the set in the batch that landed its new take by its script (the deputy's notes n4118 and n4126 of Dec 11, 2026). The look that the lead's note n2940 of Dec 5, 2026, 6:01 AM MT, point 3, names for the door is put off to the quality pass by lead-0630 and the deputy's n4126: owed, not waived. */
+/** The parts whose made files are drawn while their row's word waits for the lead's look. None now: the round door left the set in the batch that landed its new take by its script (the deputy's notes n4118 and n4126 of Dec 11, 2026). The look that the lead's note n2940 of Dec 5, 2026, 6:01 AM MT, point 3, names for the door is put off to the quality pass by lead-0630 and the lead's mail of Dec 11, 2026, 6:42 AM MT (its term 5): owed, not waived. */
 const wordWaits = new Set<string>();
 const travel = door.travel as number[];
 const { fit, turn, letGo } = discRows(world);

@@ -11,7 +11,7 @@
 import { NO_TURN, type BuiltModel, type DrawList, type StandIn } from '../../core/draw.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { buildOf, type UnitBuild } from '../area.ts';
-import { poseOf, shapeOf, thingsOf, type Thing } from '../logrun/blockout.ts';
+import { joinsOf, joinStandIn, poseOf, shapeOf, thingsOf, type Join, type Thing } from '../logrun/blockout.ts';
 import table from '../../../public/models/flooded/models.json';
 import rows from './parts.json';
 
@@ -52,6 +52,16 @@ type MadeBuild = UnitBuild & { models: string; files?: Record<string, string> };
 const thingOf = (sources: WalkSources, part: string): Thing | undefined => thingsOf(sources, UNIT).find((t) => t.part === part);
 
 /**
+ * The joined floor of this room a part is, as the blockout itself finds it, or nothing: where the layout lists no
+ * floor under the room's way, the blockout joins the floors on both sides with a box (`joinsOf`,
+ * src/scenes/logrun/blockout.ts). Never a list typed by hand, never a match on the words of an id; a joined floor
+ * of another room is none of this room's. Its made file is drawn only: what carries the walker stays the box
+ * (the deputy's note n4126 of Dec 11, 2026: "A floor is held to its own box or area of the layout, never left out
+ * of a check"; `made.test.ts` holds the file to that box).
+ */
+const joinOf = (sources: WalkSources, part: string): Join | undefined => joinsOf(sources, UNIT).find((j) => j.part === part);
+
+/**
  * The made shape of one part as the page draws it, moved by `by` from where the bake built it, or nothing where no
  * made file is handed in for the part. A tier that the config names a smaller set for takes the file of the same
  * name from that set.
@@ -66,13 +76,15 @@ export function builtOf(sources: WalkSources, part: string, by: readonly number[
 
 /**
  * A drawing with each stand-in of a thing that a made file is handed in for drawn as that file, moved by what
- * the stand-in is moved from the layout's place. Every other thing is drawn as it was.
+ * the stand-in is moved from the layout's place, and each grey box of a joined floor that a made file is handed
+ * in for drawn as that file, moved likewise. Every other thing is drawn as it was.
  */
 export function withMade(sources: WalkSources, list: DrawList): DrawList {
   return list.map((t) => {
     if (t.is !== 'standin') return t;
     const thing = thingOf(sources, t.part);
-    const at = thing ? poseOf(thing.solid).p : undefined;
+    const join = thing ? undefined : joinOf(sources, t.part);
+    const at = thing ? poseOf(thing.solid).p : join ? joinStandIn(UNIT, join).pose.p : undefined;
     return (at && builtOf(sources, t.part, [t.pose.p[0] - at[0], t.pose.p[1] - at[1], t.pose.p[2] - at[2]])) || t;
   });
 }
@@ -85,6 +97,12 @@ export function greyOf(sources: WalkSources, list: DrawList): DrawList {
   return list.flatMap((t) => {
     if (t.is !== 'model' || t.unit !== UNIT) return [t];
     const thing = thingOf(sources, t.part);
+    const join = thing ? undefined : joinOf(sources, t.part);
+    if (join) {
+      // A joined floor's made file goes back to the blockout's own grey box, moved as the file is moved.
+      const box = joinStandIn(UNIT, join);
+      return [{ ...box, pose: { p: [box.pose.p[0] + t.pose.p[0], box.pose.p[1] + t.pose.p[1], box.pose.p[2] + t.pose.p[2]], q: box.pose.q } }];
+    }
     if (!thing) return [];
     const grey: StandIn = { is: 'standin', part: thing.part, unit: thing.unit, standIn: true, shape: shapeOf(thing.solid), pose: poseOf(thing.solid, t.pose.p) };
     return [grey];
@@ -93,8 +111,8 @@ export function greyOf(sources: WalkSources, list: DrawList): DrawList {
 
 /**
  * The faults of the made shapes as drawn: each part that a made file is handed in for is drawn once, as that file
- * and as no stand-in, with no turn, from the file the table names; it is a thing of the layout; and no made shape
- * is drawn that is not handed in.
+ * and as no stand-in, with no turn, from the file the table names; it is a thing of the layout, or a floor that
+ * the blockout joins in this room; and no made shape is drawn that is not handed in.
  */
 export function madeFaults(sources: WalkSources, drawn: DrawList): string[] {
   const faults: string[] = [];
@@ -104,7 +122,7 @@ export function madeFaults(sources: WalkSources, drawn: DrawList): string[] {
     const [t] = mine;
     const want = builtOf(sources, row.part)!;
     if (t.is !== 'model' || t.standIn !== readsStandIn(row.part)) { faults.push(`${row.part}: it is not drawn as its made file`); continue; }
-    if (!thingOf(sources, row.part)) faults.push(`${row.part}: it is no thing of the layout`);
+    if (!thingOf(sources, row.part) && !joinOf(sources, row.part)) faults.push(`${row.part}: it is no thing of the layout`);
     if (t.unit !== UNIT) faults.push(`${row.part}: its unit is ${t.unit}, not ${UNIT}`);
     if (t.file !== want.file || JSON.stringify(t.files ?? {}) !== JSON.stringify(want.files)) faults.push(`${row.part}: it is not drawn from the file the table names`);
     if (t.pose.q.some((v, k) => v !== NO_TURN[k])) faults.push(`${row.part}: it is drawn turned`);
