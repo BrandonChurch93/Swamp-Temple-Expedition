@@ -119,15 +119,18 @@ if (flags.escape) {
 if (flags.person) {
   try {
     const list = typeof flags.inputs === 'string' ? flags.inputs : module.wholeListFileOf(root);
+    // --keys: he turns and tilts the view by its four keys alone and keeps his pointer on a page of PERSON_PAGE.
+    const way = flags.keys === true ? { keys: { pageWidthPx: module.PERSON_PAGE.widthPx, pageHeightPx: module.PERSON_PAGE.heightPx } } : {};
     if (flags.page === true) {
-      const person = module.personCallsOf(root, list);
+      const person = module.personCallsOf(root, list, way);
       const { drivePage } = await import('./person-page.mjs');
       const lines = [];
       const say = (line) => { lines.push(line); console.log(line); };
       say('WHO walk_builder');
-      say(`COMMAND npm run walk -- --person --page${typeof flags.ticks === 'string' ? ` --ticks ${flags.ticks}` : ''}`);
+      say(`COMMAND npm run walk -- --person${flags.keys === true ? ' --keys' : ''} --page${typeof flags.ticks === 'string' ? ` --ticks ${flags.ticks}` : ''}`);
       say(`TAKE ${list}, sha256 ${person.inputsSha256}; preset ${person.preset}, seed ${person.seed}; ${person.ticks.length} ticks`);
-      for (const line of person.lines.slice(0, 2)) say(line);
+      for (const line of person.lines.filter((l, i) => i < 2 || l.includes('by keys'))) say(line);
+      if (person.run.pointer?.standIn) throw new Error('by keys on a page: the desktop device of this head does not take the four keys of the view yet; the page would walk sideways on ArrowLeft and ArrowRight. By node only until it does.');
       const t0 = Date.now();
       const found = await drivePage({ root, person, say, upTo: typeof flags.ticks === 'string' ? Number(flags.ticks) : person.ticks.length });
       const whole = found.ticks === person.ticks.length && found.differs === null && found.endedIn === person.run.takeEndedIn && person.run.endedIn === person.run.takeEndedIn;
@@ -135,7 +138,7 @@ if (flags.person) {
       say(`walk: person: page: ${found.ticks} of ${person.ticks.length} ticks; the page's walker ${found.differs ? `stood elsewhere than node's at tick ${found.differs.tick}` : 'stood where node\'s stood at every tick read'}; it ended in \`${found.endedIn}\`, the take ends in \`${person.run.takeEndedIn}\`: ${whole ? 'PASS' : 'FAIL'}.`);
       say(`TIME ${((Date.now() - t0) / 1000).toFixed(1)} s for the page, after the follower by node`);
       say(`RC ${whole ? 0 : 1}`);
-      writeJson(resolve(folder, 'person.page.report.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: person.inputsSha256, verdict: whole ? 'PASS' : 'FAIL', found, lines });
+      writeJson(resolve(folder, flags.keys === true ? 'person.keys.page.report.json' : 'person.page.report.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: person.inputsSha256, verdict: whole ? 'PASS' : 'FAIL', found, lines });
       process.exit(whole ? 0 : 1);
     }
     if (typeof flags.pace === 'string') {
@@ -145,8 +148,8 @@ if (flags.person) {
       console.log(`walk: person: the take's list ${list}, sha256 ${slow.inputsSha256}; report in ${relative(root, out)}.`);
       process.exit(slow.verdict === 'PASS' ? 0 : 1);
     }
-    const run = module.runPerson(root, list, {}, flags.lists === true);
-    const out = writeJson(resolve(folder, 'person.report.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: run.inputsSha256, verdict: run.verdict, lists: run.lists, person: run.run });
+    const run = module.runPerson(root, list, way, flags.lists === true);
+    const out = writeJson(resolve(folder, flags.keys === true ? 'person.keys.report.json' : 'person.report.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: run.inputsSha256, verdict: run.verdict, lists: run.lists, person: run.run });
     for (const line of run.lines) console.log(line);
     console.log(`walk: person: the take's list ${list}, sha256 ${run.inputsSha256}; report in ${relative(root, out)}.`);
     process.exit(run.verdict === 'PASS' ? 0 : 1);
