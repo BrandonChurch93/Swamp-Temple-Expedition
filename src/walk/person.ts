@@ -7,7 +7,7 @@
 // is named, and he is set beside the take again (his state made the take's) so that the next state is tried too.
 // What it measures is this follower, tick for tick with the take: a state he does not come to is one THIS way of
 // playing does not reach, and whether a person reaches it some other way is not measured here.
-import { DesktopDevice, keyTurnPerTick, type DesktopNumbers } from '../capture/desktop.ts';
+import { DesktopDevice, LOOK_DOWN_KEY, LOOK_UP_KEY, TURN_LEFT_KEY, TURN_RIGHT_KEY, keyTurnPerTick, type DesktopNumbers } from '../capture/desktop.ts';
 import { HAND_RESTING_PATHS, lookOf } from '../capture/hand-rest.ts';
 import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
 import type { HandName, Stepped, TickInputs, Vec3, World, WorldState } from './contract.ts';
@@ -28,7 +28,21 @@ export const PERSON = {
   aheadTicks: 20,
   /** He walks toward where the take's walker will stand so many ticks on. */
   leadTicks: 10,
+  /**
+   * By keys (PersonWay.keys): the share of half the page that the two hands' aims may take together, to a side or
+   * up and down, with the view laid as the take looks, before he lays the view past the take's look toward the hands.
+   */
+  pointerShare: 0.5,
+  /** By keys: he leaves the view's keys alone while the view is within so many degrees of where he would lay it. */
+  viewSlackDegrees: 3,
+  /** By keys: a hand's bearing from the view counts no farther than this, in degrees, when the view is laid. */
+  wideDegrees: 120,
+  /** By keys: once the hand that does not hold the blade lies this many pixels of the mouse behind, the view's keys rest for a tick and the mouse rights it. */
+  otherBehindPx: 40,
 } as const;
+
+/** The page a person plays on where it does not hold the mouse: its picture, in pixels (the deputy's note n3832). */
+export const PERSON_PAGE = { widthPx: 1280, heightPx: 720 } as const;
 
 /**
  * The numbers of the desktop as the page reads them (src/capture/interface.ts). Where a hand lies that nothing
@@ -59,6 +73,32 @@ export function desktopNumbersOf(world: World): DesktopNumbers {
 
 /** What a broken copy of the person lacks: a mouse with no buttons, a desk with no mouse, a keyboard with no keys to walk. */
 export interface PersonLacks { buttons?: boolean; mouse?: boolean; walkKeys?: boolean }
+
+/**
+ * How he turns and tilts the view. Without `keys`: by the mouse, as on a page that holds it. With `keys`: by the
+ * four keys alone (ArrowLeft and ArrowRight turn, KeyI and KeyK tilt, each by walk.turn.smoothDegreesPerSecond
+ * over the clock's ticks in every tick it is down: engine's choice, notes n3831 and n3832), the mouse moved only
+ * with E or Q held, to aim a hand. On a page that does not hold the mouse the pointer is a place: every aim is a
+ * move of it, so the two hands' aims together are where it stands. He keeps it inside the page: a move that would
+ * carry it out is cut short at the edge, and counted.
+ */
+export interface PersonWay { keys?: { pageWidthPx: number; pageHeightPx: number } }
+/** The four keys of the view, by the keyboard's code: the desktop device's own. */
+export const VIEW_KEYS = { left: TURN_LEFT_KEY, right: TURN_RIGHT_KEY, up: LOOK_UP_KEY, down: LOOK_DOWN_KEY } as const;
+
+/** Where the pointer went on the page in a run by keys. */
+export interface PointerRun {
+  page: [number, number];
+  /** The least and the most of its place, in pixels from the page's left and top; it begins in the middle. */
+  least: [number, number];
+  most: [number, number];
+  /** The ticks in which a move was cut short at the page's edge, and in which states. */
+  heldAtEdge: number;
+  heldIn: Record<string, number>;
+  /** The ticks a key of the view was down. */
+  turnTicks: number;
+  tiltTicks: number;
+}
 
 /** One state of the table as the take came to it, and how the follower fared. */
 export interface PersonState {
@@ -93,6 +133,8 @@ export interface PersonRun {
   /** The farthest his feet stood from the take's, in metres, and the tick. */
   farthestM: number;
   farthestAtTick: number;
+  /** By keys: where his pointer went. */
+  pointer?: PointerRun;
   /** The ticks at which his feet first stood farther from the take's than he runs after (PERSON.runBehindM), each time, with where he stood. */
   fellBehind: { tick: number; feet: Vec3; inState: string }[];
   /** At the ticks a hand of the take closed or opened: the farthest his hand stood from the take's, in metres. */
@@ -152,9 +194,35 @@ class Follower {
   callsDone(): DeviceCall[] {
     return this.device.calls.splice(0);
   }
-  constructor(private readonly world: World, private readonly n: DesktopNumbers, private readonly lacks: PersonLacks) {
-    this.device = new Tapped(n);
+  /** By keys: the degrees a key of the view turns or tilts in a tick. */
+  private readonly stepDeg: number;
+  /** By keys: whether he is turning, and tilting, the view to carry the hands. */
+  private carries: [boolean, boolean] = [false, false];
+  /** The hand the config gives the blade. */
+  private readonly bladeHand: HandName;
+  /** By keys: where the pointer is on the page, and what it did. */
+  private pointer: [number, number] = [0, 0];
+  readonly pointerRun: PointerRun | null = null;
+  constructor(private readonly world: World, private readonly n: DesktopNumbers, private readonly lacks: PersonLacks & PersonWay) {
+    this.stepDeg = n.keyTurnDegreesPerTick ?? 0;
+    const blade = (world.sources.config as unknown as { hands: { items: Record<string, { hand?: string }> } }).hands.items.machete?.hand;
+    this.bladeHand = blade === 'other' ? 'other' : 'main';
+    if (lacks.keys) {
+      const page: [number, number] = [lacks.keys.pageWidthPx, lacks.keys.pageHeightPx];
+      this.pointerRun = { page, least: [page[0] / 2, page[1] / 2], most: [page[0] / 2, page[1] / 2], heldAtEdge: 0, heldIn: {}, turnTicks: 0, tiltTicks: 0 };
+    }
+    this.device = this.made();
     this.touch();
+  }
+
+  /** A new device; by keys, with the pointer in the middle of the page. */
+  private made(): Tapped {
+    const device = new Tapped(this.n);
+    if (this.pointerRun) {
+      this.pointer = [this.pointerRun.page[0] / 2, this.pointerRun.page[1] / 2];
+      this.carries = [false, false];
+    }
+    return device;
   }
 
   /**
@@ -178,12 +246,13 @@ class Follower {
 
   /** A new device, its head tilted as the walker's is and its hands closed as his are: after he is set beside the take. */
   fresh(state: WorldState): void {
-    this.device = new Tapped(this.n);
+    this.device = this.made();
     this.takeStood = null;
     this.cameUp = false;
     this.touch();
     const pitch = lookOf(state.walker.head.q).pitchDeg;
-    this.device.mouseMove(0, -Math.round(pitch / this.n.mouseDegreesPerPixel) || 0);
+    // By keys the mouse tilts nothing: his head looks straight ahead again, and the keys tilt it from there.
+    if (!this.pointerRun) this.device.mouseMove(0, -Math.round(pitch / this.n.mouseDegreesPerPixel) || 0);
     for (const hand of HANDS) if (state.walker.grip[hand]) this.device.press(BUTTON[hand]);
   }
 
@@ -192,7 +261,7 @@ class Follower {
   }
 
   /** The aim that lays a hand nearest a point of the world, for a head at this height over his feet. */
-  private aimFor(hand: HandName, state: WorldState, yawDeg: number, headUpM: number, viewPitchDeg: number, at: Vec3): { aim: Aim; shortM: number } {
+  private aimFor(hand: HandName, state: WorldState, yawDeg: number, headUpM: number, viewPitchDeg: number, at: Vec3): { aim: Aim; shortM: number; wideYawDeg: number } {
     const w = state.walker;
     const right = (hand === 'main') === (MAIN_HAND_SIDE === 'right');
     const side = right ? this.n.handSideM : -this.n.handSideM;
@@ -214,11 +283,13 @@ class Follower {
     const aim: Aim = { yawDeg: wantYaw, pitchDeg: clampTo(wantPitch - viewPitchDeg, -limit, limit), reachM };
     const pitch = clampTo(viewPitchDeg + aim.pitchDeg, -limit, limit) * RAD;
     const got: Vec3 = [-Math.sin(wantYaw * RAD) * Math.cos(pitch) * reachM, Math.sin(pitch) * reachM, -Math.cos(wantYaw * RAD) * Math.cos(pitch) * reachM];
-    return { aim, shortM: Math.hypot(got[0] - x, got[1] - v[1], got[2] - z) };
+    return { aim, shortM: Math.hypot(got[0] - x, got[1] - v[1], got[2] - z), wideYawDeg: far < 1e-9 ? 0 : Math.atan2(-x, -z) / RAD };
   }
 
   /** Where the take's walker stood a tick ago. */
   private takeStood: Vec3 | null = null;
+  /** By keys: the view's keys rested in the tick before, for the hand that does not hold the blade. */
+  private rested = false;
   /** True once he has come up to a walker of the take who stands: he stands too, until that one walks again. */
   private cameUp = false;
   /** The way he walked last: forward and to his right. */
@@ -231,7 +302,7 @@ class Follower {
   }
 
   /** The inputs of his next tick, out of the device: toward where the take's walker stands now. */
-  inputs(mine: WorldState, take: WorldState, takeInputs: TickInputs, soon: TickInputs): TickInputs {
+  inputs(mine: WorldState, take: WorldState, takeInputs: TickInputs, soon: TickInputs, later: readonly Stepped[] = []): TickInputs {
     const n = this.n;
     const [me, him] = [mine.walker, take.walker];
     const cap = PERSON.mousePixelsPerTick;
@@ -265,10 +336,67 @@ class Follower {
       viewYaw = look.yawDeg + off - Math.round(off / 45) * 45;
     }
 
-    // The mouse: what is farthest off gets it this tick, the view or one hand.
-    const viewPx = [-wrap(viewYaw - myYaw) / n.mouseDegreesPerPixel, -(Math.min(n.pitchLimitDegrees, Math.max(-n.pitchLimitDegrees, look.pitchDeg)) - this.inner.pitchDeg) / n.mouseDegreesPerPixel];
+    // By keys: the view is turned and tilted by its four keys, and by them alone. He lays it as the take looks, as
+    // fast as the keys turn: the hands then lie before him as they lay before the take's walker, and their two
+    // aims together, which are where the pointer stands on the page, stay near its middle. Where the two aims
+    // together would still take more than his share of the page, he lays the view past the take's look by half
+    // of what is over, toward the hands. He leaves the keys alone while the view is within his slack of that.
+    // A key of the view turns both hands with it and the mouse rights one hand in a tick: so in a tick a key of the
+    // view acts the mouse goes to the blade's hand, which then never moves but as the take's does (a hand that
+    // jumps with the view would count as swung); the other hand waits, and once it lies too far behind the keys
+    // rest for a tick and the mouse rights it.
+    const limitTo = (value: number): number => Math.min(n.pitchLimitDegrees, Math.max(-n.pitchLimitDegrees, value));
+    let keyTurned = 0;
+    let [aimYaw, aimPitch] = [myYaw, this.inner.pitchDeg];
+    let viewKeyActs = false;
+    const run = this.pointerRun;
+    if (run) {
+      const half = [(run.page[0] / 2) * n.mouseDegreesPerPixel, (run.page[1] / 2) * n.mouseDegreesPerPixel];
+      const myPitch = this.inner.pitchDeg;
+      // The two aims together, were the view laid as the take looks.
+      const takePitch = limitTo(look.pitchDeg);
+      const sum = [0, 0];
+      for (const hand of HANDS) {
+        const a = this.aimFor(hand, mine, look.yawDeg, headUp, takePitch, him.hands[hand].p);
+        sum[0] += Math.min(PERSON.wideDegrees, Math.max(-PERSON.wideDegrees, a.wideYawDeg));
+        sum[1] += a.aim.pitchDeg;
+      }
+      const share = PERSON.pointerShare;
+      const past = sum.map((both, i) => (Math.sign(both) * Math.max(0, Math.abs(both) - share * half[i])) / 2);
+      const off = [wrap(look.yawDeg + past[0] - myYaw), limitTo(takePitch + past[1]) - myPitch];
+      const slack = PERSON.viewSlackDegrees;
+      for (const i of [0, 1]) {
+        if (Math.abs(off[i]) > slack) this.carries[i] = true;
+        if (Math.abs(off[i]) <= this.stepDeg / 2) this.carries[i] = false;
+      }
+      // The other hand's place behind, as the view stands now.
+      const other: HandName = this.bladeHand === 'main' ? 'other' : 'main';
+      const behind = (() => {
+        const { aim } = this.aimFor(other, mine, myYaw, headUp, myPitch, him.hands[other].p);
+        const at = this.inner.aim[other];
+        return Math.max(Math.abs(aim.yawDeg - at.yawDeg), Math.abs(aim.pitchDeg - at.pitchDeg)) / n.mouseDegreesPerPixel;
+      })();
+      // The keys rest no two ticks running: a hand the page's edge keeps behind is righted by the view's turn, not by waiting.
+      const rests = !this.rested && (behind > PERSON.otherBehindPx || takeInputs.grip[other] !== this.inner.closed[other] || soon.grip[other] !== this.inner.closed[other]);
+      this.rested = rests;
+      const [left, right] = [!rests && this.carries[0] && off[0] > 0, !rests && this.carries[0] && off[0] < 0];
+      const [up, down] = [!rests && this.carries[1] && off[1] > 0, !rests && this.carries[1] && off[1] < 0];
+      this.key(VIEW_KEYS.left, left);
+      this.key(VIEW_KEYS.right, right);
+      this.key(VIEW_KEYS.up, up);
+      this.key(VIEW_KEYS.down, down);
+      if (left || right) run.turnTicks += 1;
+      if (up || down) run.tiltTicks += 1;
+      viewKeyActs = left || right || up || down;
+      keyTurned = left ? this.stepDeg : right ? -this.stepDeg : 0;
+      aimYaw = myYaw + keyTurned;
+      aimPitch = limitTo(myPitch + (up ? this.stepDeg : down ? -this.stepDeg : 0));
+    }
+
+    // The mouse: what is farthest off gets it this tick, the view or one hand. By keys it has the hands alone.
+    const viewPx = run ? [0, 0] : [-wrap(viewYaw - myYaw) / n.mouseDegreesPerPixel, -(limitTo(look.pitchDeg) - this.inner.pitchDeg) / n.mouseDegreesPerPixel];
     const wants = HANDS.map((hand) => {
-      const { aim } = this.aimFor(hand, mine, myYaw, headUp, this.inner.pitchDeg, him.hands[hand].p);
+      const { aim } = this.aimFor(hand, mine, aimYaw, headUp, aimPitch, him.hands[hand].p);
       const now = this.inner.aim[hand];
       const px = [-(aim.yawDeg - now.yawDeg) / n.mouseDegreesPerPixel, -(aim.pitchDeg - now.pitchDeg) / n.mouseDegreesPerPixel];
       const notches = Math.round((aim.reachM - now.reachM) / n.handWheelStepM);
@@ -277,23 +405,38 @@ class Follower {
       return { hand, px, notches, far: Math.max(Math.abs(px[0]), Math.abs(px[1])) + Math.abs(notches) * 10 + (due ? 1e6 : 0) };
     });
     const viewFar = Math.max(Math.abs(viewPx[0]), Math.abs(viewPx[1]));
-    const first = wants[0].far >= wants[1].far ? wants[0] : wants[1];
+    const blade = wants[HANDS.indexOf(this.bladeHand)];
+    const first = viewKeyActs && blade.far >= 1 ? blade : wants[0].far >= wants[1].far ? wants[0] : wants[1];
     const moved = (px: number[]): [number, number] => {
       const most = Math.max(Math.abs(px[0]), Math.abs(px[1]));
       const scale = most > cap ? cap / most : 1;
       return [Math.round(px[0] * scale), Math.round(px[1] * scale)];
     };
-    let turned = 0;
+    let turned = keyTurned;
     if (this.lacks.mouse) {
       // No mouse: nothing turns and no hand is aimed.
     } else if (first.far > viewFar && first.far >= 1) {
       this.key(AIM_KEY[first.hand], true);
-      const [dx, dy] = moved(first.px);
+      let [dx, dy] = moved(first.px);
+      if (run) {
+        // The pointer stays on the page: a move that would carry it out ends at the edge.
+        const to: [number, number] = [Math.min(run.page[0] - 1, Math.max(0, this.pointer[0] + dx)), Math.min(run.page[1] - 1, Math.max(0, this.pointer[1] + dy))];
+        if (to[0] !== this.pointer[0] + dx || to[1] !== this.pointer[1] + dy) {
+          run.heldAtEdge += 1;
+          run.heldIn[me.table.at] = (run.heldIn[me.table.at] ?? 0) + 1;
+        }
+        [dx, dy] = [to[0] - this.pointer[0], to[1] - this.pointer[1]];
+        this.pointer = to;
+        run.least = [Math.min(run.least[0], to[0]), Math.min(run.least[1], to[1])];
+        run.most = [Math.max(run.most[0], to[0]), Math.max(run.most[1], to[1])];
+      }
       this.device.mouseMove(dx, dy);
       const turn = Math.sign(first.notches) * Math.min(Math.abs(first.notches), PERSON.wheelNotchesPerTick);
       // The wheel away from him reaches farther: a negative deltaY.
       for (let k = 0; k < Math.abs(turn); k++) this.device.wheel(-Math.sign(turn));
       this.key(AIM_KEY[first.hand], false);
+    } else if (run) {
+      for (const hand of HANDS) this.key(AIM_KEY[hand], false);
     } else {
       for (const hand of HANDS) this.key(AIM_KEY[hand], false);
       const [dx, dy] = moved(viewPx);
@@ -337,7 +480,7 @@ class Follower {
  * The take played, and the follower beside it. `inputs` are the inputs of every tick of the take, in order, from
  * the take's preset and seed.
  */
-export function personFollows(world: World, seed: number, preset: string, inputs: readonly TickInputs[], lacks: PersonLacks = {}, watch?: (take: Stepped, his: Stepped, given: TickInputs, hisInputs: TickInputs, calls: DeviceCall[]) => void): PersonRun {
+export function personFollows(world: World, seed: number, preset: string, inputs: readonly TickInputs[], lacks: PersonLacks & PersonWay = {}, watch?: (take: Stepped, his: Stepped, given: TickInputs, hisInputs: TickInputs, calls: DeviceCall[]) => void): PersonRun {
   const n = desktopNumbersOf(world);
   const follower = new Follower(world, n, lacks);
   let take = makeState(world, seed, preset);
@@ -367,8 +510,16 @@ export function personFollows(world: World, seed: number, preset: string, inputs
   /** His set-backs the take has not had yet, and the take's he has not had yet. */
   const early: { tick: number; id: string; cause: number; inState: string }[] = [];
   const late: { tick: number; id: string }[] = [];
+  /** The take's ticks to come, stepped ahead of his: what he looks ahead to where he goes by keys. */
+  const later: Stepped[] = [];
+  let aheadOf = take;
   inputs.forEach((given, k) => {
-    const takeStepped = stepState(world, take, given);
+    while (later.length < 1 && k + later.length < inputs.length) {
+      const next = stepState(world, aheadOf, inputs[k + later.length]);
+      aheadOf = next.state;
+      later.push(next);
+    }
+    const takeStepped = later.shift() as Stepped;
     take = takeStepped.state;
     if (at(take) !== states[states.length - 1].state) {
       const row: PersonState = { state: at(take), takeTick: take.tick, personTick: null, by: 'person' };
@@ -390,7 +541,7 @@ export function personFollows(world: World, seed: number, preset: string, inputs
     const was = at(mine);
     // Where the take was just set back and he was not yet, he does what he did: his keys stay as they are, as the
     // take's walker went on into what set him back. He follows again once he is set back too.
-    const hisInputs = late.length > 0 ? follower.goesOn(wasWalking) : follower.inputs(mine, take, given, inputs[Math.min(inputs.length - 1, k + PERSON.aheadTicks)]);
+    const hisInputs = late.length > 0 ? follower.goesOn(wasWalking) : follower.inputs(mine, take, given, inputs[Math.min(inputs.length - 1, k + PERSON.aheadTicks)], later);
     const stepped = stepState(world, mine, hisInputs);
     mine = stepped.state;
     watch?.(takeStepped, stepped, given, hisInputs, follower.callsDone());
@@ -460,6 +611,7 @@ export function personFollows(world: World, seed: number, preset: string, inputs
   run.neverInTake = allStates(world.table).map((row) => row.id).filter((id) => !stood.has(id));
   run.endedIn = at(mine);
   run.takeEndedIn = at(take);
+  if (follower.pointerRun) run.pointer = follower.pointerRun;
   return run;
 }
 
@@ -472,6 +624,12 @@ export function personLines(run: PersonRun): string[] {
     `walk: person: he was set beside the take ${run.setBeside} times; set back with the take ${run.setBacksBoth} times, where the take was not ${run.setBacks.length} times, not where the take was ${run.notSetBack.length} times; astray ${run.astray.length} times; refused by the table ${run.refused} times; he ended in \`${run.endedIn}\`.`,
     `walk: person: his feet stood ${run.farthestM.toFixed(3)} m from the take's at the farthest (tick ${run.farthestAtTick}); at the ${run.gripChanges} ticks a hand of the take closed or opened his hand stood ${run.gripFarthestM.toFixed(3)} m from the take's at the farthest (tick ${run.gripFarthestAtTick}).`,
   ];
+  const p = run.pointer;
+  if (p) {
+    const held = Object.entries(p.heldIn).map(([state, ticks]) => `\`${state}\` ${ticks}`).join(', ');
+    out.push(`walk: person: by keys: the view turned by ${VIEW_KEYS.left} and ${VIEW_KEYS.right} in ${p.turnTicks} ticks and tilted by ${VIEW_KEYS.up} and ${VIEW_KEYS.down} in ${p.tiltTicks} (the desktop device\'s own keys); the mouse moved only with E or Q held.`);
+    out.push(`walk: person: by keys: on a page of ${p.page[0]} by ${p.page[1]} pixels his pointer began in the middle and went from ${p.least[0]} to ${p.most[0]} across and from ${p.least[1]} to ${p.most[1]} down; a move was cut short at the page's edge in ${p.heldAtEdge} ticks${held ? ` (${held})` : ''}.`);
+  }
   if (run.neverInTake.length > 0) out.push(`walk: person: ${run.neverInTake.length} states of the table the take never stands in: ${run.neverInTake.join(', ')}.`);
   for (const s of only) out.push(`walk: person: TAKE ONLY \`${s.state}\` (the take's tick ${s.takeTick}): ${s.why}.`);
   return out;
