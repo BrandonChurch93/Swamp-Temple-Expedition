@@ -643,20 +643,14 @@ try {
           await page.keyboard.up('ArrowLeft');
           const e = await after(3, 10000);
           log(`CIRCLE by ArrowLeft held: ${sum.toFixed(1)} degrees to the left in ${n.tick - a.tick} ticks (${(sum / Math.max(1, n.tick - a.tick)).toFixed(2)} a tick): yaw ${a.yaw.toFixed(2)} -> ${e.yaw.toFixed(2)}; a full circle: ${sum >= 360 ? 'YES' : 'NO'}`);
-          // The pointer out of the frame downwards, 200 px along under it over the empty outer page, and in again there.
-          const to = mx + 200 <= W - 4 ? mx + 200 : mx - 200;
-          await page.mouse.move(mx, FRAME_H + 40); await page.mouse.move(to, FRAME_H + 40);
-          const out = await after(3, 10000);
-          await page.mouse.move(to, my);
-          const back = await after(3, 10000);
-          log(`POINTER out of the frame at ${mx.toFixed(0)} px and in again at ${to.toFixed(0)} px: yaw ${e.yaw.toFixed(3)} before, ${out.yaw.toFixed(3)} while it was out, ${back.yaw.toFixed(3)} after it came back: ${Math.abs(wrap(back.yaw - e.yaw)) < 0.01 ? 'UNCHANGED' : `CHANGED by ${wrap(back.yaw - e.yaw).toFixed(2)} degrees`}`);
-          mx = to;
-          // The same again, out downwards and in again at the very same place.
+          // The pointer out of the frame and back. The deputy's note n3903 (9:24 PM MT, Dec 10): the driver's mouse in a sandboxed frame tells the frame nothing of its leaving, so a
+          // coming in aside turns the view by the way between, which a display's own pointer does not (engine's measurement). So the driver's mouse is brought in where it left.
+          log(`POINTER: the driver's mouse goes out of the frame downwards at ${mx.toFixed(0)} px and is brought in again where it left, at the same ${mx.toFixed(0)}, ${my} (n3903); no coming in aside is made`);
           const b0 = await after(2, 10000);
           await page.mouse.move(mx, FRAME_H + 40); const out2 = await after(3, 10000);
           await page.mouse.move(mx, my); const back2 = await after(3, 10000);
           log(`POINTER out of the frame at ${mx.toFixed(0)} px and in again at the same ${mx.toFixed(0)} px: yaw ${b0.yaw.toFixed(3)} before, ${out2.yaw.toFixed(3)} while it was out, ${back2.yaw.toFixed(3)} after it came back: ${Math.abs(wrap(back2.yaw - b0.yaw)) < 0.01 ? 'UNCHANGED' : `CHANGED by ${wrap(back2.yaw - b0.yaw).toFixed(2)} degrees`}; head tilted ${lookPitch(b0.headQ).toFixed(2)} before, ${lookPitch(back2.headQ).toFixed(2)} after`);
-          result.circle = { degrees: sum, ticks: n.tick - a.tick, yawBefore: e.yaw, yawAfter: back.yaw };
+          result.circle = { degrees: sum, ticks: n.tick - a.tick, yawBefore: b0.yaw, yawAfter: back2.yaw };
         }
       }
       const end = await hs();
