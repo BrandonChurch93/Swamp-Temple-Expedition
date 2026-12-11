@@ -1,0 +1,11 @@
+WHO walk_builder
+HEAD 16818412dd633371241343d9b490fec6c9bf3cff (main 16818412d; probe out/work/n3784/landing-keys-probe.ts, git-ignored)
+COMMAND node out/work/n3784/run.mjs out/work/n3784/landing-keys-probe.ts rest
+the take: machete in the main hand at tick 1766; that hand at 3.787, 0.670, 64.386; feet at 3.281, -0.700, 64.146
+the take: lantern in the other hand at tick 2017; that hand at 3.584, 0.152, 64.284; feet at 3.077, -0.700, 64.052
+the take: out of the landing's two states (in landing.run) at tick 2499
+the person: machete: stood 0.015 m from the take's feet; view laid at yaw -90.5, tilt -15.0; the main hand left at rest (0.45 m ahead), 0.071 m from where the take's hand closed (hands.build.reachM 0.35); button 0 pressed; machete TAKEN (table: hand), his tick 697
+the person: lantern: stood 0.014 m from the take's feet; view laid at yaw -138.5, tilt -52.5; the other hand left at rest (0.45 m ahead), 0.368 m from where the take's hand closed (hands.build.reachM 0.35); button 2 pressed; lantern NOT taken (table: found), his tick 860
+the person: ended in landing.run at his tick 1030 with machete hand, lantern found
+the person: the mouse moved 0 px (never); 160 key changes; the view's keys down 89 ticks to turn, 35 to tilt; 0 notches of the wheel; 2 presses of a button; the view's keys: a stand-in with engine's stated sums
+RC 1
