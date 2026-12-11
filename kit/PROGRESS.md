@@ -3129,6 +3129,7 @@ none
 - Dec 11, 2026, 5:54 AM MT: Landed, by addendum 019: batch 115, agent/roomwater-rising-more 4b0b01740 merged into main: room waters' additions to the escape test's parts case: four lines in, none out
 - Dec 11, 2026, 5:55 AM MT: Landed, by addendum 019: batch 116, agent/core-particles 73e6fecd4 merged into main: engine's particle kind, tests by additions; the register's sum of draw.ts by the parts tool
 - Dec 11, 2026, 5:55 AM MT: Landed, by addendum 019: batch 117, agent/scenes-far-gap-corner-mend f753e0eb1 merged into main: far's mend of the corner beside the round door's gap: the stops that lead are asked first
+- Dec 11, 2026, 5:56 AM MT: Recorded: the lists grown by gap-leads, gap-corner, person-coarse and particles' test files; a file of 20 s or more stands in the slow set with its seconds.
 
 ## From planning (Dec 1, 2026)
 
