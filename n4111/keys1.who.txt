@@ -1,0 +1,12 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 2ef19f1c03712d01b45c7342d2603eef3b01b74b on agent/scenes-far-play (origin/main: 2ef19f1c03712d01b45c7342d2603eef3b01b74b)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4111 N3848_OUT=/home/user/workspace/ste/out/work/n4111 npx vitest run tests/zz-n4111-keys.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4111/keys1.raw.log 2>&1
+scratch cases copied in for the run: zz-n4111-keys.test.ts
+processes of earlier starts alive (pgrep count): 0
+free before: 890 MB
+git status --short before: ?? node_modules;?? tests/zz-n4111-keys.test.ts;
+START: 6:11:20 AM MT, Dec 11, 2026
+RC: 0
+END: 6:14:22 AM MT, Dec 11, 2026
+free after: 890 MB
+git status --short after: ?? node_modules;

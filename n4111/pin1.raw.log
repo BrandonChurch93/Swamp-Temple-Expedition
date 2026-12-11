@@ -1,0 +1,37 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/sideroom/wall-ends.test.ts[2m > [22m[2mthe ends of walls at the narrow places of the flooded room and the side room: a walker who presses on stands there (OPEN, the deputy's note n4111)[2m > [22m[2mstands at the end: half a body from the corner of the box, which is the nearest of it
+[22m[39mWALL END the cell's doorway, the jamb on the north side ("Jamb, left of the camera", corner [-5.200, -36.250]): from [-4.8, -1, -36.5] at heading 110: stands true at [-5.065, -1.000, -36.404], 0.2048 m from the corner (the box 0.2048 m off); round the corner, 61 degrees off his heading, one tick takes him 0.0217 m of 0.0217; freed by KeyA
+WALL END the cell's doorway, the jamb on the south side ("Jamb, right of the camera", corner [-5.200, -37.150]): from [-4.8, -1, -36.9] at heading 70: stands true at [-5.065, -0.845, -36.996], 0.2048 m from the corner (the box 0.2048 m off); round the corner, 61 degrees off his heading, one tick takes him 0.0217 m of 0.0217; freed by KeyA
+WALL END the doorway of the flooded room, the end of the passage's north wall ("Side passage wall, north", corner [-2.650, -36.200]): from [-2.2, -2.2, -36.5] at heading 110: stands true at [-2.549, -2.200, -36.373], 0.2001 m from the corner (the box 0.2001 m off); round the corner, 50 degrees off his heading, one tick takes him 0.0117 m of 0.0217; freed by KeyD
+WALL END the doorway of the flooded room, the end of the passage's south wall ("Side passage wall, south", corner [-2.650, -37.200]): from [-2.2, -2.2, -36.9] at heading 70: stands true at [-2.549, -2.200, -37.027], 0.2001 m from the corner (the box 0.2001 m off); round the corner, 50 degrees off his heading, one tick takes him 0.0117 m of 0.0217; freed by KeyA
+WALL END the far door, the end of the back wall on its left ("Back wall, left of the far door", corner [-0.700, -38.900]): from [-0.2, -2.2, -38.6] at heading 65: stands true at [-0.547, -2.200, -38.767], 0.2025 m from the corner (the box 0.2025 m off); round the corner, 74 degrees off his heading, one tick takes him 0.0117 m of 0.0217; freed by KeyA
+WALL END the ledge, the carved head that stands out of the right wall ("Carved head on the right wall, near (no ring)", corner [1.700, -35.500]): from [1.2, -2.2, -34.1] at heading -20: stands true at [1.658, -2.200, -35.304], 0.2000 m from the corner (the box 0.2000 m off); round the corner, 82 degrees off his heading, one tick takes him 0.0117 m of 0.0217; freed by KeyA
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/sideroom/wall-ends.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 10[2mms[22m[39m
+     [32m✓[39m stands at the end: half a body from the corner of the box, which is the nearest of it[32m 4[2mms[22m[39m
+[31m     [31m×[31m the way round the corner is free there, and within 80 degrees of his heading: one tick of W along it moves him a tick's whole move[39m[32m 4[2mms[22m[39m
+     [32m✓[39m no trap: a sidestep and W free him at each[32m 1[2mms[22m[39m
+     [32m✓[39m the jambs of the cell's doorway stand inside the lines of the passage's walls, and the ends of those walls inside the doorway of the flooded room[32m 0[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/sideroom/wall-ends.test.ts[2m > [22mthe ends of walls at the narrow places of the flooded room and the side room: a walker who presses on stands there (OPEN, the deputy's note n4111)[2m > [22mthe way round the corner is free there, and within 80 degrees of his heading: one tick of W along it moves him a tick's whole move
+[31m[1mAssertionError[22m: the doorway of the flooded room, the end of the passage's north wall ("Side passage wall, north", corner [-2.650, -36.200]): from [-2.2, -2.2, -36.5] at heading 110: stands true at [-2.549, -2.200, -36.373], 0.2001 m from the corner (the box 0.2001 m off); round the corner, 50 degrees off his heading, one tick takes him 0.0117 m of 0.0217; freed by KeyD: expected 0.011666666666665784 to be greater than 0.0195[39m
+[36m [2m❯[22m src/scenes/sideroom/wall-ends.test.ts:[2m139:33[22m[39m
+    [90m137|[39m     [35mfor[39m ([35mconst[39m x [35mof[39m walks) {
+    [90m138|[39m       [34mexpect[39m(x[33m.[39mroundDeg[33m,[39m [34mtold[39m(x))[33m.[39m[34mtoBeLessThan[39m([34m80[39m)[33m;[39m
+    [90m139|[39m       [34mexpect[39m(x[33m.[39mroundM[33m,[39m [34mtold[39m(x))[33m.[39m[34mtoBeGreaterThan[39m([34m0.9[39m [33m*[39m tickM)[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m140|[39m     }
+    [90m141|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 13:31:47
+[2m   Duration [22m 2.83s[2m (transform 648ms, setup 0ms, import 2.58s, tests 10ms, environment 0ms)[22m
+

@@ -1,0 +1,11 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/zz-n4111-keys2.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 177049[2mms[22m[39m
+   [33m[2m✓[22m[39m walks on by W from the take's way at headings off it [33m 177047[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 13:17:03
+[2m   Duration [22m 179.59s[2m (transform 953ms, setup 0ms, import 2.31s, tests 177.05s, environment 0ms)[22m
+

@@ -1,0 +1,5 @@
+the take: 41152 ticks, 284.4 m of ground covered; units flooded, sideroom, heart, escape; a place every 0.5 m, the place ahead 1.5 m on, headings to 60 degrees off, 10 apart, W held 10 s at the most
+flooded: 3923 ticks of the take, 17.5 m covered, 34 places walked from, 0 places with no way on within 20 s (the take stands or acts there)
+sideroom: 2917 ticks of the take, 6.4 m covered, 11 places walked from, 12 places with no way on within 20 s (the take stands or acts there)
+heart: 2666 ticks of the take, 6.5 m covered, 10 places walked from, 14 places with no way on within 20 s (the take stands or acts there)
+escape: 6880 ticks of the take, 99.2 m covered, 192 places walked from, 11 places with no way on within 20 s (the take stands or acts there)

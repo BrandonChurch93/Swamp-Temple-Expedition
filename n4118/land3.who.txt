@@ -1,0 +1,12 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 85e588b161d8ba2f62220f1f814859530dac01df on agent/scenes-far-bake; git status --short: ?? pipeline/blender/sideroom/landing-shapes.py;?? pipeline/blender/sideroom/landing.sh;
+COMMAND: bash pipeline/blender/sideroom/landing.sh /home/user/workspace/ste /home/user/workspace/ste/out/work/n4118/land3.tree /home/user/workspace/ste/out/work/n4118/land3 /home/user/tools-far/blender-4.5.17-linux-x64/blender (in out/work/wt-bake); env LANDING_NEAR= TAKE_OF=
+processes of earlier starts alive (pgrep count): 0
+free before: 864 MB
+START: 6:41:00 AM MT, Dec 11, 2026
+RC: 0
+END: 6:41:33 AM MT, Dec 11, 2026
+free after: 851 MB
+written: 20 files, 14 MB
+180260 8af332b9033181f493afc214407ca99d0631834e9d51ac9f54121655d99b28c2 land3/side-passage-landing.glb
+24032 89f376128be23f374fa84bd3e261c5609676b78fc0004b6f187f9e2828343af6 land3/rough/side-passage-landing.glb
