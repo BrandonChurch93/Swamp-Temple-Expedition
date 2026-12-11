@@ -1,0 +1,52 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-turn-alone, HEAD d80aab65f7dcf49cdc5a31a365cc29f51184e9f2
+tree against that head (git status --short, whole; nothing listed = equal):  M README.md; M src/capture/desktop.ts;?? node_modules;?? references;
+when: started 7:13:41 PM MT, Dec 10; ended 7:13:43 PM MT, Dec 10
+what: n3831, the four keys: the change, before its commit: the tilt case, the turn case, the desktop cases, the focus case, the papers
+command: npx vitest run tests/core/look-keys.test.ts tests/core/turn-keys.test.ts tests/core/desktop.test.ts tests/core/desktop-focus.test.ts tests/core/papers.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/papers.test.ts (7 tests | 1 failed) 39ms
+     ✓ are there, each with a heading and words under it 3ms
+     ✓ name no command that package.json lacks 3ms
+     × README.md names every command of package.json, and says which planned ones are not there 7ms
+     ✓ README.md names the four modes and the five parameters of the review menu, each with an example 1ms
+     ✓ CREDITS.md gives each package in the version package-lock.json holds, and names every package package.json asks for 3ms
+     ✓ README.md gives the figures of the config and the lists of the page as those files hold them 1ms
+     ✓ QUEST.md gives the figures of the config as config/showcase.json holds them 19ms
+ ✓ |others| tests/core/turn-keys.test.ts (7 tests) 23ms
+ ✓ |others| tests/core/look-keys.test.ts (6 tests) 36ms
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 7ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/papers.test.ts > the papers at the root of the repo > README.md names every command of package.json, and says which planned ones are not there
+AssertionError: lockcheck: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/core/papers.test.ts:42:111
+     40|   it('README.md names every command of package.json, and says which pl…
+     41|     const text = read('README.md');
+     42|     for (const name of scripts) expect(text.includes(name === 'test' ?…
+       |                                                                                                               ^
+     43|     const lacking = /Not in `package\.json` today: ([^.]+)\./.exec(tex…
+     44|     expect(lacking).not.toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 33 passed (34)
+   Start at  02:13:42
+   Duration  533ms (transform 193ms, setup 0ms, import 318ms, tests 115ms, environment 0ms)
+
+--- end of output ---

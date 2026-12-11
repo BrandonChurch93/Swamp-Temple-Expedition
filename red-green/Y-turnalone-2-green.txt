@@ -1,0 +1,21 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-turn-alone, HEAD 82565b7f62ebbef18afe8cb5db1b099c566d6505
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:09:59 PM MT, Dec 10; ended 7:10:00 PM MT, Dec 10
+what: n3827, the turning keys alone: the change over main 16818412d: the case, the desktop cases, the focus case
+command: npx vitest run tests/core/turn-keys.test.ts tests/core/desktop.test.ts tests/core/desktop-focus.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 7ms
+ ✓ |others| tests/core/turn-keys.test.ts (7 tests) 24ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 15ms
+
+ Test Files  3 passed (3)
+      Tests  21 passed (21)
+   Start at  02:10:00
+   Duration  322ms (transform 233ms, setup 0ms, import 327ms, tests 47ms, environment 0ms)
+
+--- end of output ---

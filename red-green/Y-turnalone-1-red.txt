@@ -1,0 +1,34 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 66fc7837fca167be56be071de31775eeada5639c
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:09:57 PM MT, Dec 10; ended 7:09:59 PM MT, Dec 10
+what: n3827, the turning keys alone: the case commit over main 16818412d, before the change: it must fail
+command: npx vitest run tests/core/turn-keys.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/turn-keys.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/turn-keys.test.ts [ tests/core/turn-keys.test.ts ]
+TypeError: keyTurnPerTick is not a function
+ ❯ tests/core/turn-keys.test.ts:40:50
+     38|   handRestNearM: engine.desktopHandRestNearM,
+     39| };
+     40| const numbers = { ...old, keyTurnDegreesPerTick: keyTurnPerTick(RATE, …
+       |                                                  ^
+     41| const device = () => new DesktopDevice(numbers);
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  02:09:59
+   Duration  299ms (transform 91ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+--- end of output ---

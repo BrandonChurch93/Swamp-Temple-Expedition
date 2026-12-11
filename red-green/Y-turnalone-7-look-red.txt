@@ -1,0 +1,91 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-turn-alone, HEAD d80aab65f7dcf49cdc5a31a365cc29f51184e9f2
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:13:24 PM MT, Dec 10; ended 7:13:25 PM MT, Dec 10
+what: n3831, the tilt keys: the case commit, before the change: it must fail
+command: npx vitest run tests/core/look-keys.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/look-keys.test.ts (6 tests | 4 failed) 17ms
+     × reads the stops the mouse has and the rate the turn keys have, and the two stand in the config 6ms
+     × the up key tilts the head up by the rate over the tick rate at every tick it is held, as the mouse does by as many degrees, and the down key down 3ms
+     × a key held stops where the mouse stops, up and down, and comes back from there 4ms
+     ✓ turns nobody and walks nobody: the tilt keys leave the turn and the steps of the tick alone 1ms
+     ✓ a device made without the number tilts by no key: the mouse alone, as before 1ms
+     × has one line in the list of keys, in plain words, and README.md has it 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/look-keys.test.ts > tilting the head by keys at a desktop > reads the stops the mouse has and the rate the turn keys have, and the two stand in the config
+AssertionError: expected undefined not to be undefined // Object.is equality
+ ❯ tests/core/look-keys.test.ts:62:29
+     60|     expect(LIMIT).toBeGreaterThan(STEP);
+     61|     expect(PER_PIXEL).toBeGreaterThan(0);
+     62|     expect(LOOK_UP_KEY).not.toBe(LOOK_DOWN_KEY);
+       |                             ^
+     63|   });
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |others| tests/core/look-keys.test.ts > tilting the head by keys at a desktop > the up key tilts the head up by the rate over the tick rate at every tick it is held, as the mouse does by as many degrees, and the down key down
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/core/look-keys.test.ts:67:38
+     65|   it('the up key tilts the head up by the rate over the tick rate at e…
+     66|     const d = device();
+     67|     expect(d.key(LOOK_UP_KEY, true)).toBe(true);
+       |                                      ^
+     68|     expect(d.touched).toBe(true);
+     69|     for (let i = 1; i <= 5; i += 1) same(d.take(), byMouse(i * STEP));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |others| tests/core/look-keys.test.ts > tilting the head by keys at a desktop > a key held stops where the mouse stops, up and down, and comes back from there
+AssertionError: expected +0 to be close to 0.6755902076156602, received difference is 0.6755902076156602, but expected 5e-10
+ ❯ same tests/core/look-keys.test.ts:53:54
+     51|   const [x, y] = [row(a), row(b)];
+     52|   expect(x.length).toBe(y.length);
+     53|   for (let i = 0; i < x.length; i += 1) expect(x[i]).toBeCloseTo(y[i],…
+       |                                                      ^
+     54| };
+     55| const differs = (a: ReturnType<DesktopDevice['take']>, b: ReturnType<D…
+ ❯ tests/core/look-keys.test.ts:87:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |others| tests/core/look-keys.test.ts > tilting the head by keys at a desktop > has one line in the list of keys, in plain words, and README.md has it
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/core/look-keys.test.ts:122:26
+    120|   it('has one line in the list of keys, in plain words, and README.md …
+    121|     const lines = DESKTOP_KEYS.filter((k) => /tilt/i.test(k.does) && /…
+    122|     expect(lines.length).toBe(1);
+       |                          ^
+    123|     expect(lines[0].does).toMatch(/up/i);
+    124|     expect(lines[0].does).toMatch(/down/i);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  02:13:25
+   Duration  317ms (transform 76ms, setup 0ms, import 100ms, tests 17ms, environment 0ms)
+
+--- end of output ---

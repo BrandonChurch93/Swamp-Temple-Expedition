@@ -1,0 +1,18 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-turn-alone, HEAD 82565b7f62ebbef18afe8cb5db1b099c566d6505
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:11:18 PM MT, Dec 10; ended 7:11:20 PM MT, Dec 10
+what: n3827, the turning keys alone, on the committed head (main 16818412d under it): tsc over the whole tree
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-turn-alone, HEAD c18d8b36695d2784f1e44d593eab346c43a773cb
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:14:34 PM MT, Dec 10; ended 7:14:37 PM MT, Dec 10
+what: n3827 and n3831, the four keys alone, on the committed head (main 16818412d under it): tsc over the whole tree
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
