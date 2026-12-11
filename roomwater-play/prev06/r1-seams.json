@@ -1,0 +1,18 @@
+{
+ "first": {
+  "tick": 0,
+  "index": 0,
+  "file": "out/work/prev06/r1/seam-first-tick0-index0.png",
+  "sha256": "d30faad389150f5ceeb86ccbbd350df6d54ea2a6388217af87194d977ff25cba",
+  "recordSha256": "d30faad389150f5ceeb86ccbbd350df6d54ea2a6388217af87194d977ff25cba",
+  "pixelSha256": "0940469f745d8a1304e9ea2f6077573f303639058d4acdde5f5d3788aa201391"
+ },
+ "extra": {
+  "tick": 8128,
+  "index": 4064,
+  "file": "out/work/prev06/r1/seam-extra-tick8128-index4064.png",
+  "sha256": "6d007ac279c128177497afaa0997e5ca9e29233d45b5ac1b448085a48696cb80",
+  "recordSha256": "6d007ac279c128177497afaa0997e5ca9e29233d45b5ac1b448085a48696cb80",
+  "pixelSha256": "615a9a64dc7f3f4ddeca1b65f216f6171386fea17608bd0bdfacdf78e40b1f80"
+ }
+}

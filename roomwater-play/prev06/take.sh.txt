@@ -1,0 +1,9 @@
+#!/bin/bash
+# Preview 06 (n4185): the kept take of the head, by perform's three lines, on the clean tree. Nothing is removed.
+cd /home/user/workspace/escape-record || exit 1
+L=out/work/prev06
+echo "HEAD $(git rev-parse HEAD); git status --short: $(git status --short | wc -l) lines; tools/seq.mjs $(sha256sum tools/seq.mjs | cut -c1-64); free $(df -m --output=avail . | tail -1) MB; $(TZ=America/Boise date '+%I:%M:%S %p')"
+S=$(date +%s); npm run perform -- --take whole > $L/take-1-perform.txt 2>&1; echo "perform RC $? $(( $(date +%s)-S )) s $(TZ=America/Boise date '+%I:%M:%S %p')"
+S=$(date +%s); npm run walk -- --inputs out/work/takes/whole.inputs.json > $L/take-2-walk.txt 2>&1; echo "walk RC $? $(( $(date +%s)-S )) s $(TZ=America/Boise date '+%I:%M:%S %p')"
+S=$(date +%s); npm run take -- --file out/work/takes/whole.take.json > $L/take-3-take.txt 2>&1; echo "take RC $? $(( $(date +%s)-S )) s $(TZ=America/Boise date '+%I:%M:%S %p')"
+echo "free $(df -m --output=avail . | tail -1) MB; TAKE DONE $(TZ=America/Boise date '+%I:%M:%S %p')"

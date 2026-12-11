@@ -1,0 +1,29 @@
+TABLE: 509 rows; in the range 508; every 8th index from 0 to 4064: True; beyond the range: [4064]
+UNITS (the take's own areas): landing: ticks 0 to 2912, 183 drawn frames; boardwalk: ticks 2928 to 5360, 153 drawn frames; crossing: ticks 5376 to 8112, 172 drawn frames
+SECONDS A FRAME (the page's draw, each frame): median 9.04, mean 8.52, least 2.53, most 61.21; over 508 frames; the sum 4329 s
+STAND-INS, as each run's record names them:
+  r1-s1-r0000: framesDrawn 100, tier rough, 960x540, commit 609b3e776dda2c86e8b919e66a4d820374f52740, take standIn False, standIns (opening list) [], framesTold 100, changes 1
+    at index 0 (tick 0, unit landing): parts 0, pieces 0, joined [], left []
+  r1-s1-r0001: framesDrawn 100, tier rough, 960x540, commit 609b3e776dda2c86e8b919e66a4d820374f52740, take standIn False, standIns (opening list) [], framesTold 100, changes 1
+    at index 800 (tick 1600, unit landing): parts 0, pieces 0, joined [], left []
+  r1-s1-r0002: framesDrawn 100, tier rough, 960x540, commit 609b3e776dda2c86e8b919e66a4d820374f52740, take standIn False, standIns (opening list) [], framesTold 100, changes 1
+    at index 1600 (tick 3200, unit boardwalk): parts 0, pieces 0, joined [], left []
+  r1-s1-r0003: framesDrawn 100, tier rough, 960x540, commit 609b3e776dda2c86e8b919e66a4d820374f52740, take standIn False, standIns (opening list) [], framesTold 100, changes 1
+    at index 2400 (tick 4800, unit boardwalk): parts 0, pieces 0, joined [], left []
+  r1-s1-r0004: framesDrawn 100, tier rough, 960x540, commit 609b3e776dda2c86e8b919e66a4d820374f52740, take standIn False, standIns (opening list) [], framesTold 100, changes 1
+    at index 3200 (tick 6400, unit crossing): parts 0, pieces 0, joined [], left []
+  r1-s1-r0005: framesDrawn 9, tier rough, 960x540, commit 609b3e776dda2c86e8b919e66a4d820374f52740, take standIn False, standIns (opening list) [], framesTold 9, changes 1
+    at index 4000 (tick 8000, unit crossing): parts 0, pieces 0, joined [], left []
+  UNIT landing: 2 change line(s); the most stand-in parts told in a draw: 0
+  UNIT boardwalk: 2 change line(s); the most stand-in parts told in a draw: 0
+  UNIT crossing: 2 change line(s); the most stand-in parts told in a draw: 0
+FROZEN (drawn frames that follow one another with the same pixel sum): 0 stretch(es)
+  distinct pixel sums: 508 of 508 drawn frames
+LUMA (mean Y of each drawn frame, video range, 16 is black, 235 white): 508 frames; least 47.7 at index 1872, most 133.9, median 75.1
+  frames with mean Y under 17: 0
+  frames with mean Y under 20: 0
+  frames with mean Y under 24: 0
+  frames whose Y spans under 8 steps from darkest to lightest (one flat tone): 0
+  UNIT landing: mean Y least 51.8, median 93.9, most 133.9
+  UNIT boardwalk: mean Y least 47.7, median 59.5, most 75.2
+  UNIT crossing: mean Y least 48.9, median 78.3, most 89.8

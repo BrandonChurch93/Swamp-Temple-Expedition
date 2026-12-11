@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Preview 06, range 1 (n4185): checks by code alone; no picture is opened and nothing is removed.
+Reads the runner's table (r1/frames-s1.json), each run's record.json, the keep files and the range file.
+Says: frames and their order; stand-ins the page's record names, by unit; frozen stretches (the same pixels in
+drawn frames that follow one another); black frames (mean luma of each drawn frame, read by ffmpeg signalstats)."""
+import glob, json, os, statistics, subprocess, sys
+ROOT = '/home/user/workspace/Swamp-Temple-Expedition/out/work/prev06'
+WT = '/home/user/workspace/escape-record'
+A, B, STEP = 0, 4064, 8
+out = f'{ROOT}/r1'
+take = json.load(open(f'{WT}/out/work/takes/whole.take.json'))
+areas = take['areas']
+def unit_of(tick):
+    u = None
+    for a in areas:
+        if a['tick'] <= tick: u = a['unit']
+    return u
+table = sorted(json.load(open(f'{out}/frames-s1.json')), key=lambda x: x['index'])
+inrange = [x for x in table if A <= x['index'] < B]
+print(f"TABLE: {len(table)} rows; in the range {len(inrange)}; every {STEP}th index from {A} to {B}: {[x['index'] for x in inrange] == list(range(A, B, STEP))}; beyond the range: {[x['index'] for x in table if not A <= x['index'] < B]}")
+units = {}
+for x in inrange: units.setdefault(unit_of(x['tick']), []).append(x)
+print('UNITS (the take\'s own areas): ' + '; '.join(f"{u}: ticks {v[0]['tick']} to {v[-1]['tick']}, {len(v)} drawn frames" for u, v in units.items()))
+secs = [x['seconds'] for x in inrange if x['seconds'] is not None]
+print(f"SECONDS A FRAME (the page's draw, each frame): median {statistics.median(secs):.2f}, mean {statistics.mean(secs):.2f}, least {min(secs):.2f}, most {max(secs):.2f}; over {len(secs)} frames; the sum {sum(secs):.0f} s")
+# stand-ins
+print('STAND-INS, as each run\'s record names them:')
+by_unit = {}
+for rec_file in sorted(glob.glob(f'{WT}/out/work/seq/r1-s1-r*/record.json')):
+    r = json.load(open(rec_file)); s = r.get('standInsOfFrames') or {}
+    print(f"  {os.path.basename(os.path.dirname(rec_file))}: framesDrawn {r.get('framesDrawn')}, tier {r.get('tier')}, {r.get('width')}x{r.get('height')}, commit {r['code'].get('commit')}, take standIn {r['take'].get('standIn')}, standIns (opening list) {json.dumps(r.get('standIns'))}, framesTold {s.get('framesTold')}, changes {len(s.get('changes') or [])}")
+    for c in s.get('changes') or []:
+        d = c['standInsOfDraw']; u = unit_of(2 * c['frame'])
+        by_unit.setdefault(u, []).append((c['frame'], d.get('parts'), d.get('pieces'), d.get('joined'), d.get('left')))
+        print(f"    at index {c['frame']} (tick {2 * c['frame']}, unit {u}): parts {d.get('parts')}, pieces {d.get('pieces')}, joined {json.dumps(d.get('joined'))}, left {json.dumps(d.get('left'))}")
+for u in units:
+    rows = by_unit.get(u, [])
+    most = max([r[1] or 0 for r in rows], default=None)
+    print(f"  UNIT {u}: {len(rows)} change line(s); the most stand-in parts told in a draw: {most}" + (' (told by no change line in this unit: the count stands as at the last line before it)' if not rows else ''))
+# frozen: same pixels in drawn frames that follow one another
+same = []; i = 0
+while i < len(inrange) - 1:
+    j = i
+    while j + 1 < len(inrange) and inrange[j + 1]['pixelSha256'] == inrange[i]['pixelSha256']: j += 1
+    if j > i: same.append((inrange[i]['index'], inrange[j]['index'], j - i + 1))
+    i = j + 1
+print(f"FROZEN (drawn frames that follow one another with the same pixel sum): {len(same)} stretch(es)" + ''.join(f"; index {a} to {b} ({n} drawn frames, ticks {2*a} to {2*b}, unit {unit_of(2*a)})" for a, b, n in same))
+print(f"  distinct pixel sums: {len(set(x['pixelSha256'] for x in inrange))} of {len(inrange)} drawn frames")
+# black: mean luma of each drawn frame, from the keep files
+lum = []
+for ok in sorted(glob.glob(f'{out}/keep/s1-*.ok')):
+    meta = json.load(open(ok)); keep = ok[:-3]
+    p = subprocess.run(['ffprobe', '-v', 'error', '-f', 'lavfi', '-i', f"movie={keep},signalstats", '-show_entries', 'frame_tags=lavfi.signalstats.YAVG,lavfi.signalstats.YMIN,lavfi.signalstats.YMAX', '-of', 'json'], capture_output=True, text=True)
+    rows = [[f['tags']['lavfi.signalstats.YAVG'], f['tags']['lavfi.signalstats.YMIN'], f['tags']['lavfi.signalstats.YMAX']] for f in (json.loads(p.stdout)['frames'] if p.returncode == 0 else [])]
+    if p.returncode != 0 or len(rows) != len(meta['indices']): print(f'  LUMA: {keep}: ffprobe exit {p.returncode}, {len(rows)} rows of {len(meta["indices"])}: {p.stderr[-200:]}'); sys.exit(5)
+    for idx, row in zip(meta['indices'], rows): lum.append((idx, float(row[0]), float(row[1]), float(row[2])))
+lum.sort()
+ya = [l[1] for l in lum]
+print(f"LUMA (mean Y of each drawn frame, video range, 16 is black, 235 white): {len(lum)} frames; least {min(ya):.1f} at index {lum[ya.index(min(ya))][0]}, most {max(ya):.1f}, median {statistics.median(ya):.1f}")
+for limit in (17, 20, 24):
+    low = [l[0] for l in lum if l[1] < limit]
+    print(f"  frames with mean Y under {limit}: {len(low)}" + (f" (index {low[0]} to {low[-1]})" if low else ''))
+flat = [l[0] for l in lum if l[3] - l[2] < 8]
+print(f"  frames whose Y spans under 8 steps from darkest to lightest (one flat tone): {len(flat)}" + (f" (index {flat[0]} to {flat[-1]})" if flat else ''))
+for u, v in units.items():
+    ys = [l[1] for l in lum if unit_of(2 * l[0]) == u]
+    print(f"  UNIT {u}: mean Y least {min(ys):.1f}, median {statistics.median(ys):.1f}, most {max(ys):.1f}")
+json.dump({'luma': lum, 'frozen': same}, open(f'{out}/check-figures.json', 'w'))
