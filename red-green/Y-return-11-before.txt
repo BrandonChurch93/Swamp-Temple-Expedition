@@ -1,0 +1,46 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 003f38660eb9ca689b935f2c24c185ff16935e14
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/desktop.ts; M tests/core/desktop-return.test.ts;?? node_modules;?? references;
+when: started 9:44:17 PM MT, Dec 10; ended 9:44:18 PM MT, Dec 10
+what: n3905 A, the guard: the two new cases (no threshold; a run of mouse inputs by sha256, the sum not yet written in) with src/capture/desktop.ts AS ON MAIN 1055f5aa5 (no guard): the failure names the sum of the inputs BEFORE the guard
+command: npx vitest run tests/core/desktop-return.test.ts -t sha256|threshold
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/desktop-return.test.ts (8 tests | 1 failed | 6 skipped) 21ms
+     ↓ keeps the turn made before leaving: brought in again 200 px aside, it turns the walker by nothing
+     ↓ drops that one movement whole, and no more: every input of the ticks is as if the pointer had never left
+     ↓ is dropped once for each leaving, however often the leaving was told
+     ↓ is unwired with the rest: after the unwiring the root element hears nothing
+     ↓ where the build holds the mouse and it is not held yet, a leaving changes nothing: no movement counts before, none after
+     ↓ a document that has no root element is wired as before: every movement counts
+     ✓ has no threshold: a fast real turn is unchanged where the pointer did not leave, whatever its size 5ms
+     × a run of mouse inputs in which the pointer never leaves gives the inputs it gave before the guard, by sha256 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/desktop-return.test.ts > the pointer that left the page and came back > a run of mouse inputs in which the pointer never leaves gives the inputs it gave before the guard, by sha256
+AssertionError: expected 'e98d32a7075bf4a10b0c9bab51b4fcb0a0643…' to be 'unset' // Object.is equality
+
+Expected: "unset"
+Received: "e98d32a7075bf4a10b0c9bab51b4fcb0a06436416c27729383f6c5081e136c44"
+
+ ❯ tests/core/desktop-return.test.ts:187:17
+    185|     const sum = createHash('sha256').update(JSON.stringify(ticks)).dig…
+    186|     // Made on main 1055f5aa5's src/capture/desktop.ts, before the gua…
+    187|     expect(sum).toBe('unset');
+       |                 ^
+    188|   });
+    189| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 6 skipped (8)
+   Start at  04:44:18
+   Duration  305ms (transform 75ms, setup 0ms, import 98ms, tests 21ms, environment 0ms)
+
+--- end of output ---

@@ -1,0 +1,49 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 003f38660eb9ca689b935f2c24c185ff16935e14
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/desktop.ts; M tests/core/desktop-return.test.ts;?? node_modules;?? references;
+when: started 9:44:33 PM MT, Dec 10; ended 9:44:34 PM MT, Dec 10
+what: n3905 A, the guard: the sum written into the case; BEFORE: src/capture/desktop.ts as on main 1055f5aa5 (no guard), the two new cases alone
+command: npx vitest run tests/core/desktop-return.test.ts -t sha256|threshold
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/desktop-return.test.ts (8 tests | 6 skipped) 17ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 6 skipped (8)
+   Start at  04:44:33
+   Duration  281ms (transform 69ms, setup 0ms, import 92ms, tests 17ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 003f38660eb9ca689b935f2c24c185ff16935e14
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/core/desktop-return.test.ts;?? node_modules;?? references;
+when: started 9:44:34 PM MT, Dec 10; ended 9:44:35 PM MT, Dec 10
+what: n3905 A, the guard: AFTER: src/capture/desktop.ts of the branch (the guard), main 1055f5aa5 merged in: the whole new file (8 cases) and every old desktop case unchanged
+command: npx vitest run tests/core/desktop-return.test.ts tests/core/desktop.test.ts tests/core/pause.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/pause.test.ts (8 tests) 9ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 19ms
+ ✓ |others| tests/core/desktop-return.test.ts (8 tests) 20ms
+
+ Test Files  3 passed (3)
+      Tests  25 passed (25)
+   Start at  04:44:34
+   Duration  334ms (transform 271ms, setup 0ms, import 361ms, tests 48ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pointer-return, HEAD 003f38660eb9ca689b935f2c24c185ff16935e14
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/core/desktop-return.test.ts;?? node_modules;?? references;
+when: started 9:44:35 PM MT, Dec 10; ended 9:44:37 PM MT, Dec 10
+what: tsc
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

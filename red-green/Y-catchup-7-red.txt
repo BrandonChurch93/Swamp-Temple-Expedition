@@ -1,0 +1,48 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-proof-catch-up, HEAD 35749f679fa512459ce7b76ad56c8ff2b30d2626
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/core/catch-up.test.ts;?? node_modules;?? references;
+when: started 9:45:12 PM MT, Dec 10; ended 9:45:14 PM MT, Dec 10
+what: n3905 A, the switch: the new case (clamped at both ends, top 600) against the source as handed in (no top): expected RED
+command: npx vitest run tests/core/catch-up.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/catch-up.test.ts (7 tests | 1 failed) 20ms
+     ✓ is 4 where the address does not have the switch: the number people get 8ms
+     ✓ is lifted for that load by the switch in the address of a live page at a desktop, and says so 1ms
+     ✓ the clock then runs the ticks that are due, whole, up to that most; without it never more than 4 1ms
+     ✓ is ignored by capture, by a take, by the film and by a headset: each runs with the config's 4, and a note says so 1ms
+     ✓ is repaired to the config's 4, with a note, where its value is not a whole number of ticks above it 2ms
+     ✓ reaches the page's own frame alone: the session of a headset follows as before, and info() names the value 0ms
+     × is clamped at both ends: never under the config's 4, never over the top of 600, and a note says so 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/catch-up.test.ts > the most ticks of one drawn frame > is clamped at both ends: never under the config's 4, never over the top of 600, and a note says so
+AssertionError: expected undefined to be 600 // Object.is equality
+
+- Expected:
+600
+
++ Received:
+undefined
+
+ ❯ tests/core/catch-up.test.ts:110:26
+    108|   it('is clamped at both ends: never under the config\'s 4, never over…
+    109|     // The top: ten seconds of the world in one drawn frame, at the co…
+    110|     expect(CATCH_UP_TOP).toBe(600);
+       |                          ^
+    111|     expect(CATCH_UP_TOP).toBe(10 * config.clock.tickHz);
+    112|     // The bottom: at the config's most or under it, it is the config'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  04:45:13
+   Duration  361ms (transform 131ms, setup 0ms, import 154ms, tests 20ms, environment 0ms)
+
+--- end of output ---

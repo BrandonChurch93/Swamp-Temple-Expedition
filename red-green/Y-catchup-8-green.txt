@@ -1,0 +1,30 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-proof-catch-up, HEAD 35749f679fa512459ce7b76ad56c8ff2b30d2626
+tree against that head (git status --short, whole; nothing listed = equal):  M README.md; M src/capture/catch-up.ts; M tests/core/catch-up.test.ts;?? node_modules;?? references;
+when: started 9:45:26 PM MT, Dec 10; ended 9:45:28 PM MT, Dec 10
+what: n3905 A, the switch: with the top (600) in src/capture/catch-up.ts: the whole switch case (7), the clock's cases, papers
+command: npx vitest run tests/core/catch-up.test.ts tests/core/clock.test.ts tests/core/papers.test.ts tests/core/no-wall-clock.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/no-wall-clock.test.ts (1 test) 55ms
+ ✓ |others| tests/core/papers.test.ts (7 tests) 53ms
+ ✓ |others| tests/core/catch-up.test.ts (7 tests) 19ms
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  04:45:27
+   Duration  311ms (transform 164ms, setup 0ms, import 221ms, tests 126ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-proof-catch-up, HEAD 35749f679fa512459ce7b76ad56c8ff2b30d2626
+tree against that head (git status --short, whole; nothing listed = equal):  M README.md; M src/capture/catch-up.ts; M tests/core/catch-up.test.ts;?? node_modules;?? references;
+when: started 9:45:28 PM MT, Dec 10; ended 9:45:30 PM MT, Dec 10
+what: tsc
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
