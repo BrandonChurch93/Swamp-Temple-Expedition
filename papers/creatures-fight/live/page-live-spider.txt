@@ -1,0 +1,24 @@
+WHO creatures_builder
+HEAD 71c9113bc5faf66bf0649f3d68314712d5798228
+HOW {"goes":"far","pxPerSecond":300,"notches":0,"seconds":3000,"clock":"live","gapM":2.5,"px":5,"halfPx":100}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 20.0 s; address http://127.0.0.1:44323/?mode=live&tier=rough&scene=world&device=desktop&preset=setback.roots.webs
+INFO {"mode":"live","device":"desktop","preset":"setback.roots.cutWebs"}
+START {"tick":26,"at":"roots.cutWebs","z":-25.6,"x":0,"yaw":0,"action":"webs","waits":false,"sweptM":0,"spiderZ":-27,"blade":{"speedMps":0,"tip":[0.22,1.3499999999999999,-26.42]},"fault":null}
+AFTER THE MOUSE IS LAID {"tick":30,"at":"roots.cutWebs","z":-25.6,"x":0,"yaw":0,"action":"webs","waits":false,"sweptM":0,"spiderZ":-27,"blade":{"speedMps":0,"tip":[0.22,1.3499999999999999,-26.42]},"fault":null}
+   {"tick":34,"now":"roots.cutWebs/webs","z":-25.51,"spiderZ":-27}
+   {"tick":90,"now":"roots.cutWebs/drop","z":-24.3,"spiderZ":-27}
+   {"tick":146,"now":"roots.cutWebs/land","z":-23.09,"spiderZ":-27}
+   {"tick":170,"now":"roots.cutWebs/come","z":-22.57,"spiderZ":-26.95}
+END {"tick":250,"at":"roots.cutWebs","z":-20.83333333333298,"x":0,"yaw":0,"action":"come","waits":false,"sweptM":0,"spiderZ":-24.813333333333336,"blade":{"speedMps":1.3000000000000966,"tip":[0.22,1.5,-21.80333333333298]},"fault":null}
+WALL SECONDS OF PLAY 608 OF 600 TICKS A WALL SECOND 0.36
+TICKS 220 SECONDS OF THE WORLD 3.7 WALL SECONDS 655
+DROP {"tick":90,"walkerZ":-24.299999999999905}
+HITS []
+SET-BACKS []
+REFUSED 0 []
+EVENT KINDS {"cue":8}
+FASTEST TIP OF THE BLADE m/s 1.30
+LONGEST PATH OF A SWEEP WITHIN REACH m 0.000
+PAGE SAID []
+RC 1

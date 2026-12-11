@@ -1,0 +1,22 @@
+WHO creatures_builder
+HEAD 71c9113bc5faf66bf0649f3d68314712d5798228
+HOW {"goes":"escape","waitTicks":60,"seconds":36,"reachedM":0.15,"tolM":0.04}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 2.3 s; address http://127.0.0.1:41287/?mode=capture&tier=rough&scene=world&device=desktop&preset=setback.escape.hallDoor
+START {"tick":0,"at":"escape.hallDoor","x":0,"y":0,"z":-13,"yaw":-180,"beat":2,"animals":[{"line":0,"alongM":34.25572618642283,"deepM":0.1}],"fault":null}
+ESCAPE PRESET setback.escape.hallDoor LEGS [{"to":[-0.9,-12]},{"to":[-0.9,-1.6]},{"to":[-1.2,0]},{"to":[0,4]},{"to":[0,20]},{"to":[0,22.9]},{"to":[0.5,31]},{"to":[2.3,38]},{"to":[8.3,58]}]
+   1 escape.logrun|beat 2|animals 1|down|leg 0 feet -0.02 0.00 -12.98
+   104 escape.logrun|beat 2|animals 1|down|leg 1 feet -0.87 0.00 -12.13
+   996 escape.logrun|beat 2|animals 1|down|leg 2 feet -0.87 0.00 -1.73
+END {"tick":2160,"at":"escape.logrun","x":-1.1690832115617584,"y":0,"z":-0.41468819380935473,"yaw":-180,"beat":2,"animals":[{"line":0,"alongM":34.25572618642283,"deepM":0.1}],"fault":null}
+TICKS 2160 SECONDS OF THE WORLD 36.0 WALL SECONDS 19
+LEGS DONE 2 of 10 TICKS A KEY WAS HELD AND HE DID NOT MOVE 1044
+STATES ["escape.hallDoor","escape.logrun"]
+TABLE ACTS ["1:escape.hallDoor:run","1:escape.hallDoor:run","1:escape.hallDoor:run","1:escape.hallDoor:run"]
+SET-BACKS []
+REFUSED 0 []
+EVENT KINDS {"table":4,"cue":19}
+LEAST FROM HIS FEET TO A NOSE AFLOAT m null TO ANY NOSE {"m":29.446118269858886,"tick":1116,"deepM":0.1}
+TICKS AN ANIMAL GAVE WAY 0 DEEPEST m 0.100
+PAGE SAID []
+RC 1

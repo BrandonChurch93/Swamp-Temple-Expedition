@@ -1,0 +1,25 @@
+WHO creatures_builder
+HEAD 4875aa9c71aad95df7ee356abb23d3e5f0fde516
+HOW {"goes":"atonce","waitTicks":1500,"seconds":240,"reachedM":0.15,"tolM":0.04,"exactM":0.02}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 83.4 s; address http://127.0.0.1:44847/?mode=live&tier=rough&scene=world&device=desktop&preset=setback.boardwalk.end
+START {"tick":48,"at":"boardwalk.end","x":0,"y":-0.7,"z":40.6,"yaw":0,"beat":1,"animals":[{"line":0,"alongM":10.362325267042646,"deepM":0}],"fault":null}
+   56 boardwalk.end|beat 1|animals 1|afloat|leg 0 feet 0.00 -0.70 40.51
+   80 boardwalk.end|beat 1|animals 1|down+gives|leg 0 feet 0.00 -0.89 39.99
+   88 crossing.climb|beat 1|animals 1|down+gives|leg 0 feet 0.00 -1.26 39.83
+   116 crossing.climb|beat 1|animals 1|down+gives|leg 1 feet -0.03 -2.01 39.49
+   194 crossing.water|beat 1|animals 1|down+gives|leg 1 feet -0.58 -2.20 38.81
+   494 crossing.water|beat 1|animals 1|down|leg 1 feet -0.58 -2.20 35.31
+END {"tick":654,"at":"crossing.water","x":-0.5774705379690137,"y":-2.1999999999999997,"z":33.44148779536593,"yaw":0,"beat":1,"animals":[{"line":0,"alongM":27.543796508602888,"deepM":0.6499999999999997}],"fault":null}
+TICKS 606 SECONDS OF THE WORLD 10.1 WALL SECONDS 689
+WALL SECONDS OF PLAY 602 OF 600 TICKS A WALL SECOND 1.01 CLOCK live MOUSE MOVES THAT TURNED THE VIEW 0
+LEGS DONE 1 of 6 TICKS A KEY WAS HELD AND HE DID NOT MOVE 0
+STATES ["boardwalk.end","crossing.climb","crossing.water"]
+TABLE ACTS ["85:boardwalk.end:climb down","191:crossing.climb:wade","191:crossing.climb:wade"]
+SET-BACKS []
+REFUSED 0 []
+EVENT KINDS {"cue":14,"table":3}
+LEAST FROM HIS FEET TO A NOSE AFLOAT m {"m":9.606607036758096,"tick":76} TO ANY NOSE {"m":1.4811215600151069,"tick":378,"deepM":0.6499999999999997}
+TICKS AN ANIMAL GAVE WAY 103 DEEPEST m 0.650
+PAGE SAID []
+RC 1

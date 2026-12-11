@@ -1,0 +1,26 @@
+WHO creatures_builder
+HEAD 71c9113bc5faf66bf0649f3d68314712d5798228
+HOW {"goes":"escape","waitTicks":600,"seconds":400,"reachedM":0.15,"tolM":0.04}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 1.2 s; address http://127.0.0.1:37539/?mode=capture&tier=rough&scene=world&device=desktop&preset=setback.escape.hallDoor
+START {"tick":0,"at":"escape.hallDoor","x":0,"y":0,"z":-13,"yaw":-180,"beat":2,"animals":[{"line":0,"alongM":34.25572618642283,"deepM":0.1}],"fault":null}
+ESCAPE PRESET setback.escape.hallDoor LEGS [{"to":[0,-1]},{"to":[-1.2,0]},{"to":[0,4]},{"to":[0,20]},{"to":[0,22.9]},{"to":[0.5,31]},{"to":[2.3,38]},{"to":[8.3,58]}]
+   1 escape.logrun|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -12.98
+   2058 escape.hallDoor|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -13.00
+   2059 escape.logrun|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -12.99
+   6173 escape.hallDoor|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -13.00
+   6174 escape.logrun|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -12.99
+   14402 escape.hallDoor|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -13.00
+   14403 escape.logrun|beat 2|animals 1|down|leg 0 feet 0.00 0.00 -12.99
+END {"tick":24000,"at":"escape.logrun","x":6.843734529235133e-16,"y":0,"z":-7.411666666666644,"yaw":-180,"beat":2,"animals":[{"line":0,"alongM":34.25572618642283,"deepM":0.1}],"fault":null}
+TICKS 24000 SECONDS OF THE WORLD 400.0 WALL SECONDS 131
+LEGS DONE 0 of 9 TICKS A KEY WAS HELD AND HE DID NOT MOVE 22081
+STATES ["escape.hallDoor","escape.logrun","escape.hallDoor","escape.logrun","escape.hallDoor","escape.logrun","escape.hallDoor","escape.logrun"]
+TABLE ACTS ["1:escape.hallDoor:run","1:escape.hallDoor:run","1:escape.hallDoor:run","1:escape.hallDoor:run","2058:escape.logrun:caught","2058:escape.logrun:caught","2059:escape.hallDoor:run","2059:escape.hallDoor:run","2059:escape.hallDoor:run","2059:escape.hallDoor:run","6173:escape.logrun:caught","6173:escape.logrun:caught","6174:escape.hallDoor:run","6174:escape.hallDoor:run","6174:escape.hallDoor:run","6174:escape.hallDoor:run","14402:escape.logrun:caught","14402:escape.logrun:caught","14403:escape.hallDoor:run","14403:escape.hallDoor:run","14403:escape.hallDoor:run","14403:escape.hallDoor:run"]
+SET-BACKS [{"tick":2058,"kind":"setBack","what":"The rising water in the log run","by":"The rising water in the log run","why":null},{"tick":6173,"kind":"setBack","what":"The rising water in the log run","by":"The rising water in the log run","why":null},{"tick":14402,"kind":"setBack","what":"The rising water in the log run","by":"The rising water in the log run","why":null}]
+REFUSED 0 []
+EVENT KINDS {"table":22,"cue":38,"setBack":3}
+LEAST FROM HIS FEET TO A NOSE AFLOAT m null TO ANY NOSE {"m":36.170287107575504,"tick":479,"deepM":0.1}
+TICKS AN ANIMAL GAVE WAY 0 DEEPEST m 0.100
+PAGE SAID []
+RC 1

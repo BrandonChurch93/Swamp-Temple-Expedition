@@ -1,0 +1,37 @@
+WHO creatures_builder
+HEAD 71c9113bc5faf66bf0649f3d68314712d5798228
+HOW {"goes":"escape","waitTicks":900,"seconds":200,"reachedM":0.15,"tolM":0.04,"exactM":0.02}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 1.9 s; address http://127.0.0.1:46405/?mode=capture&tier=rough&scene=world&device=desktop&preset=setback.escape.hallDoor
+START {"tick":0,"at":"escape.hallDoor","x":0,"y":0,"z":-13,"yaw":-180,"beat":2,"animals":[{"line":0,"alongM":34.25572618642283,"deepM":0.1}],"fault":null}
+THE MOUSE TURNS THE VIEW -0.11999999999999886 degrees a pixel to the right; yaw after it is laid back -180
+ESCAPE PRESET setback.escape.hallDoor LEGS [{"to":[-0.9,-12]},{"to":[-0.9,-0.85]},{"to":[-1.25,-0.4],"turn":true},{"to":[-1.25,1],"turn":true},{"to":[0,4]},{"to":[0,20]},{"to":[0,22.9]},{"to":[0.5,31]},{"to":[2.3,38]},{"to":[8.3,58]}]
+   4 escape.logrun|beat 2|animals 1|down|leg 0 feet -0.01 0.00 -12.99
+   108 escape.logrun|beat 2|animals 1|down|leg 1 feet -0.87 0.00 -12.13
+   1064 escape.logrun|beat 2|animals 1|down|leg 2 feet -0.87 0.00 -0.99
+   1097 escape.logrun|beat 2|animals 1|down|leg 3 feet -1.23 0.00 -0.43
+   1127 escape.forecourt|beat 2|animals 1|down|leg 3 feet -1.24 0.00 0.22
+   1162 escape.forecourt|beat 2|animals 1|down|leg 4 feet -1.23 0.00 0.97
+   1319 escape.forecourt|beat 2|animals 1|down|leg 5 feet -0.01 0.00 3.87
+   1328 escape.flight|beat 2|animals 1|down|leg 5 feet 0.12 0.00 4.01
+   2062 escape.flight|beat 2|animals 1|down|leg 6 feet -0.02 0.00 19.89
+   2176 escape.boat|beat 3|animals 2|down,down|leg 6 feet -0.03 -1.10 22.37
+   2186 escape.boat|beat 3|animals 2|down,down|leg 7 feet -0.00 -1.10 22.80
+   2381 escape.boat|beat 3|animals 2|down,down|leg 8 feet 0.56 -1.10 30.93
+   2651 escape.away|beat 3|animals 2|down,down|leg 8 feet 2.01 -1.10 36.83
+   2701 escape.away|beat 3|animals 2|down,down|leg 9 feet 2.28 -1.10 37.88
+   3679 escape.away|beat 3|animals 2|down,down|leg 10 feet 8.35 -1.10 57.88
+   4578 escape.away|beat 3|animals 2|down,down|leg 11 feet 8.62 -1.10 59.05
+END {"tick":4578,"at":"escape.away","x":8.624306700704823,"y":-1.1,"z":59.0495445353073,"yaw":-180.72000000000003,"beat":3,"animals":[{"line":2,"alongM":8.544592875913205,"deepM":0.6499999999999997},{"line":1,"alongM":8.0156097709407,"deepM":0.6499999999999997}],"fault":null}
+TICKS 4575 SECONDS OF THE WORLD 76.3 WALL SECONDS 24
+WALL SECONDS OF PLAY 20 OF 100000 TICKS A WALL SECOND 227.85 CLOCK stepped MOUSE MOVES THAT TURNED THE VIEW 3
+LEGS DONE 11 of 11 TICKS A KEY WAS HELD AND HE DID NOT MOVE 0
+STATES ["escape.logrun","escape.forecourt","escape.flight","escape.boat","escape.away"]
+TABLE ACTS ["1:escape.hallDoor:run","1:escape.hallDoor:run","1:escape.hallDoor:run","1:escape.hallDoor:run","1127:escape.logrun:squeeze through:gap","1127:escape.logrun:squeeze through:gap","1127:escape.logrun:squeeze through:gap","1328:escape.forecourt:run","1328:escape.forecourt:run","2176:escape.flight:board:boat","2176:escape.flight:board:boat","2176:escape.flight:board:boat","2176:escape.flight:board:boat","2176:escape.flight:board:boat","2176:escape.flight:board:boat","2651:escape.boat:look back"]
+SET-BACKS []
+REFUSED 0 []
+EVENT KINDS {"table":16,"cue":61}
+LEAST FROM HIS FEET TO A NOSE AFLOAT m null TO ANY NOSE {"m":3.147834181556112,"tick":2447,"deepM":-0.04}
+TICKS AN ANIMAL GAVE WAY 0 DEEPEST m 0.650
+PAGE SAID []
+RC 0
