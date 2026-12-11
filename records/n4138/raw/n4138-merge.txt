@@ -1,0 +1,8 @@
+Trying simple merge with origin/agent/hero-bed-case
+Trying simple merge with origin/agent/hero-bed-take
+Simple merge did not work, trying automatic merge.
+Auto-merging parts/PARTS.json
+Trying simple merge with origin/agent/roomwater-torrents-source
+Simple merge did not work, trying automatic merge.
+Auto-merging parts/PARTS.json
+Automatic merge went well; stopped before committing as requested
