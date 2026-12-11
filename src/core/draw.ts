@@ -374,7 +374,7 @@ export interface Particles {
   lifeS: number;
   /** The side of one particle, in metres: above zero. */
   sizeM: number;
-  /** The name of the surface a look draws it in, as a made file names its materials ("torrent-water", "foam"). */
+  /** The name of the surface a look draws it in, as a made file names its materials ("foam", or the name the look's row of the torrents is found by). */
   surface: string;
   /** The seed its places are reckoned from: a whole number, the state's seed or one made of it. */
   seed: number;
