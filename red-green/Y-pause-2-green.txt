@@ -1,0 +1,53 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pause, HEAD b977b1933aaaad2f1e486745384af10da34db3ee
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:45:21 PM MT, Dec 10; ended 7:45:22 PM MT, Dec 10
+what: n3786 piece 3, a pause on one key: the same command as the red, on the change. GREEN expected.
+command: npx vitest run tests/core/pause.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/pause.test.ts (5 tests) 9ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  02:45:22
+   Duration  221ms (transform 41ms, setup 0ms, import 52ms, tests 9ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pause, HEAD b977b1933aaaad2f1e486745384af10da34db3ee
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:45:22 PM MT, Dec 10; ended 7:46:03 PM MT, Dec 10
+what: the cases beside it: the desktop, the focus, the ending, the papers
+command: npx vitest run tests/core/desktop.test.ts tests/core/desktop-focus.test.ts tests/core/ending.test.ts tests/core/papers.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/papers.test.ts (7 tests) 42ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 13ms
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 7ms
+stdout | tests/core/ending.test.ts > through the performer's whole take, from the page's start to the last state > the walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+the whole take: 41152 ticks; the walk has ended from tick 40494 on, in the state escape.away
+
+ ✓ |others| tests/core/ending.test.ts (9 tests) 37020ms
+
+ Test Files  4 passed (4)
+      Tests  30 passed (30)
+   Start at  02:45:23
+   Duration  39.87s (transform 1.52s, setup 0ms, import 2.94s, tests 37.08s, environment 1ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pause, HEAD b977b1933aaaad2f1e486745384af10da34db3ee
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:46:03 PM MT, Dec 10; ended 7:46:05 PM MT, Dec 10
+what: tsc on the change
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

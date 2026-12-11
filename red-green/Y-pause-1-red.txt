@@ -1,0 +1,34 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pause, HEAD adce10bd784479a3ed4dbd18417e176ebd74f5b2
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:44:51 PM MT, Dec 10; ended 7:44:53 PM MT, Dec 10
+what: n3786 piece 3, a pause on one key: the case alone on main 579b3f4cb, before the change. RED expected: src/capture/pause.ts is not there.
+command: npx vitest run tests/core/pause.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/pause.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/pause.test.ts [ tests/core/pause.test.ts ]
+Error: Cannot find module '../../src/capture/pause.ts' imported from /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play/tests/core/pause.test.ts
+ ❯ tests/core/pause.test.ts:14:1
+     12| // reads the key and hands it the page's clock).
+     13| import { describe, expect, it } from 'vitest';
+     14| import { PAUSE_KEY, PAUSE_LINE, PAUSED_WORDS, Pause } from '../../src/…
+       | ^
+     15| import { FixedClock } from '../../src/core/clock.ts';
+     16|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  02:44:52
+   Duration  267ms (transform 44ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+--- end of output ---

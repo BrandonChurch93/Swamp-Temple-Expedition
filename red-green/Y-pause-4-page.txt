@@ -1,0 +1,56 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pause, HEAD b977b1933aaaad2f1e486745384af10da34db3ee
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:46:27 PM MT, Dec 10; ended 7:47:57 PM MT, Dec 10
+what: n3786 piece 3, a pause on one key: the page proof by code on the working build of Y-pause-3-build, the plain address on a top page: real presses of P, the tick read before, while it holds and after. No screenshot, no picture.
+command: node ../scratch/page-pause.mjs /dev/shm/play-dist 160 90
+rc 1
+--- output, raw ---
+[2.33 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 90
+[2.89 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:46799/ (the plain address)
+[68.86 s] ready, mode live
+[68.86 s] HELD   the world came ready
+[69.13 s] HELD   the list of keys holds the pause's line
+[69.13 s] HELD   nothing is told before the key: null
+[73.14 s] 4 s, nothing pressed: from tick 29 to tick 29
+[73.14 s] FAILED the ticks go on before the key: {"ticks":0}
+[79.64 s] P pressed: tick 29; 6 s later tick 29; the notice: "The walk is held still. Press P to go on."
+[79.64 s] HELD   no tick runs while it holds: {"ticks":0}
+[79.64 s] HELD   the page says it is held, in the words of src/capture/pause.ts: "The walk is held still. Press P to go on."
+[82.65 s] HELD   W held 3 s under the pause moves nothing: the same tick, the same feet: {"tick":29,"feet":[3.1,-1.1,74.85635555555555]}
+[86.98 s] P pressed again: tick 33 0.3 s after; 4 s later tick 41; the notice: null
+[86.98 s] HELD   the ticks go on after the second press: {"ticks":8}
+[86.98 s] HELD   the time held is not made up: 0.3 s after the second press the tick is within 60 of where it stood: {"ticks":4}
+[86.98 s] HELD   the words are taken away: null
+[86.98 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 436
+[86.98 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[86.98 s] CHECKS FAILED: 1: the ticks go on before the key
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-pause, HEAD b977b1933aaaad2f1e486745384af10da34db3ee
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:48:18 PM MT, Dec 10; ended 7:49:37 PM MT, Dec 10
+what: n3786 piece 3, the page proof again, the same build: the first block failed by one check of this harness (it gave the ticks 4 s to go on before the key, right after ready; none ran in those 4 s). Now the tick is read once a second until it has gone on, at most 60 s. Nothing else is changed.
+command: node ../scratch/page-pause.mjs /dev/shm/play-dist 160 90
+rc 0
+--- output, raw ---
+[1.59 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 90
+[1.96 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:34229/ (the plain address)
+[30.76 s] ready, mode live
+[30.76 s] HELD   the world came ready
+[30.82 s] HELD   the list of keys holds the pause's line
+[30.82 s] HELD   nothing is told before the key: null
+[64.16 s] nothing pressed: from tick 22 to tick 26 in 33.3 s
+[64.16 s] HELD   the ticks go on before the key, within 60 s: {"ticks":4}
+[70.50 s] P pressed: tick 26; 6 s later tick 26; the notice: "The walk is held still. Press P to go on."
+[70.50 s] HELD   no tick runs while it holds: {"ticks":0}
+[70.50 s] HELD   the page says it is held, in the words of src/capture/pause.ts: "The walk is held still. Press P to go on."
+[73.52 s] HELD   W held 3 s under the pause moves nothing: the same tick, the same feet: {"tick":26,"feet":[3.1,-1.1,74.93268888888889]}
+[77.83 s] P pressed again: tick 30 0.3 s after; 4 s later tick 34; the notice: null
+[77.83 s] HELD   the ticks go on after the second press: {"ticks":4}
+[77.83 s] HELD   the time held is not made up: 0.3 s after the second press the tick is within 60 of where it stood: {"ticks":4}
+[77.83 s] HELD   the words are taken away: null
+[77.83 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 436
+[77.83 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[77.83 s] EVERY CHECK HELD
+--- end of output ---
