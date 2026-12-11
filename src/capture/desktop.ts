@@ -255,7 +255,18 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   };
   const keyDown = onKey(true);
   const keyUp = onKey(false);
+  // The pointer that left the page comes in again somewhere else, and the browser tells the whole way between
+  // as the first movement after: 200 px aside were a turn of 24 degrees nobody made. So the first movement
+  // after a leaving is dropped, and the turn made before leaving stands. The browser tells the leaving to the
+  // document's root element; a document that has none is wired as before.
+  const root = doc.documentElement as HTMLElement | null | undefined;
+  let away = false;
+  const left = () => { away = true; };
   const move = (e: MouseEvent) => {
+    if (away) {
+      away = false;
+      return;
+    }
     if (held() || free) device.mouseMove(e.movementX, e.movementY);
   };
   const refused = () => { free = true; };
@@ -286,6 +297,7 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   win.addEventListener('keyup', keyUp);
   win.addEventListener('blur', blur);
   doc.addEventListener('mousemove', move);
+  root?.addEventListener('mouseleave', left);
   const unhear = hold.onRefused(doc, refused);
   canvas.addEventListener('mousedown', press);
   canvas.addEventListener('wheel', wheel, { passive: false });
@@ -295,6 +307,7 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
     win.removeEventListener('keyup', keyUp);
     win.removeEventListener('blur', blur);
     doc.removeEventListener('mousemove', move);
+    root?.removeEventListener('mouseleave', left);
     unhear();
     canvas.removeEventListener('mousedown', press);
     canvas.removeEventListener('wheel', wheel);
