@@ -1,0 +1,84 @@
+// Scratch, not for the repo: whether the world as built plays the two alligators of the escape, by node alone.
+// No page, no picture. The performer's whole take is played tick by tick through the world's own step; at every
+// tick whose alligator slot stands in the beat of the scatter the alligator's drawing is asked, and what it hands
+// is read against the walk's timetable (src/walk/scatter.ts) at the boat's metres the tick was made from.
+import { resolve } from 'node:path';
+import { execSync } from 'node:child_process';
+import { runnerImport } from 'vite';
+const root = '/home/user/workspace/ste';
+const imp = async (f) => (await runnerImport(resolve(root, f), { root, configFile: false })).module;
+const sh = (c) => execSync(c, { cwd: root }).toString().trim();
+const say = (...a) => console.log(...a);
+say('WHO creatures_builder');
+say('WHEN ' + sh("TZ=America/Boise date '+%-I:%M:%S %p %b %-d'") + ' MT');
+say('HEAD ' + sh('git rev-parse HEAD') + ' ; changed paths: ' + (sh('git status --short') || 'none').split('\n').join(' | '));
+say('COMMAND node out/work/creatures/scatter/play.mjs');
+const { readWalkSources } = await imp('src/walk/sources-node.ts');
+const { makeWorld, makeState, stepState } = await imp('src/walk/state.ts');
+const { gatherSystems } = await imp('src/walk/systems.ts');
+const { buildOf } = await imp('src/perform/numbers.ts');
+const { perform } = await imp('src/perform/take.ts');
+const { scatterAt, scatterOf } = await imp('src/walk/scatter.ts');
+const rig = await imp('src/creatures/alligator/rig.ts');
+const { drawing, ALLIGATOR_PARTS } = await imp('src/creatures/alligator/draw.ts');
+const sources = readWalkSources(root);
+const world = makeWorld(sources, gatherSystems());
+const n = rig.alligatorNumbers(world);
+const s = scatterOf(world);
+const BEAT = Object.keys(rig.ALLIGATOR_DOES).indexOf('scatter');
+say('TIMETABLE', JSON.stringify({ state: s.state, boatLineM: +s.boatLineM.toFixed(3), sightBoatM: +s.sightBoatM.toFixed(3), startBoatM: +s.startBoatM.toFixed(3), underFromBoatM: +s.underFromBoatM.toFixed(3), underBoatM: +s.underBoatM.toFixed(3), animals: s.animals.map((a) => ({ field: a.field, lengthM: +a.lengthM.toFixed(3), frontBoatM: +a.frontBoatM.toFixed(3), rest: a.line[0], end: a.line.at(-1) })) }));
+say('THE ALLIGATOR', JSON.stringify({ unit: n.unit, boatUnit: n.boatUnit, stateOfTheScatter: n.states.scatter, scatterLines: n.scatterLines, escapeLines: n.escapeLines, beatIndex: BEAT, parts: ALLIGATOR_PARTS }));
+const p = perform(world, buildOf(world).wholeTake, sources.config.seed, null);
+say('THE TAKE', buildOf(world).wholeTake, '; preset', p.list.preset, '; ticks', p.played.ticks, '; ends in', p.played.state.walker.table.at);
+let state = makeState(world, p.list.seed, p.list.preset);
+const d3 = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
+const rows = []; const faults = [];
+let seenBeat = false;
+for (let i = 0; i < p.played.inputs.length; i += 1) {
+  const before = state;
+  state = stepState(world, before, p.played.inputs[i]).state;
+  const slot = state.slots[rig.ALLIGATOR];
+  if (slot.beat !== BEAT) continue;
+  seenBeat = true;
+  const part = before.slots[n.boatUnit];
+  const boatM = part && typeof part.boatM === 'number' ? part.boatM : 0;
+  const table = scatterAt(world, boatM);
+  const list = drawing.draw(slot, state.tick, world);
+  const parts = list.map((t) => t.part);
+  const row = { tick: state.tick, at: state.walker.table.at, boatM, feet: state.walker.feet, animals: [] };
+  slot.animals.forEach((a, k) => {
+    const t = table[n.escapeLines.indexOf(a.line)];
+    const drawn = parts.includes(ALLIGATOR_PARTS[k]);
+    const model = list.find((x) => x.part === ALLIGATOR_PARTS[k]);
+    const nose = rig.noseOf(a, n);
+    row.animals.push({ line: a.line, alongM: a.alongM, deepM: a.deepM, tableAlongM: t.alongM, where: t.where, tableDrawn: t.drawn, drawn, shows: rig.shows(a, n), nose, noseOffTableM: d3(nose, t.p), poseP: model ? model.pose.p : null, file: model ? model.file : null, flagged: model ? model.standIn : null, fromFeetM: d3(nose, state.walker.feet) });
+    if (Math.abs(a.alongM - t.alongM) > 1e-9) faults.push(`tick ${state.tick}: animal ${k} is ${a.alongM} m along, the timetable has it ${t.alongM}`);
+    if (drawn !== t.drawn) faults.push(`tick ${state.tick}: animal ${k} drawn ${drawn}, the timetable has drawn ${t.drawn}`);
+  });
+  rows.push(row);
+}
+say('SEEN the beat of the scatter in the take:', seenBeat, '; ticks in it', rows.length, rows.length ? `; from tick ${rows[0].tick} to ${rows.at(-1).tick}` : '');
+const states = {}; for (const r of rows) states[r.at] = (states[r.at] ?? 0) + 1;
+say('STATES of the table in those ticks (ticks each):', JSON.stringify(states));
+if (rows.length) {
+  say('THE BOAT: metres at the first tick', rows[0].boatM.toFixed(3), '; at the last', rows.at(-1).boatM.toFixed(3), '; ticks in which it went on', rows.filter((r, i) => i > 0 && r.boatM > rows[i - 1].boatM).length);
+  for (let k = 0; k < 2; k += 1) {
+    const of = (r) => r.animals[k];
+    const drawnTicks = rows.filter((r) => of(r).drawn);
+    const off = rows.find((r) => of(r).alongM > 0);
+    const under = rows.find((r) => !of(r).drawn);
+    const moving = rows.filter((r, i) => i > 0 && of(r).alongM > of(rows[i - 1]).alongM);
+    const back = rows.filter((r, i) => i > 0 && of(r).alongM < of(rows[i - 1]).alongM).length;
+    const file = [...new Set(drawnTicks.map((r) => of(r).file))], flagged = [...new Set(drawnTicks.map((r) => of(r).flagged))];
+    say('ANIMAL', k, ALLIGATOR_PARTS[k], JSON.stringify({ line: of(rows[0]).line, drawnTicks: drawnTicks.length, notDrawnTicks: rows.length - drawnTicks.length, file, flagged,
+      atItsRestTicks: rows.filter((r) => of(r).alongM === 0).length, makesOffAtTick: off ? off.tick : null, boatMThere: off ? +off.boatM.toFixed(3) : null,
+      ticksItWentOn: moving.length, ticksItWentBack: back, lastAlongM: +of(rows.at(-1)).alongM.toFixed(3), firstNotDrawnTick: under ? under.tick : null, boatMWhenUnder: under ? +under.boatM.toFixed(3) : null,
+      noseAtFirst: of(rows[0]).nose.map((v) => +v.toFixed(2)), noseAtLastDrawn: drawnTicks.length ? of(drawnTicks.at(-1)).nose.map((v) => +v.toFixed(2)) : null,
+      mostNoseOffTheTimetableM: +Math.max(...drawnTicks.map((r) => of(r).noseOffTableM)).toFixed(4),
+      fromHisFeetAtFirstM: +of(rows[0]).fromFeetM.toFixed(2), fromHisFeetWhenItMakesOffM: off ? +of(off).fromFeetM.toFixed(2) : null, fromHisFeetAtLastDrawnM: drawnTicks.length ? +of(drawnTicks.at(-1)).fromFeetM.toFixed(2) : null, leastFromHisFeetM: +Math.min(...drawnTicks.map((r) => of(r).fromFeetM)).toFixed(2) }));
+    const every = Math.max(1, Math.floor(rows.length / 12));
+    for (let i = 0; i < rows.length; i += every) { const r = rows[i], a = of(r); say('   tick', r.tick, r.at, 'boat', r.boatM.toFixed(2), 'm; along', a.alongM.toFixed(2), 'of table', a.tableAlongM.toFixed(2), a.where, '; deep', a.deepM.toFixed(3), '; drawn', a.drawn, '; nose', a.nose.map((v) => v.toFixed(2)).join(' '), '; from his feet', a.fromFeetM.toFixed(2)); }
+  }
+}
+say('FAULTS against the timetable:', faults.length, JSON.stringify(faults.slice(0, 6)));
+say('RC', seenBeat && faults.length === 0 ? 0 : 1);

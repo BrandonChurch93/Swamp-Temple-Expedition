@@ -1,0 +1,40 @@
+WHO creatures_builder
+WHEN 1:57:32 AM Dec 11 MT
+HEAD 3be963e789e60591a30eec339371a38d32f0c140 ; changed paths: none
+COMMAND node out/work/creatures/scatter/play.mjs
+TIMETABLE {"state":"escape.boat","boatLineM":33.791,"sightBoatM":8.505,"startBoatM":10.5,"underFromBoatM":13.1,"underBoatM":14.4,"animals":[{"field":"line","lengthM":8.016,"frontBoatM":19.711,"rest":[-4,-1.2,32.4],"end":[-9.2,-1.2,38.5]},{"field":"line_2","lengthM":8.545,"frontBoatM":20.07,"rest":[4.17,-1.2,32.29],"end":[8.67,-1.2,39.2]}]}
+THE ALLIGATOR {"unit":"alligator","boatUnit":"escape","stateOfTheScatter":"escape.boat","scatterLines":[2,1],"escapeLines":[1,2],"beatIndex":3,"parts":["alligator.big","alligator.second"]}
+THE TAKE whole ; preset start ; ticks 41152 ; ends in escape.away
+SEEN the beat of the scatter in the take: true ; ticks in it 1240 ; from tick 39913 to 41152
+STATES of the table in those ticks (ticks each): {"escape.boat":581,"escape.away":659}
+THE BOAT: metres at the first tick 0.000 ; at the last 26.845 ; ticks in which it went on 1239
+ANIMAL 0 alligator.big {"line":2,"drawnTicks":665,"notDrawnTicks":575,"file":["public/models/alligator/alligator.glb"],"flagged":[false],"atItsRestTicks":485,"makesOffAtTick":40398,"boatMThere":10.508,"ticksItWentOn":181,"ticksItWentBack":0,"lastAlongM":8.545,"firstNotDrawnTick":40578,"boatMWhenUnder":14.408,"noseAtFirst":[4.17,-1.31,32.29],"noseAtLastDrawn":[8.65,-1.99,39.18],"mostNoseOffTheTimetableM":0,"fromHisFeetAtFirstM":10.74,"fromHisFeetWhenItMakesOffM":3.68,"fromHisFeetAtLastDrawnM":6.38,"leastFromHisFeetM":3.05}
+   tick 39913 escape.boat boat 0.00 m; along 0.00 of table 0.00 rest ; deep -0.040 ; drawn true ; nose 4.17 -1.31 32.29 ; from his feet 10.74
+   tick 40016 escape.boat boat 2.23 m; along 0.00 of table 0.00 rest ; deep -0.040 ; drawn true ; nose 4.17 -1.31 32.29 ; from his feet 7.13
+   tick 40119 escape.boat boat 4.46 m; along 0.00 of table 0.00 rest ; deep -0.040 ; drawn true ; nose 4.17 -1.31 32.29 ; from his feet 5.12
+   tick 40222 escape.boat boat 6.69 m; along 0.00 of table 0.00 rest ; deep -0.040 ; drawn true ; nose 4.17 -1.31 32.29 ; from his feet 3.83
+   tick 40325 escape.boat boat 8.93 m; along 0.00 of table 0.00 rest ; deep -0.040 ; drawn true ; nose 4.17 -1.31 32.29 ; from his feet 3.24
+   tick 40428 escape.boat boat 11.16 m; along 1.44 of table 1.44 line ; deep -0.040 ; drawn true ; nose 4.18 -1.31 33.70 ; from his feet 3.08
+   tick 40531 escape.away boat 13.39 m; along 6.33 of table 6.33 line ; deep 0.114 ; drawn true ; nose 7.27 -1.46 37.49 ; from his feet 5.08
+   tick 40634 escape.away boat 15.62 m; along 8.54 of table 8.54 under ; deep 0.650 ; drawn false ; nose 8.67 -2.00 39.20 ; from his feet 6.40
+   tick 40737 escape.away boat 17.85 m; along 8.54 of table 8.54 under ; deep 0.650 ; drawn false ; nose 8.67 -2.00 39.20 ; from his feet 6.58
+   tick 40840 escape.away boat 20.09 m; along 8.54 of table 8.54 under ; deep 0.650 ; drawn false ; nose 8.67 -2.00 39.20 ; from his feet 7.01
+   tick 40943 escape.away boat 22.32 m; along 8.54 of table 8.54 under ; deep 0.650 ; drawn false ; nose 8.67 -2.00 39.20 ; from his feet 8.07
+   tick 41046 escape.away boat 24.55 m; along 8.54 of table 8.54 under ; deep 0.650 ; drawn false ; nose 8.67 -2.00 39.20 ; from his feet 9.54
+   tick 41149 escape.away boat 26.78 m; along 8.54 of table 8.54 under ; deep 0.650 ; drawn false ; nose 8.67 -2.00 39.20 ; from his feet 11.26
+ANIMAL 1 alligator.second {"line":1,"drawnTicks":665,"notDrawnTicks":575,"file":["public/models/alligator/alligator.glb"],"flagged":[false],"atItsRestTicks":485,"makesOffAtTick":40398,"boatMThere":10.508,"ticksItWentOn":181,"ticksItWentBack":0,"lastAlongM":8.016,"firstNotDrawnTick":40578,"boatMWhenUnder":14.408,"noseAtFirst":[-4,-1.31,32.4],"noseAtLastDrawn":[-9.18,-1.99,38.48],"mostNoseOffTheTimetableM":0,"fromHisFeetAtFirstM":10.79,"fromHisFeetWhenItMakesOffM":5.99,"fromHisFeetAtLastDrawnM":11.48,"leastFromHisFeetM":4.7}
+   tick 39913 escape.boat boat 0.00 m; along 0.00 of table 0.00 rest ; deep -0.040 ; drawn true ; nose -4.00 -1.31 32.40 ; from his feet 10.79
+   tick 40016 escape.boat boat 2.23 m; along 0.00 of table 0.00 rest ; deep -0.040 ; drawn true ; nose -4.00 -1.31 32.40 ; from his feet 7.31
+   tick 40119 escape.boat boat 4.46 m; along 0.00 of table 0.00 rest ; deep -0.040 ; drawn true ; nose -4.00 -1.31 32.40 ; from his feet 5.58
+   tick 40222 escape.boat boat 6.69 m; along 0.00 of table 0.00 rest ; deep -0.040 ; drawn true ; nose -4.00 -1.31 32.40 ; from his feet 4.70
+   tick 40325 escape.boat boat 8.93 m; along 0.00 of table 0.00 rest ; deep -0.040 ; drawn true ; nose -4.00 -1.31 32.40 ; from his feet 5.16
+   tick 40428 escape.boat boat 11.16 m; along 1.35 of table 1.35 line ; deep -0.040 ; drawn true ; nose -4.88 -1.31 33.43 ; from his feet 6.82
+   tick 40531 escape.away boat 13.39 m; along 5.94 of table 5.94 line ; deep 0.114 ; drawn true ; nose -7.85 -1.46 36.92 ; from his feet 10.07
+   tick 40634 escape.away boat 15.62 m; along 8.02 of table 8.02 under ; deep 0.650 ; drawn false ; nose -9.20 -2.00 38.50 ; from his feet 11.58
+   tick 40737 escape.away boat 17.85 m; along 8.02 of table 8.02 under ; deep 0.650 ; drawn false ; nose -9.20 -2.00 38.50 ; from his feet 12.40
+   tick 40840 escape.away boat 20.09 m; along 8.02 of table 8.02 under ; deep 0.650 ; drawn false ; nose -9.20 -2.00 38.50 ; from his feet 13.92
+   tick 40943 escape.away boat 22.32 m; along 8.02 of table 8.02 under ; deep 0.650 ; drawn false ; nose -9.20 -2.00 38.50 ; from his feet 15.61
+   tick 41046 escape.away boat 24.55 m; along 8.02 of table 8.02 under ; deep 0.650 ; drawn false ; nose -9.20 -2.00 38.50 ; from his feet 17.42
+   tick 41149 escape.away boat 26.78 m; along 8.02 of table 8.02 under ; deep 0.650 ; drawn false ; nose -9.20 -2.00 38.50 ; from his feet 19.33
+FAULTS against the timetable: 0 []
+RC 0
