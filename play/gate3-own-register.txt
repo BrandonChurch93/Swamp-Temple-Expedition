@@ -46,12 +46,13 @@ ITS BRANCH FOR THE LEAD'S WORD. Nothing is landed.
    Another way, not taken: a bare repo with no real register at all. It is a larger edit (line 83 is shared by lines
    113, 123, 133, 189 and 190) and changes what those read.
 
-4. MEASURED: the one file, three runs (raw logs in raw-gate3/, WHO, HEAD, COMMAND, RC)
+4. MEASURED: the one file, four runs (raw logs in raw-gate3/, WHO, HEAD, COMMAND, RC)
    - 0-before-on-main: npx vitest run tests/tools/gate-phase3.test.mjs on main: RC 0, 41 of 41, 1.31 s.
    - 1-trial-the-row-read-as-built: the edit with its row read as built (what today's register will say; not
      committed): RC 1, 1 failed of 41, that case, at the stand-in line: received "waits for the line of
      kit/PROGRESS.md that logs the `standins` view run ...". The row is what the proof rests on.
-   - 2-after-the-edit: RC 0, 41 of 41, 0.96 s.
+   - 2-after-the-edit (the edit not yet committed; the log's HEAD is main's): RC 0, 41 of 41, 0.96 s.
+   - 3-on-the-commit (HEAD 4392ca61a): RC 0, 41 of 41, 0.98 s.
    The file stands in tests/QUICK-SET.txt. No config number. The page loads nothing of it; no slow file is owed by the
    paper of the slow set (it touches no layout, walk, baked data, src/core or src/capture).
 
