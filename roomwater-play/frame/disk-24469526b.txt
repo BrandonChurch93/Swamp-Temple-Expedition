@@ -1,0 +1,1 @@
+free disk 4,222 MB MEASURED before the build (4:33 AM MT, Dec 11); the build needs 355 MB + 600 MB (STATED by the deputy's note n4095: 354,845,260 bytes)
