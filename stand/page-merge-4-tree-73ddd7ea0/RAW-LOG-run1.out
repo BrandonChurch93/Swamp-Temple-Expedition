@@ -1,0 +1,18 @@
+PAGE-ALONE page-merge-4 run 1 START 00:31:15 free disk 1503 MB; WHO perform_builder
+HEAD eab209be9456928142c5553c1865192d4b39020b tree 73ddd7ea0af9f4065151c7582959b6fc88755ff2 status lines 0
+COMMAND npm-ci: npm ci --no-audit --no-fund
+npm-ci RC 0  began 00:31:15 ended 00:31:25 (10 s)  disk 1736 MB  status lines 0
+COMMAND build: npm run build
+build RC 0  began 00:31:25 ended 00:31:55 (30 s)  disk 1503 MB  status lines 0
+COMMAND tsc: npx tsc --noEmit -p .
+tsc RC 0  began 00:31:55 ended 00:31:59 (4 s)  disk 1503 MB  status lines 0
+COMMAND pre-take: npm run perform -- --take whole
+pre-take RC 0  began 00:31:59 ended 00:32:56 (57 s)  disk 1503 MB  status lines 0
+the take: 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322
+COMMAND page-1: npm test -- tests/core/page.test.mjs --maxWorkers=1
+page-1 RC 1  began 00:32:56 ended 00:50:28 (1052 s)  disk 1500 MB  status lines 0
+RED AT page-1: stopped here; nothing mended
+FIRST RED: page-1
+PAGE-ALONE page-merge-4 run 1 END 00:50:29
+least disk: 1365 MB; least avail: 4542 MB; oom_kill 5; under 300: no
+status lines at the end: 0; head eab209be9456928142c5553c1865192d4b39020b

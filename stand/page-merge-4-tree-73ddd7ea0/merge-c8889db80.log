@@ -1,0 +1,9 @@
+Merge made by the 'ort' strategy.
+ parts/PARTS.json                      | 140 ++++++++++++++++++++--------------
+ src/scenes/heart/draw.ts              |   7 +-
+ src/scenes/heart/heart.test.ts        |  30 +++++++-
+ src/scenes/heart/parts.json           |  32 ++++++--
+ tests/scenes/hero-heart-water.test.ts |  81 ++++++++++++++++++++
+ tests/scenes/hero-waters.test.ts      |  10 ++-
+ 6 files changed, 224 insertions(+), 76 deletions(-)
+ create mode 100644 tests/scenes/hero-heart-water.test.ts

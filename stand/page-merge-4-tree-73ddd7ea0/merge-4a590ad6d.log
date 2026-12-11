@@ -1,0 +1,5 @@
+Merge made by the 'ort' strategy.
+ config/look.json              |  4 +--
+ tests/world/heart-way.test.ts | 81 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 83 insertions(+), 2 deletions(-)
+ create mode 100644 tests/world/heart-way.test.ts

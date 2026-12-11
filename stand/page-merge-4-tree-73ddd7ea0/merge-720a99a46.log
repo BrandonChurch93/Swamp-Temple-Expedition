@@ -1,0 +1,13 @@
+Auto-merging src/world/index.ts
+Merge made by the 'ort' strategy.
+ kit/PROGRESS.md                   |   5 +-
+ src/world/index.ts                |  16 ++-
+ src/world/pool.ts                 |  38 +++++--
+ tests/QUICK-SET.txt               |   2 +
+ tests/creatures/all-drawn.test.ts | 181 +++++++++++++++++++++++++++++++
+ tests/hands/all-drawn.test.ts     | 221 ++++++++++++++++++++++++++++++++++++++
+ tests/world/built-rooms.test.ts   | 185 +++++++++++++++++++++++++++++++
+ 7 files changed, 635 insertions(+), 13 deletions(-)
+ create mode 100644 tests/creatures/all-drawn.test.ts
+ create mode 100644 tests/hands/all-drawn.test.ts
+ create mode 100644 tests/world/built-rooms.test.ts
