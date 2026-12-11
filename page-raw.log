@@ -1,0 +1,135 @@
+WHO: look_builder
+WHEN: Thu Dec 10 18:02:22 MST 2026
+HEAD: 51821475743fb097ff3cfe7f7a0f3ada679c54a7 (main's head then; the main clone stood detached on it for the build alone)
+FREE MB BEFORE: 938
+COMMAND: npx vite build --outDir out/work/build-main
+✓ 198 modules transformed.
+✓ built in 5.51s
+FILES: 697  MB: 340
+RC: 0
+
+BROWSER: Chromium 159.0.8154.6, the headless shell (Playwright build 1255), HeadlessChrome/159.0.0.0; drawing by software: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver); 4 CPUs, Intel(R) Xeon(R) Processor @ 2.90GHz under KVM; no graphics card.
+SITE: out/work/build-main, served on 127.0.0.1 by tools/lib/serve.mjs; one page at a time; no screenshot, no picture, no film.
+
+WHO: look_builder
+HEAD: 51821475743fb097ff3cfe7f7a0f3ada679c54a7 (the built site)
+WHAT: 1280x720, 60 frames or 20 s
+COMMAND: VW=1280 VH=720 node out/work/page/frames.mjs out/work/build-main out/work/page/try2.json 20 60 landing rough
+CELL preset=landing tier=rough rc=0 load=93 seam=1913 ready=58914 ms size=1280,720 | AT REST: 2 frames, mean 12138.0 ms (0.1 a second), median 12154.0, p95 12154.0, worst 12154.0; shown 4 | TURNING: 2 frames, mean 12363.3 ms (0.1 a second), median 12404.7, p95 12404.7, worst 12404.7; shown 4
+RC: 0 of the driver's cells as each line says (rc=); the driver's own close did not return on this machine and the driver was ended after its last line
+
+WHO: look_builder
+HEAD: 51821475743fb097ff3cfe7f7a0f3ada679c54a7 (the built site)
+WHAT: 160x90, 300 frames or 40 s
+COMMAND: VW=160 VH=90 node out/work/page/frames.mjs out/work/build-main out/work/page/try3.json 40 300 landing rough,film
+CELL preset=landing tier=rough rc=0 load=185 seam=2700 ready=68572 ms size=160,90 | AT REST: 19 frames, mean 2159.5 ms (0.5 a second), median 2140.8, p95 2247.7, worst 2247.7; shown 21 | TURNING: 18 frames, mean 2227.7 ms (0.4 a second), median 2232.0, p95 2397.4, worst 2397.4; shown 21
+CELL preset=landing tier=film rc=1 load=172 seam=2052 ready=- ms size=- | AT REST: none; shown - | TURNING: none; shown - | FAULT Error: the page was not ready in 240 s
+RC: 0 of the driver's cells as each line says (rc=); the driver's own close did not return on this machine and the driver was ended after its last line
+
+WHO: look_builder
+HEAD: 51821475743fb097ff3cfe7f7a0f3ada679c54a7 (the built site)
+WHAT: 160x90, 300 frames or 15 s; script time by the wall (it counts waits on the graphics side)
+COMMAND: VW=160 VH=90 WARM=2 node out/work/page/frames.mjs out/work/build-main out/work/page/table-rough.json 15 300 start,...,hands rough
+CELL preset=start tier=rough rc=0 load=79 seam=1939 ready=13108 ms size=160,90 | AT REST: 7 frames, mean 2151.6 ms (0.5 a second), median 2154.8, p95 2184.4, worst 2184.4, script 70.8 ms a frame, tasks 77.1; shown 9 | TURNING: 7 frames, mean 2167.0 ms (0.5 a second), median 2177.4, p95 2207.3, worst 2207.3, script 63.3 ms a frame, tasks 66.4; shown 10
+CELL preset=landing tier=rough rc=0 load=65 seam=1374 ready=19239 ms size=160,90 | AT REST: 7 frames, mean 2256.7 ms (0.4 a second), median 2262.8, p95 2317.8, worst 2317.8, script 79.7 ms a frame, tasks 82.7; shown 9 | TURNING: 7 frames, mean 2221.8 ms (0.5 a second), median 2210.0, p95 2304.9, worst 2304.9, script 73.5 ms a frame, tasks 77.0; shown 10
+CELL preset=boardwalk tier=rough rc=0 load=91 seam=2429 ready=8704 ms size=160,90 | AT REST: 7 frames, mean 2245.1 ms (0.4 a second), median 2244.8, p95 2306.8, worst 2306.8, script 59.0 ms a frame, tasks 60.2; shown 9 | TURNING: 7 frames, mean 2293.4 ms (0.4 a second), median 2292.8, p95 2479.2, worst 2479.2, script 69.7 ms a frame, tasks 84.0; shown 10
+CELL preset=crossing tier=rough rc=0 load=77 seam=2045 ready=8215 ms size=160,90 | AT REST: 7 frames, mean 2235.8 ms (0.4 a second), median 2229.9, p95 2270.5, worst 2270.5, script 62.7 ms a frame, tasks 65.2; shown 9 | TURNING: 7 frames, mean 2306.0 ms (0.4 a second), median 2272.7, p95 2508.5, worst 2508.5, script 73.3 ms a frame, tasks 83.0; shown 10
+CELL preset=causeway tier=rough rc=0 load=70 seam=1910 ready=10201 ms size=160,90 | AT REST: 8 frames, mean 1926.6 ms (0.5 a second), median 1928.2, p95 2045.9, worst 2045.9, script 64.7 ms a frame, tasks 66.9; shown 10 | TURNING: 8 frames, mean 1934.9 ms (0.5 a second), median 1954.4, p95 2025.1, worst 2025.1, script 49.8 ms a frame, tasks 57.3; shown 11
+CELL preset=gate tier=rough rc=0 load=105 seam=2059 ready=13614 ms size=160,90 | AT REST: 9 frames, mean 1868.1 ms (0.5 a second), median 1866.6, p95 1950.9, worst 1950.9, script 53.4 ms a frame, tasks 55.4; shown 11 | TURNING: 8 frames, mean 1923.2 ms (0.5 a second), median 1920.8, p95 1994.1, worst 1994.1, script 48.6 ms a frame, tasks 56.0; shown 11
+CELL preset=logrun tier=rough rc=0 load=55 seam=1221 ready=10941 ms size=160,90 | AT REST: 9 frames, mean 1810.6 ms (0.6 a second), median 1806.7, p95 1868.7, worst 1868.7, script 52.6 ms a frame, tasks 53.7; shown 11 | TURNING: 9 frames, mean 1796.1 ms (0.6 a second), median 1777.7, p95 1894.7, worst 1894.7, script 48.3 ms a frame, tasks 54.7; shown 12
+CELL preset=roots tier=rough rc=0 load=50 seam=1420 ready=7862 ms size=160,90 | AT REST: 24 frames, mean 649.4 ms (1.5 a second), median 672.7, p95 772.6, worst 799.0, script 19.4 ms a frame, tasks 20.6; shown 26 | TURNING: 23 frames, mean 672.7 ms (1.5 a second), median 686.8, p95 826.1, worst 885.2, script 20.8 ms a frame, tasks 22.9; shown 26
+CELL preset=flooded tier=rough rc=0 load=488 seam=1160 ready=9933 ms size=160,90 | AT REST: 21 frames, mean 745.0 ms (1.3 a second), median 761.3, p95 897.5, worst 990.5, script 26.3 ms a frame, tasks 29.6; shown 23 | TURNING: 20 frames, mean 770.2 ms (1.3 a second), median 803.7, p95 955.5, worst 955.5, script 32.2 ms a frame, tasks 35.3; shown 23
+CELL preset=sideroom tier=rough rc=0 load=98 seam=582 ready=4838 ms size=160,90 | AT REST: 57 frames, mean 267.9 ms (3.7 a second), median 267.3, p95 519.9, worst 559.1, script 13.1 ms a frame, tasks 14.2; shown 59 | TURNING: 53 frames, mean 285.0 ms (3.5 a second), median 288.9, p95 564.6, worst 568.8, script 10.7 ms a frame, tasks 12.1; shown 55
+CELL preset=heart tier=rough rc=0 load=64 seam=880 ready=17118 ms size=160,90 | AT REST: 22 frames, mean 700.0 ms (1.4 a second), median 738.7, p95 1242.3, worst 1414.0, script 21.6 ms a frame, tasks 25.1; shown 24 | TURNING: 21 frames, mean 725.9 ms (1.4 a second), median 757.5, p95 1032.7, worst 1305.5, script 22.3 ms a frame, tasks 24.8; shown 23
+CELL preset=escape tier=rough rc=0 load=45 seam=783 ready=5977 ms size=160,90 | AT REST: 7 frames, mean 1968.2 ms (0.5 a second), median 1961.0, p95 2058.0, worst 2058.0, script 2260.1 ms a frame, tasks 2261.2; shown 10 | TURNING: 7 frames, mean 1989.9 ms (0.5 a second), median 1994.1, p95 2042.4, worst 2042.4, script 2273.7 ms a frame, tasks 2274.8; shown 10
+CELL preset=escape.start tier=rough rc=0 load=49 seam=851 ready=6455 ms size=160,90 | AT REST: 7 frames, mean 1950.4 ms (0.5 a second), median 1979.8, p95 2030.9, worst 2030.9, script 2225.3 ms a frame, tasks 2226.3; shown 10 | TURNING: 7 frames, mean 1945.4 ms (0.5 a second), median 1935.2, p95 2022.5, worst 2022.5, script 2219.7 ms a frame, tasks 2221.3; shown 10
+CELL preset=alligator tier=rough rc=0 load=107 seam=1559 ready=3772 ms size=160,90 | AT REST: 7 frames, mean 2214.4 ms (0.5 a second), median 2220.7, p95 2326.4, worst 2326.4, script 69.7 ms a frame, tasks 72.6; shown 9 | TURNING: 7 frames, mean 2265.8 ms (0.4 a second), median 2278.0, p95 2367.4, worst 2367.4, script 80.6 ms a frame, tasks 91.2; shown 10
+CELL preset=spider tier=rough rc=0 load=91 seam=2479 ready=4722 ms size=160,90 | AT REST: 7 frames, mean 2202.0 ms (0.5 a second), median 2206.4, p95 2272.4, worst 2272.4, script 65.2 ms a frame, tasks 66.3; shown 9 | TURNING: 7 frames, mean 2222.7 ms (0.4 a second), median 2220.4, p95 2292.1, worst 2292.1, script 64.5 ms a frame, tasks 71.1; shown 10
+CELL preset=hands tier=rough rc=0 load=55 seam=2316 ready=4560 ms size=160,90 | AT REST: 7 frames, mean 2297.4 ms (0.4 a second), median 2272.0, p95 2400.9, worst 2400.9, script 72.7 ms a frame, tasks 75.5; shown 9 | TURNING: 7 frames, mean 2239.2 ms (0.4 a second), median 2247.5, p95 2345.2, worst 2345.2, script 70.2 ms a frame, tasks 79.5; shown 10
+RC: 0 of the driver's cells as each line says (rc=); the driver's own close did not return on this machine and the driver was ended after its last line
+
+WHO: look_builder
+HEAD: 51821475743fb097ff3cfe7f7a0f3ada679c54a7 (the built site)
+WHAT: 160x90, 300 frames or 7 s; script time of the page's own thread (TD=threadTicks): THE TABLE
+COMMAND: TD=threadTicks VW=160 VH=90 WARM=2 node out/work/page/frames.mjs out/work/build-main out/work/page/table-rough-cpu.json 7 300 start,...,hands rough
+CELL preset=start tier=rough rc=0 load=89 seam=1648 ready=11503 ms size=160,90 | AT REST: 4 frames, mean 2170.4 ms (0.5 a second), median 2173.2, p95 2287.4, worst 2287.4, script 73.6 ms a frame, tasks 83.5; shown 6 | TURNING: 4 frames, mean 2174.4 ms (0.5 a second), median 2219.0, p95 2233.6, worst 2233.6, script 72.2 ms a frame, tasks 74.6; shown 7
+CELL preset=landing tier=rough rc=0 load=78 seam=1659 ready=3765 ms size=160,90 | AT REST: 4 frames, mean 2227.2 ms (0.4 a second), median 2259.3, p95 2275.5, worst 2275.5, script 78.6 ms a frame, tasks 80.6; shown 6 | TURNING: 4 frames, mean 2240.0 ms (0.4 a second), median 2245.2, p95 2301.7, worst 2301.7, script 76.8 ms a frame, tasks 87.8; shown 7
+CELL preset=boardwalk tier=rough rc=0 load=68 seam=2257 ready=7858 ms size=160,90 | AT REST: 4 frames, mean 2276.4 ms (0.4 a second), median 2279.6, p95 2364.7, worst 2364.7, script 67.2 ms a frame, tasks 68.6; shown 6 | TURNING: 3 frames, mean 2322.3 ms (0.4 a second), median 2325.6, p95 2463.8, worst 2463.8, script 96.8 ms a frame, tasks 109.9; shown 6
+CELL preset=crossing tier=rough rc=0 load=89 seam=2134 ready=7618 ms size=160,90 | AT REST: 4 frames, mean 2206.6 ms (0.5 a second), median 2235.7, p95 2351.4, worst 2351.4, script 61.5 ms a frame, tasks 62.7; shown 6 | TURNING: 3 frames, mean 2329.1 ms (0.4 a second), median 2414.0, p95 2486.9, worst 2486.9, script 92.8 ms a frame, tasks 96.2; shown 6
+CELL preset=causeway tier=rough rc=0 load=60 seam=1963 ready=8617 ms size=160,90 | AT REST: 4 frames, mean 1941.2 ms (0.5 a second), median 1932.1, p95 2005.5, worst 2005.5, script 62.5 ms a frame, tasks 63.8; shown 6 | TURNING: 4 frames, mean 1948.8 ms (0.5 a second), median 1962.7, p95 1970.6, worst 1970.6, script 62.0 ms a frame, tasks 64.3; shown 7
+CELL preset=gate tier=rough rc=0 load=53 seam=1302 ready=12273 ms size=160,90 | AT REST: 4 frames, mean 1846.7 ms (0.5 a second), median 1858.9, p95 1887.7, worst 1887.7, script 55.3 ms a frame, tasks 56.4; shown 6 | TURNING: 4 frames, mean 1959.3 ms (0.5 a second), median 1970.0, p95 1980.7, worst 1980.7, script 52.9 ms a frame, tasks 55.4; shown 7
+CELL preset=logrun tier=rough rc=0 load=69 seam=2304 ready=12210 ms size=160,90 | AT REST: 4 frames, mean 1773.7 ms (0.6 a second), median 1776.1, p95 1805.6, worst 1805.6, script 53.8 ms a frame, tasks 54.7; shown 6 | TURNING: 4 frames, mean 1780.7 ms (0.6 a second), median 1779.5, p95 1872.3, worst 1872.3, script 51.5 ms a frame, tasks 53.8; shown 7
+CELL preset=roots tier=rough rc=0 load=80 seam=1485 ready=17421 ms size=160,90 | AT REST: 12 frames, mean 634.6 ms (1.6 a second), median 686.9, p95 782.8, worst 782.8, script 16.8 ms a frame, tasks 20.1; shown 14 | TURNING: 11 frames, mean 665.7 ms (1.5 a second), median 680.2, p95 870.3, worst 870.3, script 22.7 ms a frame, tasks 23.9; shown 14
+CELL preset=flooded tier=rough rc=0 load=64 seam=731 ready=9298 ms size=160,90 | AT REST: 11 frames, mean 689.2 ms (1.5 a second), median 744.9, p95 794.7, worst 794.7, script 22.8 ms a frame, tasks 26.2; shown 13 | TURNING: 10 frames, mean 731.6 ms (1.4 a second), median 797.3, p95 1047.3, worst 1047.3, script 30.6 ms a frame, tasks 31.9; shown 13
+CELL preset=sideroom tier=rough rc=0 load=49 seam=654 ready=4678 ms size=160,90 | AT REST: 27 frames, mean 267.7 ms (3.7 a second), median 267.8, p95 515.6, worst 545.5, script 9.3 ms a frame, tasks 9.8; shown 30 | TURNING: 25 frames, mean 289.3 ms (3.5 a second), median 283.5, p95 574.6, worst 580.8, script 10.6 ms a frame, tasks 11.6; shown 27
+CELL preset=heart tier=rough rc=0 load=53 seam=768 ready=16159 ms size=160,90 | AT REST: 11 frames, mean 688.8 ms (1.5 a second), median 711.0, p95 1129.1, worst 1129.1, script 20.9 ms a frame, tasks 24.7; shown 13 | TURNING: 10 frames, mean 707.8 ms (1.4 a second), median 765.0, p95 1039.7, worst 1039.7, script 25.7 ms a frame, tasks 27.1; shown 12
+CELL preset=escape tier=rough rc=0 load=47 seam=760 ready=6506 ms size=160,90 | AT REST: 3 frames, mean 2005.4 ms (0.5 a second), median 2017.3, p95 2040.0, worst 2040.0, script 89.4 ms a frame, tasks 90.8; shown 6 | TURNING: 3 frames, mean 1957.7 ms (0.5 a second), median 1971.2, p95 2023.4, worst 2023.4, script 74.8 ms a frame, tasks 76.3; shown 6
+CELL preset=escape.start tier=rough rc=0 load=77 seam=897 ready=6294 ms size=160,90 | AT REST: 3 frames, mean 1974.1 ms (0.5 a second), median 1963.2, p95 2006.7, worst 2006.7, script 94.5 ms a frame, tasks 95.4; shown 6 | TURNING: 3 frames, mean 1999.3 ms (0.5 a second), median 1989.2, p95 2097.0, worst 2097.0, script 83.7 ms a frame, tasks 85.9; shown 6
+CELL preset=alligator tier=rough rc=0 load=190 seam=1658 ready=8247 ms size=160,90 | AT REST: 4 frames, mean 2179.0 ms (0.5 a second), median 2208.0, p95 2226.1, worst 2226.1, script 72.0 ms a frame, tasks 73.3; shown 6 | TURNING: 4 frames, mean 2203.5 ms (0.5 a second), median 2227.8, p95 2235.4, worst 2235.4, script 78.9 ms a frame, tasks 87.1; shown 7
+CELL preset=spider tier=rough rc=0 load=107 seam=2316 ready=4614 ms size=160,90 | AT REST: 4 frames, mean 2169.7 ms (0.5 a second), median 2193.7, p95 2214.6, worst 2214.6, script 72.3 ms a frame, tasks 73.6; shown 6 | TURNING: 4 frames, mean 2145.9 ms (0.5 a second), median 2152.3, p95 2165.1, worst 2165.1, script 78.8 ms a frame, tasks 89.2; shown 7
+CELL preset=hands tier=rough rc=0 load=101 seam=2344 ready=4560 ms size=160,90 | AT REST: 4 frames, mean 2143.1 ms (0.5 a second), median 2141.8, p95 2172.1, worst 2172.1, script 71.2 ms a frame, tasks 72.3; shown 6 | TURNING: 4 frames, mean 2150.8 ms (0.5 a second), median 2149.6, p95 2202.6, worst 2202.6, script 77.8 ms a frame, tasks 84.6; shown 7
+RC: 0 of the driver's cells as each line says (rc=); the driver's own close did not return on this machine and the driver was ended after its last line
+
+WHO: look_builder
+HEAD: 51821475743fb097ff3cfe7f7a0f3ada679c54a7 (the built site)
+WHAT: 160x90, 300 frames or 40 s, the film tier
+COMMAND: TD=threadTicks VW=160 VH=90 WARM=2 node out/work/page/frames.mjs out/work/build-main out/work/page/film-sideroom.json 40 300 sideroom film
+CELL preset=sideroom tier=film rc=0 load=92 seam=792 ready=27617 ms size=160,90 | AT REST: 5 frames, mean 9400.8 ms (0.1 a second), median 9413.6, p95 9475.3, worst 9475.3, script 50.9 ms a frame, tasks 62.2; shown 7 | TURNING: 5 frames, mean 9616.3 ms (0.1 a second), median 9755.9, p95 9929.0, worst 9929.0, script 53.9 ms a frame, tasks 56.6; shown 7
+RC: 0 of the driver's cells as each line says (rc=); the driver's own close did not return on this machine and the driver was ended after its last line
+
+WHO: look_builder
+HEAD: 51821475743fb097ff3cfe7f7a0f3ada679c54a7 (the built site)
+COMMAND: node out/work/page/profile.mjs out/work/build-main out/work/page/profile-landing.json landing 24
+PROFILE preset=landing frames=12 sampled=24319 ms; whole and self, ms a frame; place in the built file; the text there
+2026.61 0 :-1:-1:(root) | 
+1917.34 1917.34 :-1:-1:(idle) | 
+67.53 0.02 interface-DONH0zr5.js:0:5147:i | =0,r=!1,i=a=>{if(r)return;let o=t===null?0:(a-t)/1e3;t=a,e(o),n=requestAnimationFrame(i)};return n=r
+67.44 0.02 interface-DONH0zr5.js:2:1222: | cks,Jt=be(e=>{if(!X){if(x.lost){if(!Kt){Kt=!0,q.lost+=1;let e=`The picture is lost for a moment, and
+63.35 0.02 interface-DONH0zr5.js:0:25757:Tt | t]:[]},Tt=(e,t,n=!1)=>(O&&V(),x.draw(H,{time:e,samples:a(xt()),shutter:St(),tier:v,diagnostic:G,ligh
+55.28 0.04 random-Cx10-bVT.js:4381:11031:draw | mera)}draw(e,t){let{renderer:n,width:i,height:a}=this,o=t.diagnostic??null,s=o||t.samples.length!==1
+54.41 0 world-CyQCMX80.js:117:10166:drawSample | drawSample(e){if(this.look?.drawSample&&(e.diagnostic===null||this.viewsOfLook().includes(e.diagnost
+54.3 0.02 world-CyQCMX80.js:117:9784:sampleOfLook | mpleOfLook(e){let t={group:this.scene,camera:e.camera,picture:this.picture},n=this.words&&this.words
+54.25 0 walked-B1_a-9mA.js:1339:16178:drawSample | drawSample(e,t){let n=e.frame.renderer;if(!j?.outside){let r=[];t.group.traverse(e=>{e.isLight===!0&
+54.02 0.07 walked-B1_a-9mA.js:1175:19826:drawSample | drawSample(e){let t=e.frame.renderer;e.camera,this.shadowStale&&this.castShadows(t);let n=di(this.wo
+53.29 0.14 random-Cx10-bVT.js:4116:32542:render | r=function(e,t){if(t!==void 0&&t.isCamera!==!0){L(`WebGLRenderer.render: camera is not an instance o
+47.55 1 random-Cx10-bVT.js:4116:29688:renderBufferDirect | t=function(e,t,n,r,i,a){t===null&&(t=Ne);let o=i.isMesh&&i.matrixWorld.determinantAffine()<0,s=Et(e,
+46.46 0 random-Cx10-bVT.js:4116:35715:vt | unction vt(e,t,n,r){let{opaque:i,transmissive:a,transparent:o}=e;M.setupLightsView(n),Oe===!0&&Ke.se
+46.41 0.22 random-Cx10-bVT.js:4116:37491:bt | unction bt(e,t,n){let r=t.isScene===!0?t.overrideMaterial:null;for(let i=0,a=e.length;i<a;i++){let a
+46.19 0.08 random-Cx10-bVT.js:4116:37723:xt | unction xt(e,t,n,r,i,a){e.onBeforeRender(F,t,n,r,i,a),e.modelViewMatrix.multiplyMatrices(n.matrixWor
+44.4 0.07 walked-B1_a-9mA.js:1175:20038:drawCut | )}}drawCut(e){let t=e.frame.renderer,n=e.camera;if(e.diagnostic!==null&&e.diagnostic!==`light`)throw
+39.86 2.86 random-Cx10-bVT.js:4116:41035:Et | unction Et(e,t,n,r,i){t.isScene!==!0&&(t=Ne),q.resetTextureUnits();let a=t.fog,o=r.isMeshStandardMat
+26.89 26.89 :-1:-1:(program) | 
+18.64 3.68 random-Cx10-bVT.js:4005:9357:upload | tic upload(e,t,n,r){for(let i=0,a=t.length;i!==a;++i){let a=t[i],o=n[a.id];o.needsUpdate!==!1&&a.set
+14.83 14.83 :-1:-1:(garbage collector) | 
+12.38 4.8 random-Cx10-bVT.js:4116:38178:St | unction St(e,t,n){t.isScene!==!0&&(t=Ne);let r=K.get(e),i=M.state.lights,a=M.state.shadowsArray,o=i.
+9.4 0.04 walked-B1_a-9mA.js:1175:19521:castShadows | astShadows(e){this.shadowStale=!1,this.setGroups(null),this.scene.fog=null,e.shadowMap.needsUpdate=!
+8.02 0.05 interface-DONH0zr5.js:0:23200:V | le.`}}},V=()=>{let e=C.picture(A.state,B());k.show(N?{...e,eyes:de(N.p,N.lookAt),viewHeightDegrees:N
+6.27 5.3 random-Cx10-bVT.js:4005:1430:Fs | unction Fs(e,t,n){let r=e[0];if(r<=0||r>0)return e;let i=t*n,a=As[i];if(a===void 0&&(a=new Float32Ar
+5.47 1.87 random-Cx10-bVT.js:3670:10599:s | function s(n,r,i,s,c){let u=!1,f=d(n,s,i,r);a!==f&&(a=f,l(a.object)),u=p(n,s,i,c),u&&m(n,s,i,c),c!==
+5.25 0.04 walked-B1_a-9mA.js:1339:45122:picture | ll,picture(a,o){let s=ae(e,a).flatMap(e=>e.moving.shapes.filter(e=>e.solid||e.touch).map(e=>as(e.sha
+5.15 4.9 random-Cx10-bVT.js:4065:2299:h | function h(i,o,l,u,h,g){let _=u.fog,v=h.geometry,y=i.isMeshStandardMaterial||i.isMeshLambertMaterial
+5.11 0.04 world-CyQCMX80.js:126:1053275:m2 | unction m2(e,t,n,r,i){let a=[];for(let o of e){let e=o.draw(t[o.slot],n,r);if(i){let t=it(e,i);if(t.
+4.39 0.05 random-Cx10-bVT.js:4005:6123:sc | unction sc(e,t){let n=Fs(t,this.size,3);e.uniform3fv(this.addr,n)}function cc(e,t){let n=Fs(t,this.s
+3.98 0.02 interface-DONH0zr5.js:1:371: | (U.onTick(()=>{Q.loaded?Ke(Q,A.tick)||A.goTo(A.tick+1):Y&&Y.touched&&(X!==null||!Z)?A.drive(Y.take(C
+RC: 0
+
+WHO: look_builder
+HEAD: 51821475743fb097ff3cfe7f7a0f3ada679c54a7 (the built site)
+COMMAND: node out/work/page/profile.mjs out/work/build-main out/work/page/profile-escape.json escape.start 20
+PROFILE preset=escape.start frames=12 sampled=20703 ms (by the wall: the calls that hand numbers to the graphics side wait on it here)
+825.77 825.77 :-1:-1:uniformMatrix4fv
+474.66 474.66 :-1:-1:uniform3fv
+172.21 172.21 :-1:-1:uniform1fv
+163.87 163.87 :-1:-1:uniform2fv
+25.49 25.49 :-1:-1:(program)
+4.88 4.88 :-1:-1:(garbage collector)
+5.21 4.73 random-Cx10-bVT.js:4005:1430:Fs
+4.61 4.38 random-Cx10-bVT.js:4065:2299:h
+RC: 0
+
+WHO: look_builder
+HEAD: 51821475743fb097ff3cfe7f7a0f3ada679c54a7 (the built site)
+COMMAND: node out/work/page/count.mjs out/work/build-main out/work/page/count2.json 14 escape.start,landing
+COUNT preset=escape.start frames=9 CALLS A FRAME {"bindFramebuffer":8,"clear":3,"bufferData":2,"useProgram":425,"uniformMatrix4fv":3044,"uniform1f":290,"uniform3fv":6003,"drawElements":1737,"uniform4fv":4122,"texSubImage2D":12,"uniformMatrix3fv":598,"drawArrays":36,"uniform2fv":1707,"uniform1fv":1958} NUMBERS A FRAME {"uniformMatrix4fv":130252,"uniform3fv":49509,"uniform4fv":33015,"uniformMatrix3fv":5380,"uniform2fv":8582,"uniform1fv":7570}
+COUNT preset=landing frames=8 CALLS A FRAME {"getParameter":1,"bindFramebuffer":20,"clear":11,"useProgram":563,"texSubImage2D":12,"drawArrays":23,"uniform1f":361,"uniformMatrix4fv":1682,"uniform3fv":7621,"uniform2fv":2149,"uniform1fv":2470,"uniform4fv":5160,"uniformMatrix3fv":81,"drawElements":1367} NUMBERS A FRAME {"uniformMatrix4fv":26912,"uniform3fv":62403,"uniform2fv":10748,"uniform1fv":9509,"uniform4fv":41226,"uniformMatrix3fv":729}
+RC: 0
