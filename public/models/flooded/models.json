@@ -570,11 +570,21 @@
    "triangles": 180,
    "bytes": 11152,
    "sha256": "439239ecb8a1960e35e8133e7ce4add92b529095b1b45e934738abffaacc25a3"
+  },
+  {
+   "part": "flooded.floor-joined-where-the-layout-lists-none-3",
+   "file": "floor-joined-where-the-layout-lists-none-3.glb",
+   "materials": [
+    "wet-wall-block-stone"
+   ],
+   "triangles": 168,
+   "bytes": 10656,
+   "sha256": "435393c7ed36440bf2041b08b25a6b97d63a7d463989dd5cc5b9c299e8d22158"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 823258,
+ "triangles": 823426,
  "dressing": [],
  "stone": {
   "solids": 38,
