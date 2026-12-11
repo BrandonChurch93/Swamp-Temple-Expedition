@@ -1,0 +1,10 @@
+ran   0  npm run --silent build
+NOT RUN  npx vitest run
+NOT RUN  node tools/determinism.mjs
+NOT RUN  node tools/hostcheck.mjs
+ran   0  git ls-files -z
+ran   0  git merge-base --is-ancestor 1dac84b^{commit} HEAD
+ran   0  git merge-base --is-ancestor 1dac84b^{commit} HEAD
+ran   0  node tools/world.mjs
+ran   0  npm run --silent build
+ran   0  git ls-files -z

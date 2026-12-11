@@ -1,0 +1,25 @@
+WHO: tools_builder, 6:01:11 PM MT, Dec 10
+HEAD: 25672e0a5877a6f0c831cb0ef40e5dcf7e6c09f8
+COMMAND: node ../play/gate-nopage.mjs --phase 2 --label at-25672e0a5
+pass       build green: npm run build ended 0: Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+FAIL       tests green: npm test ended 99: NOT RUN by the scratch gate-nopage.mjs: this call opens a page, and a page run is barred on this ma…
+FAIL       `determinism` green: npm run determinism ended 99: NOT RUN by the scratch gate-nopage.mjs: this call opens a page, and a page run is barred on this machine
+FAIL       `hostcheck` green: npm run hostcheck ended 99: NOT RUN by the scratch gate-nopage.mjs: this call opens a page, and a page run is barred on this machine
+not there  the world's `determinism` run green: waits for the take of the whole route: no report of npm run walk in out/work/walk/ was played on the rooms of the site and ends in the walk's last state with no set-back
+not there  `npm run walk` ends in the last state from inputs, and every set-back list ends where it should: waits for the reports of npm run walk in out/work/walk/: the kept list of the whole route and one list for each of the 7 causes of danger.causes
+FAIL       the lists of step 3 that show the three logs can be passed green, with the builder's line and the swing's time, phase and width logged: the lists of the three logs run in the tests: npm test ended 99: NOT RUN by the scratch gate-nopage.mjs: this call opens a page, and a page run is barred on this ma…
+FAIL       the pick-up message tests green, with stills of the messages in both views kept and the letter size the reading test set recorded: the pick-up message tests: npm test ended 99: NOT RUN by the scratch gate-nopage.mjs: this call opens a page, and a page run is barred on this ma…
+FAIL       the creature checks of step 5 green: the creature checks run in the tests: npm test ended 99: NOT RUN by the scratch gate-nopage.mjs: this call opens a page, and a page run is barred on this ma…
+pass       the length of the performer's first whole take recorded beside `walk.minPlayMinutes`, and, if it is short, the fallback of step 6 taken and logged, the take measured again, and the line to the manager sent if it is still short (a short play does not hold this gate): 10.58 min, not under walk.minPlayMinutes (10); logged: "Dec 3, 2026, 9:24 AM MT: the first whole take on `main` (`cfb3317`, `npm run perform -- --take whole`, MEASURED by the …"
+not there  the blockout plays from the deployed address: waits for the line of kit/PROGRESS.md that logs the blockout played at https://www.perplexity.ai/computer/a/swamp-temple-expedition-l0f3AxwFRreFmM1kWtLoGA: one line with the words "blockout", "plays", the address and "MEASURED"
+FAIL       every part registered: 2 fault(s) in the lists of parts, the first: part (roots.stand-in-to-the-wall-webs-across-the-far-end-as-far-as-left-wall): the mark `ended` does not stand: a record is missing: no kep…
+pass       judged list written: kit/PROGRESS.md, Judged list: the list as views gives it, 22 stills, 14 clips, 1 view of the whole piece
+pass       machine check: the approved pictures match `references/approved/MANIFEST.sha256`: 26 of 26 hashes equal
+pass       machine check: the two world files match the config: both equal the config: inventory 03a2ea5bc6fa, layout 1f699fd336d9
+pass       machine check: `npm run world` green: npm run world ended 0: world: 48 of 48 checks pass; the plan is out/work/world/plan.svg (1818x616, sha256 d03d287f6b3d).
+pass       machine check: `npm run build` ends 0: npm run build ended 0: Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+FAIL       machine check: the tests end 0, the report kept: npm test ended 99: NOT RUN by the scratch gate-nopage.mjs: this call opens a page, and a page run is barred on this ma…
+pass       machine check: no tracked file over `repo.maxFileMb`: 3208 tracked files, none over repo.maxFileMb (50 MB)
+gate, phase 2 (Engine and blockout): 8 of 19 pass, 8 fail, 3 not there. The gate is not met.
+(scratch) exit the gate would give: 1; calls made 7, NOT RUN 3
+RC: 1

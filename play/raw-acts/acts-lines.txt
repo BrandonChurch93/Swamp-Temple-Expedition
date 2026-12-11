@@ -1,0 +1,97 @@
+first state landing.boat; last state escape.away; at the start these words show: messages.items[0].take "Take the machete."; messages.items[1].take "Take the lantern."
+AREA 1, The landing (unit landing): 4 act(s) of the outline
+  1  step off  [landing.boat > landing.dock]  | not told
+  2  take machete  [in landing.dock]  | messages.items[0].take "Take the machete."
+  3  take lantern  [in landing.dock]  | messages.items[1].take "Take the lantern."
+  4  walk  [landing.dock > landing.run]  | not told
+AREA 2, The boardwalk (unit boardwalk): 3 act(s) of the outline
+  5  walk  [landing.run > boardwalk.curtain]  | not told
+  6  cut curtain  [boardwalk.curtain > boardwalk.cut]  | not told
+  7  walk  [boardwalk.cut > boardwalk.end]  | not told
+AREA 2a, The crossing (unit crossing): 6 act(s) of the outline
+  8  climb down  [boardwalk.end > crossing.climb]  | not told
+  9  wade  [crossing.climb > crossing.water]  | not told
+ 10  wade  [crossing.water > crossing.shallows]  | not told
+ 11  stow machete  [in crossing.shallows]  | not told
+ 12  stow lantern  [in crossing.shallows]  | not told
+ 13  take disc  [in crossing.shallows]  | not told
+AREA 3, The causeway (unit causeway): 7 act(s) of the outline
+ 14  climb  [crossing.shallows > causeway.flight]  | not told
+ 15  walk  [causeway.flight > causeway.vines]  | not told
+ 16  set down disc  [in causeway.vines]  | not told
+ 17  hold machete  [in causeway.vines]  | not told
+ 18  cut vines  [causeway.vines > causeway.open]  | not told
+ 19  stow machete  [in causeway.open]  | not told
+ 20  pick up disc  [in causeway.open]  | not told at once; told once the thing has lain 3 s: messages.neededLater[0].dropped "Pick up the stone disc."
+AREA 4, The gate (unit gate): 8 act(s) of the outline
+ 21  walk  [causeway.open > gate.vines]  | not told
+ 22  set down disc  [in gate.vines]  | not told
+ 23  hold machete  [in gate.vines]  | not told
+ 24  cut vines  [gate.vines > gate.socket]  | not told
+ 25  stow machete  [in gate.socket]  | not told
+ 26  pick up disc  [in gate.socket]  | not told at once; told once the thing has lain 3 s: messages.neededLater[0].dropped "Pick up the stone disc."
+ 27  fit disc  [gate.socket > gate.fitted]  | not told
+ 28  turn disc  [gate.fitted > gate.open]  | not told
+AREA 5, The log run (unit logrun): 6 act(s) of the outline
+ 29  walk  [gate.open > logrun.sill]  | not told
+ 30  hold machete  [in logrun.sill]  | not told
+ 31  hold lantern  [in logrun.sill]  | not told
+ 32  cut rope  [logrun.sill > logrun.cut1]  | not told
+ 33  go  [logrun.cut1 > logrun.logs1]  | not told
+ 34  go  [logrun.logs1 > logrun.past]  | not told
+AREA 6, The hall of roots (unit roots): 16 act(s) of the outline
+ 35  walk  [logrun.past > roots.curtains]  | not told
+ 36  cut roots  [roots.curtains > roots.murals]  | not told
+ 37  light murals  [in roots.murals]  | not told
+ 38  walk  [roots.murals > roots.thin]  | not told
+ 39  cut thin roots  [roots.thin > roots.webs]  | not told
+ 40  cut webs  [roots.webs > roots.cutWebs]  | not told
+ 41  back  [roots.cutWebs > roots.rears]  | not told
+ 42  step back  [roots.rears > roots.opening]  | not told
+ 43  hit spider  [roots.opening > roots.rears]  | not told
+ 44  step back  [roots.rears > roots.opening]  | not told
+ 45  hit spider  [roots.opening > roots.rears]  | not told
+ 46  step back  [roots.rears > roots.opening]  | not told
+ 47  hit spider  [roots.opening > roots.rears]  | not told
+ 48  step back  [roots.rears > roots.opening]  | not told
+ 49  hit spider  [roots.opening > roots.fallen]  | not told
+ 50  walk  [roots.fallen > roots.far]  | not told
+AREA 7, The flooded room (unit flooded): 8 act(s) of the outline
+ 51  walk  [roots.far > flooded.foot]  | not told
+ 52  stow lantern  [in flooded.foot]  | not told
+ 53  duck  [flooded.foot > flooded.under]  | not told
+ 54  pull ring 1  [flooded.under > flooded.under1]  | not told
+ 55  rise  [flooded.under1 > flooded.catch1]  | not told
+ 56  pull ring 2  [flooded.catch1 > flooded.catch2]  | not told
+ 57  pull ring 3  [flooded.catch2 > flooded.catch3]  | not told
+ 58  pull ring 4  [flooded.catch3 > flooded.open]  | not told
+AREA 7a, Side room (optional) (unit sideroom): 3 act(s) of the outline, 3 of them the optional side way
+ 59 (optional)  turn aside  [flooded.open > sideroom.cell]  | not told
+ 60 (optional)  read journal  [sideroom.cell > sideroom.read]  | not told
+ 61 (optional)  walk back  [sideroom.read > flooded.open]  | not told
+AREA 8, The heart (unit heart): 3 act(s) of the outline
+ 62  walk  [flooded.open > heart.chamber]  | not told
+ 63  walk  [heart.chamber > heart.altar]  | not told
+ 64  cut roots  [heart.altar > heart.freed]  | not told
+AREA 9, The escape (unit escape): 13 act(s) of the outline
+ 65  stow machete  [in heart.freed]  | not told
+ 66  take idol  [heart.freed > escape.altar]  | not told
+ 67  run  [escape.altar > escape.heart]  | not told
+ 68  run  [escape.heart > escape.farDoor]  | not told
+ 69  run  [escape.farDoor > escape.flooded]  | not told
+ 70  run  [escape.flooded > escape.stairTop]  | not told
+ 71  run  [escape.stairTop > escape.roots]  | not told
+ 72  run  [escape.roots > escape.hallDoor]  | not told
+ 73  run  [escape.hallDoor > escape.logrun]  | not told
+ 74  squeeze through gap  [escape.logrun > escape.forecourt]  | not told
+ 75  run  [escape.forecourt > escape.flight]  | not told
+ 76  board boat  [escape.flight > escape.boat]  | not told
+ 77  look back  [escape.boat > escape.away]  | not told
+END: the walker stands in escape.away, the last state; 77 acts, 3 of the optional side way; 2 told, 2 told only once the thing has lain, 73 not told.
+THE WORDS OF config.messages THAT NO ACT OF THE OUTLINE ANSWERS (they belong to acts off the outline):
+  messages.items[0].dropped "Pick up your machete.": shows let go and down for messages.dropSeconds, above the thing; once more, at reading distance, beyond messages.dropFarM; and at the shut way forward, toward the thing; clears picked up; at once where it cannot be reached
+  messages.items[1].dropped "Pick up your lantern.": shows let go and down for messages.dropSeconds, above the thing; once more, at reading distance, beyond messages.dropFarM; and at the shut way forward, toward the thing; clears picked up; at once where it cannot be reached
+  messages.items[0].leftBehind "Your machete is still in the mooring post.": shows at the shut way forward, the thing never taken; clears the thing is taken
+  messages.items[1].leftBehind "Your lantern is still on its hook at the dock.": shows at the shut way forward, the thing never taken; clears the thing is taken
+  messages.neededLater[0].dropped "Pick up the stone disc.": shows set down and down for messages.dropSeconds, above the thing; the count waits while the walker cuts within reach; once more, at reading distance, beyond messages.dropFarM; clears picked up; at once where it cannot be reached
+  messages.neededLater[1].dropped "Pick up the idol.": shows let go outside the round door and down for messages.dropSeconds, above the thing; once more, at reading distance, beyond messages.dropFarM; clears picked up. Under the water of the escape it shows no words and is back in the hand after messages.returnSeconds

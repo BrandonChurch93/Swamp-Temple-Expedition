@@ -1,0 +1,59 @@
+THE GATE OF PHASES 1 AND 2 ON 45ff3d712 AND ON MAIN'S HEAD: DOES A MOVED LINE CHANGE A READING? (n3790, 1)
+Time: 6:06 PM MT, Dec 10, 2026 (read from the clock). By /root/tools_builder. No page was opened. No check changed.
+Trees: out/work/water-wt (sparse), branch agent/tools-play. First at 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a,
+then main's head 25672e0a5877a6f0c831cb0ef40e5dcf7e6c09f8 merged in (a fast-forward), nothing committed by me.
+Raw logs (WHO, HEAD, COMMAND, RC): play/raw-gate/ beside this paper.
+
+THE ANSWER (MEASURED)
+- One line of the output reads differently, in both phases the same line:
+    45ff3d712: "machine check: no tracked file over `repo.maxFileMb`: 3202 tracked files, none over ... (50 MB)"
+    25672e0a5: "machine check: no tracked file over `repo.maxFileMb`: 3208 tracked files, none over ... (50 MB)"
+  It passes on both. The cause is six new tracked files (kit/PROGRESS-archive.md itself is one of them; the
+  others: kit/addenda/019..., src/world/water-drawn.ts and three test files), not a line that moved.
+- Every other line is the same, word for word, on both commits: Phase 1, 10 lines; Phase 2, 19 lines.
+  NO MOVED LINE CHANGES A READING of the gate of Phases 1 and 2.
+- Why, by the file: the rows of kit/PROGRESS.md that these two gates find lie in Session log (the rough cut,
+  the prompt question, the three logs, the pick-up messages, the creature checks, the first whole take), in
+  Status (Live address) and in Judged list. None lies in Blocked turns or Open items, where the eight lines
+  were. None of the eight lines of kit/PROGRESS-archive.md holds the words of any of those searches (0 of 7
+  word sets, by a script).
+
+HOW IT WAS RUN, AND WHAT THAT LEAVES OPEN
+- "node tools/gate.mjs --phase N" as it stands: NOT RUN. In every phase the gate runs the whole test run
+  (npx vitest run), which holds page tests (tests/tools/determinism.test.mjs opens a browser once dist/ is
+  there, and the gate builds dist/ just before); in Phase 2 it also runs npm run determinism and npm run
+  hostcheck. A page run is barred on my machine.
+- In its place a scratch (play/raw-gate/gate-nopage.mjs.txt) calls the gate's own runGate and gateText
+  (tools/lib/gate-core.mjs, untouched) with the ctx of tools/gate.mjs word for word, but: the calls that open
+  a page are given back as NOT RUN (code 99), and what the gate keeps goes to out/work/play/gate/, so no
+  record under out/work/gates/ was made or changed. Calls made: git, node tools/world.mjs, npm run build,
+  npx vitest run on the 51 files of src/walk. Lists of the calls: play/raw-gate/*-calls.txt.
+- So these lines are NOT the gate's own word, on both commits alike (they read FAIL for "NOT RUN"):
+  Phase 1: "the tests end 0". Phase 2: "tests green", "determinism green", "hostcheck green", "the tests end
+  0", and the three lines that rest on green tests (three logs, pick-up messages, creature checks). In those
+  three the gate found its row of kit/PROGRESS.md first, on both commits, before it asked for the tests.
+- Read by the scratch, both commits alike:
+    Phase 1: 9 of 10 pass, 1 fail (the tests, NOT RUN), 0 not there. RC 1.
+    Phase 2: 8 of 19 pass, 8 fail, 3 not there. RC 1. Of the 8: 7 are NOT RUN lines; 1 is "every part
+    registered" (2 faults: two ended rows of roots, "no kept record lists the stand-ins"; the kept records
+    lie under out/, which my sparse tree leaves out: my tree's lack; on a whole tree UNKNOWN to me).
+    Not there: the world's determinism run and npm run walk (no report in out/work/walk/ in my tree), and
+    "the blockout plays from the deployed address" (no line of kit/PROGRESS.md holds "blockout", "plays",
+    the address and "MEASURED").
+- Phases 0, 3 and 4: NOT RUN (not asked). tools/lib/gate-core.mjs names neither "Blocked turns" nor "Open
+  items" (by a search of its text); whether a whole-file search of one of those phases held a moved line is
+  UNKNOWN without a run.
+
+ONE READER OF A MOVED SECTION THAT IS NOT THE GATE (MEASURED by reading, NOT RUN)
+- tools/lib/status-core.mjs, line 90 and line 112: the status's line "Open items: ..." is made from the
+  bullets of the section Open items of kit/PROGRESS.md. The two lines moved out of that section (the
+  @iwsdk/core line, the commit.sh line) will not stand in a status made from e0bdb2da0 on. No status was
+  made by me; mails to the manager are stopped.
+
+A FAULT OF MY OWN TREE, FOUND AND MENDED (no file of the repo or of the main clone was touched)
+- The merge of main's head took out of my sparse tree the files I had laid outside its patterns for the
+  build (public/ and references/approved: hard links to the main clone's files). The first Phase 2 run on
+  25672e0a5 (g3, kept and named SPOILED) therefore read four more FAILs: build, parts, judged list, the
+  approved pictures. The main clone's own files were whole (27 names, 683 files, its status clean).
+  I laid the links again (play/raw-gate/lay.py.txt: 684 linked, 7 written from git) and ran again: g4.
+  The figures above are from g1, g2, g4, g5.

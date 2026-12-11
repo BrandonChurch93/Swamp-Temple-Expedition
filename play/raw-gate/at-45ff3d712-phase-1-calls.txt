@@ -1,0 +1,5 @@
+ran   0  npx vitest run src/walk/actsteps.test.ts src/walk/arrival.test.ts src/walk/behind.test.ts src/walk/boats.test.ts src/walk/border.test.ts src/walk/carried.test.t
+ran   0  node tools/world.mjs
+ran   0  npm run --silent build
+NOT RUN  npx vitest run
+ran   0  git ls-files -z

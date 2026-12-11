@@ -1,0 +1,16 @@
+WHO: tools_builder, 6:02:09 PM MT, Dec 10
+HEAD: 25672e0a5877a6f0c831cb0ef40e5dcf7e6c09f8
+COMMAND: node ../play/gate-nopage.mjs --phase 1 --label at-25672e0a5
+pass       the state table tests of step 2 green: 51 file(s) under src/walk: tests 453 passed | 1 expected fail (454)
+pass       the cut list adds up to at most `film.bodySeconds` and names a picture for every shot: 35 shots in 82 bars add up to 164 s of at most 165; every shot names a picture of keys (20 pictures); cut/CUES.md is as the shots stand
+pass       the rough cut is attached to a delivered status, with its measured length: logged: "Dec 2, 2026, 10:26 PM MT: the status of Phase 1 with the rough cut was delivered, with the clock tick of 10:23 PM MT. A…"; 164 s, as the cut list (164 s)
+pass       the question for the prompt text asked once: asked once; logged: "Dec 2, 2026, 10:26 PM MT: the question for the prompt text asked, once, in that status: on its `Decision needed:` line,…"
+pass       machine check: the approved pictures match `references/approved/MANIFEST.sha256`: 26 of 26 hashes equal
+pass       machine check: the two world files match the config: both equal the config: inventory 03a2ea5bc6fa, layout 1f699fd336d9
+pass       machine check: `npm run world` green: npm run world ended 0: world: 48 of 48 checks pass; the plan is out/work/world/plan.svg (1818x616, sha256 d03d287f6b3d).
+pass       machine check: `npm run build` ends 0: npm run build ended 0: Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+FAIL       machine check: the tests end 0, the report kept: npm test ended 99: NOT RUN by the scratch gate-nopage.mjs: this call opens a page, and a page run is barred on this ma…
+pass       machine check: no tracked file over `repo.maxFileMb`: 3208 tracked files, none over repo.maxFileMb (50 MB)
+gate, phase 1 (The adventure on paper and the rough cut): 9 of 10 pass, 1 fail, 0 not there. The gate is not met.
+(scratch) exit the gate would give: 1; calls made 4, NOT RUN 1
+RC: 1

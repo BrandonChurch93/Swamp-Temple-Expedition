@@ -1,0 +1,57 @@
+// A scratch of tools_builder (n3790, Dec 10), not a tool of the repo. It calls the gate's own runGate and gateText
+// (tools/lib/gate-core.mjs of the tree it is run in, untouched) with the ctx of tools/gate.mjs, word for word, but two
+// things: (1) run() makes only the calls that open no page (git; node tools/world.mjs; npm run build; npx vitest run on
+// files named under src/walk) and gives every other call back as NOT RUN, code 99: the whole test run (it holds page
+// tests), node tools/determinism.mjs and node tools/hostcheck.mjs; (2) what the gate keeps goes to out/work/play/gate/
+// <label>/ of the main clone, not to out/work/gates/, so no record of a gate is made or changed by it.
+// Run from the tree's root: node ../play/gate-nopage.mjs --phase N --label NAME
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const root = process.cwd();
+const lib = (name) => import(pathToFileURL(`${root}/tools/lib/${name}`).href);
+const { ROOT, readConfig, rootPath } = await lib('config.mjs');
+const { readCodeHashes, sha256OfFile } = await lib('record.mjs');
+const { runGate, gateText } = await lib('gate-core.mjs');
+const arg = (name) => process.argv[process.argv.indexOf(`--${name}`) + 1];
+const phase = arg('phase'); const label = arg('label');
+if (ROOT !== root) throw new Error(`ROOT ${ROOT} is not the tree ${root}`);
+const outDir = join(root, '..', 'play', 'gate', label);
+mkdirSync(outDir, { recursive: true });
+const walk = (dir) => {
+  const full = rootPath(dir);
+  if (!existsSync(full)) return [];
+  return readdirSync(full, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+};
+const calls = [];
+const noPage = (cmd, args) => cmd === 'git'
+  || (cmd === 'node' && args[0] === 'tools/world.mjs')
+  || (cmd === 'npm' && args.join(' ') === 'run --silent build')
+  || (cmd === 'npx' && args[0] === 'vitest' && args[1] === 'run' && args.length > 2 && args.slice(2).every((f) => /^src\/walk\/[^/]+\.test\.ts$/.test(f)));
+const ctx = {
+  config: readConfig(),
+  read: (path) => { try { return readFileSync(rootPath(path), 'utf8'); } catch { return null; } },
+  exists: (path) => existsSync(rootPath(path)),
+  sha256: (path) => { try { return sha256OfFile(rootPath(path)); } catch { return null; } },
+  size: (path) => { try { return statSync(rootPath(path)).size; } catch { return null; } },
+  codeHashes: () => { try { return readCodeHashes(); } catch { return null; } },
+  bytes: (path, n) => { try { const fd = openSync(rootPath(path), 'r'); const head = Buffer.alloc(n); const got = readSync(fd, head, 0, n, 0); closeSync(fd); return head.subarray(0, got); } catch { return null; } },
+  run: (cmd, args) => {
+    const said = `${cmd} ${args.join(' ')}`.slice(0, 160);
+    if (!noPage(cmd, args)) { calls.push(`NOT RUN  ${said}`); return { code: 99, out: 'NOT RUN by the scratch gate-nopage.mjs: this call opens a page, and a page run is barred on this machine' }; }
+    const got = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } });
+    const code = got.status === null ? 1 : got.status;
+    calls.push(`ran ${String(code).padStart(3)}  ${said}`);
+    return { code, out: `${got.stdout || ''}${got.stderr || ''}` };
+  },
+  list: walk,
+  keep: (name, text) => writeFileSync(join(outDir, `phase-${phase}-${name}`), text),
+};
+const result = runGate(ctx, phase);
+const rows = gateText(result);
+for (const row of rows) console.log(row);
+writeFileSync(join(outDir, `phase-${phase}.txt`), rows.join('\n') + '\n');
+writeFileSync(join(outDir, `phase-${phase}-calls.txt`), calls.join('\n') + '\n');
+console.log(`(scratch) exit the gate would give: ${result.exitCode}; calls made ${calls.filter((c) => c.startsWith('ran')).length}, NOT RUN ${calls.filter((c) => c.startsWith('NOT RUN')).length}`);
+process.exit(result.exitCode);
