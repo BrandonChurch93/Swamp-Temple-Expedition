@@ -39,7 +39,7 @@ function build(dir) {
   git(dir, 'clone', remote, here);
 }
 // Built once for the file's tests, in a folder that stands until they have ended (the deputy's note n4208 of Dec 11,
-// 2026: eight starts of git for every test were most of this file's time). It is handed to no test: each has a copy
+// 2026: seven starts of git for every test were most of this file's time). It is handed to no test: each has a copy
 // of the three in a folder of its own, and in the copy `origin` is the copy of the remote, in both repos.
 let built = null;
 function repos() {
