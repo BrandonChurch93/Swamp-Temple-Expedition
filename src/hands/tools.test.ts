@@ -613,4 +613,84 @@ describe('a thing that comes back by itself (kit/03-METHOD.md, Words in the worl
     v.tick({ main: { at: [at[0], at[1] + buildOf(v.world).reachM, at[2]] } }).tick({ main: { closed: false } });
     expect(v.table.tools[tool.id]).toBe('down');
   });
+
+  // "or is let fall if it has none": the things with no riding place are the stone disc and the thing itself, and
+  // the disc is used up before the thing is taken, so no walk has both in hand. The state is built by hand here.
+  it('lets fall what the hand that held it holds where that has no place to ride: by a state built by hand, which no walk reaches, the stone disc in both hands is let go as the thing comes back, and the thing takes the hand it was in', () => {
+    const w = new Walk({ preset: 'escape' });
+    const { id, hand, second } = inHand(w);
+    const disc = w.world.table.tools.find((t) => t.id !== id && !t.mustCarry && t.returnPlace !== 'rides') as ToolRow;
+    expect(w.world.table.tools.filter((t) => t.id !== id && t.returnPlace !== 'rides')).toEqual([disc]);
+    expect(w.table.tools[disc.id]).toBe('done');
+    const let_ = lose(w, id, hand);
+    // Built by hand: the table has the disc in hand again, and both hands take it as the config gives it to both.
+    const table = w.state.walker.table;
+    w.state = { ...w.state, walker: { ...w.state.walker, table: { ...table, tools: { ...table.tools, [disc.id]: 'hand' } } } };
+    w.tick();
+    expect(holding(w.hands)).toEqual({ [hand]: disc.id, [second]: disc.id });
+    const from = w.events.length;
+    untilBack(w, let_);
+    expect(w.table.tools[id]).toBe('hand');
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+    // The disc is let fall, not put away: it rides nowhere. In the escape what is let go is out of reach.
+    expect(w.table.tools[disc.id]).not.toBe('hand');
+    expect(w.table.tools[disc.id]).not.toBe('rides');
+    expect(holding(w.hands)).toEqual({ [hand]: id, [second]: null });
+    const said = w.events.slice(from).flatMap((e) => (e.kind === 'table' && e.event.kind === 'tool' ? [`${e.event.tool} ${e.event.how}`] : []));
+    expect(said).toEqual([`${disc.id} lost`, `${id} came back`]);
+  });
+});
+
+// kit/03-METHOD.md, Words in the world, the known places out of reach (config messages.unreachable): the first of
+// them, the deep pool of the flooded room past its kerb, which no case held.
+describe('a thing let go over the deep pool (config messages.unreachable)', () => {
+  interface Box { min: number[]; max: number[] }
+  const pooled = sources.layout.areas.find((a) => (a as { pool?: unknown }).pool !== undefined) as unknown as { unit: string; pool: { parts: Box[] } };
+  // The points across a part, each way, none on its edge where the kerb stands: the file's own bound, no number of the world.
+  const ACROSS = 4;
+  const points: [number, number][] = pooled.pool.parts.flatMap((box) => Array.from({ length: (ACROSS + 1) ** 2 }, (_, n): [number, number] => {
+    const [i, j] = [n % (ACROSS + 1), Math.floor(n / (ACROSS + 1))];
+    return [box.min[0] + ((box.max[0] - box.min[0]) * (i + 0.5)) / (ACROSS + 1), box.min[2] + ((box.max[2] - box.min[2]) * (j + 0.5)) / (ACROSS + 1)];
+  }));
+  /** The walker in the flooded room, the tool of his first hand let go over a point. */
+  const letGo = (x: number, z: number): { w: Walk; tool: ToolRow } => {
+    const w = new Walk({ preset: pooled.unit });
+    const tool = toolOf(w, w.hands.hands.main.holds as string);
+    w.tick({ main: { closed: true } });
+    w.tick({ main: { at: [x, w.state.walker.feet[1] + 1, z] } }).tick({ main: { closed: false } });
+    return { w, tool };
+  };
+
+  it('is out of reach over every part of the pool, a floor of the walk\'s ground under the hand or none: it has no place, is not drawn and has no words, and is back where it rides after messages.returnSeconds; over the ledge beside the pool it lies', () => {
+    let floored = 0;
+    for (const [x, z] of points) {
+      const { w, tool } = letGo(x, z);
+      if (floorAt(w.world.ground, x, z) !== null) floored += 1;
+      expect(w.table.tools[tool.id], `let go at ${x}, ${z}`).toBe('lost');
+      expect(w.hands.things[tool.id].pose, `let go at ${x}, ${z}`).toBeNull();
+      expect(drawn(w).filter((s) => s.part === partOf(tool.id)), `let go at ${x}, ${z}`).toEqual([]);
+    }
+    // The floor under the hand alone does not say it: the walk's ground has one under part of the pool, and none under the rest.
+    expect(floored).toBeGreaterThan(0);
+    expect(floored).toBeLessThan(points.length);
+    // Over a point with a floor under it: no words while it is out of reach, and back where it rides.
+    const [x, z] = points.find(([px, pz]) => floorAt(new Walk().world.ground, px, pz) !== null) as [number, number];
+    const { w, tool } = letGo(x, z);
+    const let_ = w.state.tick;
+    const back = ticksUntil(w.world, w.world.table.numbers.returnSeconds);
+    w.wait(back - 1);
+    expect(w.table.tools[tool.id]).toBe('lost');
+    expect(w.hands.messages.filter((m) => m.thing === tool.id && m.showing)).toEqual([]);
+    w.wait(1);
+    expect(w.state.tick - let_).toBe(back);
+    expect(w.table.tools[tool.id]).toBe(tool.returnPlace);
+    expect(w.hands.things[tool.id].pose).toEqual(ridePose(w.world, tool, bodyOf(w.state.walker)));
+    // The broken copy: the same hand opened over the ledge he stands on, outside every part of the pool, lets it lie.
+    const stands = new Walk({ preset: pooled.unit });
+    const beside = [stands.state.walker.feet[0] + sources.config.walk.bodyWidthM * 2, 0, stands.state.walker.feet[2]];
+    expect(floorAt(stands.world.ground, beside[0], beside[2])).not.toBeNull();
+    expect(pooled.pool.parts.some((box) => [0, 2].every((i) => beside[i] >= box.min[i] && beside[i] <= box.max[i]))).toBe(false);
+    const v = letGo(beside[0], beside[2]);
+    expect(v.w.table.tools[v.tool.id]).toBe('down');
+  });
 });

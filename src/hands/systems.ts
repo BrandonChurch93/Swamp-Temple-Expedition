@@ -52,6 +52,19 @@ function close(slot: HandsSlot, hand: HandName, tick: TickContext, asked: Set<st
   return slot;
 }
 
+/**
+ * Whether a point lies over the deep pool of an area (config `messages.unreachable`, the first of its places: "in
+ * the deep pool of the flooded room past its kerb"; world/layout.json, an area's `pool.parts`, each a box). The
+ * floor under a hand does not say it: the walk's ground has a floor at the ledge's height under part of the pool
+ * (MEASURED Dec 11, 2026, ./tools.test.ts), and a thing let go there lay on it. The boxes are taken as the layout
+ * has them, the kerb that stands inside their edge with them: the simplest thing that holds the sentence.
+ */
+function overDeepPool(world: World, at: Vec3): boolean {
+  interface Box { min: number[]; max: number[] }
+  return world.sources.layout.areas.some((area) => ((area as { pool?: { parts?: Box[] } }).pool?.parts ?? [])
+    .some((box) => [0, 2].every((i) => at[i] >= box.min[i] && at[i] <= box.max[i])));
+}
+
 /** An opening hand lets its thing go: into the place where it rides if the hand is there, else down onto the floor under the hand, else, over no floor, out of reach. */
 function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   const { world } = tick;
@@ -66,6 +79,8 @@ function open(slot: HandsSlot, hand: HandName, tick: TickContext): HandsSlot {
   const was = slot.things[id];
   const ride = slot.rides[id];
   if (ride && apart(ride, at) <= n.stowReachM && tick.act({ verb: 'stow', thing: id }, { p: at }).ok) return gone({ ...was, place: 'rides', lastHand: hand });
+  // Over the deep pool it is out of reach, whatever the walk's ground has under the hand (overDeepPool, below).
+  if (overDeepPool(world, at)) return tick.act({ verb: 'lose', thing: id }, { p: at }).ok ? gone({ ...was, place: 'lost', pose: null, lastHand: hand }) : slot;
   const floor = floorAt(world.ground, at[0], at[2]);
   if (floor === null) return tick.act({ verb: 'lose', thing: id }, { p: at }).ok ? gone({ ...was, place: 'lost', pose: null, lastHand: hand }) : slot;
   if (!tick.act({ verb: 'set down', thing: id }, { p: at }).ok) return slot;
