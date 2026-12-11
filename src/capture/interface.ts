@@ -31,6 +31,7 @@ import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines, keyTurnPerTick } from './desktop.ts';
 import { enterSession, HeadsetDevice, sessionOffered, TURN_WORD, TURNS, type SessionManagerLike } from './headset.ts';
+import { catchUpOf } from './catch-up.ts';
 import type { TickInputs } from '../walk/contract.ts';
 import { headingOf, yawOf } from '../walk/geometry.ts';
 import type { Standing, Vec3 } from '../core/draw.ts';
@@ -530,6 +531,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   // for them (`device=desktop`, which also takes the mouse as it moves, without the page holding it: the tests).
   const deviceAsked = params.get('device');
   if (deviceAsked !== null && !DEVICES.includes(deviceAsked)) note(`device "${deviceAsked}" is not a device (${DEVICES.join(', ')}); ${mode === 'live' ? 'using "desktop".' : 'using none.'}`);
+  // The proofs' switch for the most ticks of one drawn frame: the page's own frame of a live page at a desktop
+  // alone takes it; the session of a headset, capture, a take and the film run with the config's.
+  const catchUp = catchUpOf(location.search, mode, deviceAsked, config.clock.maxCatchUpTicks);
+  if (catchUp.note) note(catchUp.note);
   // The headset, where the walker walks the world himself (live) or the address asks for it (`device=headset`):
   // its session is entered from a press of the page's button or by enterHeadset(), never by a word of the
   // address, and what the session tracks makes the ticks. The world is drawn into the session (./headset.ts).
@@ -766,6 +771,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         frameRate: { film: config.film.fps, preview: config.formats.preview.fps, capture: config.clock.captureFps },
         tickHz: config.clock.tickHz,
         physicsSubsteps: config.clock.physicsSubsteps,
+        // The most ticks the page's own frame runs, and whether the address lifted it for a proof (./catch-up.ts).
+        catchUp: { word: catchUp.word, most: catchUp.most, configured: catchUp.configured, lifted: catchUp.lifted, asked: catchUp.asked },
         format: { ...format },
         host: host(),
         // What the display loop has shown: how many frames, and the size of the last. A helper that waits for a
@@ -1338,7 +1345,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       o.tell?.(null);
     }
     shownTimer.passed(elapsed);
-    const ran = clock.follow(elapsed);
+    const ran = clock.follow(elapsed, catchUp.most);
     if (ran > 0 || clock.followsRealTime) {
       try {
         drawAt(secondsNow(), { kind: mode }, visitorMode);
