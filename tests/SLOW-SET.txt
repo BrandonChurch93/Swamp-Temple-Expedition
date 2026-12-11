@@ -1,0 +1,55 @@
+# The slow set: test files that take 20 s or more, each with its measured seconds. One file a line: path, seconds, s.
+# A file stands here only with measured seconds; it runs beside a landing when its builder names it for the changed code, and with the whole suite on each packet's head.
+# Seconds: perform's whole run on c7cea4436 (Dec 10, 2026), and for files newer than that run the deputy's single runs in the lead's clone.
+# Every test file stands in this list or in tests/QUICK-SET.txt; a file in neither fails the gate beside a landing. No file leaves either list without the lead's word.
+tests/core/page.test.mjs 1181 s
+src/perform/whole.test.ts 603 s
+tests/tools/determinism.test.mjs 487 s
+tests/hands/reading-places.test.mjs 363 s
+tests/tools/preset.test.mjs 325 s
+tests/tools/seq.test.mjs 308 s
+tests/creatures/whole-take.test.ts 276 s
+tests/hands/desk-run.test.mjs 192 s
+tests/hands/page.test.mjs 190 s
+tests/core/site.test.mjs 162 s
+tests/hands/dropped-emulator.test.mjs 153 s
+tests/hands/emulator.test.mjs 142 s
+tests/hands/lost-emulator.test.mjs 141 s
+tests/hands/disc-emulator.test.mjs 138 s
+tests/hands/arrive-emulator.test.mjs 135 s
+tests/core/whole-take-draws.test.ts 128 s
+tests/creatures/alligator-gives-way.test.ts 119 s
+src/walk/escapelists.test.ts 93 s
+src/walk/walk.test.ts 58 s
+src/walk/pass.test.ts 44 s
+src/scenes/logrun/walk.test.ts 43 s
+src/scenes/escape/made.test.ts 42 s
+src/hands/arm.test.ts 42 s
+src/walk/rings.test.ts 38 s
+src/walk/scatter.test.ts 38 s
+src/scenes/escape/escape.test.ts 34 s
+tests/scenes/hands-on.test.ts 33 s
+src/walk/behind.test.ts 30 s
+src/scenes/causeway/sample/fallen.test.ts 27 s
+tests/creatures/spider.test.ts 26 s
+src/walk/loglists.test.ts 25 s
+src/walk/setbacklists.test.ts 25 s
+tests/creatures/alligator-judged.test.ts 25 s
+src/walk/boats.test.ts 25 s
+tests/creatures/world.test.ts 22 s
+tests/tools/pictures.test.mjs 21 s
+src/hands/messages.test.ts 20 s
+src/scenes/causeway/sample/head.test.ts 20 s
+src/perform/person.test.ts 179 s
+src/walk/person.test.ts 138 s
+src/hands/far-words.test.ts 90 s
+src/scenes/escape/slow.test.ts 49 s
+src/scenes/landing/boat-way.test.ts 47 s
+tests/core/ending.test.ts 45 s
+src/hands/order.test.ts 39 s
+tests/creatures/spider-late.test.ts 133 s
+src/walk/person-route-keys.test.ts 146 s
+src/scenes/escape/gap.test.ts 52 s
+tests/creatures/spider-mercy-person.test.ts 170 s
+tests/hands/reading.test.mjs 572 s (hands' whole run on 930c193f2, its seconds file read; a page file of vitest.config.ts)
+src/scenes/escape/site-config.test.ts UNKNOWN s (a built-site file: it wants dist/ built; under 20 s in perform's run on c7cea4436; here on the lead's word of 9:08 PM, Dec 10; run on each packet's built files)

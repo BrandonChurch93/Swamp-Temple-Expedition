@@ -107,6 +107,13 @@ export class DesktopDevice {
   private aimedLast: HandName = 'main';
   /** True once a key or the mouse was used: from then on the device makes the ticks. */
   touched = false;
+  /**
+   * True while a pause holds the walk (./pause.ts): no tick takes what the device gathers, so the mouse is not
+   * heard at all. Its turn, its tilt, a hand's aim, the wheel and the buttons do nothing, and nothing made
+   * meanwhile is laid into the first tick after. The keys are still followed, so that a key let go while held
+   * is not taken as down afterwards.
+   */
+  held = false;
 
   constructor(numbers: DesktopNumbers) {
     this.n = numbers;
@@ -145,7 +152,7 @@ export class DesktopDevice {
 
   /** The mouse moved by so many pixels: to the right, and down. */
   mouseMove(dx: number, dy: number): void {
-    if (!Number.isFinite(dx) || !Number.isFinite(dy) || (dx === 0 && dy === 0)) return;
+    if (this.held || !Number.isFinite(dx) || !Number.isFinite(dy) || (dx === 0 && dy === 0)) return;
     this.touched = true;
     const [left, up] = [-dx * this.n.mouseDegreesPerPixel, -dy * this.n.mouseDegreesPerPixel];
     const hand = this.aiming();
@@ -163,7 +170,7 @@ export class DesktopDevice {
   /** A mouse button went down: its hand closes if it was open, and opens if it was closed. */
   press(button: number): boolean {
     const hand = BUTTON_HANDS[button];
-    if (!hand) return false;
+    if (!hand || this.held) return false;
     this.touched = true;
     this.closed[hand] = !this.closed[hand];
     return true;
@@ -171,7 +178,7 @@ export class DesktopDevice {
 
   /** The wheel turned: away from the walker reaches the hand aimed last farther out. */
   wheel(deltaY: number): void {
-    if (!Number.isFinite(deltaY) || deltaY === 0) return;
+    if (this.held || !Number.isFinite(deltaY) || deltaY === 0) return;
     this.touched = true;
     const a = this.aim[this.aimedLast];
     this.rests[this.aimedLast] = false;
@@ -255,7 +262,18 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   };
   const keyDown = onKey(true);
   const keyUp = onKey(false);
+  // The pointer that left the page comes in again somewhere else, and the browser tells the whole way between
+  // as the first movement after: 200 px aside were a turn of 24 degrees nobody made. So the first movement
+  // after a leaving is dropped, and the turn made before leaving stands. The browser tells the leaving to the
+  // document's root element; a document that has none is wired as before.
+  const root = doc.documentElement as HTMLElement | null | undefined;
+  let away = false;
+  const left = () => { away = true; };
   const move = (e: MouseEvent) => {
+    if (away) {
+      away = false;
+      return;
+    }
     if (held() || free) device.mouseMove(e.movementX, e.movementY);
   };
   const refused = () => { free = true; };
@@ -286,6 +304,7 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   win.addEventListener('keyup', keyUp);
   win.addEventListener('blur', blur);
   doc.addEventListener('mousemove', move);
+  root?.addEventListener('mouseleave', left);
   const unhear = hold.onRefused(doc, refused);
   canvas.addEventListener('mousedown', press);
   canvas.addEventListener('wheel', wheel, { passive: false });
@@ -295,6 +314,7 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
     win.removeEventListener('keyup', keyUp);
     win.removeEventListener('blur', blur);
     doc.removeEventListener('mousemove', move);
+    root?.removeEventListener('mouseleave', left);
     unhear();
     canvas.removeEventListener('mousedown', press);
     canvas.removeEventListener('wheel', wheel);

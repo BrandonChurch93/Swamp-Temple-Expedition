@@ -65,6 +65,12 @@ export interface SpiderSlot {
    * as soon as the walker stands clear of where its body comes down (`clearM`).
    */
   waitsSince?: number;
+  /**
+   * The tick since which a walker who stands short of his place, the spider come to him, has given nothing: his feet
+   * still and his blade still. Held only while the spider stands so and the table is at the cut webs; a stand-off's
+   * length of it and the spider tells the going to the rear itself (the deputy's note n3853). Left out otherwise.
+   */
+  quietSince?: number;
   /** True for a rear the spider began by itself, after it stood off and no hit came. */
   own: boolean;
   /** True for a strike that gets the walker if he is in reach as it lands. */
@@ -96,6 +102,12 @@ export interface SpiderSlot {
    * when the walker comes back down the hall; how it is seen to go is left to the quality round.
    */
   taken?: true;
+  /**
+   * How often the spider has set this walker back in this visit (the deputy's note n3896 of Dec 10, 2026: a
+   * mercy, as the log run has one). At `mercySetBacks` of them it gives way: it sets nobody back. Left out for
+   * a walker it has never set back.
+   */
+  backs?: number;
 }
 
 /** The spider's numbers: the config's and world/layout.json's, read once for a world. */
@@ -162,6 +174,8 @@ export interface SpiderNumbers {
   standOffTicks: number;
   hitReachM: number;
   hitSwingMps: number;
+  /** After how many set-backs by the spider in one visit it gives way and sets nobody back (`creatures.spider.build.mercySetBacks`). */
+  mercySetBacks: number;
   hurtTicks: number;
   hurtBackM: number;
   hurtPitchDeg: number;
@@ -329,6 +343,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
     standOffTicks: Math.round((standOff.lastsSeconds as number) * config.clock.tickHz),
     hitReachM: n('hitReachM'),
     hitSwingMps: n('hitSwingMps'),
+    mercySetBacks: n('mercySetBacks'),
     hurtTicks: ticks('hurtSeconds'),
     hurtBackM: n('hurtBackM'),
     hurtPitchDeg: n('hurtPitchDegrees'),
@@ -371,6 +386,7 @@ export function spiderNumbers(world: World): SpiderNumbers {
   if (!(numbers.abdomenLagTicks >= 0 && numbers.abdomenLagTicks < numbers.rearRiseTicks)) fail('creatures.spider.build.abdomenLagSeconds: the abdomen is to start into the rise of a rear no sooner than the body and before the rise is over.');
   if (!(numbers.abdomenOver01 >= 0 && numbers.abdomenOver01 < 1)) fail('creatures.spider.build.abdomenOver01: the abdomen is to swing past its place by a share of its way, from nothing to less than the whole.');
   if (numbers.rearRiseTicks > numbers.rearTicks) fail('creatures.spider.build: the rise is to be no longer than the rear.');
+  if (!(Number.isInteger(numbers.mercySetBacks) && numbers.mercySetBacks >= 1)) fail('creatures.spider.build.mercySetBacks: a whole number of set-backs, one or more.');
   made.set(world, numbers);
   return numbers;
 }

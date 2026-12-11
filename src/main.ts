@@ -3,7 +3,7 @@
 // the cut of it that it reads (src/core/page-config.ts) and reads it strictly: a key that is not there
 // is a loud failure on the page, never a silent undefined.
 import { build, page } from 'virtual:showcase-facts';
-import { LOADING_ID, loadingShown } from './capture/loading.ts';
+import { LOADING_ID, drawnThroughMark, firstFrameAfter, loadingShown } from './capture/loading.ts';
 import { strict } from './core/page-config.ts';
 
 function fail(text: string): never {
@@ -31,12 +31,24 @@ function tell(text: string | null): void {
   }
 }
 
-/** The loading line of index.html goes: the world is ready or has failed, or this is no person's page (./capture/loading.ts). */
+/** The set-back's flash: how strongly the whole picture is covered, from 0 (not at all) to 1 (src/capture/flash.ts). */
+function flash(strength: number): void {
+  const cover = document.getElementById('flash');
+  if (cover) cover.style.opacity = String(strength);
+}
+
+/** The loading line of index.html goes: the first frame after the world is ready has come, or the world has failed, or this is no person's page (./capture/loading.ts). */
 function loaded(): void {
   const line = document.getElementById(LOADING_ID);
   if (line) line.hidden = true;
 }
 if (!loadingShown(location.search)) loaded();
+
+/** The drawing side of the page's one canvas, where it has one: the engine made it, and asking again hands the same one. */
+function drawingSide(): WebGL2RenderingContext | null {
+  const canvas = document.getElementById('view') as HTMLCanvasElement | null;
+  return canvas ? canvas.getContext('webgl2') : null;
+}
 
 async function start(): Promise<void> {
   const config = strict(page.config);
@@ -48,6 +60,7 @@ async function start(): Promise<void> {
     build,
     fail,
     tell,
+    flash,
     // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
     loadStandIn: async (seed) => {
       const { createTestScene, TESTSCENE_DIAGNOSTICS } = await import('./testscene/index.ts');
@@ -58,7 +71,11 @@ async function start(): Promise<void> {
     loadWorld: async () => (await import('./capture/walked.ts')).loadWorld(config),
   });
   const ready = (window as unknown as { showcase?: { ready?: Promise<unknown> } }).showcase?.ready;
-  if (ready) ready.then(loaded, loaded);
+  // At a person's page the line stays until the first frame after the world is ready for which the drawing side
+  // has caught up (./capture/loading.ts): ready is told, and the drawing may be long behind it. A world that
+  // fails takes the line away at once. Elsewhere the line went at the start already.
+  if (ready && loadingShown(location.search)) firstFrameAfter(ready, (then) => { requestAnimationFrame(() => then()); }, () => drawnThroughMark(drawingSide())).then(loaded, loaded);
+  else if (ready) ready.then(loaded, loaded);
   else loaded();
 }
 

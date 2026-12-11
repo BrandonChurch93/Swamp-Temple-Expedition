@@ -95,15 +95,18 @@ export class FixedClock {
    * Live use: real seconds have passed (handed in by the caller, never read here).
    * Runs whole ticks only, at most maxCatchUpTicks for one drawn frame, so a slow machine
    * runs slow and never skips or spirals. Returns the ticks run.
+   * `most` takes the place of maxCatchUpTicks for this frame: a page's proof alone hands it in
+   * (src/capture/catch-up.ts); everything else follows with the clock's own.
    */
-  follow(elapsedSeconds: number): number {
+  follow(elapsedSeconds: number, most: number = this.maxCatchUpTicks): number {
+    if (!Number.isInteger(most) || most < 1) throw new Error(`The most ticks of a drawn frame is a whole number, 1 or more; got ${String(most)}.`);
     if (!this.following) return 0;
     if (!(elapsedSeconds > 0)) return 0;
     this.carry += elapsedSeconds * this.tickHz;
     let due = Math.floor(this.carry);
     this.carry -= due;
-    if (due > this.maxCatchUpTicks) {
-      due = this.maxCatchUpTicks;
+    if (due > most) {
+      due = most;
       this.carry = 0;
     }
     this.advance(due);

@@ -980,6 +980,17 @@ export class OutsideLook implements DrawableScene {
   private fogSteps: number;
   private readonly mirrorFog: THREE.FogExp2;
   private readonly clip: THREE.Plane;
+  /**
+   * A plane that cuts nothing (its normal is nought), for the passes the mirror's cut is not in. With it and with
+   * the one fog below, every pass of a frame has one count of planes and one fog, so a material keeps one program
+   * over the shadow's pass, the mirror and the world: the renderer fetches a material's program anew whenever the
+   * scene's fog or the count of planes is another than at its last draw, and that fetch was paid three times a frame.
+   */
+  private readonly noCut = [new THREE.Plane(new THREE.Vector3(0, 0, 0), 0)];
+  /** The mirror's cut, as the list the renderer takes. */
+  private readonly cut: THREE.Plane[];
+  /** The mirror's fog, a metre: the one fog of the scene has it in the mirror and nought in the other passes. */
+  private readonly mirrorFogPerM: number;
   private readonly mirrorMatrix = new THREE.Matrix4();
   private readonly shadowMatrix = new THREE.Matrix4();
   private readonly invViewProj = new THREE.Matrix4();
@@ -1147,6 +1158,8 @@ export class OutsideLook implements DrawableScene {
     this.mirrorFog = new THREE.FogExp2(colour(fogBankColour(look, facts.groups)), w.mirrorFogPerM);
     // The mirror keeps what stands over the water, and a little under it, so no gap opens at a waterline.
     this.clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), facts.waterY + w.mirrorKeepUnderM);
+    this.cut = [this.clip];
+    this.mirrorFogPerM = w.mirrorFogPerM;
     this.mirrorMatrix.makeScale(1, -1, 1).setPosition(0, 2 * facts.waterY, 0);
     this.tiny = new THREE.WebGLRenderTarget(16, 16, { depthBuffer: true });
   }
@@ -1416,13 +1429,19 @@ export class OutsideLook implements DrawableScene {
   private castShadows(r: THREE.WebGLRenderer): void {
     this.shadowStale = false;
     this.setGroups(null);
-    this.scene.fog = null;
+    // The one fog at nought and the plane that cuts nothing: what is drawn is as with no fog and no plane.
+    const planes = r.clippingPlanes;
+    this.mirrorFog.density = 0;
+    this.scene.fog = this.mirrorFog;
+    r.clippingPlanes = this.noCut;
     r.shadowMap.needsUpdate = true;
     this.water.visible = false;
     this.sky.visible = false;
     r.setRenderTarget(this.tiny);
     r.clear();
     r.render(this.scene, this.camera);
+    r.clippingPlanes = planes;
+    this.scene.fog = null;
     this.water.visible = true;
     this.sky.visible = true;
     this.shadowMatrix.copy(this.sun.shadow.matrix);
@@ -1461,16 +1480,19 @@ export class OutsideLook implements DrawableScene {
     this.world.updateMatrixWorld(true);
     this.water.visible = false;
     this.into.uLookOn.value = 0;
+    const planes = r.clippingPlanes;
+    this.mirrorFog.density = this.mirrorFogPerM;
     this.scene.fog = this.mirrorFog;
     this.sun.shadow.matrix.copy(this.shadowMatrix).multiply(this.mirrorMatrix);
-    r.clippingPlanes = [this.clip];
+    r.clippingPlanes = this.cut;
     r.setRenderTarget(this.mirror);
     r.setClearColor(0x000000, 1);
     r.clear();
     r.render(this.scene, camera);
-    r.clippingPlanes = [];
+    // The world's pass keeps the one fog, at nought, and one plane, that cuts nothing.
+    r.clippingPlanes = this.noCut;
     this.sun.shadow.matrix.copy(this.shadowMatrix);
-    this.scene.fog = null;
+    this.mirrorFog.density = 0;
     this.into.uLookOn.value = 1;
     this.water.visible = true;
     this.world.matrix.identity();
@@ -1486,6 +1508,9 @@ export class OutsideLook implements DrawableScene {
     r.setClearColor(0x000000, 1);
     r.clear();
     r.render(this.scene, camera);
+    // What the renderer and the scene held before the sample stands again for every draw that is not this look's.
+    r.clippingPlanes = planes;
+    this.scene.fog = null;
 
     // 3. The fog and the sun's shafts, marched from the eye to what the pixel shows, added to the frame.
     const fu = this.fogMaterial.uniforms;
