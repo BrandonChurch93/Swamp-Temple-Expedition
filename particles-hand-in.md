@@ -155,3 +155,15 @@ Owed and named:
 - UNKNOWN: which step lays the packs under audio/ of the published site. The config calls the world silent while no pack stands in audio/private/packs/; the voice asks for audio/ and the pack's file name under the page. I found no step in src that copies one to the other, and built none.
 
 The scripts: red-green/page-on-cue.sh, red-green/page-on-cue2.sh.
+
+## 10. The sound at a cue on main's head: the page runs (n4140), added 8:18 AM MT, Dec 11
+
+agent/core-cue-sound 8355b03f4746046a49ab2b398654dd88eafd299d (main 8fe9fadfb6477d33cfddfa825007d47a28b8704d merged in), tree 7cfa95b31c3ee6b72e713a3cdd47933d1cbfe9a1, read before and after the runs (the same). All MEASURED at mine, one run each.
+
+- W-cue-4-build (working mode): rc 0.
+- W-cue-6-page-whole: tests/core/page.test.mjs whole and alone, 85 of 85, rc 0, 1180.73 s.
+- W-cue-8-site: 15 of 15, rc 0, 178.64 s.
+- W-cue-9-take: rc 0, 77 of the 77 acts, ended in escape.away after 41152 ticks.
+- Memory free 4,754 MB before, least 2,249, 4,760 after; memory disk least 1,455 MB free; disk / 810, least 775, 809; oom count 3 and 3.
+
+STATED by the deputy (n4140, 8:03 AM MT): the lead's name "the capture line" is this branch itself; nothing more is owed under that name.
