@@ -1,0 +1,22 @@
+WHO scenes_near_builder
+HEAD eb742f33e4fb481af995e5729cea006c63223892 (agent/scenes-near-swamp, S: main 524329c65 + M + W + L + the swamp)
+COMMAND npx vitest run --maxWorkers=2 --config out/work/near/play/s/vitest.scratch.config.ts
+stdout | out/work/near/play/s/first-rows.scratch.test.ts > first rows
+landing | landing.swamp-water-landing | register: built, by code, script none | drawn in 3 state(s): {"water":3} | A SHEET ALONE: YES
+boardwalk | boardwalk.swamp-water-boardwalk | register: built, by code, script none | drawn in 3 state(s): {"water":3} | A SHEET ALONE: YES
+crossing | crossing.swamp-water-crossing | register: built, by code, script none | drawn in 3 state(s): {"water":3} | A SHEET ALONE: YES
+causeway | causeway.flight-step-1 | register: built, by script, script yes | drawn in 3 state(s): {"model":3} | A SHEET ALONE: no
+gate | gate.forecourt-paving | register: built, by script, script yes | drawn in 4 state(s): {"model":4} | A SHEET ALONE: no
+logrun | logrun.floor-slabs | register: built, by script, script yes | drawn in 4 state(s): {"model":4} | A SHEET ALONE: no
+roots | roots.floor-slabs | register: built, by script, script yes | drawn in 9 state(s): {"model":9} | A SHEET ALONE: no
+flooded | flooded.step-down-1 | register: built, by script, script yes | drawn in 7 state(s): {"model":7} | A SHEET ALONE: no
+sideroom | sideroom.side-passage-step-up-1 | register: built, by script, script yes | drawn in 2 state(s): {"model":2} | A SHEET ALONE: no
+heart | heart.step-up-to-the-heart-1 | register: built, by script, script yes | drawn in 3 state(s): {"model":3} | A SHEET ALONE: no
+escape | escape.flat-boat-waiting | register: built, by script, script yes | drawn in 12 state(s): {"model":12} | A SHEET ALONE: no
+alligator | alligator.big | register: built, by script, script yes | drawn in 0 state(s): {} | A SHEET ALONE: no
+spider | spider.body | register: built, by script, script yes | drawn in 0 state(s): {} | A SHEET ALONE: no
+hands | hands.main | register: built, by script, script yes | drawn in 0 state(s): {} | A SHEET ALONE: no
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+RC 0
+Fri Dec 11 03:52:04 MST 2026

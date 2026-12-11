@@ -1,0 +1,34 @@
+// Scratch, not a test of the repo: what each unit with a test view draws of the first row of its register, by code.
+import { readFileSync } from 'node:fs';
+import { expect, test } from 'vitest';
+import { drawn, stateIn, statesOnTheWay } from '../../../../../tests/scenes/checks.ts';
+
+test('first rows', () => {
+  const register = JSON.parse(readFileSync('parts/PARTS.json', 'utf8'));
+  const views = Object.keys(JSON.parse(readFileSync('config/showcase.json', 'utf8')).views);
+  const lines: string[] = [];
+  for (const [unit, u] of Object.entries(register.units) as [string, { parts: { id: string; state: string; madeOf: { by: string; script: unknown; assets: unknown[] } }[] }][]) {
+    if (u.parts.length === 0 || !views.includes(`${unit}.test`)) continue;
+    const row = u.parts[0];
+    const count: Record<string, number> = {};
+    let states = 0;
+    let fault = '';
+    try {
+      for (const s of statesOnTheWay(unit)) {
+        states += 1;
+        for (const t of drawn(unit, stateIn(unit, s)) as unknown as { is: string; part?: string; standIn?: boolean }[]) {
+          if (t.part !== row.id) continue;
+          const kind = `${t.is}${t.standIn ? ' flagged stand-in' : ''}`;
+          count[kind] = (count[kind] ?? 0) + 1;
+        }
+      }
+    } catch (e) {
+      fault = ` | not drawn here: ${(e as Error).message.slice(0, 80)}`;
+    }
+    const kinds = Object.keys(count);
+    const sheetAlone = kinds.length === 1 && kinds[0] === 'water';
+    lines.push(`${unit} | ${row.id} | register: ${row.state}, by ${row.madeOf.by}, script ${row.madeOf.script === null ? 'none' : 'yes'} | drawn in ${states} state(s): ${JSON.stringify(count)} | A SHEET ALONE: ${sheetAlone ? 'YES' : 'no'}${fault}`);
+  }
+  console.log(lines.join('\n'));
+  expect(lines.length).toBeGreaterThan(0);
+});
