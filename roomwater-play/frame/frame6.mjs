@@ -594,14 +594,6 @@ try {
           result.machete = r;
         } catch (e) { log(`machete: STOPPED: ${e?.message ?? e}`); }
         try {
-          // The wheel, apart: does the frame pass it to the page? E tapped, two notches out: the main hand's place before and after; then R lays the hands to rest again.
-          const a = await hs();
-          await page.keyboard.press('KeyE'); await page.mouse.wheel(0, -100); await page.mouse.wheel(0, -100);
-          const b = await after(2, 8000);
-          log(`WHEEL: E tapped and the wheel turned 2 notches out with the pointer not moved: the main hand ${JSON.stringify(r3(a.main))} -> ${JSON.stringify(r3(b.main))}, moved ${dist(a.main, b.main).toFixed(3)} m: the frame ${dist(a.main, b.main) > 0.01 ? 'PASSES the wheel to the page' : 'does NOT pass the wheel to the page'}`);
-          await page.keyboard.press('KeyR'); await after(2, 8000);
-        } catch (e) { log(`wheel: STOPPED: ${e?.message ?? e}`); }
-        try {
           // The lantern: 1: the hand at rest where he stands; 2: the same from nearer, up to three short steps of W; 3: Q tapped, the wheel, a right click.
           let pol = await layView('other', 'lantern', 0.15);
           let r = await pressTry('right', 'other', 'lantern', `way 1: the view laid by the arrow keys and I/K, the hand where it rests (the thing ${pol.len.toFixed(2)} m from its shoulder, ${pol.flat.toFixed(2)} m in plan), a right click`, 0.15);
@@ -623,6 +615,14 @@ try {
         } catch (e) { log(`lantern: STOPPED: ${e?.message ?? e}`); }
         const end = await after(10, 20000);
         log(`BOTH THINGS BY PLAIN MEANS: machete ${end.tools.machete}${result.machete ? ` (${result.machete.way})` : ''}; lantern ${end.tools.lantern}${result.lantern ? ` (${result.lantern.way})` : ''}; holds ${JSON.stringify(end.holds)}; the pointer was moved ${moves} times after the one click; the mouse went back with a hand's key held ${parks} times`);
+        try {
+          // The wheel, apart, after both takes (the deputy's note n3890: every probe after both things are taken): does the frame pass it to the page? E tapped, two notches out: the main hand's place before and after; then R lays the hands to rest again.
+          const a = await hs();
+          await page.keyboard.press('KeyE'); await page.mouse.wheel(0, -100); await page.mouse.wheel(0, -100);
+          const b = await after(2, 8000);
+          log(`WHEEL: E tapped and the wheel turned 2 notches out with the pointer not moved: the main hand ${JSON.stringify(r3(a.main))} -> ${JSON.stringify(r3(b.main))}, moved ${dist(a.main, b.main).toFixed(3)} m: the frame ${dist(a.main, b.main) > 0.01 ? 'PASSES the wheel to the page' : 'does NOT pass the wheel to the page'}`);
+          await page.keyboard.press('KeyR'); await after(2, 8000);
+        } catch (e) { log(`wheel: STOPPED: ${e?.message ?? e}`); }
       }
       if (last.at === 'landing.dock' && O.take === '1') {
         try { result.machete = await takeThing('main', 'KeyE', 'left', 'machete'); } catch (e) { log(`machete: STOPPED: ${e?.message ?? e}`); }
@@ -651,6 +651,11 @@ try {
           const back = await after(3, 10000);
           log(`POINTER out of the frame at ${mx.toFixed(0)} px and in again at ${to.toFixed(0)} px: yaw ${e.yaw.toFixed(3)} before, ${out.yaw.toFixed(3)} while it was out, ${back.yaw.toFixed(3)} after it came back: ${Math.abs(wrap(back.yaw - e.yaw)) < 0.01 ? 'UNCHANGED' : `CHANGED by ${wrap(back.yaw - e.yaw).toFixed(2)} degrees`}`);
           mx = to;
+          // The same again, out downwards and in again at the very same place.
+          const b0 = await after(2, 10000);
+          await page.mouse.move(mx, FRAME_H + 40); const out2 = await after(3, 10000);
+          await page.mouse.move(mx, my); const back2 = await after(3, 10000);
+          log(`POINTER out of the frame at ${mx.toFixed(0)} px and in again at the same ${mx.toFixed(0)} px: yaw ${b0.yaw.toFixed(3)} before, ${out2.yaw.toFixed(3)} while it was out, ${back2.yaw.toFixed(3)} after it came back: ${Math.abs(wrap(back2.yaw - b0.yaw)) < 0.01 ? 'UNCHANGED' : `CHANGED by ${wrap(back2.yaw - b0.yaw).toFixed(2)} degrees`}; head tilted ${lookPitch(b0.headQ).toFixed(2)} before, ${lookPitch(back2.headQ).toFixed(2)} after`);
           result.circle = { degrees: sum, ticks: n.tick - a.tick, yawBefore: e.yaw, yawAfter: back.yaw };
         }
       }
