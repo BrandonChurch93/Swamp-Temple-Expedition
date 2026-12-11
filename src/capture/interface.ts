@@ -33,6 +33,7 @@ import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines, keyTurnPerTick } from './desktop.ts';
 import { enterSession, HeadsetDevice, sessionOffered, TURN_WORD, TURNS, type SessionManagerLike } from './headset.ts';
 import { catchUpOf } from './catch-up.ts';
+import { EYE_MARK, eyeDrawn } from './eye-drawn.ts';
 import type { TickInputs } from '../walk/contract.ts';
 import { headingOf, yawOf } from '../walk/geometry.ts';
 import type { Standing, Vec3 } from '../core/draw.ts';
@@ -681,19 +682,30 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // three lays the eyes of the session under a draw only while this is on: the flat view never sees them.
     three.xr.enabled = true;
     try {
+      const gl = three.getContext();
+      const bytesOf = (eye: { viewport: { x: number; y: number; z: number; w: number } }): Uint8Array => {
+        const rgba = new Uint8Array(eye.viewport.z * eye.viewport.w * 4);
+        gl.readPixels(eye.viewport.x, eye.viewport.y, eye.viewport.z, eye.viewport.w, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+        return rgba;
+      };
+      // Where the eyes are asked the frame is drawn twice, at the one tick and the one pose: first over a clear of
+      // the mark's colour and read, then as every frame is drawn. A pixel that nothing draws holds the clear's
+      // colour both times; one that is drawn black does not (./eye-drawn.ts). The frame is counted once.
+      let marked: Uint8Array[] | null = null;
+      if (eyesAsked.length) {
+        grey!.drawInSession(renderer!, clock.seconds, tier, EYE_MARK);
+        marked = three.xr.getCamera().cameras.map(bytesOf);
+      }
       sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier);
       sessionShown.frames += 1;
-      if (eyesAsked.length) {
-        const gl = three.getContext();
-        const eyes = three.xr.getCamera().cameras.map((eye) => {
+      if (marked) {
+        const eyes = three.xr.getCamera().cameras.map((eye, at) => {
           const [x, y, w, h] = [eye.viewport.x, eye.viewport.y, eye.viewport.z, eye.viewport.w];
-          const rgba = new Uint8Array(w * h * 4);
-          gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
-          let drawn = 0;
+          const rgba = bytesOf(eye);
+          const drawn = eyeDrawn(rgba, marked![at]);
           let mark = 0x811c9dc5;
           const counted = new Map<number, number>();
           for (let i = 0; i < rgba.length; i += 4) {
-            if (rgba[i] + rgba[i + 1] + rgba[i + 2] > 0) drawn += 1;
             for (let c = 0; c < 3; c += 1) mark = Math.imul(mark ^ rgba[i + c], 0x01000193) >>> 0;
             const colour = (rgba[i] << 16) | (rgba[i + 1] << 8) | rgba[i + 2];
             counted.set(colour, (counted.get(colour) ?? 0) + 1);
@@ -1093,6 +1105,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     /**
      * What the eyes of the session hold after its next frame, read from the session's layer: for each eye its
      * part of the layer, how many of its pixels were drawn, and a number that differs where the pixels differ.
+     * A pixel is drawn where it does not hold the colour of the layer's clear: that frame is drawn twice, over
+     * two clears, so that a pixel drawn black is told from one that nothing drew (./eye-drawn.ts).
      */
     headsetEyes(): Promise<Record<string, unknown>> {
       if (!session) throw new Error('No session runs: enterHeadset() first.');
