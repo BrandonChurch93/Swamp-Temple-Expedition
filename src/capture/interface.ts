@@ -28,7 +28,7 @@ import { afterRest, followDisplay, stopwatch } from './realtime.ts';
 import { shownFrameText, shownFrameTimer } from './frame-times.ts';
 import { hostLines, readHost } from './host.ts';
 import { fittedSize, windowBuffer } from './window.ts';
-import { attachDesktop, DesktopDevice, keyLines } from './desktop.ts';
+import { attachDesktop, DesktopDevice, keyLines, keyTurnPerTick } from './desktop.ts';
 import { enterSession, HeadsetDevice, sessionOffered, TURN_WORD, TURNS, type SessionManagerLike } from './headset.ts';
 import type { TickInputs } from '../walk/contract.ts';
 import { headingOf, yawOf } from '../walk/geometry.ts';
@@ -561,6 +561,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         handWheelStepM: config.engine.desktopHandWheelStepM,
         handRestDownM: config.engine.desktopHandRestDownM,
         handRestNearM: config.engine.desktopHandRestNearM,
+        keyTurnDegreesPerTick: keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, config.clock.tickHz),
       })
     : null;
   if (desktop) {
@@ -712,7 +713,7 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         smooth.checked = headset.turn === TURNS[1];
         smooth.addEventListener('change', () => headset.setTurn(smooth.checked ? TURNS[1] : TURNS[0]));
       }
-      void sessionOffered().then((yes) => { panel.hidden = !yes; });
+      void sessionOffered(host().xr.allowed).then((yes) => { panel.hidden = !yes; });
     }
   }
 
