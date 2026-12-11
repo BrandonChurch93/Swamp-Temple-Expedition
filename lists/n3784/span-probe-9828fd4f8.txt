@@ -1,0 +1,7 @@
+WHO walk_builder
+HEAD 9828fd4f8ff79b99fef633d4168fe3275b323cbf (agent/walk-harness-wide's base, main's head; tests/walk/person-page.mjs changed in the tree, not loaded by this probe)
+COMMAND node out/work/n3784/run.mjs out/work/n3784/span-probe.ts out/work/takes/whole.inputs.json
+TICKS 41152; moves 37626; ends in escape.away
+WAY across from -1384 to 3011 (4395); down from -1068 to 1357 (2425)
+WINDOW 7 times 800 by 450 = 5600 by 3150, device scale 1/7
+RC 0

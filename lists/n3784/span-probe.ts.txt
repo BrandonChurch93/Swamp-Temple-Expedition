@@ -1,0 +1,21 @@
+import { personCallsOf } from '../../../src/walk/play-node.ts';
+/** The mouse person's pointer over the whole take: the summed moves' least and most (no page). */
+export function probe(root: string, file: string): string[] {
+  const person = personCallsOf(root, file);
+  let [x, y] = [0, 0];
+  const least = [0, 0];
+  const most = [0, 0];
+  let moves = 0;
+  for (const tick of person.ticks) {
+    for (const c of tick.calls) {
+      if (!('move' in c)) continue;
+      moves += 1;
+      [x, y] = [x + c.move[0], y + c.move[1]];
+      least[0] = Math.min(least[0], x); least[1] = Math.min(least[1], y);
+      most[0] = Math.max(most[0], x); most[1] = Math.max(most[1], y);
+    }
+  }
+  const span = [most[0] - least[0], most[1] - least[1]];
+  const times = Math.max(1, Math.ceil((span[0] + 400) / 800), Math.ceil((span[1] + 400) / 450));
+  return [`TICKS ${person.ticks.length}; moves ${moves}; ends in ${person.ticks[person.ticks.length - 1]?.at}`, `WAY across from ${least[0]} to ${most[0]} (${span[0]}); down from ${least[1]} to ${most[1]} (${span[1]})`, `WINDOW ${times} times 800 by 450 = ${800 * times} by ${450 * times}, device scale 1/${times}`];
+}
