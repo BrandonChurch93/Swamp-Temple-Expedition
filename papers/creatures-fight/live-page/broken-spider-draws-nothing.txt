@@ -1,0 +1,527 @@
+WHO creatures_builder
+WHEN 11:30:24 PM Dec 10 MT
+HEAD 71acbfda730efef10d67dcfdffb5e2a4904f12a4 (agent/creatures-live-page)
+TREE 3 changed paths
+COMMAND npx vitest run tests/creatures/live-page.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ❯  others  tests/creatures/live-page.test.mjs (2 tests | 1 failed) 341987ms
+     ✓ a walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back  24895ms
+     × a walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back 297999ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/live-page.test.mjs > both creatures on a live page, the display's frames handed out by the test > a walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+AssertionError: spider.body in 0 of 97 frames of the fight: expected [ { tick: 12, …(2) }, …(96) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 12,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 24,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 36,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 48,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 60,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 72,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 84,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 96,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 108,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 120,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 132,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 144,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 156,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 168,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 180,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 192,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 204,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 216,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 228,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 240,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 252,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 264,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 276,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 288,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 300,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 312,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 324,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 336,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 348,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 360,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 372,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 384,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 396,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 408,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 420,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 432,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 444,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 456,
++   },
++   {
++     "at": "roots.cutWebs",
++     "row": null,
++     "tick": 468,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 480,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 492,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 504,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 516,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 528,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 540,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 552,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 564,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 576,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 588,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 600,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 612,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 624,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 636,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 648,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 660,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 672,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 684,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 696,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 708,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 720,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 732,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 744,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 756,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 768,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 780,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 792,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 804,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 816,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 828,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 840,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 852,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 864,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 876,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 888,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 900,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 912,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 924,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 936,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 948,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 960,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 972,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 984,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 996,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 1008,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 1020,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 1032,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 1044,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 1056,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 1068,
++   },
++   {
++     "at": "roots.rears",
++     "row": null,
++     "tick": 1080,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 1092,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 1104,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 1116,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 1128,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 1140,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 1152,
++   },
++   {
++     "at": "roots.opening",
++     "row": null,
++     "tick": 1164,
++   },
++ ]
+
+ ❯ tests/creatures/live-page.test.mjs:323:112
+    321|     // The count: in every frame of the fight the page's list held the…
+    322|     expect(body.count.asked, how).toBeGreaterThan(0);
+    323|     expect(body.count.not, `${SPIDER_PART} in ${body.count.drawn} of $…
+       |                                                                                                                ^
+    324|     // Its fangs and its legs are of that one model: the file the page…
+    325|     const file = lighterFiles(world)[TIER] ?? modelFile(world);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  06:30:25
+   Duration  344.44s (transform 700ms, setup 0ms, import 2.20s, tests 341.99s, environment 0ms)
+
+RC 1
+

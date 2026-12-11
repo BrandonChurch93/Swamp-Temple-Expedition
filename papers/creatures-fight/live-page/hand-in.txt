@@ -1,0 +1,19 @@
+WHO creatures_builder
+WHEN 11:37:36 PM Dec 10 MT
+HEAD 74aaef07c92f3af28de6133b947aeae44b058281 (agent/creatures-live-page)
+TREE 0 changed paths
+COMMAND npx vitest run tests/creatures/live-page.test.mjs
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓  others  tests/creatures/live-page.test.mjs (2 tests) 362887ms
+     ✓ a walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back  26041ms
+     ✓ a walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back  308666ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  06:37:38
+   Duration  365.36s (transform 798ms, setup 0ms, import 2.28s, tests 362.89s, environment 0ms)
+
+RC 0
+

@@ -1,0 +1,167 @@
+WHO creatures_builder
+WHEN 11:36:25 PM Dec 10 MT
+HEAD 71acbfda730efef10d67dcfdffb5e2a4904f12a4 (agent/creatures-live-page)
+TREE 2 changed paths
+COMMAND npx vitest run tests/creatures/live-page.test.mjs -t wades from
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ❯  others  tests/creatures/live-page.test.mjs (2 tests | 1 failed | 1 skipped) 46000ms
+     × a walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back 25154ms
+     ↓ a walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/live-page.test.mjs > both creatures on a live page, the display's frames handed out by the test > a walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back
+AssertionError: alligator.big in 0 of 25 frames of crossing.shallows: expected [ { tick: 1308, …(2) }, …(24) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1308,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1320,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1332,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1344,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1356,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1368,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1380,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1392,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1404,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1416,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1428,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1440,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1452,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1464,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1476,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1488,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1500,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1512,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1524,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1536,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1548,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1560,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1572,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1584,
++   },
++   {
++     "at": "crossing.shallows",
++     "row": null,
++     "tick": 1596,
++   },
++ ]
+
+ ❯ tests/creatures/live-page.test.mjs:260:123
+    258|     // The count: in every frame he stood where its eyes are up, the p…
+    259|     expect(big.count.asked, how).toBeGreaterThan(0);
+    260|     expect(big.count.not, `${ALLIGATOR_PARTS[0]} in ${big.count.drawn}…
+       |                                                                                                                           ^
+    261|   }, TEST_MS);
+    262|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  06:36:27
+   Duration  48.69s (transform 855ms, setup 0ms, import 2.50s, tests 46.00s, environment 0ms)
+
+RC 1
+
