@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: e7569ee2e670ed871ecd91fc4495ca86ad58d179 on agent/scenes-far-held (origin/main: e7569ee2e670ed871ecd91fc4495ca86ad58d179)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n3979 npx vitest run src/scenes/heart/held.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n3979/held-red1.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 997 MB
+git status --short before: ?? node_modules;?? src/scenes/heart/held.test.ts;
+START: 12:02:46 AM MT, Dec 11, 2026

@@ -1,0 +1,16 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/heart/held.test.ts[2m > [22m[2mthe far half for a person who holds W: held nowhere (notes n3920, n3937)[2m > [22m[2mW at 24 headings from every start: where he stands, one sidestep and W free him; at the one named place S does; held for good nowhere
+[22m[39mHELD-FAR 144 walks from 6 starts (roots, flooded, sideroom, heart, roots.rears, setback.roots.cutWebs): 142 come to stand, 2 are set back, 0 still walk after 3000 ticks; 1 held where no sidestep frees him
+HELD-FAR sideroom at heading 285: W 705 ticks, 6.478 m, to [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/heart/held.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 45290[2mms[22m[39m
+     [33m[2m✓[22m[39m W at 24 headings from every start: where he stands, one sidestep and W free him; at the one named place S does; held for good nowhere [33m 43882[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: with sides on three sides of a start he is held at the one heading that faces them, S freeing him; with sides all round, at every heading, for good [33m 1226[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 07:04:48
+[2m   Duration [22m 46.52s[2m (transform 556ms, setup 0ms, import 1.07s, tests 45.29s, environment 0ms)[22m
+
