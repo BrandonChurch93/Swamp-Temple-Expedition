@@ -238,11 +238,18 @@ export function attachDesktop(device: DesktopDevice, canvas: HTMLCanvasElement, 
   };
   const refused = () => { free = true; };
   const press = (e: MouseEvent) => {
+    // A press on the picture gives the page the keyboard. A page inside a frame has it only once the frame has
+    // the focus, which the browser gives by the default of a press: so where the document has no focus the press
+    // takes it, its default is left alone, and it closes no hand. A document that has the focus, or cannot say,
+    // is pressed as before.
+    const unfocused = doc.hasFocus?.() === false;
+    if (unfocused) win.focus?.();
     // The first click only hands the mouse to the page; it closes no hand.
     if (!held() && !free) {
       hold.ask(canvas, refused);
       return;
     }
+    if (unfocused) return;
     if (device.press(e.button)) e.preventDefault();
   };
   const wheel = (e: WheelEvent) => {

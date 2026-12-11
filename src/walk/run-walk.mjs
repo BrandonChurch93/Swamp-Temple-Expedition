@@ -31,7 +31,13 @@
 //                     and nowhere else and ends where it ends. With --pace <share> (0.5, 0.25) he is a slower
 //                     person: the take he follows goes at that share of its pace while his world goes on at its
 //                     own; where he is set back he goes on from there; it names each set-back and where he ends.
-//                     With --stands as well only the ticks the take's walker stands are slowed: he walks as it walks. The take is read from the list `npm run perform -- --take
+//                     With --stands as well only the ticks the take's walker stands are slowed: he walks as it walks.
+//                     With --page (./person-page.mjs) his keys and mouse of every tick are sent as the browser's
+//                     own events to a page of the built site (dist/: run `npx vite build` first) in capture
+//                     mode, the clock stepped a tick at a time, and the page's state is read by code after
+//                     every tick and held against node's. It ends 0 when the page's walker stood where node's
+//                     stood at every tick and ended in the take's last state. --ticks <n> ends it early (a
+//                     trial; it then ends 1). No picture is taken or opened. The take is read from the list `npm run perform -- --take
 //                     <performer.build.wholeTake>` writes; --inputs <file> names another
 // The walk is TypeScript, so it is loaded through Vite's own runner; nothing is drawn and no page is opened.
 import { dirname, relative, resolve } from 'node:path';
@@ -113,6 +119,25 @@ if (flags.escape) {
 if (flags.person) {
   try {
     const list = typeof flags.inputs === 'string' ? flags.inputs : module.wholeListFileOf(root);
+    if (flags.page === true) {
+      const person = module.personCallsOf(root, list);
+      const { drivePage } = await import('./person-page.mjs');
+      const lines = [];
+      const say = (line) => { lines.push(line); console.log(line); };
+      say('WHO walk_builder');
+      say(`COMMAND npm run walk -- --person --page${typeof flags.ticks === 'string' ? ` --ticks ${flags.ticks}` : ''}`);
+      say(`TAKE ${list}, sha256 ${person.inputsSha256}; preset ${person.preset}, seed ${person.seed}; ${person.ticks.length} ticks`);
+      for (const line of person.lines.slice(0, 2)) say(line);
+      const t0 = Date.now();
+      const found = await drivePage({ root, person, say, upTo: typeof flags.ticks === 'string' ? Number(flags.ticks) : person.ticks.length });
+      const whole = found.ticks === person.ticks.length && found.differs === null && found.endedIn === person.run.takeEndedIn && person.run.endedIn === person.run.takeEndedIn;
+      if (found.differs) say(`DIFFERS at tick ${found.differs.tick}: the page ${JSON.stringify(found.differs.page)}; node ${JSON.stringify(found.differs.node)}; his keys and mouse of that tick ${JSON.stringify(found.differs.calls)}`);
+      say(`walk: person: page: ${found.ticks} of ${person.ticks.length} ticks; the page's walker ${found.differs ? `stood elsewhere than node's at tick ${found.differs.tick}` : 'stood where node\'s stood at every tick read'}; it ended in \`${found.endedIn}\`, the take ends in \`${person.run.takeEndedIn}\`: ${whole ? 'PASS' : 'FAIL'}.`);
+      say(`TIME ${((Date.now() - t0) / 1000).toFixed(1)} s for the page, after the follower by node`);
+      say(`RC ${whole ? 0 : 1}`);
+      writeJson(resolve(folder, 'person.page.report.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: person.inputsSha256, verdict: whole ? 'PASS' : 'FAIL', found, lines });
+      process.exit(whole ? 0 : 1);
+    }
     if (typeof flags.pace === 'string') {
       const slow = module.runSlowPerson(root, list, Number(flags.pace), flags.stands === true ? 'stands' : 'all');
       const out = writeJson(resolve(folder, `person.pace-${flags.pace}${flags.stands === true ? '-stands' : ''}.report.json`), { record: makeRecord('walk', { inputs: list }), inputsSha256: slow.inputsSha256, pace: Number(flags.pace), verdict: slow.verdict, slow: slow.run });
