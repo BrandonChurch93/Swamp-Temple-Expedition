@@ -1,0 +1,5 @@
+gator start 10:34:51 PM load 1.65 2.01 1.58
+gator exit 0 10:38:38 PM
+spider start 10:38:38 PM load 4.11 2.99 2.06
+spider exit 0 10:41:47 PM
+all done

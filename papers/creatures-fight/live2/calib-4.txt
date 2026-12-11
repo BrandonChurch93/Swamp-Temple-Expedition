@@ -1,0 +1,9 @@
+WHO creatures_builder
+HEAD 8e18f39205f7aae5cc2997a029799a5cff456a95
+PAGE ready after 10.7 s; address http://127.0.0.1:46001/?mode=live&tier=rough&scene=world&device=desktop&preset=setback.boardwalk.end size {"width":320,"height":180}
+CATCHUP {"word":"catchup","most":4,"configured":4,"lifted":false,"asked":null}
+ONE state() CALL ms 4.95
+LEFT ALONE: wall s 20.0 ticks 20 frames 5 ticks a wall s 1.00 frames a wall s 0.25 ticks a frame 4.0
+ASKED EVERY 4 ms: wall s 21.4 ticks 24 frames 6 turns 6 ticks a wall s 1.12 frames a wall s 0.28
+ASKED ONCE A FRAME: wall s 23.0 ticks 28 frames 7 turns 7 ticks a wall s 1.22 frames a wall s 0.30
+RC 0

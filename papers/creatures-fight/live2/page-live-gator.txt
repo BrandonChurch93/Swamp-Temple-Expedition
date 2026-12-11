@@ -1,0 +1,31 @@
+WHO creatures_builder
+HEAD 8e18f39205f7aae5cc2997a029799a5cff456a95
+HOW {"goes":"atonce","waitTicks":1500,"seconds":240,"reachedM":0.3,"tolM":0.12,"exactM":0.02}
+BROWSER shell build 1255 159.0.8154.6
+PAGE ready after 18.9 s; address http://127.0.0.1:42173/?mode=live&tier=rough&scene=world&device=desktop&preset=setback.boardwalk.end&catchup=12
+SIZE {"width":64,"height":36} CATCHUP {"word":"catchup","most":12,"configured":4,"lifted":true,"asked":"12"}
+START {"tick":60,"at":"boardwalk.end","x":0,"y":-0.7,"z":40.6,"yaw":0,"beat":1,"animals":[{"line":0,"alongM":10.80232526704265,"deepM":0}],"fault":null}
+   72 boardwalk.end|beat 1|animals 1|afloat|leg 0 feet 0.00 -0.70 40.34
+   96 crossing.climb|beat 1|animals 1|down+gives|leg 0 feet 0.00 -1.26 39.83
+   120 crossing.climb|beat 1|animals 1|down+gives|leg 1 feet -0.10 -1.83 39.57
+   204 crossing.water|beat 1|animals 1|down+gives|leg 1 feet -0.49 -2.20 38.75
+   504 crossing.water|beat 1|animals 1|down|leg 1 feet -0.49 -2.20 35.25
+   696 crossing.water|beat 1|animals 1|down|leg 2 feet -0.40 -2.20 33.05
+   1152 crossing.water|beat 1|animals 1|down|leg 3 feet 0.59 -2.20 28.14
+   1368 crossing.shallows|beat 2|animals 1|down|leg 3 feet 1.09 -2.20 25.83
+   1524 crossing.shallows|beat 2|animals 1|down|leg 4 feet 0.99 -2.20 24.05
+   1668 causeway.flight|beat 2|animals 1|down|leg 4 feet 0.10 -1.60 22.74
+   1740 causeway.flight|beat 2|animals 1|down|leg 5 feet 0.10 -1.00 21.73
+END {"tick":1812,"at":"causeway.flight","x":0.09899494936611664,"y":-0.19999999999999996,"z":20.16678156965164,"yaw":0,"beat":2,"animals":[{"line":0,"alongM":34.25572618642283,"deepM":0.1}],"fault":null}
+TICKS 1752 SECONDS OF THE WORLD 29.2 WALL SECONDS 194
+WALL SECONDS OF PLAY 175 OF 600 TICKS A WALL SECOND 9.99 CLOCK live MOUSE MOVES THAT TURNED THE VIEW 0
+LEGS DONE 6 of 6 TICKS A KEY WAS HELD AND HE DID NOT MOVE 0
+STATES ["boardwalk.end","crossing.climb","crossing.water","crossing.shallows","causeway.flight"]
+TABLE ACTS ["93:boardwalk.end:climb down","197:crossing.climb:wade","197:crossing.climb:wade","1367:crossing.water:wade","1367:crossing.water:wade","1667:crossing.shallows:climb"]
+SET-BACKS []
+REFUSED 0 []
+EVENT KINDS {"cue":38,"table":6}
+LEAST FROM HIS FEET TO A NOSE AFLOAT m {"m":9.368867652185417,"tick":84} TO ANY NOSE {"m":1.4030925780286199,"tick":384,"deepM":0.6499999999999997}
+TICKS AN ANIMAL GAVE WAY 34 DEEPEST m 0.650
+PAGE SAID []
+RC 0
