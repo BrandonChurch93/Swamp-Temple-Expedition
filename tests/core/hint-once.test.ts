@@ -52,7 +52,7 @@ describe('the sentence said once', () => {
     expect(JSON.stringify([lit.tools, lit.hits, lit.fight])).toBe(JSON.stringify([before.tools, before.hits, before.fight]));
   });
 
-  it('a walker told once is not told again until the walk is started again', () => {
+  it('a walker is told once on each coming in and never twice in one stay; a walk started again forgets what was told', () => {
     const n = HINTS.afterSeconds * hz;
     const words = HINTS.rows.find((r) => r.act === MURALS)!.words;
     const watch = new HintWatch();
@@ -72,6 +72,24 @@ describe('the sentence said once', () => {
     expect(watch.after(stateOf(lit), t + 100 * n, hz)).toBe(words);
     // In a headset the same.
     expect(watch.shown(stateOf(lit), t + 100 * n + 1, hz, true)).toBe(null);
+    // He leaves the row's state and comes in again (the lead's ruling lead-2350 item 3, 11:50 PM MT, Dec 10, 2026:
+    // told once on each coming in, never twice in one stay; tests/core/hint-again.test.ts): back to the log run,
+    // where the murals' sentence is not said, and in again, where after the wait he is told once more, and not
+    // twice in that stay.
+    const back = step(table, lit, { verb: 'walk back' }).walker;
+    expect(back.at).not.toBe(lit.at);
+    const u = t + 100 * n + 2;
+    expect(watch.shown(stateOf(back), u, hz)).not.toBe(words);
+    expect(watch.shown(stateOf(back), u + 3 * n, hz)).not.toBe(words);
+    const again = step(table, back, { verb: 'walk' }).walker;
+    expect(again.at).toBe(lit.at);
+    const v = u + 3 * n + 1;
+    expect(watch.shown(stateOf(again), v, hz)).toBe(null);
+    expect(watch.shown(stateOf(again), v + n - 1, hz)).toBe(null);
+    expect(watch.shown(stateOf(again), v + n, hz)).toBe(words);
+    expect(watch.shown(stateOf(again), v + 2 * n - 1, hz)).toBe(words);
+    expect(watch.shown(stateOf(again), v + 2 * n, hz)).toBe(null);
+    expect(watch.shown(stateOf(again), v + 100 * n, hz)).toBe(null);
     // The walk is started again (a tick before the last one shown): he is told again, once.
     expect(watch.shown(stateOf(before), 10, hz)).toBe(null);
     expect(watch.shown(stateOf(before), 10 + n, hz)).toBe(words);

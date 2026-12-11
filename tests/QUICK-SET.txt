@@ -72,6 +72,7 @@ src/scenes/logrun/mercy.test.ts
 src/scenes/logrun/method.test.ts
 src/scenes/logrun/reach.test.ts
 src/scenes/logrun/readings.test.ts
+src/scenes/logrun/ropes-desk.test.ts
 src/scenes/logrun/sidestep.test.ts
 src/scenes/logrun/stone.test.ts
 src/scenes/logrun/words.test.ts
@@ -92,6 +93,7 @@ src/walk/copy.test.ts
 src/walk/cues.test.ts
 src/walk/cuetimes.test.ts
 src/walk/deck.test.ts
+src/walk/doorrolls.test.ts
 src/walk/edges.test.ts
 src/walk/enters.test.ts
 src/walk/fight.test.ts
@@ -131,6 +133,7 @@ tests/core/config-paths.test.ts
 tests/core/desktop-focus.test.ts
 tests/core/desktop-return.test.ts
 tests/core/desktop.test.ts
+tests/core/eye-drawn.test.ts
 tests/core/flash.test.ts
 tests/core/font-pairs.test.mjs
 tests/core/frame-list.test.ts
@@ -139,6 +142,7 @@ tests/core/headset-quiet.test.ts
 tests/core/headset.test.ts
 tests/core/hint-again.test.ts
 tests/core/hint-once.test.ts
+tests/core/hint-session.test.ts
 tests/core/hint-tell-form.test.ts
 tests/core/hint-tell.test.ts
 tests/core/lines-readable.test.ts
@@ -193,6 +197,7 @@ tests/scenes/hands-on-desk.test.ts
 tests/scenes/hands-on-strays.test.ts
 tests/scenes/hero-fallen.test.ts
 tests/scenes/hero-files.test.ts
+tests/scenes/hero-heart-water.test.ts
 tests/scenes/hero-waters.test.ts
 tests/scenes/near.test.ts
 tests/scenes/room-water-flooded.test.ts
@@ -251,11 +256,13 @@ tests/tools/working-review.test.mjs
 tests/tools/world.test.mjs
 tests/world/afloat.test.ts
 tests/world/air.test.ts
+tests/world/built-rooms.test.ts
 tests/world/by-place.test.ts
 tests/world/coat-mirror.test.ts
 tests/world/exposure-blend.test.ts
 tests/world/flood.test.ts
 tests/world/glow.test.ts
+tests/world/heart-way.test.ts
 tests/world/hollow.test.ts
 tests/world/index.test.ts
 tests/world/inside.test.ts
@@ -268,6 +275,7 @@ tests/world/open-sky.test.ts
 tests/world/outside.test.ts
 tests/world/over-air.test.ts
 tests/world/pits.test.ts
+tests/world/plain-water.test.ts
 tests/world/pool.test.ts
 tests/world/rim-cone.test.ts
 tests/world/room-roof.test.ts

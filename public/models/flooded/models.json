@@ -241,9 +241,9 @@
    "materials": [
     "pale-root-bark-of-the-temple-tree"
    ],
-   "triangles": 2520,
-   "bytes": 117588,
-   "sha256": "bebf15fa3938a63e315d8f958d7936fcdbc3d310638c5c670542b3fbcec2e76f"
+   "triangles": 4208,
+   "bytes": 137592,
+   "sha256": "47676ea700ca9869db6a35b0cadff8ba6cfe252ee8de0ba3c60420adcf1c77e4"
   },
   {
    "part": "flooded.right-wall",
@@ -485,9 +485,9 @@
     "causeway-head-stone-pitted-with-lichen",
     "fern"
    ],
-   "triangles": 10440,
-   "bytes": 465268,
-   "sha256": "c5a95adf4e7d5d9bede1b76637909c2422692becb93eb14e81fcd6f569163e23"
+   "triangles": 21110,
+   "bytes": 571528,
+   "sha256": "bf07818bef87530b070acc6a93b8a30a9bc7a0386b4b18e95d977ea564a1d559"
   },
   {
    "part": "flooded.sunken-head-toppled-wrapped-in-roots",
@@ -507,9 +507,9 @@
    "materials": [
     "broken-plank-wood"
    ],
-   "triangles": 162,
-   "bytes": 10392,
-   "sha256": "8c5051fc8a62952831310f0fd1d7aaa2e2ac5f96c4573ba32aaf29366e130b07"
+   "triangles": 1148,
+   "bytes": 38452,
+   "sha256": "16126802d4cdadc22d93693833a135ea24e24d196221a56dab76365f22ad5db2"
   },
   {
    "part": "flooded.wading-ledge-along-the-right-wall",
@@ -554,7 +554,7 @@
  ],
  "held": [],
  "maps": {},
- "triangles": 809042,
+ "triangles": 822386,
  "dressing": [],
  "stone": {
   "solids": 38,
@@ -772,5 +772,47 @@
     "pointsRaised": 5010
    }
   }
+ },
+ "sunken": {
+  "note": "Three things under the water, each made anew as a built piece by the script named here (the deputy's note n4016 of Dec 11, 2026, 1:09 AM MT): a first pass, judged by no eye. What `stone.things` of this table says of these three things is of the files that stood here before.",
+  "script": {
+   "branch": "agent/hero-bake",
+   "commit": "b592253de64eb7e79853f371f448e16c45fcef0b",
+   "path": "pipeline/blender/flooded/sunken.py"
+  },
+  "data": "pipeline/blender/flooded/sunken.json",
+  "blender": "4.5.17 LTS",
+  "parts": [
+   {
+    "part": "flooded.sunken-head-pitted-on-its-side",
+    "thing": "Sunken head, pitted, on its side",
+    "layoutTurnDeg": -10,
+    "turnDeg": -10.0,
+    "share": 0.9779,
+    "stoneTriangles": 20480,
+    "pits": 240,
+    "pitsCut": true,
+    "weeds": 90,
+    "weedTriangles": 630
+   },
+   {
+    "part": "flooded.sunken-plank",
+    "thing": "Sunken plank",
+    "layoutTurnDeg": -15,
+    "turnDeg": -9.0,
+    "along": 40,
+    "across": 6,
+    "longestSplinterM": 0.1484
+   },
+   {
+    "part": "flooded.pale-roots-on-the-floor-under-the-water",
+    "thing": "Pale roots on the floor under the water",
+    "layoutTurnDeg": 0,
+    "turnDeg": 0.0,
+    "strands": 5,
+    "branches": 7,
+    "sides": 8
+   }
+  ]
  }
 }
