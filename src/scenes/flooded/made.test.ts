@@ -290,7 +290,16 @@ describe('the made shapes of the flooded room', () => {
     expect(builtFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, files: row.madeOf.files.filter((f) => f !== tablePath) } })))).not.toEqual([]);
     expect(builtFaults(withFirst((row) => ({ ...row, madeOf: { ...row.madeOf, script: {} } })))).not.toEqual([]);
     const grey = file.parts.findIndex((row) => !handedIn.some((r) => r.part === row.id) && !waterParts.includes(row.id));
-    expect(builtFaults(file.parts.map((row, i) => (i === grey ? { ...row, state: built } : row)))).not.toEqual([]);
+    // A row that no made file is handed in for: a live one while the room has one (it had one until its third joined
+    // floor was made), else a copy in memory of the first made row under an id that no file is handed in for, read as
+    // the stand-in it would be. The copy is read by the same check as the file's rows, and is clean. The file on disk
+    // is never written. Same sentence as before: such a row, called built, is caught.
+    const spare = { ...file.parts[first], id: `${file.parts[first].id}, a copy that no made file is handed in for`, state: waits, madeOf: { by: waits, files: [drawFile] } };
+    const greyRows: typeof file.parts = grey > -1 ? file.parts : [...file.parts, spare];
+    const greyAt = grey > -1 ? grey : greyRows.length - 1;
+    expect(builtFaults(greyRows)).toEqual([]);
+    expect(handedIn.some((r) => r.part === greyRows[greyAt].id) || waterParts.includes(greyRows[greyAt].id)).toBe(false);
+    expect(builtFaults(greyRows.map((row, i) => (i === greyAt ? { ...row, state: built } : row)))).not.toEqual([]);
     // The broken copy of the water's row: read as the stand-in it was, while the room draws it as a built sheet. And the room draws one such water.
     expect(waterParts.length).toBe(1);
     expect(builtFaults(file.parts.map((row) => (waterParts.includes(row.id) ? { ...row, state: waits, madeOf: { ...row.madeOf, by: waits } } : row)))).toEqual([`${waterParts[0]}: it is drawn as a built sheet of water and its row does not read ${built}, by code`]);
