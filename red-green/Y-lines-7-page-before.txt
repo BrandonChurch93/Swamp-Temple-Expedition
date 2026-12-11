@@ -1,0 +1,24 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-lines-readable, HEAD 986e9e44c93eb0f829e512873416e0fb4c04f862
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:58:03 PM MT, Dec 10; ended 9:58:16 PM MT, Dec 10
+what: n3905 B, BEFORE: the build of agent/core-loading-first-frame 1e5ee8501 that lies in /dev/shm/play-dist (its index.html, src/capture/desktop.ts, pause.ts and mouse-held.ts are main 1055f5aa5's, by git diff: the two rules and the list are main's), 1280 x 720, plain address: the same measurements, checks listed and not counted
+command: node ../scratch/page-lines-readable.mjs /dev/shm/play-dist before
+rc 0
+--- output, raw ---
+[3.50 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 1280 x 720
+[4.29 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:44995/ (the plain address); measured as: before
+[4.61 s] the loading line, at the first reading: {"hidden":false,"color":"rgb(216, 210, 192)","background":"rgba(0, 0, 0, 0)","opacity":"1","groundAlpha":0,"contrastOnGround":null,"contrastOnWhite":1.51,"box":{"left":0,"right":1280,"top":288,"bottom":315},"lines":1,"above":1,"below":2,"inside":true}
+[10.25 s] the list of the keys, when the page has listed them: {"hidden":false,"font":"ui-monospace, monospace","fontSize":"12px","maxWidth":"none","padLeft":14,"padRight":14,"box":{"left":0,"right":1220.06,"width":1220.06},"textLines":14,"longestText":165,"firstText":165,"laidLines":14,"farthestRight":1206.06,"roomToPanelEdge":14,"roomToPageEdge":73.94,"firstLineRight":1206.06,"firstLineRoom":14,"panelShareOfPage":0.95,"scrollsOver":false}
+[10.25 s] the loading line, at that reading: {"hidden":false,"color":"rgb(216, 210, 192)","background":"rgba(0, 0, 0, 0)","opacity":"1","groundAlpha":0,"contrastOnGround":null,"contrastOnWhite":1.51,"box":{"left":0,"right":1280,"top":288,"bottom":315},"lines":1,"above":1,"below":2,"inside":true}
+[10.25 s] HELD   (i) the loading line stands, not hidden, at the first reading: {"hidden":false}
+[10.25 s] FAILED (i) its ground is its own and nothing shows through it (alpha 1, opacity 1): {"background":"rgba(0, 0, 0, 0)","opacity":"1"}
+[10.26 s] FAILED (i) its words on its ground: 7 to 1 or more, from the colours the browser computed: {"color":"rgb(216, 210, 192)","background":"rgba(0, 0, 0, 0)","ratio":null}
+[10.26 s] FAILED (i) the words lie inside the ground, with room above and below: {"above":1,"below":2,"lines":1}
+[10.26 s] HELD   (iii) the list is shown and has its lines: {"textLines":14}
+[10.26 s] FAILED (iii) no line of the text is longer than 96 characters: {"longest":165,"first":165}
+[10.26 s] HELD   (iii) the browser laid as many lines as the text has: nothing wrapped again: {"laid":14,"text":14}
+[10.26 s] HELD   (iii) every line ends inside the panel: its padding of room, or more, to the panel's edge: {"room":14,"padding":14}
+[10.26 s] FAILED (iii) the panel does not reach across the page: 240 px or more of the page lie beside the farthest line: {"room":73.94,"panelWidth":1220.06,"page":1280}
+[10.26 s] CHECKS FAILED: 5: (i) its ground is its own and nothing shows through it (alpha 1, opacity 1) | (i) its words on its ground: 7 to 1 or more, from the colours the browser computed | (i) the words lie inside the ground, with room above and below | (iii) no line of the text is longer than 96 characters | (iii) the panel does not reach across the page: 240 px or more of the page lie beside the farthest line
+--- end of output ---

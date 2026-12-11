@@ -1,0 +1,39 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-lines-readable, HEAD 986e9e44c93eb0f829e512873416e0fb4c04f862
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:54:03 PM MT, Dec 10; ended 9:54:34 PM MT, Dec 10
+what: n3905 B: tests/core on agent/core-lines-readable 986e9e44c, every file but the three that build a site into out/work/test-* (site.test.mjs, page.test.mjs, capture-lib.test.mjs: no room for their builds here, see Y-lines-4-room)
+command: npx vitest run tests/core --exclude tests/core/site.test.mjs --exclude tests/core/page.test.mjs --exclude tests/core/capture-lib.test.mjs
+rc 143
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/view-cameras.test.mjs (17 tests) 153ms
+ ✓ |others| tests/core/standins.test.ts (28 tests) 131ms
+ ✓ |others| tests/core/frame-list.test.ts (16 tests) 89ms
+ ✓ |others| tests/core/hand-rest.test.ts (14 tests) 74ms
+ ✓ |others| tests/core/pack-model.test.mjs (8 tests) 53ms
+ ✓ |others| tests/core/hint-tell.test.ts (12 tests) 217ms
+ ✓ |others| tests/core/hint-tell-form.test.ts (6 tests) 10ms
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 14ms
+ ✓ |others| tests/core/world-run.test.ts (23 tests) 1849ms
+     ✓ says a preset is built only where a folder hands in the floor it stands on, and says why where it is not  309ms
+     ✓ says a preset is built where the walker stands on a floor that moves in the state it makes, with no floor of the ground under it  323ms
+     ✓ keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`)  605ms
+     ✓ hands over, as presets of their own names, the states the walk starts the world in by their names: each is built, makes its state, and every view of the config that names one finds it  469ms
+stdout | tests/core/page-lines.test.ts > the rows the register has as a stand-in whose made file lies under public/ > on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held
+The register's stand-in rows with a made file under public/ as it lies: 10 (10 with a view of their unit): causeway.bed-beside-the-causeway, gate.round-stone-door, flooded.wading-ledge-landing-at-the-foot-of-the-stair, flooded.sunken-head-pitted-on-its-side, flooded.sunken-plank, flooded.pale-roots-on-the-floor-under-the-water, sideroom.side-passage-step-up-3, sideroom.side-passage-step-up-4, sideroom.side-passage-landing, escape.torrents-through-the-side-walls-of-the-hall.
+
+ ✓ |others| tests/core/page-lines.test.ts (9 tests) 24ms
+ ✓ |others| tests/core/session-rig.test.ts (6 tests) 961ms
+     ✓ a desktop's camera is unchanged: the picture's eyes are the head of the state, at the side room's start and at every preset  386ms
+     ✓ where sunkM is absent the picture's rig holds the same values as today, the state's floor point and heading, and the eyes of a session and of a desktop are the same as today  427ms
+ ✓ |others| tests/core/headset.test.ts (8 tests) 11ms
+ ✓ |others| tests/core/pause.test.ts (8 tests) 12ms
+ ✓ |others| tests/core/lines-readable.test.ts (6 tests) 10ms
+ ✓ |others| tests/core/carried-light.test.ts (5 tests) 18ms
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 11ms
+ ✓ |others| tests/core/turn-keys.test.ts (7 tests) 48ms
+ ✓ |others| tests/core/capture-lib.test.mjs (7 tests) 197ms
+--- end of output ---

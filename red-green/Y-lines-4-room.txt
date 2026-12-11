@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-lines-readable, HEAD 986e9e44c93eb0f829e512873416e0fb4c04f862
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:53:35 PM MT, Dec 10; ended 9:53:36 PM MT, Dec 10
+what: n3905 B: the disk ran full (1 MB free) under my run of tests/core whole (Y-lines-2-green: tests/core/site.test.mjs builds three sites into this tree's out/work/test-site, 991 MB, and the run died before the repo's reporter removed them). Removed by the repo's own removeBuild (tools/lib/test-builds.mjs), which takes a test's own folder under out/work/ and refuses every other path: addendum 004, rule 10 (kit/addenda/004, line 67: scratch under out/work/ that a logged command makes again, no running step uses it).
+command: node -e import('./tools/lib/test-builds.mjs').then((m) => console.log('removed test-site:', m.removeBuild('test-site')))
+rc 0
+--- output, raw ---
+removed test-site: true
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-lines-readable, HEAD 986e9e44c93eb0f829e512873416e0fb4c04f862
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:54:57 PM MT, Dec 10; ended 9:54:58 PM MT, Dec 10
+what: n3905 B, second time: my run of tests/core with three --exclude words still ran tests/core/site.test.mjs (the words did not take) and the free room fell to 433 MB, under the floor of 600. I stopped my own run (the vitest of pid 16950 and its four orphans, all in this tree, all of this run) and remove the same folder by the same removeBuild (addendum 004, rule 10).
+command: node -e import('./tools/lib/test-builds.mjs').then((m) => console.log('removed test-site:', m.removeBuild('test-site')))
+rc 0
+--- output, raw ---
+removed test-site: true
+--- end of output ---

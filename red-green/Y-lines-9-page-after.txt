@@ -1,0 +1,48 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-lines-readable, HEAD 986e9e44c93eb0f829e512873416e0fb4c04f862
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:58:44 PM MT, Dec 10; ended 9:58:55 PM MT, Dec 10
+what: n3905 B, AFTER: the build of agent/core-lines-readable 986e9e44c (Y-lines-8-build), 1280 x 720, plain address: the loading line's ground and contrast and the keys list inside its panel, measured in the page
+command: node ../scratch/page-lines-readable.mjs /dev/shm/play-dist after 1280 720
+rc 0
+--- output, raw ---
+[2.00 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 1280 x 720
+[2.73 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:40887/ (the plain address); measured as: after
+[3.12 s] the loading line, at the first reading: {"hidden":false,"color":"rgb(216, 210, 192)","background":"rgb(0, 0, 0)","opacity":"1","groundAlpha":1,"contrastOnGround":13.9,"contrastOnWhite":1.51,"box":{"left":0,"right":1280,"top":288,"bottom":343},"lines":1,"above":15,"below":16,"inside":true}
+[8.98 s] the list of the keys, when the page has listed them: {"hidden":false,"font":"ui-monospace, monospace","fontSize":"12px","maxWidth":"693.562px","padLeft":14,"padRight":14,"box":{"left":0,"right":721.56,"width":721.56},"textLines":22,"longestText":96,"firstText":93,"laidLines":22,"farthestRight":707.56,"roomToPanelEdge":14,"roomToPageEdge":572.44,"firstLineRight":685.89,"firstLineRoom":35.67,"panelShareOfPage":0.56,"scrollsOver":false}
+[8.98 s] the loading line, at that reading: {"hidden":false,"color":"rgb(216, 210, 192)","background":"rgb(0, 0, 0)","opacity":"1","groundAlpha":1,"contrastOnGround":13.9,"contrastOnWhite":1.51,"box":{"left":0,"right":1280,"top":288,"bottom":343},"lines":1,"above":15,"below":16,"inside":true}
+[8.98 s] HELD   (i) the loading line stands, not hidden, at the first reading: {"hidden":false}
+[8.98 s] HELD   (i) its ground is its own and nothing shows through it (alpha 1, opacity 1): {"background":"rgb(0, 0, 0)","opacity":"1"}
+[8.98 s] HELD   (i) its words on its ground: 7 to 1 or more, from the colours the browser computed: {"color":"rgb(216, 210, 192)","background":"rgb(0, 0, 0)","ratio":13.9}
+[8.98 s] HELD   (i) the words lie inside the ground, with room above and below: {"above":15,"below":16,"lines":1}
+[8.98 s] HELD   (iii) the list is shown and has its lines: {"textLines":22}
+[8.98 s] HELD   (iii) no line of the text is longer than 96 characters: {"longest":96,"first":93}
+[8.99 s] HELD   (iii) the browser laid as many lines as the text has: nothing wrapped again: {"laid":22,"text":22}
+[8.99 s] HELD   (iii) every line ends inside the panel: its padding of room, or more, to the panel's edge: {"room":14,"padding":14}
+[8.99 s] HELD   (iii) the panel does not reach across the page: 240 px or more of the page lie beside the farthest line: {"room":572.44,"panelWidth":721.56,"page":1280}
+[8.99 s] EVERY CHECK HELD
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-lines-readable, HEAD 986e9e44c93eb0f829e512873416e0fb4c04f862
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:58:56 PM MT, Dec 10; ended 9:59:04 PM MT, Dec 10
+what: n3905 B, AFTER: the build of agent/core-lines-readable 986e9e44c (Y-lines-8-build), 800 x 600, plain address: the loading line's ground and contrast and the keys list inside its panel, measured in the page
+command: node ../scratch/page-lines-readable.mjs /dev/shm/play-dist after 800 600
+rc 1
+--- output, raw ---
+[1.50 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 800 x 600
+[2.09 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:33397/ (the plain address); measured as: after
+[2.42 s] the loading line, at the first reading: {"hidden":false,"color":"rgb(216, 210, 192)","background":"rgb(0, 0, 0)","opacity":"1","groundAlpha":1,"contrastOnGround":13.9,"contrastOnWhite":1.51,"box":{"left":0,"right":800,"top":240,"bottom":322},"lines":2,"above":15,"below":16,"inside":true}
+[6.65 s] the list of the keys, when the page has listed them: {"hidden":false,"font":"ui-monospace, monospace","fontSize":"12px","maxWidth":"693.562px","padLeft":14,"padRight":14,"box":{"left":0,"right":721.56,"width":721.56},"textLines":22,"longestText":96,"firstText":93,"laidLines":22,"farthestRight":707.56,"roomToPanelEdge":14,"roomToPageEdge":92.44,"firstLineRight":685.89,"firstLineRoom":35.67,"panelShareOfPage":0.9,"scrollsOver":false}
+[6.65 s] the loading line, at that reading: {"hidden":false,"color":"rgb(216, 210, 192)","background":"rgb(0, 0, 0)","opacity":"1","groundAlpha":1,"contrastOnGround":13.9,"contrastOnWhite":1.51,"box":{"left":0,"right":800,"top":240,"bottom":322},"lines":2,"above":15,"below":16,"inside":true}
+[6.66 s] HELD   (i) the loading line stands, not hidden, at the first reading: {"hidden":false}
+[6.66 s] HELD   (i) its ground is its own and nothing shows through it (alpha 1, opacity 1): {"background":"rgb(0, 0, 0)","opacity":"1"}
+[6.66 s] HELD   (i) its words on its ground: 7 to 1 or more, from the colours the browser computed: {"color":"rgb(216, 210, 192)","background":"rgb(0, 0, 0)","ratio":13.9}
+[6.66 s] HELD   (i) the words lie inside the ground, with room above and below: {"above":15,"below":16,"lines":2}
+[6.66 s] HELD   (iii) the list is shown and has its lines: {"textLines":22}
+[6.66 s] HELD   (iii) no line of the text is longer than 96 characters: {"longest":96,"first":93}
+[6.66 s] HELD   (iii) the browser laid as many lines as the text has: nothing wrapped again: {"laid":22,"text":22}
+[6.66 s] HELD   (iii) every line ends inside the panel: its padding of room, or more, to the panel's edge: {"room":14,"padding":14}
+[6.66 s] FAILED (iii) the panel does not reach across the page: 240 px or more of the page lie beside the farthest line: {"room":92.44,"panelWidth":721.56,"page":800}
+[6.66 s] CHECKS FAILED: 1: (iii) the panel does not reach across the page: 240 px or more of the page lie beside the farthest line
+--- end of output ---

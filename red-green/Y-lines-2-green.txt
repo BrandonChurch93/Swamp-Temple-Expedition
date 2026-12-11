@@ -1,0 +1,49 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-lines-readable, HEAD 986e9e44c93eb0f829e512873416e0fb4c04f862
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:50:04 PM MT, Dec 10; ended 9:50:07 PM MT, Dec 10
+what: n3905 B: tsc on agent/core-lines-readable
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-lines-readable, HEAD 986e9e44c93eb0f829e512873416e0fb4c04f862
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 9:50:14 PM MT, Dec 10; ended 9:52:36 PM MT, Dec 10
+what: n3905 B: tests/core whole on agent/core-lines-readable
+command: npx vitest run tests/core
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/flash.test.ts > through the performer's whole take > the performer is never caught: no tick of the take flashes, and the page is handed nothing
+the whole take: 41152 ticks, 0 with a flash
+
+ ✓ |others| tests/core/flash.test.ts (6 tests) 46459ms
+     ✓ is whole in a state a set-back has just made, and falls tick by tick to none as the walk counts down: one flash, never a strobe  363ms
+stdout | tests/core/ending.test.ts > through the performer's whole take, from the page's start to the last state > the walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+the whole take: 41152 ticks; the walk has ended from tick 40494 on, in the state escape.away
+
+ ✓ |others| tests/core/ending.test.ts (9 tests) 48757ms
+ ❯ |others| tests/core/site.test.mjs (15 tests | 3 skipped) 103153ms
+     ✓ gets its entry and its package's text in the notices of the site it ships in, from the bundle's own list of files  13590ms
+     ✓ is copied into the site by the build: the config names that folder by the one word the drawer of models cuts a path by, and every file under it lies in the site with the same bytes, the geometry of a model packed at the most  8895ms
+     ✓ holds no address that starts with http, but for the ones three.js carries and cannot call  5410ms
+     ✓ holds no code of a package the page reports as installed and not in the page: the notices, made from the bundle's own modules, name none of them 19ms
+     ✓ holds the word "perplexity" in no file, in any case of letters  8344ms
+     ✓ holds none of the config's notes, quoted words or addresses of a service, but for the keys a folder's code reads  17165ms
+     ✓ keeps nothing in the browser's storage: no built script names localStorage, sessionStorage or indexedDB  7279ms
+     ✓ is in no file of the site: none holds words of the emulator's own build, and the notices name neither it nor what it depends on  5631ms
+     ✓ lie in the built site as THIRD-PARTY-NOTICES.txt, and no built page or script names the file  5529ms
+     ✓ name three.js as installed, with its version, its copyright line and the MIT permission text word for word 2ms
+     ✓ name the font of the words as installed: its package, its copyright line and the whole text of its licence (addendum 004, rule 17) 11ms
+     ✓ name every package whose code the built scripts hold, and no package twice 4ms
+     ↓ holds the two names of the holding of the mouse as none, and no other name of that interface, in any script or page
+     ↓ is the only build without them: the build for the live address names each once, and tells of the click
+     ↓ differs from the build for the live address in its scripts and its page alone: every other file has the same bytes
+ ✓ |others| tests/core/types.test.mjs (1 test) 4035ms
+     ✓ hold across src/, tests/ and the config files: tsc --noEmit ends 0  4032ms
+ ✓ |others| tests/core/config-paths.test.ts (5 tests) 822ms
+     ✓ the repo as it stands: the cut the page carries makes the walk the
