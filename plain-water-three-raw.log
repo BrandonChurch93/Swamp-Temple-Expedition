@@ -1,0 +1,78 @@
+WHO: look_builder
+WHEN: Fri Dec 11 00:52:38 MST 2026
+HEAD: 663957f220ed80e47f9e3d8e0182f5ab5f9fbc76 (local merge, not pushed: main 686be71fb + agent/look-heart-way 4a590ad6d + agent/look-plain-water f0b2c249e + agent/look-built-water 720a99a46)
+COMMAND: npx tsc --noEmit -p .
+RC: 0
+COMMAND: node tools/parts.mjs --check
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC: 0
+COMMAND: NO_COLOR=1 npx vitest run --reporter=default tests/world/afloat.test.ts tests/world/air.test.ts tests/world/built-rooms.test.ts tests/world/by-place.test.ts tests/world/coat-mirror.test.ts tests/world/exposure-blend.test.ts tests/world/flood.test.ts tests/world/glow.test.ts tests/world/heart-way.test.ts tests/world/hollow.test.ts tests/world/index.test.ts tests/world/inside.test.ts tests/world/laid.test.ts tests/world/lamp-follow.test.ts tests/world/look.test.ts tests/world/low-mist.test.ts tests/world/maps.test.ts tests/world/open-sky.test.ts tests/world/outside.test.ts tests/world/over-air.test.ts tests/world/pits.test.ts tests/world/plain-water.test.ts tests/world/pool.test.ts tests/world/rim-cone.test.ts tests/world/room-roof.test.ts tests/world/room-tint.test.ts tests/world/runs.test.ts tests/world/shafts.test.ts tests/world/shore.test.ts tests/world/silt-soft.test.ts tests/world/spread.test.ts tests/world/surfaces.test.ts tests/world/tables.test.ts tests/world/thrown.test.ts tests/world/water-drawn.test.ts tests/world/wear.test.ts tests/world/wet-floor.test.ts 
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/world/index.test.ts (37 tests) 3599ms
+     ✓ reads of the config the keys its list names and no other, and says which key a cut lacks  1597ms
+ ✓ |others| tests/world/inside.test.ts (19 tests) 6190ms
+     ✓ cuts a shaft by the edges of its own opening, on the face the light leaves by: inside the opening the light passes whole, outside it none, with a soft edge between, and a shaft in no opening stays a round cone (kit/addenda/014, rule 1; the lead's note n2350, point 4)  4124ms
+     ✓ lets the light of the log run's hole through in gaps, as rays side by side and not as one slab, and leaves every shaft with no row whole (the lead's note n3043: the log run's shaft beside S06)  770ms
+ ✓ |others| tests/world/pool.test.ts (21 tests) 2324ms
+     ✓ stands as it stood also where the draw breaks  469ms
+     ✓ is drawn once for an eye under the surface, with no mirror: the water's top seen from below lies where the drawer's sheet lay, and afterwards the group stands as it stood; in the view of the light the drawer's sheet stays  454ms
+     ✓ is drawn once, as before, in the view of the light, in a room whose picture has no sheet of its water, and in a dry room  448ms
+ ✓ |others| tests/world/open-sky.test.ts (11 tests) 1795ms
+     ✓ lays the dome into the clean picture of that room alone, and takes it out again  678ms
+     ✓ lets that light down in shafts with an end before and behind where the row names gaps a second way, across the first (`crossEveryM`, `crossPassM`: the holes between the leaves of a crown; beside S12, whose shafts leave the near things unlit), in the lamp's sheet, in the air and on the specks alike; a light through an opening takes none  693ms
+ ✓ |others| tests/world/air.test.ts (27 tests) 1559ms
+     ✓ gives one shaft a share of its own of that gain by the name of its opening, and leaves a shaft with no row as it stands (the lead's note n2940 of Dec 5, 2026, point 4: `inside.shaftMistTimesByFire`)  390ms
+     ✓ holds a share of a shaft's whole light in the mist between its rays, by its row's own number, and leaves the stone and a row without the number as they stand (the lead's note n3045 of Dec 5, 2026: the log run beside S06, whose rays stand in a glow of their own light; `haze01` of `inside.shaftSplitByFire`)  318ms
+ ✓ |others| tests/world/afloat.test.ts (11 tests) 1161ms
+     ✓ cover the water where a leaf lies and nowhere else, with a leaf's outline  996ms
+ ✓ |others| tests/world/thrown.test.ts (11 tests) 1145ms
+     ✓ is set by the page each sample: in the room that holds water the pool lies at the water's top under the room's shaft with the file's share, reach and mesh, the mirror alone is drawn turned, and in a dry room nothing is thrown  527ms
+     ✓ takes the water's colour: three shares of the look file, each from 0 to 1 and one over 0, warm in the file (the water is brown); the pool's light is the shaft's times the share times the colour, and the page hands the file's colour on  320ms
+ ✓ |others| tests/world/shore.test.ts (4 tests) 860ms
+     ✓ is full at the foot of each trunk of the layout, falls with the distance, and is nothing beyond the reach  853ms
+ ✓ |others| tests/world/outside.test.ts (22 tests) 849ms
+     ✓ are closed tubes of triangles from under the water to their height, the foot wider than the trunk, every corner outside the box  316ms
+ ✓ |others| tests/world/built-rooms.test.ts (7 tests) 616ms
+     ✓ keeps, as built, what it has as a stand-in: the room wet, the same parts and triangles, the same word, the flat shape hidden  320ms
+ ✓ |others| tests/world/maps.test.ts (21 tests) 541ms
+ ✓ |others| tests/world/lamp-follow.test.ts (7 tests) 10402ms
+     ✓ keeps the outside's numbers for a walker who wades to the outer side of the crossing, where the flame leaves the crossing's box  1780ms
+     ✓ burns, tick by tick of a walk from every stand, by the numbers of the walker's own area or, at an opening, by those of the area the flame has reached  7437ms
+     ✓ steps at the side room's doorway from the room's own number to the flooded room's, and nowhere else on the way through  933ms
+ ✓ |others| tests/world/surfaces.test.ts (71 tests) 443ms
+ ✓ |others| tests/world/spread.test.ts (4 tests) 406ms
+ ✓ |others| tests/world/wear.test.ts (4 tests) 337ms
+     ✓ dresses the gate's roots, which their files name as the pale bark of the temple's roots, in a bark that is darker and warmer; the same name in another unit stays pale  303ms
+ ✓ |others| tests/world/water-drawn.test.ts (7 tests) 344ms
+ ✓ |others| tests/world/plain-water.test.ts (4 tests) 311ms
+     ✓ lies on every sheet the room's water does not hold, in both forms, on nothing else, and is put back  304ms
+ ✓ |others| tests/world/tables.test.ts (2 tests) 260ms
+ ✓ |others| tests/world/pits.test.ts (5 tests) 152ms
+ ✓ |others| tests/world/flood.test.ts (1 test) 281ms
+ ✓ |others| tests/world/runs.test.ts (4 tests) 119ms
+ ✓ |others| tests/world/by-place.test.ts (10 tests) 230ms
+ ✓ |others| tests/world/hollow.test.ts (3 tests) 166ms
+ ✓ |others| tests/world/look.test.ts (8 tests) 150ms
+ ✓ |others| tests/world/rim-cone.test.ts (5 tests) 103ms
+ ✓ |others| tests/world/exposure-blend.test.ts (3 tests) 116ms
+ ✓ |others| tests/world/coat-mirror.test.ts (4 tests) 121ms
+ ✓ |others| tests/world/glow.test.ts (9 tests) 136ms
+ ✓ |others| tests/world/wet-floor.test.ts (5 tests) 54ms
+ ✓ |others| tests/world/room-tint.test.ts (5 tests) 57ms
+ ✓ |others| tests/world/room-roof.test.ts (5 tests) 62ms
+ ✓ |others| tests/world/shafts.test.ts (2 tests) 80ms
+ ✓ |others| tests/world/laid.test.ts (3 tests) 33ms
+ ✓ |others| tests/world/low-mist.test.ts (5 tests) 31ms
+ ✓ |others| tests/world/heart-way.test.ts (4 tests) 12ms
+ ✓ |others| tests/world/over-air.test.ts (2 tests) 4ms
+ ✓ |others| tests/world/silt-soft.test.ts (3 tests) 26ms
+
+ Test Files  37 passed (37)
+      Tests  376 passed (376)
+   Start at  07:52:53
+   Duration  19.40s (transform 3.33s, setup 0ms, import 15.21s, tests 35.08s, environment 4ms)
+
+RC: 0

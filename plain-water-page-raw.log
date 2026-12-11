@@ -1,0 +1,56 @@
+WHO: look_builder
+WHEN: Fri Dec 11 00:50:40 MST 2026
+HEAD: before: main eaee7d9e0 with the one number at 3.9 (the site of agent/look-heart-way 4a590ad6d)
+FREE MB: 3978
+COMMAND: PLAN=out/work/prev/sheets-page-plan.json node out/work/page/sheets.mjs /dev/shm/look/build-way out/work/prev/plain-water-page-before-heart.foot.json heart.foot
+PAGE heart.foot: preset heart, tier [object Object], world drawn true, commit eaee7d9e0604c039eadbd647c1b44f83b42f66ff, format {"name":"480x270","width":480,"height":270}
+FRAME heart.foot frame=5 ticks clean/water/ids 10/10/10; views drawn null/water/ids; head the same in all three true
+STATE heart.foot: {"tick":10,"preset":"heart","head":{"p":[0,-0.3500000000000001,-39.5],"q":[-0.3826834323650898,0,0,0.9238795325112867]},"rig":{"p":[0,-2,-39.5],"yawDeg":0},"at":"heart.chamber","fault":null}
+WATER VIEW heart.foot: 79185 of 129600 pixels wear the water's mark (61.1%), box {"x":[1,479],"y":[40,269]}; their colours [["89,203,241",79185]]; the frame's [["89,203,241",79185],["77,77,77",50415]]
+IDS VIEW heart.foot: colours at the marked pixels [["192,168,98",79185]]; the frame's [["192,168,98",79185],["227,244,200",10774],["238,194,147",10291],["199,70,207",9755],["93,110,107",7751],["229,255,143",6027],["214,83,215",5799],["147,238,198",18]]; expected {"flooded.water-of-the-flooded-room":{"linear":[0.4117647058823529,0.5470588235294118,0.9088235294117647],"srgbBytes":[172,195,244],"linearAsBytes":[105,140,232]},"sideroom.water-in-the-side-passage":{"linear":[0.7411764705882353,0.6882352941176471,0.8441176470588235],"srgbBytes":[223,216,237],"linearAsBytes":[189,176,215]},"heart.water-at-the-foot-of-the-steps":{"linear":[0.8764705882352941,0.7676470588235295,0.45],"srgbBytes":[241,227,179],"linearAsBytes":[224,196,115]},"heart.puddle-in-front-of-the-altar":{"linear":[0.6852941176470588,0.2529411764705882,0.5029411764705882],"srgbBytes":[216,138,188],"linearAsBytes":[175,65,128]}}
+CLEAN heart.foot: whole [67.9,59,46.2]; at the marked [47.5,43.3,35.5]; not marked [99.9,83.6,63.1]; by ids colour [{"idsColour":"192,168,98","pixels":79185,"box":{"x":[1,479],"y":[40,269]},"cleanMeanRgb":[47.5,43.3,35.5],"cleanLumaLowMedianHigh":[43.3,43.3,44.3],"cleanDistinctColours":4,"cleanMostCommon":[["47,43,35",39291],["48,44,36",25460],["48,43,36",12362]]}]
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 00:51:07 MST 2026
+HEAD: after: ce3c2c8696ae local merge of main 686be71fb, agent/look-heart-way 4a590ad6d, agent/look-plain-water f0b2c249e
+FREE MB: 3979
+COMMAND: PLAN=out/work/prev/sheets-page-plan.json node out/work/page/sheets.mjs /dev/shm/look/build-23 out/work/prev/plain-water-page-after-heart.foot.json heart.foot
+PAGE heart.foot: preset heart, tier [object Object], world drawn true, commit ce3c2c8696ae173f886e033c1a95acc57e60b953, format {"name":"480x270","width":480,"height":270}
+FRAME heart.foot frame=5 ticks clean/water/ids 10/10/10; views drawn null/water/ids; head the same in all three true
+STATE heart.foot: {"tick":10,"preset":"heart","head":{"p":[0,-0.3500000000000001,-39.5],"q":[-0.3826834323650898,0,0,0.9238795325112867]},"rig":{"p":[0,-2,-39.5],"yawDeg":0},"at":"heart.chamber","fault":null}
+WATER VIEW heart.foot: 79185 of 129600 pixels wear the water's mark (61.1%), box {"x":[1,479],"y":[40,269]}; their colours [["89,203,241",79185]]; the frame's [["89,203,241",79185],["77,77,77",50415]]
+IDS VIEW heart.foot: colours at the marked pixels [["192,168,98",79185]]; the frame's [["192,168,98",79185],["227,244,200",10774],["238,194,147",10291],["199,70,207",9755],["93,110,107",7751],["229,255,143",6027],["214,83,215",5799],["147,238,198",18]]; expected {"flooded.water-of-the-flooded-room":{"linear":[0.4117647058823529,0.5470588235294118,0.9088235294117647],"srgbBytes":[172,195,244],"linearAsBytes":[105,140,232]},"sideroom.water-in-the-side-passage":{"linear":[0.7411764705882353,0.6882352941176471,0.8441176470588235],"srgbBytes":[223,216,237],"linearAsBytes":[189,176,215]},"heart.water-at-the-foot-of-the-steps":{"linear":[0.8764705882352941,0.7676470588235295,0.45],"srgbBytes":[241,227,179],"linearAsBytes":[224,196,115]},"heart.puddle-in-front-of-the-altar":{"linear":[0.6852941176470588,0.2529411764705882,0.5029411764705882],"srgbBytes":[216,138,188],"linearAsBytes":[175,65,128]}}
+CLEAN heart.foot: whole [61.7,47.4,30.9]; at the marked [37.3,24.4,10.4]; not marked [99.9,83.6,63.1]; by ids colour [{"idsColour":"192,168,98","pixels":79185,"box":{"x":[1,479],"y":[40,269]},"cleanMeanRgb":[37.3,24.4,10.4],"cleanLumaLowMedianHigh":[25.8,25.8,26.8],"cleanDistinctColours":4,"cleanMostCommon":[["37,24,10",46714],["38,25,11",24255],["37,25,11",6883]]}]
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 00:51:32 MST 2026
+HEAD: before: main eaee7d9e0 with the one number at 3.9 (the site of agent/look-heart-way 4a590ad6d)
+FREE MB: 3971
+COMMAND: PLAN=out/work/prev/sheets-page-plan.json node out/work/page/sheets.mjs /dev/shm/look/build-way out/work/prev/plain-water-page-before-sideroom.passage.json sideroom.passage
+PAGE sideroom.passage: preset sideroom, tier [object Object], world drawn true, commit eaee7d9e0604c039eadbd647c1b44f83b42f66ff, format {"name":"480x270","width":480,"height":270}
+FRAME sideroom.passage frame=5 ticks clean/water/ids 10/10/10; views drawn null/water/ids; head the same in all three true
+STATE sideroom.passage: {"tick":10,"preset":"sideroom","head":{"p":[-4.7,0.44999999999999996,-36.7],"q":[-0.24184476264797522,-0.6644630243886747,-0.24184476264797522,0.6644630243886747]},"rig":{"p":[-4.7,-1,-36.7],"yawDeg":80.53767779197457},"at":"sideroom.cell","fault":null}
+WATER VIEW sideroom.passage: 40351 of 129600 pixels wear the water's mark (31.14%), box {"x":[142,337],"y":[0,269]}; their colours [["89,203,241",40351]]; the frame's [["77,77,77",89249],["89,203,241",40351]]
+IDS VIEW sideroom.passage: colours at the marked pixels [["162,150,185",28236],["90,120,199",12115]]; the frame's [["133,64,64",43443],["137,238,182",43358],["162,150,185",28236],["90,120,199",12115],["148,141,232",1174],["152,68,137",1074],["102,236,175",104],["155,232,238",90],["159,158,226",6]]; expected {"flooded.water-of-the-flooded-room":{"linear":[0.4117647058823529,0.5470588235294118,0.9088235294117647],"srgbBytes":[172,195,244],"linearAsBytes":[105,140,232]},"sideroom.water-in-the-side-passage":{"linear":[0.7411764705882353,0.6882352941176471,0.8441176470588235],"srgbBytes":[223,216,237],"linearAsBytes":[189,176,215]},"heart.water-at-the-foot-of-the-steps":{"linear":[0.8764705882352941,0.7676470588235295,0.45],"srgbBytes":[241,227,179],"linearAsBytes":[224,196,115]},"heart.puddle-in-front-of-the-altar":{"linear":[0.6852941176470588,0.2529411764705882,0.5029411764705882],"srgbBytes":[216,138,188],"linearAsBytes":[175,65,128]}}
+CLEAN sideroom.passage: whole [49.2,40.2,26.8]; at the marked [83.1,67.7,49.7]; not marked [33.9,27.7,16.5]; by ids colour [{"idsColour":"162,150,185","pixels":28236,"box":{"x":[142,337],"y":[86,269]},"cleanMeanRgb":[95.9,76.5,54.8],"cleanLumaLowMedianHigh":[52.1,79.7,101.6],"cleanDistinctColours":210,"cleanMostCommon":[["121,95,66",915],["117,92,64",777],["119,93,65",685]]},{"idsColour":"90,120,199","pixels":12115,"box":{"x":[164,315],"y":[0,85]},"cleanMeanRgb":[53.3,47.2,37.8],"cleanLumaLowMedianHigh":[44.3,47.6,53.8],"cleanDistinctColours":55,"cleanMostCommon":[["50,45,37",1297],["51,46,37",1181],["53,47,38",830]]}]
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 00:51:53 MST 2026
+HEAD: after: ce3c2c8696ae local merge of main 686be71fb, agent/look-heart-way 4a590ad6d, agent/look-plain-water f0b2c249e
+FREE MB: 3987
+COMMAND: PLAN=out/work/prev/sheets-page-plan.json node out/work/page/sheets.mjs /dev/shm/look/build-23 out/work/prev/plain-water-page-after-sideroom.passage.json sideroom.passage
+PAGE sideroom.passage: preset sideroom, tier [object Object], world drawn true, commit ce3c2c8696ae173f886e033c1a95acc57e60b953, format {"name":"480x270","width":480,"height":270}
+FRAME sideroom.passage frame=5 ticks clean/water/ids 10/10/10; views drawn null/water/ids; head the same in all three true
+STATE sideroom.passage: {"tick":10,"preset":"sideroom","head":{"p":[-4.7,0.44999999999999996,-36.7],"q":[-0.24184476264797522,-0.6644630243886747,-0.24184476264797522,0.6644630243886747]},"rig":{"p":[-4.7,-1,-36.7],"yawDeg":80.53767779197457},"at":"sideroom.cell","fault":null}
+WATER VIEW sideroom.passage: 40351 of 129600 pixels wear the water's mark (31.14%), box {"x":[142,337],"y":[0,269]}; their colours [["89,203,241",40351]]; the frame's [["77,77,77",89249],["89,203,241",40351]]
+IDS VIEW sideroom.passage: colours at the marked pixels [["162,150,185",28236],["90,120,199",12115]]; the frame's [["133,64,64",43443],["137,238,182",43358],["162,150,185",28236],["90,120,199",12115],["148,141,232",1174],["152,68,137",1074],["102,236,175",104],["155,232,238",90],["159,158,226",6]]; expected {"flooded.water-of-the-flooded-room":{"linear":[0.4117647058823529,0.5470588235294118,0.9088235294117647],"srgbBytes":[172,195,244],"linearAsBytes":[105,140,232]},"sideroom.water-in-the-side-passage":{"linear":[0.7411764705882353,0.6882352941176471,0.8441176470588235],"srgbBytes":[223,216,237],"linearAsBytes":[189,176,215]},"heart.water-at-the-foot-of-the-steps":{"linear":[0.8764705882352941,0.7676470588235295,0.45],"srgbBytes":[241,227,179],"linearAsBytes":[224,196,115]},"heart.puddle-in-front-of-the-altar":{"linear":[0.6852941176470588,0.2529411764705882,0.5029411764705882],"srgbBytes":[216,138,188],"linearAsBytes":[175,65,128]}}
+CLEAN sideroom.passage: whole [44.8,32.3,17.2]; at the marked [69,42.6,18.9]; not marked [33.9,27.7,16.5]; by ids colour [{"idsColour":"162,150,185","pixels":28236,"box":{"x":[142,337],"y":[86,269]},"cleanMeanRgb":[80.3,48.8,21.4],"cleanLumaLowMedianHigh":[33.4,53.8,71.3],"cleanDistinctColours":198,"cleanMostCommon":[["100,60,26",1099],["101,61,26",911],["103,62,27",826]]},{"idsColour":"90,120,199","pixels":12115,"box":{"x":[164,315],"y":[0,85]},"cleanMeanRgb":[42.8,28.1,13],"cleanLumaLowMedianHigh":[27.5,29.9,34.6],"cleanDistinctColours":46,"cleanMostCommon":[["39,26,12",1481],["43,28,13",1020],["42,28,13",961]]}]
+END
+RC: 0
+
