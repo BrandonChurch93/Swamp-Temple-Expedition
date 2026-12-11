@@ -10,7 +10,7 @@ import { logRunOf } from './logline.ts';
 import { logLists, logRunVerdictOf, logVerdictOf, logWorldOf, type LogList, type LogRunVerdict, type LogVerdict } from './loglists.ts';
 import type { InputList } from './inputs.ts';
 import { linesOf, playList, readList, reportOf, takeOf } from './play.ts';
-import { personFollows, personLines, slowLines, slowPersonFollows, type PersonLacks, type PersonRun, type SlowRun } from './person.ts';
+import { personFollows, personLines, slowLines, slowPersonFollows, type DeviceCall, type PersonLacks, type PersonRun, type SlowRun } from './person.ts';
 import { setBackLists, verdictOf, type SetBackList, type SetBackVerdict } from './setbacklists.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeWorld, stillInputs } from './state.ts';
@@ -231,5 +231,31 @@ export function runSlowPerson(root: string, file: string, pace: number, slow: 'a
   const played = playList(world, list);
   const run = slowPersonFollows(world, played.state.seed, list.preset, played.inputs, pace, slow);
   return { run, lines: slowLines(run, Math.round(1 / world.tickSeconds)), inputsSha256: createHash('sha256').update(bytes).digest('hex'), verdict: run.endedIn === run.takeEndedIn && run.stoppedBy === null ? 'PASS' : 'FAIL' };
+}
+
+/** One tick of the follower for a page: what he does at the keys and the mouse in it, and where his walker stands after it. */
+export interface PersonTick {
+  calls: DeviceCall[];
+  at: string;
+  feet: [number, number, number];
+  yawDeg: number;
+}
+
+/**
+ * The follower beside the whole take, tick by tick, for a page (./person-page.mjs): every thing he does at the
+ * device, in its order, and the state it brings his walker to here, by node. A page driven with the same keys and
+ * mouse is held against it.
+ */
+export function personCallsOf(root: string, file: string): { seed: number; preset: string; inputsSha256: string; run: PersonRun; lines: string[]; ticks: PersonTick[] } {
+  const world = escapeWorld(root);
+  const bytes = readFileSync(resolve(root, file));
+  const list = readList(JSON.parse(bytes.toString('utf8')));
+  const played = playList(world, list);
+  const ticks: PersonTick[] = [];
+  const run = personFollows(world, played.state.seed, list.preset, played.inputs, {}, (_take, his, _given, _hisInputs, calls) => {
+    const w = his.state.walker;
+    ticks.push({ calls, at: w.table.at, feet: [w.feet[0], w.feet[1], w.feet[2]], yawDeg: w.rig.yawDeg });
+  });
+  return { seed: played.state.seed, preset: list.preset, inputsSha256: createHash('sha256').update(bytes).digest('hex'), run, lines: personLines(run), ticks };
 }
 
