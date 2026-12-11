@@ -1,0 +1,107 @@
+Preview 06, range 3b (ticks 18160 to 20880, take frames 9080 to 10440), sweep 1, drawn by perform on 609b3e776 with tools' prev-scratch-3.diff applied uncommitted (put back by git checkout at 2:00 PM MT, Dec 11; status clean). Text only: no frame and no video is here.
+
+== runs.log (the runner's own lines) ==
+1:29:14 PM MT: BEGIN range 3b: take frames 9080 to 10440 (ticks 18160 to 20880); head 609b3e776dda2c86e8b919e66a4d820374f52740; tools/seq.mjs sha256 2a7dc051629455e572d1704289748e060f8b689f45834a4efec0744949ca479b; take sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322; free 2287 MB
+1:29:14 PM MT: sweep 1 run 0 try 0: take frames 9080 to 9872 at step 8 (100 drawn); browser opens
+1:45:39 PM MT: sweep 1 run 0 try 0: drawn, exit 0, 100 frames, wall 985 s, least free 2215 MB
+1:45:41 PM MT: sweep 1 run 0: its PNGs moved to /dev/shm/prev06-moved/r3b-s1-r0000-frames-000
+1:45:42 PM MT: sweep 1 run 0 DONE: 100 frames in the keep file (9619051 bytes, counted 100); page open 16.71 s, take 19.573 s, first frame 18.0 s, the others mean 9.15 s; draw 923.71 s; keep encode 3 s; tries 1; free 2278 MB
+1:45:42 PM MT: sweep 1 run 1 try 0: take frames 9880 to 10440 at step 8 (71 drawn, the last the extra seam frame); browser opens
+1:59:32 PM MT: sweep 1 run 1 try 0: drawn, exit 0, 71 frames, wall 830 s, least free 2219 MB
+1:59:34 PM MT: sweep 1 run 1: its PNGs moved to /dev/shm/prev06-moved/r3b-s1-r0001-frames-000
+1:59:34 PM MT: sweep 1 run 1 DONE: 70 frames in the keep file (7919458 bytes, counted 70); page open 14.069 s, take 18.689 s, first frame 28.2 s, the others mean 10.70 s; draw 777.05 s; keep encode 3 s; tries 1; free 2268 MB
+1:59:45 PM MT: SWEEP 1 WHOLE: /home/user/workspace/ste/out/work/perform/prev06/r3b/r3b-s1.mp4, 13261974 bytes, 1360 frames (each drawn frame held 8), sha256 0e446112675462c4d2c68f752fbd4710d07397986278de49c3ff7cfe712e7fa3
+1:59:45 PM MT: END range 3b: sweeps (1,) whole; repeats 0; free 2255 MB
+
+== check.json (checks by code; no picture opened) ==
+{
+ "range": "3b",
+ "fromIndex": 9080,
+ "toIndex": 10440,
+ "table": {
+  "frames": 171,
+  "everyEighthOnce": false
+ },
+ "samePixelsInARow": [],
+ "distinctPixelSums": 171,
+ "luma": {
+  "frames": 170,
+  "meanOfMeans": 101.99,
+  "leastMean": {
+   "index": 9352,
+   "yavg": 54.3711,
+   "ymax": 219.0
+  },
+  "highestMean": {
+   "index": 10344,
+   "yavg": 153.137,
+   "ymax": 224.0
+  },
+  "blackFrames(mean under 20)": 0,
+  "blackIndices": []
+ },
+ "ffprobe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 960,
+    "height": 540,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "avg_frame_rate": "30/1",
+    "duration": "45.333333",
+    "nb_read_frames": "1360"
+   }
+  ],
+  "format": {
+   "duration": "45.333333",
+   "size": "13261974"
+  }
+ },
+ "soundStreams": 0,
+ "blackdetect(0.25 s or longer)": [],
+ "freezedetect(0.5 s or longer; a held frame alone is 0.267 s)": [],
+ "sha256": "0e446112675462c4d2c68f752fbd4710d07397986278de49c3ff7cfe712e7fa3",
+ "bytes": 13261974,
+ "unitsOfFrames": {
+  "None": {
+   "drawnFrames": 170,
+   "fromIndex": 9080,
+   "toIndex": 10432
+  }
+ },
+ "standIns": [
+  {
+   "run": "r3b-s1-r0000",
+   "standIns": [],
+   "standInTake": false,
+   "takeStandIn": false,
+   "changes": [
+    {
+     "frame": 9080,
+     "parts": 0,
+     "pieces": 0,
+     "joined": [],
+     "left": []
+    }
+   ]
+  },
+  {
+   "run": "r3b-s1-r0001",
+   "standIns": [],
+   "standInTake": false,
+   "takeStandIn": false,
+   "changes": [
+    {
+     "frame": 9880,
+     "parts": 0,
+     "pieces": 0,
+     "joined": [],
+     "left": []
+    }
+   ]
+  }
+ ]
+}
