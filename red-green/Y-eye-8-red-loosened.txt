@@ -1,0 +1,101 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-eye-drawn, HEAD 646879dcaba974f16fffc0fdea0368c487a92df4
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/eye-drawn.ts;?? node_modules;?? references;
+when: started 10:46:35 PM MT, Dec 10; ended 10:47:27 PM MT, Dec 10
+what: RED made on purpose, scratch, never committed: the count takes every pixel whose alpha is over 0 (one line of src/capture/eye-drawn.ts); the node cases and the new page case must catch it
+command: npx vitest run tests/core/eye-drawn.test.ts tests/core/page.test.mjs -t an eye the passes lay|nothing drew|left half as half
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/eye-drawn.test.ts (6 tests | 2 failed | 4 skipped) 9ms
+     ↓ counts a pixel that was drawn black: black over the black clear, and black over the mark too
+     × does not count a pixel that nothing drew: black over the black clear, the mark over the mark 7ms
+     ↓ counts a pixel drawn in the mark's own colour: it is that colour over the black clear too
+     ↓ counts a pixel a black shadow covers in part: black over the black clear, a darker mark over the mark
+     × counts an eye drawn whole but for one black pixel as whole, and an eye drawn over its left half as half 1ms
+     ↓ has a mark that is not black, of parts that are 0 or 255, and refuses two reads of different pixels
+ ❯ |pages| tests/core/page.test.mjs (14 tests | 1 failed | 13 skipped) 48617ms
+     ↓ an emulator run: a session is entered, and the head, a hand, a squeeze and the sticks become the inputs of a tick
+     ↓ an emulator run with smooth turning switched on by the page's address: the main hand's stick turns the walker a tick's share of walk.turn.smoothDegreesPerSecond each tick; with no word it snaps; a word that is no way to turn is repaired, with a note
+     ↓ an emulator run on the site as it ships: the same page a visitor gets enters a session, and the head and a squeeze reach state()
+     ↓ an emulator run: the world is drawn into the session, both eyes; each eye holds drawn pixels, the two differ, the picture follows the rig of the state, and only the scene's pass ran
+     ↓ an emulator run: the words that float are drawn into the session too, each eye: a line against the dark adds drawn pixels, and the pictures are not the ones without it
+     ↓ an emulator run: the call that turns the floating words off and on holds in the session too: each eye with the call off is the eye of the page opened without them, and on again the eye it was
+     ↓ an emulator run: the greys of the stand-ins in a session are the flat view's, within one step of 255: the drawer applies the flat view's curve and the display's transfer itself where no last pass runs
+     ↓ an emulator run: where a look draws the sample of the flat view it draws each eye of a session too, through its own passes and the last pass with its grade: an eye shows the look's sky and the stand-ins in the flat view's colours
+     ↓ an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing
+     ↓ an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again
+     ↓ an emulator run: the same inputs give the same state with a session and without one
+     ↓ an emulator run: the start panel shows one button where the browser can give a session, a session is asked only from its press, and the control beside it switches smooth turning on
+     ↓ in a browser with no WebXR the page has no session to enter, and says s
+     × an emulator run: an eye the passes lay over half its part alone is counted as half drawn, and as whole where they lay it whole, its black pixels with it: a pixel nothing drew is told from one drawn black 2046ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the page in the headset emulator > an emulator run: an eye the passes lay over half its part alone is counted as half drawn, and as whole where they lay it whole, its black pixels with it: a pixel nothing drew is told from one drawn black
+AssertionError: expected 57600 to be 28800 // Object.is equality
+
+- Expected
++ Received
+
+- 28800
++ 57600
+
+ ❯ tests/core/page.test.mjs:4266:36
+    4264|     expect(await page.evaluate(() => window.layerDraws)).toBeGreaterTh…
+    4265|     expect(sizedOf(half)[0].pixels).toBe(SIZE.width * SIZE.height);
+    4266|     expect(sizedOf(half)[0].drawn).toBe((SIZE.width / 2) * SIZE.height…
+       |                                    ^
+    4267|     expect(sizedOf(half)[0].mark).not.toBe(sizedOf(whole)[0].mark);
+    4268|     // Laid over nothing but the first column: one column is counted.
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |others| tests/core/eye-drawn.test.ts > the count of an eye's drawn pixels > does not count a pixel that nothing drew: black over the black clear, the mark over the mark
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/core/eye-drawn.test.ts:16:49
+     14|
+     15|   it('does not count a pixel that nothing drew: black over the black c…
+     16|     expect(eyeDrawn(bytes(BLACK), bytes(MARK))).toBe(0);
+       |                                                 ^
+     17|   });
+     18|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |others| tests/core/eye-drawn.test.ts > the count of an eye's drawn pixels > counts an eye drawn whole but for one black pixel as whole, and an eye drawn over its left half as half
+AssertionError: expected 4 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 4
+
+ ❯ tests/core/eye-drawn.test.ts:30:88
+     28|     const grey = [210, 210, 210];
+     29|     expect(eyeDrawn(bytes(grey, BLACK, grey, grey), bytes(grey, BLACK,…
+     30|     expect(eyeDrawn(bytes(grey, BLACK, BLACK, BLACK), bytes(grey, BLAC…
+       |                                                                                        ^
+     31|   });
+     32|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 17 skipped (20)
+   Start at  05:46:36
+   Duration  51.31s (transform 1.18s, setup 0ms, import 2.23s, tests 48.63s, environment 0ms)
+
+--- end of output ---

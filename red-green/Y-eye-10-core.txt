@@ -1,0 +1,78 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-eye-drawn, HEAD 646879dcaba974f16fffc0fdea0368c487a92df4
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 10:52:48 PM MT, Dec 10; ended 10:55:04 PM MT, Dec 10
+what: the branch's head: tsc, then tests/core by file names, all but site, page and capture-lib (each builds a site)
+command: bash -c npx tsc --noEmit; echo tsc rc $?; npx vitest run tests/core/carried-light.test.ts tests/core/catch-up.test.ts tests/core/config-paths.test.ts tests/core/desktop-focus.test.ts tests/core/desktop-return.test.ts tests/core/desktop.test.ts tests/core/ending.test.ts tests/core/eye-drawn.test.ts tests/core/flash.test.ts tests/core/font-pairs.test.mjs tests/core/frame-list.test.ts tests/core/hand-rest.test.ts tests/core/headset-quiet.test.ts tests/core/headset.test.ts tests/core/hint-tell-form.test.ts tests/core/hint-tell.test.ts tests/core/lines-readable.test.ts tests/core/loading-first-frame.test.ts tests/core/loading.test.ts tests/core/look-gather.test.ts tests/core/look-keys.test.ts tests/core/no-wall-clock.test.ts tests/core/pack-model.test.mjs tests/core/packed-model.test.mjs tests/core/page-lines.test.ts tests/core/papers.test.ts tests/core/pause.test.ts tests/core/record-list.test.ts tests/core/session-rig.test.ts tests/core/stand-in-stays-out.test.ts tests/core/standins.test.ts tests/core/turn-keys.test.ts tests/core/types.test.mjs tests/core/view-cameras.test.mjs tests/core/water-marks.test.ts tests/core/whole-take-draws.test.ts tests/core/words-length.test.mjs tests/core/world-run.test.ts 
+rc 0
+--- output, raw ---
+tsc rc 0
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/desktop.test.ts (9 tests) 11ms
+ ✓ |others| tests/core/catch-up.test.ts (7 tests) 21ms
+ ✓ |others| tests/core/desktop-return.test.ts (8 tests) 15ms
+ ✓ |others| tests/core/eye-drawn.test.ts (6 tests) 5ms
+ ✓ |others| tests/core/session-rig.test.ts (6 tests) 1000ms
+     ✓ a desktop's camera is unchanged: the picture's eyes are the head of the state, at the side room's start and at every preset  527ms
+     ✓ where sunkM is absent the picture's rig holds the same values as today, the state's floor point and heading, and the eyes of a session and of a desktop are the same as today  326ms
+ ✓ |others| tests/core/carried-light.test.ts (5 tests) 10ms
+stdout | tests/core/ending.test.ts > through the performer's whole take, from the page's start to the last state > the walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+the whole take: 41152 ticks; the walk has ended from tick 40494 on, in the state escape.away
+
+ ✓ |others| tests/core/ending.test.ts (9 tests) 43986ms
+stdout | tests/core/flash.test.ts > through the performer's whole take > the performer is never caught: no tick of the take flashes, and the page is handed nothing
+the whole take: 41152 ticks, 0 with a flash
+
+ ✓ |others| tests/core/flash.test.ts (6 tests) 43461ms
+     ✓ is whole in a state a set-back has just made, and falls tick by tick to none as the walk counts down: one flash, never a strobe  495ms
+ ✓ |others| tests/core/world-run.test.ts (23 tests) 2033ms
+     ✓ says a preset is built only where a folder hands in the floor it stands on, and says why where it is not  346ms
+     ✓ keeps a preset built on the site where the floor of the ground under a floor that moves is taken off the walk (`noFloor` under the unit's `build`)  873ms
+     ✓ hands over, as presets of their own names, the states the walk starts the world in by their names: each is built, makes its state, and every view of the config that names one finds it  406ms
+ ✓ |others| tests/core/types.test.mjs (1 test) 4393ms
+     ✓ hold across src/, tests/ and the config files: tsc --noEmit ends 0  4391ms
+ ✓ |others| tests/core/config-paths.test.ts (5 tests) 410ms
+     ✓ the repo as it stands: the cut the page carries makes the walk the same state as the whole config does  376ms
+ ✓ |others| tests/core/water-marks.test.ts (4 tests) 378ms
+ ✓ |others| tests/core/look-gather.test.ts (3 tests) 316ms
+     ✓ is what the repo has now: the look that stands in src/world/, made from the repo's own facts, or none  311ms
+ ✓ |others| tests/core/view-cameras.test.mjs (17 tests) 171ms
+ ✓ |others| tests/core/hint-tell.test.ts (12 tests) 208ms
+ ✓ |others| tests/core/words-length.test.mjs (7 tests) 141ms
+ ✓ |others| tests/core/standins.test.ts (28 tests) 97ms
+ ✓ |others| tests/core/papers.test.ts (7 tests) 76ms
+ ✓ |others| tests/core/frame-list.test.ts (16 tests) 78ms
+ ✓ |others| tests/core/hand-rest.test.ts (14 tests) 59ms
+ ✓ |others| tests/core/pack-model.test.mjs (8 tests) 84ms
+ ✓ |others| tests/core/stand-in-stays-out.test.ts (3 tests) 44ms
+ ✓ |others| tests/core/no-wall-clock.test.ts (1 test) 49ms
+ ✓ |others| tests/core/turn-keys.test.ts (7 tests) 21ms
+ ✓ |others| tests/core/look-keys.test.ts (6 tests) 25ms
+ ✓ |others| tests/core/record-list.test.ts (3 tests) 32ms
+stdout | tests/core/page-lines.test.ts > the rows the register has as a stand-in whose made file lies under public/ > on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held
+The register's stand-in rows with a made file under public/ as it lies: 10 (10 with a view of their unit): causeway.bed-beside-the-causeway, gate.round-stone-door, flooded.wading-ledge-landing-at-the-foot-of-the-stair, flooded.sunken-head-pitted-on-its-side, flooded.sunken-plank, flooded.pale-roots-on-the-floor-under-the-water, sideroom.side-passage-step-up-3, sideroom.side-passage-step-up-4, sideroom.side-passage-landing, escape.torrents-through-the-side-walls-of-the-hall.
+
+ ✓ |others| tests/core/page-lines.test.ts (9 tests) 20ms
+ ✓ |others| tests/core/packed-model.test.mjs (3 tests) 14ms
+ ✓ |others| tests/core/lines-readable.test.ts (8 tests) 13ms
+ ✓ |others| tests/core/font-pairs.test.mjs (5 tests) 16ms
+ ✓ |others| tests/core/headset.test.ts (8 tests) 9ms
+ ✓ |others| tests/core/hint-tell-form.test.ts (6 tests) 12ms
+ ✓ |others| tests/core/loading.test.ts (4 tests) 10ms
+ ✓ |others| tests/core/pause.test.ts (8 tests) 11ms
+ ✓ |others| tests/core/loading-first-frame.test.ts (7 tests) 8ms
+ ✓ |others| tests/core/desktop-focus.test.ts (5 tests) 7ms
+ ✓ |others| tests/core/headset-quiet.test.ts (4 tests) 6ms
+stdout | tests/core/whole-take-draws.test.ts > the list the page draws, through the performer's whole take > is asked for at the state before the first tick and after every tick, to the take's last
+the whole take: 41152 ticks; 41153 pictures asked (ticks 0 to 41152); 128.4 s in all, 85.5 s of it the asking
+
+ ✓ |others| tests/core/whole-take-draws.test.ts (3 tests) 128362ms
+
+ Test Files  38 passed (38)
+      Tests  291 passed (291)
+   Start at  05:52:53
+   Duration  131.27s (transform 4.12s, setup 0ms, import 16.90s, tests 225.61s, environment 4ms)
+
+--- end of output ---

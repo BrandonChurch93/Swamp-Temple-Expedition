@@ -1,0 +1,55 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-eye-drawn, HEAD 8e18f39205f7aae5cc2997a029799a5cff456a95
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 10:32:37 PM MT, Dec 10; ended 10:33:22 PM MT, Dec 10
+what: RED on main's head, the old case alone, as it stands (both sites built anew into /dev/shm through a link at out/work/test-page)
+command: npx vitest run tests/core/page.test.mjs -t an eye the device gives no size
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |pages| tests/core/page.test.mjs (13 tests | 1 failed | 12 skipped) 41170ms
+     ↓ an emulator run: a session is entered, and the head, a hand, a squeeze and the sticks become the inputs of a tick
+     ↓ an emulator run with smooth turning switched on by the page's address: the main hand's stick turns the walker a tick's share of walk.turn.smoothDegreesPerSecond each tick; with no word it snaps; a word that is no way to turn is repaired, with a note
+     ↓ an emulator run on the site as it ships: the same page a visitor gets enters a session, and the head and a squeeze reach state()
+     ↓ an emulator run: the world is drawn into the session, both eyes; each eye holds drawn pixels, the two differ, the picture follows the rig of the state, and only the scene's pass ran
+     ↓ an emulator run: the words that float are drawn into the session too, each eye: a line against the dark adds drawn pixels, and the pictures are not the ones without it
+     ↓ an emulator run: the call that turns the floating words off and on holds in the session too: each eye with the call off is the eye of the page opened without them, and on again the eye it was
+     ↓ an emulator run: the greys of the stand-ins in a session are the flat view's, within one step of 255: the drawer applies the flat view's curve and the display's transfer itself where no last pass runs
+     ↓ an emulator run: where a look draws the sample of the flat view it draws each eye of a session too, through its own passes and the last pass with its grade: an eye shows the look's sky and the stand-ins in the flat view's colours
+     × an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing 1684ms
+     ↓ an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again
+     ↓ an emulator run: the same inputs give the same state with a session and without one
+     ↓ an emulator run: the start panel shows one button where the browser can give a session, a session is asked only from its press, and the control beside it switches smooth turning on
+     ↓ in a browser with no WebXR the page has no session to enter, and says s
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the page in the headset emulator > an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing
+AssertionError: expected 57599 to be 57600 // Object.is equality
+
+- Expected
++ Received
+
+- 57600
++ 57599
+
+ ❯ tests/core/page.test.mjs:4104:28
+    4102|     expect(sized.length).toBe(1);
+    4103|     expect(sized[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    4104|     expect(sized[0].drawn).toBe(sized[0].pixels);
+       |                            ^
+    4105|     expect(sized[0].pixels).toBe(SIZE.width * SIZE.height);
+    4106|     // One sample of the look a frame: the eye that has a size, and no…
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  05:32:38
+   Duration  43.38s (transform 1.14s, setup 0ms, import 2.03s, tests 41.17s, environment 0ms)
+
+--- end of output ---
