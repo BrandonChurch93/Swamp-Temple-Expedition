@@ -107,3 +107,37 @@ the plain tone covers both kinds.
 - The page file is perform's to run.
 
 The file roofed-waters-old-cases.patch is a raw patch: the old cases' own words stand in it as they were.
+
+## After the lead's YES of 2:36 AM MT (note n4061), written Fri Dec 11 02:41:54 MST 2026 (the clock)
+
+The lead ruled YES at dc7941386, a narrow named exception, on two terms. Later changes to the seven old test files
+go to him.
+
+Term 1, one added line for each room pinning that the sheet wears the look's water surface. B's head is now
+9d8287828c781776bdfb0891f068f84a18caeb56 (one commit on dc7941386; tests/world/roofed-waters.test.ts 43 in, 1 out;
+none of the seven old files touched). The added case, by file and title: tests/world/roofed-waters.test.ts, "each
+room's sheet, as its scene hands it in, wears the look's water surface: for the eyes in the flooded room the look
+records it built and drawn by the water of a room". One expect line for the flooded room's sheet and one for the
+side passage's: the look's own record (src/world/water-drawn.ts, waterDrawnOf, with the room's parts from
+src/world/pool.ts, roomPartsOf) gives { built: true, by: 'the water of a room' } for the sheet as the scene hands it
+in. Three broken copies of each fail: the sheet as the stand-in it was (built false), the room with no sheet (no
+row), eyes in no area of the layout (by null). The file now has 8 cases.
+The standing cases beside it, which turn the sheets to both forms themselves: tests/world/built-rooms.test.ts, "is
+held, built as grey, by the rooms that hold it today"; tests/world/plain-water.test.ts, "is worn at rest by the
+water at the foot of the steps and in the side passage where no room holds them, and not by a room's own water in
+its room".
+Ran on 9d8287828 (roofed-waters-term-raw.log): tsc rc 0; parts check rc 0; those 3 files, 19 cases, rc 0. MEASURED.
+
+Term 2, tests/tools whole, on dc7941386 (roofed-waters-tools-raw.log): 47 files, 736 cases: 725 green, 2 skipped,
+9 red, and one file that did not load; rc 1. All five gate files are green (gate.test.mjs 16, gate-phase1 12,
+gate-phase2 35, gate-phase3 41, gate-phase4 50). MEASURED.
+The reds are this machine's and name nothing of the change:
+- tests/tools/determinism.test.mjs 2, tests/tools/preset.test.mjs 4, tests/tools/seq.test.mjs 3: each tool says
+  "nothing was drawn: dist/ was built from the commit 11cefa86b..., and the tree's head is the commit dc7941386".
+  The site folder dist/ on this machine is an old one.
+- tests/tools/film.test.mjs did not load: its scratch folder out/work/tests is not on this machine.
+They were not run again: that needs a site built into dist/, and those cases draw frames and stills and encode a
+trial, which stays stopped here. What they would say on this head: UNKNOWN.
+
+Term 3 waits for the helper's word that hero's sunken pieces stand on main.
+While the tools run went, tests/world/roofed-waters.test.ts was being edited in the tree and was run once beside it; no file under tests/tools or tools was touched.

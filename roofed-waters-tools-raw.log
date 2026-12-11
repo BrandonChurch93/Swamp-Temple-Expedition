@@ -1,0 +1,355 @@
+WHO: look_builder
+WHEN: Fri Dec 11 02:39:27 MST 2026
+HEAD: dc7941386f368cbe6ced8a2f2cdc139a14a25792 (agent/look-roofed-waters-cases, working tree: 0 changed)
+COMMAND: NO_COLOR=1 npx vitest run --reporter=default tests/tools
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯ |others| tests/tools/film.test.mjs (0 test)
+ ✓ |others| tests/tools/gate-phase4.test.mjs (50 tests) 2424ms
+ ✓ |others| tests/tools/gate-phase3.test.mjs (41 tests) 940ms
+ ✓ |others| tests/tools/audiomap.test.mjs (19 tests | 2 skipped) 3717ms
+     ✓ finds a known tempo and puts every bar line where the clicks are  716ms
+     ✓ starts bar 1 after a silent lead-in, at the first click and not at the start of the file  459ms
+     ✓ finds the hits at the times they were put, and none where none was put  513ms
+     ✓ finds the sections and the strongest event from the loudness of the bars  301ms
+     ✓ maps the one file of the source folder with its own mapper where the skill cannot run, says so, and re-times the list  800ms
+ ✓ |others| tests/tools/pictures.test.mjs (29 tests) 5202ms
+     ✓ compare: the still beside its picture, each found again in the file byte for byte, the names under them  2617ms
+     ✓ measure: writes the patches of the still against its picture, and reads the last record on the next run  535ms
+     ✓ keep: copies a working still as what it is, with the tick in its name and in its record, and refuses a name that drops the tick  804ms
+ ✓ |others| tests/tools/frame-list.test.mjs (11 tests) 1612ms
+     ✓ keeps the list as the page opened, with the word opening, and says so, where the object does not agree: never the word draw without the gate  1038ms
+     ✓ writes and says what it did before where the page's record of the frame tells no object  381ms
+ ✓ |others| tests/tools/parts.test.mjs (38 tests) 833ms
+     ✓ reads the still's own written record of a frame at a preset by the word that lies beside its list: with the word draw the rows come out as themselves; with the word draw and a proof that does not agree the refusal says that the opening's sum tells nothing of that list; with the word opening it says by the opening's sum which side is off  555ms
+ ✓ |others| tests/tools/draw-seconds.test.mjs (8 tests) 1609ms
+     ✓ put the time of the page's call on the draw's side, and the packing of the pixels and the answer's way on the hand-back's  458ms
+     ✓ rounds each of the three by itself: the figures of a draw as handed on, to the thousandth, and the bound is reached and not passed  312ms
+     ✓ writes both parts as null, never 0, never NaN and never left out, where the draw comes with no time of the page's call; `seconds` stands and no line of the parts is said  531ms
+ ✓ |others| tests/tools/film-command.test.mjs (25 tests) 6127ms
+       ✓ draws nothing again where nothing changed, and one chunk where its take's file changed  1755ms
+       ✓ keeps the chunks of another tier in a folder of their own  1937ms
+     ✓ stops with one plain line where a flag is missing or is no flag of its own  383ms
+ ✓ |others| tests/tools/still.test.mjs (26 tests) 6558ms
+     ✓ draws at the tier asked for, the film tier where none is, and takes --frame and --seed into the take  426ms
+     ✓ makes no still where the preset is built and a hand stands exactly at the head: it throws with one line and writes nothing  374ms
+     ✓ still records the heavy test scene where no place is asked for: a view, and a frame of its own take  377ms
+     ✓ says of a view that names a place that the still is from a walker's eyes at that place, never that the page has no camera  422ms
+     ✓ says the world is drawn grey only where the page's list names no built thing; where it names some, it counts both, in the line and in the record  819ms
+     ✓ counts a built sheet of water that the page's list names, in the line and in the record; a list whose rows do not say their sheets is refused, never read as one without a sheet  397ms
+     ✓ names a made model that carries the flag of a stand-in as a stand-in, in the line and in the record: it is counted with the stand-in pieces and never as built  652ms
+     ✓ puts the tick into the file's name, so a working still never lies where the judged one does  594ms
+     ✓ says of the state's own tick, asked for, that it is the state; and asks the page as before where no tick is asked  472ms
+ ✓ |others| tests/tools/film-proof.test.mjs (18 tests) 11671ms
+     ✓ catches such a chunk brought to BT.601 and tagged BT.709, which the first proof lets through  521ms
+     ✓ holds the joined film by its parts too: chunks joined in another order whose means are alike are caught  2656ms
+     ✓ draws again a chunk that was proven by the first proof alone, once the second is named  5066ms
+     ✓ names a frame of the joined film by its place in the film, not by its place in its chunk  1746ms
+     ✓ asks every chunk for its second proof again at the join: a record that lost it while another chunk was drawn stops the join  1433ms
+ ✓ |others| tests/tools/look.test.mjs (22 tests) 10457ms
+     ✓ gives the same bytes for the same look  481ms
+     ✓ draws 12 looks of a part in a round and then nothing, and says so  3081ms
+     ✓ counts each part and each round by itself  3595ms
+     ✓ says so when the engine drew a stand-in scene in place of the view, and counts the look  429ms
+     ✓ says no, with the reason the engine gives, where nothing of the part is drawn or the camera is not turned  825ms
+     ✓ never reads silence as a yes: a record with no word of the part is UNKNOWN  528ms
+ ✓ |others| tests/tools/budget.test.mjs (10 tests) 1918ms
+     ✓ names its run by the page's hashes and the code handed in, keeps a measurement for the same code and takes it again for another  566ms
+     ✓ keeps no measurement of a frame behind which a hand stands at the head: the first frame, and one frame of the three measured  545ms
+ ✓ |others| tests/tools/status.test.mjs (13 tests) 4820ms
+     ✓ gathers the newest 4, reduced to at most 1280 px and never enlarged  1130ms
+     ✓ leaves out a diagnostic view and a file that is no PNG, and says how many it found  340ms
+     ✓ names a stand-in scene as one, and passes over the same picture twice  322ms
+     ✓ takes out what the run before gathered, and nothing else  535ms
+     ✓ takes the newest finished preview and passes over one still being written  1529ms
+ ✓ |others| tests/tools/kept-take.test.mjs (10 tests) 2093ms
+     ✓ writes a kept file from a whole take, finds the same take the same, and fails on a broken copy with both sides named  684ms
+     ✓ neither writes nor compares a take that is not the whole take, and says what to run where no file is named or none is kept  499ms
+     ✓ fails on a broken copy of the whole take before a page is opened: it names both sides, draws nothing and writes no record  862ms
+ ✓ |others| tests/tools/animatic-label.test.mjs (8 tests) 519ms
+ ✓ |others| tests/tools/gate-phase2.test.mjs (35 tests) 459ms
+ ✓ |others| tests/tools/animatic-page.test.mjs (8 tests) 863ms
+ ✓ |others| tests/tools/parts-hash.test.mjs (11 tests) 29ms
+ ✓ |others| tests/tools/record-list.test.mjs (8 tests) 46ms
+ ✓ |others| tests/tools/record.test.mjs (5 tests) 1100ms
+     ✓ says which working copy a tool ran from: its commit, whether it differs from it, and the hash over tools/ alone  898ms
+ ✓ |others| tests/tools/lockcheck.test.mjs (29 tests) 2098ms
+     ✓ ends with 1 on a folder built with no .git, on one built from changed files, and on one with no facts  402ms
+     ✓ with --commit ends with 1 on a folder that names another commit and with 0 on the one asked for  543ms
+     ✓ ends with 1 and says why where --commit is given no name of a commit  451ms
+ ✓ |others| tests/tools/status-check.test.mjs (21 tests) 1092ms
+     ✓ exits 0 on a status that keeps the rules and 1 on one that breaks them, naming each line  829ms
+ ✓ |others| tests/tools/working-review.test.mjs (13 tests) 608ms
+ ✓ |others| tests/tools/gate-phase1.test.mjs (12 tests) 189ms
+ ✓ |others| tests/tools/unit-sheet.test.mjs (18 tests) 203ms
+ ✓ |others| tests/tools/cut.test.mjs (30 tests) 146ms
+ ✓ |others| tests/tools/animatic.test.mjs (16 tests) 49ms
+ ✓ |others| tests/tools/world.test.mjs (13 tests) 68ms
+ ✓ |others| tests/tools/judged.test.mjs (18 tests) 52ms
+ ✓ |others| tests/tools/parts-planned.test.mjs (11 tests) 29ms
+ ✓ |others| tests/tools/gate.test.mjs (16 tests) 35ms
+ ✓ |others| tests/tools/hostcheck.test.mjs (18 tests) 18ms
+ ✓ |others| tests/tools/still-says.test.mjs (12 tests) 10ms
+ ✓ |others| tests/tools/determinism-core.test.mjs (9 tests) 15ms
+ ✓ |others| tests/tools/site-head.test.mjs (10 tests) 13ms
+ ✓ |others| tests/tools/page-door.test.mjs (4 tests) 64ms
+ ✓ |others| tests/tools/test-builds.test.mjs (6 tests) 106ms
+ ✓ |others| tests/tools/redraw-core.test.mjs (7 tests) 9ms
+ ✓ |others| tests/tools/still-sheets.test.mjs (4 tests) 5ms
+ ✓ |others| tests/tools/caps.test.mjs (5 tests) 12ms
+ ✓ |others| tests/tools/runner.test.mjs (3 tests) 6ms
+ ✓ |others| tests/tools/seq-take.test.mjs (9 tests) 8679ms
+     ✓ reads the take of the performer's file: its preset, its seed, the count of its inputs and of its frames are named  1582ms
+     ✓ holds a run to the length of the performer's take: a run past its last frame is refused in words  1568ms
+     ✓ refuses in words a file of another format, and a performer's file whose take the frame interface would not read  2866ms
+     ✓ reads a take itself as before: held to its own length, its faults named, and no line of a walk's file printed  2646ms
+ ✓ |others| tests/tools/sound-scratch.test.mjs (3 tests) 12759ms
+     ✓ are gone after a run of the sound's tests  12131ms
+     ✓ are gone after a test that fails, and after one that made its folder before any test ran  619ms
+ ❯ |pages| tests/tools/determinism.test.mjs (3 tests | 2 failed) 11180ms
+     × draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was 4241ms
+     × makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record 2520ms
+     ✓ refuses in words, before a page is opened: another scene, the world without a take, a name without the world  4414ms
+ ❯ |pages| tests/tools/preset.test.mjs (19 tests | 4 failed) 13290ms
+     ✓ lets the tool record a preset the page says is built, given or not 5ms
+     ✓ refuses a preset that is not built wherever the page draws the world, with the line of the page 1ms
+     ✓ refuses a take that was given where the page draws the heavy test scene: it is not the place asked for 1ms
+     ✓ records the heavy test scene from the tool's own take, and claims no preset by it 1ms
+     ✓ takes nothing but a plain yes for built: a page that says nothing, or says both, is refused 3ms
+     ✓ hands back what the page answered where the tool may record 1ms
+     ✓ throws where it may not, and the message carries the preset and the line of the page 3ms
+     ✓ throws where the preset is built and a hand stands exactly at the head, with one line that says so 5ms
+     ✓ reads the hands again at the frame, and refuses a take that brings a hand to the head later than its load 2ms
+     ✓ is not taken for a yes where the page does not say, and asks nothing where no place is asked for 1ms
+     ✓ is nothing to refuse where every hand stands somewhere else than the head 0ms
+     ✓ names each hand that stands exactly at the head, and is a fact with no threshold 0ms
+     ✓ says so where the state names no head, no hand, or a point that is not three numbers 1ms
+     ✓ passes the door before it draws 9ms
+     ✓ is caught by this check once the door is taken out, or a frame is drawn ahead of it 2ms
+     × makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0 3039ms
+     × makes a still of the world at a preset only where the page says the preset is built, and none where it does not 2500ms
+     × makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear 4909ms
+     × still records the heavy test scene from its own take, flagged as a stand-in 2802ms
+ ❯ |pages| tests/tools/seq.test.mjs (32 tests | 3 failed) 12745ms
+     ✓ reads the folder, the tier, the size, the clock and the name of the preview from the config 2ms
+     ✓ names the preview of the blockout walk by the pattern of export, with its number and its size 1ms
+     ✓ names what the config does not hold 15ms
+     ✓ are the units that are one area of their own, once each, in the order of units 1ms
+     ✓ holds count frames from its first 0ms
+     ✓ is refused when it is no run or leaves the take 1ms
+     ✓ names its files by their place in what is written 0ms
+     ✓ is read as the frame interface reads one 0ms
+     ✓ is refused with its faults named 0ms
+     ✓ ends a part where the next area's part begins: no frame of the take twice, nothing padded, the shorter part named 2ms
+     ✓ gives every area of the route the seconds of the config from the tick the walker first enters it, in the order of the route 1ms
+     ✓ ends the last part where the take ends: shorter and named like any shorter part, nothing padded, no frame past the take 1ms
+     ✓ without a walk lays the runs one after another from frame 0 and says it is a stand-in 0ms
+     ✓ refuses a report that leaves an area out, enters an area before the one ahead of it, or ends before a run does 1ms
+     ✓ is one run: every frame of the take from its first to its last, with the areas the take enters beside it 1ms
+     ✓ takes the name of its file and of a trial from the config, and names what the config does not hold 5ms
+     ✓ is read whole: the take as loadTake takes it, the first ticks, the name of its list 1ms
+     ✓ is refused in words when it carries another format name, or none 1ms
+     ✓ is refused with its faults named when the take or the areas are not as the walk writes them 1ms
+     ✓ takes its format name from the walk's own module, and says so when the walk names none 0ms
+     ✓ plans the areas a take enters when it walks a part of the route, and names the rest; the preview wants them all 1ms
+     ✓ passes where the page draws the world and handled every input 1ms
+     ✓ never passes by silence: a page that kept the test scene, has no state, or handled no input is named 1ms
+     ✓ is started with the filter, the preset, the quality, the threads and the x264 setting of the rough cut, read from film.roughCut 5ms
+     ✓ takes the machine's own figure, or one handed in for a test; a figure under the number is refused in the rule's words, and a preview takes none 1ms
+     ✓ takes a handed figure at the tier a test draws at only: a run of frames at another tier reads the machine's own disk 2ms
+     ✓ the command refuses a handed figure for a run of frames at another tier, before a folder is made or a page opened  637ms
+     ✓ stands in the command: where no figure is handed in, the machine's own disk is read by the capture's check, after the refusals in words and before a folder is cleared 1ms
+     × reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame 3606ms
+     ✓ refuses the whole preview of a take that enters one area only, and a file of another format name, each in words and with a code that is not 0  3029ms
+     × the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them 2699ms
+     × the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused 2721ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/tools/film.test.mjs [ tests/tools/film.test.mjs ]
+Error: ENOENT: no such file or directory, mkdtemp '/home/user/workspace/Swamp-Temple-Expedition/out/work/tests/film-XXXXXX'
+ ❯ tests/tools/film.test.mjs:299:19
+    297|
+    298| describe('a film of frames made by code', () => {
+    299|   const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-'…
+       |                   ^
+    300|   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+    301|   const fresh = (name, over = {}) => filmSettings(given({ folder: `out…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/tools/determinism.test.mjs > npm run determinism -- --scene world, on the built page > draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was
+AssertionError: expected 'determinism: nothing was drawn: dist/…' to match /the preset "start" is not built/
+
+- Expected:
+/the preset "start" is not built/
+
++ Received:
+"determinism: nothing was drawn: dist/ was built from the commit 11cefa86b19b91c6571a26c76e75ab182334b1a9, and the tree's head is the commit dc7941386f368cbe6ced8a2f2cdc139a14a25792. Build the site from the head (npm run build) and run this again.
+"
+
+ ❯ tests/tools/determinism.test.mjs:77:27
+     75|     } else {
+     76|       // No floor under the start on this tree: one line of why, and n…
+     77|       expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRES…
+       |                           ^
+     78|       expect(existsSync(record)).toBe(false);
+     79|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |pages| tests/tools/determinism.test.mjs > npm run determinism -- --scene world, on the built page > makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record
+AssertionError: expected 'determinism: nothing was drawn: dist/…' to match /the hands stand at the head and hide …/
+
+- Expected:
+/the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "start"\. At frame 3 of the take the page gives the hand "main" exactly the head's point|the preset "start" is not built/
+
++ Received:
+"determinism: nothing was drawn: dist/ was built from the commit 11cefa86b19b91c6571a26c76e75ab182334b1a9, and the tree's head is the commit dc7941386f368cbe6ced8a2f2cdc139a14a25792. Build the site from the head (npm run build) and run this again.
+"
+
+ ❯ tests/tools/determinism.test.mjs:90:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |pages| tests/tools/preset.test.mjs > npm run still, on the built page > makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0
+AssertionError: expected 'still: nothing was drawn: dist/ was b…' to match /the preset "start" is not built, so n…/
+
+- Expected:
+/the preset "start" is not built, so nothing is drawn or recorded of it\. \S/
+
++ Received:
+"still: nothing was drawn: dist/ was built from the commit 11cefa86b19b91c6571a26c76e75ab182334b1a9, and the tree's head is the commit dc7941386f368cbe6ced8a2f2cdc139a14a25792. Build the site from the head (npm run build) and run this again.
+"
+
+ ❯ tests/tools/preset.test.mjs:242:25
+    240|     const done = run(['--take', take, '--out', out]);
+    241|     expect(done.status).not.toBe(0);
+    242|     expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRESET…
+       |                         ^
+    243|     expect(existsSync(out)).toBe(false);
+    244|     expect(existsSync(out.replace(/\.png$/, '.json'))).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |pages| tests/tools/preset.test.mjs > npm run still, on the built page > makes a still of the world at a preset only where the page says the preset is built, and none where it does not
+AssertionError: expected 'still: nothing was drawn: dist/ was b…' to match /the preset "start" is not built, so n…/
+
+- Expected:
+/the preset "start" is not built, so nothing is drawn or recorded of it\. \S|the hands stand at the head and hide the place, so nothing is drawn or recorded of the preset "start"\. \S/
+
++ Received:
+"still: nothing was drawn: dist/ was built from the commit 11cefa86b19b91c6571a26c76e75ab182334b1a9, and the tree's head is the commit dc7941386f368cbe6ced8a2f2cdc139a14a25792. Build the site from the head (npm run build) and run this again.
+"
+
+ ❯ tests/tools/preset.test.mjs:262:27
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |pages| tests/tools/preset.test.mjs > npm run still, on the built page > makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear
+AssertionError: expected 'still: nothing was drawn: dist/ was b…' to match /the preset "start" is not built, so n…/
+
+- Expected:
+/the preset "start" is not built, so nothing is drawn or recorded of it\. \S/
+
++ Received:
+"still: nothing was drawn: dist/ was built from the commit 11cefa86b19b91c6571a26c76e75ab182334b1a9, and the tree's head is the commit dc7941386f368cbe6ced8a2f2cdc139a14a25792. Build the site from the head (npm run build) and run this again.
+"
+
+ ❯ tests/tools/preset.test.mjs:292:28
+    290|     } else {
+    291|       // No floor under the start on this tree: both frames are refuse…
+    292|       expect(clear.stderr).toMatch(new RegExp(`the preset "${START_PRE…
+       |                            ^
+    293|       expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRES…
+    294|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |pages| tests/tools/preset.test.mjs > npm run still, on the built page > still records the heavy test scene from its own take, flagged as a stand-in
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/tools/preset.test.mjs:317:25
+    315|     const out = join(scratch, 'own.png');
+    316|     const done = run(['--out', out]);
+    317|     expect(done.status).toBe(0);
+       |                         ^
+    318|     expect(done.stdout).toMatch(/STAND-IN: this is the heavy test scen…
+    319|     expect(existsSync(out)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |pages| tests/tools/seq.test.mjs > npm run seq -- --blockout --walk <file> --check, on the built page > reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame
+AssertionError: expected 'seq: nothing was drawn: dist/ was bui…' to match /the preset "start" is not built/
+
+- Expected:
+/the preset "start" is not built/
+
++ Received:
+"seq: nothing was drawn: dist/ was built from the commit 11cefa86b19b91c6571a26c76e75ab182334b1a9, and the tree's head is the commit dc7941386f368cbe6ced8a2f2cdc139a14a25792. Build the site from the head (npm run build) and run this again.
+"
+
+ ❯ tests/tools/seq.test.mjs:415:27
+    413|     } else {
+    414|       // No floor under the start on this tree: one line of why, and n…
+    415|       expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRES…
+       |                           ^
+    416|       expect(existsSync(join(folder, 'record.json'))).toBe(false);
+    417|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |pages| tests/tools/seq.test.mjs > npm run seq, a trial on the built page: from a take file to an encoded file > the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them
+AssertionError: expected 'seq: nothing was drawn: dist/ was bui…' to match /the preset "start" is not built/
+
+- Expected:
+/the preset "start" is not built/
+
++ Received:
+"seq: nothing was drawn: dist/ was built from the commit 11cefa86b19b91c6571a26c76e75ab182334b1a9, and the tree's head is the commit dc7941386f368cbe6ced8a2f2cdc139a14a25792. Build the site from the head (npm run build) and run this again.
+"
+
+ ❯ tests/tools/seq.test.mjs:491:27
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  |pages| tests/tools/seq.test.mjs > npm run seq, a trial on the built page: from a take file to an encoded file > the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused
+AssertionError: expected 'seq: nothing was drawn: dist/ was bui…' to match /the preset "start" is not built/
+
+- Expected:
+/the preset "start" is not built/
+
++ Received:
+"seq: nothing was drawn: dist/ was built from the commit 11cefa86b19b91c6571a26c76e75ab182334b1a9, and the tree's head is the commit dc7941386f368cbe6ced8a2f2cdc139a14a25792. Build the site from the head (npm run build) and run this again.
+"
+
+ ❯ tests/tools/seq.test.mjs:509:27
+    507|       expect(record.tier).toBe(settings.tier);
+    508|     } else {
+    509|       expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRES…
+       |                           ^
+    510|     }
+    511|     const bare = seq(['--motion', '--walk', file]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  4 failed | 43 passed (47)
+      Tests  9 failed | 725 passed | 2 skipped (736)
+   Start at  09:39:28
+   Duration  79.40s (transform 2.77s, setup 0ms, import 8.31s, tests 126.48s, environment 5ms)
+
+RC: 1

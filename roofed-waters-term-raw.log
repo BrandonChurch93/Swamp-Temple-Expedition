@@ -1,0 +1,22 @@
+WHO: look_builder
+WHEN: Fri Dec 11 02:41:20 MST 2026
+HEAD: 9d8287828c781776bdfb0891f068f84a18caeb56 (agent/look-roofed-waters-cases, working tree: 0 changed)
+COMMAND: npx tsc --noEmit -p .
+RC: 0
+COMMAND: node tools/parts.mjs --check (last line)
+parts: 24 stand-in, 322 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC: 0
+COMMAND: NO_COLOR=1 npx vitest run --reporter=default tests/world/roofed-waters.test.ts tests/world/built-rooms.test.ts tests/world/plain-water.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/world/plain-water.test.ts (4 tests) 308ms
+ ✓ |others| tests/world/roofed-waters.test.ts (8 tests) 39ms
+ ✓ |others| tests/world/built-rooms.test.ts (7 tests) 503ms
+
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+   Start at  09:41:26
+   Duration  2.37s (transform 2.32s, setup 0ms, import 5.24s, tests 850ms, environment 0ms)
+
+RC: 0

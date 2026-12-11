@@ -1,6 +1,6 @@
 # report.md of look_builder (branch agent/look-report; never merged anywhere; rewritten at each limit)
 
-TIME: 2:13 AM MT, Dec 11, 2026 (the clock).
+TIME: 2:42 AM MT, Dec 11, 2026 (the clock).
 
 HEAD: `95dd22f9ed35c459a757963925ec27d51528f131` on `agent/look-exposure-blend` (pushed 12:13 AM MT, Dec 9): item f alone, ONE commit over `main` `6bb9734b`; it is the head named FOR THE BATCH below; the whole four has NOT run on it. THE EARLIER HEAD, for the record: `57ce16776caa7c7bc95cec7d62eaf2dae5020f7c` on `agent/look-roof` (pushed 3:27 PM MT, Dec 8), in `main` by ancestry (MEASURED 12:11 AM, Dec 9), never rewritten. It is the earlier offered head `9c1c325eb79a8a8531c5a91908689c5fab6f3df0` (far-air step 2: `fog.byArea.1.skyScatter` 0.44 to 0.52; record part 99) plus, by `git merge` alone and by the lead's order of 2:55 PM MT: `02d49898f3e1ca9b0a97f7a69d624e2ca1e85d8e` of `agent/look-a` (NOT my commit: `config/look.json`: `water.roomSightOverM` 1.2 to 1.8, `water.roomSiltColour`, `water.roomSiltSun01` 0.45 to 0.28; `tests/world/pool.test.ts`: one bound and its comment), main `d9250b192a09ce22e698b2436b4bd9186127dd11` (batch 101) and main `28486090292a885ef3387c46a2139621610723cf`. No conflict, no hand edit. MEASURED by git against main `28486090`: `config/look.json` 7 lines each way (row 1's `skyScatter` and its note; the lines of the three room-water numbers), `tests/world/pool.test.ts` as in `02d49898`, the record's part 99 and its four looks; `src/world/air.ts` and the air cases as at `4a6b463c` (diff empty); the barred heads no ancestors. I drew, opened and tuned nothing of the flooded room's water.
 
@@ -33,6 +33,13 @@ FIRST: branch B changes what old tests prove and waits on its branch for the lea
 - The page, by code, one frame at each of two stands (the flooded room's foot, the side passage), main against A: every sha256 and every number the same. MEASURED. Without the lantern: not read, UNKNOWN.
 - The page file tests/core/page.test.mjs is perform's and was not run here.
 - Nothing is marked complete; the unit stays at 4.
+
+### After the lead's YES of 2:36 AM MT (note n4061)
+
+- The lead ruled YES at `dc7941386`, a narrow named exception; later changes to the seven old test files go to him.
+- Term 1: B is now `9d8287828c781776bdfb0891f068f84a18caeb56`: one case added to `tests/world/roofed-waters.test.ts` (43 in, 1 out; 8 cases) pins, with one line for each room, that the sheet as its scene hands it in is recorded by the look as built and drawn by the water of a room; three broken copies of each fail. tsc rc 0, parts check rc 0, 3 files 19 cases rc 0. MEASURED.
+- Term 2: tests/tools whole on `dc7941386`: 47 files, 725 green, 2 skipped, 9 red, one file not loaded, rc 1. All five gate files green. The reds (determinism 2, preset 4, seq 3) say this machine's dist/ is of an old commit; film.test.mjs lacks its scratch folder here. Not run again; on this head UNKNOWN. Detail in `roofed-waters.md`.
+- Term 3 waits for the helper's word that hero's sunken pieces stand on main.
 
 ## The note n4010 (Dec 11, 12:58 AM MT): the way on at every stand, landing to escape: paper `way-on.md`
 
@@ -574,7 +581,7 @@ THE STEPS (each one commit; trials first at rough, then FILM pairs beside S13, o
 
 ## What comes next
 
-- NOW: note n4030 handed in: `agent/look-roofed-waters` `c87cc63cf` (the two roofed waters as built sheets; 13 old cases red on it) and `agent/look-roofed-waters-cases` `dc7941386` (the old cases' edits, waiting for the lead's ruling); paper `roofed-waters.md`. Waiting for the ruling and the next word.
+- NOW: note n4030 ruled YES by the lead at `dc7941386`; B `agent/look-roofed-waters-cases` now `9d8287828` (the look's water surface pinned for each room); tests/tools whole run, gates green, 9 reds of this machine named. Waiting for the helper's word that hero's sunken pieces stand on main, then: merge main in, npm run parts, hand in the head.
 - ON PAPER for item f's turn (n3393 points 2 and 3; by reading alone, nothing drawn; written 1:51 AM MT, Dec 9): the touched files by git (`95dd22f9` over `6bb9734b`): `config/look.json`, `src/world/index.ts`, `src/world/look.ts`, `tests/world/exposure-blend.test.ts`. What the touched lines do: `exposureAt` returns the area's own number by an early return when `exposure.blendM` is not over 0 (the file has 0); the grade is given only where the eyes' area is an outside one (areas 1, 2, 2a, 3, 4: those with `fog_end_m`); the insides (5, 6, 7, 7a, 8, 9) take no grade, as before. The tier's name changes one thing in `src/world/index.ts` (the air's march steps); `exposureAt` reads no tier. And `exposure.byArea` holds 1 in all eleven rows on this head. Rows that draw the touched lines, BY THE VIEW'S UNIT (the eyes' own area is to be measured by code when my turn comes: UNKNOWN now): landing.test, boardwalk.test, boardwalk.look, crossing.test, crossing.walker, causeway.test, causeway.head, gate.test, alligator.test; hands.test UNKNOWN. Named to change: none of the 22. FORECAST, not measured: film pairs for 9 or 10 rows = 18 to 20 film stills at about 5 to 6 minutes = 90 to 120 minutes, to be split in two runs; the rough set's first still is timed first.
 - THE SPIDER'S LIT HAIR EDGE (the helper asks one line: is it mine): the surface row `surfaces.byName.spider-hair-and-fangs` in `config/look.json` and the hall's light are in my folders: MINE to change; the spider's shapes and hair cards are the creatures' builder's. Not looked at yet today (no work asked): whether the edge comes from the row, the hall's light or the cards is UNKNOWN until measured.
 - Every other item waits for a new note (n3075 point 7; n3081 point 7): the log run's far end, the spider's edge, the side room, the boardwalk, the crowns.
