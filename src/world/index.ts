@@ -15,6 +15,7 @@ import type { LookWithout } from '../core/look-hook.ts';
 import type { FrameRenderer, GradeNumbers, SampleContext } from '../core/renderer.ts';
 import type { WorldPicture } from '../core/standins.ts';
 import { configPaths } from './config-paths.ts';
+import { FlyingWater, sourceDrawn as lookDrawsSource } from './flying.ts';
 import { InsideAir, floorsOf, roomMurkOf } from './air.ts';
 import { InsideLook } from './inside.ts';
 import { lanternTimesAt, marchStepsOf, readLook, type LookNumbers, type Triple } from './look.ts';
@@ -123,6 +124,11 @@ export interface LookOut {
    * sheet alone, asked with the eyes at the sheet's own place (./water-drawn.ts).
    */
   surfaceOf(sheet: BuiltWater): boolean;
+  /**
+   * Whether the look draws a source of particles with its own line (./flying.ts): a word on the source alone, by
+   * the name of the surface it asks for. A source it answers false for stays the drawer's flat mesh.
+   */
+  sourceDrawn(source: unknown): boolean;
   /**
    * Every sheet or table of sheets that could not be read, with why: its surface keeps the look's own made grain.
    * And every built sheet of water of the picture set last that the look draws no surface for, by its part.
@@ -328,6 +334,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
   const openSkies = openSkiesOf(look, areas, directionToSun, sun);
   // The water that stands in a room (./pool.ts): the room's own mirror and the water's hue on what lies under it.
   const roomWater = new RoomWater(look, roundSides, inside.cones.length, inside.shafts);
+  // The water that flies (./flying.ts): the look's own line for the meshes of the sources of particles.
+  const flying = new FlyingWater(look);
   // The air of the rooms: the mist with the shafts in it, and the dust (./air.ts). It reads the fog's own drifting noise.
   const air = new InsideAir({ look, seed, shafts: inside.shafts, floors: floorsOf(facts.layout), noise: outside.noise, openings, steps: marchStepsOf(look.fog) });
   // The units' tables are read from the config whether or not sheets are bound, so that a cut that lacks one says so.
@@ -436,6 +444,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         const sunk = stands && !pooled ? stands : null;
         // A sheet of water that no room's water holds here wears a plain tone of water in the clean picture (first pass).
         const asSheetsWere = room && scene.picture ? roomWater.wearPlain(scene.group, scene.picture, stands !== null) : (): void => undefined;
+        // Water that flies in the room is drawn by the look's own line, in the room's light (./flying.ts).
+        const asSourcesWere = scene.picture ? flying.wear(scene.group, scene.picture.things) : (): void => undefined;
         // The light the lit pools of the room's water throw up on the roof and walls over it: none where no water stands.
         setThrown(outside.thrown, stands ? thrownPoolsOf(coneFactsOf(inside), stands, look.water.roomThrow01, THROWN_POOLS, look.water.roomThrowTint) : [], look.water.roomThrowM, look.water.roomThrowEveryM, look.water.underRippleTurnsPerS * ctx.time, look.water.roomThrowWall01);
         // The glow of the room's shafts in its mist, as a wet surface mirrors it: none in the view of the light, where no mist is laid.
@@ -454,6 +464,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           if (sky) scene.group.remove(sky);
           if (specks) scene.group.remove(specks);
           scene.group.remove(inside.rig);
+          asSourcesWere();
           asSheetsWere();
           asTheyWere();
           for (const o of dark) o.visible = true;
@@ -479,9 +490,12 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
       setThrown(outside.thrown, [], look.water.roomThrowM, look.water.roomThrowEveryM, 0);
       setGlow(outside.glow, [], [0, 0, 1, 0], look.inside.wetGlow01);
       outside.setGuest(scene.group);
+      // Water that flies under the open sky is drawn by the look's own line, in the sun and the sky (./flying.ts).
+      const asSourcesWere = scene.picture ? flying.wear(scene.group, scene.picture.things) : (): void => undefined;
       try {
         outside.drawSample(ctx);
       } finally {
+        asSourcesWere();
         outside.setGuest(null);
         for (const o of hidden) o.visible = true;
       }
@@ -495,6 +509,9 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
     },
     settled(): Promise<void> {
       return sheets ? sheets.settled() : Promise.resolve();
+    },
+    sourceDrawn(source: unknown): boolean {
+      return lookDrawsSource(source);
     },
     surfaceOf(sheet: BuiltWater): boolean {
       return sheetHasSurface(sheet, waterFacts, roomPartsAlone(sheet));
