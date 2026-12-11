@@ -1,0 +1,204 @@
+
+> swamp-temple-expedition@0.0.0 walk
+> node src/walk/run-walk.mjs --escape
+
+walk: out/work/walk/lists/escape-3-stops.json: preset `setback.escape.altar`, seed 1936, 2 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.altar` at [-0.100, -1.000, -45.900] after 1192 ticks: 19.87 s (0.33 min) at 60 ticks a second.
+walk: 1 set-backs, 6 cues, 4 steps of the table, 0 refused.
+walk: step 2 (wait) ended set back after 1028 ticks.
+walk: escape list `escape-3-stops`: a walker who stops, room 3; sha256 of its inputs 5a5f04abca96a55c6a3eca1b1103b7f74c6b0d468bf71987d288b7ba153a8337; 1 set-backs, the first at tick 1192 in step 2; his feet stood 1027 ticks; ended in `escape.altar` at tick 1192; PASS.
+walk: list in out/work/walk/lists/escape-3-stops.json; report in out/work/walk/escape-3-stops.report.json.
+walk: out/work/walk/lists/escape-3-turns-back.json: preset `setback.escape.altar`, seed 1936, 3 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.altar` at [-0.100, -1.000, -45.900] after 1192 ticks: 19.87 s (0.33 min) at 60 ticks a second.
+walk: 1 set-backs, 11 cues, 4 steps of the table, 0 refused.
+walk: step 3 (wait) ended set back after 759 ticks.
+walk: escape list `escape-3-turns-back`: a walker who turns back, room 3; sha256 of its inputs 035f565ab297d23ef240c2044cc1f3396085669b721c05a7e370ac11936b4d4c; 1 set-backs, the first at tick 1192 in step 3; his feet stood 759 ticks; ended in `escape.altar` at tick 1192; PASS.
+walk: list in out/work/walk/lists/escape-3-turns-back.json; report in out/work/walk/escape-3-turns-back.report.json.
+walk: out/work/walk/lists/escape-3-keeps-moving.json: preset `setback.escape.altar`, seed 1936, 3 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.farDoor` at [0.000, -2.200, -38.950] after 2177 ticks: 36.28 s (0.60 min) at 60 ticks a second.
+walk: 0 set-backs, 9 cues, 4 steps of the table, 0 refused.
+walk: escape list `escape-3-keeps-moving`: a walker who keeps moving, room 3; sha256 of its inputs ed51699f71a9cc291a76e8c3ce86cfa10615e3d53e5e29bfb06370a946167dc7; 0 set-backs; his feet stood 0 ticks; ended in `escape.farDoor` at tick 2177; PASS.
+walk: list in out/work/walk/lists/escape-3-keeps-moving.json; report in out/work/walk/escape-3-keeps-moving.report.json.
+walk: out/work/walk/lists/escape-4-stops.json: preset `setback.escape.farDoor`, seed 1936, 5 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.farDoor` at [0.000, -2.200, -38.950] after 2627 ticks: 43.78 s (0.73 min) at 60 ticks a second.
+walk: 1 set-backs, 10 cues, 5 steps of the table, 0 refused.
+walk: step 5 (wait) ended set back after 2101 ticks.
+walk: escape list `escape-4-stops`: a walker who stops, room 4; sha256 of its inputs b733dbf3c5f262dc011800be7183a4a7f89c56dd2b8df759501c51dbd8e304a0; 1 set-backs, the first at tick 2627 in step 5; his feet stood 2100 ticks; ended in `escape.farDoor` at tick 2627; PASS.
+walk: list in out/work/walk/lists/escape-4-stops.json; report in out/work/walk/escape-4-stops.report.json.
+walk: out/work/walk/lists/escape-4-turns-back.json: preset `setback.escape.farDoor`, seed 1936, 9 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.farDoor` at [0.000, -2.200, -38.950] after 2627 ticks: 43.78 s (0.73 min) at 60 ticks a second.
+walk: 1 set-backs, 19 cues, 6 steps of the table, 0 refused.
+walk: step 9 (wait) ended set back after 1574 ticks.
+walk: escape list `escape-4-turns-back`: a walker who turns back, room 4; sha256 of its inputs 3168e81936d46f638dba2ff7d8c89fa11f9cb469da520d5789857ea7603fa9cf; 1 set-backs, the first at tick 2627 in step 9; his feet stood 1573 ticks; ended in `escape.farDoor` at tick 2627; PASS.
+walk: list in out/work/walk/lists/escape-4-turns-back.json; report in out/work/walk/escape-4-turns-back.report.json.
+walk: out/work/walk/lists/escape-4-keeps-moving.json: preset `setback.escape.farDoor`, seed 1936, 6 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.stairTop` at [0.000, 0.000, -28.600] after 4029 ticks: 67.15 s (1.12 min) at 60 ticks a second.
+walk: 0 set-backs, 17 cues, 5 steps of the table, 0 refused.
+walk: escape list `escape-4-keeps-moving`: a walker who keeps moving, room 4; sha256 of its inputs cda0c16f5f7969292b419ad005d7a346328fa0cb11f991501fb4ddb7b2c36d7a; 0 set-backs; his feet stood 0 ticks; ended in `escape.stairTop` at tick 4029; PASS.
+walk: list in out/work/walk/lists/escape-4-keeps-moving.json; report in out/work/walk/escape-4-keeps-moving.report.json.
+walk: out/work/walk/lists/escape-5-stops.json: preset `setback.escape.stairTop`, seed 1936, 2 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.stairTop` at [0.000, 0.000, -28.600] after 2675 ticks: 44.58 s (0.74 min) at 60 ticks a second.
+walk: 1 set-backs, 16 cues, 7 steps of the table, 0 refused.
+walk: step 2 (wait) ended set back after 2007 ticks.
+walk: escape list `escape-5-stops`: a walker who stops, room 5; sha256 of its inputs 40d40951aa571936e42b81b20f71a6b6fa6e7f4b1e39dbf7d5cecaf4bac21210; 1 set-backs, the first at tick 2675 in step 2; his feet stood 2006 ticks; ended in `escape.stairTop` at tick 2675; PASS.
+walk: list in out/work/walk/lists/escape-5-stops.json; report in out/work/walk/escape-5-stops.report.json.
+walk: out/work/walk/lists/escape-5-turns-back.json: preset `setback.escape.stairTop`, seed 1936, 3 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.stairTop` at [0.000, 0.000, -28.600] after 2675 ticks: 44.58 s (0.74 min) at 60 ticks a second.
+walk: 1 set-backs, 27 cues, 7 steps of the table, 0 refused.
+walk: step 3 (wait) ended set back after 1338 ticks.
+walk: escape list `escape-5-turns-back`: a walker who turns back, room 5; sha256 of its inputs 786d496f18d85711274420f8ae03c28f8c943ac1e2216fda686ee7f1d1ad0bd6; 1 set-backs, the first at tick 2675 in step 3; his feet stood 1338 ticks; ended in `escape.stairTop` at tick 2675; PASS.
+walk: list in out/work/walk/lists/escape-5-turns-back.json; report in out/work/walk/escape-5-turns-back.report.json.
+walk: out/work/walk/lists/escape-5-keeps-moving.json: preset `setback.escape.stairTop`, seed 1936, 1 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.hallDoor` at [0.000, 0.000, -13.000] after 5348 ticks: 89.13 s (1.49 min) at 60 ticks a second.
+walk: 0 set-backs, 25 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-5-keeps-moving`: a walker who keeps moving, room 5; sha256 of its inputs 12231231c31e4789bb7705a0d3197770aa18635be76d7e542e00bf31fcc77e97; 0 set-backs; his feet stood 0 ticks; ended in `escape.hallDoor` at tick 5348; PASS.
+walk: list in out/work/walk/lists/escape-5-keeps-moving.json; report in out/work/walk/escape-5-keeps-moving.report.json.
+walk: out/work/walk/lists/escape-6-stops.json: preset `setback.escape.hallDoor`, seed 1936, 3 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.hallDoor` at [0.000, 0.000, -13.000] after 2058 ticks: 34.30 s (0.57 min) at 60 ticks a second.
+walk: 1 set-backs, 11 cues, 6 steps of the table, 0 refused.
+walk: step 3 (wait) ended set back after 1540 ticks.
+walk: escape list `escape-6-stops`: a walker who stops, room 6; sha256 of its inputs f3cf08d3c4343b5f9ff408d3b1062efb1b2464fc39a94432d7748a00f93929d7; 1 set-backs, the first at tick 2058 in step 3; his feet stood 1539 ticks; ended in `escape.hallDoor` at tick 2058; PASS.
+walk: list in out/work/walk/lists/escape-6-stops.json; report in out/work/walk/escape-6-stops.report.json.
+walk: out/work/walk/lists/escape-6-turns-back.json: preset `setback.escape.hallDoor`, seed 1936, 5 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.hallDoor` at [0.000, 0.000, -13.000] after 2058 ticks: 34.30 s (0.57 min) at 60 ticks a second.
+walk: 1 set-backs, 20 cues, 6 steps of the table, 0 refused.
+walk: step 5 (wait) ended set back after 1021 ticks.
+walk: escape list `escape-6-turns-back`: a walker who turns back, room 6; sha256 of its inputs deed98a28c89935c2ffc8de7065c9bc915add3599adf526b017b12aae67b94a5; 1 set-backs, the first at tick 2058 in step 5; his feet stood 1021 ticks; ended in `escape.hallDoor` at tick 2058; PASS.
+walk: list in out/work/walk/lists/escape-6-turns-back.json; report in out/work/walk/escape-6-turns-back.report.json.
+walk: out/work/walk/lists/escape-6-keeps-moving.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 4418 ticks: 73.63 s (1.23 min) at 60 ticks a second.
+walk: 0 set-backs, 22 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-6-keeps-moving`: a walker who keeps moving, room 6; sha256 of its inputs 7f365185c41f0726d39296ec5326df4863a5810abac66d766910d1bc44ba253a; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 4418; PASS.
+walk: list in out/work/walk/lists/escape-6-keeps-moving.json; report in out/work/walk/escape-6-keeps-moving.report.json.
+walk: out/work/walk/lists/escape-doorway-4.json: preset `setback.escape.altar`, seed 1936, 5 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.farDoor` at [0.000, -2.200, -38.950] after 2568 ticks: 42.80 s (0.71 min) at 60 ticks a second.
+walk: 1 set-backs, 13 cues, 10 steps of the table, 0 refused.
+walk: step 5 (wait) ended set back after 2032 ticks.
+walk: escape list `escape-doorway-4`: a walker who turns back through a doorway, room 4; sha256 of its inputs 7c969b5438ee0374cc2b0c11078755e32b68ec898b5ce1ad4b0ec8dbe7a1bd62; 1 set-backs, the first at tick 2568 in step 5; his feet stood 2031 ticks; ended in `escape.farDoor` at tick 2568; PASS.
+walk: list in out/work/walk/lists/escape-doorway-4.json; report in out/work/walk/escape-doorway-4.report.json.
+walk: out/work/walk/lists/escape-doorway-5.json: preset `setback.escape.farDoor`, seed 1936, 10 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.stairTop` at [0.000, 0.000, -28.600] after 3060 ticks: 51.00 s (0.85 min) at 60 ticks a second.
+walk: 1 set-backs, 21 cues, 8 steps of the table, 0 refused.
+walk: step 10 (wait) ended set back after 1997 ticks.
+walk: escape list `escape-doorway-5`: a walker who turns back through a doorway, room 5; sha256 of its inputs 186c17033a44f8542033065be9b3411c201b47f320cd4891f20ff84ad2b32092; 1 set-backs, the first at tick 3060 in step 10; his feet stood 1996 ticks; ended in `escape.stairTop` at tick 3060; PASS.
+walk: list in out/work/walk/lists/escape-doorway-5.json; report in out/work/walk/escape-doorway-5.report.json.
+walk: out/work/walk/lists/escape-doorway-6.json: preset `setback.escape.stairTop`, seed 1936, 5 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.hallDoor` at [0.000, 0.000, -13.000] after 3394 ticks: 56.57 s (0.94 min) at 60 ticks a second.
+walk: 1 set-backs, 29 cues, 14 steps of the table, 0 refused.
+walk: step 5 (wait) ended set back after 1952 ticks.
+walk: escape list `escape-doorway-6`: a walker who turns back through a doorway, room 6; sha256 of its inputs 5238fa4ed6027f8c301af3a76e7d6face41065557311075f150d3728a297ed7b; 1 set-backs, the first at tick 3394 in step 5; his feet stood 1951 ticks; ended in `escape.hallDoor` at tick 3394; PASS.
+walk: list in out/work/walk/lists/escape-doorway-6.json; report in out/work/walk/escape-doorway-6.report.json.
+walk: out/work/walk/lists/escape-round-door-00.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1108 ticks: 18.47 s (0.31 min) at 60 ticks a second.
+walk: 0 set-backs, 22 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-00`: a walker who heads for the last gap of the round door, place 0, -1.0 m from the corridor's middle; sha256 of its inputs 96699c062ed8b94e4340281e22eaf7e591084b8e89a432cd7dde029d1586c7ef; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1108; PASS.
+walk: list in out/work/walk/lists/escape-round-door-00.json; report in out/work/walk/escape-round-door-00.report.json.
+walk: out/work/walk/lists/escape-round-door-01.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1114 ticks: 18.57 s (0.31 min) at 60 ticks a second.
+walk: 0 set-backs, 22 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-01`: a walker who heads for the last gap of the round door, place 1, -0.9 m from the corridor's middle; sha256 of its inputs 3340e7073219fcb25826d80aa9a20d919193724d34ef040d4ba6705a755c6234; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1114; PASS.
+walk: list in out/work/walk/lists/escape-round-door-01.json; report in out/work/walk/escape-round-door-01.report.json.
+walk: out/work/walk/lists/escape-round-door-02.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1125 ticks: 18.75 s (0.31 min) at 60 ticks a second.
+walk: 0 set-backs, 22 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-02`: a walker who heads for the last gap of the round door, place 2, -0.8 m from the corridor's middle; sha256 of its inputs 5eaece71c5bf278fdeeea80ffa94f28aa07ebead31f572fd2929fda2562721aa; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1125; PASS.
+walk: list in out/work/walk/lists/escape-round-door-02.json; report in out/work/walk/escape-round-door-02.report.json.
+walk: out/work/walk/lists/escape-round-door-03.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1137 ticks: 18.95 s (0.32 min) at 60 ticks a second.
+walk: 0 set-backs, 22 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-03`: a walker who heads for the last gap of the round door, place 3, -0.7 m from the corridor's middle; sha256 of its inputs 83557a347f5b7b7ddb525ab8d4b5a49bbbb15a1e7cb1ded1590e3442debb6b41; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1137; PASS.
+walk: list in out/work/walk/lists/escape-round-door-03.json; report in out/work/walk/escape-round-door-03.report.json.
+walk: out/work/walk/lists/escape-round-door-04.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1149 ticks: 19.15 s (0.32 min) at 60 ticks a second.
+walk: 0 set-backs, 23 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-04`: a walker who heads for the last gap of the round door, place 4, -0.6 m from the corridor's middle; sha256 of its inputs c28b028463dcca33285772ac7fc49ee197661708713dfc69f87a2b191945e4ef; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1149; PASS.
+walk: list in out/work/walk/lists/escape-round-door-04.json; report in out/work/walk/escape-round-door-04.report.json.
+walk: out/work/walk/lists/escape-round-door-05.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1162 ticks: 19.37 s (0.32 min) at 60 ticks a second.
+walk: 0 set-backs, 23 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-05`: a walker who heads for the last gap of the round door, place 5, -0.5 m from the corridor's middle; sha256 of its inputs 602b88b32af304ade9024e4c56b8015d5d7e7f9bfdc1719f321ce0bb3b4f0449; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1162; PASS.
+walk: list in out/work/walk/lists/escape-round-door-05.json; report in out/work/walk/escape-round-door-05.report.json.
+walk: out/work/walk/lists/escape-round-door-06.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1174 ticks: 19.57 s (0.33 min) at 60 ticks a second.
+walk: 0 set-backs, 23 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-06`: a walker who heads for the last gap of the round door, place 6, -0.4 m from the corridor's middle; sha256 of its inputs 7b3ce952f2a63cac678d6ca19ae18c2bca5f699864054ba7744d85e531961f45; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1174; PASS.
+walk: list in out/work/walk/lists/escape-round-door-06.json; report in out/work/walk/escape-round-door-06.report.json.
+walk: out/work/walk/lists/escape-round-door-07.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1188 ticks: 19.80 s (0.33 min) at 60 ticks a second.
+walk: 0 set-backs, 23 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-07`: a walker who heads for the last gap of the round door, place 7, -0.3 m from the corridor's middle; sha256 of its inputs 014a1b52aa3dbe30b8424e7d1d8bdda289dd9063448a78041c325b63a6658128; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1188; PASS.
+walk: list in out/work/walk/lists/escape-round-door-07.json; report in out/work/walk/escape-round-door-07.report.json.
+walk: out/work/walk/lists/escape-round-door-08.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1201 ticks: 20.02 s (0.33 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-08`: a walker who heads for the last gap of the round door, place 8, -0.2 m from the corridor's middle; sha256 of its inputs 73b8de2f21442c81e91a3a658fa0fd093da810bb7b9d0bd6144a00a033fa52d0; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1201; PASS.
+walk: list in out/work/walk/lists/escape-round-door-08.json; report in out/work/walk/escape-round-door-08.report.json.
+walk: out/work/walk/lists/escape-round-door-09.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1214 ticks: 20.23 s (0.34 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-09`: a walker who heads for the last gap of the round door, place 9, -0.1 m from the corridor's middle; sha256 of its inputs 8370b2d9b9142cabd2401a3c11ff36467ba734c3b2e02dda62b5e1cd2b9464a8; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1214; PASS.
+walk: list in out/work/walk/lists/escape-round-door-09.json; report in out/work/walk/escape-round-door-09.report.json.
+walk: out/work/walk/lists/escape-round-door-10.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1226 ticks: 20.43 s (0.34 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-10`: a walker who heads for the last gap of the round door, place 10, 0.0 m from the corridor's middle; sha256 of its inputs c867ab4dbc373692c3442e11a913863919b0d6a34c2e6fc28591555fb4e96609; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1226; PASS.
+walk: list in out/work/walk/lists/escape-round-door-10.json; report in out/work/walk/escape-round-door-10.report.json.
+walk: out/work/walk/lists/escape-round-door-11.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1223 ticks: 20.38 s (0.34 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-11`: a walker who heads for the last gap of the round door, place 11, 0.1 m from the corridor's middle; sha256 of its inputs 1bd710a12b79cd63be97226fd2a4a89a212a1bfb00db6aa06c98c1be202adff0; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1223; PASS.
+walk: list in out/work/walk/lists/escape-round-door-11.json; report in out/work/walk/escape-round-door-11.report.json.
+walk: out/work/walk/lists/escape-round-door-12.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1219 ticks: 20.32 s (0.34 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-12`: a walker who heads for the last gap of the round door, place 12, 0.2 m from the corridor's middle; sha256 of its inputs 42fb63d05cc186a92111716c2c0f864c1f7f6c6298ed3f1d83f1f617483fb568; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1219; PASS.
+walk: list in out/work/walk/lists/escape-round-door-12.json; report in out/work/walk/escape-round-door-12.report.json.
+walk: out/work/walk/lists/escape-round-door-13.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1215 ticks: 20.25 s (0.34 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-13`: a walker who heads for the last gap of the round door, place 13, 0.3 m from the corridor's middle; sha256 of its inputs c641f42a0735e2fcb85defb4f66661e469bc7640f359ba15efc5be3c0ded5041; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1215; PASS.
+walk: list in out/work/walk/lists/escape-round-door-13.json; report in out/work/walk/escape-round-door-13.report.json.
+walk: out/work/walk/lists/escape-round-door-14.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1212 ticks: 20.20 s (0.34 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-14`: a walker who heads for the last gap of the round door, place 14, 0.4 m from the corridor's middle; sha256 of its inputs 475fa4530519bbce7d4a87cca67b2563daf26f535c1d444f895447417172cf05; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1212; PASS.
+walk: list in out/work/walk/lists/escape-round-door-14.json; report in out/work/walk/escape-round-door-14.report.json.
+walk: out/work/walk/lists/escape-round-door-15.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1208 ticks: 20.13 s (0.34 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-15`: a walker who heads for the last gap of the round door, place 15, 0.5 m from the corridor's middle; sha256 of its inputs 73cd23fff829dca8bba91b581469feaa89233434643d8fb1afc7b472c5956975; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1208; PASS.
+walk: list in out/work/walk/lists/escape-round-door-15.json; report in out/work/walk/escape-round-door-15.report.json.
+walk: out/work/walk/lists/escape-round-door-16.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1205 ticks: 20.08 s (0.33 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-16`: a walker who heads for the last gap of the round door, place 16, 0.6 m from the corridor's middle; sha256 of its inputs a0d01704039a557136873e120b595bf228cef38423df5f925bc1c35e5e69f640; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1205; PASS.
+walk: list in out/work/walk/lists/escape-round-door-16.json; report in out/work/walk/escape-round-door-16.report.json.
+walk: out/work/walk/lists/escape-round-door-17.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1202 ticks: 20.03 s (0.33 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-17`: a walker who heads for the last gap of the round door, place 17, 0.7 m from the corridor's middle; sha256 of its inputs 6d8255ce40c21636a1562ce1b2bbfda7333f1d40fb58efd4ba857424307a0bc3; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1202; PASS.
+walk: list in out/work/walk/lists/escape-round-door-17.json; report in out/work/walk/escape-round-door-17.report.json.
+walk: out/work/walk/lists/escape-round-door-18.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1200 ticks: 20.00 s (0.33 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-18`: a walker who heads for the last gap of the round door, place 18, 0.8 m from the corridor's middle; sha256 of its inputs 30962f18897b9966965eb22c9514906da9e54834278ed7589bbbb3f620665edb; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1200; PASS.
+walk: list in out/work/walk/lists/escape-round-door-18.json; report in out/work/walk/escape-round-door-18.report.json.
+walk: out/work/walk/lists/escape-round-door-19.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1199 ticks: 19.98 s (0.33 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-19`: a walker who heads for the last gap of the round door, place 19, 0.9 m from the corridor's middle; sha256 of its inputs 03b3d9d8f787eb978bc9743ddcb89189e81f1a0ebdb8c2d79974b14cd338ab02; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1199; PASS.
+walk: list in out/work/walk/lists/escape-round-door-19.json; report in out/work/walk/escape-round-door-19.report.json.
+walk: out/work/walk/lists/escape-round-door-20.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1200 ticks: 20.00 s (0.33 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-20`: a walker who heads for the last gap of the round door, place 20, 1.0 m from the corridor's middle; sha256 of its inputs c331f7237625b2fb9801c610a8fc6cb444e89f1f00c5e94625385150b69282fd; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1200; PASS.
+walk: list in out/work/walk/lists/escape-round-door-20.json; report in out/work/walk/escape-round-door-20.report.json.
+walk: out/work/walk/lists/escape-round-door-rolls.json: preset `setback.escape.hallDoor`, seed 1936, 7 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `escape.forecourt` at [-1.250, 0.000, 0.400] after 1226 ticks: 20.43 s (0.34 min) at 60 ticks a second.
+walk: 0 set-backs, 24 cues, 7 steps of the table, 0 refused.
+walk: escape list `escape-round-door-rolls`: a walker who comes down the log run and heads for the last gap of the round door; sha256 of its inputs 3366451f4bb14b1100da3e8b8862f036609df0875ad8764d3120c8b2b3c751ba; the door (`gate.round-stone-door`) moved in 971 of the 1112 ticks in which his feet were in the log run (z -13 to -1), from tick 74 with his feet at z -12.140 to tick 1044 with his feet at z -1.149, 2.600 m across; in 0 ticks with his feet outside it before he was through, and back in 0; 0 set-backs; his feet stood 0 ticks; ended in `escape.forecourt` at tick 1226; PASS.
+walk: list in out/work/walk/lists/escape-round-door-rolls.json; report in out/work/walk/escape-round-door-rolls.report.json.
+walk: the escape lists: 4 rooms, each with a walker who stops, one who turns back and one who keeps moving; 3 doorways; 21 places at the round door, 0.1 m apart; held (o) or not (x), in their order: stops oooo, turns back oooo, keeps moving oooo, doorway ooo, round door ooooooooooooooooooooo.
+walk: the escape lists: the round door, measured from the world: the corridor's walls end at z -1; the last gap is 0.5 m wide, its middle at x -1.25; PASS.
+walk: the escape lists: the door's roll, one list more: the round door moved in 971 of the 1112 ticks in which his feet were in the log run; PASS.
+RC 0 WALL 78 s
