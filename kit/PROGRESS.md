@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch114 is on `main`; batch115 is not cut.
+- Open step: batches: batch115 is on `main`; batch116 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3126,6 +3126,7 @@ none
 - Dec 11, 2026, 5:53 AM MT: Landed, by addendum 019: batch 112, agent/walk-live 3eb6390bc merged into main: walk's person keeps the take's way and takes it up again when behind
 - Dec 11, 2026, 5:53 AM MT: Landed, by addendum 019: batch 113, agent/hands-messages-built 196ad8801 merged into main: hands' row of the pick-up messages reads built by code, first pass, unjudged
 - Dec 11, 2026, 5:54 AM MT: Landed, by addendum 019: batch 114, agent/walk-harness-wide 4ddc05635 merged into main: walk's harness page widened; the harness page only, no expectation changed
+- Dec 11, 2026, 5:54 AM MT: Landed, by addendum 019: batch 115, agent/roomwater-rising-more 4b0b01740 merged into main: room waters' additions to the escape test's parts case: four lines in, none out
 
 ## From planning (Dec 1, 2026)
 
