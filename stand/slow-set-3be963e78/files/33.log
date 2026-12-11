@@ -1,0 +1,22 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/creatures/alligator-judged.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+[90mstdout[2m | tests/creatures/alligator-judged.test.ts[2m > [22m[2mthe alligator at the judged tick of the broken end[2m > [22m[2mis judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look
+[22m[39malligator, judged tick: 479 (7.983 s after the preset); the row is ticks 472 to 493, the walker's stop ticks 0 to 479, both ticks 472 to 479; of the skin's points 0.73732 show from S02 and 0.62009 show from LOOK.
+
+[90mstdout[2m | tests/creatures/alligator-judged.test.ts[2m > [22m[2mthe alligator at the judged tick of the broken end[2m > [22m[2mlies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under
+[22m[39malligator, judged: dry points 1076; all of them show right of the deck (x over 0.7000000000000003) from the cameras of S02 and LOOK (views boardwalk.test, boardwalk.look) from tick 472 (7.87 s) to tick 493 (8.22 s) after the preset; of the whole skin 83.1 and 76.2 percent show at the last of them.
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/alligator-judged.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 33689[2mms[22m[39m
+     [33m[2m✓[22m[39m is judged at the tick of the row and of the walker's stop at which most of its skin shows from the camera of the look [33m 13227[2mms[22m[39m
+     [33m[2m✓[22m[39m lies afloat right of the deck, its eye bumps, nostrils and scute tips in the frame and in view from both cameras, before it slides under [33m 20458[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 10:21:14
+[2m   Duration [22m 34.76s[2m (transform 422ms, setup 0ms, import 891ms, tests 33.69s, environment 0ms)[22m
+

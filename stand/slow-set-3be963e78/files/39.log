@@ -1,0 +1,37 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/perform/person.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+[90mstdout[2m | src/perform/person.test.ts[2m > [22m[2mthe whole take held to the limits of a person[2m > [22m[2mnames the numbers it takes and where each is read
+[22m[39ma person's limits, the numbers (config/showcase.json): eyes standing 1.650 m (walk.eyeHeightM); the lowered head of a desktop 0.600 m (engine.desktopLoweredHeadM); a duck 0.750 m (performer.build.duckM), so a head that ducks and goes no lower stands at 0.900 m; an arm 0.700 m from the shoulder to the hand (units.logrun.build.armStepLengths x walk.stepLengthM); a shoulder 0.190 m to the side, 0.050 m behind and 0.200 m under the eyes (hands.build.arm); so a hand is at the most 0.896 m from the point between the shoulders; a hand is never under the floor he stands on (0 m in the rig's frame).
+a person's limits, the take as it is (41152 ticks, 189 acts of the table): the head 0.596 to 1.674 m over his floor; a hand -0.031 m over it at the least; a hand 1.280 m from the point between the shoulders at the most.
+
+[90mstdout[2m | src/perform/person.test.ts[2m > [22m[2mthe whole take held to the limits of a person[2m > [22m[2mis the take itself where no limit is laid on it, and a limit that moves nothing loses nothing
+[22m[39ma person's limits, none: 0 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+
+[90mstdout[2m | src/perform/person.test.ts[2m > [22m[2mthe whole take held to the limits of a person[2m > [22m[2msays for a person who crouches which acts the three limits together take
+[22m[39ma person's limits, a person who crouches (the head no lower than 0.600 m, a hand over his floor, the reach 0.896 m), at the last play: 599 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+a person's limits, a person who crouches (the head no lower than 0.600 m, a hand over his floor, the reach 0.896 m): 0 act(s) lost, each with its own ticks then left free: none; the search ended: every act came.
+
+[90mstdout[2m | src/perform/person.test.ts[2m > [22m[2mthe whole take held to the limits of a person[2m > [22m[2msays for a person who ducks and goes no lower which acts the three limits together take
+[22m[39ma person's limits, a person who ducks and goes no lower (the head no lower than 0.900 m, a hand over his floor, the reach 0.896 m), at the last play: 1020 ticks moved by the limit; 189 of the take's 189 acts come in their turn; none is lost; the play ends in `escape.away` with 0 set-backs and 0 refused.
+a person's limits, a person who ducks and goes no lower (the head no lower than 0.900 m, a hand over his floor, the reach 0.896 m): 0 act(s) lost, each with its own ticks then left free: none; the search ended: every act came.
+
+[90mstdout[2m | src/perform/person.test.ts[2m > [22m[2mthe whole take held to the limits of a person[2m > [22m[2msays for a person who stands upright all the way which acts the three limits together take
+[22m[39ma person's limits, a person who never bends (the head no lower than 1.650 m, a hand over his floor, the reach 0.896 m), at the last play: 15603 ticks moved by the limit; 46 of the take's 189 acts come in their turn; the first lost: `gate.socket:fit:disc` (the take has it at tick 13257, in `gate.fitted`); the play ends in `gate.backShallows` with 0 set-backs and 0 refused.
+a person's limits, a person who never bends (the head no lower than 1.650 m, a hand over his floor, the reach 0.896 m): 1 act(s) lost, each with its own ticks then left free: `gate.socket:fit:disc` (tick 13257, in `gate.fitted`); the search ended: an act stays lost with its own ticks free.
+
+ [32m✓[39m [30m[43m others [49m[39m src/perform/person.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 175834[2mms[22m[39m
+     [33m[2m✓[22m[39m is the take itself where no limit is laid on it, and a limit that moves nothing loses nothing [33m 24493[2mms[22m[39m
+     [33m[2m✓[22m[39m says for a person who crouches which acts the three limits together take [33m 24193[2mms[22m[39m
+     [33m[2m✓[22m[39m says for a person who ducks and goes no lower which acts the three limits together take [33m 24143[2mms[22m[39m
+     [33m[2m✓[22m[39m says for a person who stands upright all the way which acts the three limits together take [33m 65478[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 10:24:24
+[2m   Duration [22m 177.80s[2m (transform 995ms, setup 0ms, import 1.78s, tests 175.83s, environment 0ms)[22m
+

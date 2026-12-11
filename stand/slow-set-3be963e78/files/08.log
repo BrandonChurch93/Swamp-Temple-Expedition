@@ -1,0 +1,16 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/desk-run.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/desk-run.test.mjs [2m([22m[2m2 tests[22m[2m)[22m[33m 131187[2mms[22m[39m
+     [33m[2m✓[22m[39m a thing let go out of reach has no place, is not drawn and gets no words, and is back where its returnsTo says after messages.returnSeconds, drawn again, where a hand takes it [33m 58416[2mms[22m[39m
+     [33m[2m✓[22m[39m the stone disc set down within reach gets no words while he cuts beside it, and its words messages.dropSeconds after the cut, above it, drawn by the drawer [33m 49474[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 09:49:36
+[2m   Duration [22m 133.11s[2m (transform 688ms, setup 0ms, import 1.65s, tests 131.19s, environment 0ms)[22m
+

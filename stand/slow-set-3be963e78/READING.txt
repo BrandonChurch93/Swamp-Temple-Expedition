@@ -1,0 +1,82 @@
+WHO perform_builder. THE SLOW SET ON main 3be963e789e60591a30eec339371a38d32f0c140 (tree f388fe182ffaaedc9c73d0d0e229189e67a499b7), n4029; read 4:35 AM MT Dec 11. MEASURED here unless marked. Nothing mended, nothing judged, nothing run twice.
+THE WAY: file by file in the list's order, each by `npm test -- <file>`, no switch and no variable set by me. Made ready as the deputy's note words it: npm ci, npm run build -- --mode working, tsc; no take made. EVERY FILE RAN ON THAT ONE BUILD (mode working).
+Began 1:56:24 AM (first file 1:57:07). STOPPED on the deputy's word (n4092) at 4:28:19 AM: 56 of 57 files had ended; file 57, tests/hands/route-hands.test.ts, was cut by the stop 13 s after it began: no result (STOPPED.txt).
+Slip 63: my script ended itself after file 51 (the list gives "UNKNOWN s" there); 3:50:47 to 4:02:44 AM nothing ran; file 51's exit code was not caught (its own log: 4 passed of 4); files 52 to 56 by probe/slow-set-rest.sh. No file ran twice.
+Wall time from the start to the stop: 9,115 s, of it 717 s with nothing running (slip 63) and 43 s of making ready.
+Least free disk 944 MB; least memory avail 3,388 MB; oom_kill 5 first and last; under 300 MB: no. After the stop: 0 processes alive, status clean, free disk 1,431 MB, memory disk free 3,979 MB.
+The disk: out/work/test-site of the red file 10 is left by the project's reporter (about 1,016 MB); not removed by me.
+Neither red's fault names a take or the build's mode: by n4034 none was run a second time.
+
+FILES: 54 passed of 57; 2 red.
+CASES: 727 passed of 729; 2 failed; 0 neither (skipped, expected to fail or the like), by the count line of each file summed.
+Seconds of the files summed: 8339 s in 55 rows (the list sums 8913 s over the files it gives a number).
+MORE THAN TWICE ITS LISTED SECONDS: src/walk/boats.test.ts: 79 s (listed 25 s), green
+
+THE REDS, each case by its title and its first fault line:
+- file 10 tests/core/site.test.mjs
+    case: tests/core/site.test.mjs > the built site carries only what the page reads > holds none of the config's notes, quoted words or addresses of a service, but for the keys a folder's code reads
+    first fault line: AssertionError: assets/world-CHV5XyRY.js: expected 'import{$ as e,A as t,At as n,B as r,B…' not to match /Brandon/i
+    at: ❯ tests/core/site.test.mjs:235:121
+- file 38 src/scenes/causeway/sample/head.test.ts
+    case: src/scenes/causeway/sample/head.test.ts > the sample causeway head: what no eye of the walker sees > was thinned at the heaviest tier alone, from the walk's own ground as it is today, with nothing in sight moved
+    first fault line: AssertionError: expected [ Array(1) ] to deeply equal []
+    at: ❯ src/scenes/causeway/sample/head.test.ts:1326:42
+
+EVERY FILE, in the list's order:
+01  RC 0  1054 s (listed 1181 s)  tests/core/page.test.mjs  [Tests 83 passed (83)]  01:57:07 to 02:14:41  green  2162
+02  RC 0  597 s (listed 603 s)  src/perform/whole.test.ts  [Tests 134 passed (134)]  02:14:41 to 02:24:38  green  2161
+03  RC 0  370 s (listed 487 s)  tests/tools/determinism.test.mjs  [Tests 3 passed (3)]  02:24:38 to 02:30:48  green  2161
+04  RC 0  356 s (listed 363 s)  tests/hands/reading-places.test.mjs  [Tests 1 passed (1)]  02:30:48 to 02:36:44  green  2158
+05  RC 0  247 s (listed 325 s)  tests/tools/preset.test.mjs  [Tests 19 passed (19)]  02:36:44 to 02:40:51  green  2158
+06  RC 0  251 s (listed 308 s)  tests/tools/seq.test.mjs  [Tests 32 passed (32)]  02:40:51 to 02:45:02  green  2158
+07  RC 0  274 s (listed 276 s)  tests/creatures/whole-take.test.ts  [Tests 24 passed (24)]  02:45:02 to 02:49:36  green  2158
+08  RC 0  133 s (listed 192 s)  tests/hands/desk-run.test.mjs  [Tests 2 passed (2)]  02:49:36 to 02:51:50  green  2158
+09  RC 0  152 s (listed 190 s)  tests/hands/page.test.mjs  [Tests 3 passed (3)]  02:51:50 to 02:54:22  green  2158
+10  RC 1  128 s (listed 162 s)  tests/core/site.test.mjs  [Tests 1 failed | 14 passed (15)]  02:54:22 to 02:56:30  RED  1142
+11  RC 0  128 s (listed 153 s)  tests/hands/dropped-emulator.test.mjs  [Tests 1 passed (1)]  02:56:30 to 02:58:38  green  1482
+12  RC 0  117 s (listed 142 s)  tests/hands/emulator.test.mjs  [Tests 1 passed (1)]  02:58:38 to 03:00:35  green  1482
+13  RC 0  124 s (listed 141 s)  tests/hands/lost-emulator.test.mjs  [Tests 1 passed (1)]  03:00:35 to 03:02:39  green  1482
+14  RC 0  118 s (listed 138 s)  tests/hands/disc-emulator.test.mjs  [Tests 1 passed (1)]  03:02:39 to 03:04:37  green  1482
+15  RC 0  118 s (listed 135 s)  tests/hands/arrive-emulator.test.mjs  [Tests 1 passed (1)]  03:04:37 to 03:06:35  green  1482
+16  RC 0  128 s (listed 128 s)  tests/core/whole-take-draws.test.ts  [Tests 3 passed (3)]  03:06:35 to 03:08:43  green  1482
+17  RC 0  114 s (listed 119 s)  tests/creatures/alligator-gives-way.test.ts  [Tests 5 passed (5)]  03:08:43 to 03:10:37  green  1482
+18  RC 0  91 s (listed 93 s)  src/walk/escapelists.test.ts  [Tests 11 passed (11)]  03:10:37 to 03:12:08  green  1482
+19  RC 0  56 s (listed 58 s)  src/walk/walk.test.ts  [Tests 12 passed (12)]  03:12:08 to 03:13:04  green  1482
+20  RC 0  45 s (listed 44 s)  src/walk/pass.test.ts  [Tests 7 passed (7)]  03:13:04 to 03:13:49  green  1482
+21  RC 0  44 s (listed 43 s)  src/scenes/logrun/walk.test.ts  [Tests 5 passed (5)]  03:13:49 to 03:14:33  green  1482
+22  RC 0  44 s (listed 42 s)  src/scenes/escape/made.test.ts  [Tests 9 passed (9)]  03:14:33 to 03:15:17  green  1482
+23  RC 0  46 s (listed 42 s)  src/hands/arm.test.ts  [Tests 3 passed (3)]  03:15:17 to 03:16:03  green  1482
+24  RC 0  42 s (listed 38 s)  src/walk/rings.test.ts  [Tests 8 passed (8)]  03:16:03 to 03:16:45  green  1482
+25  RC 0  42 s (listed 38 s)  src/walk/scatter.test.ts  [Tests 11 passed (11)]  03:16:45 to 03:17:27  green  1482
+26  RC 0  35 s (listed 34 s)  src/scenes/escape/escape.test.ts  [Tests 68 passed (68)]  03:17:27 to 03:18:02  green  1482
+27  RC 0  32 s (listed 33 s)  tests/scenes/hands-on.test.ts  [Tests 4 passed (4)]  03:18:02 to 03:18:34  green  1482
+28  RC 0  40 s (listed 30 s)  src/walk/behind.test.ts  [Tests 10 passed (10)]  03:18:34 to 03:19:14  green  1482
+29  RC 0  29 s (listed 27 s)  src/scenes/causeway/sample/fallen.test.ts  [Tests 18 passed (18)]  03:19:14 to 03:19:43  green  1482
+30  RC 0  28 s (listed 26 s)  tests/creatures/spider.test.ts  [Tests 31 passed (31)]  03:19:43 to 03:20:11  green  1482
+31  RC 0  34 s (listed 25 s)  src/walk/loglists.test.ts  [Tests 9 passed (9)]  03:20:11 to 03:20:45  green  1482
+32  RC 0  27 s (listed 25 s)  src/walk/setbacklists.test.ts  [Tests 4 passed (4)]  03:20:46 to 03:21:13  green  1482
+33  RC 0  36 s (listed 25 s)  tests/creatures/alligator-judged.test.ts  [Tests 2 passed (2)]  03:21:13 to 03:21:49  green  1482
+34  RC 0  79 s (listed 25 s)  src/walk/boats.test.ts  [Tests 14 passed (14)]  03:21:49 to 03:23:08  green  MORE THAN TWICE LISTED  1482
+35  RC 0  24 s (listed 22 s)  tests/creatures/world.test.ts  [Tests 5 passed (5)]  03:23:08 to 03:23:32  green  1482
+36  RC 0  7 s (listed 21 s)  tests/tools/pictures.test.mjs  [Tests 29 passed (29)]  03:23:32 to 03:23:39  green  1482
+37  RC 0  22 s (listed 20 s)  src/hands/messages.test.ts  [Tests 23 passed (23)]  03:23:39 to 03:24:01  green  1482
+38  RC 1  22 s (listed 20 s)  src/scenes/causeway/sample/head.test.ts  [Tests 1 failed | 47 passed (48)]  03:24:01 to 03:24:23  RED  1482
+39  RC 0  179 s (listed 179 s)  src/perform/person.test.ts  [Tests 5 passed (5)]  03:24:23 to 03:27:22  green  1482
+40  RC 0  134 s (listed 138 s)  src/walk/person.test.ts  [Tests 8 passed (8)]  03:27:22 to 03:29:36  green  1482
+41  RC 0  91 s (listed 90 s)  src/hands/far-words.test.ts  [Tests 1 passed (1)]  03:29:36 to 03:31:07  green  1482
+42  RC 0  49 s (listed 49 s)  src/scenes/escape/slow.test.ts  [Tests 6 passed (6)]  03:31:07 to 03:31:56  green  1482
+43  RC 0  44 s (listed 47 s)  src/scenes/landing/boat-way.test.ts  [Tests 4 passed (4)]  03:31:56 to 03:32:40  green  1482
+44  RC 0  44 s (listed 45 s)  tests/core/ending.test.ts  [Tests 9 passed (9)]  03:32:40 to 03:33:24  green  1482
+45  RC 0  41 s (listed 39 s)  src/hands/order.test.ts  [Tests 1 passed (1)]  03:33:24 to 03:34:05  green  1482
+46  RC 0  130 s (listed 133 s)  tests/creatures/spider-late.test.ts  [Tests 2 passed (2)]  03:34:05 to 03:36:15  green  1482
+47  RC 0  150 s (listed 146 s)  src/walk/person-route-keys.test.ts  [Tests 5 passed (5)]  03:36:15 to 03:38:45  green  1482
+48  RC 0  57 s (listed 52 s)  src/scenes/escape/gap.test.ts  [Tests 8 passed (8)]  03:38:45 to 03:39:42  green  1482
+49  RC 0  171 s (listed 170 s)  tests/creatures/spider-mercy-person.test.ts  [Tests 3 passed (3)]  03:39:42 to 03:42:33  green  1482
+50  RC 0  493 s (listed 572 s)  tests/hands/reading.test.mjs  [Tests 1 passed (1)]  03:42:33 to 03:50:46  green  1436
+51  RC not caught (slip 63)  2.08 s by its own log (listed UNKNOWN s)  src/scenes/escape/site-config.test.ts  [Tests 4 passed (4)]  green
+52  RC 0  144 s (listed 117 s)  tests/scenes/near-held.test.ts  [Tests 3 passed (3)]  04:02:44 to 04:05:08  green  1436
+53  RC 0  362 s (listed 365 s)  tests/creatures/live-page.test.mjs  [Tests 2 passed (2)]  04:05:08 to 04:11:10  green  1436
+54  RC 0  51 s (listed 47 s)  src/scenes/heart/held.test.ts  [Tests 4 passed (4)]  04:11:10 to 04:12:01  green  1435
+55  RC 0  886 s (listed 833 s)  tests/hands/route-emulator.test.mjs  [Tests 2 passed (2)]  04:12:01 to 04:26:47  green  1435
+56  RC 0  79 s (listed 71 s)  tests/core/hint-session-emulator.test.mjs  [Tests 1 passed (1)]  04:26:47 to 04:28:06  green  1435
+57  NOT RUN  tests/hands/route-hands.test.ts (listed 46 s)

@@ -1,0 +1,19 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/rings.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+[90mstdout[2m | src/walk/rings.test.ts[2m > [22m[2mthe rings the walker leaves behind[2m > [22m[2mover the performer's whole take: no ring where his mark has none, none older than the config keeps it, and the list's greatest length
+[22m[39mRINGS over the performer's whole take: 41152 ticks; 139 rings born; 17132 ticks with a ring in the list; the list's greatest length 19, first at tick 37231; kept 1080 ticks (18 s)
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/rings.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 39705[2mms[22m[39m
+     [33m[2m✓[22m[39m a ring leaves when it is older than walk.ringKeepSeconds, wherever he is by then; when the last has left the slot is gone [33m 402[2mms[22m[39m
+     [33m[2m✓[22m[39m over the performer's whole take: no ring where his mark has none, none older than the config keeps it, and the list's greatest length [33m 39050[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 10:16:03
+[2m   Duration [22m 41.28s[2m (transform 823ms, setup 0ms, import 1.39s, tests 39.71s, environment 0ms)[22m
+

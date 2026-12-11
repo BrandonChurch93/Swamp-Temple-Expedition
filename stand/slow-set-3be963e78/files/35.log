@@ -1,0 +1,18 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/creatures/world.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/world.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 21994[2mms[22m[39m
+     [33m[2m✓[22m[39m are made, step and are drawn at every preset, the walker standing still (and backing away from the cut webs, where the spider waits for that), and keep the drawing contract [33m 3319[2mms[22m[39m
+     [33m[2m✓[22m[39m fight on the floors the scenes hand in: the walker backs to his place, the spider comes to its own and is fought down there [33m 8146[2mms[22m[39m
+     [33m[2m✓[22m[39m the alligator never goes into the bed the scenes hand in: where it slides under, it stops short of it [33m 1360[2mms[22m[39m
+     [33m[2m✓[22m[39m the alligator goes into no solid the scenes hand in, at any place of its three lines (addendum 008, rules 3 and 6) or of its swim in to its rest [33m 9165[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 10:23:09
+[2m   Duration [22m 23.42s[2m (transform 588ms, setup 0ms, import 1.19s, tests 21.99s, environment 0ms)[22m
+

@@ -1,0 +1,17 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/determinism.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/tools/determinism.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[33m 368351[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was [33m 311134[2mms[22m[39m
+     [33m[2m✓[22m[39m makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record [33m 52713[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses in words, before a page is opened: another scene, the world without a take, a name without the world [33m 4497[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 09:24:39
+[2m   Duration [22m 368.61s[2m (transform 51ms, setup 0ms, import 78ms, tests 368.35s, environment 0ms)[22m
+

@@ -1,0 +1,22 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/hands/messages.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/messages.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 19838[2mms[22m[39m
+     [33m[2m✓[22m[39m stand a line's step apart where one would lie over the other: the line of the thing farther from his eyes is lifted straight up, and no line lies across a thing he must take [33m 686[2mms[22m[39m
+     [33m[2m✓[22m[39m are placed when he comes within messages.readDistanceM of the solid that shuts it, before that solid where he looks as he comes, and not when the table steps into the state before it [33m 861[2mms[22m[39m
+     [33m[2m✓[22m[39m name each thing the walker lacks: left behind for one never taken, the dropped words at once for one let go, none for one out of reach or with the walker [33m 1337[2mms[22m[39m
+     [33m[2m✓[22m[39m stand one over the other in every pair, a line's step between, also where they would stand side by side: dropped with left behind, dropped with dropped, and clear of every solid [33m 924[2mms[22m[39m
+     [33m[2m✓[22m[39m nearer than messages.readDistanceM keep their size in his view, move with no jump, stand no nearer than hands.build.wordsNearLeastM in open air, and before the solid's face, drawn and whole in his view, where he comes nearer to it than that [33m 11613[2mms[22m[39m
+     [33m[2m✓[22m[39m go to a place that moved at hands.build.wordsMoveMps and no faster: a line that stood behind the solid comes before it tick by tick, with no jump, and then stands [33m 1436[2mms[22m[39m
+     [33m[2m✓[22m[39m are brought before a solid: a line whose end would stand in the solid that shuts the way is nearer to him than reading distance, on his way to the thing, and clear [33m 1631[2mms[22m[39m
+     [33m[2m✓[22m[39m are not made while the walker stands, are made as he walks, and are at every tick of a walk with a thing let down what making them at that tick gives [33m 375[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m   Start at [22m 10:23:40
+[2m   Duration [22m 21.40s[2m (transform 461ms, setup 0ms, import 1.39s, tests 19.84s, environment 0ms)[22m
+

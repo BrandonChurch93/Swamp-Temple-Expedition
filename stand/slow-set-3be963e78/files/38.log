@@ -1,0 +1,86 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/causeway/sample/head.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/causeway/sample/head.test.ts [2m([22m[2m48 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 18850[2mms[22m[39m
+     [33m[2m✓[22m[39m is the file of its record, in the agreed form, inside the layout's box, face to +z, skin outward [33m 311[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy with another length, another sha256, or over the size the site ships [33m 1070[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy that uses what the page does not read [33m 1860[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy with a wrong material name, a missing mesh, a missing attribute or no normal map [33m 2657[2mms[22m[39m
+     [33m[2m✓[22m[39m holds its maps inside at the side its record says, and is told from a record of another side [33m 634[2mms[22m[39m
+     [33m[2m✓[22m[39m has its ferns: each clump at its foot on the skin, every leaf with a back, and is told from a copy without [33m 2154[2mms[22m[39m
+     [32m✓[39m tells the page which way the wood runs: a row a point on the roots at every tier, of length 1, in the skin; told from a copy without[32m 225[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy that is too large, too small, inside out, turned away or of one flat colour [33m 3104[2mms[22m[39m
+     [32m✓[39m finds the ground the walker walks in the area from the layout: the way and its steps, not the platform the head stands on[32m 1[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the trunk and the roots off it, and is told from a copy whose roots lie over the way [33m 737[2mms[22m[39m
+     [32m✓[39m stands at the walker's eye height on walked ground, where the path passes nearest the head, and looks at the head[32m 2[2mms[22m[39m
+     [32m✓[39m follows the layout and the config: another path, another eye height, another camera; no path, no camera[32m 1[2mms[22m[39m
+     [32m✓[39m spares in the bake the side of the head that the layout's path passes: what is thinned by its side (the roots, since run head.v89) is thinned on the far one first[32m 1[2mms[22m[39m
+     [32m✓[39m follows the view's own words in the config: the one view of the unit whose look targets name the head's sheet, and its most distance[32m 13[2mms[22m[39m
+     [32m✓[39m stands at the walker's eye height on a thing of the layout his path runs over, his whole body on such ground, in front of the face and within the view's distance, looking at the middle of the face[32m 1[2mms[22m[39m
+     [32m✓[39m is the squarest of them: no place where the walker can stand within that distance looks at the face more squarely[32m 195[2mms[22m[39m
+     [32m✓[39m follows the layout and the config: another turn of the head, another eye height, a shorter reach, another candidate; out of reach, none[32m 16[2mms[22m[39m
+     [32m✓[39m stands as a built model on the foot of the layout's thing, turned as the layout turns it, under the unit's part id[32m 1[2mms[22m[39m
+     [32m✓[39m is told from a thing moved, turned, renamed or handed in as a stand-in[32m 0[2mms[22m[39m
+     [32m✓[39m follows the layout: the same head on another thing of the layout stands on that thing[32m 0[2mms[22m[39m
+     [32m✓[39m has the table the config names, with a record a tier: the config's thing, the config's file, counts and map sides[32m 10[2mms[22m[39m
+     [32m✓[39m gives each lighter tier a split of its own: its roots hold their share of the tier whatever the heaviest tier's split is; told from a table whose roots were thinned for the stone[32m 8[2mms[22m[39m
+     [32m✓[39m lays the sample head's roots in long curves, the thick ones thicker, as the data has it (take 22): the record of every tier says the data's rootEase and rootThickFrom and its lines, and an other head that says how its roots were laid says the easing it keeps; told from a record that is silent, from one eased otherwise, from one thickened otherwise, from one without a line, from data that would lay a thick root thinner, and (take 23) from a record that is silent on the turn above an open place or says another[32m 3[2mms[22m[39m
+     [33m[2m✓[22m[39m ends the feet of an upright head's roots where the plinth meets the platform (take 48; the deputy's picture note of 6:18 AM MT, Dec 8, 2026, on take 46 beside S04: the feet ran over the plinth's edge and down onto the sunlit paving and ended like long toes; they end in the joints, not on the open paving): the record of every tier of every upright head that bears roots says its feet as the data has them (rootFoot, rootGroundTaperM) and a longest run over the platform that ends where the data ends it, and in every such file no root stands further out of the plinth's box under the head's foot than the data's rootFootOutM; told from a record that is silent, from one laid by other numbers, from a run past the data's, from counts that are none, from a file whose root lies out on the paving, whose roots do not come down, without roots, and from data that is no run [33m 1287[2mms[22m[39m
+     [32m✓[39m shades the sample head's roots where they lie on the stone from further off than the other heads' (take 25), and says so: the record of every tier says the data's rootBridgeM and rootHollowReachM, and an other head that says them says what it keeps; told from a record that is silent on either, from one that says the other heads' numbers, and from data that is not over 0[32m 3[2mms[22m[39m
+     [32m✓[39m lays the sample head's roots rounder and less swollen at the foot than the other heads' (take 32; S04 has that head's roots round and slender down to the water), and says so: the record of every tier says the data's rootFlare and rootFlat, and an other head that says them says what it keeps; told from a record that is silent on either, from one that says the other heads' numbers, and from data that is no swelling or no flattening[32m 3[2mms[22m[39m
+     [33m[2m✓[22m[39m carves the sample head's nose further out and with steeper sides, and its lips fuller on a narrower mouth, than it bore before take 33 (the sheet T-G and S04): on the points of every tier's file the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, and the data keeps no number of the face back for the other heads (take 34: each takes the sample head's, where it has none of its own); told from a copy whose nose is pressed back, from one whose nose is spread, from a file with no stone, and from data that is no five numbers [33m 354[2mms[22m[39m
+     [33m[2m✓[22m[39m gives every other head, upright or fallen, a nose that stands out and is narrow as the sample head's (take 34; the lead's note n2620: a fallen head is the same carving as a standing one, lying): on the points of each file of every other upright head, every fallen head and the fallen head before the steps the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, in the measure of the head's own size; told from a copy whose nose is pressed back and from one whose nose is spread [33m 822[2mms[22m[39m
+     [32m✓[39m twists the roots of every head into ropes of wood (take 35; S04 has the near left head's roots as a few thick strands twisted round each other, where they hung as smooth pale tape; the lead's note n3044 on roots that read as pale smooth tubes): the record of every tier of the sample head, and every record of an other head that bears roots, upright or fallen, says the data's rootRidges, rootLump and bark; told from a record that is silent on one of them, from one that says other numbers, from a sample head's record without roots, and from data that is no ridge, no share or no bark[32m 3[2mms[22m[39m
+     [32m✓[39m opens the eye of every standing head (take 35; the sheet T-G and S04 have a large open almond, a full ball between heavy lids, deep under the brow, where the near left head's eye read as a shallow slit): the record of every file says the eye as its bake carved it; the sample head and every other standing head say the data's hollow, lids, ball, cut line and inner corner, a fallen head those with the data's fallenCarve laid over them; told from a record that is silent, from ones that say another hollow, other lids, another ball, another line or another corner, and from data whose ball fills its lids, whose hollow has no depth, or that is not the numbers of an eye[32m 6[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the face of every standing head clear of moss (take 36; S04 and the sheet T-G have bare carved faces, their moss on the crown, the band and the sides, where the far heads of take 35 bore green patches at the root of the nose, under the nose and on the lips): in every tier's file of the sample head and of every other standing head the moss inside the face's window, by area, is no more than the data's kept share of the moss on the rest of the stone; told from a face with the rest's moss, from a head with no moss at all, from a window that holds no triangle and from a share that is none [33m 573[2mms[22m[39m
+     [33m[2m✓[22m[39m darkens the roots of every head and the stone of the unit's two fallen heads and pales the proud stone of the standing heads by the maker's own tone (take 37; S04 has dark wood on the heads and dark weathered fallen heads, where the rows alone drew pale smooth roots and pale dry blocks; the lead's note n3044 and the deputy's notes n3049 and n3050): in every file of every head the roots bear the data's rootTone made uneven by its rootToneVary (take 38: bark darker at the stone, in patches along a root and in streaks with the wood, where one tone at every point read as painted tubes), no point outside the data's bounds, some darker and some paler than the whole bark's tone, the stone of a fallen head of this unit the data's fallenStoneTone from its lowest point as it lies to its highest, the stone of a standing head what its own record says, which the data bounds (proudTone, paleSpots and, for another head, variantProudToneEach: paler where the carving stands proud and in its pale spots, never one tone; the deputy's note n3050: near heads almost black, the face shallow and clean), and no other mesh a tone: not a leaf, not the stone of the fallen head of the unit before this one, which the data keeps at 1; told from a record that is silent on the stone, from one of one tone, from one paler than the data allows, from a stone not as its record says, from a bark of one tone and from one with no point paler than the whole bark, from a file without the row, with another tone, with the row of another kind, with a row on a mesh the data names none for, with tones that do not run from the least to the most, from a file without the mesh and from a tone that is none [33m 1442[2mms[22m[39m
+     [32m✓[39m leaves the sample head's eyes, nose and mouth free of every root save those the data lays across the face on purpose (take 24; the lead's word on run v75): the record of every tier says which lines lie over each of the three, and each comes from rootsNotHeldOff; told from a record that is silent, from one silent on one height, and from one with a root of the list roots over an eye[32m 2[2mms[22m[39m
+     [32m✓[39m is told from a table with a tier missing, misnamed, too heavy, with other maps, for another thing, or with one file twice[32m 20[2mms[22m[39m
+     [33m[2m✓[22m[39m bears the pale spots of the sample head, and of every other upright head the data frees for them, as flakes: the same found at every tier, a point of a flake's whole tone for each laid and no sliver among their triangles; told from a record that names more, from one with more laid than found, from a file with none and from a higher bound for a sliver [33m 312[2mms[22m[39m
+     [32m✓[39m keeps the stone of every tier's file under the data file's count of points, its triangles naming their points in two bytes each; told from a lower count and from a copy whose list is four bytes a point[32m 29[2mms[22m[39m
+     [32m✓[39m has each lighter file as its record has it, in the agreed form, inside the same box, and is told from a copy of another length[32m 199[2mms[22m[39m
+     [32m✓[39m hands in the file of every tier where no tier is named, the tier's file alone where one is, at the same place, and stops on a name that is no tier[32m 3[2mms[22m[39m
+     [33m[2m✓[22m[39m has beside each tier's file the height sheet of its stone, as that tier's own bake recorded it, named by the table under the file's own name; told from broken copies [33m 362[2mms[22m[39m
+[31m     [31m×[31m was thinned at the heaviest tier alone, from the walk's own ground as it is today, with nothing in sight moved[39m[32m 14[2mms[22m[39m
+     [32m✓[39m is told from a ground that moved, another table, a triangle in sight or of the ring that moved, one that came into sight, counts that do not hold, a lighter tier thinned so, or no record[32m 27[2mms[22m[39m
+     [32m✓[39m reads of a floor what tells where his eyes can be, and not what it is made of: a floor that names its ground kind gives the same text, a moved one another[32m 5[2mms[22m[39m
+     [32m✓[39m names the tiers as the whole config has them[32m 0[2mms[22m[39m
+     [32m✓[39m is the same thing from the cut of the config that the page carries as from the whole config, at every tier[32m 18[2mms[22m[39m
+     [32m✓[39m has every number of the shape in the data file with a note that it is a starting number, and the measured heights in order[32m 1[2mms[22m[39m
+     [32m✓[39m is told from a data file with a number without its note, a height out of order or a file elsewhere[32m 2[2mms[22m[39m
+     [33m[2m✓[22m[39m has no file beside the data file or beside this test that imports it [33m 343[2mms[22m[39m
+     [32m✓[39m is told from a script that does[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/causeway/sample/head.test.ts[2m > [22mthe sample causeway head: what no eye of the walker sees[2m > [22mwas thinned at the heaviest tier alone, from the walk's own ground as it is today, with nothing in sight moved
+[31m[1mAssertionError[22m: expected [ Array(1) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "the table of the walk's ground beside the data file is not what the walk makes of the layout today: the bake has to run again.",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/causeway/sample/head.test.ts:[2m1326:42[22m[39m
+    [90m1324|[39m
+    [90m1325|[39m   it("was thinned at the heaviest tier alone, from the walk's own grou…
+    [90m1326|[39m     expect(faults(headTable as Thinned)).toEqual([]);
+    [90m   |[39m                                          [31m^[39m
+    [90m1327|[39m     const u = (headTable as Thinned).tiers[FULL]!.unseen!;
+    [90m1328|[39m     expect(u.gone).toBeGreaterThan(0);
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m47 passed[39m[22m[90m (48)[39m
+[2m   Start at [22m 10:24:02
+[2m   Duration [22m 21.21s[2m (transform 805ms, setup 0ms, import 2.18s, tests 18.85s, environment 0ms)[22m
+

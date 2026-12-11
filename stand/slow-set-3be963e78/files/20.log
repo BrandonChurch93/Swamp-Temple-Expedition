@@ -1,0 +1,18 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/pass.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/pass.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 41429[2mms[22m[39m
+     [33m[2m✓[22m[39m are their inputs: played again from the preset and the seed, each takes its first step down and comes to the water at the ticks it was made with [33m 7243[2mms[22m[39m
+     [33m[2m✓[22m[39m the Third fails on its broken copy: a way down shut during the pass [33m 484[2mms[22m[39m
+     [33m[2m✓[22m[39m go down the middle until their feet are dry, down each edge and straight at the nearest point of its line, and stand where the path crosses its line [33m 14318[2mms[22m[39m
+     [33m[2m✓[22m[39m leave the wading path after the pass: three or more onto its line from the nearest ground of the state that starts its glide, three or more onto the end of its line and back [33m 19368[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 10:13:05
+[2m   Duration [22m 44.57s[2m (transform 547ms, setup 0ms, import 2.97s, tests 41.43s, environment 0ms)[22m
+

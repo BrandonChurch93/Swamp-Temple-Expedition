@@ -1,0 +1,60 @@
+SLOW-SET slow-set-3be963e78 START 01:56:24 free disk 2162 MB; WHO perform_builder
+HEAD 3be963e789e60591a30eec339371a38d32f0c140 tree f388fe182ffaaedc9c73d0d0e229189e67a499b7 status lines 0
+the list: 57 files, listed sum 8913 s
+COMMAND npm-ci: npm ci --no-audit --no-fund
+npm-ci RC 0  began 01:56:25 ended 01:56:34 (9 s)  disk 2394 MB  status lines 0
+COMMAND build: npm run build -- --mode working
+build RC 0  began 01:56:34 ended 01:57:03 (29 s)  disk 2162 MB  status lines 0
+COMMAND tsc: npx tsc --noEmit -p .
+tsc RC 0  began 01:57:03 ended 01:57:07 (4 s)  disk 2162 MB  status lines 0
+PREP ENDED 01:57:07: first red none
+01 RC 0  1054 s (listed 1181 s)  tests/core/page.test.mjs  [Tests 83 passed (83)]  01:57:07 to 02:14:41  disk 2162 MB
+02 RC 0  597 s (listed 603 s)  src/perform/whole.test.ts  [Tests 134 passed (134)]  02:14:41 to 02:24:38  disk 2161 MB
+03 RC 0  370 s (listed 487 s)  tests/tools/determinism.test.mjs  [Tests 3 passed (3)]  02:24:38 to 02:30:48  disk 2161 MB
+04 RC 0  356 s (listed 363 s)  tests/hands/reading-places.test.mjs  [Tests 1 passed (1)]  02:30:48 to 02:36:44  disk 2158 MB
+05 RC 0  247 s (listed 325 s)  tests/tools/preset.test.mjs  [Tests 19 passed (19)]  02:36:44 to 02:40:51  disk 2158 MB
+06 RC 0  251 s (listed 308 s)  tests/tools/seq.test.mjs  [Tests 32 passed (32)]  02:40:51 to 02:45:02  disk 2158 MB
+07 RC 0  274 s (listed 276 s)  tests/creatures/whole-take.test.ts  [Tests 24 passed (24)]  02:45:02 to 02:49:36  disk 2158 MB
+08 RC 0  133 s (listed 192 s)  tests/hands/desk-run.test.mjs  [Tests 2 passed (2)]  02:49:36 to 02:51:50  disk 2158 MB
+09 RC 0  152 s (listed 190 s)  tests/hands/page.test.mjs  [Tests 3 passed (3)]  02:51:50 to 02:54:22  disk 2158 MB
+10 RC 1  128 s (listed 162 s)  tests/core/site.test.mjs  [Tests 1 failed | 14 passed (15)]  02:54:22 to 02:56:30  disk 1142 MB
+11 RC 0  128 s (listed 153 s)  tests/hands/dropped-emulator.test.mjs  [Tests 1 passed (1)]  02:56:30 to 02:58:38  disk 1482 MB
+12 RC 0  117 s (listed 142 s)  tests/hands/emulator.test.mjs  [Tests 1 passed (1)]  02:58:38 to 03:00:35  disk 1482 MB
+13 RC 0  124 s (listed 141 s)  tests/hands/lost-emulator.test.mjs  [Tests 1 passed (1)]  03:00:35 to 03:02:39  disk 1482 MB
+14 RC 0  118 s (listed 138 s)  tests/hands/disc-emulator.test.mjs  [Tests 1 passed (1)]  03:02:39 to 03:04:37  disk 1482 MB
+15 RC 0  118 s (listed 135 s)  tests/hands/arrive-emulator.test.mjs  [Tests 1 passed (1)]  03:04:37 to 03:06:35  disk 1482 MB
+16 RC 0  128 s (listed 128 s)  tests/core/whole-take-draws.test.ts  [Tests 3 passed (3)]  03:06:35 to 03:08:43  disk 1482 MB
+17 RC 0  114 s (listed 119 s)  tests/creatures/alligator-gives-way.test.ts  [Tests 5 passed (5)]  03:08:43 to 03:10:37  disk 1482 MB
+18 RC 0  91 s (listed 93 s)  src/walk/escapelists.test.ts  [Tests 11 passed (11)]  03:10:37 to 03:12:08  disk 1482 MB
+19 RC 0  56 s (listed 58 s)  src/walk/walk.test.ts  [Tests 12 passed (12)]  03:12:08 to 03:13:04  disk 1482 MB
+20 RC 0  45 s (listed 44 s)  src/walk/pass.test.ts  [Tests 7 passed (7)]  03:13:04 to 03:13:49  disk 1482 MB
+21 RC 0  44 s (listed 43 s)  src/scenes/logrun/walk.test.ts  [Tests 5 passed (5)]  03:13:49 to 03:14:33  disk 1482 MB
+22 RC 0  44 s (listed 42 s)  src/scenes/escape/made.test.ts  [Tests 9 passed (9)]  03:14:33 to 03:15:17  disk 1482 MB
+23 RC 0  46 s (listed 42 s)  src/hands/arm.test.ts  [Tests 3 passed (3)]  03:15:17 to 03:16:03  disk 1482 MB
+24 RC 0  42 s (listed 38 s)  src/walk/rings.test.ts  [Tests 8 passed (8)]  03:16:03 to 03:16:45  disk 1482 MB
+25 RC 0  42 s (listed 38 s)  src/walk/scatter.test.ts  [Tests 11 passed (11)]  03:16:45 to 03:17:27  disk 1482 MB
+26 RC 0  35 s (listed 34 s)  src/scenes/escape/escape.test.ts  [Tests 68 passed (68)]  03:17:27 to 03:18:02  disk 1482 MB
+27 RC 0  32 s (listed 33 s)  tests/scenes/hands-on.test.ts  [Tests 4 passed (4)]  03:18:02 to 03:18:34  disk 1482 MB
+28 RC 0  40 s (listed 30 s)  src/walk/behind.test.ts  [Tests 10 passed (10)]  03:18:34 to 03:19:14  disk 1482 MB
+29 RC 0  29 s (listed 27 s)  src/scenes/causeway/sample/fallen.test.ts  [Tests 18 passed (18)]  03:19:14 to 03:19:43  disk 1482 MB
+30 RC 0  28 s (listed 26 s)  tests/creatures/spider.test.ts  [Tests 31 passed (31)]  03:19:43 to 03:20:11  disk 1482 MB
+31 RC 0  34 s (listed 25 s)  src/walk/loglists.test.ts  [Tests 9 passed (9)]  03:20:11 to 03:20:45  disk 1482 MB
+32 RC 0  27 s (listed 25 s)  src/walk/setbacklists.test.ts  [Tests 4 passed (4)]  03:20:46 to 03:21:13  disk 1482 MB
+33 RC 0  36 s (listed 25 s)  tests/creatures/alligator-judged.test.ts  [Tests 2 passed (2)]  03:21:13 to 03:21:49  disk 1482 MB
+34 RC 0  79 s (listed 25 s)  src/walk/boats.test.ts  [Tests 14 passed (14)]  03:21:49 to 03:23:08  disk 1482 MB MORE THAN TWICE LISTED
+35 RC 0  24 s (listed 22 s)  tests/creatures/world.test.ts  [Tests 5 passed (5)]  03:23:08 to 03:23:32  disk 1482 MB
+36 RC 0  7 s (listed 21 s)  tests/tools/pictures.test.mjs  [Tests 29 passed (29)]  03:23:32 to 03:23:39  disk 1482 MB
+37 RC 0  22 s (listed 20 s)  src/hands/messages.test.ts  [Tests 23 passed (23)]  03:23:39 to 03:24:01  disk 1482 MB
+38 RC 1  22 s (listed 20 s)  src/scenes/causeway/sample/head.test.ts  [Tests 1 failed | 47 passed (48)]  03:24:01 to 03:24:23  disk 1482 MB
+39 RC 0  179 s (listed 179 s)  src/perform/person.test.ts  [Tests 5 passed (5)]  03:24:23 to 03:27:22  disk 1482 MB
+40 RC 0  134 s (listed 138 s)  src/walk/person.test.ts  [Tests 8 passed (8)]  03:27:22 to 03:29:36  disk 1482 MB
+41 RC 0  91 s (listed 90 s)  src/hands/far-words.test.ts  [Tests 1 passed (1)]  03:29:36 to 03:31:07  disk 1482 MB
+42 RC 0  49 s (listed 49 s)  src/scenes/escape/slow.test.ts  [Tests 6 passed (6)]  03:31:07 to 03:31:56  disk 1482 MB
+43 RC 0  44 s (listed 47 s)  src/scenes/landing/boat-way.test.ts  [Tests 4 passed (4)]  03:31:56 to 03:32:40  disk 1482 MB
+44 RC 0  44 s (listed 45 s)  tests/core/ending.test.ts  [Tests 9 passed (9)]  03:32:40 to 03:33:24  disk 1482 MB
+45 RC 0  41 s (listed 39 s)  src/hands/order.test.ts  [Tests 1 passed (1)]  03:33:24 to 03:34:05  disk 1482 MB
+46 RC 0  130 s (listed 133 s)  tests/creatures/spider-late.test.ts  [Tests 2 passed (2)]  03:34:05 to 03:36:15  disk 1482 MB
+47 RC 0  150 s (listed 146 s)  src/walk/person-route-keys.test.ts  [Tests 5 passed (5)]  03:36:15 to 03:38:45  disk 1482 MB
+48 RC 0  57 s (listed 52 s)  src/scenes/escape/gap.test.ts  [Tests 8 passed (8)]  03:38:45 to 03:39:42  disk 1482 MB
+49 RC 0  171 s (listed 170 s)  tests/creatures/spider-mercy-person.test.ts  [Tests 3 passed (3)]  03:39:42 to 03:42:33  disk 1482 MB
+50 RC 0  493 s (listed 572 s)  tests/hands/reading.test.mjs  [Tests 1 passed (1)]  03:42:33 to 03:50:46  disk 1436 MB

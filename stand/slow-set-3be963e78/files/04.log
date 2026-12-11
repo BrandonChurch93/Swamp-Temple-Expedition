@@ -1,0 +1,35 @@
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/reading-places.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+[90mstdout[2m | tests/hands/reading-places.test.mjs[2m > [22m[2mthe dropped words read on the built page along the way, in the desktop view[2m > [22m[2mstand above their thing, and above the water where it lies under it, whole in the frame and at 4.5 to 1 or more against the shadow round them, at the start of every unit where a hand holds a thing
+[22m[39mlanding | landing.boat |  | no hand holds a thing here |  |  |  |  | 
+boardwalk.machete | boardwalk.curtain | down |  | false | 1.6649 | 0.0121 | 2333 | 13.0988
+boardwalk.lantern | boardwalk.curtain | down |  | false | 1.4255 | 0.0096 | 3020 | 14.1464
+crossing.machete | crossing.climb | down |  | true | 1.0318 | 0.0162 | 5644 | 13.8909
+crossing.lantern | crossing.climb | down |  | true | 1.0318 | 0.0112 | 5396 | 14.4755
+causeway.disc | causeway.flight | down |  | false | 1.1099 | 0.0192 | 4913 | 13.6388
+gate.disc | gate.vines | down |  | false | 1.5975 | 0.0354 | 2465 | 11.37
+logrun | logrun.sill |  | no hand holds a thing here |  |  |  |  | 
+roots.machete | roots.curtains | down |  | false | 1.6649 | 0.0853 | 1577 | 10.1631
+roots.lantern | roots.curtains | down |  | false | 1.4255 | 0.0285 | 2737 | 12.6663
+flooded.machete | flooded.foot | down |  | true | 0.9176 | 0.0133 | 7024 | 14.5278
+flooded.lantern | flooded.foot | down |  | true | 0.9176 | 0.0099 | 6699 | 14.8042
+sideroom.machete | sideroom.cell | down |  | false | 1.36 | 0.0129 | 3329 | 14.0561
+heart.machete | heart.chamber | down |  | true | 1.0402 | 0.0107 | 5555 | 14.6093
+escape.idol | escape.altar | lost | the thing is lost, not down: no words |  |  |  |  | 
+alligator |  |  | no such preset is built |  |  |  |  | 
+spider |  |  | no such preset is built |  |  |  |  | 
+hands |  |  | no such preset is built |  |  |  |  | 
+
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/reading-places.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 353302[2mms[22m[39m
+     [33m[2m✓[22m[39m stand above their thing, and above the water where it lies under it, whole in the frame and at 4.5 to 1 or more against the shadow round them, at the start of every unit where a hand holds a thing [33m 328379[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 09:30:48
+[2m   Duration [22m 355.34s[2m (transform 620ms, setup 0ms, import 1.76s, tests 353.30s, environment 0ms)[22m
+
