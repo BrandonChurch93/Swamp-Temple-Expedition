@@ -1,0 +1,1 @@
+const seen = []; const t0 = Date.now(); for (;;) { const s = await h.st(); seen.push([Math.round((Date.now() - t0) / 1000), s.tick, s.feet[2], s.feet[1]]); if (s.tick >= 1150 || s.at !== 'landing.boat' || s.fault) break; await h.sleep(30000); } return { samples: seen, st: await h.st() };

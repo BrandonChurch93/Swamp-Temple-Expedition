@@ -1,0 +1,1 @@
+await page.keyboard.down('KeyQ'); await page.mouse.move(868, 673, { steps: 1 }); await page.keyboard.up('KeyQ'); for (let i = 0; i < 10; i += 1) await page.mouse.wheel(0, -100); await h.sleep(6000); return await h.snap();

@@ -1,0 +1,1 @@
+const a = await h.st(); const d = await h.drawn(); const r = await h.rate(4000); const keys = await page.evaluate(() => Object.keys(window.showcase.state())); return { st: a, drawn: d, rate: r, stateKeys: keys, keysShown: await page.evaluate(() => !document.getElementById('keys').hidden), startPanel: await page.evaluate(() => !document.getElementById('startPanel').hidden) };

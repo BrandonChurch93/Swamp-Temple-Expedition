@@ -1,0 +1,1 @@
+await page.setViewportSize({ width: 320, height: 180 }); await h.sleep(3000); const r = await h.rate(6000); return { size: '320x180', rate: r, st: await h.st(), canvas: await page.evaluate(() => [document.getElementById('view').width, document.getElementById('view').height]) };

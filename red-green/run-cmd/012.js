@@ -1,0 +1,1 @@
+const lock = await page.evaluate(() => document.pointerLockElement ? document.pointerLockElement.id : null); await page.mouse.down({ button: 'left' }); await page.mouse.up({ button: 'left' }); await h.sleep(8000); const a = await h.snap(); await h.sleep(20000); return { lock, a, b: await h.snap() };

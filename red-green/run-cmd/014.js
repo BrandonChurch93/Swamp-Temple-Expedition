@@ -1,0 +1,1 @@
+await page.mouse.down({ button: 'right' }); await page.mouse.up({ button: 'right' }); await h.sleep(9000); const a = await h.snap(); if (a.tools.lantern !== 'hand') return { lanternNotTaken: a }; await page.mouse.move(101, 673, { steps: 1 }); await h.sleep(5000); return { a, turned: await h.snap() };

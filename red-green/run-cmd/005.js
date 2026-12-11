@@ -1,0 +1,1 @@
+return await page.evaluate(() => { const s = window.showcase.state(); const w = s.walker; const cut = (x) => JSON.stringify(x).slice(0, 700); return { tick: s.tick, head: cut(w.head), hands: cut(w.hands), grip: cut(w.grip), table: cut(w.table), slotKeys: Object.keys(s.slots ?? {}), followsRealTime: s.followsRealTime, inputsRun: cut(s.inputsRun) }; });
