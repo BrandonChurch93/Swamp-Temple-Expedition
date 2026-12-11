@@ -1,0 +1,61 @@
+THE MURALS SAID ONCE (n3927, a): THE LINE SAYS "Light the murals." IN ONE TELLING AND NOT AGAIN
+Time: 11:19 PM MT, Dec 10, 2026 (read from the clock). By /root/tools_builder.
+Named first, for the lead: (1) the one telling has a length, and I chose it: as long as the wait before it
+(hints.afterSeconds, 12 s; no new number). Without a length the telling would not end while he stands, since
+lighting leaves no mark. So a walker who has NOT lit the murals is also told for 12 s and then no more; lighting
+them does not gate the way on (mail 160). (2) The old case's sentence at line 105 is reworded, as ruled; every
+expectation of it is untouched. No kit sentence edited; no word written or changed; no config number.
+
+BRANCH agent/tools-hint-once, from main 84ce1ac3fe0236814453c25856a3d290815c04e0 (main's head still, 11:18 PM:
+nothing to merge). HEAD d5f466cefe66527d2e34aba6eadfbeeb9d561253, one commit, pushed.
+
+WHAT A PERSON GAINS
+In the hall of roots, before the murals, the page's line says "Light the murals." after 12 s as before, for 12 s,
+and then is quiet however long he stands and whatever else he does there, lit or not. Until now it stood for as
+long as he stayed in that state, lit or not, and came back 12 s after every act of the table there. Started
+again, the walk tells him once again. A STAND-IN; marked nothing built.
+
+FILES (4; 140 lines added, 3 removed)
+- src/core/hint-line.ts (+23/-1): HintRow gains the optional field once; HintWatch gains two private marks used
+  by shown alone; the rule is in HintWatch.shown and nowhere else. hintLine, doneByTools, tellLine and
+  HintWatch.after are byte for byte as they were. A tell still stands before the owed sentence.
+- src/core/hints.json (1 line): "once": true on the murals row, and on no other row.
+- src/core/hint-line.test.ts (1 line, 105): only the sentence of words, made true and naming the new case.
+  Lines 104 and 106 (the two expectations beside it) and all others untouched.
+- tests/core/hint-once.test.ts (new, node, quick): 5 cases. The murals row alone has the field and its act leaves
+  no mark; a walker told once is not told again until the walk is started again (the wait, the telling to its
+  last tick, then nothing at 2, 3 and 100 times the wait, in a headset the same, while the count by the table's
+  state alone still gives the sentence; started again: told once again); a telling broken off by an act of the
+  table is not taken up again; a row not said once is told for as long as its act is owed; the proof fails on
+  a broken copy (the field taken off: he is told for as long as he stands).
+
+NEW CONFIG NUMBERS: none. NEW WORDS: none. One new field in src/core/hints.json: once (true), on one row.
+
+RUNS (raw logs play/raw-murals-once/, each WHO, HEAD, COMMAND, RC; one file at a time)
+RED FIRST, on main 84ce1ac3f with the new case alone in the tree:
+  0  tests/core/hint-once.test.ts          RC 1, 3 failed, 2 passed of 5: "expected [] to deeply equal
+     [ [ 'light murals', true ] ]"; twice "expected 'Light the murals.' to be null".
+ON HEAD d5f466cef:
+  1  npx tsc --noEmit -p .                 RC 0
+  2  node tools/parts.mjs --check          RC 1: my sparse tree's 2 faults, same bytes as before
+  3  tests/core/hint-once.test.ts          RC 0, 5 of 5, 2 s        (quick, new: for tests/QUICK-SET.txt)
+  4  src/core/hint-line.test.ts            RC 0, 5 of 5
+  5  tests/core/hint-tell.test.ts          RC 0, 12 of 12
+  6  tests/core/hint-tell-form.test.ts     RC 0, 6 of 6
+  7  tests/core/papers.test.ts             RC 0, 7 of 7
+  8  tests/core/ending.test.ts             RC 0, 9 of 9, 41 s       (SLOW; it reads the page's file)
+A slip of mine on the way, mended before any log above: a first run after the change read 5 skipped, because
+taking my change out and back for the red run had emptied my sparse tree's linked pictures; laid anew, run again.
+
+SLOW FILES FOR THE CHANGED CODE: tests/core/ending.test.ts 41 s. No new slow file.
+NOT RUN: any page (the line at the murals on the built site: the way there is long); the page file
+tests/core/page.test.mjs (see below); the whole suite; the gate.
+
+WITH (b): agent/tools-hint-headset reads HintWatch.shown too, so once both are on main a session's line is said
+once as well. The two branches share no file.
+
+THE PAGE FILE (n3948): my machine cannot run tests/core/page.test.mjs. It builds two sites of its own under
+out/work/test-page (the shipped one is about 340 MB); 781 MB are free and my floor is 600 MB. Perform must, for
+(a) and for (b) both: each touches what the page loads.
+
+UNKNOWN: whether 12 s is the right length of a telling (the quality round's).

@@ -1,0 +1,87 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-once)
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0
+TIME: 11:15:22 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/core/hint-once.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ❯  others  tests/core/hint-once.test.ts (5 tests | 3 failed) 2628ms
+     × the murals row alone is said once, and its act leaves no mark on the table's state 21ms
+     × a walker told once is not told again until the walk is started again 7ms
+     × a telling broken off is not taken up again 1ms
+     ✓ a row that is not said once is told for as long as its act is owed 0ms
+     ✓ the proof fails on a broken copy of the rows: without the field he is told for as long as he stands 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/core/hint-once.test.ts > the sentence said once > the murals row alone is said once, and its act leaves no mark on the table's state
+AssertionError: expected [] to deeply equal [ [ 'light murals', true ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "light murals",
+-     true,
+-   ],
+- ]
++ []
+
+ ❯ tests/core/hint-once.test.ts:48:88
+     46| describe('the sentence said once', () => {
+     47|   it('the murals row alone is said once, and its act leaves no mark on…
+     48|     expect(HINTS.rows.filter((r) => r.once !== undefined).map((r) => […
+       |                                                                                        ^
+     49|     const row = HINTS.rows.find((r) => r.act === MURALS)!;
+     50|     expect(row.states).toEqual([before.at]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   others  tests/core/hint-once.test.ts > the sentence said once > a walker told once is not told again until the walk is started again
+AssertionError: expected 'Light the murals.' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"Light the murals."
+
+ ❯ tests/core/hint-once.test.ts:68:54
+     66|     expect(watch.shown(stateOf(lit), t + 2 * n - 1, hz)).toBe(words);
+     67|     // Told once: not again, however long he stands on.
+     68|     expect(watch.shown(stateOf(lit), t + 2 * n, hz)).toBe(null);
+       |                                                      ^
+     69|     expect(watch.shown(stateOf(lit), t + 3 * n, hz)).toBe(null);
+     70|     expect(watch.shown(stateOf(lit), t + 100 * n, hz)).toBe(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   others  tests/core/hint-once.test.ts > the sentence said once > a telling broken off is not taken up again
+AssertionError: expected 'Light the murals.' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"Light the murals."
+
+ ❯ tests/core/hint-once.test.ts:94:54
+     92|     expect(watch.shown(stateOf(hit), 2 * n + 1, hz)).toBe(null);
+     93|     expect(watch.after(stateOf(hit), 3 * n + 1, hz)).toBe(words);
+     94|     expect(watch.shown(stateOf(hit), 3 * n + 2, hz)).toBe(null);
+       |                                                      ^
+     95|     expect(watch.shown(stateOf(hit), 50 * n, hz)).toBe(null);
+     96|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  06:15:24
+   Duration  3.15s (transform 205ms, setup 0ms, import 254ms, tests 2.63s, environment 0ms)
+
+---- end of output
+RC: 1
