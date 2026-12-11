@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 98357acf572c69a5df896203b635d6f181d56e20
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 1:26:47 PM MT, Dec 11; ended 1:26:51 PM MT, Dec 11
+what: near's band head, read by engine: types
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
