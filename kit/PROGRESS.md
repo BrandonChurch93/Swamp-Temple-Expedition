@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch83 is on `main`; batch84 is not cut.
+- Open step: batches: batch84 is on `main`; batch85 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3061,6 +3061,7 @@ none
 - Dec 11, 2026, 12:32 AM MT: Landed, by addendum 019: batch 81, agent/scenes-far-throat b6b8bbd7f merged into main: far's unseen side across the flooded room's throat, nothing drawn changes, one new node case file
 - Dec 11, 2026, 12:33 AM MT: Landed, by addendum 019: batch 82, agent/scenes-far-lit 29c4bbf54 merged into main: far's line of words at the lit murals, a stand-in with its row, the lead's one named exception to the interface sentence
 - Dec 11, 2026, 12:33 AM MT: Landed, by addendum 019: batch 83, agent/creatures-live-page 74aaef07c merged into main: creatures' live page case of the crossing and the fight, one new slow test file, counted by its own run
+- Dec 11, 2026, 12:33 AM MT: Landed, by addendum 019: batch 84, agent/creatures-gives-way-path a926b87ce merged into main: creatures' node case that on the path walked by the keys no shown alligator meets him, one new test file
 
 ## From planning (Dec 1, 2026)
 
