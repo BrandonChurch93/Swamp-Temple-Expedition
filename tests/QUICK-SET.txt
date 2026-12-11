@@ -51,6 +51,7 @@ src/scenes/escape/door.test.ts
 src/scenes/escape/gap-corner.test.ts
 src/scenes/escape/sinking.test.ts
 src/scenes/escape/torrents-top.test.ts
+src/scenes/escape/torrents.test.ts
 src/scenes/flooded/flooded.test.ts
 src/scenes/flooded/made.test.ts
 src/scenes/flooded/throat.test.ts

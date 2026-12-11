@@ -277,18 +277,25 @@
     },
     {
       "id": "causeway.bed-beside-the-causeway",
-      "name": "Bed beside the causeway",
+      "name": "Bed beside the causeway (first pass, unjudged: modelled and baked anew by its script)",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/causeway/bed-beside-the-causeway.bed.glb",
           "public/models/causeway/models.json",
+          "pipeline/blender/causeway/sample/maps/bed-beside-the-causeway.height.png",
+          "pipeline/blender/causeway/sample/bed-bake.json",
           "pipeline/blender/causeway/sample/bed.py",
           "src/scenes/causeway/sample/head.ts",
           "src/scenes/causeway/draw.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/hero-bake",
+          "commit": "0906d3cb",
+          "path": "pipeline/blender/causeway/sample/bed_bake.py"
+        }
       }
     },
     {

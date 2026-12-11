@@ -596,3 +596,38 @@ python3 pipeline/blender/causeway/sample/join_records.py <the records above> out
 A second run gives the same bytes (MEASURED twice, Dec 8, 2026, 10:08 PM MT). With the records of the table as it stood and no record of a bed, the join writes the table as it stood (MEASURED by git, the same minute). Held by `src/scenes/causeway/sample/bed.test.ts` (`bedFaults` of `checks.ts`): the bed in its box, the silt over the whole plan, flat beside what stands on it, under the water; each guard fails on a broken copy.
 
 The register (`src/scenes/causeway/parts.json`, row `causeway.bed-beside-the-causeway`) still records the part as a stand-in: the deputy's note n3311 has "Change no row of parts/PARTS.json and nothing in kit/FAULTS.md for now". `src/scenes/causeway/causeway.test.ts`, line 69, asks of every drawn model that its row reads as made by script, and is red for this part alone until the row may move. The two lines read against each other; the note is the later and holds.
+
+### The bed's bake (Dec 11, 2026)
+
+The lead's word of Dec 11, 2026, 6:30 AM MT on row 9 (the deputy's notes n4119 and n4121 of the same morning): one first-pass take of the bed by its script, the planned way as the lead ruled it on Dec 9 and as `crossing.bed-under-the-crossing` was done: a headless Blender script kept on the bake branch and named in the row's script field, its maps baked by the script and opened by no one, the bed at its place and size from the layout, the layout's box unmoved, `bed.py` left where it is.
+
+The script is `pipeline/blender/causeway/sample/bed_bake.py` on `agent/hero-bake`, commit `0906d3cb`; it imports `bpy` and never lands. Blender 4.5.17 LTS, headless, Cycles on the CPU. It reads `world/layout.json` and `config/showcase.json` by the readings of `bed.py` (which thing is the bed, what stands in the water on it, where the scene lays the fallen heads; `bed.py` itself is not changed), the numbers the bed has had since Dec 8 (`head.json`, `bed`, not changed) and the numbers of the bake, each with its note: `pipeline/blender/causeway/sample/bed-bake.json` (29 numbers; every one a starting number of a first pass).
+
+What it makes, one file for every tier:
+
+- The kept sheet of silt, wearing `silt-floor`: a point every 0.25 m over the whole plan of the layout's box (18 m by 16 m, 0.2 m tall), 9,224 triangles and 4,761 points with the box's four sides, as before. Its height is the box's own less a hollow that Blender's own noise draws (one swell, one ripple); the deepest point lies 0.1058 m under the box's top, the data's most being 0.12 m. It lies exactly at the box's top nearer than 0.1 m to each of the 7 things that stand in the water on it, to each of the 2 places where the scene lays a fallen head off its box, and along the box's four sides, and is free to fall from 0.8 m on.
+- The fine sheet, which is not shipped: the same field a point every 0.02 m (721,701 points), cut further by small ridges of settled silt (0.012 m at most) and by grit (0.004 m at most). From it Cycles bakes, onto the kept sheet (selected to active), a normal map of 1,024 texels a side, which lies inside the `.glb`, and a height map of the same size, which lies at `pipeline/blender/causeway/sample/maps/bed-beside-the-causeway.height.png` (8 bits a channel, linear: 1 at the box's top, 0 at 0.14 m under it or deeper). No code of the page reads the height map; the page keeps a model's own normal map (`src/world/surfaces.ts`, `surfaceMaterial`).
+- 14 broken stones, wearing `fallen-causeway-head-stone-pale-with-lichen` (340 triangles, 631 points): blocks cut by 3 to 5 flat breaks each (bisect), turned, sunk into the silt in the open water, each 0.01 m or more under the box's top. Their normal map (512 texels a side, inside the `.glb`) is baked from the same stones with each face halved five times and chipped (174,108 points, not shipped). The stones have no height map.
+
+The script reads its own maps back as numbers before it writes the record (no picture is opened): at 4,000 texels drawn by chance from the seed, the normal map's lean goes with the fine sheet's own slope by 0.9103 along x and 0.9224 along z (1: wholly; the script stops under 0.5), and the height map stands 0.00043 m off the fine sheet's own height in the mean (the script stops over 0.006 m). It also holds the made file against its box by the scene's own terms (`bedFaults` of `checks.ts`) and stops before it lays a file the check would turn down.
+
+| File | What it is | Bytes | sha256 |
+|---|---|---|---|
+| `public/models/causeway/bed-beside-the-causeway.bed.glb` | the bed under the water beside the paved way: silt and broken stone, a normal map of each inside, for every tier | 1749344 | `da17c2388ad02d5f15835bc0e0d9330b9976b6d9b1fac78a32d8edc9ac50a7c9` |
+| `pipeline/blender/causeway/sample/maps/bed-beside-the-causeway.height.png` | the silt's height map, 1,024 texels a side | 626635 | `6a907a838b9ae8e0c0175fdf138d472a4614ac91818e444cf3d47a566caa1800` |
+
+The normal maps as the bake wrote them, before the file took them in: the silt's 1,192,399 bytes, sha256 `6711a5874e74c1134c58e203b33d9436a300c0eaef0dab7fff74712bc477bc97`; the stones' 280,982 bytes, sha256 `091973b104ef3d95c0ea1109006ce361bf314a90a0232a8b98645291d0cf2732`.
+
+```
+blender -b --python <agent/hero-bake>/pipeline/blender/causeway/sample/bed_bake.py -- --repo <root of this repo> --out <a folder for the made files and the record> --place
+python3 pipeline/blender/causeway/sample/join_records.py <every record of the table as it stands, the bed's replaced by the new one>
+npm run parts
+```
+
+A second run gives the same bytes (MEASURED: three runs, Dec 11, 2026, 6:46 to 6:48 AM MT, on the machine of hero_second_builder, 13 s to 14 s each; the `.glb`, the three maps alike). The join was fed the table's own records in the order of its lines of sheets, with the bed's record replaced: the table differs from the one before in `beds` and `bedsNote` alone (MEASURED by reading both), and with no record replaced the join writes the table as it stood (MEASURED by git). `bed.py`, run again, would write its own file over this one: it is kept for its readings of the layout and is not run for the file.
+
+Nothing the walk reads is moved: `world/layout.json` is not touched, the bed's box stands where it stood, and the bed is drawn and never walked (the config's `noFloor`).
+
+The row `causeway.bed-beside-the-causeway` names the script, its branch and its commit, and reads built by this take: the register's own check, unedited, says "hash  passes  causeway.bed-beside-the-causeway: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in". `src/scenes/causeway/sample/bed.test.ts` holds the new file by its standing lines, none changed, and by lines added for a row that reads built (the row's script against the record's, a normal map of each skin inside the file, the height map against its record). One standing line of another test reads against the row's new word and is not changed here: `tests/scenes/hero-waters.test.ts`, line 89, `expect(thing.standIn).toBe(true);`, under the title of line 84, "stands in the drawing once, the made file as a recorded stand-in at the base of the layout box". It was named to the deputy on Dec 11, 2026, and the row waits on its branch for the lead's word on that line.
+
+A first pass, judged by no eye: no picture was drawn, written for the eye or opened; no look round, no trial draw, no polish, no score. Nothing made by a service, nothing paid.

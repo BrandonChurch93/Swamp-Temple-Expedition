@@ -35,7 +35,7 @@ export interface MoundRecord {
   mound: { highM: number; halfM: [number, number]; sunkM: number; stones: number };
 }
 
-/** The made file of a bed under the unit's water, as `bed.py` recorded it: one file for every tier. */
+/** The made file of a bed under the unit's water, as `bed.py` or, since Dec 11, 2026, `bed_bake.py` of the bake branch recorded it: one file for every tier. */
 export interface BedRecord {
   tier: string; file: string; bytes: number; sha256: string; layoutSolid: string;
   meshes: { material: string; triangles: number; points: number }[];
@@ -402,10 +402,13 @@ export const readsStandIn = (part: string, list: { parts: readonly { id: string;
 /**
  * A bed as a thing to draw: the middle of its foot on the middle of the foot of its own box of the layout, turned
  * as the layout turns it, never scaled; its one file at every tier. The layout's box stays what the world reads.
- * It carries the flag of a stand-in while its row reads so (`readsStandIn`): the bed beside the causeway is a
- * recorded stand-in (the lead's ruling of Dec 9, 2026, 7:18 PM MT; the deputy's note n3729 of Dec 10, 2026):
- * `bed.py` is a script without Blender and bakes no height or normal map, which is not the way
- * kit/03-METHOD.md plans a place (The places), so its file is drawn and marked, and its row does not read built.
+ * It carries the flag of a stand-in while its row reads so (`readsStandIn`): the bed beside the causeway was a
+ * recorded stand-in (the lead's ruling of Dec 9, 2026, 7:18 PM MT; the deputy's note n3729 of Dec 10, 2026)
+ * while `bed.py` made its file: a script without Blender that bakes no height or normal map, which is not the way
+ * kit/03-METHOD.md plans a place (The places), so its file was drawn and marked, and its row did not read built.
+ * Since the take of Dec 11, 2026 (the deputy's notes n4119 and n4121) the file is modelled and baked by
+ * `bed_bake.py`, a headless Blender script on the bake branch that the row names; the flag follows the row's word
+ * as before, and nothing here reads which script made the file.
  */
 export function bed(sources: WalkSources, name: string, tier?: string): BuiltModel {
   const solid = solidOf(areaOf(sources, UNIT), name);
