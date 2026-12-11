@@ -1,0 +1,26 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | tests/zz-n3806-pace.test.ts[2m > [22m[2mnote n3806: the escape with slower legs[2m > [22m[2mplays the take with the legs slowed in the escape and writes what it finds
+[22m[39mN3806 PACE numbers: walk 1.3 m/s, run 2.6 m/s, a tick 0.016666666666666666 s
+N3806 PACE [stops and goes, keys held 1 tick of 4]: ticks 36040; ended in `escape.heart`; told {"acts":67,"of":77,"endedIn":"escape.heart","stoppedAt":"run","why":"the table stands in `escape.heart`, not in `escape.farDoor`, or a thing is not where the act leaves it (tick 35955, in `escape.heart`)"}; threw nothing; set-backs 1: tick 35775 "The rising water in the heart" cause 3 by The rising water in the heart; refused 0
+N3806 PACE [stops and goes, keys held 1 tick of 4] `escape.altar`: from tick 34272; ticks 691 (11.5 s); ticks he asks to run 585; ticks he asks a move 585, its mean size 0.70
+N3806 PACE [stops and goes, keys held 1 tick of 4] `escape.heart`: from tick 34817; ticks 1077 (17.9 s); ticks he asks to run 992; ticks he asks a move 1016, its mean size 0.94
+N3806 PACE [stops and goes, keys held 15 ticks of 60]: ticks 36044; ended in `escape.heart`; told {"acts":67,"of":77,"endedIn":"escape.heart","stoppedAt":"run","why":"the table stands in `escape.heart`, not in `escape.farDoor`, or a thing is not where the act leaves it (tick 35958, in `escape.heart`)"}; threw nothing; set-backs 1: tick 35778 "The rising water in the heart" cause 3 by The rising water in the heart; refused 0
+N3806 PACE [stops and goes, keys held 15 ticks of 60] `escape.altar`: from tick 34272; ticks 706 (11.8 s); ticks he asks to run 600; ticks he asks a move 600, its mean size 0.69
+N3806 PACE [stops and goes, keys held 15 ticks of 60] `escape.heart`: from tick 34811; ticks 1066 (17.8 s); ticks he asks to run 980; ticks he asks a move 1004, its mean size 0.95
+N3806 PACE [stops and goes, keys held 60 ticks of 240]: ticks 36028; ended in `escape.heart`; told {"acts":67,"of":77,"endedIn":"escape.heart","stoppedAt":"run","why":"the table stands in `escape.heart`, not in `escape.farDoor`, or a thing is not where the act leaves it (tick 35943, in `escape.heart`)"}; threw nothing; set-backs 1: tick 35763 "The rising water in the heart" cause 3 by The rising water in the heart; refused 0
+N3806 PACE [stops and goes, keys held 60 ticks of 240] `escape.altar`: from tick 34272; ticks 608 (10.1 s); ticks he asks to run 502; ticks he asks a move 502, its mean size 0.72
+N3806 PACE [stops and goes, keys held 60 ticks of 240] `escape.heart`: from tick 34833; ticks 1148 (19.1 s); ticks he asks to run 1063; ticks he asks a move 1087, its mean size 0.88
+N3806 PACE [stops and goes, keys held 30 ticks of 60]: ticks 35746; ended in `escape.heart`; told {"acts":67,"of":77,"endedIn":"escape.heart","stoppedAt":"run","why":"the table stands in `escape.heart`, not in `escape.farDoor`, or a thing is not where the act leaves it (tick 35661, in `escape.heart`)"}; threw nothing; set-backs 1: tick 35481 "The rising water in the heart" cause 3 by The rising water in the heart; refused 0
+N3806 PACE [stops and goes, keys held 30 ticks of 60] `escape.altar`: from tick 34272; ticks 429 (7.1 s); ticks he asks to run 323; ticks he asks a move 323, its mean size 0.50
+N3806 PACE [stops and goes, keys held 30 ticks of 60] `escape.heart`: from tick 34633; ticks 1045 (17.4 s); ticks he asks to run 960; ticks he asks a move 984, its mean size 0.89
+
+ [32m✓[39m [30m[43m others [49m[39m tests/zz-n3806-pace.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 127471[2mms[22m[39m
+     [33m[2m✓[22m[39m plays the take with the legs slowed in the escape and writes what it finds [33m 127469[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 01:13:15
+[2m   Duration [22m 128.66s[2m (transform 834ms, setup 0ms, import 1.02s, tests 127.47s, environment 0ms)[22m
+

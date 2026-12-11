@@ -1,0 +1,71 @@
+// A scratch measure for note n3806 (the deputy to far, Dec 10, 2026, 6:02 PM MT), by node only: can a slow
+// person still get out. The performer's whole take, played with his legs slowed in the escape alone: before the
+// walk steps a tick whose table stands in a state of the escape, the move he asks is scaled, or his run is taken
+// from him (a person who never holds Shift). He goes on from what the walk gives back. A scaled move stands for a
+// slower person's mean pace; keys that stop and go are not played here. Nothing is drawn. No part of the repo.
+import { describe, expect, it, vi } from 'vitest';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { buildOf } from '../src/perform/numbers.ts';
+import { perform } from '../src/perform/take.ts';
+import type { Performer } from '../src/perform/performer.ts';
+import type { TickInputs, WorldState } from '../src/walk/contract.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { makeWorld } from '../src/walk/state.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+
+const hook = vi.hoisted(() => ({ change: null as null | ((state: unknown, inputs: unknown) => unknown) }));
+vi.mock('../src/walk/state.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../src/walk/state.ts')>();
+  return { ...actual, stepState: (world: never, state: never, inputs: never) => actual.stepState(world, state, (hook.change ? hook.change(state, inputs) : inputs) as never) };
+});
+
+const LONG_MS = 60 * 60 * 1000;
+vi.setConfig({ testTimeout: LONG_MS, hookTimeout: LONG_MS });
+const OUT = process.env.N3776_OUT ?? resolve(__dirname, '..', 'out', 'work', 'n3776');
+const ROOT = resolve(__dirname, '..');
+const lines: string[] = [];
+const say = (line: string): void => { lines.push(line); console.log(line); };
+
+describe('note n3806: the escape with slower legs', () => {
+  it('plays the take with the legs slowed in the escape and writes what it finds', () => {
+    const sources = readWalkSources(ROOT);
+    const cfg = sources.config as unknown as { seed: number; walk: { walkSpeedMps: number; runSpeedMps: number } };
+    const world = makeWorld(sources as Parameters<typeof makeWorld>[0], gatherSystems());
+    say(`N3806 PACE numbers: walk ${cfg.walk.walkSpeedMps} m/s, run ${cfg.walk.runSpeedMps} m/s, a tick ${world.tickSeconds} s`);
+    // Run pace1 played: never runs; three quarters; half; never runs at half. Run pace2 plays the slower ones.
+    const variants: { name: string; scale: number; run: boolean }[] = [
+      { name: 'a quarter of his pace (run kept)', scale: 0.25, run: true },
+      { name: 'three eighths of his pace (run kept)', scale: 0.375, run: true },
+    ];
+    for (const v of variants) {
+      const rows = new Map<string, { first: number; ticks: number; ran: number; moved: number; sum: number }>();
+      hook.change = (stateIn: unknown, inputsIn: unknown): unknown => {
+        const state = stateIn as WorldState;
+        const inputs = inputsIn as TickInputs;
+        const at = state.walker.table.at;
+        if (!at.startsWith('escape.')) return inputs;
+        const row = rows.get(at) ?? { first: state.tick, ticks: 0, ran: 0, moved: 0, sum: 0 };
+        rows.set(at, row);
+        const size = Math.hypot(inputs.move.forward, inputs.move.right);
+        row.ticks += 1; if (inputs.move.run) row.ran += 1; if (size > 0) { row.moved += 1; row.sum += size; }
+        return { ...inputs, move: { forward: inputs.move.forward * v.scale, right: inputs.move.right * v.scale, run: v.run && inputs.move.run } };
+      };
+      let him: Performer | null = null;
+      let threw: string | null = null;
+      type Told = { acts: number; of: number; endedIn: string; stoppedAt: string | null; why: string | null };
+      const got: { told: Told | null } = { told: null };
+      try { got.told = perform(world, buildOf(world).wholeTake, cfg.seed, null, (p) => { him = p; }).told as Told | null; }
+      catch (err) { threw = String((err as Error)?.message ?? err).slice(0, 500); }
+      hook.change = null;
+      const p = him as unknown as Performer;
+      const events = p.events as unknown as { kind: string; tick: number; id?: string; cause?: number; by?: string }[];
+      const backs = events.filter((ev) => ev.kind === 'setBack');
+      say(`N3806 PACE [${v.name}]: ticks ${p.inputs.length}; ended in \`${p.state.walker.table.at}\`; told ${JSON.stringify(got.told && { acts: got.told.acts, of: got.told.of, endedIn: got.told.endedIn, stoppedAt: got.told.stoppedAt, why: got.told.why })}; threw ${threw ?? 'nothing'}; set-backs ${backs.length}${backs.length ? `: ${backs.slice(0, 12).map((b) => `tick ${b.tick} "${b.id}" cause ${b.cause} by ${b.by}`).join('; ')}` : ''}; refused ${events.filter((ev) => ev.kind === 'refused').length}`);
+      for (const [at, r] of rows) say(`N3806 PACE [${v.name}] \`${at}\`: from tick ${r.first}; ticks ${r.ticks} (${(r.ticks * world.tickSeconds).toFixed(1)} s); ticks he asks to run ${r.ran}; ticks he asks a move ${r.moved}, its mean size ${r.moved ? (r.sum / r.moved).toFixed(2) : 'none'}`);
+    }
+    mkdirSync(OUT, { recursive: true });
+    writeFileSync(resolve(OUT, 'pace.lines.txt'), `${lines.join('\n')}\n`);
+    expect(lines.length).toBeGreaterThan(0);
+  });
+});

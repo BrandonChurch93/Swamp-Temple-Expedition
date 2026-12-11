@@ -1,0 +1,88 @@
+// A scratch measure for note n3806 (the deputy to far, Dec 10, 2026, 6:02 PM MT), by node only: can a person who
+// stops and goes still get out. Room by room of the escape: the walker is put on the room's point in the state a
+// set-back puts him back to, with the room's water as a set-back leaves it, and goes the layout's way out to a
+// body's width before the end of the room's stretch, his keys whole for `on` ticks of every `period` and not held
+// in the others, the count his own from the start of a try. A set-back starts his next try from the state the
+// walk gives him. Two tries at the most: the second starts as the first did. Nothing is drawn. No part of the repo.
+import { describe, expect, it } from 'vitest';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { Shape, World, WorldState } from '../src/walk/contract.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { makeState, makeWorld, slotOf, stepState, stillInputs } from '../src/walk/state.ts';
+import { bottomOf, topOf } from '../src/walk/geometry.ts';
+import { moveToward } from '../src/walk/drive.ts';
+import { systems } from '../src/scenes/systems.ts';
+import { slotAt } from '../src/scenes/logrun/blockout.ts';
+import { alongOf, mechanism, pointAlong, roomsOf, UNIT, wayOut, type EscapeSlot } from '../src/scenes/escape/system.ts';
+import { system as logs, UNIT as LOGRUN } from '../src/scenes/logrun/system.ts';
+
+const LONG_MS = 60 * 60 * 1000;
+const OUT = process.env.N3776_OUT ?? resolve(__dirname, '..', 'out', 'work', 'n3776');
+const ROOT = resolve(__dirname, '..');
+const lines: string[] = [];
+const say = (line: string): void => { lines.push(line); console.log(line); };
+
+describe('note n3806: the rooms of the escape with keys that stop and go', () => {
+  it('goes each room from its set-back point and writes what it finds', { timeout: LONG_MS }, () => {
+    const sources = readWalkSources(ROOT);
+    const world = makeWorld(sources, systems);
+    const seed = sources.config.seed;
+    const hz = sources.config.clock.tickHz;
+    const times = sources.config.walk.build.escapeWaterStandingTimes;
+    const body = sources.config.walk.bodyWidthM;
+    const way = wayOut(sources);
+    const rooms = roomsOf(world);
+    const still = stillInputs(world);
+    const stateAt = (id: string, p: readonly number[], w: World): WorldState => {
+      const base = makeState(w, seed, UNIT);
+      const tools = Object.fromEntries(Object.keys(base.walker.table.tools).map((t) => [t, base.walker.table.tools[t]]));
+      return { ...base, walker: { ...base.walker, rig: { ...base.walker.rig, p: [...p] }, feet: [...p], table: { ...base.walker.table, at: id, tools } }, slots: { ...base.slots, [UNIT]: slotAt(mechanism, w, seed, id) } } as unknown as WorldState;
+    };
+    // The lane beside the log run's dead logs, as src/scenes/escape/escape.test.ts reads it.
+    type Box = Extract<Shape, { kind: 'box' }>;
+    const hung = (logs.moving?.(makeState(world, seed, UNIT).slots[LOGRUN] as never, 0, world)?.shapes ?? []).filter((m) => m.solid).map((m) => m.shape).filter((x): x is Box => x.kind === 'box');
+    const [zNear, zFar] = [Math.max(...hung.map((x) => x.centre[2] + x.size[2] / 2)), Math.min(...hung.map((x) => x.centre[2] - x.size[2] / 2))];
+    const clear = body / 2 + body / 20;
+    const leftFaces = world.ground.solids.map((x) => x.shape).filter((x): x is Box => x.kind === 'box' && x.centre[0] < 0 && x.centre[2] - x.size[2] / 2 < zNear && x.centre[2] + x.size[2] / 2 > zFar - (zNear - zFar) / 2 && topOf(x) > 0 && bottomOf(x) < sources.config.walk.eyeHeightM).map((x) => x.centre[0] + x.size[0] / 2);
+    const laneX = Math.max(...leftFaces) + clear;
+    const lane = [[laneX, 0, zFar - (zNear - zFar) / 4], [laneX, 0, zNear + clear]];
+    const laneRoom = rooms.find((room) => alongOf(way, room.point) < alongOf(way, [0, 0, zFar]) && room.endM > alongOf(way, [0, 0, zNear]));
+    say(`N3806 ROOMS numbers: ${rooms.length} rooms; a standing walker has ${times} times the room's time; a tick ${world.tickSeconds} s; walk ${sources.config.walk.walkSpeedMps} m/s, run ${sources.config.walk.runSpeedMps} m/s, wading ${sources.config.walk.wadeSpeedMps} m/s; held below his eyes ${sources.config.walk.build.escapeWaterHeldBelowEyesM} m`);
+    const patterns: { on: number; period: number; run: boolean }[] = [
+      { on: 60, period: 60, run: false }, { on: 50, period: 60, run: false }, { on: 45, period: 60, run: false }, { on: 40, period: 60, run: false },
+      { on: 30, period: 60, run: false }, { on: 30, period: 60, run: true }, { on: 15, period: 60, run: false }, { on: 15, period: 60, run: true },
+    ];
+    for (const room of rooms) {
+      const [from, to] = [alongOf(way, room.point), room.endM - body];
+      const stops = [...way.filter((p) => alongOf(way, p) > from + 1e-9 && alongOf(way, p) < to - 1e-9), ...(room === laneRoom ? lane : []), pointAlong(way, to)];
+      say(`N3806 ROOMS \`${room.id}\`: back to \`${room.back}\` at [${room.point.map((v) => v.toFixed(2)).join(', ')}]; its time ${room.seconds.toFixed(2)} s (${Math.round(room.seconds * hz)} ticks); its stretch ${(to - from).toFixed(2)} m, ${stops.length} points; water from y ${room.fromYM.toFixed(3)}, floor y ${room.floorYM.toFixed(3)}, rise ${room.riseMps.toFixed(4)} m/s`);
+      for (const pat of patterns) {
+        let state = stateAt(room.back, room.point, world);
+        const tries: string[] = [];
+        for (let t = 0; t < 2; t += 1) {
+          const bound = Math.ceil((8 * times * room.seconds * hz * pat.period) / pat.on);
+          let [n, stood, at, back, depth, last] = [0, 0, 0, false, 0, state.walker.table.at];
+          while (n < bound && at < stops.length && !back) {
+            const stop = stops[at];
+            if (Math.hypot(state.walker.feet[0] - stop[0], state.walker.feet[2] - stop[2]) <= 1e-6) { at += 1; continue; }
+            const held = n % pat.period < pat.on;
+            if (!held) stood += 1;
+            const stepped = stepState(world, state, { ...still, move: held ? moveToward(world, state, still, [stop[0], stop[2]], 1, pat.run) : still.move });
+            state = stepped.state; n += 1;
+            depth = Math.max(depth, state.walker.depthM);
+            last = state.walker.table.at;
+            if (stepped.events.some((e) => e.kind === 'setBack')) back = true;
+          }
+          const slot = slotOf<EscapeSlot>(state, UNIT);
+          tries.push(`try ${t + 1}: ${back ? `SET BACK after ${n} ticks (${(n / hz).toFixed(1)} s), ${stood} of them standing, at point ${at + 1} of ${stops.length}, put back to \`${last}\` at [${state.walker.feet.map((v) => v.toFixed(2)).join(', ')}], water then y ${slot.surfaceYM.toFixed(3)}` : at >= stops.length ? `THROUGH in ${n} ticks (${(n / hz).toFixed(1)} s), ${stood} of them standing, in \`${last}\`` : `NOT THROUGH in ${n} ticks (the bound), at point ${at + 1} of ${stops.length}, in \`${last}\``}; deepest ${depth.toFixed(2)} m`);
+          if (!back) break;
+        }
+        say(`N3806 ROOMS \`${room.id}\` keys held ${pat.on} ticks of ${pat.period}${pat.run ? ', running' : ', walking'}: ${tries.join(' | ')}`);
+      }
+    }
+    mkdirSync(OUT, { recursive: true });
+    writeFileSync(resolve(OUT, 'rooms.lines.txt'), `${lines.join('\n')}\n`);
+    expect(lines.length).toBeGreaterThan(rooms.length);
+  });
+});

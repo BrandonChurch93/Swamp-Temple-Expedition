@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a on agent/scenes-far-play (origin/main: b1174227d6ffd53197592c6b9af781cc8f6db855)
+COMMAND: N3776_OUT=/home/user/workspace/ste/out/work/n3776 npx vitest run tests/zz-n3806-pace.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n3776/pace2.raw.log 2>&1
+processes of earlier starts alive (pgrep count): 0
+free before: 1386 MB; the need stated: under 50 MB
+tracked files changed before: 0
+START: 6:10:26 PM MT, Dec 10, 2026

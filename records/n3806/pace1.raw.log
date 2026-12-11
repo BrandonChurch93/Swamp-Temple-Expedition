@@ -1,0 +1,66 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | tests/zz-n3806-pace.test.ts[2m > [22m[2mnote n3806: the escape with slower legs[2m > [22m[2mplays the take with the legs slowed in the escape and writes what it finds
+[22m[39mN3806 PACE numbers: walk 1.3 m/s, run 2.6 m/s, a tick 0.016666666666666666 s
+N3806 PACE [never runs (walks, full keys)]: ticks 41636; ended in `escape.away`; told {"acts":77,"of":77,"endedIn":"escape.away","stoppedAt":null,"why":null}; threw nothing; set-backs 0; refused 0
+N3806 PACE [never runs (walks, full keys)] `escape.altar`: from tick 34272; ticks 316 (5.3 s); ticks he asks to run 210; ticks he asks a move 210, its mean size 0.33
+N3806 PACE [never runs (walks, full keys)] `escape.heart`: from tick 34588; ticks 545 (9.1 s); ticks he asks to run 545; ticks he asks a move 545, its mean size 0.93
+N3806 PACE [never runs (walks, full keys)] `escape.farDoor`: from tick 35133; ticks 1 (0.0 s); ticks he asks to run 1; ticks he asks a move 1, its mean size 0.96
+N3806 PACE [never runs (walks, full keys)] `escape.flooded`: from tick 35134; ticks 1024 (17.1 s); ticks he asks to run 1024; ticks he asks a move 1024, its mean size 0.94
+N3806 PACE [never runs (walks, full keys)] `escape.stairTop`: from tick 36158; ticks 28 (0.5 s); ticks he asks to run 28; ticks he asks a move 28, its mean size 0.98
+N3806 PACE [never runs (walks, full keys)] `escape.roots`: from tick 36186; ticks 1415 (23.6 s); ticks he asks to run 1415; ticks he asks a move 1415, its mean size 0.84
+N3806 PACE [never runs (walks, full keys)] `escape.hallDoor`: from tick 37601; ticks 1 (0.0 s); ticks he asks to run 1; ticks he asks a move 1, its mean size 0.97
+N3806 PACE [never runs (walks, full keys)] `escape.logrun`: from tick 37602; ticks 1411 (23.5 s); ticks he asks to run 0; ticks he asks a move 1411, its mean size 0.78
+N3806 PACE [never runs (walks, full keys)] `escape.forecourt`: from tick 39013; ticks 290 (4.8 s); ticks he asks to run 290; ticks he asks a move 290, its mean size 0.63
+N3806 PACE [never runs (walks, full keys)] `escape.flight`: from tick 39303; ticks 1093 (18.2 s); ticks he asks to run 0; ticks he asks a move 1092, its mean size 0.78
+N3806 PACE [never runs (walks, full keys)] `escape.boat`: from tick 40396; ticks 581 (9.7 s); ticks he asks to run 0; ticks he asks a move 139, its mean size 0.69
+N3806 PACE [never runs (walks, full keys)] `escape.away`: from tick 40977; ticks 659 (11.0 s); ticks he asks to run 0; ticks he asks a move 0, its mean size none
+N3806 PACE [three quarters of his pace (run kept)]: ticks 42986; ended in `escape.away`; told {"acts":77,"of":77,"endedIn":"escape.away","stoppedAt":null,"why":null}; threw nothing; set-backs 0; refused 0
+N3806 PACE [three quarters of his pace (run kept)] `escape.altar`: from tick 34272; ticks 299 (5.0 s); ticks he asks to run 193; ticks he asks a move 193, its mean size 0.30
+N3806 PACE [three quarters of his pace (run kept)] `escape.heart`: from tick 34571; ticks 704 (11.7 s); ticks he asks to run 704; ticks he asks a move 704, its mean size 0.94
+N3806 PACE [three quarters of his pace (run kept)] `escape.farDoor`: from tick 35275; ticks 1 (0.0 s); ticks he asks to run 1; ticks he asks a move 1, its mean size 0.98
+N3806 PACE [three quarters of his pace (run kept)] `escape.flooded`: from tick 35276; ticks 1308 (21.8 s); ticks he asks to run 1308; ticks he asks a move 1308, its mean size 0.95
+N3806 PACE [three quarters of his pace (run kept)] `escape.stairTop`: from tick 36584; ticks 19 (0.3 s); ticks he asks to run 19; ticks he asks a move 19, its mean size 0.95
+N3806 PACE [three quarters of his pace (run kept)] `escape.roots`: from tick 36603; ticks 1624 (27.1 s); ticks he asks to run 1624; ticks he asks a move 1624, its mean size 0.86
+N3806 PACE [three quarters of his pace (run kept)] `escape.hallDoor`: from tick 38227; ticks 1 (0.0 s); ticks he asks to run 1; ticks he asks a move 1, its mean size 0.99
+N3806 PACE [three quarters of his pace (run kept)] `escape.logrun`: from tick 38228; ticks 1873 (31.2 s); ticks he asks to run 0; ticks he asks a move 1873, its mean size 0.78
+N3806 PACE [three quarters of his pace (run kept)] `escape.forecourt`: from tick 40101; ticks 200 (3.3 s); ticks he asks to run 200; ticks he asks a move 200, its mean size 0.62
+N3806 PACE [three quarters of his pace (run kept)] `escape.flight`: from tick 40301; ticks 1446 (24.1 s); ticks he asks to run 0; ticks he asks a move 1445, its mean size 0.78
+N3806 PACE [three quarters of his pace (run kept)] `escape.boat`: from tick 41747; ticks 582 (9.7 s); ticks he asks to run 0; ticks he asks a move 181, its mean size 0.70
+N3806 PACE [three quarters of his pace (run kept)] `escape.away`: from tick 42329; ticks 657 (10.9 s); ticks he asks to run 0; ticks he asks a move 0, its mean size none
+N3806 PACE [half of his pace (run kept)]: ticks 46664; ended in `escape.away`; told {"acts":77,"of":77,"endedIn":"escape.away","stoppedAt":null,"why":null}; threw nothing; set-backs 0; refused 0
+N3806 PACE [half of his pace (run kept)] `escape.altar`: from tick 34272; ticks 361 (6.0 s); ticks he asks to run 255; ticks he asks a move 255, its mean size 0.39
+N3806 PACE [half of his pace (run kept)] `escape.heart`: from tick 34633; ticks 1054 (17.6 s); ticks he asks to run 1054; ticks he asks a move 1054, its mean size 0.94
+N3806 PACE [half of his pace (run kept)] `escape.farDoor`: from tick 35687; ticks 1 (0.0 s); ticks he asks to run 1; ticks he asks a move 1, its mean size 0.96
+N3806 PACE [half of his pace (run kept)] `escape.flooded`: from tick 35688; ticks 1933 (32.2 s); ticks he asks to run 1933; ticks he asks a move 1933, its mean size 0.96
+N3806 PACE [half of his pace (run kept)] `escape.stairTop`: from tick 37621; ticks 29 (0.5 s); ticks he asks to run 29; ticks he asks a move 29, its mean size 0.97
+N3806 PACE [half of his pace (run kept)] `escape.roots`: from tick 37650; ticks 2531 (42.2 s); ticks he asks to run 2531; ticks he asks a move 2531, its mean size 0.90
+N3806 PACE [half of his pace (run kept)] `escape.hallDoor`: from tick 40181; ticks 1 (0.0 s); ticks he asks to run 1; ticks he asks a move 1, its mean size 0.96
+N3806 PACE [half of his pace (run kept)] `escape.logrun`: from tick 40182; ticks 2797 (46.6 s); ticks he asks to run 0; ticks he asks a move 2797, its mean size 0.79
+N3806 PACE [half of his pace (run kept)] `escape.forecourt`: from tick 42979; ticks 290 (4.8 s); ticks he asks to run 290; ticks he asks a move 290, its mean size 0.64
+N3806 PACE [half of his pace (run kept)] `escape.flight`: from tick 43269; ticks 2155 (35.9 s); ticks he asks to run 0; ticks he asks a move 2154, its mean size 0.79
+N3806 PACE [half of his pace (run kept)] `escape.boat`: from tick 45424; ticks 582 (9.7 s); ticks he asks to run 0; ticks he asks a move 265, its mean size 0.71
+N3806 PACE [half of his pace (run kept)] `escape.away`: from tick 46006; ticks 658 (11.0 s); ticks he asks to run 0; ticks he asks a move 0, its mean size none
+N3806 PACE [never runs, half of a walk]: ticks 47352; ended in `escape.away`; told {"acts":77,"of":77,"endedIn":"escape.away","stoppedAt":null,"why":null}; threw nothing; set-backs 0; refused 0
+N3806 PACE [never runs, half of a walk] `escape.altar`: from tick 34272; ticks 429 (7.1 s); ticks he asks to run 323; ticks he asks a move 323, its mean size 0.46
+N3806 PACE [never runs, half of a walk] `escape.heart`: from tick 34701; ticks 1089 (18.1 s); ticks he asks to run 1089; ticks he asks a move 1089, its mean size 0.93
+N3806 PACE [never runs, half of a walk] `escape.farDoor`: from tick 35790; ticks 1 (0.0 s); ticks he asks to run 1; ticks he asks a move 1, its mean size 0.96
+N3806 PACE [never runs, half of a walk] `escape.flooded`: from tick 35791; ticks 1987 (33.1 s); ticks he asks to run 1987; ticks he asks a move 1987, its mean size 0.96
+N3806 PACE [never runs, half of a walk] `escape.stairTop`: from tick 37778; ticks 61 (1.0 s); ticks he asks to run 61; ticks he asks a move 61, its mean size 0.91
+N3806 PACE [never runs, half of a walk] `escape.roots`: from tick 37839; ticks 2757 (46.0 s); ticks he asks to run 2757; ticks he asks a move 2757, its mean size 0.91
+N3806 PACE [never runs, half of a walk] `escape.hallDoor`: from tick 40596; ticks 1 (0.0 s); ticks he asks to run 1; ticks he asks a move 1, its mean size 0.96
+N3806 PACE [never runs, half of a walk] `escape.logrun`: from tick 40597; ticks 2797 (46.6 s); ticks he asks to run 0; ticks he asks a move 2797, its mean size 0.79
+N3806 PACE [never runs, half of a walk] `escape.forecourt`: from tick 43394; ticks 561 (9.3 s); ticks he asks to run 561; ticks he asks a move 561, its mean size 0.66
+N3806 PACE [never runs, half of a walk] `escape.flight`: from tick 43955; ticks 2157 (36.0 s); ticks he asks to run 0; ticks he asks a move 2156, its mean size 0.79
+N3806 PACE [never runs, half of a walk] `escape.boat`: from tick 46112; ticks 582 (9.7 s); ticks he asks to run 0; ticks he asks a move 265, its mean size 0.71
+N3806 PACE [never runs, half of a walk] `escape.away`: from tick 46694; ticks 658 (11.0 s); ticks he asks to run 0; ticks he asks a move 0, its mean size none
+
+ [32m✓[39m [30m[43m others [49m[39m tests/zz-n3806-pace.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 160622[2mms[22m[39m
+     [33m[2m✓[22m[39m plays the take with the legs slowed in the escape and writes what it finds [33m 160620[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 01:07:05
+[2m   Duration [22m 161.81s[2m (transform 824ms, setup 0ms, import 1.01s, tests 160.62s, environment 0ms)[22m
+
