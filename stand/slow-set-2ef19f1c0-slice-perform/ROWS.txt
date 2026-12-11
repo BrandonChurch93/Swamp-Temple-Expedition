@@ -1,0 +1,5 @@
+01 RC 0 green  1203 s (listed 1181 s)  tests/core/page.test.mjs  [Tests 84 passed (84)]  06:04:30 to 06:24:33  disk 2434 MB
+02 RC 0 green  652 s (listed 603 s)  src/perform/whole.test.ts  [Tests 134 passed (134)]  06:24:33 to 06:35:25  disk 2433 MB
+03 RC 0 green  430 s (listed 487 s)  tests/tools/determinism.test.mjs  [Tests 3 passed (3)]  06:35:25 to 06:42:35  disk 2433 MB
+10 RC 0 green  85 s (listed 162 s)  tests/core/site.test.mjs  [Tests 15 passed (15)]  06:42:35 to 06:44:00  disk 2433 MB
+53 RC 0 green  386 s (listed 365 s)  tests/creatures/live-page.test.mjs  [Tests 2 passed (2)]  06:44:00 to 06:50:26  disk 2433 MB

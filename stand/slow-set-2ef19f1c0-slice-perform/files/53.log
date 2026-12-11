@@ -1,0 +1,21 @@
+WHO perform_builder; file 53 of the slow set, tests/creatures/live-page.test.mjs; began 06:44:00 MT Dec 11; HEAD 2ef19f1c03712d01b45c7342d2603eef3b01b74b tree b96313593455217fc2df3802254062934ead9077
+THE BUILD'S MODE: working (npm run build -- --mode working, built once before file 01, at 04:30:28 to 04:30:52; dist/ as that build left it).
+THE PROOF SWITCH (catchup in the address): OFF as far as I set anything: no address, no switch and no variable is given by me (command: npm test -- tests/creatures/live-page.test.mjs). The word catchup stands 7 times in this file's own text.
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/creatures/live-page.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/live-page.test.mjs [2m([22m[2m2 tests[22m[2m)[22m[33m 379490[2mms[22m[39m
+     [33m[2m✓[22m[39m a walker by the keys alone wades from the set-back point before the water past the alligators to the bank beyond, and is not set back [33m 26360[2mms[22m[39m
+     [33m[2m✓[22m[39m a walker by the keys and the mouse alone fells the spider from the set-back point at the webs: every hit is his, and he is not set back [33m 305781[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 13:44:02
+[2m   Duration [22m 384.70s[2m (transform 651ms, setup 0ms, import 4.92s, tests 379.49s, environment 0ms)[22m
+
+---- exit code 0; 386 s; ended 06:50:26

@@ -1,0 +1,4 @@
+CORRECTION to the second line of every log under files/ of this run (written by perform_builder; the raw logs are left as the script wrote them).
+The second line of each log says the build was made "at 04:30:28 to 04:30:52". That time is the build of the run before this one (candidate 24469526b), a text left fixed in probe/slow-set-pick.sh and not set right before this run began (slip 65, mine).
+The true build of this run: npm run build -- --mode working, RC 0, began 06:03:57 and ended 06:04:10 MT, Dec 11, on head 2ef19f1c03712d01b45c7342d2603eef3b01b74b (MEASURED: the line "build RC 0" in slow-set-2ef19f1c0.run.out and build.log beside this file).
+The rest of that line (the mode: working; built once before file 01) and the head line and the proof switch line are as the run was.

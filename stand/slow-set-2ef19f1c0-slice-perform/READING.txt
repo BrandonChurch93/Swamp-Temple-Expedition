@@ -1,0 +1,21 @@
+WHO perform_builder. THE SLOW SET ON THE NEW CANDIDATE, MY SLICE (n4110): files 1, 2, 3, 10 and 53 of tests/SLOW-SET.txt (60 files) as numbered on main 2ef19f1c03712d01b45c7342d2603eef3b01b74b (tree b96313593455217fc2df3802254062934ead9077, detached, status lines 0 before and after). Read 6:50 AM MT Dec 11. MEASURED here. Nothing mended, nothing judged, nothing run twice.
+THE WAY: my own work committed and pushed first (every agent/perform* branch equal to its origin). Made ready once (06:03:50 to 06:04:13): npm ci RC 0, npm run build -- --mode working RC 0 (06:03:57 to 06:04:10), tsc RC 0; no take made. Then each file once, in the list's order, by `npm test -- <file>`, no switch and no variable set by me, its exit code caught first. EVERY FILE RAN ON THAT ONE BUILD (mode working). Each file's log begins with the head, the build's mode and the proof switch (the address word catchup): not set by me in any file; the word stands in the file's own text 5 times (file 1), 0 (2), 0 (3), 0 (10), 7 (53).
+THE BUILD'S PLAIN LIST: 697 files, 354,851,458 bytes; sha256 4d8b761a79caffc4447f6ad29f4fd2d5adbcb62e62abd84c60928975e1c5b681, EQUAL to the deputy's (recipe: sha256sum lines of dist, paths without a leading ./, LC_ALL=C sort by path; the list itself: dist-sha256-list.txt beside this file).
+CORRECTION (slip 65, mine): the second line of each log names a build time "04:30:28 to 04:30:52"; that is the run before. The true build is 06:03:57 to 06:04:10. See CORRECTION.txt. The raw logs are as the script wrote them.
+Wall time: 06:03:50 to 06:50:31, 2,801 s (the files 2,756 s; making ready 23 s; 17 s between the making ready and file 1, where the build's list was read).
+Free disk before the build 2,434 MB; least 1,301 MB (06:43:56, as file 10 ended); now 2,433 MB. Memory disk (/dev/shm) free 3,979 MB first, least and now. Least memory avail 4,444 MB (06:44:47). oom_kill 5 first and last. Under 600 MB: never.
+
+FILES: 5 passed of 5 (the slice 1 2 3 10 53 of the 60 of the list); 0 red.
+CASES: 238 passed of 238; 0 failed; 0 neither (skipped, expected to fail or the like), by the count line of each file summed.
+Seconds of the files summed: 2756 s in 5 rows (the list sums 9309 s over the files it gives a number).
+MORE THAN TWICE ITS LISTED SECONDS: none
+
+THE REDS, each case by its title and its first fault line:
+- none
+
+EVERY FILE, in the list's order:
+01  RC 0  1203 s (listed 1181 s)  tests/core/page.test.mjs  [Tests 84 passed (84)]  06:04:30 to 06:24:33  disk after 2434 MB  green
+02  RC 0  652 s (listed 603 s)  src/perform/whole.test.ts  [Tests 134 passed (134)]  06:24:33 to 06:35:25  disk after 2433 MB  green
+03  RC 0  430 s (listed 487 s)  tests/tools/determinism.test.mjs  [Tests 3 passed (3)]  06:35:25 to 06:42:35  disk after 2433 MB  green
+10  RC 0  85 s (listed 162 s)  tests/core/site.test.mjs  [Tests 15 passed (15)]  06:42:35 to 06:44:00  disk after 2433 MB  green
+53  RC 0  386 s (listed 365 s)  tests/creatures/live-page.test.mjs  [Tests 2 passed (2)]  06:44:00 to 06:50:26  disk after 2433 MB  green
