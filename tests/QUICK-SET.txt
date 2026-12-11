@@ -72,6 +72,7 @@ src/scenes/logrun/mercy.test.ts
 src/scenes/logrun/method.test.ts
 src/scenes/logrun/reach.test.ts
 src/scenes/logrun/readings.test.ts
+src/scenes/logrun/ropes-desk.test.ts
 src/scenes/logrun/sidestep.test.ts
 src/scenes/logrun/stone.test.ts
 src/scenes/logrun/words.test.ts
@@ -140,6 +141,7 @@ tests/core/headset-quiet.test.ts
 tests/core/headset.test.ts
 tests/core/hint-again.test.ts
 tests/core/hint-once.test.ts
+tests/core/hint-session.test.ts
 tests/core/hint-tell-form.test.ts
 tests/core/hint-tell.test.ts
 tests/core/lines-readable.test.ts
