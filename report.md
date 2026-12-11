@@ -2,6 +2,24 @@
 
 Written 6:31 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
+## The deputy's note n4071: the row hands.messages turned to built by code, on a branch, for the lead's yes (written 3:20 AM MT, Dec 11, 2026, from the clock)
+
+THIS CHANGES WHAT A STANDING TEST PROVES (`src/hands/draw.test.ts`, the case of line 77, only in what it says of
+that row). It waits on its branch for the lead's yes. Nothing is landed and nothing is called finished.
+
+- Branch `agent/hands-messages-built`, tip `fa646ee01`: ONE commit, 4 files, on top of `a944d28c1`, the merge of
+  main `524329c65` into `bb3f422e4` (made first).
+- The row's list gains `src/hands/systems.ts`, the one file that holds the new code of the five clauses
+  (`makeRoom`, clause 17; and `overDeepPool`, clause 21). The register is written by `npm run parts`; the parts
+  check, unedited, is rc 0 (22 stand-in, 324 built).
+- MEASURED on the merged tree, one file at a time, all rc 0: `tests/tools` whole 47 files, 784 passed and 12
+  skipped of 796; `src/hands` whole 15 files, 88 cases; `tests/hands/route-hands.test.ts` 13 of 13;
+  `tests/scenes/hands-on*` 4 files, 8 cases; three more files 22 cases; `tsc --noEmit` rc 0.
+  `tests/core/page.test.mjs` is named and NOT RUN here.
+- Not proved: clauses 23, 26 and 38 (an eye; the deputy's end list).
+- The paper, with each of the five clauses and its proving case by file, line and title:
+  `records/n4064/ROW.md`. The removal of n4064 item 1: `records/n4064/REMOVAL.md`.
+
 ## The deputy's note n4062: the row stays, the UNKNOWN clauses each code or eye, and a let-go over the deep pool (written 2:51 AM MT, Dec 11, 2026, from the clock)
 
 The file is `records/n4062/UNKNOWN.md`. The row `hands.messages` lists `src/hands/draw.ts` and `src/hands/messages.ts`, not `src/hands/systems.ts`: it stays a recorded stand-in, and `1361bf894` is not changed. Branch `agent/hands-messages-unknown` at `bb3f422e4`, on top of it, additions only: `src/hands/systems.ts` 15 lines in, `src/hands/tools.test.ts` 80 in (2 cases). Code settles two: "let fall" (the play was there; the case builds by hand a state no walk reaches) and clause 21's deep pool (the play was missing: a tool let go over the pool lay at the ledge's height; built). Eye, for the end list: 23, 26, 38. Found and not mine: the walker walks into the deep pool, 0.39 m past the layout's keep-out of the main part and to the middle of the far part.
