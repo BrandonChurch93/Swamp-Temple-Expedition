@@ -1,0 +1,227 @@
+{
+ "logs": [
+  {
+   "name": "Spiked log 1",
+   "centre": [
+    0,
+    1,
+    -2.4
+   ]
+  },
+  {
+   "name": "Spiked log 2",
+   "centre": [
+    0,
+    0.8,
+    -4.4
+   ]
+  },
+  {
+   "name": "Spiked log 3",
+   "centre": [
+    0,
+    1.2,
+    -6.4
+   ]
+  }
+ ],
+ "line": [
+  [
+   1.03,
+   -1.1999999999999997
+  ],
+  [
+   1.03,
+   -6.4
+  ],
+  [
+   0.8800000000000001,
+   -7
+  ],
+  [
+   0.8800000000000001,
+   -8.1
+  ]
+ ],
+ "preset": "setback.logrun.sill",
+ "past": "logrun.past",
+ "farSideZ": -7.4,
+ "reach, down []": [
+  {
+   "id": "logrun.spiked-log-1",
+   "zFrom": -3.4,
+   "zTo": -1.4,
+   "xFrom": -1.375,
+   "xTo": 1.375,
+   "yFrom": 1.175,
+   "yTo": 3.9
+  },
+  {
+   "id": "logrun.spiked-log-2",
+   "zFrom": -5.4,
+   "zTo": -3.4,
+   "xFrom": -1.375,
+   "xTo": 1.375,
+   "yFrom": 0.975,
+   "yTo": 3.9
+  },
+  {
+   "id": "logrun.spiked-log-3",
+   "zFrom": -7.4,
+   "zTo": -5.4,
+   "xFrom": -1.375,
+   "xTo": 1.375,
+   "yFrom": 1.375,
+   "yTo": 3.9
+  }
+ ],
+ "reach, down [0]": [
+  {
+   "id": "logrun.spiked-log-2",
+   "zFrom": -5.4,
+   "zTo": -3.4,
+   "xFrom": -1.375,
+   "xTo": 1.375,
+   "yFrom": 0.975,
+   "yTo": 3.9
+  },
+  {
+   "id": "logrun.spiked-log-3",
+   "zFrom": -7.4,
+   "zTo": -5.4,
+   "xFrom": -1.375,
+   "xTo": 1.375,
+   "yFrom": 1.375,
+   "yTo": 3.9
+  }
+ ],
+ "reach, down [0,1]": [
+  {
+   "id": "logrun.spiked-log-3",
+   "zFrom": -7.4,
+   "zTo": -5.4,
+   "xFrom": -1.375,
+   "xTo": 1.375,
+   "yFrom": 1.375,
+   "yTo": 3.9
+  }
+ ],
+ "places": [
+  {
+   "state": "logrun.sill",
+   "kind": "box",
+   "centre": [
+    0,
+    1.7,
+    -0.6
+   ],
+   "size": [
+    3.7,
+    4,
+    0.8
+   ]
+  },
+  {
+   "state": "logrun.logs",
+   "kind": "box",
+   "centre": [
+    0,
+    1.7,
+    -4.35
+   ],
+   "size": [
+    3.7,
+    4,
+    6.7
+   ]
+  },
+  {
+   "state": "logrun.cut1",
+   "kind": "box",
+   "centre": [
+    0,
+    1.7,
+    -0.6
+   ],
+   "size": [
+    3.7,
+    4,
+    0.8
+   ]
+  },
+  {
+   "state": "logrun.logs1",
+   "kind": "box",
+   "centre": [
+    0,
+    1.7,
+    -4.35
+   ],
+   "size": [
+    3.7,
+    4,
+    6.7
+   ]
+  },
+  {
+   "state": "logrun.cut2",
+   "kind": "box",
+   "centre": [
+    0,
+    1.7,
+    -0.6
+   ],
+   "size": [
+    3.7,
+    4,
+    0.8
+   ]
+  },
+  {
+   "state": "logrun.logs2",
+   "kind": "box",
+   "centre": [
+    0,
+    1.7,
+    -4.35
+   ],
+   "size": [
+    3.7,
+    4,
+    6.7
+   ]
+  },
+  {
+   "state": "logrun.past",
+   "kind": "box",
+   "centre": [
+    0,
+    1.7,
+    -10.35
+   ],
+   "size": [
+    3.7,
+    4,
+    5.3
+   ]
+  }
+ ],
+ "numbers": {
+  "armReach": null,
+  "hands": "{\"items\":{\"machete\":{\"name\":\"machete\",\"picture\":\"T-A\",\"hand\":\"main\",\"foundAt\":\"the landing, stuck in the top of the mooring post\",\"ridesAt\":\"the sheath on the hip\",\"mustCarry\":true,\"use\":\"cuts vines, hanging roots, webs, reeds and the log ropes; the weapon against the spider\"},\"lantern\":{\"name\":\"lantern\",\"picture\":\"T-B\",\"hand\":\"other\",\"foundAt\":\"the landing, lit, on its hook\",\"ridesAt\":\"the hook on the belt, where it keeps lighting\",\"mustCarry\":true,\"swarmGatherSeconds\":3,\"swarmGatherNote\":\"The seconds within which the small swarm of moths and gnats has gathered at the glass, once the lantern "
+ },
+ "start": {
+  "at": "logrun.sill",
+  "feet": [
+   0,
+   0,
+   -0.6
+  ],
+  "tools": {
+   "machete": "rides",
+   "lantern": "rides",
+   "disc": "done",
+   "idol": "found"
+  }
+ }
+}

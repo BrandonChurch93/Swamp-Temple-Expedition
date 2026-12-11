@@ -1,0 +1,248 @@
+WHO scenes_near_builder
+HEAD b5545496bb789e85a24ef6e19741f6fc97920e74
+COMMAND node out/work/near/play/ropes23.mjs
+{
+ "afterFirstCut": {
+  "tick": 14253,
+  "at": "logrun.cut1",
+  "feet": [
+   -0.001,
+   0,
+   -0.606
+  ],
+  "yaw": 3.614,
+  "hand": [
+   0.171,
+   1.336,
+   -0.916
+  ],
+  "holds": "machete",
+  "down": [
+   0
+  ],
+  "aim": {
+   "yawDeg": 5.52,
+   "pitchDeg": 3.719999999999823,
+   "reachM": 0.3
+  }
+ },
+ "faced": "faced",
+ "walkedTicksA": 9,
+ "atEdge": {
+  "tick": 14276,
+  "at": "logrun.cut1",
+  "feet": [
+   -0.009,
+   0,
+   -0.93
+  ],
+  "yaw": 0.014,
+  "hand": [
+   0.182,
+   1.336,
+   -1.229
+  ],
+  "holds": "machete",
+  "down": [
+   0
+  ],
+  "aim": {
+   "yawDeg": 5.52,
+   "pitchDeg": 3.719999999999823,
+   "reachM": 0.3
+  }
+ },
+ "a: from the far edge of the sill place, in logrun.cut1": {
+  "stateBefore": "logrun.cut1",
+  "statesDuring": [
+   "logrun.cut1"
+  ],
+  "reachM": {
+   "was": 0.3,
+   "most": 0.9,
+   "least": 0.3
+  },
+  "handFarthest": {
+   "hand": [
+    0.218,
+    1.307,
+    -1.829
+   ],
+   "aim": {
+    "yawDeg": -0.4800000000000004,
+    "pitchDeg": 3.719999999999823,
+    "reachM": 0.9
+   },
+   "feet": [
+    -0.009,
+    0,
+    -0.93
+   ]
+  },
+  "handHighestY": 2.232,
+  "ropesLeft": [
+   {
+    "id": "logrun.spiked-log-2",
+    "nearestZ": -3.4,
+    "lowestY": 0.975
+   },
+   {
+    "id": "logrun.spiked-log-3",
+    "nearestZ": -5.4,
+    "lowestY": 1.375
+   }
+  ],
+  "handShortOfNearestRopeM": 1.571,
+  "bladeAndGripM": 0.5900000000000001,
+  "events": {
+   "touch": 73
+  },
+  "end": {
+   "tick": 17445,
+   "at": "logrun.cut1",
+   "feet": [
+    -0.009,
+    0,
+    -0.93
+   ],
+   "yaw": 0.014,
+   "hand": [
+    0.278,
+    0.453,
+    -0.971
+   ],
+   "holds": "machete",
+   "down": [
+    0
+   ],
+   "aim": {
+    "yawDeg": -59,
+    "pitchDeg": -85,
+    "reachM": 0.9
+   }
+  }
+ },
+ "faced2": "faced",
+ "side": 47,
+ "atWall": {
+  "tick": 17496,
+  "at": "logrun.cut1",
+  "feet": [
+   1.009,
+   0,
+   -0.974
+  ],
+  "yaw": 0.014,
+  "hand": [
+   1.297,
+   0.453,
+   -1.014
+  ],
+  "holds": "machete",
+  "down": [
+   0
+  ],
+  "aim": {
+   "yawDeg": -59,
+   "pitchDeg": -85,
+   "reachM": 0.9
+  }
+ },
+ "walkedTicksB": 94,
+ "besideLog1": {
+  "tick": 17591,
+  "at": "logrun.logs1",
+  "feet": [
+   1.009,
+   0,
+   -3.011
+  ],
+  "yaw": 0.014,
+  "hand": [
+   1.296,
+   0.453,
+   -3.051
+  ],
+  "holds": "machete",
+  "down": [
+   0
+  ],
+  "aim": {
+   "yawDeg": -59,
+   "pitchDeg": -85,
+   "reachM": 0.9
+  }
+ },
+ "b: from beside the fallen first log, in logrun.logs1": {
+  "stateBefore": "logrun.logs1",
+  "statesDuring": [
+   "logrun.logs1"
+  ],
+  "reachM": {
+   "was": 0.9,
+   "most": 0.9,
+   "least": 0.3
+  },
+  "handFarthest": {
+   "hand": [
+    1.244,
+    1.05,
+    -3.859
+   ],
+   "aim": {
+    "yawDeg": -1,
+    "pitchDeg": -13,
+    "reachM": 0.9
+   },
+   "feet": [
+    1.009,
+    0,
+    -3.011
+   ]
+  },
+  "handHighestY": 1.233,
+  "ropesLeft": [
+   {
+    "id": "logrun.spiked-log-2",
+    "nearestZ": -3.4,
+    "lowestY": 0.975
+   },
+   {
+    "id": "logrun.spiked-log-3",
+    "nearestZ": -5.4,
+    "lowestY": 1.375
+   }
+  ],
+  "handShortOfNearestRopeM": -0.459,
+  "bladeAndGripM": 0.5900000000000001,
+  "events": {
+   "touch": 75
+  },
+  "end": {
+   "tick": 20760,
+   "at": "logrun.logs1",
+   "feet": [
+    1.009,
+    0,
+    -3.011
+   ],
+   "yaw": 0.014,
+   "hand": [
+    1.296,
+    0.453,
+    -3.051
+   ],
+   "holds": "machete",
+   "down": [
+    0
+   ],
+   "aim": {
+    "yawDeg": -59,
+    "pitchDeg": -85,
+    "reachM": 0.9
+   }
+  }
+ }
+}
+RC 0
+AT Thu Dec 10 19:13:41 MST 2026
