@@ -19,6 +19,13 @@
 //                                 Dry unless --write. While lib/pack.mjs holds PLACING_HOLD it lists, from the
 //                                 ledger and the records of this repo alone, which takes may go in a pack, and
 //                                 stops: no file of the private sound repo is read and nothing is written
+//   npm run sound -- --place [--write]         PLACEHOLDERS (lib/place.mjs): copies into ship the takes whose sums
+//                                 are on audio/ALLOW-LIST.csv, from a private tree at the head the list names, and
+//                                 stamps each a placeholder. It moves nothing and writes over nothing. Dry unless
+//                                 --write. No call, no credit, no address opened: it does not fetch
+//   npm run sound -- --pack --placeholders [--write]   the one way past PLACING_HOLD: packs what --place stamped,
+//                                 each file only with the sum it was stamped with; the other cues stay silent
+//                                 and are listed. No call, no credit, no address opened: it does not fetch
 //
 // A paid run is refused while a refusal of the kit stands. The test list is bought by the manager's
 // mail of Dec 3, 2026, 1:19 PM MT, as row 1 has it and no wider (FACTS.testListRelease in
@@ -36,8 +43,11 @@ import { writeTake } from './lib/wav.mjs';
 import { checkFile } from './lib/checks.mjs';
 import { addAssetsRow, addTake, promptRecord, recordPath, takeSection, writePromptRecord } from './lib/records.mjs';
 import { liveService, handleGiven, NO_HANDLE } from './lib/service.mjs';
+import { createHash } from 'node:crypto';
 import { codeOnBranch } from './lib/code.mjs';
+import { codeAsFetched, fileAsFetched } from './lib/onmain.mjs';
 import { MB, PLACING_HOLD, runPack, takesToPack } from './lib/pack.mjs';
+import { ALLOW_LIST_PATH, STAMP_FILE, parseAllowList, readPlacing, runPlace } from './lib/place.mjs';
 
 export const LEDGER_PATH = 'audio/LEDGER.csv';
 export const FORMAT_RECORD = 'audio/records/FORMAT.md';
@@ -158,6 +168,50 @@ export function livePorts(config) {
 // paid call is made, and a kept file is mended, only from code that is on `main` and has a test).
 function codeOnMain(config) {
   return codeOnBranch({ root: rootPath(), branch: config.repo.branch });
+}
+
+// The question of the placing and of the packing (lib/onmain.mjs): the code and the allow list against the build's
+// own branch as this machine last fetched it. It holds no fetch and starts none: these two lines open no address
+// (the deputy's notes n4182 and n4189 of Dec 11, 2026).
+export function placingOnMain(config) {
+  const code = codeAsFetched({ root: rootPath(), branch: config.repo.branch });
+  return code.ok ? fileAsFetched({ root: rootPath(), branch: config.repo.branch, path: ALLOW_LIST_PATH }) : code;
+}
+
+// The allow list of this repo, read: its text's sum and what it holds. Null where the file is not there.
+function allowListOf(ports) {
+  const text = ports.allowText !== undefined ? ports.allowText : (existsSync(rootPath(ALLOW_LIST_PATH)) ? readFileSync(rootPath(ALLOW_LIST_PATH), 'utf8') : null);
+  return text === null ? null : { allow: parseAllowList(text), allowSha256: createHash('sha256').update(text).digest('hex') };
+}
+
+// `--place`: placeholders into ship (lib/place.mjs). `ports` are for the tests and for a rehearsal in a scratch
+// folder: where the ledger's rows, a cue's record, the allow list's text and the private tree come from.
+export function placeCommand(flags, config, cues, ports = {}) {
+  const say = ports.say ?? ((line) => console.log(line));
+  const rows = ports.rows ?? fileLedger(rootPath(LEDGER_PATH)).read();
+  const recordOf = ports.recordOf ?? ((id) => (existsSync(rootPath(recordPath(id))) ? readFileSync(rootPath(recordPath(id)), 'utf8') : null));
+  const src = config.elevenlabs.sourceRepo;
+  const privateDir = ports.privateDir ?? rootPath(src.path);
+  const write = flags.write === true;
+  say('npm run sound -- --place: no call is made, no credit is spent and no address is opened. It copies: it moves nothing and writes over nothing.');
+  const list = allowListOf(ports);
+  if (!list) { say(`STOPPED: the allow list is not there (${ALLOW_LIST_PATH}): no piece is placed without it`); say('Nothing was written.'); return { exitCode: 2 }; }
+  say(`The allow list (${ALLOW_LIST_PATH}, SHA-256 ${list.allowSha256}): ${list.allow.rows.length} takes, at the head ${list.allow.head} of ${list.allow.repo}.`);
+  if (write) {
+    const code = ports.code ?? placingOnMain(config);
+    if (!code.ok) { say(`STOPPED: ${code.why}`); say('Nothing was written.'); return { exitCode: 2 }; }
+  }
+  const res = runPlace({
+    config, cues, rows, recordOf, write, allow: list.allow, allowSha256: list.allowSha256, privateDir,
+    sourceDir: `${privateDir}/${src.folders.source}`, shipDir: `${privateDir}/${src.folders.ship}`, ...(ports.headOf ? { headOf: ports.headOf } : {}),
+  });
+  if (!res.ok) { say(`STOPPED: ${res.refusal}`); if (!res.partial) say('Nothing was written.'); return { exitCode: 1, res }; }
+  for (const p of res.placed) say(`PLACEHOLDER: row ${p.row}, ${p.take}, ${p.fix}, SHA-256 in ship ${p.shipSha256}: ${p.copied ? (write ? 'copied into ship' : 'would be copied into ship') : 'stands in ship, left as it is'}`);
+  for (const n of res.notPlaced) say(`SILENT: row ${n.row}, ${n.take}: ${n.why}`);
+  for (const r of res.refused) say(`REFUSED: ${src.folders.ship}/${r.name}: ${r.why}`);
+  say(`${res.placed.length} takes ${write ? 'are' : 'would be'} placed as placeholders, ${res.placed.filter((p) => p.copied).length} of them by a copy of this run; ${res.notPlaced.length} stay silent; ${res.refused.length} other entries of ship refused by name.`);
+  say(res.written ? `The stamp is written: ${src.folders.ship}/${STAMP_FILE}. Nothing is in the public repo and nothing was pushed.` : 'A dry run: every file was read and summed and nothing was written. Add --write to copy and to stamp.');
+  return { exitCode: 0, res };
 }
 
 // After a fix: the mended file to the private sound repo, then the take's record to this repo, each
@@ -311,20 +365,34 @@ export function packCommand(flags, config, cues, ports = {}) {
   say(`By the ledger and the records of this repo: ${takes.length} takes may go in a pack${takes.length > 0 ? `: ${takes.map((t) => t.id).join(', ')}` : ''}.`);
   say(`Left out: ${leftOut.length}.`);
   for (const o of leftOut) say(`  ${o.name}: ${o.why}`);
-  if (hold) {
+  // The one way past the hold: `--placeholders`, which packs what `--place` stamped by the allow list and no more.
+  const placeholders = flags.placeholders === true;
+  if (hold && !placeholders) {
     say(`HELD: ${hold}`);
     say('No file of the private sound repo was read and nothing was written.');
     return { exitCode: write ? 2 : 0, held: true, takes, leftOut };
   }
   if (write) {
-    const code = ports.code ?? codeOnMain(config);
+    const code = ports.code ?? (placeholders ? placingOnMain(config) : codeAsFetched({ root: rootPath(), branch: config.repo.branch }));
     if (!code.ok) { say(`STOPPED: ${code.why}`); say('Nothing was written.'); return { exitCode: 2, held: false, takes, leftOut }; }
   }
+  const shipDir = `${privateDir}/${src.folders.ship}`;
+  let placing = null;
+  if (placeholders) {
+    const list = allowListOf(ports);
+    if (!list) { say(`STOPPED: the allow list is not there (${ALLOW_LIST_PATH}): no placeholder is packed without it`); say('Nothing was written.'); return { exitCode: 2, held: false, takes, leftOut }; }
+    const read = readPlacing({ shipDir, allow: list.allow, allowSha256: list.allowSha256 });
+    if (!read.ok) { say(`STOPPED: ${read.refusal}`); say('Nothing was written.'); return { exitCode: 1, held: false, takes, leftOut }; }
+    placing = { placed: read.placed, notPlaced: read.notPlaced, repo: read.stamp.repo, head: read.stamp.head, allowList: ALLOW_LIST_PATH, allowListSha256: list.allowSha256 };
+    say(`PLACEHOLDERS: ${read.placed.size} takes stand in ship with the stamp of a placeholder, each with the sum the allow list holds for it (${ALLOW_LIST_PATH}, SHA-256 ${list.allowSha256}). Nobody has heard them.`);
+    for (const r of read.refused) say(`REFUSED: ${src.folders.ship}/${r.name}: ${r.why}`);
+  }
   const res = runPack({
-    config, cues, rows, recordOf, write,
-    shipDir: `${privateDir}/${src.folders.ship}`, packsDir: `${privateDir}/${src.folders.packs}`, indexPath: ports.indexPath ?? rootPath(src.packIndex),
+    config, cues, rows, recordOf, write, placing,
+    shipDir, packsDir: `${privateDir}/${src.folders.packs}`, indexPath: ports.indexPath ?? rootPath(src.packIndex),
   });
   if (!res.ok) { say(`STOPPED: ${res.refusal}`); say('Nothing was written.'); return { exitCode: 1, held: false, takes, leftOut, res }; }
+  for (const s of res.silent) say(`SILENT: row ${s.row}, ${s.take}: ${s.why}`);
   for (const p of res.plan) say(`${p.file}: ${p.sounds.length} sounds, ${p.frames} frames at ${res.sampleRate} Hz in one channel, at most ${(p.upperBytes / MB).toFixed(2)} MB of ${config.repo.hostedFileMaxMb}: ${p.sounds.map((s) => s.id).join(', ')}`);
   if (res.written) {
     for (const p of res.index.packs) say(`kept: ${src.folders.packs}/${p.file}, ${p.bytes} bytes, SHA-256 ${p.sha256}`);
@@ -446,6 +514,8 @@ async function main() {
   if (flags.fix) return fixCommand(flags, config, cues, prompts);
 
   if (flags.cause) return causeCommand(flags, config, cues, prompts);
+
+  if (flags.place) { process.exitCode = placeCommand(flags, config, cues).exitCode; return undefined; }
 
   if (flags.pack) { process.exitCode = packCommand(flags, config, cues).exitCode; return undefined; }
 

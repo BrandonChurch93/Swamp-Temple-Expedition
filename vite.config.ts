@@ -16,6 +16,7 @@ import { unitBoxes, viewCameras } from './src/build/view-cameras.ts';
 import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule, type EmittedFile } from './src/build/notices.ts';
 import { MeshoptEncoder } from 'meshoptimizer';
 import { packSite } from './src/build/pack-site.ts';
+import { copySoundPacks } from './src/build/sound-packs.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -198,10 +199,34 @@ function packedModels(): Plugin {
   };
 }
 
+/**
+ * The sound packs of the built site (src/build/sound-packs.ts; kit/12-SOUND.md, 10: packs are "copied into
+ * `public/audio/` at build time"). It runs when a build starts, before the public folder is copied into the site:
+ * each pack the index names (`elevenlabs.sourceRepo.packIndex`) goes from the private sound repo on this machine
+ * into `public/audio/`, which the public repo ignores, with the bytes the index holds a sum of. Packs only: no take
+ * and no other file. On a machine with no pack, or in a repo with no index, nothing is copied and the world is
+ * silent, which is no failure; where packs stand and do not agree with the index, the build stops.
+ */
+function soundPacks(): Plugin {
+  return {
+    name: 'showcase-sound-packs',
+    apply: 'build',
+    buildStart() {
+      const repo = (readRawConfig(root) as { elevenlabs?: { sourceRepo?: { path?: string; packIndex?: string; folders?: { packs?: string } } } }).elevenlabs?.sourceRepo;
+      const res = copySoundPacks({
+        indexPath: resolve(root, repo?.packIndex ?? 'audio/packs.json'),
+        packsDir: resolve(root, repo?.path ?? 'audio/private', repo?.folders?.packs ?? 'packs'),
+        publicAudioDir: resolve(root, PUBLIC_DIR, 'audio'),
+      });
+      if (res.silent === null) this.info(`sound packs: ${res.packs.length} in ${PUBLIC_DIR}/audio/ (${res.packs.join(', ')}), ${res.written.length} written by this build${res.notNamed.length > 0 ? `; not named by the index and not copied: ${res.notNamed.join(', ')}` : ''}`);
+    },
+  };
+}
+
 export default defineConfig({
   root,
   base: './',
-  plugins: [showcaseFacts(), showcaseWorld(), thirdPartyNotices(), mouseOfTheBuild(), packedModels()],
+  plugins: [showcaseFacts(), showcaseWorld(), thirdPartyNotices(), mouseOfTheBuild(), packedModels(), soundPacks()],
   // What the world loads ships from the public folder (kit/05-ARCHITECTURE.md, Folders): the files of the
   // build's own pipeline, copied into the site, each at its path under that folder; a model among them is then
   // written again smaller, with the same corners and triangles (packedModels(), above). They are no
