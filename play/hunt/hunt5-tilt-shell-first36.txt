@@ -1,0 +1,41 @@
+n4211, near, hunt5 plan tilt, headless shell, 1,280 by 835, my build of f4be589b9: the run's first 36 pictures, read while it still runs (Fri Dec 11 16:56:48 MST 2026).
+The list of the keys, the hint and the loading line are made see-through (opacity 0) so that rows are read across the whole canvas. pale = all channels >= 200, white = >= 240. 'band' = rows 694 to 746. 'ans' = answers come. The label is what was asked as the picture arrived; it shows one to three pictures later.
+pictures 36 facts 30 swapped []
+0 0.4 ans 3 | level | band pale 0 white 0 rows>half pale 0 white 0 least 0 | pale rows: - | white rows: -
+1 1.0 ans 5 | level | band pale 0 white 0 rows>half pale 0 white 0 least 0 | pale rows: - | white rows: -
+2 6.7 ans 13 | level | band pale 0 white 0 rows>half pale 0 white 0 least 58.226 | pale rows: 0-460 462-465 | white rows: -
+3 8.5 ans 25 | first frames: level (pointer laid at the foo | band pale 0 white 0 rows>half pale 0 white 0 least 58.585 | pale rows: 0-466 | white rows: -
+4 10.1 ans 29 | first frames: pointer up 7.2 degrees | band pale 0 white 0 rows>half pale 0 white 0 least 59.623 | pale rows: 0-468 | white rows: -
+5 14.4 ans 29 | first frames: pointer up 14.4 degrees | band pale 0 white 0 rows>half pale 0 white 0 least 92.679 | pale rows: 0-583 | white rows: -
+6 18.4 ans 29 | first frames: pointer up 21.6 degrees | band pale 0.098 white 0 rows>half pale 0 white 0 least 128.358 | pale rows: 93-95 97-97 101-101 103-103 108-108 110-110 117-174 191-334 | white rows: -
+7 21.9 ans 29 | first frames: pointer up 28.8 degrees | band pale 0.358 white 0 rows>half pale 0 white 0 least 157.113 | pale rows: 184-184 190-190 192-193 195-200 202-298 302-302 304-437 439-439 441-446 | white rows: -
+8 25.2 ans 29 | first frames: pointer up 36 degrees | band pale 0.359 white 0 rows>half pale 0 white 0 least 157.057 | pale rows: 184-184 187-190 192-195 197-294 297-437 439-439 441-443 447-448 | white rows: -
+9 27.1 ans 29 | first frames: pointer up 43.2 degrees | band pale 0.428 white 0.192 rows>half pale 3 white 0 least 167.491 | pale rows: 272-272 283-284 286-286 288-288 294-301 306-306 320-321 324-325 327-327 330-694 697-698 | white rows: -
+10 28.4 ans 29 | first frames: pointer up 50.4 degrees | band pale 0.549 white 0.072 rows>half pale 53 white 0 least 190.509 | pale rows: 404-404 407-407 410-411 414-415 427-428 431-435 437-819 822-826 | white rows: -
+11 29.5 ans 29 | first frames: pointer up 57.6 degrees | band pale 0.552 white 0 rows>half pale 53 white 0 least 190.868 | pale rows: 419-419 496-496 499-500 505-506 509-834 | white rows: -
+12 30.5 ans 29 | first frames: pointer up 64.8 degrees | band pale 0.537 white 0 rows>half pale 53 white 0 least 189.962 | pale rows: 506-506 513-542 546-546 548-548 550-553 572-573 582-582 589-590 592-593 595-597 599-834 | white rows: -
+13 31.4 ans 29 | first frames: pointer up 72 degrees | band pale 0.523 white 0 rows>half pale 53 white 0 least 193.792 | pale rows: 604-604 606-606 608-802 805-805 817-817 | white rows: -
+14 32.2 ans 29 | first frames: pointer up 79.2 degrees | band pale 0.528 white 0 rows>half pale 53 white 0 least 194.547 | pale rows: 597-597 601-794 796-796 799-802 | white rows: -
+15 33.5 ans 29 | first frames: pointer up 85 degrees | band pale 0.531 white 0 rows>half pale 53 white 0 least 194.604 | pale rows: 600-802 804-806 809-810 813-821 | white rows: -
+16 34.4 ans 29 | first frames: pointer up 85 degrees | band pale 0.326 white 0 rows>half pale 0 white 0 least 195.019 | pale rows: - | white rows: -
+17 35.2 ans 29 | first frames: pointer up to the stop (85) | band pale 0.005 white 0 rows>half pale 0 white 0 least 193 | pale rows: - | white rows: -
+18 36.0 ans 29 | first frames: pointer up to the stop (85) | band pale 0.028 white 0 rows>half pale 0 white 0 least 193.811 | pale rows: - | white rows: -
+19 37.4 ans 29 | first frames: pointer up to the stop (85) | band pale 0.109 white 0 rows>half pale 0 white 0 least 194 | pale rows: - | white rows: -
+20 38.2 ans 29 | first frames: level again (pointer down 708) | band pale 0.14 white 0 rows>half pale 0 white 0 least 194.811 | pale rows: - | white rows: -
+21 38.2 ans 29 | first frames: level again | band pale 0.213 white 0 rows>half pale 0 white 0 least 195 | pale rows: - | white rows: -
+22 42.8 ans 29 | first frames: level again | band pale 0 white 0 rows>half pale 0 white 0 least 39.604 | pale rows: 0-90 406-409 411-411 423-430 | white rows: -
+23 47.2 ans 29 | first frames: key I held | band pale 0 white 0 rows>half pale 0 white 0 least 39.208 | pale rows: 0-90 133-135 423-424 428-428 | white rows: -
+24 51.6 ans 29 | first frames: key I held | band pale 0 white 0 rows>half pale 0 white 0 least 52.283 | pale rows: 0-199 230-236 492-518 | white rows: -
+25 55.9 ans 29 | first frames: key I held | band pale 0.018 white 0 rows>half pale 0 white 0 least 101.925 | pale rows: 0-297 318-318 325-333 588-588 590-616 | white rows: -
+26 59.6 ans 29 | first frames: key I held | band pale 0.475 white 0 rows>half pale 10 white 0 least 173.491 | pale rows: 0-393 411-411 418-418 420-427 695-695 700-704 706-707 711-712 | white rows: -
+27 63.0 ans 29 | first frames: key I let go (at its stop) | band pale 0.303 white 0.01 rows>half pale 0 white 0 least 150.415 | pale rows: 0-487 501-508 510-525 | white rows: -
+28 66.1 ans 29 | first frames: key I let go (at its stop) | band pale 0.302 white 0.011 rows>half pale 0 white 0 least 150.321 | pale rows: 0-487 498-524 526-527 | white rows: -
+29 69.3 ans 29 | first frames: at the stop | band pale 0.3 white 0.012 rows>half pale 0 white 0 least 150.208 | pale rows: 0-486 497-522 | white rows: -
+30 70.0 ans 29 | first frames: level after the key | band pale 0.754 white 0 rows>half pale 53 white 0 least 202 | pale rows: 377-377 380-834 | white rows: -
+31 74.6 ans 29 | first frames: level after the key | band pale 0 white 0 rows>half pale 0 white 0 least 39.906 | pale rows: 0-82 97-124 394-435 | white rows: -
+32 83.6 ans 29 | first frames: level after the key | band pale 0 white 0 rows>half pale 0 white 0 least 39.887 | pale rows: 0-81 93-126 128-128 394-433 435-435 | white rows: -
+33 83.7 ans 29 | level | band pale 0 white 0 rows>half pale 0 white 0 least 40.113 | pale rows: 0-81 93-125 127-127 390-390 393-435 | white rows: -
+34 88.2 ans 31 | level | band pale 0 white 0 rows>half pale 0 white 0 least 40.604 | pale rows: 0-79 91-99 103-125 385-385 392-392 394-433 435-435 | white rows: -
+35 92.8 ans 37 | level | band pale 0 white 0 rows>half pale 0 white 0 least 40.943 | pale rows: 0-77 91-96 100-122 385-385 392-392 394-433 | white rows: -
+EVENT 6.8 3 13 held: the first frames
+EVENT 83.7 33 29 let go: on to the middle state
