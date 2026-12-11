@@ -12,9 +12,10 @@ import { fileURLToPath } from 'node:url';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
-import { faultsOf, particlesOf, type DrawThing, type Particles } from '../../src/core/draw.ts';
+import { NO_TURN, faultsOf, particlesOf, type DrawThing, type Particles } from '../../src/core/draw.ts';
+import type { LookHook } from '../../src/core/look-hook.ts';
 import { countOf, particlesAt } from '../../src/core/particles.ts';
-import { PARTICLE_TRIANGLE_NUMBERS, particleTriangles, roomOfSource } from '../../src/core/standins.ts';
+import { PARTICLE_TRIANGLE_NUMBERS, StandInWorld, particleTriangles, roomOfSource, type StandInNumbers, type WorldPicture } from '../../src/core/standins.ts';
 import { FOAM, FlyingWater, flyingSurfaceOf, flyingToneOf, isSourceMesh, sourceDrawn, sourcesDrawnOf } from '../../src/world/flying.ts';
 import { makeLook } from '../../src/world/index.ts';
 import { readLook } from '../../src/world/look.ts';
@@ -198,5 +199,42 @@ describe('the look\'s line for what flies', () => {
     for (const m of [a, b, c, ...others]) expect(m.mesh.material).toBe(m.own);
     none();
     for (const m of [a, b, c, ...others]) expect(m.mesh.material).toBe(m.own);
+  });
+
+  it('is the word the drawer counts by (engine\'s agent/core-particles-standin): a part whose sources the look draws reads as no stand-in, and one with a source the look has no line for reads a stand-in\'s by that source alone', () => {
+    const hook = makeLook({ config, layout, inventory: null, lookFile });
+    // The look's word is the hook's member, in the hook's own type.
+    const word: NonNullable<LookHook['sourceDrawn']> = (source) => hook.sourceDrawn(source);
+    const e = (config as unknown as { engine: Record<string, number> }).engine;
+    const formats = (config as unknown as { formats: { captureFovDegrees: number } }).formats;
+    const numbers: StandInNumbers = {
+      fovWidthDegrees: formats.captureFovDegrees, nearM: e.cameraNearM, farM: e.cameraFarM,
+      greyMiddle01: e.standInGreyMiddle01, greyUp01: e.standInGreyUp01, greyRight01: e.standInGreyRight01, greyBack01: e.standInGreyBack01,
+      greyWater01: e.standInGreyWater01, rigGreyShare01: e.standInRigGreyShare01, roundSides: e.standInRoundSidesCount,
+    };
+    const shown = (things: DrawThing[]): StandInWorld => {
+      const world = new StandInWorld({ ...numbers, tickHz: config.clock.tickHz }, null, { sourceDrawn: word } as LookHook);
+      world.show({ things, eyes: { p: [0, 1.6, 0], q: NO_TURN }, tick: 400 } as unknown as WorldPicture);
+      return world;
+    };
+    const fall = torrent();
+    const foam = torrent({ piece: 'foam', surface: FOAM });
+    const mist = torrent({ piece: 'mist', surface: 'mist' });
+    // Both drawn by the look: the row says nothing of an undrawn source, the part is in no list of stand-ins, and no mesh of a source is marked one.
+    const drawn = shown([fall, foam]);
+    expect(drawn.countsOfList().find((row) => row.part === fall.part)).toEqual({ part: fall.part, unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 2 });
+    expect(drawn.standInParts().map((row) => row.part)).not.toContain(fall.part);
+    expect(drawn.describe().sourcesWithout).toEqual([]);
+    expect(drawn.describe().standIn).toBe(false);
+    // With one the look has no line for: the part reads a stand-in's, by that one source alone.
+    const mixed = shown([fall, foam, mist]);
+    expect(mixed.countsOfList().find((row) => row.part === fall.part)).toEqual({ part: fall.part, unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 3, undrawnSources: 1 });
+    expect(mixed.standInParts().find((row) => row.part === fall.part)).toEqual({ part: fall.part, unit, pieces: 1 });
+    expect(mixed.describe().sourcesWithout).toEqual([{ part: fall.part, piece: 'mist' }]);
+    expect(mixed.describe().standIn).toBe(true);
+    // A drawer whose look says nothing of sources reads every one as undrawn: the word is what makes the difference.
+    const silent = new StandInWorld({ ...numbers, tickHz: config.clock.tickHz }, null, {} as LookHook);
+    silent.show({ things: [fall, foam], eyes: { p: [0, 1.6, 0], q: NO_TURN }, tick: 400 } as unknown as WorldPicture);
+    expect(silent.countsOfList().find((row) => row.part === fall.part)?.undrawnSources).toBe(2);
   });
 });
