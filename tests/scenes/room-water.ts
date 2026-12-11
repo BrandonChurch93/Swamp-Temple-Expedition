@@ -15,8 +15,11 @@ import { thingsOf } from '../../src/scenes/logrun/blockout.ts';
 
 const EPS = 1e-6;
 
-/** The water of a unit as world/layout.json has it: the one thing of the kind, its level (its top) and its reach in the plan. */
-export function layoutWater(sources: WalkSources, unit: string, kind: string): { part: string; name: string; levelY: number; min: [number, number]; max: [number, number] } {
+/** A water as world/layout.json has it: its part and name, its level (its top) and its reach in the plan (x and z). */
+export interface LayoutWater { part: string; name: string; levelY: number; min: [number, number]; max: [number, number] }
+
+/** The water of a unit as world/layout.json has it: the one thing of the kind. */
+export function layoutWater(sources: WalkSources, unit: string, kind: string): LayoutWater {
   const waters = thingsOf(sources, unit).filter((t) => t.solid.kind === kind);
   if (waters.length !== 1) throw new Error(`${unit}: world/layout.json names ${waters.length} waters, not one.`);
   const { centre, size } = waters[0].solid as { centre: number[]; size: number[] };
@@ -28,7 +31,7 @@ export function layoutWater(sources: WalkSources, unit: string, kind: string): {
  * list, under the part of the layout's water, a stand-in, lying flat at the layout's level, reaching in the plan
  * exactly as far as the layout's water; and one water in the ground with its top at that level and the same reach.
  */
-export function sheetFaults(water: ReturnType<typeof layoutWater>, list: DrawList, ground: Pick<Ground, 'waters'>): string[] {
+export function sheetFaults(water: LayoutWater, list: DrawList, ground: Pick<Ground, 'waters'>): string[] {
   const faults: string[] = [];
   const sheets = list.filter((t): t is StandIn | BuiltWater => t.is === 'water' || (t.is === 'standin' && t.shape.kind === 'water'));
   if (sheets.length !== 1) faults.push(`${sheets.length} sheets of water are drawn, not one`);
@@ -59,7 +62,7 @@ export function sheetFaults(water: ReturnType<typeof layoutWater>, list: DrawLis
 }
 
 /** What a walk through a room's water came to: its faults, and the counts a test asks to be more than nothing. */
-export interface Waded { faults: string[]; wetTicks: number; dryTicks: number; fullSpeedTicks: number; wadingCues: number; deepestM: number; state: WorldState; stood: string[] }
+export interface Waded { faults: string[]; wetTicks: number; dryTicks: number; fullSpeedTicks: number; wadingCues: number; /** The cues of steps in water as deep as walk.build.wadeFullDepthM to within a rounding. */ edgeCues: string[]; deepestM: number; state: WorldState; stood: string[] }
 
 /**
  * A walker is walked from a preset along points of the plan, and every tick is held to the walk's table:
@@ -70,19 +73,21 @@ export interface Waded { faults: string[]; wetTicks: number; dryTicks: number; f
  * - a step that falls in water that deep has the cue the table's row of the steps gives for water, waist-deep, and
  *   a step on shallower ground does not.
  */
-export function wade(world: World, water: ReturnType<typeof layoutWater>, preset: string, points: readonly (readonly [number, number])[], more: readonly TickInputs[] = []): Waded {
+export function wade(world: World, water: LayoutWater | readonly LayoutWater[], preset: string, points: readonly (readonly [number, number])[], more: readonly TickInputs[] = []): Waded {
   const cfg = world.sources.config;
   const faults: string[] = [];
   const played = playList(world, { format: INPUT_LIST_FORMAT, preset, steps: [...points.map((p) => ({ do: 'walk to' as const, p: [p[0], p[1]] as [number, number] })), ...(more.length > 0 ? [{ do: 'ticks' as const, inputs: [...more] }] : [])] });
   played.steps.forEach((step, i) => { if (step.end !== 'done') faults.push(`step ${i} of the list ended "${step.end}"`); });
   const steps = world.table.free.find((f) => f.verb === STEP_VERB && f.thing === undefined);
   const wading = steps?.meets?.find((m) => m.what === 'water, waist-deep')?.cue;
-  if (steps === undefined || wading === undefined) return { faults: ['the table names no cue for a step in water, waist-deep'], wetTicks: 0, dryTicks: 0, fullSpeedTicks: 0, wadingCues: 0, deepestM: 0, state: played.state, stood: [] };
+  if (steps === undefined || wading === undefined) return { faults: ['the table names no cue for a step in water, waist-deep'], wetTicks: 0, dryTicks: 0, fullSpeedTicks: 0, wadingCues: 0, edgeCues: [], deepestM: 0, state: played.state, stood: [] };
   const tickM = cfg.walk.wadeSpeedMps / cfg.clock.tickHz;
   const full = cfg.walk.build.wadeFullDepthM;
-  const box = { kind: 'box' as const, centre: [(water.min[0] + water.max[0]) / 2, water.levelY, (water.min[1] + water.max[1]) / 2] as [number, number, number], size: [water.max[0] - water.min[0], 1, water.max[1] - water.min[1]] as [number, number, number], turnYDeg: 0 };
+  // Several waters where a way leads from one room's into the next's: he stands in the one whose reach holds his feet.
+  const waters = (Array.isArray(water) ? water : [water]) as readonly LayoutWater[];
+  const boxOf = (l: LayoutWater) => ({ kind: 'box' as const, centre: [(l.min[0] + l.max[0]) / 2, l.levelY, (l.min[1] + l.max[1]) / 2] as [number, number, number], size: [l.max[0] - l.min[0], 1, l.max[1] - l.min[1]] as [number, number, number], turnYDeg: 0 });
   let state = makeState(world, cfg.seed, preset);
-  const out: Waded = { faults, wetTicks: 0, dryTicks: 0, fullSpeedTicks: 0, wadingCues: 0, deepestM: 0, state, stood: [state.walker.table.at] };
+  const out: Waded = { faults, wetTicks: 0, dryTicks: 0, fullSpeedTicks: 0, wadingCues: 0, edgeCues: [], deepestM: 0, state, stood: [state.walker.table.at] };
   for (const inputs of played.inputs) {
     const before = state.walker;
     const stepped = stepState(world, state, inputs);
@@ -90,15 +95,15 @@ export function wade(world: World, water: ReturnType<typeof layoutWater>, preset
     const w = state.walker;
     const at = `tick ${state.tick}, feet ${w.feet.map((v) => v.toFixed(3)).join(', ')}`;
     if (w.table.at !== out.stood[out.stood.length - 1]) out.stood.push(w.table.at);
-    const under = inside(box, w.feet[0], w.feet[2]) && water.levelY - w.feet[1] > EPS;
-    if (under) {
+    const here = waters.find((l) => inside(boxOf(l), w.feet[0], w.feet[2]) && l.levelY - w.feet[1] > EPS);
+    if (here !== undefined) {
       out.wetTicks += 1;
       out.deepestM = Math.max(out.deepestM, w.depthM);
-      if (w.waterYM === null || Math.abs(w.waterYM - water.levelY) > EPS) faults.push(`${at}: the water at his feet is ${w.waterYM}, not ${water.levelY}`);
-      if (Math.abs(w.depthM - (water.levelY - w.feet[1])) > EPS) faults.push(`${at}: the water is ${w.depthM} deep at his feet, not ${water.levelY - w.feet[1]}`);
+      if (w.waterYM === null || Math.abs(w.waterYM - here.levelY) > EPS) faults.push(`${at}: the water at his feet is ${w.waterYM}, not ${here.levelY}`);
+      if (Math.abs(w.depthM - (here.levelY - w.feet[1])) > EPS) faults.push(`${at}: the water is ${w.depthM} deep at his feet, not ${here.levelY - w.feet[1]}`);
     } else {
       out.dryTicks += 1;
-      if (w.waterYM !== null) faults.push(`${at}: he stands in water at ${w.waterYM} where ${water.name} does not stand`);
+      if (w.waterYM !== null) faults.push(`${at}: he stands in water at ${w.waterYM} where ${waters.map((l) => l.name).join(' and ')} does not stand`);
     }
     const moved = Math.hypot(w.feet[0] - before.feet[0], w.feet[2] - before.feet[2]);
     const asked = Math.hypot(inputs.move.forward, inputs.move.right) > 0;
@@ -110,10 +115,15 @@ export function wade(world: World, water: ReturnType<typeof layoutWater>, preset
     }
     for (const e of stepped.events) {
       if (e.kind !== 'cue' || e.from !== steps.id) continue;
-      if (w.depthM >= full - EPS) {
+      // Water that stands at walk.build.wadeFullDepthM to within a rounding of the sum is the walk's to call: a
+      // floor the layout puts exactly that deep comes out a hair under it (-1.2 less -1.4), and the step there is
+      // a step on its floor. Deeper than that it is waded; shallower it is not.
+      if (w.depthM >= full + EPS) {
         if (e.cue === wading) out.wadingCues += 1;
         else faults.push(`${at}: a step in water ${w.depthM} deep has the cue ${e.cue}, not ${wading}`);
-      } else if (e.cue === wading) faults.push(`${at}: a step in water ${w.depthM} deep has the wading cue`);
+      } else if (w.depthM <= full - EPS) {
+        if (e.cue === wading) faults.push(`${at}: a step in water ${w.depthM} deep has the wading cue`);
+      } else out.edgeCues.push(e.cue);
     }
   }
   out.state = state;
@@ -125,3 +135,22 @@ export function standing(world: World, headM: number, ticks: number): TickInputs
   const still = stillInputs(world);
   return Array.from({ length: ticks }, () => ({ ...still, head: { ...still.head, p: [still.head.p[0], headM, still.head.p[2]] } }));
 }
+
+/** Broken copies of a folder's list, each with its sheet of water wrong in one way: `sheetFaults` finds a fault in every one. */
+export function brokenSheets(list: DrawList): [string, DrawList][] {
+  const change = (how: (sheet: StandIn) => DrawList): DrawList => list.flatMap((t) => (t.is === 'standin' && t.shape.kind === 'water' ? how(t) : [t]));
+  return [
+    ['no sheet', change(() => [])],
+    ['two sheets', change((s) => [s, s])],
+    ['lower', change((s) => [{ ...s, pose: { ...s.pose, p: [s.pose.p[0], s.pose.p[1] - 0.5, s.pose.p[2]] } }])],
+    ['half as wide', change((s) => [{ ...s, shape: s.shape.kind === 'water' ? { ...s.shape, outline: s.shape.outline.map(([x, z]) => [x / 2, z] as const) } : s.shape } as StandIn])],
+    ['tilted', change((s) => [{ ...s, pose: { ...s.pose, q: [Math.sin(0.05), 0, 0, Math.cos(0.05)] } }])],
+    ['of another part', change((s) => [{ ...s, part: `${s.part}-2` }])],
+    ['no stand-in flag', change((s) => [{ ...s, standIn: false } as unknown as StandIn])],
+    ['handed as built', change((s) => [{ ...s, is: 'water' } as unknown as StandIn])],
+  ];
+}
+
+/** A copy of a ground with every water of the walk half a metre lower. */
+export const lowerWaters = (waters: Ground['waters']): Ground['waters'] => waters.map((w) => (w.shape.kind === 'box' ? { ...w, shape: { ...w.shape, centre: [w.shape.centre[0], w.shape.centre[1] - 0.5, w.shape.centre[2]] } } : w));
+
