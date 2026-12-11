@@ -325,16 +325,21 @@
       "id": "gate.round-stone-door",
       "name": "Round stone door",
       "method": "Hero things",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "public/models/gate/stone/round-stone-door.glb",
           "public/models/gate/stone/models.json",
           "src/scenes/gate/draw.ts",
           "src/scenes/gate/stone.ts",
           "src/scenes/standins.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "30c3179b",
+          "path": "pipeline/blender/gate/round-door.sh"
+        }
       }
     },
     {

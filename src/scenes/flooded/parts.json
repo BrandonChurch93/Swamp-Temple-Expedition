@@ -309,15 +309,20 @@
       "id": "flooded.wading-ledge-landing-at-the-foot-of-the-stair",
       "name": "Wading ledge: landing at the foot of the stair",
       "method": "The places",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/wading-ledge-landing-at-the-foot-of-the-stair.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/scenes-far-bake",
+          "commit": "81aca86e",
+          "path": "pipeline/blender/flooded/ledge-landing.sh"
+        }
       }
     },
     {

@@ -547,14 +547,14 @@
    "materials": [
     "wet-wall-block-stone"
    ],
-   "triangles": 606,
-   "bytes": 41436,
-   "sha256": "fd97e878a1127c810d61845bdbdf617d4cc6d6563ecc59c16b30b980cfa3c42d"
+   "triangles": 870,
+   "bytes": 58384,
+   "sha256": "6888cc52bad90e5f7bd2f628926db26c1a907ba4b92fdf00c3d78e6e3193053a"
   }
  ],
  "held": [],
  "maps": {},
- "triangles": 83468,
+ "triangles": 83732,
  "dressing": [],
  "stone": {
   "solids": 38,
