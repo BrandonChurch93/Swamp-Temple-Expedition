@@ -1,0 +1,20 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-cue-sound, HEAD 2114ea5d3220b9a7ce60ed8e7035963c880ca525
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:56:37 PM MT, Dec 10; ended 7:57:57 PM MT, Dec 10
+what: n3798 piece 4, a sound at a cue: the page proof by code of the silent world on the working build of Y-cue-3-build (no pack index in the repo, no pack at build time): no file under audio/ asked for, no error, W held 10 s. No screenshot, no picture.
+command: node ../scratch/page-silent.mjs /dev/shm/play-dist 160 90
+rc 0
+--- output, raw ---
+[2.15 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 90
+[2.64 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:37589/ (the plain address)
+[32.80 s] ready, mode live
+[32.80 s] HELD   the world came ready
+[67.26 s] nothing pressed: from tick 28 to tick 32 in 34.4 s
+[67.26 s] HELD   the ticks go on before the key, within 60 s: {"ticks":4}
+[77.37 s] W held 10 s: tick 48, at landing.boat; cues set off so far, by the page's own events(): 1
+[77.37 s] HELD   the page asked for no file under audio/: []
+[77.37 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 436
+[77.37 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[77.37 s] EVERY CHECK HELD
+--- end of output ---

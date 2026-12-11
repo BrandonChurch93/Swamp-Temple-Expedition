@@ -1,0 +1,34 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-cue-sound, HEAD 4472a56c2b4d57a82bee60e8bb248e91d590435a
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:54:04 PM MT, Dec 10; ended 7:54:05 PM MT, Dec 10
+what: n3798 piece 4, a sound at a cue: the case alone on main 930c193f2, before the change. RED expected: src/capture/cue-sound.ts is not there.
+command: npx vitest run tests/core/cue-sound.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/cue-sound.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/cue-sound.test.ts [ tests/core/cue-sound.test.ts ]
+Error: Cannot find module '../../src/capture/cue-sound.ts' imported from /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play/tests/core/cue-sound.test.ts
+ ❯ tests/core/cue-sound.test.ts:15:1
+     13| // No page, no device, no sound file, nothing played: no file is place…
+     14| import { describe, expect, it } from 'vitest';
+     15| import { CueSounds, PACKS_ADDRESS, readPackIndex } from '../../src/cap…
+       | ^
+     16| import { WorldRun, type WorldSeam } from '../../src/capture/world.ts';
+     17|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  02:54:05
+   Duration  231ms (transform 40ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+--- end of output ---
