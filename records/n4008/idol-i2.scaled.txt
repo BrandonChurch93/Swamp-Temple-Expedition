@@ -1,0 +1,6 @@
+Not a number of the config: the arm (upper 0.3 config + forearm 0.279 skin.json) made shorter in the share of his eye height to walk.eyeHeightM, from the lines of run i2.
+eyes 1.65 m: the arm made shorter with him (0.579 m) + 0.35 m = 0.929 m against 0.839 m: reaches by 0.090 m
+eyes 1.50 m: the arm made shorter with him (0.526 m) + 0.35 m = 0.876 m against 0.820 m: reaches by 0.056 m
+eyes 1.35 m: the arm made shorter with him (0.474 m) + 0.35 m = 0.824 m against 0.824 m: does not reach by 0.000 m
+eyes 1.20 m: the arm made shorter with him (0.421 m) + 0.35 m = 0.771 m against 0.851 m: does not reach by 0.080 m
+eyes 1.00 m: the arm made shorter with him (0.351 m) + 0.35 m = 0.701 m against 0.918 m: does not reach by 0.217 m

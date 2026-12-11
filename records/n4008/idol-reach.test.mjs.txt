@@ -1,0 +1,177 @@
+// A scratch of the hands (git-ignored; laid in tests/hands for one run and moved out after), for the deputy's
+// note n4008, point 1: by node, numbers only, nothing under src written. The whole take is played in node to
+// the tick before it takes the idol. From places round the idol the walk itself steps a walker who walks where
+// his head looks, his head turned to the idol at every tick, until he stands: the nearest place he can stand.
+// From there the shoulder of each hand (src/hands/rig.ts, shoulderOf) is measured to the idol, against the arm
+// the config and the skin give and the distance at which a closing hand takes a thing.
+import { writeFileSync } from 'node:fs';
+import { it } from 'vitest';
+import { rootPath } from '../../tools/lib/config.mjs';
+import { DesktopDevice } from '../../src/capture/desktop.ts';
+import { bottomOf, gapOrDepth, headingOf, topOf } from '../../src/walk/geometry.ts';
+import { desktopNumbersOf } from '../../src/walk/person.ts';
+import { stepState } from '../../src/walk/state.ts';
+import { HANDS } from '../../src/hands/numbers.ts';
+import { gapToThing, gripPoint, onBody, sizeOf } from '../../src/hands/places.ts';
+import { shoulderOf, skinPose } from '../../src/hands/rig.ts';
+import { inRig } from '../../src/hands/testing.ts';
+import skin from '../../src/hands/skin.json';
+import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
+import { buildOf as performBuild } from '../../src/perform/numbers.ts';
+import { worldOf } from '../../src/perform/perform-node.ts';
+import { perform } from '../../src/perform/take.ts';
+
+const OUT = process.env.IDOL_OUT;
+const world = worldOf(rootPath());
+const config = world.sources.config;
+const hz = config.clock.tickHz;
+const half = config.walk.bodyWidthM / 2;
+const tools = world.table.tools;
+const arm = config.hands.build.arm;
+const reachM = config.hands.build.reachM;
+// The file's own bounds, no number of the world.
+const KEEP_TICKS = 40 * hz;      // the states kept before the take
+const RINGS_M = [1.0, 1.5, 2.0]; // the rings of places he starts from, round the idol
+const RING_STEP_DEG = 10;
+const MOST_TICKS = 20 * hz;      // a walk at most
+const EYES_M = [1.65, 1.5, 1.35, 1.2, 1.0]; // eye heights the last lines are given for (the first is replaced by the config's)
+
+const onPlan = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
+const apart = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const f3 = (p) => p.map((x) => x.toFixed(3)).join(', ');
+const sideOfHand = (hand) => (hand === 'main' ? MAIN_HAND_SIDE : OTHER_HAND_SIDE);
+
+function shapesOf(state) {
+  return [...world.ground.solids.map((s) => ({ id: s.id ?? s.name ?? 'ground', shape: s.shape })), ...world.systems.flatMap((s) => (s.moving?.(state.slots[s.name], state.tick, world)?.shapes ?? []).filter((m) => m.solid).map((m) => ({ id: m.id, shape: m.shape })))];
+}
+const inTheWay = (state, p) => shapesOf(state).filter(({ shape: s }) => !(topOf(s) <= p[1] + config.walk.build.stepRiseM || bottomOf(s) >= p[1] + config.walk.eyeHeightM));
+const free = (state, p) => inTheWay(state, p).every(({ shape: s }) => gapOrDepth(s, p[0], p[2]) >= half);
+
+/** The inputs of one tick: the desktop's own at rest, what he holds held on, the move forward, his head turned to a point of the world. */
+function inputsOf(state, to) {
+  const device = new DesktopDevice(desktopNumbersOf(world));
+  if (state.walker.grip.main) device.press(0);
+  if (state.walker.grip.other) device.press(2);
+  device.key('KeyW', true);
+  const got = device.take();
+  const heading = headingOf(to[0] - state.walker.feet[0], to[2] - state.walker.feet[2]);
+  return { ...got, head: { p: got.head.p, q: inRig(state, state.walker.head.p, heading).q }, move: { forward: 1, right: 0, run: false }, turnDeg: 0 };
+}
+
+it('measures the nearest place he can stand to the idol and his shoulder from it', () => {
+  // The thing the last act of the table that needs a thing in the hand needs: the idol (run i1 took the first thing that rides nowhere, the disc: its lines are the disc's).
+  const idol = tools.find((t) => t.id === world.table.areas.flatMap((area) => area.acts).filter((x) => (x.needs?.inHand ?? []).length > 0).at(-1)?.needs?.inHand?.[0]);
+  const lines = [];
+  const say = (line) => { lines.push(line); console.log(line); };
+  let kept = [];
+  let takeTick = null;
+  let before = null;
+  let handAtTake = null;
+  perform(world, performBuild(world).wholeTake, config.seed, (was, inputs, state) => {
+    if (takeTick !== null) return;
+    const now = String(state.walker.table.tools[idol.id]);
+    if (before !== null && before !== 'hand' && now === 'hand') {
+      takeTick = state.tick;
+      const slot = state.slots[HANDS];
+      const h = ['main', 'other'].find((x) => slot.hands[x].holds === idol.id);
+      handAtTake = { hand: h, at: [...slot.hands[h].pose.p], shoulder: shoulderOf(world, slot, h), feet: [...state.walker.feet], head: [...state.walker.head.p] };
+      return;
+    }
+    before = now;
+    kept.push({ tick: state.tick, state });
+    if (kept.length > KEEP_TICKS) kept = kept.slice(-KEEP_TICKS);
+  });
+  const last = kept[kept.length - 1];
+  const s0 = last.state;
+  const sameObject = kept.filter((k) => k.state.tick !== k.tick).length;
+  const pose = s0.slots[HANDS].things[idol.id].pose;
+  const at = gripPoint(world, idol, pose);
+  const size = sizeOf(world, idol);
+  const fore = { main: Math.hypot(...skin.hands[sideOfHand('main')].arm.elbow), other: Math.hypot(...skin.hands[sideOfHand('other')].arm.elbow) };
+  const wristToHand = { main: apart(s0.slots[HANDS].hands.main.pose.p, skinPose(world, s0.slots[HANDS], 'main').p), other: apart(s0.slots[HANDS].hands.other.pose.p, skinPose(world, s0.slots[HANDS], 'other').p) };
+  say(`the ${idol.id}: taken by the take at tick ${takeTick}; states kept ${kept.length} (ticks ${kept[0].tick}..${last.tick}), of them ${sameObject} whose tick is not the tick they were kept at; the table at ${s0.walker.table.at}`);
+  say(`the ${idol.id} lies at ${f3(pose.p)}, its point to close on ${f3(at)}, its size ${f3(size)}; a closing hand takes it within ${reachM} m of that point less half its width (${(Math.max(size[0], size[2]) / 2).toFixed(3)} m): the hand's place within ${(reachM + Math.max(size[0], size[2]) / 2).toFixed(3)} m of the point`);
+  say(`the arm: upper ${arm.upperArmM} m (config) + forearm ${fore.main.toFixed(3)} m main, ${fore.other.toFixed(3)} m other (skin.json, arm.elbow) = ${(arm.upperArmM + fore.main).toFixed(3)} m from shoulder to wrist; the hand's place from the wrist at that tick: main ${wristToHand.main.toFixed(3)} m (holds ${s0.slots[HANDS].hands.main.holds}), other ${wristToHand.other.toFixed(3)} m (holds ${s0.slots[HANDS].hands.other.holds})`);
+  say(`the take itself at tick ${takeTick}: his feet ${f3(handAtTake.feet)} (${onPlan(handAtTake.feet, at).toFixed(3)} m from the idol on the plan), his head ${apart(handAtTake.head, at).toFixed(3)} m from it, his ${handAtTake.hand} hand at ${f3(handAtTake.at)}, ${apart(handAtTake.at, at).toFixed(3)} m from the point, ${apart(handAtTake.at, handAtTake.shoulder).toFixed(3)} m from that hand's shoulder; the shoulder ${apart(handAtTake.shoulder, at).toFixed(3)} m from the point`);
+
+  // What stands round the idol at his feet's height.
+  const y = s0.walker.feet[1];
+  const near = inTheWay(s0, [at[0], y, at[2]]).map(({ id, shape }) => ({ id, gap: gapOrDepth(shape, at[0], at[2]), top: topOf(shape), bottom: bottomOf(shape) })).filter((x) => x.gap < RINGS_M[RINGS_M.length - 1]).sort((a, b) => a.gap - b.gap);
+  say(`his feet at ${y.toFixed(3)} m up at the last kept tick; solids within ${RINGS_M[RINGS_M.length - 1]} m of the idol's place on the plan that stand in a body's way there: ${near.slice(0, 12).map((x) => `${x.id} (${x.gap.toFixed(3)} m from the idol's point, ${x.bottom.toFixed(2)}..${x.top.toFixed(2)} m up)`).join('; ') || 'none'}`);
+
+  const placed = (p) => ({ ...s0, walker: { ...s0.walker, rig: { ...s0.walker.rig, p: [...p] }, feet: [...p] } });
+  const rows = [['ring m', 'from deg', 'start x', 'start z', 'how', 'ticks', 'feet x', 'feet y', 'feet z', 'on plan m', 'eyes up m', 'shoulder main m', 'shoulder other m', 'stopped by'].join('\t')];
+  const ends = [];
+  const walkFrom = (state, ringM, deg) => {
+    const start = [...state.walker.feet];
+    let was = [...state.walker.feet];
+    let how = 'still moving';
+    let ticks = 0;
+    for (let i = 1; i <= MOST_TICKS; i++) {
+      state = stepState(world, state, inputsOf(state, at)).state;
+      ticks = i;
+      if (String(state.walker.table.tools[idol.id]) === 'hand') { how = 'took it'; break; }
+      if (i % hz === 0) {
+        if (onPlan(state.walker.feet, was) === 0) { how = 'stands'; break; }
+        was = [...state.walker.feet];
+      }
+    }
+    const slot = state.slots[HANDS];
+    const feet = state.walker.feet;
+    const by = inTheWay(state, feet).map(({ id, shape }) => ({ id, gap: gapOrDepth(shape, feet[0], feet[2]) - half })).filter((x) => x.gap < 0.02).sort((a, b) => a.gap - b.gap).map((x) => `${x.id} ${x.gap.toFixed(3)}`).join(', ');
+    const row = { ringM, deg, how, ticks, feet: [...feet], planM: onPlan(feet, at), eyesUpM: slot.body.eyesUpM, main: apart(shoulderOf(world, slot, 'main'), at), other: apart(shoulderOf(world, slot, 'other'), at), by, state };
+    rows.push([ringM, deg, start[0].toFixed(3), start[2].toFixed(3), how, ticks, feet[0].toFixed(3), feet[1].toFixed(3), feet[2].toFixed(3), row.planM.toFixed(3), row.eyesUpM.toFixed(3), row.main.toFixed(3), row.other.toFixed(3), by].join('\t'));
+    ends.push(row);
+    return row;
+  };
+  // From where the take stood, first.
+  const own = walkFrom(s0, 0, 0);
+  say(`from where the take stood at the last kept tick (${f3(s0.walker.feet)}), walking at the idol: ${own.how} after ${own.ticks} ticks at ${f3(own.feet)}, ${own.planM.toFixed(3)} m from it on the plan; shoulders ${own.main.toFixed(3)} m main, ${own.other.toFixed(3)} m other; stopped by: ${own.by || 'nothing within 0.02 m'}`);
+  let started = 0;
+  let notFree = 0;
+  for (const ringM of RINGS_M) {
+    for (let deg = 0; deg < 360; deg += RING_STEP_DEG) {
+      const a = (deg * Math.PI) / 180;
+      const p = [at[0] + ringM * Math.cos(a), y, at[2] + ringM * Math.sin(a)];
+      if (!free(s0, p)) { notFree += 1; continue; }
+      started += 1;
+      walkFrom(placed(p), ringM, deg);
+    }
+  }
+  const stood = ends.filter((e) => e.how === 'stands');
+  stood.sort((a, b) => a.planM - b.planM);
+  say(`walks: ${ends.length} (1 from the take's place, ${started} from free places on rings of ${RINGS_M.join(', ')} m every ${RING_STEP_DEG} deg; ${notFree} places not free); ended: ${['stands', 'still moving', 'took it'].map((h) => `${h} ${ends.filter((e) => e.how === h).length}`).join(', ')}`);
+  const sameY = stood.filter((e) => Math.abs(e.feet[1] - y) < 0.05);
+  say(`standing places: ${stood.length}, of them ${sameY.length} within 0.05 m of the take's feet height; on the plan from the idol: least ${stood[0]?.planM.toFixed(3)} m, most ${stood[stood.length - 1]?.planM.toFixed(3)} m; feet heights ${Math.min(...stood.map((e) => e.feet[1])).toFixed(3)}..${Math.max(...stood.map((e) => e.feet[1])).toFixed(3)} m`);
+  const lineFor = (e, label) => {
+    const slot = e.state.slots[HANDS];
+    for (const hand of ['main', 'other']) {
+      const sh = shoulderOf(world, slot, hand);
+      const gap = gapToThing(world, idol, pose, sh);
+      const armM = arm.upperArmM + fore[hand];
+      say(`${label}: feet ${f3(e.feet)}, ${e.planM.toFixed(3)} m on the plan, eyes ${e.eyesUpM.toFixed(3)} m up, body turned ${slot.body.yawDeg.toFixed(1)} deg; the ${hand} shoulder at ${f3(sh)}: ${apart(sh, at).toFixed(3)} m from the idol's point, ${gap.toFixed(3)} m from the idol by the taking's measure; the arm to the wrist ${armM.toFixed(3)} m + the taking distance ${reachM} m = ${(armM + reachM).toFixed(3)} m: ${gap <= armM + reachM ? 'REACHES' : 'DOES NOT REACH'} by ${Math.abs(armM + reachM - gap).toFixed(3)} m; stopped by: ${e.by || 'nothing within 0.02 m'}`);
+    }
+  };
+  if (stood.length) {
+    lineFor(stood[0], 'the nearest standing place');
+    lineFor(stood[stood.length - 1], 'the farthest standing place');
+    const mid = stood[Math.floor(stood.length / 2)];
+    lineFor(mid, 'the middle standing place');
+    const reachMain = stood.filter((e) => gapToThing(world, idol, pose, shoulderOf(world, e.state.slots[HANDS], 'main')) <= arm.upperArmM + fore.main + reachM).length;
+    const reachOther = stood.filter((e) => gapToThing(world, idol, pose, shoulderOf(world, e.state.slots[HANDS], 'other')) <= arm.upperArmM + fore.other + reachM).length;
+    say(`of the ${stood.length} standing places the main arm reaches the idol from ${reachMain}, the other arm from ${reachOther}`);
+    // A shorter person, or one who bends: the same nearest place, the shoulder under eyes at other heights (the config names one eye height only).
+    const e = stood[0];
+    const body = e.state.slots[HANDS].body;
+    for (const eyes of [config.walk.eyeHeightM, ...EYES_M.slice(1)]) {
+      const out = ['main', 'other'].map((hand) => {
+        const sh = onBody({ ...body, eyesUpM: eyes }, hand, [arm.shoulderToSideM, eyes - arm.shoulderBelowEyesM, arm.shoulderBehindM]);
+        const gap = gapToThing(world, idol, pose, sh);
+        const armM = arm.upperArmM + fore[hand];
+        return `${hand} ${gap.toFixed(3)} m (${gap <= armM + reachM ? 'reaches' : 'does not reach'} by ${Math.abs(armM + reachM - gap).toFixed(3)} m)`;
+      }).join(', ');
+      say(`eyes ${eyes.toFixed(2)} m up at the nearest standing place: the shoulder from the idol by the taking's measure: ${out}`);
+    }
+  }
+  if (OUT) { writeFileSync(OUT, `${rows.join('\n')}\n`); writeFileSync(OUT.replace(/\.tsv$/, '.lines.txt'), `${lines.join('\n')}\n`); }
+}, 900000);

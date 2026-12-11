@@ -1,0 +1,12 @@
+#!/bin/bash
+# The scratch of the idol's reach, by node, no page: $1 = name of the run.
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+D=out/work/hands/idol; N=$1; F=tests/hands/zz-idol-reach.test.mjs
+[ -e "$D/$N.raw" ] && { echo "log already there"; exit 6; }
+[ -e "$F" ] && { echo "scratch already laid"; exit 7; }
+export TMPDIR=/dev/shm/hands-suite/tmp IDOL_OUT=$PWD/$D/$N.tsv
+cp --update=none -T $D/zz-idol-reach.test.mjs $F
+S="$(TZ=America/Boise date '+%-I:%M:%S %p')"
+npx vitest run $F > $D/$N.raw 2>&1; RC=$?
+mv --no-clobber -T $F $D/zz-idol-reach.$N.mjs.txt
+echo "start $S end $(TZ=America/Boise date '+%-I:%M:%S %p') MT rc $RC" > $D/$N.done
