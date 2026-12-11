@@ -430,13 +430,28 @@ try {
       //   circle=0 | 1                 a full circle by ArrowLeft, then the pointer out of the frame and back
       log(`OPTIONS: ${JSON.stringify(O)}`);
       let moves = 0;
-      if (!EARLY.clicked) { await page.mouse.move(mx, my); await page.mouse.click(mx, my); await wait(300); }
+      // W at tick N: every read of the page costs about a tick here, so the click, the mouse's move for the yaw and W go down with one read alone between them, and the
+      // lines about the click are read after W is down. The yaw before the click is the page's own start, read at the start (s0).
+      let lean = null;
+      if (!EARLY.clicked && O.w.startsWith('tick:')) {
+        const n = Number(O.w.slice(5));
+        await page.mouse.move(mx, my); await page.mouse.click(mx, my);
+        let px = 0;
+        if (O.yaw !== 'untouched') { px = Math.round(-(Number(O.yaw) - s0.yaw) / DEG); mx += px; await page.mouse.move(mx, my); }
+        let s = await hs(); const firstRead = s.tick;
+        while (s.tick < n) { await wait(10); s = await hs(); }
+        await page.keyboard.down('KeyW');
+        lean = { n, px, firstRead, at: s };
+      } else if (!EARLY.clicked) { await page.mouse.move(mx, my); await page.mouse.click(mx, my); await wait(300); }
       { const move = page.mouse.move.bind(page.mouse); page.mouse.move = (...a) => { moves += 1; return move(...a); }; }
       const f1 = await focus();
       const c = await hs();
       log(`ONE LEFT CLICK on the picture at ${mx}, ${my}${EARLY.clicked ? ' (made before the page was ready, with W down at once)' : ''}: focus in the frame ${f1.frameHasFocus ? 'YES' : 'NO'} (${JSON.stringify(f1)}); a hand closed by it: ${c.grip.main || c.grip.other ? 'YES' : 'NO'} (grip ${JSON.stringify(c.grip)}); tick ${c.tick}, yaw ${c.yaw}, feet ${JSON.stringify(r3(c.feet))}, gait ${c.gait}`);
       result.click = { ...f1, grip: c.grip };
-      if (O.yaw !== 'untouched') {
+      if (lean) {
+        if (O.yaw !== 'untouched') log(`YAW: right after the click and before W the mouse moved ${lean.px} whole px (${lean.px < 0 ? 'to the left' : 'to the right'}): yaw ${s0.yaw} at the start -> ${lean.at.yaw} at the read before W (asked for ${O.yaw}; whole pixels at 0.12 degrees each, kept as note n3908 says)`);
+        else log(`YAW: the view is left as the page starts it: ${lean.at.yaw}`);
+      } else if (O.yaw !== 'untouched') {
         // Whole pixels: the page turns 0.12 degrees a pixel, so +5.03 from -5.03 is 84 px to the left and gives +5.05 (the deputy's note n3908: keep 84 px, and say so in the raw).
         const px = Math.round(-(Number(O.yaw) - c.yaw) / DEG);
         mx += px; await page.mouse.move(mx, my);
@@ -449,10 +464,11 @@ try {
         if (s.gait !== 'walk') { await page.keyboard.up('KeyW'); await page.keyboard.down('KeyW'); s = await after(2, 8000); log(`W: the press made before the page was ready did not walk him (a real held key repeats, this one does not): pressed again at tick ${s.tick}; gait now ${s.gait}`); wDownTick = s.tick; } else { log(`W: down since before the page was ready; at tick ${s.tick} gait ${s.gait}, feet ${JSON.stringify(r3(s.feet))}`); wDownTick = 0; }
       } else if (O.w.startsWith('tick:')) {
         const n = Number(O.w.slice(5));
-        let s = await hs();
-        while (s.tick < n) { await wait(s.tick < n - 2 ? 60 : 10); s = await hs(); }
-        await page.keyboard.down('KeyW'); wDownTick = s.tick;
-        log(`W: down at tick ${s.tick} (asked for ${n}), feet ${JSON.stringify(r3(s.feet))}, yaw ${s.yaw}`);
+        let s;
+        if (lean) s = lean.at;
+        else { s = await hs(); while (s.tick < n) { await wait(s.tick < n - 2 ? 60 : 10); s = await hs(); } await page.keyboard.down('KeyW'); }
+        wDownTick = s.tick;
+        log(`W: down at tick ${s.tick} (asked for ${n}${lean ? `; the first read after the click was at tick ${lean.firstRead}; the click's own lines above were read after W was down` : ''}), feet ${JSON.stringify(r3(s.feet))}, yaw ${s.yaw}`);
       } else {
         // The boat's rest: he stands still in it, so his feet stop moving once it lies still.
         let ref = await hs(); const tR = Date.now();
