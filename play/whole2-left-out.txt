@@ -1,0 +1,11 @@
+tests/core/page.test.mjs
+tests/core/site.test.mjs
+tests/hands/arrive-emulator.test.mjs
+tests/hands/desk-run.test.mjs
+tests/hands/disc-emulator.test.mjs
+tests/hands/dropped-emulator.test.mjs
+tests/hands/emulator.test.mjs
+tests/hands/lost-emulator.test.mjs
+tests/hands/page.test.mjs
+tests/hands/reading-places.test.mjs
+tests/hands/reading.test.mjs

@@ -1,0 +1,14 @@
+WHO scenes_near_builder
+HEAD 0c14344736e74a5e2befee0e0e9b37a549d215a2
+COMMAND npx vite build
+STARTED Thu Dec 10 21:07:41 MST 2026
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 12.5s of the 13.1s build (96%).
+
+  total  %build  calls   avg   max  callback
+   6.7s     52%      1  6.7s  6.7s  plugin vite:prepare-out-dir · renderStart
+   4.7s     36%      1  4.7s  4.7s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+AT Thu Dec 10 21:07:55 MST 2026

@@ -1,0 +1,30 @@
+WHO scenes_near_builder
+HEAD 0c14344736e74a5e2befee0e0e9b37a549d215a2 (main's head; dist/ built from it at 9:07 PM MT, whole2-build.log)
+COMMAND npx vitest run --maxWorkers=2 tests/tools/determinism.test.mjs tests/tools/preset.test.mjs tests/tools/seq.test.mjs   # the three files that read dist/, again: in whole2.log they met a dist/ built from b5545496b
+STARTED Thu Dec 10 21:08:06 MST 2026
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ✓  pages  tests/tools/seq.test.mjs (32 tests) 279039ms
+     ✓ the command refuses a handed figure for a run of frames at another tier, before a folder is made or a page opened  562ms
+     ✓ reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame  75459ms
+     ✓ refuses the whole preview of a take that enters one area only, and a file of another format name, each in words and with a code that is not 0  3751ms
+     ✓ the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them  99809ms
+     ✓ the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused  99393ms
+ ✓  pages  tests/tools/determinism.test.mjs (3 tests) 443259ms
+     ✓ draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was  371923ms
+     ✓ makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record  66842ms
+     ✓ refuses in words, before a page is opened: another scene, the world without a take, a name without the world  4489ms
+ ✓  pages  tests/tools/preset.test.mjs (19 tests) 297886ms
+     ✓ makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0  1749ms
+     ✓ makes a still of the world at a preset only where the page says the preset is built, and none where it does not  65469ms
+     ✓ makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear  227042ms
+     ✓ still records the heavy test scene from its own take, flagged as a stand-in  3587ms
+
+ Test Files  3 passed (3)
+      Tests  54 passed (54)
+   Start at  04:08:07
+   Duration  1021.02s (transform 322ms, setup 0ms, import 283ms, tests 1020.18s, environment 0ms)
+
+RC 0
+AT Thu Dec 10 21:25:08 MST 2026
