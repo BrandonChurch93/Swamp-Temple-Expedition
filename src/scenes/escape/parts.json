@@ -113,7 +113,8 @@
           "public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb",
           "public/models/escape/made/models.json",
           "src/scenes/escape/draw.ts",
-          "src/scenes/escape/made.ts"
+          "src/scenes/escape/made.ts",
+          "src/scenes/escape/torrents.ts"
         ]
       }
     }
