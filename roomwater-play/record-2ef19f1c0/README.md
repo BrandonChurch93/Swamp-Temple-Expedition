@@ -1,0 +1,11 @@
+# The escape test's record on the new candidate, main 2ef19f1c0 (the deputy's note n4110)
+
+Made by `/root/room_waters_builder`, Dec 11, 2026, 6:54 to 6:58 AM MT. All MEASURED on this machine unless marked.
+
+- Tree: branch `agent/roomwater-escape-record-3` made off main `2ef19f1c03712d01b45c7342d2603eef3b01b74b` (tree b96313593455217fc2df3802254062934ead9077), clean (no changed tracked file) before the run.
+- The run: `npm run walk -- --escape`. RC 0, 81 s wall. 37 lists, 37 with the verdict PASS: 4 stop, 4 turn back, 4 keep moving, 3 doorways, 22 at the round door (the door's roll among them: it moved in 971 of the 1,112 ticks in which his feet were in the log run). Raw output: `escape-run.txt`.
+- Kept: each of the 37 reports by `npm run keep -- --file out/work/walk/<name>.report.json --to out/keep/phase-4 --replace`, 16 s for all, no keep failed. `--replace` because the record of 24469526b lay there with other bytes; without it the tool refuses. 957,802 bytes of reports and 36,823 bytes of their 37 records, 74 files; each kept report is the same bytes as the run's.
+- Every report names the commit 2ef19f1c03712d01b45c7342d2603eef3b01b74b, `changed` false, `standIn` null, the branch `agent/roomwater-escape-record-3`. The keep tool's own side records name the same commit and read `changed` true, all 37, as the 37 of da56f3a3e did (RECKONED: the tool reads the tree after it has written its file).
+- Commit: `2deacfef794148790586da70230a4330047067f3` on `agent/roomwater-escape-record-3`, pushed: 74 files changed (736 lines in, 686 out), all under out/keep/phase-4, nothing else touched.
+- The gate's own line, by node on `escapeTestLine` of tools/lib/gate-core.mjs with the files as committed (`gate-line-kept.mjs`, never `npm run gate`): pass; its words are in `gate-line-kept.txt`.
+- It goes stale with the next landing under src/ or tools/, test files included (or config/showcase.json, world/layout.json, world/inventory.json): READ in tools/lib/record.mjs, `readCodeHashes`. Main already stands one batch past this head (batch 118, ad22a5e4e: src/world/flying.ts and src/world/index.ts): on main as it is now this record is stale (READ from the diff's file list, not run there). The torrents' source will make it stale again.
