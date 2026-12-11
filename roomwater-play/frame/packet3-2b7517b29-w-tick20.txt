@@ -1,0 +1,40 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-11 12:22:29 AM MT
+HEAD: 2b7517b29343aa8218da6d9027010ff68d08be91 (branch ); git status --short: 0 lines
+COMMAND: SHOWCASE_ROOT=/home/user/workspace/packet3 node /home/user/workspace/Swamp-Temple-Expedition/out/work/roomwater-play/frame/frame6.mjs 'allow-scripts' list 480 140 w=tick:20 yaw=untouched steer=0 take=0 circle=0
+----
+[   0.2 s] BROWSER: Chromium shell, Playwright build 1255, version 159.0.8154.6, headless, page 480 x 220, frame 480 x 140
+[   0.2 s] SITE: http://127.0.0.1:45511/ (/home/user/workspace/packet3/dist/, Access-Control-Allow-Origin: * on every answer)
+[   0.2 s] OUTER: http://127.0.0.1:37629/ holds only: <iframe src="http://127.0.0.1:45511/" sandbox="allow-scripts" width="480" height="140" style="border:0;display:block">
+[   0.5 s] CONSOLE warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.   (at http://127.0.0.1:45511/assets/index-e7A8r4ns.js:1)
+[   0.5 s] FRAME: url http://127.0.0.1:45511/
+[   0.5 s] FRAME: inside it: {"origin":"null","href":"http://127.0.0.1:45511/","top":false,"crossOriginIsolated":false,"secure":true}
+[   0.5 s] LOADING LINE, 0.2 s after the page was asked for ({"showcase":false,"readyState":"complete"}): {"there":true,"hidden":false,"display":"block","words":"The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready."}
+[   1.8 s] EARLY: one left click at 240, 47, 1.4 s after the page was asked for, before showcase.ready; W is not down yet
+[   4.2 s] LOADS: YES: showcase.ready: ready, 3.8 s after the page was asked for
+[  17.2 s] LOADING LINE at ready: {"there":true,"hidden":false,"display":"block","words":"The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready."}
+[  53.5 s] SWITCH: the frame's address http://127.0.0.1:45511/, its query ""; the page's info().catchUp: {"word":"catchup","most":4,"configured":4,"lifted":false,"asked":null}: the switch is OFF (no word in the address, nothing lifted)
+[  53.8 s] LOADING LINE after ready, read 2 times over 0.3 s: GONE 53.5 s after the page was asked for, the world's tick then 20: {"there":true,"hidden":true,"display":"none","words":"The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready."}
+[  53.8 s] FRAME REFUSES OR ALLOWS: {"localStorage":"throws SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","sessionStorage":"throws SecurityError: Failed to read the 'sessionStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","historyReplaceState":"ok","fullscreenEnabled":"ok: false","cookie":"throws SecurityError: Failed to read the 'cookie' property from 'Document': The document is sandboxed and lacks the 'allow-same-origin' flag.","xr":"ok: object"}
+[  53.8 s] STATE at the start: {"tick":20,"feet":[3.1,-1.1,75.087],"yaw":-5.026273299318888,"gait":"still","at":"landing.boat","waterYM":null,"fault":null,"preset":"start","scene":"world","standIn":true,"followsRealTime":true,"held":false,"lockErrors":0,"lockChanges":0}
+[  53.8 s] TOOLS at the start: {"tick":20,"at":"landing.boat","tools":{"machete":"found","lantern":"found","disc":"found","idol":"found"},"grip":{"main":false,"other":false},"things":{"machete":"found","lantern":"found","disc":"found","idol":"found"}}
+[  53.9 s] HINT (at the start, before any event): tick 20, at landing.boat: #hint SHOWN: "Left and Right arrows turn, I and K look up and down."; the keys list hidden: false
+[  53.9 s] THINGS at the start: machete [3.79,0.67,64.38] found; lantern [3.586,-0.084,64.286] found; hands main [3.345,0.25,74.833] other [2.907,0.25,74.794]
+[  53.9 s] OPTIONS: {"w":"tick:20","yaw":"untouched","steer":"0","take":"0","hint":"0","circle":"0"}
+[  53.9 s] ONE LEFT CLICK on the picture at 240, 47 (made before the page was ready; W not down then): focus in the frame YES ({"frameHasFocus":true,"outerActive":"IFRAME"}); a hand closed by it: NO (grip {"main":false,"other":false}); tick 20, yaw -5.026273299318888, feet [3.1,-1.1,75.087], gait still
+[  53.9 s] YAW: the view is left as the page starts it: -5.026273299318888
+[  53.9 s] W: down at tick 20 (asked for 20; the first read after the click was at tick 20; the click's own lines above were read after W was down), feet [3.1,-1.1,75.087], yaw -5.026273299318888
+[  58.8 s] TICKS SEEN after W went down (12 reads, 400 ms apart): 0.0 s: 20; 0.4 s: 20; 0.8 s: 20; 1.2 s: 20; 1.6 s: 20; 2.0 s: 20; 2.5 s: 20; 2.9 s: 20; 3.3 s: 20; 3.7 s: 24; 4.1 s: 24; 4.5 s: 24
+[ 149.8 s] W held: tick 124, feet [3.149,-1.1,70.401], yaw -5.03, gait walk, at landing.boat
+[ 248.2 s] W held: tick 226, feet [3.149,-1.1,68.065], yaw -5.03, gait walk, at landing.boat
+[ 349.8 s] W held: tick 328, feet [3.149,-1.1,66.6], yaw -5.03, gait walk, at landing.boat
+[ 451.2 s] W held: tick 431, feet [3.149,-1.1,65.591], yaw -5.03, gait walk, at landing.boat
+[ 546.5 s] W held: tick 532, feet [3.149,-1.1,65.059], yaw -5.03, gait walk, at landing.boat
+[ 645.1 s] HINT (walking): tick 628, at landing.dock: #hint hidden; the keys list hidden: false
+[ 645.1 s] TABLE: landing.boat -> landing.dock at tick 628, feet [3.203,-0.7,64.352]
+[ 645.1 s] W: REACHED landing.dock: tick 628 (604 ticks of W), feet [3.203,-0.7,64.352], yaw -5.03, gait walk, at landing.dock; table landing.boat -> landing.dock
+[ 645.1 s] AT THE END: tick 628, at landing.dock, tools {"machete":"found","lantern":"found","disc":"found","idol":"found"}, feet [3.203,-0.7,64.352], yaw -5.03, fault null
+[ 645.6 s] COUNTS: console errors 0, of them naming xr-spatial-tracking 0; console {"warning":1}, page errors 0, failed requests 0, answers of 400 and over 0; the site was asked 402 times, 0 not in it
+[ 645.6 s] RESULT: {"sandbox":"allow-scripts","loads":true,"origin":"null","loadSeconds":3.8,"ready":"ready","refusals":{"localStorage":"throws SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","sessionStorage":"throws SecurityError: Failed to read the 'sessionStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","historyReplaceState":"ok","fullscreenEnabled":"ok: false","cookie":"throws SecurityError: Failed to read the 'cookie' property from 'Document': The document is sandboxed and lacks the 'allow-same-origin' flag.","xr":"ok: object"},"click":{"frameHasFocus":true,"outerActive":"IFRAME","grip":{"main":false,"other":false}},"w":{"downTick":20,"how":"dock","tick":628,"feet":[3.203,-0.7,64.352],"yaw":-5.026273299318888,"at":"landing.dock"}}
+----
+RC: 0
