@@ -1,0 +1,43 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/escape/gap-angles.test.ts[2m > [22m[2mthe round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006)[2m > [22m[2mtakes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+[22m[39mN4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+[90mstdout[2m | src/scenes/escape/gap-angles.test.ts[2m > [22m[2mthe round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006)[2m > [22m[2mtakes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+[22m[39mN4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/escape/gap-angles.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 15453[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap [33m 11496[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line [33m 2129[2mms[22m[39m
+     [33m[2m✓[22m[39m takes one who walks straight at the door from the hall through, as before [33m 410[2mms[22m[39m
+     [32m✓[39m hands the side alone, as it was, short of its near end; at the end and past it the round first, within the side's own footprint, and the side behind it[32m 3[2mms[22m[39m
+[31m     [31m×[31m fails on a broken copy: the round end asked first everywhere; the side alone everywhere[39m[33m 1412[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/escape/gap-angles.test.ts[2m > [22mthe round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006)[2m > [22mfails on a broken copy: the round end asked first everywhere; the side alone everywhere
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/scenes/escape/gap-angles.test.ts:[2m252:74[22m[39m
+    [90m250|[39m     // The side alone everywhere, as it was: off straight toward the d…
+    [90m251|[39m     [35mconst[39m lane [33m=[39m [34mgapPoint[39m(sources[33m,[39m [33mHALL_IN_M[39m[[34m2[39m])[33m;[39m
+    [90m252|[39m     expect(walk(lane, () => yawOfOff(2 * HANDS_DEG), sideAlone).throug…
+    [90m   |[39m                                                                          [31m^[39m
+    [90m253|[39m     expect(facingFaults(pocket, sideAlone).faults.join('\n')).toMatch(…
+    [90m254|[39m   }[33m,[39m [34m600_000[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 09:56:53
+[2m   Duration [22m 18.30s[2m (transform 416ms, setup 0ms, import 2.67s, tests 15.45s, environment 0ms)[22m
+

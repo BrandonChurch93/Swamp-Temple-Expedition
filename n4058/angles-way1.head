@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 0c5ecee09209855bc3fb73d10b90e481aa895079 on agent/scenes-far-gap-leads (origin/main: 3be963e789e60591a30eec339371a38d32f0c140)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4058 N3848_OUT=/home/user/workspace/ste/out/work/n4058 npx vitest run src/scenes/escape/gap-angles.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4058/angles-way1.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 915 MB
+git status --short before:  M src/scenes/escape/gap-angles.test.ts;?? node_modules;
+START: 2:56:52 AM MT, Dec 11, 2026

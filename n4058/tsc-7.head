@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: ab1d4447bd3d68ceb1f947cc7ab091280bead73d on agent/scenes-far-gap-leads (origin/main: 524329c654a5efa4b328980637754c4c66e20bfd)
+COMMAND: npx tsc --noEmit -p .
+processes of earlier starts alive (pgrep count): 0
+free before: 902 MB
+git status --short before: ?? node_modules;
+START: 3:12:07 AM MT, Dec 11, 2026

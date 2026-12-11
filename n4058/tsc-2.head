@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 6b0963ac39ced65d58873a085890b89a8c756a81 on agent/scenes-far-gap-lead (origin/main: 3be963e789e60591a30eec339371a38d32f0c140)
+COMMAND: npx tsc --noEmit -p .
+processes of earlier starts alive (pgrep count): 0
+free before: 929 MB
+git status --short before:  M src/scenes/escape/system.ts; M src/walk/contract.ts; M src/walk/state.ts;?? node_modules;?? src/scenes/escape/gap-leads.test.ts;
+START: 2:48:12 AM MT, Dec 11, 2026
