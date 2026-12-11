@@ -1,0 +1,45 @@
+Preview 06, what tools has ready (n4178). PREPARED ONLY: nothing drawn, nothing encoded, nothing committed to a
+branch of the work. Dec 11, 2026, 11:40 AM MT.
+
+1. The scratch diff against tools/seq.mjs of 609b3e776dda2c86e8b919e66a4d820374f52740 (MEASURED)
+   The diff of Dec 9, out/work/attach/prev-scratch-2.diff (sha256
+   a80286fee46ae0c5c560ebb96566f365940646451f3d03f9a5c8ece66ced98c4), does NOT apply: git apply --check, RC 1,
+   "patch failed: tools/seq.mjs:123". Of its seven hunks four apply as they are and three do not.
+   Hunk 2 (--take reads the take under `take` of the file the performer writes) is no longer needed: the tool
+   on this head does it itself (takeGiven, holdsWalkTake). It is left out.
+   Hunks 4 and 7 (the step flag, the page's setFormat for the size, the timings; the scratch block of the
+   record) failed on changed neighbours alone and are laid in again, word for word.
+   The same diff for this head: preview06/prev-scratch-3.diff, 20 lines added, 2 taken out, one file.
+     sha256 of the diff           ca7216e25876718d9a2798c75a83d838ab81b89dd228d6592ef4625953b424e1
+     tools/seq.mjs on the head    53e3e77af05dbccda089c5c2d655dd7ea30e53a538423639d08f9eb321deabfd
+     tools/seq.mjs patched        2a7dc051629455e572d1704289748e060f8b689f45834a4efec0744949ca479b
+   git apply --check of it on my clean tree at the head: RC 0, the tree left clean. node --check of the patched
+   file: no fault. Its added lines are the Dec 9 diff's added lines less the two of hunk 2 (compared sorted).
+   NOT RUN: the patched tool itself; no page was opened.
+   The flags, as on Dec 9: --scratch-size 960x540, --scratch-step 8, --scratch-min-free-mb <MB, 600 or more>;
+   each frame's row of the record gains scratchSeconds and scratchAt; the record gains a scratch block.
+
+2. Nothing deleted (n4178): the runner
+   preview06/prev06-sweep.py.txt is b34/prev-sweep.py of Dec 9 with three changes. A run's PNGs, and a cut
+   run's frames and record, are MOVED to /dev/shm/prev06-moved/ (the memory disk; PREV_MOVED names another
+   place) after the run's keep file is encoded and its frames counted; each move is said in runs.log. Sweep 1
+   alone. The range file is made from the keep files' own numbers through a pipe (the mend of Dec 9,
+   b34/r6-true.py), so no folder of frames is made for it. No removal line is left in it (grep: 0).
+   It compiles; NOT RUN. Its range-file step can be proven on Dec 9's keep files of range 6 with no draw, on
+   the deputy's word.
+   NAMED: tools/seq.mjs itself clears its own frames folder before a run (the repo's line, untouched). With
+   the PNGs moved after each run and one name a run, it finds no folder there.
+
+3. The sizes, from the Dec 9 records (MEASURED then; read again now from the files that stand)
+   As PNGs, 960 by 540, rough tier: mean 742,128 bytes a frame over the 20 frames of the timing run
+   (preview/rough-540-figures.txt), so about 74 MB for 100 drawn frames; the two seam frames of range 6 are
+   825,370 and 856,805 bytes, so up to about 86 MB for 100 in the heart and the escape.
+   As the keep file (libx264, crf 12, one video frame a drawn frame): range 6, sweep 1, 269 frames in three
+   keep files, 31,837,394 bytes: 118,355 bytes a frame, 11.8 MB for 100 drawn frames.
+   Time, Dec 9, range 6 sweep 1: 270 drawn frames from 12:02:33 to 12:53:40 PM MT, median 8.7 s a frame.
+
+4. The machine now (MEASURED): disk 709 MB free, memory disk (/dev/shm) 3979 MB free. Nothing runs. Free at
+   all hours from now; no task is open here.
+   FORECAST: a run of 100 frames holds 74 to 86 MB of PNGs on the disk until they are moved, so free falls to
+   about 620 MB in a run, over the floor of 600 by little. If the frames folder may lie on the memory disk
+   (a link from the tree's out/work/seq to /dev/shm), the disk is not touched at all: the deputy's word.
