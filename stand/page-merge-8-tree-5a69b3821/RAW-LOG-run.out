@@ -1,0 +1,10 @@
+PAGE-MERGED page-merge-8-tree-5a69b3821 START 10:13:12 free disk 2411 MB, memory disk free 3979 MB; WHO perform_builder
+HEAD 550d8a904748859d448901ba8f85d70f4d40bb8a with the merge left uncommitted (MERGE_HEAD: eb0751625a45846a8166023e088883af9605f41b 48adac722e1438eb9ab6489235359650030f78c0 ); tree of the index 5a69b38219365fb45227c36606d6cd934446f434
+COMMAND build: npm run build -- --mode working
+build RC 0  began 10:13:12 ended 10:13:19 (7 s)  disk 2411 MB
+01 RC 0 green  1619 s  tests/core/page.test.mjs  [Tests 86 passed (86)]  10:13:19 to 10:40:18  disk 2411 MB
+02 RC 0 green  250 s  tests/core/site.test.mjs  [Tests 15 passed (15)]  10:40:18 to 10:44:28  disk 2411 MB
+PAGE-MERGED page-merge-8-tree-5a69b3821 END 10:44:31; wall time 1879 s
+rows 2 of 2; green rows 2; RED rows 0
+least disk: 1229 MB; least memory disk free: 3979 MB; least avail: 4437 MB; oom_kill 5 first, oom_kill 5 last
+free disk now 2411 MB; memory disk free now 3979 MB; tree of the index now 5a69b38219365fb45227c36606d6cd934446f434; unstaged files now: 0; head 550d8a904748859d448901ba8f85d70f4d40bb8a
