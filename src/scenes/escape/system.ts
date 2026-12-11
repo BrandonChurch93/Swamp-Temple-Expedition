@@ -103,6 +103,54 @@ export function gapSteer(world: World): MovingShape | null {
   return steer;
 }
 
+/** The near end of the steering side as two parts, and how far along the way out a walker comes to it. */
+export interface GapSteerEnd { parts: MovingShape[]; fromM: number }
+const steerEnds = new WeakMap<World, GapSteerEnd | null>();
+
+/**
+ * The near end of the steering side for a walker whose heading is off straight (the deputy's notes n4000 and
+ * n4006 of Dec 11, 2026, on a measure of the hands' folder: "a head 5.5 degrees off straight stands"; the lead's
+ * word of 1:04 AM MT: "far mends first, with added cases at several angles on both sides of straight"). The walk
+ * slides a stopped body only along the first shape that stopped it (src/walk/state.ts, `moved`): along a box's
+ * two sides, along a round's rim. At the side's near corner the box's straight slide opens a hair of room, the
+ * part of his move across the floor fits into it and puts him back, and from about 4 degrees off straight, toward
+ * the door's side, he stood there. So the near end stands a second time as a round within the side's own depth:
+ * its middle lies half the depth in from the end on the side's middle line, and behind it stands the side ended
+ * at that middle. The two fill the side's own footprint but for the two tips of its end's corners, at the side's
+ * own height, under the side's own id. `fromM` is how far along the way out (`alongOf`) a body that slides along
+ * the side's face comes to the round. A walker short of it is handed the side alone, as before; one at it or past
+ * it is handed the round first, whose rim carries him round the end into the gap, and the ended side behind it.
+ * Short of it the round is not handed: its rim there leads back into the side, and one who walks straight at the
+ * door would stand. Nothing is drawn of it, no number of the config is its own, and where there is no side there
+ * is no end. A stand-in, as the side is.
+ */
+export function gapSteerEnd(world: World): GapSteerEnd | null {
+  if (steerEnds.has(world)) return steerEnds.get(world) ?? null;
+  const steer = gapSteer(world);
+  if (!steer || steer.shape.kind !== 'box') { steerEnds.set(world, null); return null; }
+  const sources = world.sources;
+  const box = steer.shape;
+  const half = sources.config.walk.bodyWidthM / 2;
+  const g = gapPoint(sources, 0);
+  const g1 = gapPoint(sources, 1);
+  const inward: [number, number] = [g1[0] - g[0], g1[2] - g[2]];
+  // In the plan (x, z): along the side from its near end to its far end, and from its face toward the door.
+  const turn = (box.turnYDeg * Math.PI) / 180;
+  const dir: [number, number] = [Math.cos(turn), -Math.sin(turn)];
+  let out: [number, number] = [-dir[1], dir[0]];
+  if (out[0] * inward[0] + out[1] * inward[1] > 0) out = [-out[0], -out[1]];
+  const roundM = box.size[2] / 2;
+  const toEndM = box.size[0] / 2 - roundM;
+  const middle: Vec3 = [box.centre[0] - dir[0] * toEndM, box.centre[1], box.centre[2] - dir[1] * toEndM];
+  const round: MovingShape = { id: GAP_STEER, shape: { kind: 'round', centre: middle, radiusM: roundM, heightM: box.size[1] }, solid: true, touch: false };
+  const ended: MovingShape = { id: GAP_STEER, shape: { kind: 'box', centre: [box.centre[0] + (dir[0] * roundM) / 2, box.centre[1], box.centre[2] + (dir[1] * roundM) / 2], size: [box.size[0] - roundM, box.size[1], box.size[2]], turnYDeg: box.turnYDeg }, solid: true, touch: false };
+  // Where the middle of a body stands as it comes off the face onto the round: before the round's middle by its reach and half a body.
+  const comes: Vec3 = [middle[0] - out[0] * (roundM + half), g[1], middle[2] - out[1] * (roundM + half)];
+  const end: GapSteerEnd = { parts: [round, ended], fromM: alongOf(wayOut(sources), comes) };
+  steerEnds.set(world, end);
+  return end;
+}
+
 /** How the gate's door stands when nothing can be seen through it any more (src/scenes/gate/system.ts, DoorState). */
 const SHUT_FOR_GOOD: ReturnType<typeof doorState>['stands'] = 'shut for good';
 
@@ -698,7 +746,9 @@ export const system: System<EscapeSlot> = {
     // No floor of the boat, and no step onto it, stands at the foot of the flight before the boat has come there.
     // While the round door follows the walker to its last gap, the side that steers him into the gap stands before it (`gapSteer`).
     const steer = slot.at === shutRows(world).follows ? gapSteer(world) : null;
-    const shapes = steer ? [steer] : [];
+    // To a walker at the side's near end or past it: the round end first and the ended side behind it (`gapSteerEnd`).
+    const end = steer ? gapSteerEnd(world) : null;
+    const shapes = !steer ? [] : end && slot.alongM >= end.fromM ? end.parts : [steer];
     if (!boatLeftLanding(slot, world)) return { shapes, waters: waterOf(slot, world), floors: [] };
     const step = slot.boatM === 0 ? stepOn(world) : null;
     return { shapes, waters: waterOf(slot, world), floors: step ? [boatFloor(slot, world.sources), step] : [boatFloor(slot, world.sources)] };

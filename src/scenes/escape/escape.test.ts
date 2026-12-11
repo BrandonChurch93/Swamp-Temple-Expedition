@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { DrawList, FolderDrawing } from '../../core/draw.ts';
+import { standInsOf, type DrawList, type FolderDrawing } from '../../core/draw.ts';
 import type { Ground, Shape, System, TickEvent, TickInputs, World, WorldState } from '../../walk/contract.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
 import { floorAt, makeState, makeWorld, slotOf, stepState, stillInputs } from '../../walk/state.ts';
@@ -16,6 +16,7 @@ import { bottomOf, topOf } from '../../walk/geometry.ts';
 import { systems } from '../systems.ts';
 import { areaOf, boundsOf, follow, partRows, routeAreas, slotAt, standIn, statesOf, thingsOf, walkedInto, type FarArea } from '../logrun/blockout.ts';
 import { drawnFaults, frameFaults, partsFaults, withOneMoved, withoutFloorAt, type Moved } from '../logrun/checks.ts';
+import { builtByCode, builtSheetsOf } from '../../../tests/scenes/checks.ts';
 import { drawing as page, risingOf } from './draw.ts';
 import { bake, handedIn } from './made.ts';
 import { sinkingOf, swamp } from './sinking.ts';
@@ -259,13 +260,20 @@ describe('the escape, drawn', () => {
     // A row of a part that the page draws as its made file reads `built` (addendum 005, rules 54 to 56): made by
     // script, its files the made file and its table, its script named with its branch and commit; no other row
     // does. The list of the layout is held with each built row read as the row it began as.
-    const partsConfig = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; codeMade: string } } }).tools.parts;
+    const partsConfig = (sources.config as unknown as { tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string } } }).tools.parts;
     const builtStates = Object.keys(partsConfig.madeBy).filter((state) => partsConfig.madeBy[state].includes(partsConfig.scriptMade));
-    const builtFaults = (rows: typeof onDisk.parts): string[] => rows.flatMap((row) => {
+    // The one exception to a row that reads built with no made file (the lead's rulings of Dec 11, 2026, 12:13 AM MT and 2:36 AM MT, on ruling W3): a row
+    // whose part is drawn as a built sheet of water and nowhere as a stand-in, decided with the scenes check's own helper of ruling W3 (builtSheetsOf).
+    // Here they are the swamp over the temple, which is in the scene once the temple is down, and the rising water, which is in the scene in each state of a
+    // room (the deputy's notes n4056 and n4079 of Dec 11, 2026): so the lists read are the temple down and every state of the table. Such a row reads built,
+    // by code, and names no script. A first pass, unjudged.
+    const sunk = page.draw({ ...at(states[states.length - 1].id), sink: { fromM: 0, downM: 1 } }, 0, world);
+    const seen = [...sunk, ...states.flatMap((state) => page.draw(at(state.id), 0, world))];
+    const builtAlone = [...new Set(builtSheetsOf(seen).map((t) => t.part))].filter((id) => !standInsOf(seen).some((t) => t.part === id)).sort();
+    const byCode = builtByCode();
+    const builtFaults = (rows: typeof onDisk.parts, admitted: readonly string[] = builtAlone): string[] => rows.flatMap((row) => {
       const made = handedIn.find((r) => r.part === row.id);
-      // The rising water, which the escape draws as a built sheet, reads built, by code, and names no script (ruling W3 of Dec 9; the lead's ruling of
-      // Dec 10, 2026, 11:50 PM MT, for the heart's waters; the deputy's note n4056 of Dec 11, 2026, 2:31 AM MT).
-      if (!made && row.id === rising.part) return builtStates.includes(row.state) && row.madeOf.by === partsConfig.codeMade && !row.madeOf.script ? [] : [`${row.id}: it is drawn as a built sheet of water and its row does not read built, by code`];
+      if (!made && admitted.includes(row.id)) return row.state === byCode.state && row.madeOf.by === byCode.by && !row.madeOf.script ? [] : [`${row.id}: it is drawn as a built sheet of water and its row does not read built by code with no script`];
       if (!made) return builtStates.includes(row.state) || row.madeOf.script ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
       // A made file that is laid and drawn while its row's word waits for the lead's look (the lead's note n2630 of Dec 4, 2026,
       // 8:10 PM MT, point 1: a row's word never changes on a builder's word): the row reads a stand-in still and names no script.
@@ -277,9 +285,20 @@ describe('the escape, drawn', () => {
     });
     expect(handedIn.length).toBeGreaterThan(0);
     expect(builtFaults(onDisk.parts)).toEqual([]);
+    // The exception is the two waters and no other row: withheld, each water's row is caught as before, both and one by one; and each row turned back to a
+    // stand-in's, with the sheet still built, is caught.
+    expect(builtAlone).toEqual([rising.part, swamp.part].sort());
+    const unmade = (id: string): string => `${id}: it reads built and no made file is handed in for it`;
+    expect(builtFaults(onDisk.parts, []).sort()).toEqual([unmade(rising.part), unmade(swamp.part)].sort());
+    expect(builtFaults(onDisk.parts, [rising.part])).toEqual([unmade(swamp.part)]);
+    expect(builtFaults(onDisk.parts, [swamp.part])).toEqual([unmade(rising.part)]);
+    const standInRow = onDisk.parts.find((row) => !builtStates.includes(row.state) && !row.madeOf.script && !handedIn.some((r) => r.part === row.id) && !builtAlone.includes(row.id))!;
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === swamp.part ? { ...row, state: standInRow.state, madeOf: { ...row.madeOf, by: standInRow.madeOf.by } } : row)))).not.toEqual([]);
     expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[0].part ? { ...row, madeOf: { ...row.madeOf, script: undefined } } : row)))).not.toEqual([]);
-    // The broken copy of the rising water's row: read as the stand-in it was, while the escape draws it as a built sheet.
-    expect(builtFaults(onDisk.parts.map((row) => (row.id === rising.part ? { ...row, state: Object.keys(partsConfig.madeBy).find((state) => !builtStates.includes(state))!, madeOf: { ...row.madeOf, by: 'stand-in' } } : row)))).not.toEqual([]);
+    // The rising water's row is a built row now, so the broken copy that turned it to built is shown on a row that is a stand-in's still: turned to built
+    // with no made file, it is caught. And the rising water's row read as the stand-in it was, while the escape draws it as a built sheet, is caught.
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === standInRow.id ? { ...row, state: builtStates[0] } : row)))).toEqual([unmade(standInRow.id)]);
+    expect(builtFaults(onDisk.parts.map((row) => (row.id === rising.part ? { ...row, state: standInRow.state, madeOf: { ...row.madeOf, by: standInRow.madeOf.by } } : row)))).not.toEqual([]);
     const waits = onDisk.parts.find((row) => handedIn.some((r) => r.part === row.id) && !builtStates.includes(row.state));
     expect(waits).toBeDefined();
     expect(builtFaults(onDisk.parts.map((row) => (row.id === waits!.id ? { ...row, madeOf: { ...row.madeOf, script: onDisk.parts.find((r) => r.madeOf.script)!.madeOf.script } } : row)))).not.toEqual([]);
@@ -287,7 +306,8 @@ describe('the escape, drawn', () => {
     // (./made.ts): its row stands after the escape's other own parts, and it has no stand-in to be drawn at rest.
     const own = [rising, swamp, ...bake.dressing.map((d) => ({ part: d.part, name: d.name, method: rising.method }))];
     const asked = partRows(sources, UNIT, own) as { parts: { id: string }[] };
-    const file: { unit: string; parts: { id: string }[] } = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) || row.id === rising.part ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
+    // Each water's row, built as a sheet of water, is read here as the row it began as too (the water turned back): the layout's list is held as before.
+    const file: { unit: string; parts: { id: string }[] } = { ...onDisk, parts: onDisk.parts.map((row) => (handedIn.some((r) => r.part === row.id) || builtAlone.includes(row.id) ? asked.parts.find((a) => a.id === row.id) ?? row : row)) };
     // The list with everything of the escape in it: the first slot that has the wave in the scene.
     const list = drawing.draw({ ...at(board.carried[0]), boatM: 0 }, 0, world);
     expect(partsFaults(sources, UNIT, file, list, own)).toEqual([]);

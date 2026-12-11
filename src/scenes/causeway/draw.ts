@@ -15,7 +15,7 @@
 // ticks of the slot and come to rest where the file has them (the lead's ruling of Dec 9, 2026, 2:28 PM MT; these
 // lines are scenes_near_builder's, by leave of hero_builder, the deputy's note n3545).
 // Nothing here knows where a stem or a leaf lies: that is the file's.
-import type { BuiltModel, DrawThing, FolderDrawing } from '../../core/draw.ts';
+import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
@@ -45,12 +45,17 @@ export function vinesAt(vines: CutSlot, world: World): BuiltModel[] {
   return fallingModels(standing, vinesTable as ModelTable, vines.fallenTicks / total);
 }
 
+// A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
+// place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
+// on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
+const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
+
 export const drawing: FolderDrawing<CausewaySlot> = {
   slot: UNIT,
   draw: (slot, _tick, world): DrawThing[] => {
     const heads = builtHeads(world.sources);
     const vines = vinesAt(slot.vines, world);
     const built = new Set([...heads, ...vines].map((model) => model.part));
-    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads];
+    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads];
   },
 };

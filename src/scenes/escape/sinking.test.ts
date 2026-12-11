@@ -3,10 +3,10 @@
 // he has made; never back up; and every folder of a room that goes down draws its room lower by the same metres.
 // Where it has gone down the swamp stands over its rooms, at the height it holds outside.
 import { describe, expect, it } from 'vitest';
-import { faultsOf, standInsOf, type DrawList } from '../../core/draw.ts';
+import { faultsOf, standInsOf, waterSheetsOf, type DrawList } from '../../core/draw.ts';
 import type { System, TickContext, World, WorldState } from '../../walk/contract.ts';
 import { makeWorld } from '../../walk/state.ts';
-import { drawingOf, sources, stateIn, statesOnTheWay, walkTo, world } from '../../../tests/scenes/checks.ts';
+import { builtSheetsOf, drawingOf, sources, stateIn, statesOnTheWay, walkTo, world } from '../../../tests/scenes/checks.ts';
 import * as gate from '../gate/system.ts';
 import { systems } from '../systems.ts';
 import { areaOf, boundsOf, routeAreas, thingsOf, type Seen, type Sink } from '../logrun/blockout.ts';
@@ -193,7 +193,10 @@ describe('the temple going down outside the round door', () => {
  */
 function swampFaults(list: DrawList, sink: Sink | undefined): string[] {
   const faults: string[] = [];
-  const sheets = standInsOf(list).filter((t) => t.part === swamp.part);
+  // The swamp's sheets in either form the contract has for a sheet of water (src/core/draw.ts, waterSheetsOf): every measure below is taken of
+  // them as before. The one state flipped is in the last line: the escape hands the swamp in as built sheets of water and nowhere as a
+  // stand-in (the lead's ruling of Dec 11, 2026, 2:36 AM MT, on the pattern of ruling W3; the deputy's notes n4037 and n4060). A first pass, unjudged.
+  const sheets = waterSheetsOf(list).filter((t) => t.part === swamp.part);
   if ((sink?.downM ?? 0) <= 0) return sheets.length > 0 ? [`${sheets.length} sheets of the swamp are drawn over a temple that stands`] : [];
   const height = routeAreas(sources)[0].water_level_y as number;
   const holds = (t: (typeof sheets)[number], x: number, z: number): boolean => {
@@ -210,7 +213,7 @@ function swampFaults(list: DrawList, sink: Sink | undefined): string[] {
       else if (Math.abs(over[0].pose.p[1] - height) > 1e-9) faults.push(`${unit}: the swamp over ${x.toFixed(2)}, ${z.toFixed(2)} stands at ${over[0].pose.p[1]}, not at ${height}`);
     }
   }
-  if (sheets.some((t) => t.unit !== UNIT || !t.standIn)) faults.push('a sheet of the swamp is no stand-in of the escape');
+  if (sheets.some((t) => t.unit !== UNIT || t.is !== 'water' || t.standIn)) faults.push('a sheet of the swamp is no built sheet of water of the escape');
   return faults;
 }
 
@@ -223,8 +226,9 @@ describe('the swamp over the temple that has gone down', () => {
     expect(typeof swampHeight(world)).toBe('number');
     for (const m of [0.01, picture.m, settled]) {
       expect(swampFaults(drawn(down(m)), down(m)), `${m} m down`).toEqual([]);
-      expect(standInsOf(drawn(down(m))).filter((t) => t.part === swamp.part).length).toBe(rule.whole.length);
-      for (const unit of rule.whole) expect(standInsOf(own(unit, { ...(last.slots[unit] as Seen), sink: down(m) }, last.tick, world)).some((t) => t.part === swamp.part), unit).toBe(false);
+      expect(builtSheetsOf(drawn(down(m))).filter((t) => t.part === swamp.part).length).toBe(rule.whole.length);
+      expect(standInsOf(drawn(down(m))).some((t) => t.part === swamp.part), `${m} m down, as a stand-in`).toBe(false);
+      for (const unit of rule.whole) expect(waterSheetsOf(own(unit, { ...(last.slots[unit] as Seen), sink: down(m) }, last.tick, world)).some((t) => t.part === swamp.part), unit).toBe(false);
     }
   });
   it('hands its sheets over as the pieces of one part, each named by its room, so that the drawing contract finds no fault in the list', () => {
@@ -234,9 +238,9 @@ describe('the swamp over the temple that has gone down', () => {
     for (const m of [0.01, picture.m, settled]) {
       const list = drawn(down(m));
       expect(faultsOf(list, units), `${m} m down`).toEqual([]);
-      expect(standInsOf(list).filter((t) => t.part === swamp.part).map((t) => t.piece).sort(), `${m} m down`).toEqual([...rule.whole].sort());
+      expect(builtSheetsOf(list).filter((t) => t.part === swamp.part).map((t) => t.piece).sort(), `${m} m down`).toEqual([...rule.whole].sort());
       // A broken copy: the sheets with no piece, as they were.
-      const bare = list.map((t) => (t.is === 'standin' && t.part === swamp.part ? { ...t, piece: undefined } : t));
+      const bare = list.map((t) => (t.is === 'water' && t.part === swamp.part ? { ...t, piece: undefined } : t));
       expect(faultsOf(bare, units).some((f) => f.includes('stand twice in the list')), `${m} m down, a broken copy`).toBe(true);
     }
   });
@@ -252,11 +256,14 @@ describe('the swamp over the temple that has gone down', () => {
   it('fails on a broken copy: no sheet over the sunk rooms, a room left open, sheets that go down with the temple, sheets over a temple that stands', () => {
     const sink = down(picture.m);
     const list = drawn(sink);
-    const isSheet = (t: DrawList[number]): boolean => t.is === 'standin' && t.part === swamp.part;
+    const isSheet = (t: DrawList[number]): boolean => t.is === 'water' && t.part === swamp.part;
     expect(swampFaults(list.filter((t) => !isSheet(t)), sink)).not.toEqual([]);
     const first = list.findIndex(isSheet);
     expect(swampFaults(list.filter((_t, i) => i !== first), sink)).not.toEqual([]);
-    expect(swampFaults(lowered(list, sink), sink)).not.toEqual([]);
+    // The sheets that go down with the temple: `lowered` moves stand-ins alone, so the copy's built sheets are set down by the same metres here.
+    expect(swampFaults(list.map((t) => (t.is === 'water' && t.part === swamp.part ? { ...t, pose: { ...t.pose, p: [t.pose.p[0], t.pose.p[1] - sink.downM, t.pose.p[2]] } } : t)), sink)).not.toEqual([]);
     expect(swampFaults(list, undefined)).not.toEqual([]);
+    // And a copy that hands the same sheets over as stand-ins, as they were before the ruling: at the same places, and caught.
+    expect(swampFaults(list.map((t) => (t.is === 'water' && t.part === swamp.part ? { ...t, is: 'standin' as const, standIn: true as const } : t)), sink)).toEqual(['a sheet of the swamp is no built sheet of water of the escape']);
   });
 });

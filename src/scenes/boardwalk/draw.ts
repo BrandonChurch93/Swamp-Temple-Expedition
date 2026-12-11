@@ -1,7 +1,7 @@
 // The boardwalk as it is drawn (src/core/draw.ts): the built models of the bake's table, each where the layout has
 // its thing, the piece of the vine curtain that the unit's slot says stands (from the first swing on its strands one by one: cut and falling where a swing went through them, hanging where none has yet), and a grey stand-in for every thing
 // of area 2 of world/layout.json that no model stands for yet.
-import type { BuiltModel, DrawThing, FolderDrawing } from '../../core/draw.ts';
+import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
 // The one table of the unit's models. A module names what it imports in its own line, so the path stands here;
 // `models.test.ts` holds this line to the path the config names (`units.boardwalk.build.models`).
 import table from '../../../public/models/boardwalk/models.json';
@@ -12,12 +12,17 @@ import { CUT, acrossOf, cutBuildOf, fallTicks, type CutSlot } from '../cut.ts';
 import { builtModels, cutModels, cutNodes, standingModels, strandOf, strandsOf, takenBy, type ModelTable } from './models.ts';
 import { UNIT, type BoardwalkSlot } from './system.ts';
 
+// A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
+// place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
+// on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
+const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
+
 export const drawing: FolderDrawing<BoardwalkSlot> = {
   slot: UNIT,
   draw: (slot, tick, world): DrawThing[] => {
     const models = builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models);
     const built = new Set(models.map((model) => model.part));
-    const standIns = [...stillStandIns(world.sources, UNIT), ...cutStandIns(slot.curtain, world, UNIT)].filter((thing) => !built.has(thing.part));
+    const standIns = [...stillStandIns(world.sources, UNIT), ...cutStandIns(slot.curtain, world, UNIT)].filter((thing) => !built.has(thing.part)).map(sheetOf);
     return [...standIns, ...curtainModels(models, slot.curtain, tick, world)];
   },
 };

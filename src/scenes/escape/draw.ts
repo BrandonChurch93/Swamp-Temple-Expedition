@@ -16,7 +16,7 @@
 import { builtWaterOf, type DrawList, type FolderDrawing, type PlanPoint, type StandIn } from '../../core/draw.ts';
 import type { World } from '../../walk/contract.ts';
 import { drawThings, poseOf, standIn, thingsOf } from '../logrun/blockout.ts';
-import { goesDown, lowered, swampOver } from './sinking.ts';
+import { goesDown, lowered, swamp, swampOver } from './sinking.ts';
 import { bake, dressingOf, madeOf } from './made.ts';
 import { begun, boatBy, boatLeftLanding, boatOf, mechanism, released, rising, travelBy, travellers, UNIT, waterOf, type EscapeSlot } from './system.ts';
 
@@ -67,6 +67,10 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
       if (thing.is !== 'standin') return thing;
       // The rising water: the sheet as it lies after it is lowered with its room, handed in as a built sheet.
       if (thing.part === rising.part && thing.shape.kind === 'water') return builtWaterOf(thing);
+      // The swamp over the temple is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheets at the same
+      // places, saying they are no stand-in, their surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
+      // on ruling W3; the deputy's note n4037). A first pass, unjudged.
+      if (thing.part === swamp.part) return builtWaterOf(thing);
       const [at, p] = [places.get(thing.part), thing.pose.p];
       return (at && madeOf(world.sources, thing.part, [p[0] - at[0], p[1] - at[1], p[2] - at[2]])) || thing;
     });
