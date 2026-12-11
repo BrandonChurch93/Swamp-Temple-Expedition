@@ -1,0 +1,195 @@
+
+ RUN  v4.1.12 /home/user/workspace/escape-record
+
+ ✓ |others| tests/tools/film.test.mjs (60 tests) 14551ms
+       ✓ draws nothing again where nothing changed, and gives the same film  793ms
+       ✓ draws only the chunk whose take changed  839ms
+       ✓ draws again a chunk whose file is no longer the one its record names, and one whose record is gone  1113ms
+       ✓ draws every chunk again on another commit of the code that draws  1160ms
+       ✓ is caught where its frames were brought to BT.601 and the file is tagged BT.709  333ms
+       ✓ is caught where the chunks were joined in another order  2227ms
+       ✓ adds the sound and still copies the picture  1405ms
+       ✓ draws in no more lanes at once than the render processes of one machine  2500ms
+     ✓ gives no film and writes no record of one where the joined file is not as its chunks are  1559ms
+ ✓ |others| tests/tools/pictures.test.mjs (29 tests) 3661ms
+     ✓ compare: the still beside its picture, each found again in the file byte for byte, the names under them  1686ms
+     ✓ measure: writes the patches of the still against its picture, and reads the last record on the next run  351ms
+     ✓ keep: copies a working still as what it is, with the tick in its name and in its record, and refuses a name that drops the tick  668ms
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+N3848 GAP places 44; through 44; stood 0; set back 0; most ticks 866 from x 1.05 z -1.35; heading 180
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them
+N3848 GAP close: places 35 from -0.04 m to 0.30 m beside the line; through 35; not through 0; most ticks 136 from 0.30 m
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap
+N3848 GAP term 1: states 72, the side in escape.logrun alone; presets 10, of them 0 in that state
+
+ ❯ |others| src/scenes/escape/escape.test.ts (68 tests | 3 failed) 36064ms
+     ✓ draws every thing of the layout at its size and place: the boat on its line, the blocks where they fell, and the wave with the boat once it is released 65ms
+     ✓ fails on a broken copy: one thing moved, one left out, a boat carried off read as waiting 2ms
+     ✓ has nothing of the wave in the scene in any state before the boat leaves the flight: none on the way in, none on the way out on foot, none in the state he boards from (addendum 009, rule 2) 219ms
+     ✓ fails on a broken copy: a drawing that has the wave at rest in every state, and one that has it from the run into the forecourt, as it was built before addendum 009  470ms
+     ✓ has the wave in the scene from the boarding on: once in every state the boat is carried in, and first in the tick he boards  731ms
+     ✓ stands at its place in the layout as the boat leaves the flight, and from there by the layout's travel times the boat's share of its line, to where that travel ends: by the boat's metres alone, never back 137ms
+     ✓ fails on a broken copy: a wave that stays where it is born; one that goes by where the walker is on the way out, as it was built before addendum 009; and one that goes by half the boat's share 130ms
+     ✓ draws the same frame from the same tick, and a copy that counts its calls does not 2ms
+     × keeps a parts.json that is the list of what it draws, and a list with a row less is caught 14ms
+     × is one sheet at the height the walk is handed, in every state of a room and as it rises, and none outside the rooms 6ms
+     × fails on a broken copy: a sheet left where the water started, a sheet left out, a sheet drawn where no water stands 2ms
+     ✓ are under the water of the flooded room: the walk is handed it over the whole of them, and every floor of theirs stands under its surface 6ms
+     ✓ fail on a broken copy: water over the rooms of the way out alone, and water left as high as it stood in the room on the way in 6ms
+     ✓ has a floor under the way out from the altar to the head of the causeway, in the whole world 8ms
+     ✓ fails on a broken copy: the floor under a point of the way out taken away 5ms
+     ✓ holds the walker on the boat at every point of the way that is gone by boat, where the boat has come to it 2ms
+     ✓ gives the table a place, under its own id, for every state of the area that a going leads into 3ms
+     ✓ stands at the height of its room at every state of the table that is in a room, and nowhere else 14ms
+     ✓ fails on a broken copy: a mechanism that takes no row of the table 13ms
+     ✓ gets a walker who stands in a room at about twice the room's time, puts him back, and starts again from the room's height  2067ms
+     ✓ gets a walker too who waits on the point a room puts him back to, in the state the row leads to: at the altar and at the stair's top as in the other rooms  1666ms
+     ✓ fails on a broken copy: a water that rises only in the states of the obstacle, as the blockout had it  2706ms
+     ✓ fails on a broken copy: a water that never rises, and one that is not put back  757ms
+     ✓ goes on from where it stood, moves at once nowhere, never falls, climbs to the room's floor where it stood below it, and rises from there so that a standing walker has twice the room's time, the climb included 22ms
+     ✓ fails on a broken copy: a water at the floor at once, as it stood before the ruling of 11:18; one at the room's own height at once; one that falls; one with no climb, which leaves the room dry; and one that rises at the room's rate of a preset 112ms
+     ✓ still starts from the room's own height, with the room's own rise and no climb, where the room is made at once: at a preset and after a set-back (the tests of the standing walker hold the set-back) 28ms
+     ✓ moves at once nowhere and never falls, into every room after the first, and is at the room's floor when its climb is over  943ms
+     ✓ fails on a broken copy: a water that stands at the room's own height at once when he comes in, as the blockout had it; one at the floor at once; and one with no climb  2626ms
+     ✓ sets back a walker who stands still from his coming into a room at about twice the room's time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works)  2149ms
+     ✓ never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first, the log run by the lane beside its dead logs  4158ms
+     ✓ fails on a broken copy: a water that rises at its rate whether he moves or not  1612ms
+     ✓ fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18  939ms
+     ✓ sets back a walker who turns back after his coming into a room, to that room's point, in every room after the first (kit/03-METHOD.md, Rooms that break)  3470ms
+     ✓ fails on a broken copy: a water that holds while he is behind the point of the room he came into  4789ms
+     ✓ takes each row as it happens: the sheet moves at once nowhere and never falls, and no block is down at once 32ms
+     ✓ fails on a broken copy: a step that has the second row behind it, as it stood before 116ms
+     ✓ is kept as it stood when he takes the row through the gap himself, over a further row outside too; is not there in a slot made at once outside; and is dropped behind a set-back 18ms
+     ✓ fails on a broken copy: a sheet gone at the gap; one that a further row ends; one kept in a slot made at once; one that a set-back leaves kept 32ms
+     ✓ is the lowest height of the layout's way from where he is to the end of the room's stretch, with his eyes as high over it as over his feet 3ms
+     ✓ lets the water never fall on a walker who waited on a room's point and then goes down the way: he comes to the end of the stretch, is not set back, and keeps his eyes over it 241ms
+     ✓ fails on a broken copy: a system that hands in no eyes ahead, as before the ruling, has the water fall before him 225ms
+     ✓ hang until the act by which the table sets their fall off, into their room, and lie fallen from then on, at every state of the table for the area 26ms
+     ✓ fail on a broken copy: a mechanism that takes no row of the table 15ms
+     ✓ fall by the tick in the seconds the config gives the whole of the layout's travel, from the tick he comes into the hall; a slot made at a later state has them fallen 32ms
+     ✓ are not in the scene on the way in, stand in the hole of the roof from the escape's first state until their fall is set off, and fall from there by the layout's travel to the room's floor, through the layout's place at half (the lead's ruling of Dec 3, 2026, 3:06 PM MT) 41ms
+     ✓ fail on a broken copy: a block drawn on the way in; one that hangs at the layout's place before its fall and ends under the floor, as it was built; one left in the roof 158ms
+     ✓ fail on a broken copy: blocks that lie fallen at once, as the blockout had them 8ms
+     ✓ start to fall at the acts by which the table sets off the mechanism it gives the seconds of their fall, and at no other act of the table 64ms
+     ✓ fail on a broken copy: blocks that never start, and blocks that start as soon as he comes to the place their room sets him back to, as the blockout had them 141ms
+     ✓ takes the two cues of a block that lands from the sound list by their names, each a cue of the row the walk leaves to the escape at its own events: E06 and E07 of the note 1ms
+     ✓ fails on a broken copy: a table whose row no longer leaves its cues to the escape, and a sound list without the cue 1ms
+     ✓ gives the cue of a block that breaks on the floor once, in the tick its fall ends, from where the layout's travel ends on the hall's floor, where no water stands over that floor; and none into water 69ms
+     ✓ gives the cue of a block that falls into water once, in the tick it goes from over the sheet to not over it, from the sheet's top there, where water stands over the floor; and none at the floor after it 268ms
+     ✓ gives none where the blocks lay fallen before the tick: a slot made at once in the hall, and one behind a set-back 85ms
+     ✓ fails on a broken copy: a system that gives none; one that gives the cue as the fall starts, as the table had it at the act; one that gives the floor's cue into water; one that gives both into water; one that gives it in every tick of the fall; and one that gives it from the walker's feet  760ms
+     ✓ has one trigger, a row the table already has: the walker's act in the heart that leads into the first state of the escape, whose states are the table's last 1ms
+     ✓ is not in the scene at any state of the way in or at any judged view of it, and is from the trigger on: drawn once, its floor and its step under the walk, in reach of the feet 123ms
+     ✓ fails on a broken copy: a boat that waits in every state, as it was built; one a state early; one a state late; a floor left under the way in; a reach left; a switch that never falls  586ms
+     ✓ waits until the walker steps onto it, reports the boarding once, and carries him along its line to the last state of the table  479ms
+     ✓ fails on a broken copy: a system that reports nothing, and a boat that is not moved  880ms
+     ✓ stands where it has gone to at every state of the table: waiting before the boarding 12ms
+     ✓ leaves the act at the round door to the gate: no reach shape of the escape stands for it, and the escape alone reports none 21ms
+     ✓ has the front meet the boat's temple-side end and leave its far end at the boat metres the layout's note on the wave names, measured from the layout by code 1ms
+     ✓ takes the cues from the walk's table: one for each moment, in the sound list's order, the cues of the rows the boarding sets off and the walk leaves to the escape 0ms
+     ✓ gives each cue once, in the tick the boat carries him past its moment: the first as the boat leaves the flight, in the tick of the boarding; the second as the front reaches the boat's temple-side end; the third as it has left the far end; and no other system gives one of them 2ms
+     ✓ fails on a broken copy: a system that gives none; one that gives all three at the boarding, as the table had them before addendum 009; one that gives the second a second early; and one that gives the first in every tick  1713ms
+     ✓ gives none while the boat stands, none again for a moment that lies behind (a world made with the boat past it), and all that lie between two places of the boat, in their order 1ms
+     ✓ keeps the words of units.escape.build.boatSpeedMpsNote to addendum 009, rule 8: the water carries the boat, and the line's length and its seconds are the layout's line measured by code at the config's speed 1ms
+ ✓ |others| src/scenes/escape/made.test.ts (9 tests) 42955ms
+     ✓ is drawn at every state of the table wherever the escape has its thing, once, moved as the thing is moved (in the roof's hole, falling, on the floor, down with the room), and no grey box of that thing beside it; a made file whose row of parts.json does not name it is not handed in  517ms
+     ✓ holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table's and inside the area it names, off the walker's way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught  807ms
+     ✓ hands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught  40566ms
+     ✓ with the wave's file drawn the made files of the blocks and the boat stand, at every state, at every stage of the fall and at every place of the boat, exactly where they stood before the wave had a file, and the wave alone stands otherwise; a drawing that moves them as the wave is moved, one that leaves one of them out and a try in which the wave is never drawn beside them are caught  714ms
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side
+N3848 GAP term 5: ways 22; places looked at 380; in the corridor's width 309, S back out from 309; in the gap's lane 71, S back out from 2 with the side and 2 without it
+N3848 GAP term 5 lane: from x -1.050 z -1.350: with the side out at x -1.050 z -1.372; without it out at x -1.050 z -1.372
+N3848 GAP term 5 lane: from x -1.050 z -0.990: with the side out at x -1.050 z -1.350; without it out at x -1.050 z -1.350
+N3848 GAP term 5 lane: from x -1.084 z -0.595: with the side stood at x -1.084 z -0.877; without it stood at x -1.084 z -0.877
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line
+N3848 GAP without the side: places 44; not through 44
+
+ ✓ |others| src/scenes/escape/gap.test.ts (8 tests) 51716ms
+     ✓ takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere  7758ms
+     ✓ takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them  1713ms
+     ✓ term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood  3536ms
+     ✓ term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side  25233ms
+     ✓ fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line  13191ms
+ ✓ |others| src/scenes/escape/slow.test.ts (6 tests) 47884ms
+     ✓ rises slower after each set-back in a room, by the config's share a set-back, and no slower than the config's least share of the room's own rise  29184ms
+     ✓ sets back a person who holds his keys a quarter of the time at his first try in every room, and has him through by his third  9390ms
+     ✓ has a person who holds his keys a third of the time through every room by his third try  3380ms
+     ✓ fails on a broken copy: a water that every try finds at the room's own rise, as it was before the note  5874ms
+stdout | tests/core/ending.test.ts > through the performer's whole take, from the page's start to the last state > the walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+the whole take: 41152 ticks; the walk has ended from tick 40494 on, in the state escape.away
+
+ ✓ |others| tests/core/ending.test.ts (9 tests) 43069ms
+stdout | tests/core/whole-take-draws.test.ts > the list the page draws, through the performer's whole take > is asked for at the state before the first tick and after every tick, to the take's last
+the whole take: 41152 ticks; 41153 pictures asked (ticks 0 to 41152); 122.4 s in all, 81.4 s of it the asking
+
+ ✓ |others| tests/core/whole-take-draws.test.ts (3 tests) 122402ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| src/scenes/escape/escape.test.ts > the escape, drawn > keeps a parts.json that is the list of what it draws, and a list with a row less is caught
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "escape.the-rising-water: it reads built and no made file is handed in for it",
++ ]
+
+ ❯ src/scenes/escape/escape.test.ts:276:39
+    274|     });
+    275|     expect(handedIn.length).toBeGreaterThan(0);
+    276|     expect(builtFaults(onDisk.parts)).toEqual([]);
+       |                                       ^
+    277|     expect(builtFaults(onDisk.parts.map((row) => (row.id === handedIn[…
+    278|     expect(builtFaults(onDisk.parts.map((row) => (row.id === rising.pa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |others| src/scenes/escape/escape.test.ts > the rising water of the escape, drawn > is one sheet at the height the walk is handed, in every state of a room and as it rises, and none outside the rooms
+AssertionError: escape.altar, the water 0 m up: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "0 sheets of rising water are drawn, and the walk is handed 1",
++ ]
+
+ ❯ src/scenes/escape/escape.test.ts:330:79
+    328|         const slot = { ...at(state.id), surfaceYM: at(state.id).surfac…
+    329|         const list = drawing.draw(slot, 0, world);
+    330|         expect(risingFaults(list, slot), `${state.id}, the water ${up}…
+       |                                                                               ^
+    331|         drawn += risingOf(slot, world).length;
+    332|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |others| src/scenes/escape/escape.test.ts > the rising water of the escape, drawn > fails on a broken copy: a sheet left where the water started, a sheet left out, a sheet drawn where no water stands
+AssertionError: expected [] to not deeply equal []
+
+Compared values have no visual difference.
+
+ ❯ src/scenes/escape/escape.test.ts:342:84
+    340|     expect(risingFaults(drawing.draw(slot, 0, world), risen)).not.toEq…
+    341|     expect(risingFaults(drawing.draw(risen, 0, world).filter((t) => !(…
+    342|     expect(risingFaults(drawing.draw(risen, 0, world), mechanism.rest(…
+       |                                                                                    ^
+    343|   });
+    344| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  3 failed | 189 passed (192)
+   Start at  09:39:09
+   Duration  195.47s (transform 2.67s, setup 0ms, import 7.17s, tests 362.30s, environment 1ms)
+
+RC 1 WALL 197 s
