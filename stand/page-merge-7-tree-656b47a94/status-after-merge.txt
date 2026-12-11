@@ -1,0 +1,10 @@
+M  parts/PARTS.json
+A  pipeline/sound/lib/pack.mjs
+M  pipeline/sound/sound.mjs
+M  public/models/sideroom/models.json
+M  public/models/sideroom/rough/models.json
+M  public/models/sideroom/rough/side-passage-landing.glb
+M  public/models/sideroom/side-passage-landing.glb
+M  src/scenes/sideroom/parts.json
+M  tests/QUICK-SET.txt
+A  tests/sound/pack.test.mjs

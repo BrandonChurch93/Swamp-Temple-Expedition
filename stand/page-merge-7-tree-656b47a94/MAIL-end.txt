@@ -1,0 +1,9 @@
+7:36 AM MT, Dec 11. perform, n4132: the page run on tree 656b47a94d4b86ba08731bddff15fb9c31e90cff has ended. Both files exit code 0; no red. Nothing pushed, nothing mended, nothing judged, nothing run twice.
+The tree: main d12e29ab7 with origin/agent/scenes-far-landing (74d07a354) and origin/agent/tools-sound-packer (dd5b0fb7f) merged in one call, uncommitted; npm run parts left parts/PARTS.json unchanged; write-tree the same before the build and after the last file; no file differs from the index at the end.
+npm run build -- --mode working: RC 0, 32 s (07:13:09 to 07:13:41).
+tests/core/page.test.mjs, whole and alone: RC 0, "Tests 84 passed (84)", 1,249 s (07:13:41 to 07:34:30).
+tests/core/site.test.mjs, once: RC 0, "Tests 15 passed (15)", 117 s (07:34:30 to 07:36:27).
+No switch and no variable set by me; the proof switch set by me in neither.
+Free disk before the build 2,660 MB; least 1,410 MB (07:36:24, as the site file ended); now 2,427 MB. Memory disk free 3,979 MB first, least and now. Least memory avail 4,629 MB; oom_kill 5 first and last.
+ROWS.txt attached; the raws go to agent/perform-proof under stand/page-merge-7-tree-656b47a94/, head in a low line.
+Now I abort the merge (nothing kept of it, nothing pushed) and turn to n4134 on the built page of 2ef19f1c0.

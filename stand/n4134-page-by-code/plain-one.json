@@ -1,0 +1,1209 @@
+{
+ "query": "",
+ "browser": "shell 1255",
+ "runs": [
+  {
+   "name": "1280 by 745",
+   "steps": [
+    {
+     "step": "load at 1280x745",
+     "readyIn": "ready",
+     "frames": 3,
+     "m": {
+      "inner": [
+       1280,
+       745
+      ],
+      "dpr": 1,
+      "client": [
+       1280,
+       745
+      ],
+      "scroll": [
+       1280,
+       745
+      ],
+      "bodyRect": [
+       0,
+       0,
+       1280,
+       745
+      ],
+      "htmlBackground": "rgb(0, 0, 0)",
+      "bodyBackground": "rgb(0, 0, 0)",
+      "bodyMargin": "0px",
+      "bodyOverflow": "visible",
+      "ready": true,
+      "canvases": [
+       {
+        "name": "canvas#view",
+        "rect": [
+         0,
+         0,
+         1280,
+         745
+        ],
+        "drawing": [
+         1280,
+         745
+        ],
+        "styleWH": [
+         "100%",
+         "100%"
+        ],
+        "cssWH": [
+         "1280px",
+         "745px"
+        ],
+        "display": "block",
+        "position": "static",
+        "verticalAlign": "baseline",
+        "background": "rgba(0, 0, 0, 0)",
+        "parent": "div#stage",
+        "parentRect": [
+         0,
+         0,
+         1280,
+         745
+        ],
+        "parentBackground": "rgba(0, 0, 0, 0)",
+        "parentOverflow": "hidden"
+       }
+      ],
+      "points": {
+       "label (620,413)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "band right (1100,720)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "band mid (640,720)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "band left (60,720)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "under canvas (640,742)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "right edge (1277,373)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ]
+      }
+     }
+    },
+    {
+     "step": "resize to 1280x694",
+     "frames": 1,
+     "m": {
+      "inner": [
+       1280,
+       694
+      ],
+      "dpr": 1,
+      "client": [
+       1280,
+       694
+      ],
+      "scroll": [
+       1280,
+       694
+      ],
+      "bodyRect": [
+       0,
+       0,
+       1280,
+       694
+      ],
+      "htmlBackground": "rgb(0, 0, 0)",
+      "bodyBackground": "rgb(0, 0, 0)",
+      "bodyMargin": "0px",
+      "bodyOverflow": "visible",
+      "ready": true,
+      "canvases": [
+       {
+        "name": "canvas#view",
+        "rect": [
+         0,
+         0,
+         1280,
+         694
+        ],
+        "drawing": [
+         1280,
+         694
+        ],
+        "styleWH": [
+         "100%",
+         "100%"
+        ],
+        "cssWH": [
+         "1280px",
+         "694px"
+        ],
+        "display": "block",
+        "position": "static",
+        "verticalAlign": "baseline",
+        "background": "rgba(0, 0, 0, 0)",
+        "parent": "div#stage",
+        "parentRect": [
+         0,
+         0,
+         1280,
+         694
+        ],
+        "parentBackground": "rgba(0, 0, 0, 0)",
+        "parentOverflow": "hidden"
+       }
+      ],
+      "points": {
+       "label (620,413)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "under canvas (640,691)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "right edge (1277,347)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          694
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ]
+      }
+     }
+    },
+    {
+     "step": "resize to 1280x745",
+     "frames": 0,
+     "m": {
+      "inner": [
+       1280,
+       745
+      ],
+      "dpr": 1,
+      "client": [
+       1280,
+       745
+      ],
+      "scroll": [
+       1280,
+       745
+      ],
+      "bodyRect": [
+       0,
+       0,
+       1280,
+       745
+      ],
+      "htmlBackground": "rgb(0, 0, 0)",
+      "bodyBackground": "rgb(0, 0, 0)",
+      "bodyMargin": "0px",
+      "bodyOverflow": "visible",
+      "ready": true,
+      "canvases": [
+       {
+        "name": "canvas#view",
+        "rect": [
+         0,
+         0,
+         1280,
+         745
+        ],
+        "drawing": [
+         1280,
+         694
+        ],
+        "styleWH": [
+         "100%",
+         "100%"
+        ],
+        "cssWH": [
+         "1280px",
+         "745px"
+        ],
+        "display": "block",
+        "position": "static",
+        "verticalAlign": "baseline",
+        "background": "rgba(0, 0, 0, 0)",
+        "parent": "div#stage",
+        "parentRect": [
+         0,
+         0,
+         1280,
+         745
+        ],
+        "parentBackground": "rgba(0, 0, 0, 0)",
+        "parentOverflow": "hidden"
+       }
+      ],
+      "points": {
+       "label (620,413)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "band right (1100,720)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "band mid (640,720)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "band left (60,720)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "under canvas (640,742)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ],
+       "right edge (1277,373)": [
+        {
+         "name": "canvas#view",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "div#stage",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgba(0, 0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        },
+        {
+         "name": "body",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": "|\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |\n    |"
+        },
+        {
+         "name": "html",
+         "rect": [
+          0,
+          0,
+          1280,
+          745
+         ],
+         "font": "14px",
+         "color": "rgb(216, 210, 192)",
+         "background": "rgb(0, 0, 0)",
+         "opacity": "1",
+         "visibility": "visible",
+         "pointer": "auto",
+         "text": ""
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "said": [
+    "warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent."
+   ]
+  }
+ ]
+}

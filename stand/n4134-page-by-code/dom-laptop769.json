@@ -1,0 +1,640 @@
+{
+ "query": "",
+ "browser": "shell 1255",
+ "runs": [
+  {
+   "name": "laptop769",
+   "steps": [
+    {
+     "step": "load at 1366x769, as soon as ready",
+     "at": 7,
+     "m": {
+      "inner": [
+       1366,
+       769
+      ],
+      "dpr": 1,
+      "client": [
+       1366,
+       769
+      ],
+      "scroll": [
+       1366,
+       769
+      ],
+      "htmlBackground": "rgb(0, 0, 0)",
+      "bodyBackground": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "canvas": {
+       "rect": [
+        0,
+        0,
+        1366,
+        769
+       ],
+       "drawing": [
+        1366,
+        769
+       ],
+       "styleWH": [
+        "100%",
+        "100%"
+       ],
+       "stage": [
+        0,
+        0,
+        1366,
+        769
+       ],
+       "gl": {
+        "buffer": [
+         1366,
+         769
+        ],
+        "alpha": false,
+        "clear": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "viewport": [
+         0,
+         0,
+         1366,
+         769
+        ]
+       }
+      },
+      "loadingShown": true,
+      "shown": [
+       {
+        "name": "div#stage",
+        "parent": "body",
+        "rect": [
+         0,
+         0,
+         1366,
+         769
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": ""
+       },
+       {
+        "name": "canvas#view",
+        "parent": "div#stage",
+        "rect": [
+         0,
+         0,
+         1366,
+         769
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "static",
+        "text": ""
+       },
+       {
+        "name": "div#flash",
+        "parent": "body",
+        "rect": [
+         0,
+         0,
+         1366,
+         769
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgb(255, 255, 255)",
+        "opacity": "0",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": ""
+       },
+       {
+        "name": "pre#keys",
+        "parent": "body",
+        "rect": [
+         0,
+         329,
+         721.6,
+         745
+        ],
+        "font": "12px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0.7)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": "Mouse                               looks: turns the walker and tilts ",
+        "lines": 22
+       },
+       {
+        "name": "div#hint",
+        "parent": "body",
+        "rect": [
+         468.4,
+         24,
+         897.6,
+         62.4
+        ],
+        "font": "16px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0.7)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": "Left and Right arrows turn, I and K look up and down."
+       },
+       {
+        "name": "p#loading",
+        "parent": "body",
+        "rect": [
+         0,
+         92.3,
+         1366,
+         147.3
+        ],
+        "font": "18px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgb(0, 0, 0)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": "The swamp is loading: about 170 MB, a minute or more. The walk starts "
+       }
+      ]
+     }
+    },
+    {
+     "step": "at 1366x769, the loading line gone, 2 frame(s) later",
+     "at": 178,
+     "m": {
+      "inner": [
+       1366,
+       769
+      ],
+      "dpr": 1,
+      "client": [
+       1366,
+       769
+      ],
+      "scroll": [
+       1366,
+       769
+      ],
+      "htmlBackground": "rgb(0, 0, 0)",
+      "bodyBackground": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "canvas": {
+       "rect": [
+        0,
+        0,
+        1366,
+        769
+       ],
+       "drawing": [
+        1366,
+        769
+       ],
+       "styleWH": [
+        "100%",
+        "100%"
+       ],
+       "stage": [
+        0,
+        0,
+        1366,
+        769
+       ],
+       "gl": {
+        "buffer": [
+         1366,
+         769
+        ],
+        "alpha": false,
+        "clear": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "viewport": [
+         0,
+         0,
+         1366,
+         769
+        ]
+       }
+      },
+      "loadingShown": false,
+      "shown": [
+       {
+        "name": "div#stage",
+        "parent": "body",
+        "rect": [
+         0,
+         0,
+         1366,
+         769
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": ""
+       },
+       {
+        "name": "canvas#view",
+        "parent": "div#stage",
+        "rect": [
+         0,
+         0,
+         1366,
+         769
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "static",
+        "text": ""
+       },
+       {
+        "name": "div#flash",
+        "parent": "body",
+        "rect": [
+         0,
+         0,
+         1366,
+         769
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgb(255, 255, 255)",
+        "opacity": "0",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": ""
+       },
+       {
+        "name": "pre#keys",
+        "parent": "body",
+        "rect": [
+         0,
+         329,
+         721.6,
+         745
+        ],
+        "font": "12px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0.7)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": "Mouse                               looks: turns the walker and tilts ",
+        "lines": 22
+       },
+       {
+        "name": "div#hint",
+        "parent": "body",
+        "rect": [
+         468.4,
+         24,
+         897.6,
+         62.4
+        ],
+        "font": "16px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0.7)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": "Left and Right arrows turn, I and K look up and down."
+       }
+      ]
+     }
+    },
+    {
+     "step": "resize to 1366x718, at once",
+     "at": 188,
+     "m": {
+      "inner": [
+       1366,
+       718
+      ],
+      "dpr": 1,
+      "client": [
+       1366,
+       718
+      ],
+      "scroll": [
+       1366,
+       718
+      ],
+      "htmlBackground": "rgb(0, 0, 0)",
+      "bodyBackground": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "canvas": {
+       "rect": [
+        0,
+        0,
+        1366,
+        718
+       ],
+       "drawing": [
+        1366,
+        769
+       ],
+       "styleWH": [
+        "100%",
+        "100%"
+       ],
+       "stage": [
+        0,
+        0,
+        1366,
+        718
+       ],
+       "gl": {
+        "buffer": [
+         1366,
+         769
+        ],
+        "alpha": false,
+        "clear": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "viewport": [
+         0,
+         0,
+         1366,
+         769
+        ]
+       }
+      },
+      "loadingShown": false,
+      "shown": [
+       {
+        "name": "div#stage",
+        "parent": "body",
+        "rect": [
+         0,
+         0,
+         1366,
+         718
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": ""
+       },
+       {
+        "name": "canvas#view",
+        "parent": "div#stage",
+        "rect": [
+         0,
+         0,
+         1366,
+         718
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "static",
+        "text": ""
+       },
+       {
+        "name": "div#flash",
+        "parent": "body",
+        "rect": [
+         0,
+         0,
+         1366,
+         718
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgb(255, 255, 255)",
+        "opacity": "0",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": ""
+       },
+       {
+        "name": "pre#keys",
+        "parent": "body",
+        "rect": [
+         0,
+         278,
+         721.6,
+         694
+        ],
+        "font": "12px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0.7)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": "Mouse                               looks: turns the walker and tilts ",
+        "lines": 22
+       },
+       {
+        "name": "div#hint",
+        "parent": "body",
+        "rect": [
+         468.4,
+         24,
+         897.6,
+         62.4
+        ],
+        "font": "16px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0.7)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": "Left and Right arrows turn, I and K look up and down."
+       }
+      ]
+     }
+    },
+    {
+     "step": "resize to 1366x718, 3 frame(s) later",
+     "at": 242,
+     "m": {
+      "inner": [
+       1366,
+       718
+      ],
+      "dpr": 1,
+      "client": [
+       1366,
+       718
+      ],
+      "scroll": [
+       1366,
+       718
+      ],
+      "htmlBackground": "rgb(0, 0, 0)",
+      "bodyBackground": "rgb(0, 0, 0)",
+      "colorScheme": "normal",
+      "canvas": {
+       "rect": [
+        0,
+        0,
+        1366,
+        718
+       ],
+       "drawing": [
+        1366,
+        718
+       ],
+       "styleWH": [
+        "100%",
+        "100%"
+       ],
+       "stage": [
+        0,
+        0,
+        1366,
+        718
+       ],
+       "gl": {
+        "buffer": [
+         1366,
+         718
+        ],
+        "alpha": false,
+        "clear": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "viewport": [
+         0,
+         0,
+         1366,
+         718
+        ]
+       }
+      },
+      "loadingShown": false,
+      "shown": [
+       {
+        "name": "div#stage",
+        "parent": "body",
+        "rect": [
+         0,
+         0,
+         1366,
+         718
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": ""
+       },
+       {
+        "name": "canvas#view",
+        "parent": "div#stage",
+        "rect": [
+         0,
+         0,
+         1366,
+         718
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "static",
+        "text": ""
+       },
+       {
+        "name": "div#flash",
+        "parent": "body",
+        "rect": [
+         0,
+         0,
+         1366,
+         718
+        ],
+        "font": "14px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgb(255, 255, 255)",
+        "opacity": "0",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": ""
+       },
+       {
+        "name": "pre#keys",
+        "parent": "body",
+        "rect": [
+         0,
+         278,
+         721.6,
+         694
+        ],
+        "font": "12px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0.7)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": "Mouse                               looks: turns the walker and tilts ",
+        "lines": 22
+       },
+       {
+        "name": "div#hint",
+        "parent": "body",
+        "rect": [
+         468.4,
+         24,
+         897.6,
+         62.4
+        ],
+        "font": "16px",
+        "color": "rgb(216, 210, 192)",
+        "background": "rgba(0, 0, 0, 0.7)",
+        "opacity": "1",
+        "visibility": "visible",
+        "position": "fixed",
+        "text": "Left and Right arrows turn, I and K look up and down."
+       }
+      ]
+     }
+    }
+   ],
+   "loadingLine": "gone",
+   "said": [
+    "warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent."
+   ]
+  }
+ ]
+}
