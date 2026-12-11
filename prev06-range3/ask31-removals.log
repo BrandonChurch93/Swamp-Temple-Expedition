@@ -1,0 +1,71 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 13:06:07 MST 2026
+HEAD: 609b3e776dda2c86e8b919e66a4d820374f52740 (main, detached, clean: 0 lines of git status)
+WHAT: the lead's ASK 31 (note n4194): seven folders under /dev/shm/look go, one command a folder; test-page's three by name; build-23 after its commit is pushed
+BEFORE: memory available 3665 MB; memory disk free 575 MB, used 3405 MB; disk free 772 MB
+RUNNING (pgrep for vitest, vite, seq.mjs, chrome, headless, sweep, npm): 0 processes
+USING /dev/shm/look (any process with its folder or an open file there): 0
+LIST of /dev/shm/look (ls -A): build-23 build-after build-before build-head build-lamp build-main build-main3a build-way test-page 
+LIST of /dev/shm/look/test-page (ls -A): built.json dist dist-light 
+KIND: /dev/shm/look/build-main: directory
+KIND: /dev/shm/look/build-before: directory
+KIND: /dev/shm/look/build-after: directory
+KIND: /dev/shm/look/build-head: directory
+KIND: /dev/shm/look/build-lamp: directory
+KIND: /dev/shm/look/build-main3a: directory
+KIND: /dev/shm/look/build-way: directory
+KIND: /dev/shm/look/build-23: directory
+KIND: /dev/shm/look/test-page: directory
+DU-BEFORE: 343 /dev/shm/look/build-main (MB, path)
+COMMAND: rm -r /dev/shm/look/build-main
+RC: 0
+AFTER: exists no; memory disk free 917 MB
+DU-BEFORE: 340 /dev/shm/look/build-before (MB, path)
+COMMAND: rm -r /dev/shm/look/build-before
+RC: 0
+AFTER: exists no; memory disk free 1256 MB
+DU-BEFORE: 343 /dev/shm/look/build-after (MB, path)
+COMMAND: rm -r /dev/shm/look/build-after
+RC: 0
+AFTER: exists no; memory disk free 1599 MB
+DU-BEFORE: 340 /dev/shm/look/build-head (MB, path)
+COMMAND: rm -r /dev/shm/look/build-head
+RC: 0
+AFTER: exists no; memory disk free 1938 MB
+DU-BEFORE: 340 /dev/shm/look/build-lamp (MB, path)
+COMMAND: rm -r /dev/shm/look/build-lamp
+RC: 0
+AFTER: exists no; memory disk free 2277 MB
+DU-BEFORE: 340 /dev/shm/look/build-main3a (MB, path)
+COMMAND: rm -r /dev/shm/look/build-main3a
+RC: 0
+AFTER: exists no; memory disk free 2617 MB
+DU-BEFORE: 346 /dev/shm/look/build-way (MB, path) (term 4 done before: heart-way.md on agent/look-report 6f7f1db88)
+COMMAND: rm -r /dev/shm/look/build-way
+RC: 0
+AFTER: exists no; memory disk free 2963 MB
+LIST of /dev/shm/look/test-page before (ls -A): built.json dist dist-light 
+DU-BEFORE: 340 /dev/shm/look/test-page/dist (MB, path)
+COMMAND: rm -r /dev/shm/look/test-page/dist
+RC: 0
+AFTER: exists no; memory disk free 3302 MB
+DU-BEFORE: 338 /dev/shm/look/test-page/dist-light (MB, path)
+COMMAND: rm -r /dev/shm/look/test-page/dist-light
+RC: 0
+AFTER: exists no; memory disk free 3640 MB
+DU-BEFORE: 4 /dev/shm/look/test-page/built.json (KB, path; 73 bytes)
+COMMAND: rm /dev/shm/look/test-page/built.json
+RC: 0
+AFTER: exists no; the folder /dev/shm/look/test-page stands: yes, holds 0 names; the link out/work/test-page stands: /dev/shm/look/test-page
+COMMAND: git push origin ce3c2c8696ae173f886e033c1a95acc57e60b953:refs/heads/agent/look-merge-23-kept
+RC: 0
+ON ORIGIN (git ls-remote): ce3c2c8696ae173f886e033c1a95acc57e60b953	refs/heads/agent/look-merge-23-kept
+UNMERGED: in origin/main: no; origin/main is d67d8569092bb61f3da1780f36d3dcb621ba5464
+NOTE: the push above was typed with -q after the word push (git push -q origin ...)
+NOTE: the branch's name was mailed to the helper (low, delivered). The one command for /dev/shm/look/build-23 was NOT RUN: I sent it in the same step as that mail, and the safety check on my side stopped it, since the name had not gone out before it. build-23 STANDS. It waits for the helper's word that the name is received.
+STANDS: 340 /dev/shm/look/build-23 (MB, path)
+END: Fri Dec 11 13:08:12 MST 2026
+AFTER: memory available 6752 MB (awk on /proc/meminfo); memory disk free 3640 MB, used 340 MB (df -m /dev/shm); disk free 772 MB (df -m /)
+LEFT in /dev/shm (ls -A): look ; in /dev/shm/look (ls -A): build-23 test-page ; in /dev/shm/look/test-page: 0 names; link out/work/test-page -> /dev/shm/look/test-page
+TREE: git status lines 0; HEAD 609b3e776dda2c86e8b919e66a4d820374f52740
+RC: 0
