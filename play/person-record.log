@@ -1,0 +1,19 @@
+WHO scenes_near_builder
+HEAD b5545496bb789e85a24ef6e19741f6fc97920e74
+COMMAND npx vitest run tests/scenes/zz-person-record.test.ts --maxWorkers=1
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+stdout | tests/scenes/zz-person-record.test.ts > scratch: the person at the desktop beside the whole take, written down call by call > is written down
+RECORD {"preset":"start","seed":1936,"endAt":"escape.away","takeEndedIn":"escape.away","calls":171858,"ticks":41152,"takeTicks":41152,"marks":128,"setBeside":0,"hisSetBacks":[],"refused":0,"mouseMovesAllWholePixels":true}
+
+ ✓  others  tests/scenes/zz-person-record.test.ts (1 test) 87796ms
+     ✓ is written down  87794ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:53:24
+   Duration  88.98s (transform 835ms, setup 0ms, import 1.01s, tests 87.80s, environment 0ms)
+
+RC 0
+AT Thu Dec 10 18:54:53 MST 2026

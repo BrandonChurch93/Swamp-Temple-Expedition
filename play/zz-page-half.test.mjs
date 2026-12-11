@@ -12,13 +12,14 @@ const config = readConfig();
 const TEST_MS = 1500000;
 const size = config.formats.preview;
 const mid = [Math.round(size.width / 2), Math.round(size.height / 2)];
-const rec = JSON.parse(readFileSync(rootPath('out/work/near/play/desk-calls.json'), 'utf8'));
+const CALLS = process.env.CALLS || 'desk-calls.json'; const OUT = process.env.OUT || 'page-half.json';
+const rec = JSON.parse(readFileSync(rootPath('out/work/near/play/' + CALLS), 'utf8'));
 const out = { marks: [], notes: [] };
 let server; let launched;
 const norm = (d) => ((((d % 360) + 540) % 360) - 180);
 
 beforeAll(async () => { server = await serveDist(); launched = await launchBrowser(); }, TEST_MS);
-afterAll(async () => { writeFileSync(rootPath('out/work/near/play/page-half.json'), JSON.stringify(out, null, 1)); await launched?.browser.close(); await server?.close(); });
+afterAll(async () => { writeFileSync(rootPath('out/work/near/play/' + OUT), JSON.stringify(out, null, 1)); await launched?.browser.close(); await server?.close(); });
 
 describe('scratch: the near half on the built page, at a desktop', () => {
   it('is walked by the keys and the mouse, from the boat through the round door', async () => {

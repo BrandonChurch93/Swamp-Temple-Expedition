@@ -1,0 +1,994 @@
+{
+ "marks": [
+  {
+   "tick": 1,
+   "node": "landing.boat",
+   "page": "landing.boat",
+   "pageTick": 1,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": null,
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 1203,
+   "node": "landing.dock",
+   "page": "landing.dock",
+   "pageTick": 1203,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": null,
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 2500,
+   "node": "landing.run",
+   "page": "landing.run",
+   "pageTick": 2500,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 2902,
+   "node": "boardwalk.curtain",
+   "page": "boardwalk.curtain",
+   "pageTick": 2902,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 3592,
+   "node": "boardwalk.cut",
+   "page": "boardwalk.cut",
+   "pageTick": 3592,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 4555,
+   "node": "boardwalk.end",
+   "page": "boardwalk.end",
+   "pageTick": 4555,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 5365,
+   "node": "crossing.climb",
+   "page": "crossing.climb",
+   "pageTick": 5365,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 5747,
+   "node": "crossing.water",
+   "page": "crossing.water",
+   "pageTick": 5747,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 7424,
+   "node": "crossing.shallows",
+   "page": "crossing.shallows",
+   "pageTick": 7424,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 8606,
+   "node": "causeway.flight",
+   "page": "causeway.flight",
+   "pageTick": 8606,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "disc",
+    "other": "disc"
+   },
+   "fault": null
+  },
+  {
+   "tick": 8938,
+   "node": "causeway.vines",
+   "page": "causeway.vines",
+   "pageTick": 8938,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "disc",
+    "other": "disc"
+   },
+   "fault": null
+  },
+  {
+   "tick": 9517,
+   "node": "causeway.open",
+   "page": "causeway.open",
+   "pageTick": 9517,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 11206,
+   "node": "gate.vines",
+   "page": "gate.vines",
+   "pageTick": 11206,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "disc",
+    "other": "disc"
+   },
+   "fault": null
+  },
+  {
+   "tick": 11833,
+   "node": "gate.socket",
+   "page": "gate.socket",
+   "pageTick": 11833,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 13257,
+   "node": "gate.fitted",
+   "page": "gate.fitted",
+   "pageTick": 13257,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": null,
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 13630,
+   "node": "gate.open",
+   "page": "gate.open",
+   "pageTick": 13630,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": null,
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 14096,
+   "node": "logrun.sill",
+   "page": "logrun.sill",
+   "pageTick": 14096,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": null,
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 14253,
+   "node": "logrun.cut1",
+   "page": "logrun.cut1",
+   "pageTick": 14253,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 15170,
+   "node": "logrun.logs1",
+   "page": "logrun.logs1",
+   "pageTick": 15170,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 15506,
+   "node": "logrun.past",
+   "page": "logrun.past",
+   "pageTick": 15506,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 16004,
+   "node": "roots.curtains",
+   "page": "roots.curtains",
+   "pageTick": 16004,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 16276,
+   "node": "roots.murals",
+   "page": "roots.murals",
+   "pageTick": 16276,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 19654,
+   "node": "roots.thin",
+   "page": "roots.thin",
+   "pageTick": 19654,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 19851,
+   "node": "roots.webs",
+   "page": "roots.webs",
+   "pageTick": 19851,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 20709,
+   "node": "roots.cutWebs",
+   "page": "roots.cutWebs",
+   "pageTick": 20709,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 21863,
+   "node": "roots.rears",
+   "page": "roots.rears",
+   "pageTick": 21863,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 21910,
+   "node": "roots.opening",
+   "page": "roots.opening",
+   "pageTick": 21910,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 22546,
+   "node": "roots.rears",
+   "page": "roots.rears",
+   "pageTick": 22546,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 22736,
+   "node": "roots.opening",
+   "page": "roots.opening",
+   "pageTick": 22736,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 22882,
+   "node": "roots.rears",
+   "page": "roots.rears",
+   "pageTick": 22882,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 23066,
+   "node": "roots.opening",
+   "page": "roots.opening",
+   "pageTick": 23066,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 23212,
+   "node": "roots.rears",
+   "page": "roots.rears",
+   "pageTick": 23212,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 23395,
+   "node": "roots.opening",
+   "page": "roots.opening",
+   "pageTick": 23395,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 23545,
+   "node": "roots.fallen",
+   "page": "roots.fallen",
+   "pageTick": 23545,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 24176,
+   "node": "roots.far",
+   "page": "roots.far",
+   "pageTick": 24176,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 24766,
+   "node": "flooded.foot",
+   "page": "flooded.foot",
+   "pageTick": 24766,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": "lantern"
+   },
+   "fault": null
+  },
+  {
+   "tick": 25049,
+   "node": "flooded.under",
+   "page": "flooded.under",
+   "pageTick": 25049,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 25517,
+   "node": "flooded.under1",
+   "page": "flooded.under1",
+   "pageTick": 25517,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 25719,
+   "node": "flooded.catch1",
+   "page": "flooded.catch1",
+   "pageTick": 25719,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 26558,
+   "node": "flooded.catch2",
+   "page": "flooded.catch2",
+   "pageTick": 26558,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 26931,
+   "node": "flooded.catch3",
+   "page": "flooded.catch3",
+   "pageTick": 26931,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 27438,
+   "node": "flooded.open",
+   "page": "flooded.open",
+   "pageTick": 27438,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 28275,
+   "node": "sideroom.cell",
+   "page": "sideroom.cell",
+   "pageTick": 28275,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 28980,
+   "node": "sideroom.read",
+   "page": "sideroom.read",
+   "pageTick": 28980,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 31191,
+   "node": "flooded.open",
+   "page": "flooded.open",
+   "pageTick": 31191,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 31596,
+   "node": "heart.chamber",
+   "page": "heart.chamber",
+   "pageTick": 31596,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 32536,
+   "node": "heart.altar",
+   "page": "heart.altar",
+   "pageTick": 32536,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 32574,
+   "node": "heart.freed",
+   "page": "heart.freed",
+   "pageTick": 32574,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "machete",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 34272,
+   "node": "escape.altar",
+   "page": "escape.altar",
+   "pageTick": 34272,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 34531,
+   "node": "escape.heart",
+   "page": "escape.heart",
+   "pageTick": 34531,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 35058,
+   "node": "escape.farDoor",
+   "page": "escape.farDoor",
+   "pageTick": 35058,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 35059,
+   "node": "escape.flooded",
+   "page": "escape.flooded",
+   "pageTick": 35059,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 36054,
+   "node": "escape.stairTop",
+   "page": "escape.stairTop",
+   "pageTick": 36054,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 36071,
+   "node": "escape.roots",
+   "page": "escape.roots",
+   "pageTick": 36071,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 37246,
+   "node": "escape.hallDoor",
+   "page": "escape.hallDoor",
+   "pageTick": 37246,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 37247,
+   "node": "escape.logrun",
+   "page": "escape.logrun",
+   "pageTick": 37247,
+   "offM": 0.001,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 38655,
+   "node": "escape.forecourt",
+   "page": "escape.forecourt",
+   "pageTick": 38655,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 38805,
+   "node": "escape.flight",
+   "page": "escape.flight",
+   "pageTick": 38805,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 39913,
+   "node": "escape.boat",
+   "page": "escape.boat",
+   "pageTick": 39913,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 40483,
+   "node": "escape.away",
+   "page": "escape.away",
+   "pageTick": 40483,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  },
+  {
+   "tick": 40800,
+   "node": "escape.away",
+   "page": "escape.away",
+   "pageTick": 40800,
+   "offM": 0,
+   "yawOffDeg": 0,
+   "same": true,
+   "tools": "same",
+   "holds": {
+    "main": "idol",
+    "other": null
+   },
+   "fault": null
+  }
+ ],
+ "notes": [],
+ "browser": "shell build 1255, version 159.0.8154.6",
+ "start": {
+  "loadMs": 1435,
+  "preset": "start",
+  "seed": 1936,
+  "at": "landing.boat",
+  "tick": 0,
+  "feet": [
+   3.1,
+   -1.1,
+   75.611
+  ],
+  "nodeFirst": {
+   "call": 14,
+   "tick": 1,
+   "at": "landing.boat",
+   "feet": [
+    3.102,
+    -1.1,
+    75.563
+   ],
+   "yaw": -5.03,
+   "tools": {
+    "machete": "found",
+    "lantern": "found",
+    "disc": "found",
+    "idol": "found"
+   }
+  },
+  "info": {
+   "preset": "start",
+   "notes": null,
+   "mode": "capture",
+   "device": null
+  }
+ },
+ "middle": {
+  "turnOf50px": -6,
+  "turnOfTheMiddlePress": 0,
+  "turnOf50pxAfterIt": -6
+ },
+ "lastAt": "escape.away",
+ "end": {
+  "at": "escape.away",
+  "tick": 41152,
+  "feet": [
+   6.325,
+   -1.1,
+   50.455
+  ],
+  "tools": {
+   "machete": "rides",
+   "lantern": "rides",
+   "disc": "done",
+   "idol": "hand"
+  },
+  "holds": {
+   "main": "idol",
+   "other": null
+  },
+  "fault": null,
+  "nodeEndAt": "escape.away",
+  "ticksMade": 41152,
+  "counts": {
+   "keys": 85060,
+   "moves": 41156,
+   "wheels": 4449,
+   "presses": 41,
+   "middles": 308
+  },
+  "diverged": null,
+  "pageErrors": [],
+  "seconds": 790
+ }
+}
