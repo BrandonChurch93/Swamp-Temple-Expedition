@@ -1,0 +1,27 @@
+WHO scenes_near_builder
+HEAD 609b3e776dda2c86e8b919e66a4d820374f52740 (main, detached, clean); TREE 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 31 of tests/SLOW-SET.txt: src/walk/loglists.test.ts (listed 25 s); free disk 1389 MB; memory available 5025 MB
+STARTED Fri Dec 11 11:21:53 MST 2026
+COMMAND npm test -- src/walk/loglists.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/loglists.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/loglists.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 31276[2mms[22m[39m
+     [33m[2m✓[22m[39m a start is untouched or hit by what its play shows, as the test of the three logs reads it [33m 16147[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy of a list fails: an untouched one a step short or held on the axis, a hit one a tick long or held to another cause [33m 485[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 18:21:54
+[2m   Duration [22m 32.64s[2m (transform 579ms, setup 0ms, import 1.13s, tests 31.28s, environment 0ms)[22m
+
+RC 0
+SECONDS 34
+FREE DISK AT THE END 1389 MB; LEAST SO FAR 1227 MB; memory available 5011 MB
+ENDED Fri Dec 11 11:22:27 MST 2026

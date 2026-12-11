@@ -1,0 +1,28 @@
+WHO scenes_near_builder
+HEAD 609b3e776dda2c86e8b919e66a4d820374f52740 (main, detached, clean); TREE 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 16 of tests/SLOW-SET.txt: tests/core/whole-take-draws.test.ts (listed 128 s); free disk 1389 MB; memory available 4976 MB
+STARTED Fri Dec 11 11:07:58 MST 2026
+COMMAND npm test -- tests/core/whole-take-draws.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/whole-take-draws.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+[90mstdout[2m | tests/core/whole-take-draws.test.ts[2m > [22m[2mthe list the page draws, through the performer's whole take[2m > [22m[2mis asked for at the state before the first tick and after every tick, to the take's last
+[22m[39mthe whole take: 41152 ticks; 41153 pictures asked (ticks 0 to 41152); 135.4 s in all, 94.3 s of it the asking
+
+ [32m✓[39m [30m[43m others [49m[39m tests/core/whole-take-draws.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 135528[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 18:07:59
+[2m   Duration [22m 138.29s[2m (transform 1.28s, setup 0ms, import 2.54s, tests 135.53s, environment 0ms)[22m
+
+RC 0
+SECONDS 140
+FREE DISK AT THE END 1389 MB; LEAST SO FAR 1227 MB; memory available 4977 MB
+ENDED Fri Dec 11 11:10:18 MST 2026

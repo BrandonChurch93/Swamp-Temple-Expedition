@@ -1,0 +1,29 @@
+WHO scenes_near_builder
+HEAD 609b3e776dda2c86e8b919e66a4d820374f52740 (main, detached, clean); TREE 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 21 of tests/SLOW-SET.txt: src/scenes/logrun/walk.test.ts (listed 43 s); free disk 1389 MB; memory available 4972 MB
+STARTED Fri Dec 11 11:15:37 MST 2026
+COMMAND npm test -- src/scenes/logrun/walk.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/logrun/walk.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/walk.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 41196[2mms[22m[39m
+     [33m[2m✓[22m[39m goes from the sill of the log run to the boat with no fault and no set-back, each act of the table in the outline's order, each act on a thing reported once by its one reporter [33m 7409[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault on a broken copy of the water: an escape whose water stands at a room's own height at once when he comes into it, as the blockout had it, and one whose sheet is at the room's floor at once, as it stood before the ruling of 11:18 [33m 13701[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault on a broken copy of the sheet at the round door: an escape whose sheet is gone at the tick he is through the gap, as it stood before the ruling of 11:58, and one whose sheet stays when the door is shut for good [33m 13132[2mms[22m[39m
+     [33m[2m✓[22m[39m takes an act that changes no state, reported by another system beside the hands' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so [33m 6675[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 18:15:38
+[2m   Duration [22m 43.03s[2m (transform 986ms, setup 0ms, import 1.63s, tests 41.20s, environment 0ms)[22m
+
+RC 0
+SECONDS 44
+FREE DISK AT THE END 1389 MB; LEAST SO FAR 1227 MB; memory available 4986 MB
+ENDED Fri Dec 11 11:16:21 MST 2026
