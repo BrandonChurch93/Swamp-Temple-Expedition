@@ -2,6 +2,7 @@
 # The raw logs of n3953 (the stand-in rows, by code). Run from the tree's root (out/work/water-wt): bash ../play/standins-run.sh
 OUT=../play/standins-raw
 run() { local name=$1; shift
+  [ -z "${ONLY:-}" ] || [ "$ONLY" = "$name" ] || return 0   # ONLY=<name> runs that one alone
   { echo "WHO: /root/tools_builder (tree out/work/water-wt, sparse; $(git branch --show-current || true) detached at main's head)"
     echo "HEAD: $(git rev-parse HEAD)"
     echo "TIME: $(TZ=America/Boise date '+%-I:%M:%S %p MT, %b %-d, %Y')"
@@ -13,3 +14,4 @@ run 1-stand-in-rows-table node ../play/standins-table.mjs
 run 2-case-water-drawn npx vitest run tests/world/water-drawn.test.ts
 run 3-built-water-used-by rg -n "builtWaterOf" src tests --glob "*.ts" --glob "*.mjs"
 run 4-case-sinking npx vitest run src/scenes/escape/sinking.test.ts
+run 5-whole-list node ../play/whole-list.mjs

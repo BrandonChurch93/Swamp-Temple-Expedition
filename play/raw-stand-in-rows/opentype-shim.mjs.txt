@@ -1,0 +1,6 @@
+// For the scratches that load the look's plain functions by Vite's runner in node: opentype.js is a CommonJS
+// package, which the runner cannot read by name; this hands its own `parse` on unchanged. Nothing is drawn.
+import { createRequire } from 'node:module';
+const pkg = createRequire(`${process.cwd()}/package.json`)('opentype.js');
+export const parse = pkg.parse;
+export default pkg;

@@ -29,9 +29,10 @@ Read with it, each from the code:
 - THE 13 SHEETS OF WATER are not drawn grey in the clean picture: the look draws a surface for a stand-in sheet
   as for a built one (src/world/water-drawn.ts; src/world/pool.ts, lines 1 to 4). MEASURED for the seven outdoor
   sheets: tests/world/water-drawn.test.ts 7 of 7 ("are seven sheets, each in the one sheet of the open swamp").
-  NOT ASKED sheet by sheet for the six indoor ones (13, 23, 24, 25, 26, 27): UNKNOWN which of them a room's
-  water holds. The contract has a built form for a sheet (src/core/draw.ts, BuiltWater, made by builtWaterOf
-  from the sheet a scene has); MEASURED: no file under src but draw.ts itself calls builtWaterOf (raw log 3).
+  The six indoor ones (13, 23, 24, 25, 26, 27) are asked sheet by sheet along the whole take in the section
+  "The whole list along the take" below (n3960). The contract has a built form for a sheet (src/core/draw.ts,
+  BuiltWater, made by builtWaterOf from the sheet a scene has); MEASURED: no file under src but draw.ts itself
+  calls builtWaterOf (raw log 3).
 - THE 3 GREY BOXES are the only rows drawn as a grey shape.
 
 ## Owners (STATED, not mine to settle)
@@ -123,9 +124,57 @@ Sizes are metres; a file's size is its mesh's own extent. "near" and "far" are t
    5.4 x 2.99 x 3.84, 1 material (torrent water), 9,612,468 bytes, no move in the file (it has a _FLOW attribute)
    lacks: nothing by numbers; lead's word
 29. hands.messages | hands | lines of WORDS (src/hands/draw.ts, line 125), which the engine draws as serif
-   letters with a soft shadow (src/core/words.ts). BY READING: the scratch cannot ask the hands' drawing. The
+   letters with a soft shadow (src/core/words.ts). MEASURED along the whole take in the section "The whole
+   list along the take" below (n3960): 3 of the 8 messages come up, in 4 of the 53 states. The
    row says it is made by "staging in code"
    lacks: nothing by code; lead's word
+
+## The whole list along the take (n3960, 11:36 PM MT; MEASURED, by node, no page, no picture)
+
+How asked: the scratch out/work/play/whole-list.mjs steps the world tick by tick with the inputs of the
+performer's whole take (src/perform/take.ts; preset start, 41,152 ticks, 685.87 s) and asks every folder's
+drawing for the whole list (src/capture/world.ts, drawAll: the scenes', the creatures', the hands') once a second
+and at each change of the table's state: 744 lists over 53 states, 0 refused, 334 to 468 things in a list; the
+take ends in escape.away. For each water sheet it asks the look's own plain functions what is done with it
+(src/world/water-drawn.ts, waterDrawnOf; src/world/pool.ts, wetRoomOf and roomSheetsOf), with the eyes at the
+walker's head. The scratch gives the eyes' place and not their turn. The take sets nothing back and drops
+nothing but the disc, so what a set-back or a dropped thing brings is not in it. Raw log 5.
+
+Row 29, hands.messages: lines of words in 4 of the 53 states, none in the other 49.
+
+- landing.boat: "Take the machete." (machete.take) and "Take the lantern." (lantern.take), 21 of 21 lists each.
+- landing.dock: "Take the machete." 11 of 22 lists, "Take the lantern." 15 of 22; the last list of each reads
+  "is taken", and after it the line is gone.
+- causeway.open: "Pick up the stone disc." (disc.dropped), 7 of 27 lists.
+- gate.socket: "Pick up the stone disc.", 13 of 22 lists.
+- Letters: 35 mm tall at most (config engine.wordsLetterHeightM); machete.take from 35 down to 14.79 mm and
+  lantern.take down to 19.02 mm on the dock; disc.dropped 35 mm throughout.
+- Of the 8 messages src/walk/WALK.md lists, 5 never come up in the take: machete.dropped, lantern.dropped,
+  machete.leftBehind, lantern.leftBehind, idol.dropped.
+
+The six indoor sheets, by where the eyes stand (the count is of lists; a sheet stands in every list unless said):
+
+- Eyes outside, landing.boat to logrun.cut1 (18 states, 270 lists): rows 13, 23 and 24 go to the open water;
+  row 25 (the puddle before the altar) is drawn by its own triangles. Rows 26 and 27 are in no list.
+- Eyes in the log run and the hall of roots, logrun.logs1 to roots.fallen (areas 5 and 6, 10 states, 166
+  lists): no room's water there; rows 13, 23, 24 and 25 have NO SURFACE ("the eyes stand in a room whose water
+  does not hold it").
+- Eyes in the flooded room, roots.far (8 of 11 lists) and flooded.foot to flooded.open (area 7, 74 lists): the
+  room's water at y -1.2 is rows 13 and 23 together, both drawn as the water of a room; rows 24, 25 NO SURFACE.
+  (In 1 list of roots.far the eyes are in area 9, whose water is row 25; in 2 in area 6, no room's water.)
+- Eyes in the side room, sideroom.cell and sideroom.read (area 7a, 49 lists): no room's water; all four NO
+  SURFACE, row 23 (the water in the side passage) among them.
+- Eyes in the heart, heart.chamber to heart.freed (area 8, 48 lists): the room's water at y -0.99 is row 25
+  alone, drawn as the water of a room; rows 13, 23 and 24 NO SURFACE.
+- Row 24 (the water at the foot of the steps) is the water of a room in no list of the take: NO SURFACE in all
+  427 lists with the eyes indoors.
+- Row 26 (the rising water) stands in 81 lists, from escape.altar to escape.forecourt: the water of a room in
+  75 (the room's water, y -0.99 at the altar rising to 1.28 in the log run; rows 13, 23, 24, 25 NO SURFACE the
+  while), NO SURFACE in 3, its own triangles in 3 (eyes outside).
+- Row 27 (the swamp over the temple) is in no list before escape.forecourt (2 of its 3 lists); from there to
+  escape.away it stands in 44 lists as 5 pieces (logrun, roots, flooded, sideroom, heart), each to the open
+  water. From escape.flight on (42 lists) rows 13, 23, 24 and 25 are drawn by their own triangles; in the 3
+  lists of escape.forecourt they are mixed (rows 13, 23, 24: the open water in 2, their own triangles in 1).
 
 ## What this means for "a first built form each, checked by numbers" (my reading; the order is the deputy's)
 
@@ -138,12 +187,17 @@ Sizes are metres; a file's size is its mesh's own extent. "near" and "far" are t
 ## UNKNOWN
 
 - How any of it looks: nothing was opened.
-- Which indoor sheets (13, 23 to 27) the look draws as a room's water: not asked sheet by sheet.
+- Why row 24 (the water at the foot of the steps) is held by no room's water in any list of the take, and why
+  row 23 has no surface while the eyes stand in the side room itself: MEASURED below, the cause not sought.
+- Whether a sheet the look hands to the open water from outside the temple is in sight at all: not asked.
 - Whether a made file with few triangles (15: 162; 20: 356) reads as its thing.
-- For 29, what the page is handed at each state: read from the code, not asked by the scratch.
+- For 29, the 5 messages the take never raises (a thing dropped or left behind, the idol dropped): not asked.
+  Why the letters of the two "Take" lines shrink from 35 mm as the walker leaves the boat: not sought.
 
 ## Raw
 
 play/raw-stand-in-rows/: 1 the scratch's table (node ../play/standins-table.mjs, RC 0, 29 rows); 2
 tests/world/water-drawn.test.ts RC 0, 7 of 7; 3 where builtWaterOf is called (rg, RC 0); 4
-src/scenes/escape/sinking.test.ts RC 0, 9 of 9. The scratch and the run script lie beside them as .txt.
+src/scenes/escape/sinking.test.ts RC 0, 9 of 9; 5 the whole list along the take (node ../play/whole-list.mjs,
+RC 0, 744 lists, 0 refused; n3960). The scratches, the shim for the font's package and the run script lie
+beside them as .txt.

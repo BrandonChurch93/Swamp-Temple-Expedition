@@ -1,0 +1,500 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse;  detached at main's head)
+HEAD: e7569ee2e670ed871ecd91fc4495ca86ad58d179
+TIME: 11:36:44 PM MT, Dec 10, 2026
+COMMAND: node ../play/whole-list.mjs
+---- output
+folders that draw: alligator, spider, hands, boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, walker on water
+the take: preset start, 41152 ticks (685.87 s at 60 a second); the list asked every 60 ticks and at each change of the table's state
+1. landing.boat: ticks 0 to 1200, asked 21 times; 341 to 342 things
+   eyes in area 1 (outside): 21 of 21
+   words "Take the machete." (machete.take; why: the machete waits to be taken): 21 of 21
+   words "Take the lantern." (lantern.take; why: the lantern waits to be taken): 21 of 21
+   water flooded.water-of-the-flooded-room -> the open water: 21 of 21
+   water heart.water-at-the-foot-of-the-steps -> the open water: 21 of 21
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 21 of 21
+   water sideroom.water-in-the-side-passage -> the open water: 21 of 21
+2. landing.dock: ticks 1214 to 2460, asked 22 times; 340 to 342 things
+   eyes in area 1 (outside): 22 of 22
+   words "Take the machete." (machete.take; why: the machete waits to be taken): 10 of 22
+   words "Take the lantern." (lantern.take; why: the lantern waits to be taken): 14 of 22
+   words "Take the machete." (machete.take; why: the machete is taken): 1 of 22
+   words "Take the lantern." (lantern.take; why: the lantern is taken): 1 of 22
+   water flooded.water-of-the-flooded-room -> the open water: 22 of 22
+   water heart.water-at-the-foot-of-the-steps -> the open water: 22 of 22
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 22 of 22
+   water sideroom.water-in-the-side-passage -> the open water: 22 of 22
+3. landing.run: ticks 2499 to 2880, asked 8 times; 340 to 340 things
+   eyes in area 1 (outside): 6 of 8
+   eyes in area 2 (outside): 2 of 8
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 8 of 8
+   water heart.water-at-the-foot-of-the-steps -> the open water: 8 of 8
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 8 of 8
+   water sideroom.water-in-the-side-passage -> the open water: 8 of 8
+4. boardwalk.curtain: ticks 2913 to 3660, asked 14 times; 340 to 468 things
+   eyes in area 2 (outside): 14 of 14
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 14 of 14
+   water heart.water-at-the-foot-of-the-steps -> the open water: 14 of 14
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 14 of 14
+   water sideroom.water-in-the-side-passage -> the open water: 14 of 14
+5. boardwalk.cut: ticks 3670 to 4500, asked 15 times; 340 to 468 things
+   eyes in area 2 (outside): 15 of 15
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 15 of 15
+   water heart.water-at-the-foot-of-the-steps -> the open water: 15 of 15
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 15 of 15
+   water sideroom.water-in-the-side-passage -> the open water: 15 of 15
+6. boardwalk.end: ticks 4554 to 5340, asked 15 times; 339 to 340 things
+   eyes in area 2 (outside): 15 of 15
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 15 of 15
+   water heart.water-at-the-foot-of-the-steps -> the open water: 15 of 15
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 15 of 15
+   water sideroom.water-in-the-side-passage -> the open water: 15 of 15
+7. crossing.climb: ticks 5365 to 5700, asked 7 times; 339 to 339 things
+   eyes in area 2a (outside): 7 of 7
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 7 of 7
+   water heart.water-at-the-foot-of-the-steps -> the open water: 7 of 7
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 7 of 7
+   water sideroom.water-in-the-side-passage -> the open water: 7 of 7
+8. crossing.water: ticks 5746 to 7380, asked 29 times; 339 to 339 things
+   eyes in area 2a (outside): 29 of 29
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 29 of 29
+   water heart.water-at-the-foot-of-the-steps -> the open water: 29 of 29
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 29 of 29
+   water sideroom.water-in-the-side-passage -> the open water: 29 of 29
+9. crossing.shallows: ticks 7434 to 8580, asked 21 times; 340 to 340 things
+   eyes in area 2a (outside): 21 of 21
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 21 of 21
+   water heart.water-at-the-foot-of-the-steps -> the open water: 21 of 21
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 21 of 21
+   water sideroom.water-in-the-side-passage -> the open water: 21 of 21
+10. causeway.flight: ticks 8605 to 8880, asked 6 times; 340 to 340 things
+   eyes in area 2a (outside): 4 of 6
+   eyes in area 3 (outside): 2 of 6
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 6 of 6
+   water heart.water-at-the-foot-of-the-steps -> the open water: 6 of 6
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 6 of 6
+   water sideroom.water-in-the-side-passage -> the open water: 6 of 6
+11. causeway.vines: ticks 8937 to 9600, asked 13 times; 340 to 340 things
+   eyes in area 3 (outside): 13 of 13
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 13 of 13
+   water heart.water-at-the-foot-of-the-steps -> the open water: 13 of 13
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 13 of 13
+   water sideroom.water-in-the-side-passage -> the open water: 13 of 13
+12. causeway.open: ticks 9655 to 11160, asked 27 times; 340 to 361 things
+   eyes in area 3 (outside): 27 of 27
+   words "Pick up the stone disc." (disc.dropped; why: the stone disc has lain for 3 s): 6 of 27
+   words "Pick up the stone disc." (disc.dropped; why: the stone disc does not lie on the ground): 1 of 27
+   water flooded.water-of-the-flooded-room -> the open water: 27 of 27
+   water heart.water-at-the-foot-of-the-steps -> the open water: 27 of 27
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 27 of 27
+   water sideroom.water-in-the-side-passage -> the open water: 27 of 27
+13. gate.vines: ticks 11217 to 11940, asked 14 times; 340 to 405 things
+   eyes in area 4 (outside): 14 of 14
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 14 of 14
+   water heart.water-at-the-foot-of-the-steps -> the open water: 14 of 14
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 14 of 14
+   water sideroom.water-in-the-side-passage -> the open water: 14 of 14
+14. gate.socket: ticks 11976 to 13200, asked 22 times; 340 to 405 things
+   eyes in area 4 (outside): 22 of 22
+   words "Pick up the stone disc." (disc.dropped; why: the stone disc has lain for 3 s): 13 of 22
+   water flooded.water-of-the-flooded-room -> the open water: 22 of 22
+   water heart.water-at-the-foot-of-the-steps -> the open water: 22 of 22
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 22 of 22
+   water sideroom.water-in-the-side-passage -> the open water: 22 of 22
+15. gate.fitted: ticks 13257 to 13620, asked 8 times; 340 to 340 things
+   eyes in area 4 (outside): 8 of 8
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 8 of 8
+   water heart.water-at-the-foot-of-the-steps -> the open water: 8 of 8
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 8 of 8
+   water sideroom.water-in-the-side-passage -> the open water: 8 of 8
+16. gate.open: ticks 13627 to 14040, asked 8 times; 340 to 340 things
+   eyes in area 4 (outside): 8 of 8
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 8 of 8
+   water heart.water-at-the-foot-of-the-steps -> the open water: 8 of 8
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 8 of 8
+   water sideroom.water-in-the-side-passage -> the open water: 8 of 8
+17. logrun.sill: ticks 14095 to 14400, asked 7 times; 340 to 340 things
+   eyes in area 4 (outside): 7 of 7
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 7 of 7
+   water heart.water-at-the-foot-of-the-steps -> the open water: 7 of 7
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 7 of 7
+   water sideroom.water-in-the-side-passage -> the open water: 7 of 7
+18. logrun.cut1: ticks 14431 to 15120, asked 13 times; 339 to 339 things
+   eyes in area 4 (outside): 13 of 13
+   words: none
+   water flooded.water-of-the-flooded-room -> the open water: 13 of 13
+   water heart.water-at-the-foot-of-the-steps -> the open water: 13 of 13
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 13 of 13
+   water sideroom.water-in-the-side-passage -> the open water: 13 of 13
+19. logrun.logs1: ticks 15170 to 15480, asked 7 times; 339 to 339 things
+   eyes in area 5 (a room): 7 of 7
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 7 of 7
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 7 of 7
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 7 of 7
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 7 of 7
+20. logrun.past: ticks 15506 to 15960, asked 9 times; 339 to 339 things
+   eyes in area 5 (a room): 9 of 9
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 9 of 9
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 9 of 9
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 9 of 9
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 9 of 9
+21. roots.curtains: ticks 16018 to 16380, asked 8 times; 339 to 339 things
+   eyes in area 6 (a room): 8 of 8
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 8 of 8
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 8 of 8
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 8 of 8
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 8 of 8
+22. roots.murals: ticks 16411 to 19620, asked 55 times; 337 to 337 things
+   eyes in area 6 (a room): 55 of 55
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 55 of 55
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 55 of 55
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 55 of 55
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 55 of 55
+23. roots.thin: ticks 19664 to 19980, asked 7 times; 337 to 337 things
+   eyes in area 6 (a room): 7 of 7
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 7 of 7
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 7 of 7
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 7 of 7
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 7 of 7
+24. roots.webs: ticks 20009 to 21240, asked 22 times; 336 to 336 things
+   eyes in area 6 (a room): 22 of 22
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 22 of 22
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 22 of 22
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 22 of 22
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 22 of 22
+25. roots.cutWebs: ticks 21291 to 21840, asked 11 times; 336 to 336 things
+   eyes in area 6 (a room): 11 of 11
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 11 of 11
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 11 of 11
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 11 of 11
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 11 of 11
+26. roots.rears: ticks 21862 to 23340, asked 20 times; 336 to 336 things
+   eyes in area 6 (a room): 20 of 20
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 20 of 20
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 20 of 20
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 20 of 20
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 20 of 20
+27. roots.opening: ticks 22283 to 23520, asked 16 times; 336 to 336 things
+   eyes in area 6 (a room): 16 of 16
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 16 of 16
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 16 of 16
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 16 of 16
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 16 of 16
+28. roots.fallen: ticks 23546 to 24120, asked 11 times; 335 to 336 things
+   eyes in area 6 (a room): 11 of 11
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 11 of 11
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 11 of 11
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 11 of 11
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 11 of 11
+29. roots.far: ticks 24175 to 24720, asked 11 times; 335 to 335 things
+   eyes in area 6 (a room): 2 of 11
+   eyes in area 9 (a room), the room's water at y -0.99 of heart.puddle-in-front-of-the-altar: 1 of 11
+   eyes in area 7 (a room), the room's water at y -1.2 of flooded.water-of-the-flooded-room + sideroom.water-in-the-side-passage: 8 of 11
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 3 of 11
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 11 of 11
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 10 of 11
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 3 of 11
+   water heart.puddle-in-front-of-the-altar -> the water of a room: 1 of 11
+   water flooded.water-of-the-flooded-room -> the water of a room: 8 of 11
+   water sideroom.water-in-the-side-passage -> the water of a room: 8 of 11
+30. flooded.foot: ticks 24766 to 25020, asked 6 times; 335 to 335 things
+   eyes in area 7 (a room), the room's water at y -1.2 of flooded.water-of-the-flooded-room + sideroom.water-in-the-side-passage: 6 of 6
+   words: none
+   water flooded.water-of-the-flooded-room -> the water of a room: 6 of 6
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 6 of 6
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 6 of 6
+   water sideroom.water-in-the-side-passage -> the water of a room: 6 of 6
+31. flooded.under: ticks 25053 to 25500, asked 9 times; 335 to 335 things
+   eyes in area 7 (a room), the room's water at y -1.2 of flooded.water-of-the-flooded-room + sideroom.water-in-the-side-passage: 9 of 9
+   words: none
+   water flooded.water-of-the-flooded-room -> the water of a room: 9 of 9
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 9 of 9
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 9 of 9
+   water sideroom.water-in-the-side-passage -> the water of a room: 9 of 9
+32. flooded.under1: ticks 25517 to 25680, asked 4 times; 335 to 335 things
+   eyes in area 7 (a room), the room's water at y -1.2 of flooded.water-of-the-flooded-room + sideroom.water-in-the-side-passage: 4 of 4
+   words: none
+   water flooded.water-of-the-flooded-room -> the water of a room: 4 of 4
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 4 of 4
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 4 of 4
+   water sideroom.water-in-the-side-passage -> the water of a room: 4 of 4
+33. flooded.catch1: ticks 25711 to 26520, asked 15 times; 335 to 335 things
+   eyes in area 7 (a room), the room's water at y -1.2 of flooded.water-of-the-flooded-room + sideroom.water-in-the-side-passage: 15 of 15
+   words: none
+   water flooded.water-of-the-flooded-room -> the water of a room: 15 of 15
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 15 of 15
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 15 of 15
+   water sideroom.water-in-the-side-passage -> the water of a room: 15 of 15
+34. flooded.catch2: ticks 26558 to 26880, asked 7 times; 335 to 335 things
+   eyes in area 7 (a room), the room's water at y -1.2 of flooded.water-of-the-flooded-room + sideroom.water-in-the-side-passage: 7 of 7
+   words: none
+   water flooded.water-of-the-flooded-room -> the water of a room: 7 of 7
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 7 of 7
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 7 of 7
+   water sideroom.water-in-the-side-passage -> the water of a room: 7 of 7
+35. flooded.catch3: ticks 26931 to 27420, asked 10 times; 335 to 335 things
+   eyes in area 7 (a room), the room's water at y -1.2 of flooded.water-of-the-flooded-room + sideroom.water-in-the-side-passage: 10 of 10
+   words: none
+   water flooded.water-of-the-flooded-room -> the water of a room: 10 of 10
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 10 of 10
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 10 of 10
+   water sideroom.water-in-the-side-passage -> the water of a room: 10 of 10
+36. flooded.open: ticks 27438 to 31560, asked 23 times; 335 to 335 things
+   eyes in area 7 (a room), the room's water at y -1.2 of flooded.water-of-the-flooded-room + sideroom.water-in-the-side-passage: 23 of 23
+   words: none
+   water flooded.water-of-the-flooded-room -> the water of a room: 23 of 23
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 23 of 23
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 23 of 23
+   water sideroom.water-in-the-side-passage -> the water of a room: 23 of 23
+37. sideroom.cell: ticks 28275 to 28920, asked 12 times; 335 to 335 things
+   eyes in area 7a (a room): 12 of 12
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 12 of 12
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 12 of 12
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 12 of 12
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 12 of 12
+38. sideroom.read: ticks 28980 to 31140, asked 37 times; 335 to 335 things
+   eyes in area 7a (a room): 37 of 37
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 37 of 37
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 37 of 37
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 37 of 37
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 37 of 37
+39. heart.chamber: ticks 31606 to 32520, asked 17 times; 335 to 335 things
+   eyes in area 8 (a room), the room's water at y -0.99 of heart.puddle-in-front-of-the-altar: 17 of 17
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 17 of 17
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 17 of 17
+   water heart.puddle-in-front-of-the-altar -> the water of a room: 17 of 17
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 17 of 17
+40. heart.altar: ticks 32547 to 32580, asked 2 times; 335 to 335 things
+   eyes in area 8 (a room), the room's water at y -0.99 of heart.puddle-in-front-of-the-altar: 2 of 2
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 2 of 2
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 2 of 2
+   water heart.puddle-in-front-of-the-altar -> the water of a room: 2 of 2
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 2 of 2
+41. heart.freed: ticks 32586 to 34260, asked 29 times; 335 to 365 things
+   eyes in area 8 (a room), the room's water at y -0.99 of heart.puddle-in-front-of-the-altar: 29 of 29
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 29 of 29
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 29 of 29
+   water heart.puddle-in-front-of-the-altar -> the water of a room: 29 of 29
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 29 of 29
+42. escape.altar: ticks 34272 to 34500, asked 5 times; 334 to 336 things
+   eyes in area 8 (a room), the room's water at y -0.99 of heart.puddle-in-front-of-the-altar: 2 of 5
+   eyes in area 8 (a room), the room's water at y -0.99 of escape.the-rising-water + heart.puddle-in-front-of-the-altar: 1 of 5
+   eyes in area 8 (a room), the room's water at y -0.94 of escape.the-rising-water + heart.puddle-in-front-of-the-altar: 1 of 5
+   eyes in area 8 (a room), the room's water at y -0.85 of escape.the-rising-water: 1 of 5
+   words: none
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 5 of 5
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 5 of 5
+   water heart.puddle-in-front-of-the-altar -> the water of a room: 4 of 5
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 5 of 5
+   water escape.the-rising-water -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 5
+   water escape.the-rising-water -> the water of a room: 3 of 5
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 5
+43. escape.heart: ticks 34541 to 35040, asked 10 times; 336 to 336 things
+   eyes in area 8 (a room), the room's water at y -0.79 of escape.the-rising-water: 9 of 10
+   eyes in area 7 (a room), the room's water at y -0.79 of escape.the-rising-water: 1 of 10
+   words: none
+   water escape.the-rising-water -> the water of a room: 10 of 10
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 10 of 10
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 10 of 10
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 10 of 10
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 10 of 10
+44. escape.farDoor: ticks 35068 to 35068, asked 1 times; 336 to 336 things
+   eyes in area 7 (a room), the room's water at y -0.79 of escape.the-rising-water: 1 of 1
+   words: none
+   water escape.the-rising-water -> the water of a room: 1 of 1
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+45. escape.flooded: ticks 35069 to 36060, asked 18 times; 336 to 336 things
+   eyes in area 7 (a room), the room's water at y -0.79 of escape.the-rising-water: 14 of 18
+   eyes in area 7 (a room), the room's water at y -0.78 of escape.the-rising-water: 1 of 18
+   eyes in area 7 (a room), the room's water at y -0.77 of escape.the-rising-water: 2 of 18
+   eyes in area 7 (a room), the room's water at y -0.76 of escape.the-rising-water: 1 of 18
+   words: none
+   water escape.the-rising-water -> the water of a room: 18 of 18
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 18 of 18
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 18 of 18
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 18 of 18
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 18 of 18
+46. escape.stairTop: ticks 36064 to 36064, asked 1 times; 336 to 336 things
+   eyes in area 9 (a room), the room's water at y -0.76 of escape.the-rising-water: 1 of 1
+   words: none
+   water escape.the-rising-water -> the water of a room: 1 of 1
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+47. escape.roots: ticks 36080 to 37200, asked 20 times; 336 to 336 things
+   eyes in area 6 (a room): 2 of 20
+   eyes in area 6 (a room), the room's water at y 0 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.04 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.08 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.12 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.16 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.2 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.23 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.27 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.31 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.35 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.39 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.43 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.47 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.5 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.54 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.58 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.62 of escape.the-rising-water: 1 of 20
+   eyes in area 6 (a room), the room's water at y 0.66 of escape.the-rising-water: 1 of 20
+   words: none
+   water escape.the-rising-water -> NO SURFACE (the eyes stand in a room whose water does not hold it): 2 of 20
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 20 of 20
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 20 of 20
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 20 of 20
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 20 of 20
+   water escape.the-rising-water -> the water of a room: 18 of 20
+48. escape.hallDoor: ticks 37255 to 37255, asked 1 times; 336 to 336 things
+   eyes in area 5 (a room), the room's water at y 0.69 of escape.the-rising-water: 1 of 1
+   words: none
+   water escape.the-rising-water -> the water of a room: 1 of 1
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 1 of 1
+49. escape.logrun: ticks 37256 to 38640, asked 25 times; 336 to 336 things
+   eyes in area 5 (a room), the room's water at y 0.7 of escape.the-rising-water: 2 of 25
+   eyes in area 5 (a room), the room's water at y 0.72 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 0.75 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 0.78 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 0.81 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 0.84 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 0.86 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 0.89 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 0.92 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 0.95 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 0.98 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 1 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 1.03 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 1.06 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 1.09 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 1.12 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 1.14 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 1.17 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 1.2 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 1.23 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 1.25 of escape.the-rising-water: 1 of 25
+   eyes in area 5 (a room), the room's water at y 1.28 of escape.the-rising-water: 1 of 25
+   eyes in area 4 (outside): 2 of 25
+   words: none
+   water escape.the-rising-water -> the water of a room: 23 of 25
+   water flooded.water-of-the-flooded-room -> NO SURFACE (the eyes stand in a room whose water does not hold it): 23 of 25
+   water heart.water-at-the-foot-of-the-steps -> NO SURFACE (the eyes stand in a room whose water does not hold it): 23 of 25
+   water heart.puddle-in-front-of-the-altar -> NO SURFACE (the eyes stand in a room whose water does not hold it): 23 of 25
+   water sideroom.water-in-the-side-passage -> NO SURFACE (the eyes stand in a room whose water does not hold it): 23 of 25
+   water escape.the-rising-water -> its own triangles: 2 of 25
+   water flooded.water-of-the-flooded-room -> the open water: 2 of 25
+   water heart.water-at-the-foot-of-the-steps -> the open water: 2 of 25
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 2 of 25
+   water sideroom.water-in-the-side-passage -> the open water: 2 of 25
+50. escape.forecourt: ticks 38666 to 38760, asked 3 times; 336 to 340 things
+   eyes in area 4 (outside): 3 of 3
+   words: none
+   water escape.the-rising-water -> its own triangles: 1 of 3
+   water flooded.water-of-the-flooded-room -> the open water: 2 of 3
+   water heart.water-at-the-foot-of-the-steps -> the open water: 2 of 3
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 2 of 3
+   water sideroom.water-in-the-side-passage -> the open water: 2 of 3
+   water escape.the-swamp-over-the-temple [logrun] -> the open water: 2 of 3
+   water escape.the-swamp-over-the-temple [roots] -> the open water: 2 of 3
+   water escape.the-swamp-over-the-temple [flooded] -> the open water: 2 of 3
+   water escape.the-swamp-over-the-temple [sideroom] -> the open water: 2 of 3
+   water escape.the-swamp-over-the-temple [heart] -> the open water: 2 of 3
+   water heart.puddle-in-front-of-the-altar -> the open water: 1 of 3
+   water flooded.water-of-the-flooded-room -> its own triangles: 1 of 3
+   water heart.water-at-the-foot-of-the-steps -> its own triangles: 1 of 3
+   water sideroom.water-in-the-side-passage -> its own triangles: 1 of 3
+51. escape.flight: ticks 38820 to 39900, asked 19 times; 340 to 340 things
+   eyes in area 3 (outside): 18 of 19
+   eyes in area 2a (outside): 1 of 19
+   words: none
+   water escape.the-swamp-over-the-temple [logrun] -> the open water: 19 of 19
+   water escape.the-swamp-over-the-temple [roots] -> the open water: 19 of 19
+   water escape.the-swamp-over-the-temple [flooded] -> the open water: 19 of 19
+   water escape.the-swamp-over-the-temple [sideroom] -> the open water: 19 of 19
+   water escape.the-swamp-over-the-temple [heart] -> the open water: 19 of 19
+   water flooded.water-of-the-flooded-room -> its own triangles: 19 of 19
+   water heart.water-at-the-foot-of-the-steps -> its own triangles: 19 of 19
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 19 of 19
+   water sideroom.water-in-the-side-passage -> its own triangles: 19 of 19
+52. escape.boat: ticks 39913 to 40440, asked 10 times; 342 to 342 things
+   eyes in area 2a (outside): 10 of 10
+   words: none
+   water escape.the-swamp-over-the-temple [logrun] -> the open water: 10 of 10
+   water escape.the-swamp-over-the-temple [roots] -> the open water: 10 of 10
+   water escape.the-swamp-over-the-temple [flooded] -> the open water: 10 of 10
+   water escape.the-swamp-over-the-temple [sideroom] -> the open water: 10 of 10
+   water escape.the-swamp-over-the-temple [heart] -> the open water: 10 of 10
+   water flooded.water-of-the-flooded-room -> its own triangles: 10 of 10
+   water heart.water-at-the-foot-of-the-steps -> its own triangles: 10 of 10
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 10 of 10
+   water sideroom.water-in-the-side-passage -> its own triangles: 10 of 10
+53. escape.away: ticks 40494 to 41152, asked 13 times; 340 to 342 things
+   eyes in area 2a (outside): 4 of 13
+   eyes in area 2 (outside): 9 of 13
+   words: none
+   water escape.the-swamp-over-the-temple [logrun] -> the open water: 13 of 13
+   water escape.the-swamp-over-the-temple [roots] -> the open water: 13 of 13
+   water escape.the-swamp-over-the-temple [flooded] -> the open water: 13 of 13
+   water escape.the-swamp-over-the-temple [sideroom] -> the open water: 13 of 13
+   water escape.the-swamp-over-the-temple [heart] -> the open water: 13 of 13
+   water flooded.water-of-the-flooded-room -> its own triangles: 13 of 13
+   water heart.water-at-the-foot-of-the-steps -> its own triangles: 13 of 13
+   water heart.puddle-in-front-of-the-altar -> its own triangles: 13 of 13
+   water sideroom.water-in-the-side-passage -> its own triangles: 13 of 13
+SUMMARY, the six indoor waters over the whole take (in how many of the lists asked, and what the look does with the sheet):
+   flooded.water-of-the-flooded-room: the open water x 274; NO SURFACE (the eyes stand in a room whose water does not hold it) x 345; the water of a room x 82; its own triangles x 43
+   sideroom.water-in-the-side-passage: the open water x 274; NO SURFACE (the eyes stand in a room whose water does not hold it) x 345; the water of a room x 82; its own triangles x 43
+   heart.water-at-the-foot-of-the-steps: the open water x 274; NO SURFACE (the eyes stand in a room whose water does not hold it) x 427; its own triangles x 43
+   heart.puddle-in-front-of-the-altar: its own triangles x 316; NO SURFACE (the eyes stand in a room whose water does not hold it) x 374; the water of a room x 53; the open water x 1
+   escape.the-rising-water: NO SURFACE (the eyes stand in a room whose water does not hold it) x 3; the water of a room x 75; its own triangles x 3
+   escape.the-swamp-over-the-temple: the open water x 220
+SUMMARY, the lines of words over the whole take:
+   "Take the machete." (machete.take; why: the machete waits to be taken): 31 of 744
+   "Take the lantern." (lantern.take; why: the lantern waits to be taken): 35 of 744
+   "Take the machete." (machete.take; why: the machete is taken): 1 of 744
+   "Take the lantern." (lantern.take; why: the lantern is taken): 1 of 744
+   "Pick up the stone disc." (disc.dropped; why: the stone disc has lain for 3 s): 19 of 744
+   "Pick up the stone disc." (disc.dropped; why: the stone disc does not lie on the ground): 1 of 744
+   letters of machete.take: 14.79 to 35 mm tall
+   letters of lantern.take: 19.02 to 35 mm tall
+   letters of disc.dropped: 35 to 35 mm tall
+END: 53 states of the table stood in, the list asked 744 times, 0 refused; the take ends in escape.away.
+---- end of output
+RC: 0

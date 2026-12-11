@@ -1,0 +1,96 @@
+// A scratch of tools_builder (n3960), read only, by node: the page's whole list (every folder's drawing: the
+// scenes', the creatures', the hands') along the performer's whole take (src/perform/take.ts), the world stepped
+// tick by tick with the take's own inputs and the list asked once a second and at every change of the table's
+// state; and of that list, the lines of words (row 29, hands.messages) and the six indoor waters (rows 13, 23 to
+// 27) with what the look does with each sheet, asked of the look's own plain functions (src/world/water-drawn.ts,
+// src/world/pool.ts) as src/world/index.ts asks them. Nothing is drawn, no page, no picture.
+// Run from the tree's root: node ../play/whole-list.mjs
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
+const root = process.cwd();
+const { runnerImport } = await import(pathToFileURL(createRequire(`${root}/package.json`).resolve('vite')).href);
+// opentype.js (the words' font, which src/world/index.ts reaches) is CommonJS: the shim beside this file hands it on.
+const shim = new URL('./opentype-shim.mjs', import.meta.url).pathname;
+const load = async (f) => (await runnerImport(`${root}/${f}`, { root, configFile: false, resolve: { alias: { 'opentype.js': shim } } })).module;
+const S = await load('src/walk/state.ts');
+const { readWalkSources } = await load('src/walk/sources-node.ts');
+const { gatherSystems } = await load('src/walk/systems.ts');
+const W = await load('src/capture/world.ts');
+const WI = await load('src/world/index.ts');
+const P = await load('src/world/pool.ts');
+const WD = await load('src/world/water-drawn.ts');
+const { readLook } = await load('src/world/look.ts');
+const sources = readWalkSources(root);
+const config = sources.config;
+const hz = config.clock.tickHz;
+const world = S.makeWorld(sources, gatherSystems());
+const drawings = W.gatherDrawings();
+const layout = JSON.parse(readFileSync(`${root}/${config.world.layout.path}`, 'utf8'));
+const look = readLook(JSON.parse(readFileSync(`${root}/${config.look.file}`, 'utf8')), config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+const areas = WI.areasOf(layout);
+const facts = WI.waterFactsOf(areas, look);
+const roundSides = config.engine.standInRoundSidesCount;
+const near = look.water.mirrorKeepUnderM;
+const ROWS = ['flooded.water-of-the-flooded-room', 'sideroom.water-in-the-side-passage', 'heart.water-at-the-foot-of-the-steps', 'heart.puddle-in-front-of-the-altar', 'escape.the-rising-water', 'escape.the-swamp-over-the-temple'];
+const r2 = (n) => Math.round(n * 100) / 100;
+const { perform } = await load('src/perform/take.ts');
+const { buildOf } = await load('src/perform/numbers.ts');
+const performed = perform(world, buildOf(world).wholeTake, config.seed);
+const inputs = performed.played.inputs;
+console.log(`folders that draw: ${drawings.map((d) => d.slot).join(', ')}`);
+console.log(`the take: preset ${performed.list.preset}, ${inputs.length} ticks (${r2(inputs.length / hz)} s at ${hz} a second); the list asked every ${hz} ticks and at each change of the table's state`);
+let state = S.makeState(world, config.seed, performed.list.preset);
+const order = []; const per = new Map(); let refused = 0; let asked = 0;
+const tall = new Map();
+const ask = () => {
+  const at = state.walker.table.at;
+  if (!per.has(at)) { per.set(at, { first: state.tick, last: state.tick, n: 0, things: [Infinity, 0], words: new Map(), sheets: new Map(), rooms: new Map() }); order.push(at); }
+  const row = per.get(at); row.last = state.tick; row.n += 1; asked += 1;
+  let list;
+  try { list = W.drawAll(drawings, state.slots, state.tick, world); } catch (e) { refused += 1; row.refused = String(e.message).split('\n')[0].slice(0, 120); return; }
+  row.things = [Math.min(row.things[0], list.length), Math.max(row.things[1], list.length)];
+  const eyes = state.walker.head.p;
+  const area = WI.areaAt(areas, eyes);
+  const picture = { things: list, eyes: { p: eyes, q: [0, 0, 0, 1] } };
+  const pool = area && !area.outside ? P.wetRoomOf(picture, roundSides, area, near) : null;
+  const roomParts = pool ? P.roomSheetsOf(picture, roundSides, pool, near).parts : [];
+  const rk = `area ${area ? `${area.id}${area.outside ? ' (outside)' : ' (a room)'}` : 'none'}${pool ? `, the room's water at y ${r2(pool.waterY)} of ${roomParts.join(' + ') || 'no part'}` : ''}`;
+  row.rooms.set(rk, (row.rooms.get(rk) || 0) + 1);
+  for (const w of list) if (w.is === 'words') {
+    const k = `"${w.text}" (${w.id}; why: ${w.why})`; row.words.set(k, (row.words.get(k) || 0) + 1);
+    const mm = r2(w.letterHeightM * 1000); const t = tall.get(w.id) || [Infinity, 0]; tall.set(w.id, [Math.min(t[0], mm), Math.max(t[1], mm)]);
+  }
+  for (const d of WD.waterDrawnOf(list, eyes, facts, roomParts)) if (ROWS.includes(d.part)) {
+    const k = `${d.part}${d.piece ? ` [${d.piece}]` : ''} -> ${d.by ?? `NO SURFACE (${d.why})`}`; row.sheets.set(k, (row.sheets.get(k) || 0) + 1);
+  }
+};
+ask();
+for (const input of inputs) {
+  const was = state.walker.table.at;
+  state = S.stepState(world, state, input).state;
+  if (state.walker.table.at !== was || state.tick % hz === 0) ask();
+}
+ask();
+let i = 0;
+for (const at of order) {
+  const row = per.get(at); i += 1;
+  console.log(`${i}. ${at}: ticks ${row.first} to ${row.last}, asked ${row.n} times; ${row.things[0]} to ${row.things[1]} things${row.refused ? `; REFUSED: ${row.refused}` : ''}`);
+  for (const [k, n] of row.rooms) console.log(`   eyes in ${k}: ${n} of ${row.n}`);
+  if (row.words.size === 0) console.log('   words: none');
+  for (const [k, n] of row.words) console.log(`   words ${k}: ${n} of ${row.n}`);
+  for (const [k, n] of row.sheets) console.log(`   water ${k}: ${n} of ${row.n}`);
+}
+console.log('SUMMARY, the six indoor waters over the whole take (in how many of the lists asked, and what the look does with the sheet):');
+for (const part of ROWS) {
+  const m = new Map();
+  for (const row of per.values()) for (const [k, n] of row.sheets) if (k.startsWith(`${part} `) || k.startsWith(`${part} [`)) { const by = k.split(' -> ')[1]; m.set(by, (m.get(by) || 0) + n); }
+  console.log(`   ${part}: ${m.size === 0 ? 'in no list asked' : [...m].map(([k, n]) => `${k} x ${n}`).join('; ')}`);
+}
+const allWords = new Map();
+for (const row of per.values()) for (const [k, n] of row.words) allWords.set(k, (allWords.get(k) || 0) + n);
+console.log('SUMMARY, the lines of words over the whole take:');
+for (const [k, n] of allWords) console.log(`   ${k}: ${n} of ${asked}`);
+if (allWords.size === 0) console.log('   none');
+for (const [id, t] of tall) console.log(`   letters of ${id}: ${t[0]} to ${t[1]} mm tall`);
+console.log(`END: ${order.length} states of the table stood in, the list asked ${asked} times, ${refused} refused; the take ends in ${state.walker.table.at}.`);
