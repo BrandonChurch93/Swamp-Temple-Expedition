@@ -1,0 +1,52 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-lines-readable, HEAD a2813537e10696dd1f9be34f3141cf28d8356c82
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 10:16:33 PM MT, Dec 10; ended 10:16:43 PM MT, Dec 10
+what: n3912: what stands in the top fifth, and whether the loading band crosses the keys list or other words; the build of agent/core-lines-readable a2813537e in /dev/shm/play-dist (Y-lines-12-build), 1280 x 720, plain address
+command: node ../scratch/page-top-fifth.mjs /dev/shm/play-dist 1280 720
+rc 1
+--- output, raw ---
+[1.48 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 1280 x 720
+[2.02 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:41485/ (the plain address)
+[7.58 s] A, as the page stands while the loading line shows: page 1280 x 720; the top fifth ends at 144 px
+[7.58 s]   #loading: {"hidden":false,"display":"block","opacity":"1","words":97,"left":0,"top":86.39,"right":1280,"bottom":141.39}
+[7.58 s]   #keys: {"hidden":false,"display":"block","opacity":"1","words":1664,"left":0,"top":280,"right":721.56,"bottom":696}
+[7.59 s]   #hint: {"hidden":false,"display":"block","opacity":"1","words":53,"left":425.45,"top":24,"right":854.55,"bottom":62.39}
+[7.59 s]   #notice: {"hidden":true,"display":"none","opacity":"1","words":0,"left":0,"top":0,"right":0,"bottom":0}
+[7.59 s]   #startPanel: {"hidden":true,"display":"none","opacity":"1","words":42,"left":0,"top":0,"right":0,"bottom":0}
+[7.59 s]   #stats: {"hidden":true,"display":"none","opacity":"1","words":0,"left":0,"top":0,"right":0,"bottom":0}
+[7.59 s]   #flash: {"hidden":false,"display":"block","opacity":"0","words":0,"left":0,"top":0,"right":1280,"bottom":720}
+[7.59 s]   #view: {"hidden":false,"display":"block","opacity":"1","words":0,"left":0,"top":0,"right":1280,"bottom":720}
+[7.59 s]   in the top fifth stand: #loading, #hint, #flash, #view
+[7.59 s]   the loading band does not cross #keys
+[7.59 s]   the loading band does not cross #hint
+[7.59 s]   the loading band does not cross #notice (which does not stand)
+[7.59 s]   the loading band does not cross #startPanel (which does not stand)
+[7.59 s]   the loading band does not cross #stats (which does not stand)
+[7.59 s] HELD   A: the loading line shows: {"top":86.39,"bottom":141.39}
+[7.59 s] HELD   A: the loading band crosses neither the keys list nor any of the four
+[7.59 s] FAILED A: no words but the loading line's stand in the top fifth: ["loading","hint","flash","view"]
+[7.65 s] B: shown by the harness: [{"id":"hint","wasHidden":false,"hadWords":53,"sampleWordsPut":false},{"id":"notice","wasHidden":true,"hadWords":0,"sampleWordsPut":true},{"id":"startPanel","wasHidden":true,"hadWords":42,"sampleWordsPut":false},{"id":"stats","wasHidden":true,"hadWords":0,"sampleWordsPut":true}]
+[7.70 s] B, the four shown by the harness (not the page's own doing): page 1280 x 720; the top fifth ends at 144 px
+[7.70 s]   #loading: {"hidden":false,"display":"block","opacity":"1","words":97,"left":0,"top":86.39,"right":1280,"bottom":141.39}
+[7.70 s]   #keys: {"hidden":false,"display":"block","opacity":"1","words":1664,"left":0,"top":280,"right":721.56,"bottom":696}
+[7.70 s]   #hint: {"hidden":false,"display":"block","opacity":"1","words":53,"left":425.45,"top":24,"right":854.55,"bottom":62.39}
+[7.70 s]   #notice: {"hidden":false,"display":"block","opacity":"1","words":99,"left":0,"top":13,"right":1280,"bottom":64.5}
+[7.70 s]   #startPanel: {"hidden":false,"display":"flex","opacity":"1","words":42,"left":964.67,"top":640.5,"right":1280,"bottom":696}
+[7.70 s]   #stats: {"hidden":false,"display":"block","opacity":"1","words":99,"left":0,"top":695.2,"right":1280,"bottom":720}
+[7.70 s]   #flash: {"hidden":false,"display":"block","opacity":"0","words":0,"left":0,"top":0,"right":1280,"bottom":720}
+[7.70 s]   #view: {"hidden":false,"display":"block","opacity":"1","words":0,"left":0,"top":0,"right":1280,"bottom":720}
+[7.70 s]   in the top fifth stand: #loading, #hint, #notice, #flash, #view
+[7.70 s]   the loading band does not cross #keys
+[7.70 s]   the loading band does not cross #hint
+[7.70 s]   the loading band does not cross #notice
+[7.70 s]   the loading band does not cross #startPanel
+[7.70 s]   the loading band does not cross #stats
+[7.70 s] HELD   B: the loading band does not cross #keys where it stands when shown: {"band":[86.39,141.39],"keys":[0,280,721.56,696]}
+[7.70 s] HELD   B: the loading band does not cross #hint where it stands when shown: {"band":[86.39,141.39],"hint":[425.45,24,854.55,62.39]}
+[7.70 s] HELD   B: the loading band does not cross #startPanel where it stands when shown: {"band":[86.39,141.39],"startPanel":[964.67,640.5,1280,696]}
+[7.71 s] HELD   B: the loading band does not cross #stats where it stands when shown: {"band":[86.39,141.39],"stats":[0,695.2,1280,720]}
+[7.71 s] HELD   B: the loading band does not cross #notice with one line of words: {"band":[86.39,141.39],"notice":[13,64.5]}
+[7.73 s] told, not a check: a notice of that many lines would reach the band: {"linesThatReachTheBand":3,"noticeBottomThen":103.5,"bandTop":86.39}
+[7.73 s] CHECKS FAILED: 1: A: no words but the loading line's stand in the top fifth
+--- end of output ---

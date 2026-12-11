@@ -1,0 +1,30 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-lines-readable, HEAD a2813537e10696dd1f9be34f3141cf28d8356c82
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/core/lines-readable.test.ts;?? node_modules;?? references;
+when: started 10:17:10 PM MT, Dec 10; ended 10:17:12 PM MT, Dec 10
+what: n3912: the new case (the band crosses no other words, by the style's numbers) with the seven before it and the landed loading cases, on agent/core-lines-readable
+command: npx vitest run tests/core/lines-readable.test.ts tests/core/loading.test.ts tests/core/loading-first-frame.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/loading.test.ts (4 tests) 8ms
+ ✓ |others| tests/core/loading-first-frame.test.ts (7 tests) 8ms
+ ✓ |others| tests/core/lines-readable.test.ts (8 tests) 13ms
+
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+   Start at  05:17:12
+   Duration  351ms (transform 264ms, setup 0ms, import 321ms, tests 29ms, environment 1ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-lines-readable, HEAD a2813537e10696dd1f9be34f3141cf28d8356c82
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/core/lines-readable.test.ts;?? node_modules;?? references;
+when: started 10:17:12 PM MT, Dec 10; ended 10:17:15 PM MT, Dec 10
+what: tsc
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---

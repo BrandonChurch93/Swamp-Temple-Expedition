@@ -67,3 +67,23 @@ counts names its files one by one (`Y-lines-6-core`, `Y-lines-10-head`).
 ## Harness
 
 `red-green/page-lines-readable.mjs`. The build logs are left out of this branch.
+
+## The top fifth, and what the band crosses (the lead's question of 10:13 PM, n3912)
+
+New head: agent/core-lines-readable, with an eighth case ("the loading line's ground crosses no other words on a
+page of 1280 by 720 ..."), by the style's own numbers. Measured in the page at 1280 x 720, each box the browser's
+own (`Y-lines-14-top-fifth`, harness `red-green/page-top-fifth.mjs`):
+
+- While the loading line shows, as the page stands: the band is 0 to 1280 across, 86.39 to 141.39 down. In the
+  top fifth (it ends at 144 px) stand, beside the band: the tell at the top (`#hint`, 53 characters of words,
+  425.45 to 854.55 across, 24 to 62.39 down), the canvas and the flash's cover (both the whole page, no words,
+  the cover at opacity 0). The notice, the start panel and the stats line do not stand.
+- The band crosses none of them: 24 px lie between the tell's foot and the band; the keys list begins at 280.
+- Shown by the harness, to measure where each stands when the page shows it: the notice with one line 13 to
+  64.5 down, the start panel 640.5 to 696, the stats line 695.2 to 720. The band crosses none.
+- Told, not a check: a notice of three lines would reach the band (its foot at 103.5). STATED from src/main.ts:
+  the notice is written where the start fails, and there the loading line is taken away.
+- The run's rc is 1: one check of the harness asked that no words but the loading line's stand in the top
+  fifth, and the tell stands there. That is the answer to the question, not a fault of the band.
+- After the loading line went: NOT RUN at 1280 x 720 (software drawing takes minutes to the first frames
+  there). The line is then `display: none` and has no box; the other boxes hang on their own offsets.
