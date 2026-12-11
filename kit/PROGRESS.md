@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch62 is on `main`; batch63 is not cut.
+- Open step: batches: batch63 is on `main`; batch64 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3023,6 +3023,7 @@ none
 - Dec 10, 2026, 9:21 PM MT: Recorded: the lists grown by the late person's case, 133 s, slow; src/scenes/escape/site-config.test.ts moves to the slow set as a built-site file on the lead's word of 9:08 PM, case untouched.
 - Dec 10, 2026, 9:53 PM MT: Landed, by addendum 019: batch 61, agent/walk-ids-page 1e2fae258 merged into main: walk's mend of the ids red: the person's page file moves to tests/walk, by its own case
 - Dec 10, 2026, 9:53 PM MT: Landed, by addendum 019: batch 62, agent/walk-keys-route df3e8f412 merged into main: walk's whole route by the keys alone, a new case; the mouse person's inputs equal by sha256
+- Dec 10, 2026, 9:54 PM MT: Landed, by addendum 019: batch 63, agent/look-passes bf8e06298 merged into main: look's speed mend: the outside's three passes keep their own fog and plane; four frames equal by sha256
 
 ## From planning (Dec 1, 2026)
 
