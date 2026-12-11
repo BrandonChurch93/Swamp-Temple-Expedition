@@ -1,0 +1,29 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 14:53:39 MST 2026
+HEAD: f4be589b9cfe6b5724f8ab36e16ead31f271034b (main, the head of n4204; detached, clean; tree ca63d35268126d82e61be92bfa646fd5d7c2f1e4)
+BUILD: dist made once on this machine at this head by npm run build -- --mode working (RC 0); mode: working
+PROOF SWITCH (the address word catchup): off (no page is opened by this file; it names src/capture/desktop.ts)
+FILE: 1 of look's four in n4204: src/walk/person.test.ts
+FREE-MB-BEFORE: 768
+COMMAND: npm test -- src/walk/person.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/person.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 133915[2mms[22m[39m
+     [33m[2m✓[22m[39m gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps [33m 4128[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named [33m 15778[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: a person with no keys to walk never leaves the boat [33m 3799[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: a person with no mouse turns nowhere and aims no hand [33m 16564[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 21:53:39
+[2m   Duration [22m 137.39s[2m (transform 1.54s, setup 0ms, import 3.25s, tests 133.91s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 138
+FREE-MB-AFTER: 768
