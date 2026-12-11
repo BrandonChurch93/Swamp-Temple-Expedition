@@ -1,6 +1,6 @@
 ==================================================================
-A COPY OF THE RUN'S OUTPUT SO FAR, taken 7:00:47 PM MT, Dec 10 while the run goes on (the whole log, with rc, follows as red-green/Y-focus-5-frame.txt)
-who: engine_builder, in out/work/wt-play, agent/core-press-focus, HEAD dc5848059828e18104146a0c35ee2e4587406328
+A COPY OF THE RUN'S OUTPUT SO FAR, taken 7:02:20 PM MT, Dec 10 while the run goes on (the whole log, with rc, follows as red-green/Y-focus-5-frame.txt)
+who: engine_builder, in out/work/wt-play, agent/core-press-focus, built from HEAD dc5848059828e18104146a0c35ee2e4587406328
 command: node ../scratch/page-frame.mjs /dev/shm/play-dist allow-scripts 160 90 2400
 --- output so far, raw ---
 [2.29 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 150, frame 160 x 90
@@ -21,3 +21,4 @@ command: node ../scratch/page-frame.mjs /dev/shm/play-dist allow-scripts 160 90 
 [62.09 s] HELD   the press that took the focus closed no hand: {"main":false,"other":false}
 [64.10 s] W held: {"tick":22,"at":"landing.boat","feet":[3.1,-1.1,75.035],"yaw":-5.026,"gait":"still","grip":{"main":false,"other":false},"fault":null}
 [124.39 s] W held: {"tick":114,"at":"landing.boat","feet":[3.275,-1.1,70.874],"yaw":-5.026,"gait":"walk","grip":{"main":false,"other":false},"fault":null}
+[186.88 s] W held: {"tick":222,"at":"landing.boat","feet":[3.48,-1.1,68.131],"yaw":-5.026,"gait":"walk","grip":{"main":false,"other":false},"fault":null}
