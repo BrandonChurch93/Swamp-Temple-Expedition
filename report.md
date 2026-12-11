@@ -14,6 +14,8 @@ The swamp's two older test files are edited as handed in at f3d0523d9 (section b
 
 Against L, lines in and out: `src/scenes/escape/sinking.test.ts` 17/10, `src/scenes/escape/escape.test.ts` 17/3 (the only test files); `src/scenes/escape/draw.ts` 6/2, `src/scenes/escape/parts.json` 14/5, `parts/PARTS.json` 29/13.
 
+The wide run on S, finished after mail 28 (3:28 AM MT Dec 11; MEASURED, `play/s-stack-wide.log`): the whole of `tests/tools`, `src/scenes/escape` and `tests/scenes`: 74 files, 70 pass; 1020 tests, 1008 pass, 2 skipped, 10 fail; RC 1; 306 s. The ten are the same ten as on W and no other: `tests/tools/gate-phase3.test.mjs` "passes no line by silence..." at line 128 (it came in with W; tools' edit 4392ca61a answers it; not touched), and the nine "on the built page" cases (determinism 2, seq 3, preset 4; this machine's old page build). Nothing new is red on S, so no second mail was sent.
+
 `tests/core/page.test.mjs` not run here (n4013). First pass, unjudged; the unit stays at 4; nothing marked complete.
 
 ## Group two, the stack: the mend M and the waters W on main 524329c65 (n4067), 3:13 AM MT Dec 11

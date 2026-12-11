@@ -1,0 +1,132 @@
+WHO scenes_near_builder
+HEAD eb742f33e4fb481af995e5729cea006c63223892
+COMMAND npx vitest run --maxWorkers=2 tests/tools src/scenes/escape tests/scenes
+ ❯  others  tests/tools/gate-phase3.test.mjs (41 tests | 1 failed) 597ms
+     × passes no line by silence: on a repo that holds none of the records nothing reads as met but a method test the kit says is not run 22ms
+ ✓  others  src/scenes/escape/gap.test.ts (8 tests) 40182ms
+ ✓  others  src/scenes/escape/slow.test.ts (6 tests) 44838ms
+ ✓  others  src/scenes/escape/made.test.ts (9 tests) 39076ms
+ ✓  others  tests/scenes/near-held.test.ts (3 tests) 121478ms
+ ✓  others  src/scenes/escape/escape.test.ts (68 tests) 32706ms
+ ✓  others  tests/scenes/hands-on.test.ts (4 tests) 28380ms
+ ✓  others  tests/tools/sound-scratch.test.mjs (3 tests) 11236ms
+ ✓  others  tests/tools/film.test.mjs (60 tests) 16354ms
+ ✓  others  tests/scenes/hands-on-back.test.ts (2 tests) 8244ms
+ ✓  others  tests/scenes/hands-on-strays.test.ts (1 test) 7597ms
+ ✓  others  tests/tools/look.test.mjs (22 tests) 6284ms
+ ✓  others  tests/tools/film-proof.test.mjs (18 tests) 7637ms
+ ✓  others  src/scenes/escape/door.test.ts (2 tests) 4640ms
+ ✓  others  tests/tools/seq-take.test.mjs (9 tests) 5679ms
+ ✓  others  tests/scenes/hands-on-desk.test.ts (1 test) 3878ms
+ ✓  others  tests/tools/film-command.test.mjs (25 tests) 4388ms
+ ✓  others  tests/tools/still.test.mjs (26 tests) 3627ms
+ ✓  others  tests/scenes/causeway-vines.test.ts (5 tests) 4026ms
+ ✓  others  tests/tools/pictures.test.mjs (29 tests) 3395ms
+ ✓  others  tests/tools/status.test.mjs (13 tests) 3230ms
+ ✓  others  tests/scenes/hero-fallen.test.ts (14 tests) 2866ms
+ ✓  others  tests/tools/audiomap.test.mjs (19 tests | 2 skipped) 2318ms
+ ✓  others  src/scenes/escape/sinking.test.ts (9 tests) 1802ms
+ ✓  others  tests/scenes/near.test.ts (5 tests) 1615ms
+ ✓  others  tests/tools/gate-phase4.test.mjs (50 tests) 1505ms
+ ✓  others  tests/tools/lockcheck.test.mjs (29 tests) 1523ms
+ ✓  others  tests/tools/kept-take.test.mjs (10 tests) 1201ms
+ ✓  others  tests/tools/draw-seconds.test.mjs (8 tests) 1319ms
+ ✓  others  tests/tools/frame-list.test.mjs (11 tests) 1120ms
+ ✓  others  tests/scenes/hero-waters.test.ts (10 tests) 1428ms
+ ✓  others  tests/tools/budget.test.mjs (10 tests) 1269ms
+ ✓  others  tests/tools/record.test.mjs (5 tests) 826ms
+ ✓  others  tests/scenes/room-water-flooded.test.ts (6 tests) 1200ms
+ ✓  others  tests/tools/status-check.test.mjs (21 tests) 797ms
+ ✓  others  tests/tools/animatic-page.test.mjs (8 tests) 669ms
+ ✓  others  tests/scenes/water.test.ts (6 tests) 702ms
+ ✓  others  tests/scenes/hero-files.test.ts (2 tests) 853ms
+ ✓  others  tests/tools/working-review.test.mjs (13 tests) 428ms
+ ✓  others  tests/scenes/room-water-sideroom.test.ts (6 tests) 751ms
+ ✓  others  tests/tools/gate-phase2.test.mjs (35 tests) 469ms
+ ✓  others  tests/tools/parts.test.mjs (38 tests) 660ms
+ ✓  others  tests/tools/animatic-label.test.mjs (8 tests) 2355ms
+ ✓  others  tests/scenes/near-waters.test.ts (16 tests) 311ms
+ ✓  others  tests/tools/unit-sheet.test.mjs (18 tests) 201ms
+ ✓  others  src/scenes/escape/site-config.test.ts (4 tests) 402ms
+ ✓  others  src/scenes/escape/torrents-top.test.ts (1 test) 189ms
+ ✓  others  tests/tools/test-builds.test.mjs (6 tests) 226ms
+ ✓  others  tests/tools/page-door.test.mjs (4 tests) 109ms
+ ✓  others  tests/tools/gate-phase1.test.mjs (12 tests) 135ms
+ ✓  others  tests/tools/cut.test.mjs (30 tests) 90ms
+ ✓  others  tests/tools/world.test.mjs (13 tests) 54ms
+ ✓  others  tests/tools/judged.test.mjs (18 tests) 45ms
+ ✓  others  tests/scenes/ground-kinds.test.ts (4 tests) 56ms
+ ✓  others  tests/tools/animatic.test.mjs (16 tests) 35ms
+ ✓  others  tests/scenes/hero-heart-water.test.ts (7 tests) 35ms
+ ✓  others  tests/tools/record-list.test.mjs (8 tests) 32ms
+ ✓  others  tests/tools/gate.test.mjs (16 tests) 27ms
+ ✓  others  tests/scenes/checks.test.ts (9 tests) 25ms
+ ✓  others  tests/scenes/checks-parts.test.ts (11 tests) 25ms
+ ✓  others  tests/tools/parts-planned.test.mjs (11 tests) 19ms
+ ✓  others  tests/tools/parts-hash.test.mjs (11 tests) 25ms
+ ✓  others  tests/tools/hostcheck.test.mjs (18 tests) 14ms
+ ✓  others  tests/tools/site-head.test.mjs (10 tests) 11ms
+ ✓  others  tests/tools/determinism-core.test.mjs (9 tests) 12ms
+ ✓  others  tests/tools/redraw-core.test.mjs (7 tests) 8ms
+ ✓  others  tests/tools/still-says.test.mjs (12 tests) 9ms
+ ✓  others  tests/tools/caps.test.mjs (5 tests) 8ms
+ ✓  others  tests/tools/runner.test.mjs (3 tests) 5ms
+ ✓  others  tests/tools/still-sheets.test.mjs (4 tests) 5ms
+ ✓  others  src/scenes/escape/gap-angles.test.ts (5 tests) 34556ms
+ ❯  pages  tests/tools/seq.test.mjs (32 tests | 3 failed) 14097ms
+     × reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame 4699ms
+     × the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them 2866ms
+     × the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused 2926ms
+ ❯  pages  tests/tools/preset.test.mjs (19 tests | 4 failed) 10852ms
+     × makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0 1686ms
+     × makes a still of the world at a preset only where the page says the preset is built, and none where it does not 2405ms
+     × makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear 4942ms
+     × still records the heavy test scene from its own take, flagged as a stand-in 1794ms
+ ❯  pages  tests/tools/determinism.test.mjs (3 tests | 2 failed) 9448ms
+     × draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was 2577ms
+     × makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record 2429ms
+ FAIL   pages  tests/tools/determinism.test.mjs > npm run determinism -- --scene world, on the built page > draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was
+AssertionError: expected 'determinism: nothing was drawn: dist/…' to match /the preset "start" is not built/
+"determinism: nothing was drawn: dist/ was built from the commit 33dc28bb7733af68ac6d393506eb945ee5520341, and the tree's head is the commit eb742f33e4fb481af995e5729cea006c63223892. Build the site from the head (npm run build) and run this again.
+ ❯ tests/tools/determinism.test.mjs:77:27
+ FAIL   pages  tests/tools/determinism.test.mjs > npm run determinism -- --scene world, on the built page > makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record
+AssertionError: expected 'determinism: nothing was drawn: dist/…' to match /the hands stand at the head and hide …/
+"determinism: nothing was drawn: dist/ was built from the commit 33dc28bb7733af68ac6d393506eb945ee5520341, and the tree's head is the commit eb742f33e4fb481af995e5729cea006c63223892. Build the site from the head (npm run build) and run this again.
+ ❯ tests/tools/determinism.test.mjs:90:25
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0
+AssertionError: expected 'still: nothing was drawn: dist/ was b…' to match /the preset "start" is not built, so n…/
+"still: nothing was drawn: dist/ was built from the commit 33dc28bb7733af68ac6d393506eb945ee5520341, and the tree's head is the commit eb742f33e4fb481af995e5729cea006c63223892. Build the site from the head (npm run build) and run this again.
+ ❯ tests/tools/preset.test.mjs:242:25
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > makes a still of the world at a preset only where the page says the preset is built, and none where it does not
+AssertionError: expected 'still: nothing was drawn: dist/ was b…' to match /the preset "start" is not built, so n…/
+"still: nothing was drawn: dist/ was built from the commit 33dc28bb7733af68ac6d393506eb945ee5520341, and the tree's head is the commit eb742f33e4fb481af995e5729cea006c63223892. Build the site from the head (npm run build) and run this again.
+ ❯ tests/tools/preset.test.mjs:262:27
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear
+AssertionError: expected 'still: nothing was drawn: dist/ was b…' to match /the preset "start" is not built, so n…/
+"still: nothing was drawn: dist/ was built from the commit 33dc28bb7733af68ac6d393506eb945ee5520341, and the tree's head is the commit eb742f33e4fb481af995e5729cea006c63223892. Build the site from the head (npm run build) and run this again.
+ ❯ tests/tools/preset.test.mjs:292:28
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > still records the heavy test scene from its own take, flagged as a stand-in
+AssertionError: expected 1 to be +0 // Object.is equality
+ ❯ tests/tools/preset.test.mjs:317:25
+ FAIL   pages  tests/tools/seq.test.mjs > npm run seq -- --blockout --walk <file> --check, on the built page > reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame
+AssertionError: expected 'seq: nothing was drawn: dist/ was bui…' to match /the preset "start" is not built/
+"seq: nothing was drawn: dist/ was built from the commit 33dc28bb7733af68ac6d393506eb945ee5520341, and the tree's head is the commit eb742f33e4fb481af995e5729cea006c63223892. Build the site from the head (npm run build) and run this again.
+ ❯ tests/tools/seq.test.mjs:415:27
+ FAIL   pages  tests/tools/seq.test.mjs > npm run seq, a trial on the built page: from a take file to an encoded file > the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them
+AssertionError: expected 'seq: nothing was drawn: dist/ was bui…' to match /the preset "start" is not built/
+"seq: nothing was drawn: dist/ was built from the commit 33dc28bb7733af68ac6d393506eb945ee5520341, and the tree's head is the commit eb742f33e4fb481af995e5729cea006c63223892. Build the site from the head (npm run build) and run this again.
+ ❯ tests/tools/seq.test.mjs:491:27
+ FAIL   pages  tests/tools/seq.test.mjs > npm run seq, a trial on the built page: from a take file to an encoded file > the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused
+AssertionError: expected 'seq: nothing was drawn: dist/ was bui…' to match /the preset "start" is not built/
+"seq: nothing was drawn: dist/ was built from the commit 33dc28bb7733af68ac6d393506eb945ee5520341, and the tree's head is the commit eb742f33e4fb481af995e5729cea006c63223892. Build the site from the head (npm run build) and run this again.
+ ❯ tests/tools/seq.test.mjs:509:27
+ FAIL   others  tests/tools/gate-phase3.test.mjs > the gate of Phase 3 > passes no line by silence: on a repo that holds none of the records nothing reads as met but a method test the kit says is not run
+AssertionError: expected { …(3) } to match object { status: 'fail', …(1) }
+ ❯ tests/tools/gate-phase3.test.mjs:128:67
+ Test Files  4 failed | 70 passed (74)
+      Tests  10 failed | 1008 passed | 2 skipped (1020)
+   Duration  304.87s (transform 4.01s, setup 0ms, import 39.95s, tests 496.21s, environment 7ms)
+RC 1
+SECONDS 306
+Fri Dec 11 03:28:01 MST 2026
+DONE
