@@ -294,7 +294,7 @@ class Follower {
  * The take played, and the follower beside it. `inputs` are the inputs of every tick of the take, in order, from
  * the take's preset and seed.
  */
-export function personFollows(world: World, seed: number, preset: string, inputs: readonly TickInputs[], lacks: PersonLacks = {}, watch?: (take: Stepped, his: Stepped, given: TickInputs) => void): PersonRun {
+export function personFollows(world: World, seed: number, preset: string, inputs: readonly TickInputs[], lacks: PersonLacks = {}, watch?: (take: Stepped, his: Stepped, given: TickInputs, hisInputs: TickInputs) => void): PersonRun {
   const n = desktopNumbersOf(world);
   const follower = new Follower(world, n, lacks);
   let take = makeState(world, seed, preset);
@@ -347,9 +347,10 @@ export function personFollows(world: World, seed: number, preset: string, inputs
     const was = at(mine);
     // Where the take was just set back and he was not yet, he does what he did: his keys stay as they are, as the
     // take's walker went on into what set him back. He follows again once he is set back too.
-    const stepped = stepState(world, mine, late.length > 0 ? follower.goesOn(wasWalking) : follower.inputs(mine, take, given, inputs[Math.min(inputs.length - 1, k + PERSON.aheadTicks)]));
+    const hisInputs = late.length > 0 ? follower.goesOn(wasWalking) : follower.inputs(mine, take, given, inputs[Math.min(inputs.length - 1, k + PERSON.aheadTicks)]);
+    const stepped = stepState(world, mine, hisInputs);
     mine = stepped.state;
-    watch?.(takeStepped, stepped, given);
+    watch?.(takeStepped, stepped, given, hisInputs);
     run.refused += stepped.events.filter((e) => e.kind === 'refused').length;
     const [a, b] = [mine.walker, take.walker];
     const handsApart = (hand: HandName): number => Math.hypot(a.hands[hand].p[0] - b.hands[hand].p[0], a.hands[hand].p[1] - b.hands[hand].p[1], a.hands[hand].p[2] - b.hands[hand].p[2]);
@@ -432,3 +433,139 @@ export function personLines(run: PersonRun): string[] {
   for (const s of only) out.push(`walk: person: TAKE ONLY \`${s.state}\` (the take's tick ${s.takeTick}): ${s.why}.`);
   return out;
 }
+
+/** The numbers of the slower person's run: they are the run's own, not the experience's. */
+export const SLOW = {
+  /** After this many set-backs by one obstacle in a row with no new state between them the run stops and names it. */
+  sameSetBacks: 30,
+  /**
+   * Before he goes again after the n-th set-back in a row by one obstacle he stands n times this long, in ticks:
+   * a person does not start again at the same moment each time, and what swings is met at another place of its swing.
+   */
+  retryTicks: 47,
+  /** How long after the take's last tick he may still walk to where it ended, in ticks. */
+  afterTicks: 600,
+} as const;
+
+/** What the slower person's run found. */
+export interface SlowRun {
+  /** The share of the take's pace the take went at. */
+  pace: number;
+  /** 'all': every tick of the take at that share. 'stands': only the ticks its walker stands; where it walks, at its own pace. */
+  slow: 'all' | 'stands';
+  /** His ticks, and the ticks of the take that were stepped (the stretches done again after a set-back counted again). */
+  ticks: number;
+  takeTicks: number;
+  /** Each set-back of his: his tick, the obstacle, the cause (the index in danger.causes), the state it got him in and put him in, and the tick of the take he went on from. */
+  setBacks: { tick: number; id: string; cause: number; inState: string; to: string; takeFrom: number | null }[];
+  /** The states he stood in, in his order, each with the tick he first came to it and how often he came to it. */
+  states: { state: string; tick: number; times: number }[];
+  /** The states of the take he never stood in. */
+  never: string[];
+  /** The states he stood in that the take never does. */
+  offRoute: string[];
+  /** Where he ended and where the take ends. */
+  endedIn: string;
+  takeEndedIn: string;
+  /** Set where the run stopped before the take's end: the obstacle that set him back SLOW.sameSetBacks times in a row. */
+  stoppedBy: string | null;
+  refused: number;
+}
+
+/**
+ * A slower person: the same follower, beside a take that goes at a share of its pace (one tick of the take to
+ * every 1 / pace of his), while his own world goes on at its own pace: its water rises and its logs swing as for
+ * any walker. He is never set beside the take. Where he is set back he goes on from there: the take is taken up
+ * again from the tick it last came to the state he was put in, and he does that stretch again.
+ * With `slow` 'all' he walks at that share too, which at the keys is a step and a stand in turn. With 'stands' he
+ * walks as the take walks, whole steps on end, and only stands longer wherever the take's walker stands: a person
+ * who takes his time over each thing and walks as anyone does.
+ */
+export function slowPersonFollows(world: World, seed: number, preset: string, inputs: readonly TickInputs[], pace: number, slow: 'all' | 'stands' = 'all'): SlowRun {
+  if (!(pace > 0 && pace <= 1)) throw new Error(`The slower person: a pace of ${pace} is no share of the take's pace.`);
+  const follower = new Follower(world, desktopNumbersOf(world), {});
+  let take = makeState(world, seed, preset);
+  let mine = makeState(world, seed, preset);
+  const at = (s: WorldState): string => s.walker.table.at;
+  /** Where the take last came to each state: the index of its next tick, and its state then. */
+  const cameTo = new Map<string, { k: number; state: WorldState }>([[at(take), { k: 0, state: take }]]);
+  const takeStates = new Set<string>([at(take)]);
+  const stood = new Map<string, { state: string; tick: number; times: number }>([[at(mine), { state: at(mine), tick: 0, times: 1 }]]);
+  const run: SlowRun = { pace, slow, ticks: 0, takeTicks: 0, setBacks: [], states: [], never: [], offRoute: [], endedIn: '', takeEndedIn: '', stoppedBy: null, refused: 0 };
+  let [k, owed, after, hold] = [0, 0, 0, 0];
+  let last: { id: string; times: number } | null = null;
+  const most = Math.ceil((inputs.length / pace) * 4) + SLOW.afterTicks;
+  while (run.ticks < most) {
+    const walks = k < inputs.length && (inputs[k].move.forward !== 0 || inputs[k].move.right !== 0);
+    if (hold > 0) hold--;
+    else owed += slow === 'stands' && walks ? 1 : pace;
+    if (owed >= 1 && k < inputs.length) {
+      owed -= 1;
+      const from = at(take);
+      take = stepState(world, take, inputs[k]).state;
+      k++;
+      run.takeTicks++;
+      takeStates.add(at(take));
+      if (at(take) !== from) cameTo.set(at(take), { k, state: take });
+    } else if (k >= inputs.length) {
+      if (at(mine) === at(take) || after++ >= SLOW.afterTicks) break;
+    }
+    const given = inputs[Math.min(inputs.length - 1, Math.max(0, k - 1))];
+    const was = at(mine);
+    const stepped = stepState(world, mine, follower.inputs(mine, take, given, inputs[Math.min(inputs.length - 1, k + PERSON.aheadTicks)]));
+    mine = stepped.state;
+    run.ticks++;
+    run.refused += stepped.events.filter((e) => e.kind === 'refused').length;
+    if (at(mine) !== was) {
+      const had = stood.get(at(mine));
+      if (had) had.times++;
+      else {
+        stood.set(at(mine), { state: at(mine), tick: mine.tick, times: 1 });
+        last = null;
+      }
+    }
+    for (const e of stepped.events) {
+      if (e.kind !== 'setBack') continue;
+      const from = cameTo.get(at(mine)) ?? null;
+      run.setBacks.push({ tick: mine.tick, id: e.id, cause: e.cause, inState: was, to: at(mine), takeFrom: from ? from.k : null });
+      if (from) [k, take] = [from.k, from.state];
+      last = last && last.id === e.id ? { id: e.id, times: last.times + 1 } : { id: e.id, times: 1 };
+      hold = last.times * SLOW.retryTicks;
+    }
+    if (last && last.times >= SLOW.sameSetBacks) {
+      run.stoppedBy = last.id;
+      break;
+    }
+  }
+  // The take's own end, whatever of it was stepped: played through for its last state.
+  const all = new Set<string>(takeStates);
+  let end = take;
+  for (let i = k; i < inputs.length; i++) {
+    end = stepState(world, end, inputs[i]).state;
+    all.add(at(end));
+  }
+  run.states = [...stood.values()];
+  run.endedIn = at(mine);
+  run.takeEndedIn = at(end);
+  run.never = [...all].filter((id) => !stood.has(id));
+  run.offRoute = [...stood.keys()].filter((id) => !all.has(id));
+  return run;
+}
+
+/** The lines of the slower person's run, for the command. */
+export function slowLines(run: SlowRun, hz: number): string[] {
+  const secs = (ticks: number) => (ticks / hz).toFixed(1);
+  const by = new Map<string, number>();
+  for (const s of run.setBacks) by.set(`${s.id} (cause ${s.cause}), in \`${s.inState}\`, put in \`${s.to}\``, (by.get(`${s.id} (cause ${s.cause}), in \`${s.inState}\`, put in \`${s.to}\``) ?? 0) + 1);
+  const lines = [
+    `walk: person: at ${run.pace} of the take's pace${run.slow === 'stands' ? ' where the take stands (where it walks, at its pace)' : ''}: ${run.ticks} ticks of his (${secs(run.ticks)} s), ${run.takeTicks} of the take's; he ended in \`${run.endedIn}\`, the take ends in \`${run.takeEndedIn}\`${run.stoppedBy ? `; the run stopped: set back ${SLOW.sameSetBacks} times in a row by ${run.stoppedBy}` : ''}.`,
+    `walk: person: at ${run.pace}${run.slow === 'stands' ? ' where the take stands' : ''}: set back ${run.setBacks.length} times${run.setBacks.length ? ':' : '.'}`,
+    ...[...by].map(([what, times]) => `walk: person: at ${run.pace}${run.slow === 'stands' ? ' where the take stands' : ''}:   ${times} times by ${what}`),
+    ...run.setBacks.map((s) => `walk: person: at ${run.pace}${run.slow === 'stands' ? ' where the take stands' : ''}:   tick ${s.tick} (${secs(s.tick)} s): ${s.id}, in \`${s.inState}\`, put in \`${s.to}\``),
+    `walk: person: at ${run.pace}${run.slow === 'stands' ? ' where the take stands' : ''}: states of the take he never stood in: ${run.never.join(', ') || 'none'}.`,
+    `walk: person: at ${run.pace}${run.slow === 'stands' ? ' where the take stands' : ''}: states he stood in that the take never does: ${run.offRoute.join(', ') || 'none'}.`,
+    `walk: person: at ${run.pace}${run.slow === 'stands' ? ' where the take stands' : ''}: refused by the table ${run.refused} times.`,
+  ];
+  return lines;
+}
+

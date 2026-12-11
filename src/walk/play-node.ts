@@ -10,7 +10,7 @@ import { logRunOf } from './logline.ts';
 import { logLists, logRunVerdictOf, logVerdictOf, logWorldOf, type LogList, type LogRunVerdict, type LogVerdict } from './loglists.ts';
 import type { InputList } from './inputs.ts';
 import { linesOf, playList, readList, reportOf, takeOf } from './play.ts';
-import { personFollows, personLines, type PersonLacks, type PersonRun } from './person.ts';
+import { personFollows, personLines, slowLines, slowPersonFollows, type PersonLacks, type PersonRun, type SlowRun } from './person.ts';
 import { setBackLists, verdictOf, type SetBackList, type SetBackVerdict } from './setbacklists.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeWorld, stillInputs } from './state.ts';
@@ -220,3 +220,16 @@ export function runPerson(root: string, file: string, lacks: PersonLacks = {}, w
   lines.push(`walk: person: ${lists.filter((l) => l.verdict === 'PASS').length} of ${lists.length} held (the whole take${withLists ? ', the set-back lists, the escape lists' : ''}): ${verdict}.`);
   return { run, lines, inputsSha256: createHash('sha256').update(bytes).digest('hex'), lists, verdict };
 }
+
+/**
+ * A slower person beside the whole take (./person.ts, slowPersonFollows): PASS where he ends where the take ends.
+ */
+export function runSlowPerson(root: string, file: string, pace: number, slow: 'all' | 'stands' = 'all'): { run: SlowRun; lines: string[]; inputsSha256: string; verdict: 'PASS' | 'FAIL' } {
+  const world = escapeWorld(root);
+  const bytes = readFileSync(resolve(root, file));
+  const list = readList(JSON.parse(bytes.toString('utf8')));
+  const played = playList(world, list);
+  const run = slowPersonFollows(world, played.state.seed, list.preset, played.inputs, pace, slow);
+  return { run, lines: slowLines(run, Math.round(1 / world.tickSeconds)), inputsSha256: createHash('sha256').update(bytes).digest('hex'), verdict: run.endedIn === run.takeEndedIn && run.stoppedBy === null ? 'PASS' : 'FAIL' };
+}
+
