@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch96 is on `main`; batch97 is not cut.
+- Open step: batches: batch97 is on `main`; batch98 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3092,6 +3092,7 @@ none
 - Dec 11, 2026, 1:51 AM MT: Recorded: Decisions lines for 92 and 93. Removed on the word of the lead of 1:47 AM: the stray build /dev/shm/dist-gate4-0119, 697 files, 340 MB freed on the memory disk.
 - Dec 11, 2026, 2:58 AM MT: Landed, by addendum 019: batch 95, agent/scenes-far-gap-round 6b0963ac3 merged into main: far's part mend of the round door's last gap: a round near end of the steering side; door-side headings not mended
 - Dec 11, 2026, 2:58 AM MT: Landed, by addendum 019: batch 96, agent/hero-sunken 1f17c4e74 merged into main: hero's sunken head, broken plank and pale roots under the flooded room's water as built pieces, first pass, unjudged
+- Dec 11, 2026, 2:59 AM MT: Landed, by addendum 019: batch 97, agent/tools-hint-cite 3ce39078c merged into main: tools' comment in hint-once.test.ts cites the lead's ruling lead-2350 item 3; comment lines only, no case touched
 
 ## From planning (Dec 1, 2026)
 
