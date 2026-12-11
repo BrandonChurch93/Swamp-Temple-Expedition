@@ -1,0 +1,25 @@
+PLACE logrun.sill {"kind":"box","centre":[0,1.7000000000000002,-0.6],"size":[3.7,4,0.8],"turnYDeg":0}
+PLACE logrun.logs {"kind":"box","centre":[0,1.7000000000000002,-4.35],"size":[3.7,4,6.7],"turnYDeg":0}
+PLACE logrun.cut1 {"kind":"box","centre":[0,1.7000000000000002,-0.6],"size":[3.7,4,0.8],"turnYDeg":0}
+PLACE logrun.logs1 {"kind":"box","centre":[0,1.7000000000000002,-4.35],"size":[3.7,4,6.7],"turnYDeg":0}
+PLACE logrun.cut2 {"kind":"box","centre":[0,1.7000000000000002,-0.6],"size":[3.7,4,0.8],"turnYDeg":0}
+PLACE logrun.logs2 {"kind":"box","centre":[0,1.7000000000000002,-4.35],"size":[3.7,4,6.7],"turnYDeg":0}
+PLACE logrun.past {"kind":"box","centre":[0,1.7000000000000002,-10.35],"size":[3.7,4,5.3],"turnYDeg":0}
+ACT {"id":"gate.open:walk","area":"4","from":"gate.open","verb":"walk","to":"logrun.sill","by":"walker"}
+ACT {"id":"logrun.sill:cut:rope","area":"5","from":"logrun.sill","verb":"cut","to":"logrun.cut1","by":"walker","thing":"rope","needs":{"inHand":["machete"]},"cues":["H04","H10"]}
+ACT {"id":"logrun.sill:go","area":"5","from":"logrun.sill","verb":"go","to":"logrun.logs","by":"walker"}
+ACT {"id":"logrun.logs:go","area":"5","from":"logrun.logs","verb":"go","to":"logrun.past","by":"walker"}
+ACT {"id":"logrun.logs:caught","area":"5","from":"logrun.logs","verb":"caught","to":"logrun.sill","by":"danger"}
+ACT {"id":"logrun.cut1:cut:rope","area":"5","from":"logrun.cut1","verb":"cut","to":"logrun.cut2","by":"walker","thing":"rope","needs":{"inHand":["machete"]},"cues":["H04","H10"]}
+ACT {"id":"logrun.cut1:go","area":"5","from":"logrun.cut1","verb":"go","to":"logrun.logs1","by":"walker"}
+ACT {"id":"logrun.logs1:go","area":"5","from":"logrun.logs1","verb":"go","to":"logrun.past","by":"walker"}
+ACT {"id":"logrun.logs1:caught","area":"5","from":"logrun.logs1","verb":"caught","to":"logrun.cut1","by":"danger"}
+ACT {"id":"logrun.cut2:cut:rope","area":"5","from":"logrun.cut2","verb":"cut","to":"logrun.cut3","by":"walker","thing":"rope","needs":{"inHand":["machete"]},"cues":["H04","H10"]}
+ACT {"id":"logrun.cut2:go","area":"5","from":"logrun.cut2","verb":"go","to":"logrun.logs2","by":"walker"}
+ACT {"id":"logrun.logs2:go","area":"5","from":"logrun.logs2","verb":"go","to":"logrun.past","by":"walker"}
+ACT {"id":"logrun.logs2:caught","area":"5","from":"logrun.logs2","verb":"caught","to":"logrun.cut2","by":"danger"}
+ACT {"id":"logrun.cut3:walk","area":"5","from":"logrun.cut3","verb":"walk","to":"logrun.past","by":"walker"}
+ACT {"id":"logrun.past:walk","area":"5","from":"logrun.past","verb":"walk","to":"roots.curtains","by":"walker"}
+SETBACK {"id":"The spiked logs","area":"5","cause":1,"what":"a swinging log","cue":"U03","cues":["U03","U05"],"obstacle":["logrun.logs"],"to":"logrun.sill","point":[0,0,-0.6],"pointUnit":"logrun"}
+SETBACK {"id":"The spiked logs","area":"5","cause":1,"what":"a swinging log","cue":"U03","cues":["U03","U05"],"obstacle":["logrun.logs1"],"to":"logrun.cut1","point":[0,0,-0.6],"pointUnit":"logrun"}
+SETBACK {"id":"The spiked logs","area":"5","cause":1,"what":"a swinging log","cue":"U03","cues":["U03","U05"],"obstacle":["logrun.logs2"],"to":"logrun.cut2","point":[0,0,-0.6],"pointUnit":"logrun"}

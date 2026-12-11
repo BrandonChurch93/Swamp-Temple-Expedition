@@ -1,0 +1,355 @@
+{
+ "afterFirstCut": {
+  "tick": 14253,
+  "at": "logrun.cut1",
+  "feet": [
+   -0.001,
+   0,
+   -0.606
+  ],
+  "yaw": 3.614,
+  "hand": [
+   0.171,
+   1.336,
+   -0.916
+  ],
+  "holds": "machete",
+  "down": [
+   0
+  ],
+  "aim": {
+   "yawDeg": 5.52,
+   "pitchDeg": 3.719999999999823,
+   "reachM": 0.3
+  }
+ },
+ "mode": "new",
+ "places": [
+  [
+   "logrun.sill",
+   -0.2,
+   -1
+  ],
+  [
+   "logrun.logs",
+   -1,
+   -7.7
+  ],
+  [
+   "logrun.cut1",
+   -0.2,
+   -3
+  ],
+  [
+   "logrun.logs1",
+   -3,
+   -7.7
+  ],
+  [
+   "logrun.cut2",
+   -0.2,
+   -5
+  ],
+  [
+   "logrun.logs2",
+   -5,
+   -7.7
+  ],
+  [
+   "logrun.past",
+   -7.7,
+   -13
+  ]
+ ],
+ "faced": "faced",
+ "side": 47,
+ "atWall": {
+  "tick": 14314,
+  "at": "logrun.cut1",
+  "feet": [
+   1.009,
+   0,
+   -0.736
+  ],
+  "yaw": 0.014,
+  "hand": [
+   1.201,
+   1.336,
+   -1.034
+  ],
+  "holds": "machete",
+  "down": [
+   0
+  ],
+  "aim": {
+   "yawDeg": 5.52,
+   "pitchDeg": 3.719999999999823,
+   "reachM": 0.3
+  }
+ },
+ "walkedTicksB": 98,
+ "besideLog1": {
+  "tick": 14413,
+  "at": "logrun.cut1",
+  "feet": [
+   1.009,
+   0,
+   -2.859
+  ],
+  "yaw": 0.014,
+  "hand": [
+   1.2,
+   1.336,
+   -3.157
+  ],
+  "holds": "machete",
+  "down": [
+   0
+  ],
+  "aim": {
+   "yawDeg": 5.52,
+   "pitchDeg": 3.719999999999823,
+   "reachM": 0.3
+  }
+ },
+ "rope 2: from beside the fallen first log, in logrun.cut1": {
+  "stateBefore": "logrun.cut1",
+  "statesDuring": [
+   "logrun.cut1",
+   "logrun.cut2"
+  ],
+  "reachM": {
+   "was": 0.3,
+   "most": 0.9,
+   "least": 0.3
+  },
+  "handFarthest": {
+   "hand": [
+    1.236,
+    1.307,
+    -3.758
+   ],
+   "aim": {
+    "yawDeg": -0.4800000000000004,
+    "pitchDeg": 3.719999999999823,
+    "reachM": 0.9
+   },
+   "feet": [
+    1.009,
+    0,
+    -2.859
+   ]
+  },
+  "handHighestY": 2.232,
+  "ropesLeft": [
+   {
+    "id": "logrun.spiked-log-3",
+    "nearestZ": -5.4,
+    "lowestY": 1.375
+   }
+  ],
+  "handShortOfNearestRopeM": 1.642,
+  "bladeAndGripM": 0.5900000000000001,
+  "events": {
+   "cue": 5,
+   "table logrun.cut1:cut:rope {\"kind\":\"mechanism\",\"id\":\"Spiked logs on ropes\",\"area\":\"5\"}": 1,
+   "table logrun.cut1:cut:rope {\"kind\":\"moved\",\"from\":\"logrun.cut1\",\"to\":\"logrun.cut2\"}": 1,
+   "touch": 73
+  },
+  "end": {
+   "tick": 17582,
+   "at": "logrun.cut2",
+   "feet": [
+    1.009,
+    0,
+    -2.859
+   ],
+   "yaw": 0.014,
+   "hand": [
+    1.296,
+    0.453,
+    -2.899
+   ],
+   "holds": "machete",
+   "down": [
+    0,
+    1
+   ],
+   "aim": {
+    "yawDeg": -59,
+    "pitchDeg": -85,
+    "reachM": 0.9
+   }
+  }
+ },
+ "afterSweep2": {
+  "tick": 17582,
+  "at": "logrun.cut2",
+  "feet": [
+   1.009,
+   0,
+   -2.859
+  ],
+  "yaw": 0.014,
+  "hand": [
+   1.296,
+   0.453,
+   -2.899
+  ],
+  "holds": "machete",
+  "down": [
+   0,
+   1
+  ],
+  "aim": {
+   "yawDeg": -59,
+   "pitchDeg": -85,
+   "reachM": 0.9
+  }
+ },
+ "faced3": "faced",
+ "walkedTicksC": 90,
+ "besideLog2": {
+  "tick": 17676,
+  "at": "logrun.cut2",
+  "feet": [
+   1.008,
+   0,
+   -4.852
+  ],
+  "yaw": 0.014,
+  "hand": [
+   1.296,
+   0.453,
+   -4.893
+  ],
+  "holds": "machete",
+  "down": [
+   0,
+   1
+  ],
+  "aim": {
+   "yawDeg": -59,
+   "pitchDeg": -85,
+   "reachM": 0.9
+  }
+ },
+ "rope 3: from beside the fallen second log, in logrun.cut2": {
+  "stateBefore": "logrun.cut2",
+  "statesDuring": [
+   "logrun.cut2"
+  ],
+  "reachM": {
+   "was": 0.9,
+   "most": 0.9,
+   "least": 0.3
+  },
+  "handFarthest": {
+   "hand": [
+    1.243,
+    1.05,
+    -5.701
+   ],
+   "aim": {
+    "yawDeg": -1,
+    "pitchDeg": -13,
+    "reachM": 0.9
+   },
+   "feet": [
+    1.008,
+    0,
+    -4.852
+   ]
+  },
+  "handHighestY": 1.233,
+  "ropesLeft": [
+   {
+    "id": "logrun.spiked-log-3",
+    "nearestZ": -5.4,
+    "lowestY": 1.375
+   }
+  ],
+  "handShortOfNearestRopeM": -0.301,
+  "bladeAndGripM": 0.5900000000000001,
+  "events": {
+   "touch": 75
+  },
+  "end": {
+   "tick": 20845,
+   "at": "logrun.cut2",
+   "feet": [
+    1.008,
+    0,
+    -4.852
+   ],
+   "yaw": 0.014,
+   "hand": [
+    1.296,
+    0.453,
+    -4.893
+   ],
+   "holds": "machete",
+   "down": [
+    0,
+    1
+   ],
+   "aim": {
+    "yawDeg": -59,
+    "pitchDeg": -85,
+    "reachM": 0.9
+   }
+  }
+ },
+ "afterSweep3": {
+  "tick": 20845,
+  "at": "logrun.cut2",
+  "feet": [
+   1.008,
+   0,
+   -4.852
+  ],
+  "yaw": 0.014,
+  "hand": [
+   1.296,
+   0.453,
+   -4.893
+  ],
+  "holds": "machete",
+  "down": [
+   0,
+   1
+  ],
+  "aim": {
+   "yawDeg": -59,
+   "pitchDeg": -85,
+   "reachM": 0.9
+  }
+ },
+ "faced4": "faced",
+ "walkedTicksD": 3000,
+ "end": {
+  "tick": 23849,
+  "at": "logrun.cut2",
+  "feet": [
+   0,
+   0,
+   -1.38
+  ],
+  "yaw": 0,
+  "hand": [
+   0.287,
+   0.453,
+   -1.42
+  ],
+  "holds": "machete",
+  "down": [
+   0,
+   1
+  ],
+  "aim": {
+   "yawDeg": -59,
+   "pitchDeg": -85,
+   "reachM": 0.9
+  }
+ }
+}

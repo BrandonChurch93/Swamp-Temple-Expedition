@@ -1,0 +1,3 @@
+old {"ticks":41152,"sha256":"620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700","moves":[[14095,"logrun.sill",-0.202],[14431,"logrun.cut1",-0.84],[15170,"logrun.logs1",-1.013],[15506,"logrun.past",-7.717],[16018,"roots.curtains",-13.002]],"setBacks":0,"stoppedAt":null,"acts":77,"of":77}
+new {"ticks":41152,"sha256":"620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700","moves":[[14095,"logrun.sill",-0.202],[14431,"logrun.cut1",-0.84],[15270,"logrun.logs1",-3.009],[15506,"logrun.past",-7.717],[16018,"roots.curtains",-13.002]],"setBacks":0,"stoppedAt":null,"acts":77,"of":77}
+SAME true
