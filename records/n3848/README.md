@@ -1,50 +1,54 @@
-# The round door's last gap for a person who holds W (note n3848; written 8:08 PM MT, Dec 10)
+# The round door's last gap for a person who holds W: the kerb on the lead's five terms (notes n3848, n3876, n3889; written 8:58 PM MT, Dec 10)
 
-The job (the deputy, n3848, 7:34 PM MT): "By node with the desktop's own device, keys alone: reproduce it, then the simplest mend that lets a person who holds W get through the gap from anywhere he can come to it (a wider take of his middle, or the gap's sides steering him in). If it needs a new config number, name it; hand in alone."
+The first hand-in (head 5a1215b36, the number at 0.9) is in `README-first-hand-in-5a1215b36.md`. It must not land: on it `src/walk/escapelists.test.ts` is red (`lists1.*`, RC 1, 8:22 PM MT; my slip, the case was not run before that hand-in).
 
-**The hand-in: branch `agent/scenes-far-gap`, head `5a1215b366c6bba0d8866ef9f1439839a92a3eb0`** (main `8d45e1c6f628b6bda50fb55153286c49f1ad95a8` merged in, never rebased; two commits of mine, 48fdcca1b and 59b20e584). Three files: `src/scenes/escape/system.ts`, `src/scenes/escape/gap.test.ts` (new), `config/showcase.json` (one new number and its note).
+**The hand-in: branch `agent/scenes-far-gap`, head `de6982b9ca2db1f87a3cd706f1dac544da155094`** (main `0c14344736e74a5e2befee0e0e9b37a549d215a2` merged in, never rebased). Against main three files: `config/showcase.json` (M: one new number and its note), `src/scenes/escape/system.ts` (M), `src/scenes/escape/gap.test.ts` (A). No old case is changed; `world/` is untouched.
 
-## Reproduced (MEASURED, by node; `red1.*`, main 08b79011c with the new case alone)
+## Three things the lead must rule on (each MEASURED)
 
-The desktop's own device (`src/capture/desktop.ts`), W down and no other key, no move of the mouse, the table at the state in which the door follows the walker. From 44 free places 0.1 m apart across the way, on the lines 1.2 m and 0.75 m inside the door's middle: **through 0, stood 44** after 1,200 ticks (20 s) each, set back 0; he ends at z -0.513 against the door's flat face at the x he came with. The way the log run leaves him lies x -1.05 to 1.05; the gap takes his middle only x -1.30 to -1.20: nobody who walks straight comes within it.
+1. **Term 4, walk's lists.** `src/walk/escapelists.test.ts` is green and unchanged (11 cases), and so are `person.test.ts` and `setbacklists.test.ts`. But 22 of walk's 36 escape lists do not end tick for tick as they did: the 21 round-door lists run 9 to 12 ticks longer and `keeps moving room 6 share 0.25` runs 35 ticks longer (`before3.lists.lines.txt` on main 0c1434473 against `hand5.lists.lines.txt` on the head; the other 14 lists are equal in ticks, inputs, events and last state). Walk's walkers head slantwise for the gap's middle and, by the gap, walk along the door's face itself; the kerb's near end stands 0.1 m before that face, 0.225 m beside the gap's line, and they go round it. REASONED, not measured: no solid that steers a straight walker into the gap can stand clear of them, since it must stand before the face beside the gap, where they walk. The performer's whole take is equal in all six sums (`before3.sums.lines.txt`, `hand5.sums.lines.txt`, `cmp`).
+2. **Term 1, "once the door has rolled shut".** The escape hands the kerb all through the one state `escape.logrun` (`shutRows(world).follows`), in which the door rolls shut as he comes: the escape's `moving` is given its own slot and not the gate's, so it cannot read how far the door has rolled. What the case holds instead: no body 1 m inside (`units.gate.build.shut.atGapInsideM`, from where the door stands at its last gap) is within half a body of the kerb, anywhere across. So a body meets it only once the door stands at its last gap.
+3. **Term 5, "S walks back out".** From 309 of 309 places of the corridor's width on his ways with W, S alone walks him back out 1.2 m inside. Behind the end of the corridor's wall, in the gap's own lane (the pocket beside the gap, 71 places), S alone brings him out from 2 and stands him against the end of the corridor's wall from 69, with the kerb and without it alike, place for place (the case asserts they are equal): that is main's, not the kerb's. W takes him through from every one of them.
 
-Cause (MEASURED by reading `src/walk/state.ts`, `moved` and `along`): the walk slides a body along the thing that stopped it only by the part of his move that lies along its sides; straight at a flat face that part is 0.
+## The kerb now
 
-## The mend (in my folder; the gate's and the walk's files are as they were)
+`units.escape.build.gapSteerInM` = **0.45** (THE NEW CONFIG NUMBER, with its note; it was 0.9 in the first hand-in). One unseen solid, `escape.gapSteer` (`solid: true, touch: false`), low: from a step's rise under the floor to 0.45 m over it. Its near end lies 0.225 m beside the gap's line and 0.1 m before the door's inner face; it runs the door's length (2.6 m) across to 0.45 m before the face. At 0 `gapSteer` gives null and the escape hands nothing. A stand-in; nothing is drawn of it.
 
-While the escape's slot stands in `shutRows(world).follows`, the escape hands the walk one unseen solid, `escape.gapSteer` (`solid: true, touch: false`): a low slanted kerb before the door's inner face. Its near end lies 0.225 m beside the gap's line (x -1.025) and a quarter of a body's width (0.1 m) before the face; it runs the door's length (2.6 m) across, to **`units.escape.build.gapSteerInM` = 0.9 m** (THE NEW CONFIG NUMBER, with its note) before the face at its far end. It stands from a step's rise under the floor to 0.45 m over it. A body that walks at the door meets the slant, slides along it to the gap, rounds the near end and goes through. Nothing is drawn of it. The gap is 0.5 m as it was; `world/layout.json` is as it was.
+## The five terms, each with its case (all in `src/scenes/escape/gap.test.ts`; `hand5.*`, RC 0)
 
-## Proved (MEASURED; `hand4.*` on the head 5a1215b36: RC 0, 7 files, 105 cases, 8:03:58 to 8:07:08 PM MT)
+1. Only in the escape once the door has rolled shut: "term 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap". MEASURED: 72 states of the table, the side in `escape.logrun` alone; 10 presets, in none of them; see 2 above.
+2. `world/layout.json` untouched: "term 2: the side is no thing of world/layout.json, and the ground of the world is as it is without it"; and `git diff --name-status origin/main...HEAD` names no file under `world/`.
+3. At 0 all as before: "term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood".
+4. No old case changed: the diff names one new test file and no other. The performer's take: six sums equal. Walk's lists: see 1 above.
+5. Nobody is held: "takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere" (44 of 44 through, at most 866 ticks, 14.4 s, from x 1.05 z -1.35); "takes him through from every free place 0.01 m apart beside the gap's line…" (35 of 35, at most 136 ticks, the creatures' 0.08 m among them); "term 5: nobody is held: …" (22 ways, 380 places; see 3 above).
 
-- `gap.test.ts`, 4 cases: 32 of 32 free places 0.1 m apart on the two lines through, set back 0, at most 535 ticks (8.9 s, from the far wall, x 1.05); 35 of 35 free places 0.01 m apart close before the door (from 0.04 m on the jamb's side to 0.30 m on the door's side of the line, the creatures' 0.08 m among them) through, at most 84 ticks; on the gap's line he walks through in the same ticks with the side and without it; a copy of the escape without the side is caught (44 of 44 stand).
-- The escape's `slow`, `escape`, `door`, `sinking` cases and `src/scenes/gate/gate.test.ts`: green.
-- **The performer's whole take is as it was**: its six sums (inputs, events, the escape's slot at every tick, the walker at every tick, the last state; 41,152 ticks, 77 of 77 acts, 887 events) are equal on main 930c193f2 (`before1.sums.lines.txt`) and on the head (`hand4.sums.lines.txt`, `cmp`). His way keeps 0.2257 m at least from the side in the plan (the `N3848 PATH` line of `hand2.raw.log`, the near end where it is now; lowering the side moved nothing in the plan).
-- `npx tsc --noEmit` RC 0 and `node tools/parts.mjs --check` RC 0 on 5a1215b36 (`tsc3.log`, `parts3.log`).
+Also: "leaves the gap as it was" (on the gap's line the same ticks with and without); "fails on a broken copy" (without the side 44 of 44 stand).
 
-## What went wrong on the way (MEASURED)
+## Why 44 places became 32
 
-1. `green1` RED (RC 1): my first mend handed the side only before the boat had left its landing; in the door's state the boat has long left. Mended; `green2` green.
-2. `hand1` green, but the take's sums differed from main's (`hand1.sums.lines.txt`: 41,158 ticks): the side, then as high as the door and 0.25 m before the face at its near end, stood in the take's way (least gap 0.1548 m, `path1`). Near end drawn back to 0.1 m before the face: `hand2`, ticks, events, slot and last state equal, inputs and the walker's ticks not (the performer reads every solid of a tick with his eyes and hands, `src/perform/performer.ts` `solids`, `gapAt`; `src/perform/route.ts` `thingsToSee`). The side made a low kerb: `hand3`, `hand4`, all six sums equal.
+In the first hand-in the kerb, at 0.9 m, stood over 12 of the 44 places the case starts from, and the case counted only the places free of it (32 of 32; without the side 44 of 44: `hand4.raw.log`). Now the kerb stands at none of them, and the first case asserts that the places with the side are the same 44 as without it.
+
+## Near's case (note n3889: "Far's guide, when it comes, leaves this case green and unchanged")
+
+`src/scenes/logrun/sidestep.test.ts` is not on main yet. Taken unchanged from `agent/scenes-near-sidestep` 764ea43ac and laid in the tree for the run, untracked, then moved out: green on main 0c1434473 (`before3`, 3 cases) and green on the head (`hand5`, 3 cases).
+
+## Walk's reading (note n3889, STATED by walk) beside mine
+
+Walk: `roundDoorOf` reads as the door the moving solid nearest beyond the walls' end at body height, by no name. MEASURED by reading `src/walk/escapelists.ts`: it takes only boxes that are not turned (`turnYDeg === 0`); the kerb is a turned box, so it is not read as the door. With the number at 0.45 the lists' test is green and the lists number 36 as on main (21 at the round door). The first hand-in's red was the kerb's far end, at 0.9 m, reaching the end of the corridor's walls where the lists' walkers stand ("a walker does not come down the log run along its logged line turned round").
+
+## The runs since the first hand-in (all in `out/work/wt-far2`, one worker; `.head` (WHO, HEAD, COMMAND), `.raw.log`, `.end` (RC))
+
+- `lists1`: head 5a1215b36, 8:22:26 to 8:22:37 PM MT, RC 1: `src/walk/escapelists.test.ts` red, 11 cases skipped.
+- `lists2`: head ea419acb5 with the rework not yet committed, 8:27:25 to 8:30:01 PM MT, RC 1: escapelists green (11); my new term-1 case red on a line of its own that was wrong (it asked for as many presets as states: 10 against 72). The line now asks for more than none.
+- `lists3`: the same tree, 8:30:23 to 8:31:23 PM MT, RC 0, 8 cases.
+- `before2`: main 9ebc9653a, 8:32:38 to 8:34:11 PM MT, RC 0: the take's sums and the lists' sums.
+- `before3`: main 0c1434473, 8:43:46 to 8:45:22 PM MT, RC 0: the same sums (equal to `before2`) and near's case.
+- `hand5`: head de6982b9c, 8:46:12 to 8:55:10 PM MT, RC 0, 12 files, 136 cases: gap, the escape's `slow`, `escape`, `door`, `sinking`, `src/scenes/gate/gate.test.ts`, walk's `escapelists`, `person`, `setbacklists`, near's `sidestep`, the two scratch sums.
+- `npx tsc --noEmit` RC 0 (`tsc4.log`) and `node tools/parts.mjs --check` RC 0 (`parts4.log`) on de6982b9c.
 
 ## UNKNOWN
 
-- On a page, with a live clock: not run (the page is creatures' measure; mine is by node with the same device).
-- How it feels: he is stopped by nothing he can see about 1 m before the door's face at the far wall (by the numbers: the kerb's face lies 0.74 m before the door's face at x 1.05, and half a body more) and drifts sideways at 0.16 m/s in the log run's last metre and 0.31 m/s past it (MEASURED `probe1`, on the side as it then stood, a little flatter; why the two speeds differ, not looked for). His eye judges; a stand-in.
-- A walker who comes to the door with the view turned, or with A or D: not measured; the kerb only ever adds a slide toward the gap, and the gap's line is clear of it.
+- On a page, with a live clock: not run by me.
+- How it feels: he is stopped by nothing he can see up to 0.45 m and half a body before the door and drifts sideways to the gap; from the far wall it takes 14.4 s. His eye judges; a stand-in.
+- A walker who comes with the view turned, or with A or D beside W: not measured.
 - No other suite than the cases named was run.
-
-## The runs (all in `out/work/wt-far2`, one worker; each has `.head` (WHO, HEAD, COMMAND), `.raw.log`, `.end` (RC))
-
-- `red1`: head 08b79011c, 7:44:14 PM MT to 7:44:52 PM MT, RC 1, ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
-Tests 1 failed | 2 passed (3).
-- `green1`: head 08b79011c, 7:45:42 PM MT to 7:46:21 PM MT, RC 1, ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
-Tests 1 failed | 2 passed (3).
-- `green2`: head 08b79011c, 7:46:47 PM MT to 7:47:17 PM MT, RC 0, Tests 3 passed (3).
-- `green3`: head 08b79011c, 7:48:45 PM MT to 7:49:14 PM MT, RC 0, Tests 4 passed (4).
-- `probe1`: head 08b79011c, 7:49:57 PM MT to 7:50:08 PM MT, RC 0, Tests 1 passed (1).
-- `hand1`: head 72651d829, 7:51:36 PM MT to 7:54:51 PM MT, RC 0, Tests 105 passed (105).
-- `before1`: head 930c193f2, 7:55:06 PM MT to 7:55:53 PM MT, RC 0, Tests 1 passed (1).
-- `path1`: head 72651d829, 7:56:33 PM MT to 7:57:18 PM MT, RC 0, Tests 1 passed (1).
-- `hand2`: head 72651d829, 7:58:06 PM MT to 7:59:55 PM MT, RC 0, Tests 6 passed (6).
-- `hand3`: head 72651d829, 8:01:56 PM MT to 8:03:06 PM MT, RC 0, Tests 5 passed (5).
-- `hand4`: head 5a1215b36, 8:03:58 PM MT to 8:07:08 PM MT, RC 0, Tests 105 passed (105).

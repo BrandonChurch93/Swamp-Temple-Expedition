@@ -1,0 +1,33 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/logrun/sidestep.test.ts[2m > [22m[2mthe dead logs on the way out, by a person's keys alone[2m > [22m[2mW to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back
+[22m[39mSIDESTEP KeyD: at the log [0.000, 0.000, -7.402] in escape.logrun at tick 509, 0 set-backs; aside [-0.898, 0.000, -7.402] in escape.logrun at tick 616, 0 set-backs; then W: [-0.898, 0.000, -0.520] in escape.logrun at tick 1217, 0 set-backs
+
+[90mstdout[2m | src/scenes/logrun/sidestep.test.ts[2m > [22m[2mthe dead logs on the way out, by a person's keys alone[2m > [22m[2mand from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt
+[22m[39mSIDESTEP ON KeyD: [-1.288, -2.000, 23.488] in escape.flight at tick 2458, 0 set-backs
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/sidestep.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 3431[2mms[22m[39m
+     [33m[2m✓[22m[39m W to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back [33m 1532[2mms[22m[39m
+     [33m[2m✓[22m[39m and from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt [33m 1895[2mms[22m[39m
+[90mstdout[2m | tests/zz-n3848-lists.test.ts[2m > [22m[2mnote n3876: the sums of the walk's lists of the escape[2m > [22m[2mplays every list and writes its sums
+[22m[39mN3876 LISTS 36: stops 4, turns back 4, keeps moving 4, doorway 3, round door 21; all lines sha256 41b20719ac74dd1b3b5e7d946fe5a27e2c8fec978b6fb49973c54349395b11b4
+
+ [32m✓[39m [30m[43m others [49m[39m tests/zz-n3848-lists.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 42702[2mms[22m[39m
+     [33m[2m✓[22m[39m plays every list and writes its sums [33m 42700[2mms[22m[39m
+[90mstdout[2m | tests/zz-n3848-sums.test.ts[2m > [22m[2mnote n3848: the sums of the kept take[2m > [22m[2mplays the whole take and writes its sums
+[22m[39mN3848 SUMS ticks 41152 (watched 41152); acts 77 of 77; ended in `escape.away`; set-backs 0
+N3848 SUMS inputs sha256 4f325902a5c4c4f86242ff7793f8dd5b739eb53bc75a56e2109fa4d866d62a3f
+N3848 SUMS events sha256 989f6546f839332d7749b9cf1e43830e0486d733675657d78b75fdc0fc79b035 (887 events)
+N3848 SUMS the escape's slot at every tick sha256 69529c013fe911b1cdcdb8d1ffa96d843b5f8b5570b371aa07b2f077d838d5ec
+N3848 SUMS the walker at every tick sha256 3f958c7529f51554a2386e7ed996dc109882816a5a7e379551a3a93f2ffc2f69
+N3848 SUMS the last state sha256 77901a158d56f378b871a034841c4d6d958b3bab19739e601e96efeece370410
+
+ [32m✓[39m [30m[43m others [49m[39m tests/zz-n3848-sums.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 40928[2mms[22m[39m
+     [33m[2m✓[22m[39m plays the whole take and writes its sums [33m 40926[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 03:43:47
+[2m   Duration [22m 94.09s[2m (transform 1.18s, setup 0ms, import 6.10s, tests 87.06s, environment 0ms)[22m
+
