@@ -1,0 +1,21 @@
+WHO: hero_second_builder
+HEAD: 56bcec7074b44d5ec0342792d2e449c7ccc871ff (local branch HEAD; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-waters.test.ts src/scenes/causeway/sample/bed.test.ts --reporter=default
+started: 7:17:47 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/scenes/causeway/sample/bed.test.ts (5 tests) 404ms
+     ✓ is set at the foot of its own box, never scaled, its one file at every tier; the silt covers the whole plan under the box's top, lies at the top beside what stands in the water on it and under the laid heads, and the whole lies under the water; each broken copy is told  338ms
+ ✓  others  tests/scenes/hero-waters.test.ts (10 tests) 1674ms
+     ✓ is waded straight across and left dry behind, in every state of the heart  339ms
+     ✓ stands in the drawing once, the made file as a recorded stand-in at the base of the layout box  344ms
+     ✓ hinders no step: the open causeway is walked end to end, and the deck keeps the walker off the bed  486ms
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  14:17:48
+   Duration  3.26s (transform 1.50s, setup 0ms, import 2.88s, tests 2.08s, environment 0ms)
+
+RC: 0
+ended: 7:17:51 AM MT, Dec 11, 2026

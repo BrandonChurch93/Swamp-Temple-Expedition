@@ -1,0 +1,26 @@
+diff --git a/src/scenes/causeway/parts.json b/src/scenes/causeway/parts.json
+index 984efbb11..16cdc6e76 100644
+--- a/src/scenes/causeway/parts.json
++++ b/src/scenes/causeway/parts.json
+@@ -279,7 +279,7 @@
+       "id": "causeway.bed-beside-the-causeway",
+       "name": "Bed beside the causeway",
+       "method": "The places",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+         "by": "stand-in",
+         "files": [
+diff --git a/src/scenes/causeway/sample/head.ts b/src/scenes/causeway/sample/head.ts
+index ffb6d7334..872728d55 100644
+--- a/src/scenes/causeway/sample/head.ts
++++ b/src/scenes/causeway/sample/head.ts
+@@ -409,7 +409,7 @@ export const readsStandIn = (part: string, list: { parts: readonly { id: string;
+  */
+ export function bed(sources: WalkSources, name: string, tier?: string): BuiltModel {
+   const solid = solidOf(areaOf(sources, UNIT), name);
+-  return { ...headAt(sources, solid, () => bedRecord(name) as unknown as HeadRecord, tier), standIn: readsStandIn(partOf(UNIT, solid.name)) };
++  return { ...headAt(sources, solid, () => bedRecord(name) as unknown as HeadRecord, tier), standIn: false };
+ }
+ 
+ /**

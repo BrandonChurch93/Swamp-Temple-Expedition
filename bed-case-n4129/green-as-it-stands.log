@@ -1,0 +1,17 @@
+WHO: hero_second_builder
+HEAD: 95341ef7f6e7ad27ecdad5a85ab7a7dc2444d2d7 (local branch hero-bed-case; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/hero-waters.test.ts --reporter=default
+started: 7:28:33 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/scenes/hero-waters.test.ts (10 tests) 1111ms
+     ✓ hinders no step: the open causeway is walked end to end, and the deck keeps the walker off the bed  392ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  14:28:34
+   Duration  2.51s (transform 646ms, setup 0ms, import 1.23s, tests 1.11s, environment 0ms)
+
+RC: 0
+ended: 7:28:36 AM MT, Dec 11, 2026

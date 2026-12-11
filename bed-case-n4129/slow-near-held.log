@@ -1,0 +1,21 @@
+WHO: hero_second_builder
+HEAD: 56bcec7074b44d5ec0342792d2e449c7ccc871ff (local branch HEAD; tree 0 file(s) not committed)
+COMMAND: node_modules/.bin/vitest run tests/scenes/near-held.test.ts --reporter=default
+started: 7:25:08 AM MT, Dec 11, 2026
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/scenes/near-held.test.ts > a person who walks wrong in the near half > is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back
+near-held: 26 take-overs by 8 turns: {"on the way":36,"back on the way":160,"set back":12,"HELD":0}; the most steps aside or back in one: 3
+
+ ✓  others  tests/scenes/near-held.test.ts (3 tests) 120996ms
+     ✓ is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back  94168ms
+     ✓ the check can fail: with no W on the way back, the same person is held wherever he stood off the way  26822ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:25:09
+   Duration  135.28s (transform 836ms, setup 0ms, import 14.11s, tests 121.00s, environment 0ms)
+
+RC: 0
+ended: 7:27:24 AM MT, Dec 11, 2026

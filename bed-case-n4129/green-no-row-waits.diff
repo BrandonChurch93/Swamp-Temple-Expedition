@@ -1,0 +1,13 @@
+diff --git a/src/scenes/causeway/parts.json b/src/scenes/causeway/parts.json
+index 984efbb11..16cdc6e76 100644
+--- a/src/scenes/causeway/parts.json
++++ b/src/scenes/causeway/parts.json
+@@ -279,7 +279,7 @@
+       "id": "causeway.bed-beside-the-causeway",
+       "name": "Bed beside the causeway",
+       "method": "The places",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+         "by": "stand-in",
+         "files": [
