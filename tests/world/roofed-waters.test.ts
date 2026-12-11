@@ -6,7 +6,11 @@
 // as a stand-in; and its row reads built, by code, as ruling W3 asks of a water drawn so. Each case also shows a
 // broken copy failing: the sheet as the stand-in it was, and the row as it read.
 // A first pass, unjudged: no unit's number is touched and nothing here says a water is done. No value of the look
-// is read or moved. By node alone: no page, no picture.
+// is moved. The last case (the lead's term of Dec 11, 2026, 2:36 AM MT; the helper's note n4061) pins that each
+// room's sheet, as its scene hands it in, wears the look's water surface: for the eyes in the flooded room the look's
+// own record (src/world/water-drawn.ts) names it a built sheet drawn by the water of a room. By node alone: no page,
+// no picture.
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { builtWaterOf, faultsOf, standInsOf, waterSheetsOf, type DrawList, type StandIn } from '../../src/core/draw.ts';
@@ -19,6 +23,12 @@ import { mechanism as floodedMechanism, system as floodedSystem, UNIT as FLOODED
 import { drawing as sideroomDrawing } from '../../src/scenes/sideroom/draw.ts';
 import { mechanism as sideroomMechanism, system as sideroomSystem, UNIT as SIDEROOM } from '../../src/scenes/sideroom/system.ts';
 import { builtByCode, partsFaults, partsFileOf } from '../scenes/checks.ts';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import type { WorldPicture } from '../../src/core/standins.ts';
+import { areasOf, waterFactsOf } from '../../src/world/index.ts';
+import { readLook } from '../../src/world/look.ts';
+import { roomPartsOf } from '../../src/world/pool.ts';
+import { waterDrawnOf } from '../../src/world/water-drawn.ts';
 
 const sources = readWalkSources(resolve(__dirname, '..', '..'));
 const seed = sources.config.seed;
@@ -156,5 +166,37 @@ describe('the two waters under a roof are handed in as built sheets', () => {
     // And the other way: the row as it reads now, while the room draws the stand-in sheet it drew.
     const greyLists = lists.map((list) => withSheet(list, (s) => [asItWas(s)]));
     expect(partsFaults(unit, greyLists, file).filter((fault) => fault.startsWith(`${room.part} is drawn as a stand-in sheet of water`)).length).toBe(1);
+  });
+  it('each room\'s sheet, as its scene hands it in, wears the look\'s water surface: for the eyes in the flooded room the look records it built and drawn by the water of a room', () => {
+    const root = resolve(__dirname, '..', '..');
+    const config = readRawConfig(root) as unknown as { look: { file: string; lightGroups: string[] }; world: { layout: { path: string } }; engine: { standInRoundSidesCount: number } };
+    const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+    const layout = read(config.world.layout.path) as { areas: { id: string | number }[] };
+    const look = readLook(read(config.look.file), config.look.lightGroups, layout.areas.map((a) => String(a.id)));
+    const areas = areasOf(layout);
+    const facts = waterFactsOf(areas, look);
+    // The eyes in the flooded room, in the layout's area of that room (the place tests/world/built-rooms.test.ts reads it from).
+    const FLOODED_AREA = '7';
+    const eyes = [0, 0.4, -34];
+    const area = areas.find((a) => a.id === FLOODED_AREA)!;
+    expect(area).toBeDefined();
+    // The two rooms' own lists at rest, as the scenes hand them in: nothing is turned to another form here.
+    const rest = ROOMS.flatMap((room) => [...room.lists[0][1]]);
+    const partOf = (t: DrawList[number]): string | null => ('part' in t ? t.part : null);
+    const surfaceOf = (things: DrawList) => {
+      const parts = roomPartsOf({ things, eyes: { p: eyes, q: [0, 0, 0, 1] } } as unknown as WorldPicture, config.engine.standInRoundSidesCount, area, look.water.mirrorKeepUnderM);
+      return (part: string) => waterDrawnOf(things.filter((t) => waterSheetsOf([t]).length === 1 && partOf(t) === part), eyes, facts, parts).map((row) => ({ built: row.built, by: row.by }));
+    };
+    // The flooded room's sheet wears the look's water surface.
+    expect(surfaceOf(rest)(roomOf(FLOODED).part)).toEqual([{ built: true, by: 'the water of a room' }]);
+    // The side passage's sheet wears the look's water surface.
+    expect(surfaceOf(rest)(roomOf(SIDEROOM).part)).toEqual([{ built: true, by: 'the water of a room' }]);
+    // Broken copies: the sheet as the stand-in it was is not recorded built; the room with no sheet records none; eyes in no area of the layout have no room's water.
+    for (const room of ROOMS) {
+      const grey = rest.map((t) => (t.is === 'water' && t.part === room.part ? ({ ...t, is: 'standin', standIn: true } as unknown as StandIn) : t));
+      expect(surfaceOf(grey)(room.part), room.unit).toEqual([{ built: false, by: 'the water of a room' }]);
+      expect(surfaceOf(rest.filter((t) => partOf(t) !== room.part))(room.part), room.unit).toEqual([]);
+      expect(waterDrawnOf(rest.filter((t) => partOf(t) === room.part), [0, 500, 5000], facts, [room.part]).map((row) => row.by), room.unit).toEqual([null]);
+    }
   });
 });
