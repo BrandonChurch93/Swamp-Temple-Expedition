@@ -1,0 +1,16 @@
+#!/bin/bash
+# tests/core/site.test.mjs alone (the deputy's note n3886), on the plain tree but for its own build folder.
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+L=/dev/shm/hands-suite/logs-alone/site
+[ -e "$L.log" ] && { echo "log already there"; exit 6; }
+export TMPDIR=/dev/shm/hands-suite/tmp
+CMD="TMPDIR=$TMPDIR npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/site.test.mjs"
+S="$(TZ=America/Boise date '+%-I:%M:%S %p')"; echo "start $S" > $L.started
+FREE=$(df -BM --output=avail . | tail -1 | tr -d ' ')
+npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/site.test.mjs > $L.raw 2>&1; RC=$?
+E="$(TZ=America/Boise date '+%-I:%M:%S %p')"
+{ echo "WHO: hands_builder"; echo "HEAD: $(git rev-parse HEAD) (detached; main's head as fetched just before the start)"; echo "COMMAND: $CMD"; echo "RC: $RC"
+  echo "START: $S MT, Dec 10, 2026; END: $E MT (from the clock)"
+  echo "WHERE: the plain tree, out/work the real folder on disk; out/work/test-site alone a link into shared memory, the disk having $FREE free; TMPDIR in shared memory"
+  echo "--- raw output (colour codes taken out; lines cut at 600 characters) ---"; sed 's/\x1b\[[0-9;]*m//g' $L.raw | cut -c1-600; } > $L.log
+echo "end $E rc $RC" > $L.done

@@ -1,0 +1,19 @@
+WHO: hands_builder
+HEAD: 647e92188d6257e5beef7be650fa18f8a637ead0 (detached; main's head as fetched just before the start)
+COMMAND: npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/pictures.test.mjs
+RC: 0
+START: 9:56:51 PM MT, Dec 10, 2026; END: 9:56:55 PM MT (from the clock)
+WHERE: the plain tree, out/work the real folder on disk, no link; free disk 187M
+--- raw output (colour codes taken out; lines cut at 600 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/tools/pictures.test.mjs (29 tests) 3125ms
+     ✓ compare: the still beside its picture, each found again in the file byte for byte, the names under them  1550ms
+     ✓ keep: copies a working still as what it is, with the tick in its name and in its record, and refuses a name that drops the tick  541ms
+
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  04:56:52
+   Duration  3.52s (transform 119ms, setup 0ms, import 169ms, tests 3.12s, environment 0ms)
+

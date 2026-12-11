@@ -1,0 +1,26 @@
+WHO: hands_builder
+HEAD: 647e92188d6257e5beef7be650fa18f8a637ead0 (detached; main's head as fetched just before the start)
+COMMAND: TMPDIR=/dev/shm/hands-suite/tmp npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/site.test.mjs
+RC: 0
+START: 9:57:11 PM MT, Dec 10, 2026; END: 9:58:00 PM MT (from the clock)
+WHERE: the plain tree, out/work the real folder on disk; out/work/test-site alone a link into shared memory, the disk having 187M free; TMPDIR in shared memory
+--- raw output (colour codes taken out; lines cut at 600 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/core/site.test.mjs (15 tests) 48395ms
+     ✓ gets its entry and its package's text in the notices of the site it ships in, from the bundle's own list of files  1681ms
+     ✓ is copied into the site by the build: the config names that folder by the one word the drawer of models cuts a path by, and every file under it lies in the site with the same bytes, the geometry of a model packed at the most  1355ms
+     ✓ holds no address that starts with http, but for the ones three.js carries and cannot call  5352ms
+     ✓ holds the word "perplexity" in no file, in any case of letters  5365ms
+     ✓ holds none of the config's notes, quoted words or addresses of a service, but for the keys a folder's code reads  9538ms
+     ✓ keeps nothing in the browser's storage: no built script names localStorage, sessionStorage or indexedDB  5259ms
+     ✓ is in no file of the site: none holds words of the emulator's own build, and the notices name neither it nor what it depends on  5323ms
+     ✓ lie in the built site as THIRD-PARTY-NOTICES.txt, and no built page or script names the file  5146ms
+     ✓ differs from the build for the live address in its scripts and its page alone: every other file has the same bytes  2516ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  04:57:11
+   Duration  48.80s (transform 197ms, setup 0ms, import 213ms, tests 48.39s, environment 0ms)
+

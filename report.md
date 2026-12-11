@@ -81,6 +81,16 @@ What batch 35 changed in `src/hands/messages.test.ts` (commit 5bb610be9, 7 lines
 20 s or more in this run: 12 of 27 files; in the whole suite: 13 of the hands' files. `tests/hands/reading.test.mjs`: 474.2 s in this run, 571.7 s in the whole suite.
 
 
+### After the run: two files of the whole suite's NOT RUN, each alone (n3886)
+
+| file | head | RC | counts | start and end | where | raw log (records/n3886) |
+|---|---|---|---|---|---|---|
+| `tests/tools/pictures.test.mjs` | `647e92188` | 0 | Test Files 1 passed (1); Tests 29 passed (29) | 9:56:51 PM MT, Dec 10, 2026; END: 9:56:55 PM MT (from the clock) | the plain tree, out/work the real folder on disk, no link; free disk 187M | `alone-pictures.log.txt` |
+| `tests/core/site.test.mjs` | `647e92188` | 0 | Test Files 1 passed (1); Tests 15 passed (15) | 9:57:11 PM MT, Dec 10, 2026; END: 9:58:00 PM MT (from the clock) | the plain tree, out/work the real folder on disk; out/work/test-site alone a link into shared memory, the disk having 187M free; TMPDIR in shared memory | `alone-site.log.txt` |
+
+So the two marks of the whole suite were of the run's set-up, not of the code: the case of `pictures` that asks a refusal of a place git ignores passes where `out/work` is a real folder of the tree, and the build hook of `site` ends inside its 120 s where no other file runs beside it. The suite's reporter took away the link `out/work/test-site` with the green file's build, as it does every green build. `src/scenes/escape/site-config.test.ts` stays NOT RUN: its case asks `npm run build` into `dist/` first, and the disk holds 187 MB.
+
+
 ## The deputy's note n3862: the whole suite on main's head, once (written 9:23 PM MT, Dec 10, 2026, from the clock)
 
 Written from the records in `records/n3862/` by `/tmp/next/mkpaper3862.py`; figures MEASURED on the hands' builder's machine unless they say STATED or UNKNOWN.
