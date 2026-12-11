@@ -1,0 +1,56 @@
+WHO scenes_near_builder
+HEAD 85b01363e2a9d5dda9962af94ca096346867c74c (agent/scenes-near-floors) against main 3be963e789e60591a30eec339371a38d32f0c140
+COMMAND python3 out/work/near/play/f/models-check.py 85b01363e2a9d5dda9962af94ca096346867c74c origin/main
+Fri Dec 11 02:40:26 MST 2026
+public/models/causeway/models.json: leaves on main 6271, on the head 6271; leaves that differ: 1
+  differs: /tiers/film/unseen/floorsSha256
+    main: "889e2e082a07e87ca7bda914ab32cf250385991ce817b25e16528ae4667c3cd5"
+    head: "b409c0d769eb4a27973ffe6601c91d6d7087912cb4ee3f64f9d771a98bd4adb2"
+the block /tiers/film/unseen is of the stone alone, by its own note: "What no eye of the walker sees, thinned by the bake (unseen.py) after the maps were made: counted on the stone alone, the roots untouched. An unseen triangle that shares a point with a seen one (the ring) stays as it is; thinnedFrom counts the triangles insid
+every leaf that differs lies in /tiers/film/unseen: True
+files under public/models/causeway/: main 121, the head 121; another blob than main's: ['public/models/causeway/models.json']
+the shipped head file: public/models/causeway/head-wrapped-in-roots.glb main c1fe51f06386 head c1fe51f06386 THE SAME
+RC 0
+
+COMMAND npx vitest run --maxWorkers=2 src/scenes/causeway/sample/head.test.ts tests/tools
+ ✓  others  src/scenes/causeway/sample/head.test.ts (48 tests) 18563ms
+ ✓  others  tests/tools/site-head.test.mjs (10 tests) 11ms
+ ❯  pages  tests/tools/determinism.test.mjs (3 tests | 2 failed) 12138ms
+     × draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was 5203ms
+     × makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record 2652ms
+ ❯  pages  tests/tools/seq.test.mjs (32 tests | 3 failed) 11999ms
+     × reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame 2876ms
+     × the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them 2741ms
+     × the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused 2829ms
+ ❯  pages  tests/tools/preset.test.mjs (19 tests | 4 failed) 10588ms
+     × makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0 1748ms
+     × makes a still of the world at a preset only where the page says the preset is built, and none where it does not 2494ms
+     × makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear 4759ms
+     × still records the heavy test scene from its own take, flagged as a stand-in 1563ms
+ FAIL   pages  tests/tools/determinism.test.mjs > npm run determinism -- --scene world, on the built page > draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was
+ ❯ tests/tools/determinism.test.mjs:77:27
+ FAIL   pages  tests/tools/determinism.test.mjs > npm run determinism -- --scene world, on the built page > makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record
+ ❯ tests/tools/determinism.test.mjs:90:25
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0
+ ❯ tests/tools/preset.test.mjs:242:25
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > makes a still of the world at a preset only where the page says the preset is built, and none where it does not
+ ❯ tests/tools/preset.test.mjs:262:27
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear
+ ❯ tests/tools/preset.test.mjs:292:28
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > still records the heavy test scene from its own take, flagged as a stand-in
+ ❯ tests/tools/preset.test.mjs:317:25
+ FAIL   pages  tests/tools/seq.test.mjs > npm run seq -- --blockout --walk <file> --check, on the built page > reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame
+ ❯ tests/tools/seq.test.mjs:415:27
+ FAIL   pages  tests/tools/seq.test.mjs > npm run seq, a trial on the built page: from a take file to an encoded file > the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them
+ ❯ tests/tools/seq.test.mjs:491:27
+ FAIL   pages  tests/tools/seq.test.mjs > npm run seq, a trial on the built page: from a take file to an encoded file > the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused
+ ❯ tests/tools/seq.test.mjs:509:27
+ Test Files  3 failed | 45 passed (48)
+      Tests  9 failed | 833 passed | 2 skipped (844)
+   Duration  94.60s (transform 2.99s, setup 0ms, import 12.23s, tests 132.16s, environment 5ms)
+RC 1
+
+COMMAND node tools/parts.mjs --check
+parts: 26 stand-in, 320 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+Fri Dec 11 02:42:07 MST 2026

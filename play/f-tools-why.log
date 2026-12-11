@@ -1,0 +1,40 @@
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+ ❯  pages  tests/tools/preset.test.mjs (19 tests | 1 failed | 18 skipped) 4094ms
+     ↓ lets the tool record a preset the page says is built, given or not
+     ↓ refuses a preset that is not built wherever the page draws the world, with the line of the page
+     ↓ refuses a take that was given where the page draws the heavy test scene: it is not the place asked for
+     ↓ records the heavy test scene from the tool's own take, and claims no preset by it
+     ↓ takes nothing but a plain yes for built: a page that says nothing, or says both, is refused
+     ↓ hands back what the page answered where the tool may record
+     ↓ throws where it may not, and the message carries the preset and the line of the page
+     ↓ throws where the preset is built and a hand stands exactly at the head, with one line that says so
+     ↓ reads the hands again at the frame, and refuses a take that brings a hand to the head later than its load
+     ↓ is not taken for a yes where the page does not say, and asks nothing where no place is asked for
+     ↓ is nothing to refuse where every hand stands somewhere else than the head
+     ↓ names each hand that stands exactly at the head, and is a fact with no threshold
+     ↓ says so where the state names no head, no hand, or a point that is not three numbers
+     ↓ passes the door before it draws
+     ↓ is caught by this check once the door is taken out, or a frame is drawn ahead of it
+     × makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0 4091ms
+     ↓ makes a still of the world at a preset only where the page says the preset is built, and none where it does not
+     ↓ makes no still of a frame at which the take has brought a hand to the head, though its first frame is clear
+     ↓ still records the heavy test scene from its own take, flagged as a stand-in
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   pages  tests/tools/preset.test.mjs > npm run still, on the built page > makes no still of a take that names a preset the page has not built, says why and exits with a code that is not 0
+AssertionError: expected 'still: nothing was drawn: dist/ was b…' to match /the preset "start" is not built, so n…/
+- Expected:
+/the preset "start" is not built, so nothing is drawn or recorded of it\. \S/
++ Received:
+"still: nothing was drawn: dist/ was built from the commit 33dc28bb7733af68ac6d393506eb945ee5520341, and the tree's head is the commit 85b01363e2a9d5dda9962af94ca096346867c74c. Build the site from the head (npm run build) and run this again.
+"
+ ❯ tests/tools/preset.test.mjs:242:25
+    240|     const done = run(['--take', take, '--out', out]);
+    241|     expect(done.status).not.toBe(0);
+    242|     expect(done.stderr).toMatch(new RegExp(`the preset "${START_PRESET…
+       |                         ^
+    243|     expect(existsSync(out)).toBe(false);
+    244|     expect(existsSync(out.replace(/\.png$/, '.json'))).toBe(false);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 skipped (19)
+   Start at  09:42:25
