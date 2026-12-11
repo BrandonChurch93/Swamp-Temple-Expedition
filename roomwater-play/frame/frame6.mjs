@@ -12,9 +12,11 @@
 import { createServer } from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { launchBrowser, openPage } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/browser.mjs';
+// The checkout whose dist/ is served and whose config and layout are read: SHOWCASE_ROOT, or the first clone.
+const ROOT = process.env.SHOWCASE_ROOT ?? '/home/user/workspace/Swamp-Temple-Expedition';
+const { launchBrowser, openPage } = await import(`${ROOT}/tools/lib/browser.mjs`);
 
-const DIST = '/home/user/workspace/Swamp-Temple-Expedition/dist';
+const DIST = `${ROOT}/dist`;
 const sandbox = process.argv[2] ?? 'allow-scripts';
 const plain = sandbox === 'plain';
 const WHAT = process.argv[3] ?? 'w';
@@ -49,7 +51,7 @@ const outerUrl = plain ? null : `http://127.0.0.1:${outerServer.address().port}/
 
 const { browser, build, kind } = await launchBrowser({ kind: 'shell' });
 log(`BROWSER: Chromium ${kind}, Playwright build ${build}, version ${browser.version()}, headless, page ${W} x ${VIEW_H}, frame ${W} x ${H}`);
-log(`SITE: ${siteUrl} (dist/, Access-Control-Allow-Origin: * on every answer)`);
+log(`SITE: ${siteUrl} (${DIST}/, Access-Control-Allow-Origin: * on every answer)`);
 log(plain ? 'OUTER: none: the site is opened plain, in no frame' : `OUTER: ${outerUrl} holds only: ${outerHtml.match(/<iframe[^>]*>/)[0]}`);
 const { page } = await openPage(browser, { width: W, height: VIEW_H });
 const counts = { console: {}, pageerror: 0, requestfailed: 0, bad: 0 };
@@ -428,10 +430,11 @@ try {
       log(`ONE LEFT CLICK on the picture at ${mx}, ${my}${EARLY.clicked ? ' (made before the page was ready, with W down at once)' : ''}: focus in the frame ${f1.frameHasFocus ? 'YES' : 'NO'} (${JSON.stringify(f1)}); a hand closed by it: ${c.grip.main || c.grip.other ? 'YES' : 'NO'} (grip ${JSON.stringify(c.grip)}); tick ${c.tick}, yaw ${c.yaw}, feet ${JSON.stringify(r3(c.feet))}, gait ${c.gait}`);
       result.click = { ...f1, grip: c.grip };
       if (O.yaw !== 'untouched') {
-        const px = -(Number(O.yaw) - c.yaw) / DEG;
+        // Whole pixels: the page turns 0.12 degrees a pixel, so +5.03 from -5.03 is 84 px to the left and gives +5.05 (the deputy's note n3908: keep 84 px, and say so in the raw).
+        const px = Math.round(-(Number(O.yaw) - c.yaw) / DEG);
         mx += px; await page.mouse.move(mx, my);
-        const y = await after(1, 8000);
-        log(`YAW: the mouse moved ${px.toFixed(1)} px: yaw ${c.yaw} -> ${y.yaw} (asked for ${O.yaw})`);
+        const y = await after(2, 8000);
+        log(`YAW: the mouse moved ${px} whole px (${px < 0 ? 'to the left' : 'to the right'}): yaw ${c.yaw} -> ${y.yaw} (asked for ${O.yaw}; whole pixels at 0.12 degrees each, kept as note n3908 says)`);
       } else log(`YAW: the view is left as the page starts it: ${c.yaw}`);
       let wDownTick = null;
       if (O.w === 'first') {
@@ -518,8 +521,8 @@ try {
         const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
         // Where a hand closes on a thing (src/hands/places.ts, gripPoint): the machete at its place; the lantern, while it hangs where it was found, at the height it hangs by:
         // the top of the near mooring post's solid less hands.build.postHookBelowTopM. A closing hand takes it within hands.build.reachM of that point.
-        const cfg = JSON.parse(fs.readFileSync('/home/user/workspace/Swamp-Temple-Expedition/config/showcase.json', 'utf8'));
-        const lay = JSON.parse(fs.readFileSync('/home/user/workspace/Swamp-Temple-Expedition/world/layout.json', 'utf8'));
+        const cfg = JSON.parse(fs.readFileSync(`${ROOT}/config/showcase.json`, 'utf8'));
+        const lay = JSON.parse(fs.readFileSync(`${ROOT}/world/layout.json`, 'utf8'));
         const post = lay.areas.flatMap((a) => a.solids ?? []).find((x) => (x.name ?? '').startsWith('Near mooring post'));
         const REACH = cfg.hands.build.reachM;
         const hookY = post.centre[1] + post.size[1] / 2 - cfg.hands.build.postHookBelowTopM;
