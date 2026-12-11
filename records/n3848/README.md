@@ -29,7 +29,7 @@ While the escape's slot stands in `shutRows(world).follows`, the escape hands th
 ## UNKNOWN
 
 - On a page, with a live clock: not run (the page is creatures' measure; mine is by node with the same device).
-- How it feels: he is stopped by nothing he can see up to 1.2 m before the door at the far wall and drifts sideways at 0.16 m/s in the log run's last metre and 0.31 m/s past it (MEASURED `probe1`, on the side as it then stood, a little flatter; why the two speeds differ, not looked for). His eye judges; a stand-in.
+- How it feels: he is stopped by nothing he can see about 1 m before the door's face at the far wall (by the numbers: the kerb's face lies 0.74 m before the door's face at x 1.05, and half a body more) and drifts sideways at 0.16 m/s in the log run's last metre and 0.31 m/s past it (MEASURED `probe1`, on the side as it then stood, a little flatter; why the two speeds differ, not looked for). His eye judges; a stand-in.
 - A walker who comes to the door with the view turned, or with A or D: not measured; the kerb only ever adds a slide toward the gap, and the gap's line is clear of it.
 - No other suite than the cases named was run.
 
