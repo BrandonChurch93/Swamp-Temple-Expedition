@@ -1,0 +1,7 @@
+no-call-check, Dec 11, 2026, 11:58:58 AM MT, in /home/user/workspace/Swamp-Temple-Expedition
+SOUND_CREDENTIAL unset: yes
+getent hosts api.elevenlabs.io: 0.0.0.0         api.elevenlabs.io
+the name looks up as 0.0.0.0: yes
+calls folder: 0 files; newest file time: none (no file); the folder's own time: 2026-12-03 21:31:19 UTC
+ledger: 69 rows; sha256 cf64cb8fd32b795570e6b7985fdfab333d43c09771ac6b17cdbc6ca28b2e4b98
+exit 0
