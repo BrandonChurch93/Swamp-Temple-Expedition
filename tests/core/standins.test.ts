@@ -648,6 +648,9 @@ describe('the drawer of stand-ins and the sources of particles', () => {
   const withSource = (tick: number | undefined, source: Particles = torrent): WorldPicture => ({ ...picture(0), things: [...picture(0).things, source], ...(tick === undefined ? {} : { tick }) });
   const timed = () => new StandInWorld({ ...numbers, tickHz: HZ });
   const bytesOf = (numbers32: Float32Array) => Array.from(new Uint8Array(numbers32.buffer, numbers32.byteOffset, numbers32.byteLength));
+  // A look's word on a source, as the hook types it: one that draws none, one that draws every one.
+  const drawsNone: LookHook['sourceDrawn'] = () => false;
+  const drawsAll: LookHook['sourceDrawn'] = () => true;
 
   it('is handed a list with a source the contract finds no fault in, and names its part beside the other kinds', () => {
     expect(faultsOf(withSource(400).things, Object.keys(config.units))).toEqual([]);
@@ -792,7 +795,7 @@ describe('the drawer of stand-ins and the sources of particles', () => {
     bare.show({ ...picture(0), tick: 400 });
     const rowOf = (world: StandInWorld) => world.countsOfList().find((row) => row.part === torrent.part);
     const listed = (world: StandInWorld) => world.standInParts().find((row) => row.part === torrent.part);
-    for (const look of [null, {} as LookHook, { sourceDrawn: () => false } as LookHook]) {
+    for (const look of [null, {} as LookHook, { sourceDrawn: drawsNone } as LookHook]) {
       const world = shownWith(look);
       // The row counts both sources and says that none is drawn by a look line; the list of stand-in parts names the part with one thing a source.
       expect(rowOf(world)).toEqual({ part: torrent.part, unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 2, undrawnSources: 2 });
@@ -836,7 +839,7 @@ describe('the drawer of stand-ins and the sources of particles', () => {
     // A list whose only flagged thing would be an undrawn source is a stand-in's list; with the source drawn it is none.
     const alone = (look: LookHook | null) => { const world = new StandInWorld({ ...numbers, tickHz: HZ }, null, look); world.show({ ...picture(0), things: [torrent], tick: 400 }); return world.standIn; };
     expect(alone(null)).toBe(true);
-    expect(alone({ sourceDrawn: () => true } as LookHook)).toBe(false);
+    expect(alone({ sourceDrawn: drawsAll } as LookHook)).toBe(false);
   });
 
   it('marks the particles of a source no look line draws as a stand-in in the standins view, and leaves a drawn source dim there', () => {
