@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { standInsOf, type BuiltModel } from '../../core/draw.ts';
+import { builtWaterOf, standInsOf, type BuiltModel } from '../../core/draw.ts';
 import { allSetBacks } from '../../walk/table.ts';
 import { partOf, pointAt, thingOf } from '../area.ts';
 import { reachAt } from '../reach.ts';
@@ -25,7 +25,13 @@ describe('the crossing', () => {
     // A thing of the layout that a built file stands for hands in no stand-in: its stand-in takes the file's place here,
     // so that the one check of the layout reads the whole area (as ../boardwalk/boardwalk.test.ts does).
     // A built thing may be drawn in pieces under its one part id (the fallen head left of the steps and the mound it rests on, the lead's note n3010, Dec 5, 2026, point 3): each part is counted once.
-    const built = [...new Set(list.filter((thing) => thing.is !== 'standin').map((thing) => (thing.is === 'model' ? thing.part : thing.is)))].sort();
+    // The water is handed in as a built sheet (./draw.ts, sheetOf: the lead's word of Dec 10, 2026, 11:52 PM MT, on ruling W3): once, as the sheet its
+    // stand-in was, at the same place, and nowhere as a stand-in. It is read apart from the built files below.
+    const waters = stillStandIns(sources, UNIT).filter((thing) => thing.shape.kind === 'water');
+    expect(waters.length).toBe(1);
+    expect(list.filter((thing) => thing.is === 'water')).toEqual(waters.map(builtWaterOf));
+    expect(standInsOf(list).filter((thing) => thing.shape.kind === 'water')).toEqual([]);
+    const built = [...new Set(list.filter((thing) => thing.is !== 'standin' && thing.is !== 'water').map((thing) => (thing.is === 'model' ? thing.part : thing.is)))].sort();
     const replaced = stillStandIns(sources, UNIT).filter((thing) => built.includes(thing.part) && !ownParts(sources, UNIT).includes(thing.part));
     expect(standInsOf(list).filter((thing) => built.includes(thing.part))).toEqual([]);
     expect(layoutFaults(UNIT, [...standInsOf(list), ...replaced])).toEqual([]);
