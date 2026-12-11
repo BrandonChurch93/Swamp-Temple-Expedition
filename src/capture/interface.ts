@@ -504,9 +504,10 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       ? { ownPixels: grey!.ownPixels(renderer!.renderer, partAsked, renderer!.width, renderer!.height), ofPixels: renderer!.width * renderer!.height }
       : {};
     // A part that is built is in the list as a stand-in is: `standIn` says whether a stand-in of it is drawn, a stand-in piece
-    // or a built model that carries the stand-in flag (src/core/standins.ts, partsOfList), `models` how many built models the list names of it.
+    // or a built model that carries the stand-in flag (src/core/standins.ts, partsOfList), `models` how many built models the list names of it,
+    // `sheets` how many built sheets of water (src/core/draw.ts, BuiltWater): each of the two is told where the list names one and left out where it names none.
     return found
-      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: found.pieces > 0 || found.flaggedModels > 0, ...(found.models > 0 ? { models: found.models } : {}), ...pixels }
+      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: found.pieces > 0 || found.flaggedModels > 0, ...(found.models > 0 ? { models: found.models } : {}), ...(found.sheets > 0 ? { sheets: found.sheets } : {}), ...pixels }
       : { id: partAsked, inList: false, why: 'The list the picture is drawn from holds no stand-in and no built model of this part at this tick.', ...pixels };
   };
 

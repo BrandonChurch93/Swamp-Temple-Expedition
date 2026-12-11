@@ -1128,7 +1128,7 @@
    },
    "unseen": {
     "note": "What no eye of the walker sees, thinned by the bake (unseen.py) after the maps were made: counted on the stone alone, the roots untouched. An unseen triangle that shares a point with a seen one (the ring) stays as it is; thinnedFrom counts the triangles inside the ring that hold a point that may move.",
-    "floorsSha256": "889e2e082a07e87ca7bda914ab32cf250385991ce817b25e16528ae4667c3cd5",
+    "floorsSha256": "b409c0d769eb4a27973ffe6601c91d6d7087912cb4ee3f64f9d771a98bd4adb2",
     "eyePlaces": 10108,
     "eyePlacesLeftOutInsideASolid": 2116,
     "trianglesBefore": 99119,

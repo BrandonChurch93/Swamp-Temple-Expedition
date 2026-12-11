@@ -1,11 +1,12 @@
 // The flooded room's water, to play (the lead's ruling of Dec 10, 2026, 5:29 PM MT: waters are built to play, not
-// to look good). The folder draws it as ONE flat stand-in sheet at the level world/layout.json gives the room's
+// to look good). The folder draws it as ONE flat built sheet (src/core/draw.ts, `builtWaterOf`) at the level world/layout.json gives the room's
 // water, and the walker wades it as the walk's table says: waist-deep at the foot of the stair, at the wading
 // speed, with the wading step, and under its surface with his eyes. Each case also shows a broken copy failing.
-// Nothing here draws a picture; the row stays a stand-in.
+// Nothing here draws a picture; the row reads built, by code: a first pass, unjudged (the lead's water rule on ruling W3;
+// the helper's note n4030).
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { DrawList, StandIn } from '../../src/core/draw.ts';
+import type { BuiltWater, DrawList, StandIn } from '../../src/core/draw.ts';
 import type { Ground, System } from '../../src/walk/contract.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { makeWorld } from '../../src/walk/state.ts';
@@ -23,9 +24,9 @@ const area = areaOf(sources, UNIT);
 const water = layoutWater(sources, UNIT, KIND.water);
 const groundOfRoom = system.ground!;
 const ground = groundOfRoom(sources);
-const isSheet = (t: DrawList[number]): t is StandIn => t.is === 'standin' && t.shape.kind === 'water';
+const isSheet = (t: DrawList[number]): t is BuiltWater => t.is === 'water';
 /** A copy of the list with its sheet of water changed. */
-const withSheet = (list: DrawList, change: (sheet: StandIn) => DrawList): DrawList => list.flatMap((t) => (isSheet(t) ? change(t) : [t]));
+const withSheet = (list: DrawList, change: (sheet: BuiltWater) => DrawList): DrawList => list.flatMap((t) => (isSheet(t) ? change(t) : [t]));
 /** A copy of the room's system whose ground hands the walk other waters. */
 const withWaters = (change: (waters: Ground['waters']) => Ground['waters']): System => ({ ...system, ground: (s) => { const g = groundOfRoom(s); return { ...g, waters: change(g.waters) }; } }) as System;
 // The way: from the preset at the foot of the stair up the stair out of the water, down again, and along the
@@ -39,24 +40,24 @@ describe('the flooded room\'s water, drawn to play', () => {
     expect(water.part).toBe('flooded.water-of-the-flooded-room');
   });
 
-  it('is one flat stand-in sheet at the layout\'s level, as far as the layout\'s water reaches, at rest and at every state of the room, and the walk is handed the same water', () => {
+  it('is one flat built sheet at the layout\'s level, as far as the layout\'s water reaches, at rest and at every state of the room, and the walk is handed the same water', () => {
     const slots: (FloodedSlot | undefined)[] = [undefined, { ...mechanism.rest(world), sunk: true, share: 1 }, ...statesOf(world.table, sources, UNIT).map((state) => slotAt(mechanism, world, cfg.seed, state.id))];
     expect(slots.length).toBeGreaterThan(3);
     for (const slot of slots) expect(sheetFaults(water, drawing.draw(slot, 0, world), ground), slot?.at ?? 'at rest').toEqual([]);
   });
 
-  it('fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as built; a walk handed no water, or water lower', () => {
+  it('fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as a stand-in; a walk handed no water, or water lower', () => {
     const list = drawing.draw(undefined, 0, world);
     expect(sheetFaults(water, list, ground)).toEqual([]);
     const broken: [string, DrawList][] = [
       ['no sheet', withSheet(list, () => [])],
       ['two sheets', withSheet(list, (s) => [s, s])],
       ['lower', withSheet(list, (s) => [{ ...s, pose: { ...s.pose, p: [s.pose.p[0], s.pose.p[1] - 0.5, s.pose.p[2]] } }])],
-      ['half as wide', withSheet(list, (s) => [{ ...s, shape: s.shape.kind === 'water' ? { ...s.shape, outline: s.shape.outline.map(([x, z]) => [x / 2, z] as const) } : s.shape } as StandIn])],
+      ['half as wide', withSheet(list, (s) => [{ ...s, shape: { ...s.shape, outline: s.shape.outline.map(([x, z]) => [x / 2, z] as const) } } as BuiltWater])],
       ['tilted', withSheet(list, (s) => [{ ...s, pose: { ...s.pose, q: [Math.sin(0.05), 0, 0, Math.cos(0.05)] } }])],
       ['of another part', withSheet(list, (s) => [{ ...s, part: `${s.part}-2` }])],
-      ['no stand-in flag', withSheet(list, (s) => [{ ...s, standIn: false } as unknown as StandIn])],
-      ['handed as built', withSheet(list, (s) => [{ ...s, is: 'water' } as unknown as StandIn])],
+      ['the flag true', withSheet(list, (s) => [{ ...s, standIn: true } as unknown as BuiltWater])],
+      ['handed as a stand-in', withSheet(list, (s) => [{ ...s, is: 'standin', standIn: true } as unknown as StandIn])],
     ];
     for (const [name, copy] of broken) expect(sheetFaults(water, copy, ground), name).not.toEqual([]);
     expect(sheetFaults(water, list, { waters: [] })).not.toEqual([]);

@@ -4,11 +4,16 @@
 // The far door and the head it carries stand where the slot has them: in place, on their way down, or sunk by the
 // whole of the layout's travel. A ring whose catch holds is drawn pulled, by the travel the layout gives it.
 // Once the walker is out of the temple all of it is drawn lower, by the metres the temple is down.
-import type { FolderDrawing } from '../../core/draw.ts';
+import { builtWaterOf, type DrawThing, type FolderDrawing } from '../../core/draw.ts';
 import { lowered } from '../escape/sinking.ts';
 import { drawThings, standIn } from '../logrun/blockout.ts';
 import { withMade } from './made.ts';
 import { heldAt, mechanism, pulledBy, sinkersOf, sunkBy, UNIT, type FloodedSlot } from './system.ts';
+
+// The room's water is handed in by the contract's built form (src/core/draw.ts, `builtWaterOf`): the same sheet at the
+// same place and height, saying it is no stand-in, its surface the look's under src/world/ (the lead's water rule on
+// ruling W3, his word of Dec 11, 2026, 1:16 AM MT; the helper's note n4030). A first pass, unjudged.
+const sheetOf = (thing: DrawThing): DrawThing => (thing.is === 'standin' && thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
 
 export const drawing: FolderDrawing<FloodedSlot | undefined> = {
   slot: UNIT,
@@ -19,6 +24,6 @@ export const drawing: FolderDrawing<FloodedSlot | undefined> = {
     return withMade(world.sources, lowered(drawThings(world.sources, UNIT, (thing) => {
       if (sinkers.some((s) => s.part === thing.part)) return [standIn(thing, sunkBy(slot, thing))];
       return held.includes(thing.part) ? [standIn(thing, pulledBy(world, slot.at, thing))] : undefined;
-    }), slot.sink));
+    }), slot.sink)).map(sheetOf);
   },
 };
