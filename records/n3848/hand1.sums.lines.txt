@@ -1,0 +1,6 @@
+N3848 SUMS ticks 41158 (watched 41158); acts 77 of 77; ended in `escape.away`; set-backs 0
+N3848 SUMS inputs sha256 10dfa32c4d48b3220d6ad26ed0a2b935c186e03ce856431cf35cb7f379d4d24b
+N3848 SUMS events sha256 63ef3bb9bc104d51f522a63cd739f75fd51af286adb74ec30c58c9ae0df058f3 (887 events)
+N3848 SUMS the escape's slot at every tick sha256 fb4925e90af6cce7b8b8ad320e14a2dadec95e8e2c2f0ea0ddae561abb26786b
+N3848 SUMS the walker at every tick sha256 bd324128bf383e289c4cae1d92eff207a73252d204b207e0747b9a07f0d16aee
+N3848 SUMS the last state sha256 50ccc43777058d6668619c619fd25a6a46a926ef9032ddd11b8ee13e58631fa7

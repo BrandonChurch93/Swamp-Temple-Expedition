@@ -1,0 +1,87 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mtakes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+[22m[39mN3848 GAP places 44; through 0; stood 44; set back 0; most ticks 1200 from x -1.05 z -1.35; heading 180
+N3848 GAP not through: from x -1.05 z -1.35: stood after 1200 ticks at x -1.050 z -0.513
+N3848 GAP not through: from x -0.95 z -1.35: stood after 1200 ticks at x -0.950 z -0.513
+N3848 GAP not through: from x -0.85 z -1.35: stood after 1200 ticks at x -0.850 z -0.513
+N3848 GAP not through: from x -0.75 z -1.35: stood after 1200 ticks at x -0.750 z -0.513
+N3848 GAP not through: from x -0.65 z -1.35: stood after 1200 ticks at x -0.650 z -0.513
+N3848 GAP not through: from x -0.55 z -1.35: stood after 1200 ticks at x -0.550 z -0.513
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mfails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line
+[22m[39mN3848 GAP without the side: places 44; not through 44
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/escape/gap.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 27697[2mms[22m[39m
+[31m     [31m×[31m takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere[39m[33m 14022[2mms[22m[39m
+     [32m✓[39m leaves the gap as it was: on the line through its middle he walks through as before, in the same ticks with the side and without it[32m 208[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line [33m 13464[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/escape/gap.test.ts[2m > [22mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22mtakes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+[31m[1mAssertionError[22m: expected [ 'x -1.05 z -1.35', …(43) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "x -1.05 z -1.35",[39m
+[31m+   "x -0.95 z -1.35",[39m
+[31m+   "x -0.85 z -1.35",[39m
+[31m+   "x -0.75 z -1.35",[39m
+[31m+   "x -0.65 z -1.35",[39m
+[31m+   "x -0.55 z -1.35",[39m
+[31m+   "x -0.45 z -1.35",[39m
+[31m+   "x -0.35 z -1.35",[39m
+[31m+   "x -0.25 z -1.35",[39m
+[31m+   "x -0.15 z -1.35",[39m
+[31m+   "x -0.05 z -1.35",[39m
+[31m+   "x 0.05 z -1.35",[39m
+[31m+   "x 0.15 z -1.35",[39m
+[31m+   "x 0.25 z -1.35",[39m
+[31m+   "x 0.35 z -1.35",[39m
+[31m+   "x 0.45 z -1.35",[39m
+[31m+   "x 0.55 z -1.35",[39m
+[31m+   "x 0.65 z -1.35",[39m
+[31m+   "x 0.75 z -1.35",[39m
+[31m+   "x 0.85 z -1.35",[39m
+[31m+   "x 0.95 z -1.35",[39m
+[31m+   "x 1.05 z -1.35",[39m
+[31m+   "x -1.05 z -0.90",[39m
+[31m+   "x -0.95 z -0.90",[39m
+[31m+   "x -0.85 z -0.90",[39m
+[31m+   "x -0.75 z -0.90",[39m
+[31m+   "x -0.65 z -0.90",[39m
+[31m+   "x -0.55 z -0.90",[39m
+[31m+   "x -0.45 z -0.90",[39m
+[31m+   "x -0.35 z -0.90",[39m
+[31m+   "x -0.25 z -0.90",[39m
+[31m+   "x -0.15 z -0.90",[39m
+[31m+   "x -0.05 z -0.90",[39m
+[31m+   "x 0.05 z -0.90",[39m
+[31m+   "x 0.15 z -0.90",[39m
+[31m+   "x 0.25 z -0.90",[39m
+[31m+   "x 0.35 z -0.90",[39m
+[31m+   "x 0.45 z -0.90",[39m
+[31m+   "x 0.55 z -0.90",[39m
+[31m+   "x 0.65 z -0.90",[39m
+[31m+   "x 0.75 z -0.90",[39m
+[31m+   "x 0.85 z -0.90",[39m
+[31m+   "x 0.95 z -0.90",[39m
+[31m+   "x 1.05 z -0.90",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/escape/gap.test.ts:[2m112:79[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 02:45:44
+[2m   Duration [22m 36.63s[2m (transform 631ms, setup 0ms, import 8.69s, tests 27.70s, environment 0ms)[22m
+

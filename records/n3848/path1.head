@@ -1,0 +1,8 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 72651d82945b7e7e57fc232efe5a0dc18deaeb30 on agent/scenes-far-gap (origin/main: 930c193f252a7caf5d3fbc0e7dac276c1571e215)
+COMMAND: N3848_OUT=/home/user/workspace/ste/out/work/n3848 npx vitest run tests/zz-n3848-path.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n3848/path1.raw.log 2>&1
+scratch cases copied in for the run: zz-n3848-path.test.ts
+processes of earlier starts alive (pgrep count): 0
+free before: 1028 MB
+git status --short before: ?? node_modules;?? tests/zz-n3848-path.test.ts;
+START: 7:56:33 PM MT, Dec 10, 2026
