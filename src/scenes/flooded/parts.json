@@ -968,17 +968,22 @@
     },
     {
       "id": "flooded.sunken-head-pitted-on-its-side",
-      "name": "Sunken head, pitted, on its side",
+      "name": "Sunken head, pitted, on its side (first pass, unjudged: made anew by script as a built piece)",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/sunken-head-pitted-on-its-side.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/hero-bake",
+          "commit": "b592253d",
+          "path": "pipeline/blender/flooded/sunken.py"
+        }
       }
     },
     {
@@ -1003,32 +1008,42 @@
     },
     {
       "id": "flooded.sunken-plank",
-      "name": "Sunken plank",
+      "name": "Sunken plank (first pass, unjudged: made anew by script as a built piece)",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/sunken-plank.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/hero-bake",
+          "commit": "b592253d",
+          "path": "pipeline/blender/flooded/sunken.py"
+        }
       }
     },
     {
       "id": "flooded.pale-roots-on-the-floor-under-the-water",
-      "name": "Pale roots on the floor under the water",
+      "name": "Pale roots on the floor under the water (first pass, unjudged: made anew by script as a built piece)",
       "method": "Scenery from the pictures",
-      "state": "stand-in",
+      "state": "built",
       "madeOf": {
-        "by": "stand-in",
+        "by": "script",
         "files": [
           "src/scenes/flooded/draw.ts",
           "public/models/flooded/pale-roots-on-the-floor-under-the-water.glb",
           "public/models/flooded/models.json",
           "src/scenes/flooded/made.ts"
-        ]
+        ],
+        "script": {
+          "branch": "agent/hero-bake",
+          "commit": "b592253d",
+          "path": "pipeline/blender/flooded/sunken.py"
+        }
       }
     },
     {
