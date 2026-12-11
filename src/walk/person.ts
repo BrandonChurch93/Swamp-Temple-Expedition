@@ -107,10 +107,44 @@ interface Aim { yawDeg: number; pitchDeg: number; reachM: number }
 interface Inner { aim: Record<HandName, Aim>; pitchDeg: number; closed: Record<HandName, boolean>; down: Set<string> }
 
 /** The follower: a device and the walker its inputs move. */
+/**
+ * One thing a person does at the desktop: a key goes down or comes up, the mouse moves by so many pixels, the
+ * wheel turns one way, a button of the mouse is pressed. A run's calls, tick by tick, are what a page is driven
+ * with: each is one event of the keys or the mouse.
+ */
+export type DeviceCall = { key: string; down: boolean } | { move: [number, number] } | { wheel: number } | { press: number };
+
+/** The desktop's device, which notes each thing done at it that it takes; it changes nothing of what the device does. */
+class Tapped extends DesktopDevice {
+  calls: DeviceCall[] = [];
+  override key(code: string, isDown: boolean): boolean {
+    const own = super.key(code, isDown);
+    if (own) this.calls.push({ key: code, down: isDown });
+    return own;
+  }
+  override mouseMove(dx: number, dy: number): void {
+    if (Number.isFinite(dx) && Number.isFinite(dy) && (dx !== 0 || dy !== 0)) this.calls.push({ move: [dx, dy] });
+    super.mouseMove(dx, dy);
+  }
+  override press(button: number): boolean {
+    const own = super.press(button);
+    if (own) this.calls.push({ press: button });
+    return own;
+  }
+  override wheel(deltaY: number): void {
+    if (Number.isFinite(deltaY) && deltaY !== 0) this.calls.push({ wheel: Math.sign(deltaY) });
+    super.wheel(deltaY);
+  }
+}
+
 class Follower {
-  device: DesktopDevice;
+  device: Tapped;
+  /** The things done at the device since they were last taken, in their order. */
+  callsDone(): DeviceCall[] {
+    return this.device.calls.splice(0);
+  }
   constructor(private readonly world: World, private readonly n: DesktopNumbers, private readonly lacks: PersonLacks) {
-    this.device = new DesktopDevice(n);
+    this.device = new Tapped(n);
     this.touch();
   }
 
@@ -135,7 +169,7 @@ class Follower {
 
   /** A new device, its head tilted as the walker's is and its hands closed as his are: after he is set beside the take. */
   fresh(state: WorldState): void {
-    this.device = new DesktopDevice(this.n);
+    this.device = new Tapped(this.n);
     this.takeStood = null;
     this.cameUp = false;
     this.touch();
@@ -294,7 +328,7 @@ class Follower {
  * The take played, and the follower beside it. `inputs` are the inputs of every tick of the take, in order, from
  * the take's preset and seed.
  */
-export function personFollows(world: World, seed: number, preset: string, inputs: readonly TickInputs[], lacks: PersonLacks = {}, watch?: (take: Stepped, his: Stepped, given: TickInputs, hisInputs: TickInputs) => void): PersonRun {
+export function personFollows(world: World, seed: number, preset: string, inputs: readonly TickInputs[], lacks: PersonLacks = {}, watch?: (take: Stepped, his: Stepped, given: TickInputs, hisInputs: TickInputs, calls: DeviceCall[]) => void): PersonRun {
   const n = desktopNumbersOf(world);
   const follower = new Follower(world, n, lacks);
   let take = makeState(world, seed, preset);
@@ -350,7 +384,7 @@ export function personFollows(world: World, seed: number, preset: string, inputs
     const hisInputs = late.length > 0 ? follower.goesOn(wasWalking) : follower.inputs(mine, take, given, inputs[Math.min(inputs.length - 1, k + PERSON.aheadTicks)]);
     const stepped = stepState(world, mine, hisInputs);
     mine = stepped.state;
-    watch?.(takeStepped, stepped, given, hisInputs);
+    watch?.(takeStepped, stepped, given, hisInputs, follower.callsDone());
     run.refused += stepped.events.filter((e) => e.kind === 'refused').length;
     const [a, b] = [mine.walker, take.walker];
     const handsApart = (hand: HandName): number => Math.hypot(a.hands[hand].p[0] - b.hands[hand].p[0], a.hands[hand].p[1] - b.hands[hand].p[1], a.hands[hand].p[2] - b.hands[hand].p[2]);
