@@ -24,7 +24,8 @@ The question (the deputy, n3800): "does anything in your five scenes stop a pers
 MEASURED, each run alone, `npx vitest run tests/hands/reading.test.mjs --maxWorkers=1`:
 - `read1` on main `6ec7d78fe` (batch 35): RC 0 (`read1.head.txt`, `read1.end.txt`, `read1.raw.log`).
 - `read2` on main `a12dcf20112e05b353d64e3de1e3ed36c2ba68af` (batch 39): RC 0, START 6:47:56 PM MT, END 6:56:39 PM MT, 1 test passed, 521.63 s; tracked files changed after: 0 (`read2.head.txt`, `read2.end.txt`, `read2.raw.log`).
-- Batches 36, 37 and 38 were not read one by one: they landed while far built the mend; `read2` stands on all of them.
+- `read3` on main `ae332ee5c02e8f451b4b04dc1777c473746f2445` (batch 43): RC 0, START 7:01:46 PM MT, END 7:10:19 PM MT, 1 test passed, 510.65 s; tracked files changed after: 0 (`read3.head.txt`, `read3.end.txt`, `read3.raw.log`).
+- Batches 36 to 38 and 40 to 42 were not read one by one: they landed while far built the mend or while a run of 9 minutes stood; `read2` and `read3` stand on all of them.
 
 ## The files
 
