@@ -1,0 +1,45 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-10 07:10:32 PM MT
+HEAD: 16818412dd633371241343d9b490fec6c9bf3cff (branch ); git status --short: 0 lines
+COMMAND: node out/work/roomwater-play/frame/frame5.mjs 'allow-scripts' play 480 360
+----
+[   0.2 s] BROWSER: Chromium shell, Playwright build 1255, version 159.0.8154.6, headless, page 480 x 440, frame 480 x 360
+[   0.2 s] SITE: http://127.0.0.1:42875/ (dist/, Access-Control-Allow-Origin: * on every answer)
+[   0.2 s] OUTER: http://127.0.0.1:45819/ holds only: <iframe src="http://127.0.0.1:42875/" sandbox="allow-scripts" width="480" height="360" style="border:0;display:block">
+[   0.4 s] CONSOLE warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.   (at http://127.0.0.1:42875/assets/index-rgC68eWQ.js:1)
+[   0.4 s] FRAME: url http://127.0.0.1:42875/
+[   0.4 s] FRAME: inside it: {"origin":"null","href":"http://127.0.0.1:42875/","top":false,"crossOriginIsolated":false,"secure":true}
+[   1.0 s] CONSOLE error: Permissions policy violation: xr-spatial-tracking is not allowed in this document.   (at http://127.0.0.1:42875/assets/interface-DBdKqjpQ.js:0)
+[   9.2 s] LOADS: YES: showcase.ready: ready, 8.9 s after the page was asked for
+[  30.9 s] FRAME REFUSES OR ALLOWS: {"localStorage":"throws SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","sessionStorage":"throws SecurityError: Failed to read the 'sessionStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","historyReplaceState":"ok","fullscreenEnabled":"ok: false","cookie":"throws SecurityError: Failed to read the 'cookie' property from 'Document': The document is sandboxed and lacks the 'allow-same-origin' flag.","xr":"ok: object"}
+[  31.0 s] STATE at the start: {"tick":21,"feet":[3.1,-1.1,75.061],"yaw":-5.026273299318888,"gait":"still","at":"landing.boat","waterYM":null,"fault":null,"preset":"start","scene":"world","standIn":true,"followsRealTime":true,"held":false,"lockErrors":0,"lockChanges":0}
+[  31.0 s] TOOLS at the start: {"tick":21,"at":"landing.boat","tools":{"machete":"found","lantern":"found","disc":"found","idol":"found"},"grip":{"main":false,"other":false},"things":{"machete":"found","lantern":"found","disc":"found","idol":"found"}}
+[  31.0 s] HINT (at the start, before any event): tick 21, at landing.boat: #hint hidden; the keys list hidden: false
+[  31.0 s] THINGS at the start: machete [3.79,0.67,64.38] found; lantern [3.586,-0.084,64.286] found; hands main [3.345,0.25,74.807] other [2.907,0.25,74.768]
+[  31.0 s] FOCUS before the click: {"frameHasFocus":false,"outerActive":"BODY"}
+[  51.7 s] ONE LEFT CLICK on the picture at 240, 120: focus in the frame YES ({"frameHasFocus":true,"outerActive":"IFRAME"}); events at the document, name/button:defaultPrevented: pointerdown/0:false mousedown/0:false; a hand closed by it: NO (grip {"main":false,"other":false}, hands closed {"main":false,"other":false}); pointerLockElement set: false
+[  85.6 s] W after that one click: WALKS (24 ticks, gait walk, feet [3.1,-1.1,75.061] -> [3.146,-1.1,73.938])
+[ 193.0 s] W held: tick 145, feet [3.204,-1.1,69.571], yaw -1.9, gait walk, at landing.boat, mouse at 215 px
+[ 305.9 s] W held: tick 245, feet [3.276,-1.1,67.771], yaw -1.9, gait walk, at landing.boat, mouse at 215 px
+[ 422.2 s] W held: tick 345, feet [3.347,-1.1,66.415], yaw -1.4, gait walk, at landing.boat, mouse at 210 px
+[ 539.8 s] W held: tick 445, feet [3.391,-1.1,65.504], yaw -0.3, gait walk, at landing.boat, mouse at 202 px
+[ 659.6 s] W held: tick 545, feet [3.402,-1.1,65.038], yaw 0.1, gait walk, at landing.boat, mouse at 197 px
+[ 765.5 s] TABLE: landing.boat -> landing.dock at tick 633, feet [3.399,-0.7,64.255]
+[ 765.5 s] W: held 588 ticks with the mouse steering: table landing.boat -> landing.dock; feet [3.146,-1.1,73.938] -> [3.399,-0.7,64.255]; landing.dock reached: YES
+[ 765.5 s] THINGS on the dock: machete [3.79,0.67,64.38] found; lantern [3.586,-0.084,64.286] found; head [3.399,0.95,64.255]
+[ 791.6 s] machete: he stands at [3.399,-0.7,64.255], yaw -107.6, in landing.dock; the thing at [3.79,0.67,64.38], 0.47 m from the shoulder; the mouse went back with a hand's key held 2 times so far
+[ 802.2 s] machete: KeyE held, the mouse at 389, 100, the wheel 3 notches: the main hand at [3.774,0.67,64.383], 0.016 m from the thing
+[ 803.7 s] machete: the left button pressed and let go at tick 698: grip {"main":true,"other":false}, hands closed {"main":true,"other":false}, holds {"main":"machete","other":null}, the table's tools {"machete":"hand","lantern":"found","disc":"found","idol":"found"}
+[ 803.7 s] machete: TAKEN: at tick 698 the table says {"machete":"hand","lantern":"found","disc":"found","idol":"found"}, the hands' things {"machete":"hand","lantern":"found"}, holds {"main":"machete","other":null}, grip {"main":true,"other":false}; the hand was 0.016 m from it at the press
+[1075.6 s] HINT (waiting): tick 1418, at landing.dock: #hint SHOWN: "Take the lantern."; the keys list hidden: false
+[1075.6 s] HINT: 720 ticks (12.0 s of the table's clock) after the last act, at landing.dock, tools {"machete":"hand","lantern":"found","disc":"found","idol":"found"}: #hint SHOWN: "Take the lantern."; the keys list hidden: false
+[1082.0 s] lantern: he stands at [3.399,-0.7,64.255], yaw -99.2, in landing.dock; the thing at [3.586,-0.084,64.286], 0.79 m from the shoulder; the mouse went back with a hand's key held 3 times so far
+[1105.5 s] lantern: KeyQ held, the mouse at 257, 318, the wheel 10 notches: the other hand at [3.588,-0.094,64.29], 0.011 m from the thing
+[1107.4 s] HINT (waiting): tick 1494, at landing.dock: #hint hidden; the keys list hidden: false
+[1107.4 s] lantern: the right button pressed and let go at tick 1494: grip {"main":true,"other":true}, hands closed {"main":true,"other":true}, holds {"main":"machete","other":"lantern"}, the table's tools {"machete":"hand","lantern":"hand","disc":"found","idol":"found"}
+[1107.4 s] lantern: TAKEN: at tick 1494 the table says {"machete":"hand","lantern":"hand","disc":"found","idol":"found"}, the hands' things {"machete":"hand","lantern":"hand"}, holds {"main":"machete","other":"lantern"}, grip {"main":true,"other":true}; the hand was 0.011 m from it at the press
+[1121.2 s] AT THE END: tick 1526, at landing.dock, tools {"machete":"hand","lantern":"hand","disc":"found","idol":"found"}, holds {"main":"machete","other":"lantern"}, feet [3.399,-0.7,64.255], fault null; the mouse went back with a hand's key held 4 times
+[1121.7 s] COUNTS: console {"warning":1,"error":1}, page errors 0, failed requests 0, answers of 400 and over 0; the site was asked 402 times, 0 not in it
+[1121.7 s] RESULT: {"sandbox":"allow-scripts","loads":true,"origin":"null","loadSeconds":8.9,"ready":"ready","refusals":{"localStorage":"throws SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","sessionStorage":"throws SecurityError: Failed to read the 'sessionStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","historyReplaceState":"ok","fullscreenEnabled":"ok: false","cookie":"throws SecurityError: Failed to read the 'cookie' property from 'Document': The document is sandboxed and lacks the 'allow-same-origin' flag.","xr":"ok: object"},"click":{"frameHasFocus":true,"outerActive":"IFRAME","prevented":"pointerdown/0:false mousedown/0:false","grip":{"main":false,"other":false},"closed":{"main":false,"other":false}},"wWalks":true,"w":{"stood":["landing.boat","landing.dock"],"ticks":588,"feetTo":[3.399,-0.7,64.255],"dock":true},"machete":{"taken":true,"tick":698,"tools":{"machete":"hand","lantern":"found","disc":"found","idol":"found"},"offM":0.01613512392422918},"hint":{"ticksAfterAct":720,"hidden":false,"words":"Take the lantern."},"lantern":{"taken":true,"tick":1494,"tools":{"machete":"hand","lantern":"hand","disc":"found","idol":"found"},"offM":0.0107216712421414}}
+----
+RC: 0
