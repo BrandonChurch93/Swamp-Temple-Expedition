@@ -19,6 +19,7 @@ import { ModelsDrawer } from '../core/models.ts';
 import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { HintWatch } from '../core/hint-line.ts';
+import { hintWordsOf, tableAtOf } from '../core/hint-session.ts';
 import { Ending } from './ending.ts';
 import { Flash } from './flash.ts';
 import { Pause, PAUSE_LINE } from './pause.ts';
@@ -300,9 +301,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (!at.lookAt) return { camera: null, says: { ...says, why: "The camera stands inside the part's ball: the part lies around it, and the view is drawn whole." } };
     return { camera: { key: camera ? camera.key : 'eyes', area: camera ? camera.area : '', p: at.p, lookAt: at.lookAt, vfovDeg }, says };
   };
+  /** The sentence of the next owed act while a session in a headset runs, as the tick left it; null on the flat page and where none is owed. */
+  let sessionHint: string | null = null;
   /** Hands the drawer what stands in the world at the tick the run is at: from the walker's eyes, or from the camera of the judged view. */
   const showWorld = (): void => {
-    const picture = seam!.picture(run!.state, leaves());
+    const taken = seam!.picture(run!.state, leaves());
+    // In a headset's session the line of the next owed act stands in the world, one more line of words (../core/hint-session.ts): no session, nothing added.
+    const said = hintWordsOf(sessionHint, tableAtOf(run!.state), taken.rig ?? taken.eyes, { readDistanceM: config.messages.readDistanceM, eyeHeightM: config.walk.eyeHeightM, letterHeightM: config.engine.wordsLetterHeightM });
+    const picture = said ? { ...taken, things: [...taken.things, said] } : taken;
     // From the camera of the judged view; or from the eyes of a walker at the view's place, turned to the point the place names; or from the walker's eyes.
     grey!.show(viewCamera ? { ...picture, eyes: eyesLookingAt(viewCamera.p, viewCamera.lookAt), viewHeightDegrees: viewCamera.vfovDeg } : placeLook ? { ...picture, eyes: eyesLookingAt(picture.eyes.p, placeLook) } : picture);
     frameLists.shown(grey!);
@@ -618,13 +624,20 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // The line of the next owed act (../core/hint-line.ts), a desktop's in live alone and never under a take: after
     // the tick is made it reads the state and writes none. H hides it with the keys.
     // While a session in a headset runs it gives no tell that names keys (the lead's ruling of 7:43 PM MT, Dec 10, 2026).
+    // In a headset's session the same sentence is handed to the drawer as words in the world (showWorld, above): the
+    // page's own line is not seen there. The flat page's line is asked and written as before, and only where it was.
     const hint = desktop && mode === 'live' ? document.getElementById('hint') : null;
-    if (hint) {
+    if (hint || (headset && mode === 'live')) {
       const watch = new HintWatch();
       clock.onTick(() => {
-        const words = handed.loaded || run === null || document.getElementById('keys')?.hidden !== false ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null);
-        hint.textContent = words ?? '';
-        hint.hidden = words === null;
+        const onPage = hint !== null && document.getElementById('keys')?.hidden === false;
+        const words = handed.loaded || run === null || !(onPage || session !== null) ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null);
+        sessionHint = session !== null ? words : null;
+        if (hint) {
+          const line = onPage ? words : null;
+          hint.textContent = line ?? '';
+          hint.hidden = line === null;
+        }
       });
     }
     if (visitorMode) {
