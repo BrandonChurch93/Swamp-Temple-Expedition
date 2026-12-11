@@ -370,13 +370,15 @@ export function particleTriangles(numbers: Float32Array, sizeM: number, eyesQ: P
  * The flat colour of the particles of a source in the plain picture (`null`) or in a view of the drawer's, or
  * null where the view does not show them: lighter than a sheet of water in the plain picture (water that flies
  * is white water), its part's colour in `ids`, away in `colliders`, the shallow mark in `water`, dim elsewhere.
- * A source carries no flag, so `standins` leaves it dim.
+ * A source carries no flag, so `standins` leaves it dim; where `undrawn` says that no look line draws the source
+ * (./look-hook.ts, sourceDrawn), `standins` gives it the stand-in's mark: its part reads a stand-in's until then.
  */
-export function particlesTintOf(part: string, view: string | null, greyWater01: number): Vec3 | null {
+export function particlesTintOf(part: string, view: string | null, greyWater01: number, undrawn = false): Vec3 | null {
   if (view === null) return [(1 + greyWater01) / 2, (1 + greyWater01) / 2, (1 + greyWater01) / 2];
   if (view === 'ids') return colourOfName(part);
   if (view === 'colliders') return null;
   if (view === 'water') return MARK_SHALLOW;
+  if (view === 'standins' && undrawn) return MARK_STANDIN;
   return [DIM * greyWater01, DIM * greyWater01, DIM * greyWater01];
 }
 
@@ -500,10 +502,24 @@ export class StandInWorld implements DrawableScene {
 
   /**
    * True while the list holds a thing that carries the flag, a stand-in or a built model drawn for a part that is
-   * still one: the flag is read from the list the picture is drawn from.
+   * still one: the flag is read from the list the picture is drawn from. True as well while it holds a source of
+   * particles no look line draws (undrawnSources).
    */
   get standIn(): boolean {
-    return flaggedOf(this.picture.things).length > 0;
+    return flaggedOf(this.picture.things).length > 0 || this.undrawnSources().length > 0;
+  }
+
+  /**
+   * The sources of particles of the list that no look line draws (./look-hook.ts, sourceDrawn): every one of them
+   * with no look, or with a look that says nothing of sources; else the ones the look answers anything but true
+   * for. A source carries no flag, and its part reads a stand-in's while it is among these (the lead's ruling of
+   * Dec 11, 2026, 4:54 AM MT): in the counts of the list, in the list of stand-in parts, in `standIn` and in the
+   * `standins` view.
+   */
+  private undrawnSources(): Particles[] {
+    const sources = particlesOf(this.picture.things);
+    const look = this.look;
+    return look?.sourceDrawn ? sources.filter((source) => look.sourceDrawn!(source) !== true) : sources;
   }
 
   private material(tint: Vec3, flat = false): THREE.RawShaderMaterial {
@@ -684,6 +700,7 @@ export class StandInWorld implements DrawableScene {
   private showSources(picture: WorldPicture): void {
     const seen = new Set<string>();
     const hz = this.numbers.tickHz;
+    const undrawn = new Set(this.undrawnSources());
     for (const source of particlesOf(picture.things)) {
       const key = `${source.part}\u0000${source.piece ?? ''}`;
       seen.add(key);
@@ -713,6 +730,8 @@ export class StandInWorld implements DrawableScene {
         this.sources.set(key, kept);
       }
       kept.source = source;
+      // The mark of a stand-in on the mesh, read anew for each picture: true while no look line draws the source.
+      kept.mesh.userData.standIn = undrawn.has(source);
       const filledOf = `${picture.tick} ${JSON.stringify(source)} ${picture.eyes.q.join(' ')}`;
       if (filledOf === kept.filledOf) continue;
       kept.filledOf = filledOf;
@@ -857,7 +876,7 @@ export class StandInWorld implements DrawableScene {
     }
     // The particles of a source are flat in every view (particlesTintOf), and away where a view does not show them.
     for (const kept of this.sources.values()) {
-      const tint = particlesTintOf(kept.source.part, view, this.numbers.greyWater01);
+      const tint = particlesTintOf(kept.source.part, view, this.numbers.greyWater01, kept.mesh.userData.standIn === true);
       const u = (kept.mesh.material as THREE.RawShaderMaterial).uniforms;
       if (tint) u.uTint.value.set(tint[0], tint[1], tint[2]);
       u.uFlat.value = 1;
@@ -1086,14 +1105,16 @@ export class StandInWorld implements DrawableScene {
   describe(): Record<string, unknown> {
     // What carries the flag: the stand-ins, and the built models drawn for a part that is still one.
     const flagged = flaggedOf(this.picture.things);
-    const parts = [...new Set(flagged.map((s) => s.part))];
+    // And the sources of particles no look line draws: they carry no flag, and their parts read stand-ins' all the same.
+    const undrawn = this.undrawnSources();
+    const parts = [...new Set([...flagged, ...undrawn].map((s) => s.part))];
     const built = this.picture.things.filter((t): t is BuiltWater => t.is === 'water');
     const surfaceOf = this.look?.surfaceOf ? (sheet: BuiltWater) => this.look!.surfaceOf!(sheet) : null;
     return {
       name: this.name,
       standIn: this.standIn,
       things: this.picture.things.length,
-      standIns: flagged.length,
+      standIns: flagged.length + undrawn.length,
       standInParts: parts,
       // The parts that stand in the picture as built models, as the list names them: a part is a stand-in's, a built model's, or both while a folder hands in the two.
       modelParts: [...new Set(this.picture.things.filter((t) => t.is === 'model').map((t) => t.part))],
@@ -1104,6 +1125,8 @@ export class StandInWorld implements DrawableScene {
       // The parts that stand in the picture as sources of particles (./draw.ts, Particles), as the list names them, and how many particles of them the drawer draws in this picture.
       particleParts: [...new Set(particlesOf(this.picture.things).map((t) => t.part))],
       particlesInTheAir: [...this.sources.values()].reduce((sum, kept) => sum + kept.drawn, 0),
+      // The sources no look line draws (the look's `sourceDrawn`, ./look-hook.ts), each by its part and piece: every source of the list with no look. Their parts are among `standInParts`.
+      sourcesWithout: undrawn.map((t) => ({ part: t.part, piece: t.piece ?? null })),
       // The parts of the rigs that move by themselves, as the picture names them. A stand-in of such a part is drawn in the rig's own set of greys; a built model of one is drawn as the model it is.
       rigParts: [...this.rigs],
       // Whether a look draws the sample of the clean picture, in the flat view and in each eye of a session; where none does, the drawer's plain pass runs.
@@ -1162,24 +1185,30 @@ export class StandInWorld implements DrawableScene {
    * read a stand-in. `flaggedModels` is how many of its models carry the flag of a stand-in (a file drawn for a
    * part that is still one).
    */
-  partsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; sources?: number; ball: { middle: [number, number, number]; radiusM: number } | null }[] {
+  partsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; sources?: number; undrawnSources?: number; ball: { middle: [number, number, number]; radiusM: number } | null }[] {
     return this.countsOfList().map((have) => ({ ...have, ball: this.ballOfPart(have.part) }));
   }
 
   /**
    * `sources` is how many sources of particles of it the list names (./draw.ts, Particles), left out where it names none.
+   * `undrawnSources` is how many of them no look line draws (undrawnSources above), left out where every one is drawn:
+   * a part with one reads a stand-in's.
    * The same parts in the same order with their counts alone: what `partsOfList` tells without the ball, so with
    * nothing measured of what is drawn. What a record of a draw keeps of the list (src/capture/record-list.ts).
    */
-  countsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; sources?: number }[] {
-    const out = new Map<string, { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; sources?: number }>();
+  countsOfList(): { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; sources?: number; undrawnSources?: number }[] {
+    const out = new Map<string, { part: string; unit: string; pieces: number; models: number; flaggedModels: number; sheets: number; sources?: number; undrawnSources?: number }>();
+    const undrawn = new Set(this.undrawnSources());
     for (const thing of this.picture.things) {
       if (thing.is !== 'standin' && thing.is !== 'model' && thing.is !== 'water' && thing.is !== 'particles') continue;
       const have = out.get(thing.part) ?? { part: thing.part, unit: thing.unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0 };
       if (thing.is === 'standin') have.pieces += 1;
       else if (thing.is === 'water') have.sheets += 1;
       // A row of a part with no source carries no such field: it is the row it was before the kind.
-      else if (thing.is === 'particles') have.sources = (have.sources ?? 0) + 1;
+      else if (thing.is === 'particles') {
+        have.sources = (have.sources ?? 0) + 1;
+        if (undrawn.has(thing)) have.undrawnSources = (have.undrawnSources ?? 0) + 1;
+      }
       else {
         have.models += 1;
         if (thing.standIn === true) have.flaggedModels += 1;
@@ -1191,11 +1220,12 @@ export class StandInWorld implements DrawableScene {
 
   /**
    * The parts that are stand-ins, each once with its unit, read from the list the picture is drawn from: `pieces`
-   * is how many things of the part carry the flag, stand-in pieces and built models drawn for a stand-in part.
+   * is how many things of the part carry the flag, stand-in pieces and built models drawn for a stand-in part, and
+   * how many sources of particles of it no look line draws (undrawnSources): such a part is a stand-in's too.
    */
   standInParts(): { part: string; unit: string; pieces: number }[] {
     const out = new Map<string, { part: string; unit: string; pieces: number }>();
-    for (const s of flaggedOf(this.picture.things)) {
+    for (const s of [...flaggedOf(this.picture.things), ...this.undrawnSources()]) {
       const have = out.get(s.part);
       if (have) have.pieces += 1;
       else out.set(s.part, { part: s.part, unit: s.unit, pieces: 1 });
