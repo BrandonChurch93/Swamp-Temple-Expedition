@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 84ce1ac3fe0236814453c25856a3d290815c04e0
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 11:07:16 PM MT, Dec 10; ended 11:07:36 PM MT, Dec 10
+what: n3940: the light site of the tests built of 84ce1ac3f into /dev/shm/light-dist
+command: node node_modules/vite/bin/vite.js build --config tests/core/light-page/vite.config.ts --outDir /dev/shm/light-dist --emptyOutDir --logLevel error --bypass-lock
+rc 0
+--- output, raw ---
+--- end of output ---

@@ -1,0 +1,19 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-keys-told, HEAD 84ce1ac3fe0236814453c25856a3d290815c04e0
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/interface.ts; M tests/core/lines-readable.test.ts;?? node_modules;?? references;
+when: started 11:11:16 PM MT, Dec 10; ended 11:11:17 PM MT, Dec 10
+what: n3935 (1): tests/core/lines-readable.test.ts after the mend
+command: npx vitest run tests/core/lines-readable.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/lines-readable.test.ts (11 tests) 15ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  06:11:17
+   Duration  273ms (transform 73ms, setup 0ms, import 93ms, tests 15ms, environment 0ms)
+
+--- end of output ---

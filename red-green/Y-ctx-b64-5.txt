@@ -1,0 +1,55 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 9db50e48eeec56ea3ef6ac7ddae2b1fc550e3382
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 11:06:56 PM MT, Dec 10; ended 11:07:03 PM MT, Dec 10
+what: n3940: the case of a context taken and given back between two frames, alone, run 5 of 5 on 9db50e48e
+command: npx vitest run tests/core/page.test.mjs -t counts a context that was taken and given back between two frames
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/page.test.mjs
+tests/core/page.test.mjs, part faults: the two sites under out/work/test-page are used as they stand; nothing they were built of has changed.
+
+ ❯ |pages| tests/core/page.test.mjs (6 tests | 1 failed | 5 skipped) 4166ms
+     ↓ is thrown by the frame in capture, as before
+     ↓ stops the drawing in a window and says so on the page, after a resize too
+     ↓ holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one
+     × counts a context that was taken and given back between two frames, where no frame met it lost: a tab laid aside draws no frame, so the page learns of it from the canvas alone; it is one loss like any other, the window may take a new size before the next frame, and the page draws on and names no fault 2606ms
+     ↓ after a context was given back, a thing made before the loss may be dropped in any frame, the first one too: the graphics side refuses that delete, which says nothing about the frame, and the page draws on; a call of a frame itself that is refused still stops the drawing, and is told with its own number
+     ↓ says so loudly in a browser with no WebGL2, and its ready fails instead of hanging
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > a graphics context that is taken from the page for a while > counts a context that was taken and given back between two frames, where no frame met it lost: a tab laid aside draws no frame, so the page learns of it from the canvas alone; it is one loss like any other, the window may take a new size before the next frame, and the page draws on and names no fault
+Error: page.evaluate: Error: Swamp Temple Expedition stopped drawing. The graphics side refused a call while this frame was drawn (WebGL error 0x502, 0x502): the frame is not trusted.
+    at Object.g [as fail] (http://127.0.0.1:35013/assets/index-CDzEiJ3R.js:2:6750)
+    at http://127.0.0.1:35013/assets/interface-_OstdgwW.js:3:1617
+    at i (http://127.0.0.1:35013/assets/interface-_OstdgwW.js:1:13401)
+    at window.frame (eval at evaluate (:370:30), <anonymous>:15:31)
+    at eval (eval at evaluate (:370:30), <anonymous>:1:14)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ ❯ Object.g [as fail] ../../../../../../../assets/index-CDzEiJ3R.js:2:6750
+ ❯ ../../../../../../../assets/interface-_OstdgwW.js:3:1617
+ ❯ i ../../../../../../../assets/interface-_OstdgwW.js:1:13401
+ ❯ framesUntil tests/core/page.test.mjs:192:23
+    190|     if (await page.evaluate(ask, arg)) return handed;
+    191|     expect(Date.now(), `the page said what was waited for within the $…
+    192|     expect(await page.evaluate(() => window.frame()), 'a frame of the …
+       |                       ^
+    193|   }
+    194| };
+ ❯ tests/core/page.test.mjs:4415:5
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  06:06:57
+   Duration  6.41s (transform 1.06s, setup 0ms, import 2.06s, tests 4.17s, environment 0ms)
+
+--- end of output ---

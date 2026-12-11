@@ -1,0 +1,1422 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-keys-told, HEAD 84ce1ac3fe0236814453c25856a3d290815c04e0
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/core/lines-readable.test.ts;?? node_modules;?? references;
+when: started 11:11:02 PM MT, Dec 10; ended 11:11:03 PM MT, Dec 10
+what: n3935 (1): the new node cases of tests/core/lines-readable.test.ts before the mend, red first
+command: npx vitest run tests/core/lines-readable.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/lines-readable.test.ts (11 tests | 1 failed) 21ms
+     ✓ the sum is the guideline's: black on white is 21, a colour on itself 1 2ms
+     ✓ stands on a dark ground of its own that nothing shows through, and its words read on it: 7 to 1 or more, from the style's own numbers 1ms
+     ✓ no line of it is longer than the panel is wide, with either way a build has the mouse 1ms
+     ✓ loses nothing and adds nothing: the words of every row stand in their order, and a row that fits is as it came 2ms
+     ✓ what runs over goes on under the words of its own row, not under the key 2ms
+     ✓ the panel is as wide as that many letters of one width, and wraps inside itself on a narrow page; the page lays the list by it 1ms
+     ✓ the list, longer now by its broken rows, does not come under the loading line's ground on a page of 1280 by 720: by the style's own numbers 2ms
+     ✓ the loading line's ground crosses no other words on a page of 1280 by 720: the tell above it, of one line or of two, and what stands on the page's foot; by the style's own numbers 1ms
+     × the page tells the laid lines, by the same laying as the list it shows 6ms
+     ✓ the lines told are the first lines of the list shown, one for one, with the pause line after them on a visitor's page 1ms
+     ✓ every row of the device's own list is told whole and in its order: a line that begins a row begins at the edge, a line that carries one on is indented 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/lines-readable.test.ts > what the page tells of the desktop's keys is the list as its panel lays it > the page tells the laid lines, by the same laying as the list it shows
+AssertionError: expected '// The frame interface (kit/05-ARCHIT…' to match /\{ name: 'desktop', used: desktop\.to…/
+
+- Expected:
+/\{ name: 'desktop', used: desktop\.touched, keys: listInPanel\(keyLines\(\)\) \}/
+
++ Received:
+"// The frame interface (kit/05-ARCHITECTURE.md, The frame interface; Modes): one object on window,
+// `window.showcase`. Every helper command and the final render draw through it, in `capture`.
+//
+// Two scenes can stand behind it, and the address says which (`scene`):
+//   world      the world, grey: the one state, made and stepped through the seam of ./world.ts, drawn from
+//              the lists of the folders by the drawer of stand-ins. It is what live and autopilot draw once a
+//              folder hands over a thing to draw.
+//   testscene  the heavy test scene of Phase 0. It is what capture and probe draw unless the address asks
+//              for the world, so that `npm run still`, `budget` and `determinism` measure what they measured,
+//              until the world has a heavy view of its own.
+// What is not built says so in what a call returns (`placeholder`, `standIn`, `notBuilt`); no call returns
+// a number, camera, shot or event that was not computed.
+import { FixedClock } from '../core/clock.ts';
+import { finalSize, type PageConfig, type PageData } from '../core/page-config.ts';
+import { FrameRenderer, viewHeightDegrees, type DrawableScene } from '../core/renderer.ts';
+import { STANDIN_VIEWS, StandInWorld } from '../core/standins.ts';
+import type { LookWithout } from '../core/look-hook.ts';
+import { ModelsDrawer } from '../core/models.ts';
+import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
+import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
+import { HintWatch } from '../core/hint-line.ts';
+import { Ending } from './ending.ts';
+import { Flash } from './flash.ts';
+import { Pause, PAUSE_LINE } from './pause.ts';
+import { listInPanel } from './key-list.ts';
+import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
+import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
+import { wordsNumbers } from '../core/words.ts';
+import { afterRest, followDisplay, stopwatch } from './realtime.ts';
+import { shownFrameText, shownFrameTimer } from './frame-times.ts';
+import { hostLines, readHost } from './host.ts';
+import { fittedSize, windowBuffer } from './window.ts';
+import { attachDesktop, DesktopDevice, keyLines, keyTurnPerTick } from './desktop.ts';
+import { enterSession, HeadsetDevice, sessionOffered, TURN_WORD, TURNS, type SessionManagerLike } from './headset.ts';
+import { catchUpOf } from './catch-up.ts';
+import type { TickInputs } from '../walk/contract.ts';
+import { headingOf, yawOf } from '../walk/geometry.ts';
+import type { Standing, Vec3 } from '../core/draw.ts';
+import { endOfTake, handedText, hasEnded, isPacked, isSiteTake, TAKE_WORD, textOfTake, type Handed } from './handed.ts';
+import { checkWritten, DrawingRefused, sceneByDefault, WorldRun, type WorldSeam, type WrittenInput } from './world.ts';
+
+/** The devices the address can ask for (`device`). */
+const DEVICES: readonly string[] = ['desktop', 'headset'];
+const HELD_UP = \"The still is of a view beside no picture that names its folder's own unit: what that folder hands in is drawn held up into the walker's own view, as its drawing gives it (`heldUp`), in place of how the state has it; the state is not moved (the row's own words of its camera; the lead's note n2145, point 6: what falls outside the frame is not seen).\";
+const HANDS_OUT = \"The still sits beside a picture and is made as the picture was made: the walker's hands, the tools and the messages are not drawn in it, and the walker's own light is (kit/04-LOOK.md, 4. The lens and camera; kit/02-SUBJECT.md, the test views).\";
+const HEADSET_WAY = \"The page's own renderer enters a session through WebXR itself: the session is asked of navigator.xr, from a press of the button or by enterHeadset(), and given to the renderer's own xr manager, on the page's one context. The grey world is drawn straight into the session's layer, each eye from the device's own head pose on the rig of the state, with no full-screen pass: the grade and every pass of the look do not run there. Walking and turning take a controller's sticks; bare hands reach and grab. The SDK (@iwsdk/core) is installed and is not in the page: the page imports nothing of @iwsdk/core. The emulator of the tests (iwer) is a dev dependency of its own, not the SDK's. Not built: the hands drawn from the device between two ticks, a switch for a left-handed walker, the grade in a session.\";
+
+export type Mode = 'live' | 'autopilot' | 'capture' | 'probe';
+export const MODES: readonly Mode[] = ['live', 'autopilot', 'capture', 'probe'];
+
+/** The diagnostic views. The names are fixed by the architecture. */
+export const DIAGNOSTICS = ['standins', 'ids', 'albedo', 'normals', 'depth', 'texels', 'light', 'fires', 'water', 'colliders', 'path', 'messages'] as const;
+
+/** A scene that stands in for the world until the world is built. */
+export interface StandInScene extends DrawableScene {
+  readonly seed: number;
+  describe(): Record<string, unknown>;
+  piecesDocument(): Record<string, unknown>;
+}
+
+export interface BuildFacts {
+  commit: string | null;
+  dirty: boolean | null;
+  configSha256?: string;
+  versions: Record<string, string>;
+  /** Packages that are installed and have no code in the page, with their versions. */
+  installedNotInPage?: Record<string, string>;
+}
+
+export interface StartOptions {
+  /** The page's cut of the config, read strictly (src/core/page-config.ts). */
+  config: PageConfig;
+  /** What the whole config's check found at build time. */
+  page: PageData;
+  build: BuildFacts;
+  fail(text: string): never;
+  /** Words for the visitor that name no fault, shown on the page until `null` takes them away. Where the page gives none, they go to the console. */
+  tell?(text: string | null): void;
+  /** The set-back's flash: how strongly the page covers the whole picture, from 0 (not at all) to 1. Where the page gives none, nothing flashes. */
+  flash?(strength: number): void;
+  /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
+  loadStandIn(seed: number): Promise<{ scene: StandInScene; diagnostics: readonly string[] }>;
+  /** The seam to the one state (./world.ts), or null where the page has none to hand over yet. */
+  loadWorld?(): Promise<WorldSeam | null>;
+}
+
+/** The scenes the address can ask for. */
+export const SCENES = ['world', 'testscene'] as const;
+
+export interface Take {
+  preset?: string;
+  seed?: number;
+  /** The inputs, each at its tick number. */
+  inputs?: { tick: number; [k: string]: unknown }[];
+  /** How many frames the take holds, when its maker knows. */
+  frames?: number;
+}
+
+/**
+ * The word of the address that names the part a look is of: `npm run look -- --part <id>` gives it, with the id of
+ * the part's row in parts/PARTS.json, which is the `part` of the things a folder hands the drawer (src/core/draw.ts).
+ */
+export const PART_WORD = 'part';
+/** The word in the address that marks a look, as `npm run look` gives it beside the part: `look=1`. With it, the still of a view is the look of the part. */
+export const LOOK_WORD = 'look';
+export const LOOK_MARK = '1';
+
+/**
+ * The word of the address that leaves the floating words out of the picture: `words=off`, in capture mode only.
+ * The state and the list are untouched (`info().scene.words` still counts the lines); nothing of them is drawn,
+ * so that the same tick drawn on a page with the words and on a page without them differs by the letters alone.
+ */
+export const WORDS_WORD = 'words';
+export const WORDS_OFF = 'off';
+
+const NOT_BUILT: Record<string, string> = {
+  world: 'The world (src/world/, src/scenes/) is not built: Phase 0 builds the engine base only. The heavy test scene stands in for it, flagged.',
+  walker: 'The walker and the state of the walk (src/walk/) are not built: state() holds the clock, the seed and the preset only.',
+  performer: 'The performer\\'s part on the page is not built: src/perform/ makes his takes (npm run perform) and the page plays one only in the world, where it is handed in. Here autopilot plays the stand-in scene\\'s own move, and inputs() steps the clock and handles no input.',
+  film: 'The film (src/film/) is not built: film() and filmState() are placeholders with no frame count, shot or camera.',
+  sound: 'No sound event exists: events() is empty and says so.',
+  headset: 'No session in a headset is entered while the heavy test scene stands in: it is drawn to the page only. Where the world is drawn, the page\\'s own renderer enters a session through WebXR itself. The SDK (@iwsdk/core) is installed and is not in the page.',
+  controls: 'Mouse and keys do not move a walker yet: there is none.',
+};
+
+function toBase64(bytes: Uint8Array): string {
+  let out = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) out += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk) as unknown as number[]);
+  return btoa(out);
+}
+
+export async function startShowcase(o: StartOptions): Promise<void> {
+  const config = o.config;
+  const params = new URLSearchParams(location.search);
+  const note = (text: string) => console.warn(`showcase: ${text}`);
+
+  // The address: mode, and the review menu (tier, seed, preset, view, stats). A bad value is repaired, with a note.
+  const modeAsked = nearest(params.get('mode'), MODES, 'live');
+  if (modeAsked.repaired) note(`mode \"${params.get('mode')}\" is not a mode; using \"${modeAsked.value}\".`);
+  const mode = modeAsked.value as Mode;
+  const tierAsked = nearest(params.get('tier'), ['rough', 'preview', 'film'], 'rough');
+  if (tierAsked.repaired) note(`tier \"${params.get('tier')}\" is not a tier; using \"${tierAsked.value}\".`);
+  let tier = tierAsked.value as TierName;
+  let seed = config.seed;
+  if (params.has('seed')) {
+    const n = Number(params.get('seed'));
+    if (Number.isInteger(n) && n >= 0 && n <= 0xffffffff) seed = n;
+    else note(`seed \"${params.get('seed')}\" is not a whole number from 0 to 4294967295; using the config's seed ${config.seed}.`);
+  }
+  const stats = mode !== 'capture' && params.has('stats') && params.get('stats') !== '0';
+  // The floating words are drawn unless a capture is asked for the picture without them.
+  const wordsAsked = params.get(WORDS_WORD);
+  const wordsOff = mode === 'capture' && wordsAsked === WORDS_OFF;
+  if (wordsAsked !== null && !wordsOff) {
+    note(mode === 'capture'
+      ? `${WORDS_WORD} \"${wordsAsked}\" is not known (${WORDS_OFF}); the floating words are drawn.`
+      : `${WORDS_WORD}=${WORDS_OFF} holds in capture mode only; the floating words are drawn.`);
+  }
+
+  const canvas = document.getElementById('view') as HTMLCanvasElement | null;
+  if (!canvas) o.fail('The page has no canvas with the id \"view\".');
+  let renderer: FrameRenderer;
+  try {
+    renderer = new FrameRenderer(canvas!);
+  } catch (e) {
+    o.fail(`Swamp Temple Expedition cannot be drawn here. ${(e as Error).message}`);
+  }
+
+  // Which scene stands behind the interface. The world is drawn in live and autopilot once a folder hands over
+  // a thing to draw; capture and probe keep the heavy test scene unless the address asks for the world.
+  const visitorMode = mode === 'live' || mode === 'autopilot';
+  const seam: WorldSeam | null = o.loadWorld ? await o.loadWorld() : null;
+  // The presets: the config's units, the set-back points by the names the state's own code gives them, and the
+  // states that a preset of their own name starts the world in, by those names.
+  const lookSample = Object.entries(config.units).find(([, u]) => u.lookSample)?.[0] ?? null;
+  const presets: Preset[] = presetList(Object.keys(config.units), lookSample, seam ? [...seam.setBacks, ...(seam.enters ?? [])] : []);
+  const presetAsked = nearest(params.get('preset'), presets.map((p) => p.name), START_PRESET);
+  if (presetAsked.repaired) note(`preset \"${params.get('preset')}\" is not a preset; using \"${presetAsked.value}\".`);
+  let preset = presetAsked.value;
+  const sceneAsked = params.get('scene');
+  // The part a look is of. A part is a thing of the world, so a page that is given one draws the world for it,
+  // in capture too, where it has a world with things to draw; the address may still ask for the test scene.
+  const partAsked = params.get(PART_WORD) || null;
+  // The mark of a look: with it and a part, the still of a view is drawn of that part (../core/view-camera.ts, lookCamera).
+  const lookAsked = partAsked !== null && params.get(LOOK_WORD) === LOOK_MARK;
+  let drawsWorld = sceneByDefault(mode, seam) === 'world' || (partAsked !== null && sceneByDefault('live', seam) === 'world');
+  if (sceneAsked === 'world') {
+    drawsWorld = seam !== null;
+    if (!seam) note('scene \"world\" was asked for, and this page has no state of the world to draw yet; showing the heavy test scene.');
+  } else if (sceneAsked === 'testscene') drawsWorld = false;
+  else if (sceneAsked !== null && sceneAsked !== '') note(`scene \"${sceneAsked}\" is not a scene (${SCENES.join(', ')}); using \"${drawsWorld ? 'world' : 'testscene'}\".`);
+
+  const grey = drawsWorld
+    ? new StandInWorld({
+        fovWidthDegrees: config.formats.captureFovDegrees,
+        nearM: config.engine.cameraNearM,
+        farM: config.engine.cameraFarM,
+        greyMiddle01: config.engine.standInGreyMiddle01,
+        greyUp01: config.engine.standInGreyUp01,
+        greyRight01: config.engine.standInGreyRight01,
+        greyBack01: config.engine.standInGreyBack01,
+        greyWater01: config.engine.standInGreyWater01,
+        rigGreyShare01: config.engine.standInRigGreyShare01,
+        roundSides: config.engine.standInRoundSidesCount,
+        ...(wordsOff ? {} : { words: wordsNumbers(config.engine, config.clock.tickHz) }),
+      // The drawer's last argument: it asks the page's tier by its name each time it lays the list, and draws a thing from the file it names for that tier.
+      }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
+        // A model's file is a file of the site itself, read once.
+        const answer = await fetch(address);
+        if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
+        return answer.arrayBuffer();
+      // The drawer's own last word: on a visitor's page the files are asked for a unit at a time, the nearest to the walker first (kit/02-SUBJECT.md, Progressive loading), by the box the layout gives the unit; a helper's page asks for all at once, as it waits for all.
+      }, seam?.look?.dressModel ? (thing, object) => seam.look!.dressModel!(thing, object) : null, () => tier, visitorMode ? (unit, from) => {
+        const boxes = seam?.viewCameras?.unitBoxes;
+        return boxes !== undefined && Object.hasOwn(boxes, unit) ? distanceToBox(from, boxes[unit]) : null;
+      } : null), seam?.look ?? null)
+    : null;
+  /** The run of the world: the state at a tick. It keeps the state once a second of ticks, so that a tick out of order is near. */
+  let run: WorldRun<unknown, unknown> | null = null;
+  /**
+   * The page's one copy of the stand-in parts of its list as it opened, with its sum: taken at the first show and
+   * made once (./record-list.ts, FrameLists). A frame of a take tells its own stand-in parts against it.
+   */
+  const frameLists = new FrameLists(sha256Hex);
+  const startRun = (withSeed: number, withPreset: string): void => {
+    run = new WorldRun(seam!, withSeed, withPreset, config.clock.tickHz);
+    grey!.seed = withSeed;
+  };
+  /**
+   * The camera of the judged view a still is being drawn of, while it is drawn; null at every other time: a
+   * frame, a still of a view with no camera of its own and the walk in a window are seen from the walker's eyes.
+   */
+  let viewCamera: ViewCamera | null = null;
+  /**
+   * True while a still that sits beside a picture is drawn (kit/04-LOOK.md, 4. The lens and camera: \"the walker's
+   * hands and tools out of frame, the walker's own light in it\"): the list is made without what the hands' folder
+   * hands in, its messages among it. False at every other time: a still with no picture beside it, a frame of a
+   * take and the walker's own eyes hold them as the walker holds them.
+   */
+  let handsOut = false;
+  /**
+   * While such a still is drawn: where a walker stands whose light it is lit by, at the camera's place in plan and
+   * facing the way the camera looks (\"The carried light is placed for each still at that still's own camera:
+   * where it rides on a walker standing at the camera's place in plan\"). Null at every other time: the light is
+   * where the state has it.
+   */
+  let standing: (Standing & { eyesY?: number }) | null = null;
+  /**
+   * While a still beside no picture is drawn whose view names a place (`views.<view>.place`; the lead's notes
+   * n2145, point 6, and n2160, point 1b): where the walker stands whose eyes, hands, tools and light the still
+   * shows, in place of the state's own. Null at every other time. `placeLook` is the point he looks at, where the
+   * place names one; null where he looks straight ahead.
+   */
+  let stood: Standing | null = null;
+  let placeLook: Vec3 | null = null;
+  /**
+   * While a still beside no picture is drawn whose view names a unit (`views.<view>.unit`): that unit. The folder
+   * of the unit hands in its part held up into the walker's own view, where its drawing knows how (`heldUp`,
+   * src/core/draw.ts; the hands' own view shows the hands). Null at every other time.
+   */
+  let shows: string | null = null;
+  const carriedLightOf = (at: readonly number[] | null | undefined, by?: 'state' | 'eyes' | 'stands', held = false): Record<string, unknown> =>
+    at === undefined
+      ? {}
+      : {
+          carriedLight: {
+            at,
+            from: standing
+              ? by === 'state'
+                ? \"the hands' part of the state: the lantern is not on the walker, and the light is at the lantern where it hangs or lies\"
+                : by === 'stands'
+                  ? \"a walker standing on the floor at the camera's place in plan, facing as the camera looks: the place the walker's still of the pair has it\"
+                  : \"a walker whose eyes are at the camera, facing as the camera looks\"
+              : stood
+                ? \"the hands' part of a walker standing at the view's place: the lantern that is seen\"
+                : held
+                  ? \"the hands' part of the state, held up into the walker's own view: the lantern that is seen\"
+                  : \"the hands' part of the state\",
+            ...(standing ? { standing, by: by ?? null } : {}),
+          },
+        };
+  const leaves = (): { hands?: boolean; standing?: Standing & { eyesY?: number }; stood?: Standing; shows?: string } | undefined => (handsOut ? { hands: true, ...(standing ? { standing } : {}) } : stood || shows !== null ? { ...(stood ? { stood } : {}), ...(shows !== null ? { shows } : {}) } : undefined);
+  /**
+   * The look of the part the address named, for the still that is being drawn: where its camera stands. It starts
+   * at the camera of the view, or at the walker's eyes where the view has none, and is turned and brought to the
+   * part (../core/view-camera.ts, lookCamera). Where the list draws nothing of the part, or the part lies all
+   * around the camera, the view is drawn as it is, and the record says which.
+   */
+  const lookOfPart = (camera: ViewCamera | null): { camera: ViewCamera | null; says: Record<string, unknown> } => {
+    showWorld();
+    const ball = grey!.ballOfPart(partAsked!);
+    if (!ball) return { camera: null, says: { part: partAsked, drawn: false, why: 'The list the picture is drawn from draws nothing of this part at this tick: the view is drawn whole.' } };
+    const aspect = renderer!.width / renderer!.height;
+    const eyes = seam!.picture(run!.state, leaves()).eyes;
+    const from = camera ? camera.p : (eyes.p as [number, number, number]);
+    const vfovDeg = camera ? camera.vfovDeg : viewHeightDegrees(config.formats.captureFovDegrees, aspect);
+    const at = lookCamera(from, vfovDeg, aspect, ball);
+    const says = { part: partAsked, drawn: true, middle: ball.middle, radiusM: ball.radiusM, from: camera ? `the camera of ${camera.key}` : \"the walker's eyes\", ...at };
+    if (!at.lookAt) return { camera: null, says: { ...says, why: \"The camera stands inside the part's ball: the part lies around it, and the view is drawn whole.\" } };
+    return { camera: { key: camera ? camera.key : 'eyes', area: camera ? camera.area : '', p: at.p, lookAt: at.lookAt, vfovDeg }, says };
+  };
+  /** Hands the drawer what stands in the world at the tick the run is at: from the walker's eyes, or from the camera of the judged view. */
+  const showWorld = (): void => {
+    const picture = seam!.picture(run!.state, leaves());
+    // From the camera of the judged view; or from the eyes of a walker at the view's place, turned to the point the place names; or from the walker's eyes.
+    grey!.show(viewCamera ? { ...picture, eyes: eyesLookingAt(viewCamera.p, viewCamera.lookAt), viewHeightDegrees: viewCamera.vfovDeg } : placeLook ? { ...picture, eyes: eyesLookingAt(picture.eyes.p, placeLook) } : picture);
+    frameLists.shown(grey!);
+  };
+  /**
+   * A drawing that was refused, as state() names it beside the walk's state: the refusal's words, its tick, and
+   * the name of the part the fault was found in (the first, with every one in `parts`; null where the refusal
+   * names no part), with the slot of the folder that handed the list over.
+   */
+  type DrawingFault = { words: string; tick: number; part: string | null; parts: string[]; slot: string | null };
+  const faultOf = (e: unknown, tick: number): DrawingFault =>
+    e instanceof DrawingRefused
+      ? { words: e.message, tick: e.tick, part: e.parts[0] ?? null, parts: [...e.parts], slot: e.slot }
+      : { words: (e as Error).message, tick, part: null, parts: [], slot: null };
+  /** The fault that stopped the page's own drawing (live, autopilot): it stands from then on. */
+  let stoppedBy: DrawingFault | null = null;
+  /**
+   * The fault of the drawing at the tick the run is at, or null where the list is whole. The state is the walk's
+   * and is made whatever the folders draw of it; a list the contract refuses is no reason to hide the state, and
+   * is never passed over: state() names it. Anything else that fails is thrown as before.
+   */
+  const faultNow = (): DrawingFault | null => {
+    try {
+      showWorld();
+      return null;
+    } catch (e) {
+      if (e instanceof DrawingRefused) return faultOf(e, run!.tick);
+      throw e;
+    }
+  };
+  /**
+   * Waits for the files of the built models that stand in the world at this tick: a frame or a still that is
+   * asked for is drawn with every one of them, so that it is the same frame on every load.
+   */
+  const modelsSettled = async (): Promise<void> => {
+    if (!drawsWorld) return;
+    showWorld();
+    await grey!.settled();
+  };
+
+  let standIn = drawsWorld ? { scene: grey as StandInScene, diagnostics: [...STANDIN_VIEWS, ...grey!.viewsOfLook()] as readonly string[] } : await o.loadStandIn(seed);
+  let scene: StandInScene = standIn.scene;
+  const clock = new FixedClock({ tickHz: config.clock.tickHz, physicsSubsteps: config.clock.physicsSubsteps, captureFps: config.clock.captureFps, maxCatchUpTicks: config.clock.maxCatchUpTicks });
+  let format = { name: 'preview', width: config.formats.preview.width, height: config.formats.preview.height };
+  renderer!.setSize(format.width, format.height);
+
+  // How the canvas is shown. In the modes a visitor sees (live, autopilot) the drawing fills the window and
+  // is drawn at the size it is shown. In capture and probe the picture keeps its fixed size and is fitted.
+  const fillsWindow = visitorMode;
+  // The two caps of the buffer in a window, from the config (formats.window).
+  const windowCaps = { maxPixelRatio: config.formats.window.maxPixelRatio, maxPixels: config.formats.window.maxPixels };
+  const stage = canvas!.parentElement ?? document.body;
+  let buffersNew = true;
+  /** capture and probe: centred by the page's style, fitted inside the window, never larger than its own pixels. */
+  const fitToWindow = (): void => {
+    const shown = fittedSize(renderer!.width, renderer!.height, stage.clientWidth, stage.clientHeight, window.devicePixelRatio);
+    canvas!.style.width = `${shown.width}px`;
+    canvas!.style.height = `${shown.height}px`;
+  };
+  /** live and autopilot: the buffer follows the window. True where the buffers were made anew. */
+  const fillWindow = (): boolean => {
+    const cssWidth = stage.clientWidth;
+    const cssHeight = stage.clientHeight;
+    canvas!.style.width = '100%';
+    canvas!.style.height = '100%';
+    // A window of no size (a hidden tab on some machines): the buffers stay as they are until it has one.
+    if (!(cssWidth > 0) || !(cssHeight > 0)) return false;
+    const buffer = windowBuffer(cssWidth, cssHeight, window.devicePixelRatio, { ...windowCaps, maxSide: renderer!.maxSide });
+    if (buffer.width === renderer!.width && buffer.height === renderer!.height && format.name === 'window') return false;
+    // setSize disposes the old targets before it makes the new ones; the scene's own follow at its next draw.
+    renderer!.setSize(buffer.width, buffer.height);
+    format = { name: 'window', width: buffer.width, height: buffer.height };
+    buffersNew = true;
+    return true;
+  };
+  if (fillsWindow) fillWindow();
+  else fitToWindow();
+  let diagnostic: string | null = null;
+  /** The light group the view of the light shows alone (kit/04-LOOK.md, 9: one light group at a time), where one was asked for. */
+  let lightGroup: string | null = null;
+  let take: (Take & { id: string | null }) | null = null;
+  let lastRgb: Uint8Array | null = null;
+  let lastRecord: Record<string, unknown> | null = null;
+  let inputsRun = 0;
+
+  const builtDiagnostics = () => DIAGNOSTICS.filter((d) => standIn.diagnostics.includes(d));
+  const setDiagnostic = (name: string | null, group: string | null = null): { diagnostic: string | null; standIn: boolean; lightGroup?: string | null } => {
+    if (name === null || name === '' || name === 'none') {
+      diagnostic = null;
+      lightGroup = null;
+      return { diagnostic, standIn: false };
+    }
+    if (!(DIAGNOSTICS as readonly string[]).includes(name)) throw new Error(`\"${name}\" is not a diagnostic view. The views are: ${DIAGNOSTICS.join(', ')}.`);
+    if (!standIn.diagnostics.includes(name)) {
+      throw new Error(
+        drawsWorld
+          ? `The diagnostic view \"${name}\" is not built yet: it shows a surface or a light of the world (kit/04-LOOK.md, 9), and the grey world has neither. Built on the grey world: ${builtDiagnostics().join(', ')}.`
+          : `The diagnostic view \"${name}\" is not built yet: it shows a thing of the world (kit/04-LOOK.md, 9), and the world is not built. Built on the stand-in scene: ${builtDiagnostics().join(', ')}.`,
+      );
+    }
+    diagnostic = name;
+    // A group is the look's to know: it is handed on as it was given, and the look says where it is none of its own.
+    lightGroup = group === null || group === '' ? null : String(group);
+    return { diagnostic, standIn: scene.standIn, ...(lightGroup === null ? {} : { lightGroup }) };
+  };
+  if (params.has('view')) {
+    try {
+      setDiagnostic(params.get('view'));
+    } catch (e) {
+      note(`${(e as Error).message} Showing the clean picture.`);
+    }
+  }
+
+  const tierSamples = () => config.tiers[tier].samples;
+  const shutter = () => shutterSeconds(config.film.fps, config.film.shutterDegrees);
+
+  /** Draws the scene at a time and keeps the pixels. The one way a picture is made, in every mode. */
+  /** The built models the drawer left out of the picture as it stands, each with its file, its node where it names one, and why. */
+  const modelsLeftOut = (): { file: string; node?: string; why: string }[] => {
+    const models = (scene.describe().modelsDrawn ?? null) as { failed: { file: string; node?: string; why: string }[] } | null;
+    return models ? models.failed : [];
+  };
+  /** What the look left out for itself for the picture as it stands, each with the look's words: a file it could not load (a sheet it binds to a model; file), or a built sheet of water it draws no surface for (part, the id of its part, and piece where the part is in several sheets). */
+  const lookLeftOut = (): LookWithout[] => {
+    const models = (scene.describe().modelsDrawn ?? null) as { lookWithout?: LookWithout[] } | null;
+    return models?.lookWithout ? [...models.lookWithout] : [];
+  };
+  /**
+   * `gathers` is true for the frames the page draws by itself, one after the other, in the flat view of a
+   * visitor's page, and for no frame that is asked for through the interface: those frames gather over time what
+   * a frame of the film tier gathers at once (the frame renderer's `gather`, over `tiers.film.samples` frames).
+   */
+  const drawAt = (seconds: number, what: Record<string, unknown>, gathers = false): Record<string, unknown> => {
+    // The world is drawn from the state at the tick the run stands at, and from nothing else.
+    if (drawsWorld) showWorld();
+    renderer!.draw(scene, { time: seconds, samples: samplesOf(tierSamples()), shutter: shutter(), tier, diagnostic, lightGroup, gather: gathers ? { over: config.tiers.film.samples, least: config.tiers.preview.samples, mostMb: config.engine.windowKeptFramesMostMb } : null });
+    lastRgb = mode === 'capture' ? renderer!.readRgb() : null;
+    // Where no pixels are read back, the first frame in new buffers is checked all the same: a refused call is loud.
+    // That holds after a graphics context was lost and given back too: the first frame in it and the first in
+    // every new size after it are checked. What three.js made before the loss it deletes by the old context's
+    // handles when it is dropped later (a stand-in whose model came in, a line of words that ended, buffers of
+    // an old size); the graphics side refuses each such call, and the frame renderer lays that to no frame
+    // (its `givenBack`), so the check speaks of the frame's own calls alone.
+    if (mode !== 'capture' && buffersNew) renderer!.checkGraphics();
+    buffersNew = false;
+    lastRecord = {
+      ...what,
+      seconds,
+      width: renderer!.width,
+      height: renderer!.height,
+      format: format.name,
+      tier,
+      samples: diagnostic ? 1 : tierSamples(),
+      // Where the frame was laid into what the frames before it gathered: over how many frames the mean runs.
+      ...(gathers && !diagnostic ? { gathersOver: config.tiers.film.samples } : {}),
+      diagnostic,
+      seed: scene.seed,
+      preset,
+      scene: scene.name,
+      standIn: scene.standIn,
+      drawCalls: renderer!.lastFrame.calls,
+      triangles: renderer!.lastFrame.triangles,
+      // The part the look is of, where the address named one: what the picture's list holds of it, and its own pixels in this picture.
+      ...(partAsked === null ? {} : { part: partNow(true) }),
+      // Each built model the list names that this picture of the world does not hold, with the reason: a file that
+      // failed, a node, a skin or a bone its file lacks, a surface the look does not dress (ModelsDrawer.describe, `failed`).
+      // In the record of a still and of a frame of a take: a page that follows a clock, and the probe, are not asked each frame.
+      ...(drawsWorld && (what.kind === 'still' || what.kind === 'frame') ? { modelsLeftOut: modelsLeftOut(), lookLeftOut: lookLeftOut() } : {}),
+      // The list this picture was drawn from, as the drawer holds it now, in the record of a still: its stand-in parts
+      // and every part with its counts, with the word that says the list is this draw's (./record-list.ts, `listOf`).
+      // A still of a view puts the page's own run back before it returns, so no later call can tell this list. The
+      // record of a frame of a take says by the same word that its list is of the page as it opened, and carries none.
+      ...listOfDraw(what.kind, drawsWorld ? grey : null),
+    };
+    return lastRecord;
+  };
+
+  const viewNames = () => [...config.views, 'testscene'];
+
+  /**
+   * What the picture holds of the part the page was given: whether the list it is drawn from has a thing of that
+   * part at the tick it stands at, and then its unit and how many pieces it has there. Null where no part was given.
+   * With `counted`, for the record of a picture that was just drawn: how many of its pixels are the part's own
+   * (src/core/standins.ts, ownPixels), of how many; a part the list does not hold has none, and that is counted too.
+   */
+  const partNow = (counted = false): Record<string, unknown> | null => {
+    if (partAsked === null) return null;
+    if (!drawsWorld) return { id: partAsked, inList: false, why: 'The page draws the heavy test scene, which holds no part of the world.' };
+    showWorld();
+    const found = grey!.partsOfList().find((p) => p.part === partAsked);
+    const pixels = counted
+      ? { ownPixels: grey!.ownPixels(renderer!.renderer, partAsked, renderer!.width, renderer!.height), ofPixels: renderer!.width * renderer!.height }
+      : {};
+    // A part that is built is in the list as a stand-in is: `standIn` says whether a stand-in of it is drawn, a stand-in piece
+    // or a built model that carries the stand-in flag (src/core/standins.ts, partsOfList), `models` how many built models the list names of it.
+    return found
+      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: found.pieces > 0 || found.flaggedModels > 0, ...(found.models > 0 ? { models: found.models } : {}), ...pixels }
+      : { id: partAsked, inList: false, why: 'The list the picture is drawn from holds no stand-in and no built model of this part at this tick.', ...pixels };
+  };
+
+  // Where the page stands: read from the browser each time it is asked, never kept and never guessed.
+  // It asks a policy object only: no headset session is started or asked for.
+  const host = () => readHost({ self: window.self, top: window.top, document: document as unknown as Parameters<typeof readHost>[0]['document'] }, config.host.xrCheck);
+
+  /**
+   * The frames the display loop of live and autopilot has drawn and handed to the display, the size of the last
+   * one, how many frames stand gathered in it (the frame renderer's `gather`; none where it does not gather),
+   * how many of them in a row, up to the last, were gathered at rest (`rest`: the eyes stood where they stood the
+   * frame before and the scene told what moved by itself), how many frames at rest in a row are kept whole
+   * (`whole`: at most one round of a frame's places in the pixel; where a whole round is kept, a pixel at rest in
+   * all of it shows the plain mean of the round and stands still), how many times the graphics side refused the
+   * buffer of those frames (`refused`: the page then keeps none at that size and shows what it gathers),
+   * and how many times the graphics context was taken from the page while it drew by itself (`lost`).
+   */
+  const shown = { frames: 0, width: 0, height: 0, gathered: 0, rest: 0, whole: 0, refused: 0, lost: 0 };
+  const countShown = (): void => {
+    shown.frames += 1;
+    shown.width = renderer!.width;
+    shown.height = renderer!.height;
+    shown.gathered = renderer!.gatheredFrames;
+    shown.rest = renderer!.gatheredAtRest;
+    shown.whole = renderer!.keptWhole;
+    shown.refused = renderer!.keptRefused;
+  };
+
+  // The desktop's mouse and keys, where the walker walks the world himself: in live, or where the address asks
+  // for them (`device=desktop`, which also takes the mouse as it moves, without the page holding it: the tests).
+  const deviceAsked = params.get('device');
+  if (deviceAsked !== null && !DEVICES.includes(deviceAsked)) note(`device \"${deviceAsked}\" is not a device (${DEVICES.join(', ')}); ${mode === 'live' ? 'using \"desktop\".' : 'using none.'}`);
+  // The proofs' switch for the most ticks of one drawn frame: the page's own frame of a live page at a desktop
+  // alone takes it; the session of a headset, capture, a take and the film run with the config's.
+  const catchUp = catchUpOf(location.search, mode, deviceAsked, config.clock.maxCatchUpTicks);
+  if (catchUp.note) note(catchUp.note);
+  // The headset, where the walker walks the world himself (live) or the address asks for it (`device=headset`):
+  // its session is entered from a press of the page's button or by enterHeadset(), never by a word of the
+  // address, and what the session tracks makes the ticks. The world is drawn into the session (./headset.ts).
+  // How the stick turns the walker: as walk.turn.headset has it, or the other way where the walker switched it
+  // on by the address (`turn=smooth`; walk.turn.smoothNote). A bad value is repaired, with a note.
+  const turnAsked = nearest(params.get(TURN_WORD), TURNS, config.walk.turn.headset);
+  if (turnAsked.repaired) note(`${TURN_WORD} \"${params.get(TURN_WORD)}\" is not a way to turn (${TURNS.join(', ')}); using \"${turnAsked.value}\".`);
+  const headset = drawsWorld && (deviceAsked === 'headset' || mode === 'live')
+    ? new HeadsetDevice({
+        turn: turnAsked.value,
+        snapDegrees: config.walk.turn.snapDegrees,
+        smoothDegreesPerSecond: config.walk.turn.smoothDegreesPerSecond,
+        tickHz: config.clock.tickHz,
+        stickDeadZone01: config.engine.headsetStickDeadZone01,
+        snapStick01: config.engine.headsetSnapStick01,
+        gripClosed01: config.engine.headsetGripClosed01,
+      })
+    : null;
+  let session: { leave(): Promise<void> } | null = null;
+  /** What was drawn into the session so far: its frames, and the passes the last one was made of. */
+  const sessionShown = { frames: 0, passes: [] as readonly string[] };
+  const desktop = drawsWorld && deviceAsked !== 'headset' && (mode === 'live' || deviceAsked === 'desktop')
+    ? new DesktopDevice({
+        eyeHeightM: config.walk.eyeHeightM,
+        mouseDegreesPerPixel: config.engine.desktopMouseDegreesPerPixel,
+        pitchLimitDegrees: config.engine.desktopPitchLimitDegrees,
+        loweredHeadM: config.engine.desktopLoweredHeadM,
+        handSideM: config.engine.desktopHandSideM,
+        handDownM: config.engine.desktopHandDownM,
+        handNearM: config.engine.desktopHandNearM,
+        handFarM: config.engine.desktopHandFarM,
+        handWheelStepM: config.engine.desktopHandWheelStepM,
+        handRestDownM: config.engine.desktopHandRestDownM,
+        handRestNearM: config.engine.desktopHandRestNearM,
+        keyTurnDegreesPerTick: keyTurnPerTick(config.walk.turn.smoothDegreesPerSecond, config.clock.tickHz),
+      })
+    : null;
+  if (desktop) {
+    const list = document.getElementById('keys');
+    if (list) {
+      // The pause's key stands in the list where the pause is: on the visitor's own walk (./pause.ts).
+      // Laid inside the panel: no line longer than the panel is wide (./key-list.ts).
+      list.textContent = listInPanel([...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])]).join('\\n');
+      list.hidden = mode !== 'live';
+    }
+    attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
+  }
+
+  /** The take autopilot was handed in the address: its file, whether it is loaded, and the tick it ends at. */
+  const handed: Handed = { file: null, loaded: false, endTick: 0, fault: null, packed: null, bytes: null };
+  if (drawsWorld) {
+    startRun(seed, preset);
+    // A look of a part is taken where its unit starts: with a part and no preset in the address, the walker
+    // stands at the preset of the part's unit, where the state has one. The camera of a view is not built.
+    if (partAsked !== null && params.get('preset') === null) {
+      showWorld();
+      const unitOfPart = grey!.partsOfList().find((p) => p.part === partAsked)?.unit;
+      if (unitOfPart !== undefined && unitOfPart !== preset && presets.some((p) => p.name === unitOfPart) && seam!.presetLacks(unitOfPart) === null) {
+        preset = unitOfPart;
+        startRun(seed, preset);
+        // The page opens where the part's unit starts: the show above was made to find that unit, and is not the opening's.
+        frameLists.reopened();
+      }
+    }
+    // The clock beats the ticks; the state is made by the run. A tick is made from the list of inputs, or
+    // from a device once it is in the walker's hands (./desktop.ts): from its first key or move of the mouse.
+    // The headset makes the ticks while a session runs, and where no desktop stands beside it.
+    clock.onTick(() => {
+      // A take handed to autopilot is played to its end and held there; no device moves the walker meanwhile.
+      if (handed.loaded) {
+        if (!hasEnded(handed, run!.tick)) run!.goTo(run!.tick + 1);
+        return;
+      }
+      if (headset && headset.touched && (session !== null || !desktop)) run!.drive(headset.take(seam!.still(run!.state) as TickInputs) as unknown);
+      else if (desktop && desktop.touched) run!.drive(desktop.take() as unknown);
+      else run!.goTo(run!.tick + 1);
+    });
+    // The end of the walk (./ending.ts): where the table stands in its last state the visitor is told so once, and
+    // one key starts the walk again from the start. A take that autopilot plays is held at its end, as before.
+    // The line of the next owed act (../core/hint-line.ts), a desktop's in live alone and never under a take: after
+    // the tick is made it reads the state and writes none. H hides it with the keys.
+    // While a session in a headset runs it gives no tell that names keys (the lead's ruling of 7:43 PM MT, Dec 10, 2026).
+    const hint = desktop && mode === 'live' ? document.getElementById('hint') : null;
+    if (hint) {
+      const watch = new HintWatch();
+      clock.onTick(() => {
+        const words = handed.loaded || run === null || document.getElementById('keys')?.hidden !== false ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null);
+        hint.textContent = words ?? '';
+        hint.hidden = words === null;
+      });
+    }
+    if (visitorMode) {
+      const ending = new Ending();
+      const endedNow = (): boolean => !handed.loaded && run !== null && seam!.ended?.(run.state) === true;
+      clock.onTick(() => {
+        const words = ending.after(endedNow());
+        if (words !== null) (o.tell ?? note)(words);
+      });
+      // The set-back's sign (./flash.ts): the page is handed how strongly to cover the picture, where it changed.
+      const flash = new Flash();
+      clock.onTick(() => {
+        if (handed.loaded || run === null) return;
+        const strength = flash.after(seam!.flash?.(run.state) ?? 0);
+        if (strength !== null) o.flash?.(strength);
+      });
+      window.addEventListener('keydown', (e) => {
+        if (!ending.again(e.code, endedNow())) return;
+        preset = START_PRESET;
+        startRun(seed, preset);
+        o.tell?.(null);
+      });
+    }
+    // A pause on one key (./pause.ts), on the visitor's own walk alone: not under a take that autopilot plays, not
+    // in a headset's session, and not at the end, where the walk stands already and Enter starts it again. While
+    // it holds, the clock follows no real time: no tick runs and no frame is drawn, so the picture stands.
+    if (mode === 'live') {
+      const pause = new Pause();
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat || handed.loaded || run === null || session !== null) return;
+        if (!pause.held && seam!.ended?.(run.state) === true) return;
+        const words = pause.press(e.code, clock, desktop);
+        if (words === null) o.tell?.(null);
+        else if (words !== undefined) (o.tell ?? note)(words);
+      });
+    }
+  }
+  /** The headset as info() tells it. */
+  const headsetNow = (): Record<string, unknown> => ({
+    name: 'headset', used: headset!.touched, inSession: session !== null, frames: headset!.frames,
+    drawnInto: sessionShown.frames > 0, framesDrawn: sessionShown.frames, passes: [...sessionShown.passes],
+    colour: grey!.sessionColour,
+    way: HEADSET_WAY, turn: headset!.turn, turnWord: `${TURN_WORD}=${TURNS.join('|')}`,
+  });
+  /** How many of an eye's most frequent colours headsetEyes() names. No setting: what a test reads. */
+  const EYE_COLOURS = 12;
+  const eyesAsked: ((eyes: Record<string, unknown>) => void)[] = [];
+  /** One frame of the session, after the device was read: the ticks of real time, then the picture, each eye. */
+  const sessionFrame = (elapsedSeconds: number): void => {
+    // live and autopilot follow real time in whole ticks, by the session's own frames; capture steps only when asked.
+    if (visitorMode) clock.follow(elapsedSeconds);
+    showWorld();
+    const three = renderer!.renderer;
+    // three lays the eyes of the session under a draw only while this is on: the flat view never sees them.
+    three.xr.enabled = true;
+    try {
+      sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier);
+      sessionShown.frames += 1;
+      if (eyesAsked.length) {
+        const gl = three.getContext();
+        const eyes = three.xr.getCamera().cameras.map((eye) => {
+          const [x, y, w, h] = [eye.viewport.x, eye.viewport.y, eye.viewport.z, eye.viewport.w];
+          const rgba = new Uint8Array(w * h * 4);
+          gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+          let drawn = 0;
+          let mark = 0x811c9dc5;
+          const counted = new Map<number, number>();
+          for (let i = 0; i < rgba.length; i += 4) {
+            if (rgba[i] + rgba[i + 1] + rgba[i + 2] > 0) drawn += 1;
+            for (let c = 0; c < 3; c += 1) mark = Math.imul(mark ^ rgba[i + c], 0x01000193) >>> 0;
+            const colour = (rgba[i] << 16) | (rgba[i + 1] << 8) | rgba[i + 2];
+            counted.set(colour, (counted.get(colour) ?? 0) + 1);
+          }
+          // The colours that fill most of the eye, as the layer holds them: red, green, blue of 255, and how many pixels.
+          const colours = [...counted.entries()].sort((p, q) => q[1] - p[1] || p[0] - q[0]).slice(0, EYE_COLOURS).map(([c, n]) => [c >> 16, (c >> 8) & 255, c & 255, n]);
+          // Where the eye stands in the world, as it was drawn: the device's head pose of this frame, on the rig.
+          const m = eye.matrixWorld.elements;
+          return { part: [x, y, w, h], pixels: w * h, drawn, mark: mark.toString(16), colours, at: [m[12], m[13], m[14]] };
+        });
+        const answer = { eyes, passes: [...sessionShown.passes], framesDrawn: sessionShown.frames, tick: run!.tick };
+        for (const resolve of eyesAsked.splice(0)) resolve(answer);
+      }
+    } finally {
+      three.xr.enabled = false;
+    }
+  };
+  const enterHeadset = async (): Promise<Record<string, unknown>> => {
+    if (!headset) throw new Error('No headset stands behind this page: open it in live, or with scene=world and device=headset.');
+    if (!session) {
+      session = await enterSession(headset, renderer!.renderer.xr as unknown as SessionManagerLike, sessionFrame, () => { session = null; });
+    }
+    return { inSession: true, way: HEADSET_WAY };
+  };
+  // The start panel: one button that enters, shown only where the browser says it can give such a session, and
+  // beside it the one control by which the walker switches smooth turning on (walk.turn.smoothNote). A session is
+  // asked only from a press of the button.
+  if (headset && visitorMode) {
+    const panel = document.getElementById('startPanel');
+    const button = document.getElementById('enter');
+    const smooth = document.getElementById('smooth') as HTMLInputElement | null;
+    if (panel && button) {
+      button.addEventListener('click', () => void enterHeadset().catch((e) => note(`No session was entered. ${(e as Error).message}`)));
+      if (smooth) {
+        smooth.checked = headset.turn === TURNS[1];
+        smooth.addEventListener('change', () => headset.setTurn(smooth.checked ? TURNS[1] : TURNS[0]));
+      }
+      void sessionOffered(host().xr.allowed).then((yes) => { panel.hidden = !yes; });
+    }
+  }
+
+  /** The tick and the time the answers speak of: the state's own where the world is drawn, the clock's otherwise. */
+  const tickNow = (): number => (run ? run.tick : clock.tick);
+  const secondsNow = (): number => tickNow() / config.clock.tickHz;
+  /** Why a preset is not built on this page, in one line; null where it is. */
+  const presetLacks = (name: string): string | null => {
+    if (!seam) return 'This page has no state of the world.';
+    return seam.presetLacks(name);
+  };
+  const presetsNow = (): Preset[] => presets.map((p) => {
+    const why = presetLacks(p.name);
+    return why === null ? { ...p, built: true } : { ...p, built: false, why };
+  });
+  const notBuilt = (): Record<string, string> => {
+    if (!drawsWorld) return { ...NOT_BUILT };
+    // Of the lines of the heavy test scene, the world keeps those that still hold: it has a walker, and a desktop moves him.
+    const { world: _world, walker: _walker, controls: _controls, ...rest } = NOT_BUILT;
+    return {
+      ...rest,
+      look: 'The world is drawn grey: every thing in it is a stand-in, plain and unlit, flagged in the list it is drawn from. No material, light, water or fog of the world is built.',
+      performer: `The performer's part on the page is not built beyond this: autopilot plays a take of his that is handed in, as a file of the site named in the address (${TAKE_WORD}=<file>, a take as npm run perform and npm run walk write it). The page makes no take. With none handed in, autopilot plays the list of inputs it is given, and with none the walker stands.`,
+      headset: HEADSET_WAY,
+      ...(desktop ? {} : headset ? {} : { controls: 'No device stands behind this page: open it in live, or with device=desktop or device=headset in the address, and until then a list of inputs moves the walker.' }),
+      ...(seam!.drawings.length === 0 ? { things: 'No folder hands over a thing to draw yet (no draw.ts under src/scenes/, src/creatures/ or src/hands/): the world is empty.' } : {}),
+    };
+  };
+
+  const showcase = {
+    /** Resolves to info() when everything a frame needs is loaded. Set below. */
+    ready: null as unknown as Promise<Record<string, unknown>>,
+
+    info(): Record<string, unknown> {
+      const final = finalSize(config);
+      return {
+        name: config.name,
+        mode,
+        frameRate: { film: config.film.fps, preview: config.formats.preview.fps, capture: config.clock.captureFps },
+        tickHz: config.clock.tickHz,
+        physicsSubsteps: config.clock.physicsSubsteps,
+        // The most ticks the page's own frame runs, and whether the address lifted it for a proof (./catch-up.ts).
+        catchUp: { word: catchUp.word, most: catchUp.most, configured: catchUp.configured, lifted: catchUp.lifted, asked: catchUp.asked },
+        format: { ...format },
+        host: host(),
+        // What the display loop has shown: how many frames, and the size of the last. A helper that waits for a
+        // frame waits on this count, never on wall time. In capture and probe the loop does not run: zero.
+        shown: { ...shown },
+        window: fillsWindow ? { fills: true, cssWidth: stage.clientWidth, cssHeight: stage.clientHeight, devicePixelRatio: window.devicePixelRatio, caps: { ...windowCaps } } : { fills: false },
+        formats: { preview: { ...config.formats.preview }, sceneStill: { ...config.formats.sceneStill }, final },
+        tier: { name: tier, samples: tierSamples() },
+        tiers: { rough: config.tiers.rough.samples, preview: config.tiers.preview.samples, film: config.tiers.film.samples },
+        shutterSeconds: shutter(),
+        diagnostic,
+        diagnostics: { names: [...DIAGNOSTICS], built: builtDiagnostics(), notBuilt: DIAGNOSTICS.filter((d) => !standIn.diagnostics.includes(d)) },
+        preset,
+        presets: presetsNow(),
+        seed: scene.seed,
+        // Which scene stands behind the interface, and how each is reached.
+        world: {
+          drawn: drawsWorld,
+          state: seam !== null,
+          drawings: seam ? [...seam.drawings] : [],
+          reachedBy: { world: 'scene=world', testscene: 'scene=testscene' },
+          // The device whose mouse and keys make the ticks once it is used, and the lines of its keys.
+          device: headset && (session !== null || !desktop) ? headsetNow() : desktop ? { name: 'desktop', used: desktop.touched, keys: keyLines() } : null,
+          // The headset beside the desktop, where the page offers both: what its session is and what was drawn into it.
+          headset: headset ? headsetNow() : null,
+          byDefault: { live: sceneByDefault('live', seam), autopilot: sceneByDefault('autopilot', seam), capture: sceneByDefault('capture', seam), probe: sceneByDefault('probe', seam) },
+          // The part the address named for a look, and what the picture's list holds of it; null where it named none.
+          part: partNow(),
+          // The take autopilot was handed in the address, where one was: its file, the tick it ends at, whether it has ended, and whether its file came packed with gzip, with its bytes as they came.
+          autopilot: { word: TAKE_WORD, take: handed.file, loaded: handed.loaded, endTick: handed.loaded ? handed.endTick : null, ended: hasEnded(handed, tickNow()), fault: handed.fault, packed: handed.packed ?? null, bytes: handed.bytes ?? null },
+        },
+        hashes: {
+          commit: o.build.commit,
+          commitDirty: o.build.dirty,
+          config: o.build.configSha256 ?? null,
+          layout: o.page.hashes.layout,
+          inventory: o.page.hashes.inventory,
+        },
+        versions: { ...o.build.versions },
+        // Installed, and not in the page: the page imports nothing of them (tests/core/site.test.mjs holds the built site to it).
+        installedNotInPage: { ...(o.build.installedNotInPage ?? {}) },
+        // The stand-ins: of the world, every flagged part of the list the picture is drawn from; of the test scene, the scene itself.
+        standIns: drawsWorld
+          ? (showWorld(), grey!.standInParts().map((s) => ({ ...s, flaggedIn: 'the list the picture is drawn from (standIn: true), the standins view and every record of a drawn frame' })))
+          : [{ part: scene.name, standsInFor: 'the whole world', flaggedIn: 'the standins view and every record of a drawn frame (standIn: true)' }],
+        scene: scene.describe(),
+        // The letters of a message at the distance it is read from, in the frame as it is drawn now: what the reading test sets.
+        words: {
+          letterHeightM: config.engine.wordsLetterHeightM,
+          readDistanceM: config.messages.readDistanceM,
+          capitalPxAtReadDistance: (config.engine.wordsLetterHeightM * format.width) / (2 * config.messages.readDistanceM * Math.tan((config.formats.captureFovDegrees * Math.PI) / 360)),
+          fixedToScreen: false,
+          // Whether the floating words are drawn now: not where the address or `setWords` turned them off.
+          drawn: drawsWorld ? grey!.wordsShown : false,
+        },
+        graphics: renderer!.describe(),
+        take: take ? { id: take.id, preset: take.preset ?? preset, seed: take.seed ?? scene.seed, inputs: take.inputs?.length ?? 0, frames: take.frames ?? null } : null,
+        silentWorld: o.page.silentWorld,
+        warnings: o.page.warnings.map((w) => ({ ...w })),
+        notBuilt: notBuilt(),
+      };
+    },
+
+    /** A format by its name in the config (preview, sceneStill, final) or a size in real pixels. */
+    setFormat(f: string | { width: number; height: number; name?: string }): Record<string, unknown> {
+      if (fillsWindow) throw new Error(`In ${mode} the drawing follows the window, so it takes no format. setFormat answers in capture and probe.`);
+      let next: { name: string; width: number; height: number };
+      if (typeof f === 'string') {
+        if (f === 'preview') next = { name: f, width: config.formats.preview.width, height: config.formats.preview.height };
+        else if (f === 'sceneStill') next = { name: f, width: config.formats.sceneStill.width, height: config.formats.sceneStill.height };
+        else if (f === 'final') {
+          const size = finalSize(config);
+          if (!size) throw new Error(`film.finalResolution (\"${config.film.finalResolution}\") gives no size.`);
+          next = { name: f, ...size };
+        } else throw new Error(`\"${f}\" is not a format. The formats are: preview, sceneStill, final, or a size { width, height }.`);
+      } else if (f && Number.isInteger(f.width) && Number.isInteger(f.height)) {
+        next = { name: f.name ?? `${f.width}x${f.height}`, width: f.width, height: f.height };
+      } else throw new Error('setFormat takes a format\\'s name or a size { width, height } in whole pixels.');
+      renderer!.setSize(next.width, next.height);
+      format = next;
+      buffersNew = true;
+      fitToWindow();
+      return { ...format };
+    },
+
+    setTier(name: string): Record<string, unknown> {
+      if (!isTierName(name)) throw new Error(`\"${String(name)}\" is not a tier. The tiers are: rough, preview, film.`);
+      tier = name;
+      return { name: tier, samples: tierSamples() };
+    },
+
+    setDiagnostic,
+
+    /**
+     * Turns the floating words off or on in the page, in capture mode: what `words=off` of the address does, at a
+     * call. Off, a line of the list is counted and not drawn; the state is the same. The frames drawn after it
+     * are without the words, or with them.
+     */
+    setWords(on: boolean): { words: boolean } {
+      if (typeof on !== 'boolean') throw new Error('setWords takes true (the floating words are drawn) or false (they are not).');
+      if (mode !== 'capture') throw new Error(`setWords holds in capture mode only; this page is in ${mode} mode, and the floating words are drawn.`);
+      if (!drawsWorld) throw new Error('setWords turns the floating words of the world off and on; this page draws the test scene, which has none.');
+      return { words: grey!.setWords(on, wordsNumbers(config.engine, config.clock.tickHz)) };
+    },
+
+    /** A take is a preset, a seed and a list of inputs. Loads everything its frames need before one is drawn. */
+    async loadTake(t: Take): Promise<Record<string, unknown>> {
+      if (!t || typeof t !== 'object') throw new Error('loadTake takes a take: { preset, seed, inputs }.');
+      const wantSeed = t.seed ?? config.seed;
+      if (!Number.isInteger(wantSeed) || wantSeed < 0 || wantSeed > 0xffffffff) throw new Error(`A take's seed is a whole number from 0 to 4294967295; got ${String(t.seed)}.`);
+      const wantPreset = t.preset ?? START_PRESET;
+      if (!presets.some((p) => p.name === wantPreset)) throw new Error(`The take names the preset \"${wantPreset}\", which is not a preset. The presets are: ${presets.map((p) => p.name).join(', ')}.`);
+      const inputs = t.inputs ?? [];
+      if (!Array.isArray(inputs)) throw new Error('A take\\'s inputs are a list.');
+      let lastTick = -1;
+      inputs.forEach((input, i) => {
+        if (!input || !Number.isInteger(input.tick) || input.tick < 0) throw new Error(`Input ${i} of the take has no tick number (a whole number, 0 or more).`);
+        if (input.tick < lastTick) throw new Error(`Input ${i} of the take is at tick ${input.tick}, before the input ahead of it (${lastTick}): the list is in tick order.`);
+        lastTick = input.tick;
+      });
+      if (t.frames !== undefined && (!Number.isInteger(t.frames) || t.frames < 1)) throw new Error(`A take's frame count is a whole number, 1 or more; got ${String(t.frames)}.`);
+      if (drawsWorld) {
+        // The take's state: made anew from its preset and seed, with its inputs as the whole list.
+        startRun(wantSeed, wantPreset);
+        run!.add(inputs as WrittenInput[]);
+      } else if (wantSeed !== scene.seed) {
+        standIn = await o.loadStandIn(wantSeed);
+        scene = standIn.scene;
+      }
+      preset = wantPreset;
+      clock.reset();
+      clock.step(0);
+      inputsRun = 0;
+      const id = await sha256Hex(JSON.stringify({ preset: wantPreset, seed: wantSeed, inputs, frames: t.frames ?? null }));
+      take = { preset: wantPreset, seed: wantSeed, inputs, frames: t.frames, id };
+      if (drawsWorld) {
+        showWorld();
+        return { id, preset: wantPreset, presetBuilt: presetLacks(wantPreset) === null, presetLacks: presetLacks(wantPreset), seed: wantSeed, inputs: inputs.length, inputsHandled: inputs.length, frames: t.frames ?? null, standIn: scene.standIn, scene: scene.name };
+      }
+      return {
+        id,
+        preset: wantPreset,
+        presetBuilt: false,
+        presetLacks: 'The page draws the heavy test scene, which no preset changes.',
+        seed: wantSeed,
+        inputs: inputs.length,
+        inputsHandled: 0,
+        frames: t.frames ?? null,
+        standIn: true,
+        scene: scene.name,
+        note: `${NOT_BUILT.walker} ${NOT_BUILT.performer}`,
+      };
+    },
+
+    /** Draws one clean frame of the take and resolves when it is drawn. Time is the frame index over clock.captureFps. */
+    async frame(index: number): Promise<Record<string, unknown>> {
+      if (!take) throw new Error('No take is loaded: call loadTake(take) before frame(index).');
+      const tick = clock.tickOfFrame(index);
+      if (take.frames !== undefined && index >= take.frames) throw new Error(`The take holds ${take.frames} frames; frame ${index} is past its end.`);
+      // The world's frame is drawn from the state at its tick, reached from the take's start by its inputs: in any order, the same state.
+      if (run) run.goTo(tick);
+      await modelsSettled();
+      const record = drawAt(index / config.clock.captureFps, { kind: 'frame', index, tick, take: take.id });
+      // The stand-in parts of this frame's own list, against the page's copy of its opening list (./record-list.ts,
+      // standInsOfDraw): read from the drawer in the same step as the draw, before the sum is awaited.
+      const standIns = drawsWorld ? await frameLists.ofDraw(grey!) : null;
+      if (standIns !== null) record.standInsOfDraw = standIns;
+      return record;
+    },
+
+    /**
+     * Draws the still of a view of `views`. Until the world stands, every view is the stand-in scene, flagged.
+     * `at.tick` takes another tick of the view's own state in capture mode: the world made anew from the state's
+     * preset, at the tick given in place of the state's. For choosing a tick; the record says which was asked for
+     * and whether it is the state's, and a still at another tick is a working one, never the view's judged one.
+     * The record of a still of the world, like that of a frame of it, names in `modelsLeftOut` each built model of
+     * the list that the picture does not hold, with the reason ({ file, node?, why }); a picture that holds them all
+     * names none. Beside it, `lookLeftOut` names what the look left out for itself: a part it draws no surface for ({ part, piece?, why }), or a file it could not load ({ file, why }): the
+     * model that wears it is drawn, in what the look gave it first. A still that sits beside a picture (a view whose `beside` names a key of the config) is drawn without
+     * the walker's hands, tools and messages, and its record names in `handsLeftOut` the parts left out, how many lines of
+     * words, why, and in `waiting` the parts of the hands' folder that stay because they are not on the walker
+     * (they wait on a post or a hook, or lie in the world); every other still carries null there. Where a folder hands in the place of the light the
+     * walker carries, the record says in `carriedLight` where it stands and how the place was found: in a still
+     * beside a picture on a walker standing at the camera's place in plan, in every other from the state.
+     */
+    async still(view: string, at: { tick?: number } = {}): Promise<Record<string, unknown>> {
+      if (!viewNames().includes(view)) throw new Error(`\"${String(view)}\" is not a view. The views are: ${viewNames().join(', ')}.`);
+      if (at === null || typeof at !== 'object' || Array.isArray(at)) throw new Error('still(view, at) takes `at` as { tick }, or nothing.');
+      const strange = Object.keys(at).filter((key) => key !== 'tick');
+      if (strange.length > 0) throw new Error(`still(view, at) knows \\`tick\\` alone, and was given: ${strange.join(', ')}.`);
+      const asked = at.tick === undefined ? null : at.tick;
+      if (asked !== null) {
+        if (!Number.isInteger(asked) || asked < 0) throw new Error(`still(view, { tick }) takes a whole number of 0 or more for the tick, and was given ${String(asked)}.`);
+        if (!drawsWorld) throw new Error('still(view, { tick }) takes a tick of the world: this page draws the heavy test scene, which has no state.');
+        if (mode !== 'capture') throw new Error('still(view, { tick }) answers in capture mode only: a page that follows a clock keeps its own run.');
+      }
+      const own = view === 'testscene';
+      if (drawsWorld) {
+        if (own) throw new Error('The view \"testscene\" is the heavy test scene\\'s own: open the page with scene=testscene to draw it.');
+        // A judged view is drawn from its own camera, as world/layout.json carries it for the picture it is set beside.
+        const camera = seam!.viewCameras?.cameras[view] ?? null;
+        const lacks = seam!.viewCameras?.without[view] ?? null;
+        // And of the world in the state its picture shows, where the view names one (`views.<view>.state`): made
+        // anew from the state's preset with the config's seed and no inputs, at the state's tick. No still is
+        // drawn of another state in its place: a state that cannot be reached stops the still, in words.
+        const unread = seam!.viewCameras?.statesWithout[view] ?? null;
+        if (unread) throw new Error(`The state of the view \"${view}\" cannot be read: ${unread} (views.${view}.state of the config: { preset, tick }).`);
+        // Only where the page draws on request: a page that follows a clock keeps its own run under its loop.
+        const state = mode === 'capture' ? seam!.viewCameras?.states[view] ?? null : null;
+        if (state) {
+          if (!presets.some((p) => p.name === state.preset)) throw new Error(`The view \"${view}\" names the preset \"${state.preset}\" for its state, which is not a preset. The presets are: ${presets.map((p) => p.name).join(', ')}.`);
+          const why = presetLacks(state.preset);
+          if (why !== null) throw new Error(`The view \"${view}\" names the preset \"${state.preset}\" for its state, which is not built: ${why}`);
+        }
+        if (asked !== null && !state) throw new Error(`The view \"${view}\" names no state: a tick is taken from the preset of a view's state, and this view has none.`);
+        // A still beside no picture may name the place it is taken from (`views.<view>.place`): a walker stands
+        // there, and the still is his eyes, his hands and tools and his light. Like the state, only where the page draws on request.
+        const placeUnread = seam!.viewCameras?.placesWithout?.[view] ?? null;
+        if (placeUnread) throw new Error(`The place of the view \"${view}\" cannot be read: ${placeUnread} (views.${view}.place of the config: { ofView }, or { p: [x, z], lookAt: [x, y, z] }, or the two by the layout's names: { pathStop: { area, stop }, lookAtSolid: { area, name } }).`);
+        const place = mode === 'capture' ? seam!.viewCameras?.places?.[view] ?? null : null;
+        const pageRun = run;
+        viewCamera = camera;
+        // A still that sits beside a picture is drawn without the walker's hands, tools and messages, and its record names them.
+        handsOut = seam!.viewCameras?.handsLeftOut?.includes(view) ?? false;
+        // A still beside no picture shows the things of its view's own unit held up, where that unit's folder knows how.
+        shows = mode === 'capture' && !handsOut ? seam!.viewCameras?.ownUnits?.[view] ?? null : null;
+        try {
+          if (state) {
+            startRun(config.seed, state.preset);
+            run!.goTo(asked ?? state.tick);
+          }
+          if (handsOut) {
+            // The walker whose light the still is lit by stands at the still's own camera, and faces as it looks.
+            const eyes = camera ? eyesLookingAt(camera.p, camera.lookAt) : seam!.picture(run!.state).eyes;
+            standing = lightWalkerOf(seam!.viewCameras, view, eyes, yawOf(eyes.q), headingOf);
+          } else if (place) {
+            // Where the place leaves the spot or the look to the state, the state's own walker gives it.
+            const own = seam!.picture(run!.state);
+            const [x, z] = place.at ?? [(own.walker?.feet ?? own.eyes.p)[0], (own.walker?.feet ?? own.eyes.p)[2]];
+            const yawDeg = place.look === null ? yawOf(own.eyes.q) : 'along' in place.look ? headingOf(place.look.along[0], place.look.along[1]) : headingOf(place.look.point[0] - x, place.look.point[2] - z);
+            stood = { x, z, yawDeg };
+            placeLook = place.look !== null && 'point' in place.look ? place.look.point : null;
+          }
+          await modelsSettled();
+          // A look of a part (the address has the part and the mark of a look): the camera is turned to the part
+          // and brought to where the part fills the picture. The state of the world is the view's, untouched.
+          const lookOf = lookAsked ? lookOfPart(camera) : undefined;
+          if (lookOf && lookOf.camera) viewCamera = lookOf.camera;
+          const feet = stood ? seam!.picture(run!.state, leaves()).stoodAt : undefined;
+          const held = shows !== null ? seam!.picture(run!.state, leaves()).heldUp : undefined;
+          const where = camera
+            ? `From the camera of ${camera.key} in area ${camera.area} of the layout.`
+            : stood
+              ? `From the eyes of a walker who stands at the view's place (x ${stood.x}, z ${stood.z}, facing ${stood.yawDeg} degrees), ${config.walk.eyeHeightM} m over the floor there${placeLook ? `, looking at the point ${JSON.stringify(placeLook)}` : ', looking straight ahead'}; the hands, the tools and the light are his.`
+              : `The camera of the view \"${view}\" is not built${lacks ? ` (${lacks})` : ''}: from the walker's eyes.`;
+          const record = drawAt(secondsNow(), {
+            kind: 'still',
+            view,
+            tick: tickNow(),
+            standIn: scene.standIn,
+            standsInFor: null,
+            camera,
+            state,
+            // The tick asked for in place of the state's, and whether it is the state's own: null where none was asked.
+            tickAsked: asked,
+            ofState: state ? asked === null || asked === state.tick : null,
+            note: state
+              ? asked === null || asked === state.tick
+                ? `${where} The world in the state the view names: the preset \"${state.preset}\" with the config's seed and no inputs, at tick ${state.tick}.`
+                : `${where} NOT the state the view names: the preset \"${state.preset}\" with the config's seed and no inputs, at tick ${asked}, the tick asked for; the view's state is at tick ${state.tick}. A working still, never the view's judged one.`
+              : `${where} The view \"${view}\" names no state: this is the world at the tick it stands at.`,
+            ...(lookOf === undefined ? {} : { look: lookOf.says }),
+            // The place the still is taken from, where the view names one: the walker who stands there, his feet, and the point he looks at.
+            ...(stood ? { place: { ...place, standing: stood, feet, lookAt: placeLook } } : {}),
+            // What is drawn held up into the walker's own view in place of how the state has it, with the reason; left out where nothing is.
+            ...(held === undefined ? {} : { heldUp: { slots: held, unit: shows, why: HELD_UP } }),
+            // What of the hands' folder the still does not hold, with the reason; null where the view draws them.
+            handsLeftOut: handsOut ? { ...seam!.picture(run!.state, leaves()).handsLeftOut, why: HANDS_OUT } : null,
+            // Where the carried light stands in the still, and how its place was found; left out where no folder hands one in.
+            ...carriedLightOf(seam!.picture(run!.state, leaves()).carriedLight, seam!.picture(run!.state, leaves()).carriedBy, held !== undefined),
+          });
+          // What the drawer itself drew from: its camera's place and turn and the height of its view, read back from it.
+          return Object.assign(record, { drawnFrom: grey!.cameraNow() });
+        } finally {
+          viewCamera = null;
+          handsOut = false;
+          standing = null;
+          stood = null;
+          placeLook = null;
+          shows = null;
+          // The page's own run stands again, at its own tick: the still of a view moves nothing of it.
+          if (state) {
+            run = pageRun;
+            grey!.seed = pageRun ? pageRun.seed : seed;
+          }
+        }
+      }
+      return drawAt(clock.seconds, {
+        kind: 'still',
+        view,
+        tick: clock.tick,
+        standIn: true,
+        standsInFor: own ? null : view,
+        note: own ? 'The heavy test scene of Phase 0.' : `The view \"${view}\" is not built: its camera, state and tick are the world's. This is the heavy test scene standing in, at its own camera.`,
+      });
+    },
+
+    /**
+     * Enters an immersive session through WebXR with the page's own renderer; from its first frame what it tracks
+     * makes the ticks and the world is drawn into it. The page's button calls this from a press; the tests call it.
+     */
+    async enterHeadset(): Promise<Record<string, unknown>> {
+      return enterHeadset();
+    },
+
+    /**
+     * What the eyes of the session hold after its next frame, read from the session's layer: for each eye its
+     * part of the layer, how many of its pixels were drawn, and a number that differs where the pixels differ.
+     */
+    headsetEyes(): Promise<Record<string, unknown>> {
+      if (!session) throw new Error('No session runs: enterHeadset() first.');
+      return new Promise((resolve) => eyesAsked.push(resolve));
+    },
+
+    /** Leaves the session entered by enterHeadset(). */
+    async leaveHeadset(): Promise<Record<string, unknown>> {
+      if (session) await session.leave();
+      session = null;
+      return { inSession: false };
+    },
+
+    step(ticks: number): Record<string, unknown> {
+      clock.step(ticks);
+      return { tick: tickNow(), seconds: secondsNow() };
+    },
+
+    /** The state as plain data at the current tick. */
+    state(): Record<string, unknown> {
+      if (run) {
+        // Where the drawing of this tick is refused, the state is given all the same, with the fault beside it;
+        // whether a stand-in is drawn is then not known, since no list was taken for this tick.
+        const fault = faultNow() ?? stoppedBy;
+        return {
+          tick: run.tick,
+          seconds: secondsNow(),
+          followsRealTime: clock.followsRealTime,
+          seed: run.seed,
+          preset: run.preset,
+          presetBuilt: presetLacks(run.preset) === null,
+          presetLacks: presetLacks(run.preset),
+          scene: scene.name,
+          standIn: fault ? null : scene.standIn,
+          inputsRun: run.inputCount,
+          ...seam!.plain(run.state),
+          ...(fault ? { fault } : {}),
+        };
+      }
+      return {
+        tick: clock.tick,
+        seconds: clock.seconds,
+        followsRealTime: clock.followsRealTime,
+        seed: scene.seed,
+        preset,
+        scene: scene.name,
+        standIn: true,
+        walker: null,
+        hands: null,
+        mechanisms: null,
+        creatures: null,
+        messages: null,
+        escape: null,
+        inputsRun,
+        notBuilt: [NOT_BUILT.walker],
+        ...(stoppedBy ? { fault: stoppedBy } : {}),
+      };
+    },
+
+    /** Runs a list of inputs, each at its tick number. With no walker yet, the clock is stepped to each tick and no input is handled. */
+    inputs(list: { tick: number; [k: string]: unknown }[]): Record<string, unknown> {
+      if (run) {
+        // Each input holds from its tick: the state is stepped to that tick, and the ticks after it are made with it.
+        const written = checkWritten(list, run.tick, 'The inputs');
+        clock.step(0);
+        run.add(written);
+        for (const input of written) run.goTo(input.tick);
+        return { ran: written.length, handled: written.length, unhandled: 0, tick: run.tick, seconds: secondsNow(), placeholder: false };
+      }
+      if (!Array.isArray(list)) throw new Error('inputs takes a list of inputs, each with its tick number.');
+      let lastTick = clock.tick;
+      list.forEach((input, i) => {
+        if (!input || !Number.isInteger(input.tick) || input.tick < 0) throw new Error(`Input ${i} has no tick number (a whole number, 0 or more).`);
+        if (input.tick < lastTick) throw new Error(`Input ${i} is at tick ${input.tick}, and the clock is already at tick ${lastTick}: an input cannot run in the past.`);
+        lastTick = input.tick;
+      });
+      for (const input of list) {
+        clock.step(input.tick - clock.tick);
+        inputsRun += 1;
+      }
+      return { ran: list.length, handled: 0, unhandled: list.length, tick: clock.tick, seconds: clock.seconds, placeholder: true, reason: NOT_BUILT.performer };
+    },
+
+    /** The take's sound events, for `npm run mix`. None exists yet. */
+    events(): Record<string, unknown> {
+      if (run) {
+        // Of a take whose length is known, every tick to its end is made first, and the run is put back where it stood.
+        if (take?.frames !== undefined) {
+          const here = run.tick;
+          run.goTo(Math.max(here, clock.tickOfFrame(take.frames - 1)));
+          run.goTo(here);
+        }
+        return { placeholder: false, take: take?.id ?? null, through: run.madeThrough, events: run.events(), sound: NOT_BUILT.sound };
+      }
+      return { placeholder: true, take: take?.id ?? null, events: [], reason: NOT_BUILT.sound };
+    },
+
+    /** The film: frame count, shots, key frames. Not built: no number is given. */
+    film(): Record<string, unknown> {
+      return { placeholder: true, frameCount: null, fps: config.film.fps, shots: [], keyFrames: [], reason: NOT_BUILT.film };
+    },
+
+    /** The camera and shot of a frame of the film, without drawing. Not built. */
+    filmState(frame: number): Record<string, unknown> {
+      if (!Number.isInteger(frame) || frame < 0) throw new Error(`A frame index is a whole number, 0 or more; got ${String(frame)}.`);
+      return { placeholder: true, frame, camera: null, shot: null, reason: NOT_BUILT.film };
+    },
+
+    // Beside the architecture's members, for the helper commands in tools/lib/capture.mjs:
+
+    /** The last drawn frame as 8-bit RGB, rows from the top, in base64, with its record. Capture mode only. */
+    pixels(): { base64: string; width: number; height: number; record: Record<string, unknown> | null } {
+      if (!lastRgb) throw new Error(mode === 'capture' ? 'Nothing is drawn yet: call frame(index) or still(view) first.' : 'pixels() answers in capture mode only.');
+      return { base64: toBase64(lastRgb), width: renderer!.width, height: renderer!.height, record: lastRecord };
+    },
+
+    /** The stand-in scene's own calls. They go when the world stands. */
+    testscene: {
+      pieces: () => (drawsWorld && showWorld(), scene.piecesDocument()),
+      /** Each part the list holds as it stands, stand-in or built, with the ball it fills as drawn now (src/core/standins.ts, partsOfList). None in the heavy test scene. */
+      parts: () => (drawsWorld ? (showWorld(), grey!.partsOfList()) : []),
+      describe: () => (drawsWorld && showWorld(), scene.describe()),
+    },
+  };
+
+  (window as unknown as { showcase: typeof showcase }).showcase = showcase;
+
+  const statsEl = document.getElementById('stats');
+  const say = (text: string) => {
+    if (stats && statsEl) {
+      statsEl.hidden = false;
+      statsEl.textContent = text;
+    }
+  };
+
+  if (!fillsWindow) window.addEventListener('resize', fitToWindow);
+
+  if (mode === 'capture') {
+    clock.step(0);
+    // Everything a frame needs is loaded before one is drawn: the first draw compiles every program.
+    showcase.ready = Promise.resolve().then(() => showcase.info());
+    return;
+  }
+
+  if (mode === 'probe') {
+    const el = document.getElementById('probe');
+    const run = async () => {
+      clock.step(0);
+      const times: number[] = [];
+      const frames = config.engine.probeFramesCount;
+      for (let i = 0; i < frames + 2; i += 1) {
+        const watch = stopwatch();
+        drawAt(i / config.clock.captureFps, { kind: 'probe', index: i });
+        // Reading one pixel back makes the graphics side finish the frame before the watch is read.
+        const gl = renderer!.renderer.getContext();
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+        if (i >= 2) times.push(watch());
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+      }
+      times.sort((a, b) => a - b);
+      const g = renderer!.describe();
+      const software = /swiftshader|llvmpipe|software/i.test(g.renderer);
+      const lines = [
+        'Swamp Temple Expedition: probe',
+        `drawn by: ${g.renderer}${software ? ' (software: not a graphics card)' : ''}`,
+        `scene: ${scene.name} (${scene.standIn ? 'stand-in' : 'no stand-in in it'}), ${renderer!.width}x${renderer!.height}, tier ${tier} (${tierSamples()} sample${tierSamples() === 1 ? '' : 's'})`,
+        `frames measured: ${times.length}`,
+        `seconds a frame: median ${times[Math.floor(times.length / 2)].toFixed(4)}, best ${times[0].toFixed(4)}, worst ${times[times.length - 1].toFixed(4)}`,
+        `frames a second (median): ${(1 / times[Math.floor(times.length / 2)]).toFixed(1)}`,
+        ...hostLines(host()),
+        `commit: ${o.build.commit ?? 'unknown'}`,
+      ];
+      if (el) {
+        el.hidden = false;
+        el.textContent = lines.join('\\n');
+      }
+      return showcase.info();
+    };
+    showcase.ready = run();
+    return;
+  }
+
+  // live and autopilot: the ticks follow real time in whole ticks; a slow machine runs slow and never skips.
+  // The drawing fills the window. When the window's size has rested, the buffers are made anew at that size.
+  clock.resume();
+  const takeAsked = mode === 'autopilot' && drawsWorld ? params.get(TAKE_WORD) : null;
+  /** Fetches the take the address names from the site's own files and has autopilot play it. A fault is said, and the walker stands. */
+  const playHanded = async (file: string): Promise<void> => {
+    handed.file = file;
+    try {
+      if (!isSiteTake(file)) throw new Error('it is no path of a file of the site (plain names with a slash between, ending in .json, or in .json.gz for a packed file)');
+      const answer = await fetch(new URL(file, window.location.href));
+      if (!answer.ok) throw new Error(`the site answered ${answer.status}`);
+      // A plain file or one packed with gzip, told by its bytes: the take inside is the same.
+      const bytes = new Uint8Array(await answer.arrayBuffer());
+      handed.packed = isPacked(bytes);
+      handed.bytes = bytes.length;
+      let read: { take?: Take };
+      try {
+        read = JSON.parse(await textOfTake(bytes)) as { take?: Take };
+      } catch (e) {
+        throw new Error((e as Error).message.startsWith('it is packed') ? (e as Error).message : `it is no JSON (${(e as Error).message})`);
+      }
+      if (!read || typeof read !== 'object' || !read.take) throw new Error('it holds no take (a file as npm run perform and npm run walk write it has one under \"take\")');
+      const end = endOfTake(read.take, (index) => clock.tickOfFrame(index));
+      if (end === null) throw new Error('its take names no count of frames and holds no input at a tick, so it has no end');
+      await showcase.loadTake(read.take);
+      handed.endTick = end;
+      handed.loaded = true;
+      // loadTake stops the clock at the take's start; autopilot follows real time from there.
+      clock.resume();
+    } catch (e) {
+      handed.fault = `The take \"${file}\" is not played: ${(e as Error).message}.`;
+      note(handed.fault);
+    }
+  };
+  if (mode === 'autopilot' && takeAsked === null) note(notBuilt().performer);
+  if (drawsWorld && seam!.drawings.length === 0) note(notBuilt().things);
+  drawAt(0, { kind: 'live' });
+  countShown();
+  window.addEventListener('resize', afterRest(() => void fillWindow(), config.engine.windowResizeRestMs));
+  // The real time from one shown frame to the next, for the stats line only: it never reaches the state or a pixel.
+  const shownTimer = shownFrameTimer();
+  // The graphics context can be taken from a page for a while (a driver that starts anew, a tab laid aside on a
+  // phone or a headset). Until it is given back no call draws anything and none says so. The world then waits
+  // at its tick, so that nothing happens to a walker who sees nothing, and the page tells him. When the context
+  // is back, three.js makes its buffers anew by itself; what was gathered is forgotten, the first frame is checked
+  // as in new buffers, and the ticks go on from where they stood (`info().shown.lost` counts the times).
+  let pictureLost = false;
+  let backsSeen = renderer!.givenBacks;
+  const stop = followDisplay((elapsed) => {
+    // While a session runs its own frames beat the ticks and draw: the flat view rests.
+    if (session) return;
+    if (renderer!.lost) {
+      if (!pictureLost) {
+        pictureLost = true;
+        shown.lost += 1;
+        const words = 'The picture is lost for a moment, and the world waits for it. If it does not come back, load the page again.';
+        if (o.tell) o.tell(words);
+        else note(words);
+      }
+      return;
+    }
+    // A context taken and given back between two frames (a tab laid aside draws none) was never met lost here:
+    // the canvas's own count says it, and it is one loss like any other, without the words.
+    if (pictureLost || renderer!.givenBacks !== backsSeen) {
+      if (!pictureLost) shown.lost += 1;
+      pictureLost = false;
+      backsSeen = renderer!.givenBacks;
+      renderer!.givenBack();
+      buffersNew = true;
+      o.tell?.(null);
+    }
+    shownTimer.passed(elapsed);
+    const ran = clock.follow(elapsed, catchUp.most);
+    if (ran > 0 || clock.followsRealTime) {
+      try {
+        drawAt(secondsNow(), { kind: mode }, visitorMode);
+      } catch (e) {
+        // A frame the graphics side refused is never shown as if it were whole: the drawing stops and says why.
+        // What was drawn last stays on the canvas under the notice; state() names the fault from here on.
+        stop();
+        stoppedBy = faultOf(e, tickNow());
+        o.fail(`Swamp Temple Expedition stopped drawing. ${(e as Error).message}`);
+      }
+      countShown();
+      const sinceShown = shownTimer.shown();
+      // The time given is the display's own: from the frame shown before this one to this one. Timing the
+      // call that hands a frame over would read a few milliseconds also where the drawing takes seconds.
+      if (stats) say(`${mode} · tick ${tickNow()} · ${tier} · ${renderer!.width}x${renderer!.height} · ${renderer!.lastFrame.calls} draws · ${renderer!.lastFrame.triangles} triangles · ${shownFrameText(sinceShown)} · ${drawsWorld ? `the world, grey: ${grey!.standInParts().length} stand-in parts` : 'stand-in scene'}${handed.file === null ? '' : ` · ${handedText(handed, tickNow())}`}`);
+    }
+  });
+  // Ready once the built models that stand at the start are loaded, and the take that was handed in, where one was.
+  showcase.ready = modelsSettled().then(() => (takeAsked === null ? undefined : playHanded(takeAsked))).then(() => showcase.info());
+}
+"
+
+ ❯ tests/core/lines-readable.test.ts:198:18
+    196|
+    197|   it('the page tells the laid lines, by the same laying as the list it…
+    198|     expect(page).toMatch(/\{ name: 'desktop', used: desktop\.touched, …
+       |                  ^
+    199|     // The rows as they come are told nowhere on that line any more.
+    200|     expect(page).not.toMatch(/keys: keyLines\(\)/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  06:11:03
+   Duration  331ms (transform 93ms, setup 0ms, import 113ms, tests 21ms, environment 0ms)
+
+--- end of output ---
