@@ -13,7 +13,8 @@ import { playList, type Played } from '../../src/walk/play.ts';
 import { readWalkSources } from '../../src/walk/sources-node.ts';
 import { makeWorld } from '../../src/walk/state.ts';
 import { gatherSystems } from '../../src/walk/systems.ts';
-import { allStates, buildWalkTable } from '../../src/walk/table.ts';
+import { startWalk, step } from '../../src/walk/step.ts';
+import { allStates, buildWalkTable, outlineOf } from '../../src/walk/table.ts';
 
 const ROOT = resolve(__dirname, '..', '..');
 const base = readWalkSources(ROOT);
@@ -144,5 +145,60 @@ describe('the tell of the logs that hang still', () => {
     expect(tellLine(withTell((t) => ({ ...t, when: { ...t.when!, count: 'tries' } })), twice.state)).toBe(null);
     // The state past the logs named too: it would still speak to a walker who is through.
     expect(tellLine(withTell((t) => ({ ...t, states: [...t.states, run.past] })), tries(3).state)).toBe(WORDS);
+  });
+});
+
+// The deputy's note n3842 of Dec 10, 2026, 7:21 PM MT (the lead, 7:19 PM): the line names the four keys that turn
+// the view, at the start. The keys themselves are the engine's; nothing here reads them.
+describe('the tell of the keys that turn the view', () => {
+  const KEYS = HINTS.tells!.find((t) => t.tell === 'keys that turn the view')!;
+  const KEY_WORDS = 'Left and Right arrows turn, I and K look up and down.';
+  const first = startWalk(table, base.config.seed).walker;
+  const atStart = (tick: number): unknown => ({ tick, walker: { table: first }, slots: {} });
+
+  it('is the sentence that was ordered, a stand-in, waits on no count, and says what it waits on', () => {
+    expect(KEYS.words).toBe(KEY_WORDS);
+    expect(KEYS.standIn).toBe(true);
+    expect(KEYS.when).toBeUndefined();
+    expect(KEYS.waitsOn).toMatch(/ArrowLeft, ArrowRight, KeyI, KeyK/);
+  });
+
+  it('names the walk\'s first state and no other', () => {
+    expect(KEYS.states).toEqual([first.at]);
+    expect(allStates(table)[0].id).toBe(first.at);
+  });
+
+  it('shows from the first tick in the first state, for as long as he stands in it, and is gone once he steps off', () => {
+    const watch = new HintWatch();
+    expect(tellLine(HINTS, atStart(0))).toBe(KEY_WORDS);
+    expect(watch.shown(atStart(0), 0, hz)).toBe(KEY_WORDS);
+    expect(watch.shown(atStart(1), 1, hz)).toBe(KEY_WORDS);
+    expect(watch.shown(atStart(HINTS.afterSeconds * hz * 5), HINTS.afterSeconds * hz * 5, hz)).toBe(KEY_WORDS);
+    // The first state owes no act that has a sentence: without the tell the line says nothing there, as before.
+    expect(watch.after(atStart(HINTS.afterSeconds * hz * 5), HINTS.afterSeconds * hz * 5, hz)).toBe(null);
+    // He steps off: the tell is gone at once, and the rows' own seconds count from the step.
+    const dock = step(table, first, outlineOf(table)[0]).walker;
+    expect(dock.at).not.toBe(first.at);
+    const t = HINTS.afterSeconds * hz * 5 + 1;
+    expect(tellLine(HINTS, { walker: { table: dock }, slots: {} })).toBe(null);
+    expect(watch.shown({ walker: { table: dock }, slots: {} }, t, hz)).toBe(null);
+    expect(watch.shown({ walker: { table: dock }, slots: {} }, t + HINTS.afterSeconds * hz - 1, hz)).toBe(null);
+    expect(watch.shown({ walker: { table: dock }, slots: {} }, t + HINTS.afterSeconds * hz, hz)).toBe(HINTS.rows[0].words);
+  });
+
+  it('is said in no other state of the table, and the two tells share no state', () => {
+    for (const s of allStates(table)) if (s.id !== first.at) expect(tellLine({ ...HINTS, tells: [KEYS] }, { walker: { table: { at: s.id, tools: {} } }, slots: {} }), s.id).toBe(null);
+    expect(KEYS.states.filter((s) => LOGS.states.includes(s))).toEqual([]);
+    // A walk started again stands in the first state again: it is said again.
+    expect(tellLine(HINTS, atStart(0))).toBe(KEY_WORDS);
+  });
+
+  it('fails on broken copies of the tell', () => {
+    const without: Hints = { ...HINTS, tells: HINTS.tells!.filter((t) => t !== KEYS) };
+    expect(tellLine(without, atStart(0))).toBe(null);
+    const moved: Hints = { ...HINTS, tells: HINTS.tells!.map((t) => (t === KEYS ? { ...t, states: ['landing.dock'] } : t)) };
+    expect(tellLine(moved, atStart(0))).toBe(null);
+    const counted: Hints = { ...HINTS, tells: HINTS.tells!.map((t) => (t === KEYS ? { ...t, when: { slot: UNIT, count: 'backs', atLeast: 1, atLeastFrom: 'none' } } : t)) };
+    expect(tellLine(counted, atStart(0))).toBe(null);
   });
 });

@@ -37,6 +37,8 @@ export interface TellRow {
   words: string;
   standIn: boolean;
   wordsFrom?: string;
+  /** Where the sentence is true only once code that is not this file's is on main: what it waits on. Read by no code. */
+  waitsOn?: string;
 }
 
 /** ./hints.json: the rows in the order of the outline, the seconds without an act after which a sentence shows, and the tells. */
