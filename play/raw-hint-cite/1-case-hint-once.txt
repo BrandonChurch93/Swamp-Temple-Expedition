@@ -1,0 +1,18 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-cite)
+HEAD: 3ce39078c2dc59e955ad56e66339f977e75f80bc
+TIME: 2:08:37 AM MT, Dec 11, 2026
+COMMAND: npx vitest run tests/core/hint-once.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/core/hint-once.test.ts (5 tests) 433ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:08:38
+   Duration  840ms (transform 191ms, setup 0ms, import 234ms, tests 433ms, environment 0ms)
+
+---- end of output
+WALL SECONDS (date before and after the command): 1.832999420
+RC: 0

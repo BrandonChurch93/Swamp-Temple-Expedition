@@ -1,0 +1,53 @@
+The hint-once comment mended, and the two UNKNOWNs of the slow set's paper (n4043).
+tools_builder, 2:10 AM MT, Dec 11, 2026.
+
+NO KIT SENTENCE IS BENT AND NO TEST PROVES ANYTHING ELSE: a comment alone is changed.
+
+1. THE MEND (the lead, 2:01 AM MT: "The hint-once comment cites 1:04 AM; the ruling is lead-2350 item 3.")
+   Branch agent/tools-hint-cite, off main 3be963e789e60591a30eec339371a38d32f0c140, one commit:
+   3ce39078c2dc59e955ad56e66339f977e75f80bc. File: tests/core/hint-once.test.ts, 4 lines in, 3 out, all of them
+   comment lines (lines 75 to 77 before, 75 to 78 after).
+   Out:
+   // He leaves the row's state and comes in again (the lead's ruling of Dec 11, 2026, 1:04 AM MT: told once on each
+   // coming in, never twice in one stay; tests/core/hint-again.test.ts): back to the log run, where the murals'
+   // sentence is not said, and in again, where after the wait he is told once more, and not twice in that stay.
+   In:
+   // He leaves the row's state and comes in again (the lead's ruling lead-2350 item 3, 11:50 PM MT, Dec 10, 2026:
+   // told once on each coming in, never twice in one stay; tests/core/hint-again.test.ts): back to the log run,
+   // where the murals' sentence is not said, and in again, where after the wait he is told once more, and not
+   // twice in that stay.
+   MEASURED: the citation alone is changed; the other words are the same words, wrapped again (the new citation is
+   longer, so the three lines became four, none over 120 characters). With every comment line taken out, the file
+   before and after is the same file (diff empty). Titles, cases and expectations: untouched.
+   MEASURED, the file's own run: npx vitest run tests/core/hint-once.test.ts, RC 0, 1 file passed, 5 tests passed,
+   0.84 s (vitest), 1.83 s wall. Raw log: raw-hint-cite/1-case-hint-once.txt.
+   What a player gains: nothing; the comment now names the ruling it rests on. No config number. No slow file. The
+   page loads nothing of it, so tests/core/page.test.mjs is not owed by it (and my machine does not run it). The file
+   stands in tests/QUICK-SET.txt; no list is edited.
+
+2. THE SECONDS OF src/scenes/escape/site-config.test.ts, MEASURED ONCE, ALONE
+   On the same head (main 3be963e78 plus the comment), after npm run build there (RC 0, 8.36 s wall;
+   raw-hint-cite/2-build.txt): npx vitest run src/scenes/escape/site-config.test.ts, RC 0, 1 file passed, 4 tests
+   passed, none skipped: 1.51 s by vitest (tests 0.38 s), 2.43 s wall. Raw log: raw-hint-cite/3-site-config-alone.txt.
+   So with the site built it is a file of about 2 s, far under the slow set's 20 s; with the build it is about 11 s.
+   Its head says the site is the one npm run build wrote. One run only: no spread is known.
+
+3. WHAT tests/tools/preset.test.mjs NEEDS TO RUN (read, NOT RUN)
+   Read: its lines that start programs (233, 251, 277, 301, all in its last group), and its line 230: "The tool
+   itself, on the page as it is built here. It needs dist/ and a browser; where dist/ is not built it is not run, and
+   says so."
+   - 19 cases in 6 groups. 15, in the first five groups, are written with it( and start no program: node alone.
+   - 4, in the group "npm run still, on the built page", are written with it.skipIf(!hasDist): each needs
+     dist/index.html (npm run build) and the workspace's Chromium, and starts tools/still.mjs as a program (one of
+     them tools/seq.mjs as well); still.mjs loads tools/lib/capture.mjs, which imports tools/lib/browser.mjs
+     (playwright-core). Where dist/ is absent the 4 are skipped and say so in their titles.
+   So the listed 325 s are those 4 cases with a built site and a browser; without dist/ the file is node alone (its
+   seconds then: NOT MEASURED). In the paper's terms: browser, wants dist/ (it skips, not fails, without it).
+   NOT RUN by me, on purpose: with dist/ present those 4 cases draw stills of the built page, which my rules forbid me
+   (no still of a real page). Its seconds stay the list's 325 (STATED).
+
+4. WHAT THIS CHANGES IN play/slow-guards.md (not edited; the deputy adds the seconds)
+   - site-config: UNKNOWN s becomes about 2 s (1.51 s by vitest) once dist/ is built; the sums of (a), (b) and (d)
+     grow by that much.
+   - preset: "UNKNOWN (starts programs)" becomes "browser, wants dist/"; by what it needs it would stand with the page
+     files (then 15 files, 5,288 s), though it imports no tools/lib/browser.mjs itself.

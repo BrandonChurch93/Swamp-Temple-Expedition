@@ -1,0 +1,19 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-cite)
+HEAD: 3ce39078c2dc59e955ad56e66339f977e75f80bc
+TIME: 2:08:59 AM MT, Dec 11, 2026
+COMMAND: npx vitest run src/scenes/escape/site-config.test.ts
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  src/scenes/escape/site-config.test.ts (4 tests) 378ms
+     ✓ is in the site as it is built, and a copy of that site's config without the key is caught  336ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  09:09:00
+   Duration  1.51s (transform 532ms, setup 0ms, import 965ms, tests 378ms, environment 0ms)
+
+---- end of output
+WALL SECONDS (date before and after the command): 2.430452745
+RC: 0
