@@ -1,0 +1,14 @@
+#!/bin/bash
+# The scratch of the cone at the gap, by node, no page: $1 = name; $2 = step of degrees; $3 = most degrees; $4 = places apart m; $5 = lines inside m (a,b); $6 = seconds a walk; $7 = variants (a,b) or empty.
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+D=out/work/hands/gap; N=$1; F=tests/hands/zz-gap-cone.test.mjs
+[ -e "$D/$N.raw" ] && { echo "log already there"; exit 6; }
+[ -e "$F" ] && { echo "scratch already laid"; exit 7; }
+export TMPDIR=/dev/shm/hands-suite/tmp CONE_OUT=$PWD/$D/$N.tsv CONE_STEP_DEG=$2 CONE_MOST_DEG=$3 CONE_APART_M=$4 CONE_LINES=$5 CONE_SECONDS=$6
+[ -n "$7" ] && export CONE_VARIANTS="$7"
+[ -n "$8" ] && export CONE_FROM_DEG="$8"
+cp --update=none -T $D/zz-gap-cone.test.mjs $F
+S="$(TZ=America/Boise date '+%-I:%M:%S %p')"
+npx vitest run $F > $D/$N.raw 2>&1; RC=$?
+mv --no-clobber -T $F $D/zz-gap-cone.$N.mjs.txt
+echo "start $S end $(TZ=America/Boise date '+%-I:%M:%S %p') MT rc $RC; step $2 deg, to $3 deg, places $4 m apart, lines $5 m inside, $6 s a walk, variants: ${7:-as it stands,without the side}; from ${8:-minus the most} deg" > $D/$N.done
