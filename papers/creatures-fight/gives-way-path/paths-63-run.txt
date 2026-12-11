@@ -1,0 +1,10 @@
+WHO creatures_builder
+WHEN 11:46:51 PM Dec 10 MT
+HEAD 74aaef07c92f3af28de6133b947aeae44b058281 (agent/creatures-live-page)
+TREE 1 changed paths
+COMMAND npx vitest run tests/creatures/zz-paths-scratch.test.ts
+
+PATHS 63; meet when it gives way to no one: 29
+      Tests  6 passed (6)
+   Duration  329.93s (transform 715ms, setup 0ms, import 2.06s, tests 327.66s, environment 0ms)
+RC 0

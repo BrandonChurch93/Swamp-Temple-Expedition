@@ -1,0 +1,18 @@
+WHO creatures_builder
+WHEN 11:56:21 PM Dec 10 MT
+HEAD a926b87ceb4efc7992ceb55af90191c5a8c92262 (agent/creatures-gives-way-path)
+TREE 0 changed paths
+COMMAND npx vitest run tests/creatures/alligator-gives-way-path.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ✓  others  tests/creatures/alligator-gives-way-path.test.ts (1 test) 9749ms
+     ✓ as built no shown alligator meets him at any start; one that gives way to no one goes through him, the same inputs tick for tick  9746ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  06:56:22
+   Duration  11.40s (transform 746ms, setup 0ms, import 1.45s, tests 9.75s, environment 0ms)
+
+RC 0
+

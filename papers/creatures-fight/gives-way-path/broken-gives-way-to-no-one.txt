@@ -1,0 +1,111 @@
+WHO creatures_builder
+WHEN 11:55:47 PM Dec 10 MT
+HEAD 71acbfda730efef10d67dcfdffb5e2a4904f12a4 (agent/creatures-gives-way-path)
+TREE 2 changed paths
+COMMAND npx vitest run tests/creatures/alligator-gives-way-path.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/ste
+
+ ❯  others  tests/creatures/alligator-gives-way-path.test.ts (1 test | 1 failed) 14279ms
+     × as built no shown alligator meets him at any start; one that gives way to no one goes through him, the same inputs tick for tick 14277ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/creatures/alligator-gives-way-path.test.ts > the alligator gives way on the path a person walks by the keys > as built no shown alligator meets him at any start; one that gives way to no one goes through him, the same inputs tick for tick
+AssertionError: started after 180 ticks: expected [ 374, 375, 376, 377, 378, 379, …(64) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   374,
++   375,
++   376,
++   377,
++   378,
++   379,
++   380,
++   381,
++   382,
++   383,
++   384,
++   385,
++   386,
++   387,
++   388,
++   389,
++   390,
++   391,
++   392,
++   393,
++   394,
++   395,
++   396,
++   397,
++   398,
++   399,
++   400,
++   401,
++   402,
++   403,
++   404,
++   405,
++   406,
++   407,
++   408,
++   409,
++   410,
++   411,
++   412,
++   413,
++   414,
++   415,
++   416,
++   417,
++   418,
++   419,
++   420,
++   421,
++   422,
++   423,
++   424,
++   425,
++   426,
++   427,
++   428,
++   429,
++   430,
++   431,
++   432,
++   433,
++   434,
++   435,
++   436,
++   447,
++   448,
++   449,
++   450,
++   451,
++   452,
++   453,
++ ]
+
+ ❯ tests/creatures/alligator-gives-way-path.test.ts:143:35
+    141|       expect(row.ticks, name).toBeGreaterThan(0);
+    142|       // As built: no shown alligator meets him.
+    143|       expect(row.built.met, name).toEqual([]);
+       |                                   ^
+    144|       // It stops nobody: with or without the giving way he goes the s…
+    145|       expect(row.broken.feet, name).toEqual(row.built.feet);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  06:55:48
+   Duration  15.94s (transform 709ms, setup 0ms, import 1.46s, tests 14.28s, environment 0ms)
+
+RC 1
+
