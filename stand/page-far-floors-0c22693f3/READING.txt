@@ -1,0 +1,18 @@
+WHO perform_builder. ONE RUN FOR A LANDING (n4156): far's three joined floors, origin/agent/scenes-far-floors 0c22693f3e1d2ae15b4287d385b8d652a48684ab (main c7636729f is in it; tree d38c0bc8115012f9276120885478bc394c192ad5, detached, status lines 0 before and after). Read 9:27 AM MT Dec 11. MEASURED here. Nothing judged, nothing mended.
+THE WAY: made ready once (09:05:11 to 09:05:52): npm ci RC 0 (8 s), npm run build -- --mode working RC 0 (09:05:20 to 09:05:45, 25 s), tsc RC 0 (4 s). Then tests/core/page.test.mjs whole and alone, then tests/core/site.test.mjs, each once by `npm test -- <file>`, its exit code caught, no switch and no variable set by me, nothing run twice. (The logs are numbered 01 and 10 by the files' places in tests/SLOW-SET.txt; the script is the slow set's.)
+THE BUILD'S PLAIN LIST: 703 files, 356,464,793 bytes; sha256 2f83db406d63d83f4ef0a73380b6de7a66399b4699401b00674f7ed3dbd927b3 (same recipe; dist-sha256-list.txt beside this file). Against my build of c7636729f (697 files): 10 paths new, 4 gone. New: models/flooded/floor-joined-where-the-layout-lists-none-1.glb, -2.glb, -3.glb, the same three under models/flooded/rough/, and four assets/*.js with new names (index, interface, walked, world), which stand for the four gone. That the built folder holds the three new files is MEASURED; that the page loads them is held only by the page file's own cases (UNKNOWN beyond that: no line of the page file's log names them).
+THE PROOF SWITCH (the address word catchup): none set by me. The word stands on one line of each log, my own third head line, and on no line of what the files printed.
+Wall time: 09:05:11 to 09:27:00, 1,309 s (the files 1,262 s; making ready 41 s).
+Free disk before the build 2,413 MB; least 1,231 MB (09:26:55, as the site file ended); now 2,413 MB. Memory disk (/dev/shm) free 3,979 MB first, least and now. Least memory avail 4,571 MB (09:17:16). oom_kill 5 first and last. Under 600 MB: never.
+
+FILES: 2 passed of 2 (the slice 1 10 of the 60 of the list); 0 red.
+CASES: 100 passed of 100; 0 failed; 0 neither (skipped, expected to fail or the like), by the count line of each file summed.
+Seconds of the files summed: 1262 s in 2 rows (the list sums 9309 s over the files it gives a number).
+MORE THAN TWICE ITS LISTED SECONDS: none
+
+THE REDS, each case by its title and its first fault line:
+- none
+
+EVERY FILE, in the list's order:
+01  RC 0  1157 s (listed 1181 s)  tests/core/page.test.mjs  [Tests 85 passed (85)]  09:05:57 to 09:25:14  disk after 2413 MB  green
+10  RC 0  105 s (listed 162 s)  tests/core/site.test.mjs  [Tests 15 passed (15)]  09:25:14 to 09:26:59  disk after 2413 MB  green

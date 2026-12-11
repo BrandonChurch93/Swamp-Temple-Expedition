@@ -1,0 +1,15 @@
+SLOW-SET page-far-floors-0c22693f3 START 09:05:11 free disk 2413 MB, memory disk free 3979 MB; WHO perform_builder
+HEAD 0c22693f3e1d2ae15b4287d385b8d652a48684ab tree d38c0bc8115012f9276120885478bc394c192ad5 status lines 0
+the list: 60 files, listed sum 9309 s over the lines that give a number
+COMMAND npm-ci: npm ci --no-audit --no-fund
+npm-ci RC 0  began 09:05:11 ended 09:05:19 (8 s)  disk 2648 MB  status lines 0
+COMMAND build: npm run build -- --mode working
+build RC 0  began 09:05:20 ended 09:05:45 (25 s)  disk 2413 MB  status lines 0
+COMMAND tsc: npx tsc --noEmit -p .
+tsc RC 0  began 09:05:46 ended 09:05:50 (4 s)  disk 2413 MB  status lines 0
+PREP ENDED 09:05:50: first red none
+STOP FOUND BEFORE FILE 01 tests/core/page.test.mjs: THE RUN STOPS HERE
+SLOW-SET page-far-floors-0c22693f3 END 09:05:52; whole wall time 41 s
+rows 0 of 60; green rows 0; RED rows 0
+least disk: 2413 MB; least memory disk free: 3979 MB; least avail: 6775 MB; oom_kill 5 first, oom_kill 5 last; under 300: no
+free disk now 2413 MB; memory disk free now 3979 MB; status lines at the end: 0; head 0c22693f3e1d2ae15b4287d385b8d652a48684ab

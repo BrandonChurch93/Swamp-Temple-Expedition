@@ -1,0 +1,8 @@
+SLOW-SET page-far-floors-0c22693f3 THE SLICE [ 1 10 ] START 09:05:57 free disk 2413 MB, memory disk free 3979 MB; WHO perform_builder
+HEAD 0c22693f3e1d2ae15b4287d385b8d652a48684ab tree d38c0bc8115012f9276120885478bc394c192ad5 status lines 0
+01 RC 0 green  1157 s (listed 1181 s)  tests/core/page.test.mjs  [Tests 85 passed (85)]  09:05:57 to 09:25:14  disk 2413 MB
+10 RC 0 green  105 s (listed 162 s)  tests/core/site.test.mjs  [Tests 15 passed (15)]  09:25:14 to 09:26:59  disk 2413 MB
+SLOW-SET page-far-floors-0c22693f3 THE SLICE END 09:27:00; wall time of this part 1263 s
+rows 2 of 60; green rows 2; RED rows 0
+least disk: 1231 MB; least memory disk free: 3979 MB; least avail: 4571 MB; oom_kill 5 first, oom_kill 5 last; under 300: no
+free disk now 2413 MB; memory disk free now 3979 MB; status lines at the end: 0; head 0c22693f3e1d2ae15b4287d385b8d652a48684ab

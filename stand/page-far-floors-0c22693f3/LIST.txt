@@ -1,0 +1,60 @@
+tests/core/page.test.mjs 1181 s
+src/perform/whole.test.ts 603 s
+tests/tools/determinism.test.mjs 487 s
+tests/hands/reading-places.test.mjs 363 s
+tests/tools/preset.test.mjs 325 s
+tests/tools/seq.test.mjs 308 s
+tests/creatures/whole-take.test.ts 276 s
+tests/hands/desk-run.test.mjs 192 s
+tests/hands/page.test.mjs 190 s
+tests/core/site.test.mjs 162 s
+tests/hands/dropped-emulator.test.mjs 153 s
+tests/hands/emulator.test.mjs 142 s
+tests/hands/lost-emulator.test.mjs 141 s
+tests/hands/disc-emulator.test.mjs 138 s
+tests/hands/arrive-emulator.test.mjs 135 s
+tests/core/whole-take-draws.test.ts 128 s
+tests/creatures/alligator-gives-way.test.ts 119 s
+src/walk/escapelists.test.ts 93 s
+src/walk/walk.test.ts 58 s
+src/walk/pass.test.ts 44 s
+src/scenes/logrun/walk.test.ts 43 s
+src/scenes/escape/made.test.ts 42 s
+src/hands/arm.test.ts 42 s
+src/walk/rings.test.ts 38 s
+src/walk/scatter.test.ts 38 s
+src/scenes/escape/escape.test.ts 34 s
+tests/scenes/hands-on.test.ts 33 s
+src/walk/behind.test.ts 30 s
+src/scenes/causeway/sample/fallen.test.ts 27 s
+tests/creatures/spider.test.ts 26 s
+src/walk/loglists.test.ts 25 s
+src/walk/setbacklists.test.ts 25 s
+tests/creatures/alligator-judged.test.ts 25 s
+src/walk/boats.test.ts 25 s
+tests/creatures/world.test.ts 22 s
+tests/tools/pictures.test.mjs 21 s
+src/hands/messages.test.ts 20 s
+src/scenes/causeway/sample/head.test.ts 20 s
+src/perform/person.test.ts 179 s
+src/walk/person.test.ts 138 s
+src/hands/far-words.test.ts 90 s
+src/scenes/escape/slow.test.ts 49 s
+src/scenes/landing/boat-way.test.ts 47 s
+tests/core/ending.test.ts 45 s
+src/hands/order.test.ts 39 s
+tests/creatures/spider-late.test.ts 133 s
+src/walk/person-route-keys.test.ts 146 s
+src/scenes/escape/gap.test.ts 52 s
+tests/creatures/spider-mercy-person.test.ts 170 s
+tests/hands/reading.test.mjs 572 s (hands' whole run on 930c193f2, its seconds file read; a page file of vitest.config.ts)
+src/scenes/escape/site-config.test.ts UNKNOWN s (a built-site file: it wants dist/ built; under 20 s in perform's run on c7cea4436; here on the lead's word of 9:08 PM, Dec 10; run on each packet's built files)
+tests/scenes/near-held.test.ts 117 s (near's own run on 68d1da03e, Dec 10, 2026; 131 s with import)
+tests/creatures/live-page.test.mjs 365 s (creatures' own run on 74aaef07c, Dec 10, 2026: the crossing 26 s, the fight 309 s; it reads the built site live; not run in the lead's clone)
+src/scenes/heart/held.test.ts 47 s (far's own run on 2dede5901, Dec 11, 2026: 4 cases, 46.52 s)
+tests/hands/route-emulator.test.mjs 833 s (hands' own run on 0b5194a01, Dec 11, 2026: the disc 135.1 s, the way out 651.4 s; a headset emulator page file; not run in the lead's clone)
+tests/core/hint-session-emulator.test.mjs 71 s (tools' own run on 499edfd64, Dec 11, 2026: 1 case, 70.97 s; a headset emulator page file on the built site; not run in the lead's clone)
+tests/hands/route-hands.test.ts 46 s (hands' own run on 78a027a12, Dec 11, 2026: 12 cases, 45.5 s whole, the take once in node 42.5 s)
+src/scenes/escape/gap-angles.test.ts 35 s (far's own run on 6b0963ac3, Dec 11, 2026: 5 cases, about 35 s)
+src/scenes/escape/gap-leads.test.ts 50 s (the deputy's single run in the lead's clone, the trial of batches 111 to 116, Dec 11, 2026: 4 cases, 50.41 s)
+src/walk/person-coarse.test.ts 311 s (the deputy's single run in the lead's clone, the trial of batches 111 to 116, Dec 11, 2026: 5 cases, 310.99 s; walk's own run on its machine 63 s)

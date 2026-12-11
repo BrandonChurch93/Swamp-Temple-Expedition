@@ -1,0 +1,29 @@
+WHO perform_builder; file 10 of the slow set, tests/core/site.test.mjs; began 09:25:14 MT Dec 11; HEAD 0c22693f3e1d2ae15b4287d385b8d652a48684ab tree d38c0bc8115012f9276120885478bc394c192ad5
+THE BUILD'S MODE: working (npm run build -- --mode working, built once before file 01: build RC 0  began 09:05:20 ended 09:05:45 (25 s)  disk 2413 ; dist/ as that build left it).
+THE PROOF SWITCH (catchup in the address): OFF as far as I set anything: no address, no switch and no variable is given by me (command: npm test -- tests/core/site.test.mjs). The word catchup stands 0 times in this file's own text.
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/site.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/core/site.test.mjs [2m([22m[2m15 tests[22m[2m)[22m[33m 103306[2mms[22m[39m
+     [33m[2m✓[22m[39m gets its entry and its package's text in the notices of the site it ships in, from the bundle's own list of files [33m 12689[2mms[22m[39m
+     [33m[2m✓[22m[39m is copied into the site by the build: the config names that folder by the one word the drawer of models cuts a path by, and every file under it lies in the site with the same bytes, the geometry of a model packed at the most [33m 12371[2mms[22m[39m
+     [33m[2m✓[22m[39m holds no address that starts with http, but for the ones three.js carries and cannot call [33m 5430[2mms[22m[39m
+     [33m[2m✓[22m[39m holds no code of a package the page reports as installed and not in the page: the notices, made from the bundle's own modules, name none of them [33m 387[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the word "perplexity" in no file, in any case of letters [33m 5243[2mms[22m[39m
+     [33m[2m✓[22m[39m holds none of the config's notes, quoted words or addresses of a service, but for the keys a folder's code reads [33m 9645[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps nothing in the browser's storage: no built script names localStorage, sessionStorage or indexedDB [33m 5858[2mms[22m[39m
+     [33m[2m✓[22m[39m is in no file of the site: none holds words of the emulator's own build, and the notices name neither it nor what it depends on [33m 5514[2mms[22m[39m
+     [33m[2m✓[22m[39m lie in the built site as THIRD-PARTY-NOTICES.txt, and no built page or script names the file [33m 5550[2mms[22m[39m
+     [33m[2m✓[22m[39m differs from the build for the live address in its scripts and its page alone: every other file has the same bytes [33m 2629[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 16:25:15
+[2m   Duration [22m 104.00s[2m (transform 290ms, setup 0ms, import 218ms, tests 103.31s, environment 0ms)[22m
+
+---- exit code 0; 105 s; ended 09:26:59
