@@ -1,0 +1,21 @@
+// Probe: does the page start here, and what does state() hold. No screenshot, no picture.
+import { launchBrowser, openPage } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/browser.mjs';
+import { serveDist } from '/home/user/workspace/Swamp-Temple-Expedition/tools/lib/serve.mjs';
+const site = await serveDist();
+const { browser, build, kind } = await launchBrowser({ kind: 'shell' });
+console.log('BROWSER', kind, 'build', build, 'version', browser.version());
+const { page } = await openPage(browser, { width: 640, height: 360 });
+page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' || /showcase:/.test(t)) console.log('PAGE', m.type(), t.slice(0, 300)); });
+page.on('pageerror', (e) => console.log('PAGEERROR', String(e).slice(0, 300)));
+const t0 = Date.now();
+await page.goto(site.url + '?preset=' + (process.argv[2] || 'flooded'), { waitUntil: 'load' });
+await page.waitForFunction(() => !!window.showcase, null, { timeout: 120000 });
+await page.evaluate(() => window.showcase.ready);
+console.log('READY after ms', Date.now() - t0);
+const s = await page.evaluate(() => window.showcase.state());
+console.log('STATE', JSON.stringify(s).slice(0, 3000));
+console.log('KEYS', Object.keys(s).join(','));
+await new Promise((r) => setTimeout(r, 3000));
+const s2 = await page.evaluate(() => { const s = window.showcase.state(); return { tick: s.tick, seconds: s.seconds, followsRealTime: s.followsRealTime, walker: s.walker }; });
+console.log('LATER', JSON.stringify(s2).slice(0, 1500));
+await browser.close(); await site.close();

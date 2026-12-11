@@ -1,0 +1,2 @@
+free MB before build: 11720 (need 354 + 600 = 954)
+free MB after build: 11148

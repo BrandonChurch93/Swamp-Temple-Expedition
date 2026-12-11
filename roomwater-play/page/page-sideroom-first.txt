@@ -1,0 +1,29 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-10 06:08:20 PM MT
+HEAD: 51821475743fb097ff3cfe7f7a0f3ada679c54a7 (branch agent/roomwater-play); git status --short: 0 lines
+COMMAND: node out/work/roomwater-play/page/drive.mjs sideroom out/work/roomwater-play/page/page-sideroom.samples.jsonl
+----
+BROWSER: Chromium shell, Playwright build 1255, version 159.0.8154.6, headless, page 160 x 90
+SITE: http://127.0.0.1:44437/ (dist/ served on 127.0.0.1), preset sideroom, mode live
+WEBGL2: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) | WebGL 2.0 (OpenGL ES 3.0 Chromium)
+READY: after 10782 ms
+START: {"tick":36,"x":-4.7,"y":-1,"z":-36.7,"yaw":80.53767779197457,"headY":0.44999999999999996,"waterYM":null,"depthM":0,"gait":"still","at":"sideroom.cell","setBack":null,"fault":null,"standIn":true,"held":false}
+MOUSE: held by the page after the one click: true
+LEG {"leg":1,"what":"dry: into the cell","to":[-5.9,-36.9],"arrived":true,"ticks":55,"endsAt":[-5.875,-0.845,-36.896],"waterYM":null,"depthM":0,"table":"sideroom.cell"}
+LEG {"leg":2,"what":"dry: to the top of the steps","to":[-4.7,-36.7],"arrived":true,"ticks":64,"endsAt":[-4.764,-1,-36.711],"waterYM":null,"depthM":0,"table":"sideroom.cell"}
+LEG {"leg":3,"what":"in: down the six steps into the water","to":[-2.6,-36.7],"arrived":true,"ticks":160,"endsAt":[-2.681,-2.2,-36.701],"waterYM":-1.2,"depthM":1,"table":"sideroom.cell"}
+LEG {"leg":4,"what":"cross: through the doorway into the flooded room","to":[-1.35,-36.7],"arrived":true,"ticks":113,"endsAt":[-1.456,-2.2,-36.699],"waterYM":-1.2,"depthM":1,"table":"flooded.open"}
+LEG {"leg":5,"what":"back through the doorway","to":[-2.6,-36.7],"arrived":true,"ticks":103,"endsAt":[-2.506,-2.2,-36.699],"waterYM":-1.2,"depthM":1,"table":"flooded.open"}
+LEG {"leg":6,"what":"out: up the six steps","to":[-4.7,-36.7],"arrived":true,"ticks":163,"endsAt":[-4.667,-1,-36.699],"waterYM":null,"depthM":0,"table":"sideroom.cell"}
+LEG {"leg":7,"what":"out: into the dry cell","to":[-5.9,-36.9],"arrived":true,"ticks":65,"endsAt":[-5.801,-0.845,-36.883],"waterYM":null,"depthM":0,"table":"sideroom.cell"}
+WATERS (layout): [{"unit":"flooded","name":"Water of the flooded room","levelY":-1.2,"min":[-2.05,-38.9],"max":[2.05,-30.1]},{"unit":"sideroom","name":"Water in the side passage","levelY":-1.2,"min":[-4.1,-37.2],"max":[-2.0500000000000003,-36.2]}]
+SAMPLES: 171 read states, ticks 36 to 768, in 119 s of wall time (6.15 ticks a second); file page-sideroom.samples.jsonl
+WET AND DRY: 112 samples under a layout water's level, 59 dry, 0 on the level or the reach's edge; deepest 1.0000 m
+WADING: 392 ticks between samples both waded at 0.2 m or deeper, 4.57 m, mean 0.700 m/s, fastest 0.700 m/s (wade speed 0.7)
+TABLE: sideroom.cell -> flooded.open -> sideroom.cell
+STAND-IN: [true]; page errors: 0
+LEGS: 7 of 7 arrived; head: as the case says, or not asked
+FAULTS: 0
+RESULT: holds
+----
+RC: 0
