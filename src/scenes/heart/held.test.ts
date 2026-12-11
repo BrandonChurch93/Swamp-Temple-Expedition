@@ -4,14 +4,10 @@
 // held until he is a body's width off or stands) and then W take him a body's width from where he stood: he is
 // held nowhere. A walk in which he is set back, or still walks when the longest hold ends, holds him nowhere either.
 //
-// ONE PLACE IS NAMED, a known gap and no more (named to the deputy Dec 10, 2026, 10:58 PM MT; his note n3937:
-// "the case goes in now with the sentence that holds, the place named in it, a second place red"). In the flooded
-// room's far right corner, feet [1.564, -2.200, -38.351], he stands in the throat between two solids of the
-// layout, "Carved head on the back wall, right (ring)" and "Carved head on the right wall, far (ring half in the
-// water)": the throat is 0.385 m wide and his body 0.4 m, so neither sidestep moves him and W presses him in. S
-// alone walks him out. The case holds that sentence: there, and nowhere else, S frees him where no sidestep does;
-// he is held for good nowhere. A mend of the throat is handed in and lands as a batch of its own (the deputy's
-// note n3979); this file stands on main without it, and once the mend is on main the named place goes from here.
+// No place is excused (the deputy's note n3992 of Dec 11, 2026): any place where he stands and no sidestep frees
+// him is red, whether S would walk him out or not. One such place there was, the throat in the flooded room's far
+// right corner between two carved heads of the layout, 0.385 m wide to his body's 0.4 m; the flooded room's
+// system closes it (../flooded/system.ts, `throatSides`; ../flooded/throat.test.ts), and this file stands on that.
 //
 // By node alone: the desktop's own device and its keys, the walk's own step. Nothing is drawn.
 import { resolve } from 'node:path';
@@ -40,8 +36,6 @@ const FAR = [ROOTS, FLOODED, SIDEROOM, HEART];
 const HEADINGS = 24;
 const STILL = Math.round(0.5 / world.tickSeconds);
 const MOST = Math.round(50 / world.tickSeconds);
-/** The one named place (see the head of this file): its x and z, and how near it a walk's stand counts as that place. */
-const NAMED = { at: [1.564, -38.351], withinM: 0.05, unit: FLOODED };
 
 /** The unit of the state a start stands in: a unit's own name, a state's own id, or the state a set-back puts him back to. */
 const unitOf = (start: string): string => start.split('.').filter((word) => word !== 'setback')[0];
@@ -93,7 +87,6 @@ const headings = (n: number): number[] => Array.from({ length: n }, (_, i) => (i
 const told = (x: Walk): string => `${x.start} at heading ${x.yawDeg}: W ${x.ticks} ticks, ${x.wentM.toFixed(3)} m, to [${x.place.map((v) => v.toFixed(3)).join(', ')}] in ${x.at}; freed by ${x.freedBy ?? 'nothing'}`;
 /** The walks in which no sidestep and W freed him where he stood. */
 const heldIn = (walks: readonly Walk[]): Walk[] => walks.filter((x) => x.stands && x.freedBy !== 'KeyA' && x.freedBy !== 'KeyD');
-const atNamed = (x: Walk): boolean => Math.hypot(x.place[0] - NAMED.at[0], x.place[2] - NAMED.at[1]) <= NAMED.withinM && unitOf(x.at) === NAMED.unit;
 
 /** A copy of the world with solid sides round a start: a box 0.1 m thick on each named side of the plan, 0.01 m clear of his body, handed by the first system that hands moving shapes. */
 function penned(start: string, sides: readonly (readonly [number, number])[]): World {
@@ -126,7 +119,7 @@ describe('the far half for a person who holds W: held nowhere (notes n3920, n393
     expect(dot(a, w)).toBeCloseTo(0, 6);
   });
 
-  it('W at 24 headings from every start: where he stands, one sidestep and W free him; at the one named place S does; held for good nowhere', { timeout: 20 * 60 * 1000 }, () => {
+  it('W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S', { timeout: 20 * 60 * 1000 }, () => {
     const walks = STARTS.flatMap((start) => headings(HEADINGS).map((yawDeg) => walkFrom(world, start, yawDeg)));
     const held = heldIn(walks);
     console.log(`HELD-FAR ${walks.length} walks from ${STARTS.length} starts (${STARTS.join(', ')}): ${walks.filter((x) => x.stands).length} come to stand, ${walks.filter((x) => x.setBack).length} are set back, ${walks.filter((x) => !x.stands && !x.setBack).length} still walk after ${MOST} ticks; ${held.length} held where no sidestep frees him`);
@@ -134,15 +127,15 @@ describe('the far half for a person who holds W: held nowhere (notes n3920, n393
     expect(walks.length).toBe(STARTS.length * HEADINGS);
     // Held for good: nowhere.
     expect(held.filter((x) => x.freedBy === null).map(told)).toEqual([]);
-    // No sidestep frees him: at the named place alone. A second place is red.
-    expect(held.filter((x) => !atNamed(x)).map(told)).toEqual([]);
+    // No sidestep frees him: nowhere. Any place is red.
+    expect(held.map(told)).toEqual([]);
   });
 
   it('fails on a broken copy: with sides on three sides of a start he is held at the one heading that faces them, S freeing him; with sides all round, at every heading, for good', () => {
     const three = penned(ROOTS, [SIDES.xMore, SIDES.xLess, SIDES.zLess]);
     const heldOfThree = heldIn([0, 90, 180, 270].map((yawDeg) => walkFrom(three, ROOTS, yawDeg)));
     expect(heldOfThree.map((x) => x.freedBy), heldOfThree.map(told).join('; ')).toEqual(['KeyS']);
-    expect(heldOfThree.filter((x) => !atNamed(x)).length).toBe(1);
+    expect(heldOfThree.length).toBe(1);
     const round = penned(ROOTS, [SIDES.xMore, SIDES.xLess, SIDES.zLess, SIDES.zMore]);
     const heldOfRound = heldIn([0, 90, 180, 270].map((yawDeg) => walkFrom(round, ROOTS, yawDeg)));
     expect(heldOfRound.map((x) => x.freedBy), heldOfRound.map(told).join('; ')).toEqual([null, null, null, null]);
