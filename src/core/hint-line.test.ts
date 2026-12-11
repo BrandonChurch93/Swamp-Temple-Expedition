@@ -102,7 +102,7 @@ describe('the page\'s line of the next owed act', () => {
     expect(HINTS.rows.length).toBe(33);
     // The one act that leaves no mark on the table's state: its sentence clears only as the walker goes on (named in ./hint-line.ts).
     expect(proof.noMark).toEqual(['light murals']);
-    // So in that one state the watcher, which keeps no memory beside the table's state, is behind the rule: a walker who has lit the murals and stands on is told once more.
+    // So in that one state the watcher's count (HintWatch.after), which keeps no memory beside the table's state, is behind the rule: by it a walker who has lit the murals and stands on is still owed the sentence. The line (HintWatch.shown) therefore says that sentence once and not again until the walk is started again: tests/core/hint-once.test.ts holds it.
     expect(proof.behind).toEqual(['walk in roots.murals: "Light the murals."']);
   });
 
