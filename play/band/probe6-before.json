@@ -1,0 +1,437 @@
+{
+ "who": "scenes_near_builder",
+ "head": "d67d8569092bb61f3da1780f36d3dcb621ba5464",
+ "url": "the plain address, no word in it",
+ "strip": [
+  694,
+  745
+ ],
+ "steps": [
+  {
+   "kind": "shell",
+   "build": 1255,
+   "window": [
+    1280,
+    694
+   ],
+   "scroll": [
+    1280,
+    694
+   ],
+   "keys": [
+    0,
+    254,
+    721.5625,
+    670
+   ],
+   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+   "captures": {
+    "the window 694 high, captured 745 high, reaching past the window (captureBeyondViewport true)": {
+     "size": [
+      1280,
+      745
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 191,
+      "nearWhite": 66,
+      "share": 0.0516
+     },
+     "stripRightOfList": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 0
+     },
+     "stripLeftOfThat": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 0
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 35.84
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 28.27
+     }
+    },
+    "the window 694 high, captured 745 high, not reaching past (captureBeyondViewport false)": {
+     "size": [
+      1280,
+      745
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 118,
+      "nearWhite": 85,
+      "share": 0.0664
+     },
+     "stripRightOfList": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 0
+     },
+     "stripLeftOfThat": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 0
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 36.64
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 28.59
+     }
+    },
+    "the whole page (fullPage true), window 694 high": {
+     "size": [
+      1280,
+      694
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 96,
+      "nearWhite": 80,
+      "share": 0.0625
+     },
+     "stripRightOfList": {
+      "pixels": 0,
+      "nearWhite235": 0,
+      "mean": null
+     },
+     "stripLeftOfThat": {
+      "pixels": 0,
+      "nearWhite235": 0,
+      "mean": null
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 36.09
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 27.77
+     }
+    },
+    "the window as it is, 694 high": {
+     "size": [
+      1280,
+      694
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 93,
+      "nearWhite": 83,
+      "share": 0.0648
+     },
+     "stripRightOfList": {
+      "pixels": 0,
+      "nearWhite235": 0,
+      "mean": null
+     },
+     "stripLeftOfThat": {
+      "pixels": 0,
+      "nearWhite235": 0,
+      "mean": null
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 37.17
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 26.68
+     }
+    },
+    "the window made 745 high and captured in the same breath": {
+     "size": [
+      1280,
+      745
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 144,
+      "nearWhite": 88,
+      "share": 0.0688
+     },
+     "stripRightOfList": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 38.71
+     },
+     "stripLeftOfThat": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 26
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 41.94
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 17.98
+     }
+    },
+    "the window 745 high, 600 ms later": {
+     "size": [
+      1280,
+      745
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 155,
+      "nearWhite": 96,
+      "share": 0.075
+     },
+     "stripRightOfList": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 38.24
+     },
+     "stripLeftOfThat": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 25.27
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 42.37
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 17.68
+     }
+    }
+   }
+  },
+  {
+   "kind": "full",
+   "build": 1255,
+   "window": [
+    1280,
+    694
+   ],
+   "scroll": [
+    1280,
+    694
+   ],
+   "keys": [
+    0,
+    254,
+    721.5625,
+    670
+   ],
+   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+   "captures": {
+    "the window 694 high, captured 745 high, reaching past the window (captureBeyondViewport true)": {
+     "size": [
+      1280,
+      745
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 150,
+      "nearWhite": 23,
+      "share": 0.018
+     },
+     "stripRightOfList": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 0
+     },
+     "stripLeftOfThat": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 0
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 33.47
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 24.67
+     }
+    },
+    "the window 694 high, captured 745 high, not reaching past (captureBeyondViewport false)": {
+     "size": [
+      1280,
+      745
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 120,
+      "nearWhite": 84,
+      "share": 0.0656
+     },
+     "stripRightOfList": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 0
+     },
+     "stripLeftOfThat": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 0
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 36.67
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 28.28
+     }
+    },
+    "the whole page (fullPage true), window 694 high": {
+     "size": [
+      1280,
+      694
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 96,
+      "nearWhite": 79,
+      "share": 0.0617
+     },
+     "stripRightOfList": {
+      "pixels": 0,
+      "nearWhite235": 0,
+      "mean": null
+     },
+     "stripLeftOfThat": {
+      "pixels": 0,
+      "nearWhite235": 0,
+      "mean": null
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 36
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 27.98
+     }
+    },
+    "the window as it is, 694 high": {
+     "size": [
+      1280,
+      694
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 93,
+      "nearWhite": 82,
+      "share": 0.0641
+     },
+     "stripRightOfList": {
+      "pixels": 0,
+      "nearWhite235": 0,
+      "mean": null
+     },
+     "stripLeftOfThat": {
+      "pixels": 0,
+      "nearWhite235": 0,
+      "mean": null
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 36.92
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 26.78
+     }
+    },
+    "the window made 745 high and captured in the same breath": {
+     "size": [
+      1280,
+      745
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 145,
+      "nearWhite": 91,
+      "share": 0.0711
+     },
+     "stripRightOfList": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 38.81
+     },
+     "stripLeftOfThat": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 25.95
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 42
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 17.96
+     }
+    },
+    "the window 745 high, 600 ms later": {
+     "size": [
+      1280,
+      745
+     ],
+     "rowsOverHalfNearWhite": [],
+     "widestShareOfAnyRow": {
+      "y": 154,
+      "nearWhite": 93,
+      "share": 0.0727
+     },
+     "stripRightOfList": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 38.03
+     },
+     "stripLeftOfThat": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 25.28
+     },
+     "the51RowsAboveRight": {
+      "pixels": 28458,
+      "nearWhite235": 0,
+      "mean": 42.13
+     },
+     "the51RowsAboveLeft": {
+      "pixels": 36822,
+      "nearWhite235": 0,
+      "mean": 17.69
+     }
+    }
+   }
+  }
+ ]
+}
