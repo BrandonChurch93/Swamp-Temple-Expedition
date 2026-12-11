@@ -1,0 +1,66 @@
+// Scratch: how the live page of the built site takes a free mouse sent all at once, by code alone. No picture.
+// usage: node out/work/n3784/live-mouse-probe.mjs <css width> <css height> <device scale> [catchup]
+import { launchBrowser } from '../../../tools/lib/browser.mjs';
+import { serveDist } from '../../../tools/lib/serve.mjs';
+const [W, H, DSF, CU] = [Number(process.argv[2]), Number(process.argv[3]), Number(process.argv[4]), process.argv[5] ?? '12'];
+const say = (...a) => console.log(...a);
+const stamp = () => Number(process.hrtime.bigint() / 1000000n) / 1000;
+const served = await serveDist();
+const launched = await launchBrowser();
+try {
+  const context = await launched.browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DSF, colorScheme: 'dark', reducedMotion: 'no-preference' });
+  const page = await context.newPage();
+  context.setDefaultTimeout(600000);
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
+  const q = new URLSearchParams({ mode: 'live', tier: 'rough', scene: 'world', device: 'desktop', preset: 'start', catchup: CU });
+  const t0 = stamp();
+  await page.goto(`${served.url}?${q}`, { waitUntil: 'load' });
+  await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready), null, { timeout: 600000 });
+  await page.evaluate(async () => { await window.showcase.ready; });
+  say(`BROWSER ${launched.kind} build ${launched.build}, version ${launched.browser.version()}; window ${W} by ${H} CSS px at device scale ${DSF}; ready after ${(stamp() - t0).toFixed(1)} s`);
+  say('PAGE', JSON.stringify(await page.evaluate(() => { const c = document.querySelector('canvas'); const r = c.getBoundingClientRect(); return { dpr: window.devicePixelRatio, inner: [window.innerWidth, window.innerHeight], canvas: [c.width, c.height], box: [r.left, r.top, r.width, r.height], catchUp: window.showcase.info().catchUp }; })));
+  // A count of what the page hears, read only: nothing is prevented and nothing is changed.
+  await page.evaluate(() => { window.__h = { move: 0, leave: 0, sumX: 0, key: 0 }; document.addEventListener('mousemove', (e) => { window.__h.move += 1; window.__h.sumX += e.movementX; }); document.documentElement.addEventListener('mouseleave', () => { window.__h.leave += 1; }); window.addEventListener('keyup', () => { window.__h.key += 1; }); });
+  const cdp = await context.newCDPSession(page);
+  const sent = [];
+  const fire = (method, params) => { sent.push(cdp.send(method, params).catch((e) => errors.push(`cdp: ${String(e.message).slice(0, 120)}`))); };
+  const moveTo = (x, y) => fire('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, button: 'none', buttons: 0 });
+  const sep = () => fire('Input.dispatchKeyEvent', { type: 'keyUp', code: 'F15', key: 'F15', windowsVirtualKeyCode: 126 });
+  const read = () => page.evaluate(() => { const s = window.showcase.state(); return { tick: s.tick, yaw: s.walker.rig.yawDeg, hand: s.walker.hands.main.p.map((v) => +v.toFixed(4)), grip: s.walker.grip.main, h: { ...window.__h } }; });
+  const frame = async (n = 1) => { for (let i = 0; i < n; i++) { const t = (await read()).tick; await page.waitForFunction((x) => window.showcase.state().tick > x, t, { polling: 4, timeout: 120000 }); } };
+  const [cx, cy] = [Math.round(W / 2), Math.round(H / 2)];
+  // The first event lays the mouse in the middle.
+  moveTo(cx, cy); await frame(2);
+  let a = await read();
+  const t1 = stamp(); await frame(3); let b = await read();
+  say(`PACE ${((b.tick - a.tick) / (stamp() - t1)).toFixed(2)} ticks a wall second; ${(b.tick - a.tick) / 3} ticks a wait`);
+  const step = async (name, doIt, frames = 2) => {
+    const before = await read(); const s0 = stamp();
+    doIt();
+    const justAfter = await read();
+    await frame(1); const one = await read();
+    await frame(frames - 1); const after = await read();
+    say(`${name}: yaw ${before.yaw.toFixed(3)} -> after one wait ${one.yaw.toFixed(3)} -> ${after.yaw.toFixed(3)} (turned ${(after.yaw - before.yaw).toFixed(3)} deg); ticks ${before.tick} -> sent, then read at ${justAfter.tick} -> ${one.tick} -> ${after.tick}; main hand ${JSON.stringify(before.hand)} -> ${JSON.stringify(after.hand)}, closed ${before.grip} -> ${after.grip}; heard moves +${after.h.move - before.h.move}, movementX summed ${after.h.sumX - before.h.sumX}, leavings +${after.h.leave - before.h.leave}, keyups +${after.h.key - before.h.key}; ${(stamp() - s0).toFixed(1)} s`);
+  };
+  await step('A one move of +40 px', () => { moveTo(cx + 40, cy); });
+  await step('B two moves of +20 px, one after the other, not waited for', () => { moveTo(cx + 60, cy); moveTo(cx + 80, cy); });
+  await step('C out by the left side, in at the middle, then +40 px, a key between each', () => { sep(); moveTo(-10, cy); sep(); moveTo(cx, cy); sep(); moveTo(cx + 40, cy); });
+  await step('D out, in at the middle, then +40 px, no key between', () => { moveTo(-10, cy); moveTo(cx, cy); moveTo(cx + 40, cy); });
+  await step('E back -40 px to the middle', () => { moveTo(cx, cy); });
+  const key = (code, down, vk) => fire('Input.dispatchKeyEvent', { type: down ? 'rawKeyDown' : 'keyUp', code, key: code.replace('Key', '').toLowerCase(), windowsVirtualKeyCode: vk });
+  await step('F KeyE down, +40 px, KeyE up, all at once', () => { key('KeyE', true, 69); moveTo(cx + 40, cy); key('KeyE', false, 69); });
+  await step('G KeyE down, +40 px; KeyE not yet up', () => { key('KeyE', true, 69); moveTo(cx + 80, cy); });
+  await step('H KeyE up alone', () => { key('KeyE', false, 69); });
+  await step('I KeyE down, three notches of the wheel away at once; KeyE up one wait later', () => { key('KeyE', true, 69); for (let i = 0; i < 3; i++) fire('Input.dispatchMouseEvent', { type: 'mouseWheel', x: cx + 80, y: cy, deltaX: 0, deltaY: -100, button: 'none', buttons: 0 }); });
+  await step('J KeyE up; the left button pressed and let go', () => { key('KeyE', false, 69); fire('Input.dispatchMouseEvent', { type: 'mousePressed', x: cx + 80, y: cy, button: 'left', buttons: 1, clickCount: 1 }); fire('Input.dispatchMouseEvent', { type: 'mouseReleased', x: cx + 80, y: cy, button: 'left', buttons: 0, clickCount: 1 }); });
+  await step('K KeyW down', () => { key('KeyW', true, 87); });
+  await step('L KeyW up, and -80 px back', () => { key('KeyW', false, 87); moveTo(cx, cy); });
+  await Promise.all(sent);
+  say(`PAGE ERRORS ${errors.length}${errors.length ? ': ' + JSON.stringify(errors.slice(0, 4)) : ''}`);
+  await context.close();
+} finally {
+  await launched.browser.close();
+  await served.close?.();
+}
+say('DONE');

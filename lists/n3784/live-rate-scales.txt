@@ -1,0 +1,81 @@
+COMMAND DSF=0.125 node out/work/n3784/live-rate-dsf-probe.mjs 1280 720 20 12
+DEVICE SCALE 0.125
+BROWSER shell build 1255, version 159.0.8154.6; window 1280 by 720
+INFO {"mode":"live","tier":{"name":"rough","samples":1},"device":"desktop","preset":"start","seed":1936,"tickHz":60,"catchUp":{"word":"catchup","most":12,"configured":4,"lifted":true,"asked":"12"}}
+STATE keys tick, seconds, followsRealTime, seed, preset, presetBuilt, presetLacks, scene, standIn, inputsRun, walker, slots; 9414 bytes as JSON; followsRealTime true; at landing.boat; fault null
+   after 1.0 s: tick 103 (+0), frames +0, at landing.boat
+   after 2.0 s: tick 103 (+0), frames +0, at landing.boat
+   after 3.0 s: tick 115 (+12), frames +1, at landing.boat
+   after 4.0 s: tick 115 (+0), frames +0, at landing.boat
+   after 5.0 s: tick 127 (+12), frames +1, at landing.boat
+   after 6.1 s: tick 127 (+0), frames +0, at landing.boat
+   after 7.1 s: tick 139 (+12), frames +1, at landing.boat
+   after 8.1 s: tick 139 (+0), frames +0, at landing.boat
+   after 9.1 s: tick 151 (+12), frames +1, at landing.boat
+   after 10.1 s: tick 151 (+0), frames +0, at landing.boat
+   after 11.1 s: tick 151 (+0), frames +0, at landing.boat
+   after 12.1 s: tick 163 (+12), frames +1, at landing.boat
+   after 13.1 s: tick 163 (+0), frames +0, at landing.boat
+   after 14.1 s: tick 175 (+12), frames +1, at landing.boat
+   after 15.1 s: tick 175 (+0), frames +0, at landing.boat
+   after 16.2 s: tick 187 (+12), frames +1, at landing.boat
+   after 17.2 s: tick 187 (+0), frames +0, at landing.boat
+   after 18.2 s: tick 199 (+12), frames +1, at landing.boat
+   after 19.2 s: tick 199 (+0), frames +0, at landing.boat
+   after 20.2 s: tick 211 (+12), frames +1, at landing.boat
+RATE 5.3 ticks and 0.4 frames of the browser a second of wall time; page errors 0
+RC 0
+COMMAND DSF=0.025 node out/work/n3784/live-rate-dsf-probe.mjs 6400 3600 20 12
+DEVICE SCALE 0.025
+BROWSER shell build 1255, version 159.0.8154.6; window 6400 by 3600
+INFO {"mode":"live","tier":{"name":"rough","samples":1},"device":"desktop","preset":"start","seed":1936,"tickHz":60,"catchUp":{"word":"catchup","most":12,"configured":4,"lifted":true,"asked":"12"}}
+STATE keys tick, seconds, followsRealTime, seed, preset, presetBuilt, presetLacks, scene, standIn, inputsRun, walker, slots; 9378 bytes as JSON; followsRealTime true; at landing.boat; fault null
+   after 1.0 s: tick 84 (+0), frames +0, at landing.boat
+   after 2.0 s: tick 84 (+0), frames +0, at landing.boat
+   after 3.0 s: tick 96 (+12), frames +1, at landing.boat
+   after 4.0 s: tick 96 (+0), frames +0, at landing.boat
+   after 5.0 s: tick 108 (+12), frames +1, at landing.boat
+   after 6.1 s: tick 108 (+0), frames +0, at landing.boat
+   after 7.1 s: tick 108 (+0), frames +0, at landing.boat
+   after 8.1 s: tick 120 (+12), frames +1, at landing.boat
+   after 9.1 s: tick 120 (+0), frames +0, at landing.boat
+   after 10.1 s: tick 132 (+12), frames +1, at landing.boat
+   after 11.1 s: tick 132 (+0), frames +0, at landing.boat
+   after 12.1 s: tick 144 (+12), frames +1, at landing.boat
+   after 13.1 s: tick 144 (+0), frames +0, at landing.boat
+   after 14.1 s: tick 144 (+0), frames +0, at landing.boat
+   after 15.1 s: tick 156 (+12), frames +1, at landing.boat
+   after 16.1 s: tick 156 (+0), frames +0, at landing.boat
+   after 17.2 s: tick 168 (+12), frames +1, at landing.boat
+   after 18.2 s: tick 168 (+0), frames +0, at landing.boat
+   after 19.2 s: tick 180 (+12), frames +1, at landing.boat
+   after 20.2 s: tick 180 (+0), frames +0, at landing.boat
+RATE 4.8 ticks and 0.4 frames of the browser a second of wall time; page errors 0
+RC 0
+COMMAND DSF=0.0125 node out/work/n3784/live-rate-dsf-probe.mjs 12800 7200 20 12
+DEVICE SCALE 0.0125
+BROWSER shell build 1255, version 159.0.8154.6; window 12800 by 7200
+INFO {"mode":"live","tier":{"name":"rough","samples":1},"device":"desktop","preset":"start","seed":1936,"tickHz":60,"catchUp":{"word":"catchup","most":12,"configured":4,"lifted":true,"asked":"12"}}
+STATE keys tick, seconds, followsRealTime, seed, preset, presetBuilt, presetLacks, scene, standIn, inputsRun, walker, slots; 9407 bytes as JSON; followsRealTime true; at landing.boat; fault null
+   after 1.0 s: tick 50 (+2), frames +1, at landing.boat
+   after 2.0 s: tick 50 (+0), frames +0, at landing.boat
+   after 3.0 s: tick 50 (+0), frames +0, at landing.boat
+   after 4.0 s: tick 50 (+0), frames +0, at landing.boat
+   after 5.0 s: tick 65 (+15), frames +2, at landing.boat
+   after 6.1 s: tick 65 (+0), frames +0, at landing.boat
+   after 7.1 s: tick 65 (+0), frames +0, at landing.boat
+   after 8.1 s: tick 65 (+0), frames +0, at landing.boat
+   after 9.1 s: tick 65 (+0), frames +0, at landing.boat
+   after 10.1 s: tick 79 (+14), frames +2, at landing.boat
+   after 11.1 s: tick 79 (+0), frames +0, at landing.boat
+   after 12.1 s: tick 79 (+0), frames +0, at landing.boat
+   after 13.1 s: tick 79 (+0), frames +0, at landing.boat
+   after 14.2 s: tick 79 (+0), frames +0, at landing.boat
+   after 15.2 s: tick 94 (+15), frames +2, at landing.boat
+   after 16.2 s: tick 94 (+0), frames +0, at landing.boat
+   after 17.2 s: tick 94 (+0), frames +0, at landing.boat
+   after 18.2 s: tick 94 (+0), frames +0, at landing.boat
+   after 19.2 s: tick 94 (+0), frames +0, at landing.boat
+   after 20.2 s: tick 109 (+15), frames +2, at landing.boat
+RATE 3.0 ticks and 0.4 frames of the browser a second of wall time; page errors 0
+RC 0

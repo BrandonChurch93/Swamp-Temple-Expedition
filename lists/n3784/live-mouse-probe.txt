@@ -1,0 +1,14 @@
+WHO walk_builder
+HEAD 3bd04a157a99a9d4b9136e2badc6d8d4ff75ecf4; the page: dist/ of main e7569ee2e (working build)
+COMMAND node out/work/n3784/live-mouse-probe.mjs 1280 720 0.125 12
+BROWSER shell build 1255, version 159.0.8154.6; window 1280 by 720 CSS px at device scale 0.125; ready after 10.6 s
+PAGE {"dpr":0.125,"inner":[1280,720],"canvas":[160,90],"box":[0,0,1280,720],"catchUp":{"word":"catchup","most":12,"configured":4,"lifted":true,"asked":"12"}}
+PACE 4.48 ticks a wall second; 12 ticks a wait
+A one move of +40 px: yaw -5.026 -> after one wait -9.826 -> -9.826 (turned -4.800 deg); ticks 164 -> sent, then read at 164 -> 176 -> 188; heard moves +1, movementX summed 40, leavings +0, keyups +0; 5.3 s
+B two moves of +20 px, one after the other, not waited for: yaw -9.826 -> after one wait -14.626 -> -14.626 (turned -4.800 deg); ticks 188 -> sent, then read at 188 -> 200 -> 212; heard moves +1, movementX summed 40, leavings +0, keyups +0; 5.9 s
+C out by the left side, in at the middle, then +40 px, a key between each: yaw -14.626 -> after one wait -14.626 -> -14.626 (turned 0.000 deg); ticks 212 -> sent, then read at 212 -> 224 -> 236; heard moves +1, movementX summed 690, leavings +1, keyups +3; 5.6 s
+D out, in at the middle, then +40 px, no key between: yaw -14.626 -> after one wait -19.426 -> -19.426 (turned -4.800 deg); ticks 236 -> sent, then read at 236 -> 248 -> 260; heard moves +2, movementX summed 690, leavings +1, keyups +0; 5.4 s
+E back -40 px to the middle: yaw -19.426 -> after one wait -14.626 -> -14.626 (turned 4.800 deg); ticks 260 -> sent, then read at 260 -> 272 -> 284; heard moves +1, movementX summed -40, leavings +0, keyups +0; 5.5 s
+PAGE ERRORS 0
+DONE
+RC 0

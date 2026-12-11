@@ -1,0 +1,21 @@
+WHO walk_builder
+HEAD 3bd04a157a99a9d4b9136e2badc6d8d4ff75ecf4; the page: dist/ of main e7569ee2e (working build)
+COMMAND node out/work/n3784/live-mouse-probe.mjs 12800 7200 0.0125 12
+BROWSER shell build 1255, version 159.0.8154.6; window 12800 by 7200 CSS px at device scale 0.0125; ready after 4.9 s
+PAGE {"dpr":0.012500000186264515,"inner":[12800,7200],"canvas":[160,90],"box":[0,0,12800,7200],"catchUp":{"word":"catchup","most":12,"configured":4,"lifted":true,"asked":"12"}}
+PACE 2.47 ticks a wall second; 14.666666666666666 ticks a wait
+A one move of +40 px: yaw -5.026 -> after one wait -9.826 -> -9.826 (turned -4.800 deg); ticks 114 -> sent, then read at 114 -> 129 -> 143; main hand [3.3454,0.25,72.5802] -> [3.3936,0.4,71.8462], closed false -> false; heard moves +1, movementX summed 40, leavings +0, keyups +0; 11.6 s
+B two moves of +20 px, one after the other, not waited for: yaw -9.826 -> after one wait -14.626 -> -14.626 (turned -4.800 deg); ticks 143 -> sent, then read at 143 -> 157 -> 172; main hand [3.3936,0.4,71.8462] -> [3.4265,0.4,71.3019], closed false -> false; heard moves +1, movementX summed 40, leavings +0, keyups +0; 16.7 s
+C out by the left side, in at the middle, then +40 px, a key between each: yaw -14.626 -> after one wait -9.826 -> -9.826 (turned 4.800 deg); ticks 184 -> sent, then read at 184 -> 199 -> 214; main hand [3.4265,0.4,71.0768] -> [3.3936,0.4,70.5162], closed false -> false; heard moves +1, movementX summed -40, leavings +0, keyups +3; 11.7 s
+D out, in at the middle, then +40 px, no key between: yaw -9.826 -> after one wait -9.826 -> -9.826 (turned 0.000 deg); ticks 214 -> sent, then read at 214 -> 228 -> 244; main hand [3.3936,0.4,70.5162] -> [3.3936,0.4,70.0215], closed false -> false; heard moves +2, movementX summed 0, leavings +0, keyups +0; 11.7 s
+E back -40 px to the middle: yaw -9.826 -> after one wait -5.026 -> -5.026 (turned 4.800 deg); ticks 244 -> sent, then read at 244 -> 259 -> 284; main hand [3.3936,0.4,70.0215] -> [3.3586,0.4,69.401], closed false -> false; heard moves +1, movementX summed -40, leavings +0, keyups +0; 16.2 s
+F KeyE down, +40 px, KeyE up, all at once: yaw -5.026 -> after one wait -5.026 -> -5.026 (turned 0.000 deg); ticks 284 -> sent, then read at 284 -> 297 -> 311; main hand [3.3586,0.4,69.401] -> [3.3704,0.25,69.1907], closed false -> false; heard moves +1, movementX summed 40, leavings +0, keyups +1; 11.8 s
+G KeyE down, +40 px; KeyE not yet up: yaw -5.026 -> after one wait -5.026 -> -5.026 (turned 0.000 deg); ticks 311 -> sent, then read at 311 -> 325 -> 340; main hand [3.3704,0.25,69.1907] -> [3.3949,0.25,68.8422], closed false -> false; heard moves +1, movementX summed 40, leavings +0, keyups +0; 12.1 s
+H KeyE up alone: yaw -5.026 -> after one wait -5.026 -> -5.026 (turned 0.000 deg); ticks 340 -> sent, then read at 340 -> 356 -> 383; main hand [3.3949,0.25,68.8422] -> [3.3949,0.25,68.3864], closed false -> false; heard moves +0, movementX summed 0, leavings +0, keyups +1; 16.5 s
+I KeyE down, three notches of the wheel away at once; KeyE up one wait later: yaw -5.026 -> after one wait -5.026 -> -5.026 (turned 0.000 deg); ticks 383 -> sent, then read at 383 -> 399 -> 415; main hand [3.3949,0.25,68.3864] -> [3.4202,0.25,68.0038], closed false -> false; heard moves +0, movementX summed 0, leavings +0, keyups +0; 11.5 s
+J KeyE up; the left button pressed and let go: yaw -5.026 -> after one wait -5.026 -> -5.026 (turned 0.000 deg); ticks 415 -> sent, then read at 415 -> 430 -> 445; main hand [3.4202,0.25,68.0038] -> [3.4202,0.25,67.7771], closed false -> true; heard moves +0, movementX summed 0, leavings +0, keyups +1; 11.7 s
+K KeyW down: yaw -5.026 -> after one wait -5.026 -> -5.026 (turned 0.000 deg); ticks 445 -> sent, then read at 445 -> 459 -> 475; main hand [3.4202,0.25,67.7771] -> [3.4695,0.25,66.943], closed true -> true; heard moves +0, movementX summed 0, leavings +0, keyups +0; 16.6 s
+L KeyW up, and -80 px back: yaw -5.026 -> after one wait 4.574 -> 4.574 (turned 9.600 deg); ticks 487 -> sent, then read at 487 -> 509 -> 524; main hand [3.4695,0.25,66.6205] -> [3.4037,0.25,66.4168], closed true -> true; heard moves +1, movementX summed -80, leavings +0, keyups +1; 12.0 s
+PAGE ERRORS 0
+DONE
+RC 0
