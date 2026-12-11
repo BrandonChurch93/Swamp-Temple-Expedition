@@ -1,0 +1,22 @@
+WHO walk_builder
+HEAD c00c4f2924bb89e7227a918864d8ea08eeff8eea (agent/walk-rest-keys: the mend 133aeade5 with main 579b3f4cb merged in)
+COMMAND npx tsc --noEmit -p .
+RC 0
+
+COMMAND node tools/parts.mjs --check
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+
+COMMAND npx vitest run tests/core/hand-rest.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/core/hand-rest.test.ts (14 tests) 48ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  02:42:13
+   Duration  430ms (transform 112ms, setup 0ms, import 136ms, tests 48ms, environment 0ms)
+
+RC 0

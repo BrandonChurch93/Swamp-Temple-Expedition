@@ -1,0 +1,81 @@
+WHO walk_builder
+HEAD 08b79011cd8e4da0bcad76dca4e1a0b90d1a69b6 (main's own src/walk/person.ts, nothing of mine)
+COMMAND npx vitest run src/walk/person.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯  others  src/walk/person.test.ts (8 tests | 3 failed) 126702ms
+     ✓ follows a take that is the whole route: it starts in the first state of the table and ends in its last 3ms
+     × comes to every state the take stands in by the inputs of the device alone, in the take's order, and ends where it ends 7ms
+     × is never set beside the take, is set back nowhere the take is not, stands in no state the take does not, and the table refuses him nothing 1ms
+     × stays by the take: his feet are never as far from the take's as a walker walks in one second 1ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  3849ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  14917ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3622ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  15696ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/walk/person.test.ts > a person at the desktop beside the whole take > comes to every state the take stands in by the inputs of the device alone, in the take's order, and ends where it ends
+AssertionError: walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 58 of the 59 after the landing by his own inputs, and not to 1.
+walk: person: he was set beside the take 3 times; set back with the take 0 times, where the take was not 2 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+walk: person: his feet stood 4.312 m from the take's at the farthest (tick 23820); at the 41 ticks a hand of the take closed or opened his hand stood 0.144 m from the take's at the farthest (tick 9751).
+walk: person: 19 states of the table the take never stands in: gate.backCauseway, gate.backFlight, gate.backShallows, logrun.cut2, logrun.cut3, logrun.logs, logrun.logs2, roots.backInLogRun, sideroom.cellFoot, sideroom.readFoot, sideroom.cellCatch1, sideroom.readCatch1, sideroom.cellCatch2, sideroom.readCatch2, sideroom.cellCatch3, sideroom.readCatch3, escape.behindFarDoor, escape.behindStairTop, escape.behindHallDoor.
+walk: person: TAKE ONLY `roots.fallen` (the take's tick 23546): 600 ticks after the take came to it he still stood in `roots.rears`; then his feet 0.068 m from the take's, his hands from the take's: main 0.011 m, other 0.019 m.: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "roots.fallen: 600 ticks after the take came to it he still stood in `roots.rears`; then his feet 0.068 m from the take's, his hands from the take's: main 0.011 m, other 0.019 m",
++ ]
+
+ ❯ src/walk/person.test.ts:49:47
+     47|   it('comes to every state the take stands in by the inputs of the dev…
+     48|     const only = run.states.filter((s) => s.by === 'take only').map((s…
+     49|     expect(only, personLines(run).join('\n')).toEqual([]);
+       |                                               ^
+     50|     expect(run.states.slice(1).every((s) => s.by === 'person' && s.per…
+     51|     expect(run.endedIn).toBe(run.takeEndedIn);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   others  src/walk/person.test.ts > a person at the desktop beside the whole take > is never set beside the take, is set back nowhere the take is not, stands in no state the take does not, and the table refuses him nothing
+AssertionError: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ src/walk/person.test.ts:55:27
+     53|
+     54|   it('is never set beside the take, is set back nowhere the take is no…
+     55|     expect(run.setBeside).toBe(0);
+       |                           ^
+     56|     expect(run.setBacks).toEqual([]);
+     57|     expect(run.notSetBack).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   others  src/walk/person.test.ts > a person at the desktop beside the whole take > stays by the take: his feet are never as far from the take's as a walker walks in one second
+AssertionError: expected 4.311727114523484 to be less than 1.3
+ ❯ src/walk/person.test.ts:65:27
+     63|     const walk = (cfg as unknown as { walk: { walkSpeedMps: number } }…
+     64|     expect(walk).toBeGreaterThan(PERSON.runBehindM);
+     65|     expect(run.farthestM).toBeLessThan(walk);
+       |                           ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  02:39:11
+   Duration  129.27s (transform 936ms, setup 0ms, import 2.30s, tests 126.70s, environment 0ms)
+
+RC 1
