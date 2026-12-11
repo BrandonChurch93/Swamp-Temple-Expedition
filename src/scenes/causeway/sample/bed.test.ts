@@ -11,6 +11,12 @@
 // stand-in and not built. The made file is drawn all the same and carries the flag of a stand-in while its row
 // reads so (`readsStandIn`): the `standins` view marks it and the picture's flag counts it. Held here too: the
 // flag against the row, both ways.
+// Added Dec 11, 2026 (the lead's word of 6:30 AM MT on row 9; the deputy's notes n4119 and n4121): one first-pass
+// take of the bed by a headless Blender script on the bake branch (`bed_bake.py`), which models the silt and the
+// stones and bakes a normal map for each and a height map of the silt. No line above is changed by it: the flag
+// still follows the row's word. Held here too, for a row that reads built: the row names the script, its branch
+// and its commit, the record names the same script, each skin of the file has its normal map inside the file, and
+// the height map lies in the repo as its record has it; a cut copy of the height map is told.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -177,6 +183,29 @@ describe('the bed under the water beside the paved way', () => {
         expect(row.madeOf.script, name).toBeUndefined();
         expect(row.madeOf.files, name).toContain(bedRecord(name).file);
         expect(row.madeOf.files.some((f) => f.endsWith('/bed.py')), name).toBe(true);
+      } else {
+        // added Dec 11, 2026: a row that reads built says which script modelled and baked the bed, and the record says the same
+        const script = row.madeOf.script as { branch?: string; commit?: string; path?: string } | undefined;
+        const baked = (bedRecord(name) as unknown as { bake?: { script: string; branch: string; numbers: string; normalMaps: { material: string; sizePx: number }[]; heightMap: { file: string; bytes: number; sha256: string } } }).bake;
+        expect(row.madeOf.by, name).toBe(madeBy.scriptMade);
+        expect(script?.branch ?? '', name).toMatch(/^agent\/[a-z0-9-]+$/);
+        expect(script?.commit ?? '', name).toMatch(/^[0-9a-f]{7,40}$/);
+        expect(baked, name).toBeDefined();
+        if (!baked) continue;
+        expect([script?.path, script?.branch], name).toEqual([baked.script, baked.branch]);
+        for (const f of [bedRecord(name).file, baked.heightMap.file, baked.numbers]) expect(row.madeOf.files, `${name} ${f}`).toContain(f);
+        // each skin of the file carries its own normal map inside the file, in the order of the skins
+        const made = readGlb(bytesOf(bedRecord(name).file)).json as unknown as { materials?: { name?: string; normalTexture?: { index: number } }[]; textures?: { source?: number }[]; images?: { bufferView?: number; mimeType?: string }[] };
+        expect(baked.normalMaps.map((m) => m.material), name).toEqual([data.materials.moundSilt, data.materials.fallenStone]);
+        for (const m of made.materials ?? []) {
+          const picture = made.images?.[made.textures?.[m.normalTexture?.index ?? -1]?.source ?? -1];
+          expect(picture?.bufferView, `${name} ${m.name}`).toBeDefined();
+          expect(picture?.mimeType, `${name} ${m.name}`).toBe('image/png');
+        }
+        // the height map lies in the repo as the record has it; a cut copy is told
+        const high = bytesOf(baked.heightMap.file);
+        expect([high.length, sha(high)], name).toEqual([baked.heightMap.bytes, baked.heightMap.sha256]);
+        expect(sha(high.slice(0, high.length - 4)), name).not.toBe(baked.heightMap.sha256);
       }
     }
     expect(readsStandIn('causeway.no-such-part')).toBe(false);

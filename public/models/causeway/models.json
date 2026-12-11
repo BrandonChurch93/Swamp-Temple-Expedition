@@ -9890,8 +9890,8 @@
   "Bed beside the causeway": {
    "tier": "rough",
    "file": "public/models/causeway/bed-beside-the-causeway.bed.glb",
-   "bytes": 262568,
-   "sha256": "745128a26b58e010c774c22340a7e5adc6cabe71326197b23fca0dbe21728eb6",
+   "bytes": 1749344,
+   "sha256": "da17c2388ad02d5f15835bc0e0d9330b9976b6d9b1fac78a32d8edc9ac50a7c9",
    "layoutSolid": "Bed beside the causeway",
    "meshes": [
     {
@@ -9901,8 +9901,8 @@
     },
     {
      "material": "fallen-causeway-head-stone-pale-with-lichen",
-     "triangles": 168,
-     "points": 336
+     "triangles": 340,
+     "points": 631
     }
    ],
    "seed": 3396305609,
@@ -9919,9 +9919,53 @@
     "flatUnder": 2,
     "stones": 14,
     "stoneUnderTopM": 0.01,
-    "note": "The bed under the water beside the paved way (bed.py): in the file's own axes y is up and the middle of the box's foot lies at the origin. A sheet of silt over the whole plan of the layout's box (halfM along x and z), tallM over the foot at its highest and never higher, hollowed by dipMostM at most; it lies at tallM nearer than nearM to each of the flatBeside things that stand in the water on it, to each of the flatUnder places where the scene lays a fallen head off its box, and along the box's four sides, and is free to fall from farM on. The stones lie in the open water, each stoneUnderTopM or more under tallM. One file for every tier. Metres."
+    "note": "The bed under the water beside the paved way (bed_bake.py, a headless Blender script on the bake branch; a first pass, judged by no eye): in the file's own axes y is up and the middle of the box's foot lies at the origin. A sheet of silt over the whole plan of the layout's box (halfM along x and z), tallM over the foot at its highest and never higher, hollowed by dipMostM at most; it lies at tallM within nearM of each of the flatBeside things that stand in the water on it, of each of the flatUnder places where the scene lays a fallen head off its box, and along the box's four sides, and is free to fall from farM on. Under the sheet the box's four sides. `stones` broken stones lie sunk into the silt in the open water, each stoneUnderTopM or more under the box's top. Both skins carry a normal map inside the file, baked from a finer model that is not shipped (`bake`). Metres."
+   },
+   "bake": {
+    "script": "pipeline/blender/causeway/sample/bed_bake.py",
+    "branch": "agent/hero-bake",
+    "blender": "4.5.17 LTS",
+    "numbers": "pipeline/blender/causeway/sample/bed-bake.json",
+    "normalMaps": [
+     {
+      "material": "silt-floor",
+      "sizePx": 1024,
+      "bytes": 1192399,
+      "sha256": "6711a5874e74c1134c58e203b33d9436a300c0eaef0dab7fff74712bc477bc97"
+     },
+     {
+      "material": "fallen-causeway-head-stone-pale-with-lichen",
+      "sizePx": 512,
+      "bytes": 280982,
+      "sha256": "091973b104ef3d95c0ea1109006ce361bf314a90a0232a8b98645291d0cf2732"
+     }
+    ],
+    "heightMap": {
+     "file": "pipeline/blender/causeway/sample/maps/bed-beside-the-causeway.height.png",
+     "sizePx": 1024,
+     "bytes": 626635,
+     "sha256": "6a907a838b9ae8e0c0175fdf138d472a4614ac91818e444cf3d47a566caa1800",
+     "reads": "PNG of 8 bits a channel, linear, the three channels alike: 1 at the box's top, 0 at heightFromM (0.14 m) under it or deeper, an empty texel 0; row 0 of the file is v = 1; laid as the silt's own UV. No code of the page reads it."
+    },
+    "fine": {
+     "sheetPoints": 721701,
+     "sheetApartM": 0.02,
+     "stonePoints": 174108
+    },
+    "deepestM": 0.1058,
+    "check": {
+     "texels": 4000,
+     "normalAgree": [
+      0.9103,
+      0.9224
+     ],
+     "heightOffM": 0.00043,
+     "heightEmptyTexels": 70660,
+     "stoneTexelsThatLean": 0.553
+    },
+    "note": "How the file was made: the kept sheet and the stones were modelled by the script; each normal map was baked by Cycles from the finer model onto the kept one (selected to active) and lies inside the file; the height map was baked from the fine sheet the same way and lies in the repo beside the script's data. normalMaps gives the sums of the maps as the bake wrote them, before the file took them in. check is the script's own reading back of the silt's two maps against the fine sheet's numbers (normalAgree: 1 is wholly with the fine sheet's slope along the sheet's two ways; heightOffM: the mean distance in metres) and the share of the stones' texels whose normal leans at all. No picture was opened."
    }
   }
  },
- "bedsNote": "The beds under the unit's water that have a built form, by their names in world/layout.json: one record each, written by bed.py, its one file drawn at every tier. A bed is the bottom that is seen through the water (the config's noFloor: drawn, never walked). The record's bed says how thick the layout's box is (tallM) and how far its plan reaches along x and z (halfM), by how much at most the sheet of silt falls under the box's top (dipMostM) and never rises over it, within which distances of a thing that stands in the water on it the sheet lies at the box's top and is free to fall (nearM, farM), beside how many such things (flatBeside) and under how many places where the scene lays a fallen head off its box (flatUnder), and how many broken stones lie in the open water, each how far at least under the box's top (stones, stoneUnderTopM). In the file's own axes y is up and the middle of the box's foot lies at the origin; src/scenes/causeway/sample/head.ts sets it there (bed). Metres."
+ "bedsNote": "The beds under the unit's water that have a built form, by their names in world/layout.json: one record each, written by bed.py or, where the record holds a `bake`, by bed_bake.py of the bake branch (a headless Blender script: the record's bake names it, its numbers, the maps it baked and its own reading back of them), its one file drawn at every tier. A bed is the bottom that is seen through the water (the config's noFloor: drawn, never walked). The record's bed says how thick the layout's box is (tallM) and how far its plan reaches along x and z (halfM), by how much at most the sheet of silt falls under the box's top (dipMostM) and never rises over it, within which distances of a thing that stands in the water on it the sheet lies at the box's top and is free to fall (nearM, farM), beside how many such things (flatBeside) and under how many places where the scene lays a fallen head off its box (flatUnder), and how many broken stones lie in the open water, each how far at least under the box's top (stones, stoneUnderTopM). In the file's own axes y is up and the middle of the box's foot lies at the origin; src/scenes/causeway/sample/head.ts sets it there (bed). Metres."
 }
