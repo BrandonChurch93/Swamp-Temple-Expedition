@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch93 is on `main`; batch94 is not cut.
+- Open step: batches: batch94 is on `main`; batch95 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3085,6 +3085,7 @@ none
 - Dec 11, 2026, 1:21 AM MT: Recorded: the publish of Dec 11 from 2b7517b29 (Status, Decisions); two more Decisions lines: the eye read as drawn or not (90), the plain water tone (91).
 - Dec 11, 2026, 1:50 AM MT: Landed, by addendum 019: batch 92, agent/scenes-near-ropes f188f8dc0 merged into main: near's ropes at a desktop: after a cut the sill runs on, so a hand reaches ropes 2 and 3
 - Dec 11, 2026, 1:50 AM MT: Landed, by addendum 019: batch 93, agent/tools-hint-headset 499edfd64 merged into main: tools' line of the next owed act in a headset session, and case 2 of hint-once as the lead ruled
+- Dec 11, 2026, 1:51 AM MT: Landed, by addendum 019: batch 94, agent/hands-route-hands 78a027a12 merged into main: hands' one new test file: every hand act of the route stepped as the take does it, twelve cases, node only
 
 ## From planning (Dec 1, 2026)
 
