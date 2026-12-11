@@ -12,6 +12,7 @@ import { DesktopDevice } from '../../capture/desktop.ts';
 import { inside, topOf } from '../../walk/geometry.ts';
 import { desktopNumbersOf } from '../../walk/person.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
+import type { Shape } from '../../walk/contract.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { makeState, makeWorld, stepState } from '../../walk/state.ts';
 import { gatherSystems } from '../../walk/systems.ts';
@@ -47,7 +48,12 @@ function person(of: typeof world, yawDeg: number | null, wFrom: number, preset =
 const RIDING: (number | null)[] = [null, 0, -5, 5, -10, 10, -15, 15, -20, 20, -30, 30];
 /** The headings from the boat's rest: the start's own, to 10 degrees to the right (the mooring post stands 12 degrees to the right of the walker's place) and to 30 to the left. */
 const RESTING: (number | null)[] = [null, 0, -5, 5, -10, 10, 15, 20, 30];
-const hull = shapeOf(thingOf(base, UNIT, 'boat'));
+/** A shape that is a box, as the boat's and its floor's are. */
+const box = (shape: Shape): Extract<Shape, { kind: 'box' }> => {
+  if (shape.kind !== 'box') throw new Error('the shape is no box');
+  return shape;
+};
+const hull = box(shapeOf(thingOf(base, UNIT, 'boat')));
 const build = buildOf<LandingBuild>(base, UNIT);
 
 describe('the way off the boat', () => {
@@ -79,7 +85,7 @@ describe('the way off the boat', () => {
 
   it('has the boat\'s floor as wide as the way through it about the hull\'s middle, and while it rides in a seam\'s width to either side of the middle, with the walker\'s place on it', () => {
     expect(hull.kind).toBe('box');
-    const rest = boatFloor(base).shape;
+    const rest = box(boatFloor(base).shape);
     expect(build.boatWayM).toBeGreaterThan(0);
     expect(build.boatWayM).toBeLessThan(hull.size[0]);
     expect(rest.size).toEqual([build.boatWayM, rest.size[1], hull.size[2]]);
@@ -91,7 +97,7 @@ describe('the way off the boat', () => {
       expect(riding, `tick ${tick}`).toEqual([ridingFloor(base, away)]);
       expect(riding[0].id).toBe(boatFloor(base).id);
       expect(riding[0].shape.centre, `tick ${tick}`).toEqual(boatFloor(base, away).shape.centre);
-      expect(riding[0].shape.size, `tick ${tick}`).toEqual([2 * build.joinM, rest.size[1], hull.size[2]]);
+      expect(box(riding[0].shape).size, `tick ${tick}`).toEqual([2 * build.joinM, rest.size[1], hull.size[2]]);
       expect(topOf(riding[0].shape)).toBe(topOf(rest));
     }
     const start = makeState(world, base.config.seed, 'start').walker.feet;
