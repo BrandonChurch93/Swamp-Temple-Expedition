@@ -55,6 +55,8 @@ const { page } = await openPage(browser, { width: W, height: VIEW_H });
 const counts = { console: {}, pageerror: 0, requestfailed: 0, bad: 0 };
 page.on('console', (m) => {
   counts.console[m.type()] = (counts.console[m.type()] ?? 0) + 1;
+  if (m.type() === 'error') counts.consoleErrors = (counts.consoleErrors ?? 0) + 1;
+  if (m.text().includes('xr-spatial-tracking')) counts.xr = (counts.xr ?? 0) + 1;
   const at = m.location();
   log(`CONSOLE ${m.type()}: ${m.text()}${at?.url ? `   (at ${at.url}:${at.lineNumber})` : ''}`);
 });
@@ -77,6 +79,10 @@ try {
   const where = await frame.evaluate(() => ({ origin: self.origin, href: location.href, top: self === top, crossOriginIsolated: self.crossOriginIsolated, secure: self.isSecureContext }));
   log(`FRAME: inside it: ${JSON.stringify(where)}`);
   result.origin = where.origin;
+  // The loading line (index.html, #loading): read by code before the page says it is ready, and again after.
+  const loadingLine = () => frame.evaluate(() => { const e = document.getElementById('loading'); return e ? { there: true, hidden: e.hidden, display: getComputedStyle(e).display, words: e.textContent } : { there: false }; }).catch((e) => ({ unreadable: String(e) }));
+  const hasNow = await frame.evaluate(() => ({ showcase: !!window.showcase, readyState: document.readyState })).catch(() => ({}));
+  log(`LOADING LINE, ${((Date.now() - tOpen) / 1000).toFixed(1)} s after the page was asked for (${JSON.stringify(hasNow)}): ${JSON.stringify(await loadingLine())}`);
   // 1. It loads or not.
   let has = false;
   try { await frame.waitForFunction(() => !!window.showcase, null, { timeout: 150000 }); has = true; } catch { has = false; }
@@ -95,7 +101,9 @@ try {
   const loadS = (Date.now() - tOpen) / 1000;
   result.loads = ready === 'ready'; result.loadSeconds = Number(loadS.toFixed(1)); result.ready = ready;
   log(`LOADS: ${ready === 'ready' ? 'YES' : 'NO'}: showcase.ready: ${ready}, ${loadS.toFixed(1)} s after the page was asked for`);
+  log(`LOADING LINE at ready: ${JSON.stringify(await loadingLine())}`);
   if (ready !== 'ready') throw new Error('not ready');
+  await wait(500); log(`LOADING LINE 0.5 s after ready: ${JSON.stringify(await loadingLine())}`);
 
   const read = () => frame.evaluate(() => {
     const s = window.showcase.state();
@@ -438,7 +446,7 @@ try {
       } else {
         // The boat's rest: he stands still in it, so his feet stop moving once it lies still.
         let ref = await hs(); const tR = Date.now();
-        for (;;) { const s = await after(6, 20000); if (Math.abs(s.feet[2] - ref.feet[2]) < 1e-4 && Math.abs(s.feet[0] - ref.feet[0]) < 1e-4) { ref = s; break; } ref = s; if (s.tick > 1500 || Date.now() - tR > 840000) { log(`W: the boat was not at rest by tick ${s.tick}`); break; } }
+        for (;;) { const s = await after(6, 60000); if (s.tick - ref.tick >= 6 && s.tick > 60 && Math.abs(s.feet[2] - ref.feet[2]) < 1e-4 && Math.abs(s.feet[0] - ref.feet[0]) < 1e-4) { ref = s; break; } ref = s; if (s.tick > 1500 || Date.now() - tR > 840000) { log(`W: the boat was not at rest by tick ${s.tick}`); break; } }
         await page.keyboard.down('KeyW'); wDownTick = ref.tick;
         log(`W: down at the boat's rest, tick ${ref.tick}, feet ${JSON.stringify(r3(ref.feet))}, yaw ${ref.yaw}`);
       }
@@ -769,7 +777,7 @@ try {
   log(`STOPPED: ${e?.message ?? e}`);
 }
 await wait(500);
-log(`COUNTS: console ${JSON.stringify(counts.console)}, page errors ${counts.pageerror}, failed requests ${counts.requestfailed}, answers of 400 and over ${counts.bad}; the site was asked ${asked} times, ${missing} not in it`);
+log(`COUNTS: console errors ${counts.consoleErrors ?? 0}, of them naming xr-spatial-tracking ${counts.xr ?? 0}; console ${JSON.stringify(counts.console)}, page errors ${counts.pageerror}, failed requests ${counts.requestfailed}, answers of 400 and over ${counts.bad}; the site was asked ${asked} times, ${missing} not in it`);
 log(`RESULT: ${JSON.stringify(result)}`);
 await browser.close();
 siteServer.closeAllConnections?.(); siteServer.close();

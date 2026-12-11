@@ -1,0 +1,47 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-10 08:22:45 PM MT
+HEAD: 9ebc9653a46d672a27dee1a620725b76a4645480 (branch ); git status --short: 0 lines
+COMMAND: node out/work/roomwater-play/frame/frame6.mjs 'allow-scripts' list 480 140 w=rest yaw=untouched steer=0 take=plain circle=1
+----
+[   0.3 s] BROWSER: Chromium shell, Playwright build 1255, version 159.0.8154.6, headless, page 480 x 220, frame 480 x 140
+[   0.3 s] SITE: http://127.0.0.1:36557/ (dist/, Access-Control-Allow-Origin: * on every answer)
+[   0.3 s] OUTER: http://127.0.0.1:45999/ holds only: <iframe src="http://127.0.0.1:36557/" sandbox="allow-scripts" width="480" height="140" style="border:0;display:block">
+[   0.5 s] CONSOLE warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.   (at http://127.0.0.1:36557/assets/index-BsH9WKkq.js:1)
+[   0.5 s] FRAME: url http://127.0.0.1:36557/
+[   0.5 s] FRAME: inside it: {"origin":"null","href":"http://127.0.0.1:36557/","top":false,"crossOriginIsolated":false,"secure":true}
+[   0.5 s] LOADING LINE, 0.1 s after the page was asked for ({"showcase":false,"readyState":"complete"}): {"there":true,"hidden":false,"display":"block","words":"The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready."}
+[   5.0 s] LOADS: YES: showcase.ready: ready, 4.6 s after the page was asked for
+[  28.4 s] LOADING LINE at ready: {"there":true,"hidden":true,"display":"none","words":"The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready."}
+[  28.9 s] LOADING LINE 0.5 s after ready: {"there":true,"hidden":true,"display":"none","words":"The swamp is loading: about 170 MB, a minute or more. The walk starts by itself when it is ready."}
+[  28.9 s] FRAME REFUSES OR ALLOWS: {"localStorage":"throws SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","sessionStorage":"throws SecurityError: Failed to read the 'sessionStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","historyReplaceState":"ok","fullscreenEnabled":"ok: false","cookie":"throws SecurityError: Failed to read the 'cookie' property from 'Document': The document is sandboxed and lacks the 'allow-same-origin' flag.","xr":"ok: object"}
+[  28.9 s] STATE at the start: {"tick":12,"feet":[3.1,-1.1,75.294],"yaw":-5.026273299318888,"gait":"still","at":"landing.boat","waterYM":null,"fault":null,"preset":"start","scene":"world","standIn":true,"followsRealTime":true,"held":false,"lockErrors":0,"lockChanges":0}
+[  29.0 s] TOOLS at the start: {"tick":12,"at":"landing.boat","tools":{"machete":"found","lantern":"found","disc":"found","idol":"found"},"grip":{"main":false,"other":false},"things":{"machete":"found","lantern":"found","disc":"found","idol":"found"}}
+[  29.0 s] HINT (at the start, before any event): tick 12, at landing.boat: #hint hidden; the keys list hidden: false
+[  29.0 s] THINGS at the start: machete [3.79,0.67,64.38] found; lantern [3.586,-0.084,64.286] found; hands main [3.345,0.25,75.041] other [2.907,0.25,75.002]
+[  29.0 s] OPTIONS: {"w":"rest","yaw":"untouched","steer":"0","take":"plain","hint":"0","circle":"1"}
+[  34.3 s] ONE LEFT CLICK on the picture at 240, 47: focus in the frame YES ({"frameHasFocus":true,"outerActive":"IFRAME"}); a hand closed by it: NO (grip {"main":false,"other":false}); tick 12, yaw -5.026273299318888, feet [3.1,-1.1,75.294], gait still
+[  34.3 s] YAW: the view is left as the page starts it: -5.026273299318888
+[  54.3 s] W: down at the boat's rest, tick 12, feet [3.1,-1.1,75.294], yaw -5.026273299318888
+[ 146.1 s] W held: tick 112, feet [3.149,-1.1,70.745], yaw -5.03, gait walk, at landing.boat
+[ 235.5 s] W held: tick 212, feet [3.149,-1.1,68.302], yaw -5.03, gait walk, at landing.boat
+[ 326.1 s] W held: tick 312, feet [3.149,-1.1,66.799], yaw -5.03, gait walk, at landing.boat
+[ 415.6 s] W held: tick 412, feet [3.149,-1.1,65.742], yaw -5.03, gait walk, at landing.boat
+[ 505.7 s] W held: tick 512, feet [3.149,-1.1,65.128], yaw -5.03, gait walk, at landing.boat
+[ 595.5 s] W held: tick 612, feet [3.172,-0.9,64.697], yaw -5.03, gait walk, at landing.boat
+[ 610.2 s] TABLE: landing.boat -> landing.dock at tick 628, feet [3.203,-0.7,64.352]
+[ 610.2 s] W: REACHED landing.dock: tick 628 (616 ticks of W), feet [3.203,-0.7,64.352], yaw -5.03, gait walk, at landing.dock; table landing.boat -> landing.dock
+[ 617.5 s] KEYS THAT TURN: ArrowLeft held 8 ticks: yaw -5.03 -> 6.97, feet [3.203,-0.7,64.352] -> [3.203,-0.7,64.352]: it TURNS him
+[ 617.5 s] GRIPS: reach 0.35 m; the lantern's grip while it hangs is at y 0.15000000000000005 (the post's top 0.30000000000000004 less 0.15), its place at y -0.084
+[ 677.8 s] machete, way 1: the view laid by the arrow keys and I/K, the hand where it rests (the thing 0.55 m from its shoulder), a left click: he stands at [3.203,-0.7,64.352], yaw -74.0, head tilted 0.0; the main hand at [3.696,0.8,64.44], 0.171 m from the grip [3.79,0.67,64.38] (reach 0.35); the left button pressed at tick 738: TAKEN (table {"machete":"hand","lantern":"found","disc":"found","idol":"found"}, holds {"main":"machete","other":null})
+[ 677.8 s] machete, the same: RECKONED from where he stands, the hand 0.45 m out: the take would hold over 66.9 degrees of turn = 44.6 ticks of a held arrow, and over 75.0 degrees of tilt = 50.0 ticks of I or K held (the sum's hand lies 0.000 m from the page's hand)
+[ 680.7 s] WHEEL: E tapped and the wheel turned 2 notches out with the pointer not moved: the main hand [3.696,0.8,64.44] -> [3.648,0.65,64.453], moved 0.158 m: the frame PASSES the wheel to the page
+[ 707.8 s] lantern, way 1: the view laid by the arrow keys and I/K, the hand where it rests (the thing 0.72 m from its shoulder, 0.32 m in plan), a right click: he stands at [3.203,-0.7,64.352], yaw -116.0, head tilted -66.0; the other hand at [3.464,0.389,64.235], 0.273 m from the grip [3.586,0.15,64.286] (reach 0.35); the right button pressed at tick 837: TAKEN (table {"machete":"hand","lantern":"hand","disc":"found","idol":"found"}, holds {"main":"machete","other":"lantern"})
+[ 707.8 s] lantern, the same: RECKONED from where he stands, the hand 0.45 m out: the take would hold over 82.1 degrees of turn = 54.7 ticks of a held arrow, and over 42.9 degrees of tilt = 28.6 ticks of I or K held (the sum's hand lies 0.000 m from the page's hand)
+[ 728.5 s] BOTH THINGS BY PLAIN MEANS: machete hand (way 1: the view laid by the arrow keys and I/K, the hand where it rests (the thing 0.55 m from its shoulder), a left click); lantern hand (way 1: the view laid by the arrow keys and I/K, the hand where it rests (the thing 0.72 m from its shoulder, 0.32 m in plan), a right click); holds {"main":"machete","other":"lantern"}; the pointer was moved 0 times after the one click; the mouse went back with a hand's key held 0 times
+[ 844.8 s] CIRCLE by ArrowLeft held: 363.0 degrees to the left in 242 ticks (1.50 a tick): yaw -116.03 -> 246.97; a full circle: YES
+[ 849.7 s] POINTER out of the frame at 240 px and in again at 440 px: yaw 246.974 before, 246.974 while it was out, 222.974 after it came back: CHANGED by -24.00 degrees
+[ 849.7 s] AT THE END: tick 1163, at landing.dock, tools {"machete":"hand","lantern":"hand","disc":"found","idol":"found"}, feet [3.203,-0.7,64.352], yaw 222.97, fault null
+[ 850.2 s] COUNTS: console errors 0, of them naming xr-spatial-tracking 0; console {"warning":1}, page errors 0, failed requests 0, answers of 400 and over 0; the site was asked 402 times, 0 not in it
+[ 850.2 s] RESULT: {"sandbox":"allow-scripts","loads":true,"origin":"null","loadSeconds":4.6,"ready":"ready","refusals":{"localStorage":"throws SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","sessionStorage":"throws SecurityError: Failed to read the 'sessionStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag.","historyReplaceState":"ok","fullscreenEnabled":"ok: false","cookie":"throws SecurityError: Failed to read the 'cookie' property from 'Document': The document is sandboxed and lacks the 'allow-same-origin' flag.","xr":"ok: object"},"click":{"frameHasFocus":true,"outerActive":"IFRAME","grip":{"main":false,"other":false}},"w":{"downTick":12,"how":"dock","tick":628,"feet":[3.203,-0.7,64.352],"yaw":-5.026273299318888,"at":"landing.dock"},"turnKeys":true,"machete":{"taken":true,"gapM":0.171,"tick":742,"way":"way 1: the view laid by the arrow keys and I/K, the hand where it rests (the thing 0.55 m from its shoulder), a left click","yawTicks":44.6,"pitchTicks":50},"lantern":{"taken":true,"gapM":0.273,"tick":841,"way":"way 1: the view laid by the arrow keys and I/K, the hand where it rests (the thing 0.72 m from its shoulder, 0.32 m in plan), a right click","yawTicks":54.7,"pitchTicks":28.6},"circle":{"degrees":363,"ticks":242,"yawBefore":246.9737267006811,"yawAfter":222.9737267006811}}
+----
+RC: 0
