@@ -10,7 +10,7 @@
 //
 // Every member beside `lights` is the look's to leave out: the drawer does that step itself where it is.
 import type * as THREE from 'three';
-import type { BuiltModel, BuiltWater, WorldLook } from './draw.ts';
+import type { BuiltModel, BuiltWater, Particles, WorldLook } from './draw.ts';
 import type { Ball } from './moved.ts';
 import type { FrameRenderer, GradeNumbers, SampleContext } from './renderer.ts';
 import type { WorldPicture } from './standins.ts';
@@ -80,6 +80,18 @@ export interface LookHook extends WorldLook {
    * Left out, the look cannot say, and the drawer says so (null), as with no look.
    */
   surfaceOf?(sheet: BuiltWater): boolean;
+  /**
+   * Whether the look draws a source of particles of the list (./draw.ts, Particles) by a line of its own in the
+   * clean picture: true where it has a line for the surface the source names, false where it has none and the
+   * drawer's flat squares stand in its sample. The answer rests on the source alone, as it is handed, and on what
+   * the look was made from; on no camera, no frame and no state of the look's, so that the same answer is given
+   * for the same source wherever it is asked (agreed by mail with the look's builder on Dec 11, 2026, under the
+   * deputy's note n4106). A source carries no flag of a stand-in; the drawer reads the part of a source the look
+   * answers anything but true for as a stand-in's, in its counts, in its list of stand-in parts and in the
+   * `standins` view (./standins.ts; the lead's ruling of Dec 11, 2026, 4:54 AM MT).
+   * Left out, no look line draws a source, and every source reads so, as with no look.
+   */
+  sourceDrawn?(source: Particles): boolean;
   /**
    * Once a frame, before its samples (shadow maps and the like). `tier` is the name of the tier the frame is
    * drawn at, as `tiers` of the config has it: in the flat view the page's tier, in a session of a device the
