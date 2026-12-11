@@ -1,0 +1,277 @@
+// A scratch measure for note n3776 (the deputy to far, Dec 10, 2026, 5:36 PM MT), tasks 1 and 2, by node only.
+// 1. Each stand-in row of the flooded room and the side passage that is not a water: does it stand in the scene
+//    (the folders' own drawings), and does the floor hold the walker on or beside it as world/layout.json says.
+// 2. The escape: the performer's whole take from the idol's lift to the last state; every set-back list, held to
+//    the walk's own verdict; and whether what the walker stands on or is stopped by there is drawn.
+// The walker is moved by the walk's own step alone (stepState, src/walk/state.ts). Nothing is drawn to a picture.
+// This file is no part of the repo: it lies untracked while it runs and is moved out after.
+import { describe, expect, it, vi } from 'vitest';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { drawEach, gatherDrawings } from '../src/capture/world.ts';
+import type { DrawThing } from '../src/core/draw.ts';
+import { buildOf } from '../src/perform/numbers.ts';
+import { perform } from '../src/perform/take.ts';
+import { areaOf, joinsOf, thingsOf, walkShape } from '../src/scenes/logrun/blockout.ts';
+import escapeRows from '../src/scenes/escape/parts.json';
+import floodedRows from '../src/scenes/flooded/parts.json';
+import sideroomRows from '../src/scenes/sideroom/parts.json';
+import type { Floor, Shape, TickEvent, TickInputs, WorldState } from '../src/walk/contract.ts';
+import { awayFrom, moveToward } from '../src/walk/drive.ts';
+import { bottomOf, gapOrDepth, inside, topOf } from '../src/walk/geometry.ts';
+import { playList } from '../src/walk/play.ts';
+import { setBackLists, verdictOf } from '../src/walk/setbacklists.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { floorsIn, makeWorld, movingOf, noFloorBoxes, standAt, stepState } from '../src/walk/state.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+import { allSetBacks, allStates } from '../src/walk/table.ts';
+
+const LONG_MS = 60 * 60 * 1000;
+vi.setConfig({ testTimeout: LONG_MS, hookTimeout: LONG_MS });
+
+const OUT = process.env.N3776_OUT ?? resolve(__dirname, '..', 'out', 'work', 'n3776');
+const ROOT = resolve(__dirname, '..');
+const REACHED_M = 1e-6;
+const HAIR_M = 1e-9;
+/** How often the whole scene is drawn beside the take in the escape, in ticks; and at every change of the table's state. */
+const DRAW_EVERY = 30;
+
+const lines: string[] = [];
+const say = (line: string): void => { lines.push(line); console.log(line); };
+const at2 = (p: readonly number[]): string => `x ${p[0].toFixed(3)}, z ${p[p.length === 3 ? 2 : 1].toFixed(3)}`;
+
+interface Row { id: string; name: string; method: string; state: string; unit: string }
+
+describe('note n3776: the stand-in rows of the flooded room and the side passage, and the escape, by node', () => {
+  it('measures and writes what it finds', () => {
+    const sources = readWalkSources(ROOT);
+    const cfg = sources.config;
+    const world = makeWorld(sources, gatherSystems());
+    const drawings = gatherDrawings();
+    const riseM = cfg.walk.build.stepRiseM;
+    const halfM = cfg.walk.bodyWidthM / 2;
+    const boxes = noFloorBoxes(world).map((b) => b.shape);
+    say(`N3776 WORLD systems ${world.systems.map((s) => s.name).join(', ')}; drawings ${drawings.map((d) => d.slot).join(', ')}; floors ${world.ground.floors.length}; solids ${world.ground.solids.length}; first state \`${world.table.first}\`; last state \`${world.table.last}\``);
+
+    // ----- The parts of every unit by the layout's name, to tell whether a floor or a solid of the walk is drawn.
+    const units = sources.layout.areas.map((a) => (a as { unit?: string }).unit).filter((u): u is string => typeof u === 'string');
+    const partsByName = new Map<string, string[]>();
+    const shapeByPart = new Map<string, Shape>();
+    for (const unit of units) {
+      let things: ReturnType<typeof thingsOf> = [];
+      try { things = thingsOf(sources, unit); } catch { continue; }
+      for (const t of things) { partsByName.set(t.name, [...(partsByName.get(t.name) ?? []), t.part]); shapeByPart.set(t.part, walkShape(t.solid)); }
+      let joins: ReturnType<typeof joinsOf> = [];
+      try { joins = joinsOf(sources, unit); } catch { joins = []; }
+      for (const j of joins) { partsByName.set(j.id, [...(partsByName.get(j.id) ?? []), j.part]); shapeByPart.set(j.part, j.shape); }
+    }
+    say(`N3776 UNITS ${units.join(', ')}; names of things and joins ${partsByName.size}`);
+
+    const drawnAt = (state: WorldState): { slot: string; list: readonly DrawThing[] }[] => drawEach(drawings, state.slots as Record<string, unknown>, state.tick, world);
+    const partOf = (t: DrawThing): string => ('part' in t && typeof t.part === 'string' ? t.part : 'id' in t && typeof (t as { id?: unknown }).id === 'string' ? String((t as { id?: unknown }).id) : '?');
+    const fileOf = (t: DrawThing): string | null => (t.is === 'model' ? t.file : null);
+    const onDisk = (file: string): boolean => existsSync(resolve(ROOT, file)) || existsSync(resolve(ROOT, 'public', file.replace(/^\//, '')));
+    const floorsOf = (state: WorldState): Floor[] => [...floorsIn(world, state.walker.table.at), ...movingOf(world, state).flatMap((m) => m.moving.floors)];
+    const under = (state: WorldState): Floor | null => {
+      const [x, y, z] = state.walker.feet;
+      let best: Floor | null = null;
+      for (const f of floorsOf(state)) if (inside(f.shape, x, z) && Math.abs(topOf(f.shape) - y) < 1e-6) best = f;
+      return best;
+    };
+
+    // ----- The rows asked for: every stand-in row of the two units that is not a water.
+    const rows: Row[] = [
+      ...floodedRows.parts.map((r) => ({ ...r, unit: 'flooded' })),
+      ...sideroomRows.parts.map((r) => ({ ...r, unit: 'sideroom' })),
+    ].filter((r) => r.state === 'stand-in' && r.method !== 'Water').map((r) => ({ id: r.id, name: r.name, method: r.method, state: r.state, unit: r.unit }));
+    say(`N3776 ROWS asked ${rows.length}: ${rows.map((r) => r.id).join(', ')}`);
+    const shapeOfRow = (r: Row): Shape | null => shapeByPart.get(r.id) ?? null;
+    const kindOfRow = (r: Row): string => {
+      const thing = thingsOf(sources, r.unit).find((t) => t.part === r.id);
+      return thing ? String(thing.solid.kind) : joinsOf(sources, r.unit).some((j) => j.part === r.id) ? 'join' : '?';
+    };
+
+    // ----- The performer's whole take, every tick read.
+    const takeName = buildOf(world).wholeTake;
+    const stoodOn = new Map<string, number>();
+    const nearRow = new Map<string, { d: number; state: WorldState; inputs: TickInputs }>();
+    const firstIn = new Map<string, { state: WorldState; inputs: TickInputs }>();
+    const statesSeen: { at: string; tick: number }[] = [];
+    const unitOfState = new Map(allStates(world.table).map((s) => [s.id, (s as { unit?: string }).unit ?? s.id.split('.')[0]]));
+    // The escape, beside the take.
+    const escFloors = new Map<string, { ticks: number; first: number; at: string; drawn: number; seen: number }>();
+    const escSolids = new Map<string, { seen: number; drawn: number; first: number; at: string }>();
+    const escMoving = new Map<string, { ticks: number; first: number; solid: boolean }>();
+    const escParts = new Map<string, { is: string; draws: number; first: number; file: string | null; standIn: boolean | null }>();
+    const escNoFloor: { tick: number; at: string; feet: number[] }[] = [];
+    const slotCounts = new Map<string, number>();
+    let escDraws = 0;
+    let escTicks = 0;
+    let takeTicks = 0;
+    let end: WorldState | null = null;
+    let lastAt = '';
+    let liftTick = -1;
+    const events: Record<string, number> = {};
+    const setBacksInTake: string[] = [];
+    const count = (into: Record<string, number>, list: readonly TickEvent[]): void => {
+      for (const e of list) { const key = e.kind === 'setBack' ? `setBack ${e.id}` : e.kind === 'refused' ? `refused ${e.what}` : e.kind; into[key] = (into[key] ?? 0) + 1; }
+    };
+    const performed = perform(world, takeName, cfg.seed, (_was, inputs, state) => {
+      takeTicks += 1;
+      end = state;
+      const at = state.walker.table.at;
+      const unit = unitOfState.get(at) ?? at.split('.')[0];
+      const changed = at !== lastAt;
+      if (changed) { statesSeen.push({ at, tick: state.tick }); lastAt = at; }
+      if (!firstIn.has(unit)) firstIn.set(unit, { state, inputs });
+      const [x, y, z] = state.walker.feet;
+      const escape = unit === 'escape';
+      if (!escape) {
+        for (const r of rows) {
+          const shape = shapeOfRow(r);
+          if (!shape) continue;
+          if (inside(shape, x, z) && Math.abs(topOf(shape) - y) < 1e-6) stoodOn.set(r.id, (stoodOn.get(r.id) ?? 0) + 1);
+          const d = Math.max(0, gapOrDepth(shape, x, z));
+          const was = nearRow.get(r.id);
+          if (!was || d < was.d) nearRow.set(r.id, { d, state, inputs });
+        }
+        return;
+      }
+      if (liftTick < 0) liftTick = state.tick;
+      escTicks += 1;
+      const f = under(state);
+      const fid = f ? f.id : '(no floor of the walk at his feet\'s height)';
+      if (!f && escNoFloor.length < 12) escNoFloor.push({ tick: state.tick, at, feet: [x, y, z] });
+      const fr = escFloors.get(fid) ?? { ticks: 0, first: state.tick, at, drawn: 0, seen: 0 };
+      fr.ticks += 1;
+      escFloors.set(fid, fr);
+      for (const m of movingOf(world, state)) for (const s of m.moving.shapes) {
+        const key = `${m.system}: ${s.id}`;
+        const mr = escMoving.get(key) ?? { ticks: 0, first: state.tick, solid: Boolean(s.solid) };
+        mr.ticks += 1;
+        escMoving.set(key, mr);
+      }
+      if (!changed && state.tick % DRAW_EVERY !== 0) return;
+      escDraws += 1;
+      const each = drawnAt(state);
+      const drawn = new Set<string>();
+      for (const e of each) {
+        slotCounts.set(e.slot, (slotCounts.get(e.slot) ?? 0) + e.list.length);
+        for (const t of e.list) {
+          const part = partOf(t);
+          drawn.add(part);
+          if (e.slot === 'escape' || part.startsWith('escape.')) {
+            const pr = escParts.get(`${part} [${t.is}]`) ?? { is: t.is, draws: 0, first: state.tick, file: fileOf(t), standIn: 'standIn' in t ? Boolean(t.standIn) : null };
+            pr.draws += 1;
+            escParts.set(`${part} [${t.is}]`, pr);
+          }
+        }
+      }
+      fr.seen += 1;
+      if (f && (partsByName.get(f.id) ?? [f.id]).some((p) => drawn.has(p))) fr.drawn += 1;
+      for (const s of world.ground.solids) {
+        if (gapOrDepth(s.shape, x, z) > 1.0 || topOf(s.shape) <= y + riseM || bottomOf(s.shape) >= y + cfg.walk.eyeHeightM) continue;
+        const sr = escSolids.get(s.id) ?? { seen: 0, drawn: 0, first: state.tick, at };
+        sr.seen += 1;
+        if ((partsByName.get(s.id) ?? [s.id]).some((p) => drawn.has(p))) sr.drawn += 1;
+        escSolids.set(s.id, sr);
+      }
+    });
+    count(events, performed.played.events);
+    for (const e of performed.played.events) if (e.kind === 'setBack') setBacksInTake.push(`${e.id} at tick ${e.tick}`);
+    const ended = (end as WorldState | null)?.walker.table.at ?? '?';
+    say(`N3776 TAKE "${takeName}": ${performed.list.what} Ticks ${takeTicks}; ended in \`${ended}\` (the table's last state: \`${world.table.last}\`; the same: ${ended === world.table.last ? 'yes' : 'NO'}); told: ${JSON.stringify(performed.told)}; events ${JSON.stringify(events)}; set-backs in it: ${setBacksInTake.length === 0 ? 'none' : setBacksInTake.join('; ')}`);
+    say(`N3776 TAKE states in their order (${statesSeen.length}): ${statesSeen.map((s) => `${s.at}@${s.tick}`).join(' > ')}`);
+    say(`N3776 TAKE units entered: ${[...firstIn.keys()].join(', ')}`);
+
+    // ----- 1. The rows.
+    const goTo = (from: WorldState, pose: TickInputs, to: readonly [number, number], most: number, ev: Record<string, number>): { state: WorldState; reached: boolean; ticks: number } => {
+      let state = from;
+      let stoodFor = 0;
+      let ticks = 0;
+      while (ticks < most && awayFrom(state, to) > REACHED_M && stoodFor < 3) {
+        const stepped = stepState(world, state, { ...pose, move: moveToward(world, state, pose, to, 1, false) });
+        stoodFor = Math.hypot(stepped.state.walker.feet[0] - state.walker.feet[0], stepped.state.walker.feet[2] - state.walker.feet[2]) <= HAIR_M ? stoodFor + 1 : 0;
+        state = stepped.state;
+        ticks += 1;
+        count(ev, stepped.events);
+      }
+      return { state, reached: awayFrom(state, to) <= REACHED_M, ticks };
+    };
+    const still = (inputs: TickInputs): TickInputs => ({ ...inputs, turnDeg: 0, move: { forward: 0, right: 0, run: false } });
+    const table: Record<string, unknown>[] = [];
+    for (const r of rows) {
+      const shape = shapeOfRow(r);
+      const kind = kindOfRow(r);
+      if (!shape) { say(`N3776 ROW ${r.id}: no thing and no join of the layout has this part: UNKNOWN`); table.push({ id: r.id, found: false }); continue; }
+      const centre: [number, number] = [shape.centre[0], shape.centre[2]];
+      const top = topOf(shape);
+      // In the scene: at the performer's first state in the unit, or in the flooded room where he never enters the unit.
+      const seenFrom = firstIn.get(r.unit) ?? firstIn.get('flooded');
+      const drawnHere = seenFrom ? drawnAt(seenFrom.state).flatMap((e) => e.list.filter((t) => partOf(t) === r.id).map((t) => ({ slot: e.slot, t }))) : [];
+      const drawnWords = drawnHere.map(({ slot, t }) => `${t.is}${t.is === 'model' ? ` file ${t.file} (on disk: ${onDisk(t.file) ? 'yes' : 'NO'})` : ''}${'standIn' in t ? `, flag standIn ${String(t.standIn)}` : ''}, by the drawing of \`${slot}\``);
+      // In the walk's ground.
+      const floor = world.ground.floors.find((f) => f.id === r.name && inside(f.shape, centre[0], centre[1]));
+      const solid = world.ground.solids.find((s) => s.id === r.name && Math.abs(s.shape.centre[0] - shape.centre[0]) < 1e-6 && Math.abs(s.shape.centre[2] - shape.centre[2]) < 1e-6);
+      // Walked: from the tick of the take at which he came nearest it before the escape.
+      const near = nearRow.get(r.id);
+      let walked = 'UNKNOWN: the take never came by before the escape';
+      const result: Record<string, unknown> = { id: r.id, unit: r.unit, kind, top, centre, drawn: drawnWords, floorOfTheWalk: Boolean(floor), solidOfTheWalk: Boolean(solid), stoodOnInTheTake: stoodOn.get(r.id) ?? 0, nearestInTheTakeM: near ? near.d : null };
+      if (near) {
+        const ev: Record<string, number> = {};
+        const pose = still(near.inputs);
+        let state = near.state;
+        const legs: [number, number][] = [];
+        if (r.unit === 'sideroom') for (const stop of areaOf(sources, 'sideroom').path ?? []) legs.push([stop.p[0], stop.p[2]]);
+        // For the side passage: along the layout's own path as far as the stop nearest the row, then to the row's middle.
+        let through = legs;
+        if (legs.length > 0) { const far = (p: [number, number]): number => Math.hypot(p[0] - centre[0], p[1] - centre[1]); const k = legs.reduce((b, p, i) => (far(p) < far(legs[b]) ? i : b), 0); through = legs.slice(0, k); }
+        let ticks = 0;
+        const legWords: string[] = [];
+        for (const leg of through) { const went = goTo(state, pose, leg, 60 * cfg.clock.tickHz, ev); state = went.state; ticks += went.ticks; legWords.push(`${at2(leg)} ${went.reached ? 'reached' : 'NOT reached'}`); }
+        const went = goTo(state, pose, centre, 60 * cfg.clock.tickHz, ev);
+        state = went.state; ticks += went.ticks;
+        const [x, y, z] = state.walker.feet;
+        const f = under(state);
+        const gap = gapOrDepth(shape, x, z);
+        const stand = standAt(floorsOf(state), centre[0], centre[1], y, { riseM, headM: cfg.walk.eyeHeightM }, boxes);
+        walked = `from the take's tick ${near.state.tick} (\`${near.state.walker.table.at}\`, ${near.d.toFixed(3)} m off)${legWords.length ? `, by the layout's path (${legWords.join('; ')})` : ''}, walked at its middle (${at2(centre)}): ${went.reached ? 'REACHED' : 'not reached'} in ${ticks} ticks; he stands at ${at2([x, y, z])}, y ${y.toFixed(3)}, ${gap <= 0 ? `inside its plan by ${(-gap).toFixed(3)} m` : `${gap.toFixed(3)} m from its edge`}, on the floor "${f ? f.id : 'none found'}", water depth ${String(state.walker.depthM)} m, state \`${state.walker.table.at}\`; standAt at its middle from his height: ${stand === null ? 'no place to stand' : `y ${stand.toFixed(3)}`}; events ${JSON.stringify(ev)}`;
+        Object.assign(result, { reached: went.reached, endFeet: [x, y, z], endGapM: gap, endFloor: f ? f.id : null, endState: state.walker.table.at, standAtMiddle: stand, depthM: state.walker.depthM });
+      }
+      say(`N3776 ROW ${r.id} | layout kind ${kind}; top y ${top.toFixed(3)}; plan middle ${at2(centre)} | in the scene: ${drawnWords.length === 0 ? 'NOT DRAWN' : drawnWords.join(' + ')} | a floor of the walk: ${floor ? 'yes' : 'no'}; a solid of the walk: ${solid ? 'yes' : 'no'} | ticks the performer stood on it in the take: ${stoodOn.get(r.id) ?? 0} | ${walked}`);
+      table.push(result);
+    }
+
+    // ----- 2. The escape.
+    say(`N3776 ESCAPE in the take: from tick ${liftTick} to tick ${(end as WorldState | null)?.tick ?? -1}, ${escTicks} ticks; the whole scene drawn beside it ${escDraws} times (every ${DRAW_EVERY} ticks and at each change of state)`);
+    say(`N3776 ESCAPE states in the take: ${statesSeen.filter((s) => (unitOfState.get(s.at) ?? '') === 'escape').map((s) => `${s.at}@${s.tick}`).join(' > ')}`);
+    for (const [id, f] of escFloors) say(`N3776 ESCAPE floor stood on "${id}": ${f.ticks} ticks, first at tick ${f.first} (\`${f.at}\`); drawn in ${f.drawn} of the ${f.seen} draws read while on it${f.seen > 0 && f.drawn < f.seen ? ' : NOT ALWAYS DRAWN' : ''}; parts of that name: ${(partsByName.get(id) ?? []).join(', ') || 'none (a moving floor or no thing of the layout)'}`);
+    for (const n of escNoFloor) say(`N3776 ESCAPE no floor found under him at tick ${n.tick} (\`${n.at}\`), feet ${at2(n.feet)}, y ${n.feet[1].toFixed(3)}`);
+    const undrawn = [...escSolids].filter(([, s]) => s.drawn < s.seen);
+    say(`N3776 ESCAPE solids of the walk within 1 m of him at the draws: ${escSolids.size}; of them not drawn at some draw: ${undrawn.length}${undrawn.length ? `: ${undrawn.map(([id, s]) => `"${id}" (drawn ${s.drawn} of ${s.seen}, first at tick ${s.first}, \`${s.at}\`)`).join('; ')}` : ''}`);
+    for (const [key, m] of escMoving) say(`N3776 ESCAPE moving shape ${key}: ${m.ticks} ticks from tick ${m.first}; solid ${m.solid}`);
+    for (const [key, p] of escParts) say(`N3776 ESCAPE drawn ${key}: in ${p.draws} of ${escDraws} draws, first at tick ${p.first}${p.file ? `; file ${p.file} (on disk: ${onDisk(p.file) ? 'yes' : 'NO'})` : ''}${p.standIn === null ? '' : `; flag standIn ${p.standIn}`}`);
+    for (const r of escapeRows.parts) {
+      const mine = [...escParts].filter(([key]) => key.startsWith(`${r.id} [`) || key.startsWith(`${r.id}.`) || key.startsWith(`${r.id}-`));
+      say(`N3776 ESCAPE row ${r.id} (${r.state}): ${mine.length === 0 ? 'no drawn thing carries this part in any draw read: see the drawn parts above' : mine.map(([key, p]) => `${key} in ${p.draws} of ${escDraws} draws`).join('; ')}`);
+    }
+    say(`N3776 ESCAPE things drawn by each drawing, summed over the draws: ${[...slotCounts].map(([s, n]) => `${s} ${n}`).join(', ')}`);
+
+    // ----- The set-back lists, each played once, held to the walk's own verdict.
+    const verdicts: Record<string, unknown>[] = [];
+    let lists: ReturnType<typeof setBackLists> = [];
+    try { lists = setBackLists(world); } catch (e) { say(`N3776 SETBACK LISTS could not be made: ${(e as Error).message}`); }
+    for (const l of lists) {
+      const row = allSetBacks(world.table).find((x) => x.cause === l.cause);
+      const v = verdictOf(l, playList(world, l.list));
+      verdicts.push({ ...v, area: row?.area });
+      say(`N3776 SETBACK cause ${l.cause} "${l.what}" (area ${row?.area}; set-back ${l.setBack}): ${v.verdict}; set-backs ${v.setBacks}; ended in \`${v.endedIn}\` at tick ${v.endedAtTick}; should end in \`${v.shouldEndIn}\`${v.why ? `; why: ${v.why}` : ''}`);
+    }
+    say(`N3776 SETBACK lists ${lists.length} of ${cfg.danger.causes.length} causes; PASS ${verdicts.filter((v) => v.verdict === 'PASS').length}; FAIL ${verdicts.filter((v) => v.verdict === 'FAIL').length}`);
+
+    mkdirSync(OUT, { recursive: true });
+    writeFileSync(resolve(OUT, 'lines.txt'), `${lines.join('\n')}\n`);
+    writeFileSync(resolve(OUT, 'result.json'), `${JSON.stringify({ rows: table, statesSeen, escFloors: [...escFloors], escSolids: [...escSolids], escMoving: [...escMoving], escParts: [...escParts], verdicts, events, setBacksInTake, takeTicks, ended }, null, 1)}\n`);
+    expect(lines.length).toBeGreaterThan(0);
+  });
+});
