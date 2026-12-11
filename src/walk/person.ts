@@ -8,7 +8,7 @@
 // What it measures is this follower, tick for tick with the take: a state he does not come to is one THIS way of
 // playing does not reach, and whether a person reaches it some other way is not measured here.
 import { DesktopDevice, type DesktopNumbers } from '../capture/desktop.ts';
-import { lookOf } from '../capture/hand-rest.ts';
+import { HAND_RESTING_PATHS, lookOf } from '../capture/hand-rest.ts';
 import { MAIN_HAND_SIDE } from '../capture/hand-side.ts';
 import type { HandName, Stepped, TickInputs, Vec3, World, WorldState } from './contract.ts';
 import { makeState, stepState } from './state.ts';
@@ -30,9 +30,16 @@ export const PERSON = {
   leadTicks: 10,
 } as const;
 
-/** The numbers of the desktop as the page reads them (src/capture/interface.ts). */
+/**
+ * The numbers of the desktop as the page reads them (src/capture/interface.ts). Where a hand lies that nothing
+ * holds is the engine's alone to name: its two numbers are read here by the engine's own list of their paths
+ * (HAND_RESTING_PATHS of src/capture/hand-rest.ts: the hand's side, then how far below the eyes, then how far
+ * ahead), and this file names neither key.
+ */
 export function desktopNumbersOf(world: World): DesktopNumbers {
   const { walk, engine } = world.sources.config as unknown as { walk: { eyeHeightM: number }; engine: Record<string, number> };
+  const read = (path: string): number => path.split('.').reduce<unknown>((within, key) => (within as Record<string, unknown>)[key], world.sources.config) as number;
+  const [, restDownM, restNearM] = HAND_RESTING_PATHS.map(read);
   return {
     eyeHeightM: walk.eyeHeightM,
     mouseDegreesPerPixel: engine.desktopMouseDegreesPerPixel,
@@ -43,8 +50,8 @@ export function desktopNumbersOf(world: World): DesktopNumbers {
     handNearM: engine.desktopHandNearM,
     handFarM: engine.desktopHandFarM,
     handWheelStepM: engine.desktopHandWheelStepM,
-    handRestDownM: engine.desktopHandRestDownM,
-    handRestNearM: engine.desktopHandRestNearM,
+    handRestDownM: restDownM,
+    handRestNearM: restNearM,
   };
 }
 
@@ -150,7 +157,7 @@ class Follower {
 
   /**
    * He touches each hand once, a pixel to a side and back: from then on it lies where his aim holds it, as the
-   * take's hands lie, and not where the desktop rests a hand nothing has moved (engine.desktopHandRestDownM, desktopHandRestNearM).
+   * take's hands lie, and not where the desktop rests a hand nothing has moved (the engine's two numbers of the rest: HAND_RESTING_PATHS).
    */
   private touch(): void {
     if (this.lacks.mouse) return;
