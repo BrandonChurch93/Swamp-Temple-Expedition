@@ -1,0 +1,60 @@
+WHO scenes_near_builder
+HEAD 98357acf572c69a5df896203b635d6f181d56e20
+COMMAND env PAGE_PART=window npm test -- tests/core/page.test.mjs
+START Fri Dec 11 13:20:12 MST 2026
+FREE-MB-BEFORE 1345
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/page.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+stdout | tests/core/page.test.mjs > the page in a window > what moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place
+What moves by itself: 6248 places; the picture stands 1.97 from a frame alone and 26.95 from the past held within nine pixels (mean colour, 0 to 255).
+
+stdout | tests/core/page.test.mjs > the page in a window > a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does
+A thing thinner than a pixel: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 0.03 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too
+Half a round kept (960 x 2185): 263 places; a frame alone stands 28.33 from the film frame there, the picture at its worst frame 4.38.
+A card of less than a whole cover (960 x 2185, 8 frames kept): 3066 places; a frame alone stands 143.49 from the film frame there, the picture at its worst frame of a round 12.34 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > a card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still
+A card of less than a whole cover (640 x 360, 16 frames kept): 1372 places; a frame alone stands 145.33 from the film frame there, the picture at its worst frame of a round 9.55 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark
+The kept frames refused: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 14.35.
+
+ ✓  pages  tests/core/page.test.mjs (23 tests) 216953ms
+     ✓ fills a window of 1356x848 in live mode, at the size it is shown, and again after a resize  8896ms
+     ✓ fills a window of 800x600 in live mode, at the size it is shown, and again after a resize  3551ms
+     ✓ fills the window when the page is opened with no parameters  1040ms
+     ✓ a page whose seam is given no drawing, opened with no word on the scene, fills its window with the test scene, and again after a resize  2773ms
+     ✓ a page whose seam is given one drawing, opened with no word on the scene, fills its window with the world, and again after a resize  2999ms
+     ✓ the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize  64627ms
+     ✓ keeps a capture at its fixed size: centred and fitted inside the window, never larger than its own pixels  925ms
+     ✓ a page that draws by itself gathers its frames in the flat view: each frame is laid into the frames before it, over the samples of the film tier; the gathered picture is smoother than a frame alone; a still asked through the interface is drawn alone and what was gathered is forgotten; a capture gathers nothing  1810ms
+     ✓ a turn of the head leaves no trail in what a page gathers: the picture gathered through a turn there and back stands nearer to the picture gathered at rest than a frame drawn alone does  2199ms
+     ✓ what moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place  3647ms
+     ✓ a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does  6131ms
+     ✓ in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too  36704ms
+     ✓ a card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still  6089ms
+     ✓ where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark  4799ms
+     ✓ no headset offered: in a window of 1280 by 745 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 768, and when a frame stands in the new buffers  4566ms
+     ✓ no headset offered: in a window of 1280 by 768 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 800, and when a frame stands in the new buffers  4589ms
+     ✓ no headset offered: in a window of 1280 by 800 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 745, and when a frame stands in the new buffers  4535ms
+     ✓ a headset offered by a stub: in a window of 1280 by 745 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 768, and when a frame stands in the new buffers  4813ms
+     ✓ a headset offered by a stub: in a window of 1280 by 768 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 800, and when a frame stands in the new buffers  4568ms
+     ✓ a headset offered by a stub: in a window of 1280 by 800 the canvas fills its box and its box fills the window, no gap on any edge: at load, at once after a resize to 1280 by 745, and when a frame stands in the new buffers  4510ms
+     ✓ a headset offered by a stub: at 1280 by 745, 768, 800 the start panel is shown and lies inside the window on its foot, bounded, clear of the list of the keys; its button lies inside it, bounded, and both are painted as the page's style says, not as the browser paints a bare button  1803ms
+     ✓ every row of the list of the keys begins what its key does in the second column, the P row of the pause among them; a line that goes on begins there too, and no line is blank  819ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  20:20:12
+   Duration  225.69s (transform 7.51s, setup 0ms, import 8.35s, tests 216.95s, environment 0ms)
+
+RC 0
+SECONDS 226
+FREE-MB-AFTER 2026

@@ -1,0 +1,5 @@
+Fri Dec 11 12:42:01 MST 2026
+before: free disk 544 MB (under the floor of 600); ste/.tools entries 6488 files 5540 links 71 MB 1486
+mv ste/.tools /dev/shm/near-tools-n4190 rc 0 (Blender: fetched again if lost; n4190, n4149)
+after: entries 6488 files 5540 links 71; free disk 2029 MB; /dev/shm used 2838 MB; memory available 4373 MB
+Fri Dec 11 12:42:07 MST 2026

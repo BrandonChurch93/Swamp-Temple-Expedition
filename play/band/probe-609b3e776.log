@@ -1,0 +1,21 @@
+HEAD 609b3e776dda2c86e8b919e66a4d820374f52740; free disk 2027 MB; memory available 4329 MB; Fri Dec 11 12:44:33 MST 2026
+load 1280x745 {"left":0,"top":0,"right":0,"bottom":0} canvas near-white 0 capture right {"pixels":28458,"nearWhite235":0,"mean":33.26,"darkest":15,"brightest":75}
+load 1280x745, start panel shown (attribute hidden taken off by the probe) {"left":0,"top":0,"right":0,"bottom":0} canvas near-white 0 capture right {"pixels":28458,"nearWhite235":2184,"mean":49.44,"darkest":0,"brightest":255}
+load 1280x768 {"left":0,"top":0,"right":0,"bottom":0} canvas near-white 0 capture right {"pixels":28458,"nearWhite235":0,"mean":36.45,"darkest":12,"brightest":91}
+load 1280x768, start panel shown (attribute hidden taken off by the probe) {"left":0,"top":0,"right":0,"bottom":0} canvas near-white 0 capture right {"pixels":28458,"nearWhite235":4559,"mean":65.76,"darkest":0,"brightest":255}
+load 1280x800 {"left":0,"top":0,"right":0,"bottom":0} canvas near-white 0 capture right {"pixels":28458,"nearWhite235":0,"mean":38.22,"darkest":12,"brightest":84}
+load 1280x800, start panel shown (attribute hidden taken off by the probe) {"left":0,"top":0,"right":0,"bottom":0} canvas near-white 0 capture right {"pixels":28458,"nearWhite235":1964,"mean":49.2,"darkest":0,"brightest":255}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at step (/home/user/workspace/ste-pairs/out/work/near/band/probe.mjs:110:24)
+    at /home/user/workspace/ste-pairs/out/work/near/band/probe.mjs:153:11 {
+  log: []
+}
+
+Node.js v20.20.2
+RC 1
+Fri Dec 11 12:57:16 MST 2026
+ENDED BY NEAR at Fri Dec 11 12:57:18 MST 2026: about 2.3 minutes a step on this machine (the whole world drawn by the processors alone at 1280 wide); its file is written only at its end, so its six steps stand in this log's lines alone. A leaner probe follows (probe2.mjs).

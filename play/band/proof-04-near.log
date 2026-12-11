@@ -1,0 +1,25 @@
+WHO scenes_near_builder
+HEAD 98357acf572c69a5df896203b635d6f181d56e20
+COMMAND npm test -- tests/core/lines-readable.test.ts tests/core/pause.test.ts tests/core/papers.test.ts tests/core/loading.test.ts
+START Fri Dec 11 13:20:09 MST 2026
+FREE-MB-BEFORE 1345
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/core/lines-readable.test.ts tests/core/pause.test.ts tests/core/papers.test.ts tests/core/loading.test.ts
+
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ✓  others  tests/core/pause.test.ts (8 tests) 9ms
+ ✓  others  tests/core/papers.test.ts (7 tests) 92ms
+ ✓  others  tests/core/lines-readable.test.ts (11 tests) 23ms
+ ✓  others  tests/core/loading.test.ts (4 tests) 13ms
+
+ Test Files  4 passed (4)
+      Tests  30 passed (30)
+   Start at  20:20:11
+   Duration  758ms (transform 249ms, setup 0ms, import 374ms, tests 137ms, environment 1ms)
+
+RC 0
+SECONDS 3
+FREE-MB-AFTER 1345

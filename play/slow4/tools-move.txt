@@ -5,3 +5,14 @@ after, at /dev/shm/near-tools-n4170: entries 6488 files 5540 links 71 MB 1485
 the gate's scratch copy (makeable again) moved from /dev/shm/near-gate-scratch to /home/user/workspace/near-gate-scratch-moved, rc 0, 642 MB
 free disk 1393 MB; memory available 5001 MB; /dev/shm used 2197 MB
 Fri Dec 11 10:51:54 MST 2026
+
+BACK, Fri Dec 11 11:43:34 MST 2026
+the gate's scratch copy moved back to /dev/shm/near-gate-scratch, rc 0, 641 MB
+free disk 2027 MB
+Blender mv back rc 0
+at ste/.tools: entries 6488 files 5540 links 71 MB 1486
+near-gate-scratch
+near-moved
+Blender 4.5.17 LTS
+free disk 541 MB; /dev/shm used 1353 MB; memory available 5832 MB
+Fri Dec 11 11:43:42 MST 2026

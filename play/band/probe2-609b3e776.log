@@ -1,0 +1,18 @@
+HEAD of the build 609b3e776dda2c86e8b919e66a4d820374f52740 (the code tree now stands on agent/scenes-near-band at d67d85690, which differs from it in kit/CLOCK.json and kit/PROGRESS.md alone; dist is the build of 609b3e776, untouched); free disk 2027 MB; memory available 4344 MB; Fri Dec 11 12:57:19 MST 2026
+load 1280x745 {"left":0,"top":0,"right":0,"bottom":0} drawing 1280x745 canvas near-white 0 
+resize to 1280x768, at once {"left":0,"top":0,"right":0,"bottom":0} drawing 1280x745 canvas near-white 0 
+ hasty capture {"pixels":28458,"nearWhite235":0,"mean":49.49,"darkest":18,"brightest":121} below the strip {"pixels":29440,"nearWhite235":0,"mean":41.47,"darkest":16,"brightest":78}
+resize to 1280x768, 600 ms later {"left":0,"top":0,"right":0,"bottom":0} drawing 1280x768 canvas near-white 0 capture right {"pixels":28458,"nearWhite235":0,"mean":36.53,"darkest":19,"brightest":76} over list {"pixels":36822,"nearWhite235":0,"mean":18.37,"darkest":6,"brightest":206}
+1280x768, start panel shown (attribute hidden taken off by the probe) {"left":0,"top":0,"right":0,"bottom":0} drawing 1280x768 canvas near-white 0 
+resize to 1280x800, at once {"left":0,"top":0,"right":0,"bottom":0} drawing 1280x768 canvas near-white 0 
+ hasty capture {"pixels":28458,"nearWhite235":0,"mean":40.34,"darkest":16,"brightest":104} below the strip {"pixels":70400,"nearWhite235":0,"mean":29.2,"darkest":6,"brightest":206}
+resize to 1280x800, 600 ms later {"left":0,"top":0,"right":0,"bottom":0} drawing 1280x800 canvas near-white 0 capture right {"pixels":28458,"nearWhite235":0,"mean":41.89,"darkest":17,"brightest":115} over list {"pixels":36822,"nearWhite235":0,"mean":16.91,"darkest":5,"brightest":206}
+1280x800, start panel shown (attribute hidden taken off by the probe) {"left":0,"top":0,"right":0,"bottom":0} drawing 1280x800 canvas near-white 0 capture right {"pixels":28458,"nearWhite235":1964,"mean":51.55,"darkest":0,"brightest":255} over list {"pixels":36822,"nearWhite235":0,"mean":16.8,"darkest":5,"brightest":206}
+resize to 1280x745, at once {"left":0,"top":0,"right":0,"bottom":0} drawing 1280x800 canvas near-white 0 
+ hasty capture {"pixels":28458,"nearWhite235":0,"mean":38.14,"darkest":19,"brightest":103} below the strip {"pixels":0,"nearWhite235":0,"mean":null,"darkest":null,"brightest":null}
+resize to 1280x745, 600 ms later {"left":0,"top":0,"right":0,"bottom":0} drawing 1280x745 canvas near-white 0 capture right {"pixels":28458,"nearWhite235":0,"mean":36.72,"darkest":20,"brightest":102} over list {"pixels":36822,"nearWhite235":0,"mean":24.49,"darkest":5,"brightest":206}
+1280x745, start panel shown (attribute hidden taken off by the probe) {"left":0,"top":0,"right":0,"bottom":0} drawing 1280x745 canvas near-white 0 
+load 1280x768, navigator.xr offered by the probe (isSessionSupported true) {"left":0,"top":0,"right":0,"bottom":0} drawing 1280x768 canvas near-white 0 capture right {"pixels":28458,"nearWhite235":4559,"mean":69.8,"darkest":0,"brightest":255} over list {"pixels":36822,"nearWhite235":0,"mean":21.53,"darkest":7,"brightest":206}
+written /home/user/workspace/ste/out/work/near/band/probe2-609b3e776.json
+RC 0
+Fri Dec 11 13:07:34 MST 2026
