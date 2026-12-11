@@ -660,13 +660,14 @@ describe('the drawer of stand-ins and the sources of particles', () => {
     expect(said.particleParts).toEqual([torrent.part]);
     expect(said.particlesInTheAir).toBe(countOf(particlesAt(torrent, 400, HZ)));
     expect(said.particlesInTheAir).toBeGreaterThan(0);
-    // A source is built by code and carries no flag: it is no stand-in, no model and no sheet of water.
-    expect(said.standInParts).not.toContain(torrent.part);
+    // A source is built by code and carries no flag: it is no model and no sheet of water. While no look line draws it
+    // (here no look is handed in), its part reads a stand-in's all the same (the lead's ruling of Dec 11, 2026, 4:54 AM MT).
+    expect(said.standInParts).toContain(torrent.part);
     expect(said.modelParts).not.toContain(torrent.part);
     expect(said.waterParts).not.toContain(torrent.part);
     expect(said.standIns).toBe(world.describe().standIns);
     // The part's row counts its one source, and no piece, model or sheet; a row of a part with no source carries no such field.
-    expect(world.countsOfList().find((row) => row.part === torrent.part)).toEqual({ part: torrent.part, unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 1 });
+    expect(world.countsOfList().find((row) => row.part === torrent.part)).toEqual({ part: torrent.part, unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 1, undrawnSources: 1 });
     expect(world.countsOfList().filter((row) => row.part !== torrent.part).every((row) => !('sources' in row))).toBe(true);
     expect(world.partsOfList().find((row) => row.part === torrent.part)?.ball).not.toBeNull();
     const without = timed();
@@ -777,6 +778,78 @@ describe('the drawer of stand-ins and the sources of particles', () => {
     const inWater = particlesTintOf(torrent.part, 'water', water)!;
     expect(inWater).not.toEqual(dim);
     expect(inWater[2]).toBeGreaterThan(inWater[0]);
+  });
+
+  it('reads a part with a source as a stand-in while no look line draws the source, by the count alone: with no look, with a look that says nothing of sources, and with one that answers false', () => {
+    const foam: Particles = { ...torrent, piece: 'foam', surface: 'foam' };
+    const things = [...picture(0).things, torrent, foam];
+    const shownWith = (look: LookHook | null) => {
+      const world = new StandInWorld({ ...numbers, tickHz: HZ }, null, look);
+      world.show({ ...picture(0), things, tick: 400 });
+      return world;
+    };
+    const bare = new StandInWorld({ ...numbers, tickHz: HZ });
+    bare.show({ ...picture(0), tick: 400 });
+    const rowOf = (world: StandInWorld) => world.countsOfList().find((row) => row.part === torrent.part);
+    const listed = (world: StandInWorld) => world.standInParts().find((row) => row.part === torrent.part);
+    for (const look of [null, {} as LookHook, { sourceDrawn: () => false } as LookHook]) {
+      const world = shownWith(look);
+      // The row counts both sources and says that none is drawn by a look line; the list of stand-in parts names the part with one thing a source.
+      expect(rowOf(world)).toEqual({ part: torrent.part, unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 2, undrawnSources: 2 });
+      expect(listed(world)).toEqual({ part: torrent.part, unit, pieces: 2 });
+      const said = world.describe();
+      expect(said.standIn).toBe(true);
+      expect(said.standInParts).toContain(torrent.part);
+      expect(said.standIns).toBe((bare.describe().standIns as number) + 2);
+      expect(said.sourcesWithout).toEqual([{ part: torrent.part, piece: null }, { part: torrent.part, piece: 'foam' }]);
+      // Every other row and every other stand-in part is what it is without the sources.
+      expect(world.countsOfList().filter((row) => row.part !== torrent.part)).toEqual(bare.countsOfList());
+      expect(world.standInParts().filter((row) => row.part !== torrent.part)).toEqual(bare.standInParts());
+    }
+    expect(bare.describe().sourcesWithout).toEqual([]);
+  });
+
+  it('reads the part as no stand-in once a look line draws its sources, asks the look of each source as it is handed, and counts the ones it answers false for', () => {
+    const foam: Particles = { ...torrent, piece: 'foam', surface: 'foam' };
+    const things = [...picture(0).things, torrent, foam];
+    const bare = new StandInWorld({ ...numbers, tickHz: HZ });
+    bare.show({ ...picture(0), tick: 400 });
+    const asked: Particles[] = [];
+    const all = new StandInWorld({ ...numbers, tickHz: HZ }, null, { sourceDrawn: (source) => (asked.push(source), true) } as LookHook);
+    all.show({ ...picture(0), things, tick: 400 });
+    // Both drawn by a look line: the row is the row of 4e475c6fc, with no word of an undrawn source, and the part is in no list of stand-ins.
+    expect(all.countsOfList().find((row) => row.part === torrent.part)).toEqual({ part: torrent.part, unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 2 });
+    expect(all.standInParts()).toEqual(bare.standInParts());
+    const said = all.describe();
+    expect(said.standInParts).toEqual(bare.describe().standInParts);
+    expect(said.standIns).toBe(bare.describe().standIns);
+    expect(said.standIn).toBe(bare.describe().standIn);
+    expect(said.sourcesWithout).toEqual([]);
+    expect(asked.length).toBeGreaterThan(0);
+    expect(asked.every((source) => source === torrent || source === foam)).toBe(true);
+    // One of the two drawn: the part is a stand-in still, by the one that is not.
+    const one = new StandInWorld({ ...numbers, tickHz: HZ }, null, { sourceDrawn: (source) => source.surface === 'foam' } as LookHook);
+    one.show({ ...picture(0), things, tick: 400 });
+    expect(one.countsOfList().find((row) => row.part === torrent.part)).toEqual({ part: torrent.part, unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 2, undrawnSources: 1 });
+    expect(one.standInParts().find((row) => row.part === torrent.part)).toEqual({ part: torrent.part, unit, pieces: 1 });
+    expect(one.describe().sourcesWithout).toEqual([{ part: torrent.part, piece: null }]);
+    // A list whose only flagged thing would be an undrawn source is a stand-in's list; with the source drawn it is none.
+    const alone = (look: LookHook | null) => { const world = new StandInWorld({ ...numbers, tickHz: HZ }, null, look); world.show({ ...picture(0), things: [torrent], tick: 400 }); return world.standIn; };
+    expect(alone(null)).toBe(true);
+    expect(alone({ sourceDrawn: () => true } as LookHook)).toBe(false);
+  });
+
+  it('marks the particles of a source no look line draws as a stand-in in the standins view, and leaves a drawn source dim there', () => {
+    const water = numbers.greyWater01;
+    const dim = particlesTintOf(torrent.part, 'standins', water)!;
+    expect(particlesTintOf(torrent.part, 'standins', water, false)).toEqual(dim);
+    const world = new StandInWorld(numbers);
+    world.show(picture(0));
+    const mark = world.tintOf(standInsOf(picture(0).things)[0], 'standins').tint;
+    expect(particlesTintOf(torrent.part, 'standins', water, true)).toEqual(mark);
+    expect(mark).not.toEqual(dim);
+    // Every other view is what it is for a drawn source.
+    for (const view of [null, 'ids', 'colliders', 'water', 'path', 'messages']) expect(particlesTintOf(torrent.part, view, water, true)).toEqual(particlesTintOf(torrent.part, view, water));
   });
 
   it('tells the gathering of frames that particles in the air are a change no ball tells, and that a picture laid again as it was is none', () => {
