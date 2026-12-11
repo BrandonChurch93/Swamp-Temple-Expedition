@@ -1,0 +1,1 @@
+start 12:39:08 AM end 12:40:50 AM MT rc 0; step 5 deg, to 90 deg, places 0.4 m apart, lines 3,1.2,0.75,0.55 m inside, 20 s a walk, variants: far 0.35 near 0,far 1.5 near 0,far 3 near 0,far 3 near 0.025; from minus the most deg

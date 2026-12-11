@@ -1,0 +1,60 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/zz-gap-cone.test.mjs > the cone of headings at the round door's last gap, by node
+body 0.4 m wide; the gap 0.5 m; the rig's heading out 180; a heading of +30 moves him toward the door's side (so the headings below are as turned: plus is toward the door's side); the gap's middle at the door -1.25,-0.15; across 1.00,0.00; inward 0.00,-1.00; 60 ticks a second; a walk ends after 1200 ticks or a second with his feet nowhere new
+far 0.35 near 0 | the side: near end 0.23 m beside the gap's line, 0.20 m inside; far end 2.83 m beside, 0.55 m inside; 2.62 m long, 0.10 m thick, slanted 7.67 degrees from the door's face
+far 0.35 near 0 | line 3 m inside, 0.40 m beside the gap's line (-0.85,-3.15): through at 16 of 37 headings: -75..0
+far 0.35 near 0 | line 3 m inside, 2.00 m beside the gap's line (0.75,-3.15): through at 16 of 37 headings: -75..0
+far 0.35 near 0 | line 3 m inside, 3.60 m beside the gap's line (2.35,-3.15): through at 0 of 37 headings: none
+far 0.35 near 0 | line 3 m inside, 4.00 m beside the gap's line (2.75,-3.15): through at 0 of 37 headings: none
+far 0.35 near 0 | line 1.2 m inside, 0.40 m beside the gap's line (-0.85,-1.35): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | line 1.2 m inside, 0.80 m beside the gap's line (-0.45,-1.35): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | line 1.2 m inside, 1.20 m beside the gap's line (-0.05,-1.35): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | line 1.2 m inside, 1.60 m beside the gap's line (0.35,-1.35): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | line 1.2 m inside, 2.00 m beside the gap's line (0.75,-1.35): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | line 0.75 m inside, 0.40 m beside the gap's line (-0.85,-0.90): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | line 0.75 m inside, 0.80 m beside the gap's line (-0.45,-0.90): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | line 0.75 m inside, 1.20 m beside the gap's line (-0.05,-0.90): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | line 0.75 m inside, 1.60 m beside the gap's line (0.35,-0.90): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | line 0.75 m inside, 2.00 m beside the gap's line (0.75,-0.90): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | line 0.55 m inside, 0.00 m beside the gap's line (-1.25,-0.70): through at 19 of 37 headings: -85..5
+far 0.35 near 0 | line 0.55 m inside, 0.40 m beside the gap's line (-0.85,-0.70): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | line 0.55 m inside, 0.80 m beside the gap's line (-0.45,-0.70): through at 18 of 37 headings: -85..0
+far 0.35 near 0 | IN ALL: through at 151 of 323 walks with the head within 45 degrees of straight; 267 of 629 from -90 to 90; by kind: stands 334, still moving 28, through 267
+far 0.35 near 0 | where he was not through, the most: 151 x stands at beside 2.33 inside 0.74; 37 x stands at beside 3.60 inside 3.00; 37 x stands at beside 4.00 inside 3.00; 29 x stands at beside 2.32 inside 0.74; 23 x stands at beside 2.32 inside 0.73; 11 x stands at beside 2.34 inside 0.74; 5 x stands at beside 2.33 inside 0.73; 4 x stands at beside 2.33 inside 0.75
+far 1.5 near 0 | the side: near end 0.23 m beside the gap's line, 0.20 m inside; far end 2.83 m beside, 1.70 m inside; 3.00 m long, 0.10 m thick, slanted 29.98 degrees from the door's face
+far 1.5 near 0 | line 3 m inside, 0.40 m beside the gap's line (-0.85,-3.15): through at 21 of 37 headings: -75..25
+far 1.5 near 0 | line 3 m inside, 2.00 m beside the gap's line (0.75,-3.15): through at 0 of 37 headings: none
+far 1.5 near 0 | line 3 m inside, 3.60 m beside the gap's line (2.35,-3.15): through at 0 of 37 headings: none
+far 1.5 near 0 | line 3 m inside, 4.00 m beside the gap's line (2.75,-3.15): through at 0 of 37 headings: none
+far 1.5 near 0 | line 1.2 m inside, 0.40 m beside the gap's line (-0.85,-1.35): through at 23 of 37 headings: -85..25
+far 1.5 near 0 | line 1.2 m inside, 0.80 m beside the gap's line (-0.45,-1.35): through at 23 of 37 headings: -85..25
+far 1.5 near 0 | line 1.2 m inside, 1.20 m beside the gap's line (-0.05,-1.35): through at 23 of 37 headings: -85..25
+far 1.5 near 0 | line 0.75 m inside, 0.40 m beside the gap's line (-0.85,-0.90): through at 23 of 37 headings: -85..25
+far 1.5 near 0 | line 0.55 m inside, 0.00 m beside the gap's line (-1.25,-0.70): through at 23 of 37 headings: -85..25
+far 1.5 near 0 | IN ALL: through at 90 of 171 walks with the head within 45 degrees of straight; 136 of 333 from -90 to 90; by kind: stands 185, still moving 12, through 136
+far 1.5 near 0 | where he was not through, the most: 40 x stands at beside 1.54 inside 1.25; 37 x stands at beside 3.60 inside 3.00; 37 x stands at beside 4.00 inside 3.00; 28 x stands at beside 1.55 inside 1.25; 8 x stands at beside 1.82 inside 1.41; 7 x stands at beside 2.29 inside 1.68; 4 x stands at beside 1.83 inside 1.41; 4 x stands at beside 1.83 inside 1.42
+far 3 near 0 | the side: near end 0.23 m beside the gap's line, 0.20 m inside; far end 2.83 m beside, 3.20 m inside; 3.97 m long, 0.10 m thick, slanted 49.09 degrees from the door's face
+far 3 near 0 | line 3 m inside, 0.40 m beside the gap's line (-0.85,-3.15): through at 24 of 37 headings: -75..40
+far 3 near 0 | line 3 m inside, 2.00 m beside the gap's line (0.75,-3.15): through at 0 of 37 headings: none
+far 3 near 0 | line 1.2 m inside, 0.40 m beside the gap's line (-0.85,-1.35): through at 27 of 37 headings: -85..45
+far 3 near 0 | line 0.55 m inside, 0.00 m beside the gap's line (-1.25,-0.70): through at 27 of 37 headings: -85..45
+far 3 near 0 | IN ALL: through at 56 of 76 walks with the head within 45 degrees of straight; 78 of 148 from -90 to 90; by kind: stands 64, still moving 6, through 78
+far 3 near 0 | where he was not through, the most: 19 x stands at beside 1.83 inside 2.43; 12 x stands at beside 0.81 inside 1.26; 11 x stands at beside 0.82 inside 1.26; 8 x stands at beside 1.83 inside 2.42; 8 x stands at beside 2.29 inside 2.96; 1 x stands at beside 0.20 inside 3.00; 1 x still moving at beside 0.20 inside 1.78; 1 x still moving at beside -0.05 inside 0.33
+far 3 near 0.025 | the side: near end 0.21 m beside the gap's line, 0.20 m inside; far end 2.83 m beside, 3.20 m inside; 3.99 m long, 0.10 m thick, slanted 48.81 degrees from the door's face
+far 3 near 0.025 | line 3 m inside, 0.40 m beside the gap's line (-0.85,-3.15): through at 24 of 37 headings: -75..40
+far 3 near 0.025 | line 3 m inside, 2.00 m beside the gap's line (0.75,-3.15): through at 0 of 37 headings: none
+far 3 near 0.025 | line 1.2 m inside, 0.40 m beside the gap's line (-0.85,-1.35): through at 27 of 37 headings: -85..45
+far 3 near 0.025 | line 0.55 m inside, 0.00 m beside the gap's line (-1.25,-0.70): through at 27 of 37 headings: -85..45
+far 3 near 0.025 | IN ALL: through at 56 of 76 walks with the head within 45 degrees of straight; 78 of 148 from -90 to 90; by kind: stands 64, still moving 6, through 78
+far 3 near 0.025 | where he was not through, the most: 23 x stands at beside 0.80 inside 1.26; 17 x stands at beside 1.83 inside 2.44; 10 x stands at beside 1.83 inside 2.43; 6 x stands at beside 2.29 inside 2.96; 2 x stands at beside 2.29 inside 2.97; 1 x stands at beside 0.20 inside 3.00; 1 x still moving at beside 0.20 inside 1.78; 1 x still moving at beside -0.05 inside 0.33
+
+ ✓  others  tests/hands/zz-gap-cone.test.mjs (1 test) 99714ms
+   ✓ the cone of headings at the round door's last gap, by node  99713ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:39:09
+   Duration  101.11s (transform 435ms, setup 0ms, import 1.21s, tests 99.71s, environment 0ms)
+

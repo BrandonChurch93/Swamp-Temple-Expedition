@@ -1,0 +1,22 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/zz-gap-cone.test.mjs > the cone of headings at the round door's last gap, by node
+body 0.4 m wide; the gap 0.5 m; the rig's heading out 180; a heading of +30 moves him toward the door's side (so the headings below are as turned: plus is toward the door's side); the gap's middle at the door -1.25,-0.15; across 1.00,0.00; inward 0.00,-1.00; 60 ticks a second; a walk ends after 1200 ticks or a second with his feet nowhere new
+as it stands | line 1.2 m inside, 1.00 m beside the gap's line (-0.25,-1.35): through at 3 of 7 headings: -60..0
+as it stands | line 1.2 m inside, 2.00 m beside the gap's line (0.75,-1.35): through at 3 of 7 headings: -60..0
+as it stands | IN ALL: through at 4 of 6 walks with the head within 45 degrees of straight; 6 of 14 within 90
+as it stands | where he was not through, the most: 3 x stands at beside 2.33 inside 0.74; 2 x stands at beside 2.29 inside 1.20; 1 x stands at beside 0.21 inside 1.20; 1 x stands at beside 2.32 inside 0.74; 1 x stands at beside 0.20 inside 1.20
+without the side | line 1.2 m inside, 1.00 m beside the gap's line (-0.25,-1.35): through at 2 of 7 headings: -60..-30
+without the side | line 1.2 m inside, 2.00 m beside the gap's line (0.75,-1.35): through at 2 of 7 headings: -60..-30
+without the side | IN ALL: through at 2 of 6 walks with the head within 45 degrees of straight; 4 of 14 within 90
+without the side | where he was not through, the most: 2 x stands at beside 2.55 inside 0.36; 2 x stands at beside 2.29 inside 1.20; 1 x stands at beside 0.21 inside 1.20; 1 x stands at beside 1.00 inside 0.36; 1 x stands at beside 2.53 inside 0.36; 1 x stands at beside 0.20 inside 1.20; 1 x stands at beside 2.00 inside 0.36; 1 x stands at beside 2.54 inside 0.36
+
+ ✓  others  tests/hands/zz-gap-cone.test.mjs (1 test) 2176ms
+   ✓ the cone of headings at the round door's last gap, by node  2174ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:29:47
+   Duration  3.66s (transform 480ms, setup 0ms, import 1.30s, tests 2.18s, environment 0ms)
+

@@ -1,0 +1,109 @@
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/zz-gap-cone.test.mjs > the cone of headings at the round door's last gap, by node
+body 0.4 m wide; the gap 0.5 m; the rig's heading out 180; a heading of +30 moves him toward the door's side (so the headings below are as turned: plus is toward the door's side); the gap's middle at the door -1.25,-0.15; across 1.00,0.00; inward 0.00,-1.00; 60 ticks a second; a walk ends after 1200 ticks or a second with his feet nowhere new
+as it stands | line 1.2 m inside, 0.20 m beside the gap's line (-1.05,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 0.40 m beside the gap's line (-0.85,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 0.60 m beside the gap's line (-0.65,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 0.80 m beside the gap's line (-0.45,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 1.00 m beside the gap's line (-0.25,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 1.20 m beside the gap's line (-0.05,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 1.40 m beside the gap's line (0.15,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 1.60 m beside the gap's line (0.35,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 1.80 m beside the gap's line (0.55,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 2.00 m beside the gap's line (0.75,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 1.2 m inside, 2.20 m beside the gap's line (0.95,-1.35): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 0.20 m beside the gap's line (-1.05,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 0.40 m beside the gap's line (-0.85,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 0.60 m beside the gap's line (-0.65,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 0.80 m beside the gap's line (-0.45,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 1.00 m beside the gap's line (-0.25,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 1.20 m beside the gap's line (-0.05,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 1.40 m beside the gap's line (0.15,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 1.60 m beside the gap's line (0.35,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 1.80 m beside the gap's line (0.55,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 2.00 m beside the gap's line (0.75,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.75 m inside, 2.20 m beside the gap's line (0.95,-0.90): through at 18 of 37 headings: -85..0
+as it stands | line 0.55 m inside, 0.00 m beside the gap's line (-1.25,-0.70): through at 19 of 37 headings: -85..5
+as it stands | line 0.55 m inside, 0.20 m beside the gap's line (-1.05,-0.70): through at 18 of 37 headings: -85..0
+as it stands | line 0.55 m inside, 0.40 m beside the gap's line (-0.85,-0.70): through at 18 of 37 headings: -85..0
+as it stands | line 0.55 m inside, 0.60 m beside the gap's line (-0.65,-0.70): through at 18 of 37 headings: -85..0
+as it stands | line 0.55 m inside, 0.80 m beside the gap's line (-0.45,-0.70): through at 18 of 37 headings: -85..0
+as it stands | IN ALL: through at 271 of 513 walks with the head within 45 degrees of straight; 487 of 999 within 90
+as it stands | where he was not through, the most: 276 x stands at beside 2.33 inside 0.74; 62 x stands at beside 2.32 inside 0.74; 43 x stands at beside 2.32 inside 0.73; 16 x stands at beside 2.34 inside 0.74; 10 x stands at beside 2.33 inside 0.73; 7 x stands at beside 2.29 inside 1.20; 6 x stands at beside 0.20 inside 1.20; 6 x stands at beside 0.18 inside 0.75
+without the side | line 1.2 m inside, 0.20 m beside the gap's line (-1.05,-1.35): through at 17 of 37 headings: -85..-5
+without the side | line 1.2 m inside, 0.40 m beside the gap's line (-0.85,-1.35): through at 17 of 37 headings: -85..-5
+without the side | line 1.2 m inside, 0.60 m beside the gap's line (-0.65,-1.35): through at 17 of 37 headings: -85..-5
+without the side | line 1.2 m inside, 0.80 m beside the gap's line (-0.45,-1.35): through at 17 of 37 headings: -85..-5
+without the side | line 1.2 m inside, 1.00 m beside the gap's line (-0.25,-1.35): through at 17 of 37 headings: -85..-5
+without the side | line 1.2 m inside, 1.20 m beside the gap's line (-0.05,-1.35): through at 17 of 37 headings: -85..-5
+without the side | line 1.2 m inside, 1.40 m beside the gap's line (0.15,-1.35): through at 17 of 37 headings: -85..-5
+without the side | line 1.2 m inside, 1.60 m beside the gap's line (0.35,-1.35): through at 17 of 37 headings: -85..-5
+without the side | line 1.2 m inside, 1.80 m beside the gap's line (0.55,-1.35): through at 17 of 37 headings: -85..-5
+without the side | line 1.2 m inside, 2.00 m beside the gap's line (0.75,-1.35): through at 17 of 37 headings: -85..-5
+without the side | line 1.2 m inside, 2.20 m beside the gap's line (0.95,-1.35): through at 17 of 37 headings: -85..-5
+without the side | line 0.75 m inside, 0.20 m beside the gap's line (-1.05,-0.90): through at 17 of 37 headings: -85..-5
+without the side | line 0.75 m inside, 0.40 m beside the gap's line (-0.85,-0.90): through at 17 of 37 headings: -85..-5
+without the side | line 0.75 m inside, 0.60 m beside the gap's line (-0.65,-0.90): through at 17 of 37 headings: -85..-5
+without the side | line 0.75 m inside, 0.80 m beside the gap's line (-0.45,-0.90): through at 17 of 37 headings: -85..-5
+without the side | line 0.75 m inside, 1.00 m beside the gap's line (-0.25,-0.90): through at 17 of 37 headings: -85..-5
+without the side | line 0.75 m inside, 1.20 m beside the gap's line (-0.05,-0.90): through at 17 of 37 headings: -85..-5
+without the side | line 0.75 m inside, 1.40 m beside the gap's line (0.15,-0.90): through at 17 of 37 headings: -85..-5
+without the side | line 0.75 m inside, 1.60 m beside the gap's line (0.35,-0.90): through at 17 of 37 headings: -85..-5
+without the side | line 0.75 m inside, 1.80 m beside the gap's line (0.55,-0.90): through at 17 of 37 headings: -85..-5
+without the side | line 0.75 m inside, 2.00 m beside the gap's line (0.75,-0.90): through at 17 of 37 headings: -85..-5
+without the side | line 0.75 m inside, 2.20 m beside the gap's line (0.95,-0.90): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 0.00 m beside the gap's line (-1.25,-0.70): through at 19 of 37 headings: -85..5
+without the side | line 0.55 m inside, 0.20 m beside the gap's line (-1.05,-0.70): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 0.40 m beside the gap's line (-0.85,-0.70): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 0.60 m beside the gap's line (-0.65,-0.70): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 0.80 m beside the gap's line (-0.45,-0.70): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 1.00 m beside the gap's line (-0.25,-0.70): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 1.20 m beside the gap's line (-0.05,-0.70): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 1.40 m beside the gap's line (0.15,-0.70): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 1.60 m beside the gap's line (0.35,-0.70): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 1.80 m beside the gap's line (0.55,-0.70): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 2.00 m beside the gap's line (0.75,-0.70): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 2.20 m beside the gap's line (0.95,-0.70): through at 17 of 37 headings: -85..-5
+without the side | line 0.55 m inside, 2.40 m beside the gap's line (1.15,-0.70): through at 16 of 37 headings: -85..-10
+without the side | IN ALL: through at 316 of 665 walks with the head within 45 degrees of straight; 596 of 1295 within 90
+without the side | where he was not through, the most: 137 x stands at beside 2.55 inside 0.36; 119 x stands at beside 2.54 inside 0.35; 118 x stands at beside 2.55 inside 0.35; 103 x stands at beside 2.54 inside 0.36; 53 x stands at beside 2.53 inside 0.35; 32 x stands at beside 2.55 inside 0.37; 21 x stands at beside 2.53 inside 0.36; 7 x stands at beside 2.29 inside 1.20
+the side and its mirror | line 1.2 m inside, 0.20 m beside the gap's line (-1.05,-1.35): through at 5 of 37 headings: -20..0
+the side and its mirror | line 1.2 m inside, 0.40 m beside the gap's line (-0.85,-1.35): through at 5 of 37 headings: -20..0
+the side and its mirror | line 1.2 m inside, 0.60 m beside the gap's line (-0.65,-1.35): through at 8 of 37 headings: -35..0
+the side and its mirror | line 1.2 m inside, 0.80 m beside the gap's line (-0.45,-1.35): through at 9 of 37 headings: -40..0
+the side and its mirror | line 1.2 m inside, 1.00 m beside the gap's line (-0.25,-1.35): through at 9 of 37 headings: -40..0
+the side and its mirror | line 1.2 m inside, 1.20 m beside the gap's line (-0.05,-1.35): through at 10 of 37 headings: -45..0
+the side and its mirror | line 1.2 m inside, 1.40 m beside the gap's line (0.15,-1.35): through at 9 of 37 headings: -40..0
+the side and its mirror | line 1.2 m inside, 1.60 m beside the gap's line (0.35,-1.35): through at 10 of 37 headings: -45..0
+the side and its mirror | line 1.2 m inside, 1.80 m beside the gap's line (0.55,-1.35): through at 9 of 37 headings: -40..0
+the side and its mirror | line 1.2 m inside, 2.00 m beside the gap's line (0.75,-1.35): through at 10 of 37 headings: -45..0
+the side and its mirror | line 1.2 m inside, 2.20 m beside the gap's line (0.95,-1.35): through at 8 of 37 headings: -35..0
+the side and its mirror | line 0.75 m inside, 0.20 m beside the gap's line (-1.05,-0.90): through at 6 of 37 headings: -25..0
+the side and its mirror | line 0.75 m inside, 0.40 m beside the gap's line (-0.85,-0.90): through at 9 of 37 headings: -40..0
+the side and its mirror | line 0.75 m inside, 0.60 m beside the gap's line (-0.65,-0.90): through at 10 of 37 headings: -45..0
+the side and its mirror | line 0.75 m inside, 0.80 m beside the gap's line (-0.45,-0.90): through at 9 of 37 headings: -40..0
+the side and its mirror | line 0.75 m inside, 1.00 m beside the gap's line (-0.25,-0.90): through at 10 of 37 headings: -45..0
+the side and its mirror | line 0.75 m inside, 1.20 m beside the gap's line (-0.05,-0.90): through at 10 of 37 headings: -45..0
+the side and its mirror | line 0.75 m inside, 1.40 m beside the gap's line (0.15,-0.90): through at 10 of 37 headings: -45..0
+the side and its mirror | line 0.75 m inside, 1.60 m beside the gap's line (0.35,-0.90): through at 10 of 37 headings: -45..0
+the side and its mirror | line 0.75 m inside, 1.80 m beside the gap's line (0.55,-0.90): through at 10 of 37 headings: -45..0
+the side and its mirror | line 0.75 m inside, 2.00 m beside the gap's line (0.75,-0.90): through at 10 of 37 headings: -45..0
+the side and its mirror | line 0.75 m inside, 2.20 m beside the gap's line (0.95,-0.90): through at 10 of 37 headings: -45..0
+the side and its mirror | line 0.55 m inside, 0.00 m beside the gap's line (-1.25,-0.70): through at 3 of 37 headings: -5..5
+the side and its mirror | line 0.55 m inside, 0.20 m beside the gap's line (-1.05,-0.70): through at 8 of 37 headings: -35..0
+the side and its mirror | line 0.55 m inside, 0.40 m beside the gap's line (-0.85,-0.70): through at 10 of 37 headings: -45..0
+the side and its mirror | line 0.55 m inside, 0.60 m beside the gap's line (-0.65,-0.70): through at 8 of 37 headings: -35..0
+the side and its mirror | line 0.55 m inside, 0.80 m beside the gap's line (-0.45,-0.70): through at 10 of 37 headings: -45..0
+the side and its mirror | IN ALL: through at 235 of 513 walks with the head within 45 degrees of straight; 235 of 999 within 90
+the side and its mirror | where he was not through, the most: 276 x stands at beside 2.33 inside 0.74; 62 x stands at beside 2.32 inside 0.74; 43 x stands at beside 2.32 inside 0.73; 40 x stands at beside -0.04 inside 0.33; 36 x stands at beside -0.05 inside 0.35; 35 x stands at beside -0.04 inside 0.34; 30 x stands at beside -0.03 inside 0.31; 27 x stands at beside -0.04 inside 0.32
+
+ ✓  others  tests/hands/zz-gap-cone.test.mjs (1 test) 233174ms
+   ✓ the cone of headings at the round door's last gap, by node  233172ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:30:02
+   Duration  234.36s (transform 425ms, setup 0ms, import 1.01s, tests 233.17s, environment 0ms)
+

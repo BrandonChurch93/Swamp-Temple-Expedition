@@ -1,0 +1,1 @@
+start 12:36:28 AM end 12:38:58 AM MT rc 0; step 1 deg, to 12 deg, places 0.4 m apart, lines 1.2,0.75,0.55 m inside, 60 s a walk, variants: as it stands,without the side; from -3 deg

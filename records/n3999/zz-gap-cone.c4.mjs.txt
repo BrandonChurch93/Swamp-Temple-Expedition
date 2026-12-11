@@ -1,0 +1,185 @@
+// A scratch of the hands (git-ignored; laid in tests/hands for one run and moved out after), for the deputy's
+// note n3999: by node, numbers only. From places before the round door, in the state in which the door follows
+// the walker, a walker who walks where his head looks (the move forward, his head turned by a heading) is stepped
+// by the walk itself; which headings bring him through the gap and which leave him standing. The set-up is that
+// of src/scenes/escape/gap.test.ts (its `stateAt`, its lines before the door); nothing under src is written.
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { it } from 'vitest';
+import { DesktopDevice } from '../../src/capture/desktop.ts';
+import { bottomOf, gapOrDepth, topOf } from '../../src/walk/geometry.ts';
+import { desktopNumbersOf } from '../../src/walk/person.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState } from '../../src/walk/state.ts';
+import { thingOf } from '../../src/scenes/area.ts';
+import { gapPoint, insideM, shutRows, UNIT as GATE } from '../../src/scenes/gate/system.ts';
+import { slotAt } from '../../src/scenes/logrun/blockout.ts';
+import { systems } from '../../src/scenes/systems.ts';
+import { GAP_STEER, mechanism, system, UNIT } from '../../src/scenes/escape/system.ts';
+
+const ROOT = resolve(__dirname, '../..');
+const sources = readWalkSources(ROOT);
+const seed = sources.config.seed;
+const half = sources.config.walk.bodyWidthM / 2;
+const hz = sources.config.clock.tickHz;
+const OUT = process.env.CONE_OUT;
+const STEP_DEG = Number(process.env.CONE_STEP_DEG);
+const MOST_DEG = Number(process.env.CONE_MOST_DEG);
+const FROM_DEG = process.env.CONE_FROM_DEG === undefined ? -MOST_DEG : Number(process.env.CONE_FROM_DEG);
+const APART_M = Number(process.env.CONE_APART_M);
+const LINES_IN_M = process.env.CONE_LINES.split(',').map(Number);
+const MOST_TICKS = Number(process.env.CONE_SECONDS) * hz;
+const VARIANTS = (process.env.CONE_VARIANTS ?? 'as it stands,without the side').split(',');
+
+/** The systems with the escape's moving shapes changed by a function of the side's shape (null: no side). */
+const withSide = (change) => systems.map((s) => (s.name !== system.name ? s : { ...s, moving: (slot, tick, w) => { const m = s.moving(slot, tick, w); return { ...m, shapes: m.shapes.flatMap((x) => (x.id !== GAP_STEER ? [x] : change(x))) }; } }));
+const worldAsIs = makeWorld(sources, systems);
+const follows = shutRows(worldAsIs).follows;
+const g = gapPoint(sources, 0);
+const g1 = gapPoint(sources, 1);
+const inward = [g1[0] - g[0], g1[2] - g[2]];
+const door = thingOf(sources, GATE, 'door');
+const side = Math.sign(-inward[1] * (door.centre[0] - g[0]) + inward[0] * (door.centre[2] - g[2])) || 1;
+const across = [-inward[1] * side, inward[0] * side];
+const besideM = (p) => (p[0] - g[0]) * across[0] + (p[2] - g[2]) * across[1];
+
+/** The side mirrored in the line through the gap's middle: the same box on the jamb's side. */
+const mirrored = (x) => {
+  const c = x.shape.centre;
+  const b = besideM(c);
+  return { ...x, id: `${x.id}.mirrored`, shape: { ...x.shape, centre: [c[0] - 2 * b * across[0], c[1], c[2] - 2 * b * across[1]], turnYDeg: -x.shape.turnYDeg } };
+};
+/** The ends of the side's box in the plan, from its centre, its length and its turn (as the source turns it: atan2(-dz, dx)). */
+const endsOf = (shape) => {
+  const t = (shape.turnYDeg * Math.PI) / 180;
+  const u = [Math.cos(t), -Math.sin(t)];
+  const a = [shape.centre[0] - (u[0] * shape.size[0]) / 2, shape.centre[2] - (u[1] * shape.size[0]) / 2];
+  const b = [shape.centre[0] + (u[0] * shape.size[0]) / 2, shape.centre[2] + (u[1] * shape.size[0]) / 2];
+  return Math.abs(besideM([a[0], 0, a[1]])) < Math.abs(besideM([b[0], 0, b[1]])) ? { near: a, far: b } : { near: b, far: a };
+};
+/** The side with its far end `farIn` m before where its near end stands (deeper into the temple), and its near end `nearBy` m nearer the gap's line. */
+const slanted = (farIn, nearBy) => (x) => {
+  const { near, far } = endsOf(x.shape);
+  const n = [near[0] - across[0] * nearBy, near[1] - across[1] * nearBy];
+  const f = [far[0] + inward[0] * (farIn - ((far[0] - near[0]) * inward[0] + (far[1] - near[1]) * inward[1])), far[1] + inward[1] * (farIn - ((far[0] - near[0]) * inward[0] + (far[1] - near[1]) * inward[1]))];
+  const d = [f[0] - n[0], f[1] - n[1]];
+  return [{ ...x, shape: { ...x.shape, centre: [(n[0] + f[0]) / 2, x.shape.centre[1], (n[1] + f[1]) / 2], size: [Math.hypot(d[0], d[1]), x.shape.size[1], x.shape.size[2]], turnYDeg: (Math.atan2(-d[1], d[0]) * 180) / Math.PI } }];
+};
+let sideAsIs = null;
+const worlds = {
+  'as it stands': worldAsIs,
+  'without the side': makeWorld(sources, withSide(() => [])),
+  'the side and its mirror': makeWorld(sources, withSide((x) => [x, mirrored(x)])),
+};
+// A variant named `far F near B`: the side's far end F m deeper than its near end, its near end B m nearer the gap's line.
+for (const name of VARIANTS) {
+  const m = /^far ([0-9.]+) near ([0-9.-]+)$/.exec(name);
+  if (m) worlds[name] = makeWorld(sources, withSide((x) => { sideAsIs = x; return slanted(Number(m[1]), Number(m[2]))(x); }));
+  // A variant named `number N`: the sources as they are but `units.escape.build.gapSteerInM` N, the systems as they are.
+  const n = /^number ([0-9.]+)$/.exec(name);
+  if (n) {
+    const units = sources.config.units;
+    worlds[name] = makeWorld({ ...sources, config: { ...sources.config, units: { ...units, [UNIT]: { ...units[UNIT], build: { ...units[UNIT].build, gapSteerInM: Number(n[1]) } } } } }, systems);
+  }
+}
+
+function stateAt(p, yawDeg, w) {
+  const base = makeState(w, seed, UNIT);
+  const tools = Object.fromEntries(Object.keys(base.walker.table.tools).map((t) => [t, base.walker.table.tools[t]]));
+  return { ...base, walker: { ...base.walker, rig: { p: [...p], yawDeg }, feet: [...p], table: { ...base.walker.table, at: follows, tools } }, slots: { ...base.slots, [UNIT]: slotAt(mechanism, w, seed, follows) } };
+}
+/** The inputs of one tick: the desktop's own at rest, the move forward, the head turned about the upright by a heading. */
+function inputsOf(state, headDeg) {
+  const device = new DesktopDevice(desktopNumbersOf(worldAsIs));
+  if (state.walker.grip.main) device.press(0);
+  if (state.walker.grip.other) device.press(2);
+  device.key('KeyW', true);
+  const got = device.take();
+  const a = (headDeg * Math.PI) / 360;
+  return { ...got, head: { p: got.head.p, q: [0, Math.sin(a), 0, Math.cos(a)] }, move: { forward: 1, right: 0, run: false }, turnDeg: 0 };
+}
+/** The rig's heading that takes him out toward the door with his head straight: the one of four that takes him farthest out in ten ticks. */
+const yawOut = [0, 90, 180, 270].map((yawDeg) => {
+  let state = stateAt(gapPoint(sources, 3), yawDeg, worlds['without the side']);
+  const inputs = inputsOf(state, 0);
+  for (let i = 0; i < 10; i++) state = stepState(worlds['without the side'], state, inputs).state;
+  return { yawDeg, inM: insideM(sources, state.walker.feet) };
+}).sort((a, b) => a.inM - b.inM)[0].yawDeg;
+
+function shapesOf(state, w) {
+  return [...w.ground.solids.map((s) => ({ id: s.id ?? s.name ?? 'ground', shape: s.shape })), ...w.systems.flatMap((s) => (s.moving?.(state.slots[s.name], state.tick, w)?.shapes ?? []).filter((m) => m.solid).map((m) => ({ id: m.id, shape: m.shape })))];
+}
+function free(p, w) {
+  const state = stateAt(p, yawOut, w);
+  return shapesOf(state, w).every(({ shape: s }) => topOf(s) <= p[1] + sources.config.walk.build.stepRiseM || bottomOf(s) >= p[1] + sources.config.walk.eyeHeightM || gapOrDepth(s, p[0], p[2]) >= half);
+}
+/** The move forward from a place with his head turned: through, set back, or where he stood at the end. */
+function walk(p, headDeg, w) {
+  let state = stateAt(p, yawOut, w);
+  const inputs = inputsOf(state, headDeg);
+  let first = null;
+  let was = [...state.walker.feet];
+  for (let i = 1; i <= MOST_TICKS; i++) {
+    const stepped = stepState(w, state, inputs);
+    state = stepped.state;
+    if (i === 1) first = [state.walker.feet[0] - p[0], state.walker.feet[2] - p[2]];
+    if (stepped.events.some((e) => e.kind === 'setBack')) return { how: 'set back', ticks: i, ends: [...state.walker.feet], first };
+    if (state.walker.table.at !== follows) return { how: 'through', ticks: i, ends: [...state.walker.feet], first };
+    if (i % hz === 0) {
+      // A second with his feet nowhere new: he stands (the walk has no memory that could move him later).
+      if (Math.hypot(state.walker.feet[0] - was[0], state.walker.feet[2] - was[2]) === 0) return { how: 'stands', ticks: i, ends: [...state.walker.feet], first, state };
+      was = [...state.walker.feet];
+    }
+  }
+  return { how: 'still moving', ticks: MOST_TICKS, ends: [...state.walker.feet], first, state };
+}
+const f2 = (v) => Number(v).toFixed(2);
+const ranges = (list) => {
+  const out = [];
+  for (const d of list) { const last = out[out.length - 1]; if (last && d - last[1] === STEP_DEG) last[1] = d; else out.push([d, d]); }
+  return out.map(([a, b]) => (a === b ? `${a}` : `${a}..${b}`)).join(' ') || 'none';
+};
+
+it('the cone of headings at the round door\'s last gap, by node', () => {
+  const rows = ['world\tline inside m\tbeside the gap\'s line m\tx\tz\thead deg (plus: toward the door\'s side)\thow\tticks\tends x\tends z\tends beside m\tends inside m'];
+  // The sign of a heading: plus where the first tick of it moves him toward the door's side of the gap.
+  const probe = walk(gapPoint(sources, 3), 30, worlds['without the side']);
+  const sign = Math.sign(probe.first[0] * across[0] + probe.first[1] * across[1]) || 1;
+  console.log(`body ${2 * half} m wide; the gap ${sources.config.units[GATE].build.shut.gapM} m; the rig's heading out ${yawOut}; a heading of +30 moves him ${sign > 0 ? 'toward the door\'s side' : 'toward the jamb\'s side'} (so the headings below are ${sign > 0 ? 'as turned' : 'turned over'}: plus is toward the door's side); the gap's middle at the door ${f2(g[0])},${f2(g[2])}; across ${across.map(f2)}; inward ${inward.map(f2)}; ${hz} ticks a second; a walk ends after ${MOST_TICKS} ticks or a second with his feet nowhere new`);
+  const headings = [];
+  for (let d = FROM_DEG; d <= MOST_DEG; d += STEP_DEG) headings.push(d);
+  for (const name of VARIANTS) {
+    const w = worlds[name];
+    const totals = { quarter: [0, 0], half: [0, 0] };
+    const stood = new Map();
+    const kinds = {};
+    const sideNow = shapesOf(stateAt(gapPoint(sources, 3), yawOut, w), w).find((x) => x.id === GAP_STEER);
+    const e = sideNow ? endsOf(sideNow.shape) : null;
+    if (e) console.log(`${name} | the side: near end ${f2(besideM([e.near[0], 0, e.near[1]]))} m beside the gap's line, ${f2(insideM(sources, [e.near[0], 0, e.near[1]]))} m inside; far end ${f2(besideM([e.far[0], 0, e.far[1]]))} m beside, ${f2(insideM(sources, [e.far[0], 0, e.far[1]]))} m inside; ${f2(sideNow.shape.size[0])} m long, ${f2(sideNow.shape.size[2])} m thick, slanted ${Math.abs((Math.atan2((e.far[0] - e.near[0]) * inward[0] + (e.far[1] - e.near[1]) * inward[1], (e.far[0] - e.near[0]) * across[0] + (e.far[1] - e.near[1]) * across[1]) * 180) / Math.PI).toFixed(2)} degrees from the door's face`);
+    // A place counts where it lies on the temple's side of the side's line (a walker comes from there).
+    const deep = gapPoint(sources, 8);
+    const sideOf = (p) => (e ? Math.sign((p[0] - e.near[0]) * (e.far[1] - e.near[1]) - (p[2] - e.near[1]) * (e.far[0] - e.near[0])) : 0);
+    for (const inM of LINES_IN_M) {
+      const on = gapPoint(sources, inM);
+      for (let k = Math.round(-0.4 / APART_M); k <= Math.round(4 / APART_M); k++) {
+        const p = [on[0] + across[0] * APART_M * k, on[1], on[2] + across[1] * APART_M * k];
+        if (!free(p, w)) continue;
+        if (e && besideM(p) > besideM([e.near[0], 0, e.near[1]]) && sideOf(p) !== sideOf(deep)) continue;
+        const through = [];
+        for (const d of headings) {
+          const r = walk(p, d * sign, w);
+          rows.push([name, inM, f2(besideM(p)), f2(p[0]), f2(p[2]), d, r.how, r.ticks, f2(r.ends[0]), f2(r.ends[2]), f2(besideM(r.ends)), f2(insideM(sources, r.ends))].join('\t'));
+          kinds[r.how] = (kinds[r.how] ?? 0) + 1;
+          if (r.how === 'through') through.push(d);
+          else { const key = `${r.how} at beside ${f2(besideM(r.ends))} inside ${f2(insideM(sources, r.ends))}`; stood.set(key, (stood.get(key) ?? 0) + 1); }
+          if (Math.abs(d) <= 45) { totals.quarter[1] += 1; if (r.how === 'through') totals.quarter[0] += 1; }
+          totals.half[1] += 1; if (r.how === 'through') totals.half[0] += 1;
+        }
+        console.log(`${name} | line ${inM} m inside, ${f2(besideM(p))} m beside the gap's line (${f2(p[0])},${f2(p[2])}): through at ${through.length} of ${headings.length} headings: ${ranges(through)}`);
+      }
+    }
+    console.log(`${name} | IN ALL: through at ${totals.quarter[0]} of ${totals.quarter[1]} walks with the head within 45 degrees of straight; ${totals.half[0]} of ${totals.half[1]} from ${FROM_DEG} to ${MOST_DEG}; by kind: ${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(', ')}`);
+    console.log(`${name} | where he was not through, the most: ${[...stood.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `${n} x ${k}`).join('; ')}`);
+  }
+  writeFileSync(OUT, `${rows.join('\n')}\n`);
+}, 3000000);
