@@ -1,0 +1,17 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-lock-check)
+HEAD: 54d011a8ccbca5ef89660e7450195ff91ed58fa0
+TIME: 6:43:04 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/tools/lockcheck.test.mjs
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/lockcheck.test.mjs (14 tests) 617ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  01:43:06
+   Duration  900ms (transform 74ms, setup 0ms, import 100ms, tests 617ms, environment 0ms)
+
+---- end of output
+RC: 0

@@ -1,0 +1,94 @@
+A CHECK THAT REFUSES A FOLDER WHICH NAMES THE MOUSE LOCK
+tools_builder, for the deputy's note n3820 (6:38 PM MT, Dec 10, 2026; the lead's order lead-1836, point 5).
+Written 6:44 PM MT. Labels: MEASURED (read from a run of mine, raw log beside this paper in
+play/raw-lock-check/), STATED (read in a file, or reasoned), UNKNOWN, NOT RUN.
+
+THE HAND-IN
+Branch agent/tools-lock-check, head 54d011a8ccbca5ef89660e7450195ff91ed58fa0, pushed. Cut from main c636f3d40
+(batch 38); main's head was still c636f3d40 when the branch was pushed (6:43 PM MT), so there was nothing to
+merge. One commit of mine. Nothing lands by me.
+What a player gains: nothing he sees. What the publish gains: a folder that names the mouse lock is refused by
+one command before it is published, with the files named, instead of by the hosting's own check or by luck.
+
+THE COMMAND
+  npm run lockcheck -- --folder <path>          (the same: node tools/lockcheck.mjs --folder <path>)
+It ends with 0 where the folder is passed and with 1 where it is refused, where no folder is named, or where
+the path is no folder. It reads the folder as it lies. It builds nothing, opens no page and no address, and
+writes nothing. On the built site (697 files, 338 MB) it takes under a second (MEASURED, 0.7 s).
+There is no --working flag: the check is the same for any folder, since a folder for the publish must name no
+lock whatever build made it.
+
+WHAT IT READS
+- lock.names: every file of the folder, of any kind, read whole, a byte to a letter. A file fails where it holds
+  "pointerlock" in any case of letters: requestPointerLock, pointerLockElement, exitPointerLock,
+  pointerlockchange, pointerlockerror, and any longer word that holds it (onpointerlockchange,
+  mozRequestPointerLock). Each such file is named with the names as written there and how often.
+- lock.packed: a file ending .gz .br .zst .zip .tgz .7z is not read inside; the line reads UNKNOWN and the
+  folder is refused (nothing passes by silence). The built site has none.
+- site.total, site.limits, site.largest, site.firstLoad: hostcheck's own lines (tools/lib/hostcheck-core.mjs,
+  siteLines), on the folder's files: files and bytes against budgets.site.totalMb (400), the largest file
+  against budgets.site.largestFileMb and repo.hostedFileMaxMb (10 and 10), the first load against
+  budgets.site.firstLoadMb (25). A line that fails refuses the folder too. hostcheck's line on the sound packs
+  is left to hostcheck.
+
+THE FILES (4; hostcheck is not changed, since a check changed is the lead's)
+  tools/lockcheck.mjs              the command: walks the folder, prints the lines, ends with 0 or 1
+  tools/lib/lockcheck-core.mjs     the measuring, plain functions on data: lockNames, lockLines, folderLines,
+                                   lockcheckEnd
+  tests/tools/lockcheck.test.mjs   the case, 14 tests
+  package.json                     one line added: "lockcheck": "node tools/lockcheck.mjs"
+
+THE CASE (tests/tools/lockcheck.test.mjs, 14 tests)
+- The names in a text: each of the five names found as written with its count; any case of letters and inside a
+  longer word; none in a text without it, none in "pointer-lock", "pointer_lock" or the two words apart.
+- A folder held in memory: passed where no file names it and the files fit; refused where one script names it,
+  that file named and the others not; a page and a paper named as well as a script; a packed file UNKNOWN and
+  refused; refused where a file is over the largest hosted file; refused where the whole is over the budget.
+- The command itself on folders made under out/work/test-lockcheck/ (removed after): rc 1 on a folder whose
+  script names the lock, the file named; rc 0 on the same folder without that script, its files and bytes said;
+  the name found in a file that is no text, three folders deep; rc 1 with the reason where no folder is named
+  or the path is no folder; nothing written into the folder read; the npm script names the tool.
+- A broken copy (the word matched in one case of letters only): 4 of the 14 fail, rc 1. Restored byte for byte
+  (MEASURED; not in the raw logs, the copy was never committed).
+
+THE RUNS AT THE HEAD (MEASURED; play/raw-lock-check/, each with WHO, HEAD, TIME, COMMAND, RC)
+  1 npx tsc --noEmit -p .                              RC 0
+  2 node tools/parts.mjs --check                       RC 1  on my sparse tree: the same 2 faults under "roots"
+                                                             as before my work, the output byte for byte the
+                                                             same as on main's own files (the deputy's run on
+                                                             the whole tree is the one that counts)
+  3 npx vitest run tests/tools/lockcheck.test.mjs      RC 0  14 of 14
+  4 npx vitest run tests/tools/hostcheck.test.mjs      RC 0  18 of 18
+  5 npx vitest run tests/tools/site-head.test.mjs      RC 0  10 of 10
+  6 npm run lockcheck -- --folder dist                 RC 1  the plain build (npm run build, built at b11e90a00,
+                                                             the hint line's head): REFUSED, 1 of 697 files:
+                                                             assets/interface-CWQYrNq-.js (pointerLockElement x1,
+                                                             pointerlockerror x2, requestPointerLock x1)
+  7 npm run build -- --mode working                    RC 0  into dist/, in place of the plain build
+  8 npm run lockcheck -- --folder dist                 RC 0  the working build: passed, none of 697 files;
+                                                             697 files, 354,440,716 bytes (338.021 MB) of 400;
+                                                             largest models/boardwalk/swamp-trunk-bark.colour.png
+                                                             8.734 MB of 10; first load 3.624 MB of 25
+A second reading of the working build by another tool (rg -ail pointerlock dist): 0 files (MEASURED).
+
+POINT 3: DOES hostcheck -- --mode working ALREADY REFUSE SUCH A FOLDER?
+No, by its lines (STATED; hostcheck NOT RUN by me, as before).
+- tools/hostcheck.mjs takes no folder: it builds, then walks dist/ of the tree it stands in. --mode working
+  only makes that build the working one (vite.config.ts, WORKING_MODE, where mouse-free.ts stands for
+  mouse-held.ts). A folder made elsewhere, or made plain, is never put before it.
+- No line of tools/hostcheck.mjs or of tools/lib/hostcheck-core.mjs reads a file for the lock: its lines are
+  site.page, site.total, site.limits, site.largest, site.firstLoad, site.packs and the headset feature's.
+- What does look for the name today: tests/core/site.test.mjs ("the build for the working address"), which
+  builds mode working itself and counts the names in its own built scripts, pages and styles. It is a test of
+  the build, not of a folder handed to it; and it reads .js .mjs .html .css only.
+
+LIMITS, PLAINLY
+- Only what is written in a file is found. A name a script puts together as it runs ("pointer" + "Lock") is
+  not seen (STATED). The plain build writes the names whole (MEASURED); whether a script of either build also
+  puts one together is not measured.
+- What exactly the hosting's own check reads is UNKNOWN to me: this check is stricter than the names the note
+  lists (any word holding "pointerlock", in any file of any kind), not a copy of the hosting's rule. A folder
+  passed here can still be refused there for another reason.
+- The first-load line is hostcheck's reading of the built files, not a browser's.
+- The check is not wired into npm run build, hostcheck or the gate: it runs where it is called. Wiring it in
+  would change a check, which is the lead's.
