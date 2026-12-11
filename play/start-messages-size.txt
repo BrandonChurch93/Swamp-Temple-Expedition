@@ -1,0 +1,34 @@
+THE TWO START MESSAGES THE LOOK CHECK CALLED TINY: WHOSE THEY ARE, THEIR SIZE AND PLACE, BY CODE
+tools_builder, for the deputy's note n3906 (9:42 PM MT, Dec 10, 2026). Written 9:44 PM MT. Nothing changed.
+Labels: MEASURED (a run of mine by code on a page: play/start-messages-size.mjs, on a working build of
+agent/tools-hint-keys 2d7c9f16c, which holds main 9ebc9653a; no picture taken or opened), STATED (read in a file).
+
+WHOSE
+Not the tells of batch 55. STATED: at the start the page's line shows ONE sentence, the keys' tell, and it
+stands at the top of the page, not near the centre: index.html line 18, #hint { position: fixed; left: 50%;
+top: 24px; font: 16px/1.4 system-ui; padding: 8px 14px; background: rgba(0,0,0,0.7) }, no config key.
+MEASURED earlier at 1280x720: its box is [425,24,855,62], 430 px wide, 38 px high, on a dark panel.
+The two are the pick-up messages of the world, "Take the machete." and "Take the lantern."
+(config/showcase.json messages.items[].take): placed by the hands (src/hands/messages.ts, takeWords, line
+143), drawn by the engine's letters (src/core/words.ts). MEASURED: at tick 1 state.slots.hands.messages shows
+exactly these two, floats "beside", and info.scene.words is 2.
+
+SIZE AND PLACE, BY CODE
+They are not page elements and have no px of a style: they float in the world. STATED: config/showcase.json
+engine.wordsLetterHeightM 0.035 (line 51: a capital is 3.5 cm high in the world); messages.readDistanceM 1.5
+(line 2071); messages.fixedToScreen false (line 2073); messages.floats "in the world near the thing, turned to
+the walker, sized to read at readDistanceM" (line 2074). src/capture/interface.ts line 794 gives the page's
+own figure: capitalPxAtReadDistance = 21.3 px at 1280 wide (view 70 degrees wide, formats.captureFovDegrees).
+MEASURED, live desktop, 1280x720, from the head's place and the messages' places in the state:
+  tick 1 (the boat far out):     head z 75.58; the two lines 11.23 m and 11.32 m ahead; a capital 2.8 px high
+  tick 621 (the boat glided in): head z 67.61; 3.33 m and 3.41 m ahead; a capital 9.6 px and 9.4 px high
+  at 1.5 m (the reading distance): 21.3 px
+Both stand straight ahead of the boat (head x 3.10; lines at x 3.42 and 3.14; y 0.67 and 0.15 against the
+head's 0.55), so they lie near the centre of the view.
+
+BY DESIGN?
+STATED: the place and the size in the world are meant, by the config's own sentences (the planner's call,
+Dec 1, 2026: in the world, never fixed to the screen, sized to read at 1.5 m). That they are 3 px high when
+the page opens follows from the boat starting 11 m out; no line of the config or the hands says they should
+read from there, and none makes them larger from afar. So: tiny at the start is a consequence of the design,
+not a fault of the drawing; whether it is wanted is the lead's.
