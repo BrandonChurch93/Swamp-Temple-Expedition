@@ -8,9 +8,9 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
 1. **One file.** `src/<folder>/systems.ts` exports `systems: readonly System[]` and nothing else is looked for:
    `contract.ts` 26 to 37 (`WHAT ANOTHER FOLDER WRITES`). The walk gathers scenes, then hands, then creatures, and
    steps them in that order. The file runs under `npm run walk` with no page: it imports no three.js and no drawing.
-2. **A system.** `contract.ts` 284 to 297 (`System`): `name`, `ground`, `make`, `step`, `moving`, `putBack`.
+2. **A system.** `contract.ts` 291 to 304 (`System`): `name`, `ground`, `make`, `step`, `moving`, `putBack`.
    `make` and `step` are pure; chance comes from `stream()` only: `contract.ts` 39 to 46 (`THE RULES OF A SYSTEM`).
-3. **A slot.** `contract.ts` 212 to 213 (`Slots`). A system's `name` is its slot: a unit's id, a creature's key. Its type is
+3. **A slot.** `contract.ts` 219 to 220 (`Slots`). A system's `name` is its slot: a unit's id, a creature's key. Its type is
    yours, declared beside your system, plain data. Others read it with `slotOf<YourSlot>(state, name)` of `state.ts`.
 4. **The colliders.** `contract.ts` 120 to 131 (`Ground`), from `ground(sources)`, once, in metres, in the layout's frame:
    - `floors`: `contract.ts` 87 to 102 (`Floor`). The top of a shape is a floor. The walker cannot go where no floor
@@ -31,21 +31,21 @@ For the builders of `src/scenes/`, `src/hands/` and `src/creatures/`. Written by
      `sideroom.cell` (one shape, five places). Heart: `heart.chamber`, `heart.altar`.
    - escape: `escape.heart`, `escape.flooded`, `escape.roots`, `escape.logrun`, `escape.flight`, `escape.away`.
      The doors and the stair top of the escape need no place: the walk reads the line through their set-back points.
-6. **What moves.** `contract.ts` 144 to 154 (`Moving`), from `moving(slot, tick, world)`, at every tick:
-   - `shapes`: `contract.ts` 133 to 142 (`MovingShape`). `solid` stops the body. `touch` sets the walker back when
+6. **What moves.** `contract.ts` 151 to 161 (`Moving`), from `moving(slot, tick, world)`, at every tick:
+   - `shapes`: `contract.ts` 133 to 149 (`MovingShape`). `solid` stops the body. `touch` sets the walker back when
      the shape meets his body; the walk finds that from the shapes at every tick, so hand in the true shape.
    - `waters`: water that rises. It gets the walker at the tick its surface closes over his eyes.
    - `floors`: the two boats and nothing else. A walker who stands on one is carried by as much as it moved. One under a preset's place, or at the start of its ride (`rideIn`, `state.ts`), is where he is made; `make` then runs once more, with him on it. One that comes in along a `line_in` of his state's unit is his one floor till it lies at the line's end: its edge is shut on every side, and he steps off at its rest.
 
 ## What a system does at a tick
 
-7. `contract.ts` 239 to 268 (`TickContext`). `act(input, where)` reports an act of the table (a vine cut, the disc
+7. `contract.ts` 246 to 275 (`TickContext`). `act(input, where)` reports an act of the table (a vine cut, the disc
    fitted, a hit landed); the table steps at once and the result says whether it held. `setBack(by)` asks for the
    set-back of the obstacle he is in. `cue(id, p)` sets off a cue no row carries, and the cues of a row marked `cuesLater` (`types.ts`) when its change happens: a mechanism's row, or a creature's beat (the spider's stand-off, whose cue the spider gives from its body as each stand-off begins; the row keeps the cue's id for it), and those of a mechanism's row marked `cuesAtEvents`, each at an event of the system's own, as often as it happens (what falls in the escape). `table()` is the table's state now.
-8. `contract.ts` 225 to 237 (`MakeContext`). `make` builds your slot to fit `table`, the table's state at the preset.
-9. `contract.ts` 270 to 281 (`PutBackContext`). At a set-back the walk puts the walker on the point, starts the flash
+8. `contract.ts` 232 to 244 (`MakeContext`). `make` builds your slot to fit `table`, the table's state at the preset.
+9. `contract.ts` 277 to 288 (`PutBackContext`). At a set-back the walk puts the walker on the point, starts the flash
    and steps the table. Your `putBack` returns your slot with your part of that obstacle put back, as the kit says.
-10. `contract.ts` 299 to 310 (`TickEvent`). What the walk gives back for the take and the drawing; you write none.
+10. `contract.ts` 306 to 317 (`TickEvent`). What the walk gives back for the take and the drawing; you write none.
 
 ## Who reports an act
 
