@@ -665,7 +665,13 @@ describe('the drawer of stand-ins and the sources of particles', () => {
     expect(said.modelParts).not.toContain(torrent.part);
     expect(said.waterParts).not.toContain(torrent.part);
     expect(said.standIns).toBe(world.describe().standIns);
-    expect(world.countsOfList().some((row) => row.part === torrent.part)).toBe(false);
+    // The part's row counts its one source, and no piece, model or sheet; a row of a part with no source carries no such field.
+    expect(world.countsOfList().find((row) => row.part === torrent.part)).toEqual({ part: torrent.part, unit, pieces: 0, models: 0, flaggedModels: 0, sheets: 0, sources: 1 });
+    expect(world.countsOfList().filter((row) => row.part !== torrent.part).every((row) => !('sources' in row))).toBe(true);
+    expect(world.partsOfList().find((row) => row.part === torrent.part)?.ball).not.toBeNull();
+    const without = timed();
+    without.show(picture(0));
+    expect(world.countsOfList().filter((row) => row.part !== torrent.part)).toEqual(without.countsOfList());
   });
 
   it('builds one mesh a source and fills it again at the next tick without building another', () => {

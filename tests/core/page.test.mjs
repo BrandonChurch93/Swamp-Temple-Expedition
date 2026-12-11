@@ -4641,5 +4641,82 @@ part('faults', 'the page where it cannot draw', () => {
   });
 });
 
+// A source of particles (src/core/draw.ts, Particles; the lead's word of Dec 11, 2026, on the plan of n4070): water
+// that flies. The drawer fills one mesh a source from the source and the tick alone (src/core/particles.ts), so a
+// frame is the same bytes alone, in a run and out of order. The small world hands one source where the address asks.
+part('world.particles', 'the world on the page', () => {
+  test('a source of particles is drawn from the tick alone: a frame is the same bytes alone, in a run and out of order, the page says how many fly, and they are the part\'s own pixels', async () => {
+    const { PARTICLES_WORD, SMALL_SOURCE, smallSourceOf } = await import('./small-world/small-world.ts');
+    const { countOf, particlesAt } = await import('../../src/core/particles.ts');
+    const source = smallSourceOf(Object.keys(CONFIG.units)[0]);
+    const drawn = async (query, frames = null) => {
+      const { page, said } = await worldPage(query);
+      const got = await page.evaluate(async ({ view, frames, preset }) => {
+        const out = [];
+        if (frames === null) {
+          const record = await window.showcase.still(view);
+          out.push({ record, base64: window.showcase.pixels().base64, scene: window.showcase.info().scene });
+        } else {
+          await window.showcase.loadTake({ preset, frames: Math.max(...frames) + 1, inputs: [] });
+          for (const index of frames) {
+            const record = await window.showcase.frame(index);
+            out.push({ record, base64: window.showcase.pixels().base64, scene: window.showcase.info().scene });
+          }
+        }
+        return out;
+      }, { view: Object.keys(CONFIG.views)[0], frames, preset: START_PRESET });
+      // One page at a time: each is closed once its pictures are taken.
+      await done(page);
+      const all = got.map((one) => ({ ...one, rgb: Buffer.from(one.base64, 'base64') }));
+      return { ...all[0], all, said };
+    };
+    const count = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 3) if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) n += 1; return n; };
+    const asked = { [PARTICLES_WORD]: '1' };
+    const FRAMES = [0, 10, 20];
+    const bare = await drawn({}, FRAMES);
+    const run = await drawn(asked, FRAMES);
+    // The page names the part as a source's, apart from the stand-ins', the models' and the sheets', and nothing is said against the list.
+    expect(run.said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    FRAMES.forEach((frame, i) => {
+      const flying = countOf(particlesAt(source, run.all[i].record.tick, HZ));
+      expect(bare.all[i].scene.particleParts, `frame ${frame}`).toEqual([]);
+      expect(bare.all[i].scene.particlesInTheAir, `frame ${frame}`).toBe(0);
+      expect(run.all[i].scene.particleParts, `frame ${frame}`).toEqual([SMALL_SOURCE.part]);
+      expect(run.all[i].scene.standInParts, `frame ${frame}`).not.toContain(SMALL_SOURCE.part);
+      expect(run.all[i].scene.modelParts, `frame ${frame}`).not.toContain(SMALL_SOURCE.part);
+      expect(run.all[i].scene.waterParts, `frame ${frame}`).not.toContain(SMALL_SOURCE.part);
+      // How many fly is what the pure reckoning gives for the frame's own tick: nothing is stepped or kept on the page.
+      expect(run.all[i].scene.particlesInTheAir, `frame ${frame}`).toBe(flying);
+      // One mesh a source: one draw call more than the page without it, and two triangles a particle.
+      expect(run.all[i].record.drawCalls, `frame ${frame}`).toBe(bare.all[i].record.drawCalls + 1);
+      expect(run.all[i].record.triangles, `frame ${frame}`).toBe(bare.all[i].record.triangles + 2 * flying);
+    });
+    expect(run.all[1].record.tick).toBeGreaterThan(0);
+    expect(run.all[2].scene.particlesInTheAir).toBeGreaterThan(30);
+    // They are drawn: the picture is another than the one without the source, and another at another tick.
+    expect(count(run.all[1].rgb, bare.all[1].rgb)).toBeGreaterThan(100);
+    expect(count(run.all[2].rgb, bare.all[2].rgb)).toBeGreaterThan(100);
+    expect(count(run.all[1].rgb, run.all[2].rgb)).toBeGreaterThan(count(bare.all[1].rgb, bare.all[2].rgb));
+    // The tick alone places them: a frame is the same bytes in a run, out of order and alone on a fresh page.
+    const back = await drawn(asked, [...FRAMES].reverse());
+    FRAMES.forEach((frame, i) => expect(back.all[FRAMES.length - 1 - i].rgb.equals(run.all[i].rgb), `frame ${frame}`).toBe(true));
+    const alone = await drawn(asked, [FRAMES[1]]);
+    expect(alone.rgb.equals(run.all[1].rgb)).toBe(true);
+    // A look of the source's part: the record names it in the list with its one source, no stand-in piece, no model and no sheet, and counts its own pixels.
+    const looked = await drawn({ ...asked, part: SMALL_SOURCE.part });
+    expect(looked.record.part).toMatchObject({ id: SMALL_SOURCE.part, inList: true, pieces: 0, standIn: false, sources: 1 });
+    expect(looked.record.part.models).toBeUndefined();
+    expect(looked.record.part.sheets).toBeUndefined();
+    expect(looked.scene.particlesInTheAir).toBe(countOf(particlesAt(source, looked.record.tick, HZ)));
+    expect(looked.scene.particlesInTheAir).toBeGreaterThan(0);
+    expect(looked.record.part.ownPixels).toBeGreaterThan(0);
+    expect(looked.record.part.ownPixels).toBeLessThan(looked.record.part.ofPixels);
+    // A part of the small world that is no source is told as it was: its row carries no such field.
+    const other = await drawn({ ...asked, part: 'small.box' });
+    expect(other.record.part.inList).toBe(true);
+    expect(other.record.part.sources).toBeUndefined();
+  });
+});
+
 // A word of `PAGE_PART` that names no part stops the file here, where every part has said its name.
 for (const word of ASKED) if (!PARTS.some((name) => name === word || name.startsWith(`${word}.`))) throw new Error(`tests/core/page.test.mjs has no part "${word}". Its parts: ${PARTS.join(', ')}.`);
