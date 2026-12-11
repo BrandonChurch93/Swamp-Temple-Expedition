@@ -1,0 +1,57 @@
+522 walks away from 0.00,0.00,-15.26 in roots.opening
+1 {"kind":"touch","system":"hands","shape":"hands.swing"} feet 0.00,0.00,-25.58 in roots.cutWebs spider webs
+300 feet 0.00,0.00,-19.10 in roots.cutWebs spider come
+600 feet 0.00,0.00,-13.57 in roots.opening spider standOff
+887 {"kind":"touch","system":"logrun","shape":"Spiked log 3"} feet 0.00,0.00,-25.60 in roots.cutWebs spider webs
+887 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+900 feet 0.00,0.00,-25.32 in roots.cutWebs spider webs
+1200 feet 0.00,0.00,-18.82 in roots.cutWebs spider come
+1500 feet 0.00,0.00,-12.32 in roots.rears spider standOff
+1727 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+1800 feet 0.00,0.00,-24.02 in roots.cutWebs spider webs
+2100 feet 0.00,0.00,-17.52 in roots.rears spider come
+2400 feet 0.00,0.00,-11.02 in roots.rears spider standOff
+2592 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+2700 feet 0.00,0.00,-23.26 in roots.cutWebs spider drop
+3000 feet 0.00,0.00,-16.76 in roots.rears spider come
+3300 feet 0.00,0.00,-10.26 in roots.rears spider standOff
+3432 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+3600 feet 0.00,0.00,-21.96 in roots.cutWebs spider come
+3900 feet 0.00,0.00,-15.46 in roots.rears spider come
+4200 feet 0.00,0.00,-8.96 in roots.rears spider rear
+4302 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+4500 feet 0.00,0.00,-21.31 in roots.cutWebs spider come
+4800 feet 0.00,0.00,-14.81 in roots.rears spider rear
+5100 feet 0.00,0.00,-8.31 in roots.rears spider rear
+5142 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+5400 feet 0.00,0.00,-20.01 in roots.cutWebs spider come
+5700 feet 0.00,0.00,-13.51 in roots.rears spider rear
+6000 feet 0.00,0.00,-7.01 in roots.rears spider strike
+6012 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+6300 feet 0.00,0.00,-19.36 in roots.cutWebs spider come
+6600 feet 0.00,0.00,-12.86 in roots.rears spider strike
+6852 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+6900 feet 0.00,0.00,-24.56 in roots.cutWebs spider webs
+7200 feet 0.00,0.00,-18.06 in roots.cutWebs spider come
+7500 feet 0.00,0.00,-11.56 in roots.rears spider standOff
+7722 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+7800 feet 0.00,0.00,-23.91 in roots.cutWebs spider webs
+8100 feet 0.00,0.00,-17.41 in roots.rears spider come
+8400 feet 0.00,0.00,-10.91 in roots.rears spider standOff
+8562 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+8700 feet 0.00,0.00,-22.61 in roots.cutWebs spider drop
+9000 feet 0.00,0.00,-16.11 in roots.rears spider come
+9300 feet 0.00,0.00,-9.61 in roots.rears spider standOff
+9432 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+9600 feet 0.00,0.00,-21.96 in roots.cutWebs spider come
+9900 feet 0.00,0.00,-15.46 in roots.rears spider come
+10200 feet 0.00,0.00,-8.96 in roots.rears spider rear
+10272 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+10500 feet 0.00,0.00,-20.66 in roots.cutWebs spider come
+10800 feet 0.00,0.00,-14.16 in roots.rears spider rear
+11100 feet 0.00,0.00,-7.66 in roots.rears spider rear
+11142 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+11400 feet 0.00,0.00,-20.01 in roots.cutWebs spider come
+11700 feet 0.00,0.00,-13.51 in roots.rears spider rear
+11982 SETBACK id=The spider by=Spiked log 3 cause=2 now at roots.cutWebs feet 0.00,0.00,-25.60
+12000 feet 0.00,0.00,-25.21 in roots.cutWebs spider webs

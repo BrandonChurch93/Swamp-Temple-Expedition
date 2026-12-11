@@ -1,0 +1,34 @@
+// Scratch: a walker in the fight who walks away, back up the hall and into the log run; what sets him back there, and by what.
+import { resolve } from 'node:path';
+import { runnerImport } from 'vite';
+const root = '/home/user/workspace/ste';
+const imp = async (f) => (await runnerImport(resolve(root, f), { root, configFile: false })).module;
+const fs = await import('node:fs');
+const hall = await imp('tests/creatures/hall.ts');
+const st = await imp('src/walk/state.ts');
+const sy = await imp('src/walk/systems.ts');
+const rig = await imp('src/creatures/spider/rig.ts');
+const world = st.makeWorld(hall.sources, sy.gatherSystems());
+const n = rig.spiderNumbers(world);
+const right = Number(process.argv[3] ?? 0);
+const out = [];
+const fighter = hall.fighter(world, { hits: false, stepsBack: true });
+let away = false, since = 0, backs = 0;
+const ticks = hall.run(world, hall.atCutWebs(world, hall.sources.config.seed), 12000, (state, spider) => {
+  const at = state.walker.table.at;
+  if (!away && at === n.states.opening) { away = true; out.push(`${state.tick} walks away from ${state.walker.feet.map((v) => v.toFixed(2)).join(',')} in ${at}`); }
+  if (backs >= 2) return null;
+  if (!away) return fighter(state, spider);
+  since++;
+  return { forward: -1, right };
+});
+let last = '';
+for (const t of ticks) {
+  for (const e of t.events) {
+    if (e.kind === 'setBack') { backs++; out.push(`${t.state.tick} SETBACK id=${e.id} by=${e.by} cause=${e.cause} now at ${t.state.walker.table.at} feet ${t.state.walker.feet.map((v) => v.toFixed(2)).join(',')}`); }
+    if (e.kind === 'touch' || e.kind === 'refused') { const k = JSON.stringify(e); if (k !== last) { last = k; out.push(`${t.state.tick} ${k.slice(0, 200)} feet ${t.state.walker.feet.map((v) => v.toFixed(2)).join(',')} in ${t.state.walker.table.at} spider ${t.spider.action}`); } }
+  }
+  if (t.state.tick % 300 === 0) out.push(`${t.state.tick} feet ${t.state.walker.feet.map((v) => v.toFixed(2)).join(',')} in ${t.state.walker.table.at} spider ${t.spider.action}`);
+}
+fs.writeFileSync(process.argv[2], out.join('\n') + '\n');
+console.log(out.length, 'lines');
