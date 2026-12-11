@@ -1,0 +1,35 @@
+WHO scenes_near_builder
+HEAD b5545496bb789e85a24ef6e19741f6fc97920e74 (agent/scenes-near-play: the mercy, with main a12dcf201 merged in)
+COMMAND npx tsc --noEmit -p .
+RC 0
+COMMAND node tools/parts.mjs --check
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is fail
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+COMMAND npm run walk -- --logs
+walk: list in out/work/walk/lists/logs-start-59.json; report in out/work/walk/logs-start-59.report.json.
+walk: the log lists: 60 starts, 0.1 s apart; untouched (o) or hit (x), in their order: xooooooxxxxxxxxxxxxxxxxxxxxxxxxooooooxxxxxxxxxxxxxxxxxxxxxxx.
+walk: the log lists: the longest row of starts that follow each other and pass untouched is 6, from start 1; start 0, outside it, is hit and ends on the sill; PASS.
+RC 0
+COMMAND npm run walk -- --set-backs
+walk: set-back list `set-back-6-escape.hallDoor`: sha256 of its inputs 16f3631f260bb57d1dfff1cc89262c51f9c9c49c85c1aa0ca9ba17a721237674; ended in `escape.hallDoor` at tick 2058; should end in `escape.hallDoor`; PASS.
+walk: list in out/work/walk/lists/set-back-6-escape.hallDoor.json; report in out/work/walk/set-back-6-escape.hallDoor.report.json.
+walk: every set-back list ended where it should.
+RC 0
+AT Thu Dec 10 18:48:45 MST 2026
+COMMAND npx vitest run src/scenes/logrun/mercy.test.ts src/walk/logs.test.ts src/scenes/escape/slow.test.ts --maxWorkers=1
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+ Test Files  3 passed (3)
+      Tests  18 passed (18)
+   Start at  01:48:57
+   Duration  66.79s (transform 759ms, setup 0ms, import 10.21s, tests 56.04s, environment 0ms)
+RC 0
+COMMAND npm run perform -- --take whole; npm run take -- --file out/work/takes/whole.take.json
+perform: ended in `escape.away` at [6.221, -1.100, 50.243] after 41152 ticks: 685.87 s (11.43 min) at 60 ticks a second.
+perform: 0 set-backs, 519 cues, 209 steps of the table, 0 refused.
+0d3af1308ac22c86d5cbe9f1ffa94dee0c045571e1f9871fa25dde88638120cb  out/work/takes/whole.inputs.json
+8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322  out/work/takes/whole.take.json
+kept take: THE SAME: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700, as tools/kept-take.json keeps it
+RC 0
+AT Thu Dec 10 18:50:58 MST 2026

@@ -1,0 +1,76 @@
+WHO scenes_near_builder
+HEAD b546a113b5da3359d9a86f6cf5ae780d6972c138 (the built site: dist of this head, build-mercy.log)
+COMMAND npx vitest run tests/scenes/zz-page-half.test.mjs --maxWorkers=1
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+START {"loadMs":1747,"preset":"landing","seed":1936,"at":"landing.boat","tick":0,"feet":[3.1,-1.1,75.611],"nodeFirst":{"call":4,"tick":0,"at":"landing.boat","feet":[3.1,-1.1,75.611],"yaw":-5.03,"tools":{"machete":"found","lantern":"found","disc":"found","idol":"found"}},"info":{"preset":"landing","notes":null,"mode":"capture","device":null}} shell build 1255, version 159.0.8154.6
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MIDDLE {"turnOf50px":-6,"turnOfTheMiddlePress":0,"turnOf50pxAfterIt":-6}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":0,"node":"landing.boat","page":"landing.boat","pageTick":0,"offM":0,"yawOffDeg":0,"same":true,"tools":"same","holds":{"main":null,"other":null},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":627,"node":"landing.dock","page":"landing.dock","pageTick":627,"offM":0.002,"yawOffDeg":0,"same":true,"tools":"same","holds":{"main":null,"other":null},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":852,"node":"landing.run","page":"landing.run","pageTick":852,"offM":0.003,"yawOffDeg":-0.02,"same":true,"tools":"same","holds":{"main":"machete","other":"lantern"},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":1153,"node":"boardwalk.curtain","page":"boardwalk.curtain","pageTick":1153,"offM":0.002,"yawOffDeg":-0.06,"same":true,"tools":"same","holds":{"main":"machete","other":"lantern"},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":1598,"node":"boardwalk.cut","page":"boardwalk.cut","pageTick":1598,"offM":0,"yawOffDeg":-0.01,"same":true,"tools":"same","holds":{"main":"machete","other":"lantern"},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":2200,"node":"boardwalk.end","page":"boardwalk.end","pageTick":2200,"offM":0.001,"yawOffDeg":0,"same":true,"tools":"same","holds":{"main":"machete","other":"lantern"},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":2269,"node":"crossing.climb","page":"crossing.climb","pageTick":2269,"offM":0.002,"yawOffDeg":0.01,"same":true,"tools":"same","holds":{"main":"machete","other":"lantern"},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":2359,"node":"crossing.water","page":"crossing.water","pageTick":2359,"offM":0.001,"yawOffDeg":-0.03,"same":true,"tools":"same","holds":{"main":"machete","other":"lantern"},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":3488,"node":"crossing.shallows","page":"crossing.shallows","pageTick":3488,"offM":0.003,"yawOffDeg":-0.01,"same":true,"tools":"same","holds":{"main":"machete","other":"lantern"},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":3928,"node":"causeway.flight","page":"causeway.flight","pageTick":3928,"offM":0.001,"yawOffDeg":0.04,"same":true,"tools":"same","holds":{"main":"disc","other":"disc"},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":4093,"node":"causeway.vines","page":"causeway.vines","pageTick":4093,"offM":0.001,"yawOffDeg":0,"same":true,"tools":"same","holds":{"main":"disc","other":"disc"},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":4277,"node":"causeway.open","page":"causeway.open","pageTick":4277,"offM":0.001,"yawOffDeg":0,"same":true,"tools":"same","holds":{"main":"machete","other":null},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":4947,"node":"gate.vines","page":"gate.vines","pageTick":4947,"offM":0.003,"yawOffDeg":0.01,"same":true,"tools":"same","holds":{"main":"disc","other":"disc"},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":5140,"node":"gate.socket","page":"gate.socket","pageTick":5140,"offM":0.003,"yawOffDeg":0,"same":true,"tools":"same","holds":{"main":"machete","other":null},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":5248,"node":"gate.fitted","page":"gate.fitted","pageTick":5248,"offM":0.004,"yawOffDeg":0.01,"same":true,"tools":"same","holds":{"main":null,"other":null},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":5306,"node":"gate.open","page":"gate.open","pageTick":5306,"offM":0.004,"yawOffDeg":0.01,"same":true,"tools":"same","holds":{"main":null,"other":null},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+MARK {"tick":5750,"node":"logrun.sill","page":"logrun.sill","pageTick":5750,"offM":0.003,"yawOffDeg":0.04,"same":true,"tools":"same","holds":{"main":null,"other":null},"fault":null}
+
+stdout | tests/scenes/zz-page-half.test.mjs > scratch: the near half on the built page, at a desktop > is walked by the keys and the mouse, from the boat through the round door
+END {"at":"logrun.sill","tick":5750,"feet":[-0.003,0,-0.215],"tools":{"machete":"rides","lantern":"rides","disc":"done","idol":"found"},"holds":{"main":null,"other":null},"fault":null,"nodeEndAt":"logrun.sill","ticksMade":5750,"counts":{"keys":10548,"moves":1554,"wheels":284,"presses":24,"middles":45},"diverged":null,"pageErrors":[],"seconds":41}
+
+ ✓  others  tests/scenes/zz-page-half.test.mjs (1 test) 42954ms
+     ✓ is walked by the keys and the mouse, from the boat through the round door  41815ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:47:35
+   Duration  43.89s (transform 45ms, setup 0ms, import 668ms, tests 42.95s, environment 0ms)
+
+RC 0
+AT Thu Dec 10 18:48:19 MST 2026

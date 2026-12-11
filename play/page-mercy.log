@@ -1,0 +1,34 @@
+WHO scenes_near_builder
+HEAD b546a113b5da3359d9a86f6cf5ae780d6972c138 (the built site: dist of this head, build-mercy.log)
+COMMAND npx vitest run tests/scenes/zz-page-mercy.test.mjs --maxWorkers=1
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+stdout | tests/scenes/zz-page-mercy.test.mjs > scratch: the mercy of the log run on the built page, at a desktop > W straight ahead, three tries, he is through
+MERCY {"waitTicks":0,"startedAt":"logrun.sill","loadMs":2842,"tries":[{"n":1,"leftSillAtTick":3,"ofSwing":3,"end":"set back","at":"logrun.sill","tick":61,"feet":[0,0,-0.6],"slot":{"at":"logrun.sill","down":[],"dead":false,"backs":1}},{"n":2,"leftSillAtTick":61,"ofSwing":61,"end":"set back","at":"logrun.sill","tick":98,"feet":[0,0,-0.6],"slot":{"at":"logrun.sill","down":[],"dead":false,"backs":2}},{"n":3,"leftSillAtTick":98,"ofSwing":98,"end":"until","at":"logrun.past","tick":426,"feet":[0,0,-7.71],"slot":{"at":"logrun.past","down":[],"dead":false,"backs":2}}],"through":true,"triesTaken":3,"fault":null,"pageErrors":[]}
+
+stdout | tests/scenes/zz-page-mercy.test.mjs > scratch: the mercy of the log run on the built page, at a desktop > W straight ahead, three tries, he is through
+MERCY {"waitTicks":20,"startedAt":"logrun.sill","loadMs":2434,"tries":[{"n":1,"leftSillAtTick":23,"ofSwing":23,"end":"set back","at":"logrun.sill","tick":65,"feet":[0,0,-0.6],"slot":{"at":"logrun.sill","down":[],"dead":false,"backs":1}},{"n":2,"leftSillAtTick":65,"ofSwing":65,"end":"set back","at":"logrun.sill","tick":102,"feet":[0,0,-0.6],"slot":{"at":"logrun.sill","down":[],"dead":false,"backs":2}},{"n":3,"leftSillAtTick":102,"ofSwing":102,"end":"until","at":"logrun.past","tick":430,"feet":[0,0,-7.71],"slot":{"at":"logrun.past","down":[],"dead":false,"backs":2}}],"through":true,"triesTaken":3,"fault":null,"pageErrors":[]}
+
+stdout | tests/scenes/zz-page-mercy.test.mjs > scratch: the mercy of the log run on the built page, at a desktop > W straight ahead, three tries, he is through
+MERCY {"waitTicks":47,"startedAt":"logrun.sill","loadMs":4372,"tries":[{"n":1,"leftSillAtTick":50,"ofSwing":50,"end":"set back","at":"logrun.sill","tick":88,"feet":[0,0,-0.6],"slot":{"at":"logrun.sill","down":[],"dead":false,"backs":1}},{"n":2,"leftSillAtTick":88,"ofSwing":88,"end":"set back","at":"logrun.sill","tick":158,"feet":[0,0,-0.6],"slot":{"at":"logrun.sill","down":[],"dead":false,"backs":2}},{"n":3,"leftSillAtTick":158,"ofSwing":158,"end":"until","at":"logrun.past","tick":486,"feet":[0,0,-7.71],"slot":{"at":"logrun.past","down":[],"dead":false,"backs":2}}],"through":true,"triesTaken":3,"fault":null,"pageErrors":[]}
+
+stdout | tests/scenes/zz-page-mercy.test.mjs > scratch: the mercy of the log run on the built page, at a desktop > W straight ahead, three tries, he is through
+MERCY {"waitTicks":90,"startedAt":"logrun.sill","loadMs":1990,"tries":[{"n":1,"leftSillAtTick":93,"ofSwing":93,"end":"set back","at":"logrun.sill","tick":163,"feet":[0,0,-0.6],"slot":{"at":"logrun.sill","down":[],"dead":false,"backs":1}},{"n":2,"leftSillAtTick":163,"ofSwing":163,"end":"set back","at":"logrun.sill","tick":248,"feet":[0,0,-0.6],"slot":{"at":"logrun.sill","down":[],"dead":false,"backs":2}},{"n":3,"leftSillAtTick":248,"ofSwing":68,"end":"until","at":"logrun.past","tick":576,"feet":[0,0,-7.71],"slot":{"at":"logrun.past","down":[],"dead":false,"backs":2}}],"through":true,"triesTaken":3,"fault":null,"pageErrors":[]}
+
+stdout | tests/scenes/zz-page-mercy.test.mjs > scratch: the mercy of the log run on the built page, at a desktop > W straight ahead, three tries, he is through
+MERCY {"waitTicks":133,"startedAt":"logrun.sill","loadMs":1951,"tries":[{"n":1,"leftSillAtTick":136,"ofSwing":136,"end":"set back","at":"logrun.sill","tick":174,"feet":[0,0,-0.6],"slot":{"at":"logrun.sill","down":[],"dead":false,"backs":1}},{"n":2,"leftSillAtTick":174,"ofSwing":174,"end":"set back","at":"logrun.sill","tick":248,"feet":[0,0,-0.6],"slot":{"at":"logrun.sill","down":[],"dead":false,"backs":2}},{"n":3,"leftSillAtTick":248,"ofSwing":68,"end":"until","at":"logrun.past","tick":576,"feet":[0,0,-7.71],"slot":{"at":"logrun.past","down":[],"dead":false,"backs":2}}],"through":true,"triesTaken":3,"fault":null,"pageErrors":[]}
+
+stdout | tests/scenes/zz-page-mercy.test.mjs > scratch: the mercy of the log run on the built page, at a desktop > W straight ahead, three tries, he is through
+MERCY {"way":"two tries down the middle, then the wall of the logged line","tries":[{"end":"set back","at":"logrun.sill","tick":61},{"end":"set back","at":"logrun.sill","tick":98}],"end":"until","at":"logrun.past","feet":[0.88,0,-7.72],"slot":{"at":"logrun.past","down":[],"dead":false,"backs":2},"through":true,"pageErrors":[]}
+
+ ✓  others  tests/scenes/zz-page-mercy.test.mjs (1 test) 40071ms
+     ✓ W straight ahead, three tries, he is through  37773ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:38:58
+   Duration  42.37s (transform 690ms, setup 0ms, import 2.12s, tests 40.07s, environment 0ms)
+
+RC 0
+AT Thu Dec 10 18:39:41 MST 2026

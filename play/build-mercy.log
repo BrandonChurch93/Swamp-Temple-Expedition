@@ -1,0 +1,11 @@
+WHO scenes_near_builder
+HEAD b546a113b5da3359d9a86f6cf5ae780d6972c138
+FREE MB BEFORE 748
+COMMAND npx vite build
+   2.6s     19%      1  2.6s  2.6s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+FREE MB AFTER 748
+AT Thu Dec 10 18:38:42 MST 2026
