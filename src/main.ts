@@ -5,6 +5,11 @@
 import { build, page } from 'virtual:showcase-facts';
 import { LOADING_ID, drawnThroughMark, firstFrameAfter, loadingShown } from './capture/loading.ts';
 import { strict } from './core/page-config.ts';
+import { cueVoice } from './capture/cue-voice.ts';
+import { CueSounds, PACKS_ADDRESS, readPackIndex } from './capture/cue-sound.ts';
+
+// The pack index, where the repo holds one (kit/12-SOUND.md, 10): text, taken into the code at build time. None: a silent world.
+const packIndexes = import.meta.glob('../audio/packs.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 
 function fail(text: string): never {
   const notice = document.getElementById('notice');
@@ -29,6 +34,27 @@ function tell(text: string | null): void {
     notice.hidden = true;
     notice.textContent = '';
   }
+}
+
+/**
+ * A sound at a cue (src/capture/cue-sound.ts): what the walk is handed to tell the page what happened in a tick.
+ * Nothing where the world is silent: no pack stood at build time, or the repo holds no index, or the index is
+ * wrong (said once in the console). Then no file is ever asked for.
+ */
+function cueSounds(): ((events: readonly unknown[]) => void) | undefined {
+  if (page.silentWorld) return undefined;
+  let sounds: CueSounds;
+  try {
+    sounds = new CueSounds(readPackIndex(Object.values(packIndexes)[0]));
+  } catch (e) {
+    console.warn(`showcase: the world is silent. ${(e as Error).message}`);
+    return undefined;
+  }
+  if (sounds.silent) return undefined;
+  const play = cueVoice(PACKS_ADDRESS, (text) => console.warn(`showcase: ${text}`));
+  return (events) => {
+    for (const slice of sounds.after(events)) play(slice);
+  };
 }
 
 /** The set-back's flash: how strongly the whole picture is covered, from 0 (not at all) to 1 (src/capture/flash.ts). */
@@ -60,6 +86,7 @@ async function start(): Promise<void> {
     build,
     fail,
     tell,
+    happened: cueSounds(),
     flash,
     // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
     loadStandIn: async (seed) => {
