@@ -1,0 +1,31 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 4ff7a64e6efa6ccecf99a42c127af06dc5aeb190
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 5:59:59 PM MT, Dec 10; ended 6:00:03 PM MT, Dec 10
+what: n3798, 1: main 4ff7a64e6 checked out clean in the thin tree (public is main's own, unchanged since 45ff3d712), npm run build once, the site written to memory (/dev/shm/play-dist)
+command: npm run build -- --outDir /dev/shm/play-dist --emptyOutDir
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --outDir /dev/shm/play-dist --emptyOutDir
+
+vite v8.4.1 building client environment for production...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 198 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (569 out of the store): 416989772 bytes before, 242891848 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+../../../../../../../dev/shm/play-dist/index.html                                      2.03 kB │ gzip:   0.88 kB
+../../../../../../../dev/shm/play-dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+../../../../../../../dev/shm/play-dist/assets/index-Clm0TCU6.js                        7.85 kB │ gzip:   3.55 kB
+../../../../../../../dev/shm/play-dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+../../../../../../../dev/shm/play-dist/assets/interface-DmMKMxei.js                   48.09 kB │ gzip:  18.05 kB
+../../../../../../../dev/shm/play-dist/assets/walked-D8AM_92W.js                     221.19 kB │ gzip:  70.50 kB
+../../../../../../../dev/shm/play-dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+../../../../../../../dev/shm/play-dist/assets/_virtual_showcase-world-DuQ-q0I3.js  1,414.09 kB │ gzip: 213.67 kB
+../../../../../../../dev/shm/play-dist/assets/world-CyQCMX80.js                    1,464.32 kB │ gzip: 385.04 kB
+
+✓ built in 2.86s
+--- end of output ---
