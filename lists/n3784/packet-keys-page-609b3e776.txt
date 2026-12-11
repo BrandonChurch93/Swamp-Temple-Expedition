@@ -1,0 +1,95 @@
+WHO walk_builder
+HEAD 609b3e776dda2c86e8b919e66a4d820374f52740 (node side and harness); the page: dist/, a working build of the same head (main 609b3e776, the candidate). The proofs switch (catchup in the address, src/capture/catch-up.ts) is OFF: the address is mode=capture&tier=rough&scene=world&device=desktop&preset=start, with no catchup; the clock is stepped a tick at a time by window.showcase.step
+COMMAND npm run walk -- --person --keys --page
+BEGAN 11:08:12 AM MT, Dec 11
+FREE 521 MB at the start; read every 2 s; the floor 350 MB
+TREE 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a; the build: npm run build -- --mode working (mode working), RC 0, its plain list sha256 107c2d69263da62ffd4a5782326461506bebd1775a0414555ca404c28b874efb; memory disk (/dev/shm) free 3592 MB
+
+> swamp-temple-expedition@0.0.0 walk
+> node src/walk/run-walk.mjs --person --keys --page
+
+WHO walk_builder
+COMMAND npm run walk -- --person --keys --page
+walk: person: by keys: the view turned by ArrowLeft and ArrowRight in 6823 ticks and tilted by KeyI and KeyK in 4465 (the desktop device's own keys); the mouse moved only with E or Q held.
+walk: person: by keys: on a page of 1280 by 720 pixels his pointer began in the middle and went from 0 to 1279 across and from 0 to 719 down; a move was cut short at the page's edge in 1855 ticks (`landing.boat` 3, `landing.dock` 5, `boardwalk.cut` 14, `crossing.climb` 31, `crossing.shallows` 123, `causeway.flight` 1, `causeway.vines` 71, `causeway.open` 152, `gate.vines` 76, `gate.socket` 73, `logrun.sill` 38, `logrun.logs1` 3, `logrun.past` 102, `roots.cutWebs` 44, `roots.opening` 21, `roots.rears` 47, `roots.fallen` 15, `roots.far` 4, `flooded.foot` 74, `flooded.under` 9, `flooded.catch1` 19, `sideroom.cell` 125, `sideroom.read` 118, `heart.chamber` 83, `heart.freed` 13, `escape.heart` 41, `escape.flooded` 24, `escape.stairTop` 11, `escape.roots` 175, `escape.logrun` 1, `escape.forecourt` 51, `escape.flight` 46, `escape.boat` 242).
+TAKE out/work/takes/whole.inputs.json, sha256 0d3af1308ac22c86d5cbe9f1ffa94dee0c045571e1f9871fa25dde88638120cb; preset start, seed 1936; 41152 ticks
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 59 of the 59 after the landing by his own inputs, and not to 0.
+walk: person: he was set beside the take 0 times; set back with the take 0 times, where the take was not 0 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+BROWSER shell build 1255, version 159.0.8154.6; window 1280 by 720; by keys: the pointer stays in the window, nothing goes round its edge
+HEAD 609b3e776dda2c86e8b919e66a4d820374f52740
+PAGE http://127.0.0.1:38197/?mode=capture&tier=rough&scene=world&device=desktop&preset=start; ready after 2.2 s; {"mode":"capture","tier":{"name":"rough","samples":1},"device":"desktop","preset":"start","seed":1936,"tickHz":60}; the picture's box [0,0,1280,720]
+   tick 1: the page's walker in landing.boat; node's in landing.boat
+   tick 1203: the page's walker in landing.dock; node's in landing.dock
+   tick 2489: the page's walker in landing.run; node's in landing.run
+   tick 2902: the page's walker in boardwalk.curtain; node's in boardwalk.curtain
+   tick 3587: the page's walker in boardwalk.cut; node's in boardwalk.cut
+   tick 4549: the page's walker in boardwalk.end; node's in boardwalk.end
+   tick 5356: the page's walker in crossing.climb; node's in crossing.climb
+   tick 5736: the page's walker in crossing.water; node's in crossing.water
+   tick 6000: 100 s, 20618 events, 0 times round the window's edge
+   tick 7424: the page's walker in crossing.shallows; node's in crossing.shallows
+   tick 8596: the page's walker in causeway.flight; node's in causeway.flight
+   tick 8921: the page's walker in causeway.vines; node's in causeway.vines
+   tick 9525: the page's walker in causeway.open; node's in causeway.open
+   tick 11206: the page's walker in gate.vines; node's in gate.vines
+   tick 11819: the page's walker in gate.socket; node's in gate.socket
+   tick 12000: 220 s, 44996 events, 0 times round the window's edge
+   tick 13257: the page's walker in gate.fitted; node's in gate.fitted
+   tick 13625: the page's walker in gate.open; node's in gate.open
+   tick 14085: the page's walker in logrun.sill; node's in logrun.sill
+   tick 14248: the page's walker in logrun.cut1; node's in logrun.cut1
+   tick 15169: the page's walker in logrun.logs1; node's in logrun.logs1
+   tick 15496: the page's walker in logrun.past; node's in logrun.past
+   tick 16003: the page's walker in roots.curtains; node's in roots.curtains
+   tick 16248: the page's walker in roots.murals; node's in roots.murals
+   tick 18000: 317 s, 64116 events, 0 times round the window's edge
+   tick 19654: the page's walker in roots.thin; node's in roots.thin
+   tick 19844: the page's walker in roots.webs; node's in roots.webs
+   tick 20756: the page's walker in roots.cutWebs; node's in roots.cutWebs
+   tick 21852: the page's walker in roots.rears; node's in roots.rears
+   tick 22270: the page's walker in roots.opening; node's in roots.opening
+   tick 22560: the page's walker in roots.rears; node's in roots.rears
+   tick 22728: the page's walker in roots.opening; node's in roots.opening
+   tick 22891: the page's walker in roots.rears; node's in roots.rears
+   tick 23067: the page's walker in roots.opening; node's in roots.opening
+   tick 23221: the page's walker in roots.rears; node's in roots.rears
+   tick 23395: the page's walker in roots.opening; node's in roots.opening
+   tick 23552: the page's walker in roots.fallen; node's in roots.fallen
+   tick 24000: 439 s, 87730 events, 0 times round the window's edge
+   tick 24165: the page's walker in roots.far; node's in roots.far
+   tick 24756: the page's walker in flooded.foot; node's in flooded.foot
+   tick 25049: the page's walker in flooded.under; node's in flooded.under
+   tick 25517: the page's walker in flooded.under1; node's in flooded.under1
+   tick 25719: the page's walker in flooded.catch1; node's in flooded.catch1
+   tick 26558: the page's walker in flooded.catch2; node's in flooded.catch2
+   tick 26931: the page's walker in flooded.catch3; node's in flooded.catch3
+   tick 27438: the page's walker in flooded.open; node's in flooded.open
+   tick 28265: the page's walker in sideroom.cell; node's in sideroom.cell
+   tick 28980: the page's walker in sideroom.read; node's in sideroom.read
+   tick 30000: 547 s, 109848 events, 0 times round the window's edge
+   tick 31182: the page's walker in flooded.open; node's in flooded.open
+   tick 31596: the page's walker in heart.chamber; node's in heart.chamber
+   tick 32537: the page's walker in heart.altar; node's in heart.altar
+   tick 32576: the page's walker in heart.freed; node's in heart.freed
+   tick 34272: the page's walker in escape.altar; node's in escape.altar
+   tick 34530: the page's walker in escape.heart; node's in escape.heart
+   tick 35058: the page's walker in escape.farDoor; node's in escape.farDoor
+   tick 35059: the page's walker in escape.flooded; node's in escape.flooded
+   tick 36000: 644 s, 129250 events, 0 times round the window's edge
+   tick 36054: the page's walker in escape.stairTop; node's in escape.stairTop
+   tick 36070: the page's walker in escape.roots; node's in escape.roots
+   tick 37247: the page's walker in escape.hallDoor; node's in escape.hallDoor
+   tick 37248: the page's walker in escape.logrun; node's in escape.logrun
+   tick 38656: the page's walker in escape.forecourt; node's in escape.forecourt
+   tick 38804: the page's walker in escape.flight; node's in escape.flight
+   tick 39902: the page's walker in escape.boat; node's in escape.boat
+   tick 40483: the page's walker in escape.away; node's in escape.away
+RAN 41152 ticks in 743.4 s (55 a second); 154141 events; the state read 41152 times; the mouse went round the window's edge 0 times; page errors 0
+POINTER in the window of 1280 by 720: from 0 to 1279 across, from 0 to 719 down; it never left the window.
+walk: person: page: 41152 of 41152 ticks; the page's walker stood where node's stood at every tick read; it ended in `escape.away`, the take ends in `escape.away`: PASS.
+RC 0
+SECONDS 835
+FREE least 516 MB
+RC 0
+BACK ON agent/walk-live 3eb6390bc13e521a8452b46fdca855904dc1afdc
+DONE rc 0
