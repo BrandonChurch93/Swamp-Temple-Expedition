@@ -101,7 +101,10 @@ describe('the tell of the logs that hang still', () => {
       expect(tellLine(HINTS, stateOf(at, undefined)), at).toBe(null);
       expect(tellLine(HINTS, { walker: { table: { at, tools: {} } } }), at).toBe(null);
     }
-    for (const s of allStates(table)) if (!LOGS.states.includes(s.id)) expect(tellLine(HINTS, stateOf(s.id, { at: s.id, down: [], dead: false, backs: n })), s.id).toBe(null);
+    // Off its states it is not said, whatever the count (another tell may have a state of its own there).
+    for (const s of allStates(table)) if (!LOGS.states.includes(s.id)) expect(tellLine(HINTS, stateOf(s.id, { at: s.id, down: [], dead: false, backs: n })), s.id).not.toBe(WORDS);
+    const alone: Hints = { ...HINTS, tells: [LOGS] };
+    for (const s of allStates(table)) if (!LOGS.states.includes(s.id)) expect(tellLine(alone, stateOf(s.id, { at: s.id, down: [], dead: false, backs: n })), s.id).toBe(null);
     expect(tellLine(HINTS, {})).toBe(null);
     expect(tellLine(HINTS, null)).toBe(null);
     expect(tellLine({ afterSeconds: HINTS.afterSeconds, rows: HINTS.rows }, stateOf(run.row.to, { backs: n }))).toBe(null);
