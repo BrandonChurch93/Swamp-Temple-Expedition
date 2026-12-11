@@ -35,6 +35,7 @@ MEASURED, each run alone, `npx vitest run tests/hands/reading.test.mjs --maxWork
 - `read11` on main `647e92188d6257e5beef7be650fa18f8a637ead0` (batches 61 to 64): RC 0, START 9:59:34 PM MT, END 10:08:06 PM MT, 1 test passed, 511.02 s; tracked files changed after: 0 (`read11.*`).
 - `read12` on main `8e18f39205f7aae5cc2997a029799a5cff456a95` (batches 65 to 69, far's kerb among them as batch 67): RC 0, START 10:26:36 PM MT, END 10:34:24 PM MT, 1 test passed, 466.73 s; tracked files changed after: 0 (`read12.*`).
 - `read13` on main `84ce1ac3fe0236814453c25856a3d290815c04e0` (batch 70; the head the deputy names for the second publish, note n3916): RC 0, START 10:36:05 PM MT, END 10:43:49 PM MT, 1 test passed, 461.96 s; tracked files changed after: 0 (`read13.*`).
+- `read14` on main `e7569ee2e670ed871ecd91fc4495ca86ad58d179` (batches 71 to 74, the deputy's note n3955): RC 0, START 11:28:18 PM MT, END 11:36:03 PM MT, 1 test passed, 462.46 s; tracked files changed after: 0 (`read14.*`).
 - Batches 36 to 38, 40 to 42 and 44 were not read one by one: they landed while far built the mend or while a run of 9 minutes stood; the later runs stand on all of them.
 
 ## The files

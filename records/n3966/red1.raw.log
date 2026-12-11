@@ -1,0 +1,112 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/flooded/throat.test.ts[2m > [22m[2mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22m[2mthe layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner
+[22m[39mTHROAT "Carved head on the back wall, right (ring)" to "Carved head on the right wall, far (ring half in the water)": 0.3848 m, from [1.54, -38.550000000000004] to [1.7, -38.199999999999996]; a body is 0.4 m wide
+THROAT sides of the ground that the layout does not list: 0
+
+[90mstdout[2m | src/scenes/flooded/throat.test.ts[2m > [22m[2mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22m[2mW from the side room's start at the three headings: where he stands, a sidestep and W free him
+[22m[39mTHROAT with the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT with the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT with the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+
+[90mstdout[2m | src/scenes/flooded/throat.test.ts[2m > [22m[2mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22m[2mfails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him
+[22m[39mTHROAT without the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/flooded/throat.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[33m 4481[2mms[22m[39m
+[31m     [31m×[31m the layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner[39m[32m 23[2mms[22m[39m
+[31m     [31m×[31m no stop of the layout's path comes within a body's width of the side[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m W from the side room's start at the three headings: where he stands, a sidestep and W free him[39m[33m 2466[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him [33m 1986[2mms[22m[39m
+[31m     [31m×[31m nothing of it is drawn: the room's drawn list is the same with the side and without it[39m[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/flooded/throat.test.ts[2m > [22mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22mthe layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/scenes/flooded/throat.test.ts:[2m114:26[22m[39m
+    [90m112|[39m     [34mexpect[39m(throats[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m113|[39m     [34mexpect[39m(throats[[34m0[39m][33m.[39mwideM)[33m.[39m[34mtoBeCloseTo[39m([34m0.385[39m[33m,[39m [34m3[39m)[33m;[39m
+    [90m114|[39m     [34mexpect[39m(sides[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m115|[39m     [35mconst[39m shape [33m=[39m sides[[34m0[39m][33m.[39mshape[33m;[39m
+    [90m116|[39m     // Its face runs through both corners and the middle between them,…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/flooded/throat.test.ts[2m > [22mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22mno stop of the layout's path comes within a body's width of the side
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/scenes/flooded/throat.test.ts:[2m130:26[22m[39m
+    [90m128|[39m
+    [90m129|[39m   it('no stop of the layout\'s path comes within a body\'s width of th…
+    [90m130|[39m     [34mexpect[39m(sides[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m131|[39m     for (const side of sides) for (const stop of area.path) expect(gap…
+    [90m132|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/flooded/throat.test.ts[2m > [22mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22mW from the side room's start at the three headings: where he stands, a sidestep and W free him
+[31m[1mAssertionError[22m: expected [ …(3) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS",[39m
+[31m+   "heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyS",[39m
+[31m+   "heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/flooded/throat.test.ts:[2m137:101[22m[39m
+    [90m135|[39m     [35mconst[39m walks [33m=[39m [33mHELD_AT[39m[33m.[39m[34mmap[39m((yawDeg) [33m=>[39m [34mwalkFrom[39m(world[33m,[39m yawDeg))[33m;[39m
+    [90m136|[39m     for (const x of walks) console.log(`THROAT with the side, ${told(x…
+    [90m137|[39m     expect(walks.filter((x) => x.stands && x.freedBy !== 'KeyA' && x.f…
+    [90m   |[39m                                                                                                     [31m^[39m
+    [90m138|[39m     // He comes to the far corner of the flooded room as he did, and s…
+    [90m139|[39m     for (const x of walks) expect(x.stands && x.at.startsWith(`${UNIT}…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/flooded/throat.test.ts[2m > [22mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22mnothing of it is drawn: the room's drawn list is the same with the side and without it
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/scenes/flooded/throat.test.ts:[2m151:26[22m[39m
+    [90m149|[39m
+    [90m150|[39m   it('nothing of it is drawn: the room\'s drawn list is the same with …
+    [90m151|[39m     [34mexpect[39m(sides[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m152|[39m     [35mconst[39m withSide [33m=[39m [33mJSON[39m[33m.[39m[34mstringify[39m(drawing[33m.[39m[34mdraw[39m(undefined[33m,[39m [34m0[39m[33m,[39m world))[33m;[39m
+    [90m153|[39m     expect(withSide).toBe(JSON.stringify(drawing.draw(undefined, 0, ba…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 06:45:15
+[2m   Duration [22m 6.70s[2m (transform 670ms, setup 0ms, import 2.04s, tests 4.48s, environment 0ms)[22m
+

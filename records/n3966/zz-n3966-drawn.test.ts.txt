@@ -1,0 +1,56 @@
+// A scratch proof for note n3966 (the throat's mend), by node only: nothing drawn changes. The whole drawn list
+// (every folder's drawing, src/capture/world.ts, drawAll) at every start of the walk, and the flooded room's own
+// list at every state of its table, each as a sha256 of its JSON. The same case runs on main's head and on the
+// branch's. Nothing is drawn on a page; no picture is made. No part of the repo.
+import { describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { drawAll, gatherDrawings } from '../src/capture/world.ts';
+import { slotAt, statesOf } from '../src/scenes/logrun/blockout.ts';
+import { drawing } from '../src/scenes/flooded/draw.ts';
+import { mechanism, UNIT } from '../src/scenes/flooded/system.ts';
+import { readWalkSources } from '../src/walk/sources-node.ts';
+import { enterPresets, makeState, makeWorld, setBackPresets } from '../src/walk/state.ts';
+import { gatherSystems } from '../src/walk/systems.ts';
+
+const OUT = process.env.N3938_OUT ?? resolve(__dirname, '..', 'out', 'work', 'n3966');
+const ROOT = resolve(__dirname, '..');
+const sum = (text: string): string => createHash('sha256').update(text).digest('hex');
+
+describe('note n3966: the sums of the drawn lists', () => {
+  it('writes the sum of the whole drawn list at every start, and of the flooded room\'s list at every state of its own', { timeout: 20 * 60 * 1000 }, () => {
+    const sources = readWalkSources(ROOT);
+    const systems = gatherSystems();
+    const world = makeWorld(sources, systems);
+    const seed = sources.config.seed;
+    const drawings = gatherDrawings();
+    const lines: string[] = [];
+    const starts = [...systems.map((s) => s.name), ...enterPresets(world).map((x) => x.name), ...setBackPresets(world).map((x) => x.name)];
+    const all = createHash('sha256');
+    let things = 0;
+    for (const start of starts) {
+      let state;
+      try { state = makeState(world, seed, start); } catch { lines.push(`N3966 DRAWN start ${start}: no state of that name`); continue; }
+      const list = drawAll(drawings, state.slots, state.tick, world);
+      const text = JSON.stringify(list);
+      things += list.length;
+      all.update(text);
+      lines.push(`N3966 DRAWN start ${start}: ${list.length} things, sha256 ${sum(text)}`);
+    }
+    const states = statesOf(world.table, sources, UNIT);
+    const own = createHash('sha256');
+    for (const state of states) {
+      const text = JSON.stringify(drawing.draw(slotAt(mechanism, world, seed, state.id), 0, world));
+      own.update(text);
+      lines.push(`N3966 DRAWN flooded at ${state.id}: sha256 ${sum(text)}`);
+    }
+    lines.push(`N3966 DRAWN ALL ${starts.length} starts, ${drawings.length} drawings, ${things} things: sha256 ${all.digest('hex')}`);
+    lines.push(`N3966 DRAWN FLOODED ${states.length} states: sha256 ${own.digest('hex')}`);
+    for (const line of lines.slice(-2)) console.log(line);
+    mkdirSync(OUT, { recursive: true });
+    writeFileSync(resolve(OUT, 'drawn.lines.txt'), `${lines.join('\n')}\n`);
+    expect(things).toBeGreaterThan(0);
+    expect(states.length).toBeGreaterThan(0);
+  });
+});

@@ -1,0 +1,7 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: b6b8bbd7f01ea5ce5c9ee2f7ab2fb6b98993b5f1 on agent/scenes-far-throat (origin/main: e7569ee2e670ed871ecd91fc4495ca86ad58d179)
+COMMAND: node tools/parts.mjs --check
+processes of earlier starts alive (pgrep count): 0
+free before: 999 MB
+git status --short before: ?? node_modules;
+START: 11:49:41 PM MT, Dec 10, 2026

@@ -1,0 +1,34 @@
+N3966 DRAWN start boardwalk: 340 things, sha256 e0e659fa9b295a1a9d84e7288d90341342a89ba391f7a8384180cd3686230580
+N3966 DRAWN start causeway: 340 things, sha256 b5dd12822e3f84ead2fc0f631afb0e1c67a03b5e3780520ca30f2f9becd38bba
+N3966 DRAWN start crossing: 339 things, sha256 b5a5813e071d2831cd74bf4b5dfe4448202a0110ba1265dc3ee32dff2ba1d66a
+N3966 DRAWN start escape: 336 things, sha256 d6da5ef1a5368cff28cbeeee88cbfe78055a87a82161c122a6de0201c91d1562
+N3966 DRAWN start flooded: 335 things, sha256 cd526019f6e2d576996ba36c1c8c920c07d88d4cf5b321c3c9dbc1b91970341a
+N3966 DRAWN start gate: 340 things, sha256 421f15eef88891bea0f6dce79784201f86678f0572d535aeedd0ef47336d2a67
+N3966 DRAWN start heart: 335 things, sha256 07044b7ceff4576440c5bcc2c9ac42f2de917c26cda2060464eedc3b3ba1ffee
+N3966 DRAWN start landing: 342 things, sha256 7e644b307fe77bb1ab1e71108246a416647f8e186ad1256326a2c2767173a381
+N3966 DRAWN start logrun: 340 things, sha256 a1aedd5e945a2d76f15d5a235509dbbccd74aad303d8b98b399f4bafd9313dcc
+N3966 DRAWN start roots: 339 things, sha256 2904ffa948b0db07d5b6b842d1c89c14250f0fb80ea04e079f6363695a8704d5
+N3966 DRAWN start sideroom: 335 things, sha256 6e8072bd0fda2efa5469667eb8f04380adf80b4932b8a6c5126f0e3a09d5b3b0
+N3966 DRAWN start waters: 342 things, sha256 7e644b307fe77bb1ab1e71108246a416647f8e186ad1256326a2c2767173a381
+N3966 DRAWN start hands: 342 things, sha256 7e644b307fe77bb1ab1e71108246a416647f8e186ad1256326a2c2767173a381
+N3966 DRAWN start alligator: 342 things, sha256 7e644b307fe77bb1ab1e71108246a416647f8e186ad1256326a2c2767173a381
+N3966 DRAWN start spider: 342 things, sha256 7e644b307fe77bb1ab1e71108246a416647f8e186ad1256326a2c2767173a381
+N3966 DRAWN start roots.rears: 336 things, sha256 2ebb0962fc1067b5114494d86e5bb18ec88a8bc29167912c412356447305c66e
+N3966 DRAWN start setback.boardwalk.end: 340 things, sha256 13c6e30a7bbffc8659a0c3526a86e0ff0a97ff9d85d68ad27eee02639abbc8ce
+N3966 DRAWN start setback.logrun.sill: 340 things, sha256 a1aedd5e945a2d76f15d5a235509dbbccd74aad303d8b98b399f4bafd9313dcc
+N3966 DRAWN start setback.logrun.cut1: 339 things, sha256 15c4d7ebfc7dffba8157ab19ecabd3482dd42c4df71096627945599ccfec7662
+N3966 DRAWN start setback.logrun.cut2: 338 things, sha256 0099d9d212ffc85259ae100e3c0ee4d6bae3ae4a993c474148d63783b23ce724
+N3966 DRAWN start setback.roots.cutWebs: 336 things, sha256 4ba74300c23017411512015063f5e6a3a07d07a4380ebbd84c027ace61160695
+N3966 DRAWN start setback.escape.altar: 336 things, sha256 e3fab6558bcd03c90bac28baee94fe8437fade1e1d6c58b183fac019bd7b7a1d
+N3966 DRAWN start setback.escape.farDoor: 336 things, sha256 244d287d27548483a51858610dab243ff52b02f94f891ebfa03fefc706211a59
+N3966 DRAWN start setback.escape.stairTop: 336 things, sha256 e7fd6a2e2c46f898d1eaf48b80fc7197841633d55245fb3a9fb805c997404479
+N3966 DRAWN start setback.escape.hallDoor: 336 things, sha256 00ab50e0a7cd39a003d08d019159bbecba0a7dea3a15dee92144e9f9c8343364
+N3966 DRAWN flooded at flooded.foot: sha256 f334e8bde77351ce1d83300f6931b4c80f7ef699af2144741aea4cbfbaa6e5cc
+N3966 DRAWN flooded at flooded.under: sha256 f334e8bde77351ce1d83300f6931b4c80f7ef699af2144741aea4cbfbaa6e5cc
+N3966 DRAWN flooded at flooded.under1: sha256 c1bd4baccce21061853492a50506d6b6610e328655bd5ded8abaf20745595d0c
+N3966 DRAWN flooded at flooded.catch1: sha256 c1bd4baccce21061853492a50506d6b6610e328655bd5ded8abaf20745595d0c
+N3966 DRAWN flooded at flooded.catch2: sha256 dbc4cdab6d7f65fcaf7446a828a484f6de2f089eb1bf23fa73550529a24cdf6f
+N3966 DRAWN flooded at flooded.catch3: sha256 91074bea53eda2ff7b75bcc62ddf47adca31e762336e5eb8c3170ee41277eede
+N3966 DRAWN flooded at flooded.open: sha256 735e0fc85311389a7aae758630f59ab81c18c5e14ac83be9eefb65ce384a9181
+N3966 DRAWN ALL 25 starts, 15 drawings, 8462 things: sha256 56d4828ae2325396f0389204bcd3c7d980141fad34b1175889c93dcb382ff4d5
+N3966 DRAWN FLOODED 7 states: sha256 5db68263efa6376c35e58266bc6fec2caed375cf6fecd7bb3a41c3f01e0d7f00

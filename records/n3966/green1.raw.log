@@ -1,0 +1,26 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | src/scenes/flooded/throat.test.ts[2m > [22m[2mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22m[2mthe layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner
+[22m[39mTHROAT "Carved head on the back wall, right (ring)" to "Carved head on the right wall, far (ring half in the water)": 0.3848 m, from [1.54, -38.550000000000004] to [1.7, -38.199999999999996]; a body is 0.4 m wide
+THROAT sides of the ground that the layout does not list: 1: "Unseen side across the throat between Carved head on the back wall, right (ring) and Carved head on the right wall, far (ring half in the water)" {"kind":"box","centre":[1.6654737237792903,-2.1,-38.39578798801339],"size":[0.3848376280978849,0.7,0.1],"turnYDeg":-65.43282867939922}
+
+[90mstdout[2m | src/scenes/flooded/throat.test.ts[2m > [22m[2mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22m[2mW from the side room's start at the three headings: where he stands, a sidestep and W free him
+[22m[39mTHROAT with the side, heading 275: stands true at [1.495, -2.200, -38.167] in flooded.open; freed by KeyA
+THROAT with the side, heading 280: stands true at [1.490, -2.200, -38.177] in flooded.open; freed by KeyA
+THROAT with the side, heading 285: stands true at [1.406, -2.200, -38.348] in flooded.open; freed by KeyA
+
+[90mstdout[2m | src/scenes/flooded/throat.test.ts[2m > [22m[2mthe flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966)[2m > [22m[2mfails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him
+[22m[39mTHROAT without the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/flooded/throat.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 4345[2mms[22m[39m
+     [33m[2m✓[22m[39m W from the side room's start at the three headings: where he stands, a sidestep and W free him [33m 2454[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him [33m 1882[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 06:46:00
+[2m   Duration [22m 5.65s[2m (transform 526ms, setup 0ms, import 1.14s, tests 4.34s, environment 0ms)[22m
+
