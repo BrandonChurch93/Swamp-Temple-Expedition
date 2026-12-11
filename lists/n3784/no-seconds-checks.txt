@@ -1,0 +1,22 @@
+WHO walk_builder
+HEAD 32c99f1e470c1638c702fd55459d9c7840136e4c (agent/walk-no-seconds, one commit on main 9ebc9653a; run on its tree before the commit, the same files)
+COMMAND npx tsc --noEmit -p . ; node tools/parts.mjs --check ; npx vitest run tests/core/no-wall-clock.test.ts tests/core/hand-rest.test.ts src/walk/escapelists.test.ts
+RC(tsc) 0
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC(parts) 0
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/core/no-wall-clock.test.ts (1 test) 44ms
+ ✓  others  tests/core/hand-rest.test.ts (14 tests) 64ms
+ ✓  others  src/walk/escapelists.test.ts (11 tests) 89258ms
+     ✓ made twice, the lists are the same  11283ms
+     ✓ a broken copy of a list fails: a standing walker never caught, a tick long or held to another room; a moving walker caught, stopped, standing or a step short  7870ms
+
+ Test Files  3 passed (3)
+      Tests  26 passed (26)
+   Start at  03:25:07
+   Duration  90.68s (transform 855ms, setup 0ms, import 1.46s, tests 89.37s, environment 0ms)
+
+RC 0
