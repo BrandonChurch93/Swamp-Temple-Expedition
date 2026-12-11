@@ -1,0 +1,22 @@
+head f4be589b9cfe6b5724f8ab36e16ead31f271034b
+tree ca63d35268126d82e61be92bfa646fd5d7c2f1e4
+build: npm run build -- --mode working, rc 0
+proof switch (the address word catchup): set by the runner: no; named in the file's own text 0 time(s). No switch and no variable set by the runner; names of the tests' own switches found set in the env: []
+file tests/hands/disc-emulator.test.mjs, by: npm test -- tests/hands/disc-emulator.test.mjs
+start 3:01:27 PM MT, free disk MB 1307
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/disc-emulator.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/hands/disc-emulator.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 113362[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps its dropped words back while he stands at the vines with the blade in his hand, and shows them messages.dropSeconds after the cut and not sooner, above the disc, drawn by the page [33m 102696[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 22:01:29
+[2m   Duration [22m 115.15s[2m (transform 403ms, setup 0ms, import 1.47s, tests 113.36s, environment 0ms)[22m
+

@@ -1,0 +1,18 @@
+{
+ "first": {
+  "tick": 20880,
+  "index": 10440,
+  "file": "/home/user/workspace/Swamp-Temple-Expedition/out/work/prev06/r4/seam-first-tick20880-index10440.png",
+  "sha256": "fa883f754a7fccabcee25f684367ec7bbd07d6fd10c05e35289a98dc06ad0de2",
+  "recordSha256": "fa883f754a7fccabcee25f684367ec7bbd07d6fd10c05e35289a98dc06ad0de2",
+  "pixelSha256": "5973e40da7ae0e1d69bcb2ef6d0155df03da348e96b23d6a99c6c446524a1116"
+ },
+ "extra": {
+  "tick": 24848,
+  "index": 12424,
+  "file": "/home/user/workspace/Swamp-Temple-Expedition/out/work/prev06/r4/seam-extra-tick24848-index12424.png",
+  "sha256": "fa6d4968f3c9662a243309a25b01e1efa005119a700a386bc219d816ec6a4863",
+  "recordSha256": "fa6d4968f3c9662a243309a25b01e1efa005119a700a386bc219d816ec6a4863",
+  "pixelSha256": "2b17bab3a024b35b79382725af6bc3d4d8bead5c4d1293b518789e790ed300e4"
+ }
+}

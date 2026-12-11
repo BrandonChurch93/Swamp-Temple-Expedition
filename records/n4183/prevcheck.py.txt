@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Checks by code of one range of Preview 06; no picture is opened. Usage: prevcheck.py <range folder> <name, e.g. r4>
+Reads frames-s1.json (the record's sums of each drawn frame) and the keep files (one video frame a drawn frame):
+frozen = neighbours with the same pixel sum; black = mean luma (ffmpeg signalstats YAVG, tv range, black is 16)."""
+import json, os, subprocess, sys
+out, name = sys.argv[1], sys.argv[2]
+rows = sorted(json.load(open(f'{out}/frames-s1.json')), key=lambda x: x['index'])
+sums = [x['pixelSha256'] for x in rows]
+longest = run = 1; pairs = 0; at = None
+for i in range(1, len(sums)):
+    if sums[i] == sums[i - 1]:
+        pairs += 1; run += 1
+        if run > longest: longest, at = run, rows[i]['tick']
+    else: run = 1
+yavg = []
+for ok in sorted(f for f in os.listdir(f'{out}/keep') if f.endswith('.ok')):
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{out}/keep/{ok[:-3]}', '-vf', 'signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-', '-f', 'null', '-'], capture_output=True, text=True)
+    yavg += [float(l.split('=')[1]) for l in p.stdout.split('\n') if 'YAVG=' in l]
+dark = [i for i, y in enumerate(yavg) if y < 20.0]
+dl = dr = 0
+for i in range(len(yavg)):
+    dr = dr + 1 if yavg[i] < 20.0 else 0; dl = max(dl, dr)
+secs = [x['seconds'] for x in rows if x.get('seconds') is not None]
+res = {'range': name, 'drawnFrames': len(rows), 'firstTick': rows[0]['tick'], 'lastTick': rows[-1]['tick'], 'distinctPixelSums': len(set(sums)),
+       'neighbourPairsWithTheSameSum': pairs, 'longestStretchOfTheSameSum': longest, 'longestStretchEndsAtTick': at,
+       'lumaFramesRead': len(yavg), 'lumaMin': min(yavg), 'lumaMax': max(yavg), 'lumaMean': round(sum(yavg) / len(yavg), 2),
+       'framesWithMeanLumaUnder20': len(dark), 'longestStretchUnder20': dl,
+       'secondsAFrameMean': round(sum(secs) / len(secs), 2) if secs else None, 'drawSecondsSum': round(sum(secs), 1) if secs else None}
+json.dump(res, open(f'{out}/checks-{name}.json', 'w'), indent=1)
+print(json.dumps(res))

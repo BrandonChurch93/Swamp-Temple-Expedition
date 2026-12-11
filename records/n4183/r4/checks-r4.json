@@ -1,0 +1,18 @@
+{
+ "range": "r4",
+ "drawnFrames": 249,
+ "firstTick": 20880,
+ "lastTick": 24848,
+ "distinctPixelSums": 249,
+ "neighbourPairsWithTheSameSum": 0,
+ "longestStretchOfTheSameSum": 1,
+ "longestStretchEndsAtTick": null,
+ "lumaFramesRead": 248,
+ "lumaMin": 47.9062,
+ "lumaMax": 135.071,
+ "lumaMean": 78.0,
+ "framesWithMeanLumaUnder20": 0,
+ "longestStretchUnder20": 0,
+ "secondsAFrameMean": 10.73,
+ "drawSecondsSum": 2672.2
+}

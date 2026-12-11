@@ -1,0 +1,15 @@
+12:09:26 PM MT: BEGIN range 4: take frames 10440 to 12424 (ticks 20880 to 24848); head 609b3e776dda2c86e8b919e66a4d820374f52740; tools/seq.mjs sha256 2a7dc051629455e572d1704289748e060f8b689f45834a4efec0744949ca479b; take sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322; free 1391 MB
+12:09:26 PM MT: sweep 1 run 0 try 0: take frames 10440 to 11232 at step 8 (100 drawn); browser opens
+12:27:11 PM MT: sweep 1 run 0 try 0: drawn, exit 0, 100 frames, wall 1065 s, least free 1305 MB
+12:27:14 PM MT: sweep 1 run 0: its PNGs moved to /dev/shm/prev06-moved/r4-s1-r0000-frames-000
+12:27:14 PM MT: sweep 1 run 0 DONE: 100 frames in the keep file (12774111 bytes, counted 100); page open 6.349 s, take 42.905 s, first frame 25.0 s, the others mean 9.81 s; draw 996.13 s; keep encode 3 s; tries 1; free 1378 MB
+12:27:14 PM MT: sweep 1 run 1 try 0: take frames 11240 to 12032 at step 8 (100 drawn); browser opens
+12:45:42 PM MT: sweep 1 run 1 try 0: drawn, exit 0, 100 frames, wall 1108 s, least free 1299 MB
+12:45:44 PM MT: sweep 1 run 1: its PNGs moved to /dev/shm/prev06-moved/r4-s1-r0001-frames-000
+12:45:45 PM MT: sweep 1 run 1 DONE: 100 frames in the keep file (11095670 bytes, counted 100); page open 5.398 s, take 30.474 s, first frame 31.0 s, the others mean 10.18 s; draw 1038.48 s; keep encode 3 s; tries 1; free 1367 MB
+12:45:45 PM MT: sweep 1 run 2 try 0: take frames 12040 to 12424 at step 8 (49 drawn, the last the extra seam frame); browser opens
+12:57:10 PM MT: sweep 1 run 2 try 0: drawn, exit 0, 49 frames, wall 685 s, least free 1334 MB
+12:57:11 PM MT: sweep 1 run 2: its PNGs moved to /dev/shm/prev06-moved/r4-s1-r0002-frames-000
+12:57:11 PM MT: sweep 1 run 2 DONE: 48 frames in the keep file (3524936 bytes, counted 48); page open 8.171 s, take 21.493 s, first frame 32.2 s, the others mean 12.61 s; draw 637.63 s; keep encode 1 s; tries 1; free 1363 MB
+12:57:28 PM MT: SWEEP 1 WHOLE: /home/user/workspace/Swamp-Temple-Expedition/out/work/prev06/r4/r4-s1.mp4, 21694762 bytes, 1984 frames (each drawn frame held 8), sha256 84274155ce52693533e31a30a1f1cda20cd22c0f1e4c767b8a69c8329e2354f8
+12:57:28 PM MT: END range 4: sweeps (1,) whole; repeats 0; free 1342 MB

@@ -1,0 +1,26 @@
+#!/bin/bash
+# My slice of the slow set on the new candidate (n4204): one build, then each file once by npm test -- <file>.
+# No switch and no variable is set here. Logs under out/work/hands/n4204/.
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+D=out/work/hands/n4204
+free() { df -m . | tail -1 | awk '{print $4}'; }
+HEAD=$(git rev-parse HEAD); TREE=$(git rev-parse 'HEAD^{tree}')
+ENVSET=$(env | cut -d= -f1 | grep -E '^(WORDS_DUMP|RIG_DUMP|HERO_SITE|HERO_LINES|WALK_UNREAD|PAGE_PART|CREATURES_PRINT|CARRIED_LINES|TMPDIR|CI|VITEST|NODE_OPTIONS|NODE_ENV)$' | tr '\n' ' ')
+echo "free before the build MB $(free) at $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/disk.log
+( while [ ! -e $D/slice.done ]; do echo "$(free)" >> $D/disk-samples.txt; sleep 5; done ) &
+B=$(date +%s); npm run build -- --mode working > $D/build.raw 2>&1; BRC=$?
+echo "build rc $BRC seconds $(( $(date +%s) - B )) free after MB $(free)" >> $D/disk.log
+echo "build rc $BRC" > $D/build.done
+[ $BRC -ne 0 ] && { echo "stopped: build rc $BRC" > $D/slice.done; exit 3; }
+I=0
+for F in "$@"; do
+  I=$((I+1)); N=$(printf '%02d' $I)-$(basename "$F" | sed 's/\.test\..*//'); L=$D/$N.raw
+  FR=$(free)
+  if [ "$FR" -lt 940 ]; then echo "$F | NOT RUN | free disk $FR MB before it: its own build of 340 MB would leave under the 600 MB floor | 0" >> $D/table.log; continue; fi
+  { echo "head $HEAD"; echo "tree $TREE"; echo "build: npm run build -- --mode working, rc $BRC"; echo "proof switch (the address word catchup): set by the runner: no; named in the file's own text $(grep -c 'catchup' "$F") time(s). No switch and no variable set by the runner; names of the tests' own switches found set in the env: [${ENVSET}]"; echo "file $F, by: npm test -- $F"; echo "start $(TZ=America/Boise date '+%-I:%M:%S %p') MT, free disk MB $FR"; echo "----"; } > $L
+  B=$(date +%s); npm test -- "$F" >> $L 2>&1; RC=$?; S=$(( $(date +%s) - B ))
+  C=$(sed 's/\x1b\[[0-9;]*m//g' $L | grep -E '^\s+Tests\s' | tail -1 | tr -s ' ' | sed 's/^ //')
+  echo "$F | $RC | ${C:-no count line} | $S" >> $D/table.log
+done
+echo "end $(TZ=America/Boise date '+%-I:%M:%S %p') free MB $(free) least MB $(sort -n $D/disk-samples.txt | head -1)" >> $D/disk.log
+echo done > $D/slice.done

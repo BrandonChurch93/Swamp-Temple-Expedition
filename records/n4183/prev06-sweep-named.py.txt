@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""A range of Preview 06 (n4178): b34/prev-sweep.py of Dec 9 (n3477, n3478) with three changes. (1) NOTHING IS DELETED: a run's
+PNGs, a cut run's frames and its record are MOVED to MOVED (the memory disk) once the keep file is counted. (2) Sweep 1
+alone unless PREV_SWEEPS=2. (3) The range file is made from the keep files' own yuv numbers (b34/r6-true.py, the mend
+of Dec 9), through a pipe, with no folder of frames. Scratch, git-ignored; it changes no tracked file.
+The tree, the take and the floor come from PREV_WT, PREV_TAKE and PREV_MIN_FREE_MB. Where the text below says
+"deleted", read "moved".
+
+Usage: prev-sweep.py <k> <fromIndex> <toIndex> [extra|noextra] [outside-log-of-sweep1-run0]
+  k                    the range's number (6 for tools)
+  fromIndex, toIndex   take frames (30 a second; tick = 2 * index), from inclusive, to exclusive
+  extra                (default) sweep 1 draws one frame more at its end, index toIndex: the neighbour's first
+
+Sweep 1 draws the indices fromIndex, +8, ...; sweep 2 fromIndex + 4, +8, ... Runs of 100 drawn frames, a fresh
+browser each (`npm run seq`), rough tier, 960x540. After each run: the record's framesDrawn is what was asked;
+a keep file (libx264, crf 12, -g 1, yuv420p, one video frame a drawn frame); its frames counted by ffprobe; only
+then the run's PNGs are deleted. Two PNGs of sweep 1 are kept aside: the range's first frame and the extra one.
+A closed browser: that run again, twice at most, counted with its message; then stop. Under 600 MB free: stop.
+When a sweep is whole its range file is encoded from the keep files: r<k>-s1.mp4 (each drawn frame held 8 video
+frames) and r<k>-s2.mp4 (both sweeps in tick order, each held 4); 30 frames a second, no sound, nothing drawn on.
+"""
+import hashlib, json, os, re, shutil, signal, subprocess, sys, time
+
+ROOT = '/home/user/workspace/Swamp-Temple-Expedition/out/work'
+WT = os.environ.get('PREV_WT', f'{ROOT}/water-wt')
+TAKE = os.environ.get('PREV_TAKE', 'out/work/takes/whole.take.json')
+MIN_FREE_MB = int(os.environ.get('PREV_MIN_FREE_MB', '600'))
+SWEEPS = (1, 2) if os.environ.get('PREV_SWEEPS') == '2' else (1,)
+MOVED = os.environ.get('PREV_MOVED', '/dev/shm/prev06-moved')  # where what was once deleted goes; nothing is removed
+PER = 100          # drawn frames a run
+STEP = 8           # take frames between two drawn frames of one sweep
+SIZE = '960x540'
+HANG_S = 900       # no new frame for this long: the run is stopped and the script with it
+CLOSED = re.compile(r'Target closed|Target crashed|crash|disconnected|Protocol error|has been closed|Session closed|Navigating frame was detached|ECONNRESET|socket hang up', re.I)
+COLOR = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv']
+TO_YUV = 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p'
+
+
+def now():
+    return subprocess.run(['date', '+%-I:%M:%S %p'], env={**os.environ, 'TZ': 'America/Boise'}, capture_output=True, text=True).stdout.strip()
+
+
+def free_mb():
+    s = os.statvfs(WT)
+    return s.f_bavail * s.f_frsize // 1048576
+
+
+def put_aside(path, label):
+    """Move a file or folder to MOVED under a name that is free; say where it went. Nothing is removed."""
+    if not os.path.lexists(path): return None
+    os.makedirs(MOVED, exist_ok=True)
+    n = 0
+    while os.path.lexists(f'{MOVED}/{label}-{n:03d}'): n += 1
+    shutil.move(path, f'{MOVED}/{label}-{n:03d}')
+    return f'{MOVED}/{label}-{n:03d}'
+
+
+def sha256_of(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as fh:
+        for block in iter(lambda: fh.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def probe_count(path):
+    return subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.strip()
+
+
+def main():
+    k, a, b = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])  # hands: the name of a half range (3a) is no number
+    extra = not (len(sys.argv) > 4 and sys.argv[4] == 'noextra')
+    outside_log = sys.argv[5] if len(sys.argv) > 5 else None
+    assert a % STEP == 0 and b % STEP == 0 and a < b
+    out = f'{ROOT}/prev06/r{k}'
+    os.makedirs(f'{out}/keep', exist_ok=True)
+    log = open(f'{out}/runs.log', 'a')
+
+    def say(text):
+        line = f'{now()} MT: {text}'
+        print(line, flush=True)
+        log.write(line + '\n'); log.flush()
+
+    def load(name, default):
+        return json.load(open(f'{out}/{name}')) if os.path.exists(f'{out}/{name}') else default
+
+    repeats = load('repeats.json', [])
+    seams = load('seams.json', {})
+    head = subprocess.run(['git', '-C', WT, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    say(f'BEGIN range {k}: take frames {a} to {b} (ticks {2 * a} to {2 * b}); head {head}; tools/seq.mjs sha256 {sha256_of(WT + "/tools/seq.mjs")}; take sha256 {sha256_of(WT + "/" + TAKE)}; free {free_mb()} MB')
+    while subprocess.run(['pgrep', '-f', 'tools/seq.mjs'], capture_output=True).returncode == 0:
+        time.sleep(3)  # a run begun outside this script (sweep 1, run 0) draws still: one run at a time
+
+    for sweep in SWEEPS:
+        first = a + (0 if sweep == 1 else STEP // 2)
+        wanted = list(range(first, b, STEP))
+        runs = [wanted[i:i + PER] for i in range(0, len(wanted), PER)]
+        table = load(f'frames-s{sweep}.json', [])
+        for r, idx in enumerate(runs):
+            last_run = r == len(runs) - 1
+            with_extra = sweep == 1 and extra and last_run
+            asked = idx + ([b] if with_extra else [])
+            keep = f'{out}/keep/s{sweep}-r{r:04d}.mp4'
+            if os.path.exists(keep + '.ok'):
+                say(f'sweep {sweep} run {r}: its keep file stands already; kept')
+                continue
+            seq_name = f'r{k}-s{sweep}-r{r:04d}'
+            seq_dir = f'{WT}/out/work/seq/{seq_name}'
+            frames_dir = f'{seq_dir}/frames'
+            count = asked[-1] - asked[0] + 1
+
+            def whole():
+                if not os.path.exists(f'{seq_dir}/record.json'): return None
+                rec = json.load(open(f'{seq_dir}/record.json'))
+                rows = rec.get('frames', [])
+                have = len([f for f in os.listdir(frames_dir) if f.endswith('.png')]) if os.path.isdir(frames_dir) else 0
+                ok = rec.get('framesDrawn') == len(asked) and [x.get('frame') for x in rows] == asked and have == len(asked) and rec.get('tier') == 'rough' and f"{rec.get('width')}x{rec.get('height')}" == SIZE
+                return rec if ok else None
+
+            tries = 0
+            rec = whole()
+            if rec is not None:
+                say(f'sweep {sweep} run {r}: drawn already ({len(asked)} frames in {seq_name}); taken as it stands')
+            elif os.path.isdir(seq_dir) and outside_log and sweep == 1 and r == 0 and os.path.exists(outside_log):
+                tail = open(outside_log).read()[-1500:]
+                closed = bool(CLOSED.search(tail))
+                repeats.append({'sweep': sweep, 'run': r, 'try': 0, 'closedBrowser': closed, 'message': tail[-600:], 'log': outside_log})
+                json.dump(repeats, open(f'{out}/repeats.json', 'w'), indent=1)
+                say(f'sweep {sweep} run {r} try 0 (begun outside the script) is NOT whole; closed browser: {closed}; counted')
+                if not closed:
+                    say('STOP: not a closed browser; the run is not made again without a word'); return 7
+                tries = 1
+            while rec is None:
+                if free_mb() < MIN_FREE_MB:
+                    say(f'STOP: {free_mb()} MB free, under {MIN_FREE_MB}; sweep {sweep} run {r} not started'); return 8
+                run_log = f'{out}/s{sweep}-run-{r:04d}-try{tries}.log'
+                for stray, label in ((frames_dir, f'{seq_name}-cut-frames'), (f'{seq_dir}/record.json', f'{seq_name}-cut-record.json')):
+                    went = put_aside(stray, label)  # a cut run's own frames and record; the run is drawn whole again
+                    if went: say(f'sweep {sweep} run {r}: {stray} of a cut run moved to {went}')
+                t0 = time.time()
+                say(f'sweep {sweep} run {r} try {tries}: take frames {asked[0]} to {asked[-1]} at step {STEP} ({len(asked)} drawn{", the last the extra seam frame" if with_extra else ""}); browser opens')
+                with open(run_log, 'w') as fh:
+                    proc = subprocess.Popen(['npm', 'run', 'seq', '--', '--scene', 'world', '--take', TAKE, '--from', str(asked[0]), '--count', str(count), '--tier', 'rough', '--name', seq_name,
+                                             '--scratch-min-free-mb', str(MIN_FREE_MB), '--scratch-step', str(STEP), '--scratch-size', SIZE], cwd=WT, stdout=fh, stderr=subprocess.STDOUT, start_new_session=True)
+                    least = free_mb(); low = False; hung = False; seen = 0; seen_at = time.time()
+                    while proc.poll() is None:
+                        time.sleep(5)
+                        f = free_mb(); least = min(least, f)
+                        n = len(os.listdir(frames_dir)) if os.path.isdir(frames_dir) else 0
+                        if n != seen: seen, seen_at = n, time.time()
+                        if f < MIN_FREE_MB: low = True
+                        elif time.time() - seen_at > HANG_S: hung = True
+                        if low or hung:
+                            try: os.killpg(proc.pid, signal.SIGTERM)
+                            except ProcessLookupError: pass
+                            time.sleep(3)
+                            try: os.killpg(proc.pid, signal.SIGKILL)
+                            except ProcessLookupError: pass
+                    rc = proc.wait()
+                wall = time.time() - t0
+                have = len([f for f in os.listdir(frames_dir) if f.endswith('.png')]) if os.path.isdir(frames_dir) else 0
+                if low:
+                    say(f'STOP: under {MIN_FREE_MB} MB free during sweep {sweep} run {r} (least {least} MB); its {have} frames stand in {frames_dir}; nothing removed'); return 8
+                if hung:
+                    say(f'STOP: sweep {sweep} run {r} drew no frame for {HANG_S} s and was stopped by the script; {have} frames stand in {frames_dir}; log {run_log}'); return 9
+                rec = whole() if rc == 0 else None
+                if rec is not None:
+                    say(f'sweep {sweep} run {r} try {tries}: drawn, exit 0, {have} frames, wall {wall:.0f} s, least free {least} MB')
+                    break
+                tail = open(run_log).read()[-3000:]
+                closed = bool(CLOSED.search(tail))
+                lines = [l for l in tail.split('\n') if l.strip()]
+                repeats.append({'sweep': sweep, 'run': r, 'try': tries, 'exit': rc, 'frames': have, 'closedBrowser': closed, 'message': '\n'.join(lines[-3:])[-600:], 'log': run_log})
+                json.dump(repeats, open(f'{out}/repeats.json', 'w'), indent=1)
+                say(f'sweep {sweep} run {r} try {tries} FAILED: exit {rc}, {have} of {len(asked)} frames, {wall:.0f} s, closed browser: {closed}; log {run_log}')
+                if not closed:
+                    say('STOP: not a closed browser; the run is not made again without a word'); return 7
+                if tries >= 2:
+                    say(f'STOP: sweep {sweep} run {r} closed its browser three times (made again twice); mail the deputy'); return 6
+                tries += 1
+
+            rows = rec['frames']; s = rec.get('scratch', {})
+            if sweep == 1 and r == 0:
+                aside = f'{out}/seam-first-tick{2 * a}-index{a}.png'
+                shutil.copyfile(f'{frames_dir}/frame-000000.png', aside)  # a copy; the frame itself goes into the keep file
+                seams['first'] = {'tick': 2 * a, 'index': a, 'file': aside, 'sha256': sha256_of(aside), 'recordSha256': rows[0].get('sha256'), 'pixelSha256': rows[0].get('pixelSha256')}
+            if with_extra:
+                aside = f'{out}/seam-extra-tick{2 * b}-index{b}.png'
+                shutil.move(f'{frames_dir}/frame-{len(rows) - 1:06d}.png', aside)  # the neighbour's first frame: kept as a PNG, in no video of this range
+                seams['extra'] = {'tick': 2 * b, 'index': b, 'file': aside, 'sha256': sha256_of(aside), 'recordSha256': rows[-1].get('sha256'), 'pixelSha256': rows[-1].get('pixelSha256')}
+            json.dump(seams, open(f'{out}/seams.json', 'w'), indent=1)
+            e0 = time.time()
+            enc = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-start_number', '0', '-i', f'{frames_dir}/frame-%06d.png', '-an', '-vf', TO_YUV, '-c:v', 'libx264', '-preset', 'medium', '-crf', '12', '-g', '1',
+                                  '-pix_fmt', 'yuv420p', *COLOR, '-map_metadata', '-1', '-movflags', '+faststart', keep], capture_output=True, text=True)
+            got = probe_count(keep) if enc.returncode == 0 else ''
+            if enc.returncode != 0 or got != str(len(idx)):
+                say(f'STOP: keep file of sweep {sweep} run {r}: ffmpeg exit {enc.returncode}, {got} frames read back of {len(idx)}; the PNGs are kept in {frames_dir}; {enc.stderr[-300:]}'); return 5
+            went = put_aside(frames_dir, f'{seq_name}-frames')  # this run's PNGs, after its keep file is encoded and counted (n4178: moved)
+            say(f'sweep {sweep} run {r}: its PNGs moved to {went}')
+            table = [x for x in table if x['index'] not in asked] + [{'index': x['frame'], 'tick': 2 * x['frame'], 'run': r, 'sha256': x.get('sha256'), 'pixelSha256': x.get('pixelSha256'), 'seconds': x.get('scratchSeconds'), 'at': x.get('scratchAt')} for x in rows]
+            json.dump(table, open(f'{out}/frames-s{sweep}.json', 'w'), indent=0)
+            json.dump({'indices': idx, 'frames': len(idx), 'bytes': os.path.getsize(keep), 'sha256': sha256_of(keep)}, open(keep + '.ok', 'w'))
+            secs = [x.get('scratchSeconds') for x in rows[1:]]
+            say(f'sweep {sweep} run {r} DONE: {len(idx)} frames in the keep file ({os.path.getsize(keep)} bytes, counted {got}); page open {s.get("openPageSeconds")} s, take {s.get("loadTakeSeconds")} s, first frame {s.get("firstFrameSeconds"):.1f} s, the others mean {sum(secs) / max(1, len(secs)):.2f} s; draw {rec.get("drawSeconds")} s; keep encode {time.time() - e0:.0f} s; tries {tries + 1}; free {free_mb()} MB')
+
+        rc = range_file(out, k, a, b, sweep, say)
+        if rc: return rc
+    say(f'END range {k}: sweeps {SWEEPS} whole; repeats {len(repeats)}; free {free_mb()} MB')
+    return 0
+
+
+def range_file(out, k, a, b, sweep, say):
+    """r<k>-s<sweep>.mp4 from the keep files' own yuv420p numbers (b34/r6-true.py): picture by picture in tick order,
+    each held, straight into the encoder through a pipe. No folder of frames is made, so none is left to move."""
+    w, h = (int(x) for x in SIZE.split('x')); fs = w * h * 3 // 2
+    frames = {}
+    for s in range(1, sweep + 1):
+        for ok in sorted(f for f in os.listdir(f'{out}/keep') if f.startswith(f's{s}-') and f.endswith('.ok')):
+            meta = json.load(open(f'{out}/keep/{ok}')); keep = f'{out}/keep/{ok[:-3]}'
+            ex = subprocess.run(['ffmpeg', '-v', 'error', '-i', keep, '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-'], capture_output=True)
+            if ex.returncode != 0 or len(ex.stdout) != fs * len(meta['indices']):
+                say(f'STOP: {keep} gave {len(ex.stdout) // fs} frames of {len(meta["indices"])}; {ex.stderr[-300:]}'); return 5
+            for i, index in enumerate(meta['indices']): frames[index] = ex.stdout[i * fs:(i + 1) * fs]
+    have = sorted(frames)
+    step = 8 if sweep == 1 else 4
+    if have != list(range(a, b, step)):
+        say(f'STOP: the keep files of sweeps 1 to {sweep} hold {len(have)} drawn frames, not every {step}th take frame from {a} to {b}'); return 5
+    total = b - a
+    whole = f'{out}/r{k}-s{sweep}.mp4'
+    tags = ['-colorspace', 'bt709', '-color_range', 'tv', '-color_primaries', 'bt709', '-color_trc', 'iec61966-2-1']
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', SIZE, '-framerate', '30', *tags, '-i', '-',
+                            '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-g', '30', '-pix_fmt', 'yuv420p', '-r', '30', *tags, '-movflags', '+faststart', whole],
+                           stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+    for j in range(total): enc.stdin.write(frames[a + (j // step) * step])
+    enc.stdin.close(); rc = enc.wait(); err = enc.stderr.read().decode(errors='replace')
+    got = probe_count(whole) if rc == 0 else ''
+    if rc != 0 or got != str(total):
+        say(f'STOP: {whole}: ffmpeg exit {rc}, {got} frames read back of {total}; {err[-300:]}'); return 5
+    open(f'{out}/S{sweep}-WHOLE', 'w').write(f'{now()} MT\n')
+    say(f'SWEEP {sweep} WHOLE: {whole}, {os.path.getsize(whole)} bytes, {got} frames (each drawn frame held {step}), sha256 {sha256_of(whole)}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

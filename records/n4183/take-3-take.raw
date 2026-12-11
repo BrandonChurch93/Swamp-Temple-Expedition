@@ -1,0 +1,6 @@
+
+> swamp-temple-expedition@0.0.0 take
+> node tools/take.mjs --file out/work/takes/whole.take.json
+
+take: out/work/takes/whole.take.json: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700
+kept take: THE SAME: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700, as tools/kept-take.json keeps it

@@ -1,0 +1,18 @@
+{
+ "range": "r3a",
+ "drawnFrames": 172,
+ "firstTick": 15424,
+ "lastTick": 18160,
+ "distinctPixelSums": 172,
+ "neighbourPairsWithTheSameSum": 0,
+ "longestStretchOfTheSameSum": 1,
+ "longestStretchEndsAtTick": null,
+ "lumaFramesRead": 171,
+ "lumaMin": 51.6438,
+ "lumaMax": 138.441,
+ "lumaMean": 81.65,
+ "framesWithMeanLumaUnder20": 0,
+ "longestStretchUnder20": 0,
+ "secondsAFrameMean": 8.78,
+ "drawSecondsSum": 1510.4
+}

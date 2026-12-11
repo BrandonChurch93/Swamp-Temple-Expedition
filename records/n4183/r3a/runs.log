@@ -1,0 +1,11 @@
+12:57:41 PM MT: BEGIN range 3a: take frames 7712 to 9080 (ticks 15424 to 18160); head 609b3e776dda2c86e8b919e66a4d820374f52740; tools/seq.mjs sha256 2a7dc051629455e572d1704289748e060f8b689f45834a4efec0744949ca479b; take sha256 8c73f1fa9c81d108f01e2d785d8cc792dff45402f3cd54c5bac508f222313322; free 1342 MB
+12:57:41 PM MT: sweep 1 run 0 try 0: take frames 7712 to 8504 at step 8 (100 drawn); browser opens
+1:13:27 PM MT: sweep 1 run 0 try 0: drawn, exit 0, 100 frames, wall 945 s, least free 1265 MB
+1:13:30 PM MT: sweep 1 run 0: its PNGs moved to /dev/shm/prev06-moved/r3a-s1-r0000-frames-000
+1:13:30 PM MT: sweep 1 run 0 DONE: 100 frames in the keep file (11058757 bytes, counted 100); page open 7.578 s, take 20.854 s, first frame 30.8 s, the others mean 8.69 s; draw 891.03 s; keep encode 3 s; tries 1; free 1331 MB
+1:13:30 PM MT: sweep 1 run 1 try 0: take frames 8512 to 9080 at step 8 (72 drawn, the last the extra seam frame); browser opens
+1:24:40 PM MT: sweep 1 run 1 try 0: drawn, exit 0, 72 frames, wall 670 s, least free 1275 MB
+1:24:42 PM MT: sweep 1 run 1: its PNGs moved to /dev/shm/prev06-moved/r3a-s1-r0001-frames-000
+1:24:42 PM MT: sweep 1 run 1 DONE: 71 frames in the keep file (7343832 bytes, counted 71); page open 7.393 s, take 22.252 s, first frame 28.5 s, the others mean 8.32 s; draw 619.34 s; keep encode 2 s; tries 1; free 1323 MB
+1:24:53 PM MT: SWEEP 1 WHOLE: /home/user/workspace/Swamp-Temple-Expedition/out/work/prev06/r3a/r3a-s1.mp4, 14853840 bytes, 1368 frames (each drawn frame held 8), sha256 078e1f55d4ff09d9ae396cd395cf8d36475eb8622a3611370579b7af56a7ce20
+1:24:53 PM MT: END range 3a: sweeps (1,) whole; repeats 0; free 1309 MB
