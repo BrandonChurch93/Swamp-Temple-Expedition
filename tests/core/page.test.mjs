@@ -2073,8 +2073,21 @@ part('world.look', 'the world on the page', () => {
     const flagged = given.parts.find((p) => p.part === part)?.flaggedModels ?? 0;
     // What is asked and what the page says of it, as one line of the log (the deputy's note n3723 of Dec 10, 2026, point 1): before the expect, so that a red run holds the line too.
     console.log(partAskedLine({ where: `the part and the mark of a look at ${view}, the site as it ships`, id: part, row: given.parts.find((p) => p.part === part), from: 'the page\'s list after the still', standIn: listed.standIn }));
-    expect(listed).toEqual({ id: part, inList: true, unit, pieces: expect.any(Number), standIn: listed.pieces > 0 || flagged > 0, ...(listed.models === undefined ? {} : { models: expect.any(Number) }) });
-    expect(listed.pieces + (listed.models ?? 0)).toBeGreaterThan(0);
+    expect(listed).toEqual({ id: part, inList: true, unit, pieces: expect.any(Number), standIn: listed.pieces > 0 || flagged > 0, ...(listed.models === undefined ? {} : { models: expect.any(Number) }), ...(listed.sheets === undefined ? {} : { sheets: expect.any(Number) }) });
+    // A part is drawn as stand-in pieces, as built models or as built sheets of water (src/core/draw.ts, BuiltWater): the record tells each, and one of them holds it
+    // (the deputy's note n4089 of Dec 11, 2026, 3:47 AM MT: the first row of the landing's rows became a built sheet, which is neither a piece nor a model).
+    expect(listed.pieces + (listed.models ?? 0) + (listed.sheets ?? 0)).toBeGreaterThan(0);
+    // Which kind the still holds for this row is pinned by the register's own row, so that the sum above cannot hide an empty part: a row that is built by code
+    // is a sheet of water, told as sheets and as no piece and no model; every other row is told as no sheet, and then pieces and models hold it by themselves.
+    const builtByCode = rows[0].state === 'built' && rows[0].madeOf?.by === 'code';
+    if (builtByCode) {
+      expect(listed.sheets).toBeGreaterThan(0);
+      expect(listed.pieces + (listed.models ?? 0)).toBe(0);
+      expect(listed.standIn).toBe(false);
+    } else {
+      expect(listed.sheets).toBeUndefined();
+      expect(listed.pieces + (listed.models ?? 0)).toBeGreaterThan(0);
+    }
     // What info() says of the part is what the list holds; the pixels belong to a picture, so to the still's record.
     expect(given.part).toEqual(listed);
     // The part's own pixels in this picture, counted by code: some of it shows from where its unit starts, and not the whole picture is it.

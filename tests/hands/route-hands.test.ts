@@ -493,3 +493,86 @@ describe('the hands given as controllers give them, along the way past the round
     console.log(`the hands along the way: after \`${last.row.verb} ${last.row.thing}\` (take's tick ${last.tick}): put away ${held.join(', ')} in ${s.ticks} ticks; the farthest a hand stood ${s.farthestM.toFixed(3)} m of ${armM('main').toFixed(3)} m; the take puts them away at ticks ${held.map((id) => taken.stowed[id].tick).join(', ')}`);
   }, FILE_MS);
 });
+
+// Added by the deputy's note n4049, point 2: the taking of the stone disc, which no case held with the hands
+// given as controllers give them. The take takes it by its own hands; here the hands are a visitor's.
+import { gapToThing, gripPoint, sizeOf } from '../../src/hands/places.ts';
+
+const BEND_STEP_M = 0.01;   // how far his head is lowered in a tick as he bends
+const BEND_LEAST_M = 0.6;   // the lowest his eyes are brought over the floor he stands on: a visitor on his knees
+const DISC_WALK = 0.25;     // the share of the arm his shoulder is walked to from the disc, on the plan
+const IN_REACH = 0.5;       // the share of the hands' reach a hand is brought to from the disc
+
+describe('the hands given as controllers give them, at the stone disc in the crossing\'s shallows', () => {
+  it('lifts the disc out of the shallows: the tools put away, he wades to it and bends, one hand closed on it takes nothing, both closed on it within the arm take it, and the table has it in his hands as the take has it there', () => {
+    const disc = Object.entries(config.hands.items).find(([, item]) => (item as { hand?: string }).hand === 'both')?.[0] as string;
+    const tool = world.table.tools.find((t) => t.id === disc);
+    const row = taken.rows.find((r) => r.by === 'walker' && (r as unknown as { gives?: string }).gives === disc);
+    expect(tool, 'a thing the config gives to both hands, in the table').toBeDefined();
+    expect(row, 'the row of the table that gives it').toBeDefined();
+    const [thing, take] = [tool as NonNullable<typeof tool>, row as ActRow];
+    const from = taken.first[take.from];
+    // The take itself carries it: the first state it enters with the disc in its hands.
+    const after = Object.values(taken.first).filter((k) => String(k.state.walker.table.tools[disc]) === 'hand').sort((a, b) => a.state.tick - b.state.tick)[0];
+    expect(from, `the take's first tick in ${take.from}`).toBeDefined();
+    expect(after, 'a state the take enters with the disc in its hands').toBeDefined();
+    expect(after.state.tick, 'the tick of that state, against the take\'s first tick where the disc lies').toBeGreaterThan(from.state.tick);
+    const s = new Session(from);
+    expect(s.place(disc), 'the disc where the session starts').toBe('found');
+    const pose = (): Pose => s.slot.things[disc].pose as Pose;
+    const grip = (): Vec3 => gripPoint(world, thing, pose());
+    const gap = (h: HandName): number => gapToThing(world, thing, pose(), s.state.walker.hands[h].p as Vec3);
+    // The tools are put away: the disc wants both hands, and both empty.
+    s.gather();
+    const put = [build.bladeThing, build.lightThing].filter((id) => s.place(id) === 'hand');
+    for (const id of put) s.stow(id);
+    for (const h of HANDS) expect(s.slot.hands[h].holds, `what the ${h} hand holds before the disc`).toBeNull();
+    // He wades to it.
+    const size = sizeOf(world, thing);
+    const round = (): Shape => ({ kind: 'round', centre: pose().p as Vec3, radiusM: Math.max(size[0], size[2]) / 2, heightM: size[1] }) as unknown as Shape;
+    const stoodM = Math.max(...HANDS.map((h) => apart(s.shoulder(h), grip())));
+    const walked = s.walkTo(round, 'main', DISC_WALK * armM('main'));
+    s.face(grip());
+    s.wait();
+    expect(s.table.at, 'the table after he has waded to the disc').toBe(take.from);
+    expect(s.place(disc), 'the disc after he has waded to it').toBe('found');
+    // He bends: his head comes down until both shoulders are within the arm and half a reach of it, and no lower than a man on his knees.
+    const feetY = (): number => s.state.walker.feet[1];
+    const standsM = s.state.walker.head.p[1] - feetY();
+    const near = (h: HandName): boolean => apart(s.shoulder(h), grip()) <= NEAR * armM(h) + IN_REACH * build.reachM;
+    let bent = 0;
+    while (!HANDS.every(near) && s.state.walker.head.p[1] - feetY() - BEND_STEP_M >= BEND_LEAST_M) {
+      s.head = { p: [s.head.p[0], s.head.p[1] - BEND_STEP_M, s.head.p[2]], q: s.head.q };
+      s.step();
+      bent += 1;
+    }
+    const bentM = s.state.walker.head.p[1] - feetY();
+    for (const h of HANDS) expect(near(h), `the ${h} shoulder ${apart(s.shoulder(h), grip()).toFixed(3)} m from the disc with his eyes ${bentM.toFixed(3)} m over the floor (the arm ${armM(h).toFixed(3)} m, the reach ${build.reachM} m)`).toBe(true);
+    // Each hand is carried toward the disc, no farther out than the arm.
+    for (const h of HANDS) {
+      const o = s.from(h, grip());
+      const far = Math.hypot(...o);
+      s.carry(h, far > NEAR * armM(h) ? plus([0, 0, 0], o, (NEAR * armM(h)) / far) : o);
+    }
+    s.wait();
+    for (const h of HANDS) expect(gap(h), `the ${h} hand from the disc (the reach ${build.reachM} m)`).toBeLessThanOrEqual(build.reachM);
+    const gaps = HANDS.map((h) => gap(h));
+    // The broken copy: one hand closed on it takes nothing.
+    s.grip('main', true);
+    expect(s.place(disc), 'the disc with one hand closed on it').toBe('found');
+    expect(s.table.at, 'the table with one hand closed on it').toBe(take.from);
+    s.grip('other', true);
+    expect(s.place(disc), 'the disc with both hands closed on it').toBe('hand');
+    for (const h of HANDS) expect(s.slot.hands[h].holds, `what the ${h} hand holds`).toBe(disc);
+    expect(s.table.at, 'the table with the disc in his hands, where its row leads').toBe(take.to);
+    for (const id of Object.keys(s.table.tools)) expect(s.place(id), `the ${id} in the table, against the take with the disc in its hands (its tick ${after.state.tick})`).toBe(String(after.state.walker.table.tools[id]));
+    // He stands up with it: it stays in his hands.
+    while (s.state.walker.head.p[1] - feetY() + BEND_STEP_M <= standsM) {
+      s.head = { p: [s.head.p[0], s.head.p[1] + BEND_STEP_M, s.head.p[2]], q: s.head.q };
+      s.step();
+    }
+    s.wait();
+    expect(s.place(disc), 'the disc after he has stood up').toBe('hand');
+    console.log(`the hands at the disc: \`${take.verb} ${take.thing ?? ''}\` (${take.from}, the take's first tick there ${from.state.tick}): put away ${put.join(', ') || 'nothing'}; a shoulder stood ${stoodM.toFixed(3)} m from the disc, walked ${walked} ticks; his eyes from ${standsM.toFixed(3)} m down to ${bentM.toFixed(3)} m over the floor in ${bent} ticks; the hands ${gaps.map((g) => g.toFixed(3)).join(' and ')} m from it when it was taken (the reach ${build.reachM} m); the farthest a hand stood ${s.farthestM.toFixed(3)} m of ${armM('main').toFixed(3)} m; ${s.ticks} ticks.`);
+  }, FILE_MS);
+});

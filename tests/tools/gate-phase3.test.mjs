@@ -124,9 +124,12 @@ describe('the gate of Phase 3', () => {
     const notRun = tests.filter((t) => t.notRun).map((t) => t.name);
     expect(got.filter((r) => r.status === PASS).map((r) => r.line.match(/^method test, ([^(]+) \(/)?.[1])).toEqual(notRun);
     for (const r of got.filter((x) => x.status === NOT_THERE)) expect(r.evidence).toMatch(/^waits for /);
-    // The register of today lists every part of the look sample as a stand-in: that line fails, and says so.
-    expect(lineOf(repo({ whole: false }), 'no stand-in is left')).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`parts of \`${unit}\` read \`${standIn}\``) });
-    expect(runGate(repo({ whole: false }), 3).exitCode).toBe(1);
+    // A register that lists a part of the look sample as a stand-in: that line fails, and says so, though no record is
+    // there to wait for, and the gate ends with 1. The register is the test's own, with one such row, laid over the one
+    // of today: the proof does not rest on which rows of today's register still read as a stand-in.
+    const left = repo({ whole: false, more: { [parts.register]: register({ own: [partRow(unit, { state: standIn })] }) } });
+    expect(lineOf(left, 'no stand-in is left')).toMatchObject({ status: FAIL, evidence: expect.stringContaining(`parts of \`${unit}\` read \`${standIn}\``) });
+    expect(runGate(left, 3).exitCode).toBe(1);
   });
 
   it('reads on the real repo without a check that breaks', () => {

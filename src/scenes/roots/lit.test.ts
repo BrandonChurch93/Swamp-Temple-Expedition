@@ -187,7 +187,7 @@ describe('the murals lit: a mark in the hall\'s slot, and one line of words at t
     const file = JSON.parse(readFileSync(resolve(ROOT, 'src/scenes', UNIT, 'parts.json'), 'utf8')) as { parts: { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[] } }[] };
     const rows = file.parts.filter((r) => r.id === orderPart.part);
     expect(rows).toEqual([{ id: orderPart.part, name: orderPart.name, method: orderPart.method, state: 'stand-in', madeOf: { by: 'stand-in', files: [`src/scenes/${UNIT}/draw.ts`] } }]);
-    for (const said of ['STAND-IN at 4', 'departs from the interface sentence', 'out when the built murals read or if Brandon says no']) expect(rows[0].name).toContain(said);
+    for (const said of ['STAND-IN at 4', 'departs from the interface sentence', 'out when the built murals read or if the project\'s owner says no']) expect(rows[0].name).toContain(said);
     expect(rows[0].method).toBe('Words in the world');
     const { state } = lighting();
     expect(words(drawing.draw(slotOf<Lit>(state, UNIT), state.tick, world)).map((w) => w.id)).toEqual([orderPart.part]);
