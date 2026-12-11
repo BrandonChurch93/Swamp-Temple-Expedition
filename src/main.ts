@@ -30,6 +30,12 @@ function tell(text: string | null): void {
   }
 }
 
+/** The set-back's flash: how strongly the whole picture is covered, from 0 (not at all) to 1 (src/capture/flash.ts). */
+function flash(strength: number): void {
+  const cover = document.getElementById('flash');
+  if (cover) cover.style.opacity = String(strength);
+}
+
 async function start(): Promise<void> {
   const config = strict(page.config);
   for (const w of page.warnings) console.warn(`config: ${w.code}: ${w.message}`);
@@ -40,6 +46,7 @@ async function start(): Promise<void> {
     build,
     fail,
     tell,
+    flash,
     // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
     loadStandIn: async (seed) => {
       const { createTestScene, TESTSCENE_DIAGNOSTICS } = await import('./testscene/index.ts');

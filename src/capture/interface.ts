@@ -19,6 +19,7 @@ import { ModelsDrawer } from '../core/models.ts';
 import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { Ending } from './ending.ts';
+import { Flash } from './flash.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -71,6 +72,8 @@ export interface StartOptions {
   fail(text: string): never;
   /** Words for the visitor that name no fault, shown on the page until `null` takes them away. Where the page gives none, they go to the console. */
   tell?(text: string | null): void;
+  /** The set-back's flash: how strongly the page covers the whole picture, from 0 (not at all) to 1. Where the page gives none, nothing flashes. */
+  flash?(strength: number): void;
   /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
   loadStandIn(seed: number): Promise<{ scene: StandInScene; diagnostics: readonly string[] }>;
   /** The seam to the one state (./world.ts), or null where the page has none to hand over yet. */
@@ -607,6 +610,13 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       clock.onTick(() => {
         const words = ending.after(endedNow());
         if (words !== null) (o.tell ?? note)(words);
+      });
+      // The set-back's sign (./flash.ts): the page is handed how strongly to cover the picture, where it changed.
+      const flash = new Flash();
+      clock.onTick(() => {
+        if (handed.loaded || run === null) return;
+        const strength = flash.after(seam!.flash?.(run.state) ?? 0);
+        if (strength !== null) o.flash?.(strength);
       });
       window.addEventListener('keydown', (e) => {
         if (!ending.again(e.code, endedNow())) return;

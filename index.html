@@ -9,6 +9,7 @@
       html, body { margin: 0; height: 100%; background: #000; color: #d8d2c0; font: 14px/1.4 system-ui, sans-serif; }
       #stage { position: fixed; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
       #view { display: block; flex: none; }
+      #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
       #notice { position: fixed; left: 0; right: 0; top: 0; padding: 16px 20px; background: #1a0d0a; color: #f2c9b8; white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; }
       #notice[hidden], #stats[hidden], #probe[hidden], #keys[hidden], #startPanel[hidden] { display: none; }
       #startPanel { position: fixed; right: 0; bottom: 24px; padding: 10px 14px; background: rgba(0, 0, 0, 0.7); display: flex; gap: 14px; align-items: center; font: 13px/1.5 system-ui, sans-serif; }
@@ -20,6 +21,7 @@
   </head>
   <body>
     <div id="stage"><canvas id="view" width="1280" height="720"></canvas></div>
+    <div id="flash"></div>
     <pre id="notice" hidden role="alert"></pre>
     <pre id="keys" hidden></pre>
     <div id="startPanel" hidden>
