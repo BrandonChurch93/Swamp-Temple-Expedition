@@ -28,7 +28,7 @@ The cause was my check, not the scene. `src/scenes/causeway/sample/head.ts` (`fa
 
 ## Lines that read against each other (named, not settled)
 
-For the causeway's two fallen heads the walk reads the layout's box and the picture draws the stone 1.4 to 1.8 m off it in plan (0.60, 1.30 and -0.80, 1.60). So a walker who could reach them would be stopped by a box that is not where the stone is seen. He cannot reach them: the deck keeps him (sent sideways he stands at x 1.39), and both lie 5.2 m and more from the path. No step is hindered. It is a matter for the quality round or the layout's keeper, not mine to write.
+For the causeway's two fallen heads the walk reads the layout's box and the picture draws the stone 1.4 to 1.8 m off it in plan (0.60, 1.30 and -0.80, 1.60). So a walker who could reach them would be stopped by a box that is not where the stone is seen. He does not reach them: sent at each he stops outside its box and walks on to the end of the path, both lie 5.2 m and more from the path, and in the earlier case (hero-waters) a walker sent sideways off the open deck at z 12 stood at x 1.39. No step is hindered. It is a matter for the quality round or the layout's keeper, not mine to write.
 
 ## What was measured, per head
 
@@ -39,7 +39,7 @@ For the causeway's two fallen heads the walk reads the layout's box and the pict
 | the walk reads | the layout's box alone, top -0.4 | the box alone | the box alone |
 | path to the head's middle, in plan | 4.57 m | 5.40 m | 5.20 m |
 | the path from the last state | no fault | no fault | no fault |
-| a walker sent at it | stopped outside the box (at -3.03, 23.66), then reaches the end of the path | kept on the deck, then reaches the end | kept on the deck, then reaches the end |
+| a walker sent at it | stopped outside the box (at -3.03, 23.66), then reaches the end of the path | stopped outside the box, then reaches the end of the path | stopped outside the box, then reaches the end of the path |
 
 The crossing's path is also reached to its end from the first state the route stands in.
 
