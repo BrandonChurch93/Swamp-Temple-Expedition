@@ -2184,6 +2184,8 @@
         "hitReachMNote": "How near to the spider's body the hand that holds the machete has to come for a hit, in metres from the body's shape: it stands for the reach of the blade until src/hands/ hands over the shape of the swing. The build's starting number (addendum 005, rule 23), free to tune.",
         "hitSwingMps": 2,
         "hitSwingMpsNote": "How fast the hand that holds the machete has to move for a hit, in metres a second: a swing, and not a hand that only comes near. The build's starting number (addendum 005, rule 23), free to tune.",
+        "mercySetBacks": 2,
+        "mercySetBacksNote": "After how many set-backs by the spider in one visit to the hall of roots it gives way: from then on it sets nobody back. It comes to its place and waits there, it holds its rear until the walker steps back, and it stands off in the opening until he hits. The step back and the hits are still his to give, and it falls only to his hits: the rows of the table are as they were. A walker who is never set back carries no count. A stand-in (the lead's word in the deputy's note n3896 of Dec 10, 2026, 9:13 PM MT: a slower person must pass). The build's starting number (addendum 005, rule 23), free to tune.",
         "hurtSeconds": 0.4,
         "hurtSecondsNote": "The seconds the spider buckles at a hit. The build's starting number (addendum 005, rule 23), free to tune.",
         "hurtBackM": 0.22,

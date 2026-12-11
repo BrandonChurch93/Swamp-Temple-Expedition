@@ -49,6 +49,7 @@ export const configPaths: readonly string[] = [
   'creatures.spider.build.standOffLowerM',
   'creatures.spider.build.hitReachM',
   'creatures.spider.build.hitSwingMps',
+  'creatures.spider.build.mercySetBacks',
   'creatures.spider.build.hurtSeconds',
   'creatures.spider.build.hurtBackM',
   'creatures.spider.build.hurtPitchDegrees',
