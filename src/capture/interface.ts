@@ -21,6 +21,7 @@ import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sa
 import { HintWatch } from '../core/hint-line.ts';
 import { Ending } from './ending.ts';
 import { Flash } from './flash.ts';
+import { Pause, PAUSE_LINE } from './pause.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -569,7 +570,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   if (desktop) {
     const list = document.getElementById('keys');
     if (list) {
-      list.textContent = keyLines().join('\n');
+      // The pause's key stands in the list where the pause is: on the visitor's own walk (./pause.ts).
+      list.textContent = [...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])].join('\n');
       list.hidden = mode !== 'live';
     }
     attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
@@ -637,6 +639,19 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         preset = START_PRESET;
         startRun(seed, preset);
         o.tell?.(null);
+      });
+    }
+    // A pause on one key (./pause.ts), on the visitor's own walk alone: not under a take that autopilot plays, not
+    // in a headset's session, and not at the end, where the walk stands already and Enter starts it again. While
+    // it holds, the clock follows no real time: no tick runs and no frame is drawn, so the picture stands.
+    if (mode === 'live') {
+      const pause = new Pause();
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat || handed.loaded || run === null || session !== null) return;
+        if (!pause.held && seam!.ended?.(run.state) === true) return;
+        const words = pause.press(e.code, clock, desktop);
+        if (words === null) o.tell?.(null);
+        else if (words !== undefined) (o.tell ?? note)(words);
       });
     }
   }
