@@ -54,12 +54,14 @@ const steers = new WeakMap<World, MovingShape>();
  * `units.gate.build.shut.gapM`: it takes the middle of a body only within half of what the gap is wider than the
  * body, and a walker who walks straight at the door's flat face beside it stands there, since the walk slides a
  * body along a face only by the part of his move that lies along it. So, while the door follows the walker, an
- * unseen upright side stands before the door's inner face, slanted: its near end lies beside the gap, half the
- * gap's width before the face, and it runs the door's length across, to `units.escape.build.gapSteerInM` before
+ * unseen upright side stands before the door's inner face, slanted: its near end lies beside the gap, a quarter
+ * of a body's width before the face, and it runs the door's length across, to `units.escape.build.gapSteerInM` before
  * the face at its far end. A walker who walks at the door meets the slant, or its near end, before he meets the
  * door: he slides along it toward the gap and round its near end, and stands where the gap takes him as he comes
  * to the face. The gap is as wide as it was, and the line through its middle is clear of the side by more than
- * half a body. A stand-in: nothing is drawn of it.
+ * half a body. It is low, a kerb: it stands from a step's rise under the floor at the door to half a body over
+ * the step's rise (`walk.build.stepRiseM`) above it, which stops a body and stands under the eyes and the hands.
+ * A stand-in: nothing is drawn of it.
  */
 export function gapSteer(world: World): MovingShape {
   const made = steers.get(world);
@@ -70,7 +72,7 @@ export function gapSteer(world: World): MovingShape {
   const half = sources.config.walk.bodyWidthM / 2;
   const { gapM } = (sources.config.units as unknown as Record<string, { build: { shut: { gapM: number } } }>)[GATE].build.shut;
   const farM = buildOf(sources).gapSteerInM;
-  const nearM = gapM / 2;
+  const nearM = half / 2;
   if (!(farM > nearM) || !Number.isFinite(farM)) throw new Error(`The escape: units.escape.build.gapSteerInM is ${farM}; the far end of the steering side lies more than ${nearM} m before the door's face.`);
   const g = gapPoint(sources, 0);
   const g1 = gapPoint(sources, 1);
@@ -90,8 +92,9 @@ export function gapSteer(world: World): MovingShape {
   // The side's body lies behind its face, toward the door: as deep as its near end stands before the face.
   let out: [number, number] = [-dir[1], dir[0]];
   if (out[0] * inward[0] + out[1] * inward[1] > 0) out = [-out[0], -out[1]];
-  const centre: Vec3 = [(near[0] + far[0]) / 2 + (out[0] * nearM) / 2, door.centre[1], (near[1] + far[1]) / 2 + (out[1] * nearM) / 2];
-  const steer: MovingShape = { id: GAP_STEER, shape: { kind: 'box', centre, size: [faceM, size[1], nearM], turnYDeg: (Math.atan2(-dir[1], dir[0]) * 180) / Math.PI }, solid: true, touch: false };
+  const riseM = sources.config.walk.build.stepRiseM;
+  const centre: Vec3 = [(near[0] + far[0]) / 2 + (out[0] * nearM) / 2, g[1] + half / 2, (near[1] + far[1]) / 2 + (out[1] * nearM) / 2];
+  const steer: MovingShape = { id: GAP_STEER, shape: { kind: 'box', centre, size: [faceM, 2 * riseM + half, nearM], turnYDeg: (Math.atan2(-dir[1], dir[0]) * 180) / Math.PI }, solid: true, touch: false };
   steers.set(world, steer);
   return steer;
 }
