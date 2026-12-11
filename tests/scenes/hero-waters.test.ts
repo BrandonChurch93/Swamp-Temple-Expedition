@@ -1,15 +1,18 @@
 // The heart's two waters and the bed beside the causeway, by node: each stands in its unit's drawing once at the
 // layout's place, holds in the ground of the walk as world/layout.json says, and hinders no step of the walk.
-// The bed's row stays stand-in; the heart's two waters are handed in as built sheets (the lead's ruling of Dec 10,
+// The bed's row is held as a row that waits: live while it waits, and where it does not, on a copy in memory of
+// the room's rows with the bed's row turned back to waiting (the deputy's note n4129 of Dec 11, 2026), drawn by the
+// same functions; no file of rows is written. The heart's two waters are handed in as built sheets (the lead's ruling of Dec 10,
 // 2026, 11:50 PM MT, on ruling W3), a first pass, unjudged. This case asks only that they stand and that the walk
 // goes through. No picture.
-import { existsSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { describe, expect, it, vi } from 'vitest';
 import { wetOf } from '../../src/walk/free.ts';
 import { inside, topOf } from '../../src/walk/geometry.ts';
 import { floorAt, makeState } from '../../src/walk/state.ts';
 import { areaOf, partOf } from '../../src/scenes/area.ts';
 import { drawn, farFrom, lastStateOf, pathFaults, pathOf, SEED, sources, stateIn, statesOnTheWay, walkTo, world } from './checks.ts';
+import rows from '../../src/scenes/causeway/parts.json';
 
 type Thing = { is: string; part: string; standIn?: boolean; file?: string; shape?: { kind: string }; pose: { p: number[] } };
 const solidOf = (unit: string, name: string) => {
@@ -80,9 +83,37 @@ describe('the causeway: Bed beside the causeway', () => {
   const name = 'Bed beside the causeway';
   const solid = solidOf('causeway', name);
   const part = partOf('causeway', name);
+  // the word of a row that waits, as the scene's code reads it: the first state of tools.parts.madeBy in the config
+  const waits = Object.keys((sources.config.tools as unknown as { parts: { madeBy: Record<string, string[]> } }).parts.madeBy)[0];
+  const rowFiles = ['src/scenes/causeway/parts.json', 'parts/PARTS.json'];
+  // The specimen: the room's rows copied in memory with the bed's own row turned back to waiting, and the causeway
+  // drawn anew over that copy by the same functions that draw a live row (checks.ts `drawn`, the unit's drawing,
+  // `bed`, `readsStandIn`). The module of rows is stood in for this one drawing and given back; no file is written.
+  const specimenOf = async (): Promise<Thing[]> => {
+    const copy = { ...rows, parts: rows.parts.map((row) => (row.id === part ? { ...row, state: waits } : row)) };
+    vi.resetModules();
+    vi.doMock('../../src/scenes/causeway/parts.json', () => ({ ...copy, default: copy }));
+    try {
+      const fresh = await import('./checks.ts');
+      const { makeState: stateOf } = await import('../../src/walk/state.ts');
+      return (fresh.drawn('causeway', stateOf(fresh.world, fresh.SEED, 'causeway')) as unknown as Thing[]).filter((t) => t.part === part);
+    } finally {
+      vi.doUnmock('../../src/scenes/causeway/parts.json');
+      vi.resetModules();
+    }
+  };
 
-  it('stands in the drawing once, the made file as a recorded stand-in at the base of the layout box', () => {
-    const things = thingsOf('causeway', name);
+  it('stands in the drawing once, the made file as a recorded stand-in at the base of the layout box', async () => {
+    const row = rows.parts.find((r) => r.id === part);
+    expect(row, part).toBeDefined();
+    const bytes = rowFiles.map((file) => readFileSync(file, 'utf8'));
+    const live = thingsOf('causeway', name);
+    // While the bed's row waits, the case keeps it: the live drawing is held. Where it does not wait, the live
+    // drawing carries no flag, and the case holds its specimen in the live drawing's place.
+    const rowWaits = row!.state === waits;
+    if (!rowWaits) expect(live.map((t) => t.standIn)).toEqual([false]);
+    const things = rowWaits ? live : await specimenOf();
+    expect(rowFiles.map((file) => readFileSync(file, 'utf8'))).toEqual(bytes);
     expect(things.length).toBe(1);
     const [thing] = things;
     expect(thing.is).toBe('model');
