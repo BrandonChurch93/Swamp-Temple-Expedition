@@ -24,6 +24,16 @@ export const PERSON = {
   wheelWaitLooks: 3,
   /** The coarse person: the looks the take stands at the most, before a hand of it closes or opens, for his own hand to reach as far. */
   gripWaitLooks: 30,
+  /**
+   * The coarse person: the ticks on end he may stand in a state the take has left, before the take is taken up
+   * again there. MEASURED on the take of Dec 10 at 12 ticks a look: 2,208 at the most where nothing went wrong
+   * (the cell of the side room, whose journal he does not read).
+   */
+  behindTicks: 3000,
+  /** The coarse person: so many ticks before the take's tools were last where his are, and as many more each further time, the take is taken up again. */
+  behindBackTicks: 120,
+  /** The coarse person: the times the take is taken up again in one state; after them he follows it as it runs. */
+  behindTries: 6,
   /** Farther than this behind the take's feet he runs, in metres. */
   runBehindM: 0.25,
   /** After the take has come to a state, the ticks he is given to come to it too. */
@@ -862,6 +872,12 @@ export interface CoarseRun extends SlowRun {
   looks: number;
   /** The looks in which the take stood for his hand to reach as far as the take's, before it closed or opened. */
   gripWaits?: number;
+  /** The most ticks on end he stood in a state the take had left. */
+  behindMost?: number;
+  /** The state he stood in then, and the take's. */
+  behindMostIn?: string;
+  /** Where the take was taken up again because he stood behind it: what he did at the desktop did not do what the take's did. */
+  takenUp?: { tick: number; inState: string; takeWasIn: string; takeFrom: number; times: number }[];
 }
 
 /**
@@ -892,6 +908,11 @@ export class CoarsePerson {
   private readonly stood = new Map<string, { state: string; tick: number; times: number }>();
   private was: string | null = null;
   private ended = false;
+  /** The tick of the take at which it last left each state. */
+  private readonly leftAt = new Map<string, number>();
+  /** The ticks on end he has stood in a state the take has left. */
+  private behind = 0;
+  private readonly tries = new Map<string, number>();
 
   constructor(private readonly world: World, seed: number, preset: string, private readonly inputs: readonly TickInputs[], private readonly way: CoarseWay) {
     if (!(way.pace > 0 && way.pace <= 1)) throw new Error(`The coarse person: a pace of ${way.pace} is no share of the take's pace.`);
@@ -922,7 +943,10 @@ export class CoarsePerson {
       this.run.takeTicks++;
       const now = this.take.walker.table.at;
       this.takeStates.add(now);
-      if (now !== from) this.cameTo.set(now, { k: this.k, state: this.take });
+      if (now !== from) {
+        this.cameTo.set(now, { k: this.k, state: this.take });
+        this.leftAt.set(from, this.k - 1);
+      }
     } else if (this.k >= inputs.length) {
       if (mineAt === this.take.walker.table.at || this.after++ >= SLOW.afterTicks) this.ended = true;
     }
@@ -1012,6 +1036,46 @@ export class CoarsePerson {
       this.ended = true;
     }
     if (this.run.ticks >= Math.ceil((this.inputs.length / this.way.pace) * 4) + SLOW.afterTicks) this.ended = true;
+    // He stands behind: in a state the take has left, with nothing that set him back. What he did at the desktop
+    // did not do what the take's inputs did (a stroke that missed, a look the page heard late).
+    if (setBacks.length > 0 || this.was === this.take.walker.table.at || !this.leftAt.has(this.was)) this.behind = 0;
+    else {
+      this.behind += ticks;
+      if (this.behind > (this.run.behindMost ?? 0)) [this.run.behindMost, this.run.behindMostIn] = [this.behind, `${this.was} (the take in ${this.take.walker.table.at})`];
+      if (this.behind >= PERSON.behindTicks && !this.ended) this.takenUpAgain(mine);
+    }
+  }
+
+  /**
+   * The take is taken up again in the state he stands in: a while before its latest tick there at which its tools
+   * were where his are now, and no earlier than it came to the state; from where it came to it, if at no tick they were.
+   * After PERSON.behindTries times in one state it is left to run.
+   */
+  private takenUpAgain(mine: WorldState): void {
+    const at = mine.walker.table.at;
+    const from = this.cameTo.get(at);
+    const left = this.leftAt.get(at);
+    const times = (this.tries.get(at) ?? 0) + 1;
+    this.behind = 0;
+    if (!from || left === undefined || times > PERSON.behindTries) return;
+    this.tries.set(at, times);
+    // Where the tools are, not what the hands do: his hands do as the take's, look by look.
+    const has = (s: WorldState): string => JSON.stringify(s.walker.table.tools);
+    const his = has(mine);
+    const there: { k: number; state: WorldState }[] = [from];
+    let last = 0;
+    for (let k = from.k; k < left; k++) {
+      const on = stepState(this.world, there[there.length - 1].state, this.inputs[k]).state;
+      if (on.walker.table.at !== at) break;
+      there.push({ k: k + 1, state: on });
+      if (has(on) === his) last = there.length - 1;
+    }
+    const best = there[Math.max(0, last - times * PERSON.behindBackTicks)];
+    (this.run.takenUp ??= []).push({ tick: mine.tick, inState: at, takeWasIn: this.take.walker.table.at, takeFrom: best.k, times });
+    [this.k, this.take] = [best.k, best.state];
+    this.ahead = 0;
+    this.after = 0;
+    this.waited = 0;
   }
 
   /** The run as it stands: where he ended, where the take ends, and the states either never stood in. */
