@@ -65,6 +65,12 @@ export interface SpiderSlot {
    * as soon as the walker stands clear of where its body comes down (`clearM`).
    */
   waitsSince?: number;
+  /**
+   * The tick since which a walker who stands short of his place, the spider come to him, has given nothing: his feet
+   * still and his blade still. Held only while the spider stands so and the table is at the cut webs; a stand-off's
+   * length of it and the spider tells the going to the rear itself (the deputy's note n3853). Left out otherwise.
+   */
+  quietSince?: number;
   /** True for a rear the spider began by itself, after it stood off and no hit came. */
   own: boolean;
   /** True for a strike that gets the walker if he is in reach as it lands. */
