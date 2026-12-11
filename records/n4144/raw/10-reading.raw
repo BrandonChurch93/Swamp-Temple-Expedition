@@ -1,0 +1,22 @@
+head c7636729f50b7cee7ba66a73c1c8f55e42f00fb2
+tree 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5
+build: npm run build -- --mode working, rc 0 (the same build as my nine; out/work/hands/n4144/build.raw)
+proof switch (the address word catchup): set by the runner: no; named in the file's own text 0 time(s). No switch and no variable set by the runner; names of the tests' own switches found set in the env: []
+file tests/hands/reading.test.mjs, by: npm test -- tests/hands/reading.test.mjs
+start 8:55:36 AM MT, free disk MB 1484
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/reading.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/hands/reading.test.mjs [2m([22m[2m1 test[22m[2m)[22m[33m 489677[2mms[22m[39m
+     [33m[2m✓[22m[39m stand whole in the frame, the start messages at messages.readDistanceM and the dropped words above their thing, their letters drawn from end to end where the state has them, as high as the engine's key gives, and at 4.5 to 1 or more against the shadow round them [33m 471939[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 15:55:37
+[2m   Duration [22m 492.58s[2m (transform 406ms, setup 0ms, import 2.57s, tests 489.68s, environment 0ms)[22m
+
