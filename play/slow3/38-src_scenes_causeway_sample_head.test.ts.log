@@ -1,0 +1,37 @@
+WHO scenes_near_builder
+HEAD c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 (main, detached, clean); TREE 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 38 of tests/SLOW-SET.txt: src/scenes/causeway/sample/head.test.ts (listed 20 s); free disk 1392 MB; memory available 4954 MB
+STARTED Fri Dec 11 08:49:59 MST 2026
+COMMAND npm test -- src/scenes/causeway/sample/head.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/causeway/sample/head.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/causeway/sample/head.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 16939[2mms[22m[39m
+     [33m[2m✓[22m[39m is the file of its record, in the agreed form, inside the layout's box, face to +z, skin outward [33m 314[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy with another length, another sha256, or over the size the site ships [33m 968[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy that uses what the page does not read [33m 1750[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy with a wrong material name, a missing mesh, a missing attribute or no normal map [33m 2590[2mms[22m[39m
+     [33m[2m✓[22m[39m holds its maps inside at the side its record says, and is told from a record of another side [33m 428[2mms[22m[39m
+     [33m[2m✓[22m[39m has its ferns: each clump at its foot on the skin, every leaf with a back, and is told from a copy without [33m 2213[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy that is too large, too small, inside out, turned away or of one flat colour [33m 3225[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the trunk and the roots off it, and is told from a copy whose roots lie over the way [33m 576[2mms[22m[39m
+     [33m[2m✓[22m[39m ends the feet of an upright head's roots where the plinth meets the platform (take 48; the deputy's picture note of 6:18 AM MT, Dec 8, 2026, on take 46 beside S04: the feet ran over the plinth's edge and down onto the sunlit paving and ended like long toes; they end in the joints, not on the open paving): the record of every tier of every upright head that bears roots says its feet as the data has them (rootFoot, rootGroundTaperM) and a longest run over the platform that ends where the data ends it, and in every such file no root stands further out of the plinth's box under the head's foot than the data's rootFootOutM; told from a record that is silent, from one laid by other numbers, from a run past the data's, from counts that are none, from a file whose root lies out on the paving, whose roots do not come down, without roots, and from data that is no run [33m 514[2mms[22m[39m
+     [33m[2m✓[22m[39m gives every other head, upright or fallen, a nose that stands out and is narrow as the sample head's (take 34; the lead's note n2620: a fallen head is the same carving as a standing one, lying): on the points of each file of every other upright head, every fallen head and the fallen head before the steps the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, in the measure of the head's own size; told from a copy whose nose is pressed back and from one whose nose is spread [33m 565[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the face of every standing head clear of moss (take 36; S04 and the sheet T-G have bare carved faces, their moss on the crown, the band and the sides, where the far heads of take 35 bore green patches at the root of the nose, under the nose and on the lips): in every tier's file of the sample head and of every other standing head the moss inside the face's window, by area, is no more than the data's kept share of the moss on the rest of the stone; told from a face with the rest's moss, from a head with no moss at all, from a window that holds no triangle and from a share that is none [33m 469[2mms[22m[39m
+     [33m[2m✓[22m[39m darkens the roots of every head and the stone of the unit's two fallen heads and pales the proud stone of the standing heads by the maker's own tone (take 37; S04 has dark wood on the heads and dark weathered fallen heads, where the rows alone drew pale smooth roots and pale dry blocks; the lead's note n3044 and the deputy's notes n3049 and n3050): in every file of every head the roots bear the data's rootTone made uneven by its rootToneVary (take 38: bark darker at the stone, in patches along a root and in streaks with the wood, where one tone at every point read as painted tubes), no point outside the data's bounds, some darker and some paler than the whole bark's tone, the stone of a fallen head of this unit the data's fallenStoneTone from its lowest point as it lies to its highest, the stone of a standing head what its own record says, which the data bounds (proudTone, paleSpots and, for another head, variantProudToneEach: paler where the carving stands proud and in its pale spots, never one tone; the deputy's note n3050: near heads almost black, the face shallow and clean), and no other mesh a tone: not a leaf, not the stone of the fallen head of the unit before this one, which the data keeps at 1; told from a record that is silent on the stone, from one of one tone, from one paler than the data allows, from a stone not as its record says, from a bark of one tone and from one with no point paler than the whole bark, from a file without the row, with another tone, with the row of another kind, with a row on a mesh the data names none for, with tones that do not run from the least to the most, from a file without the mesh and from a tone that is none [33m 1562[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m48 passed[39m[22m[90m (48)[39m
+[2m   Start at [22m 15:50:00
+[2m   Duration [22m 19.02s[2m (transform 819ms, setup 0ms, import 1.90s, tests 16.94s, environment 0ms)[22m
+
+RC 0
+SECONDS 20
+FREE DISK AT THE END 1392 MB; LEAST SO FAR 1235 MB; memory available 4943 MB
+ENDED Fri Dec 11 08:50:19 MST 2026

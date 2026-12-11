@@ -1,0 +1,30 @@
+WHO scenes_near_builder
+HEAD c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 (main, detached, clean); TREE 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 29 of tests/SLOW-SET.txt: src/scenes/causeway/sample/fallen.test.ts (listed 27 s); free disk 1393 MB; memory available 4976 MB
+STARTED Fri Dec 11 08:45:25 MST 2026
+COMMAND npm test -- src/scenes/causeway/sample/fallen.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/scenes/causeway/sample/fallen.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/causeway/sample/fallen.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 25919[2mms[22m[39m
+     [33m[2m✓[22m[39m has each file as its record has it, in the agreed form, the stone alone or the stone in its roots as the data says, inside the head's own measures, its stone under the count of points; told from a copy of another length, from a lower box, from the other kind of fallen head and from a standing head [33m 1254[2mms[22m[39m
+     [33m[2m✓[22m[39m has the block of a fallen head as round as the data asks: at every tier the stone stays off the back corners of its block, seen from above, by the data's fallenRoundEach at least, in the slab of heights the data names (takes 29 and 30); told from the standing heads' own files, square at the back, held to the least of those numbers, and from a slab that holds no point [33m 304[2mms[22m[39m
+     [33m[2m✓[22m[39m wears the look's own row for a fallen head and not the standing heads' stone, in every tier's file and in its height sheet's line (the lead's note n2940, point 3); told from the standing heads' name in its place [33m 378[2mms[22m[39m
+     [33m[2m✓[22m[39m lays each over its own box of the layout, raised and tilted as the data has it, resting on the bed or on the silt over it, half out of the water and clear of the walker's path, its crown away from the walker's way, under the unit's part id, with the file of every tier; told from a head moved, a head left upright, a head laid flat, a head lifted off the bed, a head on the walker's way and a head in another head's box [33m 1949[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the data's fallenApartM from the box of every other thing, stands within fallenReachM of its box's middle and is turned as the scan sets a turn, at every tier; told from a head slid toward the nearest box, from a head turned on by whole steps of the scan inside the data's most, asked for a gap wider than the one the turn leaves it (take 7, take 19), from a shorter reach, from a turn past the scan's and from a turn between its steps [33m 21628[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 15:45:26
+[2m   Duration [22m 27.55s[2m (transform 794ms, setup 0ms, import 1.40s, tests 25.92s, environment 0ms)[22m
+
+RC 0
+SECONDS 28
+FREE DISK AT THE END 1393 MB; LEAST SO FAR 1235 MB; memory available 4994 MB
+ENDED Fri Dec 11 08:45:53 MST 2026

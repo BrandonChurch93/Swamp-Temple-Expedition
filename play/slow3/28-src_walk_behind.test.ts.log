@@ -1,0 +1,32 @@
+WHO scenes_near_builder
+HEAD c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 (main, detached, clean); TREE 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 28 of tests/SLOW-SET.txt: src/walk/behind.test.ts (listed 30 s); free disk 1393 MB; memory available 4973 MB
+STARTED Fri Dec 11 08:44:44 MST 2026
+COMMAND npm test -- src/walk/behind.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/behind.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/behind.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 29871[2mms[22m[39m
+     [33m[2m✓[22m[39m sets him back once he has been down the way, in the water and back up: one set-back, from a later state of the water, onto its point [33m 419[2mms[22m[39m
+     [33m[2m✓[22m[39m hold him at the edge of his floor: while he presses he is in the water and does not move, and at no tick do his feet stand on a bed that is off the walk [33m 13707[2mms[22m[39m
+     [33m[2m✓[22m[39m fail on the broken copy with the bed behind the broken end as his floor: there the lists of the end, of the strips and under the deck stand on it [33m 5644[2mms[22m[39m
+     [33m[2m✓[22m[39m fail on the broken copy with the bed beside the causeway as his floor: there the lists beyond the water stand on it [33m 3513[2mms[22m[39m
+     [33m[2m✓[22m[39m is no floor of the walk, and the walk still begins on the boat over it: he stands on the floor that moves, tick by tick, and is never set back [33m 916[2mms[22m[39m
+     [33m[2m✓[22m[39m hold a list each that presses into it for the press of rule 4: he is in the water at every tick, comes nearer, stands still at its edge, and at no tick are his feet in the corner [33m 3054[2mms[22m[39m
+     [33m[2m✓[22m[39m fail on the broken copy with no box in the key: there each list stands in its corner [33m 2577[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 15:44:45
+[2m   Duration [22m 40.06s[2m (transform 646ms, setup 0ms, import 9.91s, tests 29.87s, environment 0ms)[22m
+
+RC 0
+SECONDS 41
+FREE DISK AT THE END 1393 MB; LEAST SO FAR 1235 MB; memory available 4978 MB
+ENDED Fri Dec 11 08:45:25 MST 2026

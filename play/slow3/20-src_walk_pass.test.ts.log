@@ -1,0 +1,29 @@
+WHO scenes_near_builder
+HEAD c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 (main, detached, clean); TREE 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 20 of tests/SLOW-SET.txt: src/walk/pass.test.ts (listed 44 s); free disk 1393 MB; memory available 4977 MB
+STARTED Fri Dec 11 08:39:21 MST 2026
+COMMAND npm test -- src/walk/pass.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/pass.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/pass.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 40554[2mms[22m[39m
+     [33m[2m✓[22m[39m are their inputs: played again from the preset and the seed, each takes its first step down and comes to the water at the ticks it was made with [33m 7132[2mms[22m[39m
+     [33m[2m✓[22m[39m the Third fails on its broken copy: a way down shut during the pass [33m 488[2mms[22m[39m
+     [33m[2m✓[22m[39m go down the middle until their feet are dry, down each edge and straight at the nearest point of its line, and stand where the path crosses its line [33m 13823[2mms[22m[39m
+     [33m[2m✓[22m[39m leave the wading path after the pass: three or more onto its line from the nearest ground of the state that starts its glide, three or more onto the end of its line and back [33m 19092[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 15:39:23
+[2m   Duration [22m 43.84s[2m (transform 579ms, setup 0ms, import 3.11s, tests 40.55s, environment 0ms)[22m
+
+RC 0
+SECONDS 46
+FREE DISK AT THE END 1393 MB; LEAST SO FAR 1235 MB; memory available 4970 MB
+ENDED Fri Dec 11 08:40:07 MST 2026

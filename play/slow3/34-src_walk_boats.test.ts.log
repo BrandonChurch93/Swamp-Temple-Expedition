@@ -1,0 +1,32 @@
+WHO scenes_near_builder
+HEAD c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 (main, detached, clean); TREE 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5
+BUILD npm run build -- --mode working, once, RC 0 (00-build.log); the build's mode: working
+PROOF SWITCH (the address word catchup) off: no switch and no variable set by the runner; the file's own text holds the word catchup on 0 line(s)
+FILE 34 of tests/SLOW-SET.txt: src/walk/boats.test.ts (listed 25 s); free disk 1393 MB; memory available 4990 MB
+STARTED Fri Dec 11 08:47:48 MST 2026
+COMMAND npm test -- src/walk/boats.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/boats.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/boats.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 23853[2mms[22m[39m
+     [33m[2m✓[22m[39m keep his feet on its deck from the first tick to the last, through the glide and at its rest: its edge is shut to the water on every side [33m 4466[2mms[22m[39m
+     [33m[2m✓[22m[39m let him off over the bow once the boat lies at its rest, and no sooner: he comes onto the platform, a floor of the ground [33m 421[2mms[22m[39m
+     [33m[2m✓[22m[39m keep his feet on its deck from the tick the table takes the boarding to the end of its line and through the press after it: its edge is shut on every side for the whole ride [33m 10889[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the lists that press off the flight beside the boat: two on each side, down to its last step, none boards, each stands still through its press, and at no tick do his feet come onto the bed [33m 3361[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on the broken copy with the crossing's bed as his floor in the escape: there the lists that press on down the flight stand on it [33m 1786[2mms[22m[39m
+     [33m[2m✓[22m[39m changes no list: the flight's, made again with nothing handed, are the same lists [33m 1679[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on the broken copies of the handing: the state he starts from not handed, the states a tick late, the last left out, one too many, and the states of another list [33m 1161[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 15:47:49
+[2m   Duration [22m 78.91s[2m (transform 845ms, setup 0ms, import 54.88s, tests 23.85s, environment 0ms)[22m
+
+RC 0
+SECONDS 80
+FREE DISK AT THE END 1393 MB; LEAST SO FAR 1235 MB; memory available 4984 MB
+ENDED Fri Dec 11 08:49:08 MST 2026
