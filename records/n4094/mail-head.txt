@@ -1,0 +1,9 @@
+far, n4094, 4:38 AM MT Dec 11. The second way on the candidate: agent/scenes-far-gap-leads, head ed4c4c93500cfcbef7968385c15aababb60198ed, pushed (ab1d4447b + main 24469526b, a clean merge). FIRST LINE, as before: it writes in walk's src/walk/state.ts and contract.ts and moves lines 75 and 76 of src/scenes/escape/gap-angles.test.ts (627afcc59, the lead's yes). Over main it differs in five files: those three, src/scenes/escape/system.ts and the new gap-leads.test.ts.
+MEASURED on the head, one file at a time, all RC 0:
+- gap-angles 5 of 5; gap-leads 4 of 4 (the new file: run); gap 8 of 8.
+- doorrolls 5 of 5; escapelists 11 of 11; person 8 of 8.
+- The slow ones: route-hands 13 of 13; escape's made 9 of 9; escape 68 of 68; the whole take's sums, the same bytes as after the door mend.
+- tsc; parts check (11 stand-in, 335 built, 2 ended).
+Not run here: tests/core/page.test.mjs (the page loads walk's state.ts), site.test.mjs, head.test.ts.
+Raw logs: proof branch, n4058/ (the names ending in -c).
+Now: the reading test on main 24469526b, then the cause of the 30 and a case that pins the place, by additions.

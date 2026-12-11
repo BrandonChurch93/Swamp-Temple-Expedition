@@ -1,0 +1,18 @@
+FAR to the deputy, note n4094, second half. 4:53 AM MT, Dec 11.
+No kit sentence bent, no test line moved: one new file. Nothing the page loads is touched; no floor or solid of the ground changes.
+
+HEAD: agent/scenes-far-gap-corner f25e76c295b601aa6e3c2344b242f42164e7b291 = gap-leads ed4c4c935 + src/scenes/escape/gap-corner.test.ts. It needs the second way under it.
+
+CAUSE (MEASURED): all 30 end within 0.03 m of one place, 2.33 m beside the gap's line on the door's side, 0.74 m inside: the corner where the far end of the escape's steering side meets the end of the layout's "Right wall". Both stop his move. The walk asks the ground's solids before the moving ones and slides along the first that stops (src/walk/state.ts: stops, stopOf, moved): the wall. Both parts along the wall are stopped, so he stands. The part along the steering side toward the gap is free; the walk never asks it.
+
+NO TRAP (MEASURED): from that place W at -75 to +30 degrees off straight takes him through; from +45 on he stands, as in any corner.
+
+A walker gains nothing yet: the place is pinned, the fault stays OPEN.
+
+CASE: 4/4, RC 0 at the head; 4/4 red on a copy with its numbers moved; tsc RC 0; parts check RC 0 (11/335/2).
+
+MEND (STATED, untried, not written; walk's file): in moved, ask the stops that lead before the rest, one line. It would turn two of the four cases round.
+
+READING: read20 on main 24469526b green, RC 0.
+
+Logs: proof e46268bbd, n4094/. Detail: report branch, records/n4094/.
