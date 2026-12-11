@@ -1,0 +1,29 @@
+The search for rm in my own loops and scratch scripts (n4164, the lead's word of 10:03 AM), Dec 11, 2026, 10:52 AM MT
+
+Searched once (MEASURED): every .sh, .py, .mjs, .js, .ts and .bash file under out/work/ on my machine that lies
+outside a work tree of the repo (the eight in rm-search/worktrees-left-out.txt), outside the Python folder
+audiomap-env and outside node_modules: 764 scripts. And the 13 scripts in /tmp.
+Not searched, as the note says: tools/, pipeline/, node_modules, and the repo's files in the work trees.
+
+Looked for: the shell command rm; rmSync, unlinkSync, rmdirSync, fs.rm(; os.remove(, os.unlink(,
+shutil.rmtree(, .unlink(; rimraf; find ... -delete; git clean; git rm. A line that only imports a name is
+not counted.
+
+Found (MEASURED): 167 lines in 135 scripts under out/work/ (107 of the lines in .sh files; 23 of the lines in
+copies of the repo's tests and tools that lie in scratch folders). In /tmp: 0 lines in my runners; 2 lines in
+/tmp/pack.orig.mjs, which is a copy of pipeline/sound/lib/pack.mjs (the packer removing the scratch folder it
+made itself under the system's temp folder), not a runner.
+
+In the scripts I still run: 0 lines. They are play/lay.py, play/slice3-run.sh and its table script
+play/slice3-table.py, play/packer-run.sh, and the report helper reclist/report-updateNN.py with its paragraph
+file. So nothing was there to turn into a move: 0 turned.
+
+Left as they are, in scripts I will never run again: 167 lines in 135 scripts. Among them
+play/site-only.mjs (n3779, Dec 10), which empties dist/ before a build as tools/hostcheck.mjs does: I do not
+run it again; should it be asked for, its line becomes a move first, to out/work/moved/, named in the mail.
+
+Named for the lead, outside the search's bounds: the packer on main (pipeline/sound/lib/pack.mjs, batch 121)
+removes the scratch folder it made itself under the system's temp folder, and tests/sound/helpers.mjs does
+the same for a test's scratch folder, as it did before. Neither touches a file of the repo or of out/.
+
+The lists: out/work/play/rm-search/scripts-searched.txt and lines-found.txt on my machine (not in git).
