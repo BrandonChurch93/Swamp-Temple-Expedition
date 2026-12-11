@@ -72,9 +72,10 @@ describe('the sentence said once', () => {
     expect(watch.after(stateOf(lit), t + 100 * n, hz)).toBe(words);
     // In a headset the same.
     expect(watch.shown(stateOf(lit), t + 100 * n + 1, hz, true)).toBe(null);
-    // He leaves the row's state and comes in again (the lead's ruling of Dec 11, 2026, 1:04 AM MT: told once on each
-    // coming in, never twice in one stay; tests/core/hint-again.test.ts): back to the log run, where the murals'
-    // sentence is not said, and in again, where after the wait he is told once more, and not twice in that stay.
+    // He leaves the row's state and comes in again (the lead's ruling lead-2350 item 3, 11:50 PM MT, Dec 10, 2026:
+    // told once on each coming in, never twice in one stay; tests/core/hint-again.test.ts): back to the log run,
+    // where the murals' sentence is not said, and in again, where after the wait he is told once more, and not
+    // twice in that stay.
     const back = step(table, lit, { verb: 'walk back' }).walker;
     expect(back.at).not.toBe(lit.at);
     const u = t + 100 * n + 2;

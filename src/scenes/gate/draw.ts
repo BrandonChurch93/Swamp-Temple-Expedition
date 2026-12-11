@@ -18,7 +18,7 @@
 // place of the grey cylinder that stood there, under the hands' own part id for the thing and the hands' unit: one
 // thing, one row (its row is the hands', and names the gate among the units that use it). A config that names no
 // such file keeps the cylinder, flagged, under the door's part as before.
-import { NO_TURN, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
+import { NO_TURN, builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
 import { PUBLIC_DIR } from '../../core/public-dir.ts';
 import { HANDS } from '../../hands/shapes.ts';
 import { quatOfYaw, quatTimes } from '../../walk/geometry.ts';
@@ -52,6 +52,11 @@ export function discBuilt(sources: WalkSources): { file: string; part: string; u
   return files && Object.hasOwn(files, tool) ? { file: `${PUBLIC_DIR}/${files[tool]}`, part: `${HANDS}.${tool}`, unit: HANDS } : null;
 }
 
+// A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
+// place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
+// on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
+const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
+
 export const drawing: FolderDrawing<GateSlot> = {
   slot: UNIT,
   draw: (slot, tick, world): DrawThing[] => {
@@ -82,7 +87,7 @@ export const drawing: FolderDrawing<GateSlot> = {
     const laid = stoneOf(world.sources);
     const rolled = carriedBy(laid, partOf(UNIT, door.name), by);
     const stone = laid.filter((model) => !rolled.some((moved) => moved.part === model.part));
-    const still = stillStandIns(world.sources, UNIT).filter((thing) => !dressing.some((model) => model.part === thing.part) && !stone.some((model) => model.part === thing.part));
+    const still = stillStandIns(world.sources, UNIT).filter((thing) => !dressing.some((model) => model.part === thing.part) && !stone.some((model) => model.part === thing.part)).map(sheetOf);
     // The vines: their made files where the row hands them in, else their grey stand-ins.
     const made = vinesOf(world.sources);
     const vines = made.length > 0 ? vinesModels(made, slot.vines, tick, world) : cutStandIns(slot.vines, world, UNIT);

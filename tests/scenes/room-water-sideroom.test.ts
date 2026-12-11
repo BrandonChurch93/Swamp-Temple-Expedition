@@ -1,9 +1,10 @@
 // The side passage's water, to play (the lead's ruling of Dec 10, 2026, 5:29 PM MT: waters are built to play, not
-// to look good). The side room's folder draws it as ONE flat stand-in sheet at the level world/layout.json gives it,
+// to look good). The side room's folder draws it as ONE flat built sheet (src/core/draw.ts, `builtWaterOf`) at the level world/layout.json gives it,
 // which is the flooded room's level: one surface through the doorway, with no gap between the two waters. The
 // walker wades it as the walk's table says: from the dry cell down the steps into it, deeper step by step to
 // waist-deep, and on through the doorway into the flooded room and back. Each case also shows a broken copy
-// failing. Nothing here draws a picture; the row stays a stand-in.
+// failing. Nothing here draws a picture; the row reads built, by code: a first pass, unjudged (the lead's water rule on
+// ruling W3; the helper's note n4030).
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Ground, System } from '../../src/walk/contract.ts';
@@ -44,14 +45,14 @@ describe('the side passage\'s water, drawn to play', () => {
     expect(water.max[1]).toBeLessThanOrEqual(roomWater.max[1]);
   });
 
-  it('is one flat stand-in sheet at the layout\'s level, as far as the layout\'s water reaches, at rest and at every state of the room, and the walk is handed the same water', () => {
+  it('is one flat built sheet at the layout\'s level, as far as the layout\'s water reaches, at rest and at every state of the room, and the walk is handed the same water', () => {
     const states = statesOf(world.table, sources, UNIT);
     expect(states.length).toBeGreaterThan(0);
     expect(sheetFaults(water, drawing.draw(undefined, 0, world), ground)).toEqual([]);
     for (const state of states) expect(sheetFaults(water, drawing.draw(slotAt(mechanism, world, cfg.seed, state.id), 0, world), ground), state.id).toEqual([]);
   });
 
-  it('fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as built; a walk handed no water, or water lower', () => {
+  it('fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as a stand-in; a walk handed no water, or water lower', () => {
     const list = drawing.draw(undefined, 0, world);
     const broken = brokenSheets(list);
     expect(broken.length).toBe(8);
