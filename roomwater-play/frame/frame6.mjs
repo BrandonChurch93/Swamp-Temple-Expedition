@@ -105,7 +105,14 @@ try {
   log(`LOADS: ${ready === 'ready' ? 'YES' : 'NO'}: showcase.ready: ${ready}, ${loadS.toFixed(1)} s after the page was asked for`);
   log(`LOADING LINE at ready: ${JSON.stringify(await loadingLine())}`);
   if (ready !== 'ready') throw new Error('not ready');
-  await wait(500); log(`LOADING LINE 0.5 s after ready: ${JSON.stringify(await loadingLine())}`);
+  // The proofs' switch of the address (src/capture/catch-up.ts, `catchup=<ticks>`): the deputy's note n3916 wants no switch in the address and the log to name that it was off.
+  const sw = await frame.evaluate(() => { let info = null; try { info = window.showcase.info?.().catchUp ?? null; } catch (e) { info = `info() threw: ${e}`; } return { href: location.href, search: location.search, catchUp: info }; });
+  log(`SWITCH: the frame's address ${sw.href}, its query ${JSON.stringify(sw.search)}; the page's info().catchUp: ${JSON.stringify(sw.catchUp)}: the switch is ${sw.search === '' && sw.catchUp && sw.catchUp.lifted === false && sw.catchUp.asked === null ? 'OFF (no word in the address, nothing lifted)' : sw.catchUp && sw.catchUp.lifted ? 'ON' : 'not plainly off: read the line'}`);
+  // On heads from 84ce1ac3f the line stays until the first frame drawn through after ready (src/main.ts, firstFrameAfter): it is read again until it is gone, at most 180 s.
+  { const tR = Date.now(); let l = await loadingLine(); let reads = 1;
+    while (l.there && !l.hidden && Date.now() - tR < 180000) { await wait(250); l = await loadingLine(); reads += 1; }
+    const tk = await frame.evaluate(() => window.showcase.state().tick).catch(() => null);
+    log(`LOADING LINE after ready, read ${reads} times over ${((Date.now() - tR) / 1000).toFixed(1)} s: ${l.there && l.hidden ? 'GONE' : 'STILL SHOWN'} ${((Date.now() - tOpen) / 1000).toFixed(1)} s after the page was asked for, the world's tick then ${tk}: ${JSON.stringify(l)}`); }
 
   const read = () => frame.evaluate(() => {
     const s = window.showcase.state();
