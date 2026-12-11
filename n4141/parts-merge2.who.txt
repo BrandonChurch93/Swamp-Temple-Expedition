@@ -1,0 +1,11 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 0fb5365c23f4ad132ab90a393556bc78323d5352 on agent/scenes-far-floors (origin/main: e4f3e700ddbdadbce66db689e0a0701f53d52bca)
+COMMAND: npm run parts
+processes of earlier starts alive (pgrep count): 0
+free before: 694 MB
+git status --short before: M  ASSETS.md;M  config/showcase.json;M  kit/PROGRESS.md;UU parts/PARTS.json;M  pipeline/blender/causeway/sample/RECIPE.md;A  pipeline/blender/causeway/sample/bed-bake.json;M  pipeline/blender/causeway/sample/join_records.py;A  pipeline/blender/causeway/sample/maps/bed-beside-the-causeway.height.png;M  public/models/causeway/bed-beside-the-causeway.bed.glb;M  public/models/causeway/models.json;M  src/scenes/causeway/parts.json;M  src/scenes/causeway/sample/bed.test.ts;M  src/scenes/causeway/sample/head.ts;M  src/scenes/escape/draw.ts;M  src/scenes/escape/made.ts;M  src/scenes/escape/parts.json;A  src/scenes/escape/torrents.test.ts;A  src/scenes/escape/torrents.ts;M  tests/QUICK-SET.txt;M  tests/scenes/hero-waters.test.ts;?? node_modules;
+START: 8:30:44 AM MT, Dec 11, 2026
+RC: 0
+END: 8:30:59 AM MT, Dec 11, 2026
+free after: 694 MB
+git status --short after: M  ASSETS.md;M  config/showcase.json;M  kit/PROGRESS.md;UU parts/PARTS.json;M  pipeline/blender/causeway/sample/RECIPE.md;A  pipeline/blender/causeway/sample/bed-bake.json;M  pipeline/blender/causeway/sample/join_records.py;A  pipeline/blender/causeway/sample/maps/bed-beside-the-causeway.height.png;M  public/models/causeway/bed-beside-the-causeway.bed.glb;M  public/models/causeway/models.json;M  src/scenes/causeway/parts.json;M  src/scenes/causeway/sample/bed.test.ts;M  src/scenes/causeway/sample/head.ts;M  src/scenes/escape/draw.ts;M  src/scenes/escape/made.ts;M  src/scenes/escape/parts.json;A  src/scenes/escape/torrents.test.ts;A  src/scenes/escape/torrents.ts;M  tests/QUICK-SET.txt;M  tests/scenes/hero-waters.test.ts;?? node_modules;

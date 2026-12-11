@@ -1,0 +1,11 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 9c8807cda592db72c90096bfa2c5739ae95df3a8 on agent/scenes-far-floors (origin/main: 8fe9fadfb6477d33cfddfa825007d47a28b8704d)
+COMMAND: npm run parts
+processes of earlier starts alive (pgrep count): 0
+free before: 702 MB
+git status --short before:  M public/models/flooded/models.json; M public/models/flooded/rough/models.json; M src/scenes/flooded/made.ts; M src/scenes/flooded/parts.json;?? node_modules;?? public/models/flooded/floor-joined-where-the-layout-lists-none-1.glb;?? public/models/flooded/rough/floor-joined-where-the-layout-lists-none-1.glb;
+START: 8:08:48 AM MT, Dec 11, 2026
+RC: 1
+END: 8:09:03 AM MT, Dec 11, 2026
+free after: 702 MB
+git status --short after:  M public/models/flooded/models.json; M public/models/flooded/rough/models.json; M src/scenes/flooded/made.ts; M src/scenes/flooded/parts.json;?? node_modules;?? public/models/flooded/floor-joined-where-the-layout-lists-none-1.glb;?? public/models/flooded/rough/floor-joined-where-the-layout-lists-none-1.glb;

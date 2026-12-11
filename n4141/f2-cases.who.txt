@@ -1,0 +1,12 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: c4d00e65a2fe4ff4279c785bcf196df1f75651ad on agent/scenes-far-floors (origin/main: 8fe9fadfb6477d33cfddfa825007d47a28b8704d)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4126 N3848_OUT=/home/user/workspace/ste/out/work/n4126 npx vitest run src/scenes/flooded/made.test.ts src/scenes/flooded/flooded.test.ts tests/scenes/checks-parts.test.ts src/scenes/sideroom/made.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4126/f2-cases.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 701 MB
+git status --short before:  M parts/PARTS.json;A  public/models/flooded/floor-joined-where-the-layout-lists-none-2.glb; M public/models/flooded/models.json;A  public/models/flooded/rough/floor-joined-where-the-layout-lists-none-2.glb; M public/models/flooded/rough/models.json; M src/scenes/flooded/parts.json;?? node_modules;
+START: 8:17:07 AM MT, Dec 11, 2026
+RC: 0
+END: 8:17:30 AM MT, Dec 11, 2026
+free after: 701 MB
+git status --short after:  M parts/PARTS.json;A  public/models/flooded/floor-joined-where-the-layout-lists-none-2.glb; M public/models/flooded/models.json;A  public/models/flooded/rough/floor-joined-where-the-layout-lists-none-2.glb; M public/models/flooded/rough/models.json; M src/scenes/flooded/parts.json;?? node_modules;

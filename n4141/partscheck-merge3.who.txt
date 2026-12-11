@@ -1,0 +1,11 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 40d8461ad06df2c7fe86b169542c6f82e2b1dd90 on agent/scenes-far-floors (origin/main: c7636729f50b7cee7ba66a73c1c8f55e42f00fb2)
+COMMAND: node tools/parts.mjs --check
+processes of earlier starts alive (pgrep count): 0
+free before: 691 MB
+git status --short before: M  kit/PROGRESS.md;UU parts/PARTS.json;A  src/capture/cue-sound.ts;A  src/capture/cue-voice.ts;M  src/capture/interface.ts;M  src/capture/world.ts;M  src/main.ts;M  tests/QUICK-SET.txt;A  tests/core/cue-sound.test.ts;M  tests/core/page.test.mjs;?? node_modules;
+START: 8:38:36 AM MT, Dec 11, 2026
+RC: 0
+END: 8:38:50 AM MT, Dec 11, 2026
+free after: 691 MB
+git status --short after: M  kit/PROGRESS.md;UU parts/PARTS.json;A  src/capture/cue-sound.ts;A  src/capture/cue-voice.ts;M  src/capture/interface.ts;M  src/capture/world.ts;M  src/main.ts;M  tests/QUICK-SET.txt;A  tests/core/cue-sound.test.ts;M  tests/core/page.test.mjs;?? node_modules;

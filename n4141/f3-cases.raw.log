@@ -1,0 +1,43 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/flooded/made.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 4234[2mms[22m[39m
+     [32m✓[39m draws each thing that a made file is handed in for once, as that file and as no stand-in, where the bake built it[32m 15[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: a made shape left out, drawn twice, drawn grey beside its file, turned, from another file, and one not handed in[32m 9[2mms[22m[39m
+     [32m✓[39m moves a made shape as the state moves its thing: the far door down by the layout's travel once it is sunk, every one down with the temple[32m 12[2mms[22m[39m
+     [33m[2m✓[22m[39m has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught [33m 1333[2mms[22m[39m
+     [32m✓[39m reads the table the config names (`units.<unit>.build.models`), and a table read from another place is caught[32m 3[2mms[22m[39m
+     [33m[2m✓[22m[39m holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds [33m 1997[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout [33m 752[2mms[22m[39m
+[31m     [31m×[31m keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught[39m[32m 37[2mms[22m[39m
+     [32m✓[39m flags each made file whose row reads stand-in and no made file of a row that reads built, at rest and with the far door sunk; a row whose word is turned turns the flag[32m 9[2mms[22m[39m
+     [32m✓[39m calls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in[32m 50[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/flooded/flooded.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 1555[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a mechanism that takes no row of the table, and one that sinks the door at the first pull [33m 305[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/sideroom/made.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1036[2mms[22m[39m
+     [33m[2m✓[22m[39m has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught [33m 862[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/scenes/checks-parts.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/flooded/made.test.ts[2m > [22mthe made shapes of the flooded room[2m > [22mkeeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught
+[31m[1mAssertionError[22m: expected [] to not deeply equal [][39m
+
+[2mCompared values have no visual difference.[22m
+
+[36m [2m❯[22m src/scenes/flooded/made.test.ts:[2m293:104[22m[39m
+    [90m291|[39m     expect(builtFaults(withFirst((row) => ({ ...row, madeOf: { ...row.…
+    [90m292|[39m     const grey = file.parts.findIndex((row) => !handedIn.some((r) => r…
+    [90m293|[39m     expect(builtFaults(file.parts.map((row, i) => (i === grey ? { ...r…
+    [90m   |[39m                                                                                                        [31m^[39m
+    [90m294|[39m     // The broken copy of the water's row: read as the stand-in it was…
+    [90m295|[39m     [34mexpect[39m(waterParts[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m53 passed[39m[22m[90m (54)[39m
+[2m   Start at [22m 15:18:27
+[2m   Duration [22m 17.14s[2m (transform 1.03s, setup 0ms, import 9.44s, tests 6.86s, environment 0ms)[22m
+

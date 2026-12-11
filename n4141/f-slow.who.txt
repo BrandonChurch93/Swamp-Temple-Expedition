@@ -1,0 +1,12 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 0c22693f3e1d2ae15b4287d385b8d652a48684ab on agent/scenes-far-floors (origin/main: c7636729f50b7cee7ba66a73c1c8f55e42f00fb2)
+COMMAND: N3938_OUT=/home/user/workspace/ste/out/work/n4126 N3848_OUT=/home/user/workspace/ste/out/work/n4126 npx vitest run src/scenes/escape/made.test.ts src/scenes/escape/escape.test.ts src/scenes/escape/slow.test.ts src/scenes/escape/gap.test.ts src/scenes/escape/gap-angles.test.ts src/scenes/escape/gap-leads.test.ts src/scenes/logrun/walk.test.ts src/scenes/heart/held.test.ts src/scenes/causeway/sample/head.test.ts src/walk/walk.test.ts src/walk/escapelists.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4126/f-slow.raw.log 2>&1
+scratch cases copied in for the run: none
+processes of earlier starts alive (pgrep count): 0
+free before: 691 MB
+git status --short before: ?? node_modules;
+START: 8:44:15 AM MT, Dec 11, 2026
+RC: 0
+END: 8:52:31 AM MT, Dec 11, 2026
+free after: 691 MB
+git status --short after: ?? node_modules;

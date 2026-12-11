@@ -1,0 +1,115 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/escapelists.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 88013[2mms[22m[39m
+     [33m[2m✓[22m[39m made twice, the lists are the same [33m 10917[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy of a list fails: a standing walker never caught, a tick long or held to another room; a moving walker caught, stopped, standing or a step short [33m 8040[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/walk.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 54096[2mms[22m[39m
+     [33m[2m✓[22m[39m the narrowed copy, from which the broken copies of the next proofs are made, passes every proof itself [33m 7601[2mms[22m[39m
+     [33m[2m✓[22m[39m the walk of every state follows the fight as the table moves it: its number changes at a creature's own set-back and at no other step [33m 430[2mms[22m[39m
+     [33m[2m✓[22m[39m no state is a dead end [33m 2077[2mms[22m[39m
+     [33m[2m✓[22m[39m the way forward is shut until every tool in messages.items is with the walker, in a hand or in the place where it rides [33m 12225[2mms[22m[39m
+     [33m[2m✓[22m[39m a tool that cannot be reached comes back (messages.returnSeconds) [33m 30987[2mms[22m[39m
+[90mstdout[2m | src/scenes/escape/gap-leads.test.ts[2m > [22m[2mthe round door's last gap for a walker who comes at the door's side of straight (the deputy's note n4058)[2m > [22m[2mtakes him through from every place of the sweep at every heading to 45 degrees on both sides of straight
+[22m[39mN4058 GAP the door's side: 27 places, 19 headings to 45 degrees on both sides, 513 walks, not through: 0; past 45 to 85 degrees, 432 walks, not through: 0 (counted, not held)
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/gap-leads.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 50671[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight [33m 44315[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: the side with no point named [33m 6316[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/slow.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 47756[2mms[22m[39m
+     [33m[2m✓[22m[39m rises slower after each set-back in a room, by the config's share a set-back, and no slower than the config's least share of the room's own rise [33m 29353[2mms[22m[39m
+     [33m[2m✓[22m[39m sets back a person who holds his keys a quarter of the time at his first try in every room, and has him through by his third [33m 9419[2mms[22m[39m
+     [33m[2m✓[22m[39m has a person who holds his keys a third of the time through every room by his third try [33m 3377[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that every try finds at the room's own rise, as it was before the note [33m 5557[2mms[22m[39m
+[90mstdout[2m | src/scenes/heart/held.test.ts[2m > [22m[2mthe far half for a person who holds W: held nowhere (notes n3920, n3937)[2m > [22m[2mW at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S
+[22m[39mHELD-FAR 144 walks from 6 starts (roots, flooded, sideroom, heart, roots.rears, setback.roots.cutWebs): 142 come to stand, 2 are set back, 0 still walk after 3000 ticks; 0 held where no sidestep frees him
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/heart/held.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 47297[2mms[22m[39m
+     [33m[2m✓[22m[39m W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S [33m 45746[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: with sides on three sides of a start he is held at the one heading that faces them, S freeing him; with sides all round, at every heading, for good [33m 1323[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/made.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 40274[2mms[22m[39m
+     [33m[2m✓[22m[39m names for every row a binary glTF 2 beside the table, its bytes and its hash the table's, under the hosted size, wearing only surfaces the look holds; and a changed byte is caught [33m 543[2mms[22m[39m
+     [33m[2m✓[22m[39m holds the dressing (the torrents through the side walls of the hall) to its own rule: no thing of the layout, its box the table's and inside the area it names, off the walker's way out, drawn only once the escape has begun, once, as its handed-in file, lower by what the temple is down, and never as a grey box; a point on the way or outside the area, a file drawn before the escape, one left out and one left up are caught [33m 647[2mms[22m[39m
+     [33m[2m✓[22m[39m hands in the wave's file, in the full set and in each smaller set, and at every tick of the performer's whole take where the wave is in the scene draws it once, as that file, and no stand-in of it; a drawing that keeps the grey box, one that draws it beside the file, one that leaves the wave out, a row that does not name the file and a take in which the wave never shows are caught [33m 37716[2mms[22m[39m
+     [33m[2m✓[22m[39m with the wave's file drawn the made files of the blocks and the boat stand, at every state, at every stage of the fall and at every place of the boat, exactly where they stood before the wave had a file, and the wave alone stands otherwise; a drawing that moves them as the wave is moved, one that leaves one of them out and a try in which the wave is never drawn beside them are caught [33m 763[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/walk.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 39962[2mms[22m[39m
+     [33m[2m✓[22m[39m goes from the sill of the log run to the boat with no fault and no set-back, each act of the table in the outline's order, each act on a thing reported once by its one reporter [33m 7278[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault at once on a broken copy: a folder that reports its act twice, one that reports none, and hands that report none [33m 327[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault on a broken copy of the water: an escape whose water stands at a room's own height at once when he comes into it, as the blockout had it, and one whose sheet is at the room's floor at once, as it stood before the ruling of 11:18 [33m 13473[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault on a broken copy of the sheet at the round door: an escape whose sheet is gone at the tick he is through the gap, as it stood before the ruling of 11:58, and one whose sheet stays when the door is shut for good [33m 12566[2mms[22m[39m
+     [33m[2m✓[22m[39m takes an act that changes no state, reported by another system beside the hands' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so [33m 6313[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/escape.test.ts [2m([22m[2m68 tests[22m[2m)[22m[33m 32670[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a drawing that has the wave at rest in every state, and one that has it from the run into the forecourt, as it was built before addendum 009 [33m 455[2mms[22m[39m
+     [33m[2m✓[22m[39m has the wave in the scene from the boarding on: once in every state the boat is carried in, and first in the tick he boards [33m 619[2mms[22m[39m
+     [33m[2m✓[22m[39m gets a walker who stands in a room at about twice the room's time, puts him back, and starts again from the room's height [33m 1835[2mms[22m[39m
+     [33m[2m✓[22m[39m gets a walker too who waits on the point a room puts him back to, in the state the row leads to: at the altar and at the stair's top as in the other rooms [33m 1520[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that rises only in the states of the obstacle, as the blockout had it [33m 2261[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that never rises, and one that is not put back [33m 747[2mms[22m[39m
+     [33m[2m✓[22m[39m moves at once nowhere and never falls, into every room after the first, and is at the room's floor when its climb is over [33m 780[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that stands at the room's own height at once when he comes in, as the blockout had it; one at the floor at once; and one with no climb [33m 2393[2mms[22m[39m
+     [33m[2m✓[22m[39m sets back a walker who stands still from his coming into a room at about twice the room's time, the climb included, in every room after the first (kit/02-SUBJECT.md, How danger works) [33m 1857[2mms[22m[39m
+     [33m[2m✓[22m[39m never catches a walker who keeps moving toward the way out from his coming in, at a share of his speed at which he takes longer than a standing walker has, in every room after the first, the log run by the lane beside its dead logs [33m 3389[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that rises at its rate whether he moves or not [33m 1568[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that rises from the floor at the rate of the room made at once, as it stood before the ruling of 11:18 [33m 944[2mms[22m[39m
+     [33m[2m✓[22m[39m sets back a walker who turns back after his coming into a room, to that room's point, in every room after the first (kit/03-METHOD.md, Rooms that break) [33m 3155[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a water that holds while he is behind the point of the room he came into [33m 4550[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a system that gives none; one that gives the cue as the fall starts, as the table had it at the act; one that gives the floor's cue into water; one that gives both into water; one that gives it in every tick of the fall; and one that gives it from the walker's feet [33m 731[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a boat that waits in every state, as it was built; one a state early; one a state late; a floor left under the way in; a reach left; a switch that never falls [33m 595[2mms[22m[39m
+     [33m[2m✓[22m[39m waits until the walker steps onto it, reports the boarding once, and carries him along its line to the last state of the table [33m 349[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a system that reports nothing, and a boat that is not moved [33m 797[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: a system that gives none; one that gives all three at the boarding, as the table had them before addendum 009; one that gives the second a second early; and one that gives the first in every tick [33m 1588[2mms[22m[39m
+[90mstdout[2m | src/scenes/escape/gap-angles.test.ts[2m > [22m[2mthe round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006)[2m > [22m[2mtakes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+[22m[39mN4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+[90mstdout[2m | src/scenes/escape/gap-angles.test.ts[2m > [22m[2mthe round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006)[2m > [22m[2mtakes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+[22m[39mN4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/gap-angles.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 31860[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap [33m 11450[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line [33m 2062[2mms[22m[39m
+     [33m[2m✓[22m[39m takes one who walks straight at the door from the hall through, as before [33m 399[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: the round end asked first everywhere; the side alone everywhere [33m 17942[2mms[22m[39m
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mtakes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+[22m[39mN3848 GAP places 44; through 44; stood 0; set back 0; most ticks 174 from x 1.05 z -1.35; heading 180
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mtakes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them
+[22m[39mN3848 GAP close: places 35 from -0.04 m to 0.30 m beside the line; through 35; not through 0; most ticks 50 from 0.30 m
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mterm 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap
+[22m[39mN3848 GAP term 1: states 72, the side in escape.logrun alone; presets 10, of them 0 in that state
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mterm 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side
+[22m[39mN3848 GAP term 5: ways 22; places looked at 107; in the corridor's width 74, S back out from 74; in the gap's lane 33, S back out from 2 with the side and 2 without it
+N3848 GAP term 5 lane: from x -1.050 z -1.350: with the side out at x -1.050 z -1.372; without it out at x -1.050 z -1.372
+N3848 GAP term 5 lane: from x -1.050 z -0.990: with the side out at x -1.050 z -1.350; without it out at x -1.050 z -1.350
+N3848 GAP term 5 lane: from x -1.216 z -0.421: with the side stood at x -1.216 z -0.789; without it stood at x -1.216 z -0.789
+
+[90mstdout[2m | src/scenes/escape/gap.test.ts[2m > [22m[2mthe round door's last gap for a person who holds W and no other key (note n3848)[2m > [22m[2mfails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line
+[22m[39mN3848 GAP without the side: places 44; not through 44
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/escape/gap.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 31654[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere [33m 2819[2mms[22m[39m
+     [33m[2m✓[22m[39m takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them [33m 1282[2mms[22m[39m
+     [33m[2m✓[22m[39m term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood [33m 3198[2mms[22m[39m
+     [33m[2m✓[22m[39m term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side [33m 10577[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line [33m 13480[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/causeway/sample/head.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 17411[2mms[22m[39m
+     [33m[2m✓[22m[39m is the file of its record, in the agreed form, inside the layout's box, face to +z, skin outward [33m 338[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy with another length, another sha256, or over the size the site ships [33m 1044[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy that uses what the page does not read [33m 1705[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy with a wrong material name, a missing mesh, a missing attribute or no normal map [33m 2509[2mms[22m[39m
+     [33m[2m✓[22m[39m holds its maps inside at the side its record says, and is told from a record of another side [33m 553[2mms[22m[39m
+     [33m[2m✓[22m[39m has its ferns: each clump at its foot on the skin, every leaf with a back, and is told from a copy without [33m 2231[2mms[22m[39m
+     [33m[2m✓[22m[39m is told from a copy that is too large, too small, inside out, turned away or of one flat colour [33m 2945[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the trunk and the roots off it, and is told from a copy whose roots lie over the way [33m 592[2mms[22m[39m
+     [33m[2m✓[22m[39m ends the feet of an upright head's roots where the plinth meets the platform (take 48; the deputy's picture note of 6:18 AM MT, Dec 8, 2026, on take 46 beside S04: the feet ran over the plinth's edge and down onto the sunlit paving and ended like long toes; they end in the joints, not on the open paving): the record of every tier of every upright head that bears roots says its feet as the data has them (rootFoot, rootGroundTaperM) and a longest run over the platform that ends where the data ends it, and in every such file no root stands further out of the plinth's box under the head's foot than the data's rootFootOutM; told from a record that is silent, from one laid by other numbers, from a run past the data's, from counts that are none, from a file whose root lies out on the paving, whose roots do not come down, without roots, and from data that is no run [33m 884[2mms[22m[39m
+     [33m[2m✓[22m[39m carves the sample head's nose further out and with steeper sides, and its lips fuller on a narrower mouth, than it bore before take 33 (the sheet T-G and S04): on the points of every tier's file the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, and the data keeps no number of the face back for the other heads (take 34: each takes the sample head's, where it has none of its own); told from a copy whose nose is pressed back, from one whose nose is spread, from a file with no stone, and from data that is no five numbers [33m 341[2mms[22m[39m
+     [33m[2m✓[22m[39m gives every other head, upright or fallen, a nose that stands out and is narrow as the sample head's (take 34; the lead's note n2620: a fallen head is the same carving as a standing one, lying): on the points of each file of every other upright head, every fallen head and the fallen head before the steps the nose stands as far before the cheeks and is as narrow half way out as the data's noseSeen asks, in the measure of the head's own size; told from a copy whose nose is pressed back and from one whose nose is spread [33m 803[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the face of every standing head clear of moss (take 36; S04 and the sheet T-G have bare carved faces, their moss on the crown, the band and the sides, where the far heads of take 35 bore green patches at the root of the nose, under the nose and on the lips): in every tier's file of the sample head and of every other standing head the moss inside the face's window, by area, is no more than the data's kept share of the moss on the rest of the stone; told from a face with the rest's moss, from a head with no moss at all, from a window that holds no triangle and from a share that is none [33m 476[2mms[22m[39m
+     [33m[2m✓[22m[39m darkens the roots of every head and the stone of the unit's two fallen heads and pales the proud stone of the standing heads by the maker's own tone (take 37; S04 has dark wood on the heads and dark weathered fallen heads, where the rows alone drew pale smooth roots and pale dry blocks; the lead's note n3044 and the deputy's notes n3049 and n3050): in every file of every head the roots bear the data's rootTone made uneven by its rootToneVary (take 38: bark darker at the stone, in patches along a root and in streaks with the wood, where one tone at every point read as painted tubes), no point outside the data's bounds, some darker and some paler than the whole bark's tone, the stone of a fallen head of this unit the data's fallenStoneTone from its lowest point as it lies to its highest, the stone of a standing head what its own record says, which the data bounds (proudTone, paleSpots and, for another head, variantProudToneEach: paler where the carving stands proud and in its pale spots, never one tone; the deputy's note n3050: near heads almost black, the face shallow and clean), and no other mesh a tone: not a leaf, not the stone of the fallen head of the unit before this one, which the data keeps at 1; told from a record that is silent on the stone, from one of one tone, from one paler than the data allows, from a stone not as its record says, from a bark of one tone and from one with no point paler than the whole bark, from a file without the row, with another tone, with the row of another kind, with a row on a mesh the data names none for, with tones that do not run from the least to the most, from a file without the mesh and from a tone that is none [33m 1510[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[32m180 passed[39m[22m[90m (180)[39m
+[2m   Start at [22m 15:44:17
+[2m   Duration [22m 493.88s[2m (transform 1.89s, setup 0ms, import 10.18s, tests 481.66s, environment 1ms)[22m
+

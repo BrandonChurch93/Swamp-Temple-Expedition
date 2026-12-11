@@ -1,0 +1,12 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: b4476878ea3b401316fa1f0e6dab6d9d04ed5d9e on agent/scenes-far-bake; git status --short: 
+COMMAND: bash pipeline/blender/flooded/joined-floors.sh /home/user/workspace/ste /home/user/workspace/ste/out/work/n4118/floors-b.tree /home/user/workspace/ste/out/work/n4118/floors-b /home/user/tools-far/blender-4.5.17-linux-x64/blender (in out/work/wt-bake); env LANDING_NEAR= TAKE_OF=
+processes of earlier starts alive (pgrep count): 0
+free before: 705 MB
+START: 7:59:01 AM MT, Dec 11, 2026
+RC: 0
+END: 7:59:04 AM MT, Dec 11, 2026
+free after: 702 MB
+written: 8 files, 1 MB
+22428 67ebfcd74db44c7e590623f10aa205a560d832a88989178c04711c2dec82a285 floors-b/floor-joined-where-the-layout-lists-none-1.glb
+10460 ae06ce7a825699ab316cd1393a01e2fc5eeae5a3b0cfd4cb5a5a0f41621d7367 floors-b/rough/floor-joined-where-the-layout-lists-none-1.glb

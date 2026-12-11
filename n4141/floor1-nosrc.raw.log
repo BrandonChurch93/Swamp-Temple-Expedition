@@ -1,0 +1,85 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/flooded/made.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 3771[2mms[22m[39m
+[31m     [31m×[31m draws each thing that a made file is handed in for once, as that file and as no stand-in, where the bake built it[39m[32m 12[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: a made shape left out, drawn twice, drawn grey beside its file, turned, from another file, and one not handed in[32m 7[2mms[22m[39m
+[31m     [31m×[31m moves a made shape as the state moves its thing: the far door down by the layout's travel once it is sunk, every one down with the temple[39m[32m 8[2mms[22m[39m
+     [33m[2m✓[22m[39m has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught [33m 1020[2mms[22m[39m
+     [32m✓[39m reads the table the config names (`units.<unit>.build.models`), and a table read from another place is caught[32m 2[2mms[22m[39m
+     [33m[2m✓[22m[39m holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds [33m 1953[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout [33m 688[2mms[22m[39m
+     [32m✓[39m keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught[32m 23[2mms[22m[39m
+     [32m✓[39m flags each made file whose row reads stand-in and no made file of a row that reads built, at rest and with the far door sunk; a row whose word is turned turns the flag[32m 8[2mms[22m[39m
+[31m     [31m×[31m calls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in[39m[32m 49[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/flooded/flooded.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 1314[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/flooded/made.test.ts[2m > [22mthe made shapes of the flooded room[2m > [22mdraws each thing that a made file is handed in for once, as that file and as no stand-in, where the bake built it
+[31m[1mAssertionError[22m: expected [ Array(1) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "flooded.floor-joined-where-the-layout-lists-none-1: it is not drawn as its made file",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/flooded/made.test.ts:[2m106:39[22m[39m
+    [90m104|[39m     [34mexpect[39m(handedIn[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m105|[39m     [34mexpect[39m(bake[33m.[39munit)[33m.[39m[34mtoBe[39m([33mUNIT[39m)[33m;[39m
+    [90m106|[39m     [34mexpect[39m([34mmadeFaults[39m(sources[33m,[39m list))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                       [31m^[39m
+    [90m107|[39m     expect(standInsOf(list).filter((t) => handedIn.some((row) => row.p…
+    [90m108|[39m     for (const m of models(list)) expect(m.pose.p, m.part).toEqual([0,…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/flooded/made.test.ts[2m > [22mthe made shapes of the flooded room[2m > [22mmoves a made shape as the state moves its thing: the far door down by the layout's travel once it is sunk, every one down with the temple
+[31m[1mAssertionError[22m: expected 53 to be 54 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 54[39m
+[31m+ 53[39m
+
+[36m [2m❯[22m src/scenes/flooded/made.test.ts:[2m130:25[22m[39m
+    [90m128|[39m     [35mconst[39m downM [33m=[39m [34m3[39m[33m;[39m
+    [90m129|[39m     const down = models(drawing.draw({ ...rest, sink: { ...(rest.sink …
+    [90m130|[39m     [34mexpect[39m(down[33m.[39mlength)[33m.[39m[34mtoBe[39m(handedIn[33m.[39mlength)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m131|[39m     for (const m of down) expect(m.pose.p[1], m.part).toBeCloseTo(-dow…
+    [90m132|[39m     // The grey reading of the checks gives each stand-in back where t…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/flooded/made.test.ts[2m > [22mthe made shapes of the flooded room[2m > [22mcalls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in
+[31m[1mAssertionError[22m: expected [ Array(1) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "flooded.floor-joined-where-the-layout-lists-none-1: it is not drawn as its made file",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/scenes/flooded/made.test.ts:[2m334:44[22m[39m
+    [90m332|[39m     const fault = (part: string): string[] => [`${part}: it is not dra…
+    [90m333|[39m     // As the page draws them each flag is its row's word, and the che…
+    [90m334|[39m     [34mexpect[39m(room[33m.[39m[34mmadeFaults[39m(sources[33m,[39m list))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m   |[39m                                            [31m^[39m
+    [90m335|[39m     // A file of a built row that carries the flag; a file of a row th…
+    [90m336|[39m     expect(room.madeFaults(sources, list.map((t) => (t === plain ? { .…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m31 passed[39m[22m[90m (34)[39m
+[2m   Start at [22m 15:08:04
+[2m   Duration [22m 11.09s[2m (transform 485ms, setup 0ms, import 5.47s, tests 5.09s, environment 0ms)[22m
+

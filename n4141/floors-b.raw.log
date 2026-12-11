@@ -1,0 +1,42 @@
+STONE rough {"solids": 0, "blocks": 0, "leftOpen": ["Hole in the roof, back left"], "things": {"blocks": 0, "joins": 3}}
+INFO Draco mesh compression is available, use library at /home/user/tools-far/blender-4.5.17-linux-x64/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+14:59:04 | INFO: Starting glTF 2.0 export
+14:59:04 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-1:wet-wall-blo
+14:59:04 | INFO: Primitives created: 1
+14:59:04 | INFO: Finished glTF 2.0 export in 0.0175931453704834 s
+
+14:59:04 | INFO: Starting glTF 2.0 export
+14:59:04 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-2:wet-wall-blo
+14:59:04 | INFO: Primitives created: 1
+14:59:04 | INFO: Finished glTF 2.0 export in 0.0045795440673828125 s
+
+14:59:04 | INFO: Starting glTF 2.0 export
+14:59:04 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-3:wet-wall-blo
+14:59:04 | INFO: Primitives created: 1
+14:59:04 | INFO: Finished glTF 2.0 export in 0.003328084945678711 s
+
+MADE rough floor-joined-where-the-layout-lists-none-1.glb 164 triangles 10460 bytes ['wet-wall-block-stone']
+MADE rough floor-joined-where-the-layout-lists-none-2.glb 108 triangles 7952 bytes ['wet-wall-block-stone']
+MADE rough floor-joined-where-the-layout-lists-none-3.glb 108 triangles 7952 bytes ['wet-wall-block-stone']
+STONE film {"solids": 0, "blocks": 0, "leftOpen": ["Hole in the roof, back left"], "things": {"blocks": 0, "joins": 3}}
+14:59:04 | INFO: Starting glTF 2.0 export
+14:59:04 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-1:wet-wall-bl
+14:59:04 | INFO: Primitives created: 1
+14:59:04 | INFO: Finished glTF 2.0 export in 0.004617929458618164 s
+
+14:59:04 | INFO: Starting glTF 2.0 export
+14:59:04 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-2:wet-wall-bl
+14:59:04 | INFO: Primitives created: 1
+14:59:04 | INFO: Finished glTF 2.0 export in 0.0033638477325439453 s
+
+14:59:04 | INFO: Starting glTF 2.0 export
+14:59:04 | INFO: Extracting primitive: flooded.floor-joined-where-the-layout-lists-none-3:wet-wall-bl
+14:59:04 | INFO: Primitives created: 1
+14:59:04 | INFO: Finished glTF 2.0 export in 0.0031554698944091797 s
+
+MADE film floor-joined-where-the-layout-lists-none-1.glb 448 triangles 22428 bytes ['wet-wall-block-stone']
+MADE film floor-joined-where-the-layout-lists-none-2.glb 180 triangles 11152 bytes ['wet-wall-block-stone']
+MADE film floor-joined-where-the-layout-lists-none-3.glb 168 triangles 10656 bytes ['wet-wall-block-stone']
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:31:29)
+
+Blender quit
