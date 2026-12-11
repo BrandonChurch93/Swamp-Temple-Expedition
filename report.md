@@ -1,6 +1,6 @@
 # tools_builder: report
 
-Time: 1:56 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4196, n4201 (the
+Time: 1:54 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4196, n4201 (the
 lead's answers to ask 32), n4203 (attach nothing; it needs no answer: I do not share the lead's machine).
 DONE for n4201, on `agent/tools-sound-placing`, head `6bbb2f02f2a3f623fdbfc168df18eac21c639bc1`, one commit on
 `8164ac8ca`, by additions: (a) a test pins 56 placed and 110 silent, and both lines stop on another count;
@@ -11,6 +11,8 @@ tests/sound 16 files 294 of 294; the sound tests once more 17 files 313 of 313; 
 files, 3,017 green, 7 red (four sparse, two loopback, none mine); tsc 0; rehearsal 56 sounds, 3,541,865
 bytes, 110 silent. NOT RUN: a build, the page test. Mail 195. Detail: `sound/s1-n4201.md`, raw `sound/s1-raw3/`.
 NOTHING IS PLACED; nothing landed; S1 waits for batch 134 and the lead's word.
+A SLIP OF MINE: this paragraph first said 1:56 PM and the paper "asked again at 1:55 PM", both written ahead
+of the clock, which read 1:54 PM afterwards. Both are mended here; no figure of a run changes.
 
 Time: 1:02 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4191 (12:41 PM: the lead's rulings of 12:35 PM: every S1 test under unshare -rn with the credential unset; no fetch path at all in the place line and the pack line; ask before any removal). HANDED IN: batch S1 of the sound placeholders, branch agent/tools-sound-placing, head 8164ac8cada5ce47e23f932bd179f17bb9927e7c, two commits on main d67d8569092bb61f3da1780f36d3dcb621ba5464. NOTHING IS PLACED. The second commit moves the place line, the pack line and their question into pipeline/sound/placing.mjs, which loads no file that fetches, and makes the test's trap a list of what may start. MEASURED under `env -u SOUND_CREDENTIAL unshare -rn`: the 7 new and changed files 140 of 140; tests/sound 13 files 270 of 270; tsc rc 0; the quick list 302 of 308 files, 2,988 green, 7 red in 6 files, none of sound (four my sparse tree cannot judge; two need the loopback, which that line takes away: tests/core/capture-lib.test.mjs and tests/tools/page-door.test.mjs, not run another way); files of sound in the tree: 0; the rehearsal on the memory disk: 56 placeholders in one pack, the same sums as with the network there. NOT RUN: tests/core/page.test.mjs, a build, hostcheck, the gate. Paper: sound/s1-handin.md; raw logs: sound/s1-raw2/ (this head), sound/s1-raw/ (the first commit). Free disk 867 MB (floor 600); nothing removed. A slip of mine at 1:01 PM: the paper was pushed once with one line of 122 characters and without this line; mended in the next commit.
 
