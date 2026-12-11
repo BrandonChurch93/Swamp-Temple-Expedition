@@ -7,7 +7,10 @@
 // share of its line: it is born at the round door, follows the boat, catches it up and passes it, by the boat's
 // metres and by no clock. Outside, where the temple has gone down, the swamp stands over its rooms at the height
 // it holds. The blocks of the hall are drawn only in the escape: in the hole of the roof until their fall is set off, then falling to the floor in the seconds the config gives their fall. The round door is the gate's to draw; the creatures are the creatures'.
-// The block of the hall and the flat boat are drawn as their made files (./made.ts), a first built pass; the wave and the waters are grey stand-ins.
+// The block of the hall and the flat boat are drawn as their made files (./made.ts), a first built pass; the swamp over the temple is a grey stand-in.
+// The rising water is handed in as a built sheet of water (src/core/draw.ts, `builtWaterOf`; the deputy's note n4056 of Dec 11, 2026, 2:31 AM MT, after
+// the heart's waters): the sheet `risingOf` gives, lowered with its room, then turned, once, the flag false, the same shape and pose. A first pass,
+// unjudged; its spray is not drawn.
 // The torrents through the side walls of the hall (the layout's `changes` for the hall of roots) are dressing, a made file and no thing of the layout:
 // in the scene from the escape's first state on, where they stand in the layout's frame, and lower with the temple once it goes down.
 import { builtWaterOf, type DrawList, type FolderDrawing, type PlanPoint, type StandIn } from '../../core/draw.ts';
@@ -62,6 +65,8 @@ export const drawing: FolderDrawing<EscapeSlot | undefined> = {
     const places = new Map(thingsOf(world.sources, UNIT).map((thing) => [thing.part, poseOf(thing.solid).p]));
     const things = greyDrawing(part, world).map((thing) => {
       if (thing.is !== 'standin') return thing;
+      // The rising water: the sheet as it lies after it is lowered with its room, handed in as a built sheet.
+      if (thing.part === rising.part && thing.shape.kind === 'water') return builtWaterOf(thing);
       // The swamp over the temple is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheets at the same
       // places, saying they are no stand-in, their surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
       // on ruling W3; the deputy's note n4037). A first pass, unjudged.

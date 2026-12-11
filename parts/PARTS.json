@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 13,
-    "built": 333,
+    "stand-in": 12,
+    "built": 334,
     "fallback": 0,
     "ended": 2
   },
@@ -13685,7 +13685,7 @@
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
+              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
             },
             {
               "path": "src/scenes/escape/made.ts",
@@ -13727,7 +13727,7 @@
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
+              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
             },
             {
               "path": "src/scenes/escape/made.ts",
@@ -13769,7 +13769,7 @@
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
+              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
             },
             {
               "path": "src/scenes/escape/made.ts",
@@ -13784,25 +13784,37 @@
         },
         {
           "id": "escape.the-rising-water",
-          "name": "The rising water",
+          "name": "The rising water (first pass, unjudged: handed in as a built sheet of water by builtWaterOf; no spray this pass)",
           "unit": "escape",
           "usedBy": [],
           "method": "Rooms that break",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
+            "by": "code",
             "script": null,
-            "planned": null,
+            "planned": {
+              "file": "kit/03-METHOD.md",
+              "heading": "Rooms that break",
+              "words": [
+                "The rising water is a moving surface"
+              ]
+            },
             "assets": []
           },
           "files": [
             {
+              "path": "src/core/draw.ts",
+              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
+            },
+            {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
+              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/escape/draw.ts": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
+          },
           "light": null,
           "fallback": null
         },
@@ -13833,7 +13845,7 @@
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
+              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
             },
             {
               "path": "src/scenes/escape/sinking.ts",
@@ -13871,7 +13883,7 @@
             },
             {
               "path": "src/scenes/escape/draw.ts",
-              "sha256": "8c9063ff50a292aca067a7c25cd45e34bcee02cb886191614d83e47af9b3a291"
+              "sha256": "93ed15e7f51416c0cb6b26b9e24e246aa35260d9f0373fe34341dc4f60c1832d"
             },
             {
               "path": "src/scenes/escape/made.ts",
