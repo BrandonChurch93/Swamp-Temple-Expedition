@@ -1,25 +1,30 @@
-// The corner beside the round door's last gap where a walker who presses on stands (the deputy's note n4091 of
-// Dec 11, 2026: "The 30 that stop at one place are an OPEN walking fault: far finds the cause after the second way
-// and pins the place with a case"; n4094: "the cause of the 30 that stop at one place, and a case that pins the
-// place, by additions"). ./gap-leads.test.ts holds the gap to 45 degrees on both sides of straight; of its sweep's
-// headings from 50 to 85 degrees on the door's side, 30 walks end standing, all at one place. This case, by node,
-// with the desktop's own device and no key but W, states that place and its cause as they stand. It mends nothing
-// and moves no line of another case.
+// The corner beside the round door's last gap where a walker who pressed on stood, and the walk's mend there (the
+// deputy's note n4091 of Dec 11, 2026: "The 30 that stop at one place are an OPEN walking fault: far finds the cause
+// after the second way and pins the place with a case"; n4104: "A visitor who stands there for good comes before a
+// case that pins him standing: so the mend is tried NOW ... the one line in moved, the stops that lead asked before
+// the rest; gap-corner.test.ts with the two cases turned so that they hold the mended walk"). ./gap-leads.test.ts
+// holds the gap to 45 degrees on both sides of straight; of its sweep's headings from 50 to 85 degrees on the door's
+// side, 30 walks ended standing, all at one place. This case, by node, with the desktop's own device and no key but
+// W, holds that place and the walk through it.
 // The place: on the door's side, where the far end of the escape's steering side comes to the end of the layout's
-// right wall. A body's middle there is within half a body of both.
-// The cause: the walk slides a stopped body along the first solid that stops its whole move, and asks the ground's
-// solids before the systems' moving ones (src/walk/state.ts, `stops`, `stopOf`, `moved`). In the corner the wall
-// is asked first, so the slide is laid along the wall's sides alone: one part is stopped by the wall, the other by
-// the steering side. The steering side names where it leads (`MovingShape.leadsTo`), and the part along it toward
-// the gap is free; the walk never comes to ask it there.
-// No trap: he stands as one stands in any corner of two walls, until he turns. Turned to within 30 degrees of
-// straight on the door's side, or to 75 on the other, W takes him through.
-// OPEN: the fault stands. A mend of the walk (its owner's) would turn the cases "stand at one place" and "the wall
-// is asked first" round; they are turned with the mend, on the lead's word, not before.
+// right wall. A body's middle there is within half a body of both. It is found here in a copy whose side names no
+// point: there he still stands in it.
+// The cause, as it was: the walk slides a stopped body along the first solid that stops its whole move, and asked
+// the ground's solids before the systems' moving ones (src/walk/state.ts, `stops`, `stopOf`, `moved`). In the
+// corner the wall was asked first, so the slide was laid along the wall's sides alone: one part is stopped by the
+// wall, the other by the steering side. The steering side names where it leads (`MovingShape.leadsTo`), and the
+// part along it toward the gap is free; the walk never came to ask it there.
+// The mend: `moved` asks the stops that lead before the rest. Where the wall and the side both stop his move the
+// slide is laid along the side, toward the gap. He is turned by his own walking: nothing carries him
+// (kit/02-SUBJECT.md, Moving and hands).
+// What is held here: (1) every walk of the sweep at 50 to 85 degrees on the door's side is through, set back
+// nowhere; (2) the place; (3) both stop his move there, the wall's parts are stopped, the part along the side is
+// free, and pressed on at 45 to 85 degrees he is through; (4) turned to the other side, to 75 degrees, he is through.
+// On the walk before the mend (1) and (3) are red: 30 walks stand, and he stands at 45 degrees and over.
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { DesktopDevice } from '../../capture/desktop.ts';
-import type { Shape, World, WorldState } from '../../walk/contract.ts';
+import type { Shape, System, World, WorldState } from '../../walk/contract.ts';
 import { bottomOf, facing, gapOrDepth, topOf, turned } from '../../walk/geometry.ts';
 import { desktopNumbersOf } from '../../walk/person.ts';
 import { readWalkSources } from '../../walk/sources-node.ts';
@@ -28,7 +33,7 @@ import { thingOf } from '../area.ts';
 import { gapPoint, insideM, shutRows, UNIT as GATE } from '../gate/system.ts';
 import { slotAt } from '../logrun/blockout.ts';
 import { systems } from '../systems.ts';
-import { alongOf, GAP_STEER, mechanism, UNIT, wayOut } from './system.ts';
+import { alongOf, GAP_STEER, mechanism, system, UNIT, wayOut } from './system.ts';
 
 const ROOT = resolve(__dirname, '../../..');
 const sources = readWalkSources(ROOT);
@@ -47,8 +52,7 @@ const PLACES_TO = 11;
 const FROM_DEG = 50;
 const TO_DEG = 85;
 const STEP_DEG = 5;
-/** How many of those walks end standing, as measured on Dec 11, 2026, and how near one another they end. */
-const STAND = 30;
+/** How near the place is to its measured numbers. */
 const WITHIN_M = 0.03;
 /** The place, as measured: so far beside the gap's line on the door's side, so far inside the door's middle. */
 const PLACE_BESIDE_M = 2.33;
@@ -63,6 +67,10 @@ const READ_FROM = { inM: 1.2, besideM: 0.2, deg: 85 };
 const OUT_FROM_DEG = -75;
 const OUT_TO_DEG = 30;
 const OUT_STEP_DEG = 15;
+/** From the place, the headings on the door's side at which he stood before the mend and is through with it: from so far to so far, so far apart. */
+const ON_FROM_DEG = 45;
+const ON_TO_DEG = 85;
+const ON_STEP_DEG = 10;
 
 const follows = shutRows(world).follows;
 const g = gapPoint(sources, 0);
@@ -75,11 +83,14 @@ const way = wayOut(sources);
 const besideM = (p: readonly number[]): number => (p[0] - g[0]) * across[0] + (p[2] - g[2]) * across[1];
 const at = (inM: number, beside: number): number[] => { const on = gapPoint(sources, inM); return [on[0] + across[0] * beside, on[1], on[2] + across[1] * beside]; };
 
+/** A copy of the escape whose side names no point: the walk slides along it as along any solid. */
+const noPoint: World = makeWorld(sources, systems.map((s): System => (s.name !== system.name ? s : { ...s, moving: (slot: unknown, tick: number, w: World) => { const m = s.moving!(slot as never, tick, w); return { ...m, shapes: m.shapes.map(({ leadsTo: _none, ...x }) => x) }; } })));
+
 /** A state of the walk in the state in which the door follows the walker, the walker put at a point, his rig turned. */
-function stateAt(p: readonly number[], yawDeg: number): WorldState {
-  const base = makeState(world, seed, UNIT);
+function stateAt(p: readonly number[], yawDeg: number, w: World = world): WorldState {
+  const base = makeState(w, seed, UNIT);
   const tools = Object.fromEntries(Object.keys(base.walker.table.tools).map((t) => [t, base.walker.table.tools[t]]));
-  return { ...base, walker: { ...base.walker, rig: { p: [...p], yawDeg }, feet: [...p], table: { ...base.walker.table, at: follows, tools } }, slots: { ...base.slots, [UNIT]: { ...slotAt(mechanism, world, seed, follows), alongM: alongOf(way, p) } } } as unknown as WorldState;
+  return { ...base, walker: { ...base.walker, rig: { p: [...p], yawDeg }, feet: [...p], table: { ...base.walker.table, at: follows, tools } }, slots: { ...base.slots, [UNIT]: { ...slotAt(mechanism, w, seed, follows), alongM: alongOf(way, p) } } } as unknown as WorldState;
 }
 
 /** A desktop's device, the hands closed as the state has them, W held and no other key. No move of the mouse. */
@@ -92,13 +103,13 @@ function deviceOf(state: WorldState): DesktopDevice {
 }
 
 /** W held from a place at one heading: whether he came through the gap, whether he was set back, and where he stood at the end. */
-function walk(p: readonly number[], yawDeg: number): { through: boolean; setBack: boolean; endsAt: number[] } {
-  let state = stateAt(p, yawDeg);
+function walk(p: readonly number[], yawDeg: number, w: World = world): { through: boolean; setBack: boolean; endsAt: number[] } {
+  let state = stateAt(p, yawDeg, w);
   const device = deviceOf(state);
   let still = 0;
   for (let i = 1; i <= MOST_TICKS; i++) {
     const was = state.walker.feet;
-    const stepped = stepState(world, state, device.take());
+    const stepped = stepState(w, state, device.take());
     state = stepped.state;
     if (stepped.events.some((e) => e.kind === 'setBack')) return { through: false, setBack: true, endsAt: [...state.walker.feet] };
     if (state.walker.table.at !== follows) return { through: true, setBack: false, endsAt: [...state.walker.feet] };
@@ -143,23 +154,22 @@ function placesOf(): number[][] {
   return places;
 }
 
-/** The place: where the walk that reads the corner ends. */
-const read = walk(at(READ_FROM.inM, READ_FROM.besideM), yawOfOff(READ_FROM.deg));
+/** The place: where the walk that reads the corner ends in the copy whose side names no point. */
+const read = walk(at(READ_FROM.inM, READ_FROM.besideM), yawOfOff(READ_FROM.deg), noPoint);
 const place = read.endsAt;
 
-describe('the corner beside the round door\'s last gap (OPEN, the deputy\'s note n4091)', () => {
-  it('30 walks of the sweep past 45 degrees on the door\'s side stand, set back nowhere, all at one place', () => {
-    const stand: number[][] = [];
+describe('the corner beside the round door\'s last gap (the deputy\'s notes n4091 and n4104)', () => {
+  it('every walk of the sweep past 45 degrees on the door\'s side is through, set back nowhere', () => {
+    const stand: string[] = [];
     for (const p of placesOf()) for (let off = FROM_DEG; off <= TO_DEG; off += STEP_DEG) {
       const r = walk(p, yawOfOff(off));
       expect(r.setBack, `from ${besideM(p).toFixed(2)} m beside, ${insideM(sources, p).toFixed(2)} m inside, at ${off} degrees`).toBe(false);
-      if (!r.through) stand.push(r.endsAt);
+      if (!r.through) stand.push(`from ${besideM(p).toFixed(2)} m beside, ${insideM(sources, p).toFixed(2)} m inside, at ${off} degrees: stands ${Math.hypot(r.endsAt[0] - place[0], r.endsAt[2] - place[2]).toFixed(2)} m from the place`);
     }
-    expect(stand.length).toBe(STAND);
-    for (const e of stand) expect(Math.hypot(e[0] - place[0], e[2] - place[2])).toBeLessThan(WITHIN_M);
+    expect(stand).toEqual([]);
   });
 
-  it('the place is on the door\'s side, where the steering side\'s far end comes to the end of the layout\'s right wall', () => {
+  it('the place is on the door\'s side, where the steering side\'s far end comes to the end of the layout\'s right wall; in a copy whose side names no point he stands in it', () => {
     expect(read.through).toBe(false);
     expect(read.setBack).toBe(false);
     expect(Math.abs(besideM(place) - PLACE_BESIDE_M)).toBeLessThan(WITHIN_M);
@@ -170,7 +180,7 @@ describe('the corner beside the round door\'s last gap (OPEN, the deputy\'s note
     expect(near.map((s) => s.led)).toEqual([false, true]);
   });
 
-  it('the wall is asked first: the slide is laid along the wall alone and both its parts are stopped, while the part along the steering side toward the gap is free', () => {
+  it('both stop his move at the place and the wall\'s parts are stopped; the part along the steering side toward the gap is free, and pressed on at 45 to 85 degrees he is through', () => {
     const f = facing(yawOfOff(READ_FROM.deg));
     const [dx, dz] = [f[0] * tickM, f[1] * tickM];
     const stops = stopsAt(place, world);
@@ -188,9 +198,15 @@ describe('the corner beside the round door\'s last gap (OPEN, the deputy\'s note
     const [wx, wz] = turned(1, 0, steer.turnYDeg);
     const toward = Math.sign(wx * (g[0] - place[0]) + wz * (g[2] - place[2]));
     expect(stops.some((s) => stopsMove(s.shape, place, wx * toward * tickM, wz * toward * tickM))).toBe(false);
+    // The side that leads is asked before the wall: he is led out of the corner by his own walking.
+    for (let off = ON_FROM_DEG; off <= ON_TO_DEG; off += ON_STEP_DEG) {
+      const r = walk(place, yawOfOff(off));
+      expect(r.through, `at ${off} degrees`).toBe(true);
+      expect(r.setBack, `at ${off} degrees`).toBe(false);
+    }
   });
 
-  it('no trap: from the place, turned to within 30 degrees of straight on the door\'s side or 75 on the other, W takes him through', () => {
+  it('from the place, turned to within 30 degrees of straight on the door\'s side or 75 on the other, W takes him through', () => {
     for (let off = OUT_FROM_DEG; off <= OUT_TO_DEG; off += OUT_STEP_DEG) {
       const r = walk(place, yawOfOff(off));
       expect(r.through, `at ${off} degrees`).toBe(true);
