@@ -1,0 +1,10 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-lock-check)
+HEAD: 54d011a8ccbca5ef89660e7450195ff91ed58fa0
+TIME: 6:49:00 PM MT, Dec 10, 2026
+COMMAND: git status --short
+---- output
+ M tests/tools/lockcheck.test.mjs
+ M tools/lib/lockcheck-core.mjs
+ M tools/lockcheck.mjs
+---- end of output
+RC: 0

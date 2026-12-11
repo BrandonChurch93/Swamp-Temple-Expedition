@@ -1,0 +1,39 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-lock-check)
+HEAD: 54d011a8ccbca5ef89660e7450195ff91ed58fa0
+TIME: 6:49:12 PM MT, Dec 10, 2026
+COMMAND: env GIT_DIR=/nonexistent-for-the-run npm run build -- --mode working
+---- output
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+fatal: not a git repository: '/nonexistent-for-the-run'
+fatal: not a git repository: '/nonexistent-for-the-run'
+✓ 200 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (569 out of the store): 416989772 bytes before, 242891848 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.27 kB │ gzip:   0.94 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-Dhp07cw6.js                        7.84 kB │ gzip:   3.53 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-DXf2By41.js                   53.47 kB │ gzip:  19.57 kB
+dist/assets/walked-CbO6EQtM.js                     221.58 kB │ gzip:  70.60 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-h45UIfbM.js  1,414.61 kB │ gzip: 213.82 kB
+dist/assets/world-Dm6GcMg8.js                    1,466.85 kB │ gzip: 385.97 kB
+
+✓ built in 5.29s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 5.0s of the 5.3s build (95%).
+
+  total  %build  calls   avg   max  callback
+   2.6s     50%      1  2.6s  2.6s  plugin vite:prepare-out-dir · renderStart
+   1.1s     21%      1  1.1s  1.1s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+---- end of output
+RC: 0

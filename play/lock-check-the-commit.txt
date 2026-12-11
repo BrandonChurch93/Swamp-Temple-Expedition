@@ -1,0 +1,102 @@
+THE LOCK CHECK ALSO REFUSES A FOLDER THAT NAMES NO COMMIT, A CHANGED BUILD, OR ANOTHER COMMIT
+tools_builder, for the deputy's note n3822 (6:45 PM MT, Dec 10, 2026). Written 6:51 PM MT. Labels: MEASURED (read
+from a run of mine, raw log beside this paper in play/raw-lock-commit/), STATED (read in a file, or reasoned),
+UNKNOWN, NOT RUN. The paper on the check itself is play/lock-check-for-a-folder.txt (n3820).
+
+THE HAND-IN
+Branch agent/tools-lock-commit, head 1f760bd5ef3eb09d98617db45fa9d3335d83bc16, pushed. Cut from main fd33789dd
+(batch 40, which holds the lock check); main's head was still fd33789dd when the branch was pushed (6:51 PM
+MT), so there was nothing to merge. One commit of mine, 3 files. Nothing lands by me.
+What a player gains: nothing he sees. What the publish gains: a folder built from a git archive, or from a
+tree with changed files, or at another commit than the one meant, is refused before it is published.
+
+THE COMMAND
+  npm run lockcheck -- --folder <path>                    refuses also: no commit named; dirty true or not said
+  npm run lockcheck -- --folder <path> --commit <sha>     refuses also: the folder names another commit
+<sha> is a whole name (40 letters) or its first 7 letters or more, in any case of letters. Anything else after
+--commit (nothing, a branch's name, fewer than 7 letters, more than 40) ends with 1 and the reason, before
+the folder is read. rc 0 passed, rc 1 refused, as before.
+
+WHAT IT READS, NEW
+The build's facts as vite.config.ts writes them (its plugin showcase-facts: commit, dirty, configSha256, in
+that order), from the page's own scripts: index.html, what its tags name, and every script those import, now
+or later (hostcheck's firstLoadFiles). Read from the built script as it lies: a commit in any of the three
+quotes or null; dirty as true, false, !0, !1 or null.
+- build.commit  FAIL where the script says commit: null (the git archive's case); where no script of the page
+                holds the facts at all; where the name is no whole commit; where the scripts hold more than
+                one build. Otherwise pass, and the commit is said.
+- build.dirty   FAIL where dirty is true (tracked files differed from the commit at build time); UNKNOWN, and
+                so refused, where dirty is null. Otherwise pass.
+- build.asked   only with --commit: FAIL where the folder names another commit, or none. Otherwise pass.
+Facts in a file the page never loads do not count. A script that only reads the facts (the interface's
+o.build.commit) holds none.
+
+THE FILES (3 changed; hostcheck and vite.config.ts are not changed)
+  tools/lib/lockcheck-core.mjs     buildFacts, buildLines, WHOLE_COMMIT, ASKED_COMMIT added; folderLines takes
+                                   the commit asked for and gives the lines on the build after the lock's
+  tools/lockcheck.mjs              reads --commit
+  tests/tools/lockcheck.test.mjs   14 tests before, 29 now
+
+WHAT CHANGED IN THE CASE THAT LANDED WITH BATCH 40 (said plainly, since a check changed is the lead's)
+- One expect changed: the list of the lines' ids of a passed folder had 5 ids and has 7 now (build.commit and
+  build.dirty stand after lock.names). It could not stay: the check gives two lines more.
+- The script of the passed folders (the constant FREE) now also holds the build's facts, with a whole commit
+  and dirty false; without them every passed folder of the case would now be refused, rightly.
+- No test and no expect was removed; no other expect was changed. The 14 tests stand and pass.
+
+THE CASE, NEW (15 tests more; one or more for each refusal)
+- no commit (commit null, dirty null): on data, and the command on a folder, rc 1
+- no facts at all: on data, and the command, rc 1; facts in a file the page never loads: refused
+- dirty true (as !0 and as true): on data, and the command, rc 1
+- another commit asked for: on data, and the command, rc 1; the first letters of another commit and the last
+  letters of the right one are no match; a commit asked for where the folder names none: refused
+- a name that is no whole commit; scripts that hold more than one build: refused
+- passed: a whole commit with dirty false; the commit asked for, whole, 7, 9 and 12 letters, capitals too;
+  facts in a script the page imports now or later; the facts read from a script made small and from one not
+- --commit with nothing, with "main", with 4 letters, with 41: rc 1, the reason said, nothing printed
+- Three broken copies, each restored byte for byte (MEASURED; never committed, not in the raw logs): commit
+  null passed: 2 of 29 fail; another commit passed: 2 fail; dirty true not read: 3 fail. Each rc 1.
+
+THE RUNS (MEASURED; play/raw-lock-commit/, each with WHO, HEAD, TIME, COMMAND, RC)
+Before my commit, on the tree with my three files changed and not yet committed (HEAD there reads 54d011a8c):
+  0a git status --short                                  RC 0  3 tracked files changed
+  0b npm run build -- --mode working                     RC 0  a real build from changed files
+  0c npm run lockcheck -- --folder dist                  RC 1  REFUSED: build.dirty FAIL (dirty: true); the
+                                                               commit named, the lock not named
+  0d env GIT_DIR=/nonexistent-for-the-run npm run build -- --mode working
+                                                         RC 0  a real build where git gives none, as in a git
+                                                               archive; the built script says
+                                                               commit:null,dirty:null (read by rg, MEASURED)
+  0e npm run lockcheck -- --folder dist                  RC 1  REFUSED: build.commit FAIL (commit: null),
+                                                               build.dirty UNKNOWN
+At the head 1f760bd5e, tree clean:
+  1 npx tsc --noEmit -p .                                RC 0
+  2 node tools/parts.mjs --check                         RC 1  on my sparse tree: the same 2 faults under
+                                                               "roots", the output byte for byte as before
+  3 npx vitest run tests/tools/lockcheck.test.mjs        RC 0  29 of 29
+  4 npx vitest run tests/tools/hostcheck.test.mjs        RC 0  18 of 18
+  5 npx vitest run tests/tools/site-head.test.mjs        RC 0  10 of 10
+  6 npm run build -- --mode working                      RC 0
+  7 npm run lockcheck -- --folder dist                   RC 0  passed: commit 1f760bd5e... named, dirty false,
+                                                               no lock in 697 files, 338.021 MB of 400
+  8 npm run lockcheck -- --folder dist --commit 1f760bd5ef3eb09d98617db45fa9d3335d83bc16
+                                                         RC 0  passed: the one asked for
+  9 npm run lockcheck -- --folder dist --commit fd33789ddb97252e39ade47413808efe8b2ad2f8
+                                                         RC 1  REFUSED: build.asked FAIL, the folder names
+                                                               1f760bd5e..., main's fd33789dd was asked for
+
+WHAT FOLLOWS FOR A PUBLISH (STATED)
+- A folder for the publish is built in a clone (git must answer there), at the commit to be published, with
+  no tracked file changed; then: npm run lockcheck -- --folder <path> --commit <that commit>.
+- A folder built from a git archive is refused always: it cannot name a commit. vite.config.ts takes the
+  commit from git alone; a way to hand it a commit by hand is not built and would be a change of the build.
+- dirty counts tracked files only (git status --porcelain --untracked-files=no, vite.config.ts): a file that
+  git does not track, laid into the tree before the build, is not seen by it or by this check.
+
+LIMITS, PLAINLY
+- The check believes what the script says. It does not prove that the folder's files are what that commit
+  builds: a folder changed by hand after the build still names its commit.
+- The facts are found by their written order (commit, dirty, configSha256). If vite.config.ts changes that
+  order or those names, the check finds none and refuses (it fails shut), and must be taught the new form.
+- Whether the commit named is on main, or pushed, is not read: --commit is how the caller says which one.
+- As before: not wired into the build, hostcheck or the gate; what the hosting's own check reads is UNKNOWN.

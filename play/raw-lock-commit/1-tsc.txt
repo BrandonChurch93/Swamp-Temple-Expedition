@@ -1,0 +1,7 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-lock-commit)
+HEAD: 1f760bd5ef3eb09d98617db45fa9d3335d83bc16
+TIME: 6:50:14 PM MT, Dec 10, 2026
+COMMAND: npx tsc --noEmit -p .
+---- output
+---- end of output
+RC: 0

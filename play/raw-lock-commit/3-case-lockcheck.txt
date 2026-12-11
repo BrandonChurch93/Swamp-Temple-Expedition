@@ -1,0 +1,18 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-lock-commit)
+HEAD: 1f760bd5ef3eb09d98617db45fa9d3335d83bc16
+TIME: 6:50:21 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/tools/lockcheck.test.mjs
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/lockcheck.test.mjs (29 tests) 1464ms
+     ✓ with --commit ends with 1 on a folder that names another commit and with 0 on the one asked for  344ms
+
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  01:50:22
+   Duration  1.71s (transform 60ms, setup 0ms, import 81ms, tests 1.46s, environment 0ms)
+
+---- end of output
+RC: 0
