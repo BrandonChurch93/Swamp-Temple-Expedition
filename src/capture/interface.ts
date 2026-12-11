@@ -18,6 +18,7 @@ import type { LookWithout } from '../core/look-hook.ts';
 import { ModelsDrawer } from '../core/models.ts';
 import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
+import { Ending } from './ending.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -598,6 +599,22 @@ export async function startShowcase(o: StartOptions): Promise<void> {
       else if (desktop && desktop.touched) run!.drive(desktop.take() as unknown);
       else run!.goTo(run!.tick + 1);
     });
+    // The end of the walk (./ending.ts): where the table stands in its last state the visitor is told so once, and
+    // one key starts the walk again from the start. A take that autopilot plays is held at its end, as before.
+    if (visitorMode) {
+      const ending = new Ending();
+      const endedNow = (): boolean => !handed.loaded && run !== null && seam!.ended?.(run.state) === true;
+      clock.onTick(() => {
+        const words = ending.after(endedNow());
+        if (words !== null) (o.tell ?? note)(words);
+      });
+      window.addEventListener('keydown', (e) => {
+        if (!ending.again(e.code, endedNow())) return;
+        preset = START_PRESET;
+        startRun(seed, preset);
+        o.tell?.(null);
+      });
+    }
   }
   /** The headset as info() tells it. */
   const headsetNow = (): Record<string, unknown> => ({

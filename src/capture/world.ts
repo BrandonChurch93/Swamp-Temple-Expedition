@@ -62,6 +62,8 @@ export interface WorldSeam<S = unknown, I = unknown> {
   picture(state: S, leave?: { hands?: boolean; standing?: Standing & { eyesY?: number }; stood?: Standing; shows?: string }): WorldPicture;
   /** The state as plain data, for state(). */
   plain(state: S): Record<string, unknown>;
+  /** True where the walk has ended in this state: nothing the walker does leads on from it. Left out where the state has no end. */
+  ended?(state: S): boolean;
 }
 
 /** An input as a list holds it: the tick from which it holds, and the inputs of a tick beside it. */

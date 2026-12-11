@@ -9,6 +9,7 @@ import type { PageConfig } from '../core/page-config.ts';
 import type { Pose, Shape, System, TickInputs, World, WorldState } from '../walk/contract.ts';
 import type { WalkSources } from '../walk/sources.ts';
 import { enterPresets, floorAt, makeState, makeWorld, movingOf, setBackPresets, stepState, stillInputs } from '../walk/state.ts';
+import { allActs, allStates } from '../walk/table.ts';
 import { gatherSystems } from '../walk/systems.ts';
 import { START_PRESET } from './presets.ts';
 import { drawEach, DrawingRefused, gatherDrawings, gatherFolders, gatherHandsSlots, gatherRigSlots, partsAtFault, partsOfSlots, type WorldSeam } from './world.ts';
@@ -79,6 +80,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
   const backs = setBackPresets(world);
   // The states a preset of their own name starts the world in (enterPresets, src/walk/state.ts): the walk's names.
   const enters = enterPresets(world);
+  // The states of the table that no act leaves for another: where the walk has ended (the seam's `ended`).
+  const lastStates = new Set(allStates(world.table).filter((row) => !allActs(world.table).some((act) => act.from === row.id && act.to !== row.id)).map((row) => row.id));
   /** Where a preset puts the walker, and in which words; or why the state has no place of its own for the name. */
   const placeOf = (preset: string): { p: Vec3; where: string } | { no: string } => {
     const areas = world.sources.layout.areas;
@@ -298,8 +301,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
         ...(heldUp === undefined ? {} : { heldUp }),
         // The camera is the walker's eyes: the head of the state, in the world's frame; or of the walker who stands at a place of his own.
         eyes,
-        // The rig a session stands its eyes on: the state's, at this tick.
-        rig: { p: state.walker.rig.p, q: turnAboutY(state.walker.rig.yawDeg) },
+        // The rig a session stands its eyes on: the state's, at this tick, lower by what the walk names under a low roof (walker.sunkM); the state's own rig stays the point on the floor.
+        rig: { p: state.walker.sunkM ? [state.walker.rig.p[0], state.walker.rig.p[1] - state.walker.sunkM, state.walker.rig.p[2]] : state.walker.rig.p, q: turnAboutY(state.walker.rig.yawDeg) },
         colliders: [...solids, ...moving],
         walker: { feet: state.walker.feet, headY: state.walker.head.p[1], widthM: config.walk.bodyWidthM },
         path,
@@ -309,6 +312,8 @@ export function walkSeam(world: World, drawings: readonly FolderDrawing[], optio
       };
     },
     plain: (state) => JSON.parse(JSON.stringify({ walker: state.walker, slots: state.slots })) as Record<string, unknown>,
+    // The end is the table's own: a state that no act of the table leaves for another (the last look back done).
+    ended: (state) => lastStates.has(state.walker.table.at),
   };
 }
 
