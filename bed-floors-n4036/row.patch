@@ -1,0 +1,32 @@
+diff --git a/src/scenes/causeway/parts.json b/src/scenes/causeway/parts.json
+index fba7192a8..3a1b994ff 100644
+--- a/src/scenes/causeway/parts.json
++++ b/src/scenes/causeway/parts.json
+@@ -263,18 +263,23 @@
+     },
+     {
+       "id": "causeway.bed-beside-the-causeway",
+-      "name": "Bed beside the causeway",
++      "name": "Bed beside the causeway (first pass, unjudged)",
+       "method": "The places",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "script",
+         "files": [
+           "public/models/causeway/bed-beside-the-causeway.bed.glb",
+           "public/models/causeway/models.json",
+           "pipeline/blender/causeway/sample/bed.py",
+           "src/scenes/causeway/sample/head.ts",
+           "src/scenes/causeway/draw.ts"
+-        ]
++        ],
++        "script": {
++          "branch": "agent/hero-bed",
++          "commit": "9e034fd85",
++          "path": "pipeline/blender/causeway/sample/bed.py"
++        }
+       }
+     },
+     {
