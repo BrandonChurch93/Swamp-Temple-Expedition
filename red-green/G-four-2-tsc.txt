@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-gate-four, HEAD 20ecfe83aa7b2e0ca20893d7b7f1571c8ac88259
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 2:28:04 AM MT, Dec 11; ended 2:28:07 AM MT, Dec 11
+what: n4055: tsc on the four merged over main 3be963e78, HEAD 20ecfe83a, tree c9ab3b788
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
