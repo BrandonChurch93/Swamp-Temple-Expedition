@@ -45,7 +45,7 @@ export interface EscapeSlot extends Seen { water: number; surfaceYM: number; alo
 
 /** The id of the side that steers a walker into the last gap of the round door. */
 export const GAP_STEER = 'escape.gapSteer';
-const steers = new WeakMap<World, MovingShape>();
+const steers = new WeakMap<World, MovingShape | null>();
 
 /**
  * The side that steers a walker into the last gap of the round door (the deputy's note n3848 of Dec 10, 2026,
@@ -61,19 +61,23 @@ const steers = new WeakMap<World, MovingShape>();
  * to the face. The gap is as wide as it was, and the line through its middle is clear of the side by more than
  * half a body. It is low, a kerb: it stands from a step's rise under the floor at the door to half a body over
  * the step's rise (`walk.build.stepRiseM`) above it, which stops a body and stands under the eyes and the hands.
- * A stand-in: nothing is drawn of it.
+ * A stand-in: nothing is drawn of it. With the number at 0 there is no side, and all is as it was before it.
+ * The side stands in no state but the one in which the door rolls shut behind the walker
+ * (`shutRows(world).follows`), and every place at which a body meets it lies nearer the door than
+ * `units.gate.build.shut.atGapInsideM`, where the door stands at its last gap. It keeps clear, by more than half
+ * a body, of the end of the corridor's walls, where the walk's scripted walkers stand (src/walk/escapelists.ts).
  */
-export function gapSteer(world: World): MovingShape {
-  const made = steers.get(world);
-  if (made) return made;
+export function gapSteer(world: World): MovingShape | null {
+  if (steers.has(world)) return steers.get(world) ?? null;
   const sources = world.sources;
   const door = thingOf(sources, GATE, 'door');
   const size = door.size ?? [0, 0, 0];
   const half = sources.config.walk.bodyWidthM / 2;
   const { gapM } = (sources.config.units as unknown as Record<string, { build: { shut: { gapM: number } } }>)[GATE].build.shut;
   const farM = buildOf(sources).gapSteerInM;
+  if (farM === 0) { steers.set(world, null); return null; }
   const nearM = half / 2;
-  if (!(farM > nearM) || !Number.isFinite(farM)) throw new Error(`The escape: units.escape.build.gapSteerInM is ${farM}; the far end of the steering side lies more than ${nearM} m before the door's face.`);
+  if (!(farM > nearM) || !Number.isFinite(farM)) throw new Error(`The escape: units.escape.build.gapSteerInM is ${farM}; it is 0, for no side, or the far end of the steering side lies more than ${nearM} m before the door's face.`);
   const g = gapPoint(sources, 0);
   const g1 = gapPoint(sources, 1);
   // In the plan (x, z): into the temple from the door, and across toward the door's own side of the gap.
@@ -693,7 +697,8 @@ export const system: System<EscapeSlot> = {
   moving(slot, _tick, world) {
     // No floor of the boat, and no step onto it, stands at the foot of the flight before the boat has come there.
     // While the round door follows the walker to its last gap, the side that steers him into the gap stands before it (`gapSteer`).
-    const shapes = slot.at === shutRows(world).follows ? [gapSteer(world)] : [];
+    const steer = slot.at === shutRows(world).follows ? gapSteer(world) : null;
+    const shapes = steer ? [steer] : [];
     if (!boatLeftLanding(slot, world)) return { shapes, waters: waterOf(slot, world), floors: [] };
     const step = slot.boatM === 0 ? stepOn(world) : null;
     return { shapes, waters: waterOf(slot, world), floors: step ? [boatFloor(slot, world.sources), step] : [boatFloor(slot, world.sources)] };
