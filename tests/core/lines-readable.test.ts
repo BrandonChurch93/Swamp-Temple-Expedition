@@ -138,4 +138,23 @@ describe('the list of the keys, inside its panel', () => {
     expect(page).toContain("from './key-list.ts'");
     expect(page).toMatch(/list\.textContent = listInPanel\(\[\.\.\.keyLines\(\), [^\n]*\]\)\.join\('\\n'\);/);
   });
+
+  it('the list, longer now by its broken rows, does not come under the loading line\'s ground on a page of 1280 by 720: by the style\'s own numbers', () => {
+    const [loading, keys] = [ruleOf('loading'), ruleOf('keys')];
+    const px = (text: string): number => { const m = /^(\d+(?:\.\d+)?)px$/.exec(text); expect(m, text).not.toBeNull(); return Number(m![1]); };
+    /** A font written as `<size>px/<line height as a count of sizes> <face>`: the height of one line, px. */
+    const lineOf = (font: string): number => { const m = /^(\d+)px\/(\d+(?:\.\d+)?) /.exec(font); expect(m, font).not.toBeNull(); return Number(m![1]) * Number(m![2]); };
+    const HEIGHT = 720;
+    // The list stands on its `bottom`, as many lines high as it is laid, with its padding above and below.
+    const lines = listInPanel(pageLines).length;
+    const listTop = HEIGHT - px(keys.bottom) - 2 * px(keys.padding.split(' ')[0]) - lines * lineOf(keys.font);
+    // The loading line hangs from its `top`, a share of the page's height: two lines of words at the most here.
+    const share = /^(\d+)%$/.exec(loading.top);
+    expect(share, loading.top).not.toBeNull();
+    const groundBottom = (Number(share![1]) / 100) * HEIGHT + 2 * px(loading.padding.split(' ')[0]) + 2 * lineOf(loading.font);
+    expect(lines).toBe(22);
+    expect(listTop).toBe(280);
+    expect(groundBottom).toBeCloseTo(168.4, 6);
+    expect(listTop - groundBottom).toBeGreaterThanOrEqual(100);
+  });
 });
