@@ -446,3 +446,171 @@ describe('what the hands report to the table', () => {
     expect(w.table.at).not.toBe(way.from);
   });
 });
+
+// Added by the deputy's note n4049 (the lead's ruling on the pick-up messages, point b): the sentences of
+// kit/03-METHOD.md, Words in the world, on a thing that comes back by itself, which no case held.
+import { headingOf } from '../walk/geometry.ts';
+
+describe('a thing that comes back by itself (kit/03-METHOD.md, Words in the world)', () => {
+  /** A point over which no floor lies, beside the walker and above his feet. */
+  const noFloor = (w: Walk): Vec3 => {
+    const feet = w.state.walker.feet;
+    const off: Vec3 = [feet[0] + sources.config.walk.bodyWidthM * 20, feet[1] + 1, feet[2]];
+    expect(floorAt(w.world.ground, off[0], off[2])).toBeNull();
+    return off;
+  };
+  /** The thing the table gives back into a hand, and the hand that holds it at the preset of the escape. */
+  const inHand = (w: Walk): { id: string; hand: HandName; second: HandName } => {
+    const id = Object.keys(w.table.tools).find((t) => w.table.tools[t] === 'hand' && toolOf(w, t).returnPlace === 'hand') as string;
+    const hand = handsWith(w.hands, id)[0];
+    return { id, hand, second: HAND_NAMES.find((h) => h !== hand) as HandName };
+  };
+  /** The thing is let go over no floor by the hand that holds it: out of reach. The tick it was let go at. */
+  const lose = (w: Walk, id: string, hand: HandName): number => {
+    w.tick({ [hand]: { closed: true } });
+    w.tick({ [hand]: { at: noFloor(w) } }).tick({ [hand]: { closed: false } });
+    expect(w.table.tools[id]).toBe('lost');
+    return w.state.tick;
+  };
+  /** A hand draws a thing from where it rides. */
+  const draws = (w: Walk, hand: HandName, tool: ToolRow): void => {
+    w.tick({ [hand]: { at: ridePoint(w.world, tool, bodyOf(w.state.walker)) as Vec3, closed: false } });
+    w.tick({ [hand]: { closed: true } });
+    expect(w.table.tools[tool.id]).toBe('hand');
+    expect(holding(w.hands)[hand]).toBe(tool.id);
+  };
+  /** Stands until the thing has been out of reach for messages.returnSeconds, from the tick it was let go at. */
+  const untilBack = (w: Walk, let_: number): void => {
+    const back = ticksUntil(w.world, w.world.table.numbers.returnSeconds);
+    w.wait(back - (w.state.tick - let_) - 1);
+    w.wait(1);
+    expect(w.state.tick - let_).toBe(back);
+  };
+
+  it('is back on the ground in front of the walker, within reach, where its returnsTo says so: the stone disc let go over no floor has no place and no words, lies before his feet after messages.returnSeconds, and both hands take it there', () => {
+    const disc = toolOf(new Walk(), Object.entries(sources.config.hands.items).find(([, item]) => (item as { hand: string }).hand === 'both')?.[0] as string);
+    expect(disc.returnPlace).toBe('down');
+    const take = allActs(new Walk().world.table).find((a) => a.gives === disc.id) as { from: string; area: string };
+    const unit = sources.layout.areas.find((a) => a.id === take.area)?.unit as string;
+    const w = new Walk({ preset: unit });
+    for (const hand of HAND_NAMES) {
+      const held = w.hands.hands[hand].holds as string;
+      w.tick({ [hand]: { at: ridePoint(w.world, toolOf(w, held), bodyOf(w.state.walker)) as Vec3, closed: true } }).tick({ [hand]: { closed: false } });
+    }
+    w.to(take.from);
+    const at = gripOf(w, disc.id);
+    w.tick({ main: { at, closed: true } }).tick({ other: { at, closed: true } });
+    expect(w.table.tools[disc.id]).toBe('hand');
+    // Both hands carry it out over a place with no floor, and one opens.
+    const off = noFloor(w);
+    w.tick({ main: { at: off }, other: { at: off } }).tick({ other: { closed: false } });
+    const let_ = w.state.tick;
+    expect(w.table.tools[disc.id]).toBe('lost');
+    expect(w.hands.things[disc.id].pose).toBeNull();
+    w.tick({ main: { at: away(w), closed: false }, other: { at: away(w) } });
+    const back = ticksUntil(w.world, w.world.table.numbers.returnSeconds);
+    w.wait(back - (w.state.tick - let_) - 1);
+    // Out of reach to the last tick: no place, and no words of it.
+    expect(w.table.tools[disc.id]).toBe('lost');
+    expect(w.hands.messages.filter((m) => m.thing === disc.id && m.showing)).toEqual([]);
+    w.wait(1);
+    expect(w.state.tick - let_).toBe(back);
+    expect(w.table.tools[disc.id]).toBe('down');
+    expect(w.events.some((e) => e.kind === 'table' && e.event.kind === 'tool' && e.event.tool === disc.id && e.event.how === 'came back')).toBe(true);
+    // Where it lies: on the floor, before him the way he faces, no further from his feet than a hand reaches.
+    const pose = w.hands.things[disc.id].pose as Pose;
+    const body = bodyOf(w.state.walker);
+    const [dx, dz] = [pose.p[0] - body.feet[0], pose.p[2] - body.feet[2]];
+    const farM = Math.hypot(dx, dz);
+    expect(farM).toBeGreaterThan(0);
+    expect(farM).toBeLessThanOrEqual(buildOf(w.world).reachM + 1e-9);
+    const turnDeg = ((headingOf(dx, dz) - body.yawDeg + 540) % 360) - 180;
+    expect(Math.abs(turnDeg)).toBeLessThan(1e-6);
+    const floor = floorAt(w.world.ground, pose.p[0], pose.p[2]);
+    expect(floor).not.toBeNull();
+    expect(pose.p[1]).toBeGreaterThanOrEqual((floor as number) - 1e-9);
+    expect(pose.p[1] - (floor as number)).toBeLessThanOrEqual(Math.max(...sizeOf(w.world, disc)));
+    // It is drawn again, and both hands closed on it take it.
+    expect(drawn(w).filter((s) => s.part === partOf(disc.id)).length).toBeGreaterThan(0);
+    const there = gripOf(w, disc.id);
+    w.tick({ main: { at: there, closed: true } });
+    expect(w.table.tools[disc.id]).toBe('down');
+    w.tick({ other: { at: there, closed: true } });
+    expect(w.table.tools[disc.id]).toBe('hand');
+    expect(holding(w.hands)).toEqual({ main: disc.id, other: disc.id });
+  });
+
+  it('comes back into the other hand where the hand that held it is full by then, and stays there with no grip asked', () => {
+    const w = new Walk({ preset: 'escape' });
+    const { id, hand, second } = inHand(w);
+    const let_ = lose(w, id, hand);
+    // The hand that held it draws a tool meanwhile: it is full when the thing comes back.
+    const tool = carried(w)[0];
+    draws(w, hand, tool);
+    untilBack(w, let_);
+    expect(w.table.tools[id]).toBe('hand');
+    expect(handsWith(w.hands, id)).toEqual([second]);
+    expect(w.hands.things[id].loose).toBe(true);
+    // The first hand keeps what it drew.
+    expect(w.table.tools[tool.id]).toBe('hand');
+    expect(holding(w.hands)).toEqual({ [hand]: tool.id, [second]: id });
+    // The broken copy: with the first hand empty it comes back into that hand, not into the other.
+    const v = new Walk({ preset: 'escape' });
+    untilBack(v, lose(v, id, hand));
+    expect(handsWith(v.hands, id)).toEqual([hand]);
+  });
+
+  it('comes back into the hand that held it where both hands are full by then: what that hand holds goes to its own returnsTo, and the other hand keeps what it holds', () => {
+    const tools = (w: Walk): ToolRow[] => carried(w).filter((t) => t.returnPlace === 'rides');
+    expect(tools(new Walk()).length).toBe(HAND_NAMES.length);
+    // Either way round: each tool once in the hand that held the thing, once in the other.
+    for (const order of [0, 1]) {
+      const w = new Walk({ preset: 'escape' });
+      const { id, hand, second } = inHand(w);
+      const [first, other] = order === 0 ? tools(w) : [...tools(w)].reverse();
+      const let_ = lose(w, id, hand);
+      draws(w, hand, first);
+      draws(w, second, other);
+      expect(holding(w.hands)).toEqual({ [hand]: first.id, [second]: other.id });
+      untilBack(w, let_);
+      expect(w.table.tools[id], `${first.id} in the hand that held it`).toBe('hand');
+      expect(handsWith(w.hands, id), `${first.id} in the hand that held it`).toEqual([hand]);
+      expect(w.table.tools[first.id], `${first.id} in the hand that held it`).toBe(first.returnPlace);
+      expect(w.hands.things[first.id].pose).toEqual(ridePose(w.world, first, bodyOf(w.state.walker)));
+      expect(w.table.tools[other.id], `${other.id} in the other hand`).toBe('hand');
+      expect(holding(w.hands)).toEqual({ [hand]: id, [second]: other.id });
+    }
+  });
+
+  it('is out of reach in the escape wherever it is let go, a floor under it or none and whatever the water\'s depth: it has no place and no words, and is back in the hand after messages.returnSeconds', () => {
+    const w = new Walk({ preset: 'escape' });
+    const { id, hand } = inHand(w);
+    // Let go over the floor he stands on, an arm's reach before his feet.
+    w.tick({ [hand]: { closed: true } });
+    const feet = w.state.walker.feet;
+    const over: Vec3 = [feet[0], feet[1] + buildOf(w.world).reachM, feet[2]];
+    expect(floorAt(w.world.ground, over[0], over[2])).not.toBeNull();
+    w.tick({ [hand]: { at: over } }).tick({ [hand]: { closed: false } });
+    const let_ = w.state.tick;
+    expect(w.table.tools[id]).toBe('lost');
+    expect(w.hands.things[id].pose).toBeNull();
+    expect(drawn(w).filter((s) => s.part === partOf(id))).toEqual([]);
+    const back = ticksUntil(w.world, w.world.table.numbers.returnSeconds);
+    for (let i = w.state.tick - let_; i < back - 1; i += 1) {
+      w.wait(1);
+      expect(w.hands.messages.filter((m) => m.thing === id && m.showing), `tick ${w.state.tick}`).toEqual([]);
+    }
+    expect(w.table.tools[id]).toBe('lost');
+    w.wait(1);
+    expect(w.table.tools[id]).toBe('hand');
+    expect(handsWith(w.hands, id)).toEqual([hand]);
+    // The broken copy: the same hand opened over a floor where the way in is not the escape lets a thing lie there.
+    const v = dock(new Walk());
+    const tool = carried(v)[0];
+    grip(v, 'main', tool.id);
+    const at = v.state.walker.feet;
+    expect(floorAt(v.world.ground, at[0], at[2])).not.toBeNull();
+    v.tick({ main: { at: [at[0], at[1] + buildOf(v.world).reachM, at[2]] } }).tick({ main: { closed: false } });
+    expect(v.table.tools[tool.id]).toBe('down');
+  });
+});
