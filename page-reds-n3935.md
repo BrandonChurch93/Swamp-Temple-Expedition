@@ -97,3 +97,30 @@ webglcontextlost and takes the line away.
 No. Tools' agent/tools-hint-headset 74a4e9ff9 changes src/capture/interface.ts at the imports, above showWorld,
 304 to 309 and 618 to 629. Mine: the keys line 800; the eye mend 35 to 36, 683 to 708 and about 1095. MEASURED by
 git merge-tree, nothing written to a tree: keys with tools' clean, eye with tools' clean, eye with keys clean.
+
+## After the rulings (n3951, n3964): the two mends on one head, agent/core-mends
+
+Written 12:10 AM MT, Dec 11.
+
+- agent/core-mends 2b7517b29343aa8218da6d9027010ff68d08be91, on 84ce1ac3f: first commit f7cfdc569 itself (the
+  list mend, the lead's yes of 11:34 PM), second the loading mend, src/capture/loading.ts alone (10 lines in, 4
+  out). The second commit was first made alone as agent/core-fence-own a6f8ebe9c (on 84ce1ac3f); the file is the
+  same to the byte on both heads.
+- The loading mend: `drawnThroughMark` asks the context whether the fence is still its own (`isSync`) before it
+  asks the fence; a fence that is not says yes like a lost context, and is neither asked nor dropped. `isSync` is
+  read where the drawing side has it (every browser's WebGL2 context has; the node cases' stand-in has not, and
+  those cases stand as they were).
+- MEASURED on a6f8ebe9c: the node cases of the loading line 11 of 11 (red-green/Z-fence-1-node.txt); the case by
+  name, alone, 6 of 6 green (Z-fence-2-case-1.txt to -6.txt); the harness on the light site of that head, 4
+  pages: the loading line stands before the loss, after the give-back the fence is asked no more, the line is
+  gone, the page draws on, 0 of 4 stopped (Z-fence-4-measure.txt); tests/core/page.test.mjs whole and alone: 2
+  failed, 79 passed of 81, 998.61 s, the reds the list at line 3502 (its mend is not on that head) and the eye
+  with no size (Z-fence-5-page-whole.txt).
+- MEASURED on 2b7517b29: tsc 0 (M-1-tsc.txt); the case by name, alone, 5 of 5 green (M-2-case-1.txt to -5.txt);
+  tests/core/page.test.mjs whole and alone: 1 failed, 80 passed of 81, 999.40 s, 11:50 PM to 12:07 AM MT, the one
+  red the eye with no size, 57,599 of 57,600 (M-3-page-whole.txt); tests/core by file names without site, page
+  and capture-lib: 37 files, 288 of 288, 129.41 s (M-4-core-by-names.txt).
+- MEASURED on f7cfdc569 alone: tests/core/page.test.mjs whole and alone: 2 failed, 79 passed of 81, 1,011.55 s,
+  the reds the eye and the context (Y-keys-3-page-whole.txt).
+- NOT RUN by me on 2b7517b29: the quick set, the site settings, the dock cases, the keys' route (the deputy's
+  gate); tests/core/site.test.mjs and capture-lib.test.mjs.

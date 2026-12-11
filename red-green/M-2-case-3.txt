@@ -1,0 +1,23 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-mends, HEAD 2b7517b29343aa8218da6d9027010ff68d08be91
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 11:49:49 PM MT, Dec 10; ended 11:49:55 PM MT, Dec 10
+what: n3964: the case of a context taken and given back between two frames, by name, alone, run 3 of 5 on agent/core-mends
+command: npx vitest run tests/core/page.test.mjs -t counts a context that was taken and given back between two frames
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/page.test.mjs
+tests/core/page.test.mjs, part faults: the two sites under out/work/test-page are used as they stand; nothing they were built of has changed.
+
+ ✓ |pages| tests/core/page.test.mjs (6 tests | 5 skipped) 3049ms
+     ✓ counts a context that was taken and given back between two frames, where no frame met it lost: a tab laid aside draws no frame, so the page learns of it from the canvas alone; it is one loss like any other, the window may take a new size before the next frame, and the page draws on and names no fault  1747ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 5 skipped (6)
+   Start at  06:49:50
+   Duration  5.02s (transform 1.04s, setup 0ms, import 1.80s, tests 3.05s, environment 0ms)
+
+--- end of output ---

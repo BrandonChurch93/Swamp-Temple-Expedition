@@ -1,0 +1,28 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-fence-own, HEAD a6f8ebe9c30b4b953d4f16a6334adc2944a0c61a
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 11:31:39 PM MT, Dec 10; ended 11:31:48 PM MT, Dec 10
+what: n3951: the case's steps by scratch/page-ctx-given-back.mjs on the light site of the mend's head, 4 pages
+command: node ../scratch/page-ctx-given-back.mjs /dev/shm/light-dist 4
+rc 0
+--- output, raw ---
+[1.16 s] browser: Chromium (shell, Playwright build 1255), version 159.0.8154.6, headless
+[1.16 s] the site: /dev/shm/light-dist, served at http://127.0.0.1:46849/
+[3.13 s] run 1: before the loss, 6 frames handed: loading line stands; fences {"laid":1,"asked":6,"askedAfterBack":0,"strangerAsked":0,"signaledSeen":0}; shown.frames 9, lost 0
+[3.57 s] run 1: after the give-back and the larger window, 3 frame(s) handed: draws on
+[3.57 s] run 1:   loading line gone; fences {"laid":1,"asked":6,"askedAfterBack":0,"strangerAsked":0,"signaledSeen":0}; shown.lost 1; notice null
+[3.57 s] run 1:   the page said: ["warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context"]
+[4.96 s] run 2: before the loss, 6 frames handed: loading line stands; fences {"laid":1,"asked":6,"askedAfterBack":0,"strangerAsked":0,"signaledSeen":0}; shown.frames 9, lost 0
+[5.49 s] run 2: after the give-back and the larger window, 3 frame(s) handed: draws on
+[5.49 s] run 2:   loading line gone; fences {"laid":1,"asked":6,"askedAfterBack":0,"strangerAsked":0,"signaledSeen":0}; shown.lost 1; notice null
+[5.49 s] run 2:   the page said: ["warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context"]
+[6.71 s] run 3: before the loss, 6 frames handed: loading line stands; fences {"laid":1,"asked":6,"askedAfterBack":0,"strangerAsked":0,"signaledSeen":0}; shown.frames 9, lost 0
+[7.12 s] run 3: after the give-back and the larger window, 2 frame(s) handed: draws on
+[7.12 s] run 3:   loading line gone; fences {"laid":1,"asked":6,"askedAfterBack":0,"strangerAsked":0,"signaledSeen":0}; shown.lost 1; notice null
+[7.12 s] run 3:   the page said: ["warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context"]
+[7.74 s] run 4: before the loss, 6 frames handed: loading line stands; fences {"laid":1,"asked":6,"askedAfterBack":0,"strangerAsked":0,"signaledSeen":0}; shown.frames 9, lost 0
+[8.78 s] run 4: after the give-back and the larger window, 3 frame(s) handed: draws on
+[8.78 s] run 4:   loading line gone; fences {"laid":1,"asked":6,"askedAfterBack":0,"strangerAsked":0,"signaledSeen":0}; shown.lost 1; notice null
+[8.78 s] run 4:   the page said: ["warning: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context","warning: WebGL: INVALID_OPERATION: delete: object does not belong to this context"]
+[8.89 s] 0 of 4 run(s) STOPPED
+--- end of output ---

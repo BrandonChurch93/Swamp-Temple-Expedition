@@ -1,0 +1,215 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-fence-own, HEAD a6f8ebe9c30b4b953d4f16a6334adc2944a0c61a
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 11:31:49 PM MT, Dec 10; ended 11:48:28 PM MT, Dec 10
+what: n3951: tests/core/page.test.mjs whole and alone on the mend's head
+command: npx vitest run tests/core/page.test.mjs
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+stdout | tests/core/page.test.mjs > the page in a window > what moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place
+What moves by itself: 6248 places; the picture stands 1.97 from a frame alone and 26.95 from the past held within nine pixels (mean colour, 0 to 255).
+
+stdout | tests/core/page.test.mjs > the page in a window > a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does
+A thing thinner than a pixel: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 0.03 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too
+Half a round kept (960 x 2185): 263 places; a frame alone stands 28.33 from the film frame there, the picture at its worst frame 4.38.
+A card of less than a whole cover (960 x 2185, 8 frames kept): 3066 places; a frame alone stands 143.49 from the film frame there, the picture at its worst frame of a round 12.34 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > a card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still
+A card of less than a whole cover (640 x 360, 16 frames kept): 1372 places; a frame alone stands 145.33 from the film frame there, the picture at its worst frame of a round 9.55 (sum of three colours, 0 to 765).
+
+stdout | tests/core/page.test.mjs > the page in a window > where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark
+The kept frames refused: 125 places; a frame alone stands 42.03 from the film frame there, the picture at its worst frame of a round 14.35.
+
+stdout | tests/core/page.test.mjs > the world on the page > a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part
+A part asked of the page, the part and the mark of a look at landing.test, the site as it ships: landing.swamp-water-landing; pieces 1, flaggedModels 0 (the page's list after the still); the record's standIn true.
+
+stdout | tests/core/page.test.mjs > the world on the page > a part that is still a stand-in and is drawn as its made file says it is one: a row the register has as a stand-in whose made file lies under public/, asked by its id at its unit's view, has a flagged model in the list of the draw, and the still's record says standIn true
+A part asked of the page, a flagged row, the part alone at causeway.test, the site as it ships: causeway.bed-beside-the-causeway; pieces 0, flaggedModels 1 (the list of the draw in the still's record); the record's standIn true.
+
+stdout | tests/core/page.test.mjs > the world on the page > on the site as it ships, every view of the config that names a state is drawn in it, from its camera or, beside no picture, from a walker's eyes; the views the look sample is judged by are not blind: no one part fills most of their frame
+Views that name a state and in which one part fills the frame, in the view of the parts (said, not held):
+crossing.walker: 18 parts seen, the largest fills 0.514 of the frame
+roots.murals: 5 parts seen, the largest fills 0.533 of the frame
+
+stdout | tests/core/page.test.mjs > the world on the page > on the site as it ships, the still of the landing keeps what waits on the hands' post and names it: the machete, the lantern on its hook and the hook on the post stay in the still beside its picture, and what is on the walker is left out; where he carries the two things, they are left out and wait no more
+What waits in the still of landing.test on the site as it ships: hands.disc, hands.idol, hands.lantern, hands.machete, hands.postHook; left out: hands.beltHook, hands.main, hands.other, hands.sheath. In boardwalk.test: waiting hands.disc, hands.idol, hands.postHook; left out: hands.beltHook, hands.lantern, hands.machete, hands.main, hands.other, hands.sheath.
+
+stdout | tests/core/page.test.mjs > the world on the page > on the site as it ships, a look is of the part it is given: with the two words `npm run look -- --part <id>` puts in the address, the still of the unit's view is drawn from that view's own camera turned to the part's middle, and with the part alone the view is whole
+A part asked of the page, the part alone at boardwalk.test, the site as it ships: boardwalk.loose-plank-standing-on-end-at-the-break; pieces 0, flaggedModels 0 (the list of the page opened with no part); the record's standIn false.
+
+stdout | tests/core/page.test.mjs > the world on the page > on the site as it ships, a look is of the part it is given: with the two words `npm run look -- --part <id>` puts in the address, the still of the unit's view is drawn from that view's own camera turned to the part's middle, and with the part alone the view is whole
+A part asked of the page, the part and the mark of a look at boardwalk.test, the site as it ships: boardwalk.loose-plank-standing-on-end-at-the-break; pieces 0, flaggedModels 0 (the list of the page opened with no part); the record's standIn false.
+The look of boardwalk.loose-plank-standing-on-end-at-the-break (built: 0 stand-in, 1 built) at boardwalk.test on the site as it ships: 3513 of 57600 pixels are the part's own (1517 in the whole view); moved true, turned true.
+The parts of boardwalk before the camera of boardwalk.test as the list stands: 0 stand-in, 1 built; a look held of built.
+
+stdout | tests/core/page.test.mjs > a graphics context that is taken from the page for a while > holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one
+a context lost and given back: the picture after it stands 15.28 of 255 from the one before, an empty one 95.43
+
+stdout | tests/core/page.test.mjs > a graphics context that is taken from the page for a while > holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one
+a context lost and given back, then a resize: the graphics side refused nothing of the old buffers' dropping
+
+ ❯ |pages| tests/core/page.test.mjs (81 tests | 2 failed) 996300ms
+     ✓ answers with every call of the frame interface, and says what stands in  1546ms
+     ✓ draws a frame as the same pixels alone, in a run and out of order, and a take made twice is the same take  9115ms
+     ✓ is stepped by the test: the same tick one at a time or in groups, and a reload starts at the start  1226ms
+     ✓ flags the still of a view that is not built, and refuses a view of the world that cannot be drawn yet  2279ms
+     ✓ fills a window of 1356x848 in live mode, at the size it is shown, and again after a resize  6993ms
+     ✓ fills a window of 800x600 in live mode, at the size it is shown, and again after a resize  3198ms
+     ✓ fills the window when the page is opened with no parameters  1207ms
+     ✓ a page whose seam is given no drawing, opened with no word on the scene, fills its window with the test scene, and again after a resize  3253ms
+     ✓ a page whose seam is given one drawing, opened with no word on the scene, fills its window with the world, and again after a resize  2798ms
+     ✓ the site as it ships, opened with no parameters, fills its window with the scene its own list of drawings names, and again after a resize  61133ms
+     ✓ keeps a capture at its fixed size: centred and fitted inside the window, never larger than its own pixels  733ms
+     ✓ a page that draws by itself gathers its frames in the flat view: each frame is laid into the frames before it, over the samples of the film tier; the gathered picture is smoother than a frame alone; a still asked through the interface is drawn alone and what was gathered is forgotten; a capture gathers nothing  1780ms
+     ✓ a turn of the head leaves no trail in what a page gathers: the picture gathered through a turn there and back stands nearer to the picture gathered at rest than a frame drawn alone does  2263ms
+     ✓ what moves by itself leaves no second outline in what a page gathers: where the post of the tests' scene stood a frame before and its ground stands now, the picture stands nearer to a frame drawn alone than to the post's past held within the nine pixels round the place  3702ms
+     ✓ a thing thinner than a pixel stands still in what a page gathers: where a frame drawn alone meets the strand of the tests' scene, no frame of a round of the samples stands as far from the frame of the film tier as the frame drawn alone does  5898ms
+     ✓ in a window so large that a whole round of frames lies over the megabytes given, half a round is kept and the frame's place in the pixel goes round that half: the strand stands still there too  37147ms
+     ✓ a card of less than a whole cover is shown at its cover by a page at rest: where a frame drawn alone draws the leaf of the tests' scene whole, the page stands near the frame of the film tier, which draws it in a share of its samples, and stands still  6113ms
+     ✓ where the graphics side cannot hold the frames kept whole, the page at rest shows what it gathers, as it did before it kept any, and says so: the strand does not go dark  4979ms
+     ✓ the light scene of these tests is in their own build only: the site as it ships does not hold it 17ms
+     ✓ state() after a refused drawing: from the tick at which the contract refuses a folder's list, state() gives the walk's state as at any other tick and beside it the fault (the refusal's words, its tick, the part's name); a still asked there is refused as before  986ms
+     ✓ state(), step(ticks), inputs(list) and events() answer from the one state, made and stepped by src/walk/  308ms
+     ✓ the set-back points are presets by the names the walk gives them: listed, taken from the address and named by a take, and not built where no floor lies  1795ms
+     ✓ the words of the list are drawn as letters in the world: turned to the walker, and gone when their line leaves the list  550ms
+     ✓ a capture asked for the picture without the floating words draws the same tick without them: the list still counts its line, nothing of it is drawn, and the two pictures differ by the letters alone  1580ms
+     ✓ a capture turns the floating words off and on at a call: with the call off the picture is the bytes of the page opened without them, and on again the bytes of the page with them, on either page; the state is the same; outside a capture and on the test scene the call is refused  2048ms
+     ✓ the reading test on the grey world: a line at messages.readDistanceM in the desktop view stands where the world puts it, warm white on its shadow, and turns out of the view with the world  1154ms
+     ✓ under a look whose last pass lays air by the depth it reads, a line of words takes the air of its own place: the same before nothing and before the floor, never the air of what lies behind it, and the look is handed no words  5234ms
+     ✓ before a bright ground a line of words gets the stronger shadow, by the light that lies behind it: its letters stand at 4.5 to 1 or more against what is round them, and before the dark the shadow is the look's own  2698ms
+     ✓ a line of words comes and goes softly: it shows by how long it has stood and by how soon it is gone, over engine.wordsFadeInSeconds and engine.wordsFadeOutSeconds, and whole it is the same picture as a line that says neither  3354ms
+     ✓ a line of words is not cut by a thing beside it: it is drawn over what stands within engine.desktopHandFarM before it, and a wall further off before it still hides it  3115ms
+     ✓ a frame of a run of a list of inputs is drawn from the state at its tick: in any order, and frame B after frame A equals B on a fresh load  1067ms
+     ✓ the views of the blockout are drawn from the same data, each its own picture, and a view of a surface says it is not built  631ms
+     ✓ a rig that moves by itself reads against floor and wall from the walker's eyes at 2.5 m, by the pixels; drawn as a thing like any other, its top is the floor's grey  1370ms
+     ✓ live draws the world when a folder hands over a thing to draw, steps it in real time, and autopilot says the performer is not built  1456ms
+     ✓ the site as it ships makes the one state from its own cut of the config and the world files, and names what its folders hand in to draw  1485ms
+     ✓ a world that no folder draws says so and is empty; a world that one folder draws names it, and a visitor is shown it  629ms
+     ✓ autopilot plays a take that is handed in as a file of the site named in the address: it ends in the state and at the tick that `npm run walk` gives for its inputs, and holds there; the page makes no take  91868ms
+     ✓ autopilot with a take that is not there, or a word that is no file of the site: the page says that it is not played, and the walker stands at the start  60404ms
+     ✓ autopilot plays a take that is packed with gzip: told by its bytes, under its own name and under a plain one, unpacked by the browser, and the same take inside, by its id and its end  13305ms
+     ✓ autopilot with a file of the site that cannot be played, a packed file cut short or a file that holds no take: the page says the fault and plays nothing  8637ms
+     ✓ a look is given its part in the address, as `npm run look -- --part` gives it: the page draws the world for it and the still says what the picture holds of the part  66355ms
+     ✓ a part that is still a stand-in and is drawn as its made file says it is one: a row the register has as a stand-in whose made file lies under public/, asked by its id at its unit's view, has a flagged model in the list of the draw, and the still's record says standIn true  58519ms
+     ✓ a look of a part is of that part: with the part and the mark of a look in the address the still's camera is turned to the part's middle and stands where the part just fills the picture; with the part alone, and for a part the list does not hold, the view is drawn whole  2477ms
+     ✓ a built model is drawn: its .glb is loaded with its colour and normal maps and stands under the light groups, the same picture on every load  9432ms
+     ✓ a built model with a skin is drawn with it: at rest the picture of the same shape with no skeleton, bent where a bone is set by its name, the same frame for the same tick in any order  5848ms
+     ✓ a still of a judged view is drawn from the view's own camera, as the layout carries it; a view with none stays at the walker's eyes  1576ms
+     ✓ a still that sits beside a picture is drawn without what the hands' folder hands in, and its record names it; every other still and a frame of a take hold it as before  2199ms
+     ✓ a still beside no picture whose view names a place is the eyes of a walker who stands there, with the hands' things and the light as they are on him; every other still and a frame of a take stay as they were  2443ms
+     ✓ a still beside no picture whose view names a folder's own unit shows that folder's things held up, where its drawing knows how, and its record says so; every other still and a frame of a take stay as they were  1560ms
+     ✓ the light the walker carries: a seam whose folders hand none in gives a picture without the field and asks its look as before; where a folder hands one in, the look is handed its place, from the state in a frame and in a still that holds the hands, and in a still that sits beside a picture on a walker standing at the camera's place in plan  3732ms
+     ✓ a still of a view that names a state is drawn of the world in that state: made anew from the state's preset, at its tick; the page's own run stands as it was after it; a state that cannot be reached stops the still  2209ms
+     ✓ a still takes a tick in capture mode: the world of the view's state at the tick asked for in place of the state's, said in the record as a working still; the page's own run stands; a tick that is none, a word it does not know, and a view with no state are refused  1872ms
+     ✓ on the site as it ships, every view of the config that names a state is drawn in it, from its camera or, beside no picture, from a walker's eyes; the views the look sample is judged by are not blind: no one part fills most of their frame  10562ms
+     ✓ on the site as it ships, the still of the landing keeps what waits on the hands' post and names it: the machete, the lantern on its hook and the hook on the post stay in the still beside its picture, and what is on the walker is left out; where he carries the two things, they are left out and wait no more  53304ms
+     ✓ on the site as it ships, a look is of the part it is given: with the two words `npm run look -- --part <id>` puts in the address, the still of the unit's view is drawn from that view's own camera turned to the part's middle, and with the part alone the view is whole  126913ms
+     ✓ the look reaches the drawer through one hook: it is handed the picture, the frame and the drawer's group, draws the sample and its own views, dresses a model and grades the frame  8080ms
+     ✓ the last pass turns its contrast about the middle and cuts no channel that held light to nothing: a dark colour with red over green and blue keeps all three through it, at a mild contrast, at a stronger one and at the look file's own where that is over 1  2519ms
+     ✓ a built model that names a file for a tier is drawn from the file of the page's tier, and from the new tier's once the tier is changed; at a tier it does not name it is drawn from its own file, and a tier's file that is not there is said by its own name  2702ms
+     ✓ built models are drawn in the order of the list, whichever file was read first: two sheets that lie in one plane give the same frame with the first file held back and with the second, and the later of the list shows  2833ms
+     ✓ the look is told the tier by its name before every frame: the page's tier with its count of samples, and the same name with one sample where a diagnostic view is drawn, so that a number kept by tier is never found by the count  664ms
+     ✓ the small world of these tests is in their own build only: the site as it ships does not hold it 16ms
+     × a desktop walks the world: the keys and the mouse become the inputs of a tick, and state() shows what they did 297ms
+     ✓ an emulator run: a session is entered, and the head, a hand, a squeeze and the sticks become the inputs of a tick  552ms
+     ✓ an emulator run with smooth turning switched on by the page's address: the main hand's stick turns the walker a tick's share of walk.turn.smoothDegreesPerSecond each tick; with no word it snaps; a word that is no way to turn is repaired, with a note  1352ms
+     ✓ an emulator run on the site as it ships: the same page a visitor gets enters a session, and the head and a squeeze reach state()  38758ms
+     ✓ an emulator run: the world is drawn into the session, both eyes; each eye holds drawn pixels, the two differ, the picture follows the rig of the state, and only the scene's pass ran  926ms
+     ✓ an emulator run: the words that float are drawn into the session too, each eye: a line against the dark adds drawn pixels, and the pictures are not the ones without it  1340ms
+     ✓ an emulator run: the call that turns the floating words off and on holds in the session too: each eye with the call off is the eye of the page opened without them, and on again the eye it was  1669ms
+     ✓ an emulator run: the greys of the stand-ins in a session are the flat view's, within one step of 255: the drawer applies the flat view's curve and the display's transfer itself where no last pass runs  152330ms
+     ✓ an emulator run: where a look draws the sample of the flat view it draws each eye of a session too, through its own passes and the last pass with its grade: an eye shows the look's sky and the stand-ins in the flat view's colours  2016ms
+     × an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing 603ms
+     ✓ an emulator run: a session the device ends by itself is over for the page too; the flat view draws as before, the ticks go on, and the page enters again  770ms
+     ✓ an emulator run: the same inputs give the same state with a session and without one  771ms
+     ✓ an emulator run: the start panel shows one button where the browser can give a session, a session is asked only from its press, and the control beside it switches smooth turning on  2722ms
+     ✓ in a browser with no WebXR the page has no session to enter, and says s  325ms
+     ✓ is thrown by the frame in capture, as before  3093ms
+     ✓ stops the drawing in a window and says so on the page, after a resize too  883ms
+     ✓ holds the world and says so, and the drawing goes on when it is given back: while it is lost no tick runs, no frame is counted and the page tells the visitor; given back, the words are gone, the ticks go on from where they stood, the gathering starts anew and the picture stands nearer to the one before than to an empty one  9949ms
+     ✓ counts a context that was taken and given back between two frames, where no frame met it lost: a tab laid aside draws no frame, so the page learns of it from the canvas alone; it is one loss like any other, the window may take a new size before the next frame, and the page draws on and names no fault  2849ms
+     ✓ after a context was given back, a thing made before the loss may be dropped in any frame, the first one too: the graphics side refuses that delete, which says nothing about the frame, and the page draws on; a call of a frame itself that is refused still stops the drawing, and is told with its own number  2385ms
+     ✓ says so loudly in a browser with no WebGL2, and its ready fails instead of hanging 249ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the world on the page > a desktop walks the world: the keys and the mouse become the inputs of a tick, and state() shows what they did
+AssertionError: expected [ …(21) ] to deeply equal [ …(13) ]
+
+- Expected
++ Received
+
+  [
+-   "Mouse                               looks: turns the walker and tilts the head. Click the picture first, so that the mouse is held by the page; Esc gives it back",
+-   "W A S D, or the Up and Down arrows  walk: forward, left, back, right, from where the walker faces (the arrows: forward and back)",
+-   "Left and Right arrows, held         turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot",
+-   "I and K, held                       tilt the head up and down, as the mouse does, between the same stops",
++   "Mouse                               looks: turns the walker and tilts the head. Click the",
++   "                                    picture first, so that the mouse is held by the page; Esc",
++   "                                    gives it back",
++   "W A S D, or the Up and Down arrows  walk: forward, left, back, right, from where the walker",
++   "                                    faces (the arrows: forward and back)",
++   "Left and Right arrows, held         turn the walker to the left and to the right, as the mouse",
++   "                                    does: all the way round, where the mouse cannot",
++   "I and K, held                       tilt the head up and down, as the mouse does, between the",
++   "                                    same stops",
+    "Shift, held                         run",
+    "C, held                             lowers the head, so that it can go under the water",
+-   "Left mouse button                   closes the main hand on what it is at, and opens it at the next press: a press grabs, uses or lets go",
++   "Left mouse button                   closes the main hand on what it is at, and opens it at the",
++   "                                    next press: a press grabs, uses or lets go",
+    "Right mouse button                  the same for the other hand",
+-   "E, held, and the mouse              aims the main hand: the mouse moves the hand and not the view (a swing of the machete)",
++   "E, held, and the mouse              aims the main hand: the mouse moves the hand and not the",
++   "                                    view (a swing of the machete)",
+    "Q, held, and the mouse              aims the other hand (the lantern held up)",
+-   "Mouse wheel                         reaches the hand that was aimed last farther out or draws it nearer",
++   "Mouse wheel                         reaches the hand that was aimed last farther out or draws it",
++   "                                    nearer",
+    "R                                   brings both hands back to where they rest",
+    "H                                   shows or hides this list",
+  ]
+
+ ❯ tests/core/page.test.mjs:3502:96
+    3500|     expect(info.notBuilt.controls).toBeUndefined();
+    3501|     // The page lists the keys: the same lines as the device's own lis…
+    3502|     expect(await page.evaluate(() => document.getElementById('keys').t…
+       |                                                                                                ^
+    3503|     expect(device.keys.length).toBeGreaterThan(8);
+    3504|
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |pages| tests/core/page.test.mjs > the page in the headset emulator > an emulator run: an eye the device gives no size is not drawn: where one eye is laid over the whole layer and the other has no width, a look draws the one alone, and the page says nothing
+AssertionError: expected 57599 to be 57600 // Object.is equality
+
+- Expected
++ Received
+
+- 57600
++ 57599
+
+ ❯ tests/core/page.test.mjs:4104:28
+    4102|     expect(sized.length).toBe(1);
+    4103|     expect(sized[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    4104|     expect(sized[0].drawn).toBe(sized[0].pixels);
+       |                            ^
+    4105|     expect(sized[0].pixels).toBe(SIZE.width * SIZE.height);
+    4106|     // One sample of the look a frame: the eye that has a size, and no…
+ ❯ tests/core/page.test.mjs:101:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 79 passed (81)
+   Start at  06:31:50
+   Duration  998.61s (transform 1.43s, setup 0ms, import 2.04s, tests 996.30s, environment 0ms)
+
+--- end of output ---
