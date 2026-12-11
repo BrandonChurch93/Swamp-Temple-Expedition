@@ -167,3 +167,26 @@ agent/core-cue-sound 8355b03f4746046a49ab2b398654dd88eafd299d (main 8fe9fadfb647
 - Memory free 4,754 MB before, least 2,249, 4,760 after; memory disk least 1,455 MB free; disk / 810, least 775, 809; oom count 3 and 3.
 
 STATED by the deputy (n4140, 8:03 AM MT): the lead's name "the capture line" is this branch itself; nothing more is owed under that name.
+
+## 11. The slow set on the candidate, engine's four files (n4144, n4145, n4153), added 9:05 AM MT, Dec 11
+
+Main c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 (the candidate), detached, tree 8ae0a77d713981eae6b0f8719a5309ac86bf3cc5, read before and after the runs (the same; nothing listed against the head but the three links dist, node_modules, references). All MEASURED at mine, one run each, nothing run twice, no switch and no variable set; the proof switch (the address word catchup) off. The script: red-green/slow-on-cand.sh.
+
+The build, once: npm run build -- --mode working, rc 0, 8:34:52 to 8:35:30 AM MT; 697 files. dist is a link into the memory disk, since the disk has no room for it above the floor.
+
+- Plain list (in the build folder: find, no ./ before a path, LC_ALL=C sort by the path, sha256sum lines; then the sha256 of the list): 078f49e2d8b810e6fcf562494364debb2d5eb77b965278c7ad502fdbce126d51 (red-green/Y-slow-1-plain-list.txt).
+- The deputy's sum (STATED, n4145): 385a0f8dec2c9c3fe8128c76fbb500d52de9ca6f7b3bf459da0b9cab1d70f19e.
+- The check of n4153: a copy of my list with the deputy's notices sum (8038d89ec10b0567717066c326beff5aea456dc0fa00822db7bb231ab7634770) on the notices line in place of mine (8e20b48df764c1b65bf148dd8c362027b0bd5945d4450a47286a41ba5328d1c5) sums to 385a0f8dec2c9c3fe8128c76fbb500d52de9ca6f7b3bf459da0b9cab1d70f19e (red-green/Y-slow-1-plain-list-with-deputys-notices-sum.txt). So: the plain list differs in the notices text alone, MEASURED.
+
+The files, in the list's order (places 2, 3, 5, 6 of tests/SLOW-SET.txt, comment lines not counted), each by npm test -- <file>:
+
+| place | file | RC | count line | seconds | raw |
+|---|---|---|---|---|---|
+| 2 | src/perform/whole.test.ts | 0 | 134 passed (134) | 620.23 | red-green/Y-slow-file-1.txt |
+| 3 | tests/tools/determinism.test.mjs | 0 | 3 passed (3) | 480.91 | red-green/Y-slow-file-2.txt |
+| 5 | tests/tools/preset.test.mjs | 0 | 19 passed (19) | 314.50 | red-green/Y-slow-file-3.txt |
+| 6 | tests/tools/seq.test.mjs | 0 | 32 passed (32) | 292.01 | red-green/Y-slow-file-4.txt |
+
+No red, nothing skipped. Each raw begins with the head, the build's mode and the proof switch's state.
+
+Disk / free: 795 MB before the build, least 779 MB, 793 MB after (the floor is 600 MB). Memory free 4,762 MB before, least 2,446, 4,750 after; memory disk least 1,457 MB free; oom count 3 and 3. Samples every 5 s: red-green/Y-slow-memory-5s.txt.

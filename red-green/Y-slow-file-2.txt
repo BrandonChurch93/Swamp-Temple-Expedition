@@ -1,0 +1,26 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD c7636729f50b7cee7ba66a73c1c8f55e42f00fb2
+tree against that head (git status --short, whole; nothing listed = equal): ?? dist;?? node_modules;?? references;
+when: started 8:45:52 AM MT, Dec 11; ended 8:53:54 AM MT, Dec 11
+what: n4144: head c7636729f50b7cee7ba66a73c1c8f55e42f00fb2 (main, the candidate), tree 8ae0a77d7; the build's mode: working; the proof switch (the address word catchup): off, no switch and no variable set; npm test -- tests/tools/determinism.test.mjs
+command: npm test -- tests/tools/determinism.test.mjs
+rc 0
+--- output, raw ---
+
+> swamp-temple-expedition (at) 0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/determinism.test.mjs
+
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |pages| tests/tools/determinism.test.mjs (3 tests) 480616ms
+     ✓ draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was  408417ms
+     ✓ makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record  67087ms
+     ✓ refuses in words, before a page is opened: another scene, the world without a take, a name without the world  5105ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:45:53
+   Duration  480.91s (transform 63ms, setup 0ms, import 95ms, tests 480.62s, environment 0ms)
+
+--- end of output ---
