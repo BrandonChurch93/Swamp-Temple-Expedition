@@ -1,0 +1,21 @@
+WHO perform_builder. THE SLOW SET ON THE NEW CANDIDATE, MY SLICE (n4172): files 1, 10 and 53 of tests/SLOW-SET.txt (60 files) as numbered on main 609b3e776dda2c86e8b919e66a4d820374f52740 (tree 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a, the tree the deputy names; detached, status lines 0 before and after). Read 11:46 AM MT Dec 11. MEASURED here. Nothing judged, nothing mended.
+THE WAY: my own work committed and pushed first (every agent/perform* branch equal to its origin). Made ready once (11:08:57 to 11:09:23): npm ci RC 0 (7 s), npm run build -- --mode working RC 0 (11:09:04 to 11:09:14, 10 s), tsc RC 0 (5 s); no take made. Then each file once, in the list's order, by `npm test -- <file>`, its exit code caught, no switch and no variable set by me, nothing run twice. Each log begins with the head, the build's mode with this run's own build time, and the proof switch.
+THE BUILD'S PLAIN LIST: 703 files, 356,465,219 bytes; sha256 107c2d69263da62ffd4a5782326461506bebd1775a0414555ca404c28b874efb, THE SAME SUM as the deputy's of n4173 (703 files), by my recipe (paths sorted with LC_ALL=C, then sha256sum) and by the deputy's (LC_ALL=C sort -k2 of the lines); the list itself: dist-sha256-list.txt beside this file.
+THE PROOF SWITCH (the address word catchup): none set by me. The word stands on one line of each log, my own third head line, and on no line of what the files printed.
+NOTHING REMOVED: the run's marker file was moved, twice (making ready, slice), to out/work/perform/moved/running.slow-set-609b3e776.<second>. The project's own reporter clears a green file's own build under out/work/test-*; that is not mine.
+THE PIN CASE (engine's, in the page file; line 101 of files/01.log): passed, 416736 ms. It printed (line 35): "a row that holds sources (the stand-in's side; 1 such row(s) of 14 unit(s) drawn) … escape.torrents-through-the-side-walls-of-the-hall; pieces 0, models 1, flaggedModels 1, sources 4, undrawnSources 0 … the register's state stand-in; the record's standIn true; its own pixels 297381 of 921600."
+Wall time: 11:08:57 to 11:45:10, 2,173 s (the files 2,129 s; making ready 26 s; 17 s between, where the build's list was read).
+Free disk before the build 2,408 MB; least 1,235 MB (11:38:02, as file 10 ended); now 2,405 MB. Memory disk (/dev/shm) free 3,979 MB first, least and now. Least memory avail 4,120 MB (11:39:20). oom_kill 5 first and last. Under 600 MB: never.
+
+FILES: 3 passed of 3 (the slice 1 10 53 of the 60 of the list); 0 red.
+CASES: 103 passed of 103; 0 failed; 0 neither (skipped, expected to fail or the like), by the count line of each file summed.
+Seconds of the files summed: 2129 s in 3 rows (the list sums 9309 s over the files it gives a number).
+MORE THAN TWICE ITS LISTED SECONDS: none
+
+THE REDS, each case by its title and its first fault line:
+- none
+
+EVERY FILE, in the list's order:
+01  RC 0  1571 s (listed 1181 s)  tests/core/page.test.mjs  [Tests 86 passed (86)]  11:09:40 to 11:35:51  disk after 2408 MB  green
+10  RC 0  138 s (listed 162 s)  tests/core/site.test.mjs  [Tests 15 passed (15)]  11:35:51 to 11:38:09  disk after 2408 MB  green
+53  RC 0  420 s (listed 365 s)  tests/creatures/live-page.test.mjs  [Tests 2 passed (2)]  11:38:09 to 11:45:09  disk after 2408 MB  green

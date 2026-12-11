@@ -1,0 +1,15 @@
+SLOW-SET slow-set-609b3e776 START 11:08:57 free disk 2408 MB, memory disk free 3979 MB; WHO perform_builder
+HEAD 609b3e776dda2c86e8b919e66a4d820374f52740 tree 939e0f2f324f4f5d7aeb3e4de0a26f9ebe82614a status lines 0
+the list: 60 files, listed sum 9309 s over the lines that give a number
+COMMAND npm-ci: npm ci --no-audit --no-fund
+npm-ci RC 0  began 11:08:57 ended 11:09:04 (7 s)  disk 2643 MB  status lines 0
+COMMAND build: npm run build -- --mode working
+build RC 0  began 11:09:04 ended 11:09:14 (10 s)  disk 2408 MB  status lines 0
+COMMAND tsc: npx tsc --noEmit -p .
+tsc RC 0  began 11:09:14 ended 11:09:19 (5 s)  disk 2408 MB  status lines 0
+PREP ENDED 11:09:19: first red none
+STOP FOUND BEFORE FILE 01 tests/core/page.test.mjs: THE RUN STOPS HERE
+SLOW-SET slow-set-609b3e776 END 11:09:23; whole wall time 26 s
+rows 0 of 60; green rows 0; RED rows 0
+least disk: 2408 MB; least memory disk free: 3979 MB; least avail: 6504 MB; oom_kill 5 first, oom_kill 5 last; under 300: no
+free disk now 2408 MB; memory disk free now 3979 MB; status lines at the end: 0; head 609b3e776dda2c86e8b919e66a4d820374f52740
