@@ -1,0 +1,75 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { personFollows } from '../../../src/walk/person.ts';
+import { playList } from '../../../src/walk/play.ts';
+import { INPUT_LIST_FORMAT, type ListStep } from '../../../src/walk/inputs.ts';
+import { readWalkSources } from '../../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState } from '../../../src/walk/state.ts';
+import { gatherSystems } from '../../../src/walk/systems.ts';
+
+// A detour off the take's route: the take's ticks up to a tick; then walked by 'walk to' along given points (or
+// back along the take's own way to an earlier tick) and back to where he left; then the rest of the take's ticks.
+export function probe(root: string, which = 'gate', restArg = 'rest'): string[] {
+  const world = makeWorld(readWalkSources(root), gatherSystems());
+  const take = JSON.parse(readFileSync(resolve(root, 'out/work/takes/whole.take.json'), 'utf8')).take;
+  const inputs = take.inputs as any[];
+  const out: string[] = [];
+  // The take's walker at every tick.
+  let s = makeState(world, take.seed, take.preset);
+  const feet: [number, number][] = []; const yaw: number[] = []; const at: string[] = [];
+  const first = new Map<string, number>();
+  inputs.forEach((given, k) => { s = stepState(world, s, given).state; feet.push([s.walker.feet[0], s.walker.feet[2]]); yaw.push(s.walker.rig.yawDeg); at.push(s.walker.table.at); if (!first.has(s.walker.table.at)) first.set(s.walker.table.at, k); });
+  const backAlong = (from: number, to: number, every = 30): [number, number][] => { const pts: [number, number][] = []; for (let k = from; k > to; k -= every) pts.push(feet[k]); pts.push(feet[to]); return pts; };
+  const fwdAlong = (from: number, to: number, every = 30): [number, number][] => backAlong(to, from, every).reverse();
+  const cases: Record<string, { leave: number; pts: [number, number][]; want: string[] }> = {};
+  {
+    // The three ways back at the gate: from the first standing tick in gate.socket back to the shallows where the disc lay, and out again.
+    const leave = first.get('gate.socket')! + 30; const to = first.get('crossing.shallows')! + 600;
+    cases.gate = { leave, pts: [...backAlong(leave, to), ...fwdAlong(to, leave)], want: ['gate.backCauseway', 'gate.backFlight', 'gate.backShallows'] };
+  }
+  {
+    const leave = first.get('roots.murals')! + 30; const to = first.get('logrun.past')! + 30;
+    cases.roots = { leave, pts: [...backAlong(leave, to), ...fwdAlong(to, leave)], want: ['roots.backInLogRun'] };
+  }
+  {
+    // Into the three logs that still swing, uncut: from the sill along the way the take went past the logs after its cut.
+    const leave = first.get('logrun.sill')! + 30;
+    cases.logs = { leave, pts: fwdAlong(first.get('logrun.logs1')! - 30, first.get('logrun.past')! + 30, 10), want: ['logrun.logs', 'logrun.past'] };
+  }
+  for (const [name, state, cell] of [['foot', 'flooded.foot', 'sideroom.cellFoot'], ['catch1', 'flooded.catch1', 'sideroom.cellCatch1'], ['catch2', 'flooded.catch2', 'sideroom.cellCatch2'], ['catch3', 'flooded.catch3', 'sideroom.cellCatch3']] as const) {
+    if (!first.has(state)) { out.push(`${name}: the take never stands in ${state}`); continue; }
+    const leave = first.get(state)! + 30; const side = first.get('sideroom.cell')! + 60; const door = first.get('sideroom.cell')!;
+    // To where the take turned aside (its last tick before sideroom.cell), into the cell, and back.
+    const turn = door - 1;
+    cases[name] = { leave, pts: [feet[turn - 120], feet[turn], feet[side], feet[turn], feet[turn - 120]], want: [cell] };
+  }
+  const c = cases[which];
+  if (!c) return [...out, `no case ${which}: ${Object.keys(cases).join(', ')}`];
+  const g = inputs[c.leave].grip;
+  const steps: ListStep[] = [{ do: 'ticks', inputs: inputs.slice(0, c.leave + 1) } as ListStep];
+  for (const hand of ['main', 'other'] as const) if (g[hand]) steps.push({ do: 'grip', hand });
+  for (const p of c.pts) steps.push({ do: 'walk to', p });
+  steps.push({ do: 'walk to', p: feet[c.leave] });
+  steps.push({ do: 'turn to', yawDeg: yaw[c.leave] });
+  if (restArg === 'rest') {
+    // The detour is made a whole number of the logs' swings long: the rest of the take then meets the logs where the take met them.
+    const swing = Math.round((world.sources.config as any).walk.build.logSwingSeconds / world.tickSeconds);
+    const sofar = playList(world, { format: INPUT_LIST_FORMAT, preset: take.preset, steps } as any).inputs.length - (c.leave + 1);
+    const pad = (swing - (sofar % swing)) % swing;
+    out.push(`the detour: ${sofar} ticks, and ${pad} waited to make it a whole number of swings of ${swing} ticks`);
+    if (pad > 0) steps.push({ do: 'ticks', inputs: Array.from({ length: pad }, () => inputs[c.leave]) } as ListStep);
+    steps.push({ do: 'ticks', inputs: inputs.slice(c.leave + 1) } as ListStep);
+  }
+  out.push(`case ${which}: leaves the take at tick ${c.leave} in ${at[c.leave]} at [${feet[c.leave].map((v) => v.toFixed(2))}], ${c.pts.length} points, grips ${JSON.stringify(g)}`);
+  const list = { format: INPUT_LIST_FORMAT, preset: take.preset, steps };
+  const p = playList(world, list as any);
+  out.push(`list: ${p.inputs.length} ticks, ends ${p.state.walker.table.at}; stood after leaving: ${p.stood.filter((x) => x.tick >= c.leave - 5).slice(0, 40).map((x) => `${x.at}@${x.tick}`).join(' ')}`);
+  out.push(`list: set-backs ${p.events.filter((e: any) => e.kind === 'setBack').length}; tool events after leaving: ${p.events.filter((e: any) => e.kind === 'table' && e.event?.kind === 'tool' && (e.tick ?? 0) >= 0).slice(-6).map((e: any) => JSON.stringify(e.event)).join(' ')}`);
+  for (const w of c.want) out.push(`list stands in ${w}: ${p.stood.some((x) => x.at === w)}`);
+  writeFileSync(resolve(root, `out/work/n3784/detour-${which}.inputs.json`), JSON.stringify({ preset: take.preset, seed: take.seed, leave: c.leave, ticks: p.inputs.length }));
+  const run = personFollows(world, take.seed, take.preset, p.inputs);
+  out.push(`follower: set beside ${run.setBeside}; take only: ${run.states.filter((x) => x.by === 'take only').map((x) => `${x.state}@${x.takeTick} (${x.why})`).join(' | ') || 'none'}`);
+  out.push(`follower: set-backs alone ${run.setBacks.length}, astray ${run.astray.length}, refused ${run.refused}, farthest ${run.farthestM.toFixed(3)} m; ended ${run.endedIn}, the list ${run.takeEndedIn}`);
+  for (const w of c.want) { const r = run.states.find((x) => x.state === w); out.push(`follower in ${w}: ${r ? `${r.by}, his tick ${r.personTick}, the list's ${r.takeTick}` : 'the list never stands in it'}`); }
+  return out;
+}

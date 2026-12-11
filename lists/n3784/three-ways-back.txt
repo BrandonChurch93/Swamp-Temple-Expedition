@@ -1,0 +1,15 @@
+WHO walk_builder
+HEAD 442849ce8 with the probe out/work/n3784/detour-probe.ts (git-ignored)
+COMMAND node out/work/n3784/run.mjs out/work/n3784/detour-probe.ts gate
+case gate: leaves the take at tick 12005 in gate.socket at [-0.00,1.35], 268 points, grips {"main":true,"other":false}
+list: 43758 ticks, ends logrun.logs1; stood after leaving: gate.backCauseway@12139 gate.backFlight@12899 gate.backShallows@13123 gate.backFlight@13550 gate.backCauseway@13726 gate.socket@14484 gate.fitted@15863 gate.open@16233 logrun.sill@16701 logrun.cut1@17037 logrun.logs1@17776 logrun.cut1@17930 logrun.logs1@17951 logrun.cut1@18533 logrun.logs1@18557 logrun.cut1@22241 logrun.logs1@22266 logrun.cut1@23121 logrun.logs1@23159 logrun.cut1@26880 logrun.logs1@26904 logrun.cut1@28490 logrun.logs1@28565 logrun.cut1@29001 logrun.logs1@29029 logrun.cut1@34152 logrun.logs1@34182 logrun.cut1@34762 logrun.logs1@34939
+list: set-backs 9; tool events after leaving: {"kind":"tool","tool":"machete","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"lantern","place":"hand","how":"held"} {"kind":"tool","tool":"lantern","place":"rides","how":"stowed"} {"kind":"tool","tool":"machete","place":"rides","how":"stowed"}
+list stands in gate.backCauseway: true
+list stands in gate.backFlight: true
+list stands in gate.backShallows: true
+follower: set beside 0; take only: none
+follower: set-backs alone 0, astray 0, refused 0, farthest 3.725 m; ended logrun.logs1, the list logrun.logs1
+follower in gate.backCauseway: person, his tick 12139, the list's 12139
+follower in gate.backFlight: person, his tick 12899, the list's 12899
+follower in gate.backShallows: person, his tick 13123, the list's 13123
+RC 0
