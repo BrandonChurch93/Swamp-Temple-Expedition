@@ -33,12 +33,19 @@ export interface DesktopNumbers {
    */
   handRestDownM?: number;
   handRestNearM?: number;
+  /**
+   * walk.turn.smoothDegreesPerSecond over clock.tickHz (`keyTurnPerTick`): how far one of the two turn keys turns
+   * the view in a tick it is held, at the rate of the walker's smooth turning. A device made without it turns by
+   * the mouse alone.
+   */
+  keyTurnDegreesPerTick?: number;
 }
 
 /** What each key and each part of the mouse does. The page lists these lines, and so does README.md. */
 export const DESKTOP_KEYS: readonly { with: string; does: string }[] = [
   { with: 'Mouse', does: `looks: turns the walker and tilts the head. ${mouseHold.words}` },
-  { with: 'W A S D, or the arrow keys', does: 'walk: forward, left, back, right, from where the walker faces' },
+  { with: 'W A S D, or the Up and Down arrows', does: 'walk: forward, left, back, right, from where the walker faces (the arrows: forward and back)' },
+  { with: 'Left and Right arrows, held', does: 'turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot' },
   { with: 'Shift, held', does: 'run' },
   { with: 'C, held', does: 'lowers the head, so that it can go under the water' },
   { with: 'Left mouse button', does: 'closes the main hand on what it is at, and opens it at the next press: a press grabs, uses or lets go' },
@@ -53,9 +60,14 @@ export const DESKTOP_KEYS: readonly { with: string; does: string }[] = [
 const WALK_KEYS: Record<string, [forward: number, right: number]> = {
   KeyW: [1, 0], ArrowUp: [1, 0],
   KeyS: [-1, 0], ArrowDown: [-1, 0],
-  KeyA: [0, -1], ArrowLeft: [0, -1],
-  KeyD: [0, 1], ArrowRight: [0, 1],
+  KeyA: [0, -1],
+  KeyD: [0, 1],
 };
+/** The two keys that turn the view, as the mouse does: to the left, and to the right. */
+export const TURN_LEFT_KEY = 'ArrowLeft';
+export const TURN_RIGHT_KEY = 'ArrowRight';
+/** The turn of one tick by a turn key held: the config's rate of smooth turning in degrees a second, over the ticks of a second. */
+export const keyTurnPerTick = (degreesPerSecond: number, tickHz: number): number => degreesPerSecond / tickHz;
 const RUN_KEYS = ['ShiftLeft', 'ShiftRight'];
 const LOWER_KEY = 'KeyC';
 const AIM_KEYS: Record<string, HandName> = { KeyE: 'main', KeyQ: 'other' };
@@ -106,7 +118,7 @@ export class DesktopDevice {
 
   /** A key went down or came up. Answers whether the key is one of the desktop's own. */
   key(code: string, isDown: boolean): boolean {
-    const own = code in WALK_KEYS || RUN_KEYS.includes(code) || code === LOWER_KEY || code in AIM_KEYS || code === REST_KEY;
+    const own = code in WALK_KEYS || code === TURN_LEFT_KEY || code === TURN_RIGHT_KEY || RUN_KEYS.includes(code) || code === LOWER_KEY || code in AIM_KEYS || code === REST_KEY;
     if (!own) return false;
     this.touched = true;
     if (isDown) this.down.add(code);
@@ -190,7 +202,9 @@ export class DesktopDevice {
         right += walk[1];
       }
     }
-    const turnDeg = this.turnDeg;
+    // A turn key held turns by its share of this tick, into the turn the mouse gathered: one input, no state of its own.
+    const byKeys = ((this.down.has(TURN_LEFT_KEY) ? 1 : 0) - (this.down.has(TURN_RIGHT_KEY) ? 1 : 0)) * (this.n.keyTurnDegreesPerTick ?? 0);
+    const turnDeg = this.turnDeg + byKeys;
     this.turnDeg = 0;
     const head: Vec3 = [0, this.down.has(LOWER_KEY) ? this.n.loweredHeadM : this.n.eyeHeightM, 0];
     return {
