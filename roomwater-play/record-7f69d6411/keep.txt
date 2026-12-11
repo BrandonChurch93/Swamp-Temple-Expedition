@@ -1,0 +1,334 @@
+$ npm run keep -- --file out/work/walk/escape-3-keeps-moving.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-3-keeps-moving.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-3-keeps-moving.report.json -> out/keep/phase-4/escape-3-keeps-moving.report.json (23924 bytes, sha256 d650a74ee2b4)
+keep: its record -> out/keep/phase-4/escape-3-keeps-moving.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-3-stops.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-3-stops.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-3-stops.report.json -> out/keep/phase-4/escape-3-stops.report.json (23173 bytes, sha256 1e701bb5e4f6)
+keep: its record -> out/keep/phase-4/escape-3-stops.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-3-turns-back.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-3-turns-back.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-3-turns-back.report.json -> out/keep/phase-4/escape-3-turns-back.report.json (24636 bytes, sha256 eeead00def6d)
+keep: its record -> out/keep/phase-4/escape-3-turns-back.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-4-keeps-moving.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-4-keeps-moving.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-4-keeps-moving.report.json -> out/keep/phase-4/escape-4-keeps-moving.report.json (23492 bytes, sha256 828bf39d54dd)
+keep: its record -> out/keep/phase-4/escape-4-keeps-moving.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-4-stops.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-4-stops.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-4-stops.report.json -> out/keep/phase-4/escape-4-stops.report.json (23225 bytes, sha256 0fe4c98addae)
+keep: its record -> out/keep/phase-4/escape-4-stops.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-4-turns-back.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-4-turns-back.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-4-turns-back.report.json -> out/keep/phase-4/escape-4-turns-back.report.json (23617 bytes, sha256 7f042fa021f1)
+keep: its record -> out/keep/phase-4/escape-4-turns-back.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-5-keeps-moving.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-5-keeps-moving.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-5-keeps-moving.report.json -> out/keep/phase-4/escape-5-keeps-moving.report.json (23578 bytes, sha256 34da59a4c371)
+keep: its record -> out/keep/phase-4/escape-5-keeps-moving.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-5-stops.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-5-stops.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-5-stops.report.json -> out/keep/phase-4/escape-5-stops.report.json (22813 bytes, sha256 1209d4c06e89)
+keep: its record -> out/keep/phase-4/escape-5-stops.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-5-turns-back.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-5-turns-back.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-5-turns-back.report.json -> out/keep/phase-4/escape-5-turns-back.report.json (22973 bytes, sha256 611f73ed1cca)
+keep: its record -> out/keep/phase-4/escape-5-turns-back.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-6-keeps-moving.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-6-keeps-moving.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-6-keeps-moving.report.json -> out/keep/phase-4/escape-6-keeps-moving.report.json (24276 bytes, sha256 517ba9b7f512)
+keep: its record -> out/keep/phase-4/escape-6-keeps-moving.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-6-stops.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-6-stops.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-6-stops.report.json -> out/keep/phase-4/escape-6-stops.report.json (22838 bytes, sha256 f04a9bbd9d0d)
+keep: its record -> out/keep/phase-4/escape-6-stops.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-6-turns-back.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-6-turns-back.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-6-turns-back.report.json -> out/keep/phase-4/escape-6-turns-back.report.json (23570 bytes, sha256 b39a5c900765)
+keep: its record -> out/keep/phase-4/escape-6-turns-back.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-doorway-4.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-doorway-4.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-doorway-4.report.json -> out/keep/phase-4/escape-doorway-4.report.json (23300 bytes, sha256 f4b6786cd637)
+keep: its record -> out/keep/phase-4/escape-doorway-4.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-doorway-5.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-doorway-5.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-doorway-5.report.json -> out/keep/phase-4/escape-doorway-5.report.json (23405 bytes, sha256 48aaa81f7aa6)
+keep: its record -> out/keep/phase-4/escape-doorway-5.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-doorway-6.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-doorway-6.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-doorway-6.report.json -> out/keep/phase-4/escape-doorway-6.report.json (23082 bytes, sha256 4e59f5298b4b)
+keep: its record -> out/keep/phase-4/escape-doorway-6.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-00.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-00.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-00.report.json -> out/keep/phase-4/escape-round-door-00.report.json (27702 bytes, sha256 0bcb365ce3ca)
+keep: its record -> out/keep/phase-4/escape-round-door-00.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-01.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-01.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-01.report.json -> out/keep/phase-4/escape-round-door-01.report.json (27713 bytes, sha256 c3cba16c5a0f)
+keep: its record -> out/keep/phase-4/escape-round-door-01.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-02.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-02.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-02.report.json -> out/keep/phase-4/escape-round-door-02.report.json (27716 bytes, sha256 9ae573c0cc4d)
+keep: its record -> out/keep/phase-4/escape-round-door-02.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-03.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-03.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-03.report.json -> out/keep/phase-4/escape-round-door-03.report.json (27729 bytes, sha256 b231b326e0d9)
+keep: its record -> out/keep/phase-4/escape-round-door-03.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-04.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-04.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-04.report.json -> out/keep/phase-4/escape-round-door-04.report.json (27437 bytes, sha256 f8452ec76969)
+keep: its record -> out/keep/phase-4/escape-round-door-04.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-05.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-05.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-05.report.json -> out/keep/phase-4/escape-round-door-05.report.json (27451 bytes, sha256 3e7513a297b6)
+keep: its record -> out/keep/phase-4/escape-round-door-05.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-06.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-06.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-06.report.json -> out/keep/phase-4/escape-round-door-06.report.json (27463 bytes, sha256 f48564607b64)
+keep: its record -> out/keep/phase-4/escape-round-door-06.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-07.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-07.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-07.report.json -> out/keep/phase-4/escape-round-door-07.report.json (27727 bytes, sha256 e429de11866a)
+keep: its record -> out/keep/phase-4/escape-round-door-07.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-08.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-08.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-08.report.json -> out/keep/phase-4/escape-round-door-08.report.json (27716 bytes, sha256 5ef33adbe693)
+keep: its record -> out/keep/phase-4/escape-round-door-08.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-09.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-09.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-09.report.json -> out/keep/phase-4/escape-round-door-09.report.json (27459 bytes, sha256 a64c2f5b583e)
+keep: its record -> out/keep/phase-4/escape-round-door-09.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-10.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-10.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-10.report.json -> out/keep/phase-4/escape-round-door-10.report.json (27453 bytes, sha256 5b24d77bd452)
+keep: its record -> out/keep/phase-4/escape-round-door-10.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-11.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-11.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-11.report.json -> out/keep/phase-4/escape-round-door-11.report.json (27431 bytes, sha256 3eb952b90ecb)
+keep: its record -> out/keep/phase-4/escape-round-door-11.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-12.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-12.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-12.report.json -> out/keep/phase-4/escape-round-door-12.report.json (27446 bytes, sha256 37916aaf80b7)
+keep: its record -> out/keep/phase-4/escape-round-door-12.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-13.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-13.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-13.report.json -> out/keep/phase-4/escape-round-door-13.report.json (27431 bytes, sha256 4494b3075272)
+keep: its record -> out/keep/phase-4/escape-round-door-13.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-14.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-14.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-14.report.json -> out/keep/phase-4/escape-round-door-14.report.json (27431 bytes, sha256 5721764cb550)
+keep: its record -> out/keep/phase-4/escape-round-door-14.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-15.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-15.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-15.report.json -> out/keep/phase-4/escape-round-door-15.report.json (27449 bytes, sha256 a657a1d76ffa)
+keep: its record -> out/keep/phase-4/escape-round-door-15.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-16.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-16.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-16.report.json -> out/keep/phase-4/escape-round-door-16.report.json (27447 bytes, sha256 b1067cf121fc)
+keep: its record -> out/keep/phase-4/escape-round-door-16.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-17.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-17.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-17.report.json -> out/keep/phase-4/escape-round-door-17.report.json (27449 bytes, sha256 e370b0c048a9)
+keep: its record -> out/keep/phase-4/escape-round-door-17.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-18.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-18.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-18.report.json -> out/keep/phase-4/escape-round-door-18.report.json (27446 bytes, sha256 f128527eb98a)
+keep: its record -> out/keep/phase-4/escape-round-door-18.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-19.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-19.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-19.report.json -> out/keep/phase-4/escape-round-door-19.report.json (27445 bytes, sha256 2823a46f3b4e)
+keep: its record -> out/keep/phase-4/escape-round-door-19.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-20.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-20.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-20.report.json -> out/keep/phase-4/escape-round-door-20.report.json (27443 bytes, sha256 ce5bdf039157)
+keep: its record -> out/keep/phase-4/escape-round-door-20.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+$ npm run keep -- --file out/work/walk/escape-round-door-rolls.report.json --to out/keep/phase-4 --replace
+
+> swamp-temple-expedition@0.0.0 keep
+> node tools/keep.mjs --file out/work/walk/escape-round-door-rolls.report.json --to out/keep/phase-4 --replace
+
+keep: out/work/walk/escape-round-door-rolls.report.json -> out/keep/phase-4/escape-round-door-rolls.report.json (27953 bytes, sha256 f398994eb8b7)
+keep: its record -> out/keep/phase-4/escape-round-door-rolls.report.json.record.json; no record lay beside the output
+keep: nothing is committed: stage the two files and commit them.
+RC: 0
+keeps made: 37; failed: 0; seconds 15
