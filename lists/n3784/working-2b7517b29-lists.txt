@@ -1,0 +1,17 @@
+WHO walk_builder
+HEAD 2b7517b29343aa8218da6d9027010ff68d08be91 (detached), dist/ of npm run build -- --mode working on it
+MY LIST before the route (no ./, LC_ALL=C sort by the path): 697 files, its own sha256 c28519812931e8d1a774c0c39aa4e85d682b5f34ad3454bfd20ec29ea02ece03
+MY LIST after the route, read again:                          697 files, its own sha256 c28519812931e8d1a774c0c39aa4e85d682b5f34ad3454bfd20ec29ea02ece03
+MY LIST with ./ before each path and plain sort, after the route: its own sha256 8112b5968f8293c76fc633a519bc97a9dff3f2760b30f10abc2a0a19fae9a783
+THE DEPUTY'S (n3986): no ./ and LC_ALL=C sort: c28519812931e8d1a774c0c39aa4e85d682b5f34ad3454bfd20ec29ea02ece03; with ./ and plain sort: 8112b5968f8293c76fc633a519bc97a9dff3f2760b30f10abc2a0a19fae9a783
+BEFORE against AFTER, line by line (diff): lines apart  of 697
+The deputy's list itself is not on this machine: only its own two sums. Equal sums of the lists mean every line equal.
+AGAINST the dist of 84ce1ac3f that lay here before the build (list's own sha256 a76a8b909ce8c1a29c2b7f2d5da2170f58d30d2eceb6d88fd994f9d601b091a7): lines apart 8, counted on both sides:
+< 48550685a48c451924a192a38d1c3118be8506960692c6798da9646139b73a2c  assets/index-BtA8RrYS.js
+< 9af5f1efb6f0d8e25f9bbcd4d8357fed8226a1b28e8403db53df67152e805c9d  assets/interface-Wop0O1bt.js
+> e2548011392c0a17563ec71bbce9f09aa57e2b2aadbc44de3b1e69b6453c15c9  assets/index-e7A8r4ns.js
+> d33c2d62f3d6bafe56c76914b6f09f8416f23b1a01caa31e1cdc11df7b403d04  assets/interface-DNA10AWO.js
+< 68036a6601ad06bd21f0c3c868a1e3eb1fae71e7f8b46cdf5f83b26b2d382444  assets/walked-5gh6Cxp-.js
+> b66b3355470661d6d0946b9aff9fa604a6af3005e629808b9b1fab37410492e6  assets/walked-Bq1MKk0_.js
+< 9606073351ace19ffb7240b426d95fd8b93a2fe2abae1aa9865ec99f924e80f9  index.html
+> 3a75e88f01898670dd1016fb7b254f61044398e260a579d553a0eab3ef945a5d  index.html

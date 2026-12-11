@@ -1,0 +1,39 @@
+WHO walk_builder
+FREE 568 MB before the build
+RC(checkout) 0
+HEAD 2b7517b29343aa8218da6d9027010ff68d08be91 (detached); git status lines: 0
+COMMAND npm run build -- --mode working
+
+> swamp-temple-expedition@0.0.0 build
+> vite build --mode working
+
+vite v8.4.1 building client environment for working...
+transforming...
+[plugin showcase-facts] config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+✓ 205 modules transformed.
+rendering chunks...
+[plugin showcase-packed-models] models: 569 in the site, 545 written smaller (569 out of the store): 416989772 bytes before, 242891848 after; the largest is models/causeway/head-wrapped-in-roots.glb with 6242472 bytes
+computing gzip size...
+dist/index.html                                      2.75 kB │ gzip:   1.09 kB
+dist/THIRD-PARTY-NOTICES.txt                       151.82 kB │ gzip:  19.80 kB
+dist/assets/index-e7A8r4ns.js                        8.80 kB │ gzip:   3.97 kB
+dist/assets/testscene-pYW6jMUV.js                   28.53 kB │ gzip:  10.92 kB
+dist/assets/interface-DNA10AWO.js                   59.57 kB │ gzip:  21.71 kB
+dist/assets/walked-Bq1MKk0_.js                     222.87 kB │ gzip:  71.07 kB
+dist/assets/random-Cx10-bVT.js                     605.16 kB │ gzip: 155.25 kB
+dist/assets/_virtual_showcase-world-B-ZtJDLu.js  1,418.09 kB │ gzip: 214.90 kB
+dist/assets/world-Cy-fBuT-.js                    1,470.17 kB │ gzip: 387.45 kB
+
+✓ built in 9.27s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 8.8s of the 9.3s build (95%).
+
+  total  %build  calls   avg   max  callback
+   5.7s     62%      1  5.7s  5.7s  plugin vite:prepare-out-dir · renderStart
+   2.0s     22%      1  2.0s  2.0s  plugin showcase-packed-models · writeBundle
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+FREE through the build, read every 2 s: least 418 MB, at its end 568 MB (5 readings)
+git status lines after the build: 0
+DONE
