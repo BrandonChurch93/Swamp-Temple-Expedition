@@ -1,0 +1,21 @@
+WHO walk_builder
+HEAD the tree of 1e2fae258d44dde3e055c27b781ad47e2f84362a (run just before its commit); dist/ built from agent/walk-keys-route b4868ef82, not from this head
+COMMAND npm run walk -- --person --page --ticks 600
+
+> swamp-temple-expedition@0.0.0 walk
+> node src/walk/run-walk.mjs --person --page --ticks 600
+
+WHO walk_builder
+COMMAND npm run walk -- --person --page --ticks 600
+TAKE out/work/takes/whole.inputs.json, sha256 0d3af1308ac22c86d5cbe9f1ffa94dee0c045571e1f9871fa25dde88638120cb; preset start, seed 1936; 41152 ticks
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 59 of the 59 after the landing by his own inputs, and not to 0.
+walk: person: he was set beside the take 0 times; set back with the take 0 times, where the take was not 0 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+BROWSER shell build 1255, version 159.0.8154.6; window 800 by 450
+HEAD fc15b4fe5df4c9dd547d5fb45a8c1e4f91bef175
+PAGE http://127.0.0.1:44301/?mode=capture&tier=rough&scene=world&device=desktop&preset=start; ready after 2.0 s; {"mode":"capture","tier":{"name":"rough","samples":1},"device":"desktop","preset":"start","seed":1936,"tickHz":60}; the picture's box [0,0,800,450]
+   tick 1: the page's walker in landing.boat; node's in landing.boat
+RAN 600 ticks in 10.8 s (56 a second); 1895 events; the state read 600 times; the mouse went round the window's edge 0 times; page errors 0
+walk: person: page: 600 of 41152 ticks; the page's walker stood where node's stood at every tick read; it ended in `landing.boat`, the take ends in `escape.away`: FAIL.
+TIME 12.9 s for the page, after the follower by node
+RC 1
+EXIT 1

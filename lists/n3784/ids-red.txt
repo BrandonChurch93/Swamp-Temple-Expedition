@@ -1,0 +1,49 @@
+WHO walk_builder
+HEAD fc15b4fe5df4c9dd547d5fb45a8c1e4f91bef175 (main, plain): the red before the mend
+COMMAND npx vitest run src/walk/ids.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯  others  src/walk/ids.test.ts (13 tests | 1 failed) 480ms
+     ✓ every area and unit is the one of world/layout.json, world/inventory.json and units, in route order 6ms
+     ✓ every act joins two states of the table and names only tools and creatures of the config 5ms
+     ✓ every mechanism is one of world/inventory.json, and every one there has its rows 4ms
+     ✓ every set-back is an obstacle of world/layout.json with its cause in danger.causes, and puts the walker at that obstacle's point 2ms
+     ✓ every pick-up message is a line of messages, word for word, and every line there has its row 1ms
+     ✓ every tool is a thing of messages and of hands.items 1ms
+     ✓ every creature beat is a line of creatures, word for word, in an area the creature lives in, and every line there has its beat 4ms
+     ✓ the walker's hands are counted from hands.items, and a thing for both hands asks for two 9ms
+     ✓ the logs and the rings are the layout's own lists, one row a log and one a ring 8ms
+     ✓ the numbers of the table are the config's 0ms
+     × load with no drawing: none reads three.js, the page or the browser 11ms
+     ✓ no hook of a test of the walk stands under the runner's own limit of time 3ms
+     ✓ keep to the build's words for the one who walks and for the work 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/walk/ids.test.ts > the files of the walk > load with no drawing: none reads three.js, the page or the browser
+AssertionError: /home/user/workspace/Swamp-Temple-Expedition/src/walk/person-page.mjs: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/walk/ids.test.ts:229:63
+    227|       const imports = [...text.matchAll(/(?:from|import)\s*\(?\s*['"](…
+    228|       for (const i of imports) expect(/^three($|\/)/.test(i) || /\/(sc…
+    229|       expect(/\b(document|window|navigator)\./.test(text), f).toBe(fal…
+       |                                                               ^
+    230|     }
+    231|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  04:01:08
+   Duration  998ms (transform 276ms, setup 0ms, import 339ms, tests 480ms, environment 0ms)
+
+RC 1

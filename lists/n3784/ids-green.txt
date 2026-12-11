@@ -1,0 +1,29 @@
+WHO walk_builder
+HEAD 1e2fae258d44dde3e055c27b781ad47e2f84362a (agent/walk-ids-page, on main fc15b4fe5df4c9dd547d5fb45a8c1e4f91bef175)
+COMMAND npx tsc --noEmit -p . ; node tools/parts.mjs --check ; npx vitest run src/walk/ids.test.ts src/walk/clock.test.ts tests/core/no-wall-clock.test.ts tests/core/hand-rest.test.ts src/walk/person.test.ts
+RC(tsc) 0
+hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC(parts) 0
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/core/hand-rest.test.ts (14 tests) 49ms
+ ✓  others  tests/core/no-wall-clock.test.ts (1 test) 58ms
+ ✓  others  src/walk/clock.test.ts (5 tests) 38ms
+ ✓  others  src/walk/ids.test.ts (13 tests) 620ms
+ ✓  others  src/walk/person.test.ts (8 tests) 130537ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4034ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  15367ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3789ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  15982ms
+
+ Test Files  5 passed (5)
+      Tests  41 passed (41)
+   Start at  04:06:18
+   Duration  132.15s (transform 1.28s, setup 0ms, import 1.93s, tests 131.30s, environment 1ms)
+
+RC 0
+DONE
