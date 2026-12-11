@@ -1,0 +1,44 @@
+WHO scenes_near_builder
+HEAD 24469526bb9813812c26706c73dbff5be94600ff (main, detached)
+COMMAND npx vitest run --maxWorkers=2 src/scenes/landing src/scenes/boardwalk src/scenes/crossing src/scenes/gate src/scenes/logrun src/scenes/escape/sinking.test.ts tests/scenes/near.test.ts tests/scenes/near-held.test.ts tests/scenes/near-waters.test.ts tests/scenes/hands-on.test.ts
+ ✓  others  src/scenes/landing/boat-way.test.ts (4 tests) 43756ms
+ ✓  others  src/scenes/logrun/walk.test.ts (5 tests) 40819ms
+ ✓  others  tests/scenes/hands-on.test.ts (4 tests) 28196ms
+ ✓  others  src/scenes/logrun/hands.test.ts (5 tests) 11490ms
+ ✓  others  src/scenes/logrun/mercy.test.ts (6 tests) 6118ms
+ ✓  others  tests/scenes/near-held.test.ts (3 tests) 124009ms
+ ✓  others  src/scenes/boardwalk/models.test.ts (18 tests) 3502ms
+ ✓  others  src/scenes/gate/gate.test.ts (15 tests) 4366ms
+ ✓  others  src/scenes/logrun/sidestep.test.ts (3 tests) 4220ms
+ ✓  others  src/scenes/landing/landing.test.ts (12 tests) 2371ms
+ ✓  others  src/scenes/crossing/crossing.test.ts (6 tests) 2119ms
+ ✓  others  src/scenes/escape/sinking.test.ts (9 tests) 1417ms
+ ✓  others  src/scenes/gate/models.test.ts (8 tests) 1753ms
+ ✓  others  tests/scenes/near.test.ts (5 tests) 1511ms
+ ✓  others  src/scenes/gate/stone.test.ts (10 tests) 1572ms
+ ✓  others  src/scenes/boardwalk/boardwalk.test.ts (9 tests) 1475ms
+ ✓  others  src/scenes/logrun/ropes-desk.test.ts (3 tests) 735ms
+ ✓  others  src/scenes/landing/models.test.ts (6 tests) 485ms
+ ✓  others  src/scenes/boardwalk/moves.test.ts (6 tests) 739ms
+ ✓  others  src/scenes/crossing/models.test.ts (7 tests) 501ms
+ ✓  others  src/scenes/landing/boat.test.ts (5 tests) 662ms
+ ✓  others  src/scenes/logrun/stone.test.ts (5 tests) 338ms
+ ✓  others  src/scenes/boardwalk/swings.test.ts (4 tests) 493ms
+ ✓  others  tests/scenes/near-waters.test.ts (16 tests) 346ms
+ ✓  others  src/scenes/logrun/logrun.test.ts (14 tests) 210ms
+ ✓  others  src/scenes/gate/vines.test.ts (4 tests) 282ms
+ ✓  others  src/scenes/logrun/reach.test.ts (2 tests) 153ms
+ ✓  others  src/scenes/logrun/readings.test.ts (12 tests) 170ms
+ ✓  others  src/scenes/logrun/ground.test.ts (4 tests) 68ms
+ ✓  others  src/scenes/logrun/logs.test.ts (4 tests) 99ms
+ ✓  others  src/scenes/logrun/method.test.ts (5 tests) 30ms
+ ✓  others  src/scenes/logrun/dressing.test.ts (3 tests) 48ms
+ ✓  others  src/scenes/logrun/words.test.ts (3 tests) 17ms
+ ✓  others  src/scenes/boardwalk/far-end.test.ts (2 tests) 26ms
+ Test Files  34 passed (34)
+      Tests  227 passed (227)
+   Duration  161.69s (transform 2.59s, setup 0ms, import 33.07s, tests 284.10s, environment 3ms)
+RC 0
+SECONDS 163
+Fri Dec 11 04:32:18 MST 2026
+DONE

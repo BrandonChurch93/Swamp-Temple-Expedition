@@ -1,0 +1,36 @@
+// Scratch, not a test of the repo: is every row of the register of the near units drawn in some state of its unit on the route, by code.
+import { readFileSync } from 'node:fs';
+import { expect, test } from 'vitest';
+import { drawn, stateIn, statesOnTheWay } from '../../../../../tests/scenes/checks.ts';
+
+type Row = { id: string; state: string; method: string; usedBy: string[]; madeOf: { by: string } };
+test('near rows drawn', () => {
+  const register = JSON.parse(readFileSync('parts/PARTS.json', 'utf8'));
+  const lines: string[] = [];
+  for (const unit of ['landing', 'boardwalk', 'crossing', 'gate', 'logrun', 'escape']) {
+    const rows = register.units[unit].parts as Row[];
+    const states = statesOnTheWay(unit);
+    const count = new Map<string, Record<string, number>>();
+    const other = new Map<string, number>();
+    for (const s of states) {
+      for (const t of drawn(unit, stateIn(unit, s)) as unknown as { is: string; part?: string; standIn?: boolean }[]) {
+        const id = t.part ?? '(no part)';
+        const kind = `${t.is}${t.is !== 'standin' && t.standIn ? ' flagged stand-in' : ''}`;
+        const c = count.get(id) ?? {};
+        c[kind] = (c[kind] ?? 0) + 1;
+        count.set(id, c);
+        if (!rows.some((r) => r.id === id)) other.set(id, (other.get(id) ?? 0) + 1);
+      }
+    }
+    const none = rows.filter((r) => !count.has(r.id));
+    const byState: Record<string, number> = {};
+    for (const r of rows) byState[r.state] = (byState[r.state] ?? 0) + 1;
+    lines.push(`UNIT ${unit} | rows ${rows.length} ${JSON.stringify(byState)} | states on the route ${states.length} | rows drawn in some state ${rows.length - none.length} | rows drawn in none ${none.length}`);
+    for (const r of none) lines.push(`  NOT IN THE LIST ${r.id} | register: ${r.state}, by ${r.madeOf.by}, method ${r.method}, usedBy ${JSON.stringify(r.usedBy)}`);
+    for (const r of rows.filter((x) => count.has(x.id) && Object.keys(count.get(x.id)!).some((k) => k.includes('stand'))))
+      lines.push(`  drawn as a stand-in ${r.id} | register: ${r.state} | ${JSON.stringify(count.get(r.id))}`);
+    for (const [id, n] of other) lines.push(`  drawn, no row of this unit: ${id} x${n}`);
+  }
+  console.log(lines.join('\n'));
+  expect(lines.length).toBeGreaterThan(0);
+});

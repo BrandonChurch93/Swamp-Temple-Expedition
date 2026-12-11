@@ -1,0 +1,20 @@
+WHO scenes_near_builder
+HEAD 24469526bb9813812c26706c73dbff5be94600ff (main, detached)
+COMMAND npx vitest run --maxWorkers=2 --config out/work/near/play/s/vitest.scratch.config.ts out/work/near/play/s/near-drawn.scratch.test.ts
+UNIT landing | rows 22 {"built":22} | states on the route 3 | rows drawn in some state 22 | rows drawn in none 0
+UNIT boardwalk | rows 19 {"built":19} | states on the route 3 | rows drawn in some state 19 | rows drawn in none 0
+UNIT crossing | rows 17 {"built":17} | states on the route 3 | rows drawn in some state 17 | rows drawn in none 0
+UNIT gate | rows 31 {"built":30,"stand-in":1} | states on the route 4 | rows drawn in some state 31 | rows drawn in none 0
+  drawn as a stand-in gate.round-stone-door | register: stand-in | {"model flagged stand-in":4}
+  drawn, no row of this unit: hands.disc x2
+UNIT logrun | rows 21 {"built":21} | states on the route 4 | rows drawn in some state 21 | rows drawn in none 0
+UNIT escape | rows 6 {"built":5,"stand-in":1} | states on the route 12 | rows drawn in some state 5 | rows drawn in none 1
+  NOT IN THE LIST escape.the-swamp-over-the-temple | register: built, by code, method Rooms that break, usedBy []
+  drawn as a stand-in escape.torrents-through-the-side-walls-of-the-hall | register: stand-in | {"model flagged stand-in":12}
+   ✓ near rows drawn  455ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:29:14
+   Duration  2.18s (transform 780ms, setup 0ms, import 1.53s, tests 457ms, environment 0ms)
+RC 0
+Fri Dec 11 04:29:16 MST 2026
