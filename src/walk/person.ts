@@ -28,7 +28,15 @@ export const PERSON = {
   aheadTicks: 20,
   /** He walks toward where the take's walker will stand so many ticks on. */
   leadTicks: 10,
+  /**
+   * Where the table waits for a cut and the take's blade is not swinging, his own blade goes no faster than this
+   * share of the slowest swing that cuts: the share at which the performer lays a blade to where its swing starts.
+   */
+  heldBladeShare: 0.8,
 } as const;
+
+/** The table's verb of a cut: what a swing of the blade does. */
+const CUT_VERB = 'cut';
 
 /**
  * The numbers of the desktop as the page reads them (src/capture/interface.ts). Where a hand lies that nothing
@@ -153,7 +161,19 @@ class Follower {
   constructor(private readonly world: World, private readonly n: DesktopNumbers, private readonly lacks: PersonLacks) {
     this.device = new Tapped(n);
     this.touch();
+    const config = world.sources.config as unknown as { hands: { build: { swingMinSpeedMps: number }; items: Record<string, { hand?: string }> }; units: Record<string, { build?: { cut?: { swingMps?: number } } }> };
+    this.bladeHand = config.hands.items.machete?.hand === 'other' ? 'other' : 'main';
+    // The slowest swing that cuts anything: the least of the units' own and the hands'.
+    this.cutMps = Math.min(config.hands.build.swingMinSpeedMps, ...Object.values(config.units).map((unit) => unit.build?.cut?.swingMps ?? Infinity));
+    this.cutStates = new Set(world.table.areas.flatMap((area) => area.acts).filter((act) => act.verb === CUT_VERB).map((act) => act.from));
   }
+
+  /** The hand that holds the blade (hands.items.machete.hand). */
+  private readonly bladeHand: HandName;
+  /** The slowest swing that cuts, in metres a second. */
+  private readonly cutMps: number;
+  /** The states of the table that wait for a cut. */
+  private readonly cutStates: ReadonlySet<string>;
 
   /**
    * He touches each hand once, a pixel to a side and back: from then on it lies where his aim holds it, as the
@@ -178,6 +198,7 @@ class Follower {
   fresh(state: WorldState): void {
     this.device = new Tapped(this.n);
     this.takeStood = null;
+    this.takeBlade = null;
     this.cameUp = false;
     this.touch();
     const pitch = lookOf(state.walker.head.q).pitchDeg;
@@ -217,6 +238,10 @@ class Follower {
 
   /** Where the take's walker stood a tick ago. */
   private takeStood: Vec3 | null = null;
+  /** Where the take's hand that holds the blade lay a tick ago. */
+  private takeBlade: Vec3 | null = null;
+  /** The ticks since the take's blade last went as fast as a swing that cuts. */
+  private swungAgo = 0;
   /** True once he has come up to a walker of the take who stands: he stands too, until that one walks again. */
   private cameUp = false;
   /** The way he walked last: forward and to his right. */
@@ -263,53 +288,12 @@ class Follower {
       viewYaw = look.yawDeg + off - Math.round(off / 45) * 45;
     }
 
-    // The mouse: what is farthest off gets it this tick, the view or one hand.
-    const viewPx = [-wrap(viewYaw - myYaw) / n.mouseDegreesPerPixel, -(Math.min(n.pitchLimitDegrees, Math.max(-n.pitchLimitDegrees, look.pitchDeg)) - this.inner.pitchDeg) / n.mouseDegreesPerPixel];
-    const wants = HANDS.map((hand) => {
-      const { aim } = this.aimFor(hand, mine, myYaw, headUp, this.inner.pitchDeg, him.hands[hand].p);
-      const now = this.inner.aim[hand];
-      const px = [-(aim.yawDeg - now.yawDeg) / n.mouseDegreesPerPixel, -(aim.pitchDeg - now.pitchDeg) / n.mouseDegreesPerPixel];
-      const notches = Math.round((aim.reachM - now.reachM) / n.handWheelStepM);
-      // A hand about to close or open comes first.
-      const due = takeInputs.grip[hand] !== this.inner.closed[hand] || soon.grip[hand] !== this.inner.closed[hand];
-      return { hand, px, notches, far: Math.max(Math.abs(px[0]), Math.abs(px[1])) + Math.abs(notches) * 10 + (due ? 1e6 : 0) };
-    });
-    const viewFar = Math.max(Math.abs(viewPx[0]), Math.abs(viewPx[1]));
-    const first = wants[0].far >= wants[1].far ? wants[0] : wants[1];
-    const moved = (px: number[]): [number, number] => {
-      const most = Math.max(Math.abs(px[0]), Math.abs(px[1]));
-      const scale = most > cap ? cap / most : 1;
-      return [Math.round(px[0] * scale), Math.round(px[1] * scale)];
-    };
-    let turned = 0;
-    if (this.lacks.mouse) {
-      // No mouse: nothing turns and no hand is aimed.
-    } else if (first.far > viewFar && first.far >= 1) {
-      this.key(AIM_KEY[first.hand], true);
-      const [dx, dy] = moved(first.px);
-      this.device.mouseMove(dx, dy);
-      const turn = Math.sign(first.notches) * Math.min(Math.abs(first.notches), PERSON.wheelNotchesPerTick);
-      // The wheel away from him reaches farther: a negative deltaY.
-      for (let k = 0; k < Math.abs(turn); k++) this.device.wheel(-Math.sign(turn));
-      this.key(AIM_KEY[first.hand], false);
-    } else {
-      for (const hand of HANDS) this.key(AIM_KEY[hand], false);
-      const [dx, dy] = moved(viewPx);
-      this.device.mouseMove(dx, dy);
-      turned = -dx * n.mouseDegreesPerPixel;
-    }
-
-    // The buttons: a hand closes or opens at the tick the take's does, once the hand is where it can be.
-    if (!this.lacks.buttons) for (const hand of HANDS) if (takeInputs.grip[hand] !== this.inner.closed[hand]) this.device.press(BUTTON[hand]);
-
-    // The keys: by the one of the eight ways nearest to his way from where he faces, while he stands farther from
-    // the take's walker than half a step.
-    // Where the take's walker has come to a stand he walks on until he has come as far as it, or a step past it
-    // (his keys walk whole steps), and stands then: a list that stops a hair past a line has him past it too.
-    let [forward, rightward] = [0, 0];
+    // The way his keys walk in this tick, of the eight, once his view has turned by so much: asked once a tick.
     const stands = Math.hypot(went[0], went[1]) < 1e-9;
     if (!stands || away > 4 * half) this.cameUp = false;
-    if (away > 1e-9 && !this.lacks.walkKeys && !(stands && this.cameUp)) {
+    const wayOf = (turned: number): [number, number] => {
+      let [forward, rightward] = [0, 0];
+      if (away > 1e-9 && !this.lacks.walkKeys && !(stands && this.cameUp)) {
       const yaw = (myYaw + turned) * RAD;
       // Ahead is [-sin, -cos]; his right is [cos, -sin].
       const ahead = to[0] * -Math.sin(yaw) + to[1] * -Math.cos(yaw);
@@ -323,10 +307,83 @@ class Follower {
         if (along > 0) [forward, rightward] = [f, r];
         else this.cameUp = true;
       } else if (away > half) [forward, rightward] = way;
+      }
+      return [forward, rightward];
+    };
+
+    // His blade cuts nothing before the take's does. Where the table waits for a cut, for him as for the take, and
+    // the take's blade goes slower than the slowest swing that cuts, his own is held: the wheel does not reach it
+    // out or in (a notch is a swing by itself), he does not run, and in a tick he walks the mouse moves neither
+    // the view nor that hand; in a tick he stands it moves them by no more than a share of that swing. The other
+    // hand is free. Once the take's blade swings, his is free too.
+    const bladeAt = him.hands[this.bladeHand].p;
+    const takeBladeMps = this.takeBlade ? Math.hypot(bladeAt[0] - this.takeBlade[0], bladeAt[1] - this.takeBlade[1], bladeAt[2] - this.takeBlade[2]) / this.world.tickSeconds : 0;
+    this.takeBlade = bladeAt;
+    // The take's swing frees his for as long as a hand is given the mouse ahead of its turn (aheadTicks): his swing
+    // comes a tick or two after the take's and is not cut short as the take's ends. A hand of his about to close or
+    // open is not held either.
+    this.swungAgo = takeBladeMps >= this.cutMps ? 0 : this.swungAgo + 1;
+    const bladeDue = takeInputs.grip[this.bladeHand] !== this.inner.closed[this.bladeHand] || soon.grip[this.bladeHand] !== this.inner.closed[this.bladeHand];
+    const held = this.cutStates.has(me.table.at) && me.table.at === him.table.at && this.swungAgo > PERSON.aheadTicks && !bladeDue;
+    // The most the mouse moves a held blade in a tick, in pixels: the share of the swing, over the longest arm.
+    const heldPx = (PERSON.heldBladeShare * this.cutMps * this.world.tickSeconds) / (n.handFarM + n.handSideM) / RAD / n.mouseDegreesPerPixel;
+
+    // The mouse: what is farthest off gets it this tick, the view or one hand.
+    const viewPx = [-wrap(viewYaw - myYaw) / n.mouseDegreesPerPixel, -(Math.min(n.pitchLimitDegrees, Math.max(-n.pitchLimitDegrees, look.pitchDeg)) - this.inner.pitchDeg) / n.mouseDegreesPerPixel];
+    const wants = HANDS.map((hand) => {
+      const { aim } = this.aimFor(hand, mine, myYaw, headUp, this.inner.pitchDeg, him.hands[hand].p);
+      const now = this.inner.aim[hand];
+      const px = [-(aim.yawDeg - now.yawDeg) / n.mouseDegreesPerPixel, -(aim.pitchDeg - now.pitchDeg) / n.mouseDegreesPerPixel];
+      const notches = held && hand === this.bladeHand ? 0 : Math.round((aim.reachM - now.reachM) / n.handWheelStepM);
+      // A hand about to close or open comes first.
+      const due = takeInputs.grip[hand] !== this.inner.closed[hand] || soon.grip[hand] !== this.inner.closed[hand];
+      return { hand, px, notches, far: Math.max(Math.abs(px[0]), Math.abs(px[1])) + Math.abs(notches) * 10 + (due ? 1e6 : 0) };
+    });
+    // A held blade: he walks first, and the mouse has the other hand alone in a tick he walks.
+    const heldWay = held ? wayOf(0) : null;
+    const heldWalks = heldWay !== null && (heldWay[0] !== 0 || heldWay[1] !== 0);
+    const viewFar = heldWalks ? 0 : Math.max(Math.abs(viewPx[0]), Math.abs(viewPx[1]));
+    const free = wants.find((want) => want.hand !== this.bladeHand) ?? wants[0];
+    const first = heldWalks ? free : wants[0].far >= wants[1].far ? wants[0] : wants[1];
+    const moved = (px: number[], slow = false): [number, number] => {
+      if (slow) {
+        const far = Math.hypot(px[0], px[1]);
+        const scale = far > heldPx ? heldPx / far : 1;
+        return [Math.trunc(px[0] * scale), Math.trunc(px[1] * scale)];
+      }
+      const most = Math.max(Math.abs(px[0]), Math.abs(px[1]));
+      const scale = most > cap ? cap / most : 1;
+      return [Math.round(px[0] * scale), Math.round(px[1] * scale)];
+    };
+    let turned = 0;
+    if (this.lacks.mouse) {
+      // No mouse: nothing turns and no hand is aimed.
+    } else if (first.far > viewFar && first.far >= 1) {
+      this.key(AIM_KEY[first.hand], true);
+      const [dx, dy] = moved(first.px, held && first.hand === this.bladeHand);
+      this.device.mouseMove(dx, dy);
+      const turn = Math.sign(first.notches) * Math.min(Math.abs(first.notches), PERSON.wheelNotchesPerTick);
+      // The wheel away from him reaches farther: a negative deltaY.
+      for (let k = 0; k < Math.abs(turn); k++) this.device.wheel(-Math.sign(turn));
+      this.key(AIM_KEY[first.hand], false);
+    } else {
+      for (const hand of HANDS) this.key(AIM_KEY[hand], false);
+      const [dx, dy] = heldWalks ? [0, 0] : moved(viewPx, held);
+      this.device.mouseMove(dx, dy);
+      turned = -dx * n.mouseDegreesPerPixel;
     }
+
+    // The buttons: a hand closes or opens at the tick the take's does, once the hand is where it can be.
+    if (!this.lacks.buttons) for (const hand of HANDS) if (takeInputs.grip[hand] !== this.inner.closed[hand]) this.device.press(BUTTON[hand]);
+
+    // The keys: by the one of the eight ways nearest to his way from where he faces, while he stands farther from
+    // the take's walker than half a step.
+    // Where the take's walker has come to a stand he walks on until he has come as far as it, or a step past it
+    // (his keys walk whole steps), and stands then: a list that stops a hair past a line has him past it too.
+    const [forward, rightward] = heldWay ?? wayOf(turned);
     for (const [code, f, r] of KEYS) this.key(code, (f !== 0 && f === forward) || (r !== 0 && r === rightward));
     if (forward !== 0 || rightward !== 0) this.lastWay = [forward, rightward];
-    this.key('ShiftLeft', away > PERSON.runBehindM || (takeInputs.move.run && away > half));
+    this.key('ShiftLeft', !held && (away > PERSON.runBehindM || (takeInputs.move.run && away > half)));
     return this.device.take();
   }
 }
