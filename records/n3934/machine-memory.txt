@@ -1,0 +1,3 @@
+The kernel's own lines (dmesg) of the two times a browser process was killed out of memory, 11:05 and 11:08 PM MT, Dec 10, 2026; cut to the words that say it (the process ids, the user id and the machine's own unit names taken out):
+Out of memory: Killed process (chrome), anon-rss 1221348 kB
+Out of memory: Killed process (chrome), anon-rss 1038280 kB

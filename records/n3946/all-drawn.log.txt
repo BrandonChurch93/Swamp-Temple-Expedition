@@ -1,0 +1,23 @@
+WHO: hands_builder
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 on agent/hands-all-drawn, with tests/hands/all-drawn.test.ts as it is committed after this run (sha256 a481c90148183515)
+COMMAND: TMPDIR=/dev/shm/hands-suite/tmp npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/all-drawn.test.ts
+RC: 0
+START: 11:23:28 PM MT; END: 11:23:31 PM MT, Dec 10, 2026 (from the clock)
+--- raw output (colour codes taken out) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/all-drawn.test.ts > the hands and the tools in the list the page is handed, over the whole route > holds every built part of the hands once, unflagged, with its file, in the list after each act of the outline, from the first state of the table to the last; a thing used up, in none
+the outline: 78 lists of its own, 53 states; with the states off it 97 lists, 72 states of the table's 72; 9 built parts in each (hands.main, hands.other, hands.machete, hands.sheath, hands.lantern, hands.beltHook, hands.postHook, hands.disc, hands.idol); lacking 0; the places the things had: machete found/hand/rides, lantern found/hand/rides, disc found/hand/down/done, idol found/hand
+
+stdout | tests/hands/all-drawn.test.ts > the hands and the tools in the list the page is handed, over the whole route > holds them at every preset the page can start from: the start, each unit, each set-back point and each state entered by its name; and the page's whole list holds each once, the fitted disc from the gate
+the presets: 25 lists, 19 states of the table; lacking 0
+the presets, the page's whole list of 15 folders' drawings: lacking 0; 15 of the 25 presets stand past a thing used up
+
+ ✓  others  tests/hands/all-drawn.test.ts (3 tests) 25ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  06:23:29
+   Duration  2.08s (transform 810ms, setup 0ms, import 1.88s, tests 25ms, environment 0ms)
+

@@ -1,0 +1,67 @@
+WHO: hands_builder
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 (branch agent/hands-route-emulator)
+COMMAND: HANDS_PAGE_TIER=rough HANDS_PAGE_DIST=/dev/shm/hands-suite/work/test-hands-route/dist npx vitest run tests/hands/zz-drawn-page.test.mjs -t "along the take" (the scratch out/work/hands/page/zz-drawn-page.test.mjs laid there for the run and moved out after it)
+RC: 0
+THE SITE: built by vite at this head's tree (84ce1ac3f and one new test file, no file of the site changed) by the run before, into /dev/shm/hands-suite/work/test-hands-route/dist
+BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 0; free disk: 169M
+START: 11:14:37 PM MT; END: 11:15:50 PM MT, Dec 10, 2026 (from the clock)
+TREE AT THE START (git status --short): ?? tests/hands/route-emulator.test.mjs 
+--- raw output (colour codes taken out; lines cut at 1500 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+capture, tier rough, device=desktop: the landing, tick 1: tick 1; the drawer's models: named 326, drawn 326, loading 0, failed 0 (of the hands' files 0); the nine: main 1/drawn, other 1/drawn, machete 1/drawn, sheath 1/drawn, lantern 1/drawn, beltHook 1/drawn, postHook 1/drawn, disc 1/drawn, idol 1/drawn
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+capture, tier rough, device=desktop: a second before the machete comes to the hand: tick 1706; the drawer's models: named 326, drawn 326, loading 0, failed 0 (of the hands' files 0); the nine: main 1/drawn, other 1/drawn, machete 1/drawn, sheath 1/drawn, lantern 1/drawn, beltHook 1/drawn, postHook 1/drawn, disc 1/drawn, idol 1/drawn
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+capture, tier rough, device=desktop: a second after the machete came to the hand: tick 1826; the drawer's models: named 326, drawn 326, loading 0, failed 0 (of the hands' files 0); the nine: main 1/drawn, other 1/drawn, machete 1/drawn, sheath 1/drawn, lantern 1/drawn, beltHook 1/drawn, postHook 1/drawn, disc 1/drawn, idol 1/drawn
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+capture, tier rough, device=desktop: a second before the lantern comes to the hand: tick 1957; the drawer's models: named 326, drawn 326, loading 0, failed 0 (of the hands' files 0); the nine: main 1/drawn, other 1/drawn, machete 1/drawn, sheath 1/drawn, lantern 1/drawn, beltHook 1/drawn, postHook 1/drawn, disc 1/drawn, idol 1/drawn
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+capture, tier rough, device=desktop: a second after the lantern came to the hand: tick 2077; the drawer's models: named 326, drawn 326, loading 0, failed 0 (of the hands' files 0); the nine: main 1/drawn, other 1/drawn, machete 1/drawn, sheath 1/drawn, lantern 1/drawn, beltHook 1/drawn, postHook 1/drawn, disc 1/drawn, idol 1/drawn
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+capture, tier rough, device=desktop: a second before the disc comes to the hand: tick 8350; the drawer's models: named 326, drawn 326, loading 0, failed 0 (of the hands' files 0); the nine: main 1/drawn, other 1/drawn, machete 1/drawn, sheath 1/drawn, lantern 1/drawn, beltHook 1/drawn, postHook 1/drawn, disc 1/drawn, idol 1/drawn
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+capture, tier rough, device=desktop: a second after the disc came to the hand: tick 8470; the drawer's models: named 326, drawn 326, loading 0, failed 0 (of the hands' files 0); the nine: main 1/drawn, other 1/drawn, machete 1/drawn, sheath 1/drawn, lantern 1/drawn, beltHook 1/drawn, postHook 1/drawn, disc 1/drawn, idol 1/drawn
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+capture, tier rough, device=desktop: a second before the idol comes to the hand: tick 34212; the drawer's models: named 321, drawn 321, loading 0, failed 0 (of the hands' files 0); the nine: main 1/drawn, other 1/drawn, machete 1/drawn, sheath 1/drawn, lantern 1/drawn, beltHook 1/drawn, postHook 1/drawn, disc 1/drawn, idol 1/drawn
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+capture, tier rough, device=desktop: a second after the idol came to the hand: tick 34332; the drawer's models: named 321, drawn 321, loading 0, failed 0 (of the hands' files 0); the nine: main 1/drawn, other 1/drawn, machete 1/drawn, sheath 1/drawn, lantern 1/drawn, beltHook 1/drawn, postHook 1/drawn, disc 1/drawn, idol 1/drawn
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+capture, tier rough, device=desktop: the end of the take: tick 41152; the drawer's models: named 321, drawn 321, loading 0, failed 0 (of the hands' files 0); the nine: main 1/drawn, other 1/drawn, machete 1/drawn, sheath 1/drawn, lantern 1/drawn, beltHook 1/drawn, postHook 1/drawn, disc 1/drawn, idol 1/drawn
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+capture: page errors 0; the things of the table: machete@1766 lantern@2017 disc@8410 idol@34272
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+SUM hands.main: named and drawn at 10 of 10 readings; named at 10
+SUM hands.other: named and drawn at 10 of 10 readings; named at 10
+SUM hands.machete: named and drawn at 10 of 10 readings; named at 10
+SUM hands.sheath: named and drawn at 10 of 10 readings; named at 10
+SUM hands.lantern: named and drawn at 10 of 10 readings; named at 10
+SUM hands.beltHook: named and drawn at 10 of 10 readings; named at 10
+SUM hands.postHook: named and drawn at 10 of 10 readings; named at 10
+SUM hands.disc: named and drawn at 10 of 10 readings; named at 10
+SUM hands.idol: named and drawn at 10 of 10 readings; named at 10
+
+ ✓  others  tests/hands/zz-drawn-page.test.mjs (2 tests | 1 skipped) 70070ms
+     ✓ along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end  69810ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  06:14:38
+   Duration  72.41s (transform 945ms, setup 0ms, import 2.15s, tests 70.07s, environment 0ms)
+
+--- the tree after, 11:15:50 PM MT ---
+?? tests/hands/route-emulator.test.mjs
+84ce1ac3fe0236814453c25856a3d290815c04e0

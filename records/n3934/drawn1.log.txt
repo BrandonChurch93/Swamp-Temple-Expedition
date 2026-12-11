@@ -1,0 +1,45 @@
+WHO: hands_builder
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 (branch agent/hands-route-emulator)
+COMMAND: HANDS_PAGE_DIST=/dev/shm/hands-suite/work/test-hands-route/dist npx vitest run tests/hands/zz-drawn-page.test.mjs (the scratch out/work/hands/page/zz-drawn-page.test.mjs laid there for the run and moved out after it)
+RC: 1
+THE SITE: built by vite at this head's tree (84ce1ac3f and one new test file, no file of the site changed) by the run before, into /dev/shm/hands-suite/work/test-hands-route/dist
+BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 4; free disk: 169M
+START: 11:02:26 PM MT; END: 11:05:56 PM MT, Dec 10, 2026 (from the clock)
+TREE AT THE START (git status --short): ?? tests/hands/route-emulator.test.mjs 
+--- raw output (colour codes taken out; lines cut at 1500 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > as a visitor opens it: the plain address, live
+live, the plain address: tick 28; the drawer's models: named 326, drawn 326, loading 0, failed 0 (of the hands' files 0); the nine: main 1/drawn, other 1/drawn, machete 1/drawn, sheath 1/drawn, lantern 1/drawn, beltHook 1/drawn, postHook 1/drawn, disc 1/drawn, idol 1/drawn
+
+stdout | tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > as a visitor opens it: the plain address, live
+live: mode live, tier [object Object], device "desktop"; page errors 0
+
+ ❯  others  tests/hands/zz-drawn-page.test.mjs (2 tests | 1 failed) 197237ms
+     ✓ as a visitor opens it: the plain address, live  107555ms
+     × along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end 85844ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  tests/hands/zz-drawn-page.test.mjs > the nine parts of the hands on the page at a desktop > along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end
+Error: page.evaluate: Target crashed 
+ ❯ tests/hands/zz-drawn-page.test.mjs:89:16
+     87|     await page.waitForFunction(() => Boolean(window.showcase && window…
+     88|     await page.evaluate((format) => window.showcase.setFormat(format),…
+     89|     await page.evaluate((t) => window.showcase.loadTake(t), { preset: …
+       |                ^
+     90|     for (const [tick, where] of stops) {
+     91|       let at = (await page.evaluate(() => window.showcase.state())).ti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  06:02:30
+   Duration  205.40s (transform 1.48s, setup 0ms, import 7.75s, tests 197.24s, environment 0ms)
+
+--- the tree after, 11:05:56 PM MT ---
+?? tests/hands/route-emulator.test.mjs
+84ce1ac3fe0236814453c25856a3d290815c04e0

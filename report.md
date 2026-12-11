@@ -2,6 +2,44 @@
 
 Written 6:31 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
+## The deputy's note n3946: a node case that the hands and the tools stand in the list handed to the page (written 11:24 PM MT, Dec 10, 2026, from the clock)
+
+Branch `agent/hands-all-drawn`, head `7cbd98d55f9606102c6f89a3aecc734c13219c13`, from main `84ce1ac3f`. One new file, `tests/hands/all-drawn.test.ts`; no source, no config key, no list touched. It bends no kit sentence and changes what no other test proves.
+
+- What ran: `TMPDIR=/dev/shm/hands-suite/tmp npx vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/hands/all-drawn.test.ts`; RC: 0; START: 11:23:28 PM MT; END: 11:23:31 PM MT, Dec 10, 2026 (from the clock). 1 file, 3 cases, 0 failed; the file's seconds MEASURED: 2.08 s in all (its cases 0.03 s). `records/n3946/all-drawn.log.txt`. Also `npx tsc --noEmit -p .` RC 0 and `node tools/parts.mjs --check` RC 0.
+- What it asks (MEASURED, from the log): the outline: 78 lists of its own, 53 states; with the states off it 97 lists, 72 states of the table's 72; 9 built parts in each (hands.main, hands.other, hands.machete, hands.sheath, hands.lantern, hands.beltHook, hands.postHook, hands.disc, hands.idol); lacking 0; the places the things had: machete found/hand/rides, lantern found/hand/rides, disc found/hand/down/done, idol found/hand.
+- the presets: 25 lists, 19 states of the table; lacking 0; the presets, the page's whole list of 15 folders' drawings: lacking 0; 15 of the 25 presets stand past a thing used up.
+- Red first, inside the first case: for each of the nine, a copy of the list with the part left out, with it twice, with it flagged a stand-in and with a file its row does not name is told; so are a thing in the hand told as waiting, a thing that waits not told, and a thing used up still handed in.
+- No gap found in `src/hands`. One thing to name: the note asks that the nine "stand in the list your unit's drawing hands the page"; the stone disc, once fitted (the table has it used up), has no place in the hands' part of the state and the hands hand none of it. From there the gate's drawing hands it in, in the hole of the door, under the hands' own part id (`src/scenes/gate/draw.ts`, by the lead's words in the deputy's note n3317). The case holds both sides: none of it in the hands' list where the table has it used up, and once in the page's whole list at every preset (15 of the 25 presets stand past the fitting).
+- NOT held by the case: where each thing lies (`src/hands/draw.test.ts`, `standing.test.ts`, `built.test.ts`), the ticks between two states (`tests/core/whole-take-draws.test.ts`), a thing lost (no act of the table alone loses one), and whether the page's drawer places the files: that is the page count of n3934, below, which rides with this hand-in.
+- New config numbers: none. The file is in neither list of the gate (`tests/QUICK-SET.txt`, `tests/SLOW-SET.txt`): the lists are the deputy's.
+- The route test of n3917 (`tests/hands/route-emulator.test.mjs`) waits, not committed: its first case (the disc fitted and turned home in a session of the emulator) ran green once, 153.4 s; its second (the way out with the idol) ran into the file's own bound of 25 minutes with nothing measured, so whether a walker in a headset gets out is still UNKNOWN.
+
+## The deputy's note n3934: whether the page at a desktop draws the hands and the tools (written 11:16 PM MT, Dec 10, 2026, from the clock)
+
+All nine: YES, MEASURED by code on the page, no picture asked for, saved or opened. The site: built by vite from the tree of main `84ce1ac3f` (branch `agent/hands-route-emulator` at that head, one new test file not committed, no file of the site changed).
+
+What is read: the page's own list (`window.showcase.testscene.parts()`: how many built models the list names of a part, and the ball its placed models fill in the drawer's scene, null where none is placed) and the drawer's count of models (`testscene.describe().modelsDrawn`: named, drawn, loading, failed). YES here means: the list names a model of the part and the drawer has it placed in its scene. It does NOT say the part is in the camera's view or how it looks: UNKNOWN by this reading.
+
+| part | live, the plain address (tick 28) | capture, tier rough, device=desktop, along the take | models named, each reading | stand-in pieces |
+|---|---|---|---|---|
+| `hands.main` | YES, 1 of 1 | YES, 10 of 10 | 1 | 0 |
+| `hands.other` | YES, 1 of 1 | YES, 10 of 10 | 1 | 0 |
+| `hands.machete` | YES, 1 of 1 | YES, 10 of 10 | 1 | 0 |
+| `hands.sheath` | YES, 1 of 1 | YES, 10 of 10 | 1 | 0 |
+| `hands.lantern` | YES, 1 of 1 | YES, 10 of 10 | 1 | 0 |
+| `hands.beltHook` | YES, 1 of 1 | YES, 10 of 10 | 1 | 0 |
+| `hands.postHook` | YES, 1 of 1 | YES, 10 of 10 | 1 | 0 |
+| `hands.disc` | YES, 1 of 1 | YES, 10 of 10 | 1 | 0 |
+| `hands.idol` | YES, 1 of 1 | YES, 10 of 10 | 1 | 0 |
+
+The readings of the capture page, in the take's order (the performer's whole take, made in node at this head, stepped by its own inputs): the landing, tick 1 (tick 1); a second before the machete comes to the hand (tick 1706); a second after the machete came to the hand (tick 1826); a second before the lantern comes to the hand (tick 1957); a second after the lantern came to the hand (tick 2077); a second before the disc comes to the hand (tick 8350); a second after the disc came to the hand (tick 8470); a second before the idol comes to the hand (tick 34212); a second after the idol came to the hand (tick 34332); the end of the take (tick 41152).
+
+- Live, the plain address as a visitor opens it (device desktop by the page's own info): the drawer's models named 326, drawn 326, loading 0, failed 0; page errors 0. `records/n3934/drawn1.log.txt`, RC 1 for its second case alone (below).
+- Capture along the take: named 326 and drawn 326 to the disc, 321 and 321 from the heart on; failed 0 at each of the 10 readings; page errors 0. `records/n3934/drawn3.log.txt`, RC 0, 11:14:37 to 11:15:50 PM MT.
+- NOT READ: the capture page at the tier the page takes for itself. Twice (`drawn1`, `drawn2`) the page was killed as the take was loaded, while the route test's own page ran beside it: the machine's memory, MEASURED (`records/n3934/machine-memory.txt`: the kernel's own lines, a browser process killed out of memory), not a fault of the page. Run alone at tier rough it read through. The live page at its own tier is read.
+- The scratch is `records/n3934/zz-drawn-page.drawn3.mjs.txt` (never committed to the repo); the rows are `records/n3934/drawn1.tsv` and `drawn3.tsv`.
+
 ## The deputy's note n3886: the case of the dropped words in the emulator, mended on its own branch (ruling (a) of the lead; written 9:55 PM MT, Dec 10, 2026, from the clock)
 
 THIS CHANGES WHAT A TEST PROVES: `tests/hands/dropped-emulator.test.mjs` held the far words at the height of his eyes; it now holds them `hands.build.wordsFarAboveEyesM` over that height, the tick's bound kept. It waits on its branch.

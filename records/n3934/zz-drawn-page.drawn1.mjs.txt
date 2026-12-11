@@ -1,0 +1,100 @@
+// A scratch, never committed (the deputy's note n3934 of Dec 10, 2026, 10:57 PM MT): whether the page at a
+// desktop has each of the nine parts of the hands' folder among the things it draws when it should be. Read by
+// code from the page's own list (window.showcase.testscene.parts(): how many built models the list names of a
+// part, and the ball its placed models fill, null where none is drawn) and from the drawer's own count of
+// models (testscene.describe().modelsDrawn). No picture is asked for, saved or opened.
+import { writeFileSync } from 'node:fs';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { serveDist } from '../../tools/lib/serve.mjs';
+import { buildOf as performBuild } from '../../src/perform/numbers.ts';
+import { worldOf } from '../../src/perform/perform-node.ts';
+import { perform } from '../../src/perform/take.ts';
+
+const config = readConfig();
+const dir = process.env.HANDS_PAGE_DIST;
+const TEST_MS = 1500000;
+const SMALLER = 8;
+const small = { width: Math.round(config.formats.preview.width / SMALLER), height: Math.round(config.formats.preview.height / SMALLER) };
+const hz = config.clock.tickHz;
+const world = worldOf(rootPath());
+const tools = world.table.tools;
+const NINE = JSON.parse(await import('node:fs').then((fs) => fs.readFileSync(rootPath('src', 'hands', 'parts.json'), 'utf8'))).parts.filter((p) => p.state === 'built').map((p) => p.id);
+let server;
+let launched;
+const rows = [];
+
+const read = async (page, where) => {
+  // The files on their way are waited for: the list is laid again until none is loading.
+  await page.waitForFunction(() => { const m = window.showcase.testscene.describe().modelsDrawn; return m && m.loading === 0; }, null, { timeout: TEST_MS, polling: 250 });
+  const got = await page.evaluate(() => ({ parts: window.showcase.testscene.parts(), models: window.showcase.testscene.describe().modelsDrawn, tick: window.showcase.state().tick, info: window.showcase.info() }));
+  const failed = got.models.failed.filter((f) => /hands\//.test(f.file));
+  for (const id of NINE) {
+    const p = got.parts.find((x) => x.part === id);
+    rows.push({ where, tick: got.tick, part: id, models: p ? p.models : 0, pieces: p ? p.pieces : 0, flagged: p ? p.flaggedModels : 0, drawn: Boolean(p && p.ball), radiusM: p && p.ball ? p.ball.radiusM : null });
+  }
+  console.log(`${where}: tick ${got.tick}; the drawer's models: named ${got.models.named}, drawn ${got.models.drawn}, loading ${got.models.loading}, failed ${got.models.failed.length} (of the hands' files ${failed.length}${failed.length ? `: ${JSON.stringify(failed).slice(0, 300)}` : ''}); the nine: ${NINE.map((id) => { const r = rows.find((x) => x.where === where && x.part === id); return `${id.split('.')[1]} ${r.models}/${r.drawn ? 'drawn' : 'NOT'}`; }).join(', ')}`);
+  return got;
+};
+
+beforeAll(async () => {
+  server = await serveDist({ dir });
+  launched = await launchBrowser();
+}, TEST_MS);
+afterAll(async () => {
+  writeFileSync(rootPath('out', 'work', 'hands', 'page', 'records', 'drawn-page.tsv'), `where\ttick\tpart\tmodels named\tstand-in pieces\tflagged models\tdrawn (a ball)\tball radius m\n${rows.map((r) => [r.where, r.tick, r.part, r.models, r.pieces, r.flagged, r.drawn ? 'yes' : 'no', r.radiusM === null ? '' : r.radiusM.toFixed(3)].join('\t')).join('\n')}\n`);
+  await launched?.browser.close().catch(() => undefined);
+  await server?.close();
+}, TEST_MS);
+
+describe('the nine parts of the hands on the page at a desktop', () => {
+  it('as a visitor opens it: the plain address, live', async () => {
+    const opened = await openPage(launched.browser, small);
+    opened.context.setDefaultTimeout(TEST_MS);
+    const said = [];
+    opened.page.on('pageerror', (e) => said.push(String(e.message)));
+    await opened.page.goto(server.url, { waitUntil: 'load' });
+    await opened.page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+    await opened.page.evaluate(() => window.showcase.ready);
+    const got = await read(opened.page, 'live, the plain address');
+    console.log(`live: mode ${got.info.mode}, tier ${got.info.tier}, device ${JSON.stringify(got.info.world?.device?.kind ?? got.info.world?.device?.name ?? null)}; page errors ${said.length}${said.length ? `: ${said[0].slice(0, 200)}` : ''}`);
+    await opened.context.close();
+    expect(rows.length).toBe(NINE.length);
+  }, TEST_MS);
+
+  it('along the take, stepped at a desktop: the landing, each thing as it comes to the hand, the end', async () => {
+    const first = {};
+    const before = {};
+    const performed = perform(world, performBuild(world).wholeTake, world.sources.config.seed, (was, inputs, state) => {
+      for (const t of tools) {
+        const now = String(state.walker.table.tools[t.id]);
+        if (first[t.id] === undefined && before[t.id] !== undefined && before[t.id] !== 'hand' && now === 'hand') first[t.id] = state.tick;
+        before[t.id] = now;
+      }
+    });
+    const take = performed.take.take;
+    const stops = [[1, 'the landing, tick 1']];
+    for (const t of tools) if (first[t.id] !== undefined) { stops.push([first[t.id] - hz, `a second before the ${t.id} comes to the hand`]); stops.push([first[t.id] + hz, `a second after the ${t.id} came to the hand`]); }
+    stops.push([performed.played.ticks, 'the end of the take']);
+    stops.sort((a, b) => a[0] - b[0]);
+    const opened = await openPage(launched.browser, small);
+    opened.context.setDefaultTimeout(TEST_MS);
+    const { page } = opened;
+    const said = [];
+    page.on('pageerror', (e) => said.push(String(e.message)));
+    await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', scene: 'world', device: 'desktop' }).toString()}`, { waitUntil: 'load' });
+    await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+    await page.evaluate((format) => window.showcase.setFormat(format), small);
+    await page.evaluate((t) => window.showcase.loadTake(t), { preset: take.preset, seed: take.seed, inputs: take.inputs });
+    for (const [tick, where] of stops) {
+      let at = (await page.evaluate(() => window.showcase.state())).tick;
+      for (let left = tick - at; left > 0; left -= hz * 60) await page.evaluate((t) => window.showcase.step(t), Math.min(left, hz * 60));
+      const got = await read(page, `capture, device=desktop: ${where}`);
+      at = got.tick;
+    }
+    console.log(`capture: page errors ${said.length}${said.length ? `: ${said[0].slice(0, 200)}` : ''}; the things of the table: ${tools.map((t) => `${t.id}@${first[t.id] ?? '-'}`).join(' ')}`);
+    await opened.context.close();
+    for (const id of NINE) console.log(`SUM ${id}: named and drawn at ${rows.filter((r) => r.part === id && r.models > 0 && r.drawn).length} of ${rows.filter((r) => r.part === id).length} readings; named at ${rows.filter((r) => r.part === id && r.models > 0).length}`);
+  }, TEST_MS);
+});
