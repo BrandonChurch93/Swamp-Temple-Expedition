@@ -1,0 +1,48 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-loading-first-frame, HEAD 0ac533d72242bb1af513e72784df0a344544fc52
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:32:00 PM MT, Dec 10; ended 8:33:12 PM MT, Dec 10
+what: n3879 2: the built site of agent/core-loading-first-frame 0ac533d72 (Y-first-3-build), a top page 160 x 90 at the plain address: does the loading line still stand when the world is ready, and go with the first frame the display hands out after that. No screenshot, no picture.
+command: node ../scratch/page-first-frame.mjs /dev/shm/play-dist 160 90
+rc 1
+--- output, raw ---
+[1.78 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 90
+[2.27 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:39279/ (the plain address)
+[34.09 s] ready: {"mode":"live","frames":12,"callbacks":15,"hidden":true,"goneAlready":true,"shownAtFirst":true}
+[34.09 s] HELD   the world is ready on the plain address, mode live: {"mode":"live","frames":12,"callbacks":15,"hidden":true,"goneAlready":true,"shownAtFirst":true}
+[34.09 s] HELD   the line stood in the page before the scripts, not hidden
+[34.09 s] FAILED at the turn the world is ready the line still stands: {"hidden":true}
+[34.60 s]   0.5 s after ready: line gone, the display's frames since ready 1, tick 32
+[34.60 s] HELD   the line goes
+[34.60 s] the line went -0.00 s after ready, at the display's frame 12; at ready the count stood at 12
+[34.60 s] FAILED the line goes with the first frame the display hands out after ready, not before and not later: {"atReady":12,"atGone":12}
+[34.61 s] HELD   gone, it takes no room in the page: {"hidden":true,"display":"none","w":0,"h":0}
+[69.90 s] the page's own info(): {"mode":"live","shown":{"frames":10,"width":160,"height":90,"gathered":9,"rest":0,"whole":0,"refused":0,"lost":0}}
+[69.90 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 436
+[69.90 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[69.90 s] CHECKS FAILED: 2: at the turn the world is ready the line still stands | the line goes with the first frame the display hands out after ready, not before and not later
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-loading-first-frame, HEAD 0ac533d72242bb1af513e72784df0a344544fc52
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:34:26 PM MT, Dec 10; ended 8:36:44 PM MT, Dec 10
+what: the same site, the harness mended: the first block's ready was noted when the harness's own asking was answered, which is later than the turn the world was ready in; here the harness hooks the promise the moment the engine lays it on window.showcase, and lists when each of the display's frames came after it
+command: node ../scratch/page-first-frame.mjs /dev/shm/play-dist 160 90
+rc 0
+--- output, raw ---
+[1.88 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 90
+[2.40 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:38105/ (the plain address)
+[73.72 s] ready: {"mode":"live","framesAtReady":11,"framesNow":12,"hidden":false,"goneAlready":false,"shownAtFirst":true,"heardAfterMs":631}
+[73.72 s] HELD   the world is ready on the plain address, mode live: {"mode":"live","framesAtReady":11,"framesNow":12,"hidden":false,"goneAlready":false,"shownAtFirst":true,"heardAfterMs":631}
+[73.72 s] HELD   the line stood in the page before the scripts, not hidden
+[73.72 s] HELD   at the turn the world is ready the line still stands: {"hidden":false}
+[74.02 s] HELD   the line goes
+[74.02 s] the line went 0.62 s after ready, at the display's frame 12; at ready the count stood at 11
+[74.02 s] HELD   the line goes with the first frame the display hands out after ready, not before and not later: {"atReady":11,"atGone":12}
+[74.03 s] HELD   gone, it takes no room in the page: {"hidden":true,"display":"none","w":0,"h":0}
+[134.06 s] the display's frames after ready, ms after it, in order: 2 633 4299 6553 8591 10597 12709 14962 17213 19268 21296 23346 25408 27488 29756 31833 33973 36219 38470 40705 42911 45220 47330 49642 51846 54082 56360 58564 60817; 29 in all so far; tick 137
+[134.06 s] the longest wait between two of them: 3666 ms, before the frame number 3 after ready
+[134.06 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 436
+[134.06 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[134.06 s] EVERY CHECK HELD
+--- end of output ---

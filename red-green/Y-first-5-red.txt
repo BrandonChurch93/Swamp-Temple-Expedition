@@ -1,0 +1,170 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-loading-first-frame, HEAD 2ffb5770f982d40e998ae797ceb93b1985545948
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:38:35 PM MT, Dec 10; ended 8:38:36 PM MT, Dec 10
+what: n3879 2, second step: the case with the drawing side's mark, on the source as it stood (first frame after ready alone): red is expected
+command: npx vitest run tests/core/loading-first-frame.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/loading-first-frame.test.ts (7 tests | 4 failed) 13ms
+     ✓ stays while the world is not ready, and asks the display for nothing yet 2ms
+     ✓ stays when the world is ready until the display hands out the next frame, and goes with that one 1ms
+     ✓ goes at once where the world fails: no frame is waited for 1ms
+     × stays through the frames after ready at which the drawing side has not caught up, and goes with the first at which it has 6ms
+     × asks the drawing side by one fence laid at the mark: no while it is not passed, yes once it is, and nothing after 1ms
+     × never waits on a drawing side that cannot answer: none, one that gives no fence, one that is lost 1ms
+     × is laid under the line by the page's start at a person's page, with the display's own frames and the canvas's own drawing side 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/loading-first-frame.test.ts > the loading line and the first frame after ready > stays through the frames after ready at which the drawing side has not caught up, and goes with the first at which it has
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/core/loading-first-frame.test.ts:110:19
+    108|     tell();
+    109|     await settle();
+    110|     expect(marks).toBe(1);
+       |                   ^
+    111|     expect(asked).toBe(0);
+    112|     for (let i = 1; i <= 3; i += 1) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |others| tests/core/loading-first-frame.test.ts > the loading line and the first frame after ready > asks the drawing side by one fence laid at the mark: no while it is not passed, yes once it is, and nothing after
+TypeError: drawnThroughMark is not a function
+ ❯ tests/core/loading-first-frame.test.ts:152:21
+    150|   it('asks the drawing side by one fence laid at the mark: no while it…
+    151|     const s = side();
+    152|     const through = drawnThroughMark(s.gl);
+       |                     ^
+    153|     expect(s.counts).toEqual({ fences: 1, flushes: 1, asked: 0, delete…
+    154|     expect(through()).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |others| tests/core/loading-first-frame.test.ts > the loading line and the first frame after ready > never waits on a drawing side that cannot answer: none, one that gives no fence, one that is lost
+TypeError: drawnThroughMark is not a function
+ ❯ tests/core/loading-first-frame.test.ts:167:12
+    165|
+    166|   it('never waits on a drawing side that cannot answer: none, one that…
+    167|     expect(drawnThroughMark(null)()).toBe(true);
+       |            ^
+    168|     const none = side({ noFence: true });
+    169|     expect(drawnThroughMark(none.gl)()).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |others| tests/core/loading-first-frame.test.ts > the loading line and the first frame after ready > is laid under the line by the page's start at a person's page, with the display's own frames and the canvas's own drawing side
+AssertionError: expected '// The page\'s start (kit/05-ARCHITEC…' to match /import \{[^}]*\bdrawnThroughM…/capture\
+
+- Expected:
+/import \{[^}]*\bdrawnThroughMark\b[^}]*\} from '\.\/capture\/loading\.ts'/
+
++ Received:
+"// The page's start (kit/05-ARCHITECTURE.md, The config; Modes). The whole config is checked when the site
+// is built, and a config that fails its startup check builds no site (vite.config.ts). The page carries
+// the cut of it that it reads (src/core/page-config.ts) and reads it strictly: a key that is not there
+// is a loud failure on the page, never a silent undefined.
+import { build, page } from 'virtual:showcase-facts';
+import { LOADING_ID, firstFrameAfter, loadingShown } from './capture/loading.ts';
+import { strict } from './core/page-config.ts';
+
+function fail(text: string): never {
+  const notice = document.getElementById('notice');
+  if (notice) {
+    notice.hidden = false;
+    notice.textContent = text;
+  }
+  throw new Error(text);
+}
+
+/** Words for the visitor that name no fault: they stand in the notice until `null` takes them away. A fault's words are never taken away. */
+let told: string | null = null;
+function tell(text: string | null): void {
+  const notice = document.getElementById('notice');
+  if (!notice) return;
+  if (text !== null) {
+    told = text;
+    notice.hidden = false;
+    notice.textContent = text;
+  } else if (told !== null && notice.textContent === told) {
+    told = null;
+    notice.hidden = true;
+    notice.textContent = '';
+  }
+}
+
+/** The loading line of index.html goes: the first frame after the world is ready has come, or the world has failed, or this is no person's page (./capture/loading.ts). */
+function loaded(): void {
+  const line = document.getElementById(LOADING_ID);
+  if (line) line.hidden = true;
+}
+if (!loadingShown(location.search)) loaded();
+
+async function start(): Promise<void> {
+  const config = strict(page.config);
+  for (const w of page.warnings) console.warn(`config: ${w.code}: ${w.message}`);
+  const { startShowcase } = await import('./capture/interface.ts');
+  await startShowcase({
+    config,
+    page,
+    build,
+    fail,
+    tell,
+    // The heavy test scene of Phase 0 stands in for the world. This is the only place that imports it.
+    loadStandIn: async (seed) => {
+      const { createTestScene, TESTSCENE_DIAGNOSTICS } = await import('./testscene/index.ts');
+      const scene = createTestScene(seed, { fovDegrees: config.formats.captureFovDegrees, eyeHeightM: config.walk.eyeHeightM });
+      return { scene, diagnostics: TESTSCENE_DIAGNOSTICS };
+    },
+    // The one state of the world, through the seam of src/capture/world.ts.
+    loadWorld: async () => (await import('./capture/walked.ts')).loadWorld(config),
+  });
+  const ready = (window as unknown as { showcase?: { ready?: Promise<unknown> } }).showcase?.ready;
+  // At a person's page the line stays until the display hands out the first frame after the world is ready
+  // (./capture/loading.ts): ready is told, and the first frame after it may be long in coming. A world that
+  // fails takes the line away at once. Elsewhere the line went at the start already.
+  if (ready && loadingShown(location.search)) firstFrameAfter(ready, (then) => { requestAnimationFrame(() => then()); }).then(loaded, loaded);
+  else if (ready) ready.then(loaded, loaded);
+  else loaded();
+}
+
+start().catch((e: unknown) => {
+  loaded();
+  // A helper command waits on window.showcase.ready: a failed start must reject it, never hang it.
+  const w = window as unknown as { showcase?: { ready: Promise<unknown> } };
+  if (!w.showcase || !w.showcase.ready) {
+    const ready = Promise.reject(e instanceof Error ? e : new Error(String(e)));
+    ready.catch(() => undefined);
+    w.showcase = { ready };
+  }
+  const notice = document.getElementById('notice');
+  if (notice && notice.hidden) {
+    notice.hidden = false;
+    notice.textContent = `Swamp Temple Expedition cannot start. ${e instanceof Error ? e.message : String(e)}`;
+  }
+  console.error(e);
+});
+"
+
+ ❯ tests/core/loading-first-frame.test.ts:186:18
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  03:38:36
+   Duration  270ms (transform 50ms, setup 0ms, import 64ms, tests 13ms, environment 0ms)
+
+--- end of output ---

@@ -1,0 +1,28 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-loading-first-frame, HEAD 394407a53b0daa6c7e305414dc5c13c055943ad2
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:39:36 PM MT, Dec 10; ended 8:41:48 PM MT, Dec 10
+what: n3879 2, second step: the built site of agent/core-loading-first-frame 394407a53 (Y-first-7-build), a top page 160 x 90 at the plain address: the line stands at ready, goes with a frame after it at which the drawing side has caught up (one pixel read back at its going, timed), and the page does not stand long after. No screenshot, no picture.
+command: node ../scratch/page-first-frame.mjs /dev/shm/play-dist 160 90
+rc 1
+--- output, raw ---
+[1.59 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 90
+[2.04 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:38539/ (the plain address)
+[33.34 s] ready: {"mode":"live","framesAtReady":8,"framesNow":9,"hidden":false,"goneAlready":false,"shownAtFirst":true,"heardAfterMs":21139}
+[33.34 s] HELD   the world is ready on the plain address, mode live: {"mode":"live","framesAtReady":8,"framesNow":9,"hidden":false,"goneAlready":false,"shownAtFirst":true,"heardAfterMs":21139}
+[33.34 s] HELD   the line stood in the page before the scripts, not hidden
+[33.34 s] HELD   at the turn the world is ready the line still stands: {"hidden":false}
+[68.54 s] HELD   the line goes
+[68.54 s] the line went 21.19 s after ready, at the display's frame 10; at ready the count stood at 8
+[68.54 s] HELD   the line goes with a frame the display hands out after ready, not before: {"atReady":8,"atGone":10}
+[68.54 s] one pixel read back at the line's going waited 35150 ms (the context's error after it: 0)
+[68.54 s] FAILED at the line's going the drawing side is not far behind: one pixel read back waits less than 6 s (a steady frame is 2.2 s): 35149.89999997616
+[68.61 s] HELD   gone, it takes no room in the page: {"hidden":true,"display":"none","w":0,"h":0}
+[128.63 s] the display's frames after ready, ms after it, in order: 3 21140 56345 56414 58635 61120 63594 65937 68117 70283 72471 74762 76946 79162 81363 83658 85864 88079 90318 92476 94696 96774 99039 101243 103362 105457 107559 109725 111884 114014 116215; 31 in all so far; tick 141
+[128.63 s] the longest wait between two of them: 35205 ms, before the frame number 3 after ready
+[128.63 s] after the line went (21187 ms after ready): 29 frames, the waits between them 35158 69 2221 2485 2474 2343 2180 2166 2188 2291 2184 2216 2201 2295 2206 2215 2239 2158 2220 2078 2265 2204 2119 2095 2102 2166 2159 2130 2201; median 2201 ms, longest 35158 ms
+[128.63 s] FAILED after the line went the page does not stand long: no wait between two of the display's frames is over 3 times the median: {"frames":29,"median":2201,"longest":35158}
+[128.63 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 436
+[128.63 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[128.63 s] CHECKS FAILED: 2: at the line's going the drawing side is not far behind: one pixel read back waits less than 6 s (a steady frame is 2.2 s) | after the line went the page does not stand long: no wait between two of the display's frames is over 3 times the median
+--- end of output ---

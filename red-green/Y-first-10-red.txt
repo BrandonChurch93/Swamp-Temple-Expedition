@@ -1,0 +1,75 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-loading-first-frame, HEAD 9fad158601e41e4d245ec6bd68612b3e66c54799
+tree against that head (git status --short, whole; nothing listed = equal):  M tests/core/loading-first-frame.test.ts;?? node_modules;?? references;
+when: started 9:25:45 PM MT, Dec 10; ended 9:25:46 PM MT, Dec 10
+what: n3879 2, the loading line's hold, after the frame-by-frame measurement (Y-first-9-diag): my own new case tests/core/loading-first-frame.test.ts as now written (the mark laid at the second frame after ready) against this branch's source as it was (the mark laid at ready): expected RED.
+command: npx vitest run tests/core/loading-first-frame.test.ts
+rc 1
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ❯ |others| tests/core/loading-first-frame.test.ts (7 tests | 2 failed) 15ms
+     ✓ stays while the world is not ready, and asks the display for nothing yet 2ms
+     × stays when the world is ready through the frame the world is first drawn in and the one the mark is laid in, and goes with the next where nothing is waited on 8ms
+     ✓ goes at once where the world fails: no frame is waited for 1ms
+     × lays the mark at the second frame after ready, never before, and stays through the frames at which it is not passed; it goes with the first at which it is 1ms
+     ✓ asks the drawing side by one fence laid at the mark: no while it is not passed, yes once it is, and nothing after 1ms
+     ✓ never waits on a drawing side that cannot answer: none, one that gives no fence, one that is lost 1ms
+     ✓ is laid under the line by the page's start at a person's page, with the display's own frames and the canvas's own drawing side 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/core/loading-first-frame.test.ts > the loading line and the first frame after ready > stays when the world is ready through the frame the world is first drawn in and the one the mark is laid in, and goes with the next where nothing is waited on
+AssertionError: expected [ 1, 1 ] to deeply equal [ 2, +0 ]
+
+- Expected
++ Received
+
+  [
+-   2,
+-   0,
++   1,
++   1,
+  ]
+
+ ❯ tests/core/loading-first-frame.test.ts:80:31
+     78|     d.frame();
+     79|     await settle();
+     80|     expect([d.asked(), gone]).toEqual([2, 0]);
+       |                               ^
+     81|     // The second: the mark is laid. The line stands.
+     82|     d.frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |others| tests/core/loading-first-frame.test.ts > the loading line and the first frame after ready > lays the mark at the second frame after ready, never before, and stays through the frames at which it is not passed; it goes with the first at which it is
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    0,
+    0,
+  ]
+
+ ❯ tests/core/loading-first-frame.test.ts:124:34
+    122|     await settle();
+    123|     // Ready alone lays no mark: what the first frame after it asks of…
+    124|     expect([marks, asked, gone]).toEqual([0, 0, 0]);
+       |                                  ^
+    125|     d.frame();
+    126|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  04:25:46
+   Duration  256ms (transform 47ms, setup 0ms, import 59ms, tests 15ms, environment 0ms)
+
+--- end of output ---

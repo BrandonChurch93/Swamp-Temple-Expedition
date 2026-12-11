@@ -1,0 +1,51 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-loading-first-frame, HEAD 6a7e46876ef3e71f9d07747c5984f43fa962b4e2
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/loading.ts; M src/main.ts;?? node_modules;?? references;
+when: started 8:30:38 PM MT, Dec 10; ended 8:30:40 PM MT, Dec 10
+what: n3879 2: the change in the tree (src/capture/loading.ts, src/main.ts), not committed yet: the new case, the loading case as it stood, and the cases beside them
+command: npx vitest run tests/core/loading-first-frame.test.ts tests/core/loading.test.ts tests/core/no-wall-clock.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/loading.test.ts (4 tests) 5ms
+ ✓ |others| tests/core/loading-first-frame.test.ts (4 tests) 7ms
+ ✓ |others| tests/core/no-wall-clock.test.ts (1 test) 55ms
+
+ Test Files  3 passed (3)
+      Tests  9 passed (9)
+   Start at  03:30:39
+   Duration  360ms (transform 217ms, setup 0ms, import 316ms, tests 66ms, environment 0ms)
+
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-loading-first-frame, HEAD 6a7e46876ef3e71f9d07747c5984f43fa962b4e2
+tree against that head (git status --short, whole; nothing listed = equal):  M src/capture/loading.ts; M src/main.ts;?? node_modules;?? references;
+when: started 8:30:40 PM MT, Dec 10; ended 8:30:42 PM MT, Dec 10
+what: the types
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-loading-first-frame, HEAD 0ac533d72242bb1af513e72784df0a344544fc52
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:31:39 PM MT, Dec 10; ended 8:31:40 PM MT, Dec 10
+what: the same on the committed head 0ac533d72: the new case, the loading case as it stood (unchanged), no-wall-clock
+command: npx vitest run tests/core/loading-first-frame.test.ts tests/core/loading.test.ts tests/core/no-wall-clock.test.ts
+rc 0
+--- output, raw ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/wt-play
+
+ ✓ |others| tests/core/loading.test.ts (4 tests) 6ms
+ ✓ |others| tests/core/loading-first-frame.test.ts (4 tests) 6ms
+ ✓ |others| tests/core/no-wall-clock.test.ts (1 test) 49ms
+
+ Test Files  3 passed (3)
+      Tests  9 passed (9)
+   Start at  03:31:40
+   Duration  307ms (transform 167ms, setup 0ms, import 210ms, tests 62ms, environment 0ms)
+
+--- end of output ---

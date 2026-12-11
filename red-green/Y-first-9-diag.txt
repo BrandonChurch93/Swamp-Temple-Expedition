@@ -1,0 +1,37 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-loading-first-frame, HEAD 394407a53b0daa6c7e305414dc5c13c055943ad2
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:43:48 PM MT, Dec 10; ended 8:46:00 PM MT, Dec 10
+what: n3879 2, a measuring run: the built site of agent/core-loading-first-frame 394407a53 (Y-first-7-build), a top page 160 x 90 at the plain address: which of the display's frames after ready the drawing side is long over (a fence of the harness's own after each frame, asked every 200 ms), and what each frame asked of WebGL. No screenshot, no picture.
+command: node ../scratch/page-first-frame-diag.mjs /dev/shm/play-dist 160 90 100
+rc 0
+--- output, raw ---
+[0.67 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 90
+[0.90 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:37423/ (the plain address)
+[30.79 s] the world is ready (noted inside the page in the turn it was told)
+[130.83 s] ready was told after the display's frame 5; the loading line went 23354 ms after ready, in frame 7; 37 frames in all; tick 141
+[130.83 s] each of the display's frames (all times in ms after ready): frame / came / script ms / WebGL calls / draws / pictures up / buffers up / programs / its fence passed / in frame / waited ms for that / the fence before it passed when it came
+[130.83 s]   frame   1       -4974     16     524     25     2      0    1     -3558    1    1400  -
+[130.83 s]   frame   2       -3558     20     463     25     1      0    0     -2504    4    1034  yes
+[130.83 s]   frame   3       -3520     10     449     25     0      0    0     -2504    4    1006  NO
+[130.83 s]   frame   4       -3475    966    6272    166     0    294    4         0    5    2510  NO
+[130.83 s]   frame   5       -2504     16    2793    166     0      0    0         1    5    2489  NO
+[130.83 s]   frame   6 R         1  23299   73348   1391   204   2614   77     57622    7   34322  yes
+[130.83 s]   frame   7  L    23303     51   27575   1391    12      0    0     59974    8   36621  NO
+[130.83 s]   frame   8       57622     86   27232   1391    12      0    0     62263    9    4555  NO
+[130.83 s]   frame   9       59974     78   27181   1389    12      0    0     64510   10    4458  NO
+[130.83 s]   frame  10       62263     53   27181   1389    12      0    0     66708   11    4392  NO
+[130.83 s]   frame  11       64510     61   27181   1389    12      0    0     68868   12    4297  NO
+[130.83 s]   frame  12       66708     58   27181   1389    12      0    0     71106   13    4340  NO
+[130.83 s]   frame  13       68868     50   27181   1389    12      0    0     73361   14    4443  NO
+[130.83 s]   frame  14       71106     54   27181   1389    12      0    0     75674   15    4514  NO
+[130.83 s]   frame  15       73361     54   27181   1389    12      0    0     77851   16    4437  NO
+[130.83 s]   frame  16       75674     49   27181   1389    12      0    0     80031   17    4308  NO
+[130.83 s]   frame  17       77851     46   27181   1389    12      0    0     82217   18    4319  NO
+[130.83 s]   frame  18       80031     68   27181   1389    12      0    0     84368   19    4269  NO
+[130.83 s]   frame  19       82217     55   27181   1389    12      0    0     86643   20    4371  NO
+[130.83 s] (R: the first frame after ready. L: the frame the loading line went in.)
+[130.83 s] from the 7th frame after ready on: 26 frames, the fence of the frame before was passed when the frame came in 0 of them
+[130.83 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 436
+[130.83 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+--- end of output ---
