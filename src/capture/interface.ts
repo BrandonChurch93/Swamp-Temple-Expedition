@@ -72,6 +72,8 @@ export interface StartOptions {
   fail(text: string): never;
   /** Words for the visitor that name no fault, shown on the page until `null` takes them away. Where the page gives none, they go to the console. */
   tell?(text: string | null): void;
+  /** What happened in a tick of the visitor's walk or of a take that is played (the run's events of that tick), for the page's sound (./cue-sound.ts). Called only where something happened. */
+  happened?(events: readonly unknown[]): void;
   /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
   loadStandIn(seed: number): Promise<{ scene: StandInScene; diagnostics: readonly string[] }>;
   /** The seam to the one state (./world.ts), or null where the page has none to hand over yet. */
@@ -611,6 +613,15 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         const words = handed.loaded || run === null || document.getElementById('keys')?.hidden !== false ? null : watch.after(run.state, run.tick, config.clock.tickHz);
         hint.textContent = words ?? '';
         hint.hidden = words === null;
+      });
+    }
+    // What happened in the tick just made goes to the page, for its sound (./cue-sound.ts): read from the run, after
+    // the tick, and nothing is written.
+    if (visitorMode && o.happened) {
+      clock.onTick(() => {
+        if (run === null) return;
+        const events = run.eventsAt(run.tick);
+        if (events.length) o.happened!(events);
       });
     }
     if (visitorMode) {

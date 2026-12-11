@@ -330,6 +330,11 @@ export class WorldRun<S, I> {
     return state;
   }
 
+  /** What happened in one tick, as it was kept when the tick was made; nothing for a tick in which nothing happened. */
+  eventsAt(tick: number): readonly unknown[] {
+    return this.happened.get(tick) ?? [];
+  }
+
   /** What happened in the ticks made so far, each with its tick, in tick order. */
   events(): { tick: number; event: unknown }[] {
     const out: { tick: number; event: unknown }[] = [];
