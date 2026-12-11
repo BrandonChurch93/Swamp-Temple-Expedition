@@ -131,3 +131,27 @@ agent/core-cue-sound, local at the time of writing, not pushed, not handed in. T
 An earlier log U-cue-1-red (not copied here) is a false red: the sparse tree out/work/wt-part cannot load the test's files.
 
 NOT RUN at the time of writing: the quick list, the page file whole, the site, the take on the player's head. The voice (src/capture/cue-voice.ts) is reached by no case: UNRUN. A loop plays once, as a shot does: the loop rule is owed.
+
+## 9. The sound at a cue: the hand-in (n4120, n4122, n4133, n4137), added 7:54 AM MT, Dec 11
+
+Head: agent/core-cue-sound 8355b03f4746046a49ab2b398654dd88eafd299d, pushed; tree 7cfa95b31c3ee6b72e713a3cdd47933d1cbfe9a1. Main 8fe9fadfb6477d33cfddfa825007d47a28b8704d is merged in (never rebased). Against main: 7 files, 371 lines in, 0 out.
+
+- src/capture/cue-sound.ts 88 in: reads the index (audio/packs.json) in the packer's one form; gives the slice a cue plays; takes of one cue in turn.
+- src/capture/cue-voice.ts 45 in: asks for the pack under audio/ and plays the slice; reached by no case (it needs a device and a pack).
+- src/capture/interface.ts 11 in, src/capture/world.ts 5 in, src/main.ts 27 in: the run hands what happened in a tick to the one that plays; main reads the index at build time and makes no voice when the config says the world is silent or the index names no slice.
+- tests/core/cue-sound.test.ts 140 in: 7 cases, node, tones of no kind needed (it plays nothing). New file for the quick list.
+- tests/core/page.test.mjs 55 in, 0 out: one import line and a new part world.sound of one case at the file's end. No old line is edited.
+
+What a visitor gains today: nothing heard. The repo holds no index and no pack, so the page is silent as before, asks for no address under audio/ and warns of nothing but the config's own line silent-world.
+
+Runs, all MEASURED at mine, one each:
+- On f6c6fc0224b3b6e7a7ba56e606a593b64ba7711d (main d12e29ab7 merged in), tree 822128ef1: V-cue-1 parts check rc 0; V-cue-2 tsc rc 0; V-cue-3 the quick list whole with the new file, 298 of 298 files, 2845 passed, 1 expected fail, 2 skipped, rc 0, 311.40 s; V-cue-4 build rc 0; V-cue-6 the page file whole and alone, 85 of 85, rc 0, 1147.23 s; V-cue-8 site 15 of 15, rc 0, 178.39 s; V-cue-9 the take rc 0, 77 of the 77 acts, 41152 ticks. Memory least 2,249 MB free, memory disk least 1,447 MB, disk least 776 MB, oom count 3 and 3; the tree after is the tree before.
+- On 8355b03f4 (main 8fe9fadfb merged in): W-cue-1 parts check rc 0, 9 stand-in, 337 built, 0 fallback, 2 ended; W-cue-2 tsc rc 0; W-cue-3 the quick list whole with the new file, 299 of 299 files, 2895 passed, 1 expected fail, 2 skipped, rc 0, 298.75 s. The build, the page file whole, the site and the take on this head were running at the time of writing: NOT YET KNOWN.
+
+Owed and named:
+- A loop plays once, as a shot does. The loop rule is not built (the deputy's word, n4122).
+- The voice is UNRUN: no case reaches src/capture/cue-voice.ts until an index may be placed.
+- The page case stands on the repo holding no audio/packs.json. Its first line fails once one is placed, and the case is then to be turned on the lead's word. It was never seen red for a page that asks for a pack; its one red (U-cue-6) was its own fault, mended (part 8).
+- UNKNOWN: which step lays the packs under audio/ of the published site. The config calls the world silent while no pack stands in audio/private/packs/; the voice asks for audio/ and the pack's file name under the page. I found no step in src that copies one to the other, and built none.
+
+The scripts: red-green/page-on-cue.sh, red-green/page-on-cue2.sh.

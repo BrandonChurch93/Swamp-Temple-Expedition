@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD f6c6fc0224b3b6e7a7ba56e606a593b64ba7711d
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 7:19:10 AM MT, Dec 11; ended 7:19:16 AM MT, Dec 11
+what: the player: tsc on agent/core-cue-sound f6c6fc022 (main d12e29ab7 merged in), tree 822128ef1
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
