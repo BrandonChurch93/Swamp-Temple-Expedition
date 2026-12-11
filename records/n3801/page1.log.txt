@@ -1,0 +1,23 @@
+WHO: hands_builder
+HEAD: 036162cda13a0a4e8d0161c5b13763bf99392978 (branch agent/hands-far-lift)
+COMMAND: npx vitest run tests/hands/page.test.mjs
+RC: 0
+BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 0; free disk: 877M
+START: 6:12:26 PM MT, Dec 10, 2026; END: 6:15:26 PM MT (from the clock)
+TREE AT THE START (git status --short): 
+--- raw output (colour codes taken out; lines cut at 400 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  pages  tests/hands/page.test.mjs (3 tests) 178440ms
+     ✓ take the machete and the lantern at the dock and put them where they ride, in the state the page gives  75641ms
+     ✓ are taken and put away by the mouse and the keys of a desktop alone: W walks to the dock, the mouse turns to the post, E and Q aim a hand, the wheel reaches, a press closes and opens  4921ms
+     ✓ are taken and put away in the headset emulator: the stick walks to the dock, each controller is held at its tool, a squeeze takes it, and let go where it rides it is put away  88182ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  01:12:26
+   Duration  179.89s (transform 342ms, setup 0ms, import 1.27s, tests 178.44s, environment 0ms)
+
+--- the tree after, 6:15:26 PM MT ---
+036162cda13a0a4e8d0161c5b13763bf99392978

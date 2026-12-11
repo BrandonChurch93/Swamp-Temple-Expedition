@@ -1,0 +1,31 @@
+BROWSER	chromium	159.0.8154.6	{"kind":"shell","build":1255}
+B	crossing	entered {"inSession":true,"way":"The page's own renderer enters a session through WebXR itself: the session is asked of navigato	frame {"from":0,"ran":1,"now":1}	tick 1	at crossing.climb	tools {"machete":"hand","lantern":"hand","disc":"found","idol":"found"}	feet 0.00,-2.01,39.40
+B	crossing	machete	place hand	no try (in a hand)
+B	crossing	lantern	place hand	no try (in a hand)
+B	crossing	disc	place found	16.45 m away on the plan	no try: too far for a straight walk
+B	crossing	idol	place found	86.30 m away on the plan	no try: too far for a straight walk
+B	crossing	page errors	0	
+B	gate	entered {"inSession":true,"way":"The page's own renderer enters a session through WebXR itself: the session is asked of navigato	frame {"from":0,"ran":1,"now":1}	tick 1	at gate.vines	tools {"machete":"rides","lantern":"rides","disc":"hand","idol":"found"}	feet 0.00,0.00,1.20
+B	gate	machete	place rides -> rides	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing 0.20,1.02,1.20	head to thing 0.661 m	hands right	holds {"main":"disc","other":"disc"}	at gate.vines	tick 4
+B	gate	lantern	place rides -> rides	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing -0.20,0.77,1.20	head to thing 0.902 m	hands left	holds {"main":"disc","other":"disc"}	at gate.vines	tick 7
+B	gate	disc	place hand	no try (in a hand)
+B	gate	idol	place found	48.10 m away on the plan	no try: too far for a straight walk
+B	gate	page errors	0	
+B	heart	entered {"inSession":true,"way":"The page's own renderer enters a session through WebXR itself: the session is asked of navigato	frame {"from":0,"ran":1,"now":1}	tick 1	at heart.chamber	tools {"machete":"hand","lantern":"rides","disc":"done","idol":"found"}	feet 0.00,-2.00,-39.50
+B	heart	machete	place hand	no try (in a hand)
+B	heart	lantern	place rides -> hand	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing -0.20,-1.23,-39.50	head to thing 0.902 m	hands left	holds {"main":"machete","other":"lantern"}	at heart.chamber	tick 4
+B	heart	disc	place done	no try (the page gives no place for it)
+B	heart	idol	place found -> found	walked 420 ticks from 7.40 m to 0.90 m on the plan	thing -0.10,0.25,-46.90	head to thing 0.986 m	hands left	holds {"main":"machete","other":"lantern"}	at heart.altar	tick 424
+B	heart	page errors	0	
+B	escape	entered {"inSession":true,"way":"The page's own renderer enters a session through WebXR itself: the session is asked of navigato	frame {"from":0,"ran":1,"now":1}	tick 1	at escape.altar	tools {"machete":"rides","lantern":"rides","disc":"done","idol":"hand"}	feet -0.10,-1.00,-45.90
+B	escape	machete	place rides -> rides	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing -0.30,0.02,-45.90	head to thing 0.661 m	hands right	holds {"main":"idol","other":null}	at escape.altar	tick 4
+B	escape	lantern	place rides -> hand	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing 0.10,-0.23,-45.90	head to thing 0.902 m	hands left	holds {"main":"idol","other":"lantern"}	at escape.altar	tick 7
+B	escape	disc	place done	no try (the page gives no place for it)
+B	escape	idol	place hand	no try (in a hand)
+B	escape	page errors	0	
+B	escape.start	entered {"inSession":true,"way":"The page's own renderer enters a session through WebXR itself: the session is asked of navigato	frame {"from":0,"ran":1,"now":1}	tick 1	at escape.altar	tools {"machete":"rides","lantern":"rides","disc":"done","idol":"hand"}	feet -0.10,-1.00,-45.90
+B	escape.start	machete	place rides -> rides	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing -0.30,0.02,-45.90	head to thing 0.661 m	hands right	holds {"main":"idol","other":null}	at escape.altar	tick 4
+B	escape.start	lantern	place rides -> hand	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing 0.10,-0.23,-45.90	head to thing 0.902 m	hands left	holds {"main":"idol","other":"lantern"}	at escape.altar	tick 7
+B	escape.start	disc	place done	no try (the page gives no place for it)
+B	escape.start	idol	place hand	no try (in a hand)
+B	escape.start	page errors	0	

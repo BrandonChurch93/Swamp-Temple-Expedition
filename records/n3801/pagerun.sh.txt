@@ -1,0 +1,24 @@
+#!/bin/bash
+# The scratch of the page run with its raw log: $1 = name of the log (under out/work/hands/page/), $2 = part (A or B), $3 = presets for part B.
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+D=out/work/hands/page; N=$1; F=tests/hands/zz-route-page.test.mjs
+[ -e "$D/$N.log" ] && { echo "log already there"; exit 6; }
+[ -e "$F" ] && { echo "scratch already laid"; exit 7; }
+ALIVE=$(pgrep -fc "vitest"); FREE=$(df -BM --output=avail . | tail -1 | tr -d " ")
+HEAD0=$(git rev-parse HEAD); TREE="$(git status --short | tr '\n' ' ')"
+export HANDS_PAGE_DIST=/home/user/workspace/Swamp-Temple-Expedition/out/work/test-hands/dist HANDS_PAGE_PART=$2 HANDS_PAGE_PRESETS=$3 HANDS_PAGE_THINGS=$4
+CMD="HANDS_PAGE_DIST=$HANDS_PAGE_DIST HANDS_PAGE_PART=$2 HANDS_PAGE_PRESETS=$3 HANDS_PAGE_THINGS=$4 npx vitest run $F (the scratch $D/zz-route-page.test.mjs laid there for the run and moved out after it)"
+cp --update=none $D/zz-route-page.test.mjs $D/records/zz-route-page.$N.mjs.txt
+mv --no-clobber -T $D/zz-route-page.test.mjs $F
+S="$(TZ=America/Boise date '+%-I:%M:%S %p')"
+npx vitest run $F > $D/$N.raw 2>&1; RC=$?
+E="$(TZ=America/Boise date '+%-I:%M:%S %p')"
+mv --no-clobber -T $F $D/zz-route-page.test.mjs
+[ -e $D/records/route-page-$2.tsv ] && mv --no-clobber -T $D/records/route-page-$2.tsv $D/records/$N.tsv
+{ echo "WHO: hands_builder"; echo "HEAD: $HEAD0 (branch $(git symbolic-ref --short HEAD))"; echo "COMMAND: $CMD"; echo "RC: $RC"
+  echo "BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): $ALIVE; free disk: $FREE"
+  echo "START: $S MT, Dec 10, 2026; END: $E MT (from the clock)"
+  echo "TREE AT THE START (git status --short): $TREE"
+  echo "--- raw output (colour codes taken out; lines cut at 600 characters) ---"; sed 's/\x1b\[[0-9;]*m//g' $D/$N.raw | cut -c1-600
+  echo "--- the tree after, $(TZ=America/Boise date '+%-I:%M:%S %p') MT ---"; git status --short; git rev-parse HEAD; } > $D/$N.log
+echo "end $E rc $RC" > $D/$N.done

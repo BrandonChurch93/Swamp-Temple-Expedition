@@ -1,0 +1,73 @@
+WHO: hands_builder
+HEAD: 036162cda13a0a4e8d0161c5b13763bf99392978 (branch agent/hands-far-lift)
+COMMAND: HANDS_PAGE_DIST=/home/user/workspace/Swamp-Temple-Expedition/out/work/test-hands/dist HANDS_PAGE_PART=A HANDS_PAGE_PRESETS= npx vitest run tests/hands/zz-route-page.test.mjs (the scratch out/work/hands/page/zz-route-page.test.mjs laid there for the run and moved out after it)
+RC: 0
+BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 0; free disk: 537M
+START: 6:16:37 PM MT, Dec 10, 2026; END: 6:19:41 PM MT (from the clock)
+TREE AT THE START (git status --short): 
+--- raw output (colour codes taken out; lines cut at 600 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+stdout | tests/hands/zz-route-page.test.mjs
+BROWSER	chromium	159.0.8154.6	{"kind":"shell","build":1255}
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	take	keys preset,seed,inputs,frames	inputs 41152	ticks 41152	ends in node at escape.away
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	change	tick 1766	landing.dock	machete	found -> hand	holds {"main":"machete","other":null}
+A	change	tick 2017	landing.dock	lantern	found -> hand	holds {"main":"machete","other":"lantern"}
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	change	tick 7506	crossing.shallows	machete	hand -> rides	holds {"main":null,"other":"lantern"}
+A	change	tick 7578	crossing.shallows	lantern	hand -> rides	holds {"main":null,"other":null}
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	change	tick 8410	crossing.shallows	disc	found -> hand	holds {"main":"disc","other":"disc"}
+A	change	tick 9312	causeway.vines	disc	hand -> down	holds {"main":null,"other":null}
+A	change	tick 9409	causeway.vines	machete	rides -> hand	holds {"main":"machete","other":null}
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	change	tick 9751	causeway.open	machete	hand -> rides	holds {"main":null,"other":null}
+A	change	tick 10172	causeway.open	disc	down -> hand	holds {"main":"disc","other":"disc"}
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	change	tick 11593	gate.vines	disc	hand -> down	holds {"main":null,"other":null}
+A	change	tick 11713	gate.vines	machete	rides -> hand	holds {"main":"machete","other":null}
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	change	tick 12073	gate.socket	machete	hand -> rides	holds {"main":null,"other":null}
+A	change	tick 12923	gate.socket	disc	down -> hand	holds {"main":"disc","other":"disc"}
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	change	tick 13257	gate.fitted	disc	hand -> done	holds {"main":null,"other":null}
+A	change	tick 14182	logrun.sill	machete	rides -> hand	holds {"main":"machete","other":null}
+A	change	tick 14248	logrun.sill	lantern	rides -> hand	holds {"main":"machete","other":"lantern"}
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	change	tick 24852	flooded.foot	lantern	hand -> rides	holds {"main":"machete","other":null}
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	change	tick 32702	heart.freed	lantern	rides -> hand	holds {"main":"machete","other":"lantern"}
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	change	tick 34016	heart.freed	lantern	hand -> rides	holds {"main":"machete","other":null}
+A	change	tick 34102	heart.freed	machete	hand -> rides	holds {"main":null,"other":null}
+A	change	tick 34272	escape.altar	idol	found -> hand	holds {"main":"idol","other":null}
+
+stdout | tests/hands/zz-route-page.test.mjs > the route on the built page > A: the whole take by its own inputs
+A	end	tick 41152	escape.away	tools {"machete":"rides","lantern":"rides","disc":"done","idol":"hand"}
+A	states seen at the end of each run	landing.boat@1200 landing.dock@2400 boardwalk.curtain@3600 boardwalk.end@4800 crossing.water@6000 crossing.shallows@8400 causeway.vines@9600 causeway.open@10800 gate.socket@12000 logrun.sill@14400 logrun.past@15600 roots.murals@16800 roots.webs@20400 roots.cutWebs@21600 roots.opening@22800 roots.fallen@24000 flooded.under@25200 flooded.catch1@26400 flooded.open@27600 sideroom.cell@28800 sideroom.read@30000 flooded.open@31200 heart.chamber@32400 heart.freed@33600 escape.heart@34800 escape.flooded@36000 escape.roots@37200 escape.logrun@38400 escape.flight@396
+A	page errors	0	
+
+ ✓  others  tests/hands/zz-route-page.test.mjs (1 test) 179887ms
+     ✓ A: the whole take by its own inputs  179101ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:16:39
+   Duration  182.54s (transform 845ms, setup 0ms, import 2.47s, tests 179.89s, environment 0ms)
+
+--- the tree after, 6:19:41 PM MT ---
+036162cda13a0a4e8d0161c5b13763bf99392978

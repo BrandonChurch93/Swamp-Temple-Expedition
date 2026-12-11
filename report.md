@@ -1,121 +1,105 @@
 # hands_builder: report
 
-Written 6:11 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
+Written 6:31 PM MT, Dec 10, 2026 (from the clock). Head of `agent/hands`: `0813b65759419730daaa09893460db3feeaf1816` (main `c660244ee67ab714d3723d1e72ac1d666c672296` merged in, and two test files over it; main has since moved to `6bb77535190828a032d26d6ceb7752ac7fada920`, not merged). RED by finding: the two emulator reading tests, by the contrast of 4 of the 26 lines (3.3584, 3.3626, 4.2891, 4.3303 to 1 against 4.5); the other tests were not run again on this head. Branch `agent/hands-sheets`: head `4b0b49723411c036763462bdda1865473ab84776`. Branch `agent/hands-proof`: head `d59d6b43b72427d44e06d27cc4edf6fe6058c017`. Branch `agent/hands-messages-row`: head `2183f3e6d1062c4795b095cc4111c8781fd4ce54` (ruled: stays out).
 
-## The lift of the far words of a dropped thing, and the order of the pick-ups (n3777; laid 6:06 PM MT, Dec 10, 2026)
+## The deputy's note n3801, point 4: the page run (the built site, driven by inputs alone, the state read by code)
 
-Branch `agent/hands-far-lift`, cut from main `45ff3d7122d8f5cf32d1cc6fbf56af880d97374a`. Head handed in: `5843d01f9876c14cdd557a4a0c261ff687996f1a` (main `6ba5faabc3de462e48f6ca8164663ba88ccf71d4` merged in by hand, no rebase; before it `55dba1306` with main `4ff7a64e6`). Nothing here is marked built or complete; `hands.messages` stays stand-in. No page was run; node cases and tsc are the proof. Every figure below is MEASURED in node unless it says otherwise.
+Written from the raw records by `/tmp/next/mkpaper3801.py`; every figure below is MEASURED on the hands' builder's own machine unless it says STATED or UNKNOWN. No screenshot was taken, no picture opened or written by these runs, no film recorded. One page at a time.
 
-### 1. The lift
+Head: `036162cda13a0a4e8d0161c5b13763bf99392978` (branch agent/hands-far-lift: main `5d548964c` with the lift). The site: built once by `tests/hands/page.test.mjs` at that head (`vite build` into `out/work/test-hands/dist`), served on 127.0.0.1 by `tools/lib/serve.mjs`; the scratch serves the same folder and builds nothing. Browser: chromium 159.0.8154.6 ({"kind":"shell","build":1255}), headless, through playwright-core. The emulator: iwer (`node_modules/iwer`), a Meta Quest 3, controllers.
 
-What the walker gains: the far words of a dropped thing (the row that says where it lies when it is out of reach) no longer lie across the thing itself. They stand `hands.build.wordsFarAboveEyesM` above the height of the eyes; the number is one entry in `config/showcase.json`, read by `src/hands/numbers.ts` and used once in `src/hands/messages.ts`.
+### 1. The runs
 
-The number is 0.05 m. The grid on main (lift 0 to 0.1 m in steps of 0.005 m, STATED step; 72 far ways of the performer's take, 4 rows of words each; a row counts when any of its points lies behind the thing as seen from the eyes):
-
-| lift, m | the disc | the idol | the lantern | the machete | most points of one disc row behind the thing |
+| raw log (records/n3801) | head | RC | cases | start | what |
 |---|---|---|---|---|---|
-| 0 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 11313 |
-| 0.005 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 11313 |
-| 0.01 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 9463 |
-| 0.015 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 7542 |
-| 0.02 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 6285 |
-| 0.025 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 5028 |
-| 0.03 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 3771 |
-| 0.035 | 24 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 3136 |
-| 0.04 | 18 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 2514 |
-| 0.045 | 6 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 1257 |
-| 0.05 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
-| 0.055 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
-| 0.06 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
-| 0.065 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
-| 0.07 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
-| 0.075 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
-| 0.08 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
-| 0.085 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
-| 0.09 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
-| 0.095 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
-| 0.1 | 0 of 88 | 0 of 72 | 0 of 56 | 0 of 72 | 0 |
+| `page1.log.txt` | `036162cda` | 0 | 3 passed (3) | 6:12:26 PM MT; END: 6:15:26 PM MT (from the clock) | `tests/hands/page.test.mjs`, a case of the repo: the machete and the lantern at the dock, three ways (see 2) |
+| `routeA2.log.txt` | `036162cda` | 0 | 1 passed (1) | 6:16:37 PM MT; END: 6:19:41 PM MT (from the clock) | the scratch, part A: the whole take on the page |
+| `routeB.log.txt` | `036162cda` | 0 | 5 passed | 1 skipped (6) | 6:19:47 PM MT; END: 6:24:13 PM MT (from the clock) | the scratch, part B: the emulator at five presets |
+| `routeC.log.txt` | `036162cda` | 0 | 2 passed | 1 skipped (3) | 6:24:31 PM MT; END: 6:28:27 PM MT (from the clock) | the scratch, part C: the disc and the idol taken in the emulator where the route has them |
+| `page-disc.log.txt` | `036162cda` | 0 | 1 passed (1) | 6:28:37 PM MT; END: 6:31:04 PM MT (from the clock) | `tests/hands/disc-emulator.test.mjs`, a case of the repo: in the emulator the disc is let down, the machete taken from where it rides, the vines cut |
 
-Why not its neighbours: 0.045 m leaves 6 of the disc's 88 rows across the disc; 0.055 m and every value above it up to 0.1 m also give 0 of 88, and none of them is the smallest. The idol, the lantern and the machete read 0 at every value.
+`routeA-first-try-rc1.log.txt`: the scratch's first start, RC 1 by a fault of the scratch (it read the take one step too high); mended and run again as routeA2. The scratch as each run had it: `zz-route-page.route*.mjs.txt`; its runner: `pagerun.sh.txt`.
 
-The limit of a lift, STATED from the geometry and not measured on a page: the words lie on the line from the eyes to the thing again where the eyes stand below the thing by about lift x (distance to the thing / distance to the words). Whether a walker ever stands there is UNKNOWN; in the performer's take no far way does.
+### 2. What a person's hands can do on the page, thing by thing, in the route's order
 
-The node case `src/hands/far-words.test.ts`, red once on main, then green:
+| thing | by the take's own inputs on the page (part A) | by desktop keys and mouse | in the headset emulator |
+|---|---|---|---|
+| machete (the dock) | taken tick 1766 at landing.dock | taken and put away (page1, case 2) | taken and put away where it rides (page1, case 3); taken again from where it rides at the vines and swung (page-disc) |
+| lantern (the dock) | taken tick 2017 at landing.dock | taken and put away (page1, case 2) | taken and put away where it rides (page1, case 3); taken from where it rides at the presets heart and escape (part B) |
+| disc | both hands tick 8410 at crossing.shallows; let down and taken again twice; fitted tick 13257 (gate.fitted) | not run on the page | taken by both controllers squeezed at it, found -> hand, at crossing.shallows (part C); carried, let down (page-disc). Fitting it at the gate: not run in the emulator |
+| idol | taken tick 34272 (escape.altar); the take ends at escape.away, tick 41152, the idol in a hand | not run on the page | taken by one controller squeezed at it, found -> hand; the table goes to escape.altar (part C). The way out with it: not run in the emulator |
 
-| run | WHO | HEAD | COMMAND | RC | start; raw log |
-|---|---|---|---|---|---|
-| red: main with only the case laid in (24 of 288 rows across) | hands_builder | `45ff3d7122d8f5cf32d1cc6fbf56af880d97374a` | `npx vitest run src/hands/far-words.test.ts` | 1 | 5:41:15 PM MT, Dec 10, 2026; END: 5:42:43 PM MT (from the clock); `records/n3777/red.log.txt` |
-| green: the lift | hands_builder | `5bb610be925d764cf9c9abdc9d1e00818b2985d2` | `npx vitest run src/hands/far-words.test.ts` | 0 | 5:44:05 PM MT, Dec 10, 2026; END: 5:45:35 PM MT (from the clock); `records/n3777/green.log.txt` |
-| green again: after the cast in the case that tsc asked for | hands_builder | `0f718f305003b330663c2a543ad33d43260e37fb` | `npx vitest run src/hands/far-words.test.ts` | 0 | 5:46:51 PM MT, Dec 10, 2026; END: 5:48:19 PM MT (from the clock); `records/n3777/green2.log.txt` |
-| green after main 4ff7a64e6 was merged in: the case, the order case, the messages cases and the config paths | hands_builder | `55dba1306f0627750bf5fe3adb151b581f0b7330` | `npx vitest run src/hands/far-words.test.ts src/hands/order.test.ts src/hands/messages.test.ts src/hands/config-paths.test.ts` | 0 | 6:01:08 PM MT, Dec 10, 2026; END: 6:02:39 PM MT (from the clock); `records/n3777/merged.log.txt` |
-| green after main 6ba5faabc was merged in: the same four files | hands_builder | `5843d01f9876c14cdd557a4a0c261ff687996f1a` | `npx vitest run src/hands/far-words.test.ts src/hands/order.test.ts src/hands/messages.test.ts src/hands/config-paths.test.ts` | 0 | 6:04:25 PM MT, Dec 10, 2026; END: 6:05:59 PM MT (from the clock); `records/n3777/merged2.log.txt` |
+The ticks of part A on the page are the ticks of the node case (`src/hands/order.test.ts`, order.log): 1766, 2017, 8410, 12923, 13257, 34272; the same end.
 
-### 2. The order of the pick-ups, by the hands' inputs only
+What part C is: the take's inputs carry him to two seconds before the thing is first taken; there the session is entered and the device alone makes the ticks from then (`src/capture/interface.ts`, the clock's tick: a headset in a session drives the run). So the taking is the emulator's; the way there is the take's.
 
-The node case `src/hands/order.test.ts` plays the performer's whole take and holds that: a thing comes into a hand only while as many hands as it needs hold it with closed grips; each thing is first taken in the state of the table where it is found; the first takes come in the order the walk passes those states; at the end nothing is left where it was found or lying down; the last state is the last of the table.
+Not shown by these runs (UNKNOWN): the whole route walked by the emulator's stick or the desktop's keys from the landing to the way out; whether a person's arm does what the controller did. The controller was put at the thing with the head standing at eye height: the head was 1.237 m from the disc and 0.985 m from the idol at the squeeze (the feet 0.34 m and 0.90 m from them on the plan: the altar stops the feet there). A person stoops or leans for both; the answers to n3794 give the least reach with the head lowered. At the preset heart the idol is not taken (found -> found): the table stands before heart.freed there and both hands are full; that is the table's order, not a fault of the hands.
 
-| run | WHO | HEAD | COMMAND | RC | start; raw log |
-|---|---|---|---|---|---|
-| the order case | hands_builder | `f443ad1e58303b5861cab179a01d38fb9411197f` | `npx vitest run src/hands/order.test.ts` | 0 | 5:49:27 PM MT, Dec 10, 2026; END: 5:50:07 PM MT (from the clock); `records/n3777/order.log.txt` |
+### 3. The raw lines
 
-What it printed:
+Part A (`routeA2.tsv`):
 
 ```
-The order of the take (41152 ticks, 53 states of the table passed, the last is escape.away):
-tick 1766, landing.dock: the machete goes from found to hand (held by main; grips closed: main)
-tick 2017, landing.dock: the lantern goes from found to hand (held by other; grips closed: other)
-tick 7506, crossing.shallows: the machete goes from hand to rides
-tick 7578, crossing.shallows: the lantern goes from hand to rides
-tick 8410, crossing.shallows: the disc goes from found to hand (held by main and other; grips closed: main and other)
-tick 9312, causeway.vines: the disc goes from hand to down
-tick 9409, causeway.vines: the machete goes from rides to hand (held by main; grips closed: main)
-tick 9751, causeway.open: the machete goes from hand to rides
-tick 10172, causeway.open: the disc goes from down to hand (held by main and other; grips closed: main and other)
-tick 11593, gate.vines: the disc goes from hand to down
-tick 11713, gate.vines: the machete goes from rides to hand (held by main; grips closed: main)
-tick 12073, gate.socket: the machete goes from hand to rides
-tick 12923, gate.socket: the disc goes from down to hand (held by main and other; grips closed: main and other)
-tick 13257, gate.fitted: the disc goes from hand to done
-tick 14182, logrun.sill: the machete goes from rides to hand (held by main; grips closed: main)
-tick 14248, logrun.sill: the lantern goes from rides to hand (held by other; grips closed: other)
-tick 24852, flooded.foot: the lantern goes from hand to rides
-tick 32702, heart.freed: the lantern goes from rides to hand (held by other; grips closed: other)
-tick 34016, heart.freed: the lantern goes from hand to rides
-tick 34102, heart.freed: the machete goes from hand to rides
-tick 34272, escape.altar: the idol goes from found to hand (held by main; grips closed: main)
+A	take	keys preset,seed,inputs,frames	inputs 41152	ticks 41152	ends in node at escape.away
+A	change	tick 1766	landing.dock	machete	found -> hand	holds {"main":"machete","other":null}
+A	change	tick 2017	landing.dock	lantern	found -> hand	holds {"main":"machete","other":"lantern"}
+A	change	tick 7506	crossing.shallows	machete	hand -> rides	holds {"main":null,"other":"lantern"}
+A	change	tick 7578	crossing.shallows	lantern	hand -> rides	holds {"main":null,"other":null}
+A	change	tick 8410	crossing.shallows	disc	found -> hand	holds {"main":"disc","other":"disc"}
+A	change	tick 9312	causeway.vines	disc	hand -> down	holds {"main":null,"other":null}
+A	change	tick 9409	causeway.vines	machete	rides -> hand	holds {"main":"machete","other":null}
+A	change	tick 9751	causeway.open	machete	hand -> rides	holds {"main":null,"other":null}
+A	change	tick 10172	causeway.open	disc	down -> hand	holds {"main":"disc","other":"disc"}
+A	change	tick 11593	gate.vines	disc	hand -> down	holds {"main":null,"other":null}
+A	change	tick 11713	gate.vines	machete	rides -> hand	holds {"main":"machete","other":null}
+A	change	tick 12073	gate.socket	machete	hand -> rides	holds {"main":null,"other":null}
+A	change	tick 12923	gate.socket	disc	down -> hand	holds {"main":"disc","other":"disc"}
+A	change	tick 13257	gate.fitted	disc	hand -> done	holds {"main":null,"other":null}
+A	change	tick 14182	logrun.sill	machete	rides -> hand	holds {"main":"machete","other":null}
+A	change	tick 14248	logrun.sill	lantern	rides -> hand	holds {"main":"machete","other":"lantern"}
+A	change	tick 24852	flooded.foot	lantern	hand -> rides	holds {"main":"machete","other":null}
+A	change	tick 32702	heart.freed	lantern	rides -> hand	holds {"main":"machete","other":"lantern"}
+A	change	tick 34016	heart.freed	lantern	hand -> rides	holds {"main":"machete","other":null}
+A	change	tick 34102	heart.freed	machete	hand -> rides	holds {"main":null,"other":null}
+A	change	tick 34272	escape.altar	idol	found -> hand	holds {"main":"idol","other":null}
+A	end	tick 41152	escape.away	tools {"machete":"rides","lantern":"rides","disc":"done","idol":"hand"}
+A	page errors	0	
 ```
 
-So every pick-up, the disc at the door (tick 13257, `gate.fitted`) and the idol's lift (tick 34272) are done by the hands' inputs in the order the walk needs. Nothing was found that cannot be done in node. What a person's own hands do on a page stays UNKNOWN: no page run is allowed yet.
+Part B (`routeB.tsv`), the tries and the lines of entering:
 
-### 3. tsc, the folders and the build
+```
+B	crossing	entered, frame {"from":0,"ran":1,"now":1}	tick 1	at crossing.climb	tools {"machete":"hand","lantern":"hand","disc":"found","idol":"found"}	feet 0.00,-2.01,39.40
+B	gate	entered, frame {"from":0,"ran":1,"now":1}	tick 1	at gate.vines	tools {"machete":"rides","lantern":"rides","disc":"hand","idol":"found"}	feet 0.00,0.00,1.20
+B	gate	machete	place rides -> rides	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing 0.20,1.02,1.20	head to thing 0.661 m	hands right	holds {"main":"disc","other":"disc"}	at gate.vines	tick 4
+B	gate	lantern	place rides -> rides	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing -0.20,0.77,1.20	head to thing 0.902 m	hands left	holds {"main":"disc","other":"disc"}	at gate.vines	tick 7
+B	heart	entered, frame {"from":0,"ran":1,"now":1}	tick 1	at heart.chamber	tools {"machete":"hand","lantern":"rides","disc":"done","idol":"found"}	feet 0.00,-2.00,-39.50
+B	heart	lantern	place rides -> hand	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing -0.20,-1.23,-39.50	head to thing 0.902 m	hands left	holds {"main":"machete","other":"lantern"}	at heart.chamber	tick 4
+B	heart	idol	place found -> found	walked 420 ticks from 7.40 m to 0.90 m on the plan	thing -0.10,0.25,-46.90	head to thing 0.986 m	hands left	holds {"main":"machete","other":"lantern"}	at heart.altar	tick 424
+B	escape	entered, frame {"from":0,"ran":1,"now":1}	tick 1	at escape.altar	tools {"machete":"rides","lantern":"rides","disc":"done","idol":"hand"}	feet -0.10,-1.00,-45.90
+B	escape	machete	place rides -> rides	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing -0.30,0.02,-45.90	head to thing 0.661 m	hands right	holds {"main":"idol","other":null}	at escape.altar	tick 4
+B	escape	lantern	place rides -> hand	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing 0.10,-0.23,-45.90	head to thing 0.902 m	hands left	holds {"main":"idol","other":"lantern"}	at escape.altar	tick 7
+B	escape.start	entered, frame {"from":0,"ran":1,"now":1}	tick 1	at escape.altar	tools {"machete":"rides","lantern":"rides","disc":"done","idol":"hand"}	feet -0.10,-1.00,-45.90
+B	escape.start	machete	place rides -> rides	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing -0.30,0.02,-45.90	head to thing 0.661 m	hands right	holds {"main":"idol","other":null}	at escape.altar	tick 4
+B	escape.start	lantern	place rides -> hand	walked 3 ticks from 0.20 m to 0.20 m on the plan	thing 0.10,-0.23,-45.90	head to thing 0.902 m	hands left	holds {"main":"idol","other":"lantern"}	at escape.altar	tick 7
+```
 
-`npx tsc --noEmit -p .`: rc 0 and no line on the tree that became `0f718f305`, on that tree with the order case laid in, and on the merged heads `55dba1306f0627750bf5fe3adb151b581f0b7330` and `5843d01f9876c14cdd557a4a0c261ff687996f1a` (`records/n3777/tsc3.raw.txt`, `tsc4.raw.txt`, 0 bytes each).
+Part C (`routeC.tsv`):
 
-`node tools/parts.mjs --check` on `55dba1306`: RC 1 (`records/n3777/parts.log.txt`). One line of the register differs from what the lists give, and no other (`diff` of `parts/PARTS.json` against the text the tool makes, 2 lines of output): the sum the register keeps of `src/hands/messages.ts` in the row `hands.messages` (stand-in), `b9eed8b2...` kept, `54c4a721...` now, because the lift changed that file. The register is not a builder's to touch; `npm run parts` at the landing rewrites that one sum. With that file as on main the tool's text equals the register (STATED from the diff, not run on main).
-
-### 3a. The far row's test in `src/hands/messages.test.ts`: the old lines and the new
-
-- Old: `expect(first.at).toEqual(wordsPlace(numbers, lies, from, false).p)` and `expect((first.at as Vec3)[1]).toBe(eyeY)`: the far words stand exactly where the walk's own rule puts words toward the thing, and exactly at the height of the eyes.
-- New: `expect(first.at).toEqual([toward[0], toward[1] + wordsFarAboveEyesM, toward[2]])` with `toward` that same place of the walk's rule, and `expect((first.at as Vec3)[1]).toBe(eyeY + wordsFarAboveEyesM)`.
-- The new lines ask no less: the same two exact equalities, on the same three coordinates; x and z are the old assertion kept as it was; only the height asked for is the old one plus the number of the config. The old height (exactly the eyes') cannot be kept beside a lift over 0. No other line of that file changed, and no threshold of a check.
-
-The two folders, before main was merged in:
-
-| run | WHO | HEAD | COMMAND | RC | start; raw log |
-|---|---|---|---|---|---|
-| src/hands and src/perform | hands_builder | `f443ad1e58303b5861cab179a01d38fb9411197f` | `npx vitest run src/hands src/perform` | 0 | 5:50:13 PM MT, Dec 10, 2026; END: 6:00:26 PM MT (from the clock); `records/n3777/suite.log.txt` |
-
-17 files and 238 cases passed. In its last two minutes the scratch measure of n3794 ran beside it (one more process, one file laid into `src/hands` and moved out again); the run's own files were all read before that.
-
-The build (`npm run build`): not run; UNKNOWN. A page was not run.
-
-### 4. Lines that read against each other (both named; the reading taken)
-
-- "ONE number in config" (n3777) against "Never change a file under ... `config/`" (standing): taken n3777, one entry and its note added to `config/showcase.json`, nothing else there changed. Ruled yes by the lead (n3801, point 1).
-- Three lines of the far-row test in `src/hands/messages.test.ts` changed (the words' height now eyes + the number) against "mail first before a change after its yes": taken n3777 ("build the simplest thing that plays and go on"), named here.
-- n3777 asks for what is gained in a wording that names the walker by a word the rule of words bars: written "what the walker gains".
-- "0.05 m or more gives 0 of 88" against "the smallest value": the smallest on a 0.005 m grid is 0.05; between 0.045 and 0.05 is UNKNOWN.
-- A new branch `agent/hands-far-lift` against "`agent/hands` stays at `0813b6575`": both hold; the held heads were not moved.
+```
+C	disc	first taken by the take at tick 8410	the take's inputs carry him to tick 8290
+C	disc	by the take	tick 8290	at crossing.shallows	tools {"machete":"rides","lantern":"rides","disc":"found","idol":"found"}	holds {"main":null,"other":null}	feet 1.24,-2.20,23.56	device {"name":"headset","used":false,"inSession":false,"frames":0}
+C	disc	in the session	entered true	frame {"from":0,"ran":1,"now":1}	tick 8291	at crossing.shallows	tools {"machete":"rides","lantern":"rides","disc":"found","idol":"found"}	holds {"main":null,"other":null}	feet 1.24,-2.20,23.56	head 1.24,-0.55,23.56	device {"name":"headset","used":true,"inSession":true,"frames":1}
+C	disc	the squeeze	place found -> hand	walked 23 ticks from 0.56 m to 0.34 m on the plan	thing 1.30,-1.54,23.00	head to thing 1.237 m	hands right+left	holds {"main":"disc","other":"disc"}	at crossing.shallows	tick 8314	device {"name":"headset","used":true,"inSession":true,"frames":6}
+C	disc	a second on	place hand	holds {"main":"disc","other":"disc"}	at crossing.shallows	tick 8374
+C	disc	page errors	0	
+C	idol	first taken by the take at tick 34272	the take's inputs carry him to tick 34152
+C	idol	by the take	tick 34152	at heart.freed	tools {"machete":"rides","lantern":"rides","disc":"done","idol":"found"}	holds {"main":null,"other":null}	feet -0.10,-1.00,-46.00	device {"name":"headset","used":false,"inSession":false,"frames":0}
+C	idol	in the session	entered true	frame {"from":0,"ran":1,"now":1}	tick 34153	at heart.freed	tools {"machete":"rides","lantern":"rides","disc":"done","idol":"found"}	holds {"main":null,"other":null}	feet -0.10,-1.00,-46.00	head -0.10,0.65,-46.00	device {"name":"headset","used":true,"inSession":true,"frames":1}
+C	idol	the squeeze	place found -> hand	walked 106 ticks from 0.90 m to 0.90 m on the plan	thing -0.10,0.25,-46.90	head to thing 0.985 m	hands right	holds {"main":"idol","other":null}	at escape.altar	tick 34259	device {"name":"headset","used":true,"inSession":true,"frames":6}
+C	idol	a second on	place hand	holds {"main":"idol","other":null}	at escape.altar	tick 34319
+C	idol	page errors	0	
+```
 
 ## The lift of the far words of a dropped thing, and the order of the pick-ups (n3777; laid 6:11 PM MT, Dec 10, 2026)
 
@@ -1530,7 +1514,7 @@ All MEASURED by code; no cut between the note and the answer.
 
 ## What comes next
 
-- Next: the page run of n3801 (the built site, driven by inputs alone, the state read by code): can the hands take and use the machete, the lantern, the disc and the idol in the route's order.
+- Next: the deputy's word on what comes after the page run (the lift is on main, de22d8c8a).
 
 ## Asks
 

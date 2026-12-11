@@ -1,0 +1,26 @@
+BROWSER	chromium	159.0.8154.6	{"kind":"shell","build":1255}
+A	take	keys preset,seed,inputs,frames	inputs 41152	ticks 41152	ends in node at escape.away
+A	change	tick 1766	landing.dock	machete	found -> hand	holds {"main":"machete","other":null}
+A	change	tick 2017	landing.dock	lantern	found -> hand	holds {"main":"machete","other":"lantern"}
+A	change	tick 7506	crossing.shallows	machete	hand -> rides	holds {"main":null,"other":"lantern"}
+A	change	tick 7578	crossing.shallows	lantern	hand -> rides	holds {"main":null,"other":null}
+A	change	tick 8410	crossing.shallows	disc	found -> hand	holds {"main":"disc","other":"disc"}
+A	change	tick 9312	causeway.vines	disc	hand -> down	holds {"main":null,"other":null}
+A	change	tick 9409	causeway.vines	machete	rides -> hand	holds {"main":"machete","other":null}
+A	change	tick 9751	causeway.open	machete	hand -> rides	holds {"main":null,"other":null}
+A	change	tick 10172	causeway.open	disc	down -> hand	holds {"main":"disc","other":"disc"}
+A	change	tick 11593	gate.vines	disc	hand -> down	holds {"main":null,"other":null}
+A	change	tick 11713	gate.vines	machete	rides -> hand	holds {"main":"machete","other":null}
+A	change	tick 12073	gate.socket	machete	hand -> rides	holds {"main":null,"other":null}
+A	change	tick 12923	gate.socket	disc	down -> hand	holds {"main":"disc","other":"disc"}
+A	change	tick 13257	gate.fitted	disc	hand -> done	holds {"main":null,"other":null}
+A	change	tick 14182	logrun.sill	machete	rides -> hand	holds {"main":"machete","other":null}
+A	change	tick 14248	logrun.sill	lantern	rides -> hand	holds {"main":"machete","other":"lantern"}
+A	change	tick 24852	flooded.foot	lantern	hand -> rides	holds {"main":"machete","other":null}
+A	change	tick 32702	heart.freed	lantern	rides -> hand	holds {"main":"machete","other":"lantern"}
+A	change	tick 34016	heart.freed	lantern	hand -> rides	holds {"main":"machete","other":null}
+A	change	tick 34102	heart.freed	machete	hand -> rides	holds {"main":null,"other":null}
+A	change	tick 34272	escape.altar	idol	found -> hand	holds {"main":"idol","other":null}
+A	end	tick 41152	escape.away	tools {"machete":"rides","lantern":"rides","disc":"done","idol":"hand"}
+A	states seen at the end of each run	landing.boat@1200 landing.dock@2400 boardwalk.curtain@3600 boardwalk.end@4800 crossing.water@6000 crossing.shallows@8400 causeway.vines@9600 causeway.open@10800 gate.socket@12000 logrun.sill@14400 logrun.past@15600 roots.murals@16800 roots.webs@20400 roots.cutWebs@21600 roots.opening@22800 roots.fallen@24000 flooded.under@25200 flooded.catch1@26400 flooded.open@27600 sideroom.cell@28800 sideroom.read@30000 flooded.open@31200 heart.chamber@32400 heart.freed@33600 escape.heart@34800 escape.flooded@36000 escape.roots@37200 escape.logrun@38400 escape.flight@39600 escape.away@40800
+A	page errors	0	

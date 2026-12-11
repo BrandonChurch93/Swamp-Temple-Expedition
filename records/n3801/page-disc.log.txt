@@ -1,0 +1,21 @@
+WHO: hands_builder
+HEAD: 036162cda13a0a4e8d0161c5b13763bf99392978 (branch agent/hands-far-lift)
+COMMAND: npx vitest run tests/hands/disc-emulator.test.mjs
+RC: 0
+BEFORE THE RUN: processes of earlier starts alive (pgrep -fc vitest): 0; free disk: 537M
+START: 6:28:37 PM MT, Dec 10, 2026; END: 6:31:04 PM MT (from the clock)
+TREE AT THE START (git status --short): 
+--- raw output (colour codes taken out; lines cut at 400 characters) ---
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  tests/hands/disc-emulator.test.mjs (1 test) 140736ms
+     ✓ keeps its dropped words back while he stands at the vines with the blade in his hand, and shows them messages.dropSeconds after the cut and not sooner, above the disc, drawn by the page  110375ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:28:39
+   Duration  144.63s (transform 538ms, setup 0ms, import 3.69s, tests 140.74s, environment 0ms)
+
+--- the tree after, 6:31:04 PM MT ---
+036162cda13a0a4e8d0161c5b13763bf99392978

@@ -1,0 +1,13 @@
+BROWSER	chromium	159.0.8154.6	{"kind":"shell","build":1255}
+C	disc	first taken by the take at tick 8410	the take's inputs carry him to tick 8290
+C	disc	by the take	tick 8290	at crossing.shallows	tools {"machete":"rides","lantern":"rides","disc":"found","idol":"found"}	holds {"main":null,"other":null}	feet 1.24,-2.20,23.56	device {"name":"headset","used":false,"inSession":false,"frames":0}
+C	disc	in the session	entered true	frame {"from":0,"ran":1,"now":1}	tick 8291	at crossing.shallows	tools {"machete":"rides","lantern":"rides","disc":"found","idol":"found"}	holds {"main":null,"other":null}	feet 1.24,-2.20,23.56	head 1.24,-0.55,23.56	device {"name":"headset","used":true,"inSession":true,"frames":1}
+C	disc	the squeeze	place found -> hand	walked 23 ticks from 0.56 m to 0.34 m on the plan	thing 1.30,-1.54,23.00	head to thing 1.237 m	hands right+left	holds {"main":"disc","other":"disc"}	at crossing.shallows	tick 8314	device {"name":"headset","used":true,"inSession":true,"frames":6}
+C	disc	a second on	place hand	holds {"main":"disc","other":"disc"}	at crossing.shallows	tick 8374
+C	disc	page errors	0	
+C	idol	first taken by the take at tick 34272	the take's inputs carry him to tick 34152
+C	idol	by the take	tick 34152	at heart.freed	tools {"machete":"rides","lantern":"rides","disc":"done","idol":"found"}	holds {"main":null,"other":null}	feet -0.10,-1.00,-46.00	device {"name":"headset","used":false,"inSession":false,"frames":0}
+C	idol	in the session	entered true	frame {"from":0,"ran":1,"now":1}	tick 34153	at heart.freed	tools {"machete":"rides","lantern":"rides","disc":"done","idol":"found"}	holds {"main":null,"other":null}	feet -0.10,-1.00,-46.00	head -0.10,0.65,-46.00	device {"name":"headset","used":true,"inSession":true,"frames":1}
+C	idol	the squeeze	place found -> hand	walked 106 ticks from 0.90 m to 0.90 m on the plan	thing -0.10,0.25,-46.90	head to thing 0.985 m	hands right	holds {"main":"idol","other":null}	at escape.altar	tick 34259	device {"name":"headset","used":true,"inSession":true,"frames":6}
+C	idol	a second on	place hand	holds {"main":"idol","other":null}	at escape.altar	tick 34319
+C	idol	page errors	0	

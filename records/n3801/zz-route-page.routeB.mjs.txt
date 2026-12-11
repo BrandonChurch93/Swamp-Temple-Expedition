@@ -1,0 +1,212 @@
+// A scratch of the hands' builder, for the deputy's note n3801, point 4 (Dec 10, 2026): on the built site, can the
+// hands take and use each thing the route needs, in the route's order. Not a check of the repo: it is laid into
+// tests/hands for one run and moved out again. No picture is asked for, none is written, none is opened: the
+// state is read from the page by code.
+// Part A: the performer's whole take, made in node at this head, is loaded on the page and stepped to its end by
+//   its own inputs (a place for each hand and whether its grip is closed, at every tick). Each change of a thing's
+//   place is written with the tick the page stood at.
+// Part B: in a session of the headset emulator (iwer), at the presets named below, the stick walks him toward each
+//   thing that is not in a hand, the controllers are put at it and squeezed; what the table says then is written.
+// The site is not built here: the folder a case of the repo built at this head is served.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { launchBrowser, openPage } from '../../tools/lib/browser.mjs';
+import { readConfig, rootPath } from '../../tools/lib/config.mjs';
+import { serveDist } from '../../tools/lib/serve.mjs';
+import { handHeld } from '../../src/capture/hand-rest.ts';
+import { MAIN_HAND_SIDE, OTHER_HAND_SIDE } from '../../src/capture/hand-side.ts';
+import { headingOf } from '../../src/walk/geometry.ts';
+import { HANDS } from '../../src/hands/numbers.ts';
+import { inRig } from '../../src/hands/testing.ts';
+import { buildOf as performBuild } from '../../src/perform/numbers.ts';
+import { worldOf } from '../../src/perform/perform-node.ts';
+import { perform } from '../../src/perform/take.ts';
+
+const config = readConfig();
+const dir = process.env.HANDS_PAGE_DIST;
+const outDir = rootPath('out', 'work', 'hands', 'page', 'records');
+const TEST_MS = 1500000;
+const SMALLER = 8;
+const small = { width: Math.round(config.formats.preview.width / SMALLER), height: Math.round(config.formats.preview.height / SMALLER) };
+const world = worldOf(resolve(import.meta.dirname, '..', '..'));
+const tools = world.table.tools;
+let server;
+let launched;
+const contexts = [];
+const lines = [];
+const say = (line) => { lines.push(line); console.log(line); };
+
+beforeAll(async () => {
+  expect(dir && existsSync(resolve(dir, 'index.html')), `the built site at ${dir}`).toBe(true);
+  mkdirSync(outDir, { recursive: true });
+  server = await serveDist({ dir });
+  launched = await launchBrowser();
+  say(`BROWSER\t${launched.browser.browserType().name()}\t${launched.browser.version()}\t${JSON.stringify({ kind: launched.kind, build: launched.build })}`);
+}, TEST_MS);
+afterEach(async () => { for (const context of contexts.splice(0)) await context.close().catch(() => undefined); }, TEST_MS);
+afterAll(async () => {
+  for (const context of contexts.splice(0)) await context.close().catch(() => undefined);
+  await launched?.browser.close().catch(() => undefined);
+  await server?.close();
+  writeFileSync(resolve(outDir, `route-page-${process.env.HANDS_PAGE_PART ?? 'all'}.tsv`), `${lines.join('\n')}\n`);
+}, TEST_MS);
+
+const part = process.env.HANDS_PAGE_PART ?? 'all';
+
+describe('the route on the built page', () => {
+  it.runIf(part === 'all' || part === 'A')('A: the whole take by its own inputs', async () => {
+    const performed = perform(world, performBuild(world).wholeTake);
+    const take = performed.take.take;
+    say(`A\ttake\tkeys ${Object.keys(take).join(',')}\tinputs ${take.inputs.length}\tticks ${performed.played.ticks}\tends in node at ${performed.played.state.walker.table.at}`);
+    const opened = await openPage(launched.browser, small);
+    contexts.push(opened.context);
+    opened.context.setDefaultTimeout(TEST_MS);
+    const { page } = opened;
+    const said = [];
+    page.on('pageerror', (e) => said.push(String(e.stack ?? e.message)));
+    await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world' }).toString()}`, { waitUntil: 'load' });
+    await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+    await page.evaluate((format) => window.showcase.setFormat(format), small);
+    await page.evaluate((t) => window.showcase.loadTake(t), { preset: take.preset, seed: take.seed, inputs: take.inputs });
+    const ids = tools.map((t) => t.id);
+    const end = performed.played.ticks;
+    const RUN = config.clock.tickHz;
+    let now = (await page.evaluate(() => window.showcase.state())).tick;
+    const first = now;
+    let place = null;
+    let at = '';
+    const passed = [];
+    while (now < first + end) {
+      const run = Math.min(RUN * 20, first + end - now);
+      // One question to the page for twenty seconds of the clock: stepped a tick at a time, each change written.
+      const got = await page.evaluate(([n, list, before, slot]) => {
+        const out = [];
+        let was = before;
+        let s = window.showcase.state();
+        for (let i = 0; i < n; i += 1) {
+          window.showcase.step(1);
+          s = window.showcase.state();
+          const here = {};
+          for (const id of list) here[id] = String(s.walker.table.tools[id]);
+          if (was) for (const id of list) if (was[id] !== here[id]) out.push({ tick: s.tick, at: s.walker.table.at, id, from: was[id], to: here[id], holds: Object.fromEntries(Object.entries(s.slots[slot].hands).map(([h, v]) => [h, v.holds ?? null])) });
+          was = here;
+        }
+        return { out, was, tick: s.tick, at: s.walker.table.at };
+      }, [run, ids, place, HANDS]);
+      for (const c of got.out) say(`A\tchange\ttick ${c.tick}\t${c.at}\t${c.id}\t${c.from} -> ${c.to}\tholds ${JSON.stringify(c.holds)}`);
+      place = got.was;
+      now = got.tick;
+      if (got.at !== at) { at = got.at; passed.push(`${at}@${now}`); }
+    }
+    const s = await page.evaluate(() => window.showcase.state());
+    say(`A\tend\ttick ${s.tick}\t${s.walker.table.at}\ttools ${JSON.stringify(s.walker.table.tools)}`);
+    say(`A\tstates seen at the end of each run\t${passed.join(' ')}`);
+    say(`A\tpage errors\t${said.length}\t${said.slice(0, 2).join(' | ').slice(0, 300)}`);
+    expect(s.walker.table.at).toBe(performed.played.state.walker.table.at);
+    expect(s.walker.table.tools).toEqual(performed.played.state.walker.table.tools);
+  }, TEST_MS);
+
+  const presets = (process.env.HANDS_PAGE_PRESETS ?? '').split(',').filter(Boolean);
+  for (const preset of presets) {
+    it.runIf(part === 'all' || part === 'B')(`B: the emulator at the preset ${preset}`, async () => {
+      const sideOfHand = (hand) => (hand === 'main' ? MAIN_HAND_SIDE : OTHER_HAND_SIDE);
+      const both = ['main', 'other'].map(sideOfHand);
+      const onPlan = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
+      const opened = await openPage(launched.browser, small);
+      contexts.push(opened.context);
+      opened.context.setDefaultTimeout(TEST_MS);
+      const { page } = opened;
+      const said = [];
+      page.on('pageerror', (e) => said.push(String(e.stack ?? e.message)));
+      await opened.context.addInitScript(`${readFileSync(rootPath('node_modules', 'iwer', 'build', 'iwer.min.js'), 'utf8')}
+;window.emulator = new IWER.XRDevice(IWER.metaQuest3); window.emulator.installRuntime({ forceInstall: true });`);
+      await page.goto(`${server.url}?${new URLSearchParams({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', preset }).toString()}`, { waitUntil: 'load' });
+      await page.waitForFunction(() => Boolean(window.showcase && window.showcase.ready));
+      const state = () => page.evaluate(() => window.showcase.state());
+      const step = (ticks) => page.evaluate((t) => window.showcase.step(t), ticks);
+      await page.evaluate(() => {
+        const waiting = new Map();
+        let handle = Number.MAX_SAFE_INTEGER;
+        window.requestAnimationFrame = (each) => { handle -= 1; waiting.set(handle, each); return handle; };
+        window.cancelAnimationFrame = (which) => { waiting.delete(which); };
+        window.frame = () => {
+          const asked = [...waiting.values()];
+          waiting.clear();
+          const now = performance.now();
+          for (const each of asked) each(now);
+          return asked.length;
+        };
+      });
+      const seen = () => page.evaluate(() => {
+        const from = window.showcase.info().world.device.frames;
+        const ran = window.frame();
+        return { from, ran, now: window.showcase.info().world.device.frames };
+      });
+      const stick = (c, x, y) => page.evaluate(([which, ax, ay]) => window.emulator.controllers[which].updateAxes('thumbstick', ax, ay), [c, x, y]);
+      const put = (at) => page.evaluate((to) => { for (const c of Object.keys(to)) window.emulator.controllers[c].position.set(to[c][0], to[c][1], to[c][2]); }, at);
+      const squeeze = (list, value) => page.evaluate(([cs, v]) => { for (const c of cs) window.emulator.controllers[c].updateButtonValue('squeeze', v); }, [list, value]);
+      const rest = Object.fromEntries(['main', 'other'].map((hand) => [sideOfHand(hand), handHeld(hand, [0, config.walk.eyeHeightM, 0], 0, config.engine, { yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM }).p]));
+      await page.evaluate(({ eye, at }) => {
+        const e = window.emulator;
+        e.primaryInputMode = 'controller';
+        e.position.set(0, eye, 0);
+        for (const c of Object.keys(at)) e.controllers[c].position.set(at[c][0], at[c][1], at[c][2]);
+      }, { eye: config.walk.eyeHeightM, at: rest });
+      const entered = await page.evaluate(() => window.showcase.enterHeadset());
+      const first = await seen();
+      await step(1);
+      let s = await state();
+      say(`B\t${preset}\tentered ${JSON.stringify(entered).slice(0, 120)}\tframe ${JSON.stringify(first)}\ttick ${s.tick}\tat ${s.walker.table.at}\ttools ${JSON.stringify(s.walker.table.tools)}\tfeet ${s.walker.feet.map((v) => v.toFixed(2)).join(',')}`);
+      const reachM = config.hands.build.reachM;
+      for (const tool of tools) {
+        const was = String(s.walker.table.tools[tool.id]);
+        const thing = s.slots[HANDS].things?.[tool.id];
+        const p = thing?.pose?.p ?? null;
+        if (was === 'hand' || !p) { say(`B\t${preset}\t${tool.id}\tplace ${was}\tno try (${p ? 'in a hand' : 'the page gives no place for it'})`); continue; }
+        const awayM = onPlan(p, s.walker.feet);
+        if (awayM > Number(process.env.HANDS_PAGE_FAR_M ?? 12)) { say(`B\t${preset}\t${tool.id}\tplace ${was}\t${awayM.toFixed(2)} m away on the plan\tno try: too far for a straight walk`); continue; }
+        // The head turned to the thing, the stick of the other hand pushed away from him, until his feet are within reach on the plan or come no nearer.
+        const from = s.tick;
+        if (awayM > reachM) {
+          const { q } = inRig(s, s.walker.head.p, headingOf(p[0] - s.walker.feet[0], p[2] - s.walker.feet[2]));
+          await page.evaluate((to) => { window.emulator.quaternion.set(to[0], to[1], to[2], to[3]); }, q);
+          await seen();
+          await stick(sideOfHand('other'), 0, -1);
+          await seen();
+          s = await page.evaluate(([to, near, rest, most]) => {
+            const off = (x) => Math.hypot(x.walker.feet[0] - to[0], x.walker.feet[2] - to[2]);
+            let x = window.showcase.state();
+            let stood = 0;
+            while (off(x) > near && stood < rest && x.tick < most) {
+              const before = off(x);
+              window.showcase.step(1);
+              x = window.showcase.state();
+              stood = off(x) < before ? 0 : stood + 1;
+            }
+            return x;
+          }, [p, reachM, config.clock.tickHz, from + Math.ceil((4 * config.clock.tickHz * awayM) / Math.min(config.walk.walkSpeedMps, config.walk.wadeSpeedMps))]);
+          await stick(sideOfHand('other'), 0, 0);
+          await seen();
+          await step(1);
+          s = await state();
+        }
+        const nearM = onPlan(p, s.walker.feet);
+        const now = s.slots[HANDS].things?.[tool.id]?.pose?.p ?? p;
+        const headToThingM = Math.hypot(now[0] - s.walker.head.p[0], now[1] - s.walker.head.p[1], now[2] - s.walker.head.p[2]);
+        const sides = tool.hands > 1 ? both : [sideOfHand(config.hands.items[tool.id].hand)];
+        const to = inRig(s, now).p;
+        await put(Object.fromEntries(sides.map((c) => [c, to])));
+        await seen();
+        await step(1);
+        await squeeze(sides, 1);
+        await seen();
+        await step(2);
+        s = await state();
+        const holds = Object.fromEntries(Object.entries(s.slots[HANDS].hands).map(([h, v]) => [h, v.holds ?? null]));
+        say(`B\t${preset}\t${tool.id}\tplace ${was} -> ${String(s.walker.table.tools[tool.id])}\twalked ${s.tick - from} ticks from ${awayM.toFixed(2)} m to ${nearM.toFixed(2)} m on the plan\tthing ${now.map((v) => v.toFixed(2)).join(',')}\thead to thing ${headToThingM.toFixed(3)} m\thands ${sides.join('+')}\tholds ${JSON.stringify(holds)}\tat ${s.walker.table.at}\ttick ${s.tick}`);
+      }
+      say(`B\t${preset}\tpage errors\t${said.length}\t${said.slice(0, 2).join(' | ').slice(0, 300)}`);
+    }, TEST_MS);
+  }
+});

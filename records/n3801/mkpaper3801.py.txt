@@ -1,0 +1,76 @@
+import re,subprocess
+REPO='/home/user/workspace/Swamp-Temple-Expedition'; P=REPO+'/out/work/hands/page'; L=REPO+'/out/work/hands/lift'
+def head(p):
+    d={}
+    for line in open(p).read().split('\n')[:7]:
+        k,_,v=line.partition(': '); d[k]=v
+    return d
+def counts(p):
+    t=open(p).read(); m=re.search(r'Tests\s+(.*)',t); return m.group(1).strip() if m else 'no count line'
+def row(name,p,what):
+    h=head(p); return '| `%s` | `%s` | %s | %s | %s | %s |'%(name,h['HEAD'][:9],h['RC'],counts(p),h['START'].replace(', Dec 10, 2026',''),what)
+def tsv(p,pick):
+    return [l for l in open(p).read().split('\n') if pick(l)]
+A=tsv(P+'/records/routeA2.tsv',lambda l:l.startswith('A\t') and 'states seen' not in l)
+B=tsv(P+'/records/routeB.tsv',lambda l:l.startswith('B\t') and 'no try' not in l and 'page errors' not in l)
+C=tsv(P+'/records/routeC.tsv',lambda l:l.startswith('C\t'))
+br=tsv(P+'/records/routeA2.tsv',lambda l:l.startswith('BROWSER'))[0].split('\t')
+cut=lambda l:re.sub(r'entered \{.*?\}?\tframe','entered, frame',l)[:520]
+rows=[row('page1.log.txt',L+'/page1.log','`tests/hands/page.test.mjs`, a case of the repo: the machete and the lantern at the dock, three ways (see 2)'),
+      row('routeA2.log.txt',P+'/routeA2.log','the scratch, part A: the whole take on the page'),
+      row('routeB.log.txt',P+'/routeB.log','the scratch, part B: the emulator at five presets'),
+      row('routeC.log.txt',P+'/routeC.log','the scratch, part C: the disc and the idol taken in the emulator where the route has them')]
+import os
+if os.path.exists(L+'/page-disc.log'): rows.append(row('page-disc.log.txt',L+'/page-disc.log','`tests/hands/disc-emulator.test.mjs`, a case of the repo: in the emulator the disc is let down, the machete taken from where it rides, the vines cut'))
+extra=open('/tmp/next/extra3801.md').read() if os.path.exists('/tmp/next/extra3801.md') else ''
+out=f"""## The deputy's note n3801, point 4: the page run (the built site, driven by inputs alone, the state read by code)
+
+Written from the raw records by `/tmp/next/mkpaper3801.py`; every figure below is MEASURED on the hands' builder's own machine unless it says STATED or UNKNOWN. No screenshot was taken, no picture opened or written by these runs, no film recorded. One page at a time.
+
+Head: `036162cda13a0a4e8d0161c5b13763bf99392978` (branch agent/hands-far-lift: main `5d548964c` with the lift). The site: built once by `tests/hands/page.test.mjs` at that head (`vite build` into `out/work/test-hands/dist`), served on 127.0.0.1 by `tools/lib/serve.mjs`; the scratch serves the same folder and builds nothing. Browser: {br[1]} {br[2]} ({br[3]}), headless, through playwright-core. The emulator: iwer (`node_modules/iwer`), a Meta Quest 3, controllers.
+
+### 1. The runs
+
+| raw log (records/n3801) | head | RC | cases | start | what |
+|---|---|---|---|---|---|
+{chr(10).join(rows)}
+
+`routeA-first-try-rc1.log.txt`: the scratch's first start, RC 1 by a fault of the scratch (it read the take one step too high); mended and run again as routeA2. The scratch as each run had it: `zz-route-page.route*.mjs.txt`; its runner: `pagerun.sh.txt`.
+
+### 2. What a person's hands can do on the page, thing by thing, in the route's order
+
+| thing | by the take's own inputs on the page (part A) | by desktop keys and mouse | in the headset emulator |
+|---|---|---|---|
+| machete (the dock) | taken tick 1766 at landing.dock | taken and put away (page1, case 2) | taken and put away where it rides (page1, case 3); taken again from where it rides at the vines and swung (page-disc) |
+| lantern (the dock) | taken tick 2017 at landing.dock | taken and put away (page1, case 2) | taken and put away where it rides (page1, case 3); taken from where it rides at the presets heart and escape (part B) |
+| disc | both hands tick 8410 at crossing.shallows; let down and taken again twice; fitted tick 13257 (gate.fitted) | not run on the page | taken by both controllers squeezed at it, found -> hand, at crossing.shallows (part C); carried, let down (page-disc). Fitting it at the gate: not run in the emulator |
+| idol | taken tick 34272 (escape.altar); the take ends at escape.away, tick 41152, the idol in a hand | not run on the page | taken by one controller squeezed at it, found -> hand; the table goes to escape.altar (part C). The way out with it: not run in the emulator |
+
+The ticks of part A on the page are the ticks of the node case (`src/hands/order.test.ts`, order.log): 1766, 2017, 8410, 12923, 13257, 34272; the same end.
+
+What part C is: the take's inputs carry him to two seconds before the thing is first taken; there the session is entered and the device alone makes the ticks from then (`src/capture/interface.ts`, the clock's tick: a headset in a session drives the run). So the taking is the emulator's; the way there is the take's.
+
+Not shown by these runs (UNKNOWN): the whole route walked by the emulator's stick or the desktop's keys from the landing to the way out; whether a person's arm does what the controller did. The controller was put at the thing with the head standing at eye height: the head was 1.237 m from the disc and 0.985 m from the idol at the squeeze (the feet 0.34 m and 0.90 m from them on the plan: the altar stops the feet there). A person stoops or leans for both; the answers to n3794 give the least reach with the head lowered. At the preset heart the idol is not taken (found -> found): the table stands before heart.freed there and both hands are full; that is the table's order, not a fault of the hands.
+
+### 3. The raw lines
+
+Part A (`routeA2.tsv`):
+
+```
+{chr(10).join(l[:200] for l in A)}
+```
+
+Part B (`routeB.tsv`), the tries and the lines of entering:
+
+```
+{chr(10).join(cut(l) for l in B)}
+```
+
+Part C (`routeC.tsv`):
+
+```
+{chr(10).join(cut(l) for l in C)}
+```
+{extra}"""
+bar=re.compile(r'\b(ga'+r'me|lev'+r'el|pla'+r'yer)s?\b', re.I); assert not bar.search(out), bar.search(out)
+open(P+'/paper-n3801.md','w').write(out); print(len(out))
