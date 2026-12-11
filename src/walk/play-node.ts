@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { World } from './contract.ts';
+import { escapeLists, escapeRunVerdictOf, escapeVerdictOf, escapeWayOf, type EscapeList, type EscapeRunVerdict, type EscapeVerdict } from './escapelists.ts';
 import { logRunOf } from './logline.ts';
 import { logLists, logRunVerdictOf, logVerdictOf, logWorldOf, type LogList, type LogRunVerdict, type LogVerdict } from './loglists.ts';
 import { linesOf, playList, readList, reportOf, takeOf } from './play.ts';
@@ -29,6 +30,8 @@ export interface WalkRun {
   setBackList?: SetBackVerdict & { inputsSha256: string };
   /** For a log list (`--logs`): what is held of it, with the sha256 of the list's file. */
   logList?: LogVerdict & { inputsSha256: string };
+  /** For an escape list (`--escape`): what is held of it, with the sha256 of the list's file. */
+  escapeList?: EscapeVerdict & { inputsSha256: string };
 }
 
 /** The set-back lists of the site, one for each cause of danger.causes, made from what the folders hand in (./setbacklists.ts). */
@@ -108,4 +111,47 @@ export function runLogList(root: string, file: string, of: LogList): WalkRun & {
 /** What the starts show together: five in a row untouched, and one more outside that row that is hit (./loglists.ts). */
 export function logRunHeld(held: readonly LogVerdict[]): LogRunVerdict {
   return logRunVerdictOf(held);
+}
+
+/** The world the escape lists are played on: the site's, made once for a root. They are played on no stand-in. */
+function escapeWorld(root: string): World {
+  const made = escapeWorlds.get(root);
+  if (made) return made;
+  const gathered = gatherSystems();
+  if (gathered.length === 0) throw new Error('The escape lists: no folder hands a system in: there is no room of the site to play them on.');
+  const fresh = makeWorld(readWalkSources(root), gathered);
+  escapeWorlds.set(root, fresh);
+  return fresh;
+}
+const escapeWorlds = new Map<string, World>();
+
+/** The escape lists: three for each room, one for each doorway, one for each place at the round door (./escapelists.ts). */
+export function escapeListsOf(root: string): EscapeList[] {
+  return escapeLists(escapeWorld(root));
+}
+
+/**
+ * Plays one escape list, from its file. Its report holds the block `escapeList`: which walker it is (stops, turns
+ * back, keeps moving, doorway, round door), the room (the index of its cause in danger.causes; for a doorway the
+ * room beyond it; none at the round door), the verdict and the sha256 of its inputs.
+ */
+export function runEscapeList(root: string, file: string, of: EscapeList): WalkRun & { escapeList: EscapeVerdict & { inputsSha256: string } } {
+  const world = escapeWorld(root);
+  const bytes = readFileSync(resolve(root, file));
+  const list = readList(JSON.parse(bytes.toString('utf8')));
+  const played = playList(world, list);
+  const take = takeOf(world, list, played, file);
+  const report = { ...reportOf(world, list, played, file), standIn: null };
+  const stem = file.split(/[\\/]/).pop()!.replace(/\.json$/, '');
+  const held = escapeVerdictOf(world, { ...of, list }, played);
+  const escapeList = { ...held, inputsSha256: createHash('sha256').update(bytes).digest('hex') };
+  const where = escapeList.walker === 'round door' ? `place ${escapeList.place}, ${escapeList.offsetM?.toFixed(1)} m from the corridor's middle` : `room ${escapeList.room}`;
+  const line = `walk: escape list \`${escapeList.name}\`: a walker who ${escapeList.walker === 'doorway' ? 'turns back through a doorway' : escapeList.walker === 'round door' ? 'heads for the last gap of the round door' : escapeList.walker}, ${where}; sha256 of its inputs ${escapeList.inputsSha256}; ${escapeList.setBacks} set-backs${escapeList.caughtAtTick === null ? '' : `, the first at tick ${escapeList.caughtAtTick} in step ${escapeList.caughtInStep}`}; his feet stood ${escapeList.standingTicks} ticks; ended in \`${escapeList.endedIn}\` at tick ${escapeList.endedAtTick}; ${escapeList.verdict}${escapeList.why ? ` (${escapeList.why})` : ''}.`;
+  return { report, name: `${stem}.report.json`, take, takeName: `${stem}.take.json`, lines: [...linesOf(report), line], escapeList };
+}
+
+/** What the escape lists show together: every room its three walkers, every doorway its list, every place at the round door its list, and every list held (./escapelists.ts). */
+export function escapeRunHeld(root: string, held: readonly EscapeVerdict[]): EscapeRunVerdict & { door: ReturnType<typeof escapeWayOf>['door'] } {
+  const way = escapeWayOf(escapeWorld(root));
+  return { ...escapeRunVerdictOf(way, held), door: way.door };
 }

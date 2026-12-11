@@ -938,7 +938,7 @@ export class StandInWorld implements DrawableScene {
       wordsDrawn: this.words ? this.words.drawn() : [],
       wordsFilled: this.words ? this.words.filled : 0,
       models: this.picture.things.filter((t) => t.is === 'model').length,
-      // The built models as they are drawn: how many the list names, how many are drawn, the files on their way and the files that failed.
+      // The built models as they are drawn: how many the list names, how many are drawn, the files on their way and the files that failed; and what the look left out for itself, row for row as the look gives it (a file, or a part it draws no surface for).
       modelsDrawn: this.models ? { ...this.models.describe(), lookWithout: [...(this.look?.without ?? [])] } : null,
       shapesBuilt: this.builtCount,
       passesASample: ['scene'],

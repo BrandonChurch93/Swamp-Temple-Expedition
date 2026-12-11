@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { readRawConfig } from '../../src/core/config-facts.ts';
 import { builtWaterOf, faultsOf, NO_TURN, standInsOf, type BuiltModel, type PlanPoint, type StandIn, type StandInShape, type WaterMark } from '../../src/core/draw.ts';
 import type { LookHook } from '../../src/core/look-hook.ts';
+import type { LookWithout } from '../../src/core/look-hook.ts';
 import type { ModelsDrawer } from '../../src/core/models.ts';
 import { colourOfName, modelTintOf, STANDIN_VIEWS, StandInWorld, trianglesOf, type StandInNumbers, type WorldPicture } from '../../src/core/standins.ts';
 import { SMALL_COLLIDERS, SMALL_FLOOR, SMALL_PATH, smallWorld, UNREAD_WORLD } from './small-world/small-world.ts';
@@ -290,6 +291,45 @@ describe('the drawer of stand-ins, on the small world', () => {
     // Beside the stand-ins of the small world the flagged model is one more, and the built one none.
     plain.show({ ...p, things: [...p.things, flagged, built] });
     expect(plain.describe().standIns).toBe(standInsOf(p.things).length + 1);
+  });
+
+  it('copies the rows of the look\'s without into `modelsDrawn.lookWithout` as they are: a row with a part, and one with a part and its piece, hold no field named file', async () => {
+    // The rows as a look gives them: a file it could not load, a built sheet of water it draws no surface for (a part in one sheet), and one sheet of a water in several.
+    const file: LookWithout = { file: 'small/idol.png', why: 'the sheet is not there' };
+    const part: LookWithout = { part: 'small.pool', why: 'no surface is drawn for this sheet' };
+    const piece: LookWithout = { part: 'small.pool', piece: 'east', why: 'no surface is drawn for this sheet' };
+    const rows: readonly LookWithout[] = [file, part, piece];
+    // A row names a file or a part, never both, and a piece stands on a row with a part alone: the type refuses the others (held by tsc, which reads this file; vitest does not).
+    // @ts-expect-error a row with a file names no part
+    const both: LookWithout = { file: 'small/idol.png', part: 'small.pool', why: 'a file and a part' };
+    // @ts-expect-error a piece stands on a row with a part alone
+    const loose: LookWithout = { file: 'small/idol.png', piece: 'east', why: 'a piece of no part' };
+    expect([both, loose]).toHaveLength(2);
+    // The drawer of the models is the page's own (src/core/models.ts), no double: it is handed one built model of the list, whose file is on its way and never comes (node reads no file).
+    const { ModelsDrawer: Drawer } = await import('../../src/core/models.ts');
+    const asked: string[] = [];
+    const never = (address: string) => new Promise<ArrayBuffer>(() => asked.push(address));
+    const idol: BuiltModel = { is: 'model', part: 'small.idol', unit, standIn: false, file: 'public/models/small/idol.glb', pose: { p: [0, 0, -2], q: NO_TURN } };
+    const p = { ...picture(0), things: [...picture(0).things, idol] };
+    const models = new Drawer('http://site.test/', never);
+    const world = new StandInWorld(numbers, models, { without: rows } as LookHook);
+    world.show(p);
+    // What the drawer says of itself (one model named, none drawn, its one file asked for and on its way) stands beside the rows.
+    const own = models.describe();
+    expect([own.named, own.drawn, own.loading, own.failed, asked]).toEqual([1, 0, 1, [], ['http://site.test/models/small/idol.glb']]);
+    const drawn = world.describe().modelsDrawn as ReturnType<typeof models.describe> & { lookWithout: LookWithout[] };
+    expect(drawn).toEqual({ ...own, lookWithout: [file, part, piece] });
+    // As they are: the same fields in the same order and nothing added. A row with a part holds no field named file, and only the sheet of several a piece.
+    expect(drawn.lookWithout.map((row) => Object.keys(row))).toEqual([['file', 'why'], ['part', 'why'], ['part', 'piece', 'why']]);
+    expect(drawn.lookWithout.filter((row) => 'file' in row)).toEqual([file]);
+    expect(JSON.stringify(drawn.lookWithout)).toBe(JSON.stringify(rows));
+    // A list of its own, not the look's: what reads the page's record cannot change the look's list.
+    expect(drawn.lookWithout).not.toBe(rows);
+    // With no look, or a look that names no without, the list is empty; with no drawer of models there is no record of them at all.
+    const shown = (world: StandInWorld): StandInWorld => (world.show(p), world);
+    expect(shown(new StandInWorld(numbers, models)).describe().modelsDrawn).toEqual({ ...own, lookWithout: [] });
+    expect(shown(new StandInWorld(numbers, models, {} as LookHook)).describe().modelsDrawn).toEqual({ ...own, lookWithout: [] });
+    expect(shown(new StandInWorld(numbers, null, { without: rows } as LookHook)).describe().modelsDrawn).toBeNull();
   });
 
   it('shows in `colliders` the shapes that stop and the walker\'s round shape, walk.bodyWidthM across, from the floor to the head', () => {
