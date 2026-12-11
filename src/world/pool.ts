@@ -637,4 +637,43 @@ export class RoomWater {
     const soft = lights.soft.visible ? lights.soft.intensity : 0;
     (u.uSoft.value as THREE.Vector3).set(lights.soft.color.r * soft, lights.soft.color.g * soft, lights.soft.color.b * soft);
   }
+
+  /** The plain tone of water: made at the first sheet that wears it. */
+  private plain: THREE.MeshStandardMaterial | null = null;
+
+  /**
+   * Lays a plain tone of water, for one sample under a roof, on every sheet of water of the picture that the
+   * room's water does not hold, a stand-in sheet and a built one alike; hands back what puts them as they were.
+   * Such a sheet has no surface of the look's: the foot of a flight of steps where the water stands under the
+   * room's own, the water of a passage seen from a dry room, a room's water seen through a door from the next room.
+   * It stood there in a stand-in's grey, or as built in the drawer's own unlit pale shape. Here it wears the one
+   * colour that water under a roof gives back of the light on it (`water.roomSiltColour`), matte as a stand-in is
+   * (`standIn.roughness01`), and takes the room's light as all else in the room does: no mirror, no ripple, no bed
+   * seen through it. `holds` says whether the room's water is drawn in this sample: where it is, the sheets of its
+   * parts are left alone (they are hidden, and the room's own sheets lie in their place). A first pass, to be seen
+   * as water and no more.
+   */
+  wearPlain(group: THREE.Object3D, picture: WorldPicture, holds: boolean): () => void {
+    const sheets = new Set<string>();
+    for (const thing of picture.things) {
+      if ((thing.is === 'standin' || thing.is === 'water') && thing.shape.kind === 'water') sheets.add(`${thing.part}\u0000${thing.piece ?? ''}`);
+    }
+    const were: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
+    group.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      const data = o.userData as { part?: unknown; piece?: unknown };
+      if (mesh.isMesh !== true || typeof data.part !== 'string') return;
+      if (!sheets.has(`${data.part}\u0000${typeof data.piece === 'string' ? data.piece : ''}`) || (holds && this.parts.has(data.part))) return;
+      if (this.plain === null) {
+        const [r, g, b] = this.look.water.roomSiltColour;
+        this.plain = new THREE.MeshStandardMaterial({ roughness: this.look.standIn.roughness01, metalness: 0, side: THREE.DoubleSide });
+        this.plain.color.setRGB(r, g, b, THREE.LinearSRGBColorSpace);
+      }
+      were.push([mesh, mesh.material]);
+      mesh.material = this.plain;
+    });
+    return () => {
+      for (const [mesh, material] of were) mesh.material = material;
+    };
+  }
 }

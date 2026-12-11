@@ -426,6 +426,8 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
         const pooled = stands && ctx.camera.position.y > stands.waterY ? stands : null;
         // An eye under the water's top sees that top from below, and murk where an eye in air sees mist.
         const sunk = stands && !pooled ? stands : null;
+        // A sheet of water that no room's water holds here wears a plain tone of water in the clean picture (first pass).
+        const asSheetsWere = room && scene.picture ? roomWater.wearPlain(scene.group, scene.picture, stands !== null) : (): void => undefined;
         // The light the lit pools of the room's water throw up on the roof and walls over it: none where no water stands.
         setThrown(outside.thrown, stands ? thrownPoolsOf(coneFactsOf(inside), stands, look.water.roomThrow01, THROWN_POOLS, look.water.roomThrowTint) : [], look.water.roomThrowM, look.water.roomThrowEveryM, look.water.underRippleTurnsPerS * ctx.time, look.water.roomThrowWall01);
         // The glow of the room's shafts in its mist, as a wet surface mirrors it: none in the view of the light, where no mist is laid.
@@ -444,6 +446,7 @@ export function makeLook(facts: LookFactsIn, sheetLoader: SheetLoader | null = s
           if (sky) scene.group.remove(sky);
           if (specks) scene.group.remove(specks);
           scene.group.remove(inside.rig);
+          asSheetsWere();
           asTheyWere();
           for (const o of dark) o.visible = true;
         }
