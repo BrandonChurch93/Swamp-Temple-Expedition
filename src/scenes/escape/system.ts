@@ -23,7 +23,7 @@ import { doorState, shutRows, UNIT as GATE, type GateSlot } from '../gate/system
 export { alongOf, lengthOf, pointAlong, UNIT, wayOut };
 
 /** The escape's own numbers in the config: `units.escape.build`. */
-interface EscapeBuild { boatSpeedMps: number; blockFallSeconds: number; sheetClimbMps: number }
+interface EscapeBuild { boatSpeedMps: number; blockFallSeconds: number; sheetClimbMps: number; setBackRiseShare: number; setBackRiseLeastShare: number }
 const buildOf = (sources: WalkSources): EscapeBuild => (sources.config.units as unknown as Record<string, { build: EscapeBuild }>)[UNIT].build;
 
 /**
@@ -126,6 +126,21 @@ export function comeInto(world: World, room: Pick<Room, 'fromYM' | 'floorYM' | '
 }
 
 /** True while the sheet climbs to the floor of the room the walker came into. */
+/**
+ * The rise of a room's water for the try after a set-back, in metres a second (the deputy's note n3814 of Dec 10,
+ * 2026, 6:19 PM MT): `units.escape.build.setBackRiseShare` of the rise it had at the set-back where that was in
+ * this room and no faster than the room's own, of the room's own rise otherwise; and no slower than
+ * `units.escape.build.setBackRiseLeastShare` of the room's own rise. So a person whose keys stop and go, whom the
+ * water of his first try gets, has more time at each try after it. The first try is no try after a set-back: a
+ * room he comes into, and a room made at once at a preset, have the rise they had.
+ */
+export function riseAfterSetBack(world: World, room: Pick<Room, 'riseMps'>, wasMps?: number): number {
+  const { setBackRiseShare: share, setBackRiseLeastShare: least } = buildOf(world.sources);
+  if (!(share > 0 && share <= 1) || !(least > 0 && least <= 1)) throw new Error('The water of the escape after a set-back: units.escape.build.setBackRiseShare and setBackRiseLeastShare are to be above zero and at most one.');
+  const was = wasMps !== undefined && wasMps > 0 ? Math.min(room.riseMps, wasMps) : room.riseMps;
+  return Math.max(room.riseMps * least, was * share);
+}
+
 export const climbing = (slot: Pick<EscapeSlot, 'climbTicks' | 'climbedTicks'>): boolean => slot.climbedTicks < slot.climbTicks;
 
 /**
@@ -624,11 +639,12 @@ export const system: System<EscapeSlot> = {
     return { shapes: [], waters: waterOf(slot, world), floors: step ? [boatFloor(slot, world.sources), step] : [boatFloor(slot, world.sources)] };
   },
   // After a set-back the room's water starts again from its own height, at once: the set-back stands behind the flash.
+  // It rises slower than at the try before, where that try was in the same room (`riseAfterSetBack`).
   putBack(slot, back) {
     const went = follow(mechanism, slot, back.world, back.row.to);
     // A sheet kept at the round door is behind the flash: the state he is put back to says which water stands.
     const next = went.kept ? { ...went, kept: false, water: roomAt(back.world, back.row.to), surfaceYM: 0 } : went;
     const room = roomsOf(back.world)[next.water];
-    return { ...next, surfaceYM: room ? room.fromYM : next.surfaceYM, riseMps: room ? room.riseMps : next.riseMps, ...NO_CLIMB, alongM: alongOf(wayOut(back.world.sources), back.walker.feet), fallen: next.fallen.map(() => 1) };
+    return { ...next, surfaceYM: room ? room.fromYM : next.surfaceYM, riseMps: room ? riseAfterSetBack(back.world, room, !slot.kept && slot.water === next.water ? slot.riseMps : undefined) : next.riseMps, ...NO_CLIMB, alongM: alongOf(wayOut(back.world.sources), back.walker.feet), fallen: next.fallen.map(() => 1) };
   },
 };

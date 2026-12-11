@@ -55,7 +55,9 @@ The page lists the same lines (`src/capture/desktop.ts`, `DESKTOP_KEYS`); H show
 | With | Does |
 | --- | --- |
 | Mouse | Looks: turns the walker and tilts the head. |
-| W A S D, or the arrow keys | Walk: forward, left, back, right, from where the walker faces. |
+| W A S D, or the Up and Down arrows | Walk: forward, left, back, right, from where the walker faces (the arrows: forward and back). |
+| Left and Right arrows, held | Turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot. |
+| I and K, held | Tilt the head up and down, as the mouse does, between the same stops. |
 | Shift, held | Run. |
 | C, held | Lowers the head, so that it can go under the water. |
 | Left mouse button | Closes the main hand on what it is at, and opens it at the next press: a press grabs, uses or lets go. |
@@ -110,6 +112,7 @@ Each prints what it measured, and each that draws writes a record beside its pic
 | `npm run pack -- --unit boardwalk --round 1 --files <list>` | Builds a reviewer's pack for a unit and a round. |
 | `npm run keep -- --file <file> --to <folder>` | Copies a chosen output to a tracked folder, with its record beside it. |
 | `npm run hostcheck` | Builds the site clean, measures it against `budgets.site`, and checks the headset feature at the live address. |
+| `npm run lockcheck -- --folder <path>` | Refuses a folder that is to be published where any file of it names the browser's hold on the mouse, or where its page's script names no commit, a dirty tree, or (with `--commit <sha>`) another commit; says the folder's files and bytes against `budgets.site`. It builds nothing and writes nothing. |
 | `npm run probe` | Serves the page in probe mode and gives its address. |
 | `npm run audiomap` | Maps the music file: tempo, bars, hits and sections. With no file, the marked grid of the config. |
 | `npm run cut` | Checks the cut list against the music map and `film`. |

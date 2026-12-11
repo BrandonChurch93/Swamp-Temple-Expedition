@@ -2,6 +2,11 @@
 // alone and never waits for the walker (kit/08-BUILD-ORDER.md, Phase 2, step 3): its time, phase and width are the
 // config's and the layout's, and the walk tunes them. A log whose rope was cut lies fallen and stays so; in the
 // escape a log that still hangs hangs dead. Which logs are down is the slot, and it follows the walk's table.
+//
+// The mercy (the deputy's note n3810 of Dec 10, 2026, 6:11 PM MT): the slot counts the set-backs by the logs in one
+// visit, and after `units.logrun.build.mercySetBacks` of them the logs that still hang give way: they hang still
+// at the far side of their swing, away from the wall the logged line goes along, and touch nobody. The tries
+// before that are as they were, and a walker who is never set back carries no count (./mercy.test.ts).
 import type { Ground, Moving, Place, Shape, System, World } from '../../walk/contract.ts';
 import { logShape, swingAt, type Swing } from '../../walk/logline.ts';
 import type { WalkSources } from '../../walk/sources.ts';
@@ -10,7 +15,7 @@ import { actsFrom } from '../../walk/step.ts';
 import type { ActRow, WalkTable } from '../../walk/types.ts';
 import { topOf } from '../../walk/geometry.ts';
 import { sunkAtMake, sunkAtTick } from '../escape/sinking.ts';
-import { areaOf, boundsOf, boxBetween, follow, groundOf, grown, reachMarginM, report, slotAt, span, stateRow, swings, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
+import { areaOf, boundsOf, boxBetween, buildOf, follow, groundOf, grown, reachMarginM, report, slotAt, span, stateRow, swings, thingActs, thingsOf, withMet, type Mechanism, type Reach, type Seen, type Thing } from './blockout.ts';
 
 import { inSceneForm } from './takes.ts';
 import type { ReachOf } from '../reach.ts';
@@ -18,7 +23,28 @@ import { BY_WALKER, KIND } from './words.ts';
 export const UNIT = 'logrun';
 
 /** The slot of the log run: the state of the table it last saw, the logs that lie fallen (their places in the layout's order), and whether the rest hang dead. */
-export interface LogRunSlot extends Seen { down: number[]; dead: boolean }
+export interface LogRunSlot extends Seen {
+  down: number[];
+  dead: boolean;
+  /** The set-backs by the logs in this visit to the area. Absent while there is none, so that a walker who is never set back has the slot he always had. */
+  backs?: number;
+}
+
+/** After how many set-backs by the logs in one visit the logs give way (`units.logrun.build.mercySetBacks`). */
+export const mercySetBacks = (sources: WalkSources): number => buildOf(sources, UNIT, ['mercySetBacks']).mercySetBacks;
+
+/** True once the logs have given way to this walker: he was set back by them `mercySetBacks` times in this visit. */
+export const gaveWay = (slot: LogRunSlot, sources: WalkSources): boolean => (slot.backs ?? 0) >= mercySetBacks(sources);
+
+/** Where a log that has given way hangs still, across the corridor from its rest: the end of its swing away from the wall of the logged line (`walk.build.logLineSide`; the walker's right is +x). */
+export const stillAcrossM = (sources: WalkSources, log: number): number => (sources.config.walk.build.logLineSide === 'right' ? -1 : 1) * swingOf(sources).widthM[log];
+
+/** The slot with the count of the set-backs written in, and without the key where it is none. */
+function withBacks(slot: LogRunSlot, backs: number): LogRunSlot {
+  if ((slot.backs ?? 0) === backs) return slot;
+  const { backs: _was, ...rest } = slot;
+  return backs > 0 ? { ...rest, backs } : rest;
+}
 
 /** The logs: the things of the area that swing, in the layout's order. */
 export const logsOf = (sources: WalkSources): Thing[] => thingsOf(sources, UNIT).filter((t) => swings(t.solid));
@@ -37,7 +63,7 @@ function floorTop(sources: WalkSources): number {
   return Math.max(...ground.floors.map((f) => topOf(f.shape)));
 }
 
-export type LogStands = 'swings' | 'down' | 'dead';
+export type LogStands = 'swings' | 'down' | 'dead' | 'still';
 
 /** How a log stands with this slot, and its shape at this tick: the spiked log seen from above, where it swings, hangs or lies. */
 export function logAt(slot: LogRunSlot, log: number, tick: number, world: World): { stands: LogStands; shape: Shape & { kind: 'box' } } {
@@ -49,6 +75,7 @@ export function logAt(slot: LogRunSlot, log: number, tick: number, world: World)
     return { stands: 'down', shape: { ...lying, centre: [lying.centre[0], floorTop(sources) + lying.size[1] / 2, lying.centre[2]] } };
   }
   if (slot.dead) return { stands: 'dead', shape: logShape(solid, swing.spikeReachM, 0) };
+  if (gaveWay(slot, sources)) return { stands: 'still', shape: logShape(solid, swing.spikeReachM, stillAcrossM(sources, log)) };
   return { stands: 'swings', shape: logShape(solid, swing.spikeReachM, swingAt(swing, log, tick * world.tickSeconds)) };
 }
 
@@ -73,7 +100,10 @@ export const mechanism: Mechanism<LogRunSlot> = {
     let next = slot;
     if (row.area === area.id && row.by === BY_WALKER && row.verb === rope.verb && row.thing === rope.thing) next = withLogDown(next, logsOf(world.sources).length);
     const last = world.table.areas[world.table.areas.length - 1]?.area;
-    const dead = stateRow(world.table, row.to)?.area === last;
+    const to = stateRow(world.table, row.to)?.area;
+    // The visit ends where a row leads out of the area: the count of the set-backs ends with it.
+    if (to !== area.id) next = withBacks(next, 0);
+    const dead = to === last;
     return dead === next.dead ? next : { ...next, dead };
   },
 };
@@ -140,8 +170,13 @@ export const system: System<LogRunSlot> = {
       floors: [],
     };
   },
-  // A set-back leaves the logs as they are: those that swing swing on, and a cut log stays down.
-  putBack: (slot, back) => follow(mechanism, slot, back.world, back.row.to),
+  // A set-back leaves the logs as they are: those that swing swing on, and a cut log stays down. One by the logs
+  // themselves is counted, and at the count of the mercy the logs that hang give way.
+  putBack(slot, back) {
+    const next = follow(mechanism, slot, back.world, back.row.to);
+    const ours = areaOf(back.world.sources, UNIT).obstacles.some((o) => o.name === back.row.id);
+    return ours ? withBacks(next, (next.backs ?? 0) + 1) : next;
+  },
 };
 
 /** What a hand or a tool can reach here as the slot stands, in the form of src/scenes/reach.ts. */

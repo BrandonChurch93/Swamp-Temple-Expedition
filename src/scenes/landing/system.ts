@@ -34,7 +34,7 @@ export const UNIT = 'landing';
  */
 export const STUFF: { boat: GroundKind; dock: GroundKind } = { boat: 'deck', dock: 'planks' };
 
-export interface LandingBuild extends UnitBuild { boatFloorPoint: number; glideInS: number }
+export interface LandingBuild extends UnitBuild { boatFloorPoint: number; boatWayM: number; glideInS: number }
 
 /** What the landing keeps: the state of the table it stands in, and whether its walk began with the boat gliding in. */
 export interface LandingSlot { at: string; glides: boolean }
@@ -66,14 +66,45 @@ export function boatAway(slot: Pick<LandingSlot, 'glides'>, tick: number, source
   return [(start[0] - end[0]) * left * left, 0, (start[2] - end[2]) * left * left];
 }
 
-/** The floor of the boat, at its rest or as far from it as `away` says: the boat's outline, from its underside up to the height the walker stands at in it. */
+/**
+ * The floor of the boat, at its rest or as far from it as `away` says: the boat's length, about the middle of its
+ * outline, from its underside up to the height the walker stands at in it; and across the boat as wide as the way
+ * through it (`units.landing.build.boatWayM`), not the hull's whole width. A walker stopped at the bow slides along
+ * it to the corner of this floor. From a corner of the hull W alone brought him nowhere: left of the bow's step no
+ * floor lies ahead, and from the right corner the step leads against the mooring post (MEASURED by node, Dec 10,
+ * 2026; the deputy's notes n3834 and n3839). From the corners of the way the step lies ahead and leads to the dock.
+ */
 export function boatFloor(sources: WalkSources, away: Vec3 = [0, 0, 0]): Floor {
   const boat = thingOf(sources, UNIT, 'boat');
   const hull = shapeOf(boat);
   if (hull.kind !== 'box') throw new Error('src/scenes/landing: the boat of the layout is no box.');
   const top = pointAt(sources, UNIT, build(sources).boatFloorPoint)[1];
   const bottom = hull.centre[1] - hull.size[1] / 2;
-  return { id: partOf(UNIT, boat.name), shape: { ...hull, centre: [hull.centre[0] + away[0], (top + bottom) / 2, hull.centre[2] + away[2]], size: [hull.size[0], top - bottom, hull.size[2]] }, ground: STUFF.boat };
+  const across = hull.size[0] > hull.size[2] ? 2 : 0;
+  const way = build(sources).boatWayM;
+  if (!(way > 0) || !(way <= hull.size[across])) throw new Error('src/scenes/landing: `units.landing.build.boatWayM` is no width inside the boat of the layout.');
+  const size: Vec3 = [hull.size[0], top - bottom, hull.size[2]];
+  size[across] = way;
+  return { id: partOf(UNIT, boat.name), shape: { ...hull, centre: [hull.centre[0] + away[0], (top + bottom) / 2, hull.centre[2] + away[2]], size }, ground: STUFF.boat };
+}
+
+/**
+ * The boat's floor while it rides in: the same, and across the boat only a seam's width (`joinM`) to either side of
+ * the middle, where the walker rides. In the glide the floor's edge is shut on every side (src/walk/state.ts,
+ * comingIn), so a person who holds W from the first second comes to the bow and slides along it as far as the floor
+ * is wide. Kept to the middle he stands before the bow's step when the boat comes to rest, and walks on at any
+ * heading that goes forward. The middle stays the hull's, since the walk holds a floor that rides in by its middle
+ * on the line and carries the walker by it.
+ */
+export function ridingFloor(sources: WalkSources, away: Vec3): Floor {
+  const floor = boatFloor(sources, away);
+  const hull = shapeOf(thingOf(sources, UNIT, 'boat'));
+  const across = hull.kind === 'box' && hull.size[0] > hull.size[2] ? 2 : 0;
+  const wide = 2 * build(sources).joinM;
+  if (floor.shape.kind !== 'box' || !(wide > 0) || !(wide <= floor.shape.size[across])) throw new Error('src/scenes/landing: `units.landing.build.joinM` leaves no floor for the glide.');
+  const size: Vec3 = [...floor.shape.size];
+  size[across] = wide;
+  return { ...floor, shape: { ...floor.shape, size } };
 }
 
 /**
@@ -114,5 +145,10 @@ export const system: System<LandingSlot> = {
     return slot;
   },
   // The one flat boat's floor, where it is at this tick; none from the moment the escape's folder has the boat.
-  moving: (slot, tick, world) => ({ shapes: [], waters: [], floors: boatHere(slot, world) ? [boatFloor(world.sources, boatAway(slot, tick, world.sources))] : [] }),
+  // While it rides in it is kept to the middle of the boat (ridingFloor); at its rest it is the hull's.
+  moving: (slot, tick, world) => {
+    if (!boatHere(slot, world)) return { shapes: [], waters: [], floors: [] };
+    const away = boatAway(slot, tick, world.sources);
+    return { shapes: [], waters: [], floors: [away[0] === 0 && away[2] === 0 ? boatFloor(world.sources) : ridingFloor(world.sources, away)] };
+  },
 };

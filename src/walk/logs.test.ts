@@ -50,7 +50,8 @@ function starts(on: World, of: LogRun, line = of.line): Start[] {
   const n = Math.round((SWINGS * of.swing.seconds) / APART_SECONDS);
   return Array.from({ length: n }, (_, at) => {
     const seconds = at * APART_SECONDS;
-    const played = playList(on, logList(of, seconds, line));
+    // A start's list ends at its first set-back (as npm run walk -- --logs plays it): what the logs do for a walker they have set back more than once is the log run's own (src/scenes/logrun/mercy.test.ts).
+    const played = playList(on, logList(of, seconds, line), true);
     const touched = played.events.some((e) => e.kind === 'touch' || e.kind === 'setBack');
     const through = played.steps.every((s) => s.end === 'done') && played.state.walker.feet[2] <= of.farSideZ && played.state.walker.table.at === of.past;
     return { at, seconds, played, untouched: !touched && through };
@@ -95,7 +96,7 @@ describe('the three logs', () => {
   });
 
   it('a log never waits for the walker: its place is the same at a tick whatever he did', () => {
-    const walked = playList(world, logList(run, 0));
+    const walked = playList(world, logList(run, 0), true);
     const stood = playList(world, { ...logList(run, 0), steps: [{ do: 'wait', seconds: walked.seconds }] });
     expect(stood.state.tick).toBe(walked.state.tick);
     const shapes = (p: Played) => movingOf(world, p.state).flatMap((m) => m.moving.shapes.filter((s) => s.touch));

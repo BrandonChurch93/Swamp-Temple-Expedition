@@ -22,12 +22,33 @@
 //                     block `escapeList`: the list's name, which walker it is, the room (the index of its cause in
 //                     danger.causes; none at the round door), the sha256 of its inputs, and PASS or FAIL. It ends 0
 //                     when every list held (kit/08-BUILD-ORDER.md, Phase 4, step 2)
+//   --person          a person at the desktop beside the performer's whole take (./person.ts): a follower whose inputs
+//                     of every tick come out of the desktop's own device (the keys, the mouse, the wheel, the
+//                     buttons of src/capture/desktop.ts) is played beside the take. It names every state of the
+//                     take he does not come to by his own inputs, and ends 0 when he comes to all of them, is set
+//                     back nowhere and ends where the take ends. With --lists he is played beside each set-back
+//                     list and each escape list too, and it ends 0 only when he is set back where each list is
+//                     and nowhere else and ends where it ends. With --pace <share> (0.5, 0.25) he is a slower
+//                     person: the take he follows goes at that share of its pace while his world goes on at its
+//                     own; where he is set back he goes on from there; it names each set-back and where he ends.
+//                     With --stands as well only the ticks the take's walker stands are slowed: he walks as it walks.
+//                     With --page (./person-page.mjs) his keys and mouse of every tick are sent as the browser's
+//                     own events to a page of the built site (dist/: run `npx vite build` first) in capture
+//                     mode, the clock stepped a tick at a time, and the page's state is read by code after
+//                     every tick and held against node's. It ends 0 when the page's walker stood where node's
+//                     stood at every tick and ended in the take's last state. --ticks <n> ends it early (a
+//                     trial; it then ends 1). No picture is taken or opened. The take is read from the list `npm run perform -- --take
+//                     <performer.build.wholeTake>` writes; --inputs <file> names another
 // The walk is TypeScript, so it is loaded through Vite's own runner; nothing is drawn and no page is opened.
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runnerImport } from 'vite';
 import { readFlags } from '../../tools/lib/config.mjs';
 import { makeRecord, writeJson } from '../../tools/lib/record.mjs';
+
+// Seconds for a line of the log alone, by the harness's own counter (process.hrtime), in thousandths of a second: nothing
+// of it reaches the state, a decision or a pixel (tests/core/no-wall-clock.test.ts).
+const stamp = () => Number(process.hrtime.bigint() / 1000000n);
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const { flags } = readFlags();
@@ -99,13 +120,53 @@ if (flags.escape) {
   }
 }
 
+if (flags.person) {
+  try {
+    const list = typeof flags.inputs === 'string' ? flags.inputs : module.wholeListFileOf(root);
+    if (flags.page === true) {
+      const person = module.personCallsOf(root, list);
+      const { drivePage } = await import('./person-page.mjs');
+      const lines = [];
+      const say = (line) => { lines.push(line); console.log(line); };
+      say('WHO walk_builder');
+      say(`COMMAND npm run walk -- --person --page${typeof flags.ticks === 'string' ? ` --ticks ${flags.ticks}` : ''}`);
+      say(`TAKE ${list}, sha256 ${person.inputsSha256}; preset ${person.preset}, seed ${person.seed}; ${person.ticks.length} ticks`);
+      for (const line of person.lines.slice(0, 2)) say(line);
+      const t0 = stamp();
+      const found = await drivePage({ root, person, say, upTo: typeof flags.ticks === 'string' ? Number(flags.ticks) : person.ticks.length });
+      const whole = found.ticks === person.ticks.length && found.differs === null && found.endedIn === person.run.takeEndedIn && person.run.endedIn === person.run.takeEndedIn;
+      if (found.differs) say(`DIFFERS at tick ${found.differs.tick}: the page ${JSON.stringify(found.differs.page)}; node ${JSON.stringify(found.differs.node)}; his keys and mouse of that tick ${JSON.stringify(found.differs.calls)}`);
+      say(`walk: person: page: ${found.ticks} of ${person.ticks.length} ticks; the page's walker ${found.differs ? `stood elsewhere than node's at tick ${found.differs.tick}` : 'stood where node\'s stood at every tick read'}; it ended in \`${found.endedIn}\`, the take ends in \`${person.run.takeEndedIn}\`: ${whole ? 'PASS' : 'FAIL'}.`);
+      say(`TIME ${((stamp() - t0) / 1000).toFixed(1)} s for the page, after the follower by node`);
+      say(`RC ${whole ? 0 : 1}`);
+      writeJson(resolve(folder, 'person.page.report.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: person.inputsSha256, verdict: whole ? 'PASS' : 'FAIL', found, lines });
+      process.exit(whole ? 0 : 1);
+    }
+    if (typeof flags.pace === 'string') {
+      const slow = module.runSlowPerson(root, list, Number(flags.pace), flags.stands === true ? 'stands' : 'all');
+      const out = writeJson(resolve(folder, `person.pace-${flags.pace}${flags.stands === true ? '-stands' : ''}.report.json`), { record: makeRecord('walk', { inputs: list }), inputsSha256: slow.inputsSha256, pace: Number(flags.pace), verdict: slow.verdict, slow: slow.run });
+      for (const line of slow.lines) console.log(line);
+      console.log(`walk: person: the take's list ${list}, sha256 ${slow.inputsSha256}; report in ${relative(root, out)}.`);
+      process.exit(slow.verdict === 'PASS' ? 0 : 1);
+    }
+    const run = module.runPerson(root, list, {}, flags.lists === true);
+    const out = writeJson(resolve(folder, 'person.report.json'), { record: makeRecord('walk', { inputs: list }), inputsSha256: run.inputsSha256, verdict: run.verdict, lists: run.lists, person: run.run });
+    for (const line of run.lines) console.log(line);
+    console.log(`walk: person: the take's list ${list}, sha256 ${run.inputsSha256}; report in ${relative(root, out)}.`);
+    process.exit(run.verdict === 'PASS' ? 0 : 1);
+  } catch (fault) {
+    console.error(`walk: ${fault instanceof Error ? fault.message : fault}`);
+    process.exit(1);
+  }
+}
+
 let file = typeof flags.inputs === 'string' ? flags.inputs : null;
 if (flags['test-list']) {
   file = relative(root, writeJson(resolve(folder, 'lists', 'test-world.json'), module.testListOf(root)));
   console.log(`walk: wrote ${file}.`);
 }
 if (file === null) {
-  console.error('walk: no list. Run: npm run walk -- --inputs <file>   or: npm run walk -- --test-list   or: npm run walk -- --set-backs   or: npm run walk -- --logs   or: npm run walk -- --escape');
+  console.error('walk: no list. Run: npm run walk -- --inputs <file>   or: npm run walk -- --test-list   or: npm run walk -- --set-backs   or: npm run walk -- --logs   or: npm run walk -- --escape   or: npm run walk -- --person');
   process.exit(1);
 }
 try {
