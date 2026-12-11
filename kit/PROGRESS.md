@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch117 is on `main`; batch118 is not cut.
+- Open step: batches: batch118 is on `main`; batch119 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3135,6 +3135,7 @@ none
 - Dec 11, 2026, 5:56 AM MT: Recorded: the lists grown by gap-leads, gap-corner, person-coarse and particles' test files; a file of 20 s or more stands in the slow set with its seconds.
 - Dec 11, 2026, 5:57 AM MT: Recorded: five Decisions lines for 111 to 117: the solid that leads, the corner, the test's person, the messages' row, the particle kind.
 - Dec 11, 2026, 5:57 AM MT: Cut, on the lead's yes of 4:02 AM: Running agents is one table row a live builder, name, day, branch and work; start times, limits, states and the idle picture helper's row stay in this file's history.
+- Dec 11, 2026, 6:34 AM MT: Landed, by addendum 019: batch 118, agent/look-particles 0008ac169 merged into main: look's line for the engine's sources of particles, a first pass
 
 ## From planning (Dec 1, 2026)
 
