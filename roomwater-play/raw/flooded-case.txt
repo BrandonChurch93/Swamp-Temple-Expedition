@@ -1,0 +1,22 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-10 05:46:30 PM MT
+HEAD: 098d0a95b12c974bd644c71b51b687632caf0a91 (branch agent/roomwater-play); git status --short: 0 lines
+COMMAND: NO_COLOR=1 npx vitest run tests/scenes/room-water-flooded.test.ts --project others --reporter=verbose
+----
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, drawn to play > stands in the layout as one water at the level the area names 2ms
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, drawn to play > is one flat stand-in sheet at the layout's level, as far as the layout's water reaches, at rest and at every state of the room, and the walk is handed the same water 32ms
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, drawn to play > fails on a broken copy: no sheet, two sheets, a sheet lower, half as wide, tilted, handed as built; a walk handed no water, or water lower 2ms
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, waded > is waded as the table says: out of it up the stair and down again, waist-deep from the foot of the stair, along the path to the far door 277ms
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, waded > fails on a broken copy: a room whose walk is handed no water, water half a metre lower, water over half the room 529ms
+ ✓ |others| tests/scenes/room-water-flooded.test.ts > the flooded room's water, waded > takes his head: eyes under its surface lead the table under, and eyes over it lead it up again 55ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  00:46:31
+   Duration  1.66s (transform 276ms, setup 0ms, import 604ms, tests 899ms, environment 0ms)
+
+----
+RC: 0
