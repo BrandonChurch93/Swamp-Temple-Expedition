@@ -3,8 +3,8 @@
 // holds, out of its turn every catch lets go. When the last catch holds, the far door and the head it carries sink
 // by the travel world/layout.json gives them, in the seconds `units.flooded.build.doorSinkSeconds` gives the whole
 // of it, and stay down. A slot made at a state after that pull has them down.
-import type { Ground, Place, Shape, System, World } from '../../walk/contract.ts';
-import { bottomOf } from '../../walk/geometry.ts';
+import type { Ground, Place, Shape, Solid, System, World } from '../../walk/contract.ts';
+import { bottomOf, topOf } from '../../walk/geometry.ts';
 import type { WalkSources } from '../../walk/sources.ts';
 import { actsFrom } from '../../walk/step.ts';
 import { buildWalkTable } from '../../walk/table.ts';
@@ -132,9 +132,56 @@ export function placesOf(sources: WalkSources, table: WalkTable): Place[] {
   return walkedInto(table, sources, UNIT).map((state) => ({ state: state.id, shape: room }));
 }
 
+/**
+ * The unseen sides of the room's ground (the lead's ruling 9 of Dec 10, 2026, 11:34 PM MT, in the deputy's note
+ * n3966: "The throat: YES, on main only: an unseen side, nothing drawn changes, a node case."). Where two solids
+ * of world/layout.json that stop a body on the room's floor stand corner to corner, apart along both axes of the
+ * plan and their nearest corners nearer than a body is wide (`walk.bodyWidthM`), the gap between them is a throat:
+ * a body that walks into it meets both corners at once, the walk slides it along neither, and no sidestep moves
+ * it (the far right corner, between the head on the back wall and the head on the right wall: 0.385 m). A side
+ * stands across each throat, its face from corner to corner and its body behind the face, away from the layout's
+ * path, a quarter of a body deep. He meets the face before he meets both corners and slides along it. It is low,
+ * as the side at the round door's last gap is (src/scenes/escape/system.ts, gapSteer): from a step's rise under
+ * the floor to half a body over the step's rise (`walk.build.stepRiseM`) above it, which stops a body and stands
+ * under the eyes and the hands. A stand-in: nothing is drawn of it. Solids that stand turned are not read.
+ */
+export function throatSides(sources: WalkSources): Solid[] {
+  return kept(sources, `${UNIT}/throats`, () => {
+    const area = areaOf(sources, UNIT);
+    const floor = area.floor_y;
+    if (floor === undefined) return [];
+    const { bodyWidthM, eyeHeightM } = sources.config.walk;
+    const half = bodyWidthM / 2;
+    const rise = sources.config.walk.build.stepRiseM;
+    const stops = groundOf(sources, UNIT, []).solids.flatMap((s) => (s.shape.kind === 'box' && s.shape.turnYDeg === 0 && topOf(s.shape) > floor + rise && bottomOf(s.shape) < floor + eyeHeightM ? [{ id: s.id, shape: s.shape }] : []));
+    const sides: Solid[] = [];
+    stops.forEach((a, i) => stops.slice(i + 1).forEach((b) => {
+      // The corner of each that faces the other, in the plan (x, z): none where they are not apart along both axes.
+      const from: number[] = [];
+      const to: number[] = [];
+      for (const k of [0, 2]) {
+        const [aMin, aMax, bMin, bMax] = [a.shape.centre[k] - a.shape.size[k] / 2, a.shape.centre[k] + a.shape.size[k] / 2, b.shape.centre[k] - b.shape.size[k] / 2, b.shape.centre[k] + b.shape.size[k] / 2];
+        if (bMin - aMax > 1e-6) { from.push(aMax); to.push(bMin); } else if (aMin - bMax > 1e-6) { from.push(aMin); to.push(bMax); } else return;
+      }
+      const wideM = Math.hypot(to[0] - from[0], to[1] - from[1]);
+      if (!(wideM < bodyWidthM)) return;
+      const dir = [(to[0] - from[0]) / wideM, (to[1] - from[1]) / wideM];
+      const mid = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+      // The side's body lies behind its face: away from the stop of the layout's path that lies nearest.
+      const far = area.path.map((stop) => Math.hypot(stop.p[0] - mid[0], stop.p[2] - mid[1]));
+      const near = area.path[far.indexOf(Math.min(...far))].p;
+      let out = [-dir[1], dir[0]];
+      if (out[0] * (near[0] - mid[0]) + out[1] * (near[2] - mid[1]) > 0) out = [-out[0], -out[1]];
+      const deepM = half / 2;
+      sides.push({ id: `Unseen side across the throat between ${a.id} and ${b.id}`, shape: { kind: 'box', centre: [mid[0] + (out[0] * deepM) / 2, floor + half / 2, mid[1] + (out[1] * deepM) / 2], size: [wideM, 2 * rise + half, deepM], turnYDeg: (Math.atan2(-dir[1], dir[0]) * 180) / Math.PI } });
+    }));
+    return sides;
+  });
+}
+
 export const system: System<FloodedSlot> = {
   name: UNIT,
-  ground: (sources): Ground => groundOf(sources, UNIT, placesOf(sources, buildWalkTable(sources))),
+  ground: (sources): Ground => { const ground = groundOf(sources, UNIT, placesOf(sources, buildWalkTable(sources))); return { ...ground, solids: [...ground.solids, ...throatSides(sources)] }; },
   make: (at) => sunkAtMake(slotAt(mechanism, at.world, at.seed, at.table.at), at),
   step(before, tick) {
     let slot = follow(mechanism, before, tick.world, tick.table().at);
