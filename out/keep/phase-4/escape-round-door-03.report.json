@@ -1,11 +1,11 @@
 {
   "record": {
     "tool": "walk",
-    "when": "Dec 11, 2026, 4:27 AM MT",
+    "when": "Dec 11, 2026, 6:55 AM MT",
     "code": {
-      "commit": "24469526bb9813812c26706c73dbff5be94600ff",
-      "short": "2446952",
-      "branch": "agent/roomwater-escape-record-2",
+      "commit": "2ef19f1c03712d01b45c7342d2603eef3b01b74b",
+      "short": "2ef19f1",
+      "branch": "agent/roomwater-escape-record-3",
       "changed": false,
       "hashes": {
         "tools": {
@@ -13,8 +13,8 @@
           "sha256": "742646c00bdac5e1563c5149b783559cd26c83f3d389424ee656c19d281c14a7"
         },
         "src": {
-          "files": 428,
-          "sha256": "9272f7b6b3768ba9a73c0cf232a930e251594c130148dd11d27dea0f96bdeed2"
+          "files": 433,
+          "sha256": "5fd868ad8cc7201026bd5d87f73ffe64d7cdab56423dc3e19558703826eae627"
         }
       }
     },
@@ -50,9 +50,9 @@
     "spider"
   ],
   "take": {
-    "ticks": 1137,
-    "seconds": 18.95,
-    "minutes": 0.3158333333333333,
+    "ticks": 1132,
+    "seconds": 18.866666666666667,
+    "minutes": 0.31444444444444447,
     "tickHz": 60
   },
   "endedIn": {
@@ -119,7 +119,7 @@
     },
     {
       "do": "walk to",
-      "ticks": 56,
+      "ticks": 51,
       "end": "done"
     },
     {
@@ -129,7 +129,7 @@
     }
   ],
   "state": {
-    "tick": 1137,
+    "tick": 1132,
     "seed": 1936,
     "preset": "setback.escape.hallDoor",
     "walker": {
@@ -215,7 +215,7 @@
         "fight": 0,
         "seed": 1936
       },
-      "trodM": 0.6230769130321315
+      "trodM": 0.6240309942594536
     },
     "slots": {
       "boardwalk": {
@@ -238,7 +238,7 @@
       "escape": {
         "at": "escape.forecourt",
         "water": 3,
-        "surfaceYM": 1.1305833333333943,
+        "surfaceYM": 1.1277881944445052,
         "alongM": 48.73729034045027,
         "boatM": 0,
         "fell": [
@@ -1104,7 +1104,7 @@
     "slowestTickM": 0.0001325105093231982,
     "slowestAtTick": 575,
     "endedIn": "escape.forecourt",
-    "endedAtTick": 1137,
+    "endedAtTick": 1132,
     "verdict": "PASS",
     "why": "",
     "inputsSha256": "83557a347f5b7b7ddb525ab8d4b5a49bbbb15a1e7cb1ded1590e3442debb6b41"
