@@ -1,0 +1,6 @@
+The light gate on main f4be589b9cfe6b5724f8ab36e16ead31f271034b, look's three more files (note n4206). MEASURED.
+file | RC | count line | seconds
+tests/creatures/spider-late.test.ts | 0 | Tests 2 passed (2) | 132
+tests/creatures/spider-mercy-person.test.ts | 0 | Tests 3 passed (3) | 170
+src/walk/person-coarse.test.ts | 0 | Tests 5 passed (5) | 312
+sum: 3 files, 10 cases passed of 10, every RC 0, 614 seconds; no red; no case skipped; nothing run twice.

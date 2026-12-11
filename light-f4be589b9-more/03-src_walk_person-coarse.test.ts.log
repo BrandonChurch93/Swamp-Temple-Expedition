@@ -1,0 +1,29 @@
+WHO: /root/look_builder
+WHEN: Fri Dec 11 15:16:24 MST 2026
+HEAD: f4be589b9cfe6b5724f8ab36e16ead31f271034b (main, the head of n4206; detached, clean; tree ca63d35268126d82e61be92bfa646fd5d7c2f1e4)
+BUILD: dist as made once on this machine at this head for n4204 by npm run build -- --mode working (RC 0), untouched since (plain list sha256 3fc92390004c02e5edfb00d888aaacdabe41abc5c504b62ca33ce4f66be13c5a read again before this run); mode: working
+PROOF SWITCH (the address word catchup): off (no page is opened by this file; it reaches src/capture/desktop.ts through src/walk/person.ts)
+FILE: 3 of look's three more in n4206: src/walk/person-coarse.test.ts
+FREE-MB-BEFORE: 768
+COMMAND: npm test -- src/walk/person-coarse.test.ts
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/walk/person-coarse.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person-coarse.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 309450[2mms[22m[39m
+     [33m[2m✓[22m[39m at 12 ticks a look he comes to the last state of the take, and no obstacle stops him [33m 61336[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: at 20 ticks a look he does not come to the last state of the take [33m 101198[2mms[22m[39m
+     [33m[2m✓[22m[39m gives the same inputs, the same calls at the device and stands in the same places as before the number was there [33m 56701[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums [33m 12580[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 22:16:25
+[2m   Duration [22m 311.16s[2m (transform 902ms, setup 0ms, import 1.51s, tests 309.45s, environment 0ms)[22m
+
+RC: 0
+SECONDS: 312
+FREE-MB-AFTER: 768

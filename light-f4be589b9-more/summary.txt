@@ -1,0 +1,5 @@
+START Fri Dec 11 15:11:22 MST 2026 head f4be589b9cfe6b5724f8ab36e16ead31f271034b tree ca63d35268126d82e61be92bfa646fd5d7c2f1e4 free-MB 768 memory-disk-free-MB 3979
+FILE 1 tests/creatures/spider-late.test.ts RC 0 SECONDS 132
+FILE 2 tests/creatures/spider-mercy-person.test.ts RC 0 SECONDS 170
+FILE 3 src/walk/person-coarse.test.ts RC 0 SECONDS 312
+END Fri Dec 11 15:21:36 MST 2026 least-free-MB 763 least-memory-disk-free-MB 3979
