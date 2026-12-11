@@ -1,7 +1,8 @@
 // The log run (area 5): the corridor's ground, and the three spiked logs. A log swings as a function of the tick
 // alone and never waits for the walker (kit/08-BUILD-ORDER.md, Phase 2, step 3): its time, phase and width are the
 // config's and the layout's, and the walk tunes them. A log whose rope was cut lies fallen and stays so; in the
-// escape a log that still hangs hangs dead. Which logs are down is the slot, and it follows the walk's table.
+// escape a log that still hangs hangs dead, at the wall away from the round door's last gap, and the cut log lies
+// there (deadAcrossM). Which logs are down is the slot, and it follows the walk's table.
 //
 // The mercy (the deputy's note n3810 of Dec 10, 2026, 6:11 PM MT): the slot counts the set-backs by the logs in one
 // visit, and after `units.logrun.build.mercySetBacks` of them the logs that still hang give way: they hang still
@@ -39,6 +40,16 @@ export const gaveWay = (slot: LogRunSlot, sources: WalkSources): boolean => (slo
 /** Where a log that has given way hangs still, across the corridor from its rest: the end of its swing away from the wall of the logged line (`walk.build.logLineSide`; the walker's right is +x). */
 export const stillAcrossM = (sources: WalkSources, log: number): number => (sources.config.walk.build.logLineSide === 'right' ? -1 : 1) * swingOf(sources).widthM[log];
 
+/**
+ * Where a log hangs, or lies, in the escape, across the corridor from its rest: the end of its swing at the other
+ * wall, the one the logged line of the way in goes along. That is the wall away from the last gap of the round
+ * door, so the axis is free and so is the lane on the gap's side, which the performer and the scripted walkers
+ * take (addendum 008, rule 12; ./way-out.test.ts holds the side to the gap). The deputy's notes n3872 and n3873
+ * of Dec 10, 2026: a person who only held W from the hall door stood against the dead log on the axis until the
+ * water set him back, again and again.
+ */
+export const deadAcrossM = (sources: WalkSources, log: number): number => -stillAcrossM(sources, log);
+
 /** The slot with the count of the set-backs written in, and without the key where it is none. */
 function withBacks(slot: LogRunSlot, backs: number): LogRunSlot {
   if ((slot.backs ?? 0) === backs) return slot;
@@ -71,10 +82,10 @@ export function logAt(slot: LogRunSlot, log: number, tick: number, world: World)
   const swing = swingOf(sources);
   const solid = logsOf(sources)[log].solid;
   if (slot.down.includes(log)) {
-    const lying = logShape(solid, swing.spikeReachM, 0);
+    const lying = logShape(solid, swing.spikeReachM, slot.dead ? deadAcrossM(sources, log) : 0);
     return { stands: 'down', shape: { ...lying, centre: [lying.centre[0], floorTop(sources) + lying.size[1] / 2, lying.centre[2]] } };
   }
-  if (slot.dead) return { stands: 'dead', shape: logShape(solid, swing.spikeReachM, 0) };
+  if (slot.dead) return { stands: 'dead', shape: logShape(solid, swing.spikeReachM, deadAcrossM(sources, log)) };
   if (gaveWay(slot, sources)) return { stands: 'still', shape: logShape(solid, swing.spikeReachM, stillAcrossM(sources, log)) };
   return { stands: 'swings', shape: logShape(solid, swing.spikeReachM, swingAt(swing, log, tick * world.tickSeconds)) };
 }
