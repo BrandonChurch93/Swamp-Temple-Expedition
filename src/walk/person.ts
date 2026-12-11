@@ -440,7 +440,7 @@ class Follower {
         run.most = [Math.max(run.most[0], to[0]), Math.max(run.most[1], to[1])];
       }
       this.device.mouseMove(dx, dy);
-      const turn = Math.sign(first.notches) * Math.min(Math.abs(first.notches), PERSON.wheelNotchesPerTick * every);
+      const turn = Math.sign(first.notches) * Math.min(Math.abs(first.notches), PERSON.wheelNotchesPerTick);
       // The wheel away from him reaches farther: a negative deltaY.
       for (let k = 0; k < Math.abs(turn); k++) this.device.wheel(-Math.sign(turn));
       this.key(AIM_KEY[first.hand], false);
