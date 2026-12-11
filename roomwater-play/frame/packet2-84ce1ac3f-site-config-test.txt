@@ -1,0 +1,20 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-10 10:37:14 PM MT
+HEAD: 84ce1ac3fe0236814453c25856a3d290815c04e0 (branch ); git status --short: 0 lines
+COMMAND: NO_COLOR=1 npx vitest run src/scenes/escape/site-config.test.ts --reporter=verbose
+----
+
+ RUN  v4.1.12 /home/user/workspace/packet2
+
+ ✓ |others| src/scenes/escape/site-config.test.ts > the boat's speed in the config of the page > is in the cut the build makes from every folder's list, and the temple goes down from it as from the whole config 28ms
+ ✓ |others| src/scenes/escape/site-config.test.ts > the boat's speed in the config of the page > fails on a broken copy: the lists without every path that carries the key, which leave the walk's one key of that object 15ms
+ ✓ |others| src/scenes/escape/site-config.test.ts > the boat's speed in the config of the page > is named by the escape's own list, whole or as the key itself 0ms
+ ✓ |others| src/scenes/escape/site-config.test.ts > the boat's speed in the config of the page > is in the site as it is built, and a copy of that site's config without the key is caught 336ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  05:37:15
+   Duration  1.58s (transform 593ms, setup 0ms, import 1.01s, tests 380ms, environment 0ms)
+
+----
+RC: 0
