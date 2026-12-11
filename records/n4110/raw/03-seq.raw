@@ -1,0 +1,26 @@
+head 2ef19f1c03712d01b45c7342d2603eef3b01b74b
+tree b96313593455217fc2df3802254062934ead9077
+build: npm run build -- --mode working, rc 0
+proof switch (the address word catchup): set by the runner: no; named in the file's own text 0 time(s). No switch and no variable set by the runner; names of the tests' own switches found set in the env: []
+file tests/tools/seq.test.mjs, by: npm test -- tests/tools/seq.test.mjs
+start 6:15:05 AM MT, free disk MB 1499
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/seq.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/tools/seq.test.mjs [2m([22m[2m32 tests[22m[2m)[22m[33m 307314[2mms[22m[39m
+     [33m[2m✓[22m[39m the command refuses a handed figure for a run of frames at another tier, before a folder is made or a page opened [33m 658[2mms[22m[39m
+     [33m[2m✓[22m[39m reads a take file of the walk's format, has the page play it in the world, and says in which row of the table the page's walker stands; it writes no frame [33m 78262[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses the whole preview of a take that enters one area only, and a file of another format name, each in words and with a code that is not 0 [33m 3836[2mms[22m[39m
+     [33m[2m✓[22m[39m the blockout trial ends the first part where the second begins, draws each frame of the take once and encodes them [33m 108725[2mms[22m[39m
+     [33m[2m✓[22m[39m the motion trial draws the whole take, first frame to last, under the trial's name; a motion clip without its number, and a number with a trial, are refused [33m 115714[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 13:15:07
+[2m   Duration [22m 307.75s[2m (transform 368ms, setup 0ms, import 234ms, tests 307.31s, environment 0ms)[22m
+
