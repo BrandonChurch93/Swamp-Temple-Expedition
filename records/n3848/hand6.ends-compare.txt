@@ -1,0 +1,11 @@
+lists: 36 before, 36 after
+equal in every field (ticks, sums and all): 14 of 36
+ending in the same state of the table, on the same feet to the last digit, with the same set-backs, step ends, verdict and standing ticks: 36 of 36; feet farthest apart 0 m
+lists with other ticks: 22, from 9 to 35 ticks
+before: verdicts PASS 36 of 36; lists set back 11; lists with no moving water over his place in any tick 0
+before: least margin over all 36: 0.0000 m at list 14 escape-doorway-6, tick 3393
+before: least margin over the 25 lists that are not set back: 0.2500 m at list 5 escape-4-keeps-moving, tick 1
+after: verdicts PASS 36 of 36; lists set back 11; lists with no moving water over his place in any tick 0
+after: least margin over all 36: 0.0000 m at list 14 escape-doorway-6, tick 3393
+after: least margin over the 25 lists that are not set back: 0.2500 m at list 5 escape-4-keeps-moving, tick 1
+lists whose least margin differs: 0
