@@ -25,7 +25,9 @@ MEASURED, each run alone, `npx vitest run tests/hands/reading.test.mjs --maxWork
 - `read1` on main `6ec7d78fe` (batch 35): RC 0 (`read1.head.txt`, `read1.end.txt`, `read1.raw.log`).
 - `read2` on main `a12dcf20112e05b353d64e3de1e3ed36c2ba68af` (batch 39): RC 0, START 6:47:56 PM MT, END 6:56:39 PM MT, 1 test passed, 521.63 s; tracked files changed after: 0 (`read2.head.txt`, `read2.end.txt`, `read2.raw.log`).
 - `read3` on main `ae332ee5c02e8f451b4b04dc1777c473746f2445` (batch 43): RC 0, START 7:01:46 PM MT, END 7:10:19 PM MT, 1 test passed, 510.65 s; tracked files changed after: 0 (`read3.head.txt`, `read3.end.txt`, `read3.raw.log`).
-- Batches 36 to 38 and 40 to 42 were not read one by one: they landed while far built the mend or while a run of 9 minutes stood; `read2` and `read3` stand on all of them.
+- `read4` on main `16818412dd633371241343d9b490fec6c9bf3cff` (batch 45): RC 0, START 7:10:50 PM MT, END 7:19:41 PM MT, 1 test passed, 527.81 s; tracked files changed after: 0 (`read4.*`).
+- `read5` on main `8a42a12a952542a1b7172b90addd19fa7d77360b` (a commit of PROGRESS over batch 45): RC 0, START 7:19:57 PM MT, END 7:28:47 PM MT, 1 test passed, 527.14 s; tracked files changed after: 0 (`read5.*`).
+- Batches 36 to 38, 40 to 42 and 44 were not read one by one: they landed while far built the mend or while a run of 9 minutes stood; the later runs stand on all of them.
 
 ## The files
 
