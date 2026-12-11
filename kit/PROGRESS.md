@@ -3156,6 +3156,7 @@ none
 - Dec 11, 2026, 8:17 AM MT: Landed, by addendum 019: batch 125, agent/hero-bed-case 95341ef7f merged into main: hero's test batch for the causeway bed on the lead's ASK 22 terms; one test file only
 - Dec 11, 2026, 8:18 AM MT: Landed, by addendum 019: batch 126, agent/hero-bed-take cd584184e merged into main: hero's new take of the causeway bed by a Blender script; the row reads built by the command; first pass, unjudged
 - Dec 11, 2026, 8:18 AM MT: Landed, by addendum 019: batch 127, agent/roomwater-torrents-source 5eb0b89ef merged into main: room waters' four sources of particles at the escape's torrents; the row stays stand-in; first pass, unjudged
+- Dec 11, 2026, 8:19 AM MT: Recorded: the quick list grown by the escape's torrents test file.
 
 ## From planning (Dec 1, 2026)
 
