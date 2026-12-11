@@ -1,0 +1,215 @@
+{
+ "ticks": 41152,
+ "endedIn": "escape.away",
+ "takeEndedIn": "escape.away",
+ "setBeside": 0,
+ "setBacks": [],
+ "notSetBack": [],
+ "astray": [],
+ "refused": 0,
+ "takeOnly": [
+  {
+   "state": "logrun.logs1",
+   "takeTick": 15270,
+   "personTick": null,
+   "by": "take only",
+   "why": "he went from `logrun.cut3` to `logrun.past` at tick 15506 and never stood in it"
+  }
+ ],
+ "logrun": [
+  {
+   "state": "logrun.sill",
+   "takeTick": 14095,
+   "personTick": 14096,
+   "by": "person"
+  },
+  {
+   "state": "logrun.cut1",
+   "takeTick": 14431,
+   "personTick": 14430,
+   "by": "person"
+  },
+  {
+   "state": "logrun.logs1",
+   "takeTick": 15270,
+   "personTick": null,
+   "by": "take only",
+   "why": "he went from `logrun.cut3` to `logrun.past` at tick 15506 and never stood in it"
+  },
+  {
+   "state": "logrun.past",
+   "takeTick": 15506,
+   "personTick": 15506,
+   "by": "person"
+  }
+ ],
+ "changes": [
+  {
+   "takeTick": 14095,
+   "hisTick": 14095,
+   "take": "logrun.sill",
+   "his": "gate.open",
+   "takeFeet": [
+    0.03,
+    0,
+    -0.2
+   ],
+   "hisFeet": [
+    0.03,
+    0,
+    -0.2
+   ]
+  },
+  {
+   "takeTick": 14096,
+   "hisTick": 14096,
+   "take": "logrun.sill",
+   "his": "logrun.sill",
+   "takeFeet": [
+    0.03,
+    0,
+    -0.22
+   ],
+   "hisFeet": [
+    0.03,
+    0,
+    -0.22
+   ]
+  },
+  {
+   "takeTick": 14253,
+   "hisTick": 14253,
+   "take": "logrun.sill",
+   "his": "logrun.cut1",
+   "takeFeet": [
+    0,
+    0,
+    -0.6
+   ],
+   "hisFeet": [
+    0,
+    0,
+    -0.61
+   ]
+  },
+  {
+   "takeTick": 14431,
+   "hisTick": 14431,
+   "take": "logrun.cut1",
+   "his": "logrun.cut1",
+   "takeFeet": [
+    0,
+    0,
+    -0.84
+   ],
+   "hisFeet": [
+    0,
+    0,
+    -0.84
+   ]
+  },
+  {
+   "takeTick": 15259,
+   "hisTick": 15259,
+   "take": "logrun.cut1",
+   "his": "logrun.cut2",
+   "takeFeet": [
+    1.03,
+    0,
+    -2.79
+   ],
+   "hisFeet": [
+    1.03,
+    0,
+    -2.78
+   ]
+  },
+  {
+   "takeTick": 15270,
+   "hisTick": 15270,
+   "take": "logrun.logs1",
+   "his": "logrun.cut2",
+   "takeFeet": [
+    1.03,
+    0,
+    -3.01
+   ],
+   "hisFeet": [
+    1.03,
+    0,
+    -3
+   ]
+  },
+  {
+   "takeTick": 15365,
+   "hisTick": 15365,
+   "take": "logrun.logs1",
+   "his": "logrun.cut3",
+   "takeFeet": [
+    1.03,
+    0,
+    -4.91
+   ],
+   "hisFeet": [
+    1.03,
+    0,
+    -4.91
+   ]
+  },
+  {
+   "takeTick": 15506,
+   "hisTick": 15506,
+   "take": "logrun.past",
+   "his": "logrun.past",
+   "takeFeet": [
+    0.87,
+    0,
+    -7.72
+   ],
+   "hisFeet": [
+    0.88,
+    0,
+    -7.72
+   ]
+  },
+  {
+   "takeTick": 16004,
+   "hisTick": 16004,
+   "take": "logrun.past",
+   "his": "roots.curtains",
+   "takeFeet": [
+    -0.01,
+    0,
+    -12.91
+   ],
+   "hisFeet": [
+    0.01,
+    0,
+    -13.02
+   ]
+  },
+  {
+   "takeTick": 16018,
+   "hisTick": 16018,
+   "take": "roots.curtains",
+   "his": "roots.curtains",
+   "takeFeet": [
+    0,
+    0,
+    -13
+   ],
+   "hisFeet": [
+    0,
+    0,
+    -13.05
+   ]
+  }
+ ],
+ "lines": [
+  "walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 58 of the 59 after the landing by his own inputs, and not to 1.",
+  "walk: person: he was set beside the take 0 times; set back with the take 0 times, where the take was not 0 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.",
+  "walk: person: his feet stood 0.447 m from the take's at the farthest (tick 40000); at the 41 ticks a hand of the take closed or opened his hand stood 0.144 m from the take's at the farthest (tick 9751).",
+  "walk: person: 19 states of the table the take never stands in: gate.backCauseway, gate.backFlight, gate.backShallows, logrun.cut2, logrun.cut3, logrun.logs, logrun.logs2, roots.backInLogRun, sideroom.cellFoot, sideroom.readFoot, sideroom.cellCatch1, sideroom.readCatch1, sideroom.cellCatch2, sideroom.readCatch2, sideroom.cellCatch3, sideroom.readCatch3, escape.behindFarDoor, escape.behindStairTop, escape.behindHallDoor.",
+  "walk: person: TAKE ONLY `logrun.logs1` (the take's tick 15270): he went from `logrun.cut3` to `logrun.past` at tick 15506 and never stood in it."
+ ]
+}

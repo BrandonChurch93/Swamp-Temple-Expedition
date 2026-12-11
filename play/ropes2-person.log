@@ -1,0 +1,55 @@
+WHO scenes_near_builder
+HEAD 29bf76e5c980b2d6227d7c79814cdfd68e66449d + working tree (system.ts, ropes-desk.test.ts)
+COMMAND npx vitest run --maxWorkers=2 src/walk/person.test.ts src/scenes/logrun
+Fri Dec 11 00:30:37 MST 2026
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/walk.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 41412[2mms[22m[39m
+     [33m[2m✓[22m[39m goes from the sill of the log run to the boat with no fault and no set-back, each act of the table in the outline's order, each act on a thing reported once by its one reporter [33m 7909[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault at once on a broken copy: a folder that reports its act twice, one that reports none, and hands that report none [33m 343[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault on a broken copy of the water: an escape whose water stands at a room's own height at once when he comes into it, as the blockout had it, and one whose sheet is at the room's floor at once, as it stood before the ruling of 11:18 [33m 13197[2mms[22m[39m
+     [33m[2m✓[22m[39m finds a fault on a broken copy of the sheet at the round door: an escape whose sheet is gone at the tick he is through the gap, as it stood before the ruling of 11:58, and one whose sheet stays when the door is shut for good [33m 13289[2mms[22m[39m
+     [33m[2m✓[22m[39m takes an act that changes no state, reported by another system beside the hands' act, for no fault; and finds one at once on a broken copy: an act that changes a state reported so [33m 6670[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/hands.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 11626[2mms[22m[39m
+     [33m[2m✓[22m[39m hears every act on a thing of a far folder once, from its one reporter, when the hands do it in the whole world [33m 1971[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: far scenes deaf where he stands at a stop of the path beyond the first [33m 1708[2mms[22m[39m
+     [33m[2m✓[22m[39m counts a tool by the hands' own shapes: a blade that does not swing cuts nothing, and a light held low lights nothing [33m 2466[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: far scenes that are not shown the hands' slot, and so count the hand's point [33m 2617[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy: scenes that report nothing, and hands that grip nothing [33m 2859[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/mercy.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 6192[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a walker who walks straight down the middle through at his third try at the latest, from every start of the swing [33m 3098[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a walk along the wall of the logged line through at any start once the logs have given way [33m 3025[2mms[22m[39m
+[90mstdout[2m | src/scenes/logrun/sidestep.test.ts[2m > [22m[2mthe dead logs on the way out, by a person's keys alone[2m > [22m[2mW to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back
+[22m[39mSIDESTEP KeyD: at the log [0.000, 0.000, -7.402] in escape.logrun at tick 509, 0 set-backs; aside [-0.898, 0.000, -7.402] in escape.logrun at tick 616, 0 set-backs; then W: [-1.225, -2.000, 23.489] in escape.flight at tick 2492, 0 set-backs
+
+[90mstdout[2m | src/scenes/logrun/sidestep.test.ts[2m > [22m[2mthe dead logs on the way out, by a person's keys alone[2m > [22m[2mand from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt
+[22m[39mSIDESTEP ON KeyD: [-1.995, -2.000, 23.489] in escape.flight at tick 2618, 0 set-backs
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/sidestep.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 4267[2mms[22m[39m
+     [33m[2m✓[22m[39m W to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back [33m 2287[2mms[22m[39m
+     [33m[2m✓[22m[39m and from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt [33m 1976[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/ropes-desk.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 728[2mms[22m[39m
+     [33m[2m✓[22m[39m a visitor at a desktop cuts all three ropes: the first from the sill, each next one from beside the logs that lie fallen, and walks on past the piers [33m 647[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/stone.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 404[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/logrun.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 167[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/reach.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 123[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/readings.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 115[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/dressing.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/logs.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 92[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/ground.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/method.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/words.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/walk/person.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 128428[2mms[22m[39m
+     [33m[2m✓[22m[39m gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps [33m 3972[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named [33m 14719[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: a person with no keys to walk never leaves the boat [33m 3609[2mms[22m[39m
+     [33m[2m✓[22m[39m a broken copy fails: a person with no mouse turns nowhere and aims no hand [33m 15323[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m82 passed[39m[22m[90m (82)[39m
+[2m   Start at [22m 07:30:38
+[2m   Duration [22m 129.95s[2m (transform 2.11s, setup 0ms, import 9.15s, tests 193.72s, environment 2ms)[22m
+
+RC 0
+Fri Dec 11 00:32:48 MST 2026

@@ -1,0 +1,17 @@
+WHO scenes_near_builder
+HEAD 29bf76e5c980b2d6227d7c79814cdfd68e66449d + working tree (system.ts, ropes-desk.test.ts)
+COMMAND npx vitest run --maxWorkers=2 src/scenes/logrun/ropes-desk.test.ts src/scenes/logrun/words.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/words.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/scenes/logrun/ropes-desk.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 736[2mms[22m[39m
+     [33m[2m✓[22m[39m a visitor at a desktop cuts all three ropes: the first from the sill, each next one from beside the logs that lie fallen, and walks on past the piers [33m 655[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 07:30:28
+[2m   Duration [22m 2.38s[2m (transform 1.07s, setup 0ms, import 2.12s, tests 751ms, environment 0ms)[22m
+
+RC 0
+Fri Dec 11 00:30:31 MST 2026

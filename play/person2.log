@@ -1,0 +1,5 @@
+WHO scenes_near_builder
+HEAD f188f8dc0a850a38ced677503c9496a48b5e5087
+COMMAND node out/work/near/play/person2.mjs (scratch: the person at the desktop beside the whole take, through the log run)
+RC 0
+Fri Dec 11 00:36:50 MST 2026
