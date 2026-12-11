@@ -1,6 +1,6 @@
 # The escape's two waters: the plan before building (job 2 of the deputy's note n4041)
 
-Written by `/root/room_waters_builder`, Dec 11, 2026, 2:27 AM MT. Read at main `3be963e78` (the escape's files are the same on my branch `agent/roomwater-door-rolls`, 706ca7c4d). By reading code and by node only: no picture opened, nothing drawn, nothing built, no test moved.
+Written by `/root/room_waters_builder`, Dec 11, 2026, 2:25 AM MT. Read at main `3be963e78` (the escape's files are the same on my branch `agent/roomwater-door-rolls`, 706ca7c4d). By reading code and by node only: no picture opened, nothing drawn, nothing built, no test moved.
 
 ## 1. What draws each today (MEASURED by reading)
 
