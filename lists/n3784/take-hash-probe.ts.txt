@@ -1,0 +1,30 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { readWalkSources } from '../../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState } from '../../../src/walk/state.ts';
+import { gatherSystems } from '../../../src/walk/systems.ts';
+
+// The whole take stepped by its own inputs (out/work/takes/whole.take.json), node only: one sum over where its
+// walker stood every tick (feet, head, yaw, state), one over every tick's events; to hold one tree's walk against
+// another's. Nothing is written.
+export function probe(root: string): string[] {
+  const world = makeWorld(readWalkSources(root), gatherSystems());
+  const take = JSON.parse(readFileSync(resolve(root, 'out/work/takes/whole.take.json'), 'utf8')).take;
+  const [stood, events] = [createHash('sha256'), createHash('sha256')];
+  let state = makeState(world, take.seed, take.preset);
+  let [ticks, eventCount] = [0, 0];
+  for (const inputs of take.inputs) {
+    const r = stepState(world, state, inputs);
+    state = r.state;
+    ticks += 1;
+    eventCount += r.events.length;
+    stood.update(JSON.stringify([state.walker.feet, state.walker.head, state.walker.rig.yawDeg, state.walker.table.at]));
+    events.update(JSON.stringify(r.events));
+  }
+  return [
+    `ticks ${ticks}; events ${eventCount}; the take's walker is in ${state.walker.table.at} at the last tick`,
+    `sha256 of where the take's walker stood (feet, head, yaw, state), every tick: ${stood.digest('hex')}`,
+    `sha256 of the take's events, every tick: ${events.digest('hex')}`,
+  ];
+}

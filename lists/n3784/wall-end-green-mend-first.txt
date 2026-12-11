@@ -1,0 +1,14 @@
+WHO walk_builder
+HEAD ad22a5e4efe84fdc594cdce0f0360d6d970a34e8 with the mend not yet committed (src/walk/state.ts sha256 3bc394c96f906e23c22694093c506d156304430418482132206d6cb4ae96cb68; the new file sha256 26ca16f77d6490e42e94b33f9557bf90a9b8731e003b870f7480f1e6134d10ea)
+COMMAND npx vitest run src/walk/wall-end.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/wall-end.test.ts (5 tests) 94ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:45:43
+   Duration  822ms (transform 207ms, setup 0ms, import 558ms, tests 94ms, environment 0ms)
+
+RC 0

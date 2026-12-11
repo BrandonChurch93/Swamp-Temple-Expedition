@@ -1,0 +1,25 @@
+WHO walk_builder
+HEAD 2ef19f1c03712d01b45c7342d2603eef3b01b74b
+COMMAND node out/work/n3784/run.mjs out/work/n3784/take-hash-probe.ts
+ticks 41152; events 887; the take's walker is in escape.away at the last tick
+sha256 of where the take's walker stood (feet, head, yaw, state), every tick: 15f4692521926fae065b9b1510bb61e0f686dc562385c0c57d9d61db0ac86c0b
+sha256 of the take's events, every tick: ee7f330566b9016d80a2b9cf7fd1763f89df3608c7bc877806d4356915054eee
+RC 0
+COMMAND node out/work/n3784/run.mjs out/work/n3784/person-keys-hash-probe.ts
+ticks 41152; calls at the device 154141
+sha256 of his inputs, every tick: f6e5eb1d60f638bd7af3861f449d3b9b017778fef559dfc0fa0709c904bd3bf1
+sha256 of his calls at the device, every tick: 365d866ca9fbe59794c9b753e5d66731612a8495dda2a9accd127887ca31edb8
+sha256 of where he stood (feet, yaw, state), every tick: 28c45df4c456494a3b39cd12e3181d7579bee36c0feb7a7e5e71566a1c5c5b04
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 59 of the 59 after the landing by his own inputs, and not to 0.
+walk: person: he was set beside the take 0 times; set back with the take 0 times, where the take was not 0 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+walk: person: his feet stood 0.449 m from the take's at the farthest (tick 39961); at the 41 ticks a hand of the take closed or opened his hand stood 0.268 m from the take's at the farthest (tick 24852).
+RC 0
+COMMAND node out/work/n3784/run.mjs out/work/n3784/person-hash-probe.ts
+ticks 41152; calls at the device 127176
+sha256 of his inputs, every tick: 2d71ecc4400f57817cc75667459c737b6fb6bfcef353185d85e4c736855cb781
+sha256 of his calls at the device, every tick: 6ac4797456e78e7138e7017143a31f1e86965897f332d082b4f22a04129ed93b
+sha256 of where he stood (feet, yaw, state), every tick: ea1d86963d4cd64c70359cca1a35eab6b3b86affbf37a5b0d5a745c1aa61a3ff
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 59 of the 59 after the landing by his own inputs, and not to 0.
+walk: person: he was set beside the take 0 times; set back with the take 0 times, where the take was not 0 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+walk: person: his feet stood 0.447 m from the take's at the farthest (tick 40000); at the 41 ticks a hand of the take closed or opened his hand stood 0.144 m from the take's at the farthest (tick 9751).
+RC 0

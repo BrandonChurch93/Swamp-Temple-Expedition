@@ -1,0 +1,5 @@
+WHO walk_builder
+HEAD cb634952375e56d64bf05444b01d4ba6d60505e8
+COMMAND npx tsc --noEmit -p .
+SECONDS 3
+RC 0

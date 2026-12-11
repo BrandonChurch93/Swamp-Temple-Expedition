@@ -1,0 +1,150 @@
+WHO walk_builder
+HEAD cb634952375e56d64bf05444b01d4ba6d60505e8
+COMMAND npx vitest run src/walk/wall-end.test.ts src/walk/person.test.ts src/walk/person-keys.test.ts src/walk/person-route-keys.test.ts src/walk/person-coarse.test.ts src/walk/doorrolls.test.ts src/walk/escapelists.test.ts src/scenes/escape/gap.test.ts src/scenes/escape/gap-angles.test.ts src/scenes/escape/gap-leads.test.ts src/scenes/escape/gap-corner.test.ts src/scenes/logrun/sidestep.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/person.test.ts (8 tests) 148825ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4659ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  16937ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3984ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  17748ms
+ ✓  others  src/walk/person-route-keys.test.ts (5 tests) 166540ms
+     ✓ a broken copy fails: on a page too small to aim a hand on, he does not come to every state  59608ms
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+N3848 GAP places 44; through 44; stood 0; set back 0; most ticks 174 from x 1.05 z -1.35; heading 180
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap
+N3848 GAP term 1: states 72, the side in escape.logrun alone; presets 10, of them 0 in that state
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side
+N3848 GAP term 5: ways 22; places looked at 107; in the corridor's width 74, S back out from 74; in the gap's lane 33, S back out from 33 with the side and 33 without it
+N3848 GAP term 5 lane: from x -1.050 z -1.350: with the side out at x -1.050 z -1.372; without it out at x -1.050 z -1.372
+N3848 GAP term 5 lane: from x -1.050 z -0.990: with the side out at x -1.050 z -1.350; without it out at x -1.050 z -1.350
+N3848 GAP term 5 lane: from x -1.216 z -0.421: with the side out at x -1.047 z -1.356; without it out at x -1.047 z -1.356
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line
+N3848 GAP without the side: places 44; not through 42
+
+ ❯  others  src/scenes/escape/gap.test.ts (8 tests | 2 failed) 21776ms
+     ✓ takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere  3366ms
+     × takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them 422ms
+     ✓ term 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap 126ms
+     ✓ term 2: the side is no thing of world/layout.json, and the ground of the world is as it is without it 2ms
+     × term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood 1330ms
+     ✓ term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side  2724ms
+     ✓ leaves the gap as it was: on the line through its middle he walks through as before, in the same ticks with the side and without it 200ms
+     ✓ fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line  13604ms
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap
+N4006 GAP off straight: 27 places of the hall and 16 of the pocket, 598 headings that face the gap, from -75 to 40 degrees off straight; not through: 0
+
+stdout | src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line
+N4006 GAP head on a point: 2 points, 43 places each; not through: 0
+
+ ❯  others  src/scenes/escape/gap-angles.test.ts (5 tests | 1 failed) 17056ms
+     ✓ takes him through at every heading that faces the gap, on both sides of straight, from the hall and from the pocket beside the gap  12775ms
+     ✓ takes him through at the hands' 5.5 degrees from the gap's own line, and with his head kept on a point two steps ahead beside the gap's line  2181ms
+     ✓ takes one who walks straight at the door from the hall through, as before  443ms
+     ✓ hands the side alone, as it was, short of its near end; at the end and past it the round first, within the side's own footprint, and the side behind it 4ms
+     × fails on a broken copy: the round end asked first everywhere; the side alone everywhere 1650ms
+ ✓  others  src/scenes/escape/gap-corner.test.ts (4 tests) 16010ms
+     ✓ every walk of the sweep past 45 degrees on the door's side is through, set back nowhere  15357ms
+     ✓ from the place, turned to within 30 degrees of straight on the door's side or 75 on the other, W takes him through  346ms
+ ✓  others  src/walk/escapelists.test.ts (11 tests) 96860ms
+     ✓ made twice, the lists are the same  11841ms
+     ✓ a broken copy of a list fails: a standing walker never caught, a tick long or held to another room; a moving walker caught, stopped, standing or a step short  8654ms
+ ✓  others  src/walk/doorrolls.test.ts (5 tests) 19485ms
+     ✓ played twice, what is held is the same  2138ms
+     ✓ a broken copy of the door fails: a door that never moves, a door that stands aside until he has left the log run, a door that moves back  7101ms
+     ✓ a broken copy of the walker fails as at the round door: a step short he never comes through, set back he was caught, standing a tick his feet stood  5513ms
+stdout | src/scenes/logrun/sidestep.test.ts > the dead logs on the way out, by a person's keys alone > W to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back
+SIDESTEP KeyD: at the log [0.000, 0.000, -7.402] in escape.logrun at tick 509, 0 set-backs; aside [-0.898, 0.000, -7.402] in escape.logrun at tick 616, 0 set-backs; then W: [-1.220, -2.000, 23.493] in escape.flight at tick 2390, 0 set-backs
+
+stdout | src/scenes/logrun/sidestep.test.ts > the dead logs on the way out, by a person's keys alone > and from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt
+SIDESTEP ON KeyD: [-1.990, -2.000, 23.493] in escape.flight at tick 2516, 0 set-backs
+
+ ✓  others  src/scenes/logrun/sidestep.test.ts (3 tests) 5151ms
+     ✓ W to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back  2873ms
+     ✓ and from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt  2273ms
+stdout | src/scenes/escape/gap-leads.test.ts > the round door's last gap for a walker who comes at the door's side of straight (the deputy's note n4058) > takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight
+N4058 GAP the door's side: 27 places, 19 headings to 45 degrees on both sides, 513 walks, not through: 0; past 45 to 85 degrees, 432 walks, not through: 0 (counted, not held)
+
+ ✓  others  src/walk/person-keys.test.ts (5 tests) 883ms
+     ✓ turns the full circle to the left with the left turn key held: a share each tick, through every quarter, and back to where he faced  346ms
+ ✓  others  src/walk/wall-end.test.ts (5 tests) 104ms
+ ✓  others  src/scenes/escape/gap-leads.test.ts (4 tests) 53477ms
+     ✓ takes him through from every place of the sweep at every heading to 45 degrees on both sides of straight  46639ms
+     ✓ fails on a broken copy: the side with no point named  6776ms
+ ✓  others  src/walk/person-coarse.test.ts (5 tests) 335920ms
+     ✓ at 12 ticks a look he comes to the last state of the take, and no obstacle stops him  67237ms
+     ✓ a broken copy fails: at 20 ticks a look he does not come to the last state of the take  108938ms
+     ✓ gives the same inputs, the same calls at the device and stands in the same places as before the number was there  58177ms
+     ✓ a broken copy fails: over the first 3,000 ticks the number 1 moves nothing and the number 2 moves all three sums  12516ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/scenes/escape/gap-angles.test.ts > the round door's last gap for a walker whose heading is off straight (the deputy's notes n4000 and n4006) > fails on a broken copy: the round end asked first everywhere; the side alone everywhere
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/scenes/escape/gap-angles.test.ts:252:74
+    250|     // The side alone everywhere, as it was: off straight toward the d…
+    251|     const lane = gapPoint(sources, HALL_IN_M[2]);
+    252|     expect(walk(lane, () => yawOfOff(2 * HANDS_DEG), sideAlone).throug…
+       |                                                                          ^
+    253|     expect(facingFaults(pocket, sideAlone).faults.join('\n')).toMatch(…
+    254|   }, 600_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   others  src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them
+AssertionError: without the side he stands from 0.08 m beside the line: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/scenes/escape/gap.test.ts:161:119
+    159|     const from = Array.from({ length: 2 * CLOSE_MOST + 1 }, (_, k) => …
+    160|     expect(from.some((m) => Math.abs(m - CREATURES_M) < 1e-9), 'the pl…
+    161|     expect(walk(beside(CREATURES_M), yawOut, bare).through, 'without t…
+       |                                                                                                                       ^
+    162|     const runs = from.map((m) => ({ m, ...walk(beside(m), yawOut, worl…
+    163|     const stood = runs.filter((r) => !r.through);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   others  src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 3: with `units.escape.build.gapSteerInM` at 0 there is no side and all is as it was: the escape hands the same in every state, and a person who holds W stands where he stood
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/scenes/escape/gap.test.ts:212:31
+    210|     for (const p of [from[0], from[Math.floor(from.length / 4)], from[…
+    211|       const asItWas = walk(p, yawOut, bare);
+    212|       expect(asItWas.through).toBe(false);
+       |                               ^
+    213|       expect(walk(p, yawOut, world0)).toEqual(asItWas);
+    214|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 10 passed (12)
+      Tests  3 failed | 65 passed (68)
+   Start at  13:51:12
+   Duration  337.56s (transform 2.83s, setup 0ms, import 12.41s, tests 882.09s, environment 1ms)
+
+SECONDS 339
+RC 1

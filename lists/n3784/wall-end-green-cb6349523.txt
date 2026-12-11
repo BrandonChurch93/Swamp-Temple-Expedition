@@ -1,0 +1,15 @@
+WHO walk_builder
+HEAD cb634952375e56d64bf05444b01d4ba6d60505e8
+COMMAND npx vitest run src/walk/wall-end.test.ts (alone, for its seconds)
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/wall-end.test.ts (5 tests) 95ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:51:11
+   Duration  888ms (transform 224ms, setup 0ms, import 618ms, tests 95ms, environment 0ms)
+
+SECONDS of the whole command by the machine: 1.788547980
+RC 0

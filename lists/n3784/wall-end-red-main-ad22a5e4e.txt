@@ -1,0 +1,46 @@
+WHO walk_builder
+HEAD ad22a5e4efe84fdc594cdce0f0360d6d970a34e8 (main; src/walk/state.ts as on main, git diff of it empty: 0 lines; the new file not yet committed, sha256 26ca16f77d6490e42e94b33f9557bf90a9b8731e003b870f7480f1e6134d10ea)
+COMMAND npx vitest run src/walk/wall-end.test.ts
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ❯  others  src/walk/wall-end.test.ts (5 tests | 2 failed) 101ms
+     × lets a walker who walks on by W alone come round it 43ms
+     × lets a walker who slides along a passage wall come round a jamb that stands 0.05 m out of it 18ms
+     ✓ stops a walker who walks on by W, as it did 16ms
+     ✓ stops him too where the face ends a little to his side: he stands beyond no corner 11ms
+     ✓ takes him where it took him, to the last bit 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/walk/wall-end.test.ts > the end of a wall, met at its corner > lets a walker who walks on by W alone come round it
+AssertionError: expected 1.8633333333330528 to be greater than 3.5
+ ❯ src/walk/wall-end.test.ts:92:27
+     90|     const went = walk([endOn], W);
+     91|     const last = went.places.at(-1)!;
+     92|     expect(last.forwardM).toBeGreaterThan(T.pastM);
+       |                           ^
+     93|     // He went round on the open side, no further than his body needs …
+     94|     expect(last.rightM).toBeLessThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   others  src/walk/wall-end.test.ts > the end of a wall, met at its corner > lets a walker who slides along a passage wall come round a jamb that stands 0.05 m out of it
+AssertionError: expected 1.8677612561807744 to be greater than 3.5
+ ❯ src/walk/wall-end.test.ts:107:27
+    105|     const went = walk([passage, jamb], { forward: 1, right: T.leanRigh…
+    106|     const last = went.places.at(-1)!;
+    107|     expect(last.forwardM).toBeGreaterThan(T.pastM);
+       |                           ^
+    108|     expect(went.nearestM).toBeGreaterThanOrEqual(half - 1e-9);
+    109|     // He slid along the wall before the jamb and is against it again …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  13:45:41
+   Duration  1.02s (transform 222ms, setup 0ms, import 667ms, tests 101ms, environment 0ms)
+
+RC 1
