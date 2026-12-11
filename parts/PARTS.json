@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 16,
-    "built": 330,
+    "stand-in": 14,
+    "built": 332,
     "fallback": 0,
     "ended": 2
   },
@@ -8269,7 +8269,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8307,7 +8307,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8345,7 +8345,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8383,7 +8383,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8421,7 +8421,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8459,7 +8459,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8497,7 +8497,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8535,7 +8535,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8573,7 +8573,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8611,7 +8611,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8649,7 +8649,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8687,7 +8687,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8725,7 +8725,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8763,7 +8763,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8801,7 +8801,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8839,7 +8839,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -8865,7 +8865,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/wading-ledge-landing-at-the-foot-of-the-stair.glb",
@@ -8905,7 +8905,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/wading-ledge-along-the-right-wall.glb",
@@ -8950,7 +8950,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/wading-ledge-in-front-of-the-back-wall.glb",
@@ -8995,7 +8995,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/wading-ledge-back-ledge-widened-at-the-left-end-to-the-side-doorway.glb",
@@ -9040,7 +9040,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/floor-of-the-deep-pool-main-part.glb",
@@ -9085,7 +9085,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/floor-of-the-deep-pool-far-part.glb",
@@ -9130,7 +9130,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/kerb-along-the-landing.glb",
@@ -9175,7 +9175,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/kerb-along-the-right-ledge.glb",
@@ -9220,7 +9220,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/kerb-along-the-back-ledge.glb",
@@ -9265,7 +9265,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/kerb-along-the-widened-left-end-side.glb",
@@ -9310,7 +9310,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/kerb-along-the-widened-left-end-front.glb",
@@ -9336,25 +9336,37 @@
         },
         {
           "id": "flooded.water-of-the-flooded-room",
-          "name": "Water of the flooded room",
+          "name": "Water of the flooded room (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
           "unit": "flooded",
           "usedBy": [],
           "method": "Water",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
+            "by": "code",
             "script": null,
-            "planned": null,
+            "planned": {
+              "file": "kit/03-METHOD.md",
+              "heading": "Water",
+              "words": [
+                "one real water surface for each body of water"
+              ]
+            },
             "assets": []
           },
           "files": [
             {
+              "path": "src/core/draw.ts",
+              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
+            },
+            {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/flooded/draw.ts": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+          },
           "light": null,
           "fallback": null
         },
@@ -9379,7 +9391,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/left-wall-near-part.glb",
@@ -9424,7 +9436,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/left-wall-beyond-the-doorway.glb",
@@ -9469,7 +9481,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/left-wall-above-the-doorway.glb",
@@ -9514,7 +9526,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/right-wall.glb",
@@ -9567,7 +9579,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -9605,7 +9617,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -9643,7 +9655,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -9681,7 +9693,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -9719,7 +9731,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -9757,7 +9769,7 @@
             },
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": {
@@ -9787,7 +9799,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/roof-slabs-back-left-edge.glb",
@@ -9832,7 +9844,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/carved-head-on-the-back-wall-left-ring.glb",
@@ -9877,7 +9889,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/carved-head-on-the-back-wall-middle-no-ring.glb",
@@ -9922,7 +9934,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/carved-head-on-the-back-wall-right-ring.glb",
@@ -9967,7 +9979,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/carved-head-on-the-right-wall-far-ring-half-in-the-water.glb",
@@ -10012,7 +10024,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/carved-head-on-the-right-wall-near-no-ring.glb",
@@ -10057,7 +10069,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/ring-head-under-the-surface-in-the-pool.glb",
@@ -10102,7 +10114,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/ring-back-wall-left-head.glb",
@@ -10147,7 +10159,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/ring-back-wall-right-head.glb",
@@ -10192,7 +10204,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/ring-right-wall-far-head-half-in-the-water.glb",
@@ -10237,7 +10249,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/ring-under-the-surface.glb",
@@ -10282,7 +10294,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/sunken-head-toppled-wrapped-in-roots.glb",
@@ -10327,7 +10339,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/sunken-head-pitted-on-its-side.glb",
@@ -10372,7 +10384,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/sunken-boulder-or-broken-piece.glb",
@@ -10417,7 +10429,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/sunken-plank.glb",
@@ -10462,7 +10474,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             },
             {
               "path": "public/models/flooded/pale-roots-on-the-floor-under-the-water.glb",
@@ -10503,7 +10515,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": null,
@@ -10527,7 +10539,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": null,
@@ -10551,7 +10563,7 @@
           "files": [
             {
               "path": "src/scenes/flooded/draw.ts",
-              "sha256": "425c82b86255bf5076b49cb9ee60b1900b8407b0eb12617e6ccab0b4b3d6e867"
+              "sha256": "00bdb3c0a26f3137f93a2fea7c52cdb54b8a3df08f0d9dd7cf144fef71bfe566"
             }
           ],
           "standInSha256": null,
@@ -10585,7 +10597,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/side-passage-step-up-1.glb",
@@ -10630,7 +10642,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/side-passage-step-up-2.glb",
@@ -10671,7 +10683,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/side-passage-step-up-3.glb",
@@ -10707,7 +10719,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/side-passage-step-up-4.glb",
@@ -10747,7 +10759,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/side-passage-step-up-5.glb",
@@ -10792,7 +10804,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/side-passage-step-up-6.glb",
@@ -10837,7 +10849,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/side-passage-floor-wet-end.glb",
@@ -10878,7 +10890,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/side-passage-landing.glb",
@@ -10918,7 +10930,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/side-passage-wall-north.glb",
@@ -10963,7 +10975,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/side-passage-wall-south.glb",
@@ -11008,7 +11020,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/side-passage-roof.glb",
@@ -11034,25 +11046,37 @@
         },
         {
           "id": "sideroom.water-in-the-side-passage",
-          "name": "Water in the side passage",
+          "name": "Water in the side passage (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
           "unit": "sideroom",
           "usedBy": [],
           "method": "Water",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
+            "by": "code",
             "script": null,
-            "planned": null,
+            "planned": {
+              "file": "kit/03-METHOD.md",
+              "heading": "Water",
+              "words": [
+                "one real water surface for each body of water"
+              ]
+            },
             "assets": []
           },
           "files": [
             {
+              "path": "src/core/draw.ts",
+              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
+            },
+            {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "src/scenes/sideroom/draw.ts": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+          },
           "light": null,
           "fallback": null
         },
@@ -11077,7 +11101,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/cell-floor.glb",
@@ -11122,7 +11146,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/cell-back-wall.glb",
@@ -11167,7 +11191,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/cell-wall-left-of-the-camera.glb",
@@ -11212,7 +11236,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/cell-wall-right-of-the-camera.glb",
@@ -11257,7 +11281,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/jamb-left-of-the-camera.glb",
@@ -11302,7 +11326,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/jamb-right-of-the-camera.glb",
@@ -11347,7 +11371,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/cell-roof-main.glb",
@@ -11392,7 +11416,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/cell-roof-edge.glb",
@@ -11437,7 +11461,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/skeleton-sitting-against-the-back-wall.glb",
@@ -11482,7 +11506,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/bedroll.glb",
@@ -11527,7 +11551,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/raised-slab.glb",
@@ -11572,7 +11596,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/journal-on-the-raised-slab.glb",
@@ -11617,7 +11641,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/rusted-lantern-on-its-side.glb",
@@ -11662,7 +11686,7 @@
           "files": [
             {
               "path": "src/scenes/sideroom/draw.ts",
-              "sha256": "fb12797381950ebe8cfe8322bc73954a34002c986d7c9c9df571c377032878d4"
+              "sha256": "103185a6a395b7c4161fe7336a0f0f04737e6fb89362b31b908881a398afafdf"
             },
             {
               "path": "public/models/sideroom/cans-mug-and-candle-stub.glb",
