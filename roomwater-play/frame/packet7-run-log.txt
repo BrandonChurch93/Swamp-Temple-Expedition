@@ -1,0 +1,5 @@
+w-tick20 RC 0 11:19:40 AM
+w-tick20-mirror RC 0 11:30:25 AM
+w-rest RC 0 11:43:05 AM
+plain RC 0 11:58:11 AM
+ALL DONE 11:58:11 AM

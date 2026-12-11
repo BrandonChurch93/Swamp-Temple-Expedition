@@ -1,0 +1,15 @@
+
+> swamp-temple-expedition@0.0.0 lockcheck
+> node tools/lockcheck.mjs --folder dist --commit 609b3e776dda2c86e8b919e66a4d820374f52740
+
+lockcheck: the folder /home/user/workspace/escape-record/dist
+pass    lock.names: none of 703 file(s) names the mouse lock (no "pointerlock" in any case of letters, in any file, read whole)
+pass    build.commit: assets/index-BXCT5IUP.js names the commit 609b3e776dda2c86e8b919e66a4d820374f52740
+pass    build.dirty: assets/index-BXCT5IUP.js says dirty: false: no tracked file differed from the commit when the folder was built
+pass    build.asked: the commit asked for, 609b3e776dda2c86e8b919e66a4d820374f52740, is the one the folder names
+pass    site.total: the whole site: 703 files, 356465219 bytes (339.952 MB); budgets.site.totalMb is 400
+pass    site.limits: budgets.site.largestFileMb is 10 and repo.hostedFileMaxMb is 10: the same number
+pass    site.largest: the largest shipped file: models/boardwalk/swamp-trunk-bark.colour.png, 9158698 bytes (8.734 MB); no file is over 10.000 MB
+pass    site.firstLoad: the first load, read from the built files: the page, what its tags name and every script those import, 8 files, 3852322 bytes (3.674 MB); of these 2 files, 14610 bytes, are fetched without waiting, and the files do not say when the rest are, so the larger count is held to budgets.site.firstLoadMb, which is 25. Not measured in a browser.
+lockcheck: passed: no file names the mouse lock; the folder fits budgets.site and repo.hostedFileMaxMb; its script names one commit, built from unchanged files, the one asked for
+LOCKCHECK RC 0
