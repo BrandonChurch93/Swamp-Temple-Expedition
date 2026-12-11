@@ -82,7 +82,15 @@ export interface PersonLacks { buttons?: boolean; mouse?: boolean; walkKeys?: bo
  * move of it, so the two hands' aims together are where it stands. He keeps it inside the page: a move that would
  * carry it out is cut short at the edge, and counted.
  */
-export interface PersonWay { keys?: { pageWidthPx: number; pageHeightPx: number } }
+export interface PersonWay {
+  keys?: { pageWidthPx: number; pageHeightPx: number };
+  /**
+   * The coarse person (CoarsePerson): he looks and presses once in so many ticks, and what he holds is held until
+   * he looks again. In that one look the mouse and the wheel may go as far as in so many ticks, his stride is so
+   * many steps long, and the take's walker has gone so many ticks since he last looked. Not given: every tick.
+   */
+  every?: number;
+}
 /** The four keys of the view, by the keyboard's code: the desktop device's own. */
 export const VIEW_KEYS = { left: TURN_LEFT_KEY, right: TURN_RIGHT_KEY, up: LOOK_UP_KEY, down: LOOK_DOWN_KEY } as const;
 
@@ -305,7 +313,8 @@ class Follower {
   inputs(mine: WorldState, take: WorldState, takeInputs: TickInputs, soon: TickInputs, later: readonly Stepped[] = []): TickInputs {
     const n = this.n;
     const [me, him] = [mine.walker, take.walker];
-    const cap = PERSON.mousePixelsPerTick;
+    const every = this.lacks.every ?? 1;
+    const cap = PERSON.mousePixelsPerTick * every;
     const look = lookOf(him.head.q);
     const myYaw = me.rig.yawDeg;
     // The head: lowered where the take's is nearer the lowered height than the standing one, or where his hands
@@ -321,8 +330,8 @@ class Follower {
 
     // Where he walks: toward where the take's walker will stand a few ticks on, as he goes now.
     const cfg = this.world.sources.config as unknown as { walk: { walkSpeedMps: number; wadeSpeedMps: number } };
-    const half = ((him.gait === 'wade' ? cfg.walk.wadeSpeedMps : cfg.walk.walkSpeedMps) * this.world.tickSeconds) / 2;
-    const went: [number, number] = this.takeStood ? [him.feet[0] - this.takeStood[0], him.feet[2] - this.takeStood[2]] : [0, 0];
+    const half = ((him.gait === 'wade' ? cfg.walk.wadeSpeedMps : cfg.walk.walkSpeedMps) * this.world.tickSeconds * every) / 2;
+    const went: [number, number] = this.takeStood ? [(him.feet[0] - this.takeStood[0]) / every, (him.feet[2] - this.takeStood[2]) / every] : [0, 0];
     this.takeStood = him.feet;
     const to: [number, number] = [him.feet[0] + went[0] * PERSON.leadTicks - me.feet[0], him.feet[2] + went[1] * PERSON.leadTicks - me.feet[2]];
     const away = Math.hypot(him.feet[0] - me.feet[0], him.feet[2] - me.feet[2]);
@@ -431,7 +440,7 @@ class Follower {
         run.most = [Math.max(run.most[0], to[0]), Math.max(run.most[1], to[1])];
       }
       this.device.mouseMove(dx, dy);
-      const turn = Math.sign(first.notches) * Math.min(Math.abs(first.notches), PERSON.wheelNotchesPerTick);
+      const turn = Math.sign(first.notches) * Math.min(Math.abs(first.notches), PERSON.wheelNotchesPerTick * every);
       // The wheel away from him reaches farther: a negative deltaY.
       for (let k = 0; k < Math.abs(turn); k++) this.device.wheel(-Math.sign(turn));
       this.key(AIM_KEY[first.hand], false);
@@ -770,3 +779,187 @@ export function slowLines(run: SlowRun, hz: number): string[] {
   return lines;
 }
 
+
+/** The coarse person's way: how seldom he looks, and how the take goes beside him (as beside the slower person). */
+export interface CoarseWay {
+  /** He looks and presses once in so many ticks. */
+  every: number;
+  /** The share of the take's pace the take goes at beside him. */
+  pace: number;
+  /** 'all': every tick of the take at that share. 'stands': only the ticks its walker stands. */
+  slow: 'all' | 'stands';
+}
+
+/** What the coarse person's run found: the slower person's findings, and how often he looked. */
+export interface CoarseRun extends SlowRun {
+  every: number;
+  looks: number;
+}
+
+/**
+ * A coarse person: the slower person (slowPersonFollows), who sees where he stands and presses only once in a
+ * while: on a page whose live clock runs several ticks to a picture, the keys and the mouse reach the world once
+ * a picture, and what is held then is held through all its ticks. He is never set beside the take; where he is
+ * set back the take is taken up again from the tick it last came to the state he was put in.
+ * He steps no world himself. `looks` takes the state he stands in, wherever it was stepped, and gives what he
+ * does at the desktop now; `wentOn` tells him how many ticks the world then ran, what set him back in them and
+ * where he stands after them. The ticks need not be `every` each time: he keeps count.
+ */
+export class CoarsePerson {
+  readonly run: CoarseRun;
+  private readonly follower: Follower;
+  private take: WorldState;
+  private k = 0;
+  private owed = 0;
+  private after = 0;
+  private hold = 0;
+  /** The ticks the take has been taken on for that the world has not yet run. */
+  private ahead = 0;
+  private last: { id: string; times: number } | null = null;
+  private readonly cameTo: Map<string, { k: number; state: WorldState }>;
+  private readonly takeStates: Set<string>;
+  private readonly stood = new Map<string, { state: string; tick: number; times: number }>();
+  private was: string | null = null;
+  private ended = false;
+
+  constructor(private readonly world: World, seed: number, preset: string, private readonly inputs: readonly TickInputs[], private readonly way: CoarseWay) {
+    if (!(way.pace > 0 && way.pace <= 1)) throw new Error(`The coarse person: a pace of ${way.pace} is no share of the take's pace.`);
+    if (!(Number.isInteger(way.every) && way.every >= 1)) throw new Error(`The coarse person: he cannot look once in ${way.every} ticks.`);
+    this.follower = new Follower(world, desktopNumbersOf(world), { every: way.every });
+    this.take = makeState(world, seed, preset);
+    this.cameTo = new Map([[this.take.walker.table.at, { k: 0, state: this.take }]]);
+    this.takeStates = new Set([this.take.walker.table.at]);
+    this.run = { every: way.every, looks: 0, pace: way.pace, slow: way.slow, ticks: 0, takeTicks: 0, setBacks: [], states: [], never: [], offRoute: [], endedIn: '', takeEndedIn: '', stoppedBy: null, refused: 0 };
+  }
+
+  /** Whether his run is over: he stands where the take ended, or its time after the take's end ran out, or one obstacle stopped him. */
+  get over(): boolean {
+    return this.ended;
+  }
+
+  /** The take goes on beside one tick of his. */
+  private takeOn(mineAt: string): void {
+    const { inputs } = this;
+    const walks = this.k < inputs.length && (inputs[this.k].move.forward !== 0 || inputs[this.k].move.right !== 0);
+    if (this.hold > 0) this.hold--;
+    else this.owed += this.way.slow === 'stands' && walks ? 1 : this.way.pace;
+    if (this.owed >= 1 && this.k < inputs.length) {
+      this.owed -= 1;
+      const from = this.take.walker.table.at;
+      this.take = stepState(this.world, this.take, inputs[this.k]).state;
+      this.k++;
+      this.run.takeTicks++;
+      const now = this.take.walker.table.at;
+      this.takeStates.add(now);
+      if (now !== from) this.cameTo.set(now, { k: this.k, state: this.take });
+    } else if (this.k >= inputs.length) {
+      if (mineAt === this.take.walker.table.at || this.after++ >= SLOW.afterTicks) this.ended = true;
+    }
+  }
+
+  private standsIn(mine: WorldState): void {
+    const now = mine.walker.table.at;
+    if (now === this.was) return;
+    const had = this.stood.get(now);
+    if (had) had.times++;
+    else {
+      this.stood.set(now, { state: now, tick: mine.tick, times: 1 });
+      if (this.was !== null) this.last = null;
+    }
+  }
+
+  /** He looks: what he does at the desktop now, standing in `mine`. Held until he looks again. */
+  looks(mine: WorldState): DeviceCall[] {
+    const { inputs } = this;
+    this.standsIn(mine);
+    this.was = mine.walker.table.at;
+    for (let i = this.ahead; i < this.way.every; i++) {
+      this.takeOn(this.was);
+      this.ahead++;
+    }
+    this.run.looks++;
+    const given = inputs[Math.min(inputs.length - 1, Math.max(0, this.k - 1))];
+    this.follower.inputs(mine, this.take, given, inputs[Math.min(inputs.length - 1, this.k + PERSON.aheadTicks)]);
+    return this.follower.callsDone();
+  }
+
+  /**
+   * The world ran `ticks` ticks on what he held and he stands in `mine` now; `setBacks` are the set-backs of those
+   * ticks, in their order, and `refused` how often the table refused him in them.
+   */
+  wentOn(mine: WorldState, ticks: number, setBacks: readonly { id: string; cause: number }[] = [], refused = 0): void {
+    // His device gave the first tick's inputs when he looked: it gives the others' now, as the page's device did.
+    for (let i = 1; i < ticks; i++) this.follower.device.take();
+    this.ahead -= ticks;
+    this.run.ticks += ticks;
+    this.run.refused += refused;
+    const was = this.was ?? mine.walker.table.at;
+    this.standsIn(mine);
+    this.was = mine.walker.table.at;
+    for (const e of setBacks) {
+      const from = this.cameTo.get(this.was) ?? null;
+      this.run.setBacks.push({ tick: mine.tick, id: e.id, cause: e.cause, inState: was, to: this.was, takeFrom: from ? from.k : null });
+      if (from) {
+        [this.k, this.take] = [from.k, from.state];
+        this.ahead = 0;
+      }
+      this.last = this.last && this.last.id === e.id ? { id: e.id, times: this.last.times + 1 } : { id: e.id, times: 1 };
+      this.hold = this.last.times * SLOW.retryTicks;
+    }
+    if (this.last && this.last.times >= SLOW.sameSetBacks) {
+      this.run.stoppedBy = this.last.id;
+      this.ended = true;
+    }
+    if (this.run.ticks >= Math.ceil((this.inputs.length / this.way.pace) * 4) + SLOW.afterTicks) this.ended = true;
+  }
+
+  /** The run as it stands: where he ended, where the take ends, and the states either never stood in. */
+  found(mine: WorldState): CoarseRun {
+    const all = new Set<string>(this.takeStates);
+    let end = this.take;
+    for (let i = this.k; i < this.inputs.length; i++) {
+      end = stepState(this.world, end, this.inputs[i]).state;
+      all.add(end.walker.table.at);
+    }
+    return {
+      ...this.run,
+      states: [...this.stood.values()],
+      endedIn: mine.walker.table.at,
+      takeEndedIn: end.walker.table.at,
+      never: [...all].filter((id) => !this.stood.has(id)),
+      offRoute: [...this.stood.keys()].filter((id) => !all.has(id)),
+    };
+  }
+}
+
+/**
+ * The coarse person by node: his world is stepped here, `every` ticks to each look of his, by a second desktop
+ * device that is given what he did at his own, call by call, as a page's is given its keys and mouse.
+ * `idle` ticks run first with nothing pressed: a page's live clock runs before anyone touches it.
+ */
+export function coarsePersonFollows(world: World, seed: number, preset: string, inputs: readonly TickInputs[], way: CoarseWay, idle = 0): CoarseRun {
+  const person = new CoarsePerson(world, seed, preset, inputs, way);
+  const device = new DesktopDevice(desktopNumbersOf(world));
+  let mine = makeState(world, seed, preset);
+  for (let i = 0; i < idle; i++) mine = stepState(world, mine, device.take()).state;
+  while (!person.over) {
+    for (const c of person.looks(mine)) {
+      if ('key' in c) device.key(c.key, c.down);
+      else if ('move' in c) device.mouseMove(c.move[0], c.move[1]);
+      else if ('wheel' in c) device.wheel(c.wheel);
+      else device.press(c.press);
+    }
+    const setBacks: { id: string; cause: number }[] = [];
+    let refused = 0;
+    for (let i = 0; i < way.every; i++) {
+      const stepped = stepState(world, mine, device.take());
+      mine = stepped.state;
+      for (const e of stepped.events) {
+        if (e.kind === 'setBack') setBacks.push({ id: e.id, cause: e.cause });
+        else if (e.kind === 'refused') refused++;
+      }
+    }
+    person.wentOn(mine, way.every, setBacks, refused);
+  }
+  return person.found(mine);
+}
