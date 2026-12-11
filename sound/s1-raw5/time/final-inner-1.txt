@@ -1,0 +1,17 @@
+HEAD 3c74a0a61 RC 0 WALL 22.7 s; files 16, cases 299, passed 299
+     9.5 s file,    9.5 s in its cases,  51 cases  place.test.mjs
+     8.2 s file,    8.2 s in its cases,   7 cases  no-network.test.mjs
+     7.1 s file,    7.1 s in its cases,   7 cases  code.test.mjs
+     7.1 s file,    7.1 s in its cases,  12 cases  onmain.test.mjs
+     6.1 s file,    6.1 s in its cases,  49 cases  pack.test.mjs
+     5.2 s file,    5.2 s in its cases,  57 cases  buy.test.mjs
+     3.9 s file,    3.9 s in its cases,   7 cases  format.test.mjs
+     3.1 s file,    3.1 s in its cases,  27 cases  fix.test.mjs
+     3.0 s file,    3.0 s in its cases,   6 cases  weigh.test.mjs
+     3.0 s file,    3.0 s in its cases,  15 cases  ruled.test.mjs
+     0.6 s file,    0.6 s in its cases,   3 cases  tracked.test.mjs
+     0.4 s file,    0.4 s in its cases,  20 cases  files.test.mjs
+     0.1 s file,    0.1 s in its cases,  19 cases  texts.test.mjs
+     0.0 s file,    0.0 s in its cases,   5 cases  allow-list.test.mjs
+     0.0 s file,    0.0 s in its cases,  11 cases  cause.test.mjs
+     0.0 s file,    0.0 s in its cases,   3 cases  ledger.test.mjs

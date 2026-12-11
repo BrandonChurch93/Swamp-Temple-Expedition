@@ -1,0 +1,8 @@
+1-tree-check RC 0 seconds 4 free 859
+3-tests-sound RC 0 seconds 45 free 857
+4-tsc RC 0 seconds 2 free 857
+9-quick-list-whole RC 1 seconds 290 free 859
+9b-the-two-loopback-files RC 0 seconds 2 free 859
+FREE LEAST: 843
+FREE AT END: 859
+DONE

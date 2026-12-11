@@ -1,0 +1,26 @@
+BREAK 1 every world is the one tree, not a copy
+ Failed Tests 27   Test Files  1 failed (1)       Tests  27 failed | 24 passed (51) 
+BREAK 2 the rows are the tree's own, not a copy
+ Failed Tests 1   Test Files  1 failed (1)       Tests  1 failed | 50 passed (51) 
+BREAK 3 the list of cues is the tree's own
+ Failed Tests 1   Test Files  1 failed (1)       Tests  1 failed | 50 passed (51) 
+BREAK 4 a tree is laid out once whatever the sounds
+ Failed Tests 1   Test Files  1 failed (1)       Tests  1 failed | 50 passed (51) 
+BREAK 5 a folder for the file is the test's own
+ Failed Tests 1   Test Files  1 failed (1)       Tests  1 failed | 50 passed (51) 
+BREAK 6 onmain: origin of the clone is left as built
+ Failed Tests 2   Test Files  1 failed (1)       Tests  2 failed | 10 passed (12) 
+BREAK 7 onmain: origin of the first repo is left as built
+ Failed Tests 2   Test Files  1 failed (1)       Tests  2 failed | 10 passed (12) 
+BREAK 8 onmain: every test has the one set of repos, not a copy
+ Failed Tests 5   Test Files  1 failed (1)       Tests  5 failed | 7 passed (12) 
+BREAK 9 a folder for the file is never removed (tests/tools/sound-scratch.test.mjs is the check)
+ Failed Tests 1   Test Files  1 failed (1)       Tests  1 failed | 2 passed (3) 
+BREAK 10 no-network: origin of the small repo is left as built
+     × by running: both commands, dry and with --write, ask nothing of the network and start only git, ffmpeg and ffprobe on files 3539ms  Failed Tests 1   FAIL   others  tests/sound/no-network.test.
+BREAK 11 --place: a file git knows is changed while the line runs (README.md, put back after)
+     × npm run sound -- --place, as it is started in this repo with no --write, asks nothing of the network and changes no file git knows 172ms  Failed Tests 1   FAIL   others  tests/sound/no-network
+BREAK 11 --pack: a file git knows is changed while the line runs (README.md, put back after)
+     × npm run sound -- --pack --placeholders, as it is started in this repo with no --write, asks nothing of the network and changes no file git kno  Failed Tests 1   FAIL   others  tests/sound/no-n
+WHOLE (no break):
+ Test Files  1 passed (1)       Tests  7 passed (7) 

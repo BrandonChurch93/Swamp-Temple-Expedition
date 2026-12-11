@@ -1,0 +1,1 @@
+HEAD 3c74a0a61 [taskset -c 0,1 | --maxWorkers=2] RC 0 WALL 92.9 s; files 19 (0 failed); cases 323 of 323; sound-scratch file 89.8 s, its case 88.9 s (passed), room 31.1 s

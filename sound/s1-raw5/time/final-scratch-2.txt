@@ -1,0 +1,1 @@
+HEAD 3c74a0a61 RC 0; cases 3 of 3; file 23.4 s; the case that runs tests/sound 22.8 s; room under 120 s: 97.2 s

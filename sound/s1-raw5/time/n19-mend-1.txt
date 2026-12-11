@@ -1,0 +1,1 @@
+HEAD 3c74a0a61 [ | ] RC 0 WALL 43.6 s; files 19 (0 failed); cases 328 of 328; sound-scratch file 35.1 s, its case 34.4 s (passed), room 85.6 s

@@ -1,5 +1,13 @@
 # tools_builder: report
 
+Time: 4:23 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4208.
+S1, THE TIME OF ITS OWN TESTS (n4208): head agent/tools-sound-placing eebfb21aa, main b111ee8da merged in. The
+case of sound-scratch that runs tests/sound inside itself: the inner run 13.4 to 15.4 s on main, 32.6 to 35.9 s
+at 3c74a0a61, 21.0 to 22.7 s with the mend (my machine, 4 cores, three runs each). The mend builds the small
+trees of S1's tests once a file and copies them; the 120,000 untouched, no case or file out, five cases added.
+Room: 97 s alone, 85 s in the 19, 57 s held to 2 cores. The 19: 328 of 328, no network. Quick list 305 of 311,
+the six red not S1's. One thing waits for a ruling (three git statuses for four). Paper: sound/s1-n4208.md.
+
 Time: 3:10 PM MT, Dec 11, 2026 (read from the clock before this line was written). Saved: n4203, n4204, n4205.
 THE LIGHT GATE of main f4be589b9 (n4204): five files, 20 of 20, no red; build RC 0, 703 files, no audio file;
 plain list the deputy's but for the notices (proven); disk least 357 MB. Paper `play/lightgate-f4be589b9.txt`,
