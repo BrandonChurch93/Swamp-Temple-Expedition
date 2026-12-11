@@ -135,6 +135,7 @@ tests/core/frame-list.test.ts
 tests/core/hand-rest.test.ts
 tests/core/headset-quiet.test.ts
 tests/core/headset.test.ts
+tests/core/hint-once.test.ts
 tests/core/hint-tell-form.test.ts
 tests/core/hint-tell.test.ts
 tests/core/lines-readable.test.ts
@@ -255,6 +256,7 @@ tests/world/hollow.test.ts
 tests/world/index.test.ts
 tests/world/inside.test.ts
 tests/world/laid.test.ts
+tests/world/lamp-follow.test.ts
 tests/world/look.test.ts
 tests/world/low-mist.test.ts
 tests/world/maps.test.ts

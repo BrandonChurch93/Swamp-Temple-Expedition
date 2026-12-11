@@ -3053,6 +3053,7 @@ none
 - Dec 11, 2026, 12:03 AM MT: Recorded: the quick list grown by tests/creatures/all-drawn.test.ts and tests/hands/all-drawn.test.ts.
 - Dec 11, 2026, 12:18 AM MT: Landed, by addendum 019: batch 77, agent/look-lamp d953d8e55 merged into main: look's mend that at the outer side of the crossing or the causeway his hands keep the outside's lantern light
 - Dec 11, 2026, 12:19 AM MT: Landed, by addendum 019: batch 78, agent/tools-hint-once d5f466cef merged into main: tools' mend that the murals' telling is said once, one new field on the murals' row, one new case
+- Dec 11, 2026, 12:19 AM MT: Recorded: the quick list grown by tests/world/lamp-follow.test.ts and tests/core/hint-once.test.ts.
 
 ## From planning (Dec 1, 2026)
 
