@@ -4,7 +4,13 @@ The first hand-in (head 5a1215b36, the number at 0.9) is in `README-first-hand-i
 
 **The hand-in: branch `agent/scenes-far-gap`, head `de6982b9ca2db1f87a3cd706f1dac544da155094`** (main `0c14344736e74a5e2befee0e0e9b37a549d215a2` merged in, never rebased). Against main three files: `config/showcase.json` (M: one new number and its note), `src/scenes/escape/system.ts` (M), `src/scenes/escape/gap.test.ts` (A). No old case is changed; `world/` is untouched.
 
-## After the lead's YES (note n3897, 9:13 PM MT; written 9:31 PM MT) — THE HEAD TO TAKE
+## THE HEAD TO TAKE (notes n3897 and n3909; written 9:47 PM MT)
+
+**Head `00bd76603690ac369b907f39aba107add3fc88b8`** on `agent/scenes-far-gap`: main `1055f5aa51418a096b3e46fd54457f5240758449` merged into 272c262b7 (never rebased). Main's own lines at the end of `tests/SLOW-SET.txt` met mine there; the gap's line now lies after `src/scenes/escape/slow.test.ts 49 s`, so against main that file differs by that one line. Main had changed `src/capture/desktop.ts`, the device the gap's case holds W with, so everything was run again on this head.
+
+All MEASURED, run `hand7` on 00bd76603: RC 0, 14 files, 146 cases, 9:33:26 to 9:44:48 PM MT; `before5` on main 1055f5aa5: RC 0. Every number of the section below holds on this head unchanged: `hand7.ends-compare.txt` is byte for byte `hand6.ends-compare.txt` (36 of 36 end where they did; least margins 0.0000 m at list 14 over all 36 and 0.2500 m at list 5 over the 25 not set back, before and after; none differs); with the number at 0 the 36 lists equal main's byte for byte (`hand7.ends0.lines.txt`, `before5.ends.lines.txt`); the take's six sums equal `before3`'s; `tsc6.log` RC 0, `parts6.log` RC 0; gap 44 of 44 and 35 of 35 through. Not run on this head: `src/scenes/escape/site-config.test.ts`, which main's slow set now names as wanting a built `dist/` (it was green in `hand6`).
+
+## After the lead's YES (note n3897, 9:13 PM MT; written 9:31 PM MT) — the head before it, 272c262b7
 
 **Head `272c262b7aaa0840f032556efa44cb3b02336027`** on `agent/scenes-far-gap`: main `fc15b4fe5df4c9dd547d5fb45a8c1e4f91bef175` merged in (never rebased), and one commit more, a line outside my files: `tests/SLOW-SET.txt` gains `src/scenes/escape/gap.test.ts 52 s` (52.4 s measured in `hand5`, 51.3 s in `hand6`), since a test file in neither set fails the gate beside a landing. Against main four files: `config/showcase.json`, `src/scenes/escape/system.ts`, `src/scenes/escape/gap.test.ts` (new), `tests/SLOW-SET.txt`.
 

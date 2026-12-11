@@ -1,0 +1,15 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+[90mstdout[2m | tests/zz-n3897-ends.test.ts[2m > [22m[2mnote n3897: where the walk's lists of the escape end, and their least margin to the water[2m > [22m[2mplays every list, steps it again and writes where it ends
+[22m[39mN3897 ENDS lists 36; all lines sha256 07b37f46af09211b37524e2a4b0c612dcddb540260616bd653aabf1c77b3129c
+N3897 ENDS the config has no units.escape.build.gapSteerInM
+
+ [32m✓[39m [30m[43m others [49m[39m tests/zz-n3897-ends.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 96190[2mms[22m[39m
+     [33m[2m✓[22m[39m plays every list, steps it again and writes where it ends [33m 96188[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 04:30:56
+[2m   Duration [22m 97.28s[2m (transform 765ms, setup 0ms, import 918ms, tests 96.19s, environment 0ms)[22m
+
