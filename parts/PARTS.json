@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 7,
-    "built": 339,
+    "stand-in": 6,
+    "built": 340,
     "fallback": 0,
     "ended": 2
   },
@@ -4030,7 +4030,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4073,7 +4073,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4190,7 +4190,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4233,7 +4233,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4276,7 +4276,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4319,7 +4319,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4362,7 +4362,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4405,7 +4405,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4448,7 +4448,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4491,7 +4491,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4534,7 +4534,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4577,7 +4577,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4620,7 +4620,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4663,7 +4663,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4687,22 +4687,26 @@
           "unit": "gate",
           "usedBy": [],
           "method": "Hero things",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
-            "script": null,
+            "by": "script",
+            "script": {
+              "branch": "agent/scenes-far-bake",
+              "commit": "30c3179b",
+              "path": "pipeline/blender/gate/round-door.sh"
+            },
             "planned": null,
             "assets": []
           },
           "files": [
             {
               "path": "public/models/gate/stone/round-stone-door.glb",
-              "sha256": "c634f8245ff22cb9c3d23976e43583f18fe93ad7878c699d6beb253ae6186ba2"
+              "sha256": "70d8f6483741083d86c13c466db38510a690d6011bcdfe5a80cf8a500b9ac4fa"
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4717,7 +4721,13 @@
               "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/gate/stone/round-stone-door.glb": "c634f8245ff22cb9c3d23976e43583f18fe93ad7878c699d6beb253ae6186ba2",
+            "public/models/gate/stone/models.json": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060",
+            "src/scenes/gate/draw.ts": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7",
+            "src/scenes/gate/stone.ts": "32dc6b52efd387758c238650266d29ca09bb482c009a2d7c2ebe4fcfdd70f0e8",
+            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
+          },
           "light": null,
           "fallback": null
         },
@@ -4750,7 +4760,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4796,7 +4806,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4841,7 +4851,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4886,7 +4896,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -4931,7 +4941,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5015,7 +5025,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",
@@ -5058,7 +5068,7 @@
             },
             {
               "path": "public/models/gate/stone/models.json",
-              "sha256": "dc983dbeb201c7cc7cc9c3ed591ee4ef9994cbf5d38d2862d88c65409f02d060"
+              "sha256": "a94f3116ea408c1267e24d63f70c8bf9967fd3edac6ccb5107fdf3f639f62e36"
             },
             {
               "path": "src/scenes/gate/draw.ts",

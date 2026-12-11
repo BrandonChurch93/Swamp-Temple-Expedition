@@ -2053,8 +2053,8 @@
     "round-door-stone"
    ],
    "triangles": 8064,
-   "bytes": 549208,
-   "sha256": "c634f8245ff22cb9c3d23976e43583f18fe93ad7878c699d6beb253ae6186ba2"
+   "bytes": 549928,
+   "sha256": "70d8f6483741083d86c13c466db38510a690d6011bcdfe5a80cf8a500b9ac4fa"
   },
   {
    "part": "gate.sill-slabs-under-the-door",
@@ -2477,7 +2477,7 @@
    "notches": 4,
    "sides": 224,
    "triangles": 8064,
-   "volumeM3": 1.3729,
+   "volumeM3": 1.3701,
    "fullCylinderM3": 1.5928
   },
   "doorCorners": {
