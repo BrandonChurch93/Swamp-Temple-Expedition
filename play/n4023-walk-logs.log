@@ -1,0 +1,13 @@
+WHO scenes_near_builder
+HEAD 33dc28bb7733af68ac6d393506eb945ee5520341 (agent/scenes-near-waters, on main 3aeefb12c; logrun as on main)
+COMMAND npm run walk -- --logs
+walk: out/work/walk/lists/logs-start-59.json: preset `setback.logrun.sill`, seed 1936, 3 steps, systems: boardwalk, causeway, crossing, escape, flooded, gate, heart, landing, logrun, roots, sideroom, waters, hands, alligator, spider.
+walk: ended in `logrun.sill` at [0.000, 0.000, -0.600] after 420 ticks: 7.00 s (0.12 min) at 60 ticks a second.
+walk: 1 set-backs, 4 cues, 4 steps of the table, 0 refused.
+walk: step 3 (walk to) ended set back after 10 ticks.
+walk: log list `logs-start-59`: start 59 of 60, 5.9 s into the swing; sha256 of its inputs b66820e93c3ad5f4761bd1b561b66d7383c1e3e802cdd44017fc963ba10903ec; hit, 1 touches, 1 set-backs; ended in `logrun.sill` at tick 420; PASS.
+walk: list in out/work/walk/lists/logs-start-59.json; report in out/work/walk/logs-start-59.report.json.
+walk: the log lists: 60 starts, 0.1 s apart; untouched (o) or hit (x), in their order: xooooooxxxxxxxxxxxxxxxxxxxxxxxxooooooxxxxxxxxxxxxxxxxxxxxxxx.
+walk: the log lists: the longest row of starts that follow each other and pass untouched is 6, from start 1; start 0, outside it, is hit and ends on the sill; PASS.
+RC 0
+Fri Dec 11 01:25:48 MST 2026

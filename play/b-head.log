@@ -1,0 +1,160 @@
+
+WHO scenes_near_builder
+HEAD 33dc28bb7733af68ac6d393506eb945ee5520341 (agent/scenes-near-waters, on main 3aeefb12c which is origin/main's head at 1:14 AM MT)
+COMMAND npx tsc --noEmit -p .
+Fri Dec 11 01:14:03 MST 2026
+RC 0
+
+WHO scenes_near_builder
+HEAD 33dc28bb7733af68ac6d393506eb945ee5520341 (agent/scenes-near-waters, on main 3aeefb12c which is origin/main's head at 1:14 AM MT)
+COMMAND node tools/parts.mjs --check
+Fri Dec 11 01:14:06 MST 2026
+hash  passes        hands.disc: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  passes        hands.idol: 1 of its 1 made file(s) new or changed since the sums kept of its stand-in
+hash  of 327 part(s) that read built, by the sums the register keeps: 226 passes; 59 relabel (0 with every file at its kept sum, 59 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 19 stand-in, 327 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+
+WHO scenes_near_builder
+HEAD 33dc28bb7733af68ac6d393506eb945ee5520341 (agent/scenes-near-waters, on main 3aeefb12c which is origin/main's head at 1:14 AM MT)
+COMMAND npx vitest run --maxWorkers=2 src/scenes tests/scenes tests/world src/core <tests/core but page.test.mjs and site.test.mjs> tests/tools/parts.test.mjs tests/tools/frame-list.test.mjs tests/creatures/spider-rows.test.ts src/hands/built.test.ts src/hands/draw.test.ts src/hands/tools.test.ts src/capture
+Fri Dec 11 01:14:13 MST 2026
+
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+
+ ❯  others  src/scenes/causeway/sample/head.test.ts (48 tests | 1 failed) 17663ms
+     × was thinned at the heaviest tier alone, from the walk's own ground as it is today, with nothing in sight moved 18ms
+stdout | tests/scenes/near-held.test.ts > a person who walks wrong in the near half > is held nowhere for good: he stands on the way, comes back to it by the mouse, W and a step aside or back, or the world sets him back
+near-held: 26 take-overs by 8 turns: {"on the way":36,"back on the way":160,"set back":12,"HELD":0}; the most steps aside or back in one: 3
+
+stdout | tests/core/whole-take-draws.test.ts > the list the page draws, through the performer's whole take > is asked for at the state before the first tick and after every tick, to the take's last
+the whole take: 41152 ticks; 41153 pictures asked (ticks 0 to 41152); 123.1 s in all, 82.4 s of it the asking
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.1 m apart across the way, on two lines before the door, set back nowhere
+N3848 GAP places 44; through 44; stood 0; set back 0; most ticks 866 from x 1.05 z -1.35; heading 180
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > takes him through from every free place 0.01 m apart beside the gap's line, close before the door: 0.08 m beside it, where the creatures' walker stood, among them
+N3848 GAP close: places 35 from -0.04 m to 0.30 m beside the line; through 35; not through 0; most ticks 136 from 0.30 m
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 1: the side stands in the one state in which the door rolls shut behind him and in no other, no other system hands it, and where a body meets it the door stands at its last gap
+N3848 GAP term 1: states 72, the side in escape.logrun alone; presets 10, of them 0 in that state
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > term 5: nobody is held: from every place of his way with W, looked at every 30 ticks, S alone walks him back out; behind the end of the corridor's wall, in the gap's own lane, S ends as it ends without the side
+N3848 GAP term 5: ways 22; places looked at 380; in the corridor's width 309, S back out from 309; in the gap's lane 71, S back out from 2 with the side and 2 without it
+N3848 GAP term 5 lane: from x -1.050 z -1.350: with the side out at x -1.050 z -1.372; without it out at x -1.050 z -1.372
+N3848 GAP term 5 lane: from x -1.050 z -0.990: with the side out at x -1.050 z -1.350; without it out at x -1.050 z -1.350
+N3848 GAP term 5 lane: from x -1.084 z -0.595: with the side stood at x -1.084 z -0.877; without it stood at x -1.084 z -0.877
+
+stdout | src/scenes/heart/held.test.ts > the far half for a person who holds W: held nowhere (notes n3920, n3937) > W at 24 headings from every start: where he stands, one sidestep and W free him; no place holds him, for good or until S
+HELD-FAR 144 walks from 6 starts (roots, flooded, sideroom, heart, roots.rears, setback.roots.cutWebs): 142 come to stand, 2 are set back, 0 still walk after 3000 ticks; 0 held where no sidestep frees him
+
+stdout | src/scenes/escape/gap.test.ts > the round door's last gap for a person who holds W and no other key (note n3848) > fails on a broken copy: without the side a person who holds W stands at the door from a free place beside the line
+N3848 GAP without the side: places 44; not through 44
+
+stdout | tests/core/flash.test.ts > through the performer's whole take > the performer is never caught: no tick of the take flashes, and the page is handed nothing
+the whole take: 41152 ticks, 0 with a flash
+
+stdout | tests/core/ending.test.ts > through the performer's whole take, from the page's start to the last state > the walk has not ended at the start, has ended at the take's last tick, and once ended it stays ended
+the whole take: 41152 ticks; the walk has ended from tick 40494 on, in the state escape.away
+
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > the layout has one throat narrower than a body, and the ground one side the layout does not list, across it from corner to corner
+THROAT "Carved head on the back wall, right (ring)" to "Carved head on the right wall, far (ring half in the water)": 0.3848 m, from [1.54, -38.550000000000004] to [1.7, -38.199999999999996]; a body is 0.4 m wide
+THROAT sides of the ground that the layout does not list: 1: "Unseen side across the throat between Carved head on the back wall, right (ring) and Carved head on the right wall, far (ring half in the water)" {"kind":"box","centre":[1.6654737237792903,-2.1,-38.39578798801339],"size":[0.3848376280978849,0.7,0.1],"turnYDeg":-65.43282867939922}
+
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > W from the side room's start at the three headings: where he stands, a sidestep and W free him
+THROAT with the side, heading 275: stands true at [1.495, -2.200, -38.167] in flooded.open; freed by KeyA
+THROAT with the side, heading 280: stands true at [1.490, -2.200, -38.177] in flooded.open; freed by KeyA
+THROAT with the side, heading 285: stands true at [1.406, -2.200, -38.348] in flooded.open; freed by KeyA
+
+stdout | src/scenes/flooded/throat.test.ts > the flooded room: the throat between two solids is shut by an unseen side (the lead's ruling 9, note n3966) > fails on a broken copy: without the side he stands in the throat at each of the three headings, and only S frees him
+THROAT without the side, heading 275: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 280: stands true at [1.560, -2.200, -38.351] in flooded.open; freed by KeyS
+THROAT without the side, heading 285: stands true at [1.564, -2.200, -38.351] in flooded.open; freed by KeyS
+
+stdout | src/scenes/logrun/sidestep.test.ts > the dead logs on the way out, by a person's keys alone > W to the log, the sidestep key to the gap's side, W along it past all three logs and on to the round door: never set back
+SIDESTEP KeyD: at the log [0.000, 0.000, -7.402] in escape.logrun at tick 509, 0 set-backs; aside [-0.898, 0.000, -7.402] in escape.logrun at tick 616, 0 set-backs; then W: [-1.225, -2.000, 23.489] in escape.flight at tick 2492, 0 set-backs
+
+stdout | src/scenes/logrun/sidestep.test.ts > the dead logs on the way out, by a person's keys alone > and from the door the same two keys bring him out: the sidestep key along the door to the gap, W through it to the forecourt
+SIDESTEP ON KeyD: [-1.995, -2.000, 23.489] in escape.flight at tick 2618, 0 set-backs
+
+stdout | tests/scenes/hero-files.test.ts > the causeway's made files on the route, from 'public' > serves every model the scenes ask for, its table and every sheet the table names for it
+public: 61 model files asked on the route; 121 addresses load, 0 stop
+
+stdout | src/scenes/escape/torrents-top.test.ts > the torrents through the side walls of the hall, their top > stand no higher over the hall's floor than the layout's words have the water burst in, in the full set and in every smaller one; a point one millimetre over it is caught
+torrents-through-the-side-walls-of-the-hall.glb, the full set, MEASURED from the file: top 2.993 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.993 m (570 points in the wall's face); the right lip from 2.483 to 2.992 m (573 points)
+torrents-through-the-side-walls-of-the-hall.glb, the rough set, MEASURED from the file: top 2.992 m over the hall's floor (the layout: 2.5 to 3); the left lip from 2.480 to 2.992 m (297 points in the wall's face); the right lip from 2.483 to 2.992 m (308 points)
+
+stdout | src/scenes/roots/lit.test.ts > the murals lit: a mark in the hall's slot, and one line of words at the murals (note n3938) > the line floats as a message does: on the line from his eyes at the stop to the murals, at the distance messages are read at, before the wall, its letters a message's height
+LIT "1 under the surface, 2 right wall far, 3 back wall right, 4 back wall left" at [2.182, 2.063, -16.413], 1.500 m from his eyes at the stop [0.8, 0, -16]: a capital 0.035 m high, 21.3 px at 1280 by 720; the line 1.648 m long of 2.101 m the view is wide there, 1004 px
+
+stdout | tests/core/page-lines.test.ts > the rows the register has as a stand-in whose made file lies under public/ > on the register and the config as they lie: every row it gives reads the stand-in word and names a file under public/; how many there are is said, not held
+The register's stand-in rows with a made file under public/ as it lies: 10 (10 with a view of their unit): causeway.bed-beside-the-causeway, gate.round-stone-door, flooded.wading-ledge-landing-at-the-foot-of-the-stair, flooded.sunken-head-pitted-on-its-side, flooded.sunken-plank, flooded.pale-roots-on-the-floor-under-the-water, sideroom.side-passage-step-up-3, sideroom.side-passage-step-up-4, sideroom.side-passage-landing, escape.torrents-through-the-side-walls-of-the-hall.
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   others  src/scenes/causeway/sample/head.test.ts > the sample causeway head: what no eye of the walker sees > was thinned at the heaviest tier alone, from the walk's own ground as it is today, with nothing in sight moved
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the table of the walk's ground beside the data file is not what the walk makes of the layout today: the bake has to run again.",
++ ]
+
+ ❯ src/scenes/causeway/sample/head.test.ts:1326:42
+    1324|
+    1325|   it("was thinned at the heaviest tier alone, from the walk's own grou…
+    1326|     expect(faults(headTable as Thinned)).toEqual([]);
+       |                                          ^
+    1327|     const u = (headTable as Thinned).tiers[FULL]!.unseen!;
+    1328|     expect(u.gone).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 175 passed (176)
+      Tests  1 failed | 1578 passed (1579)
+   Start at  08:14:14
+   Duration  502.11s (transform 12.24s, setup 0ms, import 97.25s, tests 869.81s, environment 17ms)
+
+RC 1
+Fri Dec 11 01:22:37 MST 2026
+
+WHO scenes_near_builder
+HEAD 33dc28bb7733af68ac6d393506eb945ee5520341 (agent/scenes-near-waters, on main 3aeefb12c which is origin/main's head at 1:14 AM MT)
+COMMAND npm run perform -- --take whole
+Fri Dec 11 01:22:37 MST 2026
+perform:   inside the column: the main hand, ticks 34153 to 34156 (4): 0.200 m from the axis at the least, at tick 34153, 0.950 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the main hand, ticks 34160 to 34163 (4): 0.200 m from the axis at the least, at tick 34160, 0.950 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the main hand, ticks 34167 to 34170 (4): 0.200 m from the axis at the least, at tick 34167, 0.950 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the main hand, ticks 34185 to 34217 (33): 0.178 m from the axis at the least, at tick 34211, 1.000 m over his feet, in `heart.freed`, the hand empty.
+perform:   inside the column: the main hand, ticks 38590 to 38669 (80): 0.136 m from the axis at the least, at tick 38613, 1.359 m over his feet, in `escape.logrun`, `idol` in the hand.
+perform: list in out/work/takes/whole.inputs.json; take in out/work/takes/whole.take.json.
+RC 0
+
+WHO scenes_near_builder
+HEAD 33dc28bb7733af68ac6d393506eb945ee5520341 (agent/scenes-near-waters, on main 3aeefb12c which is origin/main's head at 1:14 AM MT)
+COMMAND npm run take -- --file out/work/takes/whole.take.json
+Fri Dec 11 01:23:31 MST 2026
+
+> swamp-temple-expedition@0.0.0 take
+> node tools/take.mjs --file out/work/takes/whole.take.json
+
+take: out/work/takes/whole.take.json: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700
+kept take: THE SAME: 41152 ticks, sum 620e0983a1a3562d0fc39b3e3b2213f7c877f9fe23e004ca57c265b1a0b31700, as tools/kept-take.json keeps it
+RC 0
+
+WHO scenes_near_builder
+HEAD 33dc28bb7733af68ac6d393506eb945ee5520341 (agent/scenes-near-waters, on main 3aeefb12c which is origin/main's head at 1:14 AM MT)
+COMMAND npx vite build
+Fri Dec 11 01:23:32 MST 2026
+   5.0s     41%      1  5.0s  5.0s  plugin vite:prepare-out-dir · renderStart
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+RC 0
+Fri Dec 11 01:23:45 MST 2026
+ALL-DONE

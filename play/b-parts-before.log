@@ -1,0 +1,6 @@
+WHO scenes_near_builder
+HEAD 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (main)
+COMMAND node tools/parts.mjs --check
+parts: 26 stand-in, 320 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC 0
+Fri Dec 11 00:59:23 MST 2026

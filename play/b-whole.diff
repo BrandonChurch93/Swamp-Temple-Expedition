@@ -1,0 +1,1936 @@
+diff --git a/parts/PARTS.json b/parts/PARTS.json
+index a71296fda..9a8944885 100644
+--- a/parts/PARTS.json
++++ b/parts/PARTS.json
+@@ -26,8 +26,8 @@
+     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
+   },
+   "counts": {
+-    "stand-in": 26,
+-    "built": 320,
++    "stand-in": 19,
++    "built": 327,
+     "fallback": 0,
+     "ended": 2
+   },
+@@ -39,29 +39,38 @@
+       "parts": [
+         {
+           "id": "landing.swamp-water-landing",
+-          "name": "Swamp water, landing",
++          "name": "Swamp water, landing (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+           "unit": "landing",
+           "usedBy": [],
+           "method": "Water",
+-          "state": "stand-in",
++          "state": "built",
+           "mark": null,
+           "madeOf": {
+-            "by": "stand-in",
++            "by": "code",
+             "script": null,
+-            "planned": null,
++            "planned": {
++              "file": "kit/03-METHOD.md",
++              "heading": "Water",
++              "words": [
++                "one real water surface for each body of water"
++              ]
++            },
+             "assets": []
+           },
+           "files": [
+             {
+-              "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "path": "src/core/draw.ts",
++              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
+             },
+             {
+-              "path": "src/scenes/standins.ts",
+-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++              "path": "src/scenes/landing/draw.ts",
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+-          "standInSha256": null,
++          "standInSha256": {
++            "src/scenes/landing/draw.ts": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51",
++            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++          },
+           "light": null,
+           "fallback": null
+         },
+@@ -94,7 +103,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -133,7 +142,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -172,7 +181,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -223,7 +232,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -262,7 +271,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -301,7 +310,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -340,7 +349,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -379,7 +388,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -418,7 +427,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -457,7 +466,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -496,7 +505,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -535,7 +544,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -574,7 +583,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -613,7 +622,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -652,7 +661,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -691,7 +700,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -730,7 +739,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -769,7 +778,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -808,7 +817,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -847,7 +856,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -886,7 +895,7 @@
+             },
+             {
+               "path": "src/scenes/landing/draw.ts",
+-              "sha256": "0a41f70996418c68494344906f5fcdcea68351db4918da805cda5152abc27f51"
++              "sha256": "aefa43ea0f4cefd63a3ba150af6b4189131dec7925b86ba50fcec937d80fcd99"
+             }
+           ],
+           "standInSha256": {
+@@ -904,29 +913,38 @@
+       "parts": [
+         {
+           "id": "boardwalk.swamp-water-boardwalk",
+-          "name": "Swamp water, boardwalk",
++          "name": "Swamp water, boardwalk (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+           "unit": "boardwalk",
+           "usedBy": [],
+           "method": "Water",
+-          "state": "stand-in",
++          "state": "built",
+           "mark": null,
+           "madeOf": {
+-            "by": "stand-in",
++            "by": "code",
+             "script": null,
+-            "planned": null,
++            "planned": {
++              "file": "kit/03-METHOD.md",
++              "heading": "Water",
++              "words": [
++                "one real water surface for each body of water"
++              ]
++            },
+             "assets": []
+           },
+           "files": [
+             {
+-              "path": "src/scenes/boardwalk/draw.ts",
+-              "sha256": "31e086b0415bd9cc0ca44d8897af50c5eee6a6eb9430f3cae2de4afcd8b5f609"
++              "path": "src/core/draw.ts",
++              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
+             },
+             {
+-              "path": "src/scenes/standins.ts",
+-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++              "path": "src/scenes/boardwalk/draw.ts",
++              "sha256": "29278fc5641bf22adca54fb60fecb70e42cec3d38f917938834136c1b735b0fb"
+             }
+           ],
+-          "standInSha256": null,
++          "standInSha256": {
++            "src/scenes/boardwalk/draw.ts": "31e086b0415bd9cc0ca44d8897af50c5eee6a6eb9430f3cae2de4afcd8b5f609",
++            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++          },
+           "light": null,
+           "fallback": null
+         },
+@@ -1626,29 +1644,38 @@
+       "parts": [
+         {
+           "id": "crossing.swamp-water-crossing",
+-          "name": "Swamp water, crossing",
++          "name": "Swamp water, crossing (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+           "unit": "crossing",
+           "usedBy": [],
+           "method": "Water",
+-          "state": "stand-in",
++          "state": "built",
+           "mark": null,
+           "madeOf": {
+-            "by": "stand-in",
++            "by": "code",
+             "script": null,
+-            "planned": null,
++            "planned": {
++              "file": "kit/03-METHOD.md",
++              "heading": "Water",
++              "words": [
++                "one real water surface for each body of water"
++              ]
++            },
+             "assets": []
+           },
+           "files": [
+             {
+-              "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "path": "src/core/draw.ts",
++              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
+             },
+             {
+-              "path": "src/scenes/standins.ts",
+-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++              "path": "src/scenes/crossing/draw.ts",
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+-          "standInSha256": null,
++          "standInSha256": {
++            "src/scenes/crossing/draw.ts": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9",
++            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++          },
+           "light": null,
+           "fallback": null
+         },
+@@ -1681,7 +1708,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -1720,7 +1747,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -1759,7 +1786,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -1798,7 +1825,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -1837,7 +1864,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -1876,7 +1903,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -1939,7 +1966,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -1978,7 +2005,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -2017,7 +2044,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -2056,7 +2083,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -2095,7 +2122,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -2134,7 +2161,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -2173,7 +2200,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -2212,7 +2239,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -2251,7 +2278,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -2290,7 +2317,7 @@
+             },
+             {
+               "path": "src/scenes/crossing/draw.ts",
+-              "sha256": "61e508c39d5ad0952392ecc3f83d320805b3088b12bd3aa58f9a3258a9df6fd9"
++              "sha256": "3426e7968d9830491de15bbe810df2fec7fe6424eb77b0f2142251d4b01f340f"
+             }
+           ],
+           "standInSha256": {
+@@ -2359,7 +2386,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -2422,7 +2449,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -2485,7 +2512,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -2548,7 +2575,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -2611,7 +2638,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -2674,7 +2701,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -2721,7 +2748,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -2768,7 +2795,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -2815,7 +2842,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -2862,7 +2889,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -2874,57 +2901,75 @@
+         },
+         {
+           "id": "causeway.swamp-water-causeway-left",
+-          "name": "Swamp water, causeway left",
++          "name": "Swamp water, causeway left (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+           "unit": "causeway",
+           "usedBy": [],
+           "method": "Water",
+-          "state": "stand-in",
++          "state": "built",
+           "mark": null,
+           "madeOf": {
+-            "by": "stand-in",
++            "by": "code",
+             "script": null,
+-            "planned": null,
++            "planned": {
++              "file": "kit/03-METHOD.md",
++              "heading": "Water",
++              "words": [
++                "one real water surface for each body of water"
++              ]
++            },
+             "assets": []
+           },
+           "files": [
+             {
+-              "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "path": "src/core/draw.ts",
++              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
+             },
+             {
+-              "path": "src/scenes/standins.ts",
+-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++              "path": "src/scenes/causeway/draw.ts",
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+-          "standInSha256": null,
++          "standInSha256": {
++            "src/scenes/causeway/draw.ts": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01",
++            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++          },
+           "light": null,
+           "fallback": null
+         },
+         {
+           "id": "causeway.swamp-water-causeway-right",
+-          "name": "Swamp water, causeway right",
++          "name": "Swamp water, causeway right (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+           "unit": "causeway",
+           "usedBy": [],
+           "method": "Water",
+-          "state": "stand-in",
++          "state": "built",
+           "mark": null,
+           "madeOf": {
+-            "by": "stand-in",
++            "by": "code",
+             "script": null,
+-            "planned": null,
++            "planned": {
++              "file": "kit/03-METHOD.md",
++              "heading": "Water",
++              "words": [
++                "one real water surface for each body of water"
++              ]
++            },
+             "assets": []
+           },
+           "files": [
+             {
+-              "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "path": "src/core/draw.ts",
++              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
+             },
+             {
+-              "path": "src/scenes/standins.ts",
+-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++              "path": "src/scenes/causeway/draw.ts",
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+-          "standInSha256": null,
++          "standInSha256": {
++            "src/scenes/causeway/draw.ts": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01",
++            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++          },
+           "light": null,
+           "fallback": null
+         },
+@@ -2961,7 +3006,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": null,
+@@ -3005,7 +3050,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3052,7 +3097,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3099,7 +3144,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3146,7 +3191,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3209,7 +3254,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3272,7 +3317,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3335,7 +3380,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3390,7 +3435,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3445,7 +3490,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3508,7 +3553,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3571,7 +3616,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3626,7 +3671,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3681,7 +3726,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3736,7 +3781,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3791,7 +3836,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3846,7 +3891,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3901,7 +3946,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3944,7 +3989,7 @@
+             },
+             {
+               "path": "src/scenes/causeway/draw.ts",
+-              "sha256": "4aeef97b810f32f2d4051b7d2ca6bb5dd48bd20458982002faf880218fd44c01"
++              "sha256": "1d06c74952ba19ae618d73fdd5980c06bc3154e711719a99abf857ad9c867a2f"
+             }
+           ],
+           "standInSha256": {
+@@ -3989,7 +4034,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4032,7 +4077,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4048,57 +4093,75 @@
+         },
+         {
+           "id": "gate.water-round-the-forecourt-left",
+-          "name": "Water round the forecourt, left",
++          "name": "Water round the forecourt, left (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+           "unit": "gate",
+           "usedBy": [],
+           "method": "Water",
+-          "state": "stand-in",
++          "state": "built",
+           "mark": null,
+           "madeOf": {
+-            "by": "stand-in",
++            "by": "code",
+             "script": null,
+-            "planned": null,
++            "planned": {
++              "file": "kit/03-METHOD.md",
++              "heading": "Water",
++              "words": [
++                "one real water surface for each body of water"
++              ]
++            },
+             "assets": []
+           },
+           "files": [
+             {
+-              "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "path": "src/core/draw.ts",
++              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
+             },
+             {
+-              "path": "src/scenes/standins.ts",
+-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++              "path": "src/scenes/gate/draw.ts",
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             }
+           ],
+-          "standInSha256": null,
++          "standInSha256": {
++            "src/scenes/gate/draw.ts": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0",
++            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++          },
+           "light": null,
+           "fallback": null
+         },
+         {
+           "id": "gate.water-round-the-forecourt-right",
+-          "name": "Water round the forecourt, right",
++          "name": "Water round the forecourt, right (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+           "unit": "gate",
+           "usedBy": [],
+           "method": "Water",
+-          "state": "stand-in",
++          "state": "built",
+           "mark": null,
+           "madeOf": {
+-            "by": "stand-in",
++            "by": "code",
+             "script": null,
+-            "planned": null,
++            "planned": {
++              "file": "kit/03-METHOD.md",
++              "heading": "Water",
++              "words": [
++                "one real water surface for each body of water"
++              ]
++            },
+             "assets": []
+           },
+           "files": [
+             {
+-              "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "path": "src/core/draw.ts",
++              "sha256": "c3d462e8ca7609bc010a330038bbb3adc81b699dae0004eacb59f39bb2d4df1b"
+             },
+             {
+-              "path": "src/scenes/standins.ts",
+-              "sha256": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++              "path": "src/scenes/gate/draw.ts",
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             }
+           ],
+-          "standInSha256": null,
++          "standInSha256": {
++            "src/scenes/gate/draw.ts": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0",
++            "src/scenes/standins.ts": "15ad7872c485eda9c7dbb3b70a13ad3f9ce522a71038f4c3aeef8549e193bb3d"
++          },
+           "light": null,
+           "fallback": null
+         },
+@@ -4131,7 +4194,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4174,7 +4237,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4217,7 +4280,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4260,7 +4323,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4303,7 +4366,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4346,7 +4409,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4389,7 +4452,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4432,7 +4495,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4475,7 +4538,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4518,7 +4581,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4561,7 +4624,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4604,7 +4667,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4643,7 +4706,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4691,7 +4754,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/vines.ts",
+@@ -4737,7 +4800,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4782,7 +4845,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4827,7 +4890,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4872,7 +4935,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4917,7 +4980,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             }
+           ],
+           "standInSha256": {
+@@ -4956,7 +5019,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -4999,7 +5062,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             },
+             {
+               "path": "src/scenes/gate/stone.ts",
+@@ -5042,7 +5105,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             }
+           ],
+           "standInSha256": null,
+@@ -5078,7 +5141,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             }
+           ],
+           "standInSha256": null,
+@@ -5114,7 +5177,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             }
+           ],
+           "standInSha256": null,
+@@ -5150,7 +5213,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             }
+           ],
+           "standInSha256": null,
+@@ -5186,7 +5249,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             }
+           ],
+           "standInSha256": null,
+@@ -5222,7 +5285,7 @@
+             },
+             {
+               "path": "src/scenes/gate/draw.ts",
+-              "sha256": "b1b90ee914eef3881875781f00dbed1aaaf42c8e3260656dba67f1c0ca5c06c0"
++              "sha256": "fc3f1928bb790f61a8a66d26c4b2abf3a0902e6b74d9ad04e2fbf7c93de02fd7"
+             }
+           ],
+           "standInSha256": null,
+diff --git a/src/scenes/boardwalk/boardwalk.test.ts b/src/scenes/boardwalk/boardwalk.test.ts
+index bf4fe7d13..33f8f737a 100644
+--- a/src/scenes/boardwalk/boardwalk.test.ts
++++ b/src/scenes/boardwalk/boardwalk.test.ts
+@@ -9,7 +9,7 @@ import { PIECES } from './models.ts';
+ import { areaOf, buildOf, groundOf, partOf, roleOf, solidOf, type UnitBuild } from '../area.ts';
+ import { cutBuildOf, cutRow } from '../cut.ts';
+ import { makeState } from '../../walk/state.ts';
+-import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, layoutFaults, ROOT, SEED, sources, stateIn, statesOnTheWay, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
++import { actsIn, bladeHand, builtByCode, builtSheetsOf, cutFaults, drawn, fallTicks, farFrom, layoutFaults, ROOT, SEED, sources, stateIn, statesOnTheWay, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+ import type { TickEvent } from '../../walk/contract.ts';
+ import { UNIT, type BoardwalkSlot } from './system.ts';
+ 
+@@ -20,6 +20,7 @@ const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT,
+ interface PartsRow { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }
+ const partsOf = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }>('config', 'showcase.json').tools.parts;
+ const partsFile = json<{ unit: string; parts: PartsRow[] }>('src', 'scenes', UNIT, partsOf.file);
++const made = builtByCode();
+ 
+ describe('the boardwalk', () => {
+   it('draws every thing of its area of the layout once: as the built model of its part, or as a stand-in at its size and place where no model stands for it', () => {
+@@ -43,6 +44,12 @@ describe('the boardwalk', () => {
+     const standIns = new Set(lists.flatMap((list) => standInsOf(list).map((t) => t.part)));
+     const headings = new Set([...readFileSync(resolve(ROOT, 'kit', '03-METHOD.md'), 'utf8').matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim()));
+     const ids = partsFile.parts.map((p) => p.id);
++    // The one exception to a row that reads built with no made file (the lead's ruling of Dec 11, 2026, 12:13 AM MT, on ruling W3): a row whose part is
++    // drawn as a built sheet of water and nowhere as a stand-in, decided with the scenes check's own helper of ruling W3 (builtSheetsOf).
++    const builtAlone = [...new Set(lists.flatMap((list) => builtSheetsOf(list).map((t) => t.part)))].filter((id) => !standIns.has(id)).sort();
++    const builtStates = Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade));
++    /** The rows with no made file that read built or name a script, but for the admitted: what the loop's last branch holds, as a list. */
++    const builtWithNoFile = (rows: PartsRow[], admitted: readonly string[] = builtAlone): string[] => rows.filter((row) => !models.some((m) => m.part === row.id) && !admitted.includes(row.id) && (builtStates.includes(row.state) || row.madeOf.script !== undefined)).map((row) => row.id);
+     expect(partsFile.unit).toBe(UNIT);
+     expect(new Set(ids).size).toBe(ids.length);
+     for (const row of partsFile.parts) {
+@@ -60,12 +67,24 @@ describe('the boardwalk', () => {
+         expect(row.madeOf.script?.branch, row.id).toBeTruthy();
+         expect(row.madeOf.script?.path, row.id).toBeTruthy();
+         expect(row.madeOf.script?.commit ?? '', row.id).toMatch(/^[0-9a-f]{7,40}$/);
++      } else if (builtAlone.includes(row.id)) {
++        // The exception: drawn as a built sheet of water and nowhere as a stand-in, the row reads built, by code, and names no script. A first pass, unjudged.
++        expect([row.state, row.madeOf.by], row.id).toEqual([made.state, made.by]);
++        expect(row.madeOf.script, row.id).toBeUndefined();
+       } else {
+         expect(standIns.has(row.id), `${row.id} is in parts.json and is never drawn`).toBe(true);
+         expect(Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade)), row.id).not.toContain(row.state);
+         expect(row.madeOf.script, row.id).toBeUndefined();
+       }
+     }
++    // The exception is the unit's waters and no other row. A row with no made file that is no such water, made to read built, is caught: a water's own
++    // row under an id the unit draws nothing for. And with the exception withheld each water's row, reading built, is caught.
++    expect(builtAlone).toEqual(stillStandIns(sources, UNIT).filter((t) => t.shape.kind === 'water').map((t) => t.part).sort());
++    expect(builtAlone.length).toBeGreaterThan(0);
++    expect(builtWithNoFile(partsFile.parts)).toEqual([]);
++    const stranger = { ...partsFile.parts.find((row) => row.id === builtAlone[0])!, id: `${UNIT}.no-thing-of-the-layout` };
++    expect(builtWithNoFile([...partsFile.parts, stranger])).toEqual([stranger.id]);
++    expect(builtWithNoFile(partsFile.parts, []).sort()).toEqual(builtAlone);
+     expect([...new Set([...models.map((m) => m.part), ...standIns])].filter((part) => !ids.includes(part))).toEqual([]);
+   });
+ 
+diff --git a/src/scenes/boardwalk/draw.ts b/src/scenes/boardwalk/draw.ts
+index c54fd9a66..22b06f0e2 100644
+--- a/src/scenes/boardwalk/draw.ts
++++ b/src/scenes/boardwalk/draw.ts
+@@ -1,7 +1,7 @@
+ // The boardwalk as it is drawn (src/core/draw.ts): the built models of the bake's table, each where the layout has
+ // its thing, the piece of the vine curtain that the unit's slot says stands (from the first swing on its strands one by one: cut and falling where a swing went through them, hanging where none has yet), and a grey stand-in for every thing
+ // of area 2 of world/layout.json that no model stands for yet.
+-import type { BuiltModel, DrawThing, FolderDrawing } from '../../core/draw.ts';
++import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
+ // The one table of the unit's models. A module names what it imports in its own line, so the path stands here;
+ // `models.test.ts` holds this line to the path the config names (`units.boardwalk.build.models`).
+ import table from '../../../public/models/boardwalk/models.json';
+@@ -12,12 +12,17 @@ import { CUT, acrossOf, cutBuildOf, fallTicks, type CutSlot } from '../cut.ts';
+ import { builtModels, cutModels, cutNodes, standingModels, strandOf, strandsOf, takenBy, type ModelTable } from './models.ts';
+ import { UNIT, type BoardwalkSlot } from './system.ts';
+ 
++// A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
++// place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
++// on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
++const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
++
+ export const drawing: FolderDrawing<BoardwalkSlot> = {
+   slot: UNIT,
+   draw: (slot, tick, world): DrawThing[] => {
+     const models = builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models);
+     const built = new Set(models.map((model) => model.part));
+-    const standIns = [...stillStandIns(world.sources, UNIT), ...cutStandIns(slot.curtain, world, UNIT)].filter((thing) => !built.has(thing.part));
++    const standIns = [...stillStandIns(world.sources, UNIT), ...cutStandIns(slot.curtain, world, UNIT)].filter((thing) => !built.has(thing.part)).map(sheetOf);
+     return [...standIns, ...curtainModels(models, slot.curtain, tick, world)];
+   },
+ };
+diff --git a/src/scenes/boardwalk/parts.json b/src/scenes/boardwalk/parts.json
+index f2d5bf319..490cf0169 100644
+--- a/src/scenes/boardwalk/parts.json
++++ b/src/scenes/boardwalk/parts.json
+@@ -3,15 +3,22 @@
+   "parts": [
+     {
+       "id": "boardwalk.swamp-water-boardwalk",
+-      "name": "Swamp water, boardwalk",
++      "name": "Swamp water, boardwalk (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+       "method": "Water",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
+-          "src/scenes/boardwalk/draw.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/core/draw.ts",
++          "src/scenes/boardwalk/draw.ts"
++        ],
++        "planned": {
++          "file": "kit/03-METHOD.md",
++          "heading": "Water",
++          "words": [
++            "one real water surface for each body of water"
++          ]
++        }
+       }
+     },
+     {
+diff --git a/src/scenes/causeway/causeway.test.ts b/src/scenes/causeway/causeway.test.ts
+index b32e1d4ca..f3bac9965 100644
+--- a/src/scenes/causeway/causeway.test.ts
++++ b/src/scenes/causeway/causeway.test.ts
+@@ -6,10 +6,10 @@
+ import { existsSync, readFileSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import { standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
++import { builtWaterOf, standInsOf, type BuiltModel, type DrawList } from '../../core/draw.ts';
+ import { partOf, thingOf } from '../area.ts';
+ import { CUT, cutBuildOf, cutRow } from '../cut.ts';
+-import { standInOf } from '../standins.ts';
++import { standInOf, stillStandIns } from '../standins.ts';
+ import { makeState } from '../../walk/state.ts';
+ import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, lastStateOf, layoutFaults, partsFaults, pathFaults, pathOf, ROOT, SEED, sources, stateIn, swing, tableBefore, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+ import type { TickEvent } from '../../walk/contract.ts';
+@@ -40,7 +40,12 @@ describe('the causeway', () => {
+     expect(vines.filter((model) => model.part !== vinesPart)).toEqual([]);
+     expect(heads.length).toBe(solids.length);
+     for (const model of heads) expect(filesFaults(model, sources), model.part).toEqual([]);
+-    expect(list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin')).toEqual([]);
++    // The two waters are handed in as built sheets (./draw.ts, sheetOf: the lead's word of Dec 10, 2026, 11:52 PM MT, on ruling W3): each once, as the
++    // sheet its stand-in was, at the same place, and nowhere as a stand-in. Nothing else is neither a model nor a stand-in.
++    const waters = stillStandIns(sources, UNIT).filter((thing) => thing.shape.kind === 'water');
++    expect(waters.length).toBe(2);
++    expect(list.filter((thing) => thing.is !== 'model' && thing.is !== 'standin')).toEqual(waters.map(builtWaterOf));
++    expect(standInsOf(list).filter((s) => s.shape.kind === 'water')).toEqual([]);
+     expect(standInsOf(list).filter((s) => models.some((model) => model.part === s.part))).toEqual([]);
+     // Each is held to its solid in ./sample/head.test.ts, ./sample/others.test.ts, ./sample/plinth.test.ts, ./sample/fallen.test.ts and ./sample/stone.test.ts (the stone floors and walls: the lead's notes n2550 and n2570). Here the layout's own stand-in
+     // of each head takes the model's place, so that the one check of the layout reads the whole area.
+diff --git a/src/scenes/causeway/draw.ts b/src/scenes/causeway/draw.ts
+index 0e6a79950..0a374a3d5 100644
+--- a/src/scenes/causeway/draw.ts
++++ b/src/scenes/causeway/draw.ts
+@@ -15,7 +15,7 @@
+ // ticks of the slot and come to rest where the file has them (the lead's ruling of Dec 9, 2026, 2:28 PM MT; these
+ // lines are scenes_near_builder's, by leave of hero_builder, the deputy's note n3545).
+ // Nothing here knows where a stem or a leaf lies: that is the file's.
+-import type { BuiltModel, DrawThing, FolderDrawing } from '../../core/draw.ts';
++import { builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
+ import type { World } from '../../walk/contract.ts';
+ import type { WalkSources } from '../../walk/sources.ts';
+ import vinesTable from '../../../public/models/boardwalk/causeway.models.json';
+@@ -45,12 +45,17 @@ export function vinesAt(vines: CutSlot, world: World): BuiltModel[] {
+   return fallingModels(standing, vinesTable as ModelTable, vines.fallenTicks / total);
+ }
+ 
++// A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
++// place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
++// on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
++const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
++
+ export const drawing: FolderDrawing<CausewaySlot> = {
+   slot: UNIT,
+   draw: (slot, _tick, world): DrawThing[] => {
+     const heads = builtHeads(world.sources);
+     const vines = vinesAt(slot.vines, world);
+     const built = new Set([...heads, ...vines].map((model) => model.part));
+-    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads];
++    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf), ...cutStandIns(slot.vines, world, UNIT).filter((thing) => !built.has(thing.part)), ...vines, ...heads];
+   },
+ };
+diff --git a/src/scenes/causeway/parts.json b/src/scenes/causeway/parts.json
+index fba7192a8..984efbb11 100644
+--- a/src/scenes/causeway/parts.json
++++ b/src/scenes/causeway/parts.json
+@@ -237,28 +237,42 @@
+     },
+     {
+       "id": "causeway.swamp-water-causeway-left",
+-      "name": "Swamp water, causeway left",
++      "name": "Swamp water, causeway left (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+       "method": "Water",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
+-          "src/scenes/causeway/draw.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/core/draw.ts",
++          "src/scenes/causeway/draw.ts"
++        ],
++        "planned": {
++          "file": "kit/03-METHOD.md",
++          "heading": "Water",
++          "words": [
++            "one real water surface for each body of water"
++          ]
++        }
+       }
+     },
+     {
+       "id": "causeway.swamp-water-causeway-right",
+-      "name": "Swamp water, causeway right",
++      "name": "Swamp water, causeway right (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+       "method": "Water",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
+-          "src/scenes/causeway/draw.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/core/draw.ts",
++          "src/scenes/causeway/draw.ts"
++        ],
++        "planned": {
++          "file": "kit/03-METHOD.md",
++          "heading": "Water",
++          "words": [
++            "one real water surface for each body of water"
++          ]
++        }
+       }
+     },
+     {
+diff --git a/src/scenes/crossing/crossing.test.ts b/src/scenes/crossing/crossing.test.ts
+index 9ab7fd225..4fed7ee54 100644
+--- a/src/scenes/crossing/crossing.test.ts
++++ b/src/scenes/crossing/crossing.test.ts
+@@ -4,7 +4,7 @@
+ import { existsSync, readFileSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import { standInsOf, type BuiltModel } from '../../core/draw.ts';
++import { builtWaterOf, standInsOf, type BuiltModel } from '../../core/draw.ts';
+ import { allSetBacks } from '../../walk/table.ts';
+ import { partOf, pointAt, thingOf } from '../area.ts';
+ import { reachAt } from '../reach.ts';
+@@ -25,7 +25,13 @@ describe('the crossing', () => {
+     // A thing of the layout that a built file stands for hands in no stand-in: its stand-in takes the file's place here,
+     // so that the one check of the layout reads the whole area (as ../boardwalk/boardwalk.test.ts does).
+     // A built thing may be drawn in pieces under its one part id (the fallen head left of the steps and the mound it rests on, the lead's note n3010, Dec 5, 2026, point 3): each part is counted once.
+-    const built = [...new Set(list.filter((thing) => thing.is !== 'standin').map((thing) => (thing.is === 'model' ? thing.part : thing.is)))].sort();
++    // The water is handed in as a built sheet (./draw.ts, sheetOf: the lead's word of Dec 10, 2026, 11:52 PM MT, on ruling W3): once, as the sheet its
++    // stand-in was, at the same place, and nowhere as a stand-in. It is read apart from the built files below.
++    const waters = stillStandIns(sources, UNIT).filter((thing) => thing.shape.kind === 'water');
++    expect(waters.length).toBe(1);
++    expect(list.filter((thing) => thing.is === 'water')).toEqual(waters.map(builtWaterOf));
++    expect(standInsOf(list).filter((thing) => thing.shape.kind === 'water')).toEqual([]);
++    const built = [...new Set(list.filter((thing) => thing.is !== 'standin' && thing.is !== 'water').map((thing) => (thing.is === 'model' ? thing.part : thing.is)))].sort();
+     const replaced = stillStandIns(sources, UNIT).filter((thing) => built.includes(thing.part) && !ownParts(sources, UNIT).includes(thing.part));
+     expect(standInsOf(list).filter((thing) => built.includes(thing.part))).toEqual([]);
+     expect(layoutFaults(UNIT, [...standInsOf(list), ...replaced])).toEqual([]);
+diff --git a/src/scenes/crossing/draw.ts b/src/scenes/crossing/draw.ts
+index 449a5d26b..4acbb81ca 100644
+--- a/src/scenes/crossing/draw.ts
++++ b/src/scenes/crossing/draw.ts
+@@ -4,7 +4,7 @@
+ // (`units.crossing.build.stairs`, ../area.ts): a part that has a model hands in no stand-in, and nothing of the
+ // walk's footing changes. The stone disc is the hands' thing in every state of the table (the lead's ruling 5,
+ // Dec 3, 2026, 4:00 AM MT): src/hands/ draws it where it lies found, and this folder does not.
+-import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
++import { builtWaterOf, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
+ // The one table of the unit's models. A module names what it imports in its own line, so the path stands here;
+ // `models.test.ts` holds this line to the path the config names (`units.crossing.build.models`).
+ import table from '../../../public/models/boardwalk/crossing.models.json';
+@@ -15,11 +15,16 @@ import { builtBefore } from '../causeway/sample/head.ts';
+ import { stillStandIns } from '../standins.ts';
+ import { UNIT } from './system.ts';
+ 
++// A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
++// place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
++// on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
++const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
++
+ export const drawing: FolderDrawing<null> = {
+   slot: UNIT,
+   draw: (_slot, _tick, world): DrawThing[] => {
+     const models = [...builtModels(table as ModelTable, buildOf<UnitBuild & { models: string }>(world.sources, UNIT).models), ...builtBefore(world.sources)];
+     const built = new Set(models.map((model) => model.part));
+-    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)), ...models];
++    return [...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf), ...models];
+   },
+ };
+diff --git a/src/scenes/crossing/parts.json b/src/scenes/crossing/parts.json
+index 63e50dae7..875b75d8d 100644
+--- a/src/scenes/crossing/parts.json
++++ b/src/scenes/crossing/parts.json
+@@ -3,15 +3,22 @@
+   "parts": [
+     {
+       "id": "crossing.swamp-water-crossing",
+-      "name": "Swamp water, crossing",
++      "name": "Swamp water, crossing (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+       "method": "Water",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
+-          "src/scenes/crossing/draw.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/core/draw.ts",
++          "src/scenes/crossing/draw.ts"
++        ],
++        "planned": {
++          "file": "kit/03-METHOD.md",
++          "heading": "Water",
++          "words": [
++            "one real water surface for each body of water"
++          ]
++        }
+       }
+     },
+     {
+diff --git a/src/scenes/gate/draw.ts b/src/scenes/gate/draw.ts
+index 198c38330..266bec425 100644
+--- a/src/scenes/gate/draw.ts
++++ b/src/scenes/gate/draw.ts
+@@ -18,7 +18,7 @@
+ // place of the grey cylinder that stood there, under the hands' own part id for the thing and the hands' unit: one
+ // thing, one row (its row is the hands', and names the gate among the units that use it). A config that names no
+ // such file keeps the cylinder, flagged, under the door's part as before.
+-import { NO_TURN, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
++import { NO_TURN, builtWaterOf, type BuiltModel, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
+ import { PUBLIC_DIR } from '../../core/public-dir.ts';
+ import { HANDS } from '../../hands/shapes.ts';
+ import { quatOfYaw, quatTimes } from '../../walk/geometry.ts';
+@@ -52,6 +52,11 @@ export function discBuilt(sources: WalkSources): { file: string; part: string; u
+   return files && Object.hasOwn(files, tool) ? { file: `${PUBLIC_DIR}/${files[tool]}`, part: `${HANDS}.${tool}`, unit: HANDS } : null;
+ }
+ 
++// A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
++// place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
++// on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
++const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
++
+ export const drawing: FolderDrawing<GateSlot> = {
+   slot: UNIT,
+   draw: (slot, tick, world): DrawThing[] => {
+@@ -82,7 +87,7 @@ export const drawing: FolderDrawing<GateSlot> = {
+     const laid = stoneOf(world.sources);
+     const rolled = carriedBy(laid, partOf(UNIT, door.name), by);
+     const stone = laid.filter((model) => !rolled.some((moved) => moved.part === model.part));
+-    const still = stillStandIns(world.sources, UNIT).filter((thing) => !dressing.some((model) => model.part === thing.part) && !stone.some((model) => model.part === thing.part));
++    const still = stillStandIns(world.sources, UNIT).filter((thing) => !dressing.some((model) => model.part === thing.part) && !stone.some((model) => model.part === thing.part)).map(sheetOf);
+     // The vines: their made files where the row hands them in, else their grey stand-ins.
+     const made = vinesOf(world.sources);
+     const vines = made.length > 0 ? vinesModels(made, slot.vines, tick, world) : cutStandIns(slot.vines, world, UNIT);
+diff --git a/src/scenes/gate/gate.test.ts b/src/scenes/gate/gate.test.ts
+index b11442b3c..28a618a32 100644
+--- a/src/scenes/gate/gate.test.ts
++++ b/src/scenes/gate/gate.test.ts
+@@ -10,12 +10,12 @@ import { faultsOf, standInsOf, type BuiltModel, type DrawList } from '../../core
+ import { areaOf, buildOf, partOf, pointAt, shapeOf, solidOf, thingOf } from '../area.ts';
+ import { cutBuildOf, cutRow } from '../cut.ts';
+ import { PIECES } from '../boardwalk/models.ts';
+-import { standInOf } from '../standins.ts';
++import { standInOf, stillStandIns } from '../standins.ts';
+ import { reachAt } from '../reach.ts';
+ import { makeState, makeWorld, movingOf, stillInputs } from '../../walk/state.ts';
+ import { allActs } from '../../walk/table.ts';
+ import { systems } from '../systems.ts';
+-import { actsIn, bladeHand, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, pathFaults, pathOf, refusedIn, ROOT, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
++import { actsIn, bladeHand, builtByCode, builtSheetsOf, cutFaults, drawn, fallTicks, farFrom, handAt, lastStateOf, layoutFaults, pathFaults, pathOf, refusedIn, ROOT, SEED, sources, stateIn, swing, tableBefore, tableIn, tick, walkTo, wayStates, world } from '../../../tests/scenes/checks.ts';
+ import type { TickEvent, TickInputs, Vec3, World, WorldState } from '../../walk/contract.ts';
+ import { bake as stoneBake, stoneOf } from './stone.ts';
+ import { pieces as vinePieces, vinesOf } from './vines.ts';
+@@ -32,6 +32,7 @@ const modelsOf = (list: DrawList): BuiltModel[] => list.filter((t): t is BuiltMo
+ const json = <T>(...path: string[]): T => JSON.parse(readFileSync(resolve(ROOT, ...path), 'utf8')) as T;
+ interface PartsRow { id: string; name: string; method: string; state: string; madeOf: { by: string; files: string[]; script?: { branch: string; commit: string; path: string } } }
+ const partsOf = json<{ tools: { parts: { madeBy: Record<string, string[]>; scriptMade: string; file: string } } }>('config', 'showcase.json').tools.parts;
++const made = builtByCode();
+ const partsFile = json<{ unit: string; parts: PartsRow[] }>('src', 'scenes', UNIT, partsOf.file);
+ const door = thingOf(sources, UNIT, 'door');
+ const part = partOf(UNIT, door.name);
+@@ -103,6 +104,12 @@ describe('the gate', () => {
+     const wholeStandIns = new Set(lists.flatMap((list) => standInsOf(list).filter((t) => t.piece === undefined).map((t) => t.part)));
+     const headings = new Set([...readFileSync(resolve(ROOT, 'kit', '03-METHOD.md'), 'utf8').matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].trim()));
+     const ids = partsFile.parts.map((p) => p.id);
++    // The one exception to a row that reads built with no made file (the lead's ruling of Dec 11, 2026, 12:13 AM MT, on ruling W3): a row whose part is
++    // drawn as a built sheet of water and nowhere as a stand-in, decided with the scenes check's own helper of ruling W3 (builtSheetsOf).
++    const builtAlone = [...new Set(lists.flatMap((list) => builtSheetsOf(list).map((t) => t.part)))].filter((id) => !standIns.has(id)).sort();
++    const builtStates = Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade));
++    /** The rows with no made file that read built or name a script, but for the admitted: what the loop's last branch holds, as a list. */
++    const builtWithNoFile = (rows: PartsRow[], admitted: readonly string[] = builtAlone): string[] => rows.filter((row) => !models.some((m) => m.part === row.id) && !admitted.includes(row.id) && (builtStates.includes(row.state) || row.madeOf.script !== undefined)).map((row) => row.id);
+     expect(partsFile.unit).toBe(UNIT);
+     expect(new Set(ids).size).toBe(ids.length);
+     for (const row of partsFile.parts) {
+@@ -128,12 +135,24 @@ describe('the gate', () => {
+         expect(row.madeOf.script?.branch, row.id).toBeTruthy();
+         expect(row.madeOf.script?.path, row.id).toBeTruthy();
+         expect(row.madeOf.script?.commit ?? '', row.id).toMatch(/^[0-9a-f]{7,40}$/);
++      } else if (builtAlone.includes(row.id)) {
++        // The exception: drawn as a built sheet of water and nowhere as a stand-in, the row reads built, by code, and names no script. A first pass, unjudged.
++        expect([row.state, row.madeOf.by], row.id).toEqual([made.state, made.by]);
++        expect(row.madeOf.script, row.id).toBeUndefined();
+       } else {
+         expect(standIns.has(row.id), `${row.id} is in parts.json and is never drawn`).toBe(true);
+         expect(Object.keys(partsOf.madeBy).filter((state) => partsOf.madeBy[state].includes(partsOf.scriptMade)), row.id).not.toContain(row.state);
+         expect(row.madeOf.script, row.id).toBeUndefined();
+       }
+     }
++    // The exception is the unit's waters and no other row. A row with no made file that is no such water, made to read built, is caught: a water's own
++    // row under an id the unit draws nothing for. And with the exception withheld each water's row, reading built, is caught.
++    expect(builtAlone).toEqual(stillStandIns(sources, UNIT).filter((t) => t.shape.kind === 'water').map((t) => t.part).sort());
++    expect(builtAlone.length).toBeGreaterThan(0);
++    expect(builtWithNoFile(partsFile.parts)).toEqual([]);
++    const stranger = { ...partsFile.parts.find((row) => row.id === builtAlone[0])!, id: `${UNIT}.no-thing-of-the-layout` };
++    expect(builtWithNoFile([...partsFile.parts, stranger])).toEqual([stranger.id]);
++    expect(builtWithNoFile(partsFile.parts, []).sort()).toEqual(builtAlone);
+     // The stone disc in the door's seat is the hands' thing, drawn from the hands' built file under the hands' own part id (./draw.ts, discBuilt): its row stands in the hands' list of parts, not in this folder's.
+     // It is the disc and no other thing of the hands (the lead's word of Dec 9, 2026, 12:23 AM MT, point 1 c): its id among the hands' things is written here once; the unit and the file are the config's.
+     const DISC = 'disc';
+diff --git a/src/scenes/gate/parts.json b/src/scenes/gate/parts.json
+index bb57fc5e8..4b8751c1f 100644
+--- a/src/scenes/gate/parts.json
++++ b/src/scenes/gate/parts.json
+@@ -43,28 +43,42 @@
+     },
+     {
+       "id": "gate.water-round-the-forecourt-left",
+-      "name": "Water round the forecourt, left",
++      "name": "Water round the forecourt, left (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+       "method": "Water",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
+-          "src/scenes/gate/draw.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/core/draw.ts",
++          "src/scenes/gate/draw.ts"
++        ],
++        "planned": {
++          "file": "kit/03-METHOD.md",
++          "heading": "Water",
++          "words": [
++            "one real water surface for each body of water"
++          ]
++        }
+       }
+     },
+     {
+       "id": "gate.water-round-the-forecourt-right",
+-      "name": "Water round the forecourt, right",
++      "name": "Water round the forecourt, right (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+       "method": "Water",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
+-          "src/scenes/gate/draw.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/core/draw.ts",
++          "src/scenes/gate/draw.ts"
++        ],
++        "planned": {
++          "file": "kit/03-METHOD.md",
++          "heading": "Water",
++          "words": [
++            "one real water surface for each body of water"
++          ]
++        }
+       }
+     },
+     {
+diff --git a/src/scenes/landing/boat.test.ts b/src/scenes/landing/boat.test.ts
+index 3c35041cd..ed669fa3a 100644
+--- a/src/scenes/landing/boat.test.ts
++++ b/src/scenes/landing/boat.test.ts
+@@ -14,6 +14,7 @@ import type { WorldState } from '../../walk/contract.ts';
+ import { drawn, lastStateOf, ROOT, SEED, sources, stateIn, tick, world } from '../../../tests/scenes/checks.ts';
+ import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
+ import { buildOf, partOf, thingOf, type UnitBuild } from '../area.ts';
++import { stillStandIns } from '../standins.ts';
+ import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
+ import { madeOf, type MadeBuild } from '../escape/made.ts';
+ import { boatOf as waitingBoatOf, UNIT as ESCAPE } from '../escape/system.ts';
+@@ -152,7 +153,10 @@ describe('the landing\'s flat boat', () => {
+     if (other === undefined) throw new Error('the landing draws no other model');
+     expect(boatFaults([...others, { ...mine, file: other.file }], at)).not.toEqual([]);
+     expect(boatFaults([...others, { ...mine, unit: ESCAPE }], at)).not.toEqual([]);
+-    const standIn = standInsOf(list)[0];
++    // The stand-in borrowed here was the water's sheet, the first the landing drew. The landing hands that water in as a built sheet now (./draw.ts,
++    // sheetOf: the lead's word of Dec 10, 2026, 11:52 PM MT, on ruling W3) and draws no stand-in at this state, so the same sheet is taken from the layout's.
++    expect(standInsOf(list)).toEqual([]);
++    const standIn = stillStandIns(sources, UNIT)[0];
+     expect(boatFaults([...list, { ...standIn, part: boatId }], at)).not.toEqual([]);
+   });
+ 
+diff --git a/src/scenes/landing/draw.ts b/src/scenes/landing/draw.ts
+index 2734a28fa..d0a2ce936 100644
+--- a/src/scenes/landing/draw.ts
++++ b/src/scenes/landing/draw.ts
+@@ -6,7 +6,7 @@
+ // no stand-in, and nothing of the walk's footing changes: the floors and the solids the walk reads stay the
+ // layout's. The machete and the lantern are the hands' things in every state of the table (the lead's ruling 5,
+ // Dec 3, 2026, 4:00 AM MT): src/hands/ draws them where they are found, and this folder draws neither.
+-import type { DrawThing, FolderDrawing } from '../../core/draw.ts';
++import { builtWaterOf, type DrawThing, type FolderDrawing, type StandIn } from '../../core/draw.ts';
+ // The one table of the unit's models. A module names what it imports in its own line, so the path stands here;
+ // `models.test.ts` holds this line to the path the config names (`units.landing.build.models`).
+ import table from '../../../public/models/boardwalk/landing.models.json';
+@@ -17,6 +17,11 @@ import { boatOf as waitingBoatOf } from '../escape/system.ts';
+ import { standInOf, stillStandIns } from '../standins.ts';
+ import { UNIT, boatAway, boatHere, type LandingSlot } from './system.ts';
+ 
++// A sheet of water is handed in by the contract's built form (src/core/draw.ts, builtWaterOf): the same sheet at the same
++// place, saying it is no stand-in, its surface the look's under src/world/ (the lead's ruling of Dec 10, 2026, 11:50 PM MT,
++// on ruling W3; the deputy's notes n3984 and n4001). A first pass, unjudged.
++const sheetOf = (thing: StandIn): DrawThing => (thing.shape.kind === 'water' ? builtWaterOf(thing) : thing);
++
+ export const drawing: FolderDrawing<LandingSlot> = {
+   slot: UNIT,
+   draw: (slot, tick, world): DrawThing[] => {
+@@ -38,7 +43,7 @@ export const drawing: FolderDrawing<LandingSlot> = {
+     const whole = models.some((model) => model.part === boatPart && model.piece === undefined);
+     const made = away === null ? undefined : madeOf(world.sources, waiting.part, away.map((v, i) => boat.centre[i] - waiting.solid.centre[i] + v));
+     return [
+-      ...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)),
++      ...stillStandIns(world.sources, UNIT).filter((thing) => !built.has(thing.part)).map(sheetOf),
+       ...(made !== undefined ? [{ ...made, part: boatPart, unit: UNIT }] : away !== null && !whole ? [standInOf(UNIT, boat, { by: away })] : []),
+       ...models.flatMap((model) => (model.part !== boatPart ? [model] : away === null || (made !== undefined && model.piece === undefined) ? [] : [{ ...model, pose: { p: away, q: model.pose.q } }])),
+     ];
+diff --git a/src/scenes/landing/models.test.ts b/src/scenes/landing/models.test.ts
+index 277b66b25..b7dea53ea 100644
+--- a/src/scenes/landing/models.test.ts
++++ b/src/scenes/landing/models.test.ts
+@@ -6,9 +6,9 @@
+ import { existsSync, readFileSync, statSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import { standInsOf } from '../../core/draw.ts';
++import { builtWaterOf, standInsOf } from '../../core/draw.ts';
+ import { makeState } from '../../walk/state.ts';
+-import { drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
++import { builtSheetsOf, drawn, ROOT, SEED, sources, world } from '../../../tests/scenes/checks.ts';
+ import { readGlb, trianglesOf } from '../../../tests/scenes/glb.ts';
+ import { areaOf, buildOf, grown, partOf, stairsOf, thingOf, within, type UnitBuild } from '../area.ts';
+ import { modelsFolder, type ModelTable } from '../boardwalk/models.ts';
+@@ -95,8 +95,13 @@ describe('the landing\'s first built pass', () => {
+     expect(models.map((thing) => thing.part).sort()).toEqual(parts);
+     expect(models.every((thing) => thing.unit === UNIT && thing.standIn === false)).toBe(true);
+     expect(standInsOf(list).filter((thing) => parts.includes(thing.part))).toEqual([]);
+-    // Every other still thing of the area is drawn as its stand-in, as before.
+-    expect(laid.filter((part) => !parts.includes(part) && !standInsOf(list).some((thing) => thing.part === part))).toEqual([]);
++    // Every other still thing of the area is drawn as its stand-in, as before; but the water, which is handed in as a built sheet (the lead's ruling of
++    // Dec 10, 2026, 11:50 PM MT, on ruling W3): once, in the shape and at the place of the stand-in sheet it is made from, nowhere as a stand-in.
++    const sheets = builtSheetsOf(list);
++    expect(sheets).toEqual(stillStandIns(sources, UNIT).filter((thing) => thing.shape.kind === 'water').map(builtWaterOf));
++    expect(sheets).toHaveLength(1);
++    expect(standInsOf(list).filter((thing) => thing.shape.kind === 'water' || sheets.some((sheet) => sheet.part === thing.part))).toEqual([]);
++    expect(laid.filter((part) => !parts.includes(part) && !sheets.some((sheet) => sheet.part === part) && !standInsOf(list).some((thing) => thing.part === part))).toEqual([]);
+   });
+ 
+   it('holds each file to its row of the table and to the sheets of the folder it lies in, and a material of no table is found', () => {
+diff --git a/src/scenes/landing/parts.json b/src/scenes/landing/parts.json
+index fb71bb40f..1a1a618d6 100644
+--- a/src/scenes/landing/parts.json
++++ b/src/scenes/landing/parts.json
+@@ -3,15 +3,22 @@
+   "parts": [
+     {
+       "id": "landing.swamp-water-landing",
+-      "name": "Swamp water, landing",
++      "name": "Swamp water, landing (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
+       "method": "Water",
+-      "state": "stand-in",
++      "state": "built",
+       "madeOf": {
+-        "by": "stand-in",
++        "by": "code",
+         "files": [
+-          "src/scenes/landing/draw.ts",
+-          "src/scenes/standins.ts"
+-        ]
++          "src/core/draw.ts",
++          "src/scenes/landing/draw.ts"
++        ],
++        "planned": {
++          "file": "kit/03-METHOD.md",
++          "heading": "Water",
++          "words": [
++            "one real water surface for each body of water"
++          ]
++        }
+       }
+     },
+     {
+diff --git a/tests/scenes/checks-parts.test.ts b/tests/scenes/checks-parts.test.ts
+index e079bd59e..463e7c92d 100644
+--- a/tests/scenes/checks-parts.test.ts
++++ b/tests/scenes/checks-parts.test.ts
+@@ -3,21 +3,37 @@
+ // agent/core-state-report 271087dba, plan-built-water.md, section 5, view 5, its second half; the lead's ruling W3 of
+ // Dec 9, 2026): the row's word is held against the kind drawn, both ways. Everything is read by code: the layout, the
+ // config, the scene's own drawing, the folder's parts.json. No picture is made.
+-import { describe, expect, it } from 'vitest';
+-import { standInsOf, type BuiltModel, type DrawList, type StandIn, type WaterShape } from '../../src/core/draw.ts';
++import { afterAll, describe, expect, it } from 'vitest';
++import { builtWaterOf, standInsOf, type BuiltModel, type DrawList, type StandIn, type WaterShape } from '../../src/core/draw.ts';
+ import { areaOf, partOf, roleOf } from '../../src/scenes/area.ts';
+ import { UNIT } from '../../src/scenes/boardwalk/system.ts';
+ import { makeState } from '../../src/walk/state.ts';
+-import { builtByCode, builtSheetsOf, drawn, partsFaults, partsFileOf, SEED, sources, world, type BuiltSheet, type PartsFile } from './checks.ts';
++import { stillStandIns } from '../../src/scenes/standins.ts';
++import { builtByCode, builtSheetsOf, drawingOf, drawn, partsFaults as checkParts, partsFileOf, SEED, sources, world, type BuiltSheet, type PartsFile } from './checks.ts';
+ 
+ type Sheet = StandIn & { shape: WaterShape };
+ const isSheet = (thing: StandIn): thing is Sheet => thing.shape.kind === 'water';
+ type Row = PartsFile['parts'][number];
+ 
++// The boardwalk hands its water in as a built sheet now, and its row reads built, by code (the lead's ruling of Dec
++// 10, 2026, 11:50 PM MT, on ruling W3). The cases below are of the check, on the scene's list and file with that
++// water a stand-in: for this file the scene's drawing is read with its built sheet turned back into the stand-in
++// sheet it is made from (the same part, shape and pose), and its parts.json with that water's row read as the
++// stand-in row it was, so every expectation stands as it stood. What the scene itself draws, and what its row reads
++// on disk, is pinned in the first case.
++const scene = drawingOf(UNIT);
++const sceneDraw = scene.draw;
++scene.draw = (slot, tick, w) => sceneDraw(slot, tick, w).map((t) => (t.is === 'water' ? stillStandIns(sources, UNIT).find((s) => s.part === t.part) ?? t : t));
++afterAll(() => { scene.draw = sceneDraw; });
++const onDisk = partsFileOf(UNIT);
++
+ // The boardwalk as it starts: its own drawing, and its parts.json as it lies in its folder.
+-const real: DrawList = drawn(UNIT, makeState(world, SEED, UNIT));
++const start = makeState(world, SEED, UNIT);
++const real: DrawList = drawn(UNIT, start);
+ const models = real.filter((t): t is BuiltModel => t.is === 'model');
+-const file = partsFileOf(UNIT);
++const file: PartsFile = { ...onDisk, parts: onDisk.parts.map((p) => (builtSheetsOf(sceneDraw(start.slots[UNIT] as never, start.tick, world)).some((t) => t.part === p.id) ? { ...p, state: 'stand-in', madeOf: { ...p.madeOf, by: 'stand-in' } } : p)) };
++/** The check, reading that file where a case names none. */
++const partsFaults = (unit: string, lists: readonly DrawList[], of: PartsFile = file): string[] => checkParts(unit, lists, of);
+ 
+ // The water of the boardwalk's area, by the layout and the config's kinds alone; its sheet in the drawing; its row.
+ const waters = areaOf(sources, UNIT).solids.filter((solid) => roleOf(sources, UNIT, solid.kind) === 'waters');
+@@ -49,7 +65,18 @@ const builtWord = `${part} is drawn as a built sheet of water and its row reads`
+ const greyWord = `${part} is drawn as a stand-in sheet of water and its row reads`;
+ 
+ describe('the check of parts.json on the boardwalk\'s real list: the row\'s word against the kind drawn, for water (view 5 of the plan for a built sheet of water, its second half)', () => {
+-  it('reads the real list and the real file whole: one water, drawn as one stand-in sheet and no built sheet, its row a stand-in made by stand-in under the heading Water; the check names nothing of it, and every other fault is of a part a model stands for', () => {
++  it('the scene itself hands its water in as a built sheet: once, in the shape and at the place of the stand-in sheet it is made from, nowhere as a stand-in; its row on disk reads built, by code, and the check names nothing of it; the cases below read both turned back', () => {
++    const itself = sceneDraw(start.slots[UNIT] as never, start.tick, world);
++    expect(builtSheetsOf(itself)).toEqual([builtWaterOf(sheet)]);
++    expect(standInsOf(itself).filter((t) => t.part === part || isSheet(t))).toEqual([]);
++    expect((itself as unknown as { part?: string }[]).filter((t) => t.part === part)).toHaveLength(1);
++    const disk = onDisk.parts.find((p) => p.id === part) as Row;
++    expect([disk.method, disk.state, disk.madeOf.by]).toEqual(['Water', made.state, made.by]);
++    expect(ofWater(checkParts(UNIT, [itself]))).toEqual([]);
++    expect(rest(checkParts(UNIT, [itself]))).toEqual(rest(today));
++  });
++
++  it('reads the real list and the real file whole, both read so: one water, drawn as one stand-in sheet and no built sheet, its row a stand-in made by stand-in under the heading Water; the check names nothing of it, and every other fault is of a part a model stands for', () => {
+     expect(waters.length).toBe(1);
+     expect(standInsOf(real).filter(isSheet).map((t) => t.part)).toEqual([part]);
+     expect(builtSheetsOf(real)).toEqual([]);
+diff --git a/tests/scenes/checks.test.ts b/tests/scenes/checks.test.ts
+index 2939025ce..753c529e6 100644
+--- a/tests/scenes/checks.test.ts
++++ b/tests/scenes/checks.test.ts
+@@ -3,8 +3,8 @@
+ // 271087dba, plan-built-water.md, section 5, view 5): it reads the built sheets of the drawing itself, holds the same
+ // sums on both kinds, and a drawing that hands no sheet of a water fails as it did. Everything is read by code: the
+ // layout, the config, the scene's own drawing. No picture is made.
+-import { describe, expect, it } from 'vitest';
+-import { standInsOf, type BuiltModel, type DrawList, type StandIn, type WaterShape } from '../../src/core/draw.ts';
++import { afterAll, describe, expect, it } from 'vitest';
++import { builtWaterOf, standInsOf, type BuiltModel, type DrawList, type StandIn, type WaterShape } from '../../src/core/draw.ts';
+ import { areaOf, partOf, roleOf } from '../../src/scenes/area.ts';
+ import { UNIT, type BoardwalkSlot } from '../../src/scenes/boardwalk/system.ts';
+ import { cutStandIns, stillStandIns } from '../../src/scenes/standins.ts';
+@@ -14,6 +14,15 @@ import { builtSheetsOf, drawingOf, drawn, layoutFaults, SEED, sources, world, ty
+ type Sheet = StandIn & { shape: WaterShape };
+ const isSheet = (thing: StandIn): thing is Sheet => thing.shape.kind === 'water';
+ 
++// The boardwalk hands its water in as a built sheet now (the lead's ruling of Dec 10, 2026, 11:50 PM MT, on ruling
++// W3). The cases below are of the check, on the scene's list with that water a stand-in: for this file the scene's
++// drawing is read with its built sheet turned back into the stand-in sheet it is made from (the same part, shape and
++// pose), so every expectation stands as it stood. What the scene itself draws is pinned in the first case.
++const scene = drawingOf(UNIT);
++const sceneDraw = scene.draw;
++scene.draw = (slot, tick, w) => sceneDraw(slot, tick, w).map((t) => (t.is === 'water' ? stillStandIns(sources, UNIT).find((s) => s.part === t.part) ?? t : t));
++afterAll(() => { scene.draw = sceneDraw; });
++
+ // The boardwalk as it starts, and the list its own test hands the check (src/scenes/boardwalk/boardwalk.test.ts 29 to
+ // 37): its stand-ins, and the layout's own stand-in of every part a model stands for.
+ const state = makeState(world, SEED, UNIT);
+@@ -37,7 +46,15 @@ const drawnWith = (...things: unknown[]): unknown[] => [...real.filter((t) => !(
+ const moved = (s: BuiltSheet, by: readonly [number, number, number]): BuiltSheet => ({ ...s, pose: { ...s.pose, p: [s.pose.p[0] + by[0], s.pose.p[1] + by[1], s.pose.p[2] + by[2]] } });
+ 
+ describe('the check of the layout on the boardwalk\'s real list (view 5 of the plan for a built sheet of water)', () => {
+-  it('reads the real list whole: the area has one water, the scene draws it as one stand-in sheet and no built sheet, and the check names nothing', () => {
++  it('the scene itself hands its water in as a built sheet: once, in the shape and at the place of the stand-in sheet it is made from, nowhere as a stand-in, and the check names nothing; the cases below read it turned back', () => {
++    const itself = sceneDraw(state.slots[UNIT] as never, state.tick, world);
++    expect(builtSheetsOf(itself)).toEqual([builtWaterOf(sheet)]);
++    expect(standInsOf(itself).filter((t) => t.part === part || isSheet(t))).toEqual([]);
++    expect((itself as unknown as { part?: string }[]).filter((t) => t.part === part)).toHaveLength(1);
++    expect(layoutFaults(UNIT, without, itself)).toEqual([]);
++  });
++
++  it('reads the real list whole: the area has one water, the scene (read so) draws it as one stand-in sheet and no built sheet, and the check names nothing', () => {
+     expect(waters.map((w) => w.name)).toEqual([water.name]);
+     expect(standInsOf(real).filter(isSheet).map((t) => t.part)).toEqual([part]);
+     expect(builtSheetsOf(real)).toEqual([]);

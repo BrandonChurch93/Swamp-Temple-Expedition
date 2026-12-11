@@ -1,0 +1,304 @@
+WHO scenes_near_builder
+HEAD 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (main) + the new case tests/scenes/near-waters.test.ts alone
+COMMAND npx vitest run --maxWorkers=2 tests/scenes/near-waters.test.ts
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [31m❯[39m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts [2m([22m[2m16 tests[22m[2m | [22m[31m15 failed[39m[2m)[22m[32m 287[2mms[22m[39m
+     [32m✓[39m the layout gives these five units these seven waters and no other, each with one stand-in sheet to be made from[32m 5[2mms[22m[39m
+[31m     [31m×[31m landing: each water once, a built sheet in the stand-in sheet's shape and at its place, nowhere a stand-in, in every state on the way[39m[32m 189[2mms[22m[39m
+[31m     [31m×[31m boardwalk: each water once, a built sheet in the stand-in sheet's shape and at its place, nowhere a stand-in, in every state on the way[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m crossing: each water once, a built sheet in the stand-in sheet's shape and at its place, nowhere a stand-in, in every state on the way[39m[32m 10[2mms[22m[39m
+[31m     [31m×[31m causeway: each water once, a built sheet in the stand-in sheet's shape and at its place, nowhere a stand-in, in every state on the way[39m[32m 11[2mms[22m[39m
+[31m     [31m×[31m gate: each water once, a built sheet in the stand-in sheet's shape and at its place, nowhere a stand-in, in every state on the way[39m[32m 18[2mms[22m[39m
+[31m     [31m×[31m landing: each sheet lies at the top of its sheet of the layout, and its depth is none or above zero[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m boardwalk: each sheet lies at the top of its sheet of the layout, and its depth is none or above zero[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m crossing: each sheet lies at the top of its sheet of the layout, and its depth is none or above zero[39m[32m 1[2mms[22m[39m
+[31m     [31m×[31m causeway: each sheet lies at the top of its sheet of the layout, and its depth is none or above zero[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m gate: each sheet lies at the top of its sheet of the layout, and its depth is none or above zero[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m landing: each water's row reads built, by code, as ruling W3 asks of a water drawn as a built sheet, and carries its note; the check names none[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m boardwalk: each water's row reads built, by code, as ruling W3 asks of a water drawn as a built sheet, and carries its note; the check names none[39m[32m 5[2mms[22m[39m
+[31m     [31m×[31m crossing: each water's row reads built, by code, as ruling W3 asks of a water drawn as a built sheet, and carries its note; the check names none[39m[32m 6[2mms[22m[39m
+[31m     [31m×[31m causeway: each water's row reads built, by code, as ruling W3 asks of a water drawn as a built sheet, and carries its note; the check names none[39m[32m 9[2mms[22m[39m
+[31m     [31m×[31m gate: each water's row reads built, by code, as ruling W3 asks of a water drawn as a built sheet, and carries its note; the check names none[39m[32m 12[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 15 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mlanding: each water once, a built sheet in the stand-in sheet's shape and at its place, nowhere a stand-in, in every state on the way
+[31m[1mAssertionError[22m: landing, as it starts: expected [ Array(1) ] to deeply equal [ 'water landing.swamp-water-landing' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "water landing.swamp-water-landing",[39m
+[31m+   "standin landing.swamp-water-landing",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m52:92[22m[39m
+    [90m 50|[39m       expect(faultsOf(list, Object.keys(sources.config.units)), `${uni…
+    [90m 51|[39m       [90m// The unit's only waters are its built sheets.[39m
+    [90m 52|[39m       expect(waterSheetsOf(list).map((t) => `${t.is} ${t.part}`).sort(…
+    [90m   |[39m                                                                                            [31m^[39m
+    [90m 53|[39m       [35mfor[39m ([35mconst[39m part [35mof[39m [33mWATERS[39m[unit]) {
+    [90m 54|[39m         const mine = (list as unknown as { part: string }[]).filter((t…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mboardwalk: each water once, a built sheet in the stand-in sheet's shape and at its place, nowhere a stand-in, in every state on the way
+[31m[1mAssertionError[22m: boardwalk, as it starts: expected [ Array(1) ] to deeply equal [ Array(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "water boardwalk.swamp-water-boardwalk",[39m
+[31m+   "standin boardwalk.swamp-water-boardwalk",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m52:92[22m[39m
+    [90m 50|[39m       expect(faultsOf(list, Object.keys(sources.config.units)), `${uni…
+    [90m 51|[39m       [90m// The unit's only waters are its built sheets.[39m
+    [90m 52|[39m       expect(waterSheetsOf(list).map((t) => `${t.is} ${t.part}`).sort(…
+    [90m   |[39m                                                                                            [31m^[39m
+    [90m 53|[39m       [35mfor[39m ([35mconst[39m part [35mof[39m [33mWATERS[39m[unit]) {
+    [90m 54|[39m         const mine = (list as unknown as { part: string }[]).filter((t…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mcrossing: each water once, a built sheet in the stand-in sheet's shape and at its place, nowhere a stand-in, in every state on the way
+[31m[1mAssertionError[22m: crossing, as it starts: expected [ Array(1) ] to deeply equal [ Array(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "water crossing.swamp-water-crossing",[39m
+[31m+   "standin crossing.swamp-water-crossing",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m52:92[22m[39m
+    [90m 50|[39m       expect(faultsOf(list, Object.keys(sources.config.units)), `${uni…
+    [90m 51|[39m       [90m// The unit's only waters are its built sheets.[39m
+    [90m 52|[39m       expect(waterSheetsOf(list).map((t) => `${t.is} ${t.part}`).sort(…
+    [90m   |[39m                                                                                            [31m^[39m
+    [90m 53|[39m       [35mfor[39m ([35mconst[39m part [35mof[39m [33mWATERS[39m[unit]) {
+    [90m 54|[39m         const mine = (list as unknown as { part: string }[]).filter((t…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mcauseway: each water once, a built sheet in the stand-in sheet's shape and at its place, nowhere a stand-in, in every state on the way
+[31m[1mAssertionError[22m: causeway, as it starts: expected [ …(2) ] to deeply equal [ …(2) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "water causeway.swamp-water-causeway-left",[39m
+[32m-   "water causeway.swamp-water-causeway-right",[39m
+[31m+   "standin causeway.swamp-water-causeway-left",[39m
+[31m+   "standin causeway.swamp-water-causeway-right",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m52:92[22m[39m
+    [90m 50|[39m       expect(faultsOf(list, Object.keys(sources.config.units)), `${uni…
+    [90m 51|[39m       [90m// The unit's only waters are its built sheets.[39m
+    [90m 52|[39m       expect(waterSheetsOf(list).map((t) => `${t.is} ${t.part}`).sort(…
+    [90m   |[39m                                                                                            [31m^[39m
+    [90m 53|[39m       [35mfor[39m ([35mconst[39m part [35mof[39m [33mWATERS[39m[unit]) {
+    [90m 54|[39m         const mine = (list as unknown as { part: string }[]).filter((t…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mgate: each water once, a built sheet in the stand-in sheet's shape and at its place, nowhere a stand-in, in every state on the way
+[31m[1mAssertionError[22m: gate, as it starts: expected [ …(2) ] to deeply equal [ …(2) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "water gate.water-round-the-forecourt-left",[39m
+[32m-   "water gate.water-round-the-forecourt-right",[39m
+[31m+   "standin gate.water-round-the-forecourt-left",[39m
+[31m+   "standin gate.water-round-the-forecourt-right",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m52:92[22m[39m
+    [90m 50|[39m       expect(faultsOf(list, Object.keys(sources.config.units)), `${uni…
+    [90m 51|[39m       [90m// The unit's only waters are its built sheets.[39m
+    [90m 52|[39m       expect(waterSheetsOf(list).map((t) => `${t.is} ${t.part}`).sort(…
+    [90m   |[39m                                                                                            [31m^[39m
+    [90m 53|[39m       [35mfor[39m ([35mconst[39m part [35mof[39m [33mWATERS[39m[unit]) {
+    [90m 54|[39m         const mine = (list as unknown as { part: string }[]).filter((t…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mlanding: each sheet lies at the top of its sheet of the layout, and its depth is none or above zero
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mboardwalk: each sheet lies at the top of its sheet of the layout, and its depth is none or above zero
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mcrossing: each sheet lies at the top of its sheet of the layout, and its depth is none or above zero
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m70:27[22m[39m
+    [90m 68|[39m     const sheets = builtSheetsOf(drawn(unit, makeState(world, SEED, un…
+    [90m 69|[39m     [35mconst[39m solids [33m=[39m [34mwatersOf[39m(unit)[33m;[39m
+    [90m 70|[39m     [34mexpect[39m(sheets[33m.[39mlength)[33m.[39m[34mtoBe[39m(solids[33m.[39mlength)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m 71|[39m     [35mfor[39m ([35mconst[39m solid [35mof[39m solids) {
+    [90m 72|[39m       [35mconst[39m top [33m=[39m solid[33m.[39mcentre[[34m1[39m] [33m+[39m (solid[33m.[39msize[33m?.[39m[[34m1[39m] [33m??[39m [34m0[39m) [33m/[39m [34m2[39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mcauseway: each sheet lies at the top of its sheet of the layout, and its depth is none or above zero
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mgate: each sheet lies at the top of its sheet of the layout, and its depth is none or above zero
+[31m[1mAssertionError[22m: expected +0 to be 2 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m70:27[22m[39m
+    [90m 68|[39m     const sheets = builtSheetsOf(drawn(unit, makeState(world, SEED, un…
+    [90m 69|[39m     [35mconst[39m solids [33m=[39m [34mwatersOf[39m(unit)[33m;[39m
+    [90m 70|[39m     [34mexpect[39m(sheets[33m.[39mlength)[33m.[39m[34mtoBe[39m(solids[33m.[39mlength)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m 71|[39m     [35mfor[39m ([35mconst[39m solid [35mof[39m solids) {
+    [90m 72|[39m       [35mconst[39m top [33m=[39m solid[33m.[39mcentre[[34m1[39m] [33m+[39m (solid[33m.[39msize[33m?.[39m[[34m1[39m] [33m??[39m [34m0[39m) [33m/[39m [34m2[39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mlanding: each water's row reads built, by code, as ruling W3 asks of a water drawn as a built sheet, and carries its note; the check names none
+[31m[1mAssertionError[22m: landing.swamp-water-landing: expected [ 'Water', 'stand-in', 'stand-in' ] to deeply equal [ 'Water', 'built', 'code' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "Water",[22m
+[32m-   "built",[39m
+[32m-   "code",[39m
+[31m+   "stand-in",[39m
+[31m+   "stand-in",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m88:60[22m[39m
+    [90m 86|[39m       [35mconst[39m row [33m=[39m file[33m.[39mparts[33m.[39m[34mfind[39m((p) [33m=>[39m p[33m.[39mid [33m===[39m part)[33m![39m[33m;[39m
+    [90m 87|[39m       [34mexpect[39m(row[33m,[39m part)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m 88|[39m       expect([row.method, row.state, row.madeOf.by], part).toEqual(['W…
+    [90m   |[39m                                                            [31m^[39m
+    [90m 89|[39m       expect(row.madeOf.files, part).toEqual(['src/core/draw.ts', `src…
+    [90m 90|[39m       expect(row.name, part).toBe(`${solids.find((s) => partOf(unit, s…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mboardwalk: each water's row reads built, by code, as ruling W3 asks of a water drawn as a built sheet, and carries its note; the check names none
+[31m[1mAssertionError[22m: boardwalk.swamp-water-boardwalk: expected [ 'Water', 'stand-in', 'stand-in' ] to deeply equal [ 'Water', 'built', 'code' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "Water",[22m
+[32m-   "built",[39m
+[32m-   "code",[39m
+[31m+   "stand-in",[39m
+[31m+   "stand-in",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m88:60[22m[39m
+    [90m 86|[39m       [35mconst[39m row [33m=[39m file[33m.[39mparts[33m.[39m[34mfind[39m((p) [33m=>[39m p[33m.[39mid [33m===[39m part)[33m![39m[33m;[39m
+    [90m 87|[39m       [34mexpect[39m(row[33m,[39m part)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m 88|[39m       expect([row.method, row.state, row.madeOf.by], part).toEqual(['W…
+    [90m   |[39m                                                            [31m^[39m
+    [90m 89|[39m       expect(row.madeOf.files, part).toEqual(['src/core/draw.ts', `src…
+    [90m 90|[39m       expect(row.name, part).toBe(`${solids.find((s) => partOf(unit, s…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mcrossing: each water's row reads built, by code, as ruling W3 asks of a water drawn as a built sheet, and carries its note; the check names none
+[31m[1mAssertionError[22m: crossing.swamp-water-crossing: expected [ 'Water', 'stand-in', 'stand-in' ] to deeply equal [ 'Water', 'built', 'code' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "Water",[22m
+[32m-   "built",[39m
+[32m-   "code",[39m
+[31m+   "stand-in",[39m
+[31m+   "stand-in",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m88:60[22m[39m
+    [90m 86|[39m       [35mconst[39m row [33m=[39m file[33m.[39mparts[33m.[39m[34mfind[39m((p) [33m=>[39m p[33m.[39mid [33m===[39m part)[33m![39m[33m;[39m
+    [90m 87|[39m       [34mexpect[39m(row[33m,[39m part)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m 88|[39m       expect([row.method, row.state, row.madeOf.by], part).toEqual(['W…
+    [90m   |[39m                                                            [31m^[39m
+    [90m 89|[39m       expect(row.madeOf.files, part).toEqual(['src/core/draw.ts', `src…
+    [90m 90|[39m       expect(row.name, part).toBe(`${solids.find((s) => partOf(unit, s…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mcauseway: each water's row reads built, by code, as ruling W3 asks of a water drawn as a built sheet, and carries its note; the check names none
+[31m[1mAssertionError[22m: causeway.swamp-water-causeway-left: expected [ 'Water', 'stand-in', 'stand-in' ] to deeply equal [ 'Water', 'built', 'code' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "Water",[22m
+[32m-   "built",[39m
+[32m-   "code",[39m
+[31m+   "stand-in",[39m
+[31m+   "stand-in",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m88:60[22m[39m
+    [90m 86|[39m       [35mconst[39m row [33m=[39m file[33m.[39mparts[33m.[39m[34mfind[39m((p) [33m=>[39m p[33m.[39mid [33m===[39m part)[33m![39m[33m;[39m
+    [90m 87|[39m       [34mexpect[39m(row[33m,[39m part)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m 88|[39m       expect([row.method, row.state, row.madeOf.by], part).toEqual(['W…
+    [90m   |[39m                                                            [31m^[39m
+    [90m 89|[39m       expect(row.madeOf.files, part).toEqual(['src/core/draw.ts', `src…
+    [90m 90|[39m       expect(row.name, part).toBe(`${solids.find((s) => partOf(unit, s…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m tests/scenes/near-waters.test.ts[2m > [22mthe waters out of doors are handed in as built sheets[2m > [22mgate: each water's row reads built, by code, as ruling W3 asks of a water drawn as a built sheet, and carries its note; the check names none
+[31m[1mAssertionError[22m: gate.water-round-the-forecourt-left: expected [ 'Water', 'stand-in', 'stand-in' ] to deeply equal [ 'Water', 'built', 'code' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "Water",[22m
+[32m-   "built",[39m
+[32m-   "code",[39m
+[31m+   "stand-in",[39m
+[31m+   "stand-in",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/scenes/near-waters.test.ts:[2m88:60[22m[39m
+    [90m 86|[39m       [35mconst[39m row [33m=[39m file[33m.[39mparts[33m.[39m[34mfind[39m((p) [33m=>[39m p[33m.[39mid [33m===[39m part)[33m![39m[33m;[39m
+    [90m 87|[39m       [34mexpect[39m(row[33m,[39m part)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+    [90m 88|[39m       expect([row.method, row.state, row.madeOf.by], part).toEqual(['W…
+    [90m   |[39m                                                            [31m^[39m
+    [90m 89|[39m       expect(row.madeOf.files, part).toEqual(['src/core/draw.ts', `src…
+    [90m 90|[39m       expect(row.name, part).toBe(`${solids.find((s) => partOf(unit, s…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m15 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 07:59:44
+[2m   Duration [22m 1.50s[2m (transform 555ms, setup 0ms, import 1.00s, tests 287ms, environment 0ms)[22m
+
+RC 1
+Fri Dec 11 00:59:46 MST 2026

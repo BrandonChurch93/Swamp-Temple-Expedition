@@ -1,0 +1,33 @@
+WHO scenes_near_builder
+HEAD 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (main) + working tree: B, all five units, npm run parts
+COMMAND npx vitest run --maxWorkers=2 tests/tools/parts.test.mjs tests/tools/frame-list.test.mjs tests/creatures/spider-rows.test.ts src/hands/built.test.ts src/hands/draw.test.ts src/hands/tools.test.ts src/capture
+Fri Dec 11 01:09:57 MST 2026
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste-pairs[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/frame-list.test.mjs [2m([22m[2m11 tests[22m[2m)[22m[33m 1175[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the list as the page opened, with the word opening, and says so, where the object does not agree: never the word draw without the gate [33m 695[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/tools.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2348[2mms[22m[39m
+     [33m[2m✓[22m[39m is where the table says, at every state of the table and in every place the table can have it [33m 919[2mms[22m[39m
+     [33m[2m✓[22m[39m reports, at every state of the table, the one act a hand does there and no other: a taking only where the table has one [33m 1123[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/creatures/spider-rows.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1389[2mms[22m[39m
+     [33m[2m✓[22m[39m the built file and each thinner file hold the legs and the fangs: every such bone is a joint of the skin and triangles hang on it [33m 960[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/built.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1081[2mms[22m[39m
+     [33m[2m✓[22m[39m are the files their record names, byte for byte, with every sheet and the table beside them, from the branch of the hands' scripts [33m 435[2mms[22m[39m
+     [33m[2m✓[22m[39m counts the stone disc and the idol among them: a plain thing the config names a file for is drawn as that file at the thing's pose, and one it names none for stays a grey stand-in; the disc fills the round of its solid in the layout, its lugs on its face at the rim, and its upper face is carved: a boss in the middle, rings and pits cut under the face; the idol stands inside its solid, on its floor [33m 516[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/draw.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 454[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/capture/handed.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/capture/window.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/capture/frame-times.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/capture/host.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/capture/presets.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/parts.test.mjs [2m([22m[2m38 tests[22m[2m)[22m[33m 702[2mms[22m[39m
+     [33m[2m✓[22m[39m reads the still's own written record of a frame at a preset by the word that lies beside its list: with the word draw the rows come out as themselves; with the word draw and a proof that does not agree the refusal says that the opening's sum tells nothing of that list; with the word opening it says by the opening's sum which side is off [33m 429[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[32m104 passed[39m[22m[90m (104)[39m
+[2m   Start at [22m 08:09:59
+[2m   Duration [22m 14.30s[2m (transform 1.33s, setup 0ms, import 12.70s, tests 7.23s, environment 1ms)[22m
+
+RC 0
+Fri Dec 11 01:10:13 MST 2026

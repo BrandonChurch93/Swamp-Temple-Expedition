@@ -1,0 +1,12 @@
+WHO scenes_near_builder
+HEAD 33dc28bb7733af68ac6d393506eb945ee5520341 (agent/scenes-near-waters, on main 3aeefb12c; logrun as on main)
+COMMAND npx vitest run --maxWorkers=2 src/walk/loglists.test.ts src/walk/logs.test.ts src/scenes/logrun/logs.test.ts
+Fri Dec 11 01:24:35 MST 2026
+ ✓  others  src/walk/logs.test.ts (6 tests) 4161ms
+ ✓  others  src/scenes/logrun/logs.test.ts (4 tests) 100ms
+ ✓  others  src/walk/loglists.test.ts (9 tests) 30922ms
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+   Duration  32.54s (transform 1.21s, setup 0ms, import 11.16s, tests 35.18s, environment 0ms)
+RC 0
+Fri Dec 11 01:25:09 MST 2026

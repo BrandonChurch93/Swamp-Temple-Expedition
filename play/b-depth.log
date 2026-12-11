@@ -1,0 +1,34 @@
+WHO scenes_near_builder
+HEAD 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (main) + working tree: B, all five units
+COMMAND npx vitest run --config out/work/near/play/b/scratch.config.ts (waters.measure.ts: what each unit draws at its first state, read by code)
+ RUN  v4.1.12 /home/user/workspace/ste-pairs
+stdout | out/work/near/play/b/waters.measure.ts > measures
+landing list 23 standins 0 first undefined still 21 still first landing.swamp-water-landing built sheets [ 'landing.swamp-water-landing depthM 0.9999999999999998 p 3,-1.2,67' ]
+   stand-in sheet landing.swamp-water-landing depthM 0.9999999999999998 p [ 3, -1.2, 67 ]
+boardwalk list 19 standins 0 first undefined still 12 still first boardwalk.swamp-water-boardwalk built sheets [
+  'boardwalk.swamp-water-boardwalk depthM 0.9999999999999998 p 1,-1.2,47'
+]
+   stand-in sheet boardwalk.swamp-water-boardwalk depthM 0.9999999999999998 p [ 1, -1.2, 47 ]
+crossing list 18 standins 0 first undefined still 23 still first crossing.swamp-water-crossing built sheets [
+  'crossing.swamp-water-crossing depthM 0.9999999999999998 p 0,-1.2,30.875'
+]
+   stand-in sheet crossing.swamp-water-crossing depthM 0.9999999999999998 p [ 0, -1.2, 30.875 ]
+causeway list 31 standins 0 first undefined still 30 still first causeway.flight-step-1 built sheets [
+  'causeway.swamp-water-causeway-left depthM 0.9999999999999998 p -5.2,-1.2,12.875',
+  'causeway.swamp-water-causeway-right depthM 0.9999999999999998 p 5.2,-1.2,12.875'
+]
+   stand-in sheet causeway.swamp-water-causeway-left depthM 0.9999999999999998 p [ -5.2, -1.2, 12.875 ]
+   stand-in sheet causeway.swamp-water-causeway-right depthM 0.9999999999999998 p [ 5.2, -1.2, 12.875 ]
+gate list 31 standins 0 first undefined still 19 still first gate.forecourt-paving built sheets [
+  'gate.water-round-the-forecourt-left depthM null p -7.25,-1.2,0.4',
+  'gate.water-round-the-forecourt-right depthM null p 7.25,-1.2,0.4'
+]
+   stand-in sheet gate.water-round-the-forecourt-left depthM null p [ -7.25, -1.2, 0.4 ]
+   stand-in sheet gate.water-round-the-forecourt-right depthM null p [ 7.25, -1.2, 0.4 ]
+ ✓ out/work/near/play/b/waters.measure.ts (1 test) 44ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  08:10:39
+   Duration  1.83s (transform 674ms, setup 0ms, import 1.62s, tests 44ms, environment 0ms)
+RC 0
+Fri Dec 11 01:10:41 MST 2026

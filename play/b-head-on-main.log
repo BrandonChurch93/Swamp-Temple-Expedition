@@ -1,0 +1,10 @@
+WHO scenes_near_builder
+HEAD 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (main, nothing of mine in the tree: git status clean)
+COMMAND npx vitest run --maxWorkers=2 src/scenes/causeway/sample/head.test.ts
+     × was thinned at the heaviest tier alone, from the walk's own ground as it is today, with nothing in sight moved 12ms
++   "the table of the walk's ground beside the data file is not what the walk makes of the layout today: the bake has to run again.",
+ Test Files  1 failed (1)
+      Tests  1 failed | 47 passed (48)
+   Duration  17.40s (transform 786ms, setup 0ms, import 1.57s, tests 15.65s, environment 0ms)
+RC 1
+Fri Dec 11 01:12:49 MST 2026
