@@ -305,9 +305,15 @@ function encodeAndProve({ samples, sampleRate, path, sourcePath }) {
  * stamp's `repo`, `head`, `allowList` and `allowListSha256`) it packs placeholders: only the takes the stamp places,
  * each only where the file in ship has the sum it was stamped with. The other takes stay silent and are listed
  * (`silent`), in the answer and in the index; the index says of itself and of every sound that it is a placeholder,
- * with the sound's row of the ledger and its sum on the allow list.
+ * with the sound's row of the ledger and its sum on the allow list. `ruled` (./place.mjs, PLACEHOLDERS_RULED) is the
+ * count ruled for the allow list: with another count the run stops before a file is read.
+ *
+ * With `weigh` and no `write` the run weighs: the packs are encoded and proven as a writing run does, in a scratch
+ * folder of the system's own that goes with the run, and the answer holds `index` with each pack's bytes and sum;
+ * nothing is kept, in the packs' folder or as an index. `placing.from` (a Map of take to a path) names, for a run
+ * that weighs before the placing, the takes that are read where they were bought.
  */
-export function runPack({ config, cues, rows, recordOf, shipDir, packsDir, indexPath, write = false, placing = null }) {
+export function runPack({ config, cues, rows, recordOf, shipDir, packsDir, indexPath, write = false, placing = null, weigh = false, ruled = null }) {
   const limitBytes = config.repo.hostedFileMaxMb * MB;
   const totalBytes = config.budgets.site.totalMb * MB;
   const all = takesToPack({ rows, cues, recordOf });
@@ -315,13 +321,21 @@ export function runPack({ config, cues, rows, recordOf, shipDir, packsDir, index
   const takes = placing ? all.takes.filter((t) => placing.placed.has(t.id)) : all.takes;
   const whyNot = new Map((placing?.notPlaced ?? []).map((n) => [n.take, n.why]));
   const silent = placing ? all.takes.filter((t) => !placing.placed.has(t.id)).map((t) => ({ take: t.id, cue: t.cue, row: rows.findIndex((r) => String(r.cue_file) === t.id) + 1, why: whyNot.get(t.id) ?? 'it is not placed' })) : [];
+  // Every cue of the sound list that has no sound in a pack of this run.
+  const silentCues = placing ? cues.cues.map((c) => c.id).filter((id) => !takes.some((t) => t.cue === id)) : null;
   const no = (refusal) => ({ ok: false, refusal, leftOut, silent });
   if (placing) {
     const unknown = [...placing.placed.keys()].filter((id) => !all.takes.some((t) => t.id === id));
     if (unknown.length > 0) return no(`the stamp places takes that the ledger and the records do not let into a pack: ${unknown.join(', ')}`);
   }
+  // The count against the ruling for this allow list (lib/place.mjs, PLACEHOLDERS_RULED), before a file is read.
+  if (placing && ruled && (takes.length !== ruled.placed || silentCues.length !== ruled.silentCues)) {
+    return no(`by this tree ${takes.length} takes would be packed and ${silentCues.length} cues would stay silent, and the count ruled for this allow list is ${ruled.placed} placed and ${ruled.silentCues} silent: nothing is placed or packed by another count`);
+  }
   if (takes.length === 0) return no(placing ? 'no take is placed: there is nothing to pack' : 'no kept take may go in a pack by the ledger and the records');
-  const fileOf = (take) => join(shipDir, `${take.id}.wav`);
+  // A take is read in ship; a run that weighs before the placing reads a take not yet copied where it was bought
+  // (`placing.from`), and holds it to the same sum.
+  const fileOf = (take) => placing?.from?.get(take.id) ?? join(shipDir, `${take.id}.wav`);
   const missing = takes.filter((t) => !existsSync(fileOf(t)));
   if (missing.length > 0) return no(`no file stands in ship for ${missing.length} of ${takes.length} takes: ${missing.map((t) => t.id).join(', ')}. The packer reads ship only (kit/12-SOUND.md, 10): a take that needed no fix reaches ship by a recorded copy`);
 
@@ -345,11 +359,11 @@ export function runPack({ config, cues, rows, recordOf, shipDir, packsDir, index
     file: packFile(n + 1), frames: pack.reduce((t, s) => t + s.frames, 0), upperBytes: upperBytes(pack.reduce((t, s) => t + s.frames, 0)),
     sounds: pack.map((s) => ({ id: s.id, cue: s.cue, type: s.type, frames: s.frames, channelsWas: s.channelsWas })),
   }));
-  if (!write) return { ok: true, written: false, plan, leftOut, silent, sampleRate };
+  if (!write && !weigh) return { ok: true, written: false, plan, leftOut, silent, sampleRate, ...(placing ? { silentCues } : {}) };
 
   // An older pack that the new index would not name is not removed here and not written beside: the run stops.
   const names = new Set(plan.map((p) => p.file));
-  const stale = existsSync(packsDir) ? readdirSync(packsDir).filter((f) => !f.startsWith('.') && !names.has(f)) : [];
+  const stale = write && existsSync(packsDir) ? readdirSync(packsDir).filter((f) => !f.startsWith('.') && !names.has(f)) : [];
   if (stale.length > 0) return no(`files stand in the packs' folder that this run would not name: ${stale.join(', ')}. Nothing is removed here and nothing is written beside them`);
 
   const work = mkdtempSync(join(tmpdir(), 'sound-pack-'));
@@ -379,16 +393,18 @@ export function runPack({ config, cues, rows, recordOf, shipDir, packsDir, index
     // Events without a fitting piece stay silent, listed: the takes that are not placed, with the reason, and every
     // cue of the sound list that has no sound in a pack.
     if (placing) index.silent = silent;
-    if (placing) index.silentCues = cues.cues.map((c) => c.id).filter((id) => !takes.some((t) => t.cue === id));
+    if (placing) index.silentCues = silentCues;
     if (placing) faults.push(...placingFaults(index));
     if (faults.length > 0) throw new Error(`the index is not kept: ${faults.join('; ')}`);
+    // A run that weighs keeps nothing: the packs were made and proven in the scratch folder, which goes with it.
+    if (!write) return { ok: true, written: false, weighed: true, plan, leftOut, silent, sampleRate, index, ...(placing ? { silentCues } : {}) };
     // Everything passed: only now is anything kept.
     mkdirSync(packsDir, { recursive: true });
     for (const pack of index.packs) copyFileSync(join(work, pack.file), join(packsDir, pack.file));
     mkdirSync(dirname(indexPath), { recursive: true });
     const text = indexText(index);
     writeFileSync(indexPath, text);
-    return { ok: true, written: true, plan, leftOut, silent, sampleRate, index, text };
+    return { ok: true, written: true, plan, leftOut, silent, sampleRate, index, text, ...(placing ? { silentCues } : {}) };
   } catch (e) {
     return no(String(e.message));
   } finally {

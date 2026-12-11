@@ -206,7 +206,28 @@ function checkedInOne(bytes, take, config) {
  * `placed` are the stamp's entries, each with `copied` (true where this run makes the copy); `notPlaced` are the
  * takes that stay silent, each with its row and the reason; `refused` is whatever else lies in ship, by name.
  */
-export function runPlace({ config, cues, rows, recordOf, allow, allowSha256, privateDir, sourceDir, shipDir, headOf = headOfTree, write = false }) {
+// The lead, Dec 11, 2026, 1:24 PM MT, as the deputy's note n4201 brought it: "L01.1 stays off, its check as written,
+// no mend now; onto the fault list of sound with the reason. A test pins 56 placed and 110 silent." The count is of
+// the allow list whose text has this sum: 57 takes on it, one of which (L01.1) fails a check of its cue in one
+// channel and is not placed, so 56; the sound list holds 166 cues, 56 of them then have a sound, so 110 stay silent.
+// Both lines hold their own count to it BEFORE anything is written, and stop on another. Another list, another
+// ruling: these numbers change only with the list's pin (tests/sound/allow-list.test.mjs), on the lead's word.
+export const PLACEHOLDERS_RULED = Object.freeze({
+  allowListSha256: 'ad0ab12f3b60c80531ed479d2911bb7c555821a7bd9b2daca712eb5e232cf579',
+  placed: 56,
+  silentCues: 110,
+});
+
+/** The ruling that holds for a list with this sum: `ruled` itself, or null where it is of another list. */
+export const ruledFor = (ruled, allowSha256) => (ruled && ruled.allowListSha256 === allowSha256 ? ruled : null);
+
+/** What a run's count has against the ruling: null where they agree or no ruling holds, else the words. */
+export function ruledFault(ruled, { placed, silentCues }) {
+  if (!ruled || (placed === ruled.placed && silentCues === ruled.silentCues)) return null;
+  return `by this tree ${placed} takes would be placed and ${silentCues} cues would stay silent, and the count ruled for this allow list is ${ruled.placed} placed and ${ruled.silentCues} silent: nothing is placed or packed by another count`;
+}
+
+export function runPlace({ config, cues, rows, recordOf, allow, allowSha256, privateDir, sourceDir, shipDir, headOf = headOfTree, write = false, ruled = null }) {
   const no = (refusal) => ({ ok: false, refusal });
   const faults = allowFaults(allow, rows);
   if (faults.length > 0) return no(`the allow list is not one to place by: ${faults.join('; ')}`);
@@ -254,6 +275,10 @@ export function runPlace({ config, cues, rows, recordOf, allow, allowSha256, pri
     placed.push({ ...stampEntry({ take: take.id, cue: take.cue, row: a.row, mended, sourceSha256: sourceSum, shipSha256: mended ? a.shipSha256 : sourceSum }), copied });
     if (copied) copies.push({ from: sourcePath, to: shipPath, sum: sourceSum, take: take.id });
   }
+  // The count against the ruling, before anything is written.
+  const silentCues = cues.cues.map((c) => c.id).filter((id) => !placed.some((p) => p.cue === id));
+  const off = ruledFault(ruled, { placed: placed.length, silentCues: silentCues.length });
+  if (off) return no(off);
 
   const stamp = {
     what: 'The takes placed in ship as PLACEHOLDERS for the packer, each traced to its row of audio/LEDGER.csv and to its sum on the allow list. Nobody has heard them; none is a choice of anyone. A take that is "unfixed" is a copy, byte for byte, of the take as it was bought.',
@@ -267,7 +292,7 @@ export function runPlace({ config, cues, rows, recordOf, allow, allowSha256, pri
   const refused = strangersInShip(shipDir, placed.map((p) => p.take));
   const stampPath = join(shipDir, STAMP_FILE);
   if (existsSync(stampPath) && readFileSync(stampPath, 'utf8') !== text) return no(`a stamp stands in ship (${STAMP_FILE}) that is not the one this run makes: nothing is written over`);
-  if (!write) return { ok: true, written: false, placed, notPlaced, refused, stamp, text };
+  if (!write) return { ok: true, written: false, placed, notPlaced, refused, stamp, text, silentCues };
 
   mkdirSync(shipDir, { recursive: true });
   const done = [];
@@ -281,7 +306,7 @@ export function runPlace({ config, cues, rows, recordOf, allow, allowSha256, pri
     if (sha256(readFileSync(c.from)) !== c.sum) return stopped(`the take ${c.take} as it was bought changed while it was copied`);
   }
   if (!existsSync(stampPath)) writeFileSync(stampPath, text, { flag: 'wx' });
-  return { ok: true, written: true, placed, notPlaced, refused, stamp, text };
+  return { ok: true, written: true, placed, notPlaced, refused, stamp, text, silentCues };
 }
 
 /**

@@ -15,7 +15,7 @@ import { fileLedger } from './lib/ledger.mjs';
 import { recordPath } from './lib/records.mjs';
 import { codeAsFetched, fileAsFetched } from './lib/onmain.mjs';
 import { MB, PLACING_HOLD, runPack, takesToPack } from './lib/pack.mjs';
-import { ALLOW_LIST_PATH, STAMP_FILE, parseAllowList, readPlacing, runPlace } from './lib/place.mjs';
+import { ALLOW_LIST_PATH, PLACEHOLDERS_RULED, STAMP_FILE, parseAllowList, readPlacing, ruledFor, runPlace } from './lib/place.mjs';
 
 export const LEDGER_PATH = 'audio/LEDGER.csv';
 
@@ -32,6 +32,10 @@ function allowListOf(ports) {
   const text = ports.allowText !== undefined ? ports.allowText : (existsSync(rootPath(ALLOW_LIST_PATH)) ? readFileSync(rootPath(ALLOW_LIST_PATH), 'utf8') : null);
   return text === null ? null : { allow: parseAllowList(text), allowSha256: createHash('sha256').update(text).digest('hex') };
 }
+
+// The count ruled for the allow list of this repo (lib/place.mjs, PLACEHOLDERS_RULED): it holds where the list read
+// is the list it was ruled for. `ports.ruled` is for the tests, whose lists are their own.
+const ruledOf = (ports, list) => ruledFor(ports.ruled === undefined ? PLACEHOLDERS_RULED : ports.ruled, list.allowSha256);
 
 // `--place`: placeholders into ship (lib/place.mjs). `ports` are for the tests and for a rehearsal in a scratch
 // folder: where the ledger's rows, a cue's record, the allow list's text and the private tree come from.
@@ -51,7 +55,7 @@ export function placeCommand(flags, config, cues, ports = {}) {
     if (!code.ok) { say(`STOPPED: ${code.why}`); say('Nothing was written.'); return { exitCode: 2 }; }
   }
   const res = runPlace({
-    config, cues, rows, recordOf, write, allow: list.allow, allowSha256: list.allowSha256, privateDir,
+    config, cues, rows, recordOf, write, allow: list.allow, allowSha256: list.allowSha256, privateDir, ruled: ruledOf(ports, list),
     sourceDir: `${privateDir}/${src.folders.source}`, shipDir: `${privateDir}/${src.folders.ship}`, ...(ports.headOf ? { headOf: ports.headOf } : {}),
   });
   if (!res.ok) { say(`STOPPED: ${res.refusal}`); if (!res.partial) say('Nothing was written.'); return { exitCode: 1, res }; }
@@ -90,27 +94,53 @@ export function packCommand(flags, config, cues, ports = {}) {
     const code = ports.code ?? (placeholders ? placingOnMain(config) : codeAsFetched({ root: rootPath(), branch: config.repo.branch }));
     if (!code.ok) { say(`STOPPED: ${code.why}`); say('Nothing was written.'); return { exitCode: 2, held: false, takes, leftOut }; }
   }
+  // `--weigh`: a dry run that encodes in a scratch folder and says the bytes; it keeps nothing, so it has no --write.
+  const weigh = flags.weigh === true;
+  if (weigh && write) { say('STOPPED: --weigh keeps nothing and --write keeps: one or the other'); say('Nothing was written.'); return { exitCode: 2, held: false, takes, leftOut }; }
   const shipDir = `${privateDir}/${src.folders.ship}`;
   let placing = null;
+  let ruled = null;
   if (placeholders) {
     const list = allowListOf(ports);
     if (!list) { say(`STOPPED: the allow list is not there (${ALLOW_LIST_PATH}): no placeholder is packed without it`); say('Nothing was written.'); return { exitCode: 2, held: false, takes, leftOut }; }
-    const read = readPlacing({ shipDir, allow: list.allow, allowSha256: list.allowSha256 });
+    ruled = ruledOf(ports, list);
+    let read = readPlacing({ shipDir, allow: list.allow, allowSha256: list.allowSha256 });
+    if (read.none && weigh) {
+      // Nothing is placed yet: weigh what the place line would place, by its own dry run. A take it would copy is
+      // read where it was bought; nothing is copied and no stamp is written.
+      const sourceDir = `${privateDir}/${src.folders.source}`;
+      const dry = runPlace({
+        config, cues, rows, recordOf, write: false, allow: list.allow, allowSha256: list.allowSha256, privateDir, ruled,
+        sourceDir, shipDir, ...(ports.headOf ? { headOf: ports.headOf } : {}),
+      });
+      if (!dry.ok) { say(`STOPPED: ${dry.refusal}`); say('Nothing was written.'); return { exitCode: 1, held: false, takes, leftOut }; }
+      say(`NOT PLACED YET: no stamp stands in ship. Weighed as --place would place: ${dry.placed.length} takes, ${dry.placed.filter((p) => p.copied).length} of them read where they were bought.`);
+      read = {
+        ok: true, placed: new Map(dry.placed.map(({ copied, ...entry }) => [entry.take, entry])), notPlaced: dry.notPlaced, refused: dry.refused,
+        stamp: { repo: list.allow.repo, head: list.allow.head },
+        from: new Map(dry.placed.filter((p) => p.copied).map((p) => [p.take, `${sourceDir}/${p.take}.wav`])),
+      };
+    }
     if (!read.ok) { say(`STOPPED: ${read.refusal}`); say('Nothing was written.'); return { exitCode: 1, held: false, takes, leftOut }; }
-    placing = { placed: read.placed, notPlaced: read.notPlaced, repo: read.stamp.repo, head: read.stamp.head, allowList: ALLOW_LIST_PATH, allowListSha256: list.allowSha256 };
+    placing = { placed: read.placed, notPlaced: read.notPlaced, repo: read.stamp.repo, head: read.stamp.head, allowList: ALLOW_LIST_PATH, allowListSha256: list.allowSha256, ...(read.from ? { from: read.from } : {}) };
     say(`PLACEHOLDERS: ${read.placed.size} takes stand in ship with the stamp of a placeholder, each with the sum the allow list holds for it (${ALLOW_LIST_PATH}, SHA-256 ${list.allowSha256}). Nobody has heard them.`);
     for (const r of read.refused) say(`REFUSED: ${src.folders.ship}/${r.name}: ${r.why}`);
   }
   const res = runPack({
-    config, cues, rows, recordOf, write, placing,
+    config, cues, rows, recordOf, write, placing, weigh, ruled,
     shipDir, packsDir: `${privateDir}/${src.folders.packs}`, indexPath: ports.indexPath ?? rootPath(src.packIndex),
   });
   if (!res.ok) { say(`STOPPED: ${res.refusal}`); say('Nothing was written.'); return { exitCode: 1, held: false, takes, leftOut, res }; }
   for (const s of res.silent) say(`SILENT: row ${s.row}, ${s.take}: ${s.why}`);
   for (const p of res.plan) say(`${p.file}: ${p.sounds.length} sounds, ${p.frames} frames at ${res.sampleRate} Hz in one channel, at most ${(p.upperBytes / MB).toFixed(2)} MB of ${config.repo.hostedFileMaxMb}: ${p.sounds.map((s) => s.id).join(', ')}`);
+  if (placing) say(`${res.plan.reduce((t, p) => t + p.sounds.length, 0)} sounds in ${res.plan.length} ${res.plan.length === 1 ? 'pack' : 'packs'}; ${res.silentCues.length} cues of the sound list stay silent.`);
   if (res.written) {
     for (const p of res.index.packs) say(`kept: ${src.folders.packs}/${p.file}, ${p.bytes} bytes, SHA-256 ${p.sha256}`);
     say(`The index is written: ${src.packIndex}.`);
+  } else if (res.weighed) {
+    for (const p of res.index.packs) say(`weighed: ${p.file}, ${p.bytes} bytes, SHA-256 ${p.sha256}, ${p.sounds.length} sounds`);
+    say(`In all: ${res.index.packs.length} ${res.index.packs.length === 1 ? 'pack' : 'packs'}, ${res.index.packs.reduce((t, p) => t + p.bytes, 0)} bytes.`);
+    say('A dry run that weighs: the packs were encoded and proven in a scratch folder that went with the run. Nothing was kept: no pack, no index, no copy, no stamp.');
   } else {
     say('A dry run: nothing was encoded and nothing was written. Add --write to keep the packs and the index.');
   }

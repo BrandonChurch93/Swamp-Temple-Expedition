@@ -16,7 +16,7 @@ import { unitBoxes, viewCameras } from './src/build/view-cameras.ts';
 import { NOTICES_FILE, noticesText, shippedPackages, type BundledModule, type EmittedFile } from './src/build/notices.ts';
 import { MeshoptEncoder } from 'meshoptimizer';
 import { packSite } from './src/build/pack-site.ts';
-import { copySoundPacks } from './src/build/sound-packs.ts';
+import { soundStepOfTheBuild } from './src/build/sound-packs.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -213,12 +213,12 @@ function soundPacks(): Plugin {
     apply: 'build',
     buildStart() {
       const repo = (readRawConfig(root) as { elevenlabs?: { sourceRepo?: { path?: string; packIndex?: string; folders?: { packs?: string } } } }).elevenlabs?.sourceRepo;
-      const res = copySoundPacks({
+      // One line in every build, with a pack or with none: pack or no pack, pieces, bytes.
+      soundStepOfTheBuild({
         indexPath: resolve(root, repo?.packIndex ?? 'audio/packs.json'),
         packsDir: resolve(root, repo?.path ?? 'audio/private', repo?.folders?.packs ?? 'packs'),
         publicAudioDir: resolve(root, PUBLIC_DIR, 'audio'),
-      });
-      if (res.silent === null) this.info(`sound packs: ${res.packs.length} in ${PUBLIC_DIR}/audio/ (${res.packs.join(', ')}), ${res.written.length} written by this build${res.notNamed.length > 0 ? `; not named by the index and not copied: ${res.notNamed.join(', ')}` : ''}`);
+      }, (line) => this.info(line), PUBLIC_DIR);
     },
   };
 }

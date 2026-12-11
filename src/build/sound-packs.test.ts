@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { copySoundPacks } from './sound-packs.ts';
+import { soundStepOfTheBuild } from './sound-packs.ts';
 
 const made: string[] = [];
 afterEach(() => { for (const dir of made.splice(0)) rmSync(dir, { recursive: true, force: true }); });
@@ -96,5 +97,73 @@ describe('the build\'s copy of the sound packs into public/audio', () => {
     writeFileSync(join(m.publicAudioDir, 'pack-01.flac'), 'a pack of an older build');
     expect(copySoundPacks(m.places).written).toEqual(['pack-01.flac', 'pack-02.flac']);
     expect(readFileSync(join(m.publicAudioDir, 'pack-01.flac')).equals(readFileSync(join(m.packsDir, 'pack-01.flac')))).toBe(true);
+  });
+});
+
+// The lead, Dec 11, 2026, 1:24 PM MT, as the deputy's note n4201 brought it: "Each build prints one line: pack or no
+// pack, pieces, bytes." The step of the build says it whatever the copy found; the plugin hands it the build's own
+// way of saying (vite.config.ts, soundPacks).
+describe('the one line every build says of sound', () => {
+  const piecesInto = (m: ReturnType<typeof machine>, counts: number[]) => {
+    const x = JSON.parse(readFileSync(m.indexPath, 'utf8'));
+    x.packs.forEach((p: { sounds: unknown[] }, at: number) => { p.sounds = Array.from({ length: counts[at] }, (_, n) => ({ id: `T${at}${n}.1` })); });
+    writeFileSync(m.indexPath, `${JSON.stringify(x, null, 2)}\n`);
+  };
+
+  it('with packs: PACK, how many pieces the index holds in them, and their bytes; the line is said once', () => {
+    const m = machine();
+    piecesInto(m, [3, 2]);
+    const bytes = ['pack-01.flac', 'pack-02.flac'].reduce((t, f) => t + readFileSync(join(m.packsDir, f)).length, 0);
+    const said: string[] = [];
+    const res = soundStepOfTheBuild(m.places, (line) => said.push(line));
+    expect(res).toEqual({ packs: 2, pieces: 5, bytes, line: said[0] });
+    expect(said).toEqual([`sound: 2 PACKS (pack-01.flac, pack-02.flac), 5 pieces, ${bytes} bytes, in public/audio/; 2 written by this build`]);
+    expect(listing(m.publicAudioDir)).toEqual(['pack-01.flac', 'pack-02.flac']);
+    // A second build: the same line but for what it wrote.
+    const again: string[] = [];
+    soundStepOfTheBuild(m.places, (line) => again.push(line));
+    expect(again).toEqual([`sound: 2 PACKS (pack-01.flac, pack-02.flac), 5 pieces, ${bytes} bytes, in public/audio/; 0 written by this build`]);
+  });
+
+  it('with one pack it says PACK, and it names the public folder it is handed', () => {
+    const m = machine({ packs: ['pack-01.flac'] });
+    piecesInto(m, [56]);
+    const bytes = readFileSync(join(m.packsDir, 'pack-01.flac')).length;
+    const said: string[] = [];
+    soundStepOfTheBuild(m.places, (line) => said.push(line), 'site-public');
+    expect(said).toEqual([`sound: 1 PACK (pack-01.flac), 56 pieces, ${bytes} bytes, in site-public/audio/; 1 written by this build`]);
+  });
+
+  it('with no pack: NO PACK, 0 pieces, 0 bytes, and why; the line is said once and nothing is copied', () => {
+    const bare = machine({ packs: [] });
+    const said: string[] = [];
+    expect(soundStepOfTheBuild(bare.places, (line) => said.push(line))).toEqual({ packs: 0, pieces: 0, bytes: 0, line: said[0] });
+    expect(said).toEqual(['sound: NO PACK, 0 pieces, 0 bytes: no sound packs stand in the private sound repo on this machine; the world of this build is silent']);
+    expect(listing(bare.publicAudioDir)).toEqual([]);
+
+    const noIndex = machine({ index: false });
+    const saidToo: string[] = [];
+    expect(soundStepOfTheBuild(noIndex.places, (line) => saidToo.push(line))).toMatchObject({ packs: 0, pieces: 0, bytes: 0 });
+    expect(saidToo).toEqual(['sound: NO PACK, 0 pieces, 0 bytes: the repo holds no pack index; the world of this build is silent']);
+    expect(listing(noIndex.publicAudioDir)).toEqual([]);
+  });
+
+  it('where the copy stops the build, no line is said: a build that fails says why by failing', () => {
+    const m = machine();
+    writeFileSync(join(m.packsDir, 'pack-01.flac'), 'other bytes than the index holds a sum of');
+    const said: string[] = [];
+    expect(() => soundStepOfTheBuild(m.places, (line) => said.push(line))).toThrow(/sound packs: /);
+    expect(said).toEqual([]);
+    expect(listing(m.publicAudioDir)).toEqual([]);
+  });
+
+  it('the plugin of the build says that line and no other, in every build: it hands the step the build\'s own way of saying', () => {
+    const text = readFileSync(join(process.cwd(), 'vite.config.ts'), 'utf8');
+    const plugin = text.slice(text.indexOf('function soundPacks(): Plugin {'), text.indexOf('export default defineConfig'));
+    expect(plugin).toContain('soundStepOfTheBuild({');
+    expect(plugin).toContain('}, (line) => this.info(line), PUBLIC_DIR);');
+    expect(plugin.match(/this\.(info|warn)\(/g)).toHaveLength(1);
+    expect(plugin).not.toContain('if (');
+    expect(text).toContain('packedModels(), soundPacks()],');
   });
 });

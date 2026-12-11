@@ -36,6 +36,18 @@ export interface SoundPacksPlaces {
   publicAudioDir: string;
 }
 
+/** What the one line of a build says of sound. */
+export interface SoundOfTheBuild {
+  /** How many packs the site of this build carries: 0 is a silent world. */
+  packs: number;
+  /** How many pieces those packs hold, by the index. */
+  pieces: number;
+  /** What those packs weigh together, in bytes. */
+  bytes: number;
+  /** The line itself. */
+  line: string;
+}
+
 const sha256 = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 const visible = (dir: string): string[] => (existsSync(dir) ? readdirSync(dir).filter((f) => !f.startsWith('.')).sort() : []);
 
@@ -88,4 +100,32 @@ export function copySoundPacks({ indexPath, packsDir, publicAudioDir }: SoundPac
     written.push(copy.file);
   }
   return { packs: [...named].sort(), written, silent: null, notNamed: inPrivate.filter((f) => !named.has(f)) };
+}
+
+/**
+ * What a build says of sound, in one line, whether it carries a pack or none: pack or no pack, the pieces in the
+ * packs, and their bytes (the lead, Dec 11, 2026, 1:24 PM MT, as the deputy's note n4201 brought it: "Each build
+ * prints one line: pack or no pack, pieces, bytes."). The pieces and the bytes are read from the index for the
+ * packs that were copied, whose weight the copy held to it; a silent build has none of either.
+ */
+export function soundOfTheBuild(copied: SoundPacksCopied, indexPath: string, publicName = 'public'): SoundOfTheBuild {
+  if (copied.silent !== null) {
+    return { packs: 0, pieces: 0, bytes: 0, line: `sound: NO PACK, 0 pieces, 0 bytes: ${copied.silent}; the world of this build is silent` };
+  }
+  const index = JSON.parse(readFileSync(indexPath, 'utf8')) as { packs: { file: string; bytes: number; sounds?: unknown }[] };
+  const named = index.packs.filter((p) => copied.packs.includes(p.file));
+  const pieces = named.reduce((t, p) => t + (Array.isArray(p.sounds) ? p.sounds.length : 0), 0);
+  const bytes = named.reduce((t, p) => t + p.bytes, 0);
+  const packs = copied.packs.length;
+  return {
+    packs, pieces, bytes,
+    line: `sound: ${packs} ${packs === 1 ? 'PACK' : 'PACKS'} (${copied.packs.join(', ')}), ${pieces} pieces, ${bytes} bytes, in ${publicName}/audio/; ${copied.written.length} written by this build${copied.notNamed.length > 0 ? `; not named by the index and not copied: ${copied.notNamed.join(', ')}` : ''}`,
+  };
+}
+
+/** The build's step for sound: the copy, then the one line, said whatever the copy found. It throws where the copy does. */
+export function soundStepOfTheBuild(places: SoundPacksPlaces, say: (line: string) => void, publicName = 'public'): SoundOfTheBuild {
+  const said = soundOfTheBuild(copySoundPacks(places), places.indexPath, publicName);
+  say(said.line);
+  return said;
 }

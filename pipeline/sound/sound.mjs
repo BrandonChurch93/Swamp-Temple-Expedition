@@ -26,6 +26,9 @@
 //   npm run sound -- --pack --placeholders [--write]   the one way past PLACING_HOLD: packs what --place stamped,
 //                                 each file only with the sum it was stamped with; the other cues stay silent
 //                                 and are listed. No call, no credit, no address opened: it does not fetch
+//   npm run sound -- --pack --placeholders --weigh     a dry run that WEIGHS: the packs are encoded and proven in
+//                                 a scratch folder that goes with the run, and their bytes and sums are said;
+//                                 nothing is kept. Before the placing it weighs what --place would place
 //
 // A paid run is refused while a refusal of the kit stands. The test list is bought by the manager's
 // mail of Dec 3, 2026, 1:19 PM MT, as row 1 has it and no wider (FACTS.testListRelease in
