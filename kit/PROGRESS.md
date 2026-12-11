@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch45 is on `main`; batch46 is not cut.
+- Open step: batches: batch48 is on `main`; batch49 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -1013,16 +1013,15 @@ none
 
 ## Open items
 
+Six old lines lie whole in `kit/PROGRESS-archive.md`.
+
 - The picture generator's row in `ASSETS.md` holds UNKNOWNs; the first review stop names that in one line (`kit/06-ASSETS.md`, Terms of the tools).
 - No `anchors/` in `studio-workflow`: no unit scores above 6, and only Brandon's own words finish a unit, until a commit there has the comparison pictures. Nothing is held.
 - Disk: 1088 MB free (MEASURED Dec 9), under `work.freeDiskGb`. Page tests: builders' machines.
-- Seven quotes of Blender's licence page in `ASSETS.md` are STATED by the helper who read it; the page refuses the lead's fetches.
 - `npm run gate` has no check for the "Done when" lines of Phases 3 to 7; each is written when the tools and records it reads exist.
 - The words in the world, emulator, `hands`' figures (STATED): four of 26 lines under 4.5: 3.3584, 3.3626, 4.2891, 4.3303. Real headset: UNKNOWN.
 - A headset: the entry runs on the emulator only (addendum 008, rule 16); a real headset and the permission (`host.xrCheck`): UNKNOWN until Vercel at delivery.
-- KTX2: no tool that writes it is installed. Textures and baked maps are PNG or WebP (`kit/06-ASSETS.md`, line 142).
 - The live loop plays a take at about 0.58 of real time in software (MEASURED by `engine_builder`). On a graphics card: UNKNOWN.
-- `npm run audiomap` is on `main`; on real music it is UNKNOWN (no file exists). The pictures `S11`, `T-B`, `T-G`, `T-H` and `T-I` are on no shot, and shot `m4.1` is drawn from `T-J` against its words.
 - The rough cut is not on the working review page: 14,087,033 bytes against `repo.hostedFileMaxMb` 10. A smaller copy from the same frames goes up at the gate of Phase 2.
 - The sound test: 1,937 of 3,000 credits charged (MEASURED, the ledger on `main`). Row 1's 60 takes (the sound repo's `c8d73c4`) are test material, none approved; three loops fail one machine check.
 - M19 is held until Brandon's answer to the sound test (addendum 007, Part C). The build's own words are in line on `main`.
@@ -1032,7 +1031,6 @@ none
 - The trunk the sixth pass moved (addendum 008): whether its shadow hurts the landing beside picture 01 is UNKNOWN until the landing has its light; then the lead's call.
 - Addendum 009 is on `main`. Owed before Phase 4: the hull's lift at E15; rule 9's scatter and the arrival's crossing, built on branches. The eyes' place against picture 14 waits for the next pass.
 - Ring 1's faults of the performer's whole take stand.
-- The hall picture's camera (S07; also 08, 13) stands higher and narrower than the layout's (the manager, ESTIMATED); the lead's call now; until then no one re-fits it.
 
 ## Review items not done
 
@@ -1045,6 +1043,9 @@ Restrictions in the tools' terms (`kit/06-ASSETS.md`, Terms of the tools). None 
 - A licence for this repo: none until he chooses (Blender's page, STATED: published scripts using its Python interface go under a GPL compliant licence). No file importing `bpy` on `main`; those live on never-merged branches (addendum 004, rule 13).
 - How the pictures the workspace's picture generator makes may be shown: who owns them and what use is allowed depends on the kind of plan (`ASSETS.md`, The workspace's own picture generator); the build does not ask.
 - Where generated sound may live: ElevenLabs' terms forbid offering a sound as an isolated file or in a collection (`ASSETS.md`, ElevenLabs). Until his answer: the private sound repo, and no pack at a public address.
+- The log run's mercy (batch 43, a stand-in): after two set-backs in one visit the logs hang still; the kit says a log never waits for the walker. Undone by `units.logrun.build.mercySetBacks` or a revert.
+- The spider's mends (batch 44, a stand-in): it drops on one who stands, rears on one who backs little, and a slow hand's sweep hits; addendum 008, rule 10 reads against them. Undone by a revert.
+- The log run: ropes 2 and 3 cannot be cut at a desktop (near, MEASURED by node, Dec 10): the cut's place is the sill only. The way on is open by one rope; left as it is.
 
 ## Running jobs
 
@@ -2999,6 +3000,11 @@ none
 - Dec 10, 2026, 6:57 PM MT: Landed, by addendum 019: batch 43, agent/scenes-near-play b5545496b merged into main: near's log-run mercy: after two set-backs in one visit the logs hang still at the far side and hit nobody
 - Dec 10, 2026, 6:59 PM MT: Landed, by addendum 019: batch 44, agent/creatures-fight 43679153e merged into main: creatures' spider mends: it drops on one who stands, rears on one who backs little, and a slow hand's sweep hits
 - Dec 10, 2026, 7:03 PM MT: Landed, by addendum 019: batch 45, agent/core-press-focus 0dfbafd58 merged into main: engine's focus mend: a press on the picture gives the page the keyboard, so keys play inside the hosting's frame
+- Dec 10, 2026, 7:17 PM MT: Recorded, on the lead's word of 7:13 PM MT: the log run's mercy (43) and the spider's mends (44) are stand-ins for Brandon to decide. Four old open items moved whole to the archive.
+- Dec 10, 2026, 7:22 PM MT: Landed, by addendum 019: batch 46, agent/core-readme-lockcheck 15090d263 merged into main: engine's README line naming the command lockcheck: mends the red of tests/core/papers.test.ts that batch 40 left on main
+- Dec 10, 2026, 7:25 PM MT: Recorded, on the lead's word of 7:19 PM MT: ropes 2 and 3 of the log run, which no one at a desktop can cut, are left as they are, for Brandon to decide.
+- Dec 10, 2026, 7:27 PM MT: Landed, by addendum 019: batch 47, agent/creatures-fight 71c9113bc merged into main: creatures' new cases, tests only: the walker passes both creatures by the table's rows; the take comes to every beat
+- Dec 10, 2026, 7:44 PM MT: Landed, by addendum 019: batch 48, agent/walk-rest-keys c00c4f292 merged into main: walk's mend of the red of tests/core/hand-rest.test.ts: its person reads the two rest numbers by the engine's own list
 
 ## From planning (Dec 1, 2026)
 
