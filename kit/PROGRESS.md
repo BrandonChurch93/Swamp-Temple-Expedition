@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch132 is on `main`; batch133 is not cut.
+- Open step: batches: batch133 is on `main`; batch134 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3181,6 +3181,7 @@ none
 - Dec 11, 2026, 10:46 AM MT: Landed, by addendum 019: batch 132, agent/hands-start-words a206dd9c2 merged into main: take messages show within messages.takeWithinM (3.5 m) of their thing; perform's case on the real landing; ASK 27
 - Dec 11, 2026, 10:47 AM MT: Recorded: the quick list grown by src/hands/take-within.test.ts and src/perform/start-words-far.test.ts.
 - Dec 11, 2026, 10:47 AM MT: Recorded: Decisions lines for batch 131 (one added case in the page file) and batch 132 (take messages within messages.takeWithinM, ASK 27).
+- Dec 11, 2026, 11:06 AM MT: Landed, by addendum 019: batch 133, agent/roomwater-escape-record-5 cfd9740ae merged into main: room waters' record of the escape test on main 7f69d6411: 37 of 37 lists, kept under out/keep/phase-4
 
 ## From planning (Dec 1, 2026)
 
