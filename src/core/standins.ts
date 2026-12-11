@@ -744,14 +744,13 @@ export class StandInWorld implements DrawableScene {
    * Where a look draws the sample of the flat view, it draws each eye too (drawEyesWithLook): an eye of a
    * session and the flat view show the same world in the same colours, with a look and without.
    */
-  drawInSession(frame: FrameRenderer, seconds: number, tier: string): readonly string[] {
+  drawInSession(frame: FrameRenderer, seconds: number, tier: string, ground: readonly [number, number, number] | null = null): readonly string[] {
     if (!this.picture.rig) throw new Error('The picture names no rig of the walker, so a session has nothing to stand its eyes on.');
     const renderer = frame.renderer;
     this.dress(null);
     this.sessionRig.updateMatrixWorld(true);
-    if (this.look?.drawSample) return this.drawEyesWithLook(frame, seconds, tier);
-    renderer.setClearColor(0x000000, 1);
-    renderer.clear();
+    if (this.look?.drawSample) return this.drawEyesWithLook(frame, seconds, tier, ground);
+    this.clearLayer(renderer, ground);
     // No last pass runs in a session, so the drawer's own shaders apply the flat view's curve and the display's transfer while this draw runs.
     this.display.value = 1;
     if (this.words) this.words.display.value = 1;
@@ -762,6 +761,17 @@ export class StandInWorld implements DrawableScene {
       if (this.words) this.words.display.value = 0;
     }
     return SESSION_PASSES;
+  }
+
+  /**
+   * The clear of a session's layer before its eyes are drawn: black. With `ground`, red, green and blue of 255,
+   * that colour instead: the draw by which the page tells a pixel nothing drew from one drawn black
+   * (src/capture/eye-drawn.ts). Its parts are 0 or 255, so that the layer holds them as they are handed in.
+   */
+  private clearLayer(renderer: THREE.WebGLRenderer, ground: readonly [number, number, number] | null): void {
+    if (ground === null) renderer.setClearColor(0x000000, 1);
+    else renderer.setClearColor(new THREE.Color(ground[0] / 255, ground[1] / 255, ground[2] / 255), 1);
+    renderer.clear();
   }
 
   /** What a session's draw does to the colour it writes, as it stands now: with a look that draws, or without. */
@@ -776,12 +786,11 @@ export class StandInWorld implements DrawableScene {
    * cameras of the drawer's own, and three's session manager lays no eye under a draw while the passes run,
    * so that every pass of the look has the one camera it was handed.
    */
-  private drawEyesWithLook(frame: FrameRenderer, seconds: number, tier: string): readonly string[] {
+  private drawEyesWithLook(frame: FrameRenderer, seconds: number, tier: string, ground: readonly [number, number, number] | null = null): readonly string[] {
     const renderer = frame.renderer;
     const layer = renderer.getRenderTarget();
     if (!layer) throw new Error('No layer of a session is bound, so the eyes have nothing to be drawn into.');
-    renderer.setClearColor(0x000000, 1);
-    renderer.clear();
+    this.clearLayer(renderer, ground);
     const xr = renderer.xr;
     // The device's head pose of this display frame, laid on the rig: what a draw of three's own would do first.
     xr.updateCamera(this.sessionCamera);

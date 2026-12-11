@@ -4224,6 +4224,111 @@ part('emulator', 'the page in the headset emulator', () => {
     const error = await page.evaluate(() => window.showcase.enterHeadset().then(() => null, (e) => String(e.message)));
     expect(error).toMatch(/no WebXR/);
   });
+
+  test('an emulator run: an eye the passes lay over half its part alone is counted as half drawn, and as whole where they lay it whole, its black pixels with it: a pixel nothing drew is told from one drawn black', async () => {
+    const { LOOK_WORD } = await import('./small-world/small-look.ts');
+    // The test can hold what is drawn into the session's layer to the layer's left part: every draw into it is
+    // cut there (a scissor of the test's own round the draw, and the state it found put back), and no clear is.
+    // So the right part keeps the colour of the layer's clear: pixels that nothing drew, as an eye left out has.
+    const halved = `${EMULATOR}
+;(() => { const P = WebGL2RenderingContext.prototype; window.layerDraws = 0;
+  for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements']) {
+    const draw = P[name];
+    P[name] = function (...a) {
+      if (!window.layOver || this.getParameter(this.DRAW_FRAMEBUFFER_BINDING) !== null) return draw.apply(this, a);
+      const was = this.isEnabled(this.SCISSOR_TEST);
+      const box = this.getParameter(this.SCISSOR_BOX);
+      this.enable(this.SCISSOR_TEST);
+      this.scissor(0, 0, window.layOver, this.drawingBufferHeight);
+      window.layerDraws += 1;
+      try { return draw.apply(this, a); } finally { this.scissor(box[0], box[1], box[2], box[3]); if (!was) this.disable(this.SCISSOR_TEST); }
+    };
+  } })();`;
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [LOOK_WORD.draws]: '1' }, halved, SIZE, 'light');
+    await page.evaluate((eyeHeightM) => {
+      window.emulator.primaryInputMode = 'controller';
+      window.emulator.position.set(0, eyeHeightM, 0);
+    }, CONFIG.walk.eyeHeightM);
+    await handOutFrames(page);
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const sizedOf = (got) => got.eyes.filter((eye) => eye.part[2] > 0 && eye.part[3] > 0);
+    // Laid whole, with the floating words: the eye is counted whole. The stronger shadow of the small world's
+    // line is 0, 0, 0 at a pixel of it (MEASURED Dec 10, 2026: x 185, y 71 from the bottom): drawn, and counted.
+    const whole = await eyesOn(page);
+    expect(sizedOf(whole).length).toBe(1);
+    expect(sizedOf(whole)[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    expect(sizedOf(whole)[0].drawn).toBe(SIZE.width * SIZE.height);
+    // Laid over the left half alone: just the left half is counted, to the pixel.
+    await page.evaluate((over) => { window.layOver = over; }, SIZE.width / 2);
+    const half = await eyesOn(page);
+    expect(await page.evaluate(() => window.layerDraws)).toBeGreaterThan(0);
+    expect(sizedOf(half)[0].pixels).toBe(SIZE.width * SIZE.height);
+    expect(sizedOf(half)[0].drawn).toBe((SIZE.width / 2) * SIZE.height);
+    expect(sizedOf(half)[0].mark).not.toBe(sizedOf(whole)[0].mark);
+    // Laid over nothing but the first column: one column is counted.
+    await page.evaluate(() => { window.layOver = 1; });
+    expect(sizedOf(await eyesOn(page))[0].drawn).toBe(SIZE.height);
+    // And whole again, the very picture it was.
+    await page.evaluate(() => { window.layOver = 0; });
+    const again = await eyesOn(page);
+    expect(sizedOf(again)[0].drawn).toBe(SIZE.width * SIZE.height);
+    expect(sizedOf(again)[0].mark).toBe(sizedOf(whole)[0].mark);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
+
+  test('an emulator run: an eye nothing drew reads 0 of its pixels, through the look as the session draws it: the clear\'s mark comes through to the read unchanged at every pixel, and the eye is whole again after', async () => {
+    const { LOOK_WORD } = await import('./small-world/small-look.ts');
+    // The test can cut every draw into the session's layer away (a scissor of no size round the draw, and the
+    // state it found put back); no clear is cut. So the whole eye keeps the colour of the layer's clear: an eye
+    // that nothing drew. It is counted as 0 only if every pixel of the first read holds the mark to the byte.
+    const none = `${EMULATOR}
+;(() => { const P = WebGL2RenderingContext.prototype; window.layerDraws = 0;
+  for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements']) {
+    const draw = P[name];
+    P[name] = function (...a) {
+      if (!window.layNothing || this.getParameter(this.DRAW_FRAMEBUFFER_BINDING) !== null) return draw.apply(this, a);
+      const was = this.isEnabled(this.SCISSOR_TEST);
+      const box = this.getParameter(this.SCISSOR_BOX);
+      this.enable(this.SCISSOR_TEST);
+      this.scissor(0, 0, 0, 0);
+      window.layerDraws += 1;
+      try { return draw.apply(this, a); } finally { this.scissor(box[0], box[1], box[2], box[3]); if (!was) this.disable(this.SCISSOR_TEST); }
+    };
+  } })();`;
+    const { page, said } = await openAt({ mode: 'capture', tier: 'rough', scene: 'world', device: 'headset', [LOOK_WORD.draws]: '1' }, none, SIZE, 'light');
+    await page.evaluate((eyeHeightM) => {
+      window.emulator.primaryInputMode = 'controller';
+      window.emulator.position.set(0, eyeHeightM, 0);
+    }, CONFIG.walk.eyeHeightM);
+    await handOutFrames(page);
+    await page.evaluate(() => window.showcase.enterHeadset());
+    const sizedOf = (got) => got.eyes.filter((eye) => eye.part[2] > 0 && eye.part[3] > 0);
+    const PIXELS = SIZE.width * SIZE.height;
+    expect(PIXELS).toBe(57600);
+    // As the session draws it, the look and the floating words with it: whole.
+    const whole = await eyesOn(page);
+    expect(sizedOf(whole).length).toBe(1);
+    expect(sizedOf(whole)[0].part).toEqual([0, 0, SIZE.width, SIZE.height]);
+    expect(sizedOf(whole)[0].pixels).toBe(PIXELS);
+    expect(sizedOf(whole)[0].drawn).toBe(PIXELS);
+    // Nothing drawn into the layer, the same passes asked: 0 of 57,600.
+    await page.evaluate(() => { window.layNothing = true; });
+    const empty = await eyesOn(page);
+    expect(await page.evaluate(() => window.layerDraws), 'the passes asked their draws, and each was cut away').toBeGreaterThan(0);
+    expect(empty.passes).toEqual(whole.passes);
+    expect(sizedOf(empty).length).toBe(1);
+    expect(sizedOf(empty)[0].pixels).toBe(PIXELS);
+    expect(sizedOf(empty)[0].drawn, 'an eye nothing drew').toBe(0);
+    // The eye as the frame leaves it is the black of the layer's own clear, at every pixel.
+    expect(sizedOf(empty)[0].colours[0]).toEqual([0, 0, 0, PIXELS]);
+    expect(sizedOf(empty)[0].mark).not.toBe(sizedOf(whole)[0].mark);
+    // And whole again, the very picture it was.
+    await page.evaluate(() => { window.layNothing = false; });
+    const again = await eyesOn(page);
+    expect(sizedOf(again)[0].drawn).toBe(PIXELS);
+    expect(sizedOf(again)[0].mark).toBe(sizedOf(whole)[0].mark);
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+  });
 });
 
 function refuseOneCall() {
