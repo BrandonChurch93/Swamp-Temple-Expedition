@@ -40,6 +40,9 @@
 //    The engine turns them to the walker and draws them in the look of `messages.look`.
 // 9. Later, built by nobody now: a `BuiltModel` names the file of a built model. It will join the same
 //    list in the place of the stand-ins of its part, and the part's flag goes with them.
+// 10. Water that flies (a torrent, spray) is a `Particles`: one source as plain data, and no particle. The
+//    engine reckons where each particle is from the source and the tick alone (./particles.ts), so the
+//    same tick is the same picture and nothing is kept from one picture to the next.
 //
 // THE KEYS OF THE CONFIG A FOLDER READS. The page carries a cut of config/showcase.json and never the
 // whole file (addendum 005, rule 9). A folder whose code runs on the page names what it reads, in one file
@@ -327,8 +330,62 @@ export interface BuiltWater {
   pose: Pose;
 }
 
+/** The most particles one source may have in the air at once: `perSecond * lifeS` of a source is never over it. */
+export const PARTICLES_MOST = 512;
+
+/** The most particles all the sources of one list may have in the air at once. */
+export const PARTICLES_MOST_LIST = 2048;
+
+/**
+ * A source of particles (the lead's word of Dec 11, 2026, 3:20 AM MT, on the plan of n4070): water that flies,
+ * as a torrent out of a wall or spray where fast water meets standing water. It is plain data and holds no
+ * particle: the engine reckons each particle's place from these fields and the tick (./particles.ts,
+ * `particlesAt`), so the same source at the same tick is the same picture, alone or after any other tick, and
+ * nothing is kept between pictures (the rule a `WaterMark` stands on). It is built by code, never a stand-in.
+ * A particle is reckoned from the source as it is handed at this tick: a source whose pose or box moves carries
+ * the particles it has in the air with it.
+ */
+export interface Particles {
+  is: 'particles';
+  /** The id of its part (its row in parts/PARTS.json). */
+  part: string;
+  /** Its unit: a key of `units` in config/showcase.json. */
+  unit: string;
+  /** Always false: it is built, and `standInsOf` never gives it. */
+  standIn: false;
+  /** One source of a part in several ("left", "right"). Left out where the part is one source. */
+  piece?: string;
+  /**
+   * Where the source stands: the place its box is measured from, as every other thing of a list is placed.
+   * A source is placed and never turned (its turn is [0, 0, 0, 1]): its speed says where the water goes.
+   */
+  pose: Pose;
+  /** Where the particles are born: a box by its least and its greatest corner, in metres from the place of its pose, along the world's axes. */
+  box: { min: Vec3; max: Vec3 };
+  /** The speed each leaves with, in metres a second, in the world's frame. */
+  speed: Vec3;
+  /** How far a particle's own speed strays from `speed` on each axis, in metres a second: 0 or more. */
+  scatter: number;
+  /** How fast they are pulled down, in metres a second squared: 0 or more. */
+  pull: number;
+  /** How many are born a second: above zero. */
+  perSecond: number;
+  /** How long each is drawn, in seconds: above zero. */
+  lifeS: number;
+  /** The side of one particle, in metres: above zero. */
+  sizeM: number;
+  /** The name of the surface a look draws it in, as a made file names its materials ("foam", or the name the look's row of the torrents is found by). */
+  surface: string;
+  /** The seed its places are reckoned from: a whole number, the state's seed or one made of it. */
+  seed: number;
+  /** The tick of the fixed clock at which the source began: a whole number, 0 or more. Before it nothing is drawn. */
+  bornTick: number;
+  /** A height in metres, in the world's frame, under which a particle is not drawn (the water it falls into). Left out, none. */
+  floorYM?: number;
+}
+
 /** One thing to draw. */
-export type DrawThing = StandIn | Words | BuiltModel | BuiltWater;
+export type DrawThing = StandIn | Words | BuiltModel | BuiltWater | Particles;
 
 /** What stands in the world at a tick, as far as one folder knows. */
 export type DrawList = readonly DrawThing[];
@@ -423,6 +480,11 @@ export function waterSheetsOf(list: DrawList): WaterSheet[] {
   return list.filter((thing): thing is WaterSheet => thing.is === 'water' || (thing.is === 'standin' && thing.shape?.kind === 'water'));
 }
 
+/** Every source of particles of a list: the one place the drawer, info() and the checks take them from. */
+export function particlesOf(list: DrawList): Particles[] {
+  return list.filter((thing): thing is Particles => thing.is === 'particles');
+}
+
 /**
  * The same sheet as built: its part, unit, piece, shape and pose as they stand, the flag false. It refuses a
  * stand-in whose shape is no water, in words: nothing but a sheet of water is built this way.
@@ -482,6 +544,35 @@ function shapeFaults(shape: StandInShape | undefined): string[] {
   }
 }
 
+const three = (v: unknown): v is Vec3 => Array.isArray(v) && v.length === 3 && finite(v);
+const notUnder = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+
+/** What is wrong with a source of particles, in words; empty where nothing is. */
+function particlesFaults(thing: Particles): string[] {
+  const faults: string[] = [];
+  if (thing.standIn !== false) faults.push('it is a source of particles and carries the flag of a stand-in');
+  const poseWrong = poseFaults(thing.pose);
+  faults.push(...poseWrong);
+  if (!poseWrong.length && (thing.pose.q[0] !== 0 || thing.pose.q[1] !== 0 || thing.pose.q[2] !== 0 || thing.pose.q[3] !== 1)) faults.push('it is turned: a source of particles is placed and never turned');
+  const box = thing.box as { min?: unknown; max?: unknown } | undefined;
+  if (!box || !three(box.min) || !three(box.max)) faults.push('the box its particles are born in is not two corners of three numbers');
+  else if (box.min.some((least, axis) => least > (box.max as Vec3)[axis])) faults.push('the least corner of its box lies over the greatest');
+  if (!three(thing.speed)) faults.push('its speed is not three numbers');
+  if (!notUnder(thing.scatter)) faults.push('its scatter is not a number, 0 or more');
+  if (!notUnder(thing.pull)) faults.push('its pull is not a number, 0 or more');
+  if (!positive(thing.perSecond)) faults.push('how many are born a second is not a number above zero');
+  if (!positive(thing.lifeS)) faults.push('the life of a particle is not a number above zero');
+  if (!positive(thing.sizeM)) faults.push('the size of a particle is not a number above zero');
+  if (!named(thing.surface)) faults.push('it names no surface');
+  if (!Number.isInteger(thing.seed)) faults.push('its seed is not a whole number');
+  if (!Number.isInteger(thing.bornTick) || thing.bornTick < 0) faults.push('the tick it began at is not a whole number, 0 or more');
+  if (thing.floorYM !== undefined && !(typeof thing.floorYM === 'number' && Number.isFinite(thing.floorYM))) faults.push('the height under which its particles are not drawn is not a number');
+  if (positive(thing.perSecond) && positive(thing.lifeS) && thing.perSecond * thing.lifeS > PARTICLES_MOST) {
+    faults.push(`it has ${thing.perSecond * thing.lifeS} particles in the air at once, over the ${PARTICLES_MOST} a source may have`);
+  }
+  return faults;
+}
+
 /** True where `files` is what a built model may hand in beside its file: a record with a path under every name it holds. */
 function filesByTier(files: unknown): boolean {
   if (files === null || typeof files !== 'object' || Array.isArray(files)) return false;
@@ -495,6 +586,7 @@ function filesByTier(files: unknown): boolean {
 export function faultsOf(list: DrawList, units: readonly string[]): string[] {
   const faults: string[] = [];
   const seen = new Set<string>();
+  let inTheAir = 0;
   list.forEach((thing, i) => {
     const say = (text: string) => faults.push(`thing ${i}${thing && named((thing as { part?: string }).part) ? ` (${(thing as { part: string }).part})` : ''}: ${text}`);
     if (!thing || typeof thing !== 'object') return say('it is not a thing to draw');
@@ -510,9 +602,17 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
       }
       return undefined;
     }
-    if (thing.is !== 'standin' && thing.is !== 'model' && thing.is !== 'water') return say(`"${String((thing as { is?: unknown }).is)}" is not a kind of thing of the contract`);
+    if (thing.is !== 'standin' && thing.is !== 'model' && thing.is !== 'water' && thing.is !== 'particles') return say(`"${String((thing as { is?: unknown }).is)}" is not a kind of thing of the contract`);
     if (!named(thing.part)) say('it names no part');
     if (thing.piece !== undefined && !named(thing.piece)) say('its piece has an empty name');
+    if (thing.is === 'particles') {
+      const key = `${thing.part}\u0000${thing.piece ?? ''}`;
+      if (seen.has(key)) say(`the part and piece "${thing.part}"${thing.piece ? ` / "${thing.piece}"` : ''} stand twice in the list`);
+      seen.add(key);
+      particlesFaults(thing).forEach(say);
+      inTheAir += positive(thing.perSecond) && positive(thing.lifeS) ? thing.perSecond * thing.lifeS : 0;
+      return undefined;
+    }
     if (thing.is === 'model' && thing.node !== undefined && !named(thing.node)) say('its node has an empty name');
     if (thing.is === 'model' && thing.node !== undefined && thing.bones !== undefined) say('it names a node and bones: a thing names one of the two');
     const key = `${thing.part}\u0000${thing.piece ?? ''}`;
@@ -533,5 +633,6 @@ export function faultsOf(list: DrawList, units: readonly string[]): string[] {
     }
     return undefined;
   });
+  if (inTheAir > PARTICLES_MOST_LIST) faults.push(`the sources of particles of the list have ${inTheAir} in the air at once, over the ${PARTICLES_MOST_LIST} a list may have`);
   return faults;
 }

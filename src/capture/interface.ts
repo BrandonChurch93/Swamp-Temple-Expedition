@@ -206,6 +206,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         rigGreyShare01: config.engine.standInRigGreyShare01,
         roundSides: config.engine.standInRoundSidesCount,
         ...(wordsOff ? {} : { words: wordsNumbers(config.engine, config.clock.tickHz) }),
+        // The ticks of a second: where the particles of a source are at a tick is reckoned by it (../core/particles.ts).
+        tickHz: config.clock.tickHz,
       // The drawer's last argument: it asks the page's tier by its name each time it lays the list, and draws a thing from the file it names for that tier.
       }, new ModelsDrawer(new URL('.', window.location.href).href, async (address) => {
         // A model's file is a file of the site itself, read once.
@@ -506,8 +508,9 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // A part that is built is in the list as a stand-in is: `standIn` says whether a stand-in of it is drawn, a stand-in piece
     // or a built model that carries the stand-in flag (src/core/standins.ts, partsOfList), `models` how many built models the list names of it,
     // `sheets` how many built sheets of water (src/core/draw.ts, BuiltWater): each of the two is told where the list names one and left out where it names none.
+    // `sources` how many sources of particles (src/core/draw.ts, Particles), told and left out the same way.
     return found
-      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: found.pieces > 0 || found.flaggedModels > 0, ...(found.models > 0 ? { models: found.models } : {}), ...(found.sheets > 0 ? { sheets: found.sheets } : {}), ...pixels }
+      ? { id: partAsked, inList: true, unit: found.unit, pieces: found.pieces, standIn: found.pieces > 0 || found.flaggedModels > 0, ...(found.models > 0 ? { models: found.models } : {}), ...(found.sheets > 0 ? { sheets: found.sheets } : {}), ...(found.sources ? { sources: found.sources } : {}), ...pixels }
       : { id: partAsked, inList: false, why: 'The list the picture is drawn from holds no stand-in and no built model of this part at this tick.', ...pixels };
   };
 
