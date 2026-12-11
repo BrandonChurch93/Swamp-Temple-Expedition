@@ -1,0 +1,32 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-11 02:19:03 AM MT
+HEAD: 706ca7c4db3ecd471f13d3cfc07010884027cceb (branch agent/roomwater-door-rolls); git status --short: 0 lines
+COMMAND: time npx vitest run src/walk/play.test.ts src/walk/copy.test.ts src/walk/handing-in.test.ts src/walk/ids.test.ts src/walk/config-paths.test.ts tests/core/config-paths.test.ts tests/tools/gate-phase4.test.mjs tests/tools/test-builds.test.mjs --reporter=default
+----
+
+ RUN  v4.1.12 /home/user/workspace/escape-record
+
+ ✓  others  src/walk/ids.test.ts (13 tests) 432ms
+ ✓  others  src/walk/handing-in.test.ts (6 tests) 242ms
+ ✓  others  tests/tools/gate-phase4.test.mjs (50 tests) 1811ms
+ ✓  others  src/walk/play.test.ts (9 tests) 1337ms
+     ✓ the report holds the state it ended in, whole, and how long the take ran; the command reads a file and names the stand-in  748ms
+ ✓  others  tests/core/config-paths.test.ts (5 tests) 379ms
+     ✓ the repo as it stands: the cut the page carries makes the walk the same state as the whole config does  360ms
+ ✓  others  tests/tools/test-builds.test.mjs (6 tests) 40ms
+ ✓  others  src/walk/copy.test.ts (7 tests) 1757ms
+     ✓ goes stale when a cue is moved to another row, whichever row and whichever cue  1398ms
+ ✓  others  src/walk/config-paths.test.ts (5 tests) 2977ms
+     ✓ are each read: with any one path taken out, the walk fails or makes another world  2800ms
+
+ Test Files  8 passed (8)
+      Tests  101 passed (101)
+   Start at  09:19:03
+   Duration  5.62s (transform 1.52s, setup 0ms, import 3.83s, tests 8.97s, environment 1ms)
+
+
+real	0m6.346s
+user	0m15.918s
+sys	0m2.046s
+----
+RC: 0

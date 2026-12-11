@@ -1,0 +1,24 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-11 02:18:44 AM MT
+HEAD: 706ca7c4db3ecd471f13d3cfc07010884027cceb (branch agent/roomwater-door-rolls); git status --short: 0 lines
+COMMAND: time npx vitest run src/walk/doorrolls.test.ts --reporter=default
+----
+
+ RUN  v4.1.12 /home/user/workspace/escape-record
+
+ ✓  others  src/walk/doorrolls.test.ts (5 tests) 16677ms
+     ✓ played twice, what is held is the same  1807ms
+     ✓ a broken copy of the door fails: a door that never moves, a door that stands aside until he has left the log run, a door that moves back  5948ms
+     ✓ a broken copy of the walker fails as at the round door: a step short he never comes through, set back he was caught, standing a tick his feet stood  4837ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:18:45
+   Duration  17.98s (transform 596ms, setup 0ms, import 1.14s, tests 16.68s, environment 0ms)
+
+
+real	0m18.742s
+user	0m23.719s
+sys	0m0.918s
+----
+RC: 0

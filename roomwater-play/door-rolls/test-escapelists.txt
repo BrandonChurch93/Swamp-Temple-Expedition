@@ -1,0 +1,23 @@
+WHO: room waters' builder (/root/room_waters_builder)
+WHEN: 2026-12-11 02:17:09 AM MT
+HEAD: 706ca7c4db3ecd471f13d3cfc07010884027cceb (branch agent/roomwater-door-rolls); git status --short: 0 lines
+COMMAND: time npx vitest run src/walk/escapelists.test.ts --reporter=default
+----
+
+ RUN  v4.1.12 /home/user/workspace/escape-record
+
+ ✓  others  src/walk/escapelists.test.ts (11 tests) 86443ms
+     ✓ made twice, the lists are the same  10763ms
+     ✓ a broken copy of a list fails: a standing walker never caught, a tick long or held to another room; a moving walker caught, stopped, standing or a step short  7827ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  09:17:10
+   Duration  87.83s (transform 621ms, setup 0ms, import 1.22s, tests 86.44s, environment 0ms)
+
+
+real	1m28.768s
+user	1m41.115s
+sys	0m1.689s
+----
+RC: 0
