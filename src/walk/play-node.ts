@@ -10,7 +10,8 @@ import { logRunOf } from './logline.ts';
 import { logLists, logRunVerdictOf, logVerdictOf, logWorldOf, type LogList, type LogRunVerdict, type LogVerdict } from './loglists.ts';
 import type { InputList } from './inputs.ts';
 import { linesOf, playList, readList, reportOf, takeOf } from './play.ts';
-import { personFollows, personLines, slowLines, slowPersonFollows, type DeviceCall, type PersonLacks, type PersonRun, type SlowRun } from './person.ts';
+export { PERSON_PAGE } from './person.ts';
+import { personFollows, personLines, slowLines, slowPersonFollows, type DeviceCall, type PersonLacks, type PersonRun, type PersonWay, type SlowRun } from './person.ts';
 import { setBackLists, verdictOf, type SetBackList, type SetBackVerdict } from './setbacklists.ts';
 import { readWalkSources } from './sources-node.ts';
 import { makeWorld, stillInputs } from './state.ts';
@@ -194,7 +195,7 @@ export function wholeListFileOf(root: string): string {
  * of the desktop's own device. Then the same follower beside each set-back list and each escape list, with a
  * second's standing after its end. `lacks` makes a broken copy of the person.
  */
-export function runPerson(root: string, file: string, lacks: PersonLacks = {}, withLists = true): { run: PersonRun; lines: string[]; inputsSha256: string; lists: PersonListVerdict[]; verdict: 'PASS' | 'FAIL' } {
+export function runPerson(root: string, file: string, lacks: PersonLacks & PersonWay = {}, withLists = true): { run: PersonRun; lines: string[]; inputsSha256: string; lists: PersonListVerdict[]; verdict: 'PASS' | 'FAIL' } {
   const world = escapeWorld(root);
   const bytes = readFileSync(resolve(root, file));
   const list = readList(JSON.parse(bytes.toString('utf8')));
@@ -242,17 +243,17 @@ export interface PersonTick {
 }
 
 /**
- * The follower beside the whole take, tick by tick, for a page (./person-page.mjs): every thing he does at the
+ * The follower beside the whole take, tick by tick, for a page (tests/walk/person-page.mjs): every thing he does at the
  * device, in its order, and the state it brings his walker to here, by node. A page driven with the same keys and
  * mouse is held against it.
  */
-export function personCallsOf(root: string, file: string): { seed: number; preset: string; inputsSha256: string; run: PersonRun; lines: string[]; ticks: PersonTick[] } {
+export function personCallsOf(root: string, file: string, way: PersonWay = {}): { seed: number; preset: string; inputsSha256: string; run: PersonRun; lines: string[]; ticks: PersonTick[] } {
   const world = escapeWorld(root);
   const bytes = readFileSync(resolve(root, file));
   const list = readList(JSON.parse(bytes.toString('utf8')));
   const played = playList(world, list);
   const ticks: PersonTick[] = [];
-  const run = personFollows(world, played.state.seed, list.preset, played.inputs, {}, (_take, his, _given, _hisInputs, calls) => {
+  const run = personFollows(world, played.state.seed, list.preset, played.inputs, way, (_take, his, _given, _hisInputs, calls) => {
     const w = his.state.walker;
     ticks.push({ calls, at: w.table.at, feet: [w.feet[0], w.feet[1], w.feet[2]], yawDeg: w.rig.yawDeg });
   });

@@ -1,10 +1,15 @@
-// A person at the desktop on a page of the built site (./person.ts, ./play-node.ts personCallsOf): the follower's
+// A person at the desktop on a page of the built site (src/walk/person.ts, src/walk/play-node.ts personCallsOf): the follower's
 // keys, mouse, wheel and buttons of every tick are sent to the page as the browser's own key and mouse events;
 // the page's own desktop device (src/capture/desktop.ts) makes the inputs of them; the page is the built site
 // (dist/) in capture mode, whose clock this steps a tick at a time (window.showcase.step); and after every tick
 // the page's state is read by code (window.showcase.state) and held against the state the same keys and mouse
 // brought the walker to by node. It ends 0 when the page's walker stood where node's stood at every tick read and
 // ended in the take's last state.
+// By keys (person.run.pointer, src/walk/person.ts PersonWay): the window is the page he keeps his pointer on, the pointer
+// is laid in its middle and goes nowhere but where his moves carry it; a move that would leave the window is a
+// fault and ends the run: nothing goes round the edge.
+// It lies here and not in src/walk, whose files load with no drawing and read no page (src/walk/ids.test.ts):
+// this one drives a browser. npm run walk -- --person --page (src/walk/run-walk.mjs) runs it.
 // No picture is taken and none is opened; nothing is drawn to a file. It is a proof of the stepped clock: the
 // live clock is not proved here.
 import { execSync } from 'node:child_process';
@@ -16,7 +21,8 @@ import { serveDist } from '../../tools/lib/serve.mjs';
 const stamp = () => Number(process.hrtime.bigint() / 1000000n);
 
 /** The window: the page's picture fills it, so that the mouse is over the picture wherever it is in the window. */
-export const PAGE_SIZE = Object.freeze({ width: 800, height: 450 });
+export const ROUND_PAGE_SIZE = Object.freeze({ width: 800, height: 450 });
+export const PAGE_SIZE = ROUND_PAGE_SIZE;
 const BUTTON_NAME = { 0: 'left', 1: 'middle', 2: 'right' };
 /** How far the page's walker may stand from node's, in metres and in degrees: the same sums on the same numbers. */
 const SAME = 1e-6;
@@ -29,9 +35,11 @@ export async function drivePage({ root, person, say, upTo = person.ticks.length,
   const t0 = stamp();
   const served = await serveDist();
   const launched = await launchBrowser();
-  say(`BROWSER ${launched.kind} build ${launched.build}, version ${launched.browser.version()}; window ${PAGE_SIZE.width} by ${PAGE_SIZE.height}`);
+  const byKeys = person.run.pointer ?? null;
+  const PAGE_SIZE = byKeys ? { width: byKeys.page[0], height: byKeys.page[1] } : ROUND_PAGE_SIZE;
+  say(`BROWSER ${launched.kind} build ${launched.build}, version ${launched.browser.version()}; window ${PAGE_SIZE.width} by ${PAGE_SIZE.height}${byKeys ? '; by keys: the pointer stays in the window, nothing goes round its edge' : ''}`);
   say(`HEAD ${execSync('git rev-parse HEAD', { cwd: root }).toString().trim()}`);
-  const found = { ticks: 0, read: 0, differs: null, endedIn: null, wraps: 0, events: 0, pageErrors: [] };
+  const found = { ticks: 0, read: 0, differs: null, endedIn: null, wraps: 0, events: 0, pageErrors: [], pointer: byKeys ? { least: [PAGE_SIZE.width / 2, PAGE_SIZE.height / 2], most: [PAGE_SIZE.width / 2, PAGE_SIZE.height / 2], left: null } : null };
   try {
     const { context, page } = await openPage(launched.browser, PAGE_SIZE);
     context.setDefaultTimeout(600000);
@@ -56,7 +64,14 @@ export async function drivePage({ root, person, say, upTo = person.ticks.length,
     await page.mouse.move(mx, my);
     const move = async (dx, dy) => {
       let [nx, ny] = [mx + dx, my + dy];
-      if (nx < 0 || nx > W - 1 || ny < 0 || ny > H - 1) {
+      if (found.pointer) {
+        if (nx < 0 || nx > W - 1 || ny < 0 || ny > H - 1) {
+          found.pointer.left = { from: [mx, my], by: [dx, dy] };
+          throw new Error(`by keys: a move of ${dx}, ${dy} from ${mx}, ${my} would carry the pointer out of the window of ${W} by ${H}`);
+        }
+        found.pointer.least = [Math.min(found.pointer.least[0], nx), Math.min(found.pointer.least[1], ny)];
+        found.pointer.most = [Math.max(found.pointer.most[0], nx), Math.max(found.pointer.most[1], ny)];
+      } else if (nx < 0 || nx > W - 1 || ny < 0 || ny > H - 1) {
         if (nx > W - 1) nx = dx - 1;
         else if (nx < 0) nx = W + dx;
         if (ny > H - 1) ny = dy - 1;
@@ -98,6 +113,7 @@ export async function drivePage({ root, person, say, upTo = person.ticks.length,
     const seconds = (stamp() - t1) / 1000;
     say(`RAN ${found.ticks} ticks in ${seconds.toFixed(1)} s (${(found.ticks / seconds).toFixed(0)} a second); ${found.events} events; the state read ${found.read} times; the mouse went round the window's edge ${found.wraps} times; page errors ${found.pageErrors.length}`);
     for (const e of found.pageErrors.slice(0, 5)) say(`   page error: ${e}`);
+    if (found.pointer) say(`POINTER in the window of ${W} by ${H}: from ${found.pointer.least[0]} to ${found.pointer.most[0]} across, from ${found.pointer.least[1]} to ${found.pointer.most[1]} down; it never left the window.`);
     await context.close();
   } finally {
     await launched.browser.close();

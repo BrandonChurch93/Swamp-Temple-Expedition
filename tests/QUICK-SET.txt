@@ -135,6 +135,7 @@ tests/core/headset-quiet.test.ts
 tests/core/headset.test.ts
 tests/core/hint-tell-form.test.ts
 tests/core/hint-tell.test.ts
+tests/core/loading-first-frame.test.ts
 tests/core/loading.test.ts
 tests/core/look-gather.test.ts
 tests/core/look-keys.test.ts
