@@ -46,8 +46,33 @@ Build: 697 files, 354,444,302 bytes, lock check rc 0 (build-working-16818412d.tx
 W alone never brought him up in either run. Not tried as the freeing act: the mouse turned left, D, S.
 RECKONED from world/layout.json: the near mooring post (3.69 to 3.89 by 64.28 to 64.48) stands before the spot.
 
+## The packet's head (9ebc9653a46d672a27dee1a620725b76a4645480, working build), 8:21 to 9:13 PM MT
+
+Build: clean checkout, `npm run build -- --mode working` RC 0, 697 files, 354,447,121 bytes, lock check rc 0
+(build-working-9ebc9653a.txt); the sha256 list working-build-sha256-9ebc9653a.txt, its own sha256 4edc4da2...a7100.
+Frame: sandbox allow-scripts alone, 480 x 140. Every run RC 0. MEASURED but for the windows of ticks, which are RECKONED
+from the hand's place the page gave (the sum's hand lay 0.000 m from the page's hand).
+
+| The lead's list | Result | Raw |
+| --- | --- | --- |
+| 1. W from tick 22, yaw -5.03 (view untouched) | YES: landing.dock at tick 626, feet 3.199, -0.7, 64.395 | packet-9ebc9653a-w-tick22.txt |
+| 1. Its mirror, yaw +5.05 (the mouse 84 px left before W), W down at tick 24 | YES: landing.dock at tick 628, feet 2.997, -0.7, 64.352 | packet-9ebc9653a-w-tick22-mirror.txt |
+| 2. W from the first tick (tick 12), view untouched | YES: landing.dock at tick 628, feet 3.203, -0.7, 64.352 | packet-9ebc9653a-plain.txt |
+| 3. W from the boat's rest (tick 610, feet 3.1, -1.1, 67.611) | YES: landing.dock at tick 762, feet 3.389, -0.7, 64.33 | packet-9ebc9653a-w-rest.txt |
+| 4. Machete by keys alone | TAKEN at tick 738: arrows to yaw -74.0, head level, left click, hand 0.171 m from the grip | packet-9ebc9653a-plain.txt |
+| 4. Lantern by keys alone | TAKEN at tick 837: arrows to yaw -116.0, K to 66.0 degrees down, right click, hand 0.273 m from the grip | packet-9ebc9653a-plain.txt |
+| 4. The pointer after the one click | moved 0 times; no hand's key, no wheel before or between the takes but the wheel probe (E, 2 notches, R) that stood between them; it is moved after both takes in the harness since | packet-9ebc9653a-plain.txt |
+| 5. Full circle by ArrowLeft held | YES: 363.0 degrees in 242 ticks; again 361.5 in 241; 1.50 a tick | plain, w-rest |
+| 5. Pointer out below the frame, in again 200 px to the right | CHANGED by -24.00 degrees, both times (0.12 degrees a pixel of the way between) | plain, w-rest |
+| 5. Pointer out and in again at the same place | UNCHANGED | packet-9ebc9653a-w-rest.txt |
+| 6. Machete's window | 44.6 ticks of an arrow, 50.0 of I or K | packet-9ebc9653a-plain.txt |
+| 6. Lantern's window | 54.7 ticks of an arrow, 28.6 of I or K; not under six | packet-9ebc9653a-plain.txt |
+| 7. Counts, each of the four runs | page errors 0, failed requests 0, console errors 0, xr-spatial-tracking 0, 1 warning (silent world), 402 asked | all four |
+| 7. Loading line | shown 0.1 s after the page was asked for; hidden at ready and 0.5 s after | packet-9ebc9653a-plain.txt |
+
+In no run on this head was he held.
+
 ## Not run yet
 
-- The lead's list on the packet's head (n3841, n3843, n3857): it needs the four keys, which are not on main as of
-  7:49 PM MT (main 930c193f2). The harness for it is frame/frame6.mjs, mode `list`.
 - n3816 point 5 (the sandbox with allow-pointer-lock).
+- On the packet's head: the hint line's wait; the takes by E, Q and the wheel; the freeing acts (never needed).
