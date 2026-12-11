@@ -48,3 +48,4 @@ src/scenes/landing/boat-way.test.ts 47 s
 tests/core/ending.test.ts 45 s
 src/hands/order.test.ts 39 s
 tests/hands/reading.test.mjs UNKNOWN s (a page file of vitest.config.ts; no run of it measured yet)
+src/scenes/escape/gap.test.ts 52 s
