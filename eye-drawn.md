@@ -116,3 +116,17 @@ hold and tell. Line 4085 stays untouched.
 - The frame whose eyes are asked is drawn twice, as said above; a frame nobody asks about is drawn once, as
   before. What the second draw costs a test that asks: UNKNOWN in seconds; the emulator part ran in 5 min 2 s
   with it before this case was added.
+
+## The eye mend over main ca04403f6 (note n4004; written 12:55 AM MT, Dec 11)
+
+- agent/core-eye-drawn a7de5f846 merged with main ca04403f671c786cc5b647c1be7072403a68afd9 (batches 79 to 84 on
+  it): read by git merge-tree first, clean, tree 0ae8f0ba1f73ab97ae98a78a332d0c005eb6ecc2; then a local commit
+  56a37fc8c9a36e372af2ccbe1b19c676b9e91a55 with that very tree, not pushed (src/capture/interface.ts merged by
+  git).
+- MEASURED on 56a37fc8c: tsc 0 (red-green/E-main-1-tsc.txt); tests/core/page.test.mjs whole and alone, the
+  address's switch (catchup) absent as the file runs it: 83 of 83, 1,024.72 s, 12:37 to 12:54 AM MT, rc 0
+  (E-main-2-page-whole.txt).
+- Test files touched by the eye mend against that main: tests/core/eye-drawn.test.ts 38 lines in, none out (a
+  new file, six cases); tests/core/page.test.mjs 105 lines in, none out (two new cases at the end of the emulator
+  part). No line of an old case moves.
+- NOT RUN by me on 56a37fc8c: the quick set and tests/core by names (the deputy trials them on the same merge).

@@ -1,0 +1,9 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, agent/core-eye-on-main, HEAD 56a37fc8c9a36e372af2ccbe1b19c676b9e91a55
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 12:37:23 AM MT, Dec 11; ended 12:37:27 AM MT, Dec 11
+what: n4004: tsc on the eye mend merged with main ca04403f6
+command: npx tsc --noEmit
+rc 0
+--- output, raw ---
+--- end of output ---
