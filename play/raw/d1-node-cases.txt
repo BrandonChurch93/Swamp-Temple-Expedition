@@ -1,0 +1,78 @@
+WHO: tools_builder, 5:41:07 PM MT, Dec 10
+HEAD: 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a
+COMMAND: npx vitest run tests/tools/determinism-core.test.mjs
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/determinism-core.test.mjs [2m([22m[2m9 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 00:41:08
+[2m   Duration [22m 303ms[2m (transform 36ms, setup 0ms, import 53ms, tests 12ms, environment 0ms)[22m
+
+RC: 0
+
+WHO: tools_builder, 5:41:08 PM MT, Dec 10
+HEAD: 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a
+COMMAND: npx vitest run tests/tools/hostcheck.test.mjs
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/hostcheck.test.mjs [2m([22m[2m18 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 00:41:09
+[2m   Duration [22m 242ms[2m (transform 37ms, setup 0ms, import 57ms, tests 17ms, environment 0ms)[22m
+
+RC: 0
+
+WHO: tools_builder, 5:41:09 PM MT, Dec 10
+HEAD: 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a
+COMMAND: npx vitest run tests/tools/site-head.test.mjs
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/site-head.test.mjs [2m([22m[2m10 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 00:41:10
+[2m   Duration [22m 282ms[2m (transform 39ms, setup 0ms, import 56ms, tests 19ms, environment 0ms)[22m
+
+RC: 0
+
+WHO: tools_builder, 5:41:10 PM MT, Dec 10
+HEAD: 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a
+COMMAND: npx vitest run tests/tools/kept-take.test.mjs
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/kept-take.test.mjs [2m([22m[2m10 tests[22m[2m)[22m[33m 1563[2mms[22m[39m
+     [33m[2m✓[22m[39m writes a kept file from a whole take, finds the same take the same, and fails on a broken copy with both sides named [33m 386[2mms[22m[39m
+     [33m[2m✓[22m[39m neither writes nor compares a take that is not the whole take, and says what to run where no file is named or none is kept [33m 337[2mms[22m[39m
+     [33m[2m✓[22m[39m fails on a broken copy of the whole take before a page is opened: it names both sides, draws nothing and writes no record [33m 822[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 00:41:11
+[2m   Duration [22m 1.84s[2m (transform 78ms, setup 0ms, import 108ms, tests 1.56s, environment 0ms)[22m
+
+RC: 0
+
+WHO: tools_builder, 5:41:13 PM MT, Dec 10
+HEAD: 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a
+COMMAND: npx vitest run tests/tools/redraw-core.test.mjs
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt[39m
+
+ [32m✓[39m [30m[43m others [49m[39m tests/tools/redraw-core.test.mjs [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 00:41:14
+[2m   Duration [22m 232ms[2m (transform 33ms, setup 0ms, import 46ms, tests 9ms, environment 0ms)[22m
+
+RC: 0
+

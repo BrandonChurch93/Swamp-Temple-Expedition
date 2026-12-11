@@ -1,0 +1,81 @@
+MAIN, FIT TO PUBLISH: THE THREE TASKS OF n3779 AND THE FIVE LINES
+Time: 5:44 PM MT, Dec 10, 2026 (read from the clock). By /root/tools_builder.
+Main 45ff3d7122d8f5cf32d1cc6fbf56af880d97374a.
+Run in out/work/water-wt (sparse), branch agent/tools-play = main, nothing committed there. No page was opened.
+Raw logs (WHO, HEAD, COMMAND, RC): play/raw/ beside this paper.
+
+TASK 1. DETERMINISM AND HOSTCHECK ON MAIN, NO PAGE
+- npm run hostcheck: NOT RUN. tools/hostcheck.mjs has no way to leave out its step 3, a browser at a
+  local server and at the live address. Its steps 1 and 2 were run word for word by a scratch
+  (play/raw/site-only.mjs.txt) with tools/lib/hostcheck-core.mjs: a clean npm run build, dist/ measured.
+  MEASURED, play/raw/h1-site-only.txt, RC 0:
+    build        pass
+    site.total   697 files, 354,428,027 bytes (338.009 MB) of budgets.site.totalMb 400
+    site.largest models/boardwalk/swamp-trunk-bark.colour.png, 9,158,698 bytes (8.734 MB); none over 10
+    site.firstLoad 8 files, 3,787,679 bytes (3.612 MB) of 25 (counted from files, not measured in a browser)
+    site.packs   no sound pack in dist/: a silent world; the tool reads that as no failure
+    xr.local, xr.live  UNKNOWN (NOT RUN)
+  Last line: "hostcheck (steps 1 and 2 alone, by a scratch): green: the clean build fits budgets.site and
+  repo.hostedFileMaxMb; the headset feature at the live address is UNKNOWN; that result is recorded and
+  does not pass: the one that counts is measured at delivery (npm run hostcheck -- --delivery)"
+- npm run determinism: NOT RUN. It is page draws from start to end (fresh browser processes).
+  tests/tools/determinism.test.mjs: NOT RUN (it spawns the tool with a page once dist/ is there).
+  Node cases in its place, each file alone, MEASURED, play/raw/d1-node-cases.txt, each RC 0:
+    determinism-core 9 of 9; hostcheck 18 of 18; site-head 10 of 10; kept-take 10 of 10; redraw-core 7 of 7.
+  Last line of the determinism-core case: "Tests  9 passed (9)", RC: 0.
+- tsc: RC 0 (play/raw/t1-tsc.txt).
+- FIT TO PUBLISH IN THE PLAIN WAY: by the site's own lines YES (the build is green and fits every budget).
+  What a publish from the repo alone gives is SILENT: the sound packs are not in the repo (kit/05, line 268:
+  the live address is deployed from the lead's workspace so that it carries them).
+  UNKNOWN: whether the hosting's own check takes 697 files / 338 MB; the headset feature at the live
+  address; whether two draws of a frame agree (determinism of drawn frames).
+- To build in a sparse tree I laid, untracked and ignored: public/ (hard links to the main clone's files),
+  references/approved, and 81 symlinks in node_modules. Two earlier builds failed for my tree's lacks,
+  not main's (out/work/play/h0-build-raw.txt, not pushed: overwritten by the last failing try).
+
+TASK 2. THE COUNT AND kit/PROGRESS-archive.md
+- read_after_compaction.py is not in main's tree (git ls-tree) and not on my machine (find): what its own
+  lines count is UNKNOWN to me. By the rule's text (kit/addenda/007, Part A, rules 2 and 3) the count is of
+  the named sections of kit/PROGRESS.md and the lead's notes, "these and nothing more": a file
+  kit/PROGRESS-archive.md is not among them and would not count. Whether the script globs PROGRESS* is UNKNOWN.
+- A caveat for moving lines (MEASURED by reading): tools/lib/gate-core.mjs reads kit/PROGRESS.md by that one
+  path (line 703) and searches its sections for logged lines (lines 103, 237, 307-323, 355, 412, 419, 447,
+  458, 495, 628, 648, 654, 667, 1061). A line moved whole to the archive is no longer found: those gate lines
+  would then read fail or not there. status-check, working-review, judged, clock and hostcheck's live
+  address read kit/PROGRESS.md alone too.
+
+TASK 3. CHECKS OF MINE THAT ARE RED FOR A STAND-IN THAT WORKS (named only; nothing loosened)
+ a. The gate, the stop's line "no stand-in is left in the look-sample unit or shows in anything the stop
+    shows" (gate-core.mjs 1042-1063): fails where a row of that unit, or a row with the stop's mark, reads
+    stand-in.
+ b. The gate, the comparison images (gate-core.mjs 798-799): a kept still that its record says is of a
+    stand-in, or that does not say, is named and the line does not pass.
+ c. The gate, the walk lines (gate-core.mjs 511-512, 543): reports played on a stand-in world read "not
+    there"; the exit is never 0 then.
+ d. The scenes' check of parts.json (tests/scenes/checks.ts, partsFaults; its water rows are mine, W3):
+    red for a stand-in that is drawn and has no row (line 286), for a row never drawn (284), for a solid
+    of the layout drawn no time or twice (200), and for a row that reads built over a thing drawn as a
+    stand-in (273, 275). A stand-in WITH its row reading stand-in, made by stand-in, is green.
+ e. npm run parts: red for a unit's folder with no parts.json in it and for an id named twice. Not red for
+    a stand-in row. Its hash term (relabel) fails nothing.
+    On my sparse tree it ends RC 1 with 2 faults (play/raw/p1-parts.txt): two ended rows of roots, "no kept
+    record lists the stand-ins of roots". The kept records lie under out/, which my sparse tree leaves out:
+    my tree's lack. On a whole tree: UNKNOWN to me (NOT RUN there).
+ f. hostcheck: red for any hosted file over 10 MB and for a site over 400 MB (62 MB are left); with
+    --delivery red until the headset feature is measured allowed at the live address.
+ Not red, says only: the still's STAND-IN sentence; the status attachment's "(STAND-IN: ...)" word.
+ The gate's line "every part registered" passes with rows that read stand-in (gate-core.mjs 551-562).
+
+THE FIVE LINES: WHAT IN MY AREA STILL STOPS A PERSON PLAYING FROM LANDING TO ESCAPE AT THE LIVE ADDRESS
+ 1. The live address serves the publish of Dec 4, 2026, 3:57 PM MT, from commit 947dc1b9 (STATED, kit/
+    PROGRESS.md line 19), not main 45ff3d712: nothing newer plays there until the lead publishes.
+ 2. No tool of mine has shown main's build played from landing to escape: every tool that plays it opens a
+    page, and a page run is barred on my machine. Whether it plays through: UNKNOWN.
+ 3. The headset feature (xr-spatial-tracking) at the live address: UNKNOWN (hostcheck step 3 NOT RUN).
+ 4. A build from the repo alone is silent (no sound pack in dist/); with sound it must go out from the
+    lead's workspace. Whether the hosting takes 697 files / 338 MB: UNKNOWN.
+ 5. Nothing in my tools stops play itself. What they stop is marking: the gate reads a stand-in as not
+    there or fail (task 3, a to c). That is the lead's to rule; nothing was loosened.
+
+AN OFFER, NOT BUILT: a flag for tools/hostcheck.mjs that runs steps 1 and 2 alone and says xr UNKNOWN (what
+the scratch did), so "hostcheck, no page" is one command with a record. On the deputy's word only.

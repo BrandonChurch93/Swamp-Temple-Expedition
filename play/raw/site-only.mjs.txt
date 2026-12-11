@@ -1,0 +1,52 @@
+// A scratch of tools_builder (n3779, Dec 10), not a tool of the repo: steps 1 and 2 of tools/hostcheck.mjs, word for word
+// (the clean build; the site measured from dist/ by tools/lib/hostcheck-core.mjs). Step 3 (the headset feature read by a
+// browser at a local server and at the live address) is LEFT OUT: a page run on this machine is barred. Writes nothing
+// but what the build writes (dist/). Run from the tree's root: node ../play/site-only.mjs
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const root = process.cwd();
+const lib = (name) => import(pathToFileURL(`${root}/tools/lib/${name}`).href);
+const { readConfig } = await lib('config.mjs');
+const { FAIL, PASS, buildCall, hostcheckEnd, hostcheckSettings, siteLines, xrLine } = await lib('hostcheck-core.mjs');
+const settings = hostcheckSettings(readConfig());
+const dist = `${root}/dist`;
+const call = buildCall(undefined);
+let built;
+rmSync(dist, { recursive: true, force: true });
+try {
+  execFileSync('npm', call.args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
+  built = { ok: true, text: `${call.text}, into an emptied dist/, ended with 0` };
+} catch (error) {
+  built = { ok: false, text: `${call.text} failed (${error.status}): ${String(error.stderr || error.stdout || error.message).trim().split('\n').slice(-3).join(' | ')}` };
+}
+const lines = [{ id: 'build', result: built.ok && existsSync(`${dist}/index.html`) ? PASS : FAIL, text: built.ok && !existsSync(`${dist}/index.html`) ? 'dist/ holds no index.html' : built.text }];
+const files = [];
+const walk = (dir, under) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+    if (entry.isDirectory()) walk(`${dir}/${entry.name}`, `${under}${entry.name}/`);
+    else files.push({ path: `${under}${entry.name}`, bytes: statSync(`${dir}/${entry.name}`).size });
+  }
+};
+if (existsSync(dist)) walk(dist, '');
+const sounds = files.filter((f) => f.path.startsWith('audio/') && /\.(mp3|ogg|m4a|wav|opus|webm)$/.test(f.path));
+const indexes = files.filter((f) => f.path.startsWith('audio/') && f.path.endsWith('.json')).map((f) => { try { return JSON.parse(readFileSync(`${dist}/${f.path}`, 'utf8')); } catch { return null; } }).filter(Boolean);
+const countIn = (name) => {
+  for (const index of indexes) {
+    const packs = Array.isArray(index.packs) ? index.packs : index.packs && typeof index.packs === 'object' ? Object.entries(index.packs).map(([file, body]) => ({ file, ...body })) : [];
+    const hit = packs.find((p) => typeof p.file === 'string' && name.endsWith(p.file.split('/').pop()));
+    if (hit && (Array.isArray(hit.sounds) || (hit.sounds && typeof hit.sounds === 'object'))) return Array.isArray(hit.sounds) ? hit.sounds.length : Object.keys(hit.sounds).length;
+  }
+  return null;
+};
+const site = siteLines({ settings, files, read: (path) => readFileSync(`${dist}/${path}`, 'utf8'), packs: sounds.map((f) => ({ path: f.path, sounds: countIn(f.path) })) });
+lines.push(...site);
+const barred = { why: 'NOT RUN: a page run on this machine is barred (n3779); no browser was started' };
+const liveLine = { ...xrLine({ settings, at: 'the live address', seen: barred }), id: 'xr.live' };
+lines.push({ ...xrLine({ settings, at: 'a local server of this machine', seen: barred }), id: 'xr.local' }, liveLine);
+const end = hostcheckEnd({ site: [lines[0], ...site], live: liveLine, delivery: false });
+for (const l of lines) console.log(`${l.result.padEnd(7)} ${l.id}: ${l.text}`);
+console.log(`hostcheck (steps 1 and 2 alone, by a scratch): ${end.text}`);
+const top = [...files].sort((a, b) => b.bytes - a.bytes).slice(0, 8);
+console.log('the eight largest files: ' + top.map((f) => `${f.path} ${f.bytes}`).join('; '));
+process.exit(end.green ? 0 : 1);
