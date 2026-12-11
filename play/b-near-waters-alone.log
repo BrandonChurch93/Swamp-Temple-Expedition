@@ -1,0 +1,10 @@
+WHO scenes_near_builder
+HEAD 355b8a03688f704f273f5189cdee3ef59cc3345e (agent/scenes-near-waters)
+COMMAND npx vitest run --maxWorkers=2 tests/scenes/near-waters.test.ts (alone)
+Fri Dec 11 02:16:08 MST 2026
+ ✓  others  tests/scenes/near-waters.test.ts (16 tests) 413ms
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Duration  1.98s (transform 625ms, setup 0ms, import 1.39s, tests 413ms, environment 0ms)
+RC 0
+WALL 3.5 s
