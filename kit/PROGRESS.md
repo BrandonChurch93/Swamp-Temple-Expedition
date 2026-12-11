@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch133 is on `main`; batch134 is not cut.
+- Open step: batches: batch134 is on `main`; batch135 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -3188,6 +3188,11 @@ none
 - Dec 11, 2026, 10:47 AM MT: Recorded: Decisions lines for batch 131 (one added case in the page file) and batch 132 (take messages within messages.takeWithinM, ASK 27).
 - Dec 11, 2026, 11:06 AM MT: Landed, by addendum 019: batch 133, agent/roomwater-escape-record-5 cfd9740ae merged into main: room waters' record of the escape test on main 7f69d6411: 37 of 37 lists, kept under out/keep/phase-4
 - Dec 11, 2026, 11:29 AM MT: Recorded: Brandon's words of Dec 11, 10:38 AM MT (Notes); quality hours' limit 108.0 by the clock's command, no time added, clock resting; sound placeholders' terms; term 3 of ASK 27 (Decisions).
+- Dec 11, 2026, 2:43 PM MT: Landed, by addendum 019: batch 134, agent/scenes-near-band 98357acf5 merged into main: near's mend of the platform check's findings: start panel and button styled, bounded; P row in the second column; eight page cases
+- Dec 11, 2026, 2:44 PM MT: Fault 89: sound's: a removal without an ask: test folders by the pattern /tmp/sound-test-*, 27,799 folders, 11.8 GB, as STATED; the command as run UNKNOWN; what else it matched UNKNOWN.
+- Dec 11, 2026, 2:44 PM MT: Fault 90: tools': a test's deliberate break started a real git fetch of the public repository, a 126.7 MB pack, as STATED; disk fell to 528 MB; pack and refs kept, no prune.
+- Dec 11, 2026, 2:44 PM MT: Removed, lead's word 1:43 PM: seven old candidates' folders on the memory disk (pub-src-4ff7a64e6, six swamp-site), 3,038 MB freed there; the lead unlinked five dead links in the lead measures folder, freed nothing.
+- Dec 11, 2026, 2:44 PM MT: Moved, lead's word 2:01 PM: the browsers' cache /home/user/.cache/ms-playwright to the memory disk behind a link, 419 MB freed; after a restart remove the dead link and run npx playwright-core install chromium.
 
 ## From planning (Dec 1, 2026)
 
