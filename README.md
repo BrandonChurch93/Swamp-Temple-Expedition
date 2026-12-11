@@ -57,6 +57,7 @@ The page lists the same lines (`src/capture/desktop.ts`, `DESKTOP_KEYS`); H show
 | Mouse | Looks: turns the walker and tilts the head. |
 | W A S D, or the Up and Down arrows | Walk: forward, left, back, right, from where the walker faces (the arrows: forward and back). |
 | Left and Right arrows, held | Turn the walker to the left and to the right, as the mouse does: all the way round, where the mouse cannot. |
+| I and K, held | Tilt the head up and down, as the mouse does, between the same stops. |
 | Shift, held | Run. |
 | C, held | Lowers the head, so that it can go under the water. |
 | Left mouse button | Closes the main hand on what it is at, and opens it at the next press: a press grabs, uses or lets go. |
