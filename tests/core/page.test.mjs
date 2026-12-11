@@ -2077,8 +2077,10 @@ part('world.look', 'the world on the page', () => {
     // A part is drawn as stand-in pieces, as built models or as built sheets of water (src/core/draw.ts, BuiltWater): the record tells each, and one of them holds it
     // (the deputy's note n4089 of Dec 11, 2026, 3:47 AM MT: the first row of the landing's rows became a built sheet, which is neither a piece nor a model).
     expect(listed.pieces + (listed.models ?? 0) + (listed.sheets ?? 0)).toBeGreaterThan(0);
-    // Which kind the still holds for this row is pinned by the register's own row, so that the sum above cannot hide an empty part: a row that is built by code
-    // is a sheet of water, told as sheets and as no piece and no model; every other row is told as no sheet, and then pieces and models hold it by themselves.
+    // Which kind the still holds for this row is pinned by the register's own row, so that the sum above cannot hide an empty part: the row asked for here, the
+    // first row of the first unit the register gives a view (the landing's today), is a sheet of water where the register reads it built by code, told as sheets and as no piece and no model; where it reads
+    // otherwise it is told as no sheet, and then pieces and models hold it by themselves. Not every row built by code is water (the lead's word of Dec 11, 2026,
+    // 4:03 AM MT): this pin speaks of the one row this case asks for, and of no other.
     const builtByCode = rows[0].state === 'built' && rows[0].madeOf?.by === 'code';
     if (builtByCode) {
       expect(listed.sheets).toBeGreaterThan(0);
