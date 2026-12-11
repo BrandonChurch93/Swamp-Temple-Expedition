@@ -1,0 +1,38 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/flooded/made.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 3807[2mms[22m[39m
+     [32m✓[39m draws each thing that a made file is handed in for once, as that file and as no stand-in, where the bake built it[32m 9[2mms[22m[39m
+     [32m✓[39m fails on a broken copy: a made shape left out, drawn twice, drawn grey beside its file, turned, from another file, and one not handed in[32m 9[2mms[22m[39m
+     [32m✓[39m moves a made shape as the state moves its thing: the far door down by the layout's travel once it is sunk, every one down with the temple[32m 13[2mms[22m[39m
+     [33m[2m✓[22m[39m has each made file of both sets beside its table, byte for byte, and a table with another length or a changed byte is caught [33m 1042[2mms[22m[39m
+     [32m✓[39m reads the table the config names (`units.<unit>.build.models`), and a table read from another place is caught[32m 2[2mms[22m[39m
+     [33m[2m✓[22m[39m holds every file of both sets in its own thing's box of the layout, with no pose, wearing only surfaces the look holds [33m 1885[2mms[22m[39m
+     [33m[2m✓[22m[39m lets a thing leave its box only over the walker: below `leavesOverEyeM` over his eye the ledge keeps its clear width, measured from the layout [33m 775[2mms[22m[39m
+[31m     [31m×[31m keeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught[39m[32m 31[2mms[22m[39m
+     [32m✓[39m flags each made file whose row reads stand-in and no made file of a row that reads built, at rest and with the far door sunk; a row whose word is turned turns the flag[32m 8[2mms[22m[39m
+     [32m✓[39m calls a flag that does not match its row a fault, both ways: a made file that carries the flag while its row reads built, and one that carries none while its row reads stand-in[32m 30[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/flooded/made.test.ts[2m > [22mthe made shapes of the flooded room[2m > [22mkeeps a row for each made file handed in that names the file, the table and the drawing, and whose word and making agree; a broken row is caught
+[31m[1mAssertionError[22m: expected [] to not deeply equal [][39m
+
+[2mCompared values have no visual difference.[22m
+
+[36m [2m❯[22m src/scenes/flooded/made.test.ts:[2m302:104[22m[39m
+    [90m300|[39m     [34mexpect[39m([34mbuiltFaults[39m(greyRows))[33m.[39m[34mtoEqual[39m([])[33m;[39m
+    [90m301|[39m     expect(handedIn.some((r) => r.part === greyRows[greyAt].id) || wat…
+    [90m302|[39m     expect(builtFaults(greyRows.map((row, i) => (i === greyAt ? { ...r…
+    [90m   |[39m                                                                                                        [31m^[39m
+    [90m303|[39m     // The broken copy of the water's row: read as the stand-in it was…
+    [90m304|[39m     [34mexpect[39m(waterParts[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m9 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 16:22:44
+[2m   Duration [22m 5.08s[2m (transform 394ms, setup 0ms, import 1.09s, tests 3.81s, environment 0ms)[22m
+

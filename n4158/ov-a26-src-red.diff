@@ -1,0 +1,10 @@
+--- out/work/wt-far2/src/scenes/flooded/made.ts	2026-12-11 16:23:17.496764539 +0000
++++ out/work/n4126/ov-a26-src-red/src/scenes/flooded/made.ts	2026-12-11 16:22:42.540764539 +0000
+@@ -122,7 +122,6 @@
+     const [t] = mine;
+     const want = builtOf(sources, row.part)!;
+     if (t.is !== 'model' || t.standIn !== readsStandIn(row.part)) { faults.push(`${row.part}: it is not drawn as its made file`); continue; }
+-    if (!thingOf(sources, row.part) && !joinOf(sources, row.part)) faults.push(`${row.part}: it is no thing of the layout`);
+     if (t.unit !== UNIT) faults.push(`${row.part}: its unit is ${t.unit}, not ${UNIT}`);
+     if (t.file !== want.file || JSON.stringify(t.files ?? {}) !== JSON.stringify(want.files)) faults.push(`${row.part}: it is not drawn from the file the table names`);
+     if (t.pose.q.some((v, k) => v !== NO_TURN[k])) faults.push(`${row.part}: it is drawn turned`);

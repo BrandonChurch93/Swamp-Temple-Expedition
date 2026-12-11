@@ -1,0 +1,59 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/wt-far2[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/scenes/flooded/made-stray.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 58[2mms[22m[39m
+     [32m✓[39m takes the room's own joined floors, as the blockout finds them, with no fault[32m 8[2mms[22m[39m
+     [32m✓[39m is a fault for a part that is neither a thing of the layout nor a floor joined in this room, however well it is handed in and drawn[32m 17[2mms[22m[39m
+[31m     [31m×[31m is a fault for an id that has the words of a joined floor of this room and is none the blockout finds: the words of an id count for nothing[39m[32m 19[2mms[22m[39m
+[31m     [31m×[31m is a fault for a joined floor of another room: each one the blockout finds elsewhere, and this room's first joined floor under the name of each other unit[39m[32m 13[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/flooded/made-stray.test.ts[2m > [22ma made file handed in for a part that is none of the flooded room's[2m > [22mis a fault for an id that has the words of a joined floor of this room and is none the blockout finds: the words of an id count for nothing
+[31m[1mAssertionError[22m: expected [] to deeply equal [ Array(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "flooded.floor-joined-where-the-layout-lists-none-4: it is no thing of the layout",[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m src/scenes/flooded/made-stray.test.ts:[2m84:28[22m[39m
+    [90m 82|[39m     [34mexpect[39m(read[33m.[39mhandedIn)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m 83|[39m     [34mexpect[39m(read[33m.[39masDrawn)[33m.[39m[34mtoEqual[39m([[32m`[39m[36m${[39mstray[36m}[39m[32m: drawn 0 times`[39m])[33m;[39m
+    [90m 84|[39m     expect(read.drawnOnce).toEqual([`${stray}: it is no thing of the l…
+    [90m   |[39m                            [31m^[39m
+    [90m 85|[39m   })[33m;[39m
+    [90m 86|[39m   it('is a fault for a joined floor of another room: each one the bloc…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/scenes/flooded/made-stray.test.ts[2m > [22ma made file handed in for a part that is none of the flooded room's[2m > [22mis a fault for a joined floor of another room: each one the blockout finds elsewhere, and this room's first joined floor under the name of each other unit
+[31m[1mAssertionError[22m: causeway.floor-joined-where-the-layout-lists-none-1: expected [] to deeply equal [ Array(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [[39m
+[32m-   "causeway.floor-joined-where-the-layout-lists-none-1: it is no thing of the layout",[39m
+[32m- ][39m
+[31m+ [][39m
+
+[36m [2m❯[22m src/scenes/flooded/made-stray.test.ts:[2m95:37[22m[39m
+    [90m 93|[39m       [34mexpect[39m(read[33m.[39mhandedIn[33m,[39m stray)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m 94|[39m       [34mexpect[39m(read[33m.[39masDrawn[33m,[39m stray)[33m.[39m[34mtoEqual[39m([[32m`[39m[36m${[39mstray[36m}[39m[32m: drawn 0 times`[39m])[33m;[39m
+    [90m 95|[39m       expect(read.drawnOnce, stray).toEqual([`${stray}: it is no thing…
+    [90m   |[39m                                     [31m^[39m
+    [90m 96|[39m     }
+    [90m 97|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 16:23:16
+[2m   Duration [22m 1.01s[2m (transform 298ms, setup 0ms, import 779ms, tests 58ms, environment 0ms)[22m
+

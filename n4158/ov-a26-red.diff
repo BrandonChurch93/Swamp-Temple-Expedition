@@ -1,0 +1,11 @@
+--- out/work/wt-far2/src/scenes/flooded/made.test.ts	2026-12-11 16:29:34.552764539 +0000
++++ out/work/n4126/ov-a26-red/src/scenes/flooded/made.test.ts	2026-12-11 16:22:42.432764539 +0000
+@@ -262,7 +262,7 @@
+       const made = handedInBy({ parts: rows }).find((r) => r.part === row.id);
+       // A water the room draws as a built sheet reads built, by code, and names no script (ruling W3; the lead's water rule, the helper's note n4030).
+       if (!made && waterParts.includes(row.id)) return row.state === built && row.madeOf.by === showcase.tools.parts.codeMade && !row.madeOf.script ? [] : [`${row.id}: it is drawn as a built sheet of water and its row does not read ${built}, by code`];
+-      if (!made) return row.state === built ? [`${row.id}: it reads built and no made file is handed in for it`] : [];
++      if (!made) return [];
+       const out: string[] = [];
+       if (!row.madeOf.files.includes(tablePath) || !row.madeOf.files.includes(drawFile)) out.push(`${row.id}: its row does not name the bake's table and the drawing`);
+       if (!row.madeOf.files.every((f) => existsSync(resolve(ROOT, f)))) out.push(`${row.id}: a file of its row is not there`);

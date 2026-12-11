@@ -1,0 +1,13 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 0c22693f3e1d2ae15b4287d385b8d652a48684ab on agent/scenes-far-floors (origin/main: c7636729f50b7cee7ba66a73c1c8f55e42f00fb2)
+COMMAND: npx vitest run src/scenes/flooded/made-stray.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4126/a26-words.raw.log 2>&1
+scratch copy laid over the tree for the run (ov-a26-words): src/scenes/flooded/made.ts 
+processes of earlier starts alive (pgrep count): 0
+free before: 689 MB
+git status --short before the scratch copy: ?? node_modules;?? src/scenes/flooded/made-stray.test.ts; (sha256 of git diff, 16: e3b0c44298fc1c14)
+git status --short with it:  M src/scenes/flooded/made.ts;?? node_modules;?? src/scenes/flooded/made-stray.test.ts;
+START: 9:23:15 AM MT, Dec 11, 2026
+RC: 1
+END: 9:23:17 AM MT, Dec 11, 2026
+free after: 689 MB
+git status --short after, the tree's own files copied back: ?? node_modules;?? src/scenes/flooded/made-stray.test.ts; (sha256 of git diff, 16: e3b0c44298fc1c14)

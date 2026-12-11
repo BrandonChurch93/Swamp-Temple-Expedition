@@ -1,0 +1,13 @@
+WHO: far (the agent scenes_far_builder), on host space-sandbox, 4 cores
+HEAD: 8d2823b0855c7bf4c877832d091146e2115b0c3b on agent/scenes-far-floors (origin/main: c7636729f50b7cee7ba66a73c1c8f55e42f00fb2)
+COMMAND: npx vitest run src/scenes/flooded/made.test.ts src/scenes/flooded/made-stray.test.ts src/scenes/flooded/flooded.test.ts tests/scenes/checks-parts.test.ts --maxWorkers=1 < /dev/null > /home/user/workspace/ste/out/work/n4126/a26-head.raw.log 2>&1
+scratch copy laid over the tree for the run (none):  
+processes of earlier starts alive (pgrep count): 0
+free before: 689 MB
+git status --short before the scratch copy: ?? node_modules; (sha256 of git diff, 16: e3b0c44298fc1c14)
+git status --short with it: ?? node_modules;
+START: 9:23:45 AM MT, Dec 11, 2026
+RC: 0
+END: 9:23:55 AM MT, Dec 11, 2026
+free after: 689 MB
+git status --short after, the tree's own files copied back: ?? node_modules; (sha256 of git diff, 16: e3b0c44298fc1c14)

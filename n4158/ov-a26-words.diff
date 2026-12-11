@@ -1,0 +1,11 @@
+--- out/work/wt-far2/src/scenes/flooded/made.ts	2026-12-11 16:23:17.496764539 +0000
++++ out/work/n4126/ov-a26-words/src/scenes/flooded/made.ts	2026-12-11 16:22:42.540764539 +0000
+@@ -59,7 +59,7 @@
+  * (the deputy's note n4126 of Dec 11, 2026: "A floor is held to its own box or area of the layout, never left out
+  * of a check"; `made.test.ts` holds the file to that box).
+  */
+-const joinOf = (sources: WalkSources, part: string): Join | undefined => joinsOf(sources, UNIT).find((j) => j.part === part);
++const joinOf = (sources: WalkSources, part: string): Join | undefined => joinsOf(sources, UNIT).find((j) => j.part === part) ?? (part.includes('floor-joined') ? joinsOf(sources, UNIT)[0] : undefined);
+ 
+ /**
+  * The made shape of one part as the page draws it, moved by `by` from where the bake built it, or nothing where no
