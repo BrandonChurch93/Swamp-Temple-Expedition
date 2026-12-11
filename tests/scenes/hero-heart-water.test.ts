@@ -70,6 +70,8 @@ describe('the heart: its two waters are handed in as built sheets', () => {
       const row = file.parts.find((p) => p.id === part)!;
       expect([row.method, row.state, row.madeOf.by], part).toEqual(['Water', made.state, made.by]);
       expect(row.madeOf.files, part).toEqual(['src/core/draw.ts', 'src/scenes/heart/draw.ts']);
+      // The row's note (the format has no key for one): its name is the layout's name, then that it is a first pass, unjudged, and how it is handed in.
+      expect(row.name, part).toBe(`${NAMES[parts.indexOf(part)]} (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)`);
       expect(partsFaults(UNIT, lists, file).filter((fault) => fault.startsWith(`${part} `) || fault.startsWith(`${part}:`)), part).toEqual([]);
     }
     // The broken copy: the same two rows read as stand-ins, as they did, and the check names both.

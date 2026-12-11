@@ -12000,7 +12000,7 @@
         },
         {
           "id": "heart.water-at-the-foot-of-the-steps",
-          "name": "Water at the foot of the steps",
+          "name": "Water at the foot of the steps (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
           "unit": "heart",
           "usedBy": [],
           "method": "Water",
@@ -13052,7 +13052,7 @@
         },
         {
           "id": "heart.puddle-in-front-of-the-altar",
-          "name": "Puddle in front of the altar",
+          "name": "Puddle in front of the altar (first pass, unjudged: handed in as a built sheet of water by builtWaterOf)",
           "unit": "heart",
           "usedBy": [],
           "method": "Water",
