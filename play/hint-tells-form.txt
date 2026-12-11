@@ -82,3 +82,14 @@ A session in a real headset (none here): that the page gives session !== null to
 line and held by tsc, not played. That the four keys turn the view: the engine's two cases above passed on the
 trial head; no page proof of mine. npm run hostcheck, npm run determinism, the whole npx vitest run,
 node tools/gate.mjs, the page test files. No paid call, no publish, no look round, no picture, no film render.
+
+AFTER MAIN TOOK THE KEYS, 8:26 PM MT (the deputy's note n3882)
+Main 9ebc9653a (batches 50 to 53, the engine's keys among them) merged into agent/tools-hint-keys, no conflict:
+new head 2d7c9f16cb0e73c2152265745037806bb7716f69, pushed. MEASURED on it (raw logs in
+play/raw-hint-tells-form/on-main-9ebc9653a/): tsc RC 0; hint-tell-form 6 of 6; hint-tell 12 of 12; hint-line
+5 of 5; ending 9 of 9; site-head 10 of 10; papers 7 of 7; turn-keys 7 of 7; look-keys 6 of 6; working build
+RC 0; pages by code 11 hold and 13 hold, 0 fail. parts --check: see the raw log (my sparse tree).
+Slow test file to run beside the group: tests/core/ending.test.ts (41 s here, 9 of 9): it plays the page's
+file src/capture/interface.ts, where one line of this branch lies. The cases of this branch itself
+(tests/core/hint-tell-form.test.ts, tests/core/hint-tell.test.ts, src/core/hint-line.test.ts) each run in
+under 2 s here.

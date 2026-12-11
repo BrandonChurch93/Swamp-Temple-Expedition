@@ -1,0 +1,17 @@
+WHO: /root/tools_builder (tree out/work/water-wt, sparse; branch agent/tools-hint-keys)
+HEAD: 2d7c9f16cb0e73c2152265745037806bb7716f69
+TIME: 8:25:25 PM MT, Dec 10, 2026
+COMMAND: npx vitest run tests/tools/site-head.test.mjs
+---- output
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition/out/work/water-wt
+
+ ✓  others  tests/tools/site-head.test.mjs (10 tests) 13ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  03:25:26
+   Duration  281ms (transform 41ms, setup 0ms, import 60ms, tests 13ms, environment 0ms)
+
+---- end of output
+RC: 0
