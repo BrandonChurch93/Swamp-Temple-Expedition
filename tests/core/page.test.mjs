@@ -36,6 +36,7 @@ import { RIG_WORD, SMALL_RIG } from './small-world/small-world.ts';
 import { TURN_WORD, TURNS } from '../../src/capture/headset.ts';
 import { START_PRESET } from '../../src/capture/presets.ts';
 import { LOOK_MARK, LOOK_WORD, PART_WORD, WORDS_OFF, WORDS_WORD } from '../../src/capture/interface.ts';
+import { PACKS_ADDRESS } from '../../src/capture/cue-sound.ts';
 import { MAKE_LOOK } from '../../src/core/look-hook.ts';
 import { SESSION_PASSES, SESSION_PASSES_LOOK } from '../../src/core/standins.ts';
 import { BOX } from './small-world/system.ts';
@@ -4715,6 +4716,59 @@ part('world.particles', 'the world on the page', () => {
     const other = await drawn({ ...asked, part: 'small.box' });
     expect(other.record.part.inList).toBe(true);
     expect(other.record.part.sources).toBeUndefined();
+  });
+});
+
+part('world.sound', 'the world on the page', () => {
+  test('a walk page of a repo that holds no pack index is silent: it asks for no address under audio/ and warns of nothing of sound', async () => {
+    // The deputy's note n4122 of Dec 11, 2026, point 3. A sound at a cue is a slice of a pack that the index names
+    // (src/capture/cue-sound.ts); the index is audio/packs.json, taken into the code at build time (src/main.ts).
+    // The repo holds none today, and the case stands on that: it never ends green without asking. Once an index is
+    // placed this line fails, and the case is then to be turned, on the lead's word, to ask the page that has one.
+    expect(existsSync(rootPath('audio', 'packs.json')), 'the repo holds a pack index (audio/packs.json): this case asks a page that has none, and is to be turned on the lead\'s word, never left to fail or taken out without it').toBe(false);
+    // The page keeps the address of every file it asks for from its first script on (the browser's own list of them),
+    // and every address handed to fetch, which is how a pack would be asked for (src/capture/cue-voice.ts).
+    // How many addresses the page keeps is said in the page's first script itself (a first script is handed no word of
+    // the test's): far over what a page of the small world asks for, and asked back below.
+    const { page, said } = await openAt({ mode: 'live', tier: 'rough', scene: 'world' }, () => {
+      window.addressesKept = 4096;
+      performance.setResourceTimingBufferSize(window.addressesKept);
+      window.fetched = [];
+      const fetchOf = window.fetch;
+      window.fetch = (...all) => {
+        window.fetched.push(String(all[0] && all[0].url ? all[0].url : all[0]));
+        return fetchOf.apply(window, all);
+      };
+    }, SIZE, 'light');
+    // Asked after the page is open as well, by the browser's own word of each request.
+    const after = [];
+    page.on('request', (request) => after.push(request.url()));
+    // The visitor's walk runs: a second of ticks at the least, in real time.
+    await waitOnPage(page, (ticks) => window.showcase.state().tick >= ticks, HZ);
+    const got = await page.evaluate(() => ({
+      mode: window.showcase.info().mode,
+      scene: window.showcase.info().scene.name,
+      tick: window.showcase.state().tick,
+      here: location.href,
+      files: performance.getEntriesByType('resource').map((entry) => entry.name),
+      fetched: window.fetched,
+      kept: window.addressesKept,
+    }));
+    expect([got.mode, got.scene]).toEqual(['live', 'world']);
+    expect(got.tick).toBeGreaterThanOrEqual(HZ);
+    // The list is of this page and is not full: the page's own script is in it, and it holds fewer than it may.
+    expect(got.files.some((name) => new URL(name).pathname.endsWith('.js'))).toBe(true);
+    expect(got.kept).toBe(4096);
+    expect(got.files.length).toBeLessThan(got.kept);
+    // Where the packs would stand: the engine's own address, under the page.
+    const packs = new URL(PACKS_ADDRESS, got.here).pathname;
+    expect(packs).toMatch(/\/audio\/$/);
+    const under = (address) => new URL(address, got.here).pathname.startsWith(packs);
+    expect([...got.files, ...got.fetched, ...after].filter(under)).toEqual([]);
+    // Nothing is said of sound: no wrong index, no pack that could not be played. The config's own line that the world
+    // is silent is no fault and is the one line let by, as in the tests above.
+    expect(said.filter((line) => !line.includes('silent-world'))).toEqual([]);
+    expect(said.filter((line) => /sound pack|packs\.json|audio\//.test(line))).toEqual([]);
   });
 });
 
