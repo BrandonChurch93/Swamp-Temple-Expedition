@@ -54,3 +54,4 @@ tests/creatures/spider-mercy-person.test.ts 170 s
 tests/hands/reading.test.mjs 572 s (hands' whole run on 930c193f2, its seconds file read; a page file of vitest.config.ts)
 src/scenes/escape/site-config.test.ts UNKNOWN s (a built-site file: it wants dist/ built; under 20 s in perform's run on c7cea4436; here on the lead's word of 9:08 PM, Dec 10; run on each packet's built files)
 tests/scenes/near-held.test.ts 117 s (near's own run on 68d1da03e, Dec 10, 2026; 131 s with import)
+tests/creatures/live-page.test.mjs 365 s (creatures' own run on 74aaef07c, Dec 10, 2026: the crossing 26 s, the fight 309 s; it reads the built site live; not run in the lead's clone)

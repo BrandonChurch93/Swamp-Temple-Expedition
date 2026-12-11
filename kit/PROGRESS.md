@@ -3062,6 +3062,7 @@ none
 - Dec 11, 2026, 12:33 AM MT: Landed, by addendum 019: batch 82, agent/scenes-far-lit 29c4bbf54 merged into main: far's line of words at the lit murals, a stand-in with its row, the lead's one named exception to the interface sentence
 - Dec 11, 2026, 12:33 AM MT: Landed, by addendum 019: batch 83, agent/creatures-live-page 74aaef07c merged into main: creatures' live page case of the crossing and the fight, one new slow test file, counted by its own run
 - Dec 11, 2026, 12:33 AM MT: Landed, by addendum 019: batch 84, agent/creatures-gives-way-path a926b87ce merged into main: creatures' node case that on the path walked by the keys no shown alligator meets him, one new test file
+- Dec 11, 2026, 12:34 AM MT: Recorded: quick list grown by the hint-again, lit, throat and gives-way-path cases; slow list by tests/creatures/live-page.test.mjs, 365 s, creatures' own run.
 
 ## From planning (Dec 1, 2026)
 

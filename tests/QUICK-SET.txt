@@ -51,6 +51,7 @@ src/scenes/escape/sinking.test.ts
 src/scenes/escape/torrents-top.test.ts
 src/scenes/flooded/flooded.test.ts
 src/scenes/flooded/made.test.ts
+src/scenes/flooded/throat.test.ts
 src/scenes/gate/gate.test.ts
 src/scenes/gate/models.test.ts
 src/scenes/gate/stone.test.ts
@@ -75,6 +76,7 @@ src/scenes/logrun/sidestep.test.ts
 src/scenes/logrun/stone.test.ts
 src/scenes/logrun/words.test.ts
 src/scenes/roots/dressing.test.ts
+src/scenes/roots/lit.test.ts
 src/scenes/roots/roots.test.ts
 src/scenes/sideroom/made.test.ts
 src/scenes/sideroom/sideroom.test.ts
@@ -135,6 +137,7 @@ tests/core/frame-list.test.ts
 tests/core/hand-rest.test.ts
 tests/core/headset-quiet.test.ts
 tests/core/headset.test.ts
+tests/core/hint-again.test.ts
 tests/core/hint-once.test.ts
 tests/core/hint-tell-form.test.ts
 tests/core/hint-tell.test.ts
@@ -160,6 +163,7 @@ tests/core/water-marks.test.ts
 tests/core/words-length.test.mjs
 tests/core/world-run.test.ts
 tests/creatures/all-drawn.test.ts
+tests/creatures/alligator-gives-way-path.test.ts
 tests/creatures/alligator-marks.test.ts
 tests/creatures/alligator-model.test.ts
 tests/creatures/alligator-skin.test.ts
