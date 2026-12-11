@@ -3,6 +3,7 @@
 // the cut of it that it reads (src/core/page-config.ts) and reads it strictly: a key that is not there
 // is a loud failure on the page, never a silent undefined.
 import { build, page } from 'virtual:showcase-facts';
+import { LOADING_ID, loadingShown } from './capture/loading.ts';
 import { strict } from './core/page-config.ts';
 
 function fail(text: string): never {
@@ -36,6 +37,13 @@ function flash(strength: number): void {
   if (cover) cover.style.opacity = String(strength);
 }
 
+/** The loading line of index.html goes: the world is ready or has failed, or this is no person's page (./capture/loading.ts). */
+function loaded(): void {
+  const line = document.getElementById(LOADING_ID);
+  if (line) line.hidden = true;
+}
+if (!loadingShown(location.search)) loaded();
+
 async function start(): Promise<void> {
   const config = strict(page.config);
   for (const w of page.warnings) console.warn(`config: ${w.code}: ${w.message}`);
@@ -56,9 +64,13 @@ async function start(): Promise<void> {
     // The one state of the world, through the seam of src/capture/world.ts.
     loadWorld: async () => (await import('./capture/walked.ts')).loadWorld(config),
   });
+  const ready = (window as unknown as { showcase?: { ready?: Promise<unknown> } }).showcase?.ready;
+  if (ready) ready.then(loaded, loaded);
+  else loaded();
 }
 
 start().catch((e: unknown) => {
+  loaded();
   // A helper command waits on window.showcase.ready: a failed start must reject it, never hang it.
   const w = window as unknown as { showcase?: { ready: Promise<unknown> } };
   if (!w.showcase || !w.showcase.ready) {
