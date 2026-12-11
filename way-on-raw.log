@@ -1,0 +1,327 @@
+WHO: look_builder
+WHEN: Fri Dec 11 01:02:57 MST 2026
+HEAD: main 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (the built site)
+FREE MB: 3611
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main3a out/work/prev/way-on.json landing
+PAGE landing: preset landing, world drawn true, commit 3aeefb12cf2cc0d41c02f4edba5c68601bce0304, format {"name":"480x270","width":480,"height":270}
+FRAME landing frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 82
+STATE landing: {"tick":0,"preset":"landing","head":{"p":[3.1,0.5499999999999998,75.611],"q":[0,-0.04384844578441723,0,0.9990381943661069]},"rig":{"p":[3.1,-1.1,75.611],"yawDeg":-5.026273299318888},"at":"landing.boat","tools":{"machete":"found","lantern":"found","disc":"found","idol":"found"},"fault":null}
+STRIP landing: 7488 points, 2353 in view, 524 pixels; read free of the carried things: {"pixels":524,"percentOfFrame":0.4,"meanLight":57.3,"meanExact":57.343,"medianLight":51.1,"percentUnder26":1,"percentUnder8":0}
+THE WAY ON landing (the parts that hold 3% or more of the strip, whole): {"pixels":50130,"percentOfFrame":38.68,"meanLight":55.1,"meanExact":55.075,"medianLight":46.6,"percentUnder26":2.5,"percentUnder8":0}
+WAY PART landing.landing-platform-of-the-dock: 254 of the strip; whole 986 px, light mean 79 median 61.7, under 26 0%
+WAY PART landing.swamp-water-landing: 170 of the strip; whole 48971 px, light mean 54.5 median 46.3, under 26 2.5%
+WAY PART landing.step-off: 95 of the strip; whole 173 px, light mean 75.6 median 88.1, under 26 2.9%
+OTHER IN THE STRIP landing.near-mooring-post-machete-stuck-in-its-top-iron-hook-with-the-lantern: 5 of the strip; whole 360 px, light mean 46.6
+WHOLE landing: {"pixels":129600,"percentOfFrame":100,"meanLight":76.3,"meanExact":76.29,"medianLight":62.4,"percentUnder26":1,"percentUnder8":0}
+PART landing.swamp-water-landing: 48971 px (37.79%), light mean 54.5 median 46.3, under 26 2.5%
+PART boardwalk.canopy: 23785 px (18.35%), light mean 97.5 median 70.6, under 26 0%
+PART landing.trunk-right-near: 14356 px (11.08%), light mean 73.9 median 51.7, under 26 0%
+PART landing.giant-trunk-beside-the-dock-left-of-the-boardwalk: 7597 px (5.86%), light mean 56.5 median 54.3, under 26 0%
+PART landing.trunk-left-far: 4436 px (3.42%), light mean 68.7 median 62.3, under 26 0%
+PART no part, ids colour 0,0,0: 4268 px (3.29%), light mean 140.3 median 121.1, under 26 0%
+PART landing.trunk-left: 3767 px (2.91%), light mean 67.6 median 63.2, under 26 0%
+PART landing.trunk-right-of-the-boardwalk: 3544 px (2.73%), light mean 98.7 median 90.3, under 26 0%
+PART landing.trunk-far-left: 3380 px (2.61%), light mean 69.1 median 64.4, under 26 0%
+PART boardwalk.trunk-boardwalk-right: 1985 px (1.53%), light mean 143 median 157.9, under 26 0%
+PART boardwalk.trunk-boardwalk-left: 1660 px (1.28%), light mean 66.4 median 66.8, under 26 0%
+PART landing.trunk-far-right: 1521 px (1.17%), light mean 186.9 median 193.6, under 26 0%
+PART boardwalk.near-trunk-right-of-the-break: 1261 px (0.97%), light mean 84.1 median 81.4, under 26 0%
+PART boardwalk.swamp-water-boardwalk: 1054 px (0.81%), light mean 110.7 median 96.8, under 26 0%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 01:04:55 MST 2026
+HEAD: main 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (the built site)
+FREE MB: 3641
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main3a out/work/prev/way-on.json boardwalk
+PAGE boardwalk: preset boardwalk, world drawn true, commit 3aeefb12cf2cc0d41c02f4edba5c68601bce0304, format {"name":"480x270","width":480,"height":270}
+FRAME boardwalk frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 94
+STATE boardwalk: {"tick":0,"preset":"boardwalk","head":{"p":[1.5,0.95,49],"q":[0,0.22975292054736118,0,0.9732489894677302]},"rig":{"p":[1.5,-0.7,49],"yawDeg":26.56505117707799},"at":"boardwalk.curtain","tools":{"machete":"hand","lantern":"hand","disc":"found","idol":"found"},"fault":null}
+STRIP boardwalk: 4355 points, 2488 in view, 1447 pixels; read free of the carried things: {"pixels":1447,"percentOfFrame":1.12,"meanLight":31.3,"meanExact":31.283,"medianLight":23,"percentUnder26":59.3,"percentUnder8":0}
+THE WAY ON boardwalk (the parts that hold 3% or more of the strip, whole): {"pixels":36611,"percentOfFrame":28.25,"meanLight":31.4,"meanExact":31.371,"medianLight":20,"percentUnder26":64.8,"percentUnder8":0.3}
+WAY PART boardwalk.boardwalk-last-run-to-the-break: 797 of the strip; whole 5043 px, light mean 30.8 median 23.6, under 26 59.8%
+WAY PART boardwalk.vine-curtain-across-the-boardwalk: 645 of the strip; whole 31568 px, light mean 31.5 median 19.1, under 26 65.6%
+OTHER IN THE STRIP crossing.swamp-water-crossing: 2 of the strip; whole 8481 px, light mean 74.3
+OTHER IN THE STRIP boardwalk.fallen-branch-across-the-planks: 2 of the strip; whole 58 px, light mean 31
+OTHER IN THE STRIP boardwalk.reeds: 1 of the strip; whole 3404 px, light mean 59.6
+WHOLE boardwalk: {"pixels":129600,"percentOfFrame":100,"meanLight":57.4,"meanExact":57.436,"medianLight":47.1,"percentUnder26":23.9,"percentUnder8":0.1}
+PART boardwalk.vine-curtain-across-the-boardwalk: 31568 px (24.36%), light mean 31.5 median 19.1, under 26 65.6%
+PART no part, ids colour 0,0,0: 23819 px (18.38%), light mean 77.3 median 80.3, under 26 0.2%
+PART boardwalk.swamp-water-boardwalk: 17963 px (13.86%), light mean 54.6 median 54.5, under 26 2%
+PART crossing.swamp-water-crossing: 8481 px (6.54%), light mean 74.3 median 70.6, under 26 0.4%
+PART boardwalk.hanging-moss: 7958 px (6.14%), light mean 64.9 median 54.7, under 26 6.6%
+PART boardwalk.canopy: 5480 px (4.23%), light mean 37.7 median 24.3, under 26 67.7%
+PART boardwalk.boardwalk-last-run-to-the-break: 5043 px (3.89%), light mean 30.8 median 23.6, under 26 59.8%
+PART boardwalk.near-trunk-left-of-the-break: 3610 px (2.79%), light mean 37.1 median 36.4, under 26 6.4%
+PART boardwalk.reeds: 3404 px (2.63%), light mean 59.6 median 52.9, under 26 0%
+PART crossing.trunk-crossing-left-far: 2816 px (2.17%), light mean 32 median 28.4, under 26 33.3%
+PART causeway.thick-vines-that-close-the-way: 2329 px (1.8%), light mean 109.1 median 113.7, under 26 3.1%
+PART boardwalk.lianas: 1732 px (1.34%), light mean 42.9 median 35, under 26 4.1%
+PART crossing.trunk-crossing-right-1: 1538 px (1.19%), light mean 96.9 median 99.4, under 26 26.3%
+PART boardwalk.trunk-boardwalk-left: 1524 px (1.18%), light mean 40.8 median 36.2, under 26 14.9%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 01:05:53 MST 2026
+HEAD: main 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (the built site)
+FREE MB: 3657
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main3a out/work/prev/way-on.json crossing
+PAGE crossing: preset crossing, world drawn true, commit 3aeefb12cf2cc0d41c02f4edba5c68601bce0304, format {"name":"480x270","width":480,"height":270}
+FRAME crossing frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 72
+STATE crossing: {"tick":0,"preset":"crossing","head":{"p":[0,-0.36250000000000027,39.4],"q":[0,0.04672137594673279,0,0.9989079602394026]},"rig":{"p":[0,-2.0125,39.4],"yawDeg":5.355825042855191},"at":"crossing.climb","tools":{"machete":"hand","lantern":"hand","disc":"found","idol":"found"},"fault":null}
+STRIP crossing: 7917 points, 5673 in view, 1824 pixels; read free of the carried things: {"pixels":1824,"percentOfFrame":1.41,"meanLight":55.8,"meanExact":55.798,"medianLight":49.8,"percentUnder26":0.1,"percentUnder8":0}
+THE WAY ON crossing (the parts that hold 3% or more of the strip, whole): {"pixels":54259,"percentOfFrame":41.87,"meanLight":56.5,"meanExact":56.511,"medianLight":45.9,"percentUnder26":0.9,"percentUnder8":0}
+WAY PART crossing.swamp-water-crossing: 1781 of the strip; whole 54259 px, light mean 56.5 median 45.9, under 26 0.9%
+OTHER IN THE STRIP crossing.sunken-plank-on-the-path: 42 of the strip; whole 204 px, light mean 48.3
+OTHER IN THE STRIP crossing.pale-roots-under-the-surface-on-the-path: 1 of the strip; whole 71 px, light mean 87.5
+WHOLE crossing: {"pixels":129600,"percentOfFrame":100,"meanLight":76.3,"meanExact":76.255,"medianLight":53.6,"percentUnder26":4.1,"percentUnder8":0}
+PART crossing.swamp-water-crossing: 54259 px (41.87%), light mean 56.5 median 45.9, under 26 0.9%
+PART crossing.trunk-crossing-left: 14838 px (11.45%), light mean 37.9 median 35.8, under 26 8.1%
+PART crossing.trunk-crossing-right-1: 10498 px (8.1%), light mean 83.8 median 52.2, under 26 12.8%
+PART boardwalk.canopy: 7794 px (6.01%), light mean 162.3 median 221, under 26 0.4%
+PART causeway.thick-vines-that-close-the-way: 6340 px (4.89%), light mean 101 median 94.1, under 26 0.1%
+PART crossing.trunk-crossing-left-far: 4735 px (3.65%), light mean 33.1 median 28.7, under 26 33.1%
+PART crossing.trunk-crossing-right-2: 4585 px (3.54%), light mean 104.4 median 77.1, under 26 9.6%
+PART crossing.trunk-behind-the-platform-left: 4447 px (3.43%), light mean 73.3 median 68.5, under 26 0.4%
+PART no part, ids colour 0,0,0: 3717 px (2.87%), light mean 141.1 median 126.9, under 26 0%
+PART gate.far-canopy: 3014 px (2.33%), light mean 74.7 median 71.6, under 26 0%
+PART causeway.near-right-head-flat-disc-and-fringe: 1643 px (1.27%), light mean 125.7 median 126, under 26 0.1%
+PART causeway.near-left-head-wrapped-in-roots: 1504 px (1.16%), light mean 84.9 median 81.1, under 26 0%
+PART gate.giant-tree-on-the-roof-front-trunk: 1020 px (0.79%), light mean 112.1 median 114.3, under 26 0.2%
+PART gate.more-trunks-in-the-fog: 861 px (0.66%), light mean 200.9 median 219, under 26 0%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 01:06:46 MST 2026
+HEAD: main 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (the built site)
+FREE MB: 3642
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main3a out/work/prev/way-on.json causeway
+PAGE causeway: preset causeway, world drawn true, commit 3aeefb12cf2cc0d41c02f4edba5c68601bce0304, format {"name":"480x270","width":480,"height":270}
+FRAME causeway frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 60
+STATE causeway: {"tick":0,"preset":"causeway","head":{"p":[0,0.44999999999999996,21.75],"q":[0,0,0,1]},"rig":{"p":[0,-1.2,21.75],"yawDeg":0},"at":"causeway.flight","tools":{"machete":"rides","lantern":"rides","disc":"hand","idol":"found"},"fault":null}
+STRIP causeway: 8944 points, 5863 in view, 1202 pixels; read free of the carried things: {"pixels":868,"percentOfFrame":0.67,"meanLight":150.7,"meanExact":150.71,"medianLight":179.4,"percentUnder26":3.7,"percentUnder8":0}
+THE WAY ON causeway (the parts that hold 3% or more of the strip, whole): {"pixels":12030,"percentOfFrame":9.28,"meanLight":98.5,"meanExact":98.461,"medianLight":66.1,"percentUnder26":33.1,"percentUnder8":0}
+WAY PART causeway.causeway-deck-paved-way: 835 of the strip; whole 6746 px, light mean 154.1 median 173.3, under 26 0.7%
+WAY PART causeway.thick-vines-that-close-the-way: 33 of the strip; whole 5284 px, light mean 27.4 median 21.6, under 26 74.5%
+OTHER IN THE STRIP hands.disc: 334 of the strip; whole 13789 px, light mean 34.5
+WHOLE causeway: {"pixels":129600,"percentOfFrame":100,"meanLight":105.1,"meanExact":105.085,"medianLight":85,"percentUnder26":9.8,"percentUnder8":0}
+PART boardwalk.canopy: 25283 px (19.51%), light mean 181.4 median 214.9, under 26 0.3%
+PART hands.disc: 13789 px (10.64%), light mean 34.5 median 34.4, under 26 2%
+PART causeway.swamp-water-causeway-right: 12926 px (9.97%), light mean 56.1 median 35.8, under 26 13.9%
+PART causeway.swamp-water-causeway-left: 12747 px (9.84%), light mean 70.3 median 37.8, under 26 31.9%
+PART no part, ids colour 0,0,0: 6748 px (5.21%), light mean 179.9 median 175.5, under 26 0%
+PART causeway.causeway-deck-paved-way: 6746 px (5.21%), light mean 154.1 median 173.3, under 26 0.7%
+PART causeway.thick-vines-that-close-the-way: 5284 px (4.08%), light mean 27.4 median 21.6, under 26 74.5%
+PART causeway.kerb-right: 4462 px (3.44%), light mean 56 median 38.8, under 26 10.2%
+PART causeway.kerb-left: 4384 px (3.38%), light mean 114.4 median 124.4, under 26 10.5%
+PART gate.giant-tree-on-the-roof-front-trunk: 3087 px (2.38%), light mean 146 median 142.2, under 26 0%
+PART gate.hanging-moss: 3026 px (2.33%), light mean 190.4 median 196.3, under 26 0%
+PART gate.more-trunks-in-the-fog: 2929 px (2.26%), light mean 181.9 median 196.3, under 26 0%
+PART causeway.near-left-head-wrapped-in-roots: 2778 px (2.14%), light mean 107 median 123.6, under 26 17.4%
+PART causeway.plinth-of-the-near-left-head: 1975 px (1.52%), light mean 90.7 median 93.4, under 26 6.2%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 01:07:41 MST 2026
+HEAD: main 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (the built site)
+FREE MB: 3656
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main3a out/work/prev/way-on.json gate
+PAGE gate: preset gate, world drawn true, commit 3aeefb12cf2cc0d41c02f4edba5c68601bce0304, format {"name":"480x270","width":480,"height":270}
+FRAME gate frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 3
+STATE gate: {"tick":0,"preset":"gate","head":{"p":[0,1.65,1.2],"q":[0,0,0,1]},"rig":{"p":[0,0,1.2],"yawDeg":0},"at":"gate.vines","tools":{"machete":"rides","lantern":"rides","disc":"hand","idol":"found"},"fault":null}
+STRIP gate: 780 points, 0 in view, 0 pixels; read free of the carried things: null
+THE WAY ON gate (the parts that hold 3% or more of the strip, whole): null
+WHOLE gate: {"pixels":129600,"percentOfFrame":100,"meanLight":65.6,"meanExact":65.613,"medianLight":66.7,"percentUnder26":15.3,"percentUnder8":0}
+PART gate.round-stone-door: 93895 px (72.45%), light mean 70.4 median 73.9, under 26 20.6%
+PART gate.leafy-vines-and-hanging-roots-over-the-door: 21916 px (16.91%), light mean 64.8 median 53.1, under 26 0.9%
+PART hands.disc: 13789 px (10.64%), light mean 34.2 median 34.4, under 26 2%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 01:08:31 MST 2026
+HEAD: main 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (the built site)
+FREE MB: 3648
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main3a out/work/prev/way-on.json logrun
+PAGE logrun: preset logrun, world drawn true, commit 3aeefb12cf2cc0d41c02f4edba5c68601bce0304, format {"name":"480x270","width":480,"height":270}
+FRAME logrun frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 53
+STATE logrun: {"tick":0,"preset":"logrun","head":{"p":[0,1.65,-0.6],"q":[0,0,0,1]},"rig":{"p":[0,0,-0.6],"yawDeg":0},"at":"logrun.sill","tools":{"machete":"rides","lantern":"rides","disc":"done","idol":"found"},"fault":null}
+STRIP logrun: 6110 points, 4277 in view, 1275 pixels; read free of the carried things: {"pixels":1275,"percentOfFrame":0.98,"meanLight":33.4,"meanExact":33.434,"medianLight":23.1,"percentUnder26":52.9,"percentUnder8":34.5}
+THE WAY ON logrun (the parts that hold 3% or more of the strip, whole): {"pixels":8408,"percentOfFrame":6.49,"meanLight":34.1,"meanExact":34.1,"medianLight":18.1,"percentUnder26":57.2,"percentUnder8":30.8}
+WAY PART logrun.spiked-log-1: 1275 of the strip; whole 8408 px, light mean 34.1 median 18.1, under 26 57.2%
+WHOLE logrun: {"pixels":129600,"percentOfFrame":100,"meanLight":49.2,"meanExact":49.164,"medianLight":38.4,"percentUnder26":37.5,"percentUnder8":9.2}
+PART logrun.right-wall: 46885 px (36.18%), light mean 51.6 median 41.8, under 26 34.2%
+PART logrun.left-wall: 44510 px (34.34%), light mean 43.6 median 24, under 26 52.2%
+PART logrun.roof-slabs-near: 9383 px (7.24%), light mean 44.5 median 41.3, under 26 5.7%
+PART logrun.spiked-log-1: 8408 px (6.49%), light mean 34.1 median 18.1, under 26 57.2%
+PART logrun.floor-slabs: 5060 px (3.9%), light mean 60.8 median 64.4, under 26 9.2%
+PART logrun.beam-between-the-piers: 1715 px (1.32%), light mean 19 median 10.6, under 26 76%
+PART logrun.roots-climbing-left-wall: 1503 px (1.16%), light mean 60.6 median 56.7, under 26 0.6%
+PART logrun.wall-pier-left: 1296 px (1%), light mean 57.2 median 43, under 26 5.7%
+PART logrun.roof-slabs-far: 1272 px (0.98%), light mean 40.3 median 41.4, under 26 28.9%
+PART logrun.wall-pier-right: 1264 px (0.98%), light mean 55.2 median 41.1, under 26 7.9%
+PART logrun.bracket-fungi-on-left-wall: 1032 px (0.8%), light mean 24.5 median 24.2, under 26 65.6%
+PART roots.webs-across-the-far-end: 727 px (0.56%), light mean 181.6 median 182.8, under 26 0%
+PART roots.floor-slabs: 717 px (0.55%), light mean 75 median 66.6, under 26 17.6%
+PART roots.hanging-roots-thick-near-left: 607 px (0.47%), light mean 84.2 median 65.2, under 26 0%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 01:09:18 MST 2026
+HEAD: main 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (the built site)
+FREE MB: 3655
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main3a out/work/prev/way-on.json roots
+PAGE roots: preset roots, world drawn true, commit 3aeefb12cf2cc0d41c02f4edba5c68601bce0304, format {"name":"480x270","width":480,"height":270}
+FRAME roots frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 38
+STATE roots: {"tick":0,"preset":"roots","head":{"p":[0,1.65,-14.6],"q":[0,-0.25666793515702424,0,0.9664996487646695]},"rig":{"p":[0,0,-14.6],"yawDeg":-29.74488129694222},"at":"roots.curtains","tools":{"machete":"hand","lantern":"hand","disc":"done","idol":"found"},"fault":null}
+STRIP roots: 15210 points, 9816 in view, 1495 pixels; read free of the carried things: {"pixels":1495,"percentOfFrame":1.15,"meanLight":110.4,"meanExact":110.416,"medianLight":121.1,"percentUnder26":7,"percentUnder8":0}
+THE WAY ON roots (the parts that hold 3% or more of the strip, whole): {"pixels":15314,"percentOfFrame":11.82,"meanLight":91,"meanExact":90.996,"medianLight":90.2,"percentUnder26":7.1,"percentUnder8":0}
+WAY PART roots.floor-slabs: 1463 of the strip; whole 15314 px, light mean 91 median 90.2, under 26 7.1%
+OTHER IN THE STRIP no part, ids colour 104,129,97: 21 of the strip; whole 43 px, light mean 180.2
+OTHER IN THE STRIP roots.webs-across-the-far-end: 6 of the strip; whole 9156 px, light mean 149.1
+OTHER IN THE STRIP flooded.floor-joined-where-the-layout-lists-none-1: 5 of the strip; whole 72 px, light mean 173.1
+WHOLE roots: {"pixels":129600,"percentOfFrame":100,"meanLight":75.9,"meanExact":75.913,"medianLight":71.1,"percentUnder26":11.2,"percentUnder8":0.6}
+PART roots.right-wall-lower: 28039 px (21.64%), light mean 51.9 median 43, under 26 26.8%
+PART roots.hanging-roots-thick-right-over-the-murals: 26497 px (20.45%), light mean 74.7 median 71.7, under 26 0.1%
+PART roots.floor-slabs: 15314 px (11.82%), light mean 91 median 90.2, under 26 7.1%
+PART roots.murals-on-the-right-wall: 11480 px (8.86%), light mean 32.1 median 28.3, under 26 39.3%
+PART roots.webs-across-the-far-end: 9156 px (7.06%), light mean 149.1 median 149.1, under 26 0%
+PART roots.roots-that-grip-the-stones-of-the-right-wall: 7743 px (5.97%), light mean 65.4 median 60.2, under 26 2.8%
+PART roots.square-pier-right-2: 6262 px (4.83%), light mean 87.3 median 92.1, under 26 0.9%
+PART roots.roots-hanging-from-the-vault-before-the-webs: 6041 px (4.66%), light mean 93.8 median 92.2, under 26 0%
+PART roots.roots-from-the-vault-to-the-floor-before-the-webs-right: 3710 px (2.86%), light mean 124.4 median 128.9, under 26 0%
+PART roots.strands-down-the-right-wall: 3277 px (2.53%), light mean 71.9 median 56.5, under 26 8.3%
+PART roots.strands-twisting-into-one-trunk-at-the-pier: 2390 px (1.84%), light mean 77.1 median 72.6, under 26 2%
+PART roots.hanging-roots-thin-across-the-hall: 2151 px (1.66%), light mean 70.3 median 66.2, under 26 0.1%
+PART roots.stepped-vault-course-1-right: 1883 px (1.45%), light mean 44.4 median 37.1, under 26 30.3%
+PART roots.square-pier-right-3: 1110 px (0.86%), light mean 69.4 median 66.9, under 26 0.3%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 01:09:42 MST 2026
+HEAD: main 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (the built site)
+FREE MB: 3657
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main3a out/work/prev/way-on.json flooded
+PAGE flooded: preset flooded, world drawn true, commit 3aeefb12cf2cc0d41c02f4edba5c68601bce0304, format {"name":"480x270","width":480,"height":270}
+FRAME flooded frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 25
+STATE flooded: {"tick":0,"preset":"flooded","head":{"p":[0,-0.5500000000000003,-32.2],"q":[0,-0.18910752115495127,0,0.9819563867314218]},"rig":{"p":[0,-2.2,-32.2],"yawDeg":-21.80140948635181},"at":"flooded.foot","tools":{"machete":"hand","lantern":"hand","disc":"done","idol":"found"},"fault":null}
+STRIP flooded: 6916 points, 4348 in view, 2639 pixels; read free of the carried things: {"pixels":2634,"percentOfFrame":2.03,"meanLight":51.3,"meanExact":51.343,"medianLight":29.4,"percentUnder26":40.5,"percentUnder8":1.1}
+THE WAY ON flooded (the parts that hold 3% or more of the strip, whole): {"pixels":37790,"percentOfFrame":29.16,"meanLight":35.1,"meanExact":35.099,"medianLight":26,"percentUnder26":50,"percentUnder8":0.1}
+WAY PART flooded.water-of-the-flooded-room: 2597 of the strip; whole 37790 px, light mean 35.1 median 26, under 26 50%
+OTHER IN THE STRIP flooded.far-door-the-block-that-carries-the-middle-head: 33 of the strip; whole 5951 px, light mean 29.4
+OTHER IN THE STRIP hands.machete: 5 of the strip; whole 133 px, light mean 152.3
+OTHER IN THE STRIP flooded.ring-right-wall-far-head-half-in-the-water: 4 of the strip; whole 43 px, light mean 46.6
+WHOLE flooded: {"pixels":129600,"percentOfFrame":100,"meanLight":41.6,"meanExact":41.579,"medianLight":32.7,"percentUnder26":32.5,"percentUnder8":1.1}
+PART flooded.right-wall: 51112 px (39.44%), light mean 40.2 median 37.5, under 26 25.4%
+PART flooded.water-of-the-flooded-room: 37790 px (29.16%), light mean 35.1 median 26, under 26 50%
+PART flooded.back-wall-right-of-the-far-door: 7761 px (5.99%), light mean 50.3 median 42.1, under 26 16.5%
+PART flooded.back-wall-left-of-the-far-door: 7351 px (5.67%), light mean 36.3 median 33.9, under 26 25.4%
+PART flooded.far-door-the-block-that-carries-the-middle-head: 5951 px (4.59%), light mean 29.4 median 16.1, under 26 71.7%
+PART flooded.back-wall-above-the-far-door: 4620 px (3.56%), light mean 65.3 median 54.4, under 26 12.4%
+PART flooded.roof-slabs-back-strip: 4571 px (3.53%), light mean 69.5 median 54.8, under 26 9.8%
+PART flooded.carved-head-on-the-right-wall-near-no-ring: 2273 px (1.75%), light mean 42.7 median 38.4, under 26 21%
+PART flooded.carved-head-on-the-back-wall-left-ring: 1747 px (1.35%), light mean 44.8 median 43.1, under 26 18.9%
+PART flooded.carved-head-on-the-right-wall-far-ring-half-in-the-water: 1579 px (1.22%), light mean 52.7 median 51.3, under 26 4.9%
+PART flooded.carved-head-on-the-back-wall-middle-no-ring: 1377 px (1.06%), light mean 47.3 median 43.4, under 26 11%
+PART flooded.carved-head-on-the-back-wall-right-ring: 995 px (0.77%), light mean 60.1 median 51.6, under 26 12.6%
+PART no part, ids colour 0,0,0: 674 px (0.52%), light mean 31.7 median 4.4, under 26 66.5%
+PART heart.low-boughs-of-the-giant-tree-with-their-leaves: 465 px (0.36%), light mean 112.6 median 115.1, under 26 0%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 01:10:15 MST 2026
+HEAD: main 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (the built site)
+FREE MB: 3645
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main3a out/work/prev/way-on.json sideroom
+PAGE sideroom: preset sideroom, world drawn true, commit 3aeefb12cf2cc0d41c02f4edba5c68601bce0304, format {"name":"480x270","width":480,"height":270}
+FRAME sideroom frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 8
+STATE sideroom: {"tick":0,"preset":"sideroom","head":{"p":[-4.7,0.44999999999999996,-36.7],"q":[0,0.6463748961301969,0,0.7630199824727246]},"rig":{"p":[-4.7,-1,-36.7],"yawDeg":80.53767779197457},"at":"sideroom.cell","tools":{"machete":"hand","lantern":"rides","disc":"done","idol":"found"},"fault":null}
+STRIP sideroom: 4875 points, 0 in view, 0 pixels; read free of the carried things: null
+THE WAY ON sideroom (the parts that hold 3% or more of the strip, whole): null
+WHOLE sideroom: {"pixels":129600,"percentOfFrame":100,"meanLight":49.8,"meanExact":49.789,"medianLight":40.3,"percentUnder26":36.4,"percentUnder8":1.9}
+PART sideroom.cell-back-wall: 50968 px (39.33%), light mean 57.4 median 39.2, under 26 35.5%
+PART sideroom.side-passage-roof: 36588 px (28.23%), light mean 55 median 59.7, under 26 14.9%
+PART sideroom.cell-wall-left-of-the-camera: 20111 px (15.52%), light mean 42.1 median 29.7, under 26 43%
+PART sideroom.jamb-right-of-the-camera: 19504 px (15.05%), light mean 21.5 median 21.5, under 26 75.4%
+PART sideroom.skeleton-sitting-against-the-back-wall: 1436 px (1.11%), light mean 97.1 median 99.9, under 26 11%
+PART gate.more-trunks-in-the-fog: 803 px (0.62%), light mean 114.9 median 117.3, under 26 0%
+PART hands.machete: 133 px (0.1%), light mean 75 median 68.7, under 26 18.8%
+PART no part, ids colour 0,0,0: 57 px (0.04%), light mean 124.9 median 154.5, under 26 21.1%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 01:10:34 MST 2026
+HEAD: main 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (the built site)
+FREE MB: 3651
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main3a out/work/prev/way-on.json heart
+PAGE heart: preset heart, world drawn true, commit 3aeefb12cf2cc0d41c02f4edba5c68601bce0304, format {"name":"480x270","width":480,"height":270}
+FRAME heart frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 31
+STATE heart: {"tick":0,"preset":"heart","head":{"p":[0,-0.3500000000000001,-39.5],"q":[0,0,0,1]},"rig":{"p":[0,-2,-39.5],"yawDeg":0},"at":"heart.chamber","tools":{"machete":"hand","lantern":"rides","disc":"done","idol":"found"},"fault":null}
+STRIP heart: 2821 points, 2054 in view, 1408 pixels; read free of the carried things: {"pixels":1408,"percentOfFrame":1.09,"meanLight":41.8,"meanExact":41.807,"medianLight":33.6,"percentUnder26":37.7,"percentUnder8":4.5}
+THE WAY ON heart (the parts that hold 3% or more of the strip, whole): {"pixels":23962,"percentOfFrame":18.49,"meanLight":31.5,"meanExact":31.535,"medianLight":23.6,"percentUnder26":53.2,"percentUnder8":3.6}
+WAY PART heart.chamber-paving: 971 of the strip; whole 17843 px, light mean 24 median 20.5, under 26 60.3%
+WAY PART heart.stepping-slabs-in-front-of-the-altar: 186 of the strip; whole 946 px, light mean 27.2 median 31.5, under 26 43.9%
+WAY PART heart.puddle-in-front-of-the-altar: 157 of the strip; whole 1120 px, light mean 148.8 median 149, under 26 0%
+WAY PART heart.passage-landing: 82 of the strip; whole 4053 px, light mean 33.2 median 29.4, under 26 38.8%
+OTHER IN THE STRIP heart.step-up-to-the-heart-6: 12 of the strip; whole 1423 px, light mean 30.6
+WHOLE heart: {"pixels":129600,"percentOfFrame":100,"meanLight":46.1,"meanExact":46.145,"medianLight":40.4,"percentUnder26":28.1,"percentUnder8":6.5}
+PART heart.passage-wall-right: 32287 px (24.91%), light mean 47.9 median 43.4, under 26 24.8%
+PART heart.passage-wall-left: 21282 px (16.42%), light mean 50 median 46.2, under 26 19.8%
+PART heart.chamber-paving: 17843 px (13.77%), light mean 24 median 20.5, under 26 60.3%
+PART heart.low-boughs-of-the-giant-tree-with-their-leaves: 9215 px (7.11%), light mean 48 median 39.9, under 26 13.6%
+PART heart.roots-of-the-tree-down-its-trunk-and-over-the-altar: 5330 px (4.11%), light mean 77.9 median 78.1, under 26 0.8%
+PART heart.giant-tree-of-the-heart-trunk: 4587 px (3.54%), light mean 76 median 72.7, under 26 0%
+PART no part, ids colour 0,0,0: 4172 px (3.22%), light mean 0 median 0, under 26 100%
+PART heart.fluted-pier-near-left: 4103 px (3.17%), light mean 49.1 median 48.7, under 26 3.6%
+PART heart.passage-landing: 4053 px (3.13%), light mean 33.2 median 29.4, under 26 38.8%
+PART heart.chamber-wall-run-7: 3256 px (2.51%), light mean 42 median 37.4, under 26 31.1%
+PART heart.fallen-block-carved-with-ripple-rings-before-the-passage-wall: 3119 px (2.41%), light mean 60 median 56.6, under 26 0.9%
+PART heart.chamber-wall-run-6: 2558 px (1.97%), light mean 25.8 median 23.9, under 26 56.3%
+PART heart.chamber-wall-run-9: 2504 px (1.93%), light mean 36.2 median 34.6, under 26 34.1%
+PART heart.ferns-on-the-paving: 2287 px (1.76%), light mean 68.9 median 72.7, under 26 0%
+END
+RC: 0
+
+WHO: look_builder
+WHEN: Fri Dec 11 01:11:01 MST 2026
+HEAD: main 3aeefb12cf2cc0d41c02f4edba5c68601bce0304 (the built site)
+FREE MB: 3651
+COMMAND: PLAN=out/work/prev/way-on-plan.json node out/work/page/way-on.mjs /dev/shm/look/build-main3a out/work/prev/way-on.json escape.start
+PAGE escape.start: preset escape.start, world drawn true, commit 3aeefb12cf2cc0d41c02f4edba5c68601bce0304, format {"name":"480x270","width":480,"height":270}
+FRAME escape.start frame=0 ticks clean/ids 0/0; views drawn null/ids; head the same true; distinct ids colours 53
+STATE escape.start: {"tick":0,"preset":"escape.start","head":{"p":[-0.1,0.65,-45.9],"q":[0,-0.9999324210157519,0,0.011625549517209677]},"rig":{"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035},"at":"escape.altar","tools":{"machete":"rides","lantern":"rides","disc":"done","idol":"hand"},"fault":null}
+STRIP escape.start: 46813 points, 4401 in view, 1796 pixels; read free of the carried things: {"pixels":1796,"percentOfFrame":1.39,"meanLight":47.5,"meanExact":47.496,"medianLight":44.5,"percentUnder26":18.9,"percentUnder8":0.1}
+THE WAY ON escape.start (the parts that hold 3% or more of the strip, whole): {"pixels":13882,"percentOfFrame":10.71,"meanLight":43.7,"meanExact":43.735,"medianLight":44.5,"percentUnder26":35.3,"percentUnder8":2.2}
+WAY PART flooded.water-of-the-flooded-room: 588 of the strip; whole 3640 px, light mean 56.4 median 45.3, under 26 0.1%
+WAY PART heart.passage-landing: 363 of the strip; whole 1071 px, light mean 26.8 median 29.7, under 26 41.5%
+WAY PART heart.passage-wall-right: 356 of the strip; whole 6400 px, light mean 27.1 median 18.5, under 26 67%
+WAY PART heart.step-up-to-the-heart-6: 224 of the strip; whole 576 px, light mean 31.7 median 33.6, under 26 27.3%
+WAY PART escape.the-rising-water: 196 of the strip; whole 2195 px, light mean 82.5 median 45.5, under 26 0%
+OTHER IN THE STRIP flooded.back-wall-right-of-the-far-door: 53 of the strip; whole 401 px, light mean 33
+OTHER IN THE STRIP heart.chamber-paving: 16 of the strip; whole 444 px, light mean 21.9
+WHOLE escape.start: {"pixels":129600,"percentOfFrame":100,"meanLight":39.7,"meanExact":39.736,"medianLight":35.9,"percentUnder26":36.2,"percentUnder8":4.8}
+PART heart.chamber-wall-run-15: 43779 px (33.78%), light mean 43.3 median 41.4, under 26 22.9%
+PART heart.chamber-wall-run-1: 38452 px (29.67%), light mean 45 median 43.1, under 26 25.9%
+PART boardwalk.canopy: 8649 px (6.67%), light mean 14.8 median 12.9, under 26 97.7%
+PART heart.passage-wall-right: 6400 px (4.94%), light mean 27.1 median 18.5, under 26 67%
+PART heart.passage-wall-left: 4611 px (3.56%), light mean 22 median 13.9, under 26 69.8%
+PART heart.passage-roof: 4260 px (3.29%), light mean 34 median 28, under 26 46.6%
+PART flooded.water-of-the-flooded-room: 3640 px (2.81%), light mean 56.4 median 45.3, under 26 0.1%
+PART flooded.roof-slabs-back-strip: 2507 px (1.93%), light mean 75.7 median 71.2, under 26 0%
+PART escape.the-rising-water: 2195 px (1.69%), light mean 82.5 median 45.5, under 26 0%
+PART flooded.back-wall-above-the-far-door: 1931 px (1.49%), light mean 49.5 median 50.3, under 26 5.4%
+PART roots.far-wall-above-the-way-on: 1672 px (1.29%), light mean 5.8 median 4.9, under 26 100%
+PART heart.passage-landing: 1071 px (0.83%), light mean 26.8 median 29.7, under 26 41.5%
+PART roots.far-wall-left-of-the-way-on: 980 px (0.76%), light mean 7.9 median 6.1, under 26 98.8%
+PART gate.hanging-moss: 954 px (0.74%), light mean 13.8 median 12.9, under 26 94.4%
+END
+RC: 0
+

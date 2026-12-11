@@ -1,0 +1,64 @@
+STAND landing: area 1 The landing; at landing.boat; rig {"p":[3.1,-1.1,75.611],"yawDeg":-5.026273299318888}; head {"p":[3.1,0.5499999999999998,75.611],"q":[0,-0.04384844578441723,0,0.9990381943661069]}; tools {"machete":"found","lantern":"found","disc":"found","idol":"found"}
+  after 12 still ticks: at landing.boat; rig {"p":[3.1,-1.1,75.2942],"yawDeg":-5.026273299318888}
+  the way: 5 points, 17.2 m, 7488 points of the strip; water line -1.2
+  ACT {"id":"landing.boat:step off","area":"1","from":"landing.boat","verb":"step off","to":"landing.dock","by":"walker","cues":["F01"]}
+STAND boardwalk: area 2 The boardwalk; at boardwalk.curtain; rig {"p":[1.5,-0.7,49],"yawDeg":26.56505117707799}; head {"p":[1.5,0.95,49],"q":[0,0.22975292054736118,0,0.9732489894677302]}; tools {"machete":"hand","lantern":"hand","disc":"found","idol":"found"}
+  after 12 still ticks: at boardwalk.curtain; rig {"p":[1.5,-0.7,49],"yawDeg":26.56505117707799}
+  the way: 5 points, 10.0 m, 4355 points of the strip; water line -1.2
+  ACT {"id":"boardwalk.curtain:walk back","area":"2","from":"boardwalk.curtain","verb":"walk back","to":"landing.run","by":"walker"}
+  ACT {"id":"boardwalk.curtain:cut:curtain","area":"2","from":"boardwalk.curtain","verb":"cut","to":"boardwalk.cut","by":"walker","thing":"curtain","needs":{"withWalker":["machete","lantern"],"inHand":["machete"]},"wayForward":true,"cues":["H04","H05"]}
+STAND crossing: area 2a The crossing; at crossing.climb; rig {"p":[0,-2.0125,39.4],"yawDeg":5.355825042855191}; head {"p":[0,-0.36250000000000027,39.4],"q":[0,0.04672137594673279,0,0.9989079602394026]}; tools {"machete":"hand","lantern":"hand","disc":"found","idol":"found"}
+  after 12 still ticks: at crossing.climb; rig {"p":[0,-2.0125,39.4],"yawDeg":5.355825042855191}
+  the way: 5 points, 18.2 m, 7917 points of the strip; water line -1.2
+  ACT {"id":"crossing.climb:wade","area":"2a","from":"crossing.climb","verb":"wade","to":"crossing.water","by":"walker"}
+  ACT {"id":"crossing.climb:caught","area":"2a","from":"crossing.climb","verb":"caught","to":"boardwalk.end","by":"danger"}
+STAND causeway: area 3 The causeway; at causeway.flight; rig {"p":[0,-1.2,21.75],"yawDeg":0}; head {"p":[0,0.44999999999999996,21.75],"q":[0,0,0,1]}; tools {"machete":"rides","lantern":"rides","disc":"hand","idol":"found"}
+  after 12 still ticks: at causeway.flight; rig {"p":[0,-1.2,21.75],"yawDeg":0}
+  the way: 5 points, 20.6 m, 8944 points of the strip; water line -1.2
+  ACT {"id":"causeway.flight:walk","area":"3","from":"causeway.flight","verb":"walk","to":"causeway.vines","by":"walker"}
+STAND gate: area 4 The gate; at gate.vines; rig {"p":[0,0,1.2],"yawDeg":0}; head {"p":[0,1.65,1.2],"q":[0,0,0,1]}; tools {"machete":"rides","lantern":"rides","disc":"hand","idol":"found"}
+  after 12 still ticks: at gate.vines; rig {"p":[0,0,1.2],"yawDeg":0}
+  the way: 3 points, 1.8 m, 780 points of the strip; water line -1.2
+  ACT {"id":"gate.vines:cut:vines","area":"4","from":"gate.vines","verb":"cut","to":"gate.socket","by":"walker","thing":"vines","needs":{"inHand":["machete"]},"holdsWords":["disc"],"cues":["H04","H06"]}
+STAND logrun: area 5 The log run; at logrun.sill; rig {"p":[0,0,-0.6],"yawDeg":0}; head {"p":[0,1.65,-0.6],"q":[0,0,0,1]}; tools {"machete":"rides","lantern":"rides","disc":"done","idol":"found"}
+  after 12 still ticks: at logrun.sill; rig {"p":[0,0,-0.6],"yawDeg":0}
+  the way: 6 points, 14.0 m, 6110 points of the strip; water line null
+  ACT {"id":"logrun.sill:cut:rope","area":"5","from":"logrun.sill","verb":"cut","to":"logrun.cut1","by":"walker","thing":"rope","needs":{"inHand":["machete"]},"cues":["H04","H10"]}
+  ACT {"id":"logrun.sill:go","area":"5","from":"logrun.sill","verb":"go","to":"logrun.logs","by":"walker"}
+  ACT {"id":"logrun.logs:caught","area":"5","from":"logrun.logs","verb":"caught","to":"logrun.sill","by":"danger"}
+STAND roots: area 6 The hall of roots; at roots.curtains; rig {"p":[0,0,-14.6],"yawDeg":-29.744881296942214}; head {"p":[0,1.65,-14.6],"q":[0,-0.2566679351570242,0,0.9664996487646695]}; tools {"machete":"hand","lantern":"hand","disc":"done","idol":"found"}
+  after 12 still ticks: at roots.curtains; rig {"p":[0,0,-14.6],"yawDeg":-29.744881296942214}
+  the way: 8 points, 35.0 m, 15210 points of the strip; water line null
+  ACT {"id":"roots.curtains:cut:roots","area":"6","from":"roots.curtains","verb":"cut","to":"roots.murals","by":"walker","thing":"roots","needs":{"inHand":["machete"]},"cues":["H04","H08"]}
+  ACT {"id":"roots.curtains:walk","area":"6","from":"roots.curtains","verb":"walk","to":"roots.thin","by":"walker","cues":["F19"]}
+STAND flooded: area 7 The flooded room; at flooded.foot; rig {"p":[0,-2.2,-32.2],"yawDeg":-21.80140948635181}; head {"p":[0,-0.5500000000000003,-32.2],"q":[0,-0.18910752115495127,0,0.9819563867314218]}; tools {"machete":"hand","lantern":"hand","disc":"done","idol":"found"}
+  after 12 still ticks: at flooded.foot; rig {"p":[0,-2.2,-32.2],"yawDeg":-21.80140948635181}
+  the way: 10 points, 15.8 m, 6916 points of the strip; water line -1.2
+  ACT {"id":"flooded.foot:duck","area":"7","from":"flooded.foot","verb":"duck","to":"flooded.under","by":"walker","head":"under","cues":["F18"]}
+  ACT {"id":"flooded.under:rise","area":"7","from":"flooded.under","verb":"rise","to":"flooded.foot","by":"walker","head":"up"}
+  ACT {"id":"flooded.foot:pull:ring 2","area":"7","from":"flooded.foot","verb":"pull","to":"flooded.foot","by":"walker","thing":"ring 2","turn":"wrong","open":{"point":"the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's ruling 
+  ACT {"id":"flooded.foot:pull:ring 3","area":"7","from":"flooded.foot","verb":"pull","to":"flooded.foot","by":"walker","thing":"ring 3","turn":"wrong","open":{"point":"the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's ruling 
+  ACT {"id":"flooded.foot:pull:ring 4","area":"7","from":"flooded.foot","verb":"pull","to":"flooded.foot","by":"walker","thing":"ring 4","turn":"wrong","open":{"point":"the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's ruling 
+  ACT {"id":"flooded.catch1:pull:ring 3","area":"7","from":"flooded.catch1","verb":"pull","to":"flooded.foot","by":"walker","thing":"ring 3","turn":"wrong","open":{"point":"the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's rul
+  ACT {"id":"flooded.catch1:pull:ring 4","area":"7","from":"flooded.catch1","verb":"pull","to":"flooded.foot","by":"walker","thing":"ring 4","turn":"wrong","open":{"point":"the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's rul
+  ACT {"id":"flooded.catch2:pull:ring 1","area":"7","from":"flooded.catch2","verb":"pull","to":"flooded.foot","by":"walker","thing":"ring 1","turn":"wrong","open":{"point":"the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's rul
+  ACT {"id":"flooded.catch2:pull:ring 2","area":"7","from":"flooded.catch2","verb":"pull","to":"flooded.foot","by":"walker","thing":"ring 2","turn":"wrong","open":{"point":"the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's rul
+  ACT {"id":"flooded.catch2:pull:ring 4","area":"7","from":"flooded.catch2","verb":"pull","to":"flooded.foot","by":"walker","thing":"ring 4","turn":"wrong","open":{"point":"the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's rul
+  ACT {"id":"flooded.catch3:pull:ring 1","area":"7","from":"flooded.catch3","verb":"pull","to":"flooded.foot","by":"walker","thing":"ring 1","turn":"wrong","open":{"point":"the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's rul
+  ACT {"id":"flooded.catch3:pull:ring 2","area":"7","from":"flooded.catch3","verb":"pull","to":"flooded.foot","by":"walker","thing":"ring 2","turn":"wrong","open":{"point":"the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's rul
+  ACT {"id":"flooded.catch3:pull:ring 3","area":"7","from":"flooded.catch3","verb":"pull","to":"flooded.foot","by":"walker","thing":"ring 3","turn":"wrong","open":{"point":"the manager's call on a ring pulled out of its turn, Dec 2, 2026, 10:03 PM MT, as the lead passed it on, and inside it the lead's rul
+  ACT {"id":"flooded.foot:turn aside","area":"7","from":"flooded.foot","verb":"turn aside","to":"sideroom.cellFoot","by":"walker"}
+STAND sideroom: area 7a Side room (optional); at sideroom.cell; rig {"p":[-4.7,-1,-36.7],"yawDeg":80.53767779197457}; head {"p":[-4.7,0.44999999999999996,-36.7],"q":[0,0.6463748961301969,0,0.7630199824727246]}; tools {"machete":"hand","lantern":"rides","disc":"done","idol":"found"}
+  after 12 still ticks: at sideroom.cell; rig {"p":[-4.7,-1,-36.7],"yawDeg":80.53767779197457}
+  the way: 5 points, 11.2 m, 4875 points of the strip; water line null
+  ACT {"id":"sideroom.cell:read:journal","area":"7a","from":"sideroom.cell","verb":"read","to":"sideroom.read","by":"walker","thing":"journal"}
+  ACT {"id":"sideroom.cell:walk back","area":"7a","from":"sideroom.cell","verb":"walk back","to":"flooded.open","by":"walker"}
+STAND heart: area 8 The heart; at heart.chamber; rig {"p":[0,-2,-39.5],"yawDeg":0}; head {"p":[0,-0.3500000000000001,-39.5],"q":[0,0,0,1]}; tools {"machete":"hand","lantern":"rides","disc":"done","idol":"found"}
+  after 12 still ticks: at heart.chamber; rig {"p":[0,-2,-39.5],"yawDeg":0}
+  the way: 6 points, 6.5 m, 2821 points of the strip; water line null
+  ACT {"id":"heart.chamber:walk","area":"8","from":"heart.chamber","verb":"walk","to":"heart.altar","by":"walker"}
+STAND escape.start: area 9 The escape; at escape.altar; rig {"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035}; head {"p":[-0.1,0.65,-45.9],"q":[0,-0.9999324210157519,0,0.011625549517209677]}; tools {"machete":"rides","lantern":"rides","disc":"done","idol":"hand"}
+  after 12 still ticks: at escape.altar; rig {"p":[-0.1,-0.9999999999999999,-45.9],"yawDeg":-178.66778014613035}
+  the way: 18 points, 107.7 m, 46813 points of the strip; water line null
+  ACT {"id":"escape.altar:run","area":"9","from":"escape.altar","verb":"run","to":"escape.heart","by":"walker"}
+  ACT {"id":"escape.heart:caught","area":"9","from":"escape.heart","verb":"caught","to":"escape.altar","by":"danger"}

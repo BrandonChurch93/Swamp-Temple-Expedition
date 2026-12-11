@@ -1,0 +1,65 @@
+// The stands of the way, landing to escape: where each preset puts the walker, what the walk's table has there, and
+// the strip of ground the layout's path runs over from that stand on, with every part's tint in the drawer's view
+// "ids". By node alone; no page, no drawing. Writes the plan the page's driver reads.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, it } from 'vitest';
+import { readRawConfig } from '../../src/core/config-facts.ts';
+import { colourOfName } from '../../src/core/standins.ts';
+import { readWalkSources } from '../../src/walk/sources-node.ts';
+import { makeState, makeWorld, stepState, stillInputs } from '../../src/walk/state.ts';
+import { gatherSystems } from '../../src/walk/systems.ts';
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const PRESETS = ['landing', 'boardwalk', 'crossing', 'causeway', 'gate', 'logrun', 'roots', 'flooded', 'sideroom', 'heart', 'escape.start'];
+const STEP_M = 0.03;
+const SIDES_M = [-0.3, -0.25, -0.2, -0.15, -0.1, -0.05, 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3];
+it('the stands of the way', () => {
+  const config = readRawConfig(root) as any;
+  const sources = readWalkSources(root) as any;
+  const world = makeWorld(sources, gatherSystems()) as any;
+  const layout = JSON.parse(readFileSync(resolve(root, config.world.layout.path), 'utf8'));
+  const parts = JSON.parse(readFileSync(resolve(root, 'parts/PARTS.json'), 'utf8'));
+  const ids: Record<string, number[]> = {};
+  for (const unit of Object.values(parts.units) as any[]) for (const row of unit.parts) ids[row.id] = colourOfName(row.id) as any;
+  const out: string[] = [];
+  const plan: Record<string, unknown> = {};
+  for (const preset of PRESETS) {
+    const unit = preset.split('.')[0];
+    const at = layout.areas.findIndex((a: any) => a.unit === unit);
+    const area = layout.areas[at];
+    let state = makeState(world, config.seed, preset) as any;
+    const still = stillInputs(world) as any; const inputs: any[] = [];
+    const stand = { at: state.walker.table.at, rig: state.walker.rig, head: state.walker.head, tools: state.walker.table.tools };
+    for (let tick = 0; tick < 12; tick += 1) { const i = { tick, ...JSON.parse(JSON.stringify(still)) }; inputs.push(i); state = stepState(world, state, i).state; }
+    const rows = world.table.areas.find((a: any) => a.unit === unit);
+    const acts = (rows?.acts ?? []).filter((a: any) => JSON.stringify(a).includes(`"${stand.at}"`) || String(a.id ?? '').startsWith(`${stand.at}:`)).map((a: any) => JSON.stringify(a).slice(0, 300));
+    // The way from the stand on: the path of the stand's own area and the first point of the next area's path; the
+    // escape's is its whole path. Where the path lies under the area's water the strip lies on the water's top.
+    const next = unit === 'escape' ? null : layout.areas[at + 1];
+    const line: number[][] = [...area.path.map((p: any) => p.p), ...(next && next.path?.length ? [next.path[0].p] : [])];
+    const waterY = typeof area.water_level_y === 'number' ? area.water_level_y : null;
+    const strip: number[][] = [];
+    let lengthM = 0;
+    for (let i = 0; i + 1 < line.length; i += 1) {
+      const [a, b] = [line[i], line[i + 1]];
+      const run = Math.hypot(b[0] - a[0], b[2] - a[2]);
+      if (!(run > 0)) continue;
+      lengthM += run;
+      const [dx, dz] = [(b[0] - a[0]) / run, (b[2] - a[2]) / run];
+      for (let s = 0; s <= run; s += STEP_M) {
+        const y = a[1] + (b[1] - a[1]) * (s / run);
+        for (const side of SIDES_M) strip.push([+(a[0] + dx * s - dz * side).toFixed(3), +(waterY !== null && y < waterY ? waterY : y).toFixed(3), +(a[2] + dz * s + dx * side).toFixed(3)]);
+      }
+    }
+    out.push(`STAND ${preset}: area ${area.id} ${area.name}; at ${stand.at}; rig ${JSON.stringify(stand.rig)}; head ${JSON.stringify(stand.head)}; tools ${JSON.stringify(stand.tools)}`);
+    out.push(`  after 12 still ticks: at ${state.walker.table.at}; rig ${JSON.stringify(state.walker.rig)}`);
+    out.push(`  the way: ${line.length} points, ${lengthM.toFixed(1)} m, ${strip.length} points of the strip; water line ${waterY}`);
+    for (const a of acts) out.push(`  ACT ${a}`);
+    plan[preset] = { preset, area: area.id, name: area.name, at: stand.at, tools: stand.tools, inputs, frames: [0], strip, wayLengthM: +lengthM.toFixed(1) };
+  }
+  console.log(out.join('\n'));
+  writeFileSync(resolve(root, 'out/work/prev/way-on-places.txt'), out.join('\n') + '\n');
+  writeFileSync(resolve(root, 'out/work/prev/way-on-plan.json'), JSON.stringify({ fovWidthDegrees: config.formats.captureFovDegrees, ids, stands: plan }));
+  expect(Object.keys(plan).length).toBe(PRESETS.length);
+});
