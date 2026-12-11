@@ -19,6 +19,7 @@ import { ModelsDrawer } from '../core/models.ts';
 import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamera } from '../core/view-camera.ts';
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { HintWatch } from '../core/hint-line.ts';
+import { hintWordsOf, tableAtOf } from '../core/hint-session.ts';
 import { Ending } from './ending.ts';
 import { Flash } from './flash.ts';
 import { Pause, PAUSE_LINE } from './pause.ts';
@@ -33,6 +34,7 @@ import { fittedSize, windowBuffer } from './window.ts';
 import { attachDesktop, DesktopDevice, keyLines, keyTurnPerTick } from './desktop.ts';
 import { enterSession, HeadsetDevice, sessionOffered, TURN_WORD, TURNS, type SessionManagerLike } from './headset.ts';
 import { catchUpOf } from './catch-up.ts';
+import { EYE_MARK, eyeDrawn } from './eye-drawn.ts';
 import type { TickInputs } from '../walk/contract.ts';
 import { headingOf, yawOf } from '../walk/geometry.ts';
 import type { Standing, Vec3 } from '../core/draw.ts';
@@ -300,9 +302,14 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     if (!at.lookAt) return { camera: null, says: { ...says, why: "The camera stands inside the part's ball: the part lies around it, and the view is drawn whole." } };
     return { camera: { key: camera ? camera.key : 'eyes', area: camera ? camera.area : '', p: at.p, lookAt: at.lookAt, vfovDeg }, says };
   };
+  /** The sentence of the next owed act while a session in a headset runs, as the tick left it; null on the flat page and where none is owed. */
+  let sessionHint: string | null = null;
   /** Hands the drawer what stands in the world at the tick the run is at: from the walker's eyes, or from the camera of the judged view. */
   const showWorld = (): void => {
-    const picture = seam!.picture(run!.state, leaves());
+    const taken = seam!.picture(run!.state, leaves());
+    // In a headset's session the line of the next owed act stands in the world, one more line of words (../core/hint-session.ts): no session, nothing added.
+    const said = hintWordsOf(sessionHint, tableAtOf(run!.state), taken.rig ?? taken.eyes, { readDistanceM: config.messages.readDistanceM, eyeHeightM: config.walk.eyeHeightM, letterHeightM: config.engine.wordsLetterHeightM });
+    const picture = said ? { ...taken, things: [...taken.things, said] } : taken;
     // From the camera of the judged view; or from the eyes of a walker at the view's place, turned to the point the place names; or from the walker's eyes.
     grey!.show(viewCamera ? { ...picture, eyes: eyesLookingAt(viewCamera.p, viewCamera.lookAt), viewHeightDegrees: viewCamera.vfovDeg } : placeLook ? { ...picture, eyes: eyesLookingAt(picture.eyes.p, placeLook) } : picture);
     frameLists.shown(grey!);
@@ -618,13 +625,20 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // The line of the next owed act (../core/hint-line.ts), a desktop's in live alone and never under a take: after
     // the tick is made it reads the state and writes none. H hides it with the keys.
     // While a session in a headset runs it gives no tell that names keys (the lead's ruling of 7:43 PM MT, Dec 10, 2026).
+    // In a headset's session the same sentence is handed to the drawer as words in the world (showWorld, above): the
+    // page's own line is not seen there. The flat page's line is asked and written as before, and only where it was.
     const hint = desktop && mode === 'live' ? document.getElementById('hint') : null;
-    if (hint) {
+    if (hint || (headset && mode === 'live')) {
       const watch = new HintWatch();
       clock.onTick(() => {
-        const words = handed.loaded || run === null || document.getElementById('keys')?.hidden !== false ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null);
-        hint.textContent = words ?? '';
-        hint.hidden = words === null;
+        const onPage = hint !== null && document.getElementById('keys')?.hidden === false;
+        const words = handed.loaded || run === null || !(onPage || session !== null) ? null : watch.shown(run.state, run.tick, config.clock.tickHz, session !== null);
+        sessionHint = session !== null ? words : null;
+        if (hint) {
+          const line = onPage ? words : null;
+          hint.textContent = line ?? '';
+          hint.hidden = line === null;
+        }
       });
     }
     if (visitorMode) {
@@ -681,19 +695,30 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     // three lays the eyes of the session under a draw only while this is on: the flat view never sees them.
     three.xr.enabled = true;
     try {
+      const gl = three.getContext();
+      const bytesOf = (eye: { viewport: { x: number; y: number; z: number; w: number } }): Uint8Array => {
+        const rgba = new Uint8Array(eye.viewport.z * eye.viewport.w * 4);
+        gl.readPixels(eye.viewport.x, eye.viewport.y, eye.viewport.z, eye.viewport.w, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+        return rgba;
+      };
+      // Where the eyes are asked the frame is drawn twice, at the one tick and the one pose: first over a clear of
+      // the mark's colour and read, then as every frame is drawn. A pixel that nothing draws holds the clear's
+      // colour both times; one that is drawn black does not (./eye-drawn.ts). The frame is counted once.
+      let marked: Uint8Array[] | null = null;
+      if (eyesAsked.length) {
+        grey!.drawInSession(renderer!, clock.seconds, tier, EYE_MARK);
+        marked = three.xr.getCamera().cameras.map(bytesOf);
+      }
       sessionShown.passes = grey!.drawInSession(renderer!, clock.seconds, tier);
       sessionShown.frames += 1;
-      if (eyesAsked.length) {
-        const gl = three.getContext();
-        const eyes = three.xr.getCamera().cameras.map((eye) => {
+      if (marked) {
+        const eyes = three.xr.getCamera().cameras.map((eye, at) => {
           const [x, y, w, h] = [eye.viewport.x, eye.viewport.y, eye.viewport.z, eye.viewport.w];
-          const rgba = new Uint8Array(w * h * 4);
-          gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
-          let drawn = 0;
+          const rgba = bytesOf(eye);
+          const drawn = eyeDrawn(rgba, marked![at]);
           let mark = 0x811c9dc5;
           const counted = new Map<number, number>();
           for (let i = 0; i < rgba.length; i += 4) {
-            if (rgba[i] + rgba[i + 1] + rgba[i + 2] > 0) drawn += 1;
             for (let c = 0; c < 3; c += 1) mark = Math.imul(mark ^ rgba[i + c], 0x01000193) >>> 0;
             const colour = (rgba[i] << 16) | (rgba[i + 1] << 8) | rgba[i + 2];
             counted.set(colour, (counted.get(colour) ?? 0) + 1);
@@ -1094,6 +1119,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
     /**
      * What the eyes of the session hold after its next frame, read from the session's layer: for each eye its
      * part of the layer, how many of its pixels were drawn, and a number that differs where the pixels differ.
+     * A pixel is drawn where it does not hold the colour of the layer's clear: that frame is drawn twice, over
+     * two clears, so that a pixel drawn black is told from one that nothing drew (./eye-drawn.ts).
      */
     headsetEyes(): Promise<Record<string, unknown>> {
       if (!session) throw new Error('No session runs: enterHeadset() first.');
