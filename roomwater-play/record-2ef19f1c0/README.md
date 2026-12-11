@@ -1,6 +1,6 @@
 # The escape test's record on the new candidate, main 2ef19f1c0 (the deputy's note n4110)
 
-Made by `/root/room_waters_builder`, Dec 11, 2026, 6:54 to 6:58 AM MT. All MEASURED on this machine unless marked.
+Made by `/root/room_waters_builder`, Dec 11, 2026, 6:54 to 6:57 AM MT. All MEASURED on this machine unless marked.
 
 - Tree: branch `agent/roomwater-escape-record-3` made off main `2ef19f1c03712d01b45c7342d2603eef3b01b74b` (tree b96313593455217fc2df3802254062934ead9077), clean (no changed tracked file) before the run.
 - The run: `npm run walk -- --escape`. RC 0, 81 s wall. 37 lists, 37 with the verdict PASS: 4 stop, 4 turn back, 4 keep moving, 3 doorways, 22 at the round door (the door's roll among them: it moved in 971 of the 1,112 ticks in which his feet were in the log run). Raw output: `escape-run.txt`.
