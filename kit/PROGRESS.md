@@ -28,7 +28,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Open step: rulings owed: the register's (b) to (d); the canopy's leaves by alpha; the page copy's name; the slow mover's lane; the dome's kind; the escape's five falls.
 - Open step: rulings owed, more: addendum 009's lift at E15; views showing one part; `causeway.head`'s record; the heart's fallen pieces' `method`.
 - Open step: layout: addendum 018 is a draft; three scratch trials on Brandon's word (causeway water, spider distance, flooded wall); nothing under `world/` before the lead's word.
-- Open step: batches: batch117 is on `main`; batch118 is not cut.
+- Open step: batches: batch118 is on `main`; batch119 is not cut.
 - Open step: `lead_deputy` does the lead's work since Dec 7; it mails the lead before lifting a stop or a second way.
 
 The "Build:" line takes one of three values: `not started`, `in progress`, `complete`. The "Opener hold:" line reads `not checked` until the opener check of Phase 0 has run, and from then on `none` or what the check holds back (`kit/08-BUILD-ORDER.md`, Phase 0 · Ground truth, step 1). `npm run sound` makes no paid call unless it reads `none`.
@@ -882,6 +882,7 @@ none
 - Dec 11, 2026, 5:57 AM MT: the test's person (`src/walk/person.ts`) no longer walks off the take's way, and takes the take up again where he stands 3,000 ticks behind; `src/walk/person-coarse.test.ts` is new. No page loads that file: one who plays by keys feels nothing different from it. Landed on the lead's yes of Dec 11, 2026, 4:02 AM MT (walk's hand-in `agent/walk-live`); no case yet holds the taking-up, a lack the file names.
 - Dec 11, 2026, 5:57 AM MT: the row `hands.messages` reads built by code, the method its section of the kit plans (`kit/03-METHOD.md`, Words in the world): the place and the words of each pick-up message are handed to the engine, which draws the letters; the row was brought up by the parts tool and the unedited parts check passes; a first pass, unjudged; the unit hands stays at 4. In `src/hands/draw.test.ts` the case of line 77 changed for that row alone, on the lead's yes of Dec 11, 2026, 4:02 AM MT. Clauses 23, 26 and 38 are not proved by it and stand on the list for the look round at the end, each with what an eye must judge.
 - Dec 11, 2026, 5:57 AM MT: the engine draws a particle kind: a folder may hand a source (`is: 'particles'`), drawn by one draw call a source, placed by the tick alone, a flat tint lighter than a sheet (`src/core/particles.ts`, `src/core/draw.ts`, `src/core/standins.ts`, `src/capture/interface.ts`). Tests by additions only. Beyond the plan the lead approved: a source has a pose (placed, never turned). Short of it: the look's line is not built; with a look the flat mesh stands in. No folder hands a source yet: the torrents and all spray and foam stay stand-ins or owed, and no row changed its word. The register's kept sum of `src/core/draw.ts` was made again by the parts tool alone.
+- Dec 11, 2026, 6:35 AM MT: the look has a line for the engine's sources of particles (`src/world/flying.ts`, `src/world/index.ts`; the lead's ruling of Dec 11, 2026, 4:54 AM MT): for the length of a sample a source's mesh wears a lit material of the look's, in the colour of the look file's row its surface names times that row's second tint at the row's gloss, `foam` white and wet, and takes back what it wore after; `sourceDrawn(source)` says whether the look draws it. No value of the look file is added or moved. Outside the look a source's mesh is no longer hidden as a stand-in. `tests/world/flying-water.test.ts` is new. A first pass, unjudged: how it reads on a page is UNKNOWN, no folder hands a source yet, and the engine's count does not yet read a part with undrawn sources as a stand-in (its item waits for the lead).
 
 ## Calls by the manager
 
@@ -3135,6 +3136,9 @@ none
 - Dec 11, 2026, 5:56 AM MT: Recorded: the lists grown by gap-leads, gap-corner, person-coarse and particles' test files; a file of 20 s or more stands in the slow set with its seconds.
 - Dec 11, 2026, 5:57 AM MT: Recorded: five Decisions lines for 111 to 117: the solid that leads, the corner, the test's person, the messages' row, the particle kind.
 - Dec 11, 2026, 5:57 AM MT: Cut, on the lead's yes of 4:02 AM: Running agents is one table row a live builder, name, day, branch and work; start times, limits, states and the idle picture helper's row stay in this file's history.
+- Dec 11, 2026, 6:34 AM MT: Landed, by addendum 019: batch 118, agent/look-particles 0008ac169 merged into main: look's line for the engine's sources of particles, a first pass
+- Dec 11, 2026, 6:34 AM MT: Recorded: the quick list grown by the look's flying-water test file.
+- Dec 11, 2026, 6:35 AM MT: Recorded: one Decisions line for batch 118: the look's line for the engine's sources of particles, a first pass, unjudged.
 
 ## From planning (Dec 1, 2026)
 
