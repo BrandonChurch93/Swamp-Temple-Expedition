@@ -1,0 +1,56 @@
+head 15a33e246ad7e6894c5b5888cc4e972c6b8a2d53 (c7636729f with agent/perform-start-words 3db9d000c merged; no mend yet)
+by: npm test -- src/perform/start-words-far.test.ts, at 9:08:04 AM MT
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/perform/start-words-far.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/perform/start-words-far.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 527[2mms[22m[39m
+[31m     [31m×[31m no message shows smaller than the smallest capital the desktop readings hold[39m[33m 525[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/perform/start-words-far.test.ts[2m > [22mthe start messages, seen from the boat as the page loads[2m > [22mno message shows smaller than the smallest capital the desktop readings hold
+[31m[1mAssertionError[22m: the messages that show at tick 36: [{"id":"machete.take","text":"Take the machete.","at":"landing.boat","awayM":10.33,"capitalPx":3.1},{"id":"lantern.take","text":"Take the lantern.","at":"landing.boat","awayM":10.42,"capitalPx":3.07}]: expected [ { id: 'machete.take', …(4) }, …(1) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   {[39m
+[31m+     "at": "landing.boat",[39m
+[31m+     "awayM": 10.33,[39m
+[31m+     "capitalPx": 3.1,[39m
+[31m+     "id": "machete.take",[39m
+[31m+     "text": "Take the machete.",[39m
+[31m+   },[39m
+[31m+   {[39m
+[31m+     "at": "landing.boat",[39m
+[31m+     "awayM": 10.42,[39m
+[31m+     "capitalPx": 3.07,[39m
+[31m+     "id": "lantern.take",[39m
+[31m+     "text": "Take the lantern.",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/perform/start-words-far.test.ts:[2m42:143[22m[39m
+    [90m 40|[39m     })[33m;[39m
+    [90m 41|[39m     // Named so that the fault line says which words, from how far and…
+    [90m 42|[39m     expect(read.filter((r) => r.capitalPx < SMALLEST_DESKTOP_CAPITAL_P…
+    [90m   |[39m                                                                                                                                               [31m^[39m
+    [90m 43|[39m   })[33m;[39m
+    [90m 44|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 16:08:06
+[2m   Duration [22m 2.96s[2m (transform 867ms, setup 0ms, import 2.25s, tests 527ms, environment 0ms)[22m
+
+RC 1

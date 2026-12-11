@@ -1,0 +1,31 @@
+#!/bin/bash
+# The trial of the lead's term 6 (n4160) on the branch agent/hands-start-words: the build, the quick list whole,
+# src/hands, perform's case, then the emulator files one by one. No switch and no variable is set here.
+# $1 = the folder of the logs under out/work/hands.
+cd /home/user/workspace/Swamp-Temple-Expedition || exit 9
+D=out/work/hands/$1; mkdir -p $D
+free() { df -m . | tail -1 | awk '{print $4}'; }
+HEAD=$(git rev-parse HEAD); TREE=$(git rev-parse 'HEAD^{tree}')
+( while [ ! -e $D/trial.done ]; do echo "$(free)" >> $D/disk-samples.txt; sleep 5; done ) &
+echo "head $HEAD tree $TREE; tree clean: $(git status --porcelain | wc -l) line(s) of status; free before the build MB $(free) at $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/disk.log
+B=$(date +%s); npm run build -- --mode working > $D/build.raw 2>&1; BRC=$?
+echo "build rc $BRC seconds $(( $(date +%s) - B )) free after MB $(free)" >> $D/disk.log
+[ $BRC -eq 0 ] || { echo "build failed" > $D/trial.done; exit 2; }
+run() { # name, then the arguments of npm test
+  local N=$1; shift; local L=$D/$N.raw
+  { echo "head $HEAD"; echo "tree $TREE"; echo "build: npm run build -- --mode working, rc $BRC"; echo "no switch and no variable set by the runner"; echo "by: npm test -- $(echo "$*" | cut -c1-200)$( [ ${#*} -gt 200 ] && echo ' ...')"; echo "start $(TZ=America/Boise date '+%-I:%M:%S %p') MT, free disk MB $(free)"; echo "----"; } > $L
+  local B=$(date +%s); npm test -- "$@" >> $L 2>&1; local RC=$?; local S=$(( $(date +%s) - B ))
+  local F=$(sed 's/\x1b\[[0-9;]*m//g' $L | grep -E '^\s+Test Files\s' | tail -1 | tr -s ' ' | sed 's/^ //')
+  local C=$(sed 's/\x1b\[[0-9;]*m//g' $L | grep -E '^\s+Tests\s' | tail -1 | tr -s ' ' | sed 's/^ //')
+  echo "$N | $RC | ${F:-no files line} | ${C:-no count line} | $S" >> $D/table.log
+}
+run quick-list $(grep -v '^#' tests/QUICK-SET.txt | grep -v '^\s*$')
+run src-hands src/hands
+run perform-case src/perform/start-words-far.test.ts
+for F in tests/hands/dropped-emulator.test.mjs tests/hands/emulator.test.mjs tests/hands/lost-emulator.test.mjs tests/hands/disc-emulator.test.mjs tests/hands/arrive-emulator.test.mjs tests/core/hint-session-emulator.test.mjs tests/hands/route-emulator.test.mjs; do
+  FR=$(free)
+  if [ "$FR" -lt 940 ]; then echo "$(basename $F .test.mjs) | NOT RUN | free disk $FR MB before it | | 0" >> $D/table.log; continue; fi
+  run "$(basename $F .test.mjs)" "$F"
+done
+echo "end $(TZ=America/Boise date '+%-I:%M:%S %p') free MB $(free) least MB $(sort -n $D/disk-samples.txt | head -1)" >> $D/disk.log
+echo done > $D/trial.done

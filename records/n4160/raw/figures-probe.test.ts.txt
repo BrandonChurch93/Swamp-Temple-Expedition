@@ -1,0 +1,59 @@
+// A probe for the record of n4160, term 3 and term 7: figures by code. Not a case of the repo; kept in the record alone.
+import { it } from 'vitest';
+import type { Vec3 } from '../walk/contract.ts';
+import type { ToolRow } from '../walk/types.ts';
+import { handsOf } from './shapes.ts';
+import { foundPose, gripPoint } from './places.ts';
+import type { Message } from './messages.ts';
+import { ROOT, Walk, sources } from './testing.ts';
+import { worldOf } from '../perform/perform-node.ts';
+import { buildOf as performBuild } from '../perform/numbers.ts';
+import { perform } from '../perform/take.ts';
+
+const c = sources.config as unknown as { formats: { captureFovDegrees: number; preview: { width: number; height: number } }; messages: { takeWithinM: number; readDistanceM: number; items: { thing: string }[] }; engine: { wordsLetterHeightM: number } };
+/** A capital's height in pixels in the preview's window (formats.preview: its height is the window's), by the page's own sum (src/capture/interface.ts). */
+const px = (letterM: number, awayM: number): number => (letterM * c.formats.preview.width) / (2 * awayM * Math.tan((c.formats.captureFovDegrees * Math.PI) / 360));
+const r = (v: number, n = 3): number => Number(v.toFixed(n));
+const flat = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[2] - b[2]);
+const whole = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+it('figures', () => {
+  const out: Record<string, unknown> = { window: c.formats.preview, key: { takeWithinM: c.messages.takeWithinM, readDistanceM: c.messages.readDistanceM, letterM: c.engine.wordsLetterHeightM }, sums: { pxAtKey: r(px(c.engine.wordsLetterHeightM, c.messages.takeWithinM)), pxAtRead: r(px(c.engine.wordsLetterHeightM, c.messages.readDistanceM)), metresFor12px: r((c.engine.wordsLetterHeightM * c.formats.preview.width) / (2 * 12 * Math.tan((c.formats.captureFovDegrees * Math.PI) / 360))), metresFor19_2144px: r((c.engine.wordsLetterHeightM * c.formats.preview.width) / (2 * 19.2144 * Math.tan((c.formats.captureFovDegrees * Math.PI) / 360))) } };
+  // The stand-in world of the hands' tests.
+  const w = new Walk();
+  const row = (state: Walk['state'], world: Walk['world'], m: Message) => {
+    const eyes = state.walker.head.p;
+    const tool = world.table.tools.find((t: ToolRow) => t.id === m.thing) as ToolRow;
+    const grip = gripPoint(world, tool, foundPose(world, tool));
+    const at = m.at as Vec3;
+    return { id: m.id, tick: state.tick, at: state.walker.table.at, showing: m.showing, flatToThingM: r(flat(eyes, grip)), toWordsM: r(whole(eyes, at)), letterM: r(m.letterHeightM, 5), capitalPx: r(px(m.letterHeightM, whole(eyes, at)), 2) };
+  };
+  out.standIn = { atTheStart: w.hands.messages.filter((m) => m.id.endsWith('.take')).map((m) => row(w.state, w.world, m)) };
+  // The real landing: the whole take of the performer, watched until both things are taken.
+  const world = worldOf(ROOT);
+  const ids = c.messages.items.map((i) => `${i.thing}.take`);
+  const first: Record<string, unknown> = {};
+  const big: Record<string, unknown> = {};
+  const boat: { ticks: number; shownOnTheBoat: number; leastFlatM: number; lastTickAtBoat: number } = { ticks: 0, shownOnTheBoat: 0, leastFlatM: Infinity, lastTickAtBoat: -1 };
+  const at36: unknown[] = [];
+  let startAt = '';
+  class Done extends Error {}
+  try {
+    perform(world, performBuild(world).wholeTake, world.sources.config.seed, (_was, _inputs, state) => {
+      if (startAt === '') startAt = state.walker.table.at;
+      const messages = handsOf(state).messages.filter((m) => ids.includes(m.id));
+      for (const m of messages) {
+        if (m.at === null) continue;
+        const line = row(state, world, m);
+        if (state.walker.table.at === startAt) { boat.ticks = Math.max(boat.ticks, state.tick); boat.lastTickAtBoat = state.tick; boat.leastFlatM = Math.min(boat.leastFlatM, line.flatToThingM); if (m.showing) boat.shownOnTheBoat += 1; }
+        if (state.tick === 36) at36.push(line);
+        if (m.showing && !first[m.id]) first[m.id] = line;
+        if (m.showing && line.capitalPx >= 19.2144 && !big[m.id]) big[m.id] = line;
+      }
+      if (ids.every((id) => state.walker.table.tools[id.split('.')[0]] !== 'found')) throw new Done();
+      if (state.tick > 6000) throw new Done();
+    });
+  } catch (e) { if (!(e instanceof Done)) throw e; }
+  out.realLanding = { startsAt: startAt, whileAtTheStartState: boat, atTick36: at36, firstShows: first, firstAtOrOver19_2144px: big };
+  console.log(`FIGURES ${JSON.stringify(out, null, 1)}`);
+});

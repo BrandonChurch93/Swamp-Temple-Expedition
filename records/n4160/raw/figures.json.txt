@@ -1,0 +1,117 @@
+FIGURES {
+ "window": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30
+ },
+ "key": {
+  "takeWithinM": 3.5,
+  "readDistanceM": 1.5,
+  "letterM": 0.035
+ },
+ "sums": {
+  "pxAtKey": 9.14,
+  "pxAtRead": 21.327,
+  "metresFor12px": 2.666,
+  "metresFor19_2144px": 1.665
+ },
+ "standIn": {
+  "atTheStart": [
+   {
+    "id": "machete.take",
+    "tick": 0,
+    "at": "landing.boat",
+    "showing": true,
+    "flatToThingM": 3.304,
+    "toWordsM": 3.326,
+    "letterM": 0.035,
+    "capitalPx": 9.62
+   },
+   {
+    "id": "lantern.take",
+    "tick": 0,
+    "at": "landing.boat",
+    "showing": true,
+    "flatToThingM": 3.361,
+    "toWordsM": 3.413,
+    "letterM": 0.035,
+    "capitalPx": 9.37
+   }
+  ]
+ },
+ "realLanding": {
+  "startsAt": "landing.boat",
+  "whileAtTheStartState": {
+   "ticks": 1213,
+   "shownOnTheBoat": 1399,
+   "leastFlatM": 0.336,
+   "lastTickAtBoat": 1213
+  },
+  "atTick36": [
+   {
+    "id": "machete.take",
+    "tick": 36,
+    "at": "landing.boat",
+    "showing": false,
+    "flatToThingM": 10.323,
+    "toWordsM": 10.33,
+    "letterM": 0.035,
+    "capitalPx": 3.1
+   },
+   {
+    "id": "lantern.take",
+    "tick": 36,
+    "at": "landing.boat",
+    "showing": false,
+    "flatToThingM": 10.405,
+    "toWordsM": 10.423,
+    "letterM": 0.035,
+    "capitalPx": 3.07
+   }
+  ],
+  "firstShows": {
+   "machete.take": {
+    "id": "machete.take",
+    "tick": 507,
+    "at": "landing.boat",
+    "showing": true,
+    "flatToThingM": 3.492,
+    "toWordsM": 3.513,
+    "letterM": 0.035,
+    "capitalPx": 9.11
+   },
+   "lantern.take": {
+    "id": "lantern.take",
+    "tick": 522,
+    "at": "landing.boat",
+    "showing": true,
+    "flatToThingM": 3.494,
+    "toWordsM": 3.545,
+    "letterM": 0.035,
+    "capitalPx": 9.02
+   }
+  },
+  "firstAtOrOver19_2144px": {
+   "machete.take": {
+    "id": "machete.take",
+    "tick": 1127,
+    "at": "landing.boat",
+    "showing": true,
+    "flatToThingM": 1.609,
+    "toWordsM": 1.653,
+    "letterM": 0.035,
+    "capitalPx": 19.35
+   },
+   "lantern.take": {
+    "id": "lantern.take",
+    "tick": 1133,
+    "at": "landing.boat",
+    "showing": true,
+    "flatToThingM": 1.536,
+    "toWordsM": 1.651,
+    "letterM": 0.035,
+    "capitalPx": 19.37
+   }
+  }
+ }
+}

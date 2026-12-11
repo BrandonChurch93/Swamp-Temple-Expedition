@@ -1,0 +1,81 @@
+what this is: the new case src/hands/take-within.test.ts run against MAIN's src/hands/messages.ts (c7636729f, no mend: git show c7636729f:src/hands/messages.ts put in the tree for this run alone), with the new key messages.takeWithinM in the config and its reader in src/hands/numbers.ts. Branch head at the run: 8e72a6f676f3562407097c6ae760b3f828bc3ab4.
+by: npm test -- src/hands/take-within.test.ts, at 9:47:22 AM MT
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/hands/take-within.test.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+ [31m❯[39m [30m[43m others [49m[39m src/hands/take-within.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 63[2mms[22m[39m
+[31m     [31m×[31m is messages.takeWithinM of the config, a length above 0 that the hands read and never replace[39m[32m 45[2mms[22m[39m
+[31m     [31m×[31m holds both sides: a letter's height within it the words of a thing that waits show, a letter's height beyond it they do not, measured flat[39m[32m 8[2mms[22m[39m
+[31m     [31m×[31m come to a walker who walks in at the tick he is within it and no sooner, whatever length the key has[39m[32m 9[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/hands/take-within.test.ts[2m > [22mthe distance within which the words to take a thing show[2m > [22mis messages.takeWithinM of the config, a length above 0 that the hands read and never replace
+[31m[1mAssertionError[22m: undefined: expected [Function] to throw an error[39m
+
+[32m- Expected:[39m
+null
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/hands/take-within.test.ts:[2m38:136[22m[39m
+    [90m 36|[39m     [34mexpect[39m([34mtakeWithinOf[39m([35mnew[39m [33mWalk[39m()[33m.[39mworld))[33m.[39m[34mtoBe[39m(withinM)[33m;[39m
+    [90m 37|[39m     [34mexpect[39m(withinM)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m 38|[39m     for (const none of [undefined, 0, -withinM, `${withinM}`]) expect(…
+    [90m   |[39m                                                                                                                                        [31m^[39m
+    [90m 39|[39m   })[33m;[39m
+    [90m 40|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/hands/take-within.test.ts[2m > [22mthe distance within which the words to take a thing show[2m > [22mholds both sides: a letter's height within it the words of a thing that waits show, a letter's height beyond it they do not, measured flat
+[31m[1mAssertionError[22m: machete.take, 3.535 m off: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/hands/take-within.test.ts:[2m56:74[22m[39m
+    [90m 54|[39m       [34mexpect[39m(inside[33m.[39mtext)[33m.[39m[34mtoBe[39m(item[33m.[39mtake)[33m;[39m
+    [90m 55|[39m       expect(inside.showing, `${inside.id}, ${withinM - stepM} m off`)…
+    [90m 56|[39m       expect(outside.showing, `${outside.id}, ${withinM + stepM} m off…
+    [90m   |[39m                                                                          [31m^[39m
+    [90m 57|[39m       // Beyond it the line keeps its place beside the thing and says …
+    [90m 58|[39m       [34mexpect[39m(outside[33m.[39mat)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m others [49m[39m src/hands/take-within.test.ts[2m > [22mthe distance within which the words to take a thing show[2m > [22mcome to a walker who walks in at the tick he is within it and no sooner, whatever length the key has
+[31m[1mAssertionError[22m: machete.take at the start, 3.3038554750473055 m off with a key of 1.6519277375236527 m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/hands/take-within.test.ts:[2m75:119[22m[39m
+    [90m 73|[39m     [35mconst[39m w [33m=[39m [35mnew[39m [33mWalk[39m({ sources[33m:[39m [34mwithTakeWithin[39m(ownM) })[33m;[39m
+    [90m 74|[39m     [35mfor[39m ([35mconst[39m item [35mof[39m items) {
+    [90m 75|[39m       expect(take(w, item.thing).showing, `${item.thing}.take at the s…
+    [90m   |[39m                                                                                                                       [31m^[39m
+    [90m 76|[39m       [34mexpect[39m(w[33m.[39mtable[33m.[39mtools[item[33m.[39mthing])[33m.[39m[34mtoBe[39m([32m'found'[39m)[33m;[39m
+    [90m 77|[39m     }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[90m (3)[39m
+[2m   Start at [22m 16:47:23
+[2m   Duration [22m 1.23s[2m (transform 337ms, setup 0ms, import 965ms, tests 63ms, environment 0ms)[22m
+
+RC 1

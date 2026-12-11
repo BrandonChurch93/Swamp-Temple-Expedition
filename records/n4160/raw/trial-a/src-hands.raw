@@ -1,0 +1,94 @@
+head 48adac722e1438eb9ab6489235359650030f78c0
+tree f3aae1f036ef5ec0a46e25e941bb98cf6dad7dae
+build: npm run build -- --mode working, rc 0
+no switch and no variable set by the runner
+by: npm test -- src/hands
+start 9:56:12 AM MT, free disk MB 1484
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs src/hands
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/Swamp-Temple-Expedition[39m
+
+[90mstdout[2m | src/hands/order.test.ts[2m > [22m[2mevery thing is taken by closed grips, first in the state it is found in and in the order of the walk, and none is left behind
+[22m[39mThe order of the take (41152 ticks, 53 states of the table passed, the last is escape.away):
+tick 1766, landing.dock: the machete goes from found to hand (held by main; grips closed: main)
+tick 2017, landing.dock: the lantern goes from found to hand (held by other; grips closed: other)
+tick 7506, crossing.shallows: the machete goes from hand to rides
+tick 7578, crossing.shallows: the lantern goes from hand to rides
+tick 8410, crossing.shallows: the disc goes from found to hand (held by main and other; grips closed: main and other)
+tick 9312, causeway.vines: the disc goes from hand to down
+tick 9409, causeway.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 9751, causeway.open: the machete goes from hand to rides
+tick 10172, causeway.open: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 11593, gate.vines: the disc goes from hand to down
+tick 11713, gate.vines: the machete goes from rides to hand (held by main; grips closed: main)
+tick 12073, gate.socket: the machete goes from hand to rides
+tick 12923, gate.socket: the disc goes from down to hand (held by main and other; grips closed: main and other)
+tick 13257, gate.fitted: the disc goes from hand to done
+tick 14182, logrun.sill: the machete goes from rides to hand (held by main; grips closed: main)
+tick 14248, logrun.sill: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 24852, flooded.foot: the lantern goes from hand to rides
+tick 32702, heart.freed: the lantern goes from rides to hand (held by other; grips closed: other)
+tick 34016, heart.freed: the lantern goes from hand to rides
+tick 34102, heart.freed: the machete goes from hand to rides
+tick 34272, escape.altar: the idol goes from found to hand (held by main; grips closed: main)
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/order.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 44293[2mms[22m[39m
+   [33m[2m✓[22m[39m every thing is taken by closed grips, first in the state it is found in and in the order of the walk, and none is left behind [33m 44288[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/arm.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 49913[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/rig.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 10471[2mms[22m[39m
+     [33m[2m✓[22m[39m are the files their record names, byte for byte, one for each side, and the rig sets every bone of each file's skin and no other [33m 356[2mms[22m[39m
+     [33m[2m✓[22m[39m are, for each tier the config names, the files their record names, byte for byte, and the same hand as the full file: the same bones at the same rest, bound the same way, one skin of the same material that lies on the full skin and hangs from the same bones, with fewer triangles [33m 4200[2mms[22m[39m
+     [33m[2m✓[22m[39m is in every file, the full and the lighter alike, as one float a point under the name the look reads, as its record has it: darker than the surface in some places and paler in others, the same on both hands, and a lighter file holds no tone its full file does not [33m 1103[2mms[22m[39m
+     [33m[2m✓[22m[39m is one sheet, its colour and its height, found by the skin's name in the table of the hands' folder as the look reads sheets; each picture is the file its record names, byte for byte, and a square; every file of the two hands, the full and the lighter, wears that one name, lies inside the square, fills it well and lies on the same places of it [33m 3526[2mms[22m[39m
+     [33m[2m✓[22m[39m is in every file, the full and the lighter alike, as one float a point under the one name its record has, from 0 (thick) to 1 (thin), as the record has it: the fingers' ends are thin and the hand as a whole is not, and both hands hold the same [33m 1068[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/tools.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 2937[2mms[22m[39m
+     [33m[2m✓[22m[39m is where the table says, at every state of the table and in every place the table can have it [33m 895[2mms[22m[39m
+     [33m[2m✓[22m[39m reports, at every state of the table, the one act a hand does there and no other: a taking only where the table has one [33m 1092[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/built.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 819[2mms[22m[39m
+     [33m[2m✓[22m[39m counts the stone disc and the idol among them: a plain thing the config names a file for is drawn as that file at the thing's pose, and one it names none for stays a grey stand-in; the disc fills the round of its solid in the layout, its lugs on its face at the rim, and its upper face is carved: a boss in the middle, rings and pits cut under the face; the idol stands inside its solid, on its floor [33m 460[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/messages.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 21351[2mms[22m[39m
+     [33m[2m✓[22m[39m grow no larger in the view past the reading place, stay beside their thing and follow no walker who passes it [33m 374[2mms[22m[39m
+     [33m[2m✓[22m[39m stand a line's step apart where one would lie over the other: the line of the thing farther from his eyes is lifted straight up, and no line lies across a thing he must take [33m 821[2mms[22m[39m
+     [33m[2m✓[22m[39m are placed when he comes within messages.readDistanceM of the solid that shuts it, before that solid where he looks as he comes, and not when the table steps into the state before it [33m 923[2mms[22m[39m
+     [33m[2m✓[22m[39m name each thing the walker lacks: left behind for one never taken, the dropped words at once for one let go, none for one out of reach or with the walker [33m 1731[2mms[22m[39m
+     [33m[2m✓[22m[39m stand one over the other in every pair, a line's step between, also where they would stand side by side: dropped with left behind, dropped with dropped, and clear of every solid [33m 1058[2mms[22m[39m
+     [33m[2m✓[22m[39m nearer than messages.readDistanceM keep their size in his view, move with no jump, stand no nearer than hands.build.wordsNearLeastM in open air, and before the solid's face, drawn and whole in his view, where he comes nearer to it than that [33m 11799[2mms[22m[39m
+     [33m[2m✓[22m[39m go to a place that moved at hands.build.wordsMoveMps and no faster: a line that stood behind the solid comes before it tick by tick, with no jump, and then stands [33m 1586[2mms[22m[39m
+     [33m[2m✓[22m[39m are brought before a solid: a line whose end would stand in the solid that shuts the way is nearer to him than reading distance, on his way to the thing, and clear [33m 1715[2mms[22m[39m
+     [33m[2m✓[22m[39m are not made while the walker stands, are made as he walks, and are at every tick of a walk with a thing let down what making them at that tick gives [33m 465[2mms[22m[39m
+[90mstdout[2m | src/hands/light.test.ts[2m > [22m[2mthe carried light[2m > [22m[2mis the flame of the lantern where the state has it: in the hand, on the belt, on the post's hook, lying; and nowhere while the state has no place for the lantern
+[22m[39mthe carried light, by the lantern's place, walker's feet at [3.1,-1.1,67.611]: {"found":[3.586,-0.13,64.286],"hand":[2.907,0.029,67.293],"rides":[2.901,-0.376,67.593],"down":[3.131,-0.996,67.262],"lost":null,"done":null}; the flame in its file [0,-0.196,0]
+
+[90mstdout[2m | src/hands/light.test.ts[2m > [22m[2mthe carried light[2m > [22m[2mrides on a walker who stands at a place in plan: in the hand that carries the lantern, at rest, at each camera of the layout that stands over a floor
+[22m[39mthe carried light on a walker who stands at each camera of the layout (hand "other", at rest): {"01 The landing":{"camera":[2.575,0.488,67.611],"floorY":-1.1,"yawDeg":-4.4,"light":[2.378,0.029,67.295],"overTheFloorM":1.129},"02 The broken boardwalk":{"camera":[0.508,0.55,42.6],"floorY":-0.7,"yawDeg":-0.3,"light":[0.29,0.429,42.299],"overTheFloorM":1.129},"LOOK The boardwalk before the break (look pick R2 A2)":{"camera":[-0.032,0.55,46],"floorY":-0.7,"yawDeg":0,"light":[-0.252,0.429,45.7],"overTheFloorM":1.129},"03 The crossing":{"camera":[-0.006,1.171,37],"floorY":-2.2,"yawDeg":0,"light":[-0.226,-1.071,36.7],"overTheFloorM":1.129},"04 The causeway steps":{"camera":[-0.066,0.947,24.553],"floorY":-1.1,"yawDeg":-0.4,"light":[-0.284,0.029,24.251],"overTheFloorM":1.129},"05 The gate":{"camera":[-0.08,1.07,12.5],"floorY":0,"yawDeg":0,"light":[-0.3,1.129,12.2],"overTheFloorM":1.129},"06 The log run":{"camera":[-0.076,0.822,-1.15],"floorY":0,"yawDeg":-2.8,"light":[-0.281,1.129,-1.46],"overTheFloorM":1.129},"07 The hall of roots":{"camera":[0.075,0.275,-15.086],"floorY":0,"yawDeg":2.2,"light":[-0.156,1.129,-15.378],"overTheFloorM":1.129},"08 The spider":{"camera":[0.075,0.275,-15.086],"floorY":0,"yawDeg":2.2,"light":[-0.156,1.129,-15.378],"overTheFloorM":1.129},"09 The flooded room":{"camera":[0.028,0.066,-32.861],"floorY":-2.2,"yawDeg":0.6,"light":[-0.195,-1.071,-33.159],"overTheFloorM":1.129},"11 The explorer camp":{"camera":[-4.445,0.25,-36.677],"floorY":-1,"yawDeg":92.5,"light":[-4.735,0.129,-36.444],"overTheFloorM":1.129},"12 The heart":{"camera":[-0.301,0.225,-39.8],"floorY":-1.96,"yawDeg":-1.4,"light":[-0.513,-0.831,-40.105],"overTheFloorM":1.129},"13 The escape, inside":{"camera":[0.075,0.275,-15.086],"floorY":0,"yawDeg":2.2,"light":[-0.156,1.129,-15.378],"overTheFloorM":1.129}}
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/light.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 299[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/draw.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 524[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/reach.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 307[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/config-paths.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 235[2mms[22m[39m
+[90mstdout[2m | src/hands/standing.test.ts[2m > [22m[2mthe hands on a walker who stands at a place in plan[2m > [22m[2mare drawn on him: the hands at rest, what he holds in them, what rides on his belt, the sheath and the hook; what waits or lies stays in the world; and without a place the list is the state's own
+[22m[39mthe hands on a walker who stands at each camera of the layout, both things in a hand: {"01 The landing":{"hands":{"main":[2.817,0.25,67.329],"other":[2.378,0.25,67.295]},"sheathMouth":[2.774,-0.15,67.626],"beltHook":[2.376,-0.15,67.596],"flameInHand":[2.378,0.029,67.295]},"02 The broken boardwalk":{"hands":{"main":[0.73,0.65,42.301],"other":[0.29,0.65,42.299]},"sheathMouth":[0.708,0.25,42.601],"beltHook":[0.308,0.25,42.599],"flameInHand":[0.29,0.429,42.299]},"LOOK The boardwalk before the break (look pick R2 A2)":{"hands":{"main":[0.188,0.65,45.7],"other":[-0.252,0.65,45.7]},"sheathMouth":[0.168,0.25,46],"beltHook":[-0.232,0.25,46],"flameInHand":[-0.252,0.429,45.7]},"03 The crossing":{"hands":{"main":[0.214,-0.85,36.7],"other":[-0.226,-0.85,36.7]},"sheathMouth":[0.194,-1.25,37],"beltHook":[-0.206,-1.25,37],"flameInHand":[-0.226,-1.071,36.7]},"04 The causeway steps":{"hands":{"main":[0.156,0.25,24.255],"other":[-0.284,0.25,24.251]},"sheathMouth":[0.134,-0.15,24.554],"beltHook":[-0.266,-0.15,24.552],"flameInHand":[-0.284,0.029,24.251]},"05 The gate":{"hands":{"main":[0.14,1.35,12.2],"other":[-0.3,1.35,12.2]},"sheathMouth":[0.12,0.95,12.5],"beltHook":[-0.28,0.95,12.5],"flameInHand":[-0.3,1.129,12.2]},"06 The log run":{"hands":{"main":[0.158,1.35,-1.439],"other":[-0.281,1.35,-1.46]},"sheathMouth":[0.124,0.95,-1.14],"beltHook":[-0.276,0.95,-1.16],"flameInHand":[-0.281,1.129,-1.46]},"07 The hall of roots":{"hands":{"main":[0.284,1.35,-15.394],"other":[-0.156,1.35,-15.378]},"sheathMouth":[0.275,0.95,-15.094],"beltHook":[-0.125,0.95,-15.078],"flameInHand":[-0.156,1.129,-15.378]},"08 The spider":{"hands":{"main":[0.284,1.35,-15.394],"other":[-0.156,1.35,-15.378]},"sheathMouth":[0.275,0.95,-15.094],"beltHook":[-0.125,0.95,-15.078],"flameInHand":[-0.156,1.129,-15.378]},"09 The flooded room":{"hands":{"main":[0.245,-0.85,-33.163],"other":[-0.195,-0.85,-33.159]},"sheathMouth":[0.228,-1.25,-32.863],"beltHook":[-0.172,-1.25,-32.859],"flameInHand":[-0.195,-1.071,-33.159]},"11 The explorer camp":{"hands":{"main":[-4.754,0.35,-36.884],"other":[-4.735,0.35,-36.444]},"sheathMouth":[-4.454,-0.05,-36.877],"beltHook":[-4.436,-0.05,-36.477],"flameInHand":[-4.735,0.129,-36.444]},"12 The heart":{"hands":{"main":[-0.074,-0.61,-40.094],"other":[-0.513,-0.61,-40.105]},"sheathMouth":[-0.101,-1.01,-39.795],"beltHook":[-0.501,-1.01,-39.805],"flameInHand":[-0.513,-0.831,-40.105]},"13 The escape, inside":{"hands":{"main":[0.284,1.35,-15.394],"other":[-0.156,1.35,-15.378]},"sheathMouth":[0.275,0.95,-15.094],"beltHook":[-0.125,0.95,-15.078],"flameInHand":[-0.156,1.129,-15.378]}}
+
+[90mstdout[2m | src/hands/standing.test.ts[2m > [22m[2mthe hands on a walker who stands at a place in plan[2m > [22m[2mnames what is not on him: a thing that waits or lies where the state has it, and the hook on the post; never a hand, a thing in a hand, a thing that rides, the sheath or the hook on the belt
+[22m[39mwhat is not on the walker, both things that ride in the same place of the table: {"found":["hands.machete","hands.postHook","hands.lantern","hands.disc","hands.idol"],"hand":["hands.postHook","hands.disc","hands.idol"],"rides":["hands.postHook","hands.disc","hands.idol"],"down":["hands.machete","hands.postHook","hands.lantern","hands.disc","hands.idol"],"lost":["hands.postHook","hands.disc","hands.idol"],"done":["hands.postHook","hands.disc","hands.idol"]}
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/standing.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 220[2mms[22m[39m
+[90mstdout[2m | src/hands/duck.test.ts[2m > [22m[2mthe walker's arm while he ducks[2m > [22m[2mcomes into his view from below or from the side, its end outside his view and its elbow below his eyes, at every eye height from standing down to the lowered head, each hand, free and holding
+[22m[39mthe walker's arm while he ducks: 468 hand-poses looked at, at 13 eye heights from 1.65 m down to 0.6 m over his feet; with the wrist in view 286; faults 0; the blade machete, the light lantern
+
+ [32m✓[39m [30m[43m others [49m[39m src/hands/duck.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 222[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/held-up.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/take-within.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 141[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/found.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m others [49m[39m src/hands/far-words.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 93838[2mms[22m[39m
+   [33m[2m✓[22m[39m the far words of a thing that was let go do not lie across the thing, from where he stands and from further back [33m 93836[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m91 passed[39m[22m[90m (91)[39m
+[2m   Start at [22m 16:56:13
+[2m   Duration [22m 95.57s[2m (transform 3.32s, setup 0ms, import 10.90s, tests 225.66s, environment 2ms)[22m
+
