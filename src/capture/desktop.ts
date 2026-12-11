@@ -232,10 +232,18 @@ export class DesktopDevice {
   }
 }
 
+/** How wide the keys' column of the list is: the letters of the longest key. */
+export const KEYS_WIDTH = Math.max(...DESKTOP_KEYS.map((k) => k.with.length));
+
+/**
+ * One row of the list: the key, as wide as the keys' column, two spaces, and what the key does. Every row of
+ * the list is made by it (the pause's too, ./pause.ts), so every row's words begin in the same second column.
+ */
+export const keyLine = (key: string, does: string): string => `${key.padEnd(KEYS_WIDTH)}  ${does}`;
+
 /** The lines of the list of keys, as the page shows them. */
 export function keyLines(): string[] {
-  const width = Math.max(...DESKTOP_KEYS.map((k) => k.with.length));
-  return DESKTOP_KEYS.map((k) => `${k.with.padEnd(width)}  ${k.does}`);
+  return DESKTOP_KEYS.map((k) => keyLine(k.with, k.does));
 }
 
 /**

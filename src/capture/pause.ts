@@ -4,14 +4,19 @@
 // holds only that rule: it reads no device and no state and draws nothing, so it runs in node as it runs on the
 // page (./interface.ts reads the key and hands it the page's clock).
 
+import { keyLine } from './desktop.ts';
+
 /** The key that holds the walk and lets it go, by where it lies on the keyboard (KeyboardEvent.code). */
 export const PAUSE_KEY = 'KeyP';
 
 /** What the page tells the visitor while the walk is held. */
 export const PAUSED_WORDS = 'The walk is held still. Press P to go on.';
 
-/** The pause's line in the list of keys. */
-export const PAUSE_LINE = 'P  holds the walk still, and lets it go on at the next press';
+/**
+ * The pause's line in the list of keys: a row as the list's own rows are made (./desktop.ts, keyLine), its key
+ * as wide as the keys' column, so that what it does begins in the list's second column and not right after the key.
+ */
+export const PAUSE_LINE = keyLine('P', 'holds the walk still, and lets it go on at the next press');
 
 /** The part of the clock a pause needs (src/core/clock.ts): to stop following real time, and to follow it again. */
 export interface HeldClock {
