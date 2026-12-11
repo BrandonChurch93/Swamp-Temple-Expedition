@@ -1,0 +1,117 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 8d45e1c6f628b6bda50fb55153286c49f1ad95a8
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:08:41 PM MT, Dec 10; ended 8:10:19 PM MT, Dec 10
+what: n3869 2, second run: the same build of main 8d45e1c6f (Y-frametime-1-build), top page 160 x 90. Beside the first run: the browser's own processor seconds by process over each stretch, and a stretch where the harness times the context's finish() at each change of drawing target. 25 s nothing pressed, then 35 s nothing pressed with finish() timed. No screenshot, no picture.
+command: node ../scratch/page-frame-time-2.mjs /dev/shm/play-dist 160 90 25 35
+rc 0
+--- output, raw ---
+[1.84 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 90
+[2.31 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:35161/ (the plain address)
+[32.59 s] ready, mode live, tier [object Object]
+[32.67 s] before ready: 12 frames, script inside them 24.6 s; WebGL by name: getProgramInfoLog 22046 ms in 96; texSubImage2D 2101 ms in 122; getParameter 546 ms in 20; shaderSource 300 ms in 192; bufferData 70 ms in 2947; getExtension 50 ms in 3; getShaderInfoLog 47 ms in 192; getProgramParameter 23 ms in 288
+[57.98 s] STRETCH A, from ready, nothing pressed, 25 s: 25.3 s by the wall; tick 24 to 24 (0 ticks), at landing.boat
+[57.98 s]   frames (callbacks of requestAnimationFrame): 0; script inside them 0 s in all, 0 ms a frame, longest 0 ms; from one frame's start to the next 0 ms on average, longest 0 ms
+[57.98 s]   of the script inside frames, inside WebGL calls: 0 s in 0 calls (0 a frame)
+[57.98 s]   each frame, in order (script ms / of it WebGL ms / WebGL calls): 
+[57.98 s]   WebGL by name, the most time first (ms, calls), frames and all else in the stretch: 
+[57.98 s]   processor seconds in the stretch, by the browser's own count, by process: browser 17654 0 s; renderer 17753 0 s; renderer 17754 1.2 s; renderer 17734 0 s; GPU 17700 28 s; network.mojom.NetworkService 17701 0 s; storage.mojom.StorageService 17704 0 s
+[57.98 s]   the profiler: 25.2 s sampled. Own time by function, the most first (ms):
+[57.98 s]     own     24902  (idle) [:0]
+[57.98 s]     own       244  (program) [:0]
+[57.98 s]     own        94  (garbage collector) [:0]
+[57.98 s]     own         0  (root) [:0]
+[57.98 s]   Time under a function, itself and all it calls, the most first (ms):
+[57.98 s]     under   25239  (root) [:0]
+[57.98 s]     under   24902  (idle) [:0]
+[57.98 s]     under     244  (program) [:0]
+[57.98 s]     under      94  (garbage collector) [:0]
+[93.15 s] STRETCH C, nothing pressed, finish() timed at each change of target, 35 s: 35.1 s by the wall; tick 24 to 68 (44 ticks), at landing.boat
+[93.15 s]   frames (callbacks of requestAnimationFrame): 11; script inside them 1 s in all, 90.2 ms a frame, longest 133.2 ms; from one frame's start to the next 2209.7 ms on average, longest 2321.9 ms
+[93.15 s]   of the script inside frames, inside WebGL calls: 0.2 s in 299042 calls (27186 a frame)
+[93.15 s]   each frame, in order (script ms / of it WebGL ms / WebGL calls): 97/16/27232  111/17/27181  68/13/27181  96/17/27181  84/18/27181  69/17/27181  74/16/27181  77/17/27181  77/15/27181  133/47/27181  105/22/27181
+[93.15 s]   WebGL by name, the most time first (ms, calls), frames and all else in the stretch: uniform3fv 49 ms in 83777; uniform4fv 38 ms in 56714; uniform1fv 28 ms in 27152; bindVertexArray 21 ms in 15259; uniformMatrix4fv 19 ms in 18493; uniform2fv 14 ms in 23621; drawElements 11 ms in 15028; uniform3f 8 ms in 11660; uniform4f 7 ms in 15301; useProgram 6 ms in 6184; bindTexture 4 ms in 7805; activeTexture 2 ms in 6619
+[93.15 s]   processor seconds in the stretch, by the browser's own count, by process: browser 17654 0 s; renderer 17753 0 s; renderer 17754 2.2 s; renderer 17734 0 s; GPU 17700 98.4 s; network.mojom.NetworkService 17701 0 s; storage.mojom.StorageService 17704 0 s
+[93.15 s]   finish() timed at each change of drawing target and at each frame's end, 11 frames; the wait is the drawing side's time for that target (ms a frame / draws a frame / clears a frame / waits a frame), the most first; in all 0.8 ms a frame:
+[93.16 s]     drawn       0 ms      1 draws      1 clears      2 waits  target 1 160x90
+[93.16 s]     drawn       0 ms    137 draws      1 clears      2 waits  target 4 16x16
+[93.16 s]     drawn       0 ms      3 draws      0 clears      3 waits  target 13 160x90
+[93.16 s]     drawn       0 ms      4 draws      2 clears      3 waits  target 8 160x90
+[93.16 s]     drawn       0 ms    469 draws      1 clears      1 waits  target 6 80x45
+[93.16 s]     drawn       0 ms    294 draws      8 clears    1.1 waits  screen 160x90
+[93.16 s]     drawn       0 ms      2 draws      2 clears      2 waits  target 10 160x90
+[93.16 s]     drawn       0 ms    470 draws      1 clears      1 waits  target 7 160x90
+[93.16 s]     drawn       0 ms      2 draws      2 clears      2 waits  target 9 160x90
+[93.16 s]     drawn       0 ms    298 draws      1 clears      1 waits  target 5 4096x4096
+[93.16 s]     drawn       0 ms      1 draws      0 clears    0.5 waits  target 14 160x90
+[93.16 s]     drawn       0 ms      1 draws      0 clears      1 waits  target 11 160x90
+[93.16 s]     drawn       0 ms      0 draws      0 clears    0.5 waits  target 12 160x90
+[93.16 s]   the profiler: 35.1 s sampled. Own time by function, the most first (ms):
+[93.16 s]     own     33980  (idle) [:0]
+[93.16 s]     own       120  proto.<computed> [:29]
+[93.16 s]     own       104  (program) [:0]
+[93.16 s]     own        75  (garbage collector) [:0]
+[93.16 s]     own        62  getParameters [random:28854]
+[93.16 s]     own        52  flatten [random:27626]
+[93.16 s]     own        44  getProgram [random:35033]
+[93.16 s]     own        42  now [:0]
+[93.16 s]     own        32  setProgram [random:35131]
+[93.16 s]     own        28  upload [random:28158]
+[93.16 s]     own        27  uniform3fv [:0]
+[93.16 s]     own        22  needsUpdate [random:25582]
+[93.16 s]     own        21  uniform4fv [:0]
+[93.16 s]     own        21  seqWithValue [random:28164]
+[93.16 s]     own        20  setup [random:25511]
+[93.16 s]     own        19  getProgramCacheKey [random:29071]
+[93.16 s]     own        19  uniform1fv [:0]
+[93.16 s]     own        17  setValueV3f [random:27681]
+[93.16 s]     own        15  update [random:27354]
+[93.16 s]     own        14  uniformMatrix4fv [:0]
+[93.16 s]     own        13  refreshUniformsStandard [random:33023]
+[93.16 s]     own        12  bindVertexArray [:0]
+[93.16 s]   Time under a function, itself and all it calls, the most first (ms):
+[93.16 s]     under   35108  (root) [:0]
+[93.16 s]     under   33980  (idle) [:0]
+[93.16 s]     under     949  (anonymous) [:18]
+[93.16 s]     under     948  tick [interface:773]
+[93.16 s]     under     947  (anonymous) [interface:2850]
+[93.16 s]     under     919  drawAt [interface:1862]
+[93.16 s]     under     832  draw [random:37017]
+[93.16 s]     under     822  drawSample [world:21245]
+[93.16 s]     under     821  sampleOfLook [world:21224]
+[93.16 s]     under     819  drawSample [walked:6086]
+[93.16 s]     under     815  drawSample [walked:4876]
+[93.16 s]     under     798  WebGLRenderer.render [random:34806]
+[93.16 s]     under     740  WebGLRenderer.renderBufferDirect [random:34606]
+[93.16 s]     under     722  renderScene [random:34934]
+[93.16 s]     under     722  renderObjects [random:35007]
+[93.16 s]     under     720  renderObject [random:35017]
+[93.16 s]     under     658  drawCut [walked:4888]
+[93.16 s]     under     634  setProgram [random:35131]
+[93.16 s]     under     371  upload [random:28158]
+[93.16 s]     under     304  proto.<computed> [:29]
+[93.16 s]     under     154  castShadows [walked:4862]
+[93.16 s]     under     137  getProgram [random:35033]
+[93.16 s]     under     105  setValueV3fArray [random:27950]
+[93.16 s]     under     104  (program) [:0]
+[93.16 s]     under      86  showWorld [interface:1709]
+[93.16 s]     under      75  (garbage collector) [:0]
+[93.16 s]     under      73  setup [random:25511]
+[93.16 s]     under      66  getParameters [random:28854]
+[93.16 s]     under      62  picture [walked:7728]
+[93.16 s]     under      62  flatten [random:27626]
+[93.16 s]     under      61  setValueV4fArray [random:27954]
+[93.16 s]     under      53  drawEach [world:59662]
+[93.16 s]     under      45  setValueV1fArray [random:27943]
+[93.16 s]     under      42  now [:0]
+[93.16 s]     under      36  setValueV2fArray [random:27946]
+[93.16 s]     under      33  WebGLShadowMap.render [random:29879]
+[93.16 s]     under      31  renderObject [random:30089]
+[93.16 s]     under      29  setValueV3f [random:27681]
+[93.16 s]     under      27  getProgramCacheKey [random:29071]
+[93.16 s]     under      27  uniform3fv [:0]
+[95.56 s] the page's own info(): {"mode":"live","tier":{"name":"rough","samples":1},"shown":{"frames":19,"width":160,"height":90,"gathered":18,"rest":0,"whole":0,"refused":0,"lost":0},"keys":["name","mode","frameRate","tickHz","physicsSubsteps","format","host","shown","window","formats","tier","tiers","shutterSeconds","diagnostic","diagnostics","preset","presets","seed","world","hashes","versions","installedNotInPage","standIns","scene","words","graphics","take","silentWorld","warnings","notBuilt"]}
+[95.56 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 436
+[95.56 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[95.56 s] EVERY CHECK HELD
+--- end of output ---

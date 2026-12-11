@@ -1,0 +1,129 @@
+==================================================================
+who: engine_builder, in out/work/wt-play, HEAD, HEAD 8d45e1c6f628b6bda50fb55153286c49f1ad95a8
+tree against that head (git status --short, whole; nothing listed = equal): ?? node_modules;?? references;
+when: started 8:13:28 PM MT, Dec 10; ended 8:15:01 PM MT, Dec 10
+what: n3869 2, fourth run: the same build of main 8d45e1c6f, top page 160 x 90. The third run's reads were refused on the half float targets (format and type the wrong way round in the harness); here they are right, the reads are on 7 s before the stretch, and each target's first draw keeps the page's own call path. 3 s nothing pressed, then 40 s nothing pressed with the reads. No screenshot, no picture.
+command: node ../scratch/page-frame-time-4.mjs /dev/shm/play-dist 160 90 3 40
+rc 0
+--- output, raw ---
+[1.78 s] browser: Chromium (full, Playwright build 1255), version 159.0.8154.6, headless; page 160 x 90
+[2.40 s] the site: /dev/shm/play-dist, served at http://127.0.0.1:45611/ (the plain address)
+[32.15 s] ready, mode live, tier [object Object]
+[32.24 s] before ready: 12 frames, script inside them 23.4 s; WebGL by name: getProgramInfoLog 20444 ms in 96; texSubImage2D 2428 ms in 122; getParameter 1032 ms in 20; shaderSource 436 ms in 192; bufferData 67 ms in 2947; getShaderInfoLog 38 ms in 192; clearColor 30 ms in 34; getProgramParameter 27 ms in 288
+[35.54 s] STRETCH A, from ready, nothing pressed, 3 s: 3.3 s by the wall; tick 24 to 24 (0 ticks), at landing.boat
+[35.54 s]   frames (callbacks of requestAnimationFrame): 0; script inside them 0 s in all, 0 ms a frame, longest 0 ms; from one frame's start to the next 0 ms on average, longest 0 ms
+[35.54 s]   of the script inside frames, inside WebGL calls: 0 s in 0 calls (0 a frame)
+[35.54 s]   each frame, in order (script ms / of it WebGL ms / WebGL calls): 
+[35.54 s]   WebGL by name, the most time first (ms, calls), frames and all else in the stretch: 
+[35.54 s]   processor seconds in the stretch, by the browser's own count, by process: browser 18738 0 s; renderer 18836 0 s; renderer 18837 0.4 s; renderer 18827 0 s; GPU 18777 3.5 s; network.mojom.NetworkService 18789 0 s; storage.mojom.StorageService 18800 0 s
+[35.54 s]   the profiler: 3.3 s sampled. Own time by function, the most first (ms):
+[35.54 s]     own      3002  (idle) [:0]
+[35.54 s]     own       254  (program) [:0]
+[35.54 s]     own         0  (root) [:0]
+[35.54 s]   Time under a function, itself and all it calls, the most first (ms):
+[35.54 s]     under    3255  (root) [:0]
+[35.54 s]     under    3002  (idle) [:0]
+[35.54 s]     under     254  (program) [:0]
+[87.33 s] STRETCH D, nothing pressed, one pixel read back at each change of target, 40 s: 40.4 s by the wall; tick 24 to 56 (32 ticks), at landing.boat
+[87.33 s]   frames (callbacks of requestAnimationFrame): 9; script inside them 22.4 s in all, 2486.2 ms a frame, longest 4550.6 ms; from one frame's start to the next 2521.7 ms on average, longest 4551.4 ms
+[87.33 s]   of the script inside frames, inside WebGL calls: 0.1 s in 244401 calls (27156 a frame)
+[87.33 s]   each frame, in order (script ms / of it WebGL ms / WebGL calls): 4551/17/27201  2219/18/27150  2281/14/27150  2236/17/27150  2261/15/27150  2223/14/27150  2211/13/27150  2154/16/27150  2240/23/27150
+[87.33 s]   WebGL by name, the most time first (ms, calls), frames and all else in the stretch: uniform3fv 34 ms in 68547; uniform4fv 25 ms in 46404; uniform1fv 23 ms in 22216; uniformMatrix4fv 12 ms in 15131; bindVertexArray 11 ms in 12485; uniform2fv 8 ms in 19327; drawElements 7 ms in 12296; uniform4f 6 ms in 12519; uniform3f 5 ms in 9540; bindTexture 4 ms in 6108; useProgram 3 ms in 5060; activeTexture 2 ms in 5417
+[87.33 s]   processor seconds in the stretch, by the browser's own count, by process: browser 18738 0 s; renderer 18836 0 s; renderer 18837 2.2 s; renderer 18827 0 s; GPU 18777 104.5 s; network.mojom.NetworkService 18789 0 s; storage.mojom.StorageService 18800 0 s
+[87.33 s]   one pixel read back at each change of drawing target or viewport and at each frame's end, 9 frames; the wait is the drawing side's time for that target (ms a frame / draws a frame / clears a frame / waits a frame / reads refused in all), the most first; in all 2410.1 ms a frame:
+[87.33 s]     drawn     737 ms    298 draws      1 clears      1 waits  0 refused  target 5 4096x4096 (read type 0x1401)
+[87.33 s]     drawn     714 ms    470 draws      1 clears      1 waits  0 refused  target 7 160x90 (read type 0x140b)
+[87.33 s]     drawn     511 ms    469 draws      1 clears      1 waits  0 refused  target 6 80x45 (read type 0x140b)
+[87.33 s]     drawn     246 ms    369 draws    9.8 clears    1.1 waits  0 refused  screen 160x90 (read type 0x1401)
+[87.33 s]     drawn     180 ms    137 draws      1 clears      2 waits  0 refused  target 4 16x16 (read type 0x1401)
+[87.33 s]     drawn      12 ms      1 draws      1 clears      2 waits  0 refused  target 1 160x90 (read type 0x140b)
+[87.33 s]     drawn       3 ms      1 draws      0 clears    0.6 waits  0 refused  target 14 160x90 (read type 0x140b)
+[87.33 s]     drawn       2 ms      0 draws      0 clears    0.4 waits  0 refused  target 12 160x90 (read type 0x140b)
+[87.33 s]     drawn       2 ms      3 draws      0 clears      3 waits  0 refused  target 13 160x90 (read type 0x140b)
+[87.33 s]     drawn       1 ms      4 draws      2 clears      3 waits  0 refused  target 8 160x90 (read type 0x140b)
+[87.33 s]     drawn       1 ms      2 draws      2 clears      2 waits  0 refused  target 9 160x90 (read type 0x140b)
+[87.33 s]     drawn       1 ms      2 draws      2 clears      2 waits  0 refused  target 10 160x90 (read type 0x140b)
+[87.33 s]     drawn       1 ms      1 draws      0 clears      1 waits  0 refused  target 11 160x90 (read type 0x1401)
+[87.34 s]   the profiler: 40.3 s sampled. Own time by function, the most first (ms):
+[87.34 s]     own     22265  (idle) [:0]
+[87.34 s]     own     15155  readPixels [:0]
+[87.34 s]     own      2240  getParameter [:0]
+[87.34 s]     own        81  proto.<computed> [:38]
+[87.34 s]     own        76  (program) [:0]
+[87.34 s]     own        54  getError [:0]
+[87.34 s]     own        39  now [:0]
+[87.34 s]     own        38  getParameters [random:28854]
+[87.34 s]     own        37  getProgram [random:35033]
+[87.34 s]     own        25  (garbage collector) [:0]
+[87.34 s]     own        24  needsUpdate [random:25582]
+[87.34 s]     own        19  upload [random:28158]
+[87.34 s]     own        18  flatten [random:27626]
+[87.34 s]     own        18  setProgram [random:35131]
+[87.34 s]     own        15  setValueV3fArray [random:27950]
+[87.34 s]     own        12  setup [random:25511]
+[87.34 s]     own        10  uniform1fv [:0]
+[87.34 s]     own         8  uniform3fv [:0]
+[87.34 s]     own         8  getProgramCacheKey [random:29071]
+[87.34 s]     own         7  seqWithValue [random:28164]
+[87.34 s]     own         6  update [random:24744]
+[87.34 s]     own         5  uniform4fv [:0]
+[87.34 s]   Time under a function, itself and all it calls, the most first (ms):
+[87.34 s]     under   40321  (root) [:0]
+[87.34 s]     under   22265  (idle) [:0]
+[87.34 s]     under   17954  (anonymous) [:26]
+[87.34 s]     under   17949  tick [interface:773]
+[87.34 s]     under   17949  (anonymous) [interface:2850]
+[87.34 s]     under   17931  drawAt [interface:1862]
+[87.34 s]     under   17898  draw [random:37017]
+[87.34 s]     under   17602  proto.<computed> [:38]
+[87.34 s]     under   17453  close [:5]
+[87.34 s]     under   17452  WebGLRenderer.setRenderTarget [random:35378]
+[87.34 s]     under   17450  bindFramebuffer [random:30390]
+[87.34 s]     under   15520  drawSample [world:21245]
+[87.34 s]     under   15520  sampleOfLook [world:21224]
+[87.34 s]     under   15519  drawSample [walked:6086]
+[87.34 s]     under   15517  drawSample [walked:4876]
+[87.34 s]     under   15155  readPixels [:0]
+[87.34 s]     under   10250  drawCut [walked:4888]
+[87.34 s]     under    5623  WebGLRenderer.render [random:34806]
+[87.34 s]     under    5264  castShadows [walked:4862]
+[87.34 s]     under    5203  WebGLShadowMap.render [random:29879]
+[87.34 s]     under    5166  pass [random:36998]
+[87.34 s]     under    5055  sumUnder [random:36912]
+[87.34 s]     under    5020  accumulate [world:21239]
+[87.34 s]     under    5020  accumulateUnder [random:37084]
+[87.34 s]     under    2240  getParameter [:0]
+[87.34 s]     under     411  WebGLRenderer.renderBufferDirect [random:34606]
+[87.34 s]     under     404  renderScene [random:34934]
+[87.34 s]     under     404  renderObjects [random:35007]
+[87.34 s]     under     402  renderObject [random:35017]
+[87.34 s]     under     337  setProgram [random:35131]
+[87.34 s]     under     191  upload [random:28158]
+[87.34 s]     under      87  getProgram [random:35033]
+[87.34 s]     under      85  gatherInto [random:36748]
+[87.34 s]     under      76  (program) [:0]
+[87.34 s]     under      54  setup [random:25511]
+[87.34 s]     under      54  getError [:0]
+[87.34 s]     under      51  setValueV3fArray [random:27950]
+[87.34 s]     under      40  getParameters [random:28854]
+[87.34 s]     under      39  now [:0]
+[87.34 s]     under      37  setValueV4fArray [random:27954]
+[89.49 s] the page's own call path at the first draw into each target (the innermost first):
+[89.49 s]     path  target 5 4096x4096: WebGLBufferRenderer.render (random:25814:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:30104:17) < renderObject (random:30117:52) < renderObject (random:30117:52) < WebGLShadowMap.render (random:30012:5) < WebGLRenderer.render (random:34846:14) < OutsideLook.castShadows (walked:4871:5) < OutsideLook.drawSample (walked:4879:30)
+[89.49 s]     path  target 4 16x16: WebGLBufferRenderer.render (random:25814:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < OutsideLook.castShadows (walked:4871:5) < OutsideLook.drawSample (walked:4879:30) < Object.drawSample (walked:6154:13)
+[89.49 s]     path  target 6 80x45: WebGLIndexedBufferRenderer.render (random:27147:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < OutsideLook.drawCut (walked:4909:5) < OutsideLook.drawSample (walked:4882:9) < Object.drawSample (walked:6154:13)
+[89.49 s]     path  target 7 160x90: WebGLIndexedBufferRenderer.render (random:27147:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < OutsideLook.drawCut (walked:4925:5) < OutsideLook.drawSample (walked:4882:9) < Object.drawSample (walked:6154:13)
+[89.49 s]     path  target 1 160x90: WebGLBufferRenderer.render (random:25814:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < FrameRenderer.pass (random:37001:17) < FrameRenderer.sumUnder (random:36917:21) < Object.accumulateUnder (random:37085:11)
+[89.49 s]     path  target 14 160x90: WebGLBufferRenderer.render (random:25814:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < FrameRenderer.pass (random:37001:17) < FrameRenderer.gatherInto (random:36848:8) < FrameRenderer.draw (random:37105:15)
+[89.49 s]     path  target 13 160x90: WebGLBufferRenderer.render (random:25814:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < FrameRenderer.pass (random:37001:17) < FrameRenderer.draw (random:37122:10) < drawAt (interface:1864:12)
+[89.49 s]     path  target 8 160x90: WebGLBufferRenderer.render (random:25814:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < FrameRenderer.pass (random:37001:17) < FrameRenderer.sumUnder (random:36946:11) < FrameRenderer.draw (random:37123:51)
+[89.49 s]     path  target 9 160x90: WebGLBufferRenderer.render (random:25814:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < Object.draw (world:917:16) < FrameRenderer.sumUnder (random:36954:11) < FrameRenderer.draw (random:37123:51)
+[89.49 s]     path  target 10 160x90: WebGLBufferRenderer.render (random:25814:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < FrameRenderer.pass (random:37001:17) < FrameRenderer.sumUnder (random:36967:12) < FrameRenderer.draw (random:37123:51)
+[89.49 s]     path  target 11 160x90: WebGLBufferRenderer.render (random:25814:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < FrameRenderer.pass (random:37001:17) < FrameRenderer.gradeInto (random:37157:8) < FrameRenderer.draw (random:37135:8)
+[89.49 s]     path  screen 160x90: WebGLBufferRenderer.render (random:25814:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < FrameRenderer.pass (random:37001:17) < FrameRenderer.draw (random:37137:8) < drawAt (interface:1864:12)
+[89.49 s]     path  target 12 160x90: WebGLBufferRenderer.render (random:25814:6) < WebGLRenderer.renderBufferDirect (random:34674:20) < renderObject (random:35030:17) < renderObjects (random:35014:44) < renderScene (random:34939:34) < WebGLRenderer.render (random:34866:6) < FrameRenderer.pass (random:37001:17) < FrameRenderer.gatherInto (random:36848:8) < FrameRenderer.draw (random:37105:15)
+[91.61 s] the page's own info(): {"mode":"live","tier":{"name":"rough","samples":1},"shown":{"frames":19,"width":160,"height":90,"gathered":18,"rest":0,"whole":0,"refused":0,"lost":0},"keys":["name","mode","frameRate","tickHz","physicsSubsteps","format","host","shown","window","formats","tier","tiers","shutterSeconds","diagnostic","diagnostics","preset","presets","seed","world","hashes","versions","installedNotInPage","standIns","scene","words","graphics","take","silentWorld","warnings","notBuilt"]}
+[91.61 s] TOTALS: console errors 0, page errors 0, failed requests 0, answers of 400 or more 0, console warnings 1, requests 436
+[91.61 s] warning, once: config: silent-world: No sound packs stand in audio/private/packs/: the world this build makes is silent.
+[91.61 s] EVERY CHECK HELD
+--- end of output ---
