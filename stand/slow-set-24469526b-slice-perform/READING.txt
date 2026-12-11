@@ -1,0 +1,19 @@
+WHO perform_builder. THE SLOW SET ON THE CANDIDATE, MY SLICE (n4092, n4096, n4101): files 1, 2, 3, 10 and 53 of tests/SLOW-SET.txt as numbered on main 24469526bb9813812c26706c73dbff5be94600ff (tree 79f37d0dafdfa15931749e21b498d928cf86d382). Read 5:17 AM MT Dec 11. MEASURED here. Nothing mended, nothing judged, nothing run twice.
+THE WAY: each file once by `npm test -- <file>`, no switch and no variable set by me, its exit code caught first. Made ready once (4:30:17 to 4:30:55 AM): npm ci RC 0, npm run build -- --mode working RC 0, tsc RC 0; no take made. EVERY FILE RAN ON THAT ONE BUILD (mode working). Each file's log begins with the head, the build's mode and the proof switch (the address word catchup): not set by me; the word stands in the file's own text 5 times (page), 0 (whole), 0 (determinism), 0 (site), 7 (live-page).
+Wall time: 4:30:17 to 5:15:33 AM, 2,716 s (the files 2,666 s; making ready 38 s; 10 s between file 1 and file 2, where the script was changed over to the slice by its stop mark).
+Least free disk 583 MB (4:49 AM, in the page file, while out/work/test-site of the earlier red, about 1,016 MB, stood beside the page file's own build); free disk now 2,437 MB (test-site taken away by the project's reporter when file 10 ended green; not removed by me). Memory disk (/dev/shm) free 3,979 MB first, least and now. Least memory avail 4,089 MB. oom_kill 5 first and last. Under 300 MB: no. After the end: 0 processes alive, status clean.
+
+FILES: 5 passed of 5 (the slice 1 2 3 10 53 of the 58 of the list); 0 red.
+CASES: 237 passed of 237; 0 failed; 0 neither (skipped, expected to fail or the like), by the count line of each file summed.
+Seconds of the files summed: 2666 s in 5 rows (the list sums 8948 s over the files it gives a number).
+MORE THAN TWICE ITS LISTED SECONDS: none
+
+THE REDS, each case by its title and its first fault line:
+- none
+
+EVERY FILE, in the list's order:
+01  RC 0  1167 s (listed 1181 s)  tests/core/page.test.mjs  [Tests 83 passed (83)]  04:30:55 to 04:50:22  disk after 1422 MB  green
+02  RC 0  609 s (listed 603 s)  src/perform/whole.test.ts  [Tests 134 passed (134)]  04:50:32 to 05:00:41  disk after 1422 MB  green
+03  RC 0  414 s (listed 487 s)  tests/tools/determinism.test.mjs  [Tests 3 passed (3)]  05:00:41 to 05:07:35  disk after 1422 MB  green
+10  RC 0  123 s (listed 162 s)  tests/core/site.test.mjs  [Tests 15 passed (15)]  05:07:35 to 05:09:38  disk after 2437 MB  green
+53  RC 0  353 s (listed 365 s)  tests/creatures/live-page.test.mjs  [Tests 2 passed (2)]  05:09:38 to 05:15:31  disk after 2437 MB  green

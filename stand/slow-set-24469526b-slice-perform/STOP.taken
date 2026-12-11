@@ -1,0 +1,1 @@
+n4096, 04:33:46 MT Dec 11: the script ends before file 02; my slice is files 1, 2, 3 and 10; files 02, 03 and 10 go on by probe/slow-set-pick.sh as soon as file 01 has ended.

@@ -5,12 +5,14 @@ G = sys.argv[1]
 strip = lambda s: re.sub(r'\x1b\[[0-9;]*m', '', s)
 rows = {}
 for line in open(f'{G}/ROWS.txt'):
-    m = re.match(r'(\d\d) RC (\d+)\s+(\d+) s \(listed (\S+) s\)\s+(\S+)\s+\[(.*?)\]\s+(\S+) to (\S+)\s+disk (\d+) MB(.*)', line.rstrip('\n'))
-    rows[int(m.group(1))] = dict(rc=int(m.group(2)), secs=int(m.group(3)), listed=m.group(4), file=m.group(5), words=m.group(6), began=m.group(7), ended=m.group(8), note=m.group(9).strip())
+    m = re.match(r'(\d\d) RC (\d+)(?: green| RED)?\s+(\d+) s \(listed (\S+) s\)\s+(\S+)\s+\[(.*?)\]\s+(\S+) to (\S+)\s+disk (\d+) MB(.*)', line.rstrip('\n'))
+    rows[int(m.group(1))] = dict(rc=int(m.group(2)), secs=int(m.group(3)), listed=m.group(4), file=m.group(5), words=m.group(6), began=m.group(7), ended=m.group(8), disk=m.group(9), note=m.group(10).strip())
 listed = [l.split()[:2] for l in open(f'{G}/LIST.txt')]
 files_green = files_red = passed = failed = total = other = 0
 out = []; reds = []; twice = []; nocount = []
+PICK = set(int(x) for x in sys.argv[2].split()) if len(sys.argv) > 2 else None
 for k, (f, ls) in enumerate(listed, 1):
+    if PICK is not None and k not in PICK: continue
     log = strip(open(f'{G}/files/{k:02d}.log').read()) if os.path.exists(f'{G}/files/{k:02d}.log') else None
     if log is None: out.append(f'{k:02d}  NOT RUN  {f} (listed {ls} s)'); continue
     cw = [l.strip() for l in log.split('\n') if re.match(r'\s+Tests\s', l)]
@@ -32,8 +34,8 @@ for k, (f, ls) in enumerate(listed, 1):
     else:
         tw = ls.isdigit() and r['secs'] > 2 * int(ls)
         if tw: twice.append(f'{f}: {r["secs"]} s (listed {ls} s), {"green" if green else "RED"}')
-        out.append(f'{k:02d}  RC {r["rc"]}  {r["secs"]} s (listed {ls} s)  {f}  [{words}]  {r["began"]} to {r["ended"]}  {"green" if green else "RED"}{"  MORE THAN TWICE LISTED" if tw else ""}{"  " + r["note"] if r["note"] and "TWICE" not in r["note"] else ""}')
-print(f'FILES: {files_green} passed of {len(listed)}; {files_red} red.')
+        out.append(f'{k:02d}  RC {r["rc"]}  {r["secs"]} s (listed {ls} s)  {f}  [{words}]  {r["began"]} to {r["ended"]}  disk after {r["disk"]} MB  {"green" if green else "RED"}{"  MORE THAN TWICE LISTED" if tw else ""}{"  " + r["note"].replace("MORE THAN TWICE LISTED", "").strip() if r["note"].replace("MORE THAN TWICE LISTED", "").strip() else ""}')
+print(f'FILES: {files_green} passed of {len(PICK) if PICK is not None else len(listed)}{" (the slice " + " ".join(str(x) for x in sorted(PICK)) + " of the " + str(len(listed)) + " of the list)" if PICK is not None else ""}; {files_red} red.')
 print(f'CASES: {passed} passed of {total}; {failed} failed; {other} neither (skipped, expected to fail or the like), by the count line of each file summed.')
 print(f'Seconds of the files summed: {sum(r["secs"] for r in rows.values())} s in {len(rows)} rows (the list sums {sum(int(l) for _, l in listed if l.isdigit())} s over the files it gives a number).')
 print('MORE THAN TWICE ITS LISTED SECONDS: ' + ('; '.join(twice) if twice else 'none'))

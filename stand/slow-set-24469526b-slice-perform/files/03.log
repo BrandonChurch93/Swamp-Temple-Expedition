@@ -1,0 +1,22 @@
+WHO perform_builder; file 03 of the slow set, tests/tools/determinism.test.mjs; began 05:00:41 MT Dec 11; HEAD 24469526bb9813812c26706c73dbff5be94600ff tree 79f37d0dafdfa15931749e21b498d928cf86d382
+THE BUILD'S MODE: working (npm run build -- --mode working, built once before file 01, at 04:30:28 to 04:30:52; dist/ as that build left it).
+THE PROOF SWITCH (catchup in the address): OFF as far as I set anything: no address, no switch and no variable is given by me (command: npm test -- tests/tools/determinism.test.mjs). The word catchup stands 0 times in this file's own text.
+----
+
+> swamp-temple-expedition@0.0.0 test
+> vitest run --reporter=default --reporter=./tools/lib/test-builds.mjs tests/tools/determinism.test.mjs
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/ste/out/work/perform/wt[39m
+
+ [32m✓[39m [30m[42m pages [49m[39m tests/tools/determinism.test.mjs [2m([22m[2m3 tests[22m[2m)[22m[33m 412233[2mms[22m[39m
+     [33m[2m✓[22m[39m draws the frames of a take in the world in a run, out of order and alone in fresh processes, and finds them the same bytes; the record of the plain run stays as it was [33m 346650[2mms[22m[39m
+     [33m[2m✓[22m[39m makes no proof of a take that brings a hand to the head at a frame it draws: one line that names the frame, and no record [33m 61082[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses in words, before a page is opened: another scene, the world without a take, a name without the world [33m 4495[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 12:00:42
+[2m   Duration [22m 412.49s[2m (transform 50ms, setup 0ms, import 78ms, tests 412.23s, environment 0ms)[22m
+
+---- exit code 0; 414 s; ended 05:07:35

@@ -1,0 +1,10 @@
+SLOW-SET slow-set-24469526b THE SLICE [ 2 3 10 53 ] START 04:50:32 free disk 1422 MB, memory disk free 3979 MB; WHO perform_builder
+HEAD 24469526bb9813812c26706c73dbff5be94600ff tree 79f37d0dafdfa15931749e21b498d928cf86d382 status lines 0
+02 RC 0 green  609 s (listed 603 s)  src/perform/whole.test.ts  [Tests 134 passed (134)]  04:50:32 to 05:00:41  disk 1422 MB
+03 RC 0 green  414 s (listed 487 s)  tests/tools/determinism.test.mjs  [Tests 3 passed (3)]  05:00:41 to 05:07:35  disk 1422 MB
+10 RC 0 green  123 s (listed 162 s)  tests/core/site.test.mjs  [Tests 15 passed (15)]  05:07:35 to 05:09:38  disk 2437 MB
+53 RC 0 green  353 s (listed 365 s)  tests/creatures/live-page.test.mjs  [Tests 2 passed (2)]  05:09:38 to 05:15:31  disk 2437 MB
+SLOW-SET slow-set-24469526b THE SLICE END 05:15:33; wall time of this part 1501 s
+rows 5 of 58; green rows 5; RED rows 0
+least disk: 583 MB; least memory disk free: 3979 MB; least avail: 4089 MB; oom_kill 5 first, oom_kill 5 last; under 300: no
+free disk now 2437 MB; memory disk free now 3979 MB; status lines at the end: 0; head 24469526bb9813812c26706c73dbff5be94600ff
