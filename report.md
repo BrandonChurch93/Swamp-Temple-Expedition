@@ -135,7 +135,7 @@ Time: 12:36 AM MT, Dec 10, 2026 (from the clock; the newest sections name their 
 
 ## Since the report of 10:21 PM MT, Dec 10, as of 12:36 AM MT, Dec 11: the page file whole and alone on four merges for the deputy; on the merge with engine's mends one red only, the eye with no size; the fourth run RUNNING
 
-- **Notes n3913 to n4002 (10:26 PM MT, Dec 10 to 12:29 AM MT, Dec 11), fourteen, each saved word for word before acting.** The whole run on a new head is not asked now; the deputy asks `tests/core/page.test.mjs` whole and alone on heads it names. Nothing mended, nothing judged; no merge of mine is pushed.
+- **Notes n3913 to n4002 (10:26 PM MT, Dec 10 to 12:29 AM MT, Dec 11), fifteen, each saved word for word before acting.** The whole run on a new head is not asked now; the deputy asks `tests/core/page.test.mjs` whole and alone on heads it names. Nothing mended, nothing judged; no merge of mine is pushed.
 - **The file alone on `main` `84ce1ac3fe0236814453c25856a3d290815c04e0` (10:39:37 to 10:56:38 PM MT): RC 1, "Tests  3 failed | 78 passed (81)".** The reds: "a desktop walks the world: the keys and the mouse become the inputs of a tick, and state() shows what they did" (the keys' list, 21 lines for 13, line 3502); the eye with no size ("expected 57599 to be 57600", line 4104); "counts a context that was taken and given back between two frames…" ("WebGL error 0x502", from line 4415). Mailed at once, 10:57 PM MT.
 - **The third of them alone by its name, MEASURED (RC of each run):** on `84ce1ac3f` 0, 1, 1, 1, 1; on `9ebc9653a` 0, 0, 0, 0, 0; halving main's first parents: `1055f5aa5` 0, 0, 0, 0, 0; `647e92188` 1, 1, 1; `b0f180976` one run, 0, then the deputy stopped the halving (engine had found batch 64) and my second run there was cut and gives no result.
 - **The file alone on merges made on my machine as the deputy names them (each merge RC 0, trees named to the deputy):**
@@ -874,4 +874,4 @@ A time written without the clock, Dec 09: the report pushed at 1:27 AM MT (`55fd
 
 ## Disk
 
-- Free 1484 MB.
+- Free 1483 MB.
