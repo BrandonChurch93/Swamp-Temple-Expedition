@@ -26,8 +26,8 @@
     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of the part left the drawing, the solids and the code. Such a row stays as it last stood: its state, its files and their hashes are those of the last writing before the mark, and it is counted under `ended` in `counts` and in no state's count"
   },
   "counts": {
-    "stand-in": 5,
-    "built": 341,
+    "stand-in": 4,
+    "built": 342,
     "fallback": 0,
     "ended": 2
   },
@@ -13928,12 +13928,18 @@
           "unit": "escape",
           "usedBy": [],
           "method": "Rooms that break",
-          "state": "stand-in",
+          "state": "built",
           "mark": null,
           "madeOf": {
-            "by": "stand-in",
+            "by": "code",
             "script": null,
-            "planned": null,
+            "planned": {
+              "file": "kit/03-METHOD.md",
+              "heading": "Rooms that break",
+              "words": [
+                "torrents through the walls as particles from the tick and the seed"
+              ]
+            },
             "assets": []
           },
           "files": [
@@ -13958,7 +13964,13 @@
               "sha256": "433bac63f3a8d76213ab977251a6d00ba47ec051482767bff0e2e058a6e448ab"
             }
           ],
-          "standInSha256": null,
+          "standInSha256": {
+            "public/models/escape/made/torrents-through-the-side-walls-of-the-hall.glb": "c14bb75c7c39d37156b061750cadcef2e126c6636eee7feae3cd4b04bcb60cfc",
+            "public/models/escape/made/models.json": "7f8a12b20f60a01959f90b5286dbba51699b330b60807fae10e4629e4d63856f",
+            "src/scenes/escape/draw.ts": "6d41c3c769d1d69166e1980e755d67be057aed34a45a4307a6dcd8814accefba",
+            "src/scenes/escape/made.ts": "250e7d7a9dd8464192aa9ae0531151facd71861553fff53a0a73e2265f51bfe3",
+            "src/scenes/escape/torrents.ts": "433bac63f3a8d76213ab977251a6d00ba47ec051482767bff0e2e058a6e448ab"
+          },
           "light": null,
           "fallback": null
         }
