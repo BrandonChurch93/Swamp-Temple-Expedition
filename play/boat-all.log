@@ -1,0 +1,155 @@
+WHO scenes_near_builder
+HEAD 28093b9fcab52f3e8c8497971ee8191bad8514e4
+COMMAND npx vitest run --maxWorkers=2 --exclude 'tests/scenes/zz-*' --exclude '**/node_modules/**'
+ FAIL  |others| src/scenes/logrun/stone.test.ts [ src/scenes/logrun/stone.test.ts ]
+ FAIL  |others| src/scenes/logrun/walk.test.ts [ src/scenes/logrun/walk.test.ts ]
+ FAIL  |others| src/scenes/logrun/words.test.ts [ src/scenes/logrun/words.test.ts ]
+ FAIL  |others| src/scenes/roots/dressing.test.ts [ src/scenes/roots/dressing.test.ts ]
+ FAIL  |others| src/scenes/roots/roots.test.ts [ src/scenes/roots/roots.test.ts ]
+ FAIL  |others| src/scenes/sideroom/made.test.ts [ src/scenes/sideroom/made.test.ts ]
+ FAIL  |others| src/scenes/sideroom/sideroom.test.ts [ src/scenes/sideroom/sideroom.test.ts ]
+ FAIL  |others| src/scenes/causeway/sample/bed.test.ts [ src/scenes/causeway/sample/bed.test.ts ]
+ FAIL  |others| src/scenes/causeway/sample/before.test.ts [ src/scenes/causeway/sample/before.test.ts ]
+ FAIL  |others| src/scenes/causeway/sample/cover.test.ts [ src/scenes/causeway/sample/cover.test.ts ]
+ FAIL  |others| src/scenes/causeway/sample/fallen.test.ts [ src/scenes/causeway/sample/fallen.test.ts ]
+ FAIL  |others| src/scenes/causeway/sample/head.test.ts [ src/scenes/causeway/sample/head.test.ts ]
+ FAIL  |others| src/scenes/causeway/sample/others.test.ts [ src/scenes/causeway/sample/others.test.ts ]
+ FAIL  |others| src/scenes/causeway/sample/plinth.test.ts [ src/scenes/causeway/sample/plinth.test.ts ]
+ FAIL  |others| src/scenes/causeway/sample/stone.test.ts [ src/scenes/causeway/sample/stone.test.ts ]
+Error: ENOSPC: no space left on device, write
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/307]⎯
+
+ FAIL  |others| tests/core/site.test.mjs [ tests/core/site.test.mjs ]
+Error: Command failed: /usr/local/bin/node /home/user/workspace/ste-pairs/node_modules/vite/bin/vite.js build --outDir /home/user/workspace/ste-pairs/out/work/test-site/dist --emptyOutDir --logLevel error --bypass-lock
+✗ Build failed in 10.62s
+error during build:
+Build failed with 1 error:
+
+[plugin vite:prepare-out-dir]
+Error: ENOSPC: no space left on device, copyfile '/home/user/workspace/ste-pairs/public/models/hands/lantern.glb' -> '/home/user/workspace/ste-pairs/out/work/test-site/dist/models/hands/lantern.glb'
+    at Object.copyFileSync (node:fs:3047:11)
+    at copyDir (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:3948:13)
+    at copyDir (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:3947:45)
+    at copyDir (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:3947:45)
+    at prepareOutDir (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:34806:4)
+    at PluginContextImpl.handler (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:34788:6)
+    at PluginContextImpl.handler (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:35499:13)
+    at plugin (file:///home/user/workspace/ste/node_modules/rolldown/dist/shared/create-bundler-option-BsAwgu1u.mjs:2080:32)
+    at file:///home/user/workspace/ste/node_modules/rolldown/dist/shared/create-bundler-option-BsAwgu1u.mjs:2403:21
+    at plugin.<computed> (file:///home/user/workspace/ste/node_modules/rolldown/dist/shared/create-bundler-option-BsAwgu1u.mjs:2606:21)
+    at aggregateBindingErrorsIntoJsError (file:///home/user/workspace/ste/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18)
+    at unwrapBindingResult (file:///home/user/workspace/ste/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)
+    at #build (file:///home/user/workspace/ste/node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26)
+    at async buildEnvironment (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:35240:66)
+    at async Object.build (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:35680:19)
+    at async Object.buildApp (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:35677:153)
+    at async CAC.<anonymous> (file:///home/user/workspace/ste/node_modules/vite/dist/node/cli.js:1032:3) {
+  errors: [Getter/Setter]
+}
+
+ ❯ copyDir ../ste/node_modules/vite/dist/node/chunks/node.js:3948:13
+ ❯ copyDir ../ste/node_modules/vite/dist/node/chunks/node.js:3947:45
+ ❯ copyDir ../ste/node_modules/vite/dist/node/chunks/node.js:3947:45
+ ❯ prepareOutDir ../ste/node_modules/vite/dist/node/chunks/node.js:34806:4
+ ❯ PluginContextImpl.handler ../ste/node_modules/vite/dist/node/chunks/node.js:34788:6
+ ❯ PluginContextImpl.handler ../ste/node_modules/vite/dist/node/chunks/node.js:35499:13
+ ❯ plugin ../ste/node_modules/rolldown/dist/shared/create-bundler-option-BsAwgu1u.mjs:2080:32
+ ❯ ../ste/node_modules/rolldown/dist/shared/create-bundler-option-BsAwgu1u.mjs:2403:21
+ ❯ plugin.<computed> ../ste/node_modules/rolldown/dist/shared/create-bundler-option-BsAwgu1u.mjs:2606:21
+ ❯ aggregateBindingErrorsIntoJsError ../ste/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18
+ ❯ unwrapBindingResult ../ste/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128
+ ❯ #build ../ste/node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26
+ ❯ buildEnvironment ../ste/node_modules/vite/dist/node/chunks/node.js:35240:66
+ ❯ Object.build ../ste/node_modules/vite/dist/node/chunks/node.js:35680:19
+ ❯ Object.buildApp ../ste/node_modules/vite/dist/node/chunks/node.js:35677:153
+ ❯ tests/core/site.test.mjs:107:3
+    105|
+    106| beforeAll(() => {
+    107|   execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bi…
+       |   ^
+    108| }, BUILD_MS);
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/307]⎯
+
+ FAIL  |others| tests/hands/reading-places.test.mjs [ tests/hands/reading-places.test.mjs ]
+Error: Command failed: /usr/local/bin/node /home/user/workspace/ste-pairs/node_modules/vite/bin/vite.js build --outDir /home/user/workspace/ste-pairs/out/work/test-hands-places/dist --emptyOutDir -l error --bypass-lock
+failed to load config from /home/user/workspace/ste-pairs/vite.config.ts
+error during build:
+Error: ENOSPC: no space left on device, write
+    at async write (node:internal/fs/promises:740:8)
+    at async writeFileHandle (node:internal/fs/promises:497:7)
+    at async loadConfigFromBundledFile (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:38806:3)
+    at async bundleAndLoadConfigFile (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:38654:21)
+    at async loadConfigFromFile (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:38614:42)
+    at async resolveConfig (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:38213:22)
+    at async createBuilder (file:///home/user/workspace/ste/node_modules/vite/dist/node/chunks/node.js:35655:17)
+    at async CAC.<anonymous> (file:///home/user/workspace/ste/node_modules/vite/dist/node/cli.js:1020:19) {
+  errno: -28,
+  code: 'ENOSPC',
+  syscall: 'write'
+}
+
+ ❯ loadConfigFromBundledFile ../ste/node_modules/vite/dist/node/chunks/node.js:38806:3
+ ❯ bundleAndLoadConfigFile ../ste/node_modules/vite/dist/node/chunks/node.js:38654:21
+ ❯ loadConfigFromFile ../ste/node_modules/vite/dist/node/chunks/node.js:38614:42
+ ❯ resolveConfig ../ste/node_modules/vite/dist/node/chunks/node.js:38213:22
+ ❯ createBuilder ../ste/node_modules/vite/dist/node/chunks/node.js:35655:17
+ ❯ tests/hands/reading-places.test.mjs:80:3
+     78|
+     79| beforeAll(async () => {
+     80|   execFileSync(process.execPath, [rootPath('node_modules', 'vite', 'bi…
+       |   ^
+     81|   server = await serveDist({ dir });
+     82|   launched = await launchBrowser();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/307]⎯
+
+ FAIL  |others| tests/scenes/zz-page-live.test.mjs [ tests/scenes/zz-page-live.test.mjs ]
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ tests/scenes/zz-page-live.test.mjs:24:1
+     22|
+     23| beforeAll(async () => { server = await serveDist(); launched = await l…
+     24| afterAll(async () => { writeFileSync(rootPath('out/work/near/play/page…
+       | ^
+     25|
+     26| async function visitor(query) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/307]⎯
+
+ FAIL  |others| tests/tools/film.test.mjs [ tests/tools/film.test.mjs ]
+Error: ENOENT: no such file or directory, mkdtemp '/home/user/workspace/ste-pairs/out/work/tests/film-XXXXXX'
+ ❯ tests/tools/film.test.mjs:299:19
+    297|
+    298| describe('a film of frames made by code', () => {
+    299|   const scratch = mkdtempSync(rootPath('out', 'work', 'tests', 'film-'…
+       |                   ^
+    300|   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
+    301|   const fresh = (name, over = {}) => filmSettings(given({ folder: `out…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/307]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |others| tests/scenes/zz-page-live.test.mjs > scratch: the built page in live mode, its own clock > on the sill of the log run, W straight ahead: through at the third try
+AssertionError: expected null not to be null
+ ❯ tests/scenes/zz-page-live.test.mjs:83:25
+     81|     await v.opened.context.close();
+     82|     expect(v.said).toEqual([]);
+     83|     expect(through).not.toBeNull();
+       |                         ^
+     84|     expect(through.backs).toBeLessThanOrEqual(2);
+     85|   }, TEST_MS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/307]⎯
+
+
+ Test Files  306 failed | 5 passed (311)
+      Tests  1 failed | 193 passed | 16 skipped (210)
+   Start at  02:43:10
+   Duration  771.85s (transform 4.14s, setup 0ms, import 13.32s, tests 1463.13s, environment 30ms)
+
+RC 1
+AT Thu Dec 10 19:56:02 MST 2026

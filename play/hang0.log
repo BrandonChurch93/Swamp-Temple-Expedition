@@ -1,0 +1,16 @@
+WHO scenes_near_builder
+HEAD e03e7640e54877773338628d7e4b1af600b8a520
+COMMAND node out/work/near/play/hang0.mjs
+{"name":"setback.boardwalk.end","at":"boardwalk.end","feet":[0,-0.7,40.6],"yaw":0,"logrun":{"at":"boardwalk.end","down":[],"dead":false}}
+{"name":"setback.logrun.sill","at":"logrun.sill","feet":[0,0,-0.6],"yaw":0,"logrun":{"at":"logrun.sill","down":[],"dead":false}}
+{"name":"setback.logrun.cut1","at":"logrun.cut1","feet":[0,0,-0.6],"yaw":0,"logrun":{"at":"logrun.cut1","down":[0],"dead":false}}
+{"name":"setback.logrun.cut2","at":"logrun.cut2","feet":[0,0,-0.6],"yaw":0,"logrun":{"at":"logrun.cut2","down":[0,1],"dead":false}}
+{"name":"setback.roots.cutWebs","at":"roots.cutWebs","feet":[0,0,-25.6],"yaw":0,"logrun":{"at":"roots.cutWebs","down":[0],"dead":false}}
+{"name":"setback.escape.altar","at":"escape.altar","feet":[-0.1,-1,-45.9],"yaw":-180,"logrun":{"at":"escape.altar","down":[0],"dead":true}}
+{"name":"setback.escape.farDoor","at":"escape.farDoor","feet":[0,-2.2,-38.95],"yaw":-180,"logrun":{"at":"escape.farDoor","down":[0],"dead":true}}
+{"name":"setback.escape.stairTop","at":"escape.stairTop","feet":[0,0,-28.6],"yaw":-180,"logrun":{"at":"escape.stairTop","down":[0],"dead":true}}
+{"name":"setback.escape.hallDoor","at":"escape.hallDoor","feet":[0,0,-13],"yaw":-180,"logrun":{"at":"escape.hallDoor","down":[0],"dead":true}}
+{"name":"roots.rears","at":"roots.rears","feet":[0,0,-16],"yaw":0,"logrun":{"at":"roots.rears","down":[0],"dead":false}}
+{"name":"escape","at":"escape.altar","feet":[-0.1,-1,-45.9],"yaw":-178.668,"logrun":{"at":"escape.altar","down":[0],"dead":true}}
+RC 0
+AT Thu Dec 10 19:59:29 MST 2026
