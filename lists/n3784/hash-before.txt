@@ -1,0 +1,11 @@
+WHO walk_builder
+HEAD af509f1b53a706990f2ce444c9b399b3ec6180d8 (main, plain: batch 54 in it, nothing of mine on top)
+COMMAND node out/work/n3784/run.mjs out/work/n3784/person-hash-probe.ts
+ticks 41152; calls at the device 127176
+sha256 of his inputs, every tick: 2d71ecc4400f57817cc75667459c737b6fb6bfcef353185d85e4c736855cb781
+sha256 of his calls at the device, every tick: 6ac4797456e78e7138e7017143a31f1e86965897f332d082b4f22a04129ed93b
+sha256 of where he stood (feet, yaw, state), every tick: ea1d86963d4cd64c70359cca1a35eab6b3b86affbf37a5b0d5a745c1aa61a3ff
+walk: person: the take stands in 60 states over 41152 ticks and ends in `escape.away`; the follower at the desktop's keys and mouse came to 59 of the 59 after the landing by his own inputs, and not to 0.
+walk: person: he was set beside the take 0 times; set back with the take 0 times, where the take was not 0 times, not where the take was 0 times; astray 0 times; refused by the table 0 times; he ended in `escape.away`.
+walk: person: his feet stood 0.447 m from the take's at the farthest (tick 40000); at the 41 ticks a hand of the take closed or opened his hand stood 0.144 m from the take's at the farthest (tick 9751).
+RC 0

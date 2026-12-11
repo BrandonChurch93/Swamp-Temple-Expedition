@@ -1,0 +1,28 @@
+WHO walk_builder
+HEAD a377e6c24c62d852d33604b41d69cd3fab7a2b77 (agent/walk-keys-route, main af509f1b5 merged in)
+COMMAND npx tsc --noEmit -p . ; node tools/parts.mjs --check ; npx vitest run src/walk/person-route-keys.test.ts src/walk/person.test.ts src/walk/person-keys.test.ts tests/core/hand-rest.test.ts tests/core/no-wall-clock.test.ts
+RC(tsc) 0
+hash  of 318 part(s) that read built, by the sums the register keeps: 217 passes; 59 relabel (5 with every file at its kept sum, 54 made by a script with no made file new or changed); 42 no kept sums. A relabel keeps its word and does not pass. Nothing is failed or turned back for it.
+parts: 27 stand-in, 318 built, 0 fallback, 2 ended; 0 unit(s) wait for their folder. The register on disk reads as the lists give it.
+RC(parts) 0
+
+ RUN  v4.1.12 /home/user/workspace/Swamp-Temple-Expedition
+
+ ✓  others  src/walk/person-keys.test.ts (5 tests) 1134ms
+     ✓ turns the full circle to the left with the left turn key held: a share each tick, through every quarter, and back to where he faced  411ms
+ ✓  others  tests/core/hand-rest.test.ts (14 tests) 280ms
+ ✓  others  tests/core/no-wall-clock.test.ts (1 test) 54ms
+ ✓  others  src/walk/person.test.ts (8 tests) 130355ms
+     ✓ gives only what the device gives: its head stands at one of the desktop's two heights and never leans, and its keys walk whole steps  4031ms
+     ✓ a broken copy fails: a person whose mouse has no buttons takes nothing up, and the first state that waits for a hand is named  15137ms
+     ✓ a broken copy fails: a person with no keys to walk never leaves the boat  3705ms
+     ✓ a broken copy fails: a person with no mouse turns nowhere and aims no hand  16305ms
+ ✓  others  src/walk/person-route-keys.test.ts (5 tests) 145090ms
+     ✓ a broken copy fails: on a page too small to aim a hand on, he does not come to every state  52557ms
+
+ Test Files  5 passed (5)
+      Tests  33 passed (33)
+   Start at  03:37:28
+   Duration  147.29s (transform 2.41s, setup 0ms, import 6.05s, tests 276.91s, environment 1ms)
+
+RC 0
