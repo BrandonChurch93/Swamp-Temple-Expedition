@@ -1,0 +1,13 @@
+HEAD 8fe9fadfb6477d33cfddfa825007d47a28b8704d; MERGE_HEAD 95341ef7f6e7ad27ecdad5a85ab7a7dc2444d2d7 cd584184e18fc568cffe1831c64b9a984e018549 5eb0b89efd05555c4395d4028eaf2b261f8f685e 9c8807cda592db72c90096bfa2c5739ae95df3a8 8355b03f4746046a49ab2b398654dd88eafd299d ; index tree 7ed87e8bccd25e778fa29b1b5e5fea76876e3e51; unstaged files 0; free disk 3187 MB; started 08:04:34 AM MT
+=== npm run build -- --mode working
+RC 0 ; 16 s : npm run build -- --mode working ; free 3183 MB
+   1.2s      9%      1  1.2s  1.2s  plugin vite:css-post · transform
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+
+=== npm test -- tests/core/page.test.mjs
+RC 0 ; 1061 s : npm test -- tests/core/page.test.mjs ; free 3183 MB
+=== npm test -- tests/core/site.test.mjs
+RC 0 ; 82 s : npm test -- tests/core/site.test.mjs ; free 3183 MB
+least free disk 2117 MB
+ALL DONE 08:23:53 AM MT

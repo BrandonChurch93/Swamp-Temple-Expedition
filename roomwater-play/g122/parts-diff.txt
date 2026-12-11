@@ -1,0 +1,15 @@
+diff --git a/parts/PARTS.json b/parts/PARTS.json
+index 18307ac42..e16bcc17b 100644
+--- a/parts/PARTS.json
++++ b/parts/PARTS.json
+@@ -26,8 +26,8 @@
+     "ended": "only on a row that carries the mark `ended`: `addendum`, the file in kit/addenda that ends the part by name; `rule`, the number of its rule; `commit`, the commit at which the last of th
+   },
+   "counts": {
+-    "stand-in": 6,
+-    "built": 340,
++    "stand-in": 5,
++    "built": 341,
+     "fallback": 0,
+     "ended": 2
+   },
