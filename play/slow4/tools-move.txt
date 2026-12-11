@@ -1,0 +1,7 @@
+Fri Dec 11 10:51:38 MST 2026
+before: free disk 549 MB; ste/.tools entries 6488 files 5540 links 71 MB 1486
+mv rc 0
+after, at /dev/shm/near-tools-n4170: entries 6488 files 5540 links 71 MB 1485
+the gate's scratch copy (makeable again) moved from /dev/shm/near-gate-scratch to /home/user/workspace/near-gate-scratch-moved, rc 0, 642 MB
+free disk 1393 MB; memory available 5001 MB; /dev/shm used 2197 MB
+Fri Dec 11 10:51:54 MST 2026
