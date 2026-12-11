@@ -103,7 +103,7 @@ it('the far words of a thing that was let go do not lie across the thing, from w
   const head = { p: [0, config.walk.eyeHeightM, 0] as V, q: [0, 0, 0, 1] as [number, number, number, number] };
   const held = (hold: { yawDeg: number; pitchDeg: number; reachM: number }) => Object.fromEntries(HAND_NAMES.map((h) => [h, handHeld(h, head.p, 0, config.engine, hold)])) as TickInputs['hands'];
   const atRest = () => held({ yawDeg: 0, pitchDeg: 0, reachM: config.engine.desktopHandNearM });
-  const heldOut = () => held({ yawDeg: 0, pitchDeg: LET_GO_PITCH_DEG, reachM: config.engine.desktopHandFarM });
+  const heldOut = () => held({ yawDeg: 0, pitchDeg: LET_GO_PITCH_DEG, reachM: (config.engine as unknown as { desktopHandFarM: number }).desktopHandFarM });
   const grips = (open: HandName[]) => Object.fromEntries(HAND_NAMES.map((h) => [h, !open.includes(h)])) as TickInputs['grip'];
   const inputs = (hands: TickInputs['hands'], grip: TickInputs['grip']): TickInputs => ({ head, hands, grip, move: { forward: 0, right: 0, run: false }, turnDeg: 0 });
   const dropTicks = Math.ceil(config.messages.dropSeconds * hz);
