@@ -30,6 +30,13 @@ export const workDir = () => {
 beforeEach(() => { inTest = true; });
 afterEach(() => { inTest = false; clear(made.byTest); });
 afterAll(() => { clear(made.byTest); clear(made.byFile); });
+// A scratch folder that stands until the file's tests have ended, also when a test asks for it: for what several
+// tests of one file build alike, built once and copied by each (the deputy's note n4208 of Dec 11, 2026).
+export const fileDir = () => {
+  const was = inTest;
+  inTest = false;
+  try { return workDir(); } finally { inTest = was; }
+};
 
 // Bare 16-bit samples as the service sends them: a tone that fades in and out, `channels` side by side.
 export function tonePcm({ seconds, sampleRate, channels, peak = 0.5, hz = 220 }) {

@@ -17,11 +17,11 @@
 // The whole file is run with no network as well: `env -u SOUND_CREDENTIAL unshare -rn npm test -- <this file>`.
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rootPath } from '../../tools/lib/config.mjs';
-import { workDir } from './helpers.mjs';
+import { fileDir, workDir } from './helpers.mjs';
 import { FIVE, filesOf, git, placeWorld } from './place-world.mjs';
 import { SOUND_CODE } from '../../pipeline/sound/lib/code.mjs';
 import { LOCAL_GIT, SOUND_CODE_FOLDER } from '../../pipeline/sound/lib/onmain.mjs';
@@ -92,10 +92,14 @@ function expectLocalOnly(run) {
   }
 }
 
-/** A world of the test written down for the child, and a small repo whose `origin/main` is its own head. */
-function laidOut() {
-  const w = placeWorld();
-  const codeRepo = join(w.dir, 'code-repo');
+// The small repo, built once for the file's tests in a folder that stands until they have ended (the deputy's note
+// n4208 of Dec 11, 2026). It is handed to no test: each world has a copy of it, with a remote of its own folder.
+let codeBuilt = null;
+function codeOf(allowText) {
+  if (codeBuilt !== null && codeBuilt.allowText === allowText && existsSync(join(codeBuilt.codeRepo, '.git'))) return codeBuilt;
+  const dir = fileDir();
+  const codeRepo = join(dir, 'code-repo');
+  const w = { dir, allowText };
   mkdirSync(join(codeRepo, 'pipeline', 'sound'), { recursive: true });
   mkdirSync(join(codeRepo, 'audio'), { recursive: true });
   writeFileSync(join(codeRepo, 'pipeline', 'sound', 'code.mjs'), '// the sound code of the test\n');
@@ -106,6 +110,21 @@ function laidOut() {
   git(codeRepo, 'update-ref', 'refs/remotes/origin/main', 'HEAD');
   // A remote that is a folder of this machine that is not there: a fetch, were one started, would reach nothing.
   git(codeRepo, 'remote', 'add', 'origin', join(w.dir, 'no-such-remote.git'));
+  codeBuilt = { dir, codeRepo, allowText };
+  return codeBuilt;
+}
+
+/** A world of the test written down for the child, and a small repo whose `origin/main` is its own head. */
+function laidOut() {
+  const w = placeWorld();
+  const codeRepo = join(w.dir, 'code-repo');
+  const built = codeOf(w.allowText);
+  cpSync(built.codeRepo, codeRepo, { recursive: true });
+  const configPath = join(codeRepo, '.git', 'config');
+  const was = `url = ${join(built.dir, 'no-such-remote.git')}\n`;
+  const text = readFileSync(configPath, 'utf8');
+  if (!text.includes(was)) throw new Error('origin of the small repo is not the folder that was written');
+  writeFileSync(configPath, text.split(was).join(`url = ${join(w.dir, 'no-such-remote.git')}\n`));
   const records = Object.fromEntries(w.cues.cues.map((c) => [c.id, w.recordOf(c.id)]).filter(([, text]) => text !== null));
   const worldPath = join(w.dir, 'world.json');
   writeFileSync(worldPath, JSON.stringify({ privateDir: w.privateDir, indexPath: w.indexPath, allowText: w.allowText, rows: w.rows, cues: w.cues, records, codeRepo, config: {} }));
@@ -191,6 +210,9 @@ describe('the placing code makes no network call', () => {
     expect(said.own).toBe(true);
     expect(said.last).toBe('The index is written: audio/packs.json.');
     expectLocalOnly(run);
+    // The small repo is this world's own copy, and its remote a folder of this world that is not there (note n4208).
+    expect(readFileSync(join(w.dir, 'code-repo', '.git', 'config'), 'utf8')).toContain(`url = ${join(w.dir, 'no-such-remote.git')}\n`);
+    expect(existsSync(join(w.dir, 'no-such-remote.git'))).toBe(false);
     // It did its work: the copies, the stamp, the pack and the index are there, and the takes as bought as they were.
     expect(existsSync(join(w.shipDir, 'PLACED.json'))).toBe(true);
     expect(existsSync(join(w.packsDir, 'pack-01.flac'))).toBe(true);
@@ -265,18 +287,24 @@ describe('the placing code makes no network call', () => {
     expect(said.fetching.why).toContain('the fetch of this repo failed');
   });
 
+  // What git says of this repo's files after the line before: the next line's `before` when both are run (the
+  // deputy's note n4208 of Dec 11, 2026: in a whole tree each asking takes seconds; three say what four said).
+  let saidLast = null;
   it.each([
     ['--place', ['--place']],
     ['--pack --placeholders', ['--pack', '--placeholders']],
   ])('npm run sound -- %s, as it is started in this repo with no --write, asks nothing of the network and changes no file git knows', (_name, flags) => {
     const status = () => spawnSync('git', ['status', '--porcelain'], { cwd: rootPath(), encoding: 'utf8' }).stdout;
-    const before = status();
+    const before = saidLast ?? status();
+    saidLast = null;
     const run = trapped([resolve(rootPath(), 'pipeline/sound/sound.mjs'), ...flags]);
     expect([0, 1]).toContain(run.status);
     expect(run.stdout.split('\n')[0]).toContain(flags[0] === '--place' ? 'no call is made, no credit is spent and no address is opened' : 'no call is made and no credit is spent');
     expect(run.stdout).not.toContain('The stamp is written');
     expect(run.stdout).not.toContain('The index is written');
     expectLocalOnly(run);
-    expect(status()).toBe(before);
+    const after = status();
+    expect(after).toBe(before);
+    saidLast = after;
   });
 });

@@ -4,12 +4,12 @@
 // folder of its own; none reaches the network, and the remote is a folder of this machine.
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { codeOnBranch, SOUND_CODE } from '../../pipeline/sound/lib/code.mjs';
 import { codeAsFetched, fileAsFetched, LOCAL_GIT, SOUND_CODE_FOLDER } from '../../pipeline/sound/lib/onmain.mjs';
 import { ALLOW_LIST_PATH } from '../../pipeline/sound/lib/place.mjs';
-import { config, workDir } from './helpers.mjs';
+import { config, fileDir, workDir } from './helpers.mjs';
 
 const branch = config.repo.branch;
 
@@ -21,8 +21,7 @@ function git(cwd, ...args) {
 const put = (root, path, text) => { mkdirSync(join(root, path, '..'), { recursive: true }); writeFileSync(join(root, path), text); };
 
 // A remote that holds one commit on the build's branch, and a clone of it.
-function repos() {
-  const dir = workDir();
+function build(dir) {
   const remote = join(dir, 'remote.git');
   const first = join(dir, 'first');
   const here = join(dir, 'here');
@@ -38,7 +37,22 @@ function repos() {
   git(first, 'remote', 'add', 'origin', remote);
   git(first, 'push', 'origin', branch);
   git(dir, 'clone', remote, here);
-  return { remote, first, here };
+}
+// Built once for the file's tests, in a folder that stands until they have ended (the deputy's note n4208 of Dec 11,
+// 2026: eight starts of git for every test were most of this file's time). It is handed to no test: each has a copy
+// of the three in a folder of its own, and in the copy `origin` is the copy of the remote, in both repos.
+let built = null;
+function repos() {
+  if (built === null || !existsSync(join(built, 'here', '.git'))) { const dir = fileDir(); build(dir); built = dir; }
+  const dir = workDir();
+  cpSync(built, dir, { recursive: true });
+  for (const repo of ['first', 'here']) {
+    const path = join(dir, repo, '.git', 'config');
+    const text = readFileSync(path, 'utf8');
+    if (!text.includes(`url = ${join(built, 'remote.git')}\n`)) throw new Error(`${repo}: origin is not the remote that was built`);
+    writeFileSync(path, text.split(`url = ${join(built, 'remote.git')}\n`).join(`url = ${join(dir, 'remote.git')}\n`));
+  }
+  return { remote: join(dir, 'remote.git'), first: join(dir, 'first'), here: join(dir, 'here') };
 }
 const code = (root) => codeAsFetched({ root, branch });
 const list = (root) => fileAsFetched({ root, branch, path: ALLOW_LIST_PATH });
@@ -160,5 +174,29 @@ describe('the code and the allow list against the build\'s own branch as last fe
       mkdirSync(bare);
       expect(ask({ root: bare, branch }).ok).toBe(false);
     }
+  });
+
+  it('each test has a remote, a first repo and a clone of its own: what one pushes, no other holds (note n4208)', () => {
+    const one = repos();
+    const two = repos();
+    expect(one.remote).not.toBe(two.remote);
+    const origins = (r) => [r.first, r.here].flatMap((repo) => readFileSync(join(repo, '.git', 'config'), 'utf8').split('\n').filter((l) => /^\s*url = /.test(l)).map((l) => l.trim()));
+    for (const r of [one, two]) {
+      // `origin` of both repos is the remote in the same folder, and no other folder of this machine.
+      expect(r.remote.startsWith(join(r.here, '..'))).toBe(true);
+      expect(origins(r)).toEqual([`url = ${r.remote}`, `url = ${r.remote}`]);
+    }
+    const laidOut = git(two.remote, 'rev-parse', branch);
+    expect(git(one.here, 'rev-parse', 'HEAD')).toBe(laidOut);
+    put(one.first, `${SOUND_CODE}/sound.mjs`, 'export const a = 5;\n');
+    git(one.first, 'commit', '-am', 'a commit of one test');
+    git(one.first, 'push', 'origin', branch);
+    expect(git(one.remote, 'rev-parse', branch)).not.toBe(laidOut);
+    // The other test's remote, and one laid out after the push, hold what was laid out and nothing of it.
+    expect(git(two.remote, 'rev-parse', branch)).toBe(laidOut);
+    const three = repos();
+    expect(git(three.remote, 'rev-parse', branch)).toBe(laidOut);
+    expect(origins(three)).toEqual([`url = ${three.remote}`, `url = ${three.remote}`]);
+    expect(readFileSync(join(three.first, SOUND_CODE, 'sound.mjs'), 'utf8')).toBe('export const a = 1;\n');
   });
 });

@@ -12,7 +12,7 @@ import {
 } from '../../pipeline/sound/lib/place.mjs';
 import { packCommand, placeCommand } from '../../pipeline/sound/sound.mjs';
 import { readPackIndex } from '../../src/capture/cue-sound.ts';
-import { config, cues } from './helpers.mjs';
+import { config, cues, fileDir, workDir } from './helpers.mjs';
 import { FIVE, filesOf, git, placeWorld, portsOf, sha256, tone } from './place-world.mjs';
 
 const place = (w, over = {}) => runPlace({ config: w.config, cues: w.cues, rows: w.rows, recordOf: w.recordOf, allow: w.allow, allowSha256: w.allowSha256, privateDir: w.privateDir, sourceDir: w.sourceDir, shipDir: w.shipDir, write: true, ...over });
@@ -428,5 +428,74 @@ describe('the command, npm run sound -- --pack --placeholders', () => {
     expect(faultsOf((x) => { delete x.packs[0].sounds[0].row; })).toContain('`row` is its row of the ledger');
     expect(faultsOf((x) => { x.packs[0].sounds[0].takeSha256 = 'abc'; })).toContain('`takeSha256` is 64 hex digits');
     expect(faultsOf((x) => { delete x.placing; })).toContain('it has no `placing`');
+  });
+});
+
+describe('the worlds of these tests (tests/sound/place-world.mjs; the deputy\'s note n4208 of Dec 11, 2026)', () => {
+  it('two worlds laid out alike are two repos apart with one head and the same files, and a change in one is in no other', () => {
+    const one = placeWorld();
+    const two = placeWorld();
+    expect(one.dir).not.toBe(two.dir);
+    expect(one.privateDir.startsWith(one.dir)).toBe(true);
+    expect(two.privateDir.startsWith(two.dir)).toBe(true);
+    expect(one.head).toBe(two.head);
+    const laidOut = filesOf(two.privateDir);
+    const said = JSON.stringify([two.cues, two.rows, two.config]);
+    for (const w of [one, two]) {
+      expect(existsSync(join(w.privateDir, '.git', 'HEAD'))).toBe(true);
+      expect(filesOf(w.privateDir)).toEqual(laidOut);
+      expect(JSON.stringify([w.cues, w.rows, w.config])).toBe(said);
+    }
+    expect(laidOut.length).toBe(FIVE.length + 2);
+    // One test changes all it was handed: a take, the head, the list of cues, the rows, the config.
+    writeFileSync(join(one.sourceDir, 'T01.1.wav'), tone({ seconds: 0.25 }));
+    git(one.privateDir, 'commit', '-q', '-am', 'a change of one test');
+    expect(headOfTree(one.privateDir)).not.toBe(one.head);
+    one.cues.cues.pop();
+    one.rows[0].outcome = 'changed by one test';
+    one.rows.pop();
+    one.config.changedByOneTest = true;
+    // The world beside it, and one laid out after the change, are as they were laid out.
+    const three = placeWorld();
+    expect(three.dir).not.toBe(one.dir);
+    expect(three.dir).not.toBe(two.dir);
+    for (const w of [two, three]) {
+      expect(headOfTree(w.privateDir)).toBe(one.head);
+      expect(git(w.privateDir, 'status', '--porcelain')).toBe('');
+      expect(filesOf(w.privateDir)).toEqual(laidOut);
+      expect(JSON.stringify([w.cues, w.rows, w.config])).toBe(said);
+      expect(w.allowText).toBe(one.allowText);
+    }
+  });
+
+  it('a world of another list of sounds is another tree, with its own head and its own list', () => {
+    const five = placeWorld();
+    const lone = placeWorld([{ id: 'T01.1', seconds: 0.5 }]);
+    expect(lone.head).not.toBe(five.head);
+    expect(headOfTree(lone.privateDir)).toBe(lone.head);
+    expect(headOfTree(five.privateDir)).toBe(five.head);
+    expect(filesOf(lone.privateDir).map((f) => f.split(' ')[0])).toEqual(['sfx/ship/model-test/a-clip.txt', 'sfx/source/T01.1.wav']);
+    expect(lone.rows.map((r) => r.cue_file)).toEqual(['T01.1']);
+    expect(lone.allow.head).toBe(lone.head);
+    expect(placeWorld([{ id: 'T01.1', seconds: 0.5 }]).head).toBe(lone.head);
+    expect(placeWorld().head).toBe(five.head);
+  });
+
+  // The folder such a tree is laid out in (helpers.mjs, fileDir): asked for in a test, it outlives the test.
+  const asked = {};
+  it('a folder for the file, asked for in a test, is a scratch folder like any other', () => {
+    asked.forTheFile = fileDir();
+    asked.forTheTest = workDir();
+    expect(existsSync(asked.forTheFile)).toBe(true);
+    expect(existsSync(asked.forTheTest)).toBe(true);
+    expect(asked.forTheFile.split('/').at(-1).slice(0, 11)).toBe(asked.forTheTest.split('/').at(-1).slice(0, 11));
+    // A folder asked for after it is the test's own again.
+    asked.after = workDir();
+  });
+
+  it('and stands in the next test, when the folders of the test that asked are gone', () => {
+    expect(existsSync(asked.forTheFile)).toBe(true);
+    expect(existsSync(asked.forTheTest)).toBe(false);
+    expect(existsSync(asked.after)).toBe(false);
   });
 });
