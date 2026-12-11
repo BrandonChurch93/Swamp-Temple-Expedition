@@ -20,6 +20,8 @@ import { distanceToBox, eyesLookingAt, lightWalkerOf, lookCamera, type ViewCamer
 import { isTierName, samplesOf, shutterSeconds, type TierName } from '../core/sampler.ts';
 import { HintWatch } from '../core/hint-line.ts';
 import { Ending } from './ending.ts';
+import { Flash } from './flash.ts';
+import { Pause, PAUSE_LINE } from './pause.ts';
 import { nearest, presetList, START_PRESET, type Preset } from './presets.ts';
 import { FrameLists, listOfDraw, sha256Hex } from './record-list.ts';
 import { wordsNumbers } from '../core/words.ts';
@@ -72,6 +74,8 @@ export interface StartOptions {
   fail(text: string): never;
   /** Words for the visitor that name no fault, shown on the page until `null` takes them away. Where the page gives none, they go to the console. */
   tell?(text: string | null): void;
+  /** The set-back's flash: how strongly the page covers the whole picture, from 0 (not at all) to 1. Where the page gives none, nothing flashes. */
+  flash?(strength: number): void;
   /** The stand-in scene and the diagnostic views it can draw. The interface never imports it itself. */
   loadStandIn(seed: number): Promise<{ scene: StandInScene; diagnostics: readonly string[] }>;
   /** The seam to the one state (./world.ts), or null where the page has none to hand over yet. */
@@ -566,7 +570,8 @@ export async function startShowcase(o: StartOptions): Promise<void> {
   if (desktop) {
     const list = document.getElementById('keys');
     if (list) {
-      list.textContent = keyLines().join('\n');
+      // The pause's key stands in the list where the pause is: on the visitor's own walk (./pause.ts).
+      list.textContent = [...keyLines(), ...(mode === 'live' ? [PAUSE_LINE] : [])].join('\n');
       list.hidden = mode !== 'live';
     }
     attachDesktop(desktop, canvas!, { free: deviceAsked === 'desktop', onList: () => { if (list) list.hidden = !list.hidden; } });
@@ -622,11 +627,31 @@ export async function startShowcase(o: StartOptions): Promise<void> {
         const words = ending.after(endedNow());
         if (words !== null) (o.tell ?? note)(words);
       });
+      // The set-back's sign (./flash.ts): the page is handed how strongly to cover the picture, where it changed.
+      const flash = new Flash();
+      clock.onTick(() => {
+        if (handed.loaded || run === null) return;
+        const strength = flash.after(seam!.flash?.(run.state) ?? 0);
+        if (strength !== null) o.flash?.(strength);
+      });
       window.addEventListener('keydown', (e) => {
         if (!ending.again(e.code, endedNow())) return;
         preset = START_PRESET;
         startRun(seed, preset);
         o.tell?.(null);
+      });
+    }
+    // A pause on one key (./pause.ts), on the visitor's own walk alone: not under a take that autopilot plays, not
+    // in a headset's session, and not at the end, where the walk stands already and Enter starts it again. While
+    // it holds, the clock follows no real time: no tick runs and no frame is drawn, so the picture stands.
+    if (mode === 'live') {
+      const pause = new Pause();
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat || handed.loaded || run === null || session !== null) return;
+        if (!pause.held && seam!.ended?.(run.state) === true) return;
+        const words = pause.press(e.code, clock, desktop);
+        if (words === null) o.tell?.(null);
+        else if (words !== undefined) (o.tell ?? note)(words);
       });
     }
   }
